@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rational_expressions",
-    "prompt": "Which expression is equivalent to 1/(x − 3) + 1/(x − 5)?",
+    "prompt": "Which expression is equivalent to 1/(x − 3) + 1/(x − 7)?",
     "choices": [
       {
         "id": "A",
-        "text": "2 / ((x − 3)(x − 5))",
-        "rationale": "Each numerator is multiplied by the other denominator."
+        "text": "(x² − 10x + 21) / ((x − 3)(x − 7))",
+        "rationale": "This multiplies the two denominators to make the numerator; add the two cross products instead."
       },
       {
         "id": "B",
-        "text": "2 / (2x − 8)",
-        "rationale": "Fractions are not added by adding denominators."
-      },
-      {
-        "id": "C",
-        "text": "(2x − 8) / ((x − 3)(x − 5))",
+        "text": "(2x − 10) / ((x − 3)(x − 7))",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "(2x − 10) / ((x − 3) + (x − 7))",
+        "rationale": "The common denominator is the product of the denominators, not their sum."
+      },
+      {
         "id": "D",
-        "text": "(x − 8) / ((x − 3)(x − 5))",
-        "rationale": "Both fractions contribute an x to the numerator."
+        "text": "2 / (2x − 10)",
+        "rationale": "Fractions are not added by adding denominators."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "With the common denominator, the numerator is (x − 5) + (x − 3) = 2x − 8.",
+    "correct_choice": "B",
+    "explanation": "With the common denominator, the numerator is (x − 7) + (x − 3) = 2x − 10.",
     "estimated_time_seconds": 80,
     "tags": [
       "rational-expression",
       "family:ne_expressions"
     ],
-    "answer_verification": "(2x − 8) / ((x − 3)(x − 5))"
+    "answer_verification": "(2x − 10) / ((x − 3)(x − 7))"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0002",
@@ -53,40 +53,39 @@
     "lesson_id": "psat-math-nonlinear-equations-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² − 7x + 2 and y = −3x + 2 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "That is the x-coordinate."
-      },
-      {
-        "id": "B",
-        "text": "-10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "Substitute the x-value into either equation."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "That is y at the solution with the smaller x-value."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The x-values are 0 and 4; at x = 4, y = −3(4) + 2 = −10.",
-    "estimated_time_seconds": 80,
+    "question_type": "student_produced",
+    "subskill": "quadratic_form",
+    "prompt": "3(x − 1)² = 363\nWhat is the positive solution to the given equation?",
+    "answer": {
+      "type": "numeric",
+      "value": 12,
+      "accepted": [
+        "12"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 11,
+          "note": "This is the value of x − 1, not of x."
+        },
+        {
+          "value": 10,
+          "note": "To solve x − 1 = 11, add 1."
+        },
+        {
+          "value": 122,
+          "note": "Take the square root before you solve for x."
+        }
+      ]
+    },
+    "explanation": "Divide by 3: (x − 1)² = 121. So x − 1 = 11 or x − 1 = −11, which gives x = 12 or x = −10. The positive solution is 12.",
+    "estimated_time_seconds": 85,
     "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
+      "nonlinear",
+      "grid-in",
+      "family:ty_square_isolated"
     ],
-    "answer_verification": "val=-10"
+    "answer_verification": "answer=12"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0003",
@@ -99,39 +98,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "radical_equations",
-    "prompt": "What is the solution of √(x + 8) = x − 4?",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − x + 3 and y = 3x + 3 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Check this value in the original equation: the right side would be negative."
+        "text": "0",
+        "rationale": "Substitute the x-value into either equation."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Square both sides and solve the quadratic."
+        "text": "3",
+        "rationale": "That is y at the solution with the smaller x-value."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "That is the sum of the candidates; only one checks."
+        "text": "4",
+        "rationale": "That is the x-coordinate."
       },
       {
         "id": "D",
-        "text": "8",
+        "text": "15",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Squaring gives x² − 9x + 8 = 0, with candidates 1 and 8. Only x = 8 makes the right side non-negative and satisfies the original equation.",
+    "explanation": "The x-values are 0 and 4; at x = 4, y = 3(4) + 3 = 15.",
     "estimated_time_seconds": 80,
     "tags": [
-      "radical-equation",
-      "extraneous",
-      "family:ne_radical"
+      "systems",
+      "quadratic",
+      "family:ne_system"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "val=15"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0004",
@@ -144,39 +143,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "quadratic_form",
-    "prompt": "How many real solutions does x⁴ − 26x² + 25 = 0 have?",
+    "subskill": "radical_equations",
+    "prompt": "What is the solution of √(x + 3) = x − 3?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Each positive value of x² gives two values of x."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Let u = x² and factor."
+        "text": "2",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "C",
         "text": "3",
-        "rationale": "Both values of x² are positive."
+        "rationale": "Square both sides and solve the quadratic."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Check this value in the original equation: the right side would be negative."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "With u = x²: (u − 1)(u − 25) = 0, so x = ±1 or x = ±5: four solutions.",
+    "correct_choice": "A",
+    "explanation": "Squaring gives x² − 7x + 6 = 0, with candidates 1 and 6. Only x = 6 makes the right side non-negative and satisfies the original equation.",
     "estimated_time_seconds": 80,
     "tags": [
-      "nonlinear",
-      "quadratic-form",
-      "family:ne_quartic"
+      "radical-equation",
+      "extraneous",
+      "family:ne_radical"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0005",
@@ -189,39 +188,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² + 4x − 16 and y = 3x − 4 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x + 1) + 1/(x + 4)?",
     "choices": [
       {
         "id": "A",
-        "text": "-12",
-        "rationale": "Substitute the x-value into either equation."
+        "text": "(2x + 5) / ((x + 1) + (x + 4))",
+        "rationale": "The common denominator is the product of the denominators, not their sum."
       },
       {
         "id": "B",
-        "text": "5",
+        "text": "(2x + 5) / ((x + 1)(x + 4))",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "That is the x-coordinate."
+        "text": "(x² + 5x + 4) / ((x + 1)(x + 4))",
+        "rationale": "This multiplies the two denominators to make the numerator; add the two cross products instead."
       },
       {
         "id": "D",
-        "text": "-16",
-        "rationale": "That is y at the solution with the smaller x-value."
+        "text": "(x + 5) / ((x + 1)(x + 4))",
+        "rationale": "Both fractions contribute an x to the numerator."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The x-values are −4 and 3; at x = 3, y = 3(3) − 4 = 5.",
+    "explanation": "With the common denominator, the numerator is (x + 4) + (x + 1) = 2x + 5.",
     "estimated_time_seconds": 80,
     "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
+      "rational-expression",
+      "family:ne_expressions"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "(2x + 5) / ((x + 1)(x + 4))"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0006",
@@ -234,38 +232,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rational_equations",
-    "prompt": "What value of x satisfies (x − 8) / (x + 4) = 4?",
+    "subskill": "radical_equations",
+    "prompt": "What is the solution of √(x − 1) = x − 3?",
     "choices": [
       {
         "id": "A",
-        "text": "-4",
-        "rationale": "That value makes the denominator zero."
+        "text": "7",
+        "rationale": "That is the sum of the candidates; only one checks."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "Check the signs when collecting terms."
+        "text": "2",
+        "rationale": "Check this value in the original equation: the right side would be negative."
       },
       {
         "id": "C",
-        "text": "-8",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "Square both sides and solve the quadratic."
       },
       {
         "id": "D",
-        "text": "-24/5",
-        "rationale": "Subtract x from cx when collecting terms."
+        "text": "5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x − 8 = 4(x + 4) gives 3x = −24, so x = −8.",
+    "correct_choice": "D",
+    "explanation": "Squaring gives x² − 7x + 10 = 0, with candidates 2 and 5. Only x = 5 makes the right side non-negative and satisfies the original equation.",
     "estimated_time_seconds": 80,
     "tags": [
-      "rational-equation",
-      "family:ne_rational"
+      "radical-equation",
+      "extraneous",
+      "family:ne_radical"
     ],
-    "answer_verification": "val=-8"
+    "answer_verification": "val=5"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0007",
@@ -277,39 +276,39 @@
     "lesson_id": "psat-math-nonlinear-equations-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rational_expressions",
-    "prompt": "Which expression is equivalent to 1/(x − 6) + 1/(x − 5)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x − 11) / ((x − 6)(x − 5))",
-        "rationale": "Both fractions contribute an x to the numerator."
-      },
-      {
-        "id": "B",
-        "text": "2 / ((x − 6)(x − 5))",
-        "rationale": "Each numerator is multiplied by the other denominator."
-      },
-      {
-        "id": "C",
-        "text": "2 / (2x − 11)",
-        "rationale": "Fractions are not added by adding denominators."
-      },
-      {
-        "id": "D",
-        "text": "(2x − 11) / ((x − 6)(x − 5))",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "With the common denominator, the numerator is (x − 5) + (x − 6) = 2x − 11.",
-    "estimated_time_seconds": 80,
+    "question_type": "student_produced",
+    "subskill": "quadratic_form",
+    "prompt": "7(x − 3)² = 175\nWhat is the positive solution to the given equation?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 5,
+          "note": "This is the value of x − 3, not of x."
+        },
+        {
+          "value": 2,
+          "note": "To solve x − 3 = 5, add 3."
+        },
+        {
+          "value": 28,
+          "note": "Take the square root before you solve for x."
+        }
+      ]
+    },
+    "explanation": "Divide by 7: (x − 3)² = 25. So x − 3 = 5 or x − 3 = −5, which gives x = 8 or x = −2. The positive solution is 8.",
+    "estimated_time_seconds": 85,
     "tags": [
-      "rational-expression",
-      "family:ne_expressions"
+      "nonlinear",
+      "grid-in",
+      "family:ty_square_isolated"
     ],
-    "answer_verification": "(2x − 11) / ((x − 6)(x − 5))"
+    "answer_verification": "answer=8"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0008",
@@ -322,38 +321,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rational_equations",
-    "prompt": "What value of x satisfies (x + 5) / (x − 4) = 4?",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − 4x + 10 and y = 4x − 2 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
+        "text": "22",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "That value makes the denominator zero."
+        "text": "12",
+        "rationale": "Substitute the x-value into either equation."
       },
       {
         "id": "C",
-        "text": "21/5",
-        "rationale": "Subtract x from cx when collecting terms."
+        "text": "19",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "-7",
-        "rationale": "Check the signs when collecting terms."
+        "text": "6",
+        "rationale": "That is y at the solution with the smaller x-value."
       }
     ],
     "correct_choice": "A",
-    "explanation": "x + 5 = 4(x − 4) gives 3x = 21, so x = 7.",
+    "explanation": "The x-values are 2 and 6; at x = 6, y = 4(6) − 2 = 22.",
     "estimated_time_seconds": 80,
     "tags": [
-      "rational-equation",
-      "family:ne_rational"
+      "systems",
+      "quadratic",
+      "family:ne_system"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "val=22"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0009",
@@ -367,17 +367,17 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "quadratic_form",
-    "prompt": "How many real solutions does x⁴ − 52x² + 576 = 0 have?",
+    "prompt": "How many real solutions does x⁴ − 40x² + 144 = 0 have?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Let u = x² and factor."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Let u = x² and factor."
+        "text": "3",
+        "rationale": "Both values of x² are positive."
       },
       {
         "id": "C",
@@ -386,12 +386,12 @@
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Both values of x² are positive."
+        "text": "4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "With u = x²: (u − 16)(u − 36) = 0, so x = ±4 or x = ±6: four solutions.",
+    "correct_choice": "D",
+    "explanation": "With u = x²: (u − 4)(u − 36) = 0, so x = ±2 or x = ±6: four solutions.",
     "estimated_time_seconds": 80,
     "tags": [
       "nonlinear",
@@ -410,37 +410,38 @@
     "lesson_id": "psat-math-nonlinear-equations-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rational_equations",
-    "prompt": "What value of x satisfies (x + 18) / (x + 6) = 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "Check the signs when collecting terms."
-      },
-      {
-        "id": "C",
-        "text": "36",
-        "rationale": "Divide by the coefficient of x."
-      },
-      {
-        "id": "D",
-        "text": "-6",
-        "rationale": "That value makes the denominator zero."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "x + 18 = 3(x + 6) gives 2x = 0, so x = 0.",
+    "question_type": "student_produced",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² + 5x + 4 and y = −x − 1 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "answer": {
+      "type": "numeric",
+      "value": 0,
+      "accepted": [
+        "0"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -1,
+          "note": "That is the x-coordinate."
+        },
+        {
+          "value": 4,
+          "note": "That is y at the solution with the smaller x-value."
+        },
+        {
+          "value": 5,
+          "note": "Substitute the x-value into either equation."
+        }
+      ]
+    },
+    "explanation": "The x-values are −5 and −1; at x = −1, y = −(−1) − 1 = 0.",
     "estimated_time_seconds": 80,
     "tags": [
-      "rational-equation",
-      "family:ne_rational"
+      "systems",
+      "quadratic",
+      "grid-in",
+      "family:ty_ne_system"
     ],
     "answer_verification": "val=0"
   },
@@ -455,39 +456,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² − 9x + 11 and y = −x − 1 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "subskill": "radical_equations",
+    "prompt": "What is the solution of √(x − 1) = x − 3?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "That is the x-coordinate."
+        "text": "1",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "-3",
-        "rationale": "That is y at the solution with the smaller x-value."
+        "text": "3",
+        "rationale": "Square both sides and solve the quadratic."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "Substitute the x-value into either equation."
+        "text": "2",
+        "rationale": "Check this value in the original equation: the right side would be negative."
       },
       {
         "id": "D",
-        "text": "-7",
+        "text": "5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The x-values are 2 and 6; at x = 6, y = −1(6) − 1 = −7.",
+    "explanation": "Squaring gives x² − 7x + 10 = 0, with candidates 2 and 5. Only x = 5 makes the right side non-negative and satisfies the original equation.",
     "estimated_time_seconds": 80,
     "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
+      "radical-equation",
+      "extraneous",
+      "family:ne_radical"
     ],
-    "answer_verification": "val=-7"
+    "answer_verification": "val=5"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0012",
@@ -500,39 +501,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "radical_equations",
-    "prompt": "What is the solution of √(x + 2) = x − 4?",
+    "subskill": "rational_equations",
+    "prompt": "What value of x satisfies (x + 16) / (x + 1) = −2?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Square both sides and solve the quadratic."
+        "text": "−18",
+        "rationale": "Subtract x from cx when collecting terms."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Check this value in the original equation: the right side would be negative."
+        "text": "6",
+        "rationale": "Check the signs when collecting terms."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "That is the sum of the candidates; only one checks."
+        "text": "−1",
+        "rationale": "That value makes the denominator zero."
       },
       {
         "id": "D",
-        "text": "7",
+        "text": "−6",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Squaring gives x² − 9x + 14 = 0, with candidates 2 and 7. Only x = 7 makes the right side non-negative and satisfies the original equation.",
+    "explanation": "x + 16 = −2(x + 1) gives −3x = 18, so x = −6.",
     "estimated_time_seconds": 80,
     "tags": [
-      "radical-equation",
-      "extraneous",
-      "family:ne_radical"
+      "rational-equation",
+      "family:ne_rational"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "val=-6"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0013",
@@ -546,219 +546,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rational_expressions",
-    "prompt": "Which expression is equivalent to 1/(x + 4) + 1/(x − 6)?",
+    "prompt": "Which expression is equivalent to 1/(x − 3) + 1/(x − 5)?",
     "choices": [
       {
         "id": "A",
-        "text": "(2x − 2) / ((x + 4)(x − 6))",
+        "text": "(2x − 8) / ((x − 3)(x − 5))",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(x − 2) / ((x + 4)(x − 6))",
-        "rationale": "Both fractions contribute an x to the numerator."
+        "text": "(x² − 8x + 15) / ((x − 3)(x − 5))",
+        "rationale": "This multiplies the two denominators to make the numerator; add the two cross products instead."
       },
       {
         "id": "C",
-        "text": "2 / ((x + 4)(x − 6))",
-        "rationale": "Each numerator is multiplied by the other denominator."
+        "text": "(2x − 8) / (2(x − 3)(x − 5))",
+        "rationale": "The two copies of the common denominator are not added."
       },
       {
         "id": "D",
-        "text": "2 / (2x − 2)",
-        "rationale": "Fractions are not added by adding denominators."
+        "text": "(x − 8) / ((x − 3)(x − 5))",
+        "rationale": "Both fractions contribute an x to the numerator."
       }
     ],
     "correct_choice": "A",
-    "explanation": "With the common denominator, the numerator is (x − 6) + (x + 4) = 2x − 2.",
+    "explanation": "With the common denominator, the numerator is (x − 5) + (x − 3) = 2x − 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "rational-expression",
       "family:ne_expressions"
     ],
-    "answer_verification": "(2x − 2) / ((x + 4)(x − 6))"
+    "answer_verification": "(2x − 8) / ((x − 3)(x − 5))"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "nonlinear_equations",
-    "lesson_id": "psat-math-nonlinear-equations-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² − 2x − 3 and y = x − 5 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "-3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-4",
-        "rationale": "That is y at the solution with the smaller x-value."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "That is the x-coordinate."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The x-values are 1 and 2; at x = 2, y = 1(2) − 5 = −3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
-    ],
-    "answer_verification": "val=-3"
-  },
-  {
-    "question_id": "psat-math-nonlinear-equations-medium-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "nonlinear_equations",
-    "lesson_id": "psat-math-nonlinear-equations-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "radical_equations",
-    "prompt": "What is the solution of √(x + 7) = x − 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Check this value in the original equation: the right side would be negative."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Square both sides and solve the quadratic."
-      },
-      {
-        "id": "D",
-        "text": "11",
-        "rationale": "That is the sum of the candidates; only one checks."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Squaring gives x² − 11x + 18 = 0, with candidates 2 and 9. Only x = 9 makes the right side non-negative and satisfies the original equation.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "radical-equation",
-      "extraneous",
-      "family:ne_radical"
-    ],
-    "answer_verification": "val=9"
-  },
-  {
-    "question_id": "psat-math-nonlinear-equations-medium-b0016",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "nonlinear_equations",
-    "lesson_id": "psat-math-nonlinear-equations-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rational_equations",
-    "prompt": "What value of x satisfies (x + 22) / (x + 4) = 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/2",
-        "rationale": "Subtract x from cx when collecting terms."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-5",
-        "rationale": "Check the signs when collecting terms."
-      },
-      {
-        "id": "D",
-        "text": "-4",
-        "rationale": "That value makes the denominator zero."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x + 22 = 3(x + 4) gives 2x = 10, so x = 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rational-equation",
-      "family:ne_rational"
-    ],
-    "answer_verification": "val=5"
-  },
-  {
-    "question_id": "psat-math-nonlinear-equations-medium-b0017",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "nonlinear_equations",
-    "lesson_id": "psat-math-nonlinear-equations-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² − 3x − 4 and y = −2x + 2 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "That is the x-coordinate."
-      },
-      {
-        "id": "B",
-        "text": "-4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-6",
-        "rationale": "Substitute the x-value into either equation."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "That is y at the solution with the smaller x-value."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The x-values are −2 and 3; at x = 3, y = −2(3) + 2 = −4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
-    ],
-    "answer_verification": "val=-4"
-  },
-  {
-    "question_id": "psat-math-nonlinear-equations-medium-b0018",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -773,26 +594,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "2 / (2x − 7)",
-        "rationale": "Fractions are not added by adding denominators."
+        "text": "(2x − 7) / (2(x − 5)(x − 2))",
+        "rationale": "The two copies of the common denominator are not added."
       },
       {
         "id": "B",
-        "text": "(x − 7) / ((x − 5)(x − 2))",
-        "rationale": "Both fractions contribute an x to the numerator."
+        "text": "(x² − 7x + 10) / ((x − 5)(x − 2))",
+        "rationale": "This multiplies the two denominators to make the numerator; add the two cross products instead."
       },
       {
         "id": "C",
-        "text": "(2x − 7) / ((x − 5)(x − 2))",
-        "rationale": "Correct."
+        "text": "(2x − 7) / ((x − 5) + (x − 2))",
+        "rationale": "The common denominator is the product of the denominators, not their sum."
       },
       {
         "id": "D",
-        "text": "2 / ((x − 5)(x − 2))",
-        "rationale": "Each numerator is multiplied by the other denominator."
+        "text": "(2x − 7) / ((x − 5)(x − 2))",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "D",
     "explanation": "With the common denominator, the numerator is (x − 2) + (x − 5) = 2x − 7.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -800,6 +621,185 @@
       "family:ne_expressions"
     ],
     "answer_verification": "(2x − 7) / ((x − 5)(x − 2))"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0015",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² + 10x + 6 and y = 3x − 4 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "answer": {
+      "type": "numeric",
+      "value": -10,
+      "accepted": [
+        "-10"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -19,
+          "note": "That is y at the solution with the smaller x-value."
+        },
+        {
+          "value": -2,
+          "note": "That is the x-coordinate."
+        },
+        {
+          "value": 10,
+          "note": "Substitute the x-value into either equation."
+        }
+      ]
+    },
+    "explanation": "The x-values are −5 and −2; at x = −2, y = 3(−2) − 4 = −10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "quadratic",
+      "grid-in",
+      "family:ty_ne_system"
+    ],
+    "answer_verification": "val=-10"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0016",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − x + 2 and y = −2x + 4 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "That is the x-coordinate."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "That is y at the solution with the smaller x-value."
+      },
+      {
+        "id": "C",
+        "text": "−2",
+        "rationale": "Substitute the x-value into either equation."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The x-values are −2 and 1; at x = 1, y = −2(1) + 4 = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "quadratic",
+      "family:ne_system"
+    ],
+    "answer_verification": "val=2"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0017",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_equations",
+    "prompt": "What value of x satisfies (x + 1) / (x + 3) = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−2",
+        "rationale": "Subtract x from cx when collecting terms."
+      },
+      {
+        "id": "B",
+        "text": "−3",
+        "rationale": "That value makes the denominator zero."
+      },
+      {
+        "id": "C",
+        "text": "−4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Check the signs when collecting terms."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "x + 1 = 3(x + 3) gives 2x = −8, so x = −4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-equation",
+      "family:ne_rational"
+    ],
+    "answer_verification": "val=-4"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0018",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − 8x − 2 and y = −3x + 4 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "answer": {
+      "type": "numeric",
+      "value": -14,
+      "accepted": [
+        "-14"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -6,
+          "note": "Substitute the x-value into either equation."
+        },
+        {
+          "value": 7,
+          "note": "That is y at the solution with the smaller x-value."
+        },
+        {
+          "value": 6,
+          "note": "That is the x-coordinate."
+        }
+      ]
+    },
+    "explanation": "The x-values are −1 and 6; at x = 6, y = −3(6) + 4 = −14.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "quadratic",
+      "grid-in",
+      "family:ty_ne_system"
+    ],
+    "answer_verification": "val=-14"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0019",
@@ -812,39 +812,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² − 29 and y = x + 1 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x + 4) + 1/(x + 3)?",
     "choices": [
       {
         "id": "A",
-        "text": "-30",
-        "rationale": "Substitute the x-value into either equation."
+        "text": "(2x + 7) / ((x + 4) + (x + 3))",
+        "rationale": "The common denominator is the product of the denominators, not their sum."
       },
       {
         "id": "B",
-        "text": "-4",
-        "rationale": "That is y at the solution with the smaller x-value."
+        "text": "(x + 7) / ((x + 4)(x + 3))",
+        "rationale": "Both fractions contribute an x to the numerator."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "Correct."
+        "text": "(2x + 7) / (2(x + 4)(x + 3))",
+        "rationale": "The two copies of the common denominator are not added."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "That is the x-coordinate."
+        "text": "(2x + 7) / ((x + 4)(x + 3))",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The x-values are −5 and 6; at x = 6, y = 1(6) + 1 = 7.",
+    "correct_choice": "D",
+    "explanation": "With the common denominator, the numerator is (x + 3) + (x + 4) = 2x + 7.",
     "estimated_time_seconds": 80,
     "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
+      "rational-expression",
+      "family:ne_expressions"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "(2x + 7) / ((x + 4)(x + 3))"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0020",
@@ -857,39 +856,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² + x − 1 and y = −3x − 1 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "subskill": "rational_equations",
+    "prompt": "What value of x satisfies (x − 18) / (x + 6) = −2?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "That is y at the solution with the smaller x-value."
+        "text": "−6",
+        "rationale": "That value makes the denominator zero."
       },
       {
         "id": "B",
-        "text": "-6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "6",
+        "rationale": "Subtract x from cx when collecting terms."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "That is the x-coordinate."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-1",
-        "rationale": "Correct."
+        "text": "−2",
+        "rationale": "Check the signs when collecting terms."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The x-values are −4 and 0; at x = 0, y = −3(0) − 1 = −1.",
+    "correct_choice": "C",
+    "explanation": "x − 18 = −2(x + 6) gives −3x = −6, so x = 2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
+      "rational-equation",
+      "family:ne_rational"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0021",
@@ -902,39 +900,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² + x − 11 and y = −x − 3 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x + 5) + 1/(x + 2)?",
     "choices": [
       {
         "id": "A",
-        "text": "-8",
-        "rationale": "Substitute the x-value into either equation."
+        "text": "(2x + 7) / (2(x + 5)(x + 2))",
+        "rationale": "The two copies of the common denominator are not added."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "That is y at the solution with the smaller x-value."
+        "text": "(2x + 7) / ((x + 5)(x + 2))",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "That is the x-coordinate."
+        "text": "(x² + 7x + 10) / ((x + 5)(x + 2))",
+        "rationale": "This multiplies the two denominators to make the numerator; add the two cross products instead."
       },
       {
         "id": "D",
-        "text": "-5",
-        "rationale": "Correct."
+        "text": "(2x + 7) / ((x + 5) + (x + 2))",
+        "rationale": "The common denominator is the product of the denominators, not their sum."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The x-values are −4 and 2; at x = 2, y = −1(2) − 3 = −5.",
+    "correct_choice": "B",
+    "explanation": "With the common denominator, the numerator is (x + 2) + (x + 5) = 2x + 7.",
     "estimated_time_seconds": 80,
     "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
+      "rational-expression",
+      "family:ne_expressions"
     ],
-    "answer_verification": "val=-5"
+    "answer_verification": "(2x + 7) / ((x + 5)(x + 2))"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0022",
@@ -948,38 +945,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² + 4x − 10 and y = 2x − 2 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "prompt": "The system y = x² + 5x − 4 and y = 2x − 6 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
     "choices": [
       {
         "id": "A",
-        "text": "-10",
+        "text": "−10",
         "rationale": "That is y at the solution with the smaller x-value."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "−1",
+        "rationale": "That is the x-coordinate."
       },
       {
         "id": "C",
-        "text": "-8",
-        "rationale": "Substitute the x-value into either equation."
+        "text": "−8",
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "2",
-        "rationale": "Correct."
+        "rationale": "Substitute the x-value into either equation."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The x-values are −4 and 2; at x = 2, y = 2(2) − 2 = 2.",
+    "correct_choice": "C",
+    "explanation": "The x-values are −2 and −1; at x = −1, y = 2(−1) − 6 = −8.",
     "estimated_time_seconds": 80,
     "tags": [
       "systems",
       "quadratic",
       "family:ne_system"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "val=-8"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0023",
@@ -991,40 +988,39 @@
     "lesson_id": "psat-math-nonlinear-equations-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "quadratic_form",
-    "prompt": "How many real solutions does x⁴ − 20x² + 64 = 0 have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Both values of x² are positive."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Each positive value of x² gives two values of x."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "Let u = x² and factor."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "With u = x²: (u − 4)(u − 16) = 0, so x = ±2 or x = ±4: four solutions.",
-    "estimated_time_seconds": 80,
+    "prompt": "5(x + 8)² = 605\nWhat is the positive solution to the given equation?",
+    "answer": {
+      "type": "numeric",
+      "value": 3,
+      "accepted": [
+        "3"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 11,
+          "note": "This is the value of x + 8, not of x."
+        },
+        {
+          "value": 19,
+          "note": "To solve x + 8 = 11, subtract 8."
+        },
+        {
+          "value": 113,
+          "note": "Take the square root before you solve for x."
+        }
+      ]
+    },
+    "explanation": "Divide by 5: (x + 8)² = 121. So x + 8 = 11 or x + 8 = −11, which gives x = 3 or x = −19. The positive solution is 3.",
+    "estimated_time_seconds": 85,
     "tags": [
       "nonlinear",
-      "quadratic-form",
-      "family:ne_quartic"
+      "grid-in",
+      "family:ty_square_isolated"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "answer=3"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0024",
@@ -1037,39 +1033,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "radical_equations",
-    "prompt": "What is the solution of √(x + 18) = x − 2?",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − 2x + 10 and y = 4x + 2 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "That is the sum of the candidates; only one checks."
+        "text": "10",
+        "rationale": "That is y at the solution with the smaller x-value."
       },
       {
         "id": "B",
-        "text": "7",
+        "text": "18",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Square both sides and solve the quadratic."
+        "text": "8",
+        "rationale": "Substitute the x-value into either equation."
       },
       {
         "id": "D",
-        "text": "-2",
-        "rationale": "Check this value in the original equation: the right side would be negative."
+        "text": "4",
+        "rationale": "That is the x-coordinate."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Squaring gives x² − 5x − 14 = 0, with candidates −2 and 7. Only x = 7 makes the right side non-negative and satisfies the original equation.",
+    "explanation": "The x-values are 2 and 4; at x = 4, y = 4(4) + 2 = 18.",
     "estimated_time_seconds": 80,
     "tags": [
-      "radical-equation",
-      "extraneous",
-      "family:ne_radical"
+      "systems",
+      "quadratic",
+      "family:ne_system"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "val=18"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0025",
@@ -1082,39 +1078,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "radical_equations",
-    "prompt": "What is the solution of √(x + 9) = x − 3?",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x + 7) + 1/(x + 1)?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Square both sides and solve the quadratic."
+        "text": "2 / ((x + 7)(x + 1))",
+        "rationale": "Each numerator is multiplied by the other denominator."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "1 / (2x + 8)",
+        "rationale": "Use a common denominator."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "Correct."
+        "text": "2 / (2x + 8)",
+        "rationale": "Fractions are not added by adding denominators."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Check this value in the original equation: the right side would be negative."
+        "text": "(2x + 8) / ((x + 7)(x + 1))",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Squaring gives x² − 7x + 0 = 0, with candidates 0 and 7. Only x = 7 makes the right side non-negative and satisfies the original equation.",
+    "correct_choice": "D",
+    "explanation": "With the common denominator, the numerator is (x + 1) + (x + 7) = 2x + 8.",
     "estimated_time_seconds": 80,
     "tags": [
-      "radical-equation",
-      "extraneous",
-      "family:ne_radical"
+      "rational-expression",
+      "family:ne_expressions"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "(2x + 8) / ((x + 7)(x + 1))"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0026",
@@ -1126,40 +1121,39 @@
     "lesson_id": "psat-math-nonlinear-equations-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "quadratic_form",
-    "prompt": "How many real solutions does x⁴ − 34x² + 225 = 0 have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Each positive value of x² gives two values of x."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "Let u = x² and factor."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Both values of x² are positive."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "With u = x²: (u − 9)(u − 25) = 0, so x = ±3 or x = ±5: four solutions.",
-    "estimated_time_seconds": 80,
+    "prompt": "4(x + 2)² = 144\nWhat is the positive solution to the given equation?",
+    "answer": {
+      "type": "numeric",
+      "value": 4,
+      "accepted": [
+        "4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 6,
+          "note": "This is the value of x + 2, not of x."
+        },
+        {
+          "value": 8,
+          "note": "To solve x + 2 = 6, subtract 2."
+        },
+        {
+          "value": 34,
+          "note": "Take the square root before you solve for x."
+        }
+      ]
+    },
+    "explanation": "Divide by 4: (x + 2)² = 36. So x + 2 = 6 or x + 2 = −6, which gives x = 4 or x = −8. The positive solution is 4.",
+    "estimated_time_seconds": 85,
     "tags": [
       "nonlinear",
-      "quadratic-form",
-      "family:ne_quartic"
+      "grid-in",
+      "family:ty_square_isolated"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "answer=4"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0027",
@@ -1172,39 +1166,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "quadratic_form",
-    "prompt": "How many real solutions does x⁴ − 40x² + 144 = 0 have?",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − 8x + 21 and y = x + 3 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Each positive value of x² gives two values of x."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Both values of x² are positive."
-      },
-      {
-        "id": "C",
-        "text": "4",
+        "text": "9",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "18",
+        "rationale": "Substitute the x-value into either equation."
+      },
+      {
+        "id": "C",
+        "text": "13",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
         "id": "D",
-        "text": "1",
-        "rationale": "Let u = x² and factor."
+        "text": "6",
+        "rationale": "That is y at the solution with the smaller x-value."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "With u = x²: (u − 4)(u − 36) = 0, so x = ±2 or x = ±6: four solutions.",
+    "correct_choice": "A",
+    "explanation": "The x-values are 3 and 6; at x = 6, y = (6) + 3 = 9.",
     "estimated_time_seconds": 80,
     "tags": [
-      "nonlinear",
-      "quadratic-form",
-      "family:ne_quartic"
+      "systems",
+      "quadratic",
+      "family:ne_system"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=9"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0028",
@@ -1217,38 +1211,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rational_equations",
-    "prompt": "What value of x satisfies (x + 19) / (x + 1) = 3?",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x + 2) + 1/(x − 4)?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Subtract x from cx when collecting terms."
-      },
-      {
-        "id": "B",
-        "text": "8",
+        "text": "(2x − 2) / ((x + 2)(x − 4))",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1 / (2x − 2)",
+        "rationale": "Use a common denominator."
+      },
+      {
         "id": "C",
-        "text": "-8",
-        "rationale": "Check the signs when collecting terms."
+        "text": "2 / ((x + 2)(x − 4))",
+        "rationale": "Each numerator is multiplied by the other denominator."
       },
       {
         "id": "D",
-        "text": "-1",
-        "rationale": "That value makes the denominator zero."
+        "text": "(2x − 2) / (2(x + 2)(x − 4))",
+        "rationale": "The two copies of the common denominator are not added."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x + 19 = 3(x + 1) gives 2x = 16, so x = 8.",
+    "correct_choice": "A",
+    "explanation": "With the common denominator, the numerator is (x − 4) + (x + 2) = 2x − 2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "rational-equation",
-      "family:ne_rational"
+      "rational-expression",
+      "family:ne_expressions"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "(2x − 2) / ((x + 2)(x − 4))"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0029",
@@ -1261,39 +1255,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "quadratic_form",
-    "prompt": "How many real solutions does x⁴ − 41x² + 400 = 0 have?",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − 3 and y = −3x + 1 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Each positive value of x² gives two values of x."
+        "text": "13",
+        "rationale": "That is y at the solution with the smaller x-value."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Let u = x² and factor."
-      },
-      {
-        "id": "C",
-        "text": "4",
+        "text": "−2",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "−4",
+        "rationale": "Substitute the x-value into either equation."
+      },
+      {
         "id": "D",
-        "text": "3",
-        "rationale": "Both values of x² are positive."
+        "text": "1",
+        "rationale": "That is the x-coordinate."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "With u = x²: (u − 16)(u − 25) = 0, so x = ±4 or x = ±5: four solutions.",
+    "correct_choice": "B",
+    "explanation": "The x-values are −4 and 1; at x = 1, y = −3(1) + 1 = −2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "nonlinear",
-      "quadratic-form",
-      "family:ne_quartic"
+      "systems",
+      "quadratic",
+      "family:ne_system"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=-2"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0030",
@@ -1306,39 +1300,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² − 3x + 14 and y = 4x + 4 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x − 7) + 1/(x + 1)?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Substitute the x-value into either equation."
+        "text": "(2x − 6) / ((x − 7) + (x + 1))",
+        "rationale": "The common denominator is the product of the denominators, not their sum."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "That is y at the solution with the smaller x-value."
+        "text": "(x² − 6x − 7) / ((x − 7)(x + 1))",
+        "rationale": "This multiplies the two denominators to make the numerator; add the two cross products instead."
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "Correct."
+        "text": "(2x − 6) / (2(x − 7)(x + 1))",
+        "rationale": "The two copies of the common denominator are not added."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "That is the x-coordinate."
+        "text": "(2x − 6) / ((x − 7)(x + 1))",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The x-values are 2 and 5; at x = 5, y = 4(5) + 4 = 24.",
+    "correct_choice": "D",
+    "explanation": "With the common denominator, the numerator is (x + 1) + (x − 7) = 2x − 6.",
     "estimated_time_seconds": 80,
     "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
+      "rational-expression",
+      "family:ne_expressions"
     ],
-    "answer_verification": "val=24"
+    "answer_verification": "(2x − 6) / ((x − 7)(x + 1))"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0031",
@@ -1350,40 +1343,39 @@
     "lesson_id": "psat-math-nonlinear-equations-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² + 8x + 10 and y = 3x + 6 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1",
-        "rationale": "That is the x-coordinate."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Substitute the x-value into either equation."
-      },
-      {
-        "id": "C",
-        "text": "-6",
-        "rationale": "That is y at the solution with the smaller x-value."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The x-values are −4 and −1; at x = −1, y = 3(−1) + 6 = 3.",
-    "estimated_time_seconds": 80,
+    "question_type": "student_produced",
+    "subskill": "quadratic_form",
+    "prompt": "3(x − 2)² = 147\nWhat is the positive solution to the given equation?",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "accepted": [
+        "9"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 7,
+          "note": "This is the value of x − 2, not of x."
+        },
+        {
+          "value": 5,
+          "note": "To solve x − 2 = 7, add 2."
+        },
+        {
+          "value": 51,
+          "note": "Take the square root before you solve for x."
+        }
+      ]
+    },
+    "explanation": "Divide by 3: (x − 2)² = 49. So x − 2 = 7 or x − 2 = −7, which gives x = 9 or x = −5. The positive solution is 9.",
+    "estimated_time_seconds": 85,
     "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
+      "nonlinear",
+      "grid-in",
+      "family:ty_square_isolated"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "answer=9"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0032",
@@ -1396,39 +1388,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² − x − 6 and y = −2x + 6 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "subskill": "rational_equations",
+    "prompt": "What value of x satisfies (x + 12) / (x + 6) = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Correct."
+        "text": "−6",
+        "rationale": "That value makes the denominator zero."
       },
       {
         "id": "B",
-        "text": "-12",
-        "rationale": "Substitute the x-value into either equation."
+        "text": "3",
+        "rationale": "Check the signs when collecting terms."
       },
       {
         "id": "C",
-        "text": "14",
-        "rationale": "That is y at the solution with the smaller x-value."
+        "text": "−3/2",
+        "rationale": "Subtract x from cx when collecting terms."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "That is the x-coordinate."
+        "text": "−3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The x-values are −4 and 3; at x = 3, y = −2(3) + 6 = 0.",
+    "correct_choice": "D",
+    "explanation": "x + 12 = 3(x + 6) gives 2x = −6, so x = −3.",
     "estimated_time_seconds": 80,
     "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
+      "rational-equation",
+      "family:ne_rational"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "val=-3"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0033",
@@ -1442,38 +1433,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² + 4x − 1 and y = 4x has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "prompt": "The system y = x² + 8x + 6 and y = 3x has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
     "choices": [
       {
         "id": "A",
-        "text": "-1",
-        "rationale": "Substitute the x-value into either equation."
+        "text": "−2",
+        "rationale": "That is the x-coordinate."
       },
       {
         "id": "B",
-        "text": "-4",
+        "text": "−9",
         "rationale": "That is y at the solution with the smaller x-value."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "That is the x-coordinate."
+        "text": "6",
+        "rationale": "Substitute the x-value into either equation."
       },
       {
         "id": "D",
-        "text": "4",
+        "text": "−6",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The x-values are −1 and 1; at x = 1, y = 4(1) + 0 = 4.",
+    "explanation": "The x-values are −3 and −2; at x = −2, y = 3(−2) = −6.",
     "estimated_time_seconds": 80,
     "tags": [
       "systems",
       "quadratic",
       "family:ne_system"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=-6"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0034",
@@ -1485,39 +1476,39 @@
     "lesson_id": "psat-math-nonlinear-equations-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rational_expressions",
-    "prompt": "Which expression is equivalent to 1/(x + 1) + 1/(x + 3)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(2x + 4) / ((x + 1)(x + 3))",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(x + 4) / ((x + 1)(x + 3))",
-        "rationale": "Both fractions contribute an x to the numerator."
-      },
-      {
-        "id": "C",
-        "text": "2 / (2x + 4)",
-        "rationale": "Fractions are not added by adding denominators."
-      },
-      {
-        "id": "D",
-        "text": "2 / ((x + 1)(x + 3))",
-        "rationale": "Each numerator is multiplied by the other denominator."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "With the common denominator, the numerator is (x + 3) + (x + 1) = 2x + 4.",
-    "estimated_time_seconds": 80,
+    "question_type": "student_produced",
+    "subskill": "quadratic_form",
+    "prompt": "6(x + 3)² = 600\nWhat is the positive solution to the given equation?",
+    "answer": {
+      "type": "numeric",
+      "value": 7,
+      "accepted": [
+        "7"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 10,
+          "note": "This is the value of x + 3, not of x."
+        },
+        {
+          "value": 13,
+          "note": "To solve x + 3 = 10, subtract 3."
+        },
+        {
+          "value": 97,
+          "note": "Take the square root before you solve for x."
+        }
+      ]
+    },
+    "explanation": "Divide by 6: (x + 3)² = 100. So x + 3 = 10 or x + 3 = −10, which gives x = 7 or x = −13. The positive solution is 7.",
+    "estimated_time_seconds": 85,
     "tags": [
-      "rational-expression",
-      "family:ne_expressions"
+      "nonlinear",
+      "grid-in",
+      "family:ty_square_isolated"
     ],
-    "answer_verification": "(2x + 4) / ((x + 1)(x + 3))"
+    "answer_verification": "answer=7"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0035",
@@ -1531,38 +1522,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² + 3x − 1 and y = 4x + 5 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "prompt": "The system y = x² − 4x + 11 and y = 3x + 5 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
     "choices": [
       {
         "id": "A",
-        "text": "-3",
+        "text": "8",
         "rationale": "That is y at the solution with the smaller x-value."
       },
       {
         "id": "B",
-        "text": "17",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "That is the x-coordinate."
       },
       {
         "id": "C",
-        "text": "-6",
-        "rationale": "Substitute the x-value into either equation."
+        "text": "29",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "That is the x-coordinate."
+        "text": "23",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The x-values are −2 and 3; at x = 3, y = 4(3) + 5 = 17.",
+    "correct_choice": "D",
+    "explanation": "The x-values are 1 and 6; at x = 6, y = 3(6) + 5 = 23.",
     "estimated_time_seconds": 80,
     "tags": [
       "systems",
       "quadratic",
       "family:ne_system"
     ],
-    "answer_verification": "val=17"
+    "answer_verification": "val=23"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0036",
@@ -1575,38 +1566,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rational_expressions",
-    "prompt": "Which expression is equivalent to 1/(x + 5) + 1/(x − 5)?",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − 3x − 6 and y = −4x + 6 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
     "choices": [
       {
         "id": "A",
-        "text": "(x) / ((x + 5)(x − 5))",
-        "rationale": "Both fractions contribute an x to the numerator."
+        "text": "22",
+        "rationale": "That is y at the solution with the smaller x-value."
       },
       {
         "id": "B",
-        "text": "2 / (2x)",
-        "rationale": "Fractions are not added by adding denominators."
-      },
-      {
-        "id": "C",
-        "text": "(2x) / ((x + 5)(x − 5))",
+        "text": "−6",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "3",
+        "rationale": "That is the x-coordinate."
+      },
+      {
         "id": "D",
-        "text": "2 / ((x + 5)(x − 5))",
-        "rationale": "Each numerator is multiplied by the other denominator."
+        "text": "−12",
+        "rationale": "Substitute the x-value into either equation."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "With the common denominator, the numerator is (x − 5) + (x + 5) = 2x.",
+    "correct_choice": "B",
+    "explanation": "The x-values are −4 and 3; at x = 3, y = −4(3) + 6 = −6.",
     "estimated_time_seconds": 80,
     "tags": [
-      "rational-expression",
-      "family:ne_expressions"
+      "systems",
+      "quadratic",
+      "family:ne_system"
     ],
-    "answer_verification": "(2x) / ((x + 5)(x − 5))"
+    "answer_verification": "val=-6"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0037",
@@ -1619,38 +1611,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rational_expressions",
-    "prompt": "Which expression is equivalent to 1/(x − 3) + 1/(x − 4)?",
+    "subskill": "radical_equations",
+    "prompt": "What is the solution of √(x + 3) = x − 3?",
     "choices": [
       {
         "id": "A",
-        "text": "2 / ((x − 3)(x − 4))",
-        "rationale": "Each numerator is multiplied by the other denominator."
+        "text": "4",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "2 / (2x − 7)",
-        "rationale": "Fractions are not added by adding denominators."
+        "text": "3",
+        "rationale": "Square both sides and solve the quadratic."
       },
       {
         "id": "C",
-        "text": "(2x − 7) / ((x − 3)(x − 4))",
+        "text": "6",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(x − 7) / ((x − 3)(x − 4))",
-        "rationale": "Both fractions contribute an x to the numerator."
+        "text": "1",
+        "rationale": "Check this value in the original equation: the right side would be negative."
       }
     ],
     "correct_choice": "C",
-    "explanation": "With the common denominator, the numerator is (x − 4) + (x − 3) = 2x − 7.",
+    "explanation": "Squaring gives x² − 7x + 6 = 0, with candidates 1 and 6. Only x = 6 makes the right side non-negative and satisfies the original equation.",
     "estimated_time_seconds": 80,
     "tags": [
-      "rational-expression",
-      "family:ne_expressions"
+      "radical-equation",
+      "extraneous",
+      "family:ne_radical"
     ],
-    "answer_verification": "(2x − 7) / ((x − 3)(x − 4))"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0038",
@@ -1663,38 +1656,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rational_equations",
-    "prompt": "What value of x satisfies (x + 17) / (x − 3) = −3?",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x − 5) + 1/(x − 4)?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "That value makes the denominator zero."
+        "text": "(x² − 9x + 20) / ((x − 5)(x − 4))",
+        "rationale": "This multiplies the two denominators to make the numerator; add the two cross products instead."
       },
       {
         "id": "B",
-        "text": "-2",
+        "text": "(2x − 9) / ((x − 5)(x − 4))",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-4",
-        "rationale": "Subtract x from cx when collecting terms."
+        "text": "(2x − 9) / (2(x − 5)(x − 4))",
+        "rationale": "The two copies of the common denominator are not added."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Check the signs when collecting terms."
+        "text": "(2x − 9) / ((x − 5) + (x − 4))",
+        "rationale": "The common denominator is the product of the denominators, not their sum."
       }
     ],
     "correct_choice": "B",
-    "explanation": "x + 17 = −3(x − 3) gives −4x = 8, so x = −2.",
+    "explanation": "With the common denominator, the numerator is (x − 4) + (x − 5) = 2x − 9.",
     "estimated_time_seconds": 80,
     "tags": [
-      "rational-equation",
-      "family:ne_rational"
+      "rational-expression",
+      "family:ne_expressions"
     ],
-    "answer_verification": "val=-2"
+    "answer_verification": "(2x − 9) / ((x − 5)(x − 4))"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0039",
@@ -1706,40 +1699,40 @@
     "lesson_id": "psat-math-nonlinear-equations-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "quadratic_form",
-    "prompt": "How many real solutions does x⁴ − 45x² + 324 = 0 have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Each positive value of x² gives two values of x."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Both values of x² are positive."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "Let u = x² and factor."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "With u = x²: (u − 9)(u − 36) = 0, so x = ±3 or x = ±6: four solutions.",
+    "question_type": "student_produced",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² + 10x + 16 and y = 3x + 4 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "answer": {
+      "type": "numeric",
+      "value": -5,
+      "accepted": [
+        "-5"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -3,
+          "note": "That is the x-coordinate."
+        },
+        {
+          "value": -8,
+          "note": "That is y at the solution with the smaller x-value."
+        },
+        {
+          "value": 12,
+          "note": "Substitute the x-value into either equation."
+        }
+      ]
+    },
+    "explanation": "The x-values are −4 and −3; at x = −3, y = 3(−3) + 4 = −5.",
     "estimated_time_seconds": 80,
     "tags": [
-      "nonlinear",
-      "quadratic-form",
-      "family:ne_quartic"
+      "systems",
+      "quadratic",
+      "grid-in",
+      "family:ty_ne_system"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=-5"
   },
   {
     "question_id": "psat-math-nonlinear-equations-medium-b0040",
@@ -1752,37 +1745,667 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rational_equations",
-    "prompt": "What value of x satisfies (x + 18) / (x + 4) = 3?",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − 4x + 1 and y = −x − 1 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
     "choices": [
       {
         "id": "A",
-        "text": "-4",
-        "rationale": "That value makes the denominator zero."
+        "text": "−2",
+        "rationale": "That is y at the solution with the smaller x-value."
       },
       {
         "id": "B",
-        "text": "3/2",
-        "rationale": "Subtract x from cx when collecting terms."
+        "text": "2",
+        "rationale": "That is the x-coordinate."
       },
       {
         "id": "C",
-        "text": "3",
+        "text": "1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "−3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The x-values are 1 and 2; at x = 2, y = −(2) − 1 = −3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "quadratic",
+      "family:ne_system"
+    ],
+    "answer_verification": "val=-3"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0041",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x − 3) + 1/(x + 7)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x² + 4x − 21) / ((x − 3)(x + 7))",
+        "rationale": "This multiplies the two denominators to make the numerator; add the two cross products instead."
+      },
+      {
+        "id": "B",
+        "text": "2 / ((x − 3)(x + 7))",
+        "rationale": "Each numerator is multiplied by the other denominator."
+      },
+      {
+        "id": "C",
+        "text": "(2x + 4) / ((x − 3)(x + 7))",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-3",
-        "rationale": "Check the signs when collecting terms."
+        "text": "(2x + 4) / ((x − 3) + (x + 7))",
+        "rationale": "The common denominator is the product of the denominators, not their sum."
       }
     ],
     "correct_choice": "C",
-    "explanation": "x + 18 = 3(x + 4) gives 2x = 6, so x = 3.",
+    "explanation": "With the common denominator, the numerator is (x + 7) + (x − 3) = 2x + 4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-expression",
+      "family:ne_expressions"
+    ],
+    "answer_verification": "(2x + 4) / ((x − 3)(x + 7))"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0042",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "rational_equations",
+    "prompt": "What value of x satisfies (x − 48) / (x − 6) = 4?",
+    "answer": {
+      "type": "numeric",
+      "value": -8,
+      "accepted": [
+        "-8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 8,
+          "note": "Check the signs when collecting terms."
+        },
+        {
+          "value": -72,
+          "note": "Divide by the coefficient of x."
+        },
+        {
+          "value": 6,
+          "note": "That value makes the denominator zero."
+        },
+        {
+          "value": -4.8,
+          "note": "Subtract x from cx when collecting terms."
+        }
+      ]
+    },
+    "explanation": "x − 48 = 4(x − 6) gives 3x = −24, so x = −8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-equation",
+      "grid-in",
+      "family:ty_ne_rational"
+    ],
+    "answer_verification": "val=-8"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0043",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_equations",
+    "prompt": "What value of x satisfies (x − 34) / (x − 4) = 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "That value makes the denominator zero."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Check the signs when collecting terms."
+      },
+      {
+        "id": "C",
+        "text": "−6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−18/5",
+        "rationale": "Subtract x from cx when collecting terms."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "x − 34 = 4(x − 4) gives 3x = −18, so x = −6.",
     "estimated_time_seconds": 80,
     "tags": [
       "rational-equation",
       "family:ne_rational"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "val=-6"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0044",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x − 4) + 1/(x + 5)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2x + 1) / ((x − 4) + (x + 5))",
+        "rationale": "The common denominator is the product of the denominators, not their sum."
+      },
+      {
+        "id": "B",
+        "text": "(2x + 1) / ((x − 4)(x + 5))",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(x² + x − 20) / ((x − 4)(x + 5))",
+        "rationale": "This multiplies the two denominators to make the numerator; add the two cross products instead."
+      },
+      {
+        "id": "D",
+        "text": "(2x + 1) / (2(x − 4)(x + 5))",
+        "rationale": "The two copies of the common denominator are not added."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "With the common denominator, the numerator is (x + 5) + (x − 4) = 2x + 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-expression",
+      "family:ne_expressions"
+    ],
+    "answer_verification": "(2x + 1) / ((x − 4)(x + 5))"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0045",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_equations",
+    "prompt": "What value of x satisfies (x + 2) / (x − 4) = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "That value makes the denominator zero."
+      },
+      {
+        "id": "B",
+        "text": "−7",
+        "rationale": "Check the signs when collecting terms."
+      },
+      {
+        "id": "C",
+        "text": "7/2",
+        "rationale": "Subtract x from cx when collecting terms."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "x + 2 = 3(x − 4) gives 2x = 14, so x = 7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-equation",
+      "family:ne_rational"
+    ],
+    "answer_verification": "val=7"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0046",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x − 3) + 1/(x − 7)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2x − 10) / ((x − 3)(x − 7))",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2 / ((x − 3)(x − 7))",
+        "rationale": "Each numerator is multiplied by the other denominator."
+      },
+      {
+        "id": "C",
+        "text": "(x − 10) / ((x − 3)(x − 7))",
+        "rationale": "Both fractions contribute an x to the numerator."
+      },
+      {
+        "id": "D",
+        "text": "2 / (2x − 10)",
+        "rationale": "Fractions are not added by adding denominators."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "With the common denominator, the numerator is (x − 7) + (x − 3) = 2x − 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-expression",
+      "family:ne_expressions"
+    ],
+    "answer_verification": "(2x − 10) / ((x − 3)(x − 7))"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0047",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "rational_equations",
+    "prompt": "What value of x satisfies (x + 1) / (x + 4) = 2?",
+    "answer": {
+      "type": "numeric",
+      "value": -7,
+      "accepted": [
+        "-7"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -4,
+          "note": "That value makes the denominator zero."
+        },
+        {
+          "value": 9,
+          "note": "Divide by the coefficient of x."
+        },
+        {
+          "value": 7,
+          "note": "Check the signs when collecting terms."
+        },
+        {
+          "value": -2.3333333333333335,
+          "note": "Subtract x from cx when collecting terms."
+        }
+      ]
+    },
+    "explanation": "x + 1 = 2(x + 4) gives x = −7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-equation",
+      "grid-in",
+      "family:ty_ne_rational"
+    ],
+    "answer_verification": "val=-7"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0048",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − 9x + 1 and y = −3x + 1 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "Substitute the x-value into either equation."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "That is the x-coordinate."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "That is y at the solution with the smaller x-value."
+      },
+      {
+        "id": "D",
+        "text": "−17",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The x-values are 0 and 6; at x = 6, y = −3(6) + 1 = −17.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "quadratic",
+      "family:ne_system"
+    ],
+    "answer_verification": "val=-17"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0049",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_equations",
+    "prompt": "What value of x satisfies (x − 31) / (x + 1) = −3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "Subtract x from cx when collecting terms."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−7",
+        "rationale": "Check the signs when collecting terms."
+      },
+      {
+        "id": "D",
+        "text": "−1",
+        "rationale": "That value makes the denominator zero."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "x − 31 = −3(x + 1) gives −4x = −28, so x = 7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-equation",
+      "family:ne_rational"
+    ],
+    "answer_verification": "val=7"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0050",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "rational_equations",
+    "prompt": "What value of x satisfies (x − 34) / (x + 5) = −2?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -44,
+          "note": "Divide by the coefficient of x."
+        },
+        {
+          "value": 24,
+          "note": "Subtract x from cx when collecting terms."
+        },
+        {
+          "value": -5,
+          "note": "That value makes the denominator zero."
+        },
+        {
+          "value": -8,
+          "note": "Check the signs when collecting terms."
+        }
+      ]
+    },
+    "explanation": "x − 34 = −2(x + 5) gives −3x = −24, so x = 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-equation",
+      "grid-in",
+      "family:ty_ne_rational"
+    ],
+    "answer_verification": "val=8"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0051",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x − 2) + 1/(x − 6)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2x − 8) / (2(x − 2)(x − 6))",
+        "rationale": "The two copies of the common denominator are not added."
+      },
+      {
+        "id": "B",
+        "text": "(2x − 8) / ((x − 2)(x − 6))",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1 / (2x − 8)",
+        "rationale": "Use a common denominator."
+      },
+      {
+        "id": "D",
+        "text": "(x − 8) / ((x − 2)(x − 6))",
+        "rationale": "Both fractions contribute an x to the numerator."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "With the common denominator, the numerator is (x − 6) + (x − 2) = 2x − 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-expression",
+      "family:ne_expressions"
+    ],
+    "answer_verification": "(2x − 8) / ((x − 2)(x − 6))"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0052",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x − 3) + 1/(x + 7)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2x + 4) / ((x − 3)(x + 7))",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(x² + 4x − 21) / ((x − 3)(x + 7))",
+        "rationale": "This multiplies the two denominators to make the numerator; add the two cross products instead."
+      },
+      {
+        "id": "C",
+        "text": "(2x + 4) / (2(x − 3)(x + 7))",
+        "rationale": "The two copies of the common denominator are not added."
+      },
+      {
+        "id": "D",
+        "text": "(2x + 4) / ((x − 3) + (x + 7))",
+        "rationale": "The common denominator is the product of the denominators, not their sum."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "With the common denominator, the numerator is (x + 7) + (x − 3) = 2x + 4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-expression",
+      "family:ne_expressions"
+    ],
+    "answer_verification": "(2x + 4) / ((x − 3)(x + 7))"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0053",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x − 4) + 1/(x − 5)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2x − 9) / (2(x − 4)(x − 5))",
+        "rationale": "The two copies of the common denominator are not added."
+      },
+      {
+        "id": "B",
+        "text": "(2x − 9) / ((x − 4) + (x − 5))",
+        "rationale": "The common denominator is the product of the denominators, not their sum."
+      },
+      {
+        "id": "C",
+        "text": "(x² − 9x + 20) / ((x − 4)(x − 5))",
+        "rationale": "This multiplies the two denominators to make the numerator; add the two cross products instead."
+      },
+      {
+        "id": "D",
+        "text": "(2x − 9) / ((x − 4)(x − 5))",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "With the common denominator, the numerator is (x − 5) + (x − 4) = 2x − 9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-expression",
+      "family:ne_expressions"
+    ],
+    "answer_verification": "(2x − 9) / ((x − 4)(x − 5))"
+  },
+  {
+    "question_id": "psat-math-nonlinear-equations-medium-b0054",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "nonlinear_equations",
+    "lesson_id": "psat-math-nonlinear-equations-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to 1/(x − 6) + 1/(x + 6)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1 / (2x)",
+        "rationale": "Use a common denominator."
+      },
+      {
+        "id": "B",
+        "text": "2 / (2x)",
+        "rationale": "Fractions are not added by adding denominators."
+      },
+      {
+        "id": "C",
+        "text": "(2x) / ((x − 6)(x + 6))",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "2 / ((x − 6)(x + 6))",
+        "rationale": "Each numerator is multiplied by the other denominator."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "With the common denominator, the numerator is (x + 6) + (x − 6) = 2x.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-expression",
+      "family:ne_expressions"
+    ],
+    "answer_verification": "(2x) / ((x − 6)(x + 6))"
   }
 ]

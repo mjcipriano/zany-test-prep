@@ -29,6 +29,33 @@
         ]
       },
       {
+        "title": "Plan: join, rewrite, solve, reject",
+        "body": "Bring the logs together: a coefficient becomes a power, a sum becomes a product, a difference a quotient. Then log_b(A) = k becomes A = bᵏ, and log_b(A) = log_b(B) becomes A = B. Solve. Last, put each answer into the original logs and reject any that gives an input of 0 or less.",
+        "key_points": [
+          "A plain number can become a log: 1 = log_b(b) and 2 = log_b(b²).",
+          "Reject because of the input of a log, not because x is negative. x = −1 is fine in log(x + 5).",
+          "There is no rule for log(x + y)."
+        ]
+      },
+      {
+        "title": "Example: a coefficient, a number and a sum",
+        "body": "Three things are in the way: the 2 in front, the 1 that is not a log, and two logs on different sides. Remove them one at a time.",
+        "key_points": [
+          "2 log₃(x) = log₃(x²), but only for x > 0. That is why the check matters.",
+          "Slip: dropping the 1, which gives x² = x + 6."
+        ],
+        "worked_example": "Solve 2 log₃(x) = 1 + log₃(x + 6).\n1. The coefficient becomes a power: log₃(x²).\n2. 1 = log₃(3), so the right side is log₃(3(x + 6)).\n3. x² = 3x + 18, or (x − 6)(x + 3) = 0.\n4. x = 6 or x = −3. The log of −3 is undefined, so x = 6.\nCheck: 6² = 36 on the left, and 3(6 + 6) = 36 on the right."
+      },
+      {
+        "title": "Take a log apart",
+        "body": "To write a log with given letters, factor the number inside into the numbers whose logs you know. Then use the rules in reverse. The same idea reads a graph: log₁₀(1000x) = 3 + log₁₀(x), so a change inside the log is a shift up.",
+        "key_points": [
+          "Powers come out as coefficients, factors as sums, divisors as differences.",
+          "log_b(b) = 1 and log_b(b³) = 3. Look for powers of the base."
+        ],
+        "worked_example": "log_b(3) = p and log_b(5) = q. Write log_b(b³/75) with p and q.\n1. Quotient: log_b(b³) − log_b(75).\n2. The first part is 3.\n3. 75 = 3·5², so log_b(75) = p + 2q.\n4. The answer is 3 − p − 2q.\nCheck with b = 15: p ≈ 0.406 and q ≈ 0.594 give 1.41, and log₁₅(3375/75) = log₁₅(45) ≈ 1.41."
+      },
+      {
         "title": "Switching forms",
         "body": "The exponential form b^y = x and the logarithmic form log_b(x) = y say the same thing. The base of the power is the base of the log, the exponent is the value of the log, and the result of the power is the argument. To solve log_b(x + c) = k, rewrite as x + c = b^k.",
         "key_points": [
@@ -36,20 +63,6 @@
           "log_b(expression) = k ⇒ expression = b^k.",
           "Check that arguments stay positive."
         ]
-      },
-      {
-        "title": "Log rules",
-        "body": "Because logs are exponents, multiplying arguments adds logs, dividing subtracts them, and a power inside becomes a multiplier outside: log(x³/y) = 3·log x − log y. Running the rules backward condenses a sum of logs into a single log, which is how you solve log equations.",
-        "key_points": [
-          "Product → sum, quotient → difference, power → coefficient.",
-          "Condense before solving: log_b(A) = log_b(B) ⇒ A = B.",
-          "log 6 = log 2 + log 3 ≈ 0.30 + 0.48."
-        ]
-      },
-      {
-        "title": "Try the moves",
-        "body": "Solve 8^x = 32: both are powers of 2, so 2^(3x) = 2⁵ and x = 5/3. Solve log₅(2x − 1) = 2: 2x − 1 = 25, x = 13. Solve 3^x = 20: x = log 20 / log 3 ≈ 2.73.",
-        "worked_example": "log₂(x) + log₂(4) = log₂(28) ⇒ 4x = 28 ⇒ x = 7."
       }
     ]
   },

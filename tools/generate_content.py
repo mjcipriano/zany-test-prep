@@ -209,6 +209,10 @@ class Builder:
         q["difficulty"] = diff
         if "subskill" in q and not q["subskill"]:
             del q["subskill"]
+        if self.plan.exam_id != "apcsp":            # its programs are typed with the keyboard's hyphen
+            for key in ("prompt", "choices", "explanation", "stimulus"):
+                if key in q:
+                    q[key] = util.true_minus(q[key])
         return q
 
     def rng_for(self, spec: SkillSpec) -> random.Random:

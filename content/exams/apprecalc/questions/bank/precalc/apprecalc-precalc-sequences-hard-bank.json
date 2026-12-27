@@ -10,39 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "In a geometric sequence with positive ratio, the fourth term is 1728 and the fifth term is 5184. What is the seventh term?",
+    "subskill": "arithmetic",
+    "prompt": "In an arithmetic sequence, the fourth term is −20 and the 19th term is −95. What is the 29th term?",
     "choices": [
       {
         "id": "A",
-        "text": "46658",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "−1895",
+        "rationale": "Divide the difference of terms by the number of steps between them to get d."
       },
       {
         "id": "B",
-        "text": "12096",
-        "rationale": "That treats the sequence as arithmetic."
+        "text": "−144",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "46656",
-        "rationale": "Correct."
+        "text": "−150",
+        "rationale": "From the fourth term the number of steps is n − 4 = 25."
       },
       {
         "id": "D",
-        "text": "139968",
-        "rationale": "Use the exponent n − 1."
+        "text": "−145",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "r^(5 − 4) = 5184/1728 = 3, so r = 3; a₁ = 64; a_7 = 64·(3)^6 = 46656.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "d = (−95 − (−20))/(19 − 4) = −5; a₁ = −20 − 3·(−5) = −5; a_29 = −5 + 28·(−5) = −145.",
+    "estimated_time_seconds": 95,
     "tags": [
       "sequences",
-      "geometric",
-      "family:sq_geometric_term"
+      "arithmetic",
+      "family:sq_arithmetic_term"
     ],
-    "answer_verification": "a1=64,r=3,val=46656"
+    "answer_verification": "a1=-5,d=-5,val=-145"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0002",
@@ -55,39 +55,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 32, 96, 288, 864, …?",
+    "subskill": "change_per_step",
+    "prompt": "In a geometric sequence, the change from term 1 to term 2 is 48, and the change from term 2 to term 3 is 72. What is term 5?",
     "choices": [
       {
         "id": "A",
-        "text": "a₁ = 32, a_n = 0.3333333333333333·a_(n−1)",
-        "rationale": "The ratio is later ÷ earlier = 3."
+        "text": "324",
+        "rationale": "That is term 4, one step too few."
       },
       {
         "id": "B",
-        "text": "a₁ = 32, a_n = a_(n−1) + 64",
-        "rationale": "The differences are not constant; the ratio is."
+        "text": "162",
+        "rationale": "That is the change from term 4 to term 5."
       },
       {
         "id": "C",
-        "text": "a₁ = 32, a_n = 3·a_(n−1)",
+        "text": "486",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "a₁ = 96, a_n = 3·a_(n−1)",
-        "rationale": "The first term is 32."
+        "text": "360",
+        "rationale": "That adds 72 again. In a geometric sequence the change is multiplied by r in each step."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Each term is 3 times the previous: a₁ = 32, a_n = 3·a_(n−1).",
-    "estimated_time_seconds": 90,
+    "explanation": "The changes are multiplied by r in each step too, so r = 72/48 = 3/2. The first change is term 1 multiplied by r − 1: 48 = (1/2)·(term 1), so term 1 is 96. Term 5 is 96·(3/2)⁴ = 486.",
+    "estimated_time_seconds": 120,
     "tags": [
       "sequences",
-      "recursive",
-      "family:sq_recursive"
+      "geometric",
+      "family:sn_differences"
     ],
-    "answer_verification": "a₁ = 32, a_n = 3·a_(n−1)"
+    "answer_verification": "val=486"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0003",
@@ -100,40 +100,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "A ball is dropped and its first bounce rises 10 centimeters; each later bounce rises 3/4 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
+    "subskill": "geometric",
+    "prompt": "In a geometric sequence with positive ratio, the third term is 9/2 and the fifth term is 81/8. What is the eighth term?",
     "choices": [
       {
         "id": "A",
-        "text": "35/2",
-        "rationale": "That is only the first two swings."
+        "text": "6561/128",
+        "rationale": "Use the exponent n − 1."
       },
       {
         "id": "B",
-        "text": "5/2",
-        "rationale": "Divide by 1 − r; don't multiply."
+        "text": "297/16",
+        "rationale": "That treats the sequence as arithmetic."
       },
       {
         "id": "C",
-        "text": "40/3",
-        "rationale": "The denominator is 1 − r, not r."
+        "text": "2187/64",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "40",
-        "rationale": "Correct."
+        "text": "2059/64",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 10/(1 − 3/4) = 40.",
+    "correct_choice": "C",
+    "explanation": "r^(5 − 3) = (81/8)/(9/2) = 9/4, so r = 3/2; a₁ = 2; a_8 = 2·(3/2)^7 = 2187/64.",
     "estimated_time_seconds": 100,
     "tags": [
       "sequences",
       "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
+      "family:sq_geometric_term"
     ],
-    "answer_verification": "val=40"
+    "answer_verification": "a1=2,r=3/2,val=2187/64"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0004",
@@ -146,39 +145,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the 17th term is −82 and the 29th term is −130. What is the 47th term?",
+    "subskill": "term_from_others",
+    "prompt": "In an arithmetic sequence, term 3 is 87 and term 10 is 3. Which is the first negative term?",
     "choices": [
       {
         "id": "A",
-        "text": "-206",
-        "rationale": "From the 17th term there are n − 17 = 30 steps."
-      },
-      {
-        "id": "B",
-        "text": "-202",
+        "text": "Term 11",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Term 12",
+        "rationale": "Term 12 is less than 0 too, but it is not the first one."
+      },
+      {
         "id": "C",
-        "text": "-1522",
-        "rationale": "Divide the difference of terms by the number of steps between them to get d."
+        "text": "Term 10",
+        "rationale": "Term 10 is 3, which is not less than 0."
       },
       {
         "id": "D",
-        "text": "-212",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "Term 13",
+        "rationale": "Term 13 is less than 0 too, but it is not the first one."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "d = (−130 − (−82))/(29 − 17) = −4; a₁ = −82 − 16·(−4) = −18; a_47 = −18 + 46·(−4) = −202.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "d = (3 − 87)/7 = −12. Term 10 is 87 + 7(−12) = 3, and term 11 is −9.",
+    "estimated_time_seconds": 130,
     "tags": [
       "sequences",
       "arithmetic",
-      "family:sq_arithmetic_term"
+      "family:sn_first_beyond"
     ],
-    "answer_verification": "a1=-18,d=-4,val=-202"
+    "answer_verification": "Term 11"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0005",
@@ -192,38 +191,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the eighth term is 24 and the 11th term is 27. What is the 36th term?",
+    "prompt": "In an arithmetic sequence, the 16th term is 101 and the 22nd term is 131. What is the 40th term?",
     "choices": [
       {
         "id": "A",
-        "text": "50",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "226",
+        "rationale": "From the 16th term the number of steps is n − 16 = 24."
       },
       {
         "id": "B",
-        "text": "45",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "221",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "51",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "219",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "52",
-        "rationale": "Correct."
+        "text": "821",
+        "rationale": "Divide the difference of terms by the number of steps between them to get d."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "d = (27 − (24))/(11 − 8) = 1; a₁ = 24 − 7·(1) = 17; a_36 = 17 + 35·(1) = 52.",
+    "correct_choice": "B",
+    "explanation": "d = (131 − (101))/(22 − 16) = 5; a₁ = 101 − 15·(5) = 26; a_40 = 26 + 39·(5) = 221.",
     "estimated_time_seconds": 95,
     "tags": [
       "sequences",
       "arithmetic",
       "family:sq_arithmetic_term"
     ],
-    "answer_verification": "a1=17,d=1,val=52"
+    "answer_verification": "a1=26,d=5,val=221"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0006",
@@ -236,39 +235,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 5, 12, 19, 26, …?",
+    "subskill": "arithmetic_and_geometric",
+    "prompt": "Three positive numbers are placed between 24 and 384 so that all five form an arithmetic sequence. Then three other positive numbers are placed between 24 and 384 so that all five form a geometric sequence. How much greater is the first of the three new numbers in the arithmetic sequence than in the geometric one?",
     "choices": [
       {
         "id": "A",
-        "text": "a₁ = 5, a_n = a_(n−1) − 7",
-        "rationale": "The terms change by 7 each step, so the sign is wrong."
+        "text": "66",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "a₁ = 5, a_n = 7·a_(n−1)",
-        "rationale": "Multiplying by 7 would make the sequence geometric."
+        "text": "114",
+        "rationale": "That is the number itself in the arithmetic case."
       },
       {
         "id": "C",
-        "text": "a₁ = 12, a_n = a_(n−1) + 7",
-        "rationale": "The first term is 5, not 12."
+        "text": "102",
+        "rationale": "That compares the last numbers, not the first ones."
       },
       {
         "id": "D",
-        "text": "a₁ = 5, a_n = a_(n−1) + 7",
-        "rationale": "Correct."
+        "text": "48",
+        "rationale": "That is the number itself in the geometric case."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Each term is the previous term plus 7: a₁ = 5, a_n = a_(n−1) + 7.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "There are four steps. Arithmetic: (384 − 24)/4 = 90 per step, which gives 114. Geometric: r⁴ = 384/24 = 16, so r = 2, which gives 48. The difference is 66.",
+    "estimated_time_seconds": 130,
     "tags": [
       "sequences",
-      "recursive",
-      "family:sq_recursive"
+      "arithmetic",
+      "geometric",
+      "family:sn_between"
     ],
-    "answer_verification": "a₁ = 5, a_n = a_(n−1) + 7"
+    "answer_verification": "66"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0007",
@@ -280,40 +280,69 @@
     "lesson_id": "apprecalc-precalc-sequences-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "A theater has 19 seats in the first row, and each row after the first has 10 more seats than the row before it. How many seats are in the 22th row?",
+    "question_type": "data_interpretation",
+    "subskill": "term_from_others",
+    "prompt": "The table gives four terms of a sequence that is either arithmetic or geometric. What is term 10?",
     "choices": [
       {
         "id": "A",
-        "text": "229",
-        "rationale": "Correct."
+        "text": "39,366",
+        "rationale": "That is one step too few."
       },
       {
         "id": "B",
-        "text": "219",
-        "rationale": "That is the 21th value."
+        "text": "118,098",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "199",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "13,128",
+        "rationale": "3 multiplies. It is not added."
       },
       {
         "id": "D",
-        "text": "179",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "21,546",
+        "rationale": "That adds 4,212 per step, as in the last gap. The change per step is not the same in the other gaps."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "This is arithmetic with a₁ = 19, d = 10: a_22 = 19 + (22 − 1)·10 = 229.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "The factors are 3 over 1 step, 9 over 2 steps and 27 over 3 steps: 3 for each step. The sequence is geometric, and 13,122·3² = 118,098.",
+    "estimated_time_seconds": 110,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_which_term"
+      "table",
+      "kind-of-change",
+      "family:sn_table"
     ],
-    "answer_verification": "val=229"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Terms of a sequence",
+        "headers": [
+          "n",
+          "Term n"
+        ],
+        "rows": [
+          [
+            "2",
+            "18"
+          ],
+          [
+            "3",
+            "54"
+          ],
+          [
+            "5",
+            "486"
+          ],
+          [
+            "8",
+            "13,122"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "118,098"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0008",
@@ -326,39 +355,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "Mateo saves $18 in the first week and increases the amount saved by $11 every week. How much does Mateo save in the 26th week?",
+    "subskill": "arithmetic_and_geometric",
+    "prompt": "Three positive numbers are placed between 4 and 324 so that all five form an arithmetic sequence. Then three other positive numbers are placed between 4 and 324 so that all five form a geometric sequence. How much greater is the last of the three new numbers in the arithmetic sequence than in the geometric one?",
     "choices": [
       {
         "id": "A",
-        "text": "304",
-        "rationale": "Use n − 1 = 25 increases."
+        "text": "136",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4043",
-        "rationale": "That is the total of all 26 weeks, not the 26th."
+        "text": "244",
+        "rationale": "That is the number itself in the arithmetic case."
       },
       {
         "id": "C",
-        "text": "468",
-        "rationale": "Add 11 repeatedly; don't multiply the first value by n."
+        "text": "216",
+        "rationale": "Three numbers between the ends make four steps, not three."
       },
       {
         "id": "D",
-        "text": "293",
-        "rationale": "Correct."
+        "text": "108",
+        "rationale": "That is the number itself in the geometric case."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "This is arithmetic with a₁ = 18, d = 11: a_26 = 18 + (26 − 1)·11 = 293.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "There are four steps. Arithmetic: (324 − 4)/4 = 80 per step, which gives 244. Geometric: r⁴ = 324/4 = 81, so r = 3, which gives 108. The difference is 136.",
+    "estimated_time_seconds": 130,
     "tags": [
       "sequences",
       "arithmetic",
-      "family:sq_which_term"
+      "geometric",
+      "family:sn_between"
     ],
-    "answer_verification": "val=293"
+    "answer_verification": "136"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0009",
@@ -370,41 +400,40 @@
     "lesson_id": "apprecalc-precalc-sequences-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "series",
-    "prompt": "What is the sum of the first 6 terms of the geometric sequence 6, 18, 54, …?",
+    "question_type": "multiple_choice",
+    "subskill": "arithmetic",
+    "prompt": "In an arithmetic sequence, the 12th term is −35 and the 29th term is −86. What is the 48th term?",
     "choices": [
       {
         "id": "A",
-        "text": "1458",
-        "rationale": "That is the sixth term, not the sum."
+        "text": "−1871",
+        "rationale": "Divide the difference of terms by the number of steps between them to get d."
       },
       {
         "id": "B",
-        "text": "6558",
-        "rationale": "That sums 7 terms."
+        "text": "−142",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "2184",
+        "text": "−143",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "726",
-        "rationale": "That sums only 5 terms."
+        "text": "−146",
+        "rationale": "From the 12th term the number of steps is n − 12 = 36."
       }
     ],
     "correct_choice": "C",
-    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 6, r = 3, n = 6: 2184.",
-    "estimated_time_seconds": 105,
+    "explanation": "d = (−86 − (−35))/(29 − 12) = −3; a₁ = −35 − 11·(−3) = −2; a_48 = −2 + 47·(−3) = −143.",
+    "estimated_time_seconds": 95,
     "tags": [
       "sequences",
-      "series",
-      "geometric",
-      "family:sq_sum"
+      "arithmetic",
+      "family:sq_arithmetic_term"
     ],
-    "answer_verification": "S=2184"
+    "answer_verification": "a1=-2,d=-3,val=-143"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0010",
@@ -417,39 +446,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "In a pattern, figure 1 uses 6 tiles and each later figure uses 4 more than the previous one. How many tiles are needed to build figures 1 through 9 all together?",
+    "subskill": "arithmetic",
+    "prompt": "In an arithmetic sequence, the 13th term is −2 and the 17th term is −10. What is the 46th term?",
     "choices": [
       {
         "id": "A",
-        "text": "38",
-        "rationale": "That is figure 9 alone."
+        "text": "−266",
+        "rationale": "Divide the difference of terms by the number of steps between them to get d."
       },
       {
         "id": "B",
-        "text": "396",
-        "rationale": "Divide by 2."
+        "text": "−69",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "198",
-        "rationale": "Correct."
+        "text": "−70",
+        "rationale": "From the 13th term the number of steps is n − 13 = 33."
       },
       {
         "id": "D",
-        "text": "342",
-        "rationale": "Average the first and last figures before multiplying."
+        "text": "−68",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Figure 9 uses 38; total = 9(6 + 38)/2 = 198.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "d = (−10 − (−2))/(17 − 13) = −2; a₁ = −2 − 12·(−2) = 22; a_46 = 22 + 45·(−2) = −68.",
+    "estimated_time_seconds": 95,
     "tags": [
       "sequences",
-      "pattern",
-      "family:sq_pattern"
+      "arithmetic",
+      "family:sq_arithmetic_term"
     ],
-    "answer_verification": "val=198"
+    "answer_verification": "a1=22,d=-2,val=-68"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0011",
@@ -462,39 +491,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 1, 1/2, 1/4, 1/8, …?",
+    "subskill": "change_per_step",
+    "prompt": "In a geometric sequence, the change from term 3 to term 4 is 12, and the change from term 4 to term 5 is 36. What is term 6?",
     "choices": [
       {
         "id": "A",
-        "text": "a₁ = 1, a_n = a_(n−1) + -1/2",
-        "rationale": "The differences are not constant; the ratio is."
+        "text": "108",
+        "rationale": "That is the change from term 5 to term 6."
       },
       {
         "id": "B",
-        "text": "a₁ = 1/2, a_n = 1/2·a_(n−1)",
-        "rationale": "The first term is 1."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = 1, a_n = 1/2·a_(n−1)",
+        "text": "162",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "90",
+        "rationale": "That adds 36 again. In a geometric sequence the change is multiplied by r in each step."
+      },
+      {
         "id": "D",
-        "text": "a₁ = 1, a_n = 2·a_(n−1)",
-        "rationale": "The ratio is later ÷ earlier = 1/2."
+        "text": "54",
+        "rationale": "That is term 5, one step too few."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each term is 1/2 times the previous: a₁ = 1, a_n = 1/2·a_(n−1).",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "The changes are multiplied by r in each step too, so r = 36/12 = 3. The first change is term 3 multiplied by r − 1: 12 = 2·(term 3), so term 3 is 6. Term 6 is 6·3³ = 162.",
+    "estimated_time_seconds": 120,
     "tags": [
       "sequences",
-      "recursive",
-      "family:sq_recursive"
+      "geometric",
+      "family:sn_differences"
     ],
-    "answer_verification": "a₁ = 1, a_n = 1/2·a_(n−1)"
+    "answer_verification": "val=162"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0012",
@@ -506,41 +535,66 @@
     "lesson_id": "apprecalc-precalc-sequences-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "A ball is dropped and its first bounce rises 30 centimeters; each later bounce rises 4/5 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
+    "question_type": "data_interpretation",
+    "subskill": "models_from_tables",
+    "prompt": "The water left in a leaking tank, in liters, is recorded every two hours. The values at n = 0, 1, 2, … form an arithmetic or a geometric sequence. Which expression gives the value for n?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Divide by 1 − r; don't multiply."
+        "text": "630 − 20n",
+        "rationale": "630 is the value for n = 1, not for n = 0."
       },
       {
         "id": "B",
-        "text": "75/2",
-        "rationale": "The denominator is 1 − r, not r."
-      },
-      {
-        "id": "C",
-        "text": "150",
+        "text": "650 − 20n",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "630 − 40n",
+        "rationale": "630 is the value for n = 1, and −40 is the change over two hours."
+      },
+      {
         "id": "D",
-        "text": "54",
-        "rationale": "That is only the first two swings."
+        "text": "650 − 40n",
+        "rationale": "−40 is the change over two hours."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 30/(1 − 4/5) = 150.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "B",
+    "explanation": "Over two hours the change is 590 − 630 = 550 − 590 = −40, so for one hour it is −20. Going back from n = 1 to n = 0 gives 650.",
+    "estimated_time_seconds": 130,
     "tags": [
       "sequences",
-      "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
+      "table",
+      "modeling",
+      "kind-of-change",
+      "family:sn_model"
     ],
-    "answer_verification": "val=150"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Records",
+        "headers": [
+          "Hours after the start, n",
+          "Value"
+        ],
+        "rows": [
+          [
+            "1",
+            "630"
+          ],
+          [
+            "3",
+            "590"
+          ],
+          [
+            "5",
+            "550"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "650 − 20n"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0013",
@@ -552,40 +606,69 @@
     "lesson_id": "apprecalc-precalc-sequences-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "In a geometric sequence with positive ratio, the second term is 512 and the sixth term is 131072. What is the fourth term?",
+    "question_type": "data_interpretation",
+    "subskill": "term_from_others",
+    "prompt": "The table gives four terms of a sequence that is either arithmetic or geometric. What is term 9?",
     "choices": [
       {
         "id": "A",
-        "text": "32768",
-        "rationale": "Use the exponent n − 1."
+        "text": "28",
+        "rationale": "That goes on for as many steps as the whole table has. From n = 8 to n = 9 there is 1 step."
       },
       {
         "id": "B",
-        "text": "8192",
-        "rationale": "Correct."
+        "text": "44",
+        "rationale": "That is one step too far."
       },
       {
         "id": "C",
-        "text": "65792",
-        "rationale": "That treats the sequence as arithmetic."
+        "text": "48",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8202",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "56",
+        "rationale": "Check whether the terms go up or down."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "r^(6 − 2) = 131072/512 = 256, so r = 4; a₁ = 128; a_4 = 128·(4)^3 = 8192.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "C",
+    "explanation": "The changes per step are −8/2, −12/3 and −4/1: −4 each time. The sequence is arithmetic, and 52 − 4 = 48.",
+    "estimated_time_seconds": 110,
     "tags": [
       "sequences",
-      "geometric",
-      "family:sq_geometric_term"
+      "table",
+      "kind-of-change",
+      "family:sn_table"
     ],
-    "answer_verification": "a1=128,r=4,val=8192"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Terms of a sequence",
+        "headers": [
+          "n",
+          "Term n"
+        ],
+        "rows": [
+          [
+            "2",
+            "76"
+          ],
+          [
+            "4",
+            "68"
+          ],
+          [
+            "7",
+            "56"
+          ],
+          [
+            "8",
+            "52"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "48"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0014",
@@ -598,39 +681,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "In a pattern, figure 1 uses 4 blocks and each later figure uses 5 more than the previous one. How many blocks are needed to build figures 1 through 8 all together?",
+    "subskill": "arithmetic_or_geometric",
+    "prompt": "The sequence aₙ is arithmetic, with a₀ = 7 and common difference 3. Which describes the sequence bₙ = 3·aₙ + 7?",
     "choices": [
       {
         "id": "A",
-        "text": "344",
-        "rationale": "Divide by 2."
+        "text": "Arithmetic, with common difference 3",
+        "rationale": "The change of 3 is multiplied by 3 as well."
       },
       {
         "id": "B",
-        "text": "39",
-        "rationale": "That is figure 8 alone."
+        "text": "Neither arithmetic nor geometric",
+        "rationale": "bₙ changes by 9 in each step."
       },
       {
         "id": "C",
-        "text": "312",
-        "rationale": "Average the first and last figures before multiplying."
+        "text": "Arithmetic, with common difference 16",
+        "rationale": "The 7 is added to every term, so it does not change the difference between two terms."
       },
       {
         "id": "D",
-        "text": "172",
+        "text": "Arithmetic, with common difference 9",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Figure 8 uses 39; total = 8(4 + 39)/2 = 172.",
-    "estimated_time_seconds": 100,
+    "explanation": "When n goes up by 1, aₙ changes by 3, so 3·aₙ changes by 9. The 7 stays the same.",
+    "estimated_time_seconds": 110,
     "tags": [
       "sequences",
-      "pattern",
-      "family:sq_pattern"
+      "kind-of-change",
+      "family:sn_built"
     ],
-    "answer_verification": "val=172"
+    "answer_verification": "Arithmetic, with common difference 9"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0015",
@@ -643,39 +726,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "In a geometric sequence with positive ratio, the second term is 18 and the third term is 54. What is the sixth term?",
+    "subskill": "change_per_step",
+    "prompt": "In a geometric sequence, the change from term 4 to term 5 is 16, and the change from term 5 to term 6 is 48. What is term 4?",
     "choices": [
       {
         "id": "A",
-        "text": "4374",
-        "rationale": "Use the exponent n − 1."
+        "text": "32",
+        "rationale": "The two changes do not differ by a term of the sequence."
       },
       {
         "id": "B",
-        "text": "1461",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "16",
+        "rationale": "That is the change from term 4 to term 5."
       },
       {
         "id": "C",
-        "text": "1458",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "That is term 5, not term 4."
       },
       {
         "id": "D",
-        "text": "162",
-        "rationale": "That treats the sequence as arithmetic."
+        "text": "8",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "r^(3 − 2) = 54/18 = 3, so r = 3; a₁ = 6; a_6 = 6·(3)^5 = 1458.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "The changes are multiplied by r in each step too, so r = 48/16 = 3. The first change is term 4 multiplied by r − 1: 16 = 2·(term 4), so term 4 is 8.",
+    "estimated_time_seconds": 120,
     "tags": [
       "sequences",
       "geometric",
-      "family:sq_geometric_term"
+      "family:sn_differences"
     ],
-    "answer_verification": "a1=6,r=3,val=1458"
+    "answer_verification": "val=8"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0016",
@@ -687,40 +770,69 @@
     "lesson_id": "apprecalc-precalc-sequences-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "In a geometric sequence with positive ratio, the fourth term is 216 and the fifth term is 648. What is the first term?",
+    "question_type": "data_interpretation",
+    "subskill": "term_from_others",
+    "prompt": "The table gives four terms of a sequence that is either arithmetic or geometric. What is term 9?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "112",
+        "rationale": "The first change, 14, is over 2 steps."
       },
       {
         "id": "B",
-        "text": "24",
-        "rationale": "Use the exponent n − 1."
+        "text": "105",
+        "rationale": "The last change, 21, is over 3 steps. From n = 7 to n = 9 there are 2 steps."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "126",
+        "rationale": "That goes on for as many steps as the whole table has. From n = 7 to n = 9 there are 2 steps."
       },
       {
         "id": "D",
-        "text": "-1080",
-        "rationale": "That treats the sequence as arithmetic."
+        "text": "98",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "r^(5 − 4) = 648/216 = 3, so r = 3; a₁ = 8; a_1 = 8·(3)^0 = 8.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "The changes per step are 14/2, 7/1 and 21/3: 7 each time. The sequence is arithmetic, and 84 + 2(7) = 98.",
+    "estimated_time_seconds": 110,
     "tags": [
       "sequences",
-      "geometric",
-      "family:sq_geometric_term"
+      "table",
+      "kind-of-change",
+      "family:sn_table"
     ],
-    "answer_verification": "a1=8,r=3,val=8"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Terms of a sequence",
+        "headers": [
+          "n",
+          "Term n"
+        ],
+        "rows": [
+          [
+            "1",
+            "42"
+          ],
+          [
+            "3",
+            "56"
+          ],
+          [
+            "4",
+            "63"
+          ],
+          [
+            "7",
+            "84"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "98"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0017",
@@ -733,40 +845,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "A ball is dropped and its first bounce rises 8 centimeters; each later bounce rises 1/2 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
+    "subskill": "change_per_step",
+    "prompt": "In a geometric sequence, the change from term 4 to term 5 is 16, and the change from term 5 to term 6 is 24. What is term 4?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Divide by 1 − r; don't multiply."
+        "text": "8",
+        "rationale": "The two changes do not differ by a term of the sequence."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "That is only the first two swings."
+        "text": "16",
+        "rationale": "That is the change from term 4 to term 5."
       },
       {
         "id": "C",
-        "text": "16",
-        "rationale": "Correct."
+        "text": "48",
+        "rationale": "That is term 5, not term 4."
       },
       {
         "id": "D",
-        "text": "24",
-        "rationale": "Arithmetic slip."
+        "text": "32",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 8/(1 − 1/2) = 16.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "The changes are multiplied by r in each step too, so r = 24/16 = 3/2. The first change is term 4 multiplied by r − 1: 16 = (1/2)·(term 4), so term 4 is 32.",
+    "estimated_time_seconds": 120,
     "tags": [
       "sequences",
       "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
+      "family:sn_differences"
     ],
-    "answer_verification": "val=16"
+    "answer_verification": "val=32"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0018",
@@ -779,39 +890,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "In a pattern, figure 1 uses 7 toothpicks and each later figure uses 6 more than the previous one. How many toothpicks are needed to build figures 1 through 11 all together?",
+    "subskill": "geometric",
+    "prompt": "In a geometric sequence, the fifth term is 48 and the sixth term is −96, and the ratio is negative. What is the third term?",
     "choices": [
       {
         "id": "A",
-        "text": "737",
-        "rationale": "Average the first and last figures before multiplying."
+        "text": "336",
+        "rationale": "That treats the sequence as arithmetic."
       },
       {
         "id": "B",
-        "text": "67",
-        "rationale": "That is figure 11 alone."
+        "text": "−24",
+        "rationale": "Use the exponent n − 1."
       },
       {
         "id": "C",
-        "text": "814",
-        "rationale": "Divide by 2."
+        "text": "13",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "407",
+        "text": "12",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Figure 11 uses 67; total = 11(7 + 67)/2 = 407.",
+    "explanation": "r^(6 − 5) = −96/48 = −2, so r = −2; a₁ = 3; a_3 = 3·(−2)^2 = 12.",
     "estimated_time_seconds": 100,
     "tags": [
       "sequences",
-      "pattern",
-      "family:sq_pattern"
+      "geometric",
+      "family:sq_geometric_term"
     ],
-    "answer_verification": "val=407"
+    "answer_verification": "a1=3,r=-2,val=12"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0019",
@@ -824,39 +935,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "Oscar saves $19 in the first week and increases the amount saved by $10 every week. How much does Oscar save in the tenth week?",
+    "subskill": "arithmetic_or_geometric",
+    "prompt": "The sequence aₙ is arithmetic, with a₀ = 4 and common difference −4. Which describes the sequence bₙ = 2·aₙ + 6?",
     "choices": [
       {
         "id": "A",
-        "text": "190",
-        "rationale": "Add 10 repeatedly; don't multiply the first value by n."
-      },
-      {
-        "id": "B",
-        "text": "119",
-        "rationale": "Use n − 1 = 9 increases."
-      },
-      {
-        "id": "C",
-        "text": "109",
+        "text": "Arithmetic, with common difference −8",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Arithmetic, with common difference −2",
+        "rationale": "The 6 is added to every term, so it does not change the difference between two terms."
+      },
+      {
+        "id": "C",
+        "text": "Neither arithmetic nor geometric",
+        "rationale": "bₙ changes by −8 in each step."
+      },
+      {
         "id": "D",
-        "text": "640",
-        "rationale": "That is the total of all 10 weeks, not the tenth."
+        "text": "Geometric, with common ratio 2",
+        "rationale": "Each bₙ is found from aₙ, not from the b before it."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "This is arithmetic with a₁ = 19, d = 10: a_10 = 19 + (10 − 1)·10 = 109.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "When n goes up by 1, aₙ changes by −4, so 2·aₙ changes by −8. The 6 stays the same.",
+    "estimated_time_seconds": 110,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_which_term"
+      "kind-of-change",
+      "family:sn_built"
     ],
-    "answer_verification": "val=109"
+    "answer_verification": "Arithmetic, with common difference −8"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0020",
@@ -868,41 +979,41 @@
     "lesson_id": "apprecalc-precalc-sequences-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "series",
-    "prompt": "What is the sum of the first 4 terms of the geometric sequence 6, 3, 3/2, …?",
+    "question_type": "multiple_choice",
+    "subskill": "arithmetic_and_geometric",
+    "prompt": "The sequence aₙ is arithmetic, with a₀ = 1 and common difference 52. The sequence gₙ is geometric, with g₀ = 1 and common ratio 2. What is the least n for which gₙ is greater than aₙ?",
     "choices": [
       {
         "id": "A",
-        "text": "21/2",
-        "rationale": "That sums only 3 terms."
-      },
-      {
-        "id": "B",
-        "text": "3/4",
-        "rationale": "That is the fourth term, not the sum."
-      },
-      {
-        "id": "C",
-        "text": "45/4",
+        "text": "9",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "12",
+        "rationale": "It is greater there too, but it is already greater for n = 9."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "It is greater there too, but it is already greater for n = 9."
+      },
+      {
         "id": "D",
-        "text": "93/8",
-        "rationale": "That sums 5 terms."
+        "text": "11",
+        "rationale": "It is greater there too, but it is already greater for n = 9."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) with a₁ = 6, r = 1/2, n = 4: 45/4.",
-    "estimated_time_seconds": 105,
+    "correct_choice": "A",
+    "explanation": "For n = 8: a = 417 and g = 256. For n = 9: a = 469 and g = 512. From there on g stays ahead, because its change grows and the change of a does not.",
+    "estimated_time_seconds": 130,
     "tags": [
       "sequences",
-      "series",
+      "arithmetic",
       "geometric",
-      "family:sq_sum"
+      "family:sn_overtake"
     ],
-    "answer_verification": "S=45/4"
+    "answer_verification": "9"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0021",
@@ -915,39 +1026,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "Which of the following recursive definitions produces the sequence 4, 8, 16, 32, …?",
+    "subskill": "arithmetic",
+    "prompt": "In an arithmetic sequence, the 12th term is 97 and the 23rd term is 174. What is the 15th term?",
     "choices": [
       {
         "id": "A",
-        "text": "a₁ = 8, a_n = 2·a_(n−1)",
-        "rationale": "The first term is 4."
+        "text": "121",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "a₁ = 4, a_n = a_(n−1) + 4",
-        "rationale": "The differences are not constant; the ratio is."
-      },
-      {
-        "id": "C",
-        "text": "a₁ = 4, a_n = 2·a_(n−1)",
+        "text": "118",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "125",
+        "rationale": "From the 12th term the number of steps is n − 12 = 3."
+      },
+      {
         "id": "D",
-        "text": "a₁ = 4, a_n = 0.5·a_(n−1)",
-        "rationale": "The ratio is later ÷ earlier = 2."
+        "text": "328",
+        "rationale": "Divide the difference of terms by the number of steps between them to get d."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each term is 2 times the previous: a₁ = 4, a_n = 2·a_(n−1).",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "d = (174 − (97))/(23 − 12) = 7; a₁ = 97 − 11·(7) = 20; a_15 = 20 + 14·(7) = 118.",
+    "estimated_time_seconds": 95,
     "tags": [
       "sequences",
-      "recursive",
-      "family:sq_recursive"
+      "arithmetic",
+      "family:sq_arithmetic_term"
     ],
-    "answer_verification": "a₁ = 4, a_n = 2·a_(n−1)"
+    "answer_verification": "a1=20,d=7,val=118"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0022",
@@ -960,40 +1071,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "A pendulum's first swing covers 30 centimeters, and each swing covers 3/4 of the distance of the previous swing. What is the total distance, in centimeters, covered by all the swings?",
+    "subskill": "arithmetic",
+    "prompt": "In an arithmetic sequence, the 18th term is 13 and the 20th term is 15. What is the 42nd term?",
     "choices": [
       {
         "id": "A",
-        "text": "15/2",
-        "rationale": "Divide by 1 − r; don't multiply."
+        "text": "38",
+        "rationale": "From the 18th term the number of steps is n − 18 = 24."
       },
       {
         "id": "B",
-        "text": "105/2",
-        "rationale": "That is only the first two swings."
+        "text": "36",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "120",
+        "text": "37",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "40",
-        "rationale": "The denominator is 1 − r, not r."
+        "text": "61",
+        "rationale": "Divide the difference of terms by the number of steps between them to get d."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 30/(1 − 3/4) = 120.",
-    "estimated_time_seconds": 100,
+    "explanation": "d = (15 − (13))/(20 − 18) = 1; a₁ = 13 − 17·(1) = −4; a_42 = −4 + 41·(1) = 37.",
+    "estimated_time_seconds": 95,
     "tags": [
       "sequences",
-      "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
+      "arithmetic",
+      "family:sq_arithmetic_term"
     ],
-    "answer_verification": "val=120"
+    "answer_verification": "a1=-4,d=1,val=37"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0023",
@@ -1006,40 +1116,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "A ball is dropped and its first bounce rises 90 centimeters; each later bounce rises 3/4 as high as the previous one. What is the total of all the bounce heights, in centimeters?",
+    "subskill": "arithmetic_and_geometric",
+    "prompt": "Three positive numbers are placed between 28 and 448 so that all five form an arithmetic sequence. Then three other positive numbers are placed between 28 and 448 so that all five form a geometric sequence. How much greater is the first of the three new numbers in the arithmetic sequence than in the geometric one?",
     "choices": [
       {
         "id": "A",
-        "text": "315/2",
-        "rationale": "That is only the first two swings."
-      },
-      {
-        "id": "B",
-        "text": "360",
+        "text": "77",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "133",
+        "rationale": "That is the number itself in the arithmetic case."
+      },
+      {
         "id": "C",
-        "text": "45/2",
-        "rationale": "Divide by 1 − r; don't multiply."
+        "text": "56",
+        "rationale": "That is the number itself in the geometric case."
       },
       {
         "id": "D",
-        "text": "120",
-        "rationale": "The denominator is 1 − r, not r."
+        "text": "119",
+        "rationale": "That compares the last numbers, not the first ones."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Infinite geometric series with |r| < 1: S = a₁/(1 − r) = 90/(1 − 3/4) = 360.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "There are four steps. Arithmetic: (448 − 28)/4 = 105 per step, which gives 133. Geometric: r⁴ = 448/28 = 16, so r = 2, which gives 56. The difference is 77.",
+    "estimated_time_seconds": 130,
     "tags": [
       "sequences",
+      "arithmetic",
       "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
+      "family:sn_between"
     ],
-    "answer_verification": "val=360"
+    "answer_verification": "77"
   },
   {
     "question_id": "apprecalc-precalc-sequences-hard-b0024",
@@ -1051,39 +1161,65 @@
     "lesson_id": "apprecalc-precalc-sequences-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "In a pattern, figure 1 uses 10 tiles and each later figure uses 4 more than the previous one. How many tiles are needed to build figures 1 through 13 all together?",
+    "question_type": "data_interpretation",
+    "subskill": "models_from_tables",
+    "prompt": "The number of cells in a dish is recorded every two hours. The values at n = 0, 1, 2, … form an arithmetic or a geometric sequence. Which expression gives the value for n?",
     "choices": [
       {
         "id": "A",
-        "text": "884",
-        "rationale": "Divide by 2."
+        "text": "8,280 + 3,240n",
+        "rationale": "This fits the first two records only. For n = 5 it gives 24,480, not 28,125."
       },
       {
         "id": "B",
-        "text": "442",
+        "text": "9,216·(5/4)ⁿ",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "58",
-        "rationale": "That is figure 13 alone."
+        "text": "9,216·(25/16)ⁿ",
+        "rationale": "25/16 is the factor over two hours."
       },
       {
         "id": "D",
-        "text": "754",
-        "rationale": "Average the first and last figures before multiplying."
+        "text": "11,520 + 3,240n",
+        "rationale": "The changes from record to record are not equal: 6,480, then 10,125."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Figure 13 uses 58; total = 13(10 + 58)/2 = 442.",
-    "estimated_time_seconds": 100,
+    "explanation": "Over two hours the factor is 18,000/11,520 = 28,125/18,000 = 25/16, so for one hour it is 5/4. Going back from n = 1 to n = 0 gives 9,216.",
+    "estimated_time_seconds": 130,
     "tags": [
       "sequences",
-      "pattern",
-      "family:sq_pattern"
+      "table",
+      "modeling",
+      "kind-of-change",
+      "family:sn_model"
     ],
-    "answer_verification": "val=442"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Records",
+        "headers": [
+          "Hours after the start, n",
+          "Value"
+        ],
+        "rows": [
+          [
+            "1",
+            "11,520"
+          ],
+          [
+            "3",
+            "18,000"
+          ],
+          [
+            "5",
+            "28,125"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "9,216·(5/4)ⁿ"
   }
 ]

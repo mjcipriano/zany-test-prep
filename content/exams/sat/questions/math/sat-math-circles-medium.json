@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "A circular rug has a radius of 3 feet. What is its area, in square feet, in terms of π?",
+    "prompt": "The circle shown has radius 53. What is its area, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "6π",
+        "text": "106π",
         "rationale": "This is the circumference, not the area."
       },
       {
         "id": "B",
-        "text": "9π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3π",
+        "text": "53π",
         "rationale": "Area uses r², not r."
       },
       {
-        "id": "D",
-        "text": "27π",
+        "id": "C",
+        "text": "148877π",
         "rationale": "Area uses r², not r³."
+      },
+      {
+        "id": "D",
+        "text": "2809π",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Area = πr² = π·3² = 9π.",
+    "correct_choice": "D",
+    "explanation": "Area = πr² = π·53² = 2809π.",
     "estimated_time_seconds": 75,
     "tags": [
       "geometry",
@@ -48,11 +48,11 @@
         "kind": "circle",
         "caption": "Circle",
         "labels": {
-          "r": "3"
+          "r": "53"
         }
       }
     },
-    "answer_verification": "9π"
+    "answer_verification": "2809π"
   },
   {
     "question_id": "sat-math-circles-medium-q02",
@@ -70,26 +70,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "968",
-        "rationale": "Find r first, then double it."
-      },
-      {
-        "id": "B",
-        "text": "484",
-        "rationale": "Take the square root of 484."
-      },
-      {
-        "id": "C",
         "text": "44",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "22",
         "rationale": "That is the radius; the diameter is twice it."
+      },
+      {
+        "id": "C",
+        "text": "968",
+        "rationale": "Find r first, then double it."
+      },
+      {
+        "id": "D",
+        "text": "484",
+        "rationale": "Take the square root of 484."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "A",
     "explanation": "A = πr² = 484π gives r = 22; the diameter is 2r = 44.",
     "estimated_time_seconds": 70,
     "tags": [
@@ -109,33 +109,82 @@
     "lesson_id": "sat-math-circles-medium",
     "difficulty": "medium",
     "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "circumference_area",
+    "prompt": "A circle has an area of 2500π. What is its diameter?",
+    "answer": {
+      "type": "numeric",
+      "value": 100,
+      "accepted": [
+        "100"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2500,
+          "note": "Take the square root of 2500."
+        },
+        {
+          "value": 5000,
+          "note": "Find r first, then double it."
+        },
+        {
+          "value": 200,
+          "note": "Diameter is 2r."
+        },
+        {
+          "value": 50,
+          "note": "That is the radius; the diameter is twice it."
+        }
+      ]
+    },
+    "explanation": "A = πr² = 2500π gives r = 50; the diameter is 2r = 100.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "geometry",
+      "circle",
+      "grid-in",
+      "family:ty_ci_reverse"
+    ],
+    "answer_verification": "val=100"
+  },
+  {
+    "question_id": "sat-math-circles-medium-q04",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_sector",
-    "prompt": "In the circle shown, the radius is 40 and the central angle of the highlighted arc is 45°. What is the length of the arc, in terms of π?",
+    "prompt": "A circle has radius 60. What is the length of an arc with a central angle of 24°, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "80π",
+        "text": "120π",
         "rationale": "This is the whole circumference, not the arc."
       },
       {
         "id": "B",
-        "text": "200π",
-        "rationale": "That's the sector area, not the arc length."
+        "text": "4π",
+        "rationale": "Use 2πr (not πr) before taking the fraction."
       },
       {
         "id": "C",
-        "text": "10π",
-        "rationale": "Correct."
+        "text": "240π",
+        "rationale": "That's the sector area, not the arc length."
       },
       {
         "id": "D",
-        "text": "5π",
-        "rationale": "Use 2πr (not πr) before taking the fraction."
+        "text": "8π",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Arc length = (θ/360)·2πr = (45/360)·2π·40 = 10π.",
+    "correct_choice": "D",
+    "explanation": "Arc length = (θ/360)·2πr = (24/360)·2π·60 = 8π.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -149,59 +198,13 @@
         "kind": "circle",
         "caption": "Circle",
         "labels": {
-          "r": "40",
-          "angle": "45°"
+          "r": "60",
+          "angle": "24°"
         },
-        "sector": 45
+        "sector": 24
       }
     },
-    "answer_verification": "10π"
-  },
-  {
-    "question_id": "sat-math-circles-medium-q04",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "The equation (x + 2)² + (y + 9)² = 9 represents a circle in the xy-plane. What is the radius of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "That is r²; take the square root."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "9/2",
-        "rationale": "Take the square root, don't halve."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "That is the diameter."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The right side is r² = 9, so r = 3.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "geometry",
-      "circle",
-      "equation",
-      "family:ci_equation"
-    ],
-    "answer_verification": "r=3"
+    "answer_verification": "8π"
   },
   {
     "question_id": "sat-math-circles-medium-q05",
@@ -215,39 +218,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "From a point P outside a circle, a tangent segment to the circle has length 42. If P is 58 units from the center of the circle, what is the radius of the circle?",
+    "prompt": "The equation (x + 4)² + (y + 5)² = 144 represents a circle in the xy-plane. What is the radius of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "Subtract the squares, not the lengths."
-      },
-      {
-        "id": "B",
-        "text": "40",
+        "text": "12",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "72",
+        "rationale": "Take the square root, don't halve."
+      },
+      {
         "id": "C",
-        "text": "41",
-        "rationale": "Arithmetic slip."
+        "text": "144",
+        "rationale": "That is r²; take the square root."
       },
       {
         "id": "D",
-        "text": "59",
-        "rationale": "The distance to the center is the hypotenuse; subtract."
+        "text": "24",
+        "rationale": "That is the diameter."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Radius ⟂ tangent, so r² = 58² − 42² = 1600; r = 40.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "The right side is r² = 144, so r = 12.",
+    "estimated_time_seconds": 75,
     "tags": [
       "geometry",
       "circle",
-      "tangent",
-      "family:ci_tangent"
+      "equation",
+      "family:ci_equation"
     ],
-    "answer_verification": "triple 40,42,58"
+    "answer_verification": "r=12"
   },
   {
     "question_id": "sat-math-circles-medium-q06",
@@ -260,40 +263,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "An inscribed angle in a circle intercepts an arc of 172°. What is the measure of the inscribed angle?",
+    "subskill": "circumference_area",
+    "prompt": "PT is tangent to a circle with center O at T. If PT = 8 and OP = 17, what is the radius of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "86",
-        "rationale": "Correct."
+        "text": "8",
+        "rationale": "That is the tangent length, not the radius."
       },
       {
         "id": "B",
-        "text": "94",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "text": "15",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "344",
-        "rationale": "Halve, don't double."
+        "text": "9",
+        "rationale": "Subtract the squares, not the lengths."
       },
       {
         "id": "D",
-        "text": "172",
-        "rationale": "That is the central angle; the inscribed angle is half."
+        "text": "13",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "An inscribed angle is half its intercepted arc: 172/2 = 86°.",
+    "correct_choice": "B",
+    "explanation": "Radius ⟂ tangent, so r² = 17² − 8² = 225; r = 15.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
+      "tangent",
+      "family:ci_tangent"
     ],
-    "answer_verification": "val=86"
+    "answer_verification": "triple 15,8,17"
   },
   {
     "question_id": "sat-math-circles-medium-q07",
@@ -306,40 +309,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "Two concentric circles have radii 4 and 8. A 180° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
+    "subskill": "arc_sector",
+    "prompt": "An inscribed angle in a circle intercepts an arc of 140°. What is the measure of the inscribed angle?",
     "choices": [
       {
         "id": "A",
-        "text": "32π",
-        "rationale": "Subtract the inner circle's part."
+        "text": "110",
+        "rationale": "The inscribed angle is half the arc, not its supplement."
       },
       {
         "id": "B",
-        "text": "24π",
+        "text": "70",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8π",
-        "rationale": "Square each radius before subtracting."
+        "text": "140",
+        "rationale": "That is the central angle; the inscribed angle is half."
       },
       {
         "id": "D",
-        "text": "48π",
-        "rationale": "Take the fraction 180/360 = 1/2 of the ring."
+        "text": "280",
+        "rationale": "Halve, don't double."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Ring area (64 − 16)π = 48π; a 180° sector is 1/2 of it: 24π.",
+    "explanation": "An inscribed angle is half its intercepted arc: 140/2 = 70°.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "ring",
-      "family:ci_ring"
+      "inscribed",
+      "family:ci_inscribed_angle"
     ],
-    "answer_verification": "24π"
+    "answer_verification": "val=70"
   },
   {
     "question_id": "sat-math-circles-medium-q08",
@@ -351,38 +354,39 @@
     "lesson_id": "sat-math-circles-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "A circular rug has a radius of 38 feet. What is its area, in square feet, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "54872π",
-        "rationale": "Area uses r², not r³."
-      },
-      {
-        "id": "B",
-        "text": "1444π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "38π",
-        "rationale": "Area uses r², not r."
-      },
-      {
-        "id": "D",
-        "text": "76π",
-        "rationale": "This is the circumference, not the area."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Area = πr² = π·38² = 1444π.",
-    "estimated_time_seconds": 75,
+    "question_type": "student_produced",
+    "subskill": "arc_sector",
+    "prompt": "In the circle shown, the radius is 4 and the central angle of the highlighted arc is 90°. The length of the arc can be written as kπ, where k is a constant. What is the value of k?",
+    "answer": {
+      "type": "numeric",
+      "value": 2,
+      "accepted": [
+        "2"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 8,
+          "note": "This is the whole circumference, not the arc."
+        },
+        {
+          "value": 4,
+          "note": "That's the sector area, not the arc length."
+        },
+        {
+          "value": 1,
+          "note": "Use 2πr (not πr) before taking the fraction."
+        }
+      ]
+    },
+    "explanation": "Arc length = (θ/360)·2πr = (90/360)·2π·4 = 2π. So k = 2.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "circle",
-      "family:ci_basic"
+      "sector",
+      "grid-in",
+      "family:ty_ci_arc_sector"
     ],
     "stimulus": {
       "type": "figure",
@@ -390,10 +394,12 @@
         "kind": "circle",
         "caption": "Circle",
         "labels": {
-          "r": "38"
-        }
+          "r": "4",
+          "angle": "90°"
+        },
+        "sector": 90
       }
     },
-    "answer_verification": "1444π"
+    "answer_verification": "2π"
   }
 ]

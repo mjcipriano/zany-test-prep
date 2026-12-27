@@ -31,13 +31,32 @@
         "worked_example": "A numbered set of steps finds the largest of a group of numbers. This illustrates “algorithm”: a finite set of instructions that accomplishes a specific task."
       },
       {
-        "title": "More key ideas",
-        "body": "These are easy to mix up, so learn what sets each one apart.",
+        "title": "Plan: what must wait, what can be skipped?",
+        "body": "For a search, ask whether the list is sorted. A linear search may look at every item, while a binary search throws away half of what is left at each look and needs sorted data. For steps shared among processors, put the step that must come first at the front, and run the rest side by side.",
         "key_points": [
-          "Binary search: a method that finds a target in sorted data by repeatedly halving the part still to be searched.",
-          "Efficiency: a measure of how much time or memory a method needs as its input grows.",
-          "Reasonable time: a running time that grows as a polynomial of the input size, such as n or n squared.",
-          "Unreasonable time: a running time that grows exponentially or faster with the input size."
+          "Binary search, worst case: 1,000 sorted items take at most 10 looks, because 2^10 is 1,024.",
+          "Parallel time = steps that cannot be shared + the longest load on any processor.",
+          "Speedup = sequential time ÷ parallel time.",
+          "Trap: twice as many processors do not halve the time if some steps have to wait."
+        ]
+      },
+      {
+        "title": "Worked example: two processors and a wait",
+        "body": "Step A takes 30 seconds and must finish before anything else can start. Steps B, C, D and E take 50, 40, 30 and 20 seconds and do not depend on one another. There are two identical processors. What is the least time for all five steps, and what is the speedup?",
+        "key_points": [
+          "A cannot be shared, so it goes in front.",
+          "For the rest, look for the most even split into two loads."
+        ],
+        "worked_example": "1. One processor: 30 + 50 + 40 + 30 + 20 = 170 seconds.\n2. After A there are 140 seconds of work. The best split would be 70 and 70.\n3. It can be done: B and E take 50 + 20 = 70, and C and D take 40 + 30 = 70.\n4. Least time: 30 + 70 = 100 seconds. Speedup: 170 ÷ 100 = 1.7.\nCheck: even with four processors after A, B alone takes 50, so the time is at least 30 + 50 = 80."
+      },
+      {
+        "title": "What kind of problem is it?",
+        "body": "Ask what the answer looks like, and whether a method can always find it. Be careful with the last two points: slow and impossible are different things.",
+        "key_points": [
+          "Answer is yes or no: decision problem. Answer is the best of many: optimization problem.",
+          "Time grows like n or n squared: reasonable. Time doubles with each new item: unreasonable.",
+          "Too slow to solve exactly: use a heuristic, which finds an answer that is good enough.",
+          "Undecidable: no method gives the right yes or no for every input, however long it runs."
         ]
       },
       {

@@ -28,6 +28,25 @@
         ]
       },
       {
+        "title": "Plan: one small table for each call",
+        "body": "Treat every call as a little program of its own. Write the parameters, fill in the values from the call in order, run the body, and put the returned value in place of the call. A second call starts again from the first line. Nothing is left over from the first call.",
+        "key_points": [
+          "Match by position: in gap(y, x) the first parameter receives the value of y.",
+          "RETURN ends the procedure at once, even in the middle of a loop.",
+          "Look at the value set before the loop. If nothing in the list replaces it, it is the answer.",
+          "A call inside a call, f(f(x)): work out the inner one first."
+        ]
+      },
+      {
+        "title": "Worked example: two calls, two endings",
+        "body": "What does the program display?\n\nPROCEDURE first(list, k)\n{\n   FOR EACH n IN list\n   {\n      IF(n MOD k = 0)\n      {\n         RETURN(n)\n      }\n   }\n   RETURN(0)\n}\na ← first([14, 9, 20, 15], 5)\nb ← first([8, 11], 3)\nDISPLAY(a + b)",
+        "key_points": [
+          "In words: the procedure returns the first number in the list that k divides, or 0.",
+          "Do the calls one at a time. The second knows nothing of the first."
+        ],
+        "worked_example": "1. First call: list is [14, 9, 20, 15] and k is 5.\n2. 14 MOD 5 = 4, 9 MOD 5 = 4, 20 MOD 5 = 0. RETURN(20) ends the call, and 15 is never tested.\n3. Second call: list is [8, 11] and k is 3. 8 MOD 3 = 2 and 11 MOD 3 = 2, so the loop ends and RETURN(0) runs.\n4. a is 20 and b is 0, so 20 + 0 = 20 is displayed.\nCheck: 15 is divisible by 5 too, but it comes after 20."
+      },
+      {
         "title": "Worked example",
         "body": "total([3, 8, 2]) starts sum at 0 and adds each element in turn: 3, then 11, then 13. It returns 13, and DISPLAY shows 13.",
         "key_points": [

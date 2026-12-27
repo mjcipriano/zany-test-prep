@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the ratio of points for Otters to points for Bears?",
+    "prompt": "Based on the table, what is the ratio of tickets for Fri to tickets for Tue?",
     "choices": [
       {
         "id": "A",
-        "text": "46/181",
-        "rationale": "That compares Otters to the total, not to Bears."
+        "text": "13/137",
+        "rationale": "That compares Fri to the total, not to Tue."
       },
       {
         "id": "B",
-        "text": "27/23",
-        "rationale": "The ratio is in the wrong order."
+        "text": "−38/51",
+        "rationale": "A ratio is a quotient, not a difference over a value."
       },
       {
         "id": "C",
-        "text": "23/27",
+        "text": "13/51",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-4/27",
-        "rationale": "A ratio is a quotient, not a difference over a value."
+        "text": "51/13",
+        "rationale": "The ratio is in the wrong order."
       }
     ],
     "correct_choice": "C",
-    "explanation": "46:54 = 23:27, i.e. 23/27.",
+    "explanation": "13:51 = 13:51, i.e. 13/51.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -46,36 +46,36 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Points scored",
+        "caption": "Daily ticket sales",
         "headers": [
-          "Team",
-          "Points scored"
+          "Day",
+          "Tickets sold"
         ],
         "rows": [
           [
-            "Hawks",
+            "Mon",
+            "32"
+          ],
+          [
+            "Tue",
+            "51"
+          ],
+          [
+            "Wed",
+            "27"
+          ],
+          [
+            "Thu",
+            "14"
+          ],
+          [
+            "Fri",
             "13"
-          ],
-          [
-            "Bears",
-            "54"
-          ],
-          [
-            "Otters",
-            "46"
-          ],
-          [
-            "Lynx",
-            "16"
-          ],
-          [
-            "Wolves",
-            "52"
           ]
         ]
       }
     },
-    "answer_verification": "46/54"
+    "answer_verification": "13/51"
   },
   {
     "question_id": "act-math-data-analysis-hard-q02",
@@ -89,31 +89,1141 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, how many more tickets than the mean per day were recorded for Thu?",
+    "prompt": "A sixth team is to be added to the table. How many points must it have so that the mean for all 6 teams is 42?",
     "choices": [
       {
         "id": "A",
-        "text": "55",
-        "rationale": "That is the value itself, not its excess over the mean."
+        "text": "15",
+        "rationale": "Use 6 rows after the addition, not 5."
       },
       {
         "id": "B",
-        "text": "37",
-        "rationale": "That is the mean, not the amount above it."
+        "text": "42",
+        "rationale": "The new value must pull the mean up; it is larger than the target mean."
       },
       {
         "id": "C",
-        "text": "18",
+        "text": "57",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "33",
-        "rationale": "This compares to the least value, not the mean."
+        "text": "252",
+        "rationale": "That is the required total, not the added value."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Mean = 185 ÷ 5 = 37; 55 − 37 = 18.",
+    "explanation": "Needed total = 42 × 6 = 252; minus the current total 195 gives 57.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "mean",
+      "family:da_mean_from_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Points scored",
+        "headers": [
+          "Team",
+          "Points scored"
+        ],
+        "rows": [
+          [
+            "Hawks",
+            "57"
+          ],
+          [
+            "Bears",
+            "20"
+          ],
+          [
+            "Otters",
+            "53"
+          ],
+          [
+            "Lynx",
+            "38"
+          ],
+          [
+            "Wolves",
+            "27"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "mean=39;val=57"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q03",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of points for 5 teams in 2021 and 2022 (a total of 262 in 2021 and 281 in 2022). Which team had the greatest percent increase in points from 2021 to 2022?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Otters",
+        "rationale": "Otters changed by about 9%."
+      },
+      {
+        "id": "B",
+        "text": "Lynx",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Bears",
+        "rationale": "Bears changed by about 21%."
+      },
+      {
+        "id": "D",
+        "text": "Hawks",
+        "rationale": "Hawks changed by about −31%."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Percent change = (new − old)/old; Lynx: 21/22 ≈ 95%, the greatest.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:da_two_year"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Points scored, 2021 and 2022",
+        "headers": [
+          "Team",
+          "2021",
+          "2022"
+        ],
+        "rows": [
+          [
+            "Hawks",
+            "36",
+            "25"
+          ],
+          [
+            "Bears",
+            "66",
+            "80"
+          ],
+          [
+            "Otters",
+            "79",
+            "86"
+          ],
+          [
+            "Lynx",
+            "22",
+            "43"
+          ],
+          [
+            "Wolves",
+            "59",
+            "47"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Lynx"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q04",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "graphs",
+    "prompt": "The values in the table follow a linear relationship. Which equation gives the second quantity y in terms of the first quantity x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = 3x",
+        "rationale": "The relationship has a nonzero starting value; check x = 0."
+      },
+      {
+        "id": "B",
+        "text": "y = 33x + 3",
+        "rationale": "The slope and the constant are swapped."
+      },
+      {
+        "id": "C",
+        "text": "y = 3x + 36",
+        "rationale": "36 is y when x = 1, not when x = 0."
+      },
+      {
+        "id": "D",
+        "text": "y = 3x + 33",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Between rows, y changes by 3 per unit of x, so the rate is 3; then 36 = 3·1 + b gives b = 33.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "linear",
+      "family:da_rate_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Recorded values",
+        "headers": [
+          "Minutes",
+          "Gallons pumped"
+        ],
+        "rows": [
+          [
+            "1",
+            "36"
+          ],
+          [
+            "2",
+            "39"
+          ],
+          [
+            "4",
+            "45"
+          ],
+          [
+            "5",
+            "48"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "y=3x+33"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q05",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of tickets recorded for 5 days, 279 in all. Which of the following statements is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Thu accounts for more than half of the total tickets.",
+        "rationale": "77 is less than half of 279."
+      },
+      {
+        "id": "B",
+        "text": "Exactly 2 of the days recorded more tickets than the mean.",
+        "rationale": "The mean is 55.8; count the values above it: 3."
+      },
+      {
+        "id": "C",
+        "text": "Exactly 3 of the days recorded more tickets than the mean.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The median number of tickets equals the mean.",
+        "rationale": "The median is 60 and the mean is 55.8."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The mean is 279/5 = 55.8; the values above it are Tue, Wed, Thu (3 of them).",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "data",
+      "table",
+      "statement",
+      "family:da_statement"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Daily ticket sales",
+        "headers": [
+          "Day",
+          "Tickets sold"
+        ],
+        "rows": [
+          [
+            "Mon",
+            "20"
+          ],
+          [
+            "Tue",
+            "73"
+          ],
+          [
+            "Wed",
+            "60"
+          ],
+          [
+            "Thu",
+            "77"
+          ],
+          [
+            "Fri",
+            "49"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "statement"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q06",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table groups 38 members by age. Approximately what percent of the members fall in the 10–14 interval?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8%",
+        "rationale": "That is the count, not a percent."
+      },
+      {
+        "id": "B",
+        "text": "27%",
+        "rationale": "Divide by the total 38, not the rest."
+      },
+      {
+        "id": "C",
+        "text": "21%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "47%",
+        "rationale": "That is the cumulative percent up to this interval."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "8/38 × 100 ≈ 21%.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "table",
+      "histogram",
+      "percent",
+      "family:da_interval_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Age",
+          "Number of members"
+        ],
+        "rows": [
+          [
+            "0–4",
+            "4"
+          ],
+          [
+            "5–9",
+            "6"
+          ],
+          [
+            "10–14",
+            "8"
+          ],
+          [
+            "15–19",
+            "14"
+          ],
+          [
+            "20–24",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "8/38"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q07",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the growth, in centimeters, of each of 5 plants, in two parts. The values add up to 529. Approximately what percent of the sum of all the values in the table is in the “Week 1” column?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "257%",
+        "rationale": "That is a count, not a percent."
+      },
+      {
+        "id": "B",
+        "text": "49%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "51%",
+        "rationale": "That is the share of the “Week 2” column."
+      },
+      {
+        "id": "D",
+        "text": "94%",
+        "rationale": "Divide by the grand total, not the other column."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "257/(257 + 272) × 100 ≈ 49%.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "two-series",
+      "family:da_two_series"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Growth (cm)",
+        "headers": [
+          "Plant",
+          "Week 1",
+          "Week 2"
+        ],
+        "rows": [
+          [
+            "A",
+            "39",
+            "75"
+          ],
+          [
+            "B",
+            "73",
+            "65"
+          ],
+          [
+            "C",
+            "68",
+            "44"
+          ],
+          [
+            "D",
+            "67",
+            "32"
+          ],
+          [
+            "E",
+            "10",
+            "56"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "s1=257,s2=272"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q08",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "Based on the table, what is the ratio of millimeters of rain for Apr to millimeters of rain for Jan?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16/179",
+        "rationale": "That compares Apr to the total, not to Jan."
+      },
+      {
+        "id": "B",
+        "text": "8/19",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "19/8",
+        "rationale": "The ratio is in the wrong order."
+      },
+      {
+        "id": "D",
+        "text": "−11/19",
+        "rationale": "A ratio is a quotient, not a difference over a value."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "16:38 = 8:19, i.e. 8/19.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "ratio",
+      "family:da_read"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly rainfall",
+        "headers": [
+          "Month",
+          "Rainfall (mm)"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "38"
+          ],
+          [
+            "Feb",
+            "49"
+          ],
+          [
+            "Mar",
+            "50"
+          ],
+          [
+            "Apr",
+            "16"
+          ],
+          [
+            "May",
+            "26"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "16/38"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q09",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "Based on the table, how many more bikes than the mean per store were recorded for Central?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "35",
+        "rationale": "That is the mean, not the amount above it."
+      },
+      {
+        "id": "B",
+        "text": "33",
+        "rationale": "This compares to the least value, not the mean."
+      },
+      {
+        "id": "C",
+        "text": "19",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "54",
+        "rationale": "That is the value itself, not its excess over the mean."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Mean = 175 ÷ 5 = 35; 54 − 35 = 19.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "mean",
+      "family:da_mean_from_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store",
+        "headers": [
+          "Store",
+          "Bikes sold"
+        ],
+        "rows": [
+          [
+            "North",
+            "38"
+          ],
+          [
+            "South",
+            "40"
+          ],
+          [
+            "East",
+            "21"
+          ],
+          [
+            "West",
+            "22"
+          ],
+          [
+            "Central",
+            "54"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "mean=35;val=19"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q10",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of bikes for 5 stores in 2021 and 2022 (a total of 263 in 2021 and 250 in 2022). Which store had the greatest percent increase in bikes from 2021 to 2022?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "West",
+        "rationale": "West changed by about −10%."
+      },
+      {
+        "id": "B",
+        "text": "East",
+        "rationale": "East changed by about −44%."
+      },
+      {
+        "id": "C",
+        "text": "North",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "South",
+        "rationale": "South changed by about 23%, the largest raw increase but not the largest percent increase."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Percent change = (new − old)/old; North: 13/53 ≈ 25%, the greatest.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:da_two_year"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store, 2021 and 2022",
+        "headers": [
+          "Store",
+          "2021",
+          "2022"
+        ],
+        "rows": [
+          [
+            "North",
+            "53",
+            "66"
+          ],
+          [
+            "South",
+            "74",
+            "91"
+          ],
+          [
+            "East",
+            "36",
+            "20"
+          ],
+          [
+            "West",
+            "49",
+            "44"
+          ],
+          [
+            "Central",
+            "51",
+            "29"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "North"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q11",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "graphs",
+    "prompt": "The values in the table follow a linear relationship. Which equation gives the second quantity y in terms of the first quantity x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = 15x + 38",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "y = 15x",
+        "rationale": "The relationship has a nonzero starting value; check x = 0."
+      },
+      {
+        "id": "C",
+        "text": "y = 15x + 98",
+        "rationale": "98 is y when x = 4, not when x = 0."
+      },
+      {
+        "id": "D",
+        "text": "y = 38x + 15",
+        "rationale": "The slope and the constant are swapped."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Between rows, y changes by 15 per unit of x, so the rate is 15; then 98 = 15·4 + b gives b = 38.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "linear",
+      "family:da_rate_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Recorded values",
+        "headers": [
+          "Number of items",
+          "Cost (dollars)"
+        ],
+        "rows": [
+          [
+            "4",
+            "98"
+          ],
+          [
+            "5",
+            "113"
+          ],
+          [
+            "6",
+            "128"
+          ],
+          [
+            "8",
+            "158"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "y=15x+38"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q12",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of centimeters recorded for 5 plants, 170 in all. Which of the following statements is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The median number of centimeters equals the mean.",
+        "rationale": "The median is 23 and the mean is 34.0."
+      },
+      {
+        "id": "B",
+        "text": "Exactly 3 of the plants recorded more centimeters than the mean.",
+        "rationale": "The mean is 34.0; count the values above it: 2."
+      },
+      {
+        "id": "C",
+        "text": "Exactly 2 of the plants recorded more centimeters than the mean.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "C accounts for more than half of the total centimeters.",
+        "rationale": "66 is less than half of 170."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The mean is 170/5 = 34.0; the values above it are B, C (2 of them).",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "data",
+      "table",
+      "statement",
+      "family:da_statement"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Plant heights",
+        "headers": [
+          "Plant",
+          "Height (cm)"
+        ],
+        "rows": [
+          [
+            "A",
+            "22"
+          ],
+          [
+            "B",
+            "38"
+          ],
+          [
+            "C",
+            "66"
+          ],
+          [
+            "D",
+            "21"
+          ],
+          [
+            "E",
+            "23"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "statement"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q13",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table groups 54 commuters by minutes. Approximately what percent of the commuters fall in the 0–9 interval?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10%",
+        "rationale": "Divide by the total 54, not the rest."
+      },
+      {
+        "id": "B",
+        "text": "16%",
+        "rationale": "That is the cumulative percent up to this interval."
+      },
+      {
+        "id": "C",
+        "text": "5%",
+        "rationale": "That is the count, not a percent."
+      },
+      {
+        "id": "D",
+        "text": "9%",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "5/54 × 100 ≈ 9%.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "table",
+      "histogram",
+      "percent",
+      "family:da_interval_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Minutes",
+          "Number of commuters"
+        ],
+        "rows": [
+          [
+            "0–9",
+            "5"
+          ],
+          [
+            "10–19",
+            "11"
+          ],
+          [
+            "20–29",
+            "14"
+          ],
+          [
+            "30–39",
+            "11"
+          ],
+          [
+            "40–49",
+            "13"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "5/54"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q14",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the rainfall, in millimeters, in each of 5 months, in two parts. The values add up to 440. What is the mean of the “By day” values minus the mean of the “By night” values?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "49.8",
+        "rationale": "That is the mean of one column, not the difference."
+      },
+      {
+        "id": "B",
+        "text": "11.6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "58",
+        "rationale": "Divide the difference in totals by 5."
+      },
+      {
+        "id": "D",
+        "text": "−11.6",
+        "rationale": "The order of subtraction is reversed."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The two means are 249/5 and 191/5. Their difference is (249 − 191)/5 = 11.6.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "two-series",
+      "family:da_two_series"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Monthly rainfall",
+        "headers": [
+          "Month",
+          "By day",
+          "By night"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "40",
+            "29"
+          ],
+          [
+            "Feb",
+            "27",
+            "78"
+          ],
+          [
+            "Mar",
+            "41",
+            "28"
+          ],
+          [
+            "Apr",
+            "73",
+            "40"
+          ],
+          [
+            "May",
+            "68",
+            "16"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "s1=249,s2=191"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q15",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "Based on the table, what is the ratio of tickets for Fri to tickets for Tue?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5/13",
+        "rationale": "A ratio is a quotient, not a difference over a value."
+      },
+      {
+        "id": "B",
+        "text": "13/18",
+        "rationale": "The ratio is in the wrong order."
+      },
+      {
+        "id": "C",
+        "text": "18/13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "54/217",
+        "rationale": "That compares Fri to the total, not to Tue."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "54:39 = 18:13, i.e. 18/13.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "ratio",
+      "family:da_read"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Daily ticket sales",
+        "headers": [
+          "Day",
+          "Tickets sold"
+        ],
+        "rows": [
+          [
+            "Mon",
+            "31"
+          ],
+          [
+            "Tue",
+            "39"
+          ],
+          [
+            "Wed",
+            "48"
+          ],
+          [
+            "Thu",
+            "45"
+          ],
+          [
+            "Fri",
+            "54"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "54/39"
+  },
+  {
+    "question_id": "act-math-data-analysis-hard-q16",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "data_analysis",
+    "lesson_id": "act-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "Based on the table, how many more tickets than the mean per day were recorded for Mon?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "58",
+        "rationale": "That is the value itself, not its excess over the mean."
+      },
+      {
+        "id": "B",
+        "text": "34",
+        "rationale": "This compares to the least value, not the mean."
+      },
+      {
+        "id": "C",
+        "text": "38",
+        "rationale": "That is the mean, not the amount above it."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Mean = 190 ÷ 5 = 38; 58 − 38 = 20.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -132,31 +1242,31 @@
         "rows": [
           [
             "Mon",
-            "22"
+            "58"
           ],
           [
             "Tue",
-            "43"
+            "56"
           ],
           [
             "Wed",
-            "32"
+            "24"
           ],
           [
             "Thu",
-            "55"
+            "27"
           ],
           [
             "Fri",
-            "33"
+            "25"
           ]
         ]
       }
     },
-    "answer_verification": "mean=37;val=18"
+    "answer_verification": "mean=38;val=20"
   },
   {
-    "question_id": "act-math-data-analysis-hard-q03",
+    "question_id": "act-math-data-analysis-hard-q17",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -167,31 +1277,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of tickets for 5 days in 2021 and 2022 (a total of 255 in 2021 and 236 in 2022). Which day had the greatest percent increase in tickets from 2021 to 2022?",
+    "prompt": "The table shows the number of tickets for 5 days in 2021 and 2022 (a total of 276 in 2021 and 298 in 2022). Which day had the greatest percent increase in tickets from 2021 to 2022?",
     "choices": [
       {
         "id": "A",
-        "text": "Tue",
-        "rationale": "Tue changed by about −4%."
+        "text": "Mon",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Mon",
-        "rationale": "Mon changed by about −42%."
+        "text": "Tue",
+        "rationale": "Tue changed by about 30%, the largest raw increase but not the largest percent increase."
       },
       {
         "id": "C",
         "text": "Thu",
-        "rationale": "Correct."
+        "rationale": "Thu changed by about −3%."
       },
       {
         "id": "D",
         "text": "Wed",
-        "rationale": "Wed changed by about −28%."
+        "rationale": "Wed changed by about −16%."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Percent change = (new − old)/old; Thu: 25/52 ≈ 48%, the greatest.",
+    "correct_choice": "A",
+    "explanation": "Percent change = (new − old)/old; Mon: 9/27 ≈ 33%, the greatest.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -211,1143 +1321,33 @@
         "rows": [
           [
             "Mon",
-            "45",
-            "26"
+            "27",
+            "36"
           ],
           [
             "Tue",
-            "72",
-            "69"
-          ],
-          [
-            "Wed",
-            "60",
-            "43"
-          ],
-          [
-            "Thu",
-            "52",
-            "77"
-          ],
-          [
-            "Fri",
-            "26",
-            "21"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Thu"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q04",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "graphs",
-    "prompt": "The values in the table follow a linear relationship. Which equation gives the second quantity y in terms of the first quantity x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = 35x + 80",
-        "rationale": "80 is y when x = 2, not when x = 0."
-      },
-      {
-        "id": "B",
-        "text": "y = 35x",
-        "rationale": "The relationship has a nonzero starting value; check x = 0."
-      },
-      {
-        "id": "C",
-        "text": "y = 35x + 10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "y = 10x + 35",
-        "rationale": "The slope and the constant are swapped."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Between rows, y changes by 35 per unit of x, so the rate is 35; then 80 = 35·2 + b gives b = 10.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "linear",
-      "family:da_rate_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Recorded values",
-        "headers": [
-          "Minutes",
-          "Gallons pumped"
-        ],
-        "rows": [
-          [
-            "2",
-            "80"
-          ],
-          [
-            "4",
-            "150"
-          ],
-          [
-            "5",
-            "185"
-          ],
-          [
-            "7",
-            "255"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "y=35x+10"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q05",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of tickets recorded for 5 days, 301 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Exactly 2 of the days recorded more tickets than the mean.",
-        "rationale": "The mean is 60.2; count the values above it: 3."
-      },
-      {
-        "id": "B",
-        "text": "The median number of tickets equals the mean.",
-        "rationale": "The median is 73 and the mean is 60.2."
-      },
-      {
-        "id": "C",
-        "text": "Tue accounts for more than half of the total tickets.",
-        "rationale": "82 is less than half of 301."
-      },
-      {
-        "id": "D",
-        "text": "Exactly 3 of the days recorded more tickets than the mean.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The mean is 301/5 = 60.2; the values above it are Tue, Wed, Thu (3 of them).",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Daily ticket sales",
-        "headers": [
-          "Day",
-          "Tickets sold"
-        ],
-        "rows": [
-          [
-            "Mon",
-            "38"
-          ],
-          [
-            "Tue",
-            "82"
-          ],
-          [
-            "Wed",
-            "73"
-          ],
-          [
-            "Thu",
-            "79"
-          ],
-          [
-            "Fri",
-            "29"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "statement"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q06",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table groups 59 students by score. Approximately what percent of the students fall in the 115–119 interval?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "81%",
-        "rationale": "That is the cumulative percent up to this interval."
-      },
-      {
-        "id": "B",
-        "text": "26%",
-        "rationale": "Divide by the total 59, not the rest."
-      },
-      {
-        "id": "C",
-        "text": "20%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "12%",
-        "rationale": "That is the count, not a percent."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "12/59 × 100 ≈ 20%.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "histogram",
-      "percent",
-      "family:da_interval_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Score",
-          "Number of students"
-        ],
-        "rows": [
-          [
-            "100–104",
-            "14"
-          ],
-          [
-            "105–109",
-            "9"
-          ],
-          [
-            "110–114",
-            "13"
-          ],
-          [
-            "115–119",
-            "12"
-          ],
-          [
-            "120–124",
-            "11"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "12/59"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q07",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows millimeters of rain for 5 months split into online and in store (376 in all). How much greater is the mean online value than the mean in store value? (A negative answer means it is smaller.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40",
-        "rationale": "Divide the difference in totals by 5."
-      },
-      {
-        "id": "B",
-        "text": "-8",
-        "rationale": "The order of subtraction is reversed."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "41.6",
-        "rationale": "That is the mean of one column, not the difference."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Mean online = 208/5, mean in store = 168/5; difference = (208 − 168)/5 = 8.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "two-series",
-      "family:da_two_series"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly rainfall by online and in store",
-        "headers": [
-          "Month",
-          "Online",
-          "In store"
-        ],
-        "rows": [
-          [
-            "Jan",
-            "30",
-            "20"
-          ],
-          [
-            "Feb",
-            "32",
-            "13"
-          ],
-          [
-            "Mar",
-            "65",
-            "38"
-          ],
-          [
-            "Apr",
-            "29",
-            "17"
-          ],
-          [
-            "May",
-            "52",
-            "80"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "s1=208,s2=168"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q08",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "Based on the table, what is the ratio of tickets for Wed to tickets for Tue?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "51/56",
-        "rationale": "The ratio is in the wrong order."
-      },
-      {
-        "id": "B",
-        "text": "8/33",
-        "rationale": "That compares Wed to the total, not to Tue."
-      },
-      {
-        "id": "C",
-        "text": "5/51",
-        "rationale": "A ratio is a quotient, not a difference over a value."
-      },
-      {
-        "id": "D",
-        "text": "56/51",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "56:51 = 56:51, i.e. 56/51.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "ratio",
-      "family:da_read"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Daily ticket sales",
-        "headers": [
-          "Day",
-          "Tickets sold"
-        ],
-        "rows": [
-          [
-            "Mon",
-            "26"
-          ],
-          [
-            "Tue",
-            "51"
-          ],
-          [
-            "Wed",
-            "56"
-          ],
-          [
-            "Thu",
-            "48"
-          ],
-          [
-            "Fri",
-            "50"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "56/51"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q09",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "A sixth team is to be added to the table. How many points must it have so that the mean for all 6 teams is 38?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "228",
-        "rationale": "That is the required total, not the added value."
-      },
-      {
-        "id": "B",
-        "text": "38",
-        "rationale": "The new value must pull the mean up; it is larger than the target mean."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Use 6 rows after the addition, not 5."
-      },
-      {
-        "id": "D",
-        "text": "43",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Needed total = 38 × 6 = 228; minus the current total 185 gives 43.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "mean",
-      "family:da_mean_from_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Points scored",
-        "headers": [
-          "Team",
-          "Points scored"
-        ],
-        "rows": [
-          [
-            "Hawks",
-            "39"
-          ],
-          [
-            "Bears",
-            "27"
-          ],
-          [
-            "Otters",
-            "20"
-          ],
-          [
-            "Lynx",
-            "39"
-          ],
-          [
-            "Wolves",
-            "60"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "mean=37;val=43"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q10",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of tickets for 5 days in 2023 and 2024 (a total of 184 in 2023 and 210 in 2024). Which day had the greatest percent increase in tickets from 2023 to 2024?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Tue",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Thu",
-        "rationale": "Thu changed by about −75%."
-      },
-      {
-        "id": "C",
-        "text": "Mon",
-        "rationale": "Mon changed by about 33%."
-      },
-      {
-        "id": "D",
-        "text": "Wed",
-        "rationale": "Wed changed by about 16%."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Percent change = (new − old)/old; Tue: 22/48 ≈ 46%, the greatest.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:da_two_year"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Daily ticket sales, 2023 and 2024",
-        "headers": [
-          "Day",
-          "2023",
-          "2024"
-        ],
-        "rows": [
-          [
-            "Mon",
-            "58",
-            "77"
-          ],
-          [
-            "Tue",
-            "48",
-            "70"
-          ],
-          [
-            "Wed",
-            "38",
-            "44"
-          ],
-          [
-            "Thu",
-            "20",
-            "5"
-          ],
-          [
-            "Fri",
-            "20",
-            "14"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Tue"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q11",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "graphs",
-    "prompt": "The values in the table follow a linear relationship. Which equation gives the second quantity y in terms of the first quantity x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = 50x + 111",
-        "rationale": "111 is y when x = 2, not when x = 0."
-      },
-      {
-        "id": "B",
-        "text": "y = 50x",
-        "rationale": "The relationship has a nonzero starting value; check x = 0."
-      },
-      {
-        "id": "C",
-        "text": "y = 11x + 50",
-        "rationale": "The slope and the constant are swapped."
-      },
-      {
-        "id": "D",
-        "text": "y = 50x + 11",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Between rows, y changes by 50 per unit of x, so the rate is 50; then 111 = 50·2 + b gives b = 11.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "linear",
-      "family:da_rate_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Recorded values",
-        "headers": [
-          "Minutes",
-          "Gallons pumped"
-        ],
-        "rows": [
-          [
-            "2",
-            "111"
-          ],
-          [
-            "5",
-            "261"
-          ],
-          [
-            "8",
-            "411"
-          ],
-          [
-            "9",
-            "461"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "y=50x+11"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q12",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of centimeters recorded for 5 plants, 276 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "D accounts for more than half of the total centimeters.",
-        "rationale": "70 is less than half of 276."
-      },
-      {
-        "id": "B",
-        "text": "Exactly 2 of the plants recorded more centimeters than the mean.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The median number of centimeters equals the mean.",
-        "rationale": "The median is 53 and the mean is 55.2."
-      },
-      {
-        "id": "D",
-        "text": "Exactly 3 of the plants recorded more centimeters than the mean.",
-        "rationale": "The mean is 55.2; count the values above it: 2."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The mean is 276/5 = 55.2; the values above it are B, D (2 of them).",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Plant heights",
-        "headers": [
-          "Plant",
-          "Height (cm)"
-        ],
-        "rows": [
-          [
-            "A",
-            "39"
-          ],
-          [
-            "B",
-            "65"
-          ],
-          [
-            "C",
-            "49"
-          ],
-          [
-            "D",
-            "70"
-          ],
-          [
-            "E",
-            "53"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "statement"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q13",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table groups 31 members by age. Approximately what percent of the members fall in the 50–69 interval?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "65%",
-        "rationale": "That is the cumulative percent up to this interval."
-      },
-      {
-        "id": "B",
-        "text": "6%",
-        "rationale": "That is the count, not a percent."
-      },
-      {
-        "id": "C",
-        "text": "24%",
-        "rationale": "Divide by the total 31, not the rest."
-      },
-      {
-        "id": "D",
-        "text": "19%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "6/31 × 100 ≈ 19%.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "histogram",
-      "percent",
-      "family:da_interval_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Age",
-          "Number of members"
-        ],
-        "rows": [
-          [
-            "10–29",
-            "4"
-          ],
-          [
-            "30–49",
-            "10"
-          ],
-          [
-            "50–69",
-            "6"
-          ],
-          [
-            "70–89",
-            "2"
-          ],
-          [
-            "90–109",
-            "9"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "6/31"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q14",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows bikes for 5 stores split into year 1 and year 2 (417 in all). How much greater is the mean year 1 value than the mean year 2 value? (A negative answer means it is smaller.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "29.6",
-        "rationale": "That is the mean of one column, not the difference."
-      },
-      {
-        "id": "B",
-        "text": "-24.2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "24.2",
-        "rationale": "The order of subtraction is reversed."
-      },
-      {
-        "id": "D",
-        "text": "-121",
-        "rationale": "Divide the difference in totals by 5."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Mean year 1 = 148/5, mean year 2 = 269/5; difference = (148 − 269)/5 = -121/5.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "two-series",
-      "family:da_two_series"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store by year 1 and year 2",
-        "headers": [
-          "Store",
-          "Year 1",
-          "Year 2"
-        ],
-        "rows": [
-          [
-            "North",
-            "20",
-            "52"
-          ],
-          [
-            "South",
-            "13",
-            "70"
-          ],
-          [
-            "East",
-            "60",
-            "58"
-          ],
-          [
-            "West",
-            "41",
-            "21"
-          ],
-          [
-            "Central",
-            "14",
-            "68"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "s1=148,s2=269"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q15",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "Based on the table, what is the ratio of millimeters of rain for Mar to millimeters of rain for Apr?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "56/197",
-        "rationale": "That compares Mar to the total, not to Apr."
-      },
-      {
-        "id": "B",
-        "text": "19/9",
-        "rationale": "A ratio is a quotient, not a difference over a value."
-      },
-      {
-        "id": "C",
-        "text": "28/9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "9/28",
-        "rationale": "The ratio is in the wrong order."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "56:18 = 28:9, i.e. 28/9.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "ratio",
-      "family:da_read"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly rainfall",
-        "headers": [
-          "Month",
-          "Rainfall (mm)"
-        ],
-        "rows": [
-          [
-            "Jan",
-            "54"
-          ],
-          [
-            "Feb",
-            "54"
-          ],
-          [
-            "Mar",
-            "56"
-          ],
-          [
-            "Apr",
-            "18"
-          ],
-          [
-            "May",
-            "15"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "56/18"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q16",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "A sixth store is to be added to the table. How many bikes must it have so that the mean for all 6 stores is 44?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "44",
-        "rationale": "The new value must pull the mean up; it is larger than the target mean."
-      },
-      {
-        "id": "B",
-        "text": "69",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "25",
-        "rationale": "Use 6 rows after the addition, not 5."
-      },
-      {
-        "id": "D",
-        "text": "264",
-        "rationale": "That is the required total, not the added value."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Needed total = 44 × 6 = 264; minus the current total 195 gives 69.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "mean",
-      "family:da_mean_from_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store",
-        "headers": [
-          "Store",
-          "Bikes sold"
-        ],
-        "rows": [
-          [
-            "North",
-            "49"
-          ],
-          [
-            "South",
-            "43"
-          ],
-          [
-            "East",
-            "46"
-          ],
-          [
-            "West",
-            "33"
-          ],
-          [
-            "Central",
-            "24"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "mean=39;val=69"
-  },
-  {
-    "question_id": "act-math-data-analysis-hard-q17",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "data_analysis",
-    "lesson_id": "act-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of centimeters for 5 plants in 2021 and 2022 (a total of 321 in 2021 and 318 in 2022). Which plant had the greatest percent increase in centimeters from 2021 to 2022?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "C",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "B",
-        "rationale": "B changed by about −7%."
-      },
-      {
-        "id": "C",
-        "text": "D",
-        "rationale": "D changed by about −21%."
-      },
-      {
-        "id": "D",
-        "text": "A",
-        "rationale": "A changed by about 7%."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Percent change = (new − old)/old; C: 10/68 ≈ 15%, the greatest.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:da_two_year"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Plant heights, 2021 and 2022",
-        "headers": [
-          "Plant",
-          "2021",
-          "2022"
-        ],
-        "rows": [
-          [
-            "A",
-            "68",
-            "73"
-          ],
-          [
-            "B",
-            "71",
-            "66"
-          ],
-          [
-            "C",
-            "68",
-            "78"
-          ],
-          [
-            "D",
-            "48",
-            "38"
-          ],
-          [
-            "E",
             "66",
-            "63"
+            "86"
+          ],
+          [
+            "Wed",
+            "56",
+            "47"
+          ],
+          [
+            "Thu",
+            "59",
+            "57"
+          ],
+          [
+            "Fri",
+            "68",
+            "72"
           ]
         ]
       }
     },
-    "answer_verification": "C"
+    "answer_verification": "Mon"
   },
   {
     "question_id": "act-math-data-analysis-hard-q18",
@@ -1365,27 +1365,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "y = 18x + 50",
-        "rationale": "The slope and the constant are swapped."
-      },
-      {
-        "id": "B",
-        "text": "y = 50x",
+        "text": "y = 25x",
         "rationale": "The relationship has a nonzero starting value; check x = 0."
       },
       {
+        "id": "B",
+        "text": "y = 25x + 64",
+        "rationale": "64 is y when x = 1, not when x = 0."
+      },
+      {
         "id": "C",
-        "text": "y = 50x + 68",
-        "rationale": "68 is y when x = 1, not when x = 0."
+        "text": "y = 25x + 39",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "y = 50x + 18",
-        "rationale": "Correct."
+        "text": "y = 39x + 25",
+        "rationale": "The slope and the constant are swapped."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Between rows, y changes by 50 per unit of x, so the rate is 50; then 68 = 50·1 + b gives b = 18.",
+    "correct_choice": "C",
+    "explanation": "Between rows, y changes by 25 per unit of x, so the rate is 25; then 64 = 25·1 + b gives b = 39.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -1398,30 +1398,30 @@
       "table": {
         "caption": "Recorded values",
         "headers": [
-          "Minutes",
-          "Gallons pumped"
+          "Time (hours)",
+          "Distance (miles)"
         ],
         "rows": [
           [
             "1",
-            "68"
-          ],
-          [
-            "3",
-            "168"
+            "64"
           ],
           [
             "5",
-            "268"
+            "164"
+          ],
+          [
+            "6",
+            "189"
           ],
           [
             "7",
-            "368"
+            "214"
           ]
         ]
       }
     },
-    "answer_verification": "y=50x+18"
+    "answer_verification": "y=25x+39"
   },
   {
     "question_id": "act-math-data-analysis-hard-q19",
@@ -1435,31 +1435,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of centimeters recorded for 5 plants, 313 in all. Which of the following statements is supported by the data?",
+    "prompt": "The table shows the number of tickets recorded for 5 days, 248 in all. Which of the following statements is supported by the data?",
     "choices": [
       {
         "id": "A",
-        "text": "C accounts for more than half of the total centimeters.",
-        "rationale": "86 is less than half of 313."
+        "text": "Exactly 3 of the days recorded more tickets than the mean.",
+        "rationale": "The mean is 49.6; count the values above it: 2."
       },
       {
         "id": "B",
-        "text": "The median number of centimeters equals the mean.",
-        "rationale": "The median is 69 and the mean is 62.6."
+        "text": "Mon accounts for more than half of the total tickets.",
+        "rationale": "86 is less than half of 248."
       },
       {
         "id": "C",
-        "text": "Exactly 2 of the plants recorded more centimeters than the mean.",
-        "rationale": "The mean is 62.6; count the values above it: 3."
+        "text": "Exactly 2 of the days recorded more tickets than the mean.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Exactly 3 of the plants recorded more centimeters than the mean.",
-        "rationale": "Correct."
+        "text": "The median number of tickets equals the mean.",
+        "rationale": "The median is 33 and the mean is 49.6."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The mean is 313/5 = 62.6; the values above it are A, C, E (3 of them).",
+    "correct_choice": "C",
+    "explanation": "The mean is 248/5 = 49.6; the values above it are Mon, Wed (2 of them).",
     "estimated_time_seconds": 105,
     "tags": [
       "data",
@@ -1470,31 +1470,31 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Plant heights",
+        "caption": "Daily ticket sales",
         "headers": [
-          "Plant",
-          "Height (cm)"
+          "Day",
+          "Tickets sold"
         ],
         "rows": [
           [
-            "A",
-            "69"
-          ],
-          [
-            "B",
-            "54"
-          ],
-          [
-            "C",
+            "Mon",
             "86"
           ],
           [
-            "D",
+            "Tue",
+            "25"
+          ],
+          [
+            "Wed",
+            "74"
+          ],
+          [
+            "Thu",
             "30"
           ],
           [
-            "E",
-            "74"
+            "Fri",
+            "33"
           ]
         ]
       }
@@ -1513,31 +1513,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table groups 40 students by score. Approximately what percent of the students fall in the 70–89 interval?",
+    "prompt": "The table groups 25 commuters by minutes. Approximately what percent of the commuters fall in the 110–114 interval?",
     "choices": [
       {
         "id": "A",
-        "text": "11%",
-        "rationale": "Divide by the total 40, not the rest."
-      },
-      {
-        "id": "B",
-        "text": "70%",
-        "rationale": "That is the cumulative percent up to this interval."
-      },
-      {
-        "id": "C",
-        "text": "10%",
+        "text": "32%",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "4%",
+        "id": "B",
+        "text": "8%",
         "rationale": "That is the count, not a percent."
+      },
+      {
+        "id": "C",
+        "text": "47%",
+        "rationale": "Divide by the total 25, not the rest."
+      },
+      {
+        "id": "D",
+        "text": "52%",
+        "rationale": "That is the cumulative percent up to this interval."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "4/40 × 100 ≈ 10%.",
+    "correct_choice": "A",
+    "explanation": "8/25 × 100 ≈ 32%.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -1551,33 +1551,33 @@
       "table": {
         "caption": "Frequency table",
         "headers": [
-          "Score",
-          "Number of students"
+          "Minutes",
+          "Number of commuters"
         ],
         "rows": [
           [
-            "10–29",
+            "100–104",
+            "2"
+          ],
+          [
+            "105–109",
             "3"
           ],
           [
-            "30–49",
-            "10"
+            "110–114",
+            "8"
           ],
           [
-            "50–69",
-            "11"
+            "115–119",
+            "7"
           ],
           [
-            "70–89",
-            "4"
-          ],
-          [
-            "90–109",
-            "12"
+            "120–124",
+            "5"
           ]
         ]
       }
     },
-    "answer_verification": "4/40"
+    "answer_verification": "8/25"
   }
 ]

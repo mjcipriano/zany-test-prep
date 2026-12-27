@@ -347,3 +347,18 @@ def dedupe_key(prompt: str) -> str:
     s = re.sub(r"[^a-z0-9+\-/]+", " ", s)   # keep letters, digits, + - /
     s = re.sub(r"\s+", " ", s).strip()
     return s
+
+
+_HYPHEN_MINUS = re.compile(r"(?<![\w)\]’”'\".,/−-])(\$?)-(?=\$?\.?\d|√|π|\()")
+
+
+def true_minus(value):
+    """`value` (text, or a list or dict that holds text) with the hyphen before a negative number
+    written as a minus sign: "-7" is "−7" and "$-1" is "−$1". Ranges, words and dates keep theirs."""
+    if isinstance(value, str):
+        return _HYPHEN_MINUS.sub(lambda m: "−" + m.group(1), value)
+    if isinstance(value, list):
+        return [true_minus(v) for v in value]
+    if isinstance(value, dict):
+        return value if value.get("type") == "code" else {k: true_minus(v) for k, v in value.items()}
+    return value

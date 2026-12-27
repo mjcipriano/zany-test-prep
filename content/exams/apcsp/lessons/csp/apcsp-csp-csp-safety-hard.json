@@ -31,6 +31,25 @@
         "worked_example": "A form asks for a full name, home address and Social Security number. This illustrates “personally identifiable information”: data that can be used to identify a specific person."
       },
       {
+        "title": "Plan: person, device or network?",
+        "body": "For an attack, ask how it gets in: by fooling a person, by running on the device, or by sitting on the network. For a defense, ask what it settles: who may log in, who can read a message, or who is at the other end. Then choose among the names in that group.",
+        "key_points": [
+          "Fools a person: phishing. Records what is typed: keylogging. A false Wi-Fi point: rogue access point.",
+          "Symmetric: one shared key locks and unlocks. Public key: one key locks, and a private one unlocks.",
+          "Malware is any harmful program. A virus is malware that copies itself.",
+          "Trap: two passwords are one kind of proof. Multifactor needs two kinds, such as a password and a phone."
+        ]
+      },
+      {
+        "title": "Worked example: a secret over airport Wi-Fi",
+        "body": "Ana wants to send Ben a message that only he can read. They have never met to agree on a key, and Ana is on airport Wi-Fi that may be run by a thief. Which keys are used, by whom, and what does the thief see?",
+        "key_points": [
+          "No shared secret, so symmetric encryption has nothing to start from.",
+          "Two worries: who can read it, and whether the key is really Ben's."
+        ],
+        "worked_example": "1. Ben has two keys. He publishes one and keeps the private one to himself.\n2. Ana gets Ben's public key. A certificate from a certificate authority shows that it is his.\n3. Ana encrypts the message with Ben's public key and sends it.\n4. The thief sees scrambled data. The public key cannot unscramble it.\n5. Ben decrypts it with his private key, which was never sent.\nCheck: had Ana used her own public key, only she could read the message."
+      },
+      {
         "title": "More key ideas",
         "body": "These are easy to mix up, so learn what sets each one apart.",
         "key_points": [

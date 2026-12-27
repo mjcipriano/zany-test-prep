@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "interpolation",
-    "prompt": "Based on Table 1, if the dissolved oxygen concentration had been 3 mg/L, the number of mayfly nymphs would have been closest to:",
+    "prompt": "Based on Table 1, if the length of the string had been 30 cm, the period of the pendulum would have been closest to:",
     "choices": [
       {
         "id": "A",
-        "text": "18 nymphs",
-        "rationale": "Correct. 3 mg/L is halfway from 2 mg/L to 4 mg/L, so the value should be about that far from 10 toward 26."
+        "text": "1.25 s",
+        "rationale": "This is the value for 40 cm, not the intermediate string length asked about."
       },
       {
         "id": "B",
-        "text": "10 nymphs",
-        "rationale": "This is the value for 2 mg/L; the question asks about a dissolved oxygen beyond that row."
+        "text": "1.06 s",
+        "rationale": "Correct. 30 cm is halfway from 20 cm to 40 cm, so the value should be about that far from 0.88 toward 1.25."
       },
       {
         "id": "C",
-        "text": "26 nymphs",
-        "rationale": "This is the value for 4 mg/L, not the intermediate dissolved oxygen asked about."
+        "text": "0.88 s",
+        "rationale": "This is the value for 20 cm; the question asks about a string length beyond that row."
       },
       {
         "id": "D",
-        "text": "34 nymphs",
-        "rationale": "This continues past 4 mg/L instead of staying between the two bracketing rows."
+        "text": "1.44 s",
+        "rationale": "This continues past 40 cm instead of staying between the two bracketing rows."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "3 mg/L lies between 2 mg/L (10) and 4 mg/L (26). Assuming a steady change, 10 + 0.5 × (26 − 10) ≈ 18.",
+    "correct_choice": "B",
+    "explanation": "30 cm lies between 20 cm (0.88) and 40 cm (1.25). Assuming a steady change, 0.88 + 0.5 × (1.25 − 0.88) ≈ 1.06.",
     "estimated_time_seconds": 75,
     "tags": [
       "science",
@@ -45,42 +45,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Dissolved Oxygen and Mayflies",
+      "title": "Pendulum Period",
       "table": {
-        "caption": "Table 1. Number of mayfly nymphs found in stream samples with several dissolved-oxygen levels.",
+        "caption": "Table 1. Period of a pendulum measured at several string lengths.",
         "headers": [
-          "Dissolved oxygen (mg/L)",
-          "Mayfly count (nymphs)"
+          "Length of string (cm)",
+          "Period (s)"
         ],
         "rows": [
           [
-            "2",
-            "10"
+            "20",
+            "0.88"
           ],
           [
-            "4",
-            "26"
+            "40",
+            "1.25"
           ],
           [
-            "6",
-            "47"
+            "60",
+            "1.53"
           ],
           [
-            "8",
-            "74"
+            "80",
+            "1.77"
           ],
           [
-            "10",
-            "106"
+            "100",
+            "1.98"
           ],
           [
-            "12",
-            "144"
+            "120",
+            "2.16"
           ]
         ]
       }
     },
-    "answer_verification": "science:interp;x=3;col=1"
+    "answer_verification": "science:interp;x=30;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-medium-q02",
@@ -94,31 +94,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "interpolation",
-    "prompt": "According to the data in Table 1, at which of the following speed ranges would the heart rate most likely have been 116 beats/min?",
+    "prompt": "According to the data in Table 1, at which of the following distance ranges would the maximum ground motion most likely have been 0.42 mm?",
     "choices": [
       {
         "id": "A",
-        "text": "6 km/h and 8 km/h",
-        "rationale": "Over this range the values run from 126 to 145, which does not include 116 beats/min."
+        "text": "beyond 300 km, outside the range tested",
+        "rationale": "0.42 mm is already bracketed by two listed rows, so no extrapolation is needed."
       },
       {
         "id": "B",
-        "text": "4 km/h and 6 km/h",
-        "rationale": "Correct. 116 beats/min lies between 107 (at 4 km/h) and 126 (at 6 km/h)."
+        "text": "250 km and 300 km",
+        "rationale": "Over this range the values run from 0.35 to 0.26, which does not include 0.42 mm."
       },
       {
         "id": "C",
-        "text": "2 km/h and 4 km/h",
-        "rationale": "Over this range the values run from 87 to 107, which does not include 116 beats/min."
+        "text": "150 km and 200 km",
+        "rationale": "Over this range the values run from 0.75 to 0.49, which does not include 0.42 mm."
       },
       {
         "id": "D",
-        "text": "beyond 12 km/h, outside the range tested",
-        "rationale": "116 beats/min is already bracketed by two listed rows, so no extrapolation is needed."
+        "text": "200 km and 250 km",
+        "rationale": "Correct. 0.42 mm lies between 0.49 (at 200 km) and 0.35 (at 250 km)."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Find the two consecutive rows whose values bracket 116 beats/min: 107 and 126, at 4 km/h and 6 km/h.",
+    "correct_choice": "D",
+    "explanation": "Find the two consecutive rows whose values bracket 0.42 mm: 0.49 and 0.35, at 200 km and 250 km.",
     "estimated_time_seconds": 70,
     "tags": [
       "science",
@@ -128,42 +128,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Exercise Intensity and Heart Rate",
+      "title": "Earthquake Distance and Shaking",
       "table": {
-        "caption": "Table 1. Heart rate of a volunteer walking or running on a treadmill at several speeds.",
+        "caption": "Table 1. Maximum ground motion recorded by seismographs at several distances from an earthquake.",
         "headers": [
-          "Treadmill speed (km/h)",
-          "Heart rate (beats/min)"
+          "Distance from epicenter (km)",
+          "Ground motion (mm)"
         ],
         "rows": [
           [
-            "2",
-            "87"
+            "50",
+            "3.88"
           ],
           [
-            "4",
-            "107"
+            "100",
+            "1.37"
           ],
           [
-            "6",
-            "126"
+            "150",
+            "0.75"
           ],
           [
-            "8",
-            "145"
+            "200",
+            "0.49"
           ],
           [
-            "10",
-            "164"
+            "250",
+            "0.35"
           ],
           [
-            "12",
-            "183"
+            "300",
+            "0.26"
           ]
         ]
       }
     },
-    "answer_verification": "science:target;v=116;col=1"
+    "answer_verification": "science:target;v=0.42;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-medium-q03",
@@ -177,31 +177,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "proportional_reasoning",
-    "prompt": "Based on Table 1, doubling the concentration of the acid from 0.1 mol/L to 0.2 mol/L caused the volume of base needed to have:",
+    "prompt": "According to Table 1, when the light intensity doubled from 200 µmol/m²/s to 400 µmol/m²/s, the rate of photosynthesis:",
     "choices": [
       {
         "id": "A",
-        "text": "decreased to approximately one-fourth of its value",
-        "rationale": "The ratio of the two values is 2.00, which does not match this description."
+        "text": "more than doubled but less than quadrupled",
+        "rationale": "The ratio of the two values is 1.18, which does not match this description."
       },
       {
         "id": "B",
-        "text": "more than doubled but less than quadrupled",
-        "rationale": "The ratio of the two values is 2.00, which does not match this description."
+        "text": "approximately quadrupled",
+        "rationale": "The ratio of the two values is 1.18, which does not match this description."
       },
       {
         "id": "C",
         "text": "approximately doubled",
-        "rationale": "Correct. 31.0 ÷ 15.5 ≈ 2.00."
+        "rationale": "The ratio of the two values is 1.18, which does not match this description."
       },
       {
         "id": "D",
         "text": "increased, but to less than twice its value",
-        "rationale": "The ratio of the two values is 2.00, which does not match this description."
+        "rationale": "Correct. 24.4 ÷ 20.6 ≈ 1.18."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Divide the value at 0.2 mol/L by the value at 0.1 mol/L: 31.0 ÷ 15.5 ≈ 2.00, so the volume of base needed approximately doubled.",
+    "correct_choice": "D",
+    "explanation": "Divide the value at 400 µmol/m²/s by the value at 200 µmol/m²/s: 24.4 ÷ 20.6 ≈ 1.18, so the rate of photosynthesis increased, but to less than twice its value.",
     "estimated_time_seconds": 70,
     "tags": [
       "science",
@@ -211,38 +211,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Acid Concentration and Titration",
+      "title": "Light and Photosynthesis",
       "table": {
-        "caption": "Table 1. Volume of base solution needed to neutralize 25 mL of acid at several acid concentrations.",
+        "caption": "Table 1. Rate of photosynthesis of a water plant at several light intensities.",
         "headers": [
-          "Acid concentration (mol/L)",
-          "Volume of base (mL)"
+          "Light intensity (µmol/m²/s)",
+          "Bubbles per minute (bubbles/min)"
         ],
         "rows": [
           [
-            "0.05",
-            "7.8"
+            "200",
+            "20.6"
           ],
           [
-            "0.1",
-            "15.5"
+            "300",
+            "23.0"
           ],
           [
-            "0.15",
-            "23.3"
+            "400",
+            "24.4"
           ],
           [
-            "0.2",
-            "31.0"
+            "500",
+            "25.4"
           ],
           [
-            "0.25",
-            "38.8"
+            "600",
+            "26.1"
           ]
         ]
       }
     },
-    "answer_verification": "science:double;x1=0.1;x2=0.2;bucket=double"
+    "answer_verification": "science:double;x1=200;x2=400;bucket=inc_lt2"
   },
   {
     "question_id": "act-science-trends-extrapolation-medium-q04",
@@ -256,31 +256,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "Based on Table 1, the largest change in the pitch of the song between neighboring rows occurred between:",
+    "prompt": "According to Table 1, between which two consecutive values of time did the count rate change by the greatest amount?",
     "choices": [
       {
         "id": "A",
-        "text": "30 g and 40 g",
-        "rationale": "The change here is only 0.41 kHz."
+        "text": "The change was the same between every pair of rows",
+        "rationale": "The consecutive changes range from 326 to 1350; they are not equal."
       },
       {
         "id": "B",
-        "text": "The change was the same between every pair of rows",
-        "rationale": "The consecutive changes range from 0.30 to 1.44; they are not equal."
+        "text": "20 min and 30 min",
+        "rationale": "The change here is only 524 counts/min."
       },
       {
         "id": "C",
-        "text": "10 g and 20 g",
-        "rationale": "Correct. The change here is 1.44 kHz, larger than any other consecutive change."
+        "text": "0 min and 10 min",
+        "rationale": "Correct. The change here is 1350 counts/min, larger than any other consecutive change."
       },
       {
         "id": "D",
-        "text": "20 g and 30 g",
-        "rationale": "The change here is only 0.68 kHz."
+        "text": "10 min and 20 min",
+        "rationale": "The change here is only 842 counts/min."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Subtract each value from the next: the changes are 1.44, 0.68, 0.41, 0.30. The largest, 1.44, is between 10 g and 20 g.",
+    "explanation": "Subtract each value from the next: the changes are 1350, 842, 524, 326. The largest, 1350, is between 0 min and 10 min.",
     "estimated_time_seconds": 65,
     "tags": [
       "science",
@@ -290,33 +290,33 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Body Size and Song Pitch",
+      "title": "Radioactive Decay",
       "table": {
-        "caption": "Table 1. Average pitch of the song of several songbird species of different body mass.",
+        "caption": "Table 1. Counts per minute recorded from a radioactive sample at several times.",
         "headers": [
-          "Body mass (g)",
-          "Song pitch (kHz)"
+          "Time (min)",
+          "Counts per minute (counts/min)"
         ],
         "rows": [
           [
+            "0",
+            "3582"
+          ],
+          [
             "10",
-            "5.96"
+            "2232"
           ],
           [
             "20",
-            "4.52"
+            "1390"
           ],
           [
             "30",
-            "3.84"
+            "866"
           ],
           [
             "40",
-            "3.43"
-          ],
-          [
-            "50",
-            "3.13"
+            "540"
           ]
         ]
       }
@@ -335,31 +335,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "Over the entire range of speed shown in Table 1 (20 km/h to 100 km/h), the stopping distance increased by approximately what percent?",
+    "prompt": "According to Table 1, from the first row to the last, the temperature of the water decreased by about what percent of its starting value?",
     "choices": [
       {
         "id": "A",
-        "text": "2188%",
-        "rationale": "This is double the actual percent change."
-      },
-      {
-        "id": "B",
-        "text": "547%",
+        "text": "23%",
         "rationale": "This is half the actual percent change."
       },
       {
+        "id": "B",
+        "text": "92%",
+        "rationale": "This is double the actual percent change."
+      },
+      {
         "id": "C",
-        "text": "1094%",
-        "rationale": "Correct. |93.1 − 7.8| ÷ 7.8 × 100 ≈ 1094%."
+        "text": "46%",
+        "rationale": "Correct. |28.9 − 53.1| ÷ 53.1 × 100 ≈ 46%."
       },
       {
         "id": "D",
-        "text": "92%",
-        "rationale": "This divides the change by the final value (93.1) instead of the starting value (7.8)."
+        "text": "84%",
+        "rationale": "This divides the change by the final value (28.9) instead of the starting value (53.1)."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Percent change = (last − first) ÷ first × 100 = (93.1 − 7.8) ÷ 7.8 × 100 ≈ 1094% increase.",
+    "explanation": "Percent change = (last − first) ÷ first × 100 = (28.9 − 53.1) ÷ 53.1 × 100 ≈ 46% decrease.",
     "estimated_time_seconds": 75,
     "tags": [
       "science",
@@ -369,38 +369,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Speed and Stopping Distance",
+      "title": "Cooling Curve",
       "table": {
-        "caption": "Table 1. Distance needed for a car to stop from several speeds.",
+        "caption": "Table 1. Temperature of hot water in an open cup at several times after pouring.",
         "headers": [
-          "Speed (km/h)",
-          "Stopping distance (m)"
+          "Time since pouring (min)",
+          "Water temperature (°C)"
         ],
         "rows": [
           [
+            "10",
+            "53.1"
+          ],
+          [
+            "15",
+            "43.1"
+          ],
+          [
             "20",
-            "7.8"
+            "36.4"
           ],
           [
-            "40",
-            "21.0"
+            "25",
+            "31.9"
           ],
           [
-            "60",
-            "39.6"
-          ],
-          [
-            "80",
-            "63.7"
-          ],
-          [
-            "100",
-            "93.1"
+            "30",
+            "28.9"
           ]
         ]
       }
     },
-    "answer_verification": "science:pct;x1=20;x2=100;col=1"
+    "answer_verification": "science:pct;x1=10;x2=30;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-medium-q06",
@@ -414,31 +414,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "series_crossing",
-    "prompt": "Between pH 4 and pH 5, the rate of change of the activity of the enzyme for 35°C was approximately how many times the rate of change of the activity of the enzyme for 25°C?",
+    "prompt": "Between 2017 and 2019, the rate of change of the percent of electricity from coal was approximately how many times the rate of change of the percent of electricity from solar?",
     "choices": [
       {
         "id": "A",
-        "text": "0.63",
-        "rationale": "This is the inverse ratio (slower rate divided by faster rate)."
-      },
-      {
-        "id": "B",
-        "text": "1.6",
-        "rationale": "Correct. Both rates share the same ΔpH, so compare the changes: 63 ÷ 40 ≈ 1.6."
-      },
-      {
-        "id": "C",
-        "text": "23",
+        "text": "4",
         "rationale": "This is the difference between the two changes, not their ratio."
       },
       {
-        "id": "D",
-        "text": "3.2",
+        "id": "B",
+        "text": "2.8",
         "rationale": "This doubles the ratio; recheck the division."
+      },
+      {
+        "id": "C",
+        "text": "1.4",
+        "rationale": "Correct. Both rates share the same Δyear, so compare the changes: 14 ÷ 10 ≈ 1.4."
+      },
+      {
+        "id": "D",
+        "text": "0.71",
+        "rationale": "This is the inverse ratio (slower rate divided by faster rate)."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Over the same change in pH, the activity of the enzyme for 35°C changed by 63 and the activity of the enzyme for 25°C by 40; the ratio of the rates is about 1.6.",
+    "correct_choice": "C",
+    "explanation": "Over the same change in year, the percent of electricity from coal changed by 14 and the percent of electricity from solar by 10; the ratio of the rates is about 1.4.",
     "estimated_time_seconds": 80,
     "tags": [
       "science",
@@ -448,44 +448,49 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Enzyme Activity and pH",
+      "title": "Electricity Sources",
       "table": {
-        "caption": "Table 1. Activity of an enzyme in solutions of several pH values. Results are shown for two conditions: 25°C and 35°C.",
+        "caption": "Table 1. Percent of a region's electricity generated from coal and from solar power each year.",
         "headers": [
-          "pH",
-          "Enzyme activity (µmol/min), 25°C",
-          "Enzyme activity (µmol/min), 35°C"
+          "Year",
+          "Coal (%)",
+          "Solar (%)"
         ],
         "rows": [
           [
-            "4",
-            "29",
-            "46"
+            "2015",
+            "63",
+            "11"
           ],
           [
-            "5",
-            "69",
-            "109"
+            "2016",
+            "56",
+            "16"
           ],
           [
-            "6",
-            "80",
-            "126"
+            "2017",
+            "49",
+            "21"
           ],
           [
-            "7",
-            "45",
-            "71"
+            "2018",
+            "42",
+            "26"
           ],
           [
-            "8",
-            "12",
-            "20"
+            "2019",
+            "35",
+            "31"
+          ],
+          [
+            "2020",
+            "28",
+            "36"
           ]
         ]
       }
     },
-    "answer_verification": "science:slopes;x1=4;x2=5;num=2;den=1"
+    "answer_verification": "science:slopes;x1=2017;x2=2019;num=1;den=2"
   },
   {
     "question_id": "act-science-trends-extrapolation-medium-q07",
@@ -499,31 +504,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "interpolation",
-    "prompt": "Based on Table 1, if the concentration of the acid had been 0.2875 mol/L, the volume of base needed would have been closest to:",
+    "prompt": "According to the trend in Table 1, the mass of soil eroded at a slope angle of 12.5° would most likely have been closest to:",
     "choices": [
       {
         "id": "A",
-        "text": "39.1 mL",
-        "rationale": "This steps back past 0.25 mol/L instead of staying between the two bracketing rows."
+        "text": "95 g",
+        "rationale": "This is the value for 10°; the question asks about a slope angle beyond that row."
       },
       {
         "id": "B",
-        "text": "46.0 mL",
-        "rationale": "This is the value for 0.25 mol/L; the question asks about a acid concentration beyond that row."
+        "text": "54 g",
+        "rationale": "This steps back past 10° instead of staying between the two bracketing rows."
       },
       {
         "id": "C",
-        "text": "36.8 mL",
-        "rationale": "This is a full step before 0.25 mol/L."
+        "text": "12 g",
+        "rationale": "This is a full step before 10°."
       },
       {
         "id": "D",
-        "text": "52.9 mL",
-        "rationale": "Correct. 0.2875 mol/L is three-quarters of the way from 0.25 mol/L to 0.3 mol/L, so the value should be about that far from 46.0 toward 55.2."
+        "text": "136 g",
+        "rationale": "Correct. 12.5° is halfway from 10° to 15°, so the value should be about that far from 95 toward 178."
       }
     ],
     "correct_choice": "D",
-    "explanation": "0.2875 mol/L lies between 0.25 mol/L (46.0) and 0.3 mol/L (55.2). Assuming a steady change, 46.0 + 0.75 × (55.2 − 46.0) ≈ 52.9.",
+    "explanation": "12.5° lies between 10° (95) and 15° (178). Assuming a steady change, 95 + 0.5 × (178 − 95) ≈ 136.",
     "estimated_time_seconds": 75,
     "tags": [
       "science",
@@ -533,38 +538,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Acid Concentration and Titration",
+      "title": "Slope and Soil Erosion",
       "table": {
-        "caption": "Table 1. Volume of base solution needed to neutralize 25 mL of acid at several acid concentrations.",
+        "caption": "Table 1. Mass of soil washed from trays set at several slope angles.",
         "headers": [
-          "Acid concentration (mol/L)",
-          "Volume of base (mL)"
+          "Slope angle (°)",
+          "Soil eroded (g)"
         ],
         "rows": [
           [
-            "0.1",
-            "18.4"
+            "5",
+            "36"
           ],
           [
-            "0.15",
-            "27.6"
+            "10",
+            "95"
           ],
           [
-            "0.2",
-            "36.8"
+            "15",
+            "178"
           ],
           [
-            "0.25",
-            "46.0"
+            "20",
+            "284"
           ],
           [
-            "0.3",
-            "55.2"
+            "25",
+            "414"
+          ],
+          [
+            "30",
+            "567"
           ]
         ]
       }
     },
-    "answer_verification": "science:interp;x=0.2875;col=1"
+    "answer_verification": "science:interp;x=12.5;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-medium-q08",
@@ -578,31 +587,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "interpolation",
-    "prompt": "According to the data in Table 1, at which of the following altitude ranges would the boiling point of the water most likely have been 92.2 °C?",
+    "prompt": "Based on Table 1, the pitch of the song would most likely have equaled 2.58 kHz at a body mass between:",
     "choices": [
       {
         "id": "A",
-        "text": "1500 m and 2000 m",
-        "rationale": "Over this range the values run from 94.8 to 93.1, which does not include 92.2 °C."
+        "text": "20 g and 30 g",
+        "rationale": "Correct. 2.58 kHz lies between 2.79 (at 20 g) and 2.38 (at 30 g)."
       },
       {
         "id": "B",
-        "text": "beyond 2500 m, outside the range tested",
-        "rationale": "92.2 °C is already bracketed by two listed rows, so no extrapolation is needed."
+        "text": "10 g and 20 g",
+        "rationale": "Over this range the values run from 3.69 to 2.79, which does not include 2.58 kHz."
       },
       {
         "id": "C",
-        "text": "1000 m and 1500 m",
-        "rationale": "Over this range the values run from 96.6 to 94.8, which does not include 92.2 °C."
+        "text": "30 g and 40 g",
+        "rationale": "Over this range the values run from 2.38 to 2.12, which does not include 2.58 kHz."
       },
       {
         "id": "D",
-        "text": "2000 m and 2500 m",
-        "rationale": "Correct. 92.2 °C lies between 93.1 (at 2000 m) and 91.4 (at 2500 m)."
+        "text": "beyond 50 g, outside the range tested",
+        "rationale": "2.58 kHz is already bracketed by two listed rows, so no extrapolation is needed."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Find the two consecutive rows whose values bracket 92.2 °C: 93.1 and 91.4, at 2000 m and 2500 m.",
+    "correct_choice": "A",
+    "explanation": "Find the two consecutive rows whose values bracket 2.58 kHz: 2.79 and 2.38, at 20 g and 30 g.",
     "estimated_time_seconds": 70,
     "tags": [
       "science",
@@ -612,38 +621,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Altitude and Boiling Point",
+      "title": "Body Size and Song Pitch",
       "table": {
-        "caption": "Table 1. Boiling point of water measured at several altitudes.",
+        "caption": "Table 1. Average pitch of the song of several songbird species of different body mass.",
         "headers": [
-          "Altitude (m)",
-          "Boiling point (°C)"
+          "Body mass (g)",
+          "Song pitch (kHz)"
         ],
         "rows": [
           [
-            "500",
-            "98.3"
+            "10",
+            "3.69"
           ],
           [
-            "1000",
-            "96.6"
+            "20",
+            "2.79"
           ],
           [
-            "1500",
-            "94.8"
+            "30",
+            "2.38"
           ],
           [
-            "2000",
-            "93.1"
+            "40",
+            "2.12"
           ],
           [
-            "2500",
-            "91.4"
+            "50",
+            "1.94"
           ]
         ]
       }
     },
-    "answer_verification": "science:target;v=92.2;col=1"
+    "answer_verification": "science:target;v=2.58;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-medium-q09",
@@ -657,31 +666,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "proportional_reasoning",
-    "prompt": "Based on Table 1, doubling the speed of the car from 40 km/h to 80 km/h caused the stopping distance to have:",
+    "prompt": "According to Table 1, when the slope angle of the tray doubled from 10° to 20°, the mass of soil eroded:",
     "choices": [
       {
         "id": "A",
-        "text": "more than doubled but less than quadrupled",
-        "rationale": "Correct. 63.3 ÷ 21.6 ≈ 2.93."
+        "text": "increased, but to less than twice its value",
+        "rationale": "The ratio of the two values is 2.76, which does not match this description."
       },
       {
         "id": "B",
-        "text": "approximately doubled",
-        "rationale": "The ratio of the two values is 2.93, which does not match this description."
+        "text": "more than doubled but less than quadrupled",
+        "rationale": "Correct. 221 ÷ 80 ≈ 2.76."
       },
       {
         "id": "C",
-        "text": "decreased to approximately half its value",
-        "rationale": "The ratio of the two values is 2.93, which does not match this description."
+        "text": "decreased to approximately one-fourth of its value",
+        "rationale": "The ratio of the two values is 2.76, which does not match this description."
       },
       {
         "id": "D",
-        "text": "decreased to approximately one-fourth of its value",
-        "rationale": "The ratio of the two values is 2.93, which does not match this description."
+        "text": "approximately quadrupled",
+        "rationale": "The ratio of the two values is 2.76, which does not match this description."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Divide the value at 80 km/h by the value at 40 km/h: 63.3 ÷ 21.6 ≈ 2.93, so the stopping distance more than doubled but less than quadrupled.",
+    "correct_choice": "B",
+    "explanation": "Divide the value at 20° by the value at 10°: 221 ÷ 80 ≈ 2.76, so the mass of soil eroded more than doubled but less than quadrupled.",
     "estimated_time_seconds": 70,
     "tags": [
       "science",
@@ -691,42 +700,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Speed and Stopping Distance",
+      "title": "Slope and Soil Erosion",
       "table": {
-        "caption": "Table 1. Distance needed for a car to stop from several speeds.",
+        "caption": "Table 1. Mass of soil washed from trays set at several slope angles.",
         "headers": [
-          "Speed (km/h)",
-          "Stopping distance (m)"
+          "Slope angle (°)",
+          "Soil eroded (g)"
         ],
         "rows": [
           [
+            "5",
+            "32"
+          ],
+          [
+            "10",
+            "80"
+          ],
+          [
+            "15",
+            "143"
+          ],
+          [
             "20",
-            "8.3"
+            "221"
           ],
           [
-            "40",
-            "21.6"
+            "25",
+            "314"
           ],
           [
-            "60",
-            "40.0"
-          ],
-          [
-            "80",
-            "63.3"
-          ],
-          [
-            "100",
-            "91.7"
-          ],
-          [
-            "120",
-            "125.2"
+            "30",
+            "423"
           ]
         ]
       }
     },
-    "answer_verification": "science:double;x1=40;x2=80;bucket=inc_gt2"
+    "answer_verification": "science:double;x1=10;x2=20;bucket=inc_gt2"
   },
   {
     "question_id": "act-science-trends-extrapolation-medium-q10",
@@ -740,31 +749,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "According to Table 1, between which two consecutive values of rainfall did the flow rate of the river change by the greatest amount?",
+    "prompt": "Based on Table 1, the largest change in the length of the glacier between neighboring rows occurred between:",
     "choices": [
       {
         "id": "A",
-        "text": "50 mm and 60 mm",
-        "rationale": "Correct. The change here is 8.7 m³/s, larger than any other consecutive change."
+        "text": "2017 and 2019",
+        "rationale": "The change here is only 0.20 km."
       },
       {
         "id": "B",
-        "text": "30 mm and 40 mm",
-        "rationale": "The change here is only 6.5 m³/s."
+        "text": "2015 and 2017",
+        "rationale": "The change here is only 0.17 km."
       },
       {
         "id": "C",
         "text": "The change was the same between every pair of rows",
-        "rationale": "The consecutive changes range from 5.4 to 8.7; they are not equal."
+        "rationale": "The consecutive changes range from 0.15 to 0.23; they are not equal."
       },
       {
         "id": "D",
-        "text": "40 mm and 50 mm",
-        "rationale": "The change here is only 7.6 m³/s."
+        "text": "2019 and 2021",
+        "rationale": "Correct. The change here is 0.23 km, larger than any other consecutive change."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Subtract each value from the next: the changes are 5.4, 6.5, 7.6, 8.7. The largest, 8.7, is between 50 mm and 60 mm.",
+    "correct_choice": "D",
+    "explanation": "Subtract each value from the next: the changes are 0.15, 0.17, 0.20, 0.23. The largest, 0.23, is between 2019 and 2021.",
     "estimated_time_seconds": 65,
     "tags": [
       "science",
@@ -774,33 +783,33 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Rainfall and River Flow",
+      "title": "Glacier Length Over Time",
       "table": {
-        "caption": "Table 1. Flow rate of a river measured the day after several amounts of rain.",
+        "caption": "Table 1. Length of a mountain glacier measured each summer.",
         "headers": [
-          "Rainfall (mm)",
-          "Flow rate (m³/s)"
+          "Year",
+          "Glacier length (km)"
         ],
         "rows": [
           [
-            "20",
-            "15.7"
+            "2013",
+            "7.81"
           ],
           [
-            "30",
-            "21.1"
+            "2015",
+            "7.66"
           ],
           [
-            "40",
-            "27.6"
+            "2017",
+            "7.49"
           ],
           [
-            "50",
-            "35.2"
+            "2019",
+            "7.29"
           ],
           [
-            "60",
-            "43.9"
+            "2021",
+            "7.06"
           ]
         ]
       }
@@ -819,31 +828,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "According to Table 1, from the first row to the last, the volume of carbon dioxide produced increased by about what percent of its starting value?",
+    "prompt": "Over the entire range of slope angle shown in Table 1 (5° to 30°), the mass of soil eroded increased by approximately what percent?",
     "choices": [
       {
         "id": "A",
-        "text": "60%",
+        "text": "659%",
         "rationale": "This is half the actual percent change."
       },
       {
         "id": "B",
-        "text": "242%",
+        "text": "2636%",
         "rationale": "This is double the actual percent change."
       },
       {
         "id": "C",
-        "text": "55%",
-        "rationale": "This divides the change by the final value (75) instead of the starting value (34)."
+        "text": "93%",
+        "rationale": "This divides the change by the final value (624) instead of the starting value (44)."
       },
       {
         "id": "D",
-        "text": "121%",
-        "rationale": "Correct. |75 − 34| ÷ 34 × 100 ≈ 121%."
+        "text": "1318%",
+        "rationale": "Correct. |624 − 44| ÷ 44 × 100 ≈ 1318%."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Percent change = (last − first) ÷ first × 100 = (75 − 34) ÷ 34 × 100 ≈ 121% increase.",
+    "explanation": "Percent change = (last − first) ÷ first × 100 = (624 − 44) ÷ 44 × 100 ≈ 1318% increase.",
     "estimated_time_seconds": 75,
     "tags": [
       "science",
@@ -853,38 +862,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Sugar and Yeast Fermentation",
+      "title": "Slope and Soil Erosion",
       "table": {
-        "caption": "Table 1. Volume of carbon dioxide produced in 30 minutes by yeast given several amounts of sugar.",
+        "caption": "Table 1. Mass of soil washed from trays set at several slope angles.",
         "headers": [
-          "Sugar (g)",
-          "CO₂ produced (mL)"
+          "Slope angle (°)",
+          "Soil eroded (g)"
         ],
         "rows": [
           [
-            "2",
-            "34"
-          ],
-          [
-            "4",
-            "52"
-          ],
-          [
-            "6",
-            "62"
-          ],
-          [
-            "8",
-            "69"
+            "5",
+            "44"
           ],
           [
             "10",
-            "75"
+            "112"
+          ],
+          [
+            "15",
+            "203"
+          ],
+          [
+            "20",
+            "320"
+          ],
+          [
+            "25",
+            "460"
+          ],
+          [
+            "30",
+            "624"
           ]
         ]
       }
     },
-    "answer_verification": "science:pct;x1=2;x2=10;col=1"
+    "answer_verification": "science:pct;x1=5;x2=30;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-medium-q12",
@@ -898,31 +911,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "series_crossing",
-    "prompt": "Between 0 µg/mL and 10 µg/mL, the rate of change of the number of colonies for 37°C was approximately how many times the rate of change of the number of colonies for 30°C?",
+    "prompt": "According to Table 1, over the interval from 2015 to 2016, the number of leopard frogs counted changed about how many times as fast as the number of bullfrogs counted?",
     "choices": [
       {
         "id": "A",
-        "text": "122",
-        "rationale": "This is the difference between the two changes, not their ratio."
-      },
-      {
-        "id": "B",
-        "text": "1.4",
-        "rationale": "Correct. Both rates share the same Δantibiotic concentration, so compare the changes: 397 ÷ 275 ≈ 1.4."
-      },
-      {
-        "id": "C",
-        "text": "0.69",
+        "text": "0.74",
         "rationale": "This is the inverse ratio (slower rate divided by faster rate)."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "2.8",
         "rationale": "This doubles the ratio; recheck the division."
+      },
+      {
+        "id": "C",
+        "text": "1.4",
+        "rationale": "Correct. Both rates share the same Δyear, so compare the changes: 19 ÷ 14 ≈ 1.4."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "This is the difference between the two changes, not their ratio."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Over the same change in antibiotic concentration, the number of colonies for 37°C changed by 397 and the number of colonies for 30°C by 275; the ratio of the rates is about 1.4.",
+    "correct_choice": "C",
+    "explanation": "Over the same change in year, the number of leopard frogs counted changed by 19 and the number of bullfrogs counted by 14; the ratio of the rates is about 1.4.",
     "estimated_time_seconds": 80,
     "tags": [
       "science",
@@ -932,43 +945,48 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Antibiotic Dose and Bacterial Growth",
+      "title": "Two Frog Species",
       "table": {
-        "caption": "Table 1. Number of bacterial colonies on plates with several antibiotic concentrations. Results are shown for two conditions: 30°C and 37°C.",
+        "caption": "Table 1. Counts of two frog species in a pond in the years after bullfrogs first appeared there.",
         "headers": [
-          "Antibiotic concentration (µg/mL)",
-          "Colony count (colonies), 30°C",
-          "Colony count (colonies), 37°C"
+          "Year",
+          "Leopard frogs",
+          "Bullfrogs"
         ],
         "rows": [
           [
-            "0",
-            "319",
-            "460"
+            "2014",
+            "205",
+            "42"
           ],
           [
-            "5",
-            "119",
-            "171"
+            "2015",
+            "186",
+            "56"
           ],
           [
-            "10",
-            "44",
-            "63"
+            "2016",
+            "167",
+            "70"
           ],
           [
-            "15",
-            "16",
-            "23"
+            "2017",
+            "148",
+            "84"
           ],
           [
-            "20",
-            "6",
-            "9"
+            "2018",
+            "129",
+            "98"
+          ],
+          [
+            "2019",
+            "110",
+            "112"
           ]
         ]
       }
     },
-    "answer_verification": "science:slopes;x1=0;x2=10;num=2;den=1"
+    "answer_verification": "science:slopes;x1=2015;x2=2016;num=1;den=2"
   }
 ]

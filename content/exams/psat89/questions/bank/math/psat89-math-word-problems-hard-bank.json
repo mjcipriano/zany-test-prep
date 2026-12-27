@@ -9,40 +9,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 53. The larger number is 8 more than 4 times the smaller. What is the larger number?",
+    "prompt": "Imani can paint a fence in 5 hours, and Elena can paint the same fence in 16 hours. Working together at these rates, how many hours would it take them to paint the fence?",
     "choices": [
       {
         "id": "A",
-        "text": "44",
-        "rationale": "Correct."
+        "text": "21",
+        "rationale": "Together they are faster than either alone."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "This is the smaller number, not the larger."
+        "text": "21/2",
+        "rationale": "Averaging the times is wrong; add the rates."
       },
       {
         "id": "C",
-        "text": "36",
-        "rationale": "Add the extra 8."
+        "text": "80/21",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "53/5",
-        "rationale": "Subtract 8 before dividing by 5."
+        "text": "21/80",
+        "rationale": "That is the part of the fence done in one hour; the time is its reciprocal."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "n + (4n + 8) = 53 → 5n = 45 → n = 9; larger = 4·9 + 8 = 44.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "In one hour they do 1/5 + 1/16 = 21/80 of the fence. The time, in hours, is the reciprocal, 80/21.",
+    "estimated_time_seconds": 105,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "work-rate",
+      "family:wp_rate_time"
     ],
-    "answer_verification": "44"
+    "answer_verification": "5*16/(5+16)=80/21"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0002",
@@ -54,40 +55,45 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Diego is 3 times as old as Noah. The difference between their ages is 24 years. How old is Noah?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "The difference is (k − 1)x, so divide by 2."
-      },
-      {
-        "id": "B",
-        "text": "36",
-        "rationale": "That is Diego's age."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "If Noah is x, Diego is 3x; 3x − x = 24 → 2x = 24 → x = 12.",
-    "estimated_time_seconds": 80,
+    "prompt": "Noah starts walking at 2 miles per hour. Two hours later, Mila starts cycling along the same route at 17 miles per hour. How many minutes after Mila starts does Mila catch up to Noah?",
+    "answer": {
+      "type": "numeric",
+      "value": 16,
+      "accepted": [
+        "16"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 136,
+          "note": "That counts from when Noah started, not Mila."
+        },
+        {
+          "value": 12.631578947368421,
+          "note": "Same direction: subtract the speeds."
+        },
+        {
+          "value": 120,
+          "note": "That is the head start, not the catch-up time."
+        },
+        {
+          "value": 14.117647058823529,
+          "note": "Noah keeps moving, so the gap closes at the difference of the speeds."
+        }
+      ]
+    },
+    "explanation": "Noah's lead is 2·2 = 4 miles; the gap closes at 17 − 2 = 15 mph. The time is 4/15 hour, which is 16 minutes.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_age_money"
+      "rate",
+      "grid-in",
+      "family:ty_wp_meeting"
     ],
-    "answer_verification": "val=12"
+    "answer_verification": "val=16"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0003",
@@ -101,39 +107,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 60 miles per hour and the other at 53 miles per hour. After how many hours will they be 678 miles apart?",
+    "prompt": "The sum of three consecutive even integers is 30. What is the smallest of the integers?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
+        "text": "8",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "113/10",
-        "rationale": "Both cars contribute to the separation."
+        "text": "9",
+        "rationale": "Consecutive even integers differ by 2, not 1."
       },
       {
         "id": "C",
-        "text": "678/7",
-        "rationale": "Opposite directions: add the speeds, don't subtract."
+        "text": "12",
+        "rationale": "That is the largest."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Arithmetic slip."
+        "text": "10",
+        "rationale": "That is the middle integer."
       }
     ],
     "correct_choice": "A",
-    "explanation": "They separate at 60 + 53 = 113 mph; 678 ÷ 113 = 6 hours.",
-    "estimated_time_seconds": 80,
+    "explanation": "n + (n + 2) + (n + 4) = 30 → 3n = 24 → n = 8.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "rate",
-      "family:wp_rate_time"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "val=6"
+    "answer_verification": "n=8"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0004",
@@ -145,41 +151,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "The sum of the squares of two consecutive odd integers is 63370. What is the larger integer, if both are positive?",
+    "prompt": "Arjun earns the same amount of simple interest from two accounts over 6 years. The first holds $360 at 8% per year. If the second account earns 4% per year, how much, in dollars, is in the second account?",
     "choices": [
       {
         "id": "A",
-        "text": "173",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "180",
+        "rationale": "Divide by the second rate, not multiply by it."
       },
       {
         "id": "B",
-        "text": "179",
-        "rationale": "Correct."
+        "text": "360",
+        "rationale": "The rates differ, so the principals must differ."
       },
       {
         "id": "C",
-        "text": "178",
-        "rationale": "Set up the equation; don't just halve and take a root."
+        "text": "172.8",
+        "rationale": "That is the interest, not the principal."
       },
       {
         "id": "D",
-        "text": "177",
-        "rationale": "That is the smaller integer."
+        "text": "720",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "n² + (n + 2)² = 63370 → 2n² + 4n + 4 = 63370 → n² + 2n − 31683 = 0 → n = 177; the larger is 179.",
-    "estimated_time_seconds": 110,
+    "correct_choice": "D",
+    "explanation": "Interest from the first: 360·0.08·6 = 172.8. Then P₂·0.04·6 = 172.8 → P₂ = 720.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "consecutive",
-      "family:wp_consecutive"
+      "interest",
+      "family:wp_interest"
     ],
-    "answer_verification": "n=177"
+    "answer_verification": "P2=720"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0005",
@@ -193,38 +199,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers add up to 94. One of them exceeds the other by 8. What is the larger number?",
+    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 49 miles per hour and the other at 63 miles per hour. After how many hours will they be 448 miles apart?",
     "choices": [
       {
         "id": "A",
-        "text": "52",
-        "rationale": "Off by one; recompute (sum + difference) ÷ 2."
+        "text": "5",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "B",
-        "text": "47",
-        "rationale": "Splitting the sum evenly ignores the difference."
+        "text": "64/9",
+        "rationale": "Both cars contribute to the separation."
       },
       {
         "id": "C",
-        "text": "43",
-        "rationale": "This is the smaller number, not the larger."
+        "text": "32",
+        "rationale": "Opposite directions: add the speeds, don't subtract."
       },
       {
         "id": "D",
-        "text": "51",
+        "text": "4",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Let the smaller be n: n + (n + 8) = 94 → 2n = 86 → n = 43; larger = 51.",
-    "estimated_time_seconds": 90,
+    "explanation": "They separate at 49 + 63 = 112 mph; 448 ÷ 112 = 4 hours.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "rate",
+      "family:wp_rate_time"
     ],
-    "answer_verification": "51"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0006",
@@ -238,38 +245,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "A tutor charges a flat fee of $51 plus a fixed rate per hour. A job of 10 hours cost $301. What is the rate per hour, in dollars?",
+    "prompt": "Zoe is 3 times as old as Hana. The difference between their ages is 22 years. How old is Hana?",
     "choices": [
       {
         "id": "A",
-        "text": "301/10",
-        "rationale": "Subtract the flat fee before dividing."
+        "text": "14",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "Correct."
+        "text": "22/3",
+        "rationale": "The difference is (k − 1)x, so divide by 2."
       },
       {
         "id": "C",
-        "text": "250",
-        "rationale": "That is the total for the hours, not the rate per hour."
+        "text": "11",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "250/11",
-        "rationale": "Divide by the number of hours, 10."
+        "text": "33",
+        "rationale": "That is Zoe's age."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "(301 − 51) ÷ 10 = 250 ÷ 10 = 25.",
+    "correct_choice": "C",
+    "explanation": "If Hana is x, Zoe is 3x; 3x − x = 22 → 2x = 22 → x = 11.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_fee_rate"
+      "family:wp_age_money"
     ],
-    "answer_verification": "51+25*10=301"
+    "answer_verification": "val=11"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0007",
@@ -281,40 +288,37 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 52. The larger number is 2 more than 4 times the smaller. What is the larger number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "42",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "40",
-        "rationale": "Add the extra 2."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "This is the smaller number, not the larger."
-      },
-      {
-        "id": "D",
-        "text": "52/5",
-        "rationale": "Subtract 2 before dividing by 5."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "n + (4n + 2) = 52 → 5n = 50 → n = 10; larger = 4·10 + 2 = 42.",
-    "estimated_time_seconds": 90,
+    "prompt": "A jar contains 30 coins, all quarters and dimes, worth $4.65 in total. How many quarters are in the jar?",
+    "answer": {
+      "type": "numeric",
+      "value": 11,
+      "accepted": [
+        "11"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 19,
+          "note": "That is the number of dimes."
+        },
+        {
+          "value": 18,
+          "note": "Not all coins are quarters."
+        }
+      ]
+    },
+    "explanation": "q + d = 30 and 25q + 10d = 465. Substituting d = 30 − q: 15q = 165 → q = 11.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "coins",
+      "grid-in",
+      "family:ty_wp_age_money"
     ],
-    "answer_verification": "42"
+    "answer_verification": "q=11,d=19"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0008",
@@ -328,39 +332,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Jonas reads 15 pages per day of a 222-page book. Which expression represents Jonas's pages remaining after t days?",
+    "prompt": "Elena is 4 times as old as Priya. The difference between their ages is 42 years. How old is Priya?",
     "choices": [
       {
         "id": "A",
-        "text": "15t − 222",
-        "rationale": "Start from 222; the signs are reversed."
+        "text": "14",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "222 + 15t",
-        "rationale": "The amount decreases, so the rate is subtracted."
+        "text": "21/2",
+        "rationale": "The difference is (k − 1)x, so divide by 3."
       },
       {
         "id": "C",
-        "text": "(222 − 15)t",
-        "rationale": "Only the rate is multiplied by t."
+        "text": "56",
+        "rationale": "That is Elena's age."
       },
       {
         "id": "D",
-        "text": "222 − 15t",
-        "rationale": "Correct."
+        "text": "18",
+        "rationale": "Arithmetic slip."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Start at 222 and subtract 15 per t: 222 − 15t.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "If Priya is x, Elena is 4x; 4x − x = 42 → 3x = 42 → x = 14.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "model",
-      "family:wp_expression"
+      "family:wp_age_money"
     ],
-    "answer_verification": "model 222 − 15t"
+    "answer_verification": "val=14"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0009",
@@ -374,31 +377,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Mila starts walking at 4 miles per hour. 3 hours later, Mateo starts cycling along the same route at 10 miles per hour. How many hours after Mateo starts does Mateo catch up to Mila?",
+    "prompt": "Ivy starts jogging at 6 miles per hour. Two hours later, Ravi starts cycling along the same route at 15 miles per hour. How many minutes after Ravi starts does Ravi catch up to Ivy?",
     "choices": [
       {
         "id": "A",
-        "text": "6/7",
+        "text": "240/7",
         "rationale": "Same direction: subtract the speeds."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "That is the head start, not the catch-up time."
-      },
-      {
-        "id": "C",
-        "text": "2",
+        "text": "80",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "200",
+        "rationale": "That counts from when Ivy started, not Ravi."
+      },
+      {
         "id": "D",
-        "text": "5",
-        "rationale": "That counts from when Mila started, not Mateo."
+        "text": "120",
+        "rationale": "That is the head start, not the catch-up time."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Mila's lead is 4·3 = 12 miles; the gap closes at 10 − 4 = 6 mph: 12/6 = 2 hours.",
+    "correct_choice": "B",
+    "explanation": "Ivy's lead is 6·2 = 12 miles; the gap closes at 15 − 6 = 9 mph. The time is 12/9 hours, which is 80 minutes.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
@@ -406,7 +409,7 @@
       "rate",
       "family:wp_meeting"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "val=80"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0010",
@@ -418,40 +421,37 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 91. The larger number is 1 more than 5 times the smaller. What is the larger number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "75",
-        "rationale": "Add the extra 1."
-      },
-      {
-        "id": "B",
-        "text": "15",
-        "rationale": "This is the smaller number, not the larger."
-      },
-      {
-        "id": "C",
-        "text": "91/6",
-        "rationale": "Subtract 1 before dividing by 6."
-      },
-      {
-        "id": "D",
-        "text": "76",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "n + (5n + 1) = 91 → 6n = 90 → n = 15; larger = 5·15 + 1 = 76.",
-    "estimated_time_seconds": 90,
+    "prompt": "A jar contains 12 coins, all quarters and dimes, worth $1.65 in total. How many quarters are in the jar?",
+    "answer": {
+      "type": "numeric",
+      "value": 3,
+      "accepted": [
+        "3"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 9,
+          "note": "That is the number of dimes."
+        },
+        {
+          "value": 6,
+          "note": "Not all coins are quarters."
+        }
+      ]
+    },
+    "explanation": "q + d = 12 and 25q + 10d = 165. Substituting d = 12 − q: 15q = 45 → q = 3.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "coins",
+      "grid-in",
+      "family:ty_wp_age_money"
     ],
-    "answer_verification": "76"
+    "answer_verification": "q=3,d=9"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0011",
@@ -465,38 +465,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers add up to 70. One of them exceeds the other by 14. What is the larger number?",
+    "prompt": "A print shop charges a flat fee of $18 plus a fixed rate per poster. A job of 5 posters cost $53. What is the rate per poster, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "35",
-        "rationale": "Splitting the sum evenly ignores the difference."
+        "text": "35/6",
+        "rationale": "Divide by the number of posters, 5."
       },
       {
         "id": "B",
-        "text": "42",
-        "rationale": "Correct."
+        "text": "53/5",
+        "rationale": "Subtract the flat fee before dividing."
       },
       {
         "id": "C",
-        "text": "28",
-        "rationale": "This is the smaller number, not the larger."
+        "text": "7",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "43",
-        "rationale": "Off by one; recompute (sum + difference) ÷ 2."
+        "text": "35",
+        "rationale": "That is the total for the posters, not the rate per poster."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Let the smaller be n: n + (n + 14) = 70 → 2n = 56 → n = 28; larger = 42.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "(53 − 18) ÷ 5 = 35 ÷ 5 = 7.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "family:wp_fee_rate"
     ],
-    "answer_verification": "42"
+    "answer_verification": "18+7*5=53"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0012",
@@ -510,39 +510,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Lucas saves $8 each week starting with $238. Which expression represents Lucas's savings after w weeks?",
+    "prompt": "The sum of two numbers is 100, and one number is 12 more than the other. What is the larger number?",
     "choices": [
       {
         "id": "A",
-        "text": "238 + 8w",
-        "rationale": "Correct."
+        "text": "44",
+        "rationale": "This is the smaller number, not the larger."
       },
       {
         "id": "B",
-        "text": "238 − 8w",
-        "rationale": "Savings grow, so the rate is added."
+        "text": "50",
+        "rationale": "Splitting the sum evenly ignores the difference."
       },
       {
         "id": "C",
-        "text": "8 + 238w",
-        "rationale": "The weekly amount, not the starting amount, multiplies w."
+        "text": "56",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(238 + 8)w",
-        "rationale": "The starting amount isn't multiplied by the number of weeks."
+        "text": "57",
+        "rationale": "Off by one; recompute (sum + difference) ÷ 2."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Start at 238 and add 8 per w: 238 + 8w.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Let the smaller be n: n + (n + 12) = 100 → 2n = 88 → n = 44; larger = 56.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
-      "model",
-      "family:wp_expression"
+      "family:wp_two_numbers"
     ],
-    "answer_verification": "model 238 + 8w"
+    "answer_verification": "56"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0013",
@@ -554,26 +553,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 215. The larger is 4 times the smaller. What is the larger number?",
-    "answer": {
-      "type": "numeric",
-      "value": 172,
-      "accepted": [
-        "172"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "5n = 215 → n = 43; larger = 172.",
-    "estimated_time_seconds": 85,
+    "prompt": "Imani earns the same amount of simple interest from two accounts over 6 years. The first holds $250 at 8% per year. If the second account earns 5% per year, how much, in dollars, is in the second account?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "120",
+        "rationale": "That is the interest, not the principal."
+      },
+      {
+        "id": "B",
+        "text": "400",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "250",
+        "rationale": "The rates differ, so the principals must differ."
+      },
+      {
+        "id": "D",
+        "text": "500",
+        "rationale": "Divide by the second rate, not multiply by it."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Interest from the first: 250·0.08·6 = 120. Then P₂·0.05·6 = 120 → P₂ = 400.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "grid-in",
-      "family:wp_gridin"
+      "interest",
+      "family:wp_interest"
     ],
-    "answer_verification": "val=172"
+    "answer_verification": "P2=400"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0014",
@@ -587,39 +601,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 69 miles per hour and the other at 60 miles per hour. After how many hours will they be 516 miles apart?",
+    "prompt": "Imani is 3 times as old as Omar. The difference between their ages is 20 years. How old is Omar?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
+        "text": "13",
         "rationale": "Arithmetic slip."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "20/3",
+        "rationale": "The difference is (k − 1)x, so divide by 2."
       },
       {
         "id": "C",
-        "text": "172/3",
-        "rationale": "Opposite directions: add the speeds, don't subtract."
+        "text": "10",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "172/23",
-        "rationale": "Both cars contribute to the separation."
+        "text": "30",
+        "rationale": "That is Imani's age."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "They separate at 69 + 60 = 129 mph; 516 ÷ 129 = 4 hours.",
+    "correct_choice": "C",
+    "explanation": "If Omar is x, Imani is 3x; 3x − x = 20 → 2x = 20 → x = 10.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "rate",
-      "family:wp_rate_time"
+      "family:wp_age_money"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=10"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0015",
@@ -631,41 +644,40 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Theo has $166 on a gift card and spends $10 each visit. Which expression represents Theo's balance after v visits?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "166 + 10v",
-        "rationale": "The amount decreases, so the rate is subtracted."
-      },
-      {
-        "id": "B",
-        "text": "10v − 166",
-        "rationale": "Start from 166; the signs are reversed."
-      },
-      {
-        "id": "C",
-        "text": "166 − 10v",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(166 − 10)v",
-        "rationale": "Only the rate is multiplied by v."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Start at 166 and subtract 10 per v: 166 − 10v.",
-    "estimated_time_seconds": 85,
+    "prompt": "Noah is 3 times as old as Aria. The difference between their ages is 44 years. How old is Aria?",
+    "answer": {
+      "type": "numeric",
+      "value": 22,
+      "accepted": [
+        "22"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 66,
+          "note": "That is Noah's age."
+        },
+        {
+          "value": 44,
+          "note": "That is the difference, not an age."
+        },
+        {
+          "value": 14.666666666666666,
+          "note": "The difference is (k − 1)x, so divide by 2."
+        }
+      ]
+    },
+    "explanation": "If Aria is x, Noah is 3x; 3x − x = 44 → 2x = 44 → x = 22.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "model",
-      "family:wp_expression"
+      "grid-in",
+      "family:ty_wp_age_money"
     ],
-    "answer_verification": "model 166 − 10v"
+    "answer_verification": "val=22"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0016",
@@ -677,40 +689,40 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Two electricians quote prices for the same job. The first charges $20 plus $24 per hour; the second charges $40 plus $22 per hour. For how many hours would the two quotes be equal?",
+    "prompt": "Two numbers have a sum of 80. The larger number is 2 more than 5 times the smaller. What is the larger number?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "Arithmetic slip; substitute back to check."
+        "text": "40/3",
+        "rationale": "Subtract 2 before dividing by 6."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "Divide the difference in fees by the difference in rates."
+        "text": "67",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "That is the difference in rates, not the number of hours."
+        "text": "65",
+        "rationale": "Add the extra 2."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "Correct."
+        "text": "13",
+        "rationale": "This is the smaller number, not the larger."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Set 20 + 24h = 40 + 22h: 2h = 20, so h = 10.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "B",
+    "explanation": "n + (5n + 2) = 80 → 6n = 78 → n = 13; larger = 5·13 + 2 = 67.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_fee_rate"
+      "family:wp_two_numbers"
     ],
-    "answer_verification": "20+24*10=40+22*10"
+    "answer_verification": "67"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0017",
@@ -722,26 +734,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of two numbers is 45, and one number is 7 more than the other. What is the smaller number?",
-    "answer": {
-      "type": "numeric",
-      "value": 19,
-      "accepted": [
-        "19"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "2n + 7 = 45 → n = 19.",
-    "estimated_time_seconds": 85,
+    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 63 miles per hour and the other at 54 miles per hour. After how many hours will they be 702 miles apart?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "78",
+        "rationale": "Opposite directions: add the speeds, don't subtract."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "78/7",
+        "rationale": "Both cars contribute to the separation."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "They separate at 63 + 54 = 117 mph; 702 ÷ 117 = 6 hours.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "grid-in",
-      "family:wp_gridin"
+      "rate",
+      "family:wp_rate_time"
     ],
-    "answer_verification": "val=19"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0018",
@@ -753,40 +780,26 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "A plumber charges a flat fee of $27 plus a fixed rate per hour. A job of 2 hours cost $77. What is the rate per hour, in dollars?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50",
-        "rationale": "That is the total for the hours, not the rate per hour."
-      },
-      {
-        "id": "B",
-        "text": "25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "50/3",
-        "rationale": "Divide by the number of hours, 2."
-      },
-      {
-        "id": "D",
-        "text": "77/2",
-        "rationale": "Subtract the flat fee before dividing."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "(77 − 27) ÷ 2 = 50 ÷ 2 = 25.",
-    "estimated_time_seconds": 80,
+    "prompt": "The sum of two numbers is 101, and one number is 7 more than the other. What is the smaller number?",
+    "answer": {
+      "type": "numeric",
+      "value": 47,
+      "accepted": [
+        "47"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "2n + 7 = 101 → n = 47.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_fee_rate"
+      "grid-in",
+      "family:wp_gridin"
     ],
-    "answer_verification": "27+25*2=77"
+    "answer_verification": "val=47"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0019",
@@ -800,39 +813,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "A large printer finishes a job in 12 minutes and a smaller printer finishes the same job in 18 minutes. If both printers work on the job together, how many minutes does it take?",
+    "prompt": "Two trains leave stations 404 miles apart at the same time and travel toward each other on parallel tracks at 57 and 44 miles per hour. How many miles from the first train's station do they pass each other?",
     "choices": [
       {
         "id": "A",
-        "text": "15",
-        "rationale": "Averaging the times is wrong; add the rates."
+        "text": "176",
+        "rationale": "That is the distance from the second station."
       },
       {
         "id": "B",
-        "text": "36/5",
+        "text": "228",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5/36",
-        "rationale": "That is the combined rate (jobs per hour); the time is its reciprocal."
+        "text": "202",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Together they are faster than either alone."
+        "text": "4",
+        "rationale": "That is the time, not a distance."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Rates: 1/12 + 1/18 = 30/216 pool per hour; time = 216/30 = 36/5 hours.",
-    "estimated_time_seconds": 105,
+    "explanation": "They meet after 404/(57 + 44) = 4 hours; the first train has gone 57·4 = 228 miles.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "work-rate",
-      "family:wp_rate_time"
+      "rate",
+      "family:wp_meeting"
     ],
-    "answer_verification": "12*18/(12+18)=36/5"
+    "answer_verification": "val=228"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0020",
@@ -846,38 +859,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "A rental company charges a flat fee of $65 plus a fixed rate per day. A job of 18 days cost $227. What is the rate per day, in dollars?",
+    "prompt": "Maya saves $14 each week starting with $132. Which expression represents Maya's savings after w weeks?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "(132 + 14)w",
+        "rationale": "The starting amount isn't multiplied by the number of weeks."
       },
       {
         "id": "B",
-        "text": "227/18",
-        "rationale": "Subtract the flat fee before dividing."
+        "text": "132 + 14w",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "162/19",
-        "rationale": "Divide by the number of days, 18."
+        "text": "132 − 14w",
+        "rationale": "Savings grow, so the rate is added."
       },
       {
         "id": "D",
-        "text": "162",
-        "rationale": "That is the total for the days, not the rate per day."
+        "text": "14 + 132w",
+        "rationale": "The weekly amount, not the starting amount, multiplies w."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(227 − 65) ÷ 18 = 162 ÷ 18 = 9.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Start at 132 and add 14 per w: 132 + 14w.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_fee_rate"
+      "model",
+      "family:wp_expression"
     ],
-    "answer_verification": "65+9*18=227"
+    "answer_verification": "model 132 + 14w"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0021",
@@ -891,31 +905,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Theo invested $5500 at a simple annual interest rate and earned $880 in interest over 4 years. What was the annual interest rate, as a percent?",
+    "prompt": "Zoe invested $3400 at a simple annual interest rate and earned $272 in interest over 2 years. What was the annual interest rate, as a percent?",
     "choices": [
       {
         "id": "A",
-        "text": "5%",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "16%",
+        "text": "8%",
         "rationale": "Divide by the number of years as well."
       },
       {
+        "id": "B",
+        "text": "4%",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "1%",
+        "text": "2%",
         "rationale": "Multiply, don't divide, by the years when isolating r."
       },
       {
         "id": "D",
-        "text": "4%",
-        "rationale": "Correct."
+        "text": "5%",
+        "rationale": "Arithmetic slip."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "I = Prt → 880 = 5500·r·4 → r = 880/(5500·4) = 0.04 = 4%.",
+    "correct_choice": "B",
+    "explanation": "I = Prt → 272 = 3400·r·2 → r = 272/(3400·2) = 0.04 = 4%.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
@@ -935,41 +949,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "A jar contains 27 coins, all quarters and dimes, worth $5.10 in total. How many quarters are in the jar?",
+    "prompt": "A tank contains 84 liters of water and is drained at a constant rate so that it is empty after 14 minutes. Which equation gives the volume V, in liters, after m minutes (0 ≤ m ≤ 14)?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "Not all coins are quarters."
-      },
-      {
-        "id": "B",
-        "text": "16",
+        "text": "V = 84 − 6m",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "V = 6m",
+        "rationale": "That is the amount drained, not the amount remaining."
+      },
+      {
         "id": "C",
-        "text": "12",
-        "rationale": "Recheck which coin you solved for."
+        "text": "V = 84 − 14m",
+        "rationale": "The rate is 84/14 = 6 liters per minute."
       },
       {
         "id": "D",
-        "text": "11",
-        "rationale": "That is the number of dimes."
+        "text": "V = 84 + 6m",
+        "rationale": "The volume decreases."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "q + d = 27 and 25q + 10d = 510. Substituting d = 27 − q: 15q = 240 → q = 16.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "Translate each quantity into its term: V = 84 − 6m.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "coins",
-      "family:wp_age_money"
+      "model",
+      "family:wp_expression"
     ],
-    "answer_verification": "q=16,d=11"
+    "answer_verification": "model V = 84 − 6m"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0023",
@@ -981,39 +995,39 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Maya starts walking at 5 miles per hour. 4 hours later, Imani starts cycling along the same route at 10 miles per hour. How many hours after Imani starts does Imani catch up to Maya?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "That counts from when Maya started, not Imani."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "4/3",
-        "rationale": "Same direction: subtract the speeds."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Maya's lead is 5·4 = 20 miles; the gap closes at 10 − 5 = 5 mph: 20/5 = 4 hours.",
-    "estimated_time_seconds": 100,
+    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 61 miles per hour and the other at 51 miles per hour. After how many hours will they be 448 miles apart?",
+    "answer": {
+      "type": "numeric",
+      "value": 4,
+      "accepted": [
+        "4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 44.8,
+          "note": "Opposite directions: add the speeds, don't subtract."
+        },
+        {
+          "value": 7.344262295081967,
+          "note": "Both cars contribute to the separation."
+        },
+        {
+          "value": 8,
+          "note": "Divide the gap by the combined speed once."
+        }
+      ]
+    },
+    "explanation": "They separate at 61 + 51 = 112 mph; 448 ÷ 112 = 4 hours.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
       "rate",
-      "family:wp_meeting"
+      "grid-in",
+      "family:ty_wp_rate_time"
     ],
     "answer_verification": "val=4"
   },
@@ -1029,39 +1043,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of three consecutive even integers is 450. What is the smallest of the integers?",
+    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 43 miles per hour and the other at 65 miles per hour. After how many hours will they be 324 miles apart?",
     "choices": [
       {
         "id": "A",
-        "text": "150",
-        "rationale": "That is the middle integer."
+        "text": "162/11",
+        "rationale": "Opposite directions: add the speeds, don't subtract."
       },
       {
         "id": "B",
-        "text": "152",
-        "rationale": "That is the largest."
+        "text": "324/65",
+        "rationale": "Both cars contribute to the separation."
       },
       {
         "id": "C",
-        "text": "148",
+        "text": "3",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "149",
-        "rationale": "Consecutive even integers differ by 2, not 1."
+        "text": "4",
+        "rationale": "Arithmetic slip."
       }
     ],
     "correct_choice": "C",
-    "explanation": "n + (n + 2) + (n + 4) = 450 → 3n = 444 → n = 148.",
-    "estimated_time_seconds": 85,
+    "explanation": "They separate at 43 + 65 = 108 mph; 324 ÷ 108 = 3 hours.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "consecutive",
-      "family:wp_consecutive"
+      "rate",
+      "family:wp_rate_time"
     ],
-    "answer_verification": "n=148"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0025",
@@ -1073,41 +1087,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Amara earns the same amount of simple interest from two accounts over 6 years. The first holds $1280 at 3% per year. If the second account earns 8% per year, how much, in dollars, is in the second account?",
+    "prompt": "The sum of the squares of two consecutive odd integers is 83234. What is the larger integer, if both are positive?",
     "choices": [
       {
         "id": "A",
-        "text": "480",
-        "rationale": "Correct."
+        "text": "203",
+        "rationale": "That is the smaller integer."
       },
       {
         "id": "B",
-        "text": "1280",
-        "rationale": "The rates differ, so the principals must differ."
+        "text": "205",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "580",
-        "rationale": "Divide by the second rate, not multiply by it."
+        "text": "207",
+        "rationale": "Consecutive odd integers differ by 2."
       },
       {
         "id": "D",
-        "text": "230.4",
-        "rationale": "That is the interest, not the principal."
+        "text": "204",
+        "rationale": "Set up the equation; don't just halve and take a root."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Interest from the first: 1280·0.03·6 = 230.4. Then P₂·0.08·6 = 230.4 → P₂ = 480.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "B",
+    "explanation": "n² + (n + 2)² = 83234 → 2n² + 4n + 4 = 83234 → n² + 2n − 41615 = 0 → n = 203; the larger is 205.",
+    "estimated_time_seconds": 110,
     "tags": [
       "algebra",
       "word-problem",
-      "interest",
-      "family:wp_interest"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "P2=480"
+    "answer_verification": "n=203"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0026",
@@ -1119,40 +1133,40 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Diego is 4 times as old as Yara. The difference between their ages is 99 years. How old is Yara?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "99/4",
-        "rationale": "The difference is (k − 1)x, so divide by 3."
-      },
-      {
-        "id": "B",
-        "text": "132",
-        "rationale": "That is Diego's age."
-      },
-      {
-        "id": "C",
-        "text": "37",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "33",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "If Yara is x, Diego is 4x; 4x − x = 99 → 3x = 99 → x = 33.",
+    "prompt": "Oscar is 3 times as old as Ravi. The difference between their ages is 12 years. How old is Ravi?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "accepted": [
+        "6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 4,
+          "note": "The difference is (k − 1)x, so divide by 2."
+        },
+        {
+          "value": 18,
+          "note": "That is Oscar's age."
+        },
+        {
+          "value": 12,
+          "note": "That is the difference, not an age."
+        }
+      ]
+    },
+    "explanation": "If Ravi is x, Oscar is 3x; 3x − x = 12 → 2x = 12 → x = 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_age_money"
+      "grid-in",
+      "family:ty_wp_age_money"
     ],
-    "answer_verification": "val=33"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0027",
@@ -1166,39 +1180,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of three consecutive even integers is 762. What is the smallest of the integers?",
+    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 42 miles per hour and the other at 62 miles per hour. After how many hours will they be 208 miles apart?",
     "choices": [
       {
         "id": "A",
-        "text": "252",
-        "rationale": "Correct."
+        "text": "52/5",
+        "rationale": "Opposite directions: add the speeds, don't subtract."
       },
       {
         "id": "B",
-        "text": "253",
-        "rationale": "Consecutive even integers differ by 2, not 1."
+        "text": "3",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "254",
-        "rationale": "That is the middle integer."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "256",
-        "rationale": "That is the largest."
+        "text": "104/31",
+        "rationale": "Both cars contribute to the separation."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "n + (n + 2) + (n + 4) = 762 → 3n = 756 → n = 252.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "They separate at 42 + 62 = 104 mph; 208 ÷ 104 = 2 hours.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "consecutive",
-      "family:wp_consecutive"
+      "rate",
+      "family:wp_rate_time"
     ],
-    "answer_verification": "n=252"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0028",
@@ -1212,31 +1226,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Keiko earns the same amount of simple interest from two accounts over 5 years. The first holds $100 at 8% per year. If the second account earns 2% per year, how much, in dollars, is in the second account?",
+    "prompt": "Lena earns the same amount of simple interest from two accounts over 3 years. The first holds $1800 at 3% per year. If the second account earns 6% per year, how much, in dollars, is in the second account?",
     "choices": [
       {
         "id": "A",
-        "text": "400",
-        "rationale": "Correct."
+        "text": "162",
+        "rationale": "That is the interest, not the principal."
       },
       {
         "id": "B",
-        "text": "25",
+        "text": "3600",
         "rationale": "Divide by the second rate, not multiply by it."
       },
       {
         "id": "C",
-        "text": "40",
-        "rationale": "That is the interest, not the principal."
+        "text": "1800",
+        "rationale": "The rates differ, so the principals must differ."
       },
       {
         "id": "D",
-        "text": "100",
-        "rationale": "The rates differ, so the principals must differ."
+        "text": "900",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Interest from the first: 100·0.08·5 = 40. Then P₂·0.02·5 = 40 → P₂ = 400.",
+    "correct_choice": "D",
+    "explanation": "Interest from the first: 1800·0.03·3 = 162. Then P₂·0.06·3 = 162 → P₂ = 900.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
@@ -1244,7 +1258,7 @@
       "interest",
       "family:wp_interest"
     ],
-    "answer_verification": "P2=400"
+    "answer_verification": "P2=900"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0029",
@@ -1256,26 +1270,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of two numbers is 71, and one number is 5 more than the other. What is the smaller number?",
-    "answer": {
-      "type": "numeric",
-      "value": 33,
-      "accepted": [
-        "33"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "2n + 5 = 71 → n = 33.",
-    "estimated_time_seconds": 85,
+    "prompt": "Mila invested $7100 at a simple annual interest rate and earned $2840 in interest over 5 years. What was the annual interest rate, as a percent?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40%",
+        "rationale": "Divide by the number of years as well."
+      },
+      {
+        "id": "B",
+        "text": "8/5%",
+        "rationale": "Multiply, don't divide, by the years when isolating r."
+      },
+      {
+        "id": "C",
+        "text": "9%",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "8%",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "I = Prt → 2840 = 7100·r·5 → r = 2840/(7100·5) = 0.08 = 8%.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
-      "grid-in",
-      "family:wp_gridin"
+      "interest",
+      "family:wp_interest"
     ],
-    "answer_verification": "val=33"
+    "answer_verification": "r=8%"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0030",
@@ -1289,39 +1318,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Ivy saves $4 each week starting with $223. Which expression represents Ivy's savings after w weeks?",
+    "prompt": "Omar invested $1000 at a simple annual interest rate and earned $360 in interest over 6 years. What was the annual interest rate, as a percent?",
     "choices": [
       {
         "id": "A",
-        "text": "(223 + 4)w",
-        "rationale": "The starting amount isn't multiplied by the number of weeks."
+        "text": "36%",
+        "rationale": "Divide by the number of years as well."
       },
       {
         "id": "B",
-        "text": "4 + 223w",
-        "rationale": "The weekly amount, not the starting amount, multiplies w."
-      },
-      {
-        "id": "C",
-        "text": "223 + 4w",
+        "text": "6%",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "1%",
+        "rationale": "Multiply, don't divide, by the years when isolating r."
+      },
+      {
         "id": "D",
-        "text": "223 − 4w",
-        "rationale": "Savings grow, so the rate is added."
+        "text": "7%",
+        "rationale": "Arithmetic slip."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Start at 223 and add 4 per w: 223 + 4w.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "I = Prt → 360 = 1000·r·6 → r = 360/(1000·6) = 0.06 = 6%.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
-      "model",
-      "family:wp_expression"
+      "interest",
+      "family:wp_interest"
     ],
-    "answer_verification": "model 223 + 4w"
+    "answer_verification": "r=6%"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0031",
@@ -1333,40 +1362,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Two painters quote prices for the same job. The first charges $75 plus $18 per hour; the second charges $89 plus $17 per hour. For how many hours would the two quotes be equal?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "164/35",
-        "rationale": "Subtract, don't add, when setting the quotes equal."
-      },
-      {
-        "id": "B",
-        "text": "15",
-        "rationale": "Arithmetic slip; substitute back to check."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "That is the difference in rates, not the number of hours."
-      },
-      {
-        "id": "D",
-        "text": "14",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Set 75 + 18h = 89 + 17h: 1h = 14, so h = 14.",
-    "estimated_time_seconds": 100,
+    "prompt": "The sum of the squares of two consecutive odd integers is 33802. What is the larger integer, if both are positive?",
+    "answer": {
+      "type": "numeric",
+      "value": 131,
+      "accepted": [
+        "131"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 129,
+          "note": "That is the smaller integer."
+        },
+        {
+          "value": 130,
+          "note": "Set up the equation; don't just halve and take a root."
+        },
+        {
+          "value": 133,
+          "note": "Consecutive odd integers differ by 2."
+        }
+      ]
+    },
+    "explanation": "n² + (n + 2)² = 33802 → 2n² + 4n + 4 = 33802 → n² + 2n − 16899 = 0 → n = 129; the larger is 131.",
+    "estimated_time_seconds": 110,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_fee_rate"
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
     ],
-    "answer_verification": "75+18*14=89+17*14"
+    "answer_verification": "n=129"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0032",
@@ -1380,38 +1410,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of two numbers is 97, and one number is 15 more than the other. What is the larger number?",
+    "prompt": "The sum of three consecutive even integers is 186. What is the smallest of the integers?",
     "choices": [
       {
         "id": "A",
-        "text": "48",
-        "rationale": "Splitting the sum evenly ignores the difference."
+        "text": "61",
+        "rationale": "Consecutive even integers differ by 2, not 1."
       },
       {
         "id": "B",
-        "text": "57",
-        "rationale": "Off by one; recompute (sum + difference) ÷ 2."
+        "text": "60",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "41",
-        "rationale": "This is the smaller number, not the larger."
+        "text": "64",
+        "rationale": "That is the largest."
       },
       {
         "id": "D",
-        "text": "56",
-        "rationale": "Correct."
+        "text": "62",
+        "rationale": "That is the middle integer."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Let the smaller be n: n + (n + 15) = 97 → 2n = 82 → n = 41; larger = 56.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "n + (n + 2) + (n + 4) = 186 → 3n = 180 → n = 60.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "56"
+    "answer_verification": "n=60"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0033",
@@ -1423,40 +1454,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers add up to 23. One of them exceeds the other by 9. What is the larger number?",
+    "prompt": "Elena starts walking at 3 miles per hour. Two hours later, Lena starts cycling along the same route at 13 miles per hour. How many minutes after Lena starts does Lena catch up to Elena?",
     "choices": [
       {
         "id": "A",
-        "text": "17",
-        "rationale": "Off by one; recompute (sum + difference) ÷ 2."
+        "text": "156",
+        "rationale": "That counts from when Elena started, not Lena."
       },
       {
         "id": "B",
-        "text": "11",
-        "rationale": "Splitting the sum evenly ignores the difference."
+        "text": "36",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "This is the smaller number, not the larger."
+        "text": "120",
+        "rationale": "That is the head start, not the catch-up time."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "Correct."
+        "text": "45/2",
+        "rationale": "Same direction: subtract the speeds."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Let the smaller be n: n + (n + 9) = 23 → 2n = 14 → n = 7; larger = 16.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Elena's lead is 3·2 = 6 miles; the gap closes at 13 − 3 = 10 mph. The time is 6/10 hour, which is 36 minutes.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "rate",
+      "family:wp_meeting"
     ],
-    "answer_verification": "16"
+    "answer_verification": "val=36"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0034",
@@ -1470,24 +1502,39 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 264. The larger is 7 times the smaller. What is the larger number?",
+    "prompt": "The sum of the squares of two consecutive odd integers is 49930. What is the larger integer, if both are positive?",
     "answer": {
       "type": "numeric",
-      "value": 231,
+      "value": 159,
       "accepted": [
-        "231"
+        "159"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 161,
+          "note": "Consecutive odd integers differ by 2."
+        },
+        {
+          "value": 158,
+          "note": "Set up the equation; don't just halve and take a root."
+        },
+        {
+          "value": 157,
+          "note": "That is the smaller integer."
+        }
+      ]
     },
-    "explanation": "8n = 264 → n = 33; larger = 231.",
-    "estimated_time_seconds": 85,
+    "explanation": "n² + (n + 2)² = 49930 → 2n² + 4n + 4 = 49930 → n² + 2n − 24963 = 0 → n = 157; the larger is 159.",
+    "estimated_time_seconds": 110,
     "tags": [
       "algebra",
       "word-problem",
+      "consecutive",
       "grid-in",
-      "family:wp_gridin"
+      "family:ty_wp_consecutive"
     ],
-    "answer_verification": "val=231"
+    "answer_verification": "n=157"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0035",
@@ -1499,40 +1546,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Tariq is 4 times as old as Amara. The difference between their ages is 93 years. How old is Amara?",
+    "prompt": "Nina starts jogging at 7 miles per hour. One hour later, Theo starts cycling along the same route at 12 miles per hour. How many minutes after Theo starts does Theo catch up to Nina?",
     "choices": [
       {
         "id": "A",
-        "text": "124",
-        "rationale": "That is Tariq's age."
+        "text": "420/19",
+        "rationale": "Same direction: subtract the speeds."
       },
       {
         "id": "B",
-        "text": "35",
-        "rationale": "Arithmetic slip."
+        "text": "84",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "93/4",
-        "rationale": "The difference is (k − 1)x, so divide by 3."
+        "text": "60",
+        "rationale": "That is the head start, not the catch-up time."
       },
       {
         "id": "D",
-        "text": "31",
-        "rationale": "Correct."
+        "text": "144",
+        "rationale": "That counts from when Nina started, not Theo."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "If Amara is x, Tariq is 4x; 4x − x = 93 → 3x = 93 → x = 31.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Nina's lead is 7·1 = 7 miles; the gap closes at 12 − 7 = 5 mph. The time is 7/5 hours, which is 84 minutes.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_age_money"
+      "rate",
+      "family:wp_meeting"
     ],
-    "answer_verification": "val=31"
+    "answer_verification": "val=84"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0036",
@@ -1546,39 +1594,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Zoe invested $6400 at a simple annual interest rate and earned $2304 in interest over 6 years. What was the annual interest rate, as a percent?",
+    "prompt": "Two numbers add up to 88. One of them exceeds the other by 16. What is the larger number?",
     "choices": [
       {
         "id": "A",
-        "text": "36%",
-        "rationale": "Divide by the number of years as well."
+        "text": "44",
+        "rationale": "Splitting the sum evenly ignores the difference."
       },
       {
         "id": "B",
-        "text": "7%",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "6%",
+        "text": "52",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "53",
+        "rationale": "Off by one; recompute (sum + difference) ÷ 2."
+      },
+      {
         "id": "D",
-        "text": "1%",
-        "rationale": "Multiply, don't divide, by the years when isolating r."
+        "text": "36",
+        "rationale": "This is the smaller number, not the larger."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "I = Prt → 2304 = 6400·r·6 → r = 2304/(6400·6) = 0.06 = 6%.",
+    "correct_choice": "B",
+    "explanation": "Let the smaller be n: n + (n + 16) = 88 → 2n = 72 → n = 36; larger = 52.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
-      "interest",
-      "family:wp_interest"
+      "family:wp_two_numbers"
     ],
-    "answer_verification": "r=6%"
+    "answer_verification": "52"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0037",
@@ -1590,26 +1637,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 102. The larger is 5 times the smaller. What is the larger number?",
-    "answer": {
-      "type": "numeric",
-      "value": 85,
-      "accepted": [
-        "85"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "6n = 102 → n = 17; larger = 85.",
-    "estimated_time_seconds": 85,
+    "prompt": "Two trains leave stations 327 miles apart at the same time and travel toward each other on parallel tracks at 60 and 49 miles per hour. How many miles from the first train's station do they pass each other?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "147",
+        "rationale": "That is the distance from the second station."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "That is the time, not a distance."
+      },
+      {
+        "id": "C",
+        "text": "180",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "163",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "They meet after 327/(60 + 49) = 3 hours; the first train has gone 60·3 = 180 miles.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "grid-in",
-      "family:wp_gridin"
+      "rate",
+      "family:wp_meeting"
     ],
-    "answer_verification": "val=85"
+    "answer_verification": "val=180"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0038",
@@ -1621,40 +1683,41 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Lena is 2 times as old as Kwame. The difference between their ages is 31 years. How old is Kwame?",
+    "prompt": "Omar starts jogging at 5 miles per hour. One hour later, Theo starts cycling along the same route at 15 miles per hour. How many minutes after Theo starts does Theo catch up to Omar?",
     "choices": [
       {
         "id": "A",
-        "text": "31",
-        "rationale": "Correct."
+        "text": "90",
+        "rationale": "That counts from when Omar started, not Theo."
       },
       {
         "id": "B",
-        "text": "33",
-        "rationale": "Arithmetic slip."
+        "text": "30",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "62",
-        "rationale": "That is Lena's age."
+        "text": "15",
+        "rationale": "Same direction: subtract the speeds."
       },
       {
         "id": "D",
-        "text": "31/2",
-        "rationale": "The difference is (k − 1)x, so divide by 1."
+        "text": "60",
+        "rationale": "That is the head start, not the catch-up time."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "If Kwame is x, Lena is 2x; 2x − x = 31 → 1x = 31 → x = 31.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Omar's lead is 5·1 = 5 miles; the gap closes at 15 − 5 = 10 mph. The time is 5/10 hour, which is 30 minutes.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_age_money"
+      "rate",
+      "family:wp_meeting"
     ],
-    "answer_verification": "val=31"
+    "answer_verification": "val=30"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0039",
@@ -1666,41 +1729,45 @@
     "lesson_id": "psat89-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 69 miles per hour and the other at 51 miles per hour. After how many hours will they be 360 miles apart?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "Opposite directions: add the speeds, don't subtract."
-      },
-      {
-        "id": "D",
-        "text": "120/23",
-        "rationale": "Both cars contribute to the separation."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "They separate at 69 + 51 = 120 mph; 360 ÷ 120 = 3 hours.",
-    "estimated_time_seconds": 80,
+    "prompt": "Hana starts walking at 3 miles per hour. One hour later, Felix starts cycling along the same route at 18 miles per hour. How many minutes after Felix starts does Felix catch up to Hana?",
+    "answer": {
+      "type": "numeric",
+      "value": 12,
+      "accepted": [
+        "12"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 60,
+          "note": "That is the head start, not the catch-up time."
+        },
+        {
+          "value": 10,
+          "note": "Hana keeps moving, so the gap closes at the difference of the speeds."
+        },
+        {
+          "value": 8.571428571428571,
+          "note": "Same direction: subtract the speeds."
+        },
+        {
+          "value": 72,
+          "note": "That counts from when Hana started, not Felix."
+        }
+      ]
+    },
+    "explanation": "Hana's lead is 3·1 = 3 miles; the gap closes at 18 − 3 = 15 mph. The time is 3/15 hour, which is 12 minutes.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
       "rate",
-      "family:wp_rate_time"
+      "grid-in",
+      "family:ty_wp_meeting"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "val=12"
   },
   {
     "question_id": "psat89-math-word-problems-hard-b0040",
@@ -1714,31 +1781,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two trains leave stations 222 miles apart at the same time and travel toward each other on parallel tracks at 52 and 59 miles per hour. How many miles from the first train's station do they pass each other?",
+    "prompt": "Two trains leave stations 415 miles apart at the same time and travel toward each other on parallel tracks at 50 and 33 miles per hour. How many miles from the first train's station do they pass each other?",
     "choices": [
       {
         "id": "A",
-        "text": "62",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "165",
+        "rationale": "That is the distance from the second station."
       },
       {
         "id": "B",
-        "text": "2",
+        "text": "5",
         "rationale": "That is the time, not a distance."
       },
       {
         "id": "C",
-        "text": "90",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "207",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
       },
       {
         "id": "D",
-        "text": "104",
+        "text": "250",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "They meet after 222/(52 + 59) = 2 hours; the first train has gone 52·2 = 104 miles.",
+    "explanation": "They meet after 415/(50 + 33) = 5 hours; the first train has gone 50·5 = 250 miles.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
@@ -1746,6 +1813,2732 @@
       "rate",
       "family:wp_meeting"
     ],
-    "answer_verification": "val=104"
+    "answer_verification": "val=250"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0041",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Zoe has $180 on a gift card and spends $5 each visit. Which expression represents Zoe's balance after v visits?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(180 − 5)v",
+        "rationale": "Only the rate is multiplied by v."
+      },
+      {
+        "id": "B",
+        "text": "5v − 180",
+        "rationale": "Start from 180; the signs are reversed."
+      },
+      {
+        "id": "C",
+        "text": "180 − 5v",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "180 + 5v",
+        "rationale": "The amount decreases, so the rate is subtracted."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Start at 180 and subtract 5 per v: 180 − 5v.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model 180 − 5v"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0042",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A plumber charges a flat fee of $53 plus a fixed rate per hour. A job of 5 hours cost $283. What is the rate per hour, in dollars?",
+    "answer": {
+      "type": "numeric",
+      "value": 46,
+      "accepted": [
+        "46"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 38.333333333333336,
+          "note": "Divide by the number of hours, 5."
+        },
+        {
+          "value": 230,
+          "note": "That is the total for the hours, not the rate per hour."
+        },
+        {
+          "value": 56.6,
+          "note": "Subtract the flat fee before dividing."
+        }
+      ]
+    },
+    "explanation": "(283 − 53) ÷ 5 = 230 ÷ 5 = 46.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:ty_wp_fee_rate"
+    ],
+    "answer_verification": "53+46*5=283"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0043",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Imani earns the same amount of simple interest from two accounts over 4 years. The first holds $3120 at 3% per year. If the second account earns 8% per year, how much, in dollars, is in the second account?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "870",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "374.4",
+        "rationale": "That is the interest, not the principal."
+      },
+      {
+        "id": "C",
+        "text": "1170",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "970",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Interest from the first: 3120·0.03·4 = 374.4. Then P₂·0.08·4 = 374.4 → P₂ = 1170.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "interest",
+      "family:wp_interest"
+    ],
+    "answer_verification": "P2=1170"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0044",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Priya starts walking at 3 miles per hour. One hour later, Kwame starts cycling along the same route at 13 miles per hour. How many minutes after Kwame starts does Kwame catch up to Priya?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "78",
+        "rationale": "That counts from when Priya started, not Kwame."
+      },
+      {
+        "id": "B",
+        "text": "60",
+        "rationale": "That is the head start, not the catch-up time."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "45/4",
+        "rationale": "Same direction: subtract the speeds."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Priya's lead is 3·1 = 3 miles; the gap closes at 13 − 3 = 10 mph. The time is 3/10 hour, which is 18 minutes.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=18"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0045",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 372. What is the smallest of the integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "122",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "126",
+        "rationale": "That is the largest."
+      },
+      {
+        "id": "C",
+        "text": "124",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "D",
+        "text": "123",
+        "rationale": "Consecutive even integers differ by 2, not 1."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "n + (n + 2) + (n + 4) = 372 → 3n = 366 → n = 122.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=122"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0046",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A car rental costs $60 per day plus $0.60 per mile driven. Which equation gives the cost C, in dollars, of renting the car for d days and driving x miles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "C = 0.60d + 60x",
+        "rationale": "The daily rate and the per-mile rate are swapped."
+      },
+      {
+        "id": "B",
+        "text": "C = 60d + 0.60x",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "C = 60d · 0.60x",
+        "rationale": "Costs add."
+      },
+      {
+        "id": "D",
+        "text": "C = 60.60(d + x)",
+        "rationale": "Days and miles have different rates."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Translate each quantity into its term: C = 60d + 0.60x.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model C = 60d + 0.60x"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0047",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 97, and one number is 17 more than the other. What is the smaller number?",
+    "answer": {
+      "type": "numeric",
+      "value": 40,
+      "accepted": [
+        "40"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "2n + 17 = 97 → n = 40.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:wp_gridin"
+    ],
+    "answer_verification": "val=40"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0048",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 864. What is the smallest of the integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "288",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "B",
+        "text": "290",
+        "rationale": "That is the largest."
+      },
+      {
+        "id": "C",
+        "text": "287",
+        "rationale": "Consecutive even integers differ by 2, not 1."
+      },
+      {
+        "id": "D",
+        "text": "286",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "n + (n + 2) + (n + 4) = 864 → 3n = 858 → n = 286.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=286"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0049",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Noah earns the same amount of simple interest from two accounts over 2 years. The first holds $1080 at 4% per year. If the second account earns 3% per year, how much, in dollars, is in the second account?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "86.4",
+        "rationale": "That is the interest, not the principal."
+      },
+      {
+        "id": "B",
+        "text": "810",
+        "rationale": "Divide by the second rate, not multiply by it."
+      },
+      {
+        "id": "C",
+        "text": "1440",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1080",
+        "rationale": "The rates differ, so the principals must differ."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Interest from the first: 1080·0.04·2 = 86.4. Then P₂·0.03·2 = 86.4 → P₂ = 1440.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "interest",
+      "family:wp_interest"
+    ],
+    "answer_verification": "P2=1440"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0050",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 804. What is the smallest of the integers?",
+    "answer": {
+      "type": "numeric",
+      "value": 266,
+      "accepted": [
+        "266"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 270,
+          "note": "That is the largest."
+        },
+        {
+          "value": 267,
+          "note": "Consecutive even integers differ by 2, not 1."
+        },
+        {
+          "value": 268,
+          "note": "That is the middle integer."
+        }
+      ]
+    },
+    "explanation": "n + (n + 2) + (n + 4) = 804 → 3n = 798 → n = 266.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
+    ],
+    "answer_verification": "n=266"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0051",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Keiko invested $600 at a simple annual interest rate and earned $72 in interest over 3 years. What was the annual interest rate, as a percent?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4/3%",
+        "rationale": "Multiply, don't divide, by the years when isolating r."
+      },
+      {
+        "id": "B",
+        "text": "4%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "5%",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "12%",
+        "rationale": "Divide by the number of years as well."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "I = Prt → 72 = 600·r·3 → r = 72/(600·3) = 0.04 = 4%.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "interest",
+      "family:wp_interest"
+    ],
+    "answer_verification": "r=4%"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0052",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two trains leave stations 308 miles apart at the same time and travel toward each other on parallel tracks at 43 and 34 miles per hour. How many miles from the first train's station do they pass each other?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "That is the time, not a distance."
+      },
+      {
+        "id": "B",
+        "text": "172",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "154",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
+      },
+      {
+        "id": "D",
+        "text": "136",
+        "rationale": "That is the distance from the second station."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "They meet after 308/(43 + 34) = 4 hours; the first train has gone 43·4 = 172 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=172"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0053",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Kwame invested $1000 at a simple annual interest rate and earned $300 in interest over 6 years. What was the annual interest rate, as a percent?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30%",
+        "rationale": "Divide by the number of years as well."
+      },
+      {
+        "id": "B",
+        "text": "5/6%",
+        "rationale": "Multiply, don't divide, by the years when isolating r."
+      },
+      {
+        "id": "C",
+        "text": "5%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "6%",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "I = Prt → 300 = 1000·r·6 → r = 300/(1000·6) = 0.05 = 5%.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "interest",
+      "family:wp_interest"
+    ],
+    "answer_verification": "r=5%"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0054",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two numbers add up to 96. One of them exceeds the other by 10. What is the larger number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "48",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      },
+      {
+        "id": "B",
+        "text": "54",
+        "rationale": "Off by one; recompute (sum + difference) ÷ 2."
+      },
+      {
+        "id": "C",
+        "text": "43",
+        "rationale": "This is the smaller number, not the larger."
+      },
+      {
+        "id": "D",
+        "text": "53",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Let the smaller be n: n + (n + 10) = 96 → 2n = 86 → n = 43; larger = 53.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "53"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0055",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 20 coins, all quarters and dimes, worth $4.25 in total. How many quarters are in the jar?",
+    "answer": {
+      "type": "numeric",
+      "value": 15,
+      "accepted": [
+        "15"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 17,
+          "note": "Not all coins are quarters."
+        },
+        {
+          "value": 5,
+          "note": "That is the number of dimes."
+        }
+      ]
+    },
+    "explanation": "q + d = 20 and 25q + 10d = 425. Substituting d = 20 − q: 15q = 225 → q = 15.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "grid-in",
+      "family:ty_wp_age_money"
+    ],
+    "answer_verification": "q=15,d=5"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0056",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Sofia reads 6 pages per day of a 168-page book. Which expression represents Sofia's pages remaining after t days?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(168 − 6)t",
+        "rationale": "Only the rate is multiplied by t."
+      },
+      {
+        "id": "B",
+        "text": "168 − 6t",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "6t − 168",
+        "rationale": "Start from 168; the signs are reversed."
+      },
+      {
+        "id": "D",
+        "text": "168 + 6t",
+        "rationale": "The amount decreases, so the rate is subtracted."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Start at 168 and subtract 6 per t: 168 − 6t.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model 168 − 6t"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0057",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 52 miles per hour and the other at 57 miles per hour. After how many hours will they be 327 miles apart?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "109/19",
+        "rationale": "Both cars contribute to the separation."
+      },
+      {
+        "id": "B",
+        "text": "327/5",
+        "rationale": "Opposite directions: add the speeds, don't subtract."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "They separate at 52 + 57 = 109 mph; 327 ÷ 109 = 3 hours.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "val=3"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0058",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A large printer finishes a job in 2 minutes and a smaller printer finishes the same job in 14 minutes. If both printers work on the job together, how many minutes does it take?",
+    "answer": {
+      "type": "numeric",
+      "value": 1.75,
+      "accepted": [
+        "7/4",
+        "1.75"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.5714285714285714,
+          "note": "That is the part of the job done in one minute; the time is its reciprocal."
+        },
+        {
+          "value": 16,
+          "note": "Together they are faster than either alone."
+        },
+        {
+          "value": 14,
+          "note": "Divide ab by a + b, not by 2."
+        },
+        {
+          "value": 8,
+          "note": "Averaging the times is wrong; add the rates."
+        }
+      ]
+    },
+    "explanation": "In one minute they do 1/2 + 1/14 = 16/28 of the job. The time, in minutes, is the reciprocal, 28/16 = 7/4.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "work-rate",
+      "grid-in",
+      "family:ty_wp_rate_time"
+    ],
+    "answer_verification": "2*14/(2+14)=7/4"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0059",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A dog walker charges a flat fee of $10 plus a fixed rate per walk. A job of 20 walks cost $250. What is the rate per walk, in dollars?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "25/2",
+        "rationale": "Subtract the flat fee before dividing."
+      },
+      {
+        "id": "C",
+        "text": "240",
+        "rationale": "That is the total for the walks, not the rate per walk."
+      },
+      {
+        "id": "D",
+        "text": "80/7",
+        "rationale": "Divide by the number of walks, 20."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "(250 − 10) ÷ 20 = 240 ÷ 20 = 12.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "10+12*20=250"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0060",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 858. What is the smallest of the integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "284",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "286",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "C",
+        "text": "285",
+        "rationale": "Consecutive even integers differ by 2, not 1."
+      },
+      {
+        "id": "D",
+        "text": "288",
+        "rationale": "That is the largest."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "n + (n + 2) + (n + 4) = 858 → 3n = 852 → n = 284.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=284"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0061",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A tank contains 18 liters of water and is drained at a constant rate so that it is empty after 9 minutes. Which equation gives the volume V, in liters, after m minutes (0 ≤ m ≤ 9)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "V = 18 − 9m",
+        "rationale": "The rate is 18/9 = 2 liters per minute."
+      },
+      {
+        "id": "B",
+        "text": "V = 2m",
+        "rationale": "That is the amount drained, not the amount remaining."
+      },
+      {
+        "id": "C",
+        "text": "V = 18 − 2m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "V = 18 + 2m",
+        "rationale": "The volume decreases."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Translate each quantity into its term: V = 18 − 2m.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model V = 18 − 2m"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0062",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A painter charges a flat fee of $87 plus a fixed rate per hour. A job of 3 hours cost $237. What is the rate per hour, in dollars?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "79",
+        "rationale": "Subtract the flat fee before dividing."
+      },
+      {
+        "id": "B",
+        "text": "75/2",
+        "rationale": "Divide by the number of hours, 3."
+      },
+      {
+        "id": "C",
+        "text": "150",
+        "rationale": "That is the total for the hours, not the rate per hour."
+      },
+      {
+        "id": "D",
+        "text": "50",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "(237 − 87) ÷ 3 = 150 ÷ 3 = 50.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "87+50*3=237"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0063",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 144. What is the smallest of the integers?",
+    "answer": {
+      "type": "numeric",
+      "value": 46,
+      "accepted": [
+        "46"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 50,
+          "note": "That is the largest."
+        },
+        {
+          "value": 48,
+          "note": "That is the middle integer."
+        },
+        {
+          "value": 47,
+          "note": "Consecutive even integers differ by 2, not 1."
+        }
+      ]
+    },
+    "explanation": "n + (n + 2) + (n + 4) = 144 → 3n = 138 → n = 46.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
+    ],
+    "answer_verification": "n=46"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0064",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A tank contains 24 liters of water and is drained at a constant rate so that it is empty after 8 minutes. Which equation gives the volume V, in liters, after m minutes (0 ≤ m ≤ 8)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "V = 3m",
+        "rationale": "That is the amount drained, not the amount remaining."
+      },
+      {
+        "id": "B",
+        "text": "V = 24 − 3m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "V = 24 − 8m",
+        "rationale": "The rate is 24/8 = 3 liters per minute."
+      },
+      {
+        "id": "D",
+        "text": "V = 24 + 3m",
+        "rationale": "The volume decreases."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Translate each quantity into its term: V = 24 − 3m.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model V = 24 − 3m"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0065",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Felix invested $5400 at a simple annual interest rate and earned $648 in interest over 6 years. What was the annual interest rate, as a percent?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/3%",
+        "rationale": "Multiply, don't divide, by the years when isolating r."
+      },
+      {
+        "id": "B",
+        "text": "2%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "12%",
+        "rationale": "Divide by the number of years as well."
+      },
+      {
+        "id": "D",
+        "text": "3%",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "I = Prt → 648 = 5400·r·6 → r = 648/(5400·6) = 0.02 = 2%.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "interest",
+      "family:wp_interest"
+    ],
+    "answer_verification": "r=2%"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0066",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Hana starts jogging at 5 miles per hour. One hour later, Jonas starts cycling along the same route at 9 miles per hour. How many minutes after Jonas starts does Jonas catch up to Hana?",
+    "answer": {
+      "type": "numeric",
+      "value": 75,
+      "accepted": [
+        "75"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 21.428571428571427,
+          "note": "Same direction: subtract the speeds."
+        },
+        {
+          "value": 33.333333333333336,
+          "note": "Hana keeps moving, so the gap closes at the difference of the speeds."
+        },
+        {
+          "value": 60,
+          "note": "That is the head start, not the catch-up time."
+        },
+        {
+          "value": 135,
+          "note": "That counts from when Hana started, not Jonas."
+        }
+      ]
+    },
+    "explanation": "Hana's lead is 5·1 = 5 miles; the gap closes at 9 − 5 = 4 mph. The time is 5/4 hours, which is 75 minutes.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "grid-in",
+      "family:ty_wp_meeting"
+    ],
+    "answer_verification": "val=75"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0067",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of the squares of two consecutive odd integers is 17674. What is the larger integer, if both are positive?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "94",
+        "rationale": "Set up the equation; don't just halve and take a root."
+      },
+      {
+        "id": "B",
+        "text": "97",
+        "rationale": "Consecutive odd integers differ by 2."
+      },
+      {
+        "id": "C",
+        "text": "95",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "93",
+        "rationale": "That is the smaller integer."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "n² + (n + 2)² = 17674 → 2n² + 4n + 4 = 17674 → n² + 2n − 8835 = 0 → n = 93; the larger is 95.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=93"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0068",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A print shop charges a flat fee of $12 plus a fixed rate per poster. A job of 11 posters cost $100. What is the rate per poster, in dollars?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22/3",
+        "rationale": "Divide by the number of posters, 11."
+      },
+      {
+        "id": "B",
+        "text": "88",
+        "rationale": "That is the total for the posters, not the rate per poster."
+      },
+      {
+        "id": "C",
+        "text": "100/11",
+        "rationale": "Subtract the flat fee before dividing."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "(100 − 12) ÷ 11 = 88 ÷ 11 = 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "12+8*11=100"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0069",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 44 miles per hour and the other at 70 miles per hour. After how many hours will they be 570 miles apart?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "285/13",
+        "rationale": "Opposite directions: add the speeds, don't subtract."
+      },
+      {
+        "id": "B",
+        "text": "57/7",
+        "rationale": "Both cars contribute to the separation."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "They separate at 44 + 70 = 114 mph; 570 ÷ 114 = 5 hours.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "val=5"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0070",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two print shops quote prices for the same job. The first charges $15 plus $9 per poster; the second charges $19 plus $8 per poster. For how many posters would the two quotes be equal?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "Arithmetic slip; substitute back to check."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Subtract, don't add, when setting the quotes equal."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "That is the difference in rates, not the number of posters."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Set 15 + 9h = 19 + 8h: h = 4, so h = 4.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "15+9*4=19+8*4"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0071",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Keiko starts jogging at 7 miles per hour. One hour later, Felix starts cycling along the same route at 11 miles per hour. How many minutes after Felix starts does Felix catch up to Keiko?",
+    "answer": {
+      "type": "numeric",
+      "value": 105,
+      "accepted": [
+        "105"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 23.333333333333332,
+          "note": "Same direction: subtract the speeds."
+        },
+        {
+          "value": 60,
+          "note": "That is the head start, not the catch-up time."
+        },
+        {
+          "value": 38.18181818181818,
+          "note": "Keiko keeps moving, so the gap closes at the difference of the speeds."
+        },
+        {
+          "value": 165,
+          "note": "That counts from when Keiko started, not Felix."
+        }
+      ]
+    },
+    "explanation": "Keiko's lead is 7·1 = 7 miles; the gap closes at 11 − 7 = 4 mph. The time is 7/4 hours, which is 105 minutes.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "grid-in",
+      "family:ty_wp_meeting"
+    ],
+    "answer_verification": "val=105"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0072",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Elena starts jogging at 6 miles per hour. One hour later, Nina starts cycling along the same route at 9 miles per hour. How many minutes after Nina starts does Nina catch up to Elena?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "60",
+        "rationale": "That is the head start, not the catch-up time."
+      },
+      {
+        "id": "B",
+        "text": "24",
+        "rationale": "Same direction: subtract the speeds."
+      },
+      {
+        "id": "C",
+        "text": "180",
+        "rationale": "That counts from when Elena started, not Nina."
+      },
+      {
+        "id": "D",
+        "text": "120",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Elena's lead is 6·1 = 6 miles; the gap closes at 9 − 6 = 3 mph. The time is 6/3 hours, which is 120 minutes.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=120"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0073",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two trains leave stations 267 miles apart at the same time and travel toward each other on parallel tracks at 53 and 36 miles per hour. How many miles from the first train's station do they pass each other?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "159",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "That is the time, not a distance."
+      },
+      {
+        "id": "C",
+        "text": "108",
+        "rationale": "That is the distance from the second station."
+      },
+      {
+        "id": "D",
+        "text": "133",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "They meet after 267/(53 + 36) = 3 hours; the first train has gone 53·3 = 159 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=159"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0074",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Elena is 2 times as old as Priya. The difference between their ages is 42 years. How old is Priya?",
+    "answer": {
+      "type": "numeric",
+      "value": 42,
+      "accepted": [
+        "42"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 21,
+          "note": "The difference is (k − 1)x, so divide by 1."
+        },
+        {
+          "value": 84,
+          "note": "That is Elena's age."
+        }
+      ]
+    },
+    "explanation": "If Priya is x, Elena is 2x; 2x − x = 42 → x = 42 → x = 42.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:ty_wp_age_money"
+    ],
+    "answer_verification": "val=42"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0075",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 246. What is the smallest of the integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "81",
+        "rationale": "Consecutive even integers differ by 2, not 1."
+      },
+      {
+        "id": "B",
+        "text": "80",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "82",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "D",
+        "text": "84",
+        "rationale": "That is the largest."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "n + (n + 2) + (n + 4) = 246 → 3n = 240 → n = 80.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=80"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0076",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A car rental costs $85 per day plus $0.65 per mile driven. Which equation gives the cost C, in dollars, of renting the car for d days and driving x miles?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "C = 0.65d + 85x",
+        "rationale": "The daily rate and the per-mile rate are swapped."
+      },
+      {
+        "id": "B",
+        "text": "C = 85.65(d + x)",
+        "rationale": "Days and miles have different rates."
+      },
+      {
+        "id": "C",
+        "text": "C = 85d · 0.65x",
+        "rationale": "Costs add."
+      },
+      {
+        "id": "D",
+        "text": "C = 85d + 0.65x",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Translate each quantity into its term: C = 85d + 0.65x.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model C = 85d + 0.65x"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0077",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 90. What is the smallest of the integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "32",
+        "rationale": "That is the largest."
+      },
+      {
+        "id": "B",
+        "text": "30",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "C",
+        "text": "29",
+        "rationale": "Consecutive even integers differ by 2, not 1."
+      },
+      {
+        "id": "D",
+        "text": "28",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "n + (n + 2) + (n + 4) = 90 → 3n = 84 → n = 28.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=28"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0078",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 498. What is the smallest of the integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "168",
+        "rationale": "That is the largest."
+      },
+      {
+        "id": "B",
+        "text": "165",
+        "rationale": "Consecutive even integers differ by 2, not 1."
+      },
+      {
+        "id": "C",
+        "text": "166",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "D",
+        "text": "164",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "n + (n + 2) + (n + 4) = 498 → 3n = 492 → n = 164.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=164"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0079",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of the squares of two consecutive odd integers is 107650. What is the larger integer, if both are positive?",
+    "answer": {
+      "type": "numeric",
+      "value": 233,
+      "accepted": [
+        "233"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 235,
+          "note": "Consecutive odd integers differ by 2."
+        },
+        {
+          "value": 232,
+          "note": "Set up the equation; don't just halve and take a root."
+        },
+        {
+          "value": 231,
+          "note": "That is the smaller integer."
+        }
+      ]
+    },
+    "explanation": "n² + (n + 2)² = 107650 → 2n² + 4n + 4 = 107650 → n² + 2n − 53823 = 0 → n = 231; the larger is 233.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
+    ],
+    "answer_verification": "n=231"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0080",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Keiko invested $1200 at a simple annual interest rate and earned $108 in interest over 3 years. What was the annual interest rate, as a percent?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9%",
+        "rationale": "Divide by the number of years as well."
+      },
+      {
+        "id": "B",
+        "text": "4%",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "1%",
+        "rationale": "Multiply, don't divide, by the years when isolating r."
+      },
+      {
+        "id": "D",
+        "text": "3%",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "I = Prt → 108 = 1200·r·3 → r = 108/(1200·3) = 0.03 = 3%.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "interest",
+      "family:wp_interest"
+    ],
+    "answer_verification": "r=3%"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0081",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Arjun is 4 times as old as Nina. The difference between their ages is 51 years. How old is Nina?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "51/4",
+        "rationale": "The difference is (k − 1)x, so divide by 3."
+      },
+      {
+        "id": "C",
+        "text": "21",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "68",
+        "rationale": "That is Arjun's age."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "If Nina is x, Arjun is 4x; 4x − x = 51 → 3x = 51 → x = 17.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "val=17"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0082",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 27 coins, all quarters and dimes, worth $4.35 in total. How many quarters are in the jar?",
+    "answer": {
+      "type": "numeric",
+      "value": 11,
+      "accepted": [
+        "11"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 16,
+          "note": "That is the number of dimes."
+        }
+      ]
+    },
+    "explanation": "q + d = 27 and 25q + 10d = 435. Substituting d = 27 − q: 15q = 165 → q = 11.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "grid-in",
+      "family:ty_wp_age_money"
+    ],
+    "answer_verification": "q=11,d=16"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0083",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 67 miles per hour and the other at 60 miles per hour. After how many hours will they be 635 miles apart?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "635/7",
+        "rationale": "Opposite directions: add the speeds, don't subtract."
+      },
+      {
+        "id": "D",
+        "text": "635/67",
+        "rationale": "Both cars contribute to the separation."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "They separate at 67 + 60 = 127 mph; 635 ÷ 127 = 5 hours.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "val=5"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0084",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 66 miles per hour and the other at 71 miles per hour. After how many hours will they be 411 miles apart?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "411/71",
+        "rationale": "Both cars contribute to the separation."
+      },
+      {
+        "id": "B",
+        "text": "411/5",
+        "rationale": "Opposite directions: add the speeds, don't subtract."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "They separate at 66 + 71 = 137 mph; 411 ÷ 137 = 3 hours.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "val=3"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0085",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two caterers quote prices for the same job. The first charges $45 plus $15 per guest; the second charges $84 plus $12 per guest. For how many guests would the two quotes be equal?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "14",
+        "rationale": "Arithmetic slip; substitute back to check."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "That is the difference in rates, not the number of guests."
+      },
+      {
+        "id": "D",
+        "text": "39",
+        "rationale": "Divide the difference in fees by the difference in rates."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Set 45 + 15h = 84 + 12h: 3h = 39, so h = 13.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "45+15*13=84+12*13"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0086",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 43, and one number is 17 more than the other. What is the larger number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "13",
+        "rationale": "This is the smaller number, not the larger."
+      },
+      {
+        "id": "C",
+        "text": "31",
+        "rationale": "Off by one; recompute (sum + difference) ÷ 2."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Let the smaller be n: n + (n + 17) = 43 → 2n = 26 → n = 13; larger = 30.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "30"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0087",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Maya is 2 times as old as Lena. The difference between their ages is 22 years. How old is Lena?",
+    "answer": {
+      "type": "numeric",
+      "value": 22,
+      "accepted": [
+        "22"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 44,
+          "note": "That is Maya's age."
+        },
+        {
+          "value": 11,
+          "note": "The difference is (k − 1)x, so divide by 1."
+        }
+      ]
+    },
+    "explanation": "If Lena is x, Maya is 2x; 2x − x = 22 → x = 22 → x = 22.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:ty_wp_age_money"
+    ],
+    "answer_verification": "val=22"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0088",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A tank contains 49 liters of water and is drained at a constant rate so that it is empty after 7 minutes. Which equation gives the volume V, in liters, after m minutes (0 ≤ m ≤ 7)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "V = 49 − 7m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "V = 49 + 7m",
+        "rationale": "The volume decreases."
+      },
+      {
+        "id": "C",
+        "text": "V = 7m",
+        "rationale": "That is the amount drained, not the amount remaining."
+      },
+      {
+        "id": "D",
+        "text": "V = 49 − m/7",
+        "rationale": "The rate multiplies m."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Translate each quantity into its term: V = 49 − 7m.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model V = 49 − 7m"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0089",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 42 miles per hour and the other at 46 miles per hour. After how many hours will they be 440 miles apart?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "110",
+        "rationale": "Opposite directions: add the speeds, don't subtract."
+      },
+      {
+        "id": "C",
+        "text": "220/23",
+        "rationale": "Both cars contribute to the separation."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "They separate at 42 + 46 = 88 mph; 440 ÷ 88 = 5 hours.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "val=5"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0090",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 354. What is the smallest of the integers?",
+    "answer": {
+      "type": "numeric",
+      "value": 116,
+      "accepted": [
+        "116"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 118,
+          "note": "That is the middle integer."
+        },
+        {
+          "value": 117,
+          "note": "Consecutive even integers differ by 2, not 1."
+        },
+        {
+          "value": 120,
+          "note": "That is the largest."
+        }
+      ]
+    },
+    "explanation": "n + (n + 2) + (n + 4) = 354 → 3n = 348 → n = 116.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
+    ],
+    "answer_verification": "n=116"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0091",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of the squares of two consecutive odd integers is 46210. What is the larger integer, if both are positive?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "152",
+        "rationale": "Set up the equation; don't just halve and take a root."
+      },
+      {
+        "id": "B",
+        "text": "151",
+        "rationale": "That is the smaller integer."
+      },
+      {
+        "id": "C",
+        "text": "155",
+        "rationale": "Consecutive odd integers differ by 2."
+      },
+      {
+        "id": "D",
+        "text": "153",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "n² + (n + 2)² = 46210 → 2n² + 4n + 4 = 46210 → n² + 2n − 23103 = 0 → n = 151; the larger is 153.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=151"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0092",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two cars leave the same point at the same time and travel in opposite directions, one at 46 miles per hour and the other at 58 miles per hour. After how many hours will they be 416 miles apart?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "208/29",
+        "rationale": "Both cars contribute to the separation."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "104/3",
+        "rationale": "Opposite directions: add the speeds, don't subtract."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "They separate at 46 + 58 = 104 mph; 416 ÷ 104 = 4 hours.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "val=4"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0093",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Aria has $220 on a gift card and spends $11 each visit. Which expression represents Aria's balance after v visits?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(220 − 11)v",
+        "rationale": "Only the rate is multiplied by v."
+      },
+      {
+        "id": "B",
+        "text": "220 − 11v",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "11v − 220",
+        "rationale": "Start from 220; the signs are reversed."
+      },
+      {
+        "id": "D",
+        "text": "220 + 11v",
+        "rationale": "The amount decreases, so the rate is subtracted."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Start at 220 and subtract 11 per v: 220 − 11v.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model 220 − 11v"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0094",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 30 coins, all quarters and dimes, worth $5.55 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22",
+        "rationale": "Not all coins are quarters."
+      },
+      {
+        "id": "B",
+        "text": "17",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "14",
+        "rationale": "Recheck which coin you solved for."
+      },
+      {
+        "id": "D",
+        "text": "13",
+        "rationale": "That is the number of dimes."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "q + d = 30 and 25q + 10d = 555. Substituting d = 30 − q: 15q = 255 → q = 17.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=17,d=13"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0095",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 618. What is the smallest of the integers?",
+    "answer": {
+      "type": "numeric",
+      "value": 204,
+      "accepted": [
+        "204"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 208,
+          "note": "That is the largest."
+        },
+        {
+          "value": 206,
+          "note": "That is the middle integer."
+        },
+        {
+          "value": 205,
+          "note": "Consecutive even integers differ by 2, not 1."
+        }
+      ]
+    },
+    "explanation": "n + (n + 2) + (n + 4) = 618 → 3n = 612 → n = 204.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
+    ],
+    "answer_verification": "n=204"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0096",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 456. What is the smallest of the integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "152",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "B",
+        "text": "150",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "154",
+        "rationale": "That is the largest."
+      },
+      {
+        "id": "D",
+        "text": "151",
+        "rationale": "Consecutive even integers differ by 2, not 1."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "n + (n + 2) + (n + 4) = 456 → 3n = 450 → n = 150.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=150"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0097",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 24 coins, all quarters and dimes, worth $5.40 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "21",
+        "rationale": "Not all coins are quarters."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "Recheck which coin you solved for."
+      },
+      {
+        "id": "C",
+        "text": "20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "That is the number of dimes."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "q + d = 24 and 25q + 10d = 540. Substituting d = 24 − q: 15q = 300 → q = 20.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=20,d=4"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0098",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive even integers is 552. What is the smallest of the integers?",
+    "answer": {
+      "type": "numeric",
+      "value": 182,
+      "accepted": [
+        "182"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 183,
+          "note": "Consecutive even integers differ by 2, not 1."
+        },
+        {
+          "value": 184,
+          "note": "That is the middle integer."
+        },
+        {
+          "value": 186,
+          "note": "That is the largest."
+        }
+      ]
+    },
+    "explanation": "n + (n + 2) + (n + 4) = 552 → 3n = 546 → n = 182.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
+    ],
+    "answer_verification": "n=182"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0099",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Ravi is 2 times as old as Priya. The difference between their ages is 19 years. How old is Priya?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "19",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "19/2",
+        "rationale": "The difference is (k − 1)x, so divide by 1."
+      },
+      {
+        "id": "C",
+        "text": "38",
+        "rationale": "That is Ravi's age."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "If Priya is x, Ravi is 2x; 2x − x = 19 → x = 19 → x = 19.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "val=19"
+  },
+  {
+    "question_id": "psat89-math-word-problems-hard-b0100",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two trains leave stations 184 miles apart at the same time and travel toward each other on parallel tracks at 47 and 45 miles per hour. How many miles from the first train's station do they pass each other?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "92",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
+      },
+      {
+        "id": "B",
+        "text": "94",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "That is the time, not a distance."
+      },
+      {
+        "id": "D",
+        "text": "90",
+        "rationale": "That is the distance from the second station."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "They meet after 184/(47 + 45) = 2 hours; the first train has gone 47·2 = 94 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=94"
   }
 ]

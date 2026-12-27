@@ -31,6 +31,35 @@
         "worked_example": "A single switch is either off or on. This illustrates “bit”: the smallest unit of data, with a value of 0 or 1."
       },
       {
+        "title": "Plan: put the number between powers of 2",
+        "body": "Write the powers of 2 in a row: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024. With n bits there are 2^n patterns. To find how many bits a set of codes needs, find the first power that is at least as large as the number of codes, and count its place in the row.",
+        "key_points": [
+          "n bits hold the whole numbers 0 to 2^n − 1. The largest number is one less than the count.",
+          "One more bit doubles the number of patterns. Two more multiply it by 4.",
+          "Codes still free = 2^n − codes in use.",
+          "Trap: 8 codes fit in 3 bits, but 9 codes need 4. Check the exact power of 2."
+        ]
+      },
+      {
+        "title": "Worked example: codes for a library",
+        "body": "A library gives each of its 900 members a different binary code and uses as few bits as it can. How many bits does each code have? How many more members can join before the codes get longer? How many bits are needed if the number of members doubles?",
+        "key_points": [
+          "Asked first: the smallest n with 2^n at least 900.",
+          "“How many more” is a subtraction from 2^n."
+        ],
+        "worked_example": "1. 2^9 = 512 is too few, and 2^10 = 1,024 is enough: 10 bits.\n2. Room left: 1,024 − 900 = 124 members.\n3. Doubled: 1,800 members. 2^10 is too few, and 2^11 = 2,048 is enough: 11 bits.\n4. So doubling the members added 1 bit. It did not double the bits.\nCheck: 2,048 is 2 × 1,024, so one more bit gives room for twice as many codes."
+      },
+      {
+        "title": "What gets lost?",
+        "body": "Compression, sampling and number errors all ask the same thing: when the data is stored, does something go missing, and can it be brought back?",
+        "key_points": [
+          "Lossless compression: every bit comes back. Needed for text and for programs.",
+          "Lossy compression: usually smaller still, but some data is gone for good. Used for photos and music.",
+          "Sampling: an analog signal is measured at intervals. What happens between two samples is not stored.",
+          "Roundoff: a real number does not fit exactly. Overflow: a whole number is too large."
+        ]
+      },
+      {
         "title": "More key ideas",
         "body": "These are easy to mix up, so learn what sets each one apart.",
         "key_points": [

@@ -10,32 +10,182 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "A 45°-45°-90° triangle has a hypotenuse of length 6√2. What is the length of each leg?",
+    "subskill": "pythagorean",
+    "prompt": "The right triangle shown has legs of length 12 and 16. What is its perimeter?",
     "choices": [
       {
         "id": "A",
-        "text": "6/2",
-        "rationale": "Divide by √2, not by 2."
+        "text": "96",
+        "rationale": "That is the area."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Divide by √2, not multiply."
+        "text": "28",
+        "rationale": "Find and include the hypotenuse."
       },
       {
         "id": "C",
-        "text": "6",
+        "text": "56",
+        "rationale": "The hypotenuse is √(a² + b²), not a + b."
+      },
+      {
+        "id": "D",
+        "text": "48",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Hypotenuse = √(12² + 16²) = 20; perimeter = 12 + 16 + 20 = 48.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_area_perimeter"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "12",
+          "b": "16",
+          "c": "?"
+        }
+      }
+    },
+    "answer_verification": "sides 12,16,20"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0002",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "What is the length of the diagonal connecting opposite corners of a 12 by 16 by 48 rectangular box?",
+    "answer": {
+      "type": "numeric",
+      "value": 52,
+      "accepted": [
+        "52"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 76,
+          "note": "Use the three-dimensional Pythagorean theorem."
+        },
+        {
+          "value": 51,
+          "note": "Include all three dimensions."
+        },
+        {
+          "value": 20,
+          "note": "That is only the diagonal of the base; include the height."
+        }
+      ]
+    },
+    "explanation": "Space diagonal = √(12² + 16² + 48²) = √(144 + 256 + 2304) = 52.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "3d",
+      "grid-in",
+      "family:ty_rt_diagonal"
+    ],
+    "answer_verification": "12,16,48->52"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0003",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Which of the following sets of side lengths could form a right triangle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "21, 21, 29",
+        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+      },
+      {
+        "id": "B",
+        "text": "20, 22, 29",
+        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+      },
+      {
+        "id": "C",
+        "text": "20, 21, 29",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "6√2",
-        "rationale": "That is the hypotenuse; divide by √2."
+        "text": "20, 21, 30",
+        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Hypotenuse = leg·√2, so leg = 6√2/√2 = 6.",
+    "explanation": "20² + 21² = 400 + 441 = 841 = 29², so 20, 21, 29 satisfies the Pythagorean theorem.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "converse",
+      "family:rt_is_right"
+    ],
+    "answer_verification": "20,21,29"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0004",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "special_triangles",
+    "prompt": "A 45°−45°−90° triangle has a hypotenuse of length 13√2. What is the length of each leg?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "13/2",
+        "rationale": "Divide by √2, not by 2."
+      },
+      {
+        "id": "C",
+        "text": "13√2",
+        "rationale": "That is the hypotenuse; divide by √2."
+      },
+      {
+        "id": "D",
+        "text": "26",
+        "rationale": "Divide by √2, not multiply."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Hypotenuse = leg·√2, so leg = 13√2/√2 = 13.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -47,19 +197,1110 @@
       "type": "figure",
       "figure": {
         "kind": "right_triangle",
-        "caption": "45°-45°-90° triangle",
+        "caption": "45°−45°−90° triangle",
         "labels": {
           "a": "?",
           "b": "?",
-          "c": "6√2"
+          "c": "13√2"
         },
         "angle": "45°"
       }
     },
-    "answer_verification": "6"
+    "answer_verification": "13"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0002",
+    "question_id": "sat-math-right-triangles-hard-b0005",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "What is the length of the diagonal connecting opposite corners of a 7 by 24 by 60 rectangular box?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "65",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "66",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "91",
+        "rationale": "Use the three-dimensional Pythagorean theorem."
+      },
+      {
+        "id": "D",
+        "text": "25",
+        "rationale": "That is only the diagonal of the base; include the height."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Space diagonal = √(7² + 24² + 60²) = √(49 + 576 + 3600) = 65.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "3d",
+      "family:rt_diagonal"
+    ],
+    "answer_verification": "7,24,60->65"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0006",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "What is the length of the diagonal connecting opposite corners of a 16 by 63 by 72 rectangular box?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "151",
+        "rationale": "Use the three-dimensional Pythagorean theorem."
+      },
+      {
+        "id": "B",
+        "text": "65",
+        "rationale": "That is only the diagonal of the base; include the height."
+      },
+      {
+        "id": "C",
+        "text": "98",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "97",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Space diagonal = √(16² + 63² + 72²) = √(256 + 3969 + 5184) = 97.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "3d",
+      "family:rt_diagonal"
+    ],
+    "answer_verification": "16,63,72->97"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0007",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "In a right triangle with legs 375 and 500 and hypotenuse 625, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
+    "answer": {
+      "type": "numeric",
+      "value": 300,
+      "accepted": [
+        "300"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 312.5,
+          "note": "The altitude is not half the hypotenuse in general."
+        },
+        {
+          "value": 225,
+          "note": "That is the segment of the hypotenuse adjacent to leg 375, not the altitude."
+        },
+        {
+          "value": 375,
+          "note": "The altitude to the hypotenuse is shorter than either leg."
+        }
+      ]
+    },
+    "explanation": "Area two ways: ½·375·500 = ½·625·h, so h = 375·500/625 = 300.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "grid-in",
+      "family:ty_rt_similar"
+    ],
+    "answer_verification": "h=300"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0008",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A boat travels 8 km due east and then 6 km due north. How far, in km, is the boat from its starting point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
+      },
+      {
+        "id": "B",
+        "text": "11",
+        "rationale": "Off by one; recheck the squares."
+      },
+      {
+        "id": "C",
+        "text": "48",
+        "rationale": "Don't multiply the sides."
+      },
+      {
+        "id": "D",
+        "text": "10",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The situation forms a right triangle with legs 8 and 6 and hypotenuse 10: 8² + 6² = 10². The answer is 10.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "answer_verification": "sides 8,6,10"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0009",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A boat travels 12 km due east and then 9 km due north. How far, in km, is the boat from its starting point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "108",
+        "rationale": "Don't multiply the sides."
+      },
+      {
+        "id": "B",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "16",
+        "rationale": "Off by one; recheck the squares."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The situation forms a right triangle with legs 12 and 9 and hypotenuse 15: 12² + 9² = 15². The answer is 15.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "answer_verification": "sides 12,9,15"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0010",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "In a right triangle with legs 240 and 320 and hypotenuse 400, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
+    "answer": {
+      "type": "numeric",
+      "value": 192,
+      "accepted": [
+        "192"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 200,
+          "note": "The altitude is not half the hypotenuse in general."
+        },
+        {
+          "value": 144,
+          "note": "That is the segment of the hypotenuse adjacent to leg 240, not the altitude."
+        },
+        {
+          "value": 240,
+          "note": "The altitude to the hypotenuse is shorter than either leg."
+        }
+      ]
+    },
+    "explanation": "Area two ways: ½·240·320 = ½·400·h, so h = 240·320/400 = 192.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "grid-in",
+      "family:ty_rt_similar"
+    ],
+    "answer_verification": "h=192"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0011",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Which of the following sets of side lengths could form a right triangle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "28, 45, 53",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "28, 46, 53",
+        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+      },
+      {
+        "id": "C",
+        "text": "28, 45, 54",
+        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+      },
+      {
+        "id": "D",
+        "text": "29, 45, 53",
+        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "28² + 45² = 784 + 2025 = 2809 = 53², so 28, 45, 53 satisfies the Pythagorean theorem.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "converse",
+      "family:rt_is_right"
+    ],
+    "answer_verification": "28,45,53"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0012",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "In a right triangle with legs 255 and 136 and hypotenuse 289, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "225",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 255, not the altitude."
+      },
+      {
+        "id": "B",
+        "text": "289/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
+      },
+      {
+        "id": "C",
+        "text": "120",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "136",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Area two ways: ½·255·136 = ½·289·h, so h = 255·136/289 = 120.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "family:rt_similar"
+    ],
+    "answer_verification": "h=120"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0013",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "In a right triangle with legs 65 and 156 and hypotenuse 169, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "60",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "25",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 65, not the altitude."
+      },
+      {
+        "id": "C",
+        "text": "65",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+      },
+      {
+        "id": "D",
+        "text": "169/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Area two ways: ½·65·156 = ½·169·h, so h = 65·156/169 = 60.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "family:rt_similar"
+    ],
+    "answer_verification": "h=60"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0014",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "A right triangle has legs of length 609 and 580. What is the distance from the right-angle vertex to the hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "841/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
+      },
+      {
+        "id": "B",
+        "text": "441",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 609, not the altitude."
+      },
+      {
+        "id": "C",
+        "text": "580",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+      },
+      {
+        "id": "D",
+        "text": "420",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Area two ways: ½·609·580 = ½·841·h, so h = 609·580/841 = 420.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "family:rt_similar"
+    ],
+    "answer_verification": "h=420"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0015",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "A right triangle has legs of length 20 and 15. What is the distance from the right-angle vertex to the hypotenuse?",
+    "answer": {
+      "type": "numeric",
+      "value": 12,
+      "accepted": [
+        "12"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 15,
+          "note": "The altitude to the hypotenuse is shorter than either leg."
+        },
+        {
+          "value": 12.5,
+          "note": "The altitude is not half the hypotenuse in general."
+        },
+        {
+          "value": 16,
+          "note": "That is the segment of the hypotenuse adjacent to leg 20, not the altitude."
+        }
+      ]
+    },
+    "explanation": "Area two ways: ½·20·15 = ½·25·h, so h = 20·15/25 = 12.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "grid-in",
+      "family:ty_rt_similar"
+    ],
+    "answer_verification": "h=12"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0016",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "The right triangle shown has a hypotenuse of length 30 and one leg of length 18. What is its area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "108",
+        "rationale": "The missing leg is √(c² − a²), not c − a."
+      },
+      {
+        "id": "B",
+        "text": "72",
+        "rationale": "That is the perimeter."
+      },
+      {
+        "id": "C",
+        "text": "162",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "216",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Other leg = √(30² − 18²) = 24; area = ½ × 18 × 24 = 216.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_area_perimeter"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "18",
+          "b": "?",
+          "c": "30"
+        }
+      }
+    },
+    "answer_verification": "sides 18,24,30"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0017",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A boat travels 10 km due east and then 24 km due north. How far, in km, is the boat from its starting point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "27",
+        "rationale": "Off by one; recheck the squares."
+      },
+      {
+        "id": "B",
+        "text": "34",
+        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
+      },
+      {
+        "id": "C",
+        "text": "26",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "240",
+        "rationale": "Don't multiply the sides."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The situation forms a right triangle with legs 10 and 24 and hypotenuse 26: 10² + 24² = 26². The answer is 26.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "answer_verification": "sides 10,24,26"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0018",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "In a right triangle with legs 540 and 720 and hypotenuse 900, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
+    "answer": {
+      "type": "numeric",
+      "value": 432,
+      "accepted": [
+        "432"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 450,
+          "note": "The altitude is not half the hypotenuse in general."
+        },
+        {
+          "value": 540,
+          "note": "The altitude to the hypotenuse is shorter than either leg."
+        },
+        {
+          "value": 324,
+          "note": "That is the segment of the hypotenuse adjacent to leg 540, not the altitude."
+        }
+      ]
+    },
+    "explanation": "Area two ways: ½·540·720 = ½·900·h, so h = 540·720/900 = 432.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "grid-in",
+      "family:ty_rt_similar"
+    ],
+    "answer_verification": "h=432"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0019",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "The legs of a right triangle are 65 and 156, and its hypotenuse is 169. What is the height of the triangle when the hypotenuse is taken as the base?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "169/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
+      },
+      {
+        "id": "B",
+        "text": "25",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 65, not the altitude."
+      },
+      {
+        "id": "C",
+        "text": "60",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "65",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Area two ways: ½·65·156 = ½·169·h, so h = 65·156/169 = 60.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "family:rt_similar"
+    ],
+    "answer_verification": "h=60"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0020",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "special_triangles",
+    "prompt": "In a 30°−60°−90° triangle the hypotenuse has length 26. What is the length of the longer leg?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "That is the shorter leg."
+      },
+      {
+        "id": "B",
+        "text": "26√3",
+        "rationale": "Halve the hypotenuse first to get the short leg."
+      },
+      {
+        "id": "C",
+        "text": "13√2",
+        "rationale": "√2 is for 45-45-90 triangles."
+      },
+      {
+        "id": "D",
+        "text": "13√3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Short leg = hypotenuse/2 = 13; longer leg = 13√3.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "special",
+      "family:rt_special"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "30°−60°−90° triangle",
+        "labels": {
+          "a": "?",
+          "b": "?",
+          "c": "26"
+        },
+        "angle": "30°"
+      }
+    },
+    "answer_verification": "13√3"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0021",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Which of the following sets of side lengths could form a right triangle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9, 41, 41",
+        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+      },
+      {
+        "id": "B",
+        "text": "9, 40, 41",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "9, 40, 42",
+        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+      },
+      {
+        "id": "D",
+        "text": "10, 40, 41",
+        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "9² + 40² = 81 + 1600 = 1681 = 41², so 9, 40, 41 satisfies the Pythagorean theorem.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "converse",
+      "family:rt_is_right"
+    ],
+    "answer_verification": "9,40,41"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0022",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "The right triangle shown has legs of length 12 and 16. What is its perimeter?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "47",
+        "rationale": "Recheck the hypotenuse."
+      },
+      {
+        "id": "B",
+        "text": "48",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "28",
+        "rationale": "Find and include the hypotenuse."
+      },
+      {
+        "id": "D",
+        "text": "42",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Hypotenuse = √(12² + 16²) = 20; perimeter = 12 + 16 + 20 = 48.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_area_perimeter"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "12",
+          "b": "16",
+          "c": "?"
+        }
+      }
+    },
+    "answer_verification": "sides 12,16,20"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0023",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "A rectangular box has length 25, width 60, and height 72. What is the length of the longest straight rod that fits inside the box (its space diagonal)?",
+    "answer": {
+      "type": "numeric",
+      "value": 97,
+      "accepted": [
+        "97"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 157,
+          "note": "Use the three-dimensional Pythagorean theorem."
+        },
+        {
+          "value": 65,
+          "note": "That is only the diagonal of the base; include the height."
+        },
+        {
+          "value": 96,
+          "note": "Include all three dimensions."
+        }
+      ]
+    },
+    "explanation": "Space diagonal = √(25² + 60² + 72²) = √(625 + 3600 + 5184) = 97.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "3d",
+      "grid-in",
+      "family:ty_rt_diagonal"
+    ],
+    "answer_verification": "25,60,72->97"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0024",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "The legs of a right triangle are 156 and 65, and its hypotenuse is 169. What is the height of the triangle when the hypotenuse is taken as the base?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "144",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 156, not the altitude."
+      },
+      {
+        "id": "B",
+        "text": "169/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
+      },
+      {
+        "id": "C",
+        "text": "60",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "65",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Area two ways: ½·156·65 = ½·169·h, so h = 156·65/169 = 60.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "family:rt_similar"
+    ],
+    "answer_verification": "h=60"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0025",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A rectangular field is 40 meters by 9 meters. What is the length, in meters, of a diagonal path across the field?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "49",
+        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
+      },
+      {
+        "id": "B",
+        "text": "42",
+        "rationale": "Off by one; recheck the squares."
+      },
+      {
+        "id": "C",
+        "text": "41",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "360",
+        "rationale": "Don't multiply the sides."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The situation forms a right triangle with legs 40 and 9 and hypotenuse 41: 40² + 9² = 41². The answer is 41.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "answer_verification": "sides 40,9,41"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0026",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "A right triangle has legs of length 600 and 175. What is the distance from the right-angle vertex to the hypotenuse?",
+    "answer": {
+      "type": "numeric",
+      "value": 168,
+      "accepted": [
+        "168"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 576,
+          "note": "That is the segment of the hypotenuse adjacent to leg 600, not the altitude."
+        },
+        {
+          "value": 175,
+          "note": "The altitude to the hypotenuse is shorter than either leg."
+        },
+        {
+          "value": 312.5,
+          "note": "The altitude is not half the hypotenuse in general."
+        }
+      ]
+    },
+    "explanation": "Area two ways: ½·600·175 = ½·625·h, so h = 600·175/625 = 168.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "grid-in",
+      "family:ty_rt_similar"
+    ],
+    "answer_verification": "h=168"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0027",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A wire runs from the top of a 28-meter pole to a point on the ground 21 meters from the base. How long, in meters, is the wire?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "588",
+        "rationale": "Don't multiply the sides."
+      },
+      {
+        "id": "B",
+        "text": "36",
+        "rationale": "Off by one; recheck the squares."
+      },
+      {
+        "id": "C",
+        "text": "49",
+        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
+      },
+      {
+        "id": "D",
+        "text": "35",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The situation forms a right triangle with legs 21 and 28 and hypotenuse 35: 21² + 28² = 35². The answer is 35.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "answer_verification": "sides 21,28,35"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0028",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -79,21 +1320,21 @@
       },
       {
         "id": "B",
+        "text": "450",
+        "rationale": "The altitude is not half the hypotenuse in general."
+      },
+      {
+        "id": "C",
         "text": "576",
         "rationale": "That is the segment of the hypotenuse adjacent to leg 720, not the altitude."
       },
       {
-        "id": "C",
+        "id": "D",
         "text": "432",
         "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "450",
-        "rationale": "The altitude is not half the hypotenuse in general."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "D",
     "explanation": "Area two ways: ½·720·540 = ½·900·h, so h = 720·540/900 = 432.",
     "estimated_time_seconds": 105,
     "tags": [
@@ -105,7 +1346,7 @@
     "answer_verification": "h=432"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0003",
+    "question_id": "sat-math-right-triangles-hard-b0029",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -116,179 +1357,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A boat travels 35 km due east and then 12 km due north. How far, in km, is the boat from its starting point?",
+    "prompt": "A 35-foot wire is stretched from a hook on a wall to a point on the ground 28 feet from the wall. How high up the wall, in feet, is the hook?",
     "choices": [
       {
         "id": "A",
-        "text": "420",
+        "text": "980",
         "rationale": "Don't multiply the sides."
       },
       {
         "id": "B",
-        "text": "38",
+        "text": "22",
         "rationale": "Off by one; recheck the squares."
       },
       {
         "id": "C",
-        "text": "47",
+        "text": "21",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "7",
         "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      },
-      {
-        "id": "D",
-        "text": "37",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The situation forms a right triangle with legs 35 and 12 and hypotenuse 37: 35² + 12² = 37². The answer is 37.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "answer_verification": "sides 35,12,37"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0004",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "Which of the following sets of side lengths could form a right triangle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10, 40, 41",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "B",
-        "text": "9, 41, 41",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "C",
-        "text": "9, 40, 41",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "9, 40, 42",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
       }
     ],
     "correct_choice": "C",
-    "explanation": "9² + 40² = 81 + 1600 = 1681 = 41², so 9, 40, 41 satisfies the Pythagorean theorem.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "converse",
-      "family:rt_is_right"
-    ],
-    "answer_verification": "9,40,41"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0005",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "What is the length of the diagonal connecting opposite corners of a 9 by 12 by 36 rectangular box?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "That is only the diagonal of the base; include the height."
-      },
-      {
-        "id": "B",
-        "text": "39",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "31",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "38",
-        "rationale": "Include all three dimensions."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Space diagonal = √(9² + 12² + 36²) = √(81 + 144 + 1296) = 39.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "3d",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "9,12,36->39"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0006",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A rectangular field is 24 meters by 7 meters. What is the length, in meters, of a diagonal path across the field?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "168",
-        "rationale": "Don't multiply the sides."
-      },
-      {
-        "id": "B",
-        "text": "25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "31",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      },
-      {
-        "id": "D",
-        "text": "26",
-        "rationale": "Off by one; recheck the squares."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The situation forms a right triangle with legs 24 and 7 and hypotenuse 25: 24² + 7² = 25². The answer is 25.",
+    "explanation": "The situation forms a right triangle with legs 28 and 21 and hypotenuse 35: 28² + 21² = 35². The answer is 21.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "right-triangle",
       "family:rt_pythagorean"
     ],
-    "answer_verification": "sides 24,7,25"
+    "answer_verification": "sides 28,21,35"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0007",
+    "question_id": "sat-math-right-triangles-hard-b0030",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -299,41 +1402,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A 25-foot ladder leans against a wall with its base 20 feet from the wall. How high up the wall, in feet, does the ladder reach?",
+    "prompt": "A rectangular field is 12 meters by 9 meters. What is the length, in meters, of a diagonal path across the field?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      },
-      {
-        "id": "B",
-        "text": "500",
-        "rationale": "Don't multiply the sides."
-      },
-      {
-        "id": "C",
         "text": "16",
         "rationale": "Off by one; recheck the squares."
       },
       {
+        "id": "B",
+        "text": "108",
+        "rationale": "Don't multiply the sides."
+      },
+      {
+        "id": "C",
+        "text": "21",
+        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
+      },
+      {
         "id": "D",
         "text": "15",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The situation forms a right triangle with legs 20 and 15 and hypotenuse 25: 20² + 15² = 25². The answer is 15.",
+    "explanation": "The situation forms a right triangle with legs 12 and 9 and hypotenuse 15: 12² + 9² = 15². The answer is 15.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "right-triangle",
       "family:rt_pythagorean"
     ],
-    "answer_verification": "sides 20,15,25"
+    "answer_verification": "sides 12,9,15"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0008",
+    "question_id": "sat-math-right-triangles-hard-b0031",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -342,136 +1445,44 @@
     "lesson_id": "sat-math-right-triangles-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "A boat travels 16 km due east and then 30 km due north. How far, in km, is the boat from its starting point?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "30",
-        "rationale": "That is a different side of the triangle."
-      },
-      {
-        "id": "B",
-        "text": "34",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "26",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "31",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The situation forms a right triangle with legs 16 and 30 and hypotenuse 34: 16² + 30² = 34². The answer is 34.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "answer_verification": "sides 16,30,34"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0009",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "A rectangular box has length 24, width 32, and height 9. What is the length of the longest straight rod that fits inside the box (its space diagonal)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "41",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "65",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
-      },
-      {
-        "id": "C",
-        "text": "42",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "40",
-        "rationale": "That is only the diagonal of the base; include the height."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Space diagonal = √(24² + 32² + 9²) = √(576 + 1024 + 81) = 41.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "3d",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "24,32,9->41"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0010",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "The legs of a right triangle are 540 and 720, and its hypotenuse is 900. What is the height of the triangle when the hypotenuse is taken as the base?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "414",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "432",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "396",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "324",
-        "rationale": "That is the segment of the hypotenuse adjacent to leg 540, not the altitude."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Area two ways: ½·540·720 = ½·900·h, so h = 540·720/900 = 432.",
+    "prompt": "A right triangle has legs of length 156 and 65. What is the distance from the right-angle vertex to the hypotenuse?",
+    "answer": {
+      "type": "numeric",
+      "value": 60,
+      "accepted": [
+        "60"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 65,
+          "note": "The altitude to the hypotenuse is shorter than either leg."
+        },
+        {
+          "value": 84.5,
+          "note": "The altitude is not half the hypotenuse in general."
+        },
+        {
+          "value": 144,
+          "note": "That is the segment of the hypotenuse adjacent to leg 156, not the altitude."
+        }
+      ]
+    },
+    "explanation": "Area two ways: ½·156·65 = ½·169·h, so h = 156·65/169 = 60.",
     "estimated_time_seconds": 105,
     "tags": [
       "geometry",
       "right-triangle",
       "altitude",
-      "family:rt_similar"
+      "grid-in",
+      "family:ty_rt_similar"
     ],
-    "answer_verification": "h=432"
+    "answer_verification": "h=60"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0011",
+    "question_id": "sat-math-right-triangles-hard-b0032",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -482,31 +1493,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "special_triangles",
-    "prompt": "The right triangle shown is a 30°-60°-90° triangle. The shorter leg has length 7. What is the length of the longer leg?",
+    "prompt": "In a 30°−60°−90° triangle the hypotenuse has length 14. What is the length of the longer leg?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "That is the hypotenuse (2·short leg), not the longer leg."
+        "text": "7√3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
         "text": "7√2",
-        "rationale": "√2 is for a 45-45-90 triangle, not 30-60-90."
+        "rationale": "√2 is for 45-45-90 triangles."
       },
       {
         "id": "C",
-        "text": "21",
-        "rationale": "The factor is √3, not 3."
+        "text": "7",
+        "rationale": "That is the shorter leg."
       },
       {
         "id": "D",
-        "text": "7√3",
-        "rationale": "Correct."
+        "text": "14√3",
+        "rationale": "Halve the hypotenuse first to get the short leg."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "In a 30-60-90 triangle the longer leg is (short leg)·√3, so it is 7√3.",
+    "correct_choice": "A",
+    "explanation": "Short leg = hypotenuse/2 = 7; longer leg = 7√3.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -518,10 +1529,10 @@
       "type": "figure",
       "figure": {
         "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
+        "caption": "30°−60°−90° triangle",
         "labels": {
           "a": "?",
-          "b": "7",
+          "b": "?",
           "c": "14"
         },
         "angle": "30°"
@@ -530,7 +1541,111 @@
     "answer_verification": "7√3"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0012",
+    "question_id": "sat-math-right-triangles-hard-b0033",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "special_triangles",
+    "prompt": "In a 30°−60°−90° triangle the hypotenuse has length 20. What is the length of the longer leg?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10√3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "10√2",
+        "rationale": "√2 is for 45-45-90 triangles."
+      },
+      {
+        "id": "C",
+        "text": "20√3",
+        "rationale": "Halve the hypotenuse first to get the short leg."
+      },
+      {
+        "id": "D",
+        "text": "10",
+        "rationale": "That is the shorter leg."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Short leg = hypotenuse/2 = 10; longer leg = 10√3.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "special",
+      "family:rt_special"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "30°−60°−90° triangle",
+        "labels": {
+          "a": "?",
+          "b": "?",
+          "c": "20"
+        },
+        "angle": "30°"
+      }
+    },
+    "answer_verification": "10√3"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0034",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "A rectangular field is 16 meters by 30 meters. What is the length, in meters, of a diagonal path across the field?",
+    "answer": {
+      "type": "numeric",
+      "value": 34,
+      "accepted": [
+        "34"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 30,
+          "note": "That is a different side of the triangle."
+        },
+        {
+          "value": 480,
+          "note": "Don't multiply the sides."
+        },
+        {
+          "value": 46,
+          "note": "Use a² + b² = c², not addition/subtraction of lengths."
+        }
+      ]
+    },
+    "explanation": "The situation forms a right triangle with legs 16 and 30 and hypotenuse 34: 16² + 30² = 34². The answer is 34.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "grid-in",
+      "family:ty_rt_pythagorean"
+    ],
+    "answer_verification": "sides 16,30,34"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0035",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -541,43 +1656,88 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "pythagorean",
-    "prompt": "A rectangular box has length 33, width 44, and height 48. What is the length of the longest straight rod that fits inside the box (its space diagonal)?",
+    "prompt": "In a right triangle with legs 580 and 609 and hypotenuse 841, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
     "choices": [
       {
         "id": "A",
-        "text": "55",
-        "rationale": "That is only the diagonal of the base; include the height."
+        "text": "580",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
       },
       {
         "id": "B",
-        "text": "125",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
+        "text": "420",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "74",
-        "rationale": "Arithmetic slip."
+        "text": "400",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 580, not the altitude."
       },
       {
         "id": "D",
-        "text": "73",
+        "text": "841/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Area two ways: ½·580·609 = ½·841·h, so h = 580·609/841 = 420.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "family:rt_similar"
+    ],
+    "answer_verification": "h=420"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0036",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "The legs of a right triangle are 609 and 580, and its hypotenuse is 841. What is the height of the triangle when the hypotenuse is taken as the base?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "580",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+      },
+      {
+        "id": "B",
+        "text": "441",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 609, not the altitude."
+      },
+      {
+        "id": "C",
+        "text": "841/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
+      },
+      {
+        "id": "D",
+        "text": "420",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Space diagonal = √(33² + 44² + 48²) = √(1089 + 1936 + 2304) = 73.",
-    "estimated_time_seconds": 100,
+    "explanation": "Area two ways: ½·609·580 = ½·841·h, so h = 609·580/841 = 420.",
+    "estimated_time_seconds": 105,
     "tags": [
       "geometry",
       "right-triangle",
-      "diagonal",
-      "3d",
-      "family:rt_diagonal"
+      "altitude",
+      "family:rt_similar"
     ],
-    "answer_verification": "33,44,48->73"
+    "answer_verification": "h=420"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0013",
+    "question_id": "sat-math-right-triangles-hard-b0037",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -588,31 +1748,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 20 and 21. What is its perimeter?",
+    "prompt": "The right triangle shown has legs of length 7 and 24. What is its perimeter?",
     "choices": [
       {
         "id": "A",
-        "text": "82",
-        "rationale": "The hypotenuse is √(a² + b²), not a + b."
-      },
-      {
-        "id": "B",
-        "text": "41",
-        "rationale": "Find and include the hypotenuse."
-      },
-      {
-        "id": "C",
-        "text": "70",
+        "text": "56",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "210",
+        "id": "B",
+        "text": "84",
         "rationale": "That is the area."
+      },
+      {
+        "id": "C",
+        "text": "62",
+        "rationale": "The hypotenuse is √(a² + b²), not a + b."
+      },
+      {
+        "id": "D",
+        "text": "31",
+        "rationale": "Find and include the hypotenuse."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Hypotenuse = √(20² + 21²) = 29; perimeter = 20 + 21 + 29 = 70.",
+    "correct_choice": "A",
+    "explanation": "Hypotenuse = √(7² + 24²) = 25; perimeter = 7 + 24 + 25 = 56.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -625,62 +1785,16 @@
         "kind": "right_triangle",
         "caption": "Right triangle",
         "labels": {
-          "a": "20",
-          "b": "21",
+          "a": "7",
+          "b": "24",
           "c": "?"
         }
       }
     },
-    "answer_verification": "sides 20,21,29"
+    "answer_verification": "sides 7,24,25"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0014",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "Which of the following sets of side lengths could form a right triangle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16, 63, 66",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "B",
-        "text": "16, 63, 65",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "16, 64, 65",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "D",
-        "text": "17, 63, 65",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "16² + 63² = 256 + 3969 = 4225 = 65², so 16, 63, 65 satisfies the Pythagorean theorem.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "converse",
-      "family:rt_is_right"
-    ],
-    "answer_verification": "16,63,65"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0015",
+    "question_id": "sat-math-right-triangles-hard-b0038",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -691,43 +1805,89 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "pythagorean",
-    "prompt": "A rectangular box has length 3, width 4, and height 12. What is the length of the longest straight rod that fits inside the box (its space diagonal)?",
+    "prompt": "A right triangle has legs of length 135 and 180. What is the distance from the right-angle vertex to the hypotenuse?",
     "choices": [
       {
         "id": "A",
-        "text": "13",
-        "rationale": "Correct."
+        "text": "81",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 135, not the altitude."
       },
       {
         "id": "B",
-        "text": "14",
-        "rationale": "Arithmetic slip."
+        "text": "225/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
       },
       {
         "id": "C",
-        "text": "19",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
+        "text": "135",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "That is only the diagonal of the base; include the height."
+        "text": "108",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Space diagonal = √(3² + 4² + 12²) = √(9 + 16 + 144) = 13.",
+    "correct_choice": "D",
+    "explanation": "Area two ways: ½·135·180 = ½·225·h, so h = 135·180/225 = 108.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "family:rt_similar"
+    ],
+    "answer_verification": "h=108"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0039",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "What is the length of the diagonal connecting opposite corners of a 24 by 32 by 75 rectangular box?",
+    "answer": {
+      "type": "numeric",
+      "value": 85,
+      "accepted": [
+        "85"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 40,
+          "note": "That is only the diagonal of the base; include the height."
+        },
+        {
+          "value": 131,
+          "note": "Use the three-dimensional Pythagorean theorem."
+        },
+        {
+          "value": 84,
+          "note": "Include all three dimensions."
+        }
+      ]
+    },
+    "explanation": "Space diagonal = √(24² + 32² + 75²) = √(576 + 1024 + 5625) = 85.",
     "estimated_time_seconds": 100,
     "tags": [
       "geometry",
       "right-triangle",
       "diagonal",
       "3d",
-      "family:rt_diagonal"
+      "grid-in",
+      "family:ty_rt_diagonal"
     ],
-    "answer_verification": "3,4,12->13"
+    "answer_verification": "24,32,75->85"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0016",
+    "question_id": "sat-math-right-triangles-hard-b0040",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -738,63 +1898,62 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "Which of the following sets of side lengths could form a right triangle?",
+    "prompt": "A boat travels 20 km due east and then 15 km due north. How far, in km, is the boat from its starting point?",
     "choices": [
       {
         "id": "A",
-        "text": "33, 56, 65",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "33, 57, 65",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "C",
-        "text": "34, 56, 65",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "D",
-        "text": "33, 56, 66",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "33² + 56² = 1089 + 3136 = 4225 = 65², so 33, 56, 65 satisfies the Pythagorean theorem.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "converse",
-      "family:rt_is_right"
-    ],
-    "answer_verification": "33,56,65"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0017",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A wire runs from the top of a 9-meter pole to a point on the ground 40 meters from the base. How long, in meters, is the wire?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "360",
+        "text": "300",
         "rationale": "Don't multiply the sides."
       },
       {
         "id": "B",
-        "text": "41",
+        "text": "26",
+        "rationale": "Off by one; recheck the squares."
+      },
+      {
+        "id": "C",
+        "text": "35",
+        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
+      },
+      {
+        "id": "D",
+        "text": "25",
         "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The situation forms a right triangle with legs 20 and 15 and hypotenuse 25: 20² + 15² = 25². The answer is 25.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "answer_verification": "sides 20,15,25"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0041",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A wire runs from the top of a 21-meter pole to a point on the ground 28 meters from the base. How long, in meters, is the wire?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "36",
+        "rationale": "Off by one; recheck the squares."
+      },
+      {
+        "id": "B",
+        "text": "588",
+        "rationale": "Don't multiply the sides."
       },
       {
         "id": "C",
@@ -803,22 +1962,22 @@
       },
       {
         "id": "D",
-        "text": "42",
-        "rationale": "Off by one; recheck the squares."
+        "text": "35",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The situation forms a right triangle with legs 40 and 9 and hypotenuse 41: 40² + 9² = 41². The answer is 41.",
+    "correct_choice": "D",
+    "explanation": "The situation forms a right triangle with legs 28 and 21 and hypotenuse 35: 28² + 21² = 35². The answer is 35.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "right-triangle",
       "family:rt_pythagorean"
     ],
-    "answer_verification": "sides 40,9,41"
+    "answer_verification": "sides 28,21,35"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0018",
+    "question_id": "sat-math-right-triangles-hard-b0042",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -827,57 +1986,45 @@
     "lesson_id": "sat-math-right-triangles-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "A 45°-45°-90° triangle has a hypotenuse of length 3√2. What is the length of each leg?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3/2",
-        "rationale": "Divide by √2, not by 2."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3√2",
-        "rationale": "That is the hypotenuse; divide by √2."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Divide by √2, not multiply."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Hypotenuse = leg·√2, so leg = 3√2/√2 = 3.",
-    "estimated_time_seconds": 95,
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "A rectangular box has length 12, width 16, and height 48. What is the length of the longest straight rod that fits inside the box (its space diagonal)?",
+    "answer": {
+      "type": "numeric",
+      "value": 52,
+      "accepted": [
+        "52"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 51,
+          "note": "Include all three dimensions."
+        },
+        {
+          "value": 20,
+          "note": "That is only the diagonal of the base; include the height."
+        },
+        {
+          "value": 76,
+          "note": "Use the three-dimensional Pythagorean theorem."
+        }
+      ]
+    },
+    "explanation": "Space diagonal = √(12² + 16² + 48²) = √(144 + 256 + 2304) = 52.",
+    "estimated_time_seconds": 100,
     "tags": [
       "geometry",
       "right-triangle",
-      "special",
-      "family:rt_special"
+      "diagonal",
+      "3d",
+      "grid-in",
+      "family:ty_rt_diagonal"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "45°-45°-90° triangle",
-        "labels": {
-          "a": "?",
-          "b": "?",
-          "c": "3√2"
-        },
-        "angle": "45°"
-      }
-    },
-    "answer_verification": "3"
+    "answer_verification": "12,16,48->52"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0019",
+    "question_id": "sat-math-right-triangles-hard-b0043",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -888,31 +2035,134 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 15 and 36. What is its perimeter?",
+    "prompt": "The right triangle shown has legs of length 6 and 8. What is its perimeter?",
     "choices": [
       {
         "id": "A",
-        "text": "89",
-        "rationale": "Recheck the hypotenuse."
+        "text": "28",
+        "rationale": "The hypotenuse is √(a² + b²), not a + b."
       },
       {
         "id": "B",
-        "text": "90",
+        "text": "24",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "82",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "23",
+        "rationale": "Recheck the hypotenuse."
       },
       {
         "id": "D",
-        "text": "51",
+        "text": "14",
         "rationale": "Find and include the hypotenuse."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Hypotenuse = √(15² + 36²) = 39; perimeter = 15 + 36 + 39 = 90.",
+    "explanation": "Hypotenuse = √(6² + 8²) = 10; perimeter = 6 + 8 + 10 = 24.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_area_perimeter"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "6",
+          "b": "8",
+          "c": "?"
+        }
+      }
+    },
+    "answer_verification": "sides 6,8,10"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0044",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "A right triangle has legs of length 136 and 255. What is the distance from the right-angle vertex to the hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "120",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "136",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+      },
+      {
+        "id": "C",
+        "text": "289/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
+      },
+      {
+        "id": "D",
+        "text": "64",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 136, not the altitude."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Area two ways: ½·136·255 = ½·289·h, so h = 136·255/289 = 120.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "family:rt_similar"
+    ],
+    "answer_verification": "h=120"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0045",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "The right triangle shown has a hypotenuse of length 25 and one leg of length 15. What is its area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "150",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "76",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "60",
+        "rationale": "That is the perimeter."
+      },
+      {
+        "id": "D",
+        "text": "75",
+        "rationale": "The missing leg is √(c² − a²), not c − a."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Other leg = √(25² − 15²) = 20; area = ½ × 15 × 20 = 150.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -926,15 +2176,108 @@
         "caption": "Right triangle",
         "labels": {
           "a": "15",
-          "b": "36",
-          "c": "?"
+          "b": "?",
+          "c": "25"
         }
       }
     },
-    "answer_verification": "sides 15,36,39"
+    "answer_verification": "sides 15,20,25"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0020",
+    "question_id": "sat-math-right-triangles-hard-b0046",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "The legs of a right triangle are 580 and 609, and its hypotenuse is 841. What is the height of the triangle when the hypotenuse is taken as the base?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "841/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
+      },
+      {
+        "id": "B",
+        "text": "420",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "580",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+      },
+      {
+        "id": "D",
+        "text": "400",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 580, not the altitude."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Area two ways: ½·580·609 = ½·841·h, so h = 580·609/841 = 420.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "family:rt_similar"
+    ],
+    "answer_verification": "h=420"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0047",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "What is the length of the diagonal connecting opposite corners of a 21 by 28 by 84 rectangular box?",
+    "answer": {
+      "type": "numeric",
+      "value": 91,
+      "accepted": [
+        "91"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 35,
+          "note": "That is only the diagonal of the base; include the height."
+        },
+        {
+          "value": 133,
+          "note": "Use the three-dimensional Pythagorean theorem."
+        },
+        {
+          "value": 90,
+          "note": "Include all three dimensions."
+        }
+      ]
+    },
+    "explanation": "Space diagonal = √(21² + 28² + 84²) = √(441 + 784 + 7056) = 91.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "3d",
+      "grid-in",
+      "family:ty_rt_diagonal"
+    ],
+    "answer_verification": "21,28,84->91"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0048",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -945,31 +2288,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "special_triangles",
-    "prompt": "A 45°-45°-90° triangle has a hypotenuse of length 12√2. What is the length of each leg?",
+    "prompt": "In a 30°−60°−90° triangle the hypotenuse has length 6. What is the length of the longer leg?",
     "choices": [
       {
         "id": "A",
-        "text": "24",
-        "rationale": "Divide by √2, not multiply."
-      },
-      {
-        "id": "B",
-        "text": "12",
+        "text": "3√3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "3√2",
+        "rationale": "√2 is for 45-45-90 triangles."
+      },
+      {
         "id": "C",
-        "text": "12/2",
-        "rationale": "Divide by √2, not by 2."
+        "text": "6√3",
+        "rationale": "Halve the hypotenuse first to get the short leg."
       },
       {
         "id": "D",
-        "text": "12√2",
-        "rationale": "That is the hypotenuse; divide by √2."
+        "text": "3",
+        "rationale": "That is the shorter leg."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Hypotenuse = leg·√2, so leg = 12√2/√2 = 12.",
+    "correct_choice": "A",
+    "explanation": "Short leg = hypotenuse/2 = 3; longer leg = 3√3.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -981,19 +2324,157 @@
       "type": "figure",
       "figure": {
         "kind": "right_triangle",
-        "caption": "45°-45°-90° triangle",
+        "caption": "30°−60°−90° triangle",
         "labels": {
           "a": "?",
           "b": "?",
-          "c": "12√2"
+          "c": "6"
         },
-        "angle": "45°"
+        "angle": "30°"
       }
     },
-    "answer_verification": "12"
+    "answer_verification": "3√3"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0021",
+    "question_id": "sat-math-right-triangles-hard-b0049",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A rectangular field is 24 meters by 18 meters. What is the length, in meters, of a diagonal path across the field?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "432",
+        "rationale": "Don't multiply the sides."
+      },
+      {
+        "id": "B",
+        "text": "31",
+        "rationale": "Off by one; recheck the squares."
+      },
+      {
+        "id": "C",
+        "text": "42",
+        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The situation forms a right triangle with legs 24 and 18 and hypotenuse 30: 24² + 18² = 30². The answer is 30.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "answer_verification": "sides 24,18,30"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0050",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "A rectangular box has length 24, width 45, and height 68. What is the length of the longest straight rod that fits inside the box (its space diagonal)?",
+    "answer": {
+      "type": "numeric",
+      "value": 85,
+      "accepted": [
+        "85"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 137,
+          "note": "Use the three-dimensional Pythagorean theorem."
+        },
+        {
+          "value": 84,
+          "note": "Include all three dimensions."
+        },
+        {
+          "value": 51,
+          "note": "That is only the diagonal of the base; include the height."
+        }
+      ]
+    },
+    "explanation": "Space diagonal = √(24² + 45² + 68²) = √(576 + 2025 + 4624) = 85.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "3d",
+      "grid-in",
+      "family:ty_rt_diagonal"
+    ],
+    "answer_verification": "24,45,68->85"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0051",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "In a right triangle with legs 136 and 255 and hypotenuse 289, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "136",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+      },
+      {
+        "id": "B",
+        "text": "120",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "289/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
+      },
+      {
+        "id": "D",
+        "text": "64",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 136, not the altitude."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Area two ways: ½·136·255 = ½·289·h, so h = 136·255/289 = 120.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "altitude",
+      "family:rt_similar"
+    ],
+    "answer_verification": "h=120"
+  },
+  {
+    "question_id": "sat-math-right-triangles-hard-b0052",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1008,13 +2489,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "25",
-        "rationale": "That is only the diagonal of the base; include the height."
+        "text": "95",
+        "rationale": "Use the three-dimensional Pythagorean theorem."
       },
       {
         "id": "B",
-        "text": "95",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
+        "text": "25",
+        "rationale": "That is only the diagonal of the base; include the height."
       },
       {
         "id": "C",
@@ -1040,1557 +2521,6 @@
     "answer_verification": "15,20,60->65"
   },
   {
-    "question_id": "sat-math-right-triangles-hard-b0022",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "What is the length of the diagonal connecting opposite corners of a 33 by 56 by 72 rectangular box?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "65",
-        "rationale": "That is only the diagonal of the base; include the height."
-      },
-      {
-        "id": "B",
-        "text": "161",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
-      },
-      {
-        "id": "C",
-        "text": "98",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "97",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Space diagonal = √(33² + 56² + 72²) = √(1089 + 3136 + 5184) = 97.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "3d",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "33,56,72->97"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0023",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has a hypotenuse of length 17 and one leg of length 8. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "120",
-        "rationale": "You forgot the ½."
-      },
-      {
-        "id": "B",
-        "text": "40",
-        "rationale": "That is the perimeter."
-      },
-      {
-        "id": "C",
-        "text": "60",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "68",
-        "rationale": "Use the two legs, not the hypotenuse, for base and height."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Other leg = √(17² − 8²) = 15; area = ½ × 8 × 15 = 60.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "8",
-          "b": "?",
-          "c": "17"
-        }
-      }
-    },
-    "answer_verification": "sides 8,15,17"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0024",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "A 45°-45°-90° triangle has a hypotenuse of length 8√2. What is the length of each leg?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8√2",
-        "rationale": "That is the hypotenuse; divide by √2."
-      },
-      {
-        "id": "C",
-        "text": "8/2",
-        "rationale": "Divide by √2, not by 2."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "Divide by √2, not multiply."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Hypotenuse = leg·√2, so leg = 8√2/√2 = 8.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "special",
-      "family:rt_special"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "45°-45°-90° triangle",
-        "labels": {
-          "a": "?",
-          "b": "?",
-          "c": "8√2"
-        },
-        "angle": "45°"
-      }
-    },
-    "answer_verification": "8"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0025",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "In a right triangle with legs 540 and 720 and hypotenuse 900, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "342",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "432",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "324",
-        "rationale": "That is the segment of the hypotenuse adjacent to leg 540, not the altitude."
-      },
-      {
-        "id": "D",
-        "text": "360",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Area two ways: ½·540·720 = ½·900·h, so h = 540·720/900 = 432.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "altitude",
-      "family:rt_similar"
-    ],
-    "answer_verification": "h=432"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0026",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A rectangular field is 24 meters by 32 meters. What is the length, in meters, of a diagonal path across the field?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "768",
-        "rationale": "Don't multiply the sides."
-      },
-      {
-        "id": "B",
-        "text": "41",
-        "rationale": "Off by one; recheck the squares."
-      },
-      {
-        "id": "C",
-        "text": "40",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "56",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The situation forms a right triangle with legs 24 and 32 and hypotenuse 40: 24² + 32² = 40². The answer is 40.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "answer_verification": "sides 24,32,40"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0027",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A wire runs from the top of a 9-meter pole to a point on the ground 12 meters from the base. How long, in meters, is the wire?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "Off by one; recheck the squares."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "108",
-        "rationale": "Don't multiply the sides."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The situation forms a right triangle with legs 12 and 9 and hypotenuse 15: 12² + 9² = 15². The answer is 15.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "answer_verification": "sides 12,9,15"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0028",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 24 and 32. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "56",
-        "rationale": "Find and include the hypotenuse."
-      },
-      {
-        "id": "B",
-        "text": "112",
-        "rationale": "The hypotenuse is √(a² + b²), not a + b."
-      },
-      {
-        "id": "C",
-        "text": "96",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "384",
-        "rationale": "That is the area."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Hypotenuse = √(24² + 32²) = 40; perimeter = 24 + 32 + 40 = 96.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "24",
-          "b": "32",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 24,32,40"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0029",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "A rectangular box has length 27, width 36, and height 60. What is the length of the longest straight rod that fits inside the box (its space diagonal)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "76",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "45",
-        "rationale": "That is only the diagonal of the base; include the height."
-      },
-      {
-        "id": "C",
-        "text": "123",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
-      },
-      {
-        "id": "D",
-        "text": "75",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Space diagonal = √(27² + 36² + 60²) = √(729 + 1296 + 3600) = 75.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "3d",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "27,36,60->75"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0030",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has a hypotenuse of length 5 and one leg of length 3. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "The missing leg is √(c² − a²), not c − a."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "You forgot the ½."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "Use the two legs, not the hypotenuse, for base and height."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Other leg = √(5² − 3²) = 4; area = ½ × 3 × 4 = 6.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "3",
-          "b": "?",
-          "c": "5"
-        }
-      }
-    },
-    "answer_verification": "sides 3,4,5"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0031",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A 10-foot ladder leans against a wall with its base 8 feet from the wall. How high up the wall, in feet, does the ladder reach?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "80",
-        "rationale": "Don't multiply the sides."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "Off by one; recheck the squares."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The situation forms a right triangle with legs 8 and 6 and hypotenuse 10: 8² + 6² = 10². The answer is 6.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "answer_verification": "sides 8,6,10"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0032",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "A rectangular box has length 36, width 48, and height 80. What is the length of the longest straight rod that fits inside the box (its space diagonal)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "60",
-        "rationale": "That is only the diagonal of the base; include the height."
-      },
-      {
-        "id": "B",
-        "text": "100",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "101",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "164",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Space diagonal = √(36² + 48² + 80²) = √(1296 + 2304 + 6400) = 100.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "3d",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "36,48,80->100"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0033",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 5 and 12. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17",
-        "rationale": "Find and include the hypotenuse."
-      },
-      {
-        "id": "B",
-        "text": "26",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "29",
-        "rationale": "Recheck the hypotenuse."
-      },
-      {
-        "id": "D",
-        "text": "30",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Hypotenuse = √(5² + 12²) = 13; perimeter = 5 + 12 + 13 = 30.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "5",
-          "b": "12",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 5,12,13"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0034",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "The legs of a right triangle are 20 and 15, and its hypotenuse is 25. What is the height of the triangle when the hypotenuse is taken as the base?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "The altitude to the hypotenuse is shorter than either leg."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "25/2",
-        "rationale": "The altitude is not half the hypotenuse in general."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "That is the segment of the hypotenuse adjacent to leg 20, not the altitude."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Area two ways: ½·20·15 = ½·25·h, so h = 20·15/25 = 12.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "altitude",
-      "family:rt_similar"
-    ],
-    "answer_verification": "h=12"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0035",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 500 and 375. What is the distance from the right-angle vertex to the hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "375",
-        "rationale": "The altitude to the hypotenuse is shorter than either leg."
-      },
-      {
-        "id": "B",
-        "text": "625/2",
-        "rationale": "The altitude is not half the hypotenuse in general."
-      },
-      {
-        "id": "C",
-        "text": "300",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "400",
-        "rationale": "That is the segment of the hypotenuse adjacent to leg 500, not the altitude."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Area two ways: ½·500·375 = ½·625·h, so h = 500·375/625 = 300.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "altitude",
-      "family:rt_similar"
-    ],
-    "answer_verification": "h=300"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0036",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "Which of the following sets of side lengths could form a right triangle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21, 72, 75",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "21, 73, 75",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "C",
-        "text": "21, 72, 76",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "D",
-        "text": "22, 72, 75",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "21² + 72² = 441 + 5184 = 5625 = 75², so 21, 72, 75 satisfies the Pythagorean theorem.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "converse",
-      "family:rt_is_right"
-    ],
-    "answer_verification": "21,72,75"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0037",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "What is the length of the diagonal connecting opposite corners of a 24 by 32 by 30 rectangular box?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40",
-        "rationale": "That is only the diagonal of the base; include the height."
-      },
-      {
-        "id": "B",
-        "text": "86",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
-      },
-      {
-        "id": "C",
-        "text": "50",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "51",
-        "rationale": "Arithmetic slip."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Space diagonal = √(24² + 32² + 30²) = √(576 + 1024 + 900) = 50.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "3d",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "24,32,30->50"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0038",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A 5-foot ladder leans against a wall with its base 4 feet from the wall. How high up the wall, in feet, does the ladder reach?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Off by one; recheck the squares."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "20",
-        "rationale": "Don't multiply the sides."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The situation forms a right triangle with legs 4 and 3 and hypotenuse 5: 4² + 3² = 5². The answer is 3.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "answer_verification": "sides 4,3,5"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0039",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 600 and 175. What is the distance from the right-angle vertex to the hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "175",
-        "rationale": "The altitude to the hypotenuse is shorter than either leg."
-      },
-      {
-        "id": "B",
-        "text": "168",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "576",
-        "rationale": "That is the segment of the hypotenuse adjacent to leg 600, not the altitude."
-      },
-      {
-        "id": "D",
-        "text": "625/2",
-        "rationale": "The altitude is not half the hypotenuse in general."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Area two ways: ½·600·175 = ½·625·h, so h = 600·175/625 = 168.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "altitude",
-      "family:rt_similar"
-    ],
-    "answer_verification": "h=168"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0040",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "What is the length of the diagonal connecting opposite corners of a 25 by 60 by 72 rectangular box?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "97",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "98",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "65",
-        "rationale": "That is only the diagonal of the base; include the height."
-      },
-      {
-        "id": "D",
-        "text": "157",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Space diagonal = √(25² + 60² + 72²) = √(625 + 3600 + 5184) = 97.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "3d",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "25,60,72->97"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0041",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has a hypotenuse of length 5 and one leg of length 3. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "The missing leg is √(c² − a²), not c − a."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Other leg = √(5² − 3²) = 4; area = ½ × 3 × 4 = 6.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "3",
-          "b": "?",
-          "c": "5"
-        }
-      }
-    },
-    "answer_verification": "sides 3,4,5"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0042",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A rectangular field is 3 meters by 4 meters. What is the length, in meters, of a diagonal path across the field?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "Don't multiply the sides."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Off by one; recheck the squares."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The situation forms a right triangle with legs 3 and 4 and hypotenuse 5: 3² + 4² = 5². The answer is 5.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "answer_verification": "sides 3,4,5"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0043",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has a hypotenuse of length 10 and one leg of length 6. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "48",
-        "rationale": "You forgot the ½."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "Use the two legs, not the hypotenuse, for base and height."
-      },
-      {
-        "id": "C",
-        "text": "24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "The missing leg is √(c² − a²), not c − a."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Other leg = √(10² − 6²) = 8; area = ½ × 6 × 8 = 24.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "6",
-          "b": "?",
-          "c": "10"
-        }
-      }
-    },
-    "answer_verification": "sides 6,8,10"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0044",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A rectangular field is 4 meters by 3 meters. What is the length, in meters, of a diagonal path across the field?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Off by one; recheck the squares."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "Don't multiply the sides."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The situation forms a right triangle with legs 4 and 3 and hypotenuse 5: 4² + 3² = 5². The answer is 5.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "answer_verification": "sides 4,3,5"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0045",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "The legs of a right triangle are 609 and 580, and its hypotenuse is 841. What is the height of the triangle when the hypotenuse is taken as the base?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "441",
-        "rationale": "That is the segment of the hypotenuse adjacent to leg 609, not the altitude."
-      },
-      {
-        "id": "B",
-        "text": "580",
-        "rationale": "The altitude to the hypotenuse is shorter than either leg."
-      },
-      {
-        "id": "C",
-        "text": "420",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "841/2",
-        "rationale": "The altitude is not half the hypotenuse in general."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Area two ways: ½·609·580 = ½·841·h, so h = 609·580/841 = 420.",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "altitude",
-      "family:rt_similar"
-    ],
-    "answer_verification": "h=420"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0046",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "In a 30°-60°-90° triangle the hypotenuse has length 20. What is the length of the longer leg?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10√2",
-        "rationale": "√2 is for 45-45-90 triangles."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "That is the shorter leg."
-      },
-      {
-        "id": "C",
-        "text": "10√3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "20√3",
-        "rationale": "Halve the hypotenuse first to get the short leg."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Short leg = hypotenuse/2 = 10; longer leg = 10√3.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "special",
-      "family:rt_special"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
-        "labels": {
-          "a": "?",
-          "b": "?",
-          "c": "20"
-        },
-        "angle": "30°"
-      }
-    },
-    "answer_verification": "10√3"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0047",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A boat travels 40 km due east and then 9 km due north. How far, in km, is the boat from its starting point?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "49",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      },
-      {
-        "id": "B",
-        "text": "42",
-        "rationale": "Off by one; recheck the squares."
-      },
-      {
-        "id": "C",
-        "text": "360",
-        "rationale": "Don't multiply the sides."
-      },
-      {
-        "id": "D",
-        "text": "41",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The situation forms a right triangle with legs 40 and 9 and hypotenuse 41: 40² + 9² = 41². The answer is 41.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "answer_verification": "sides 40,9,41"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0048",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "The right triangle shown is a 30°-60°-90° triangle. The shorter leg has length 9. What is the length of the longer leg?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9√2",
-        "rationale": "√2 is for a 45-45-90 triangle, not 30-60-90."
-      },
-      {
-        "id": "B",
-        "text": "27",
-        "rationale": "The factor is √3, not 3."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "That is the hypotenuse (2·short leg), not the longer leg."
-      },
-      {
-        "id": "D",
-        "text": "9√3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "In a 30-60-90 triangle the longer leg is (short leg)·√3, so it is 9√3.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "special",
-      "family:rt_special"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
-        "labels": {
-          "a": "?",
-          "b": "9",
-          "c": "18"
-        },
-        "angle": "30°"
-      }
-    },
-    "answer_verification": "9√3"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0049",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "pythagorean",
-    "prompt": "What is the length of the diagonal connecting opposite corners of a 21 by 28 by 84 rectangular box?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "133",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
-      },
-      {
-        "id": "B",
-        "text": "92",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "91",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "35",
-        "rationale": "That is only the diagonal of the base; include the height."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Space diagonal = √(21² + 28² + 84²) = √(441 + 784 + 7056) = 91.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "3d",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "21,28,84->91"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0050",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 15 and 36. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "89",
-        "rationale": "Recheck the hypotenuse."
-      },
-      {
-        "id": "B",
-        "text": "90",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "51",
-        "rationale": "Find and include the hypotenuse."
-      },
-      {
-        "id": "D",
-        "text": "85",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Hypotenuse = √(15² + 36²) = 39; perimeter = 15 + 36 + 39 = 90.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "15",
-          "b": "36",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 15,36,39"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0051",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A 17-foot ladder leans against a wall with its base 8 feet from the wall. How high up the wall, in feet, does the ladder reach?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16",
-        "rationale": "Off by one; recheck the squares."
-      },
-      {
-        "id": "B",
-        "text": "136",
-        "rationale": "Don't multiply the sides."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      },
-      {
-        "id": "D",
-        "text": "15",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The situation forms a right triangle with legs 8 and 15 and hypotenuse 17: 8² + 15² = 17². The answer is 15.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "answer_verification": "sides 8,15,17"
-  },
-  {
-    "question_id": "sat-math-right-triangles-hard-b0052",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has a hypotenuse of length 25 and one leg of length 15. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "300",
-        "rationale": "You forgot the ½."
-      },
-      {
-        "id": "B",
-        "text": "150",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "60",
-        "rationale": "That is the perimeter."
-      },
-      {
-        "id": "D",
-        "text": "187",
-        "rationale": "Use the two legs, not the hypotenuse, for base and height."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Other leg = √(25² − 15²) = 20; area = ½ × 15 × 20 = 150.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "15",
-          "b": "?",
-          "c": "25"
-        }
-      }
-    },
-    "answer_verification": "sides 15,20,25"
-  },
-  {
     "question_id": "sat-math-right-triangles-hard-b0053",
     "exam_id": "sat",
     "exam_name": "SAT",
@@ -2601,53 +2531,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "In a 30°-60°-90° triangle the hypotenuse has length 6. What is the length of the longer leg?",
+    "subskill": "pythagorean",
+    "prompt": "A 26-foot ladder leans against a wall with its base 10 feet from the wall. How high up the wall, in feet, does the ladder reach?",
     "choices": [
       {
         "id": "A",
-        "text": "3√3",
-        "rationale": "Correct."
+        "text": "260",
+        "rationale": "Don't multiply the sides."
       },
       {
         "id": "B",
-        "text": "6√3",
-        "rationale": "Halve the hypotenuse first to get the short leg."
+        "text": "24",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "3√2",
-        "rationale": "√2 is for 45-45-90 triangles."
+        "text": "25",
+        "rationale": "Off by one; recheck the squares."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "That is the shorter leg."
+        "text": "16",
+        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Short leg = hypotenuse/2 = 3; longer leg = 3√3.",
+    "correct_choice": "B",
+    "explanation": "The situation forms a right triangle with legs 10 and 24 and hypotenuse 26: 10² + 24² = 26². The answer is 24.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "right-triangle",
-      "special",
-      "family:rt_special"
+      "family:rt_pythagorean"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
-        "labels": {
-          "a": "?",
-          "b": "?",
-          "c": "6"
-        },
-        "angle": "30°"
-      }
-    },
-    "answer_verification": "3√3"
+    "answer_verification": "sides 10,24,26"
   },
   {
     "question_id": "sat-math-right-triangles-hard-b0054",
@@ -2659,41 +2575,42 @@
     "lesson_id": "sat-math-right-triangles-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "pythagorean",
-    "prompt": "Which of the following sets of side lengths could form a right triangle?",
+    "prompt": "A rectangular box has length 36, width 48, and height 32. What is the length of the longest straight rod that fits inside the box (its space diagonal)?",
     "choices": [
       {
         "id": "A",
-        "text": "12, 35, 37",
-        "rationale": "Correct."
+        "text": "69",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "B",
-        "text": "12, 36, 37",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "116",
+        "rationale": "Use the three-dimensional Pythagorean theorem."
       },
       {
         "id": "C",
-        "text": "12, 35, 38",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "68",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "13, 35, 37",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "60",
+        "rationale": "That is only the diagonal of the base; include the height."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "12² + 35² = 144 + 1225 = 1369 = 37², so 12, 35, 37 satisfies the Pythagorean theorem.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Space diagonal = √(36² + 48² + 32²) = √(1296 + 2304 + 1024) = 68.",
+    "estimated_time_seconds": 100,
     "tags": [
       "geometry",
       "right-triangle",
-      "converse",
-      "family:rt_is_right"
+      "diagonal",
+      "3d",
+      "family:rt_diagonal"
     ],
-    "answer_verification": "12,35,37"
+    "answer_verification": "36,48,32->68"
   },
   {
     "question_id": "sat-math-right-triangles-hard-b0055",
@@ -2705,40 +2622,40 @@
     "lesson_id": "sat-math-right-triangles-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "A rectangular field is 24 meters by 18 meters. What is the length, in meters, of a diagonal path across the field?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "30",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "31",
-        "rationale": "Off by one; recheck the squares."
-      },
-      {
-        "id": "C",
-        "text": "432",
-        "rationale": "Don't multiply the sides."
-      },
-      {
-        "id": "D",
-        "text": "42",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The situation forms a right triangle with legs 24 and 18 and hypotenuse 30: 24² + 18² = 30². The answer is 30.",
+    "prompt": "A 17-foot ladder leans against a wall with its base 8 feet from the wall. How high up the wall, in feet, does the ladder reach?",
+    "answer": {
+      "type": "numeric",
+      "value": 15,
+      "accepted": [
+        "15"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 17,
+          "note": "That is a different side of the triangle."
+        },
+        {
+          "value": 136,
+          "note": "Don't multiply the sides."
+        },
+        {
+          "value": 9,
+          "note": "Use a² + b² = c², not addition/subtraction of lengths."
+        }
+      ]
+    },
+    "explanation": "The situation forms a right triangle with legs 8 and 15 and hypotenuse 17: 8² + 15² = 17². The answer is 15.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "right-triangle",
-      "family:rt_pythagorean"
+      "grid-in",
+      "family:ty_rt_pythagorean"
     ],
-    "answer_verification": "sides 24,18,30"
+    "answer_verification": "sides 8,15,17"
   },
   {
     "question_id": "sat-math-right-triangles-hard-b0056",
@@ -2752,31 +2669,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 15 and 20. What is the distance from the right-angle vertex to the hypotenuse?",
+    "prompt": "The legs of a right triangle are 540 and 720, and its hypotenuse is 900. What is the height of the triangle when the hypotenuse is taken as the base?",
     "choices": [
       {
         "id": "A",
-        "text": "25/2",
-        "rationale": "The altitude is not half the hypotenuse in general."
-      },
-      {
-        "id": "B",
-        "text": "12",
+        "text": "432",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "324",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 540, not the altitude."
+      },
+      {
         "id": "C",
-        "text": "9",
-        "rationale": "That is the segment of the hypotenuse adjacent to leg 15, not the altitude."
+        "text": "288",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "D",
-        "text": "15",
-        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+        "text": "306",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Area two ways: ½·15·20 = ½·25·h, so h = 15·20/25 = 12.",
+    "correct_choice": "A",
+    "explanation": "Area two ways: ½·540·720 = ½·900·h, so h = 540·720/900 = 432.",
     "estimated_time_seconds": 105,
     "tags": [
       "geometry",
@@ -2784,7 +2701,7 @@
       "altitude",
       "family:rt_similar"
     ],
-    "answer_verification": "h=12"
+    "answer_verification": "h=432"
   },
   {
     "question_id": "sat-math-right-triangles-hard-b0057",
@@ -2798,31 +2715,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "pythagorean",
-    "prompt": "In a right triangle with legs 624 and 260 and hypotenuse 676, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
+    "prompt": "The legs of a right triangle are 500 and 375, and its hypotenuse is 625. What is the height of the triangle when the hypotenuse is taken as the base?",
     "choices": [
       {
         "id": "A",
-        "text": "240",
+        "text": "300",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "338",
-        "rationale": "The altitude is not half the hypotenuse in general."
+        "text": "400",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 500, not the altitude."
       },
       {
         "id": "C",
-        "text": "260",
+        "text": "375",
         "rationale": "The altitude to the hypotenuse is shorter than either leg."
       },
       {
         "id": "D",
-        "text": "576",
-        "rationale": "That is the segment of the hypotenuse adjacent to leg 624, not the altitude."
+        "text": "625/2",
+        "rationale": "The altitude is not half the hypotenuse in general."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Area two ways: ½·624·260 = ½·676·h, so h = 624·260/676 = 240.",
+    "explanation": "Area two ways: ½·500·375 = ½·625·h, so h = 500·375/625 = 300.",
     "estimated_time_seconds": 105,
     "tags": [
       "geometry",
@@ -2830,7 +2747,7 @@
       "altitude",
       "family:rt_similar"
     ],
-    "answer_verification": "h=240"
+    "answer_verification": "h=300"
   },
   {
     "question_id": "sat-math-right-triangles-hard-b0058",
@@ -2842,41 +2759,42 @@
     "lesson_id": "sat-math-right-triangles-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "Which of the following sets of side lengths could form a right triangle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11, 61, 61",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "B",
-        "text": "11, 60, 61",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "12, 60, 61",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "D",
-        "text": "11, 60, 62",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "11² + 60² = 121 + 3600 = 3721 = 61², so 11, 60, 61 satisfies the Pythagorean theorem.",
-    "estimated_time_seconds": 85,
+    "prompt": "What is the length of the diagonal connecting opposite corners of a 15 by 36 by 80 rectangular box?",
+    "answer": {
+      "type": "numeric",
+      "value": 89,
+      "accepted": [
+        "89"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 39,
+          "note": "That is only the diagonal of the base; include the height."
+        },
+        {
+          "value": 88,
+          "note": "Include all three dimensions."
+        },
+        {
+          "value": 131,
+          "note": "Use the three-dimensional Pythagorean theorem."
+        }
+      ]
+    },
+    "explanation": "Space diagonal = √(15² + 36² + 80²) = √(225 + 1296 + 6400) = 89.",
+    "estimated_time_seconds": 100,
     "tags": [
       "geometry",
       "right-triangle",
-      "converse",
-      "family:rt_is_right"
+      "diagonal",
+      "3d",
+      "grid-in",
+      "family:ty_rt_diagonal"
     ],
-    "answer_verification": "11,60,61"
+    "answer_verification": "15,36,80->89"
   },
   {
     "question_id": "sat-math-right-triangles-hard-b0059",
@@ -2888,54 +2806,41 @@
     "lesson_id": "sat-math-right-triangles-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "The right triangle shown is a 30°-60°-90° triangle. The shorter leg has length 3. What is the length of the longer leg?",
+    "question_type": "multi_step_math",
+    "subskill": "pythagorean",
+    "prompt": "In a right triangle with legs 80 and 60 and hypotenuse 100, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "That is the hypotenuse (2·short leg), not the longer leg."
+        "text": "64",
+        "rationale": "That is the segment of the hypotenuse adjacent to leg 80, not the altitude."
       },
       {
         "id": "B",
-        "text": "3√2",
-        "rationale": "√2 is for a 45-45-90 triangle, not 30-60-90."
+        "text": "60",
+        "rationale": "The altitude to the hypotenuse is shorter than either leg."
       },
       {
         "id": "C",
-        "text": "3√3",
+        "text": "48",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "The factor is √3, not 3."
+        "text": "50",
+        "rationale": "The altitude is not half the hypotenuse in general."
       }
     ],
     "correct_choice": "C",
-    "explanation": "In a 30-60-90 triangle the longer leg is (short leg)·√3, so it is 3√3.",
-    "estimated_time_seconds": 95,
+    "explanation": "Area two ways: ½·80·60 = ½·100·h, so h = 80·60/100 = 48.",
+    "estimated_time_seconds": 105,
     "tags": [
       "geometry",
       "right-triangle",
-      "special",
-      "family:rt_special"
+      "altitude",
+      "family:rt_similar"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
-        "labels": {
-          "a": "?",
-          "b": "3",
-          "c": "6"
-        },
-        "angle": "30°"
-      }
-    },
-    "answer_verification": "3√3"
+    "answer_verification": "h=48"
   },
   {
     "question_id": "sat-math-right-triangles-hard-b0060",
@@ -2949,7 +2854,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "special_triangles",
-    "prompt": "The right triangle shown is a 30°-60°-90° triangle. The shorter leg has length 15. What is the length of the longer leg?",
+    "prompt": "The right triangle shown is a 30°−60°−90° triangle. The shorter leg has length 15. What is the length of the longer leg?",
     "choices": [
       {
         "id": "A",
@@ -2958,8 +2863,8 @@
       },
       {
         "id": "B",
-        "text": "15√3",
-        "rationale": "Correct."
+        "text": "15√2",
+        "rationale": "√2 is for a 45-45-90 triangle, not 30-60-90."
       },
       {
         "id": "C",
@@ -2968,11 +2873,11 @@
       },
       {
         "id": "D",
-        "text": "15√2",
-        "rationale": "√2 is for a 45-45-90 triangle, not 30-60-90."
+        "text": "15√3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "In a 30-60-90 triangle the longer leg is (short leg)·√3, so it is 15√3.",
     "estimated_time_seconds": 95,
     "tags": [
@@ -2985,7 +2890,7 @@
       "type": "figure",
       "figure": {
         "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
+        "caption": "30°−60°−90° triangle",
         "labels": {
           "a": "?",
           "b": "15",

@@ -31,6 +31,35 @@
         "worked_example": "A program stores a week's seven temperatures together as temps. This illustrates “list”: an ordered collection of values under one name."
       },
       {
+        "title": "Plan: rewrite the list after every change",
+        "body": "Keep the list on paper, with its positions numbered from 1. Write it out again after each INSERT, REMOVE or APPEND, since later values may have moved to new positions. When a procedure is called, first write down which value each parameter receives.",
+        "key_points": [
+          "INSERT(aList, i, value): the new value is at i, and the old one at i and all after it move right.",
+          "REMOVE(aList, i): the values after i move left, and the list is one shorter.",
+          "aList[i] ← value replaces one value. The length stays the same.",
+          "Trap: an index read off the old list is wrong once something is inserted or removed before it."
+        ]
+      },
+      {
+        "title": "Worked example: four changes to a list",
+        "body": "What does the program display?\n\nnums ← [6, 2, 9]\nAPPEND(nums, 4)\nINSERT(nums, 2, 7)\nREMOVE(nums, 4)\nnums[1] ← nums[2] + nums[4]\nDISPLAY(nums[1] * LENGTH(nums))",
+        "key_points": [
+          "Write one new version of the list for each line.",
+          "In REMOVE(nums, 4) the 4 is a position. The value 4 is somewhere else."
+        ],
+        "worked_example": "1. APPEND: [6, 2, 9, 4].\n2. INSERT 7 at position 2: [6, 7, 2, 9, 4].\n3. REMOVE position 4, which holds 9: [6, 7, 2, 4].\n4. nums[1] ← 7 + 4 = 11: [11, 7, 2, 4].\n5. LENGTH is 4, so 11 * 4 = 44 is displayed.\nCheck: the list began with 3 values, gained 2 and lost 1. 3 + 2 − 1 = 4."
+      },
+      {
+        "title": "Words for procedures",
+        "body": "The naming questions give a scene with a procedure in it. Decide whether it is about writing a procedure, calling one, or using one that somebody else wrote.",
+        "key_points": [
+          "Parameter: the name in the definition. Argument: the value in the call.",
+          "Procedural abstraction: use a procedure by what it does, without knowing how it does it.",
+          "Modularity: a program is divided into separate subprograms.",
+          "Library: procedures that others wrote. API: the description of how to use them."
+        ]
+      },
+      {
         "title": "More key ideas",
         "body": "These are easy to mix up, so learn what sets each one apart.",
         "key_points": [

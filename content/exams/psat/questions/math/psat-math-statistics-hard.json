@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "What is the mean (average) of the data set 61, 8, 33, 9, 24, 31, 51?",
+    "prompt": "The data set 15, 29, 21, 19, 13, 112, 10, 10, 26 lists the number of minutes 9 customers waited. Which of the following is true about the mean and the median of the data?",
     "choices": [
       {
         "id": "A",
-        "text": "31",
-        "rationale": "Correct."
+        "text": "The mean and the median are equal, because the data are symmetric.",
+        "rationale": "The mean is 28.3 and the median is 19; they differ."
       },
       {
         "id": "B",
-        "text": "53",
-        "rationale": "This is the range, not the mean."
+        "text": "The mean is greater than the median, because the value 112 pulls the mean up.",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "217",
-        "rationale": "This is the sum; divide by the count."
+        "text": "The median is greater than the mean, because the value 112 pulls the median up.",
+        "rationale": "The median is resistant to outliers; it is the middle value, 19."
       },
       {
         "id": "D",
-        "text": "32",
-        "rationale": "Recheck the sum before dividing."
+        "text": "The mean is less than the median, because most values are below 112.",
+        "rationale": "A large outlier raises the mean above the median."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Mean = sum ÷ count = 217 ÷ 7 = 31.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "Median = 19 (middle value); mean = 255/9 ≈ 28.3. The outlier 112 raises the mean.",
+    "estimated_time_seconds": 95,
     "tags": [
       "statistics",
-      "mean",
+      "outlier",
       "family:st_center_list"
     ],
-    "answer_verification": "mean=31"
+    "answer_verification": "mean=28.33 median=19"
   },
   {
     "question_id": "psat-math-statistics-hard-q02",
@@ -56,31 +56,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "spread",
-    "prompt": "A data set has the values 10, 28, 36, 36, 40, 40. If the value 63 is added to the data set, which of the following describes the effect on the mean and the standard deviation?",
+    "prompt": "A data set has the values 10, 11, 15, 20, 35, 36. If the value 71 is added to the data set, which of the following describes the effect on the mean and the standard deviation?",
     "choices": [
       {
         "id": "A",
-        "text": "The mean decreases and the standard deviation increases.",
-        "rationale": "63 is above the current mean 31.7, so the mean rises."
-      },
-      {
-        "id": "B",
         "text": "The mean increases and the standard deviation decreases.",
         "rationale": "A value far from the others increases the spread."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "Both the mean and the standard deviation increase.",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The mean increases and the standard deviation is unchanged.",
         "rationale": "Adding a distant value changes the spread."
+      },
+      {
+        "id": "D",
+        "text": "The mean decreases and the standard deviation increases.",
+        "rationale": "71 is above the current mean 21.2, so the mean rises."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The mean rises from 31.7 to 36.1 because 63 is above it, and the added value is far from the center, so the spread (standard deviation) grows.",
+    "correct_choice": "B",
+    "explanation": "The mean rises from 21.2 to 28.3 because 71 is above it, and the added value is far from the center, so the spread (standard deviation) grows.",
     "estimated_time_seconds": 90,
     "tags": [
       "statistics",
@@ -88,7 +88,7 @@
       "outlier",
       "family:st_spread"
     ],
-    "answer_verification": "mean 31.67->36.14"
+    "answer_verification": "mean 21.17->28.29"
   },
   {
     "question_id": "psat-math-statistics-hard-q03",
@@ -100,40 +100,25 @@
     "lesson_id": "psat-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "In one class of 28 students the mean test score was 78, and in another class of 21 students the mean was 74. What is the mean score of all 49 students? (Round to the nearest tenth.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "75.3",
-        "rationale": "Weight each mean by its class size."
-      },
-      {
-        "id": "B",
-        "text": "76.3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "76",
-        "rationale": "Averaging the two means ignores the different class sizes."
-      },
-      {
-        "id": "D",
-        "text": "77.8",
-        "rationale": "Arithmetic slip; recompute the weighted total."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Total points = 28·78 + 21·74 = 3738; divide by 49: 76.3.",
-    "estimated_time_seconds": 100,
+    "prompt": "The mean of 5 numbers is 20. If 4 of the numbers are 21, 3, 39, 35, what is the remaining number?",
+    "answer": {
+      "type": "numeric",
+      "value": 2,
+      "accepted": [
+        "2"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "20 × 5 − 98 = 2.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "weighted-mean",
-      "family:st_missing_value"
+      "grid-in",
+      "family:st_gridin"
     ],
-    "answer_verification": "(28*78+21*74)/49=76.29"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "psat-math-statistics-hard-q04",
@@ -145,33 +130,739 @@
     "lesson_id": "psat-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multi_step_math",
     "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 30 games. What is the mean goals per game? (Round to the nearest hundredth if necessary.)",
+    "prompt": "In one class of 28 students the mean test score was 83, and in another class of 14 students the mean was 70. What is the mean score of all 42 students? (Round to the nearest tenth.)",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "That is the mean frequency, not the mean value."
+        "text": "80.2",
+        "rationale": "Arithmetic slip; recompute the weighted total."
       },
       {
         "id": "B",
-        "text": "2.37",
+        "text": "75.4",
+        "rationale": "Weight each mean by its class size."
+      },
+      {
+        "id": "C",
+        "text": "78.7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "76.5",
+        "rationale": "Averaging the two means ignores the different class sizes."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Total points = 28·83 + 14·70 = 3304; divide by 42: 78.7.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "statistics",
+      "weighted-mean",
+      "family:st_missing_value"
+    ],
+    "answer_verification": "(28*83+14*70)/42=78.67"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q05",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "mean_median_mode",
+    "prompt": "The table summarizes data for 18 children. What is the mean siblings per child? (Round to the nearest hundredth if necessary.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "Weight each value by its frequency; don't average the listed values."
+      },
+      {
+        "id": "B",
+        "text": "3.6",
+        "rationale": "That is the mean frequency, not the mean value."
+      },
+      {
+        "id": "C",
+        "text": "2.94",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "10.6",
+        "rationale": "Divide by the number of children, not the number of rows."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Mean = Σ(value × frequency)/N = 53/18 ≈ 2.94.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "statistics",
+      "table",
+      "mean",
+      "family:st_frequency_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Siblings",
+          "Number of children"
+        ],
+        "rows": [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "2",
+            "3"
+          ],
+          [
+            "3",
+            "4"
+          ],
+          [
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "53/18"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q06",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The data set 6, 14, 19, 24, 32, 37 has mean 22. If the greatest value is removed, what is the mean of the remaining values?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "132/5",
+        "rationale": "Subtract the removed value from the total as well."
+      },
+      {
+        "id": "B",
+        "text": "15.83",
+        "rationale": "Divide by the new count, 5."
+      },
+      {
+        "id": "C",
+        "text": "19",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "22",
+        "rationale": "Removing an extreme value changes the mean."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Remove 37: new total 132 − 37 = 95, over 5 values: 19.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "mean",
+      "change",
+      "family:st_change_effect"
+    ],
+    "answer_verification": "val=19"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q07",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "spread",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 16 responses, Group B: 18). If every value in Group B were increased by 10, how would its mean and standard deviation change?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The mean would increase by 10 and the standard deviation would not change.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The mean would not change and the standard deviation would increase by 10.",
+        "rationale": "Adding 10 to every value raises the mean by 10."
+      },
+      {
+        "id": "C",
+        "text": "The mean would increase by 10 and the standard deviation would increase by a factor of 10.",
+        "rationale": "Only multiplying every value scales the standard deviation."
+      },
+      {
+        "id": "D",
+        "text": "Both the mean and the standard deviation would increase by 10.",
+        "rationale": "Shifting every value leaves the distances from the center unchanged."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Adding a constant to every data value shifts the mean by that constant but leaves the spread (standard deviation) unchanged.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "table",
+      "standard-deviation",
+      "family:st_compare_tables"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Number of responses by value",
+        "headers": [
+          "Value",
+          "Group A",
+          "Group B"
+        ],
+        "rows": [
+          [
+            "10",
+            "1",
+            "6"
+          ],
+          [
+            "20",
+            "3",
+            "3"
+          ],
+          [
+            "30",
+            "8",
+            "2"
+          ],
+          [
+            "40",
+            "3",
+            "1"
+          ],
+          [
+            "50",
+            "1",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "wide=B"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q08",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "mean_median_mode",
+    "prompt": "The data set 4, 10, 11, 12, 17, 18 has mean 12. If the greatest value is removed, what is the mean of the remaining values?",
+    "answer": {
+      "type": "numeric",
+      "value": 10.8,
+      "accepted": [
+        "54/5",
+        "10.8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 12,
+          "note": "Removing an extreme value changes the mean."
+        },
+        {
+          "value": 14.4,
+          "note": "Subtract the removed value from the total as well."
+        },
+        {
+          "value": 9,
+          "note": "Divide by the new count, 5."
+        }
+      ]
+    },
+    "explanation": "Remove 18: new total 72 − 18 = 54, over 5 values: 54/5.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "mean",
+      "change",
+      "grid-in",
+      "family:ty_st_change_effect"
+    ],
+    "answer_verification": "val=54/5"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q09",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "A data set of 5 values, 10, 10, 12, 14, 34, is extended by one value x. For what value of x will the mean of the new data set equal 21?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "46",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "126",
+        "rationale": "That is the required total, not x."
+      },
+      {
+        "id": "C",
+        "text": "21",
+        "rationale": "x must be well above the target mean to pull it up."
+      },
+      {
+        "id": "D",
+        "text": "25",
+        "rationale": "Use the new count 6."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Required total = 21 × 6 = 126; x = 126 − 80 = 46.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "statistics",
+      "mean",
+      "family:st_outlier_effect"
+    ],
+    "answer_verification": "x=46"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q10",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "For the data set 27, 31, 41, 29, 5, 43, 9, 3, 8, 33, 46, 15, a value is called an outlier if it is more than 1.5 times the interquartile range above the third quartile. Using the quartiles of this data set, what is the least integer that lies above this outlier cutoff?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "38",
+        "rationale": "Add 1.5 × IQR to Q3, not just 1."
+      },
+      {
+        "id": "B",
+        "text": "66",
+        "rationale": "Multiply the IQR by 1.5, not 1."
+      },
+      {
+        "id": "C",
+        "text": "79",
+        "rationale": "The value must be strictly greater than the fence."
+      },
+      {
+        "id": "D",
+        "text": "80",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Q1 = 17/2, Q3 = 37, IQR = 57/2; fence = 37 + 1.5·57/2 = 319/4; the least integer above it is 80.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "statistics",
+      "quartiles",
+      "family:st_quartiles"
+    ],
+    "answer_verification": "q1=17/2,q3=37"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q11",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "mean_median_mode",
+    "prompt": "A data set of 5 values, 18, 19, 28, 33, 42, is extended by one value x. For what value of x will the mean of the new data set equal 32?",
+    "answer": {
+      "type": "numeric",
+      "value": 52,
+      "accepted": [
+        "52"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 32,
+          "note": "x must be well above the target mean to pull it up."
+        },
+        {
+          "value": 192,
+          "note": "That is the required total, not x."
+        },
+        {
+          "value": 20,
+          "note": "Use the new count 6."
+        }
+      ]
+    },
+    "explanation": "Required total = 32 × 6 = 192; x = 192 − 140 = 52.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "statistics",
+      "mean",
+      "grid-in",
+      "family:ty_st_outlier_effect"
+    ],
+    "answer_verification": "x=52"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q12",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sample_estimates",
+    "prompt": "A random sample of 80 members was used to estimate that about 420 of the 1,600 members of a library borrowed a book last month. How many of the members in the sample borrowed a book last month?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "59",
+        "rationale": "That is how many in the sample do not."
+      },
+      {
+        "id": "B",
+        "text": "21",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Weight each value by its frequency; don't average the listed values."
+        "text": "5.25",
+        "rationale": "Divide the estimate by how many times larger the population is, not by the size of the sample."
       },
       {
         "id": "D",
-        "text": "14.2",
-        "rationale": "Divide by the number of games, not the number of rows."
+        "text": "11",
+        "rationale": "Close, but not what the numbers give: work the last step again."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Mean = Σ(value × frequency)/N = 71/30 ≈ 2.37.",
+    "explanation": "The population is 1,600 ÷ 80 = 20 times the sample, so 420 ÷ 20 = 21 in the sample.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "sample",
+      "family:ps_count"
+    ],
+    "answer_verification": "21"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q13",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sample_estimates",
+    "prompt": "Two random samples were taken from a large shipment of jars of honey. The first 30 had a mean of 17 ounces and the other 20 had a mean of 25 ounces. Based on both samples together, what is the best estimate of the mean for the shipment, in ounces?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "21",
+        "rationale": "The samples differ in size, so the larger one counts for more."
+      },
+      {
+        "id": "B",
+        "text": "25",
+        "rationale": "That leaves out the first sample."
+      },
+      {
+        "id": "C",
+        "text": "21.8",
+        "rationale": "Each mean goes with the size of its own sample."
+      },
+      {
+        "id": "D",
+        "text": "20.2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The samples hold 30 × 17 + 20 × 25 = 1010 ounces in 50, a mean of 20.2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "sample",
+      "family:ps_mean"
+    ],
+    "answer_verification": "20.2"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q14",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The data set 21, 11, 10, 21, 30, 22, 11, 101, 17 lists the number of minutes 9 customers waited. Which of the following is true about the mean and the median of the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The mean is greater than the median, because the value 101 pulls the mean up.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The median is greater than the mean, because the value 101 pulls the median up.",
+        "rationale": "The median is resistant to outliers; it is the middle value, 21."
+      },
+      {
+        "id": "C",
+        "text": "The mean and the median are equal, because the data are symmetric.",
+        "rationale": "The mean is 27.1 and the median is 21; they differ."
+      },
+      {
+        "id": "D",
+        "text": "The mean is less than the median, because most values are below 101.",
+        "rationale": "A large outlier raises the mean above the median."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Median = 21 (middle value); mean = 244/9 ≈ 27.1. The outlier 101 raises the mean.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "statistics",
+      "outlier",
+      "family:st_center_list"
+    ],
+    "answer_verification": "mean=27.11 median=21"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q15",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "A data set has the values 10, 11, 16, 17, 31, 38. If the value 73 is added to the data set, which of the following describes the effect on the mean and the standard deviation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The mean increases and the standard deviation is unchanged.",
+        "rationale": "Adding a distant value changes the spread."
+      },
+      {
+        "id": "B",
+        "text": "The mean increases and the standard deviation decreases.",
+        "rationale": "A value far from the others increases the spread."
+      },
+      {
+        "id": "C",
+        "text": "The mean decreases and the standard deviation increases.",
+        "rationale": "73 is above the current mean 20.5, so the mean rises."
+      },
+      {
+        "id": "D",
+        "text": "Both the mean and the standard deviation increase.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The mean rises from 20.5 to 28.0 because 73 is above it, and the added value is far from the center, so the spread (standard deviation) grows.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "standard-deviation",
+      "outlier",
+      "family:st_spread"
+    ],
+    "answer_verification": "mean 20.50->28.00"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q16",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "mean_median_mode",
+    "prompt": "The mean score of the 16 people in the first survey is 72. When the scores of 8 people in the second survey are included, the mean of all 24 scores is 79. What is the mean score of the 8 people in the second survey?",
+    "answer": {
+      "type": "numeric",
+      "value": 93,
+      "accepted": [
+        "93"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 86,
+          "note": "This would be right only if the two groups were the same size."
+        },
+        {
+          "value": 79,
+          "note": "This is the mean of all the scores."
+        },
+        {
+          "value": 744,
+          "note": "This is the sum of the second group's scores. Divide it by 8."
+        }
+      ]
+    },
+    "explanation": "All 24 scores add up to 24 · 79 = 1,896. The first group's scores add up to 16 · 72 = 1,152. The rest add up to 744, and 744/8 = 93.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "data",
+      "mean",
+      "grid-in",
+      "family:ty_mean_table"
+    ],
+    "answer_verification": "answer=93"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q17",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "mean_median_mode",
+    "prompt": "In one class of 26 students the mean test score was 65, and in another class of 11 students the mean was 90. What is the mean score of all 37 students? (Round to the nearest tenth.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "72.4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "78.7",
+        "rationale": "Weight each mean by its class size."
+      },
+      {
+        "id": "C",
+        "text": "73.9",
+        "rationale": "Arithmetic slip; recompute the weighted total."
+      },
+      {
+        "id": "D",
+        "text": "77.5",
+        "rationale": "Averaging the two means ignores the different class sizes."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Total points = 26·65 + 11·90 = 2680; divide by 37: 72.4.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "statistics",
+      "weighted-mean",
+      "family:st_missing_value"
+    ],
+    "answer_verification": "(26*65+11*90)/37=72.43"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-q18",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "mean_median_mode",
+    "prompt": "The table summarizes data for 12 games. What is the mean goals per game? (Round to the nearest hundredth if necessary.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3.17",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Weight each value by its frequency; don't average the listed values."
+      },
+      {
+        "id": "C",
+        "text": "7.6",
+        "rationale": "Divide by the number of games, not the number of rows."
+      },
+      {
+        "id": "D",
+        "text": "2.4",
+        "rationale": "That is the mean frequency, not the mean value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Mean = Σ(value × frequency)/N = 38/12 ≈ 3.17.",
     "estimated_time_seconds": 100,
     "tags": [
       "statistics",
@@ -189,743 +880,29 @@
         ],
         "rows": [
           [
-            "0",
-            "5"
-          ],
-          [
             "1",
-            "2"
+            "4"
           ],
           [
             "2",
-            "9"
+            "1"
           ],
           [
-            "3",
-            "5"
-          ],
-          [
-            "4",
-            "9"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "71/30"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q05",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 11, 21, 28, 35, 36, 37 has mean 28. If the least value is removed, what is the mean of the remaining values?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "157/5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "168/5",
-        "rationale": "Subtract the removed value from the total as well."
-      },
-      {
-        "id": "C",
-        "text": "28",
-        "rationale": "Removing an extreme value changes the mean."
-      },
-      {
-        "id": "D",
-        "text": "26.17",
-        "rationale": "Divide by the new count, 5."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Remove 11: new total 168 − 11 = 157, over 5 values: 157/5.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
-    ],
-    "answer_verification": "val=157/5"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q06",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of 6 numbers is 18. If 5 of the numbers are 26, 35, 2, 11, 32, what is the remaining number?",
-    "answer": {
-      "type": "numeric",
-      "value": 2,
-      "accepted": [
-        "2"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "18 × 6 − 106 = 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "grid-in",
-      "family:st_gridin"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q07",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 13 responses, Group B: 15). If every value in Group B were increased by 10, how would its mean and standard deviation change?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The mean would not change and the standard deviation would increase by 10.",
-        "rationale": "Adding 10 to every value raises the mean by 10."
-      },
-      {
-        "id": "B",
-        "text": "The mean would increase by 10 and the standard deviation would increase by a factor of 10.",
-        "rationale": "Only multiplying every value scales the standard deviation."
-      },
-      {
-        "id": "C",
-        "text": "The mean would increase by 10 and the standard deviation would not change.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Both the mean and the standard deviation would increase by 10.",
-        "rationale": "Shifting every value leaves the distances from the center unchanged."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Adding a constant to every data value shifts the mean by that constant but leaves the spread (standard deviation) unchanged.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "table",
-      "standard-deviation",
-      "family:st_compare_tables"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Number of responses by value",
-        "headers": [
-          "Value",
-          "Group A",
-          "Group B"
-        ],
-        "rows": [
-          [
-            "10",
-            "0",
-            "5"
-          ],
-          [
-            "20",
-            "2",
-            "2"
-          ],
-          [
-            "30",
-            "8",
-            "0"
-          ],
-          [
-            "40",
             "3",
             "1"
           ],
           [
-            "50",
-            "0",
-            "7"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "wide=B"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q08",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "A data set of 7 values, 12, 21, 22, 29, 29, 32, 37, is extended by one value x. For what value of x will the mean of the new data set equal 31?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "31",
-        "rationale": "x must be well above the target mean to pull it up."
-      },
-      {
-        "id": "B",
-        "text": "66",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "35",
-        "rationale": "Use the new count 8."
-      },
-      {
-        "id": "D",
-        "text": "248",
-        "rationale": "That is the required total, not x."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Required total = 31 × 8 = 248; x = 248 − 182 = 66.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_outlier_effect"
-    ],
-    "answer_verification": "x=66"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q09",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "For the data set 10, 27, 43, 19, 7, 20, 35, 28, 53, 17, 46, 27, a value is called an outlier if it is more than 1.5 times the interquartile range above the third quartile. Using the quartiles of this data set, what is the least integer that lies above this outlier cutoff?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "71",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "40",
-        "rationale": "Add 1.5 × IQR to Q3, not just 1."
-      },
-      {
-        "id": "C",
-        "text": "70",
-        "rationale": "The value must be strictly greater than the fence."
-      },
-      {
-        "id": "D",
-        "text": "61",
-        "rationale": "Multiply the IQR by 1.5, not 1."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Q1 = 18, Q3 = 39, IQR = 21; fence = 39 + 1.5·21 = 141/2; the least integer above it is 71.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "statistics",
-      "quartiles",
-      "family:st_quartiles"
-    ],
-    "answer_verification": "q1=18,q3=39"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q10",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 23, 20, 87, 12, 26, 21, 22 lists the number of minutes 7 customers waited. Which of the following is true about the mean and the median of the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The mean and the median are equal, because the data are symmetric.",
-        "rationale": "The mean is 30.1 and the median is 22; they differ."
-      },
-      {
-        "id": "B",
-        "text": "The mean is less than the median, because most values are below 87.",
-        "rationale": "A large outlier raises the mean above the median."
-      },
-      {
-        "id": "C",
-        "text": "The mean is greater than the median, because the value 87 pulls the mean up.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "The median is greater than the mean, because the value 87 pulls the median up.",
-        "rationale": "The median is resistant to outliers; it is the middle value, 22."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Median = 22 (middle value); mean = 211/7 ≈ 30.1. The outlier 87 raises the mean.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "statistics",
-      "outlier",
-      "family:st_center_list"
-    ],
-    "answer_verification": "mean=30.14 median=22"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q11",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "A data set has the values 20, 23, 25, 27, 28, 37. If the value 74 is added to the data set, which of the following describes the effect on the mean and the standard deviation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The mean decreases and the standard deviation increases.",
-        "rationale": "74 is above the current mean 26.7, so the mean rises."
-      },
-      {
-        "id": "B",
-        "text": "The mean increases and the standard deviation decreases.",
-        "rationale": "A value far from the others increases the spread."
-      },
-      {
-        "id": "C",
-        "text": "Both the mean and the standard deviation increase.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "The mean increases and the standard deviation is unchanged.",
-        "rationale": "Adding a distant value changes the spread."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The mean rises from 26.7 to 33.4 because 74 is above it, and the added value is far from the center, so the spread (standard deviation) grows.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "standard-deviation",
-      "outlier",
-      "family:st_spread"
-    ],
-    "answer_verification": "mean 26.67->33.43"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q12",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "mean_median_mode",
-    "prompt": "In one class of 28 students the mean test score was 61, and in another class of 17 students the mean was 76. What is the mean score of all 45 students? (Round to the nearest tenth.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "68.2",
-        "rationale": "Arithmetic slip; recompute the weighted total."
-      },
-      {
-        "id": "B",
-        "text": "66.7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "70.4",
-        "rationale": "Weight each mean by its class size."
-      },
-      {
-        "id": "D",
-        "text": "68.5",
-        "rationale": "Averaging the two means ignores the different class sizes."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Total points = 28·61 + 17·76 = 3000; divide by 45: 66.7.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "statistics",
-      "weighted-mean",
-      "family:st_missing_value"
-    ],
-    "answer_verification": "(28*61+17*76)/45=66.67"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q13",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 23 students. What is the mean pets per student? (Round to the nearest hundredth if necessary.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Weight each value by its frequency; don't average the listed values."
-      },
-      {
-        "id": "B",
-        "text": "2.91",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "13.4",
-        "rationale": "Divide by the number of students, not the number of rows."
-      },
-      {
-        "id": "D",
-        "text": "4.6",
-        "rationale": "That is the mean frequency, not the mean value."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Mean = Σ(value × frequency)/N = 67/23 ≈ 2.91.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "statistics",
-      "table",
-      "mean",
-      "family:st_frequency_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Number of pets",
-          "Number of students"
-        ],
-        "rows": [
-          [
-            "1",
-            "4"
-          ],
-          [
-            "2",
-            "7"
-          ],
-          [
-            "3",
-            "3"
-          ],
-          [
             "4",
-            "5"
+            "1"
           ],
           [
             "5",
-            "4"
+            "5"
           ]
         ]
       }
     },
-    "answer_verification": "67/23"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q14",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 6, 12, 14, 25, 25, 38 has mean 20. If the least value is removed, what is the mean of the remaining values?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "114/5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "20",
-        "rationale": "Removing an extreme value changes the mean."
-      },
-      {
-        "id": "C",
-        "text": "19",
-        "rationale": "Divide by the new count, 5."
-      },
-      {
-        "id": "D",
-        "text": "24",
-        "rationale": "Subtract the removed value from the total as well."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Remove 6: new total 120 − 6 = 114, over 5 values: 114/5.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
-    ],
-    "answer_verification": "val=114/5"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q15",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of 7 numbers is 18. If 6 of the numbers are 16, 3, 33, 31, 20, 14, what is the remaining number?",
-    "answer": {
-      "type": "numeric",
-      "value": 9,
-      "accepted": [
-        "9"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "18 × 7 − 117 = 9.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "grid-in",
-      "family:st_gridin"
-    ],
-    "answer_verification": "val=9"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q16",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 17 responses, Group B: 12). If every value in Group A were increased by 10, how would its mean and standard deviation change?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The mean would increase by 10 and the standard deviation would increase by a factor of 10.",
-        "rationale": "Only multiplying every value scales the standard deviation."
-      },
-      {
-        "id": "B",
-        "text": "Both the mean and the standard deviation would increase by 10.",
-        "rationale": "Shifting every value leaves the distances from the center unchanged."
-      },
-      {
-        "id": "C",
-        "text": "The mean would not change and the standard deviation would increase by 10.",
-        "rationale": "Adding 10 to every value raises the mean by 10."
-      },
-      {
-        "id": "D",
-        "text": "The mean would increase by 10 and the standard deviation would not change.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Adding a constant to every data value shifts the mean by that constant but leaves the spread (standard deviation) unchanged.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "table",
-      "standard-deviation",
-      "family:st_compare_tables"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Number of responses by value",
-        "headers": [
-          "Value",
-          "Group A",
-          "Group B"
-        ],
-        "rows": [
-          [
-            "10",
-            "4",
-            "0"
-          ],
-          [
-            "20",
-            "1",
-            "4"
-          ],
-          [
-            "30",
-            "1",
-            "6"
-          ],
-          [
-            "40",
-            "3",
-            "2"
-          ],
-          [
-            "50",
-            "8",
-            "0"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "wide=A"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q17",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "A data set of 5 values, 26, 26, 28, 36, 39, is extended by one value x. For what value of x will the mean of the new data set equal 34?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "34",
-        "rationale": "x must be well above the target mean to pull it up."
-      },
-      {
-        "id": "B",
-        "text": "15",
-        "rationale": "Use the new count 6."
-      },
-      {
-        "id": "C",
-        "text": "204",
-        "rationale": "That is the required total, not x."
-      },
-      {
-        "id": "D",
-        "text": "49",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Required total = 34 × 6 = 204; x = 204 − 155 = 49.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_outlier_effect"
-    ],
-    "answer_verification": "x=49"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-q18",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "For the data set 27, 26, 40, 37, 21, 37, 23, 17, 23, 33, 59, 56, a value is called an outlier if it is more than 1.5 times the interquartile range above the third quartile. Using the quartiles of this data set, what is the least integer that lies above this outlier cutoff?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "55",
-        "rationale": "Multiply the IQR by 1.5, not 1."
-      },
-      {
-        "id": "B",
-        "text": "62",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "61",
-        "rationale": "The value must be strictly greater than the fence."
-      },
-      {
-        "id": "D",
-        "text": "39",
-        "rationale": "Add 1.5 × IQR to Q3, not just 1."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Q1 = 23, Q3 = 77/2, IQR = 31/2; fence = 77/2 + 1.5·31/2 = 247/4; the least integer above it is 62.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "statistics",
-      "quartiles",
-      "family:st_quartiles"
-    ],
-    "answer_verification": "q1=23,q3=77/2"
+    "answer_verification": "38/12"
   },
   {
     "question_id": "psat-math-statistics-hard-q19",
@@ -937,40 +914,24 @@
     "lesson_id": "psat-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 16, 83, 10, 24, 30, 29, 29 lists the number of minutes 7 customers waited. Which of the following is true about the mean and the median of the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The mean is less than the median, because most values are below 83.",
-        "rationale": "A large outlier raises the mean above the median."
-      },
-      {
-        "id": "B",
-        "text": "The mean is greater than the median, because the value 83 pulls the mean up.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The mean and the median are equal, because the data are symmetric.",
-        "rationale": "The mean is 31.6 and the median is 29; they differ."
-      },
-      {
-        "id": "D",
-        "text": "The median is greater than the mean, because the value 83 pulls the median up.",
-        "rationale": "The median is resistant to outliers; it is the middle value, 29."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Median = 29 (middle value); mean = 221/7 ≈ 31.6. The outlier 83 raises the mean.",
-    "estimated_time_seconds": 95,
+    "question_type": "student_produced",
+    "subskill": "sample_estimates",
+    "prompt": "A random sample of 80 members was used to estimate that about 1,704 of the 1,920 members of a library borrowed a book last month. How many of the members in the sample borrowed a book last month?",
+    "answer": {
+      "type": "numeric",
+      "value": 71,
+      "accepted": [
+        "71"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "The population is 1,920 ÷ 80 = 24 times the sample, so 1,704 ÷ 24 = 71 in the sample.",
+    "estimated_time_seconds": 75,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_center_list"
-    ],
-    "answer_verification": "mean=31.57 median=29"
+      "sample",
+      "family:ps_gridin"
+    ]
   },
   {
     "question_id": "psat-math-statistics-hard-q20",
@@ -983,39 +944,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "A data set has the values 13, 22, 31, 35, 36, 38. If the value 63 is added to the data set, which of the following describes the effect on the mean and the standard deviation?",
+    "subskill": "mean_median_mode",
+    "prompt": "The data set 9, 14, 14, 35, 36, 42 has mean 25. If the greatest value is removed, what is the mean of the remaining values?",
     "choices": [
       {
         "id": "A",
-        "text": "The mean increases and the standard deviation decreases.",
-        "rationale": "A value far from the others increases the spread."
+        "text": "30",
+        "rationale": "Subtract the removed value from the total as well."
       },
       {
         "id": "B",
-        "text": "Both the mean and the standard deviation increase.",
+        "text": "108/5",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "The mean decreases and the standard deviation increases.",
-        "rationale": "63 is above the current mean 29.2, so the mean rises."
+        "text": "18",
+        "rationale": "Divide by the new count, 5."
       },
       {
         "id": "D",
-        "text": "The mean increases and the standard deviation is unchanged.",
-        "rationale": "Adding a distant value changes the spread."
+        "text": "25",
+        "rationale": "Removing an extreme value changes the mean."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The mean rises from 29.2 to 34.0 because 63 is above it, and the added value is far from the center, so the spread (standard deviation) grows.",
-    "estimated_time_seconds": 90,
+    "explanation": "Remove 42: new total 150 − 42 = 108, over 5 values: 108/5.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "standard-deviation",
-      "outlier",
-      "family:st_spread"
+      "mean",
+      "change",
+      "family:st_change_effect"
     ],
-    "answer_verification": "mean 29.17->34.00"
+    "answer_verification": "val=108/5"
   }
 ]

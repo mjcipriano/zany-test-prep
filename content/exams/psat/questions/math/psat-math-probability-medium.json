@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 9 purple, 13 green, and 7 black beads. If one of the beads is selected at random, what is the probability that it is purple or black?",
+    "prompt": "A bag contains 12 orange, 10 purple, and 6 black tokens. If one of the tokens is selected at random, what is the probability that it is orange or black?",
     "choices": [
       {
         "id": "A",
-        "text": "16/29",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "63/841",
+        "text": "9/98",
         "rationale": "'Or' with disjoint outcomes adds probabilities; it doesn't multiply."
       },
       {
+        "id": "B",
+        "text": "3/7",
+        "rationale": "This counts only the orange tokens."
+      },
+      {
         "id": "C",
-        "text": "13/29",
-        "rationale": "This is the probability of the third color."
+        "text": "9/14",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "9/29",
-        "rationale": "This counts only the purple beads."
+        "text": "5/14",
+        "rationale": "This is the probability of the third color."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "P(purple or black) = (9 + 7)/29 = 16/29.",
+    "correct_choice": "C",
+    "explanation": "P(orange or black) = (12 + 6)/28 = 9/14.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=16/29"
+    "answer_verification": "P=9/14"
   },
   {
     "question_id": "psat-math-probability-medium-q02",
@@ -55,38 +55,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "Two events are independent. The probability that the first spinner lands on red is 2/5, and the probability that the second spinner lands on blue is 2/3. What is the probability that both events occur?",
+    "prompt": "Two events are independent. The probability that the first machine passes inspection is 1/4, and the probability that the second machine passes inspection is 2/3. What is the probability that both events occur?",
     "choices": [
       {
         "id": "A",
-        "text": "4/5",
-        "rationale": "That is P(at least one), not P(both)."
-      },
-      {
-        "id": "B",
-        "text": "1/2",
-        "rationale": "Multiply numerators and denominators separately."
-      },
-      {
-        "id": "C",
-        "text": "3/20",
+        "text": "11/12",
         "rationale": "'Both' means multiply the probabilities, not add."
       },
       {
-        "id": "D",
-        "text": "4/15",
+        "id": "B",
+        "text": "1/6",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "3/7",
+        "rationale": "Multiply numerators and denominators separately."
+      },
+      {
+        "id": "D",
+        "text": "3/4",
+        "rationale": "That is P(at least one), not P(both)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "For independent events, P(both) = 2/5 × 2/3 = 4/15.",
+    "correct_choice": "B",
+    "explanation": "For independent events, P(both) = 1/4 × 2/3 = 1/6.",
     "estimated_time_seconds": 85,
     "tags": [
       "probability",
       "independent",
       "family:pb_compound"
     ],
-    "answer_verification": "P=4/15"
+    "answer_verification": "P=1/6"
   },
   {
     "question_id": "psat-math-probability-medium-q03",
@@ -98,40 +98,26 @@
     "lesson_id": "psat-math-probability-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "The probability that a randomly chosen part from a production line is defective is 2/5. If 85 parts are produced, how many are expected to be defective?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "34",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "25",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "2/5 × 85 = 34.",
+    "prompt": "A bag contains 14 purple, 3 orange, and 8 white tokens. If one of the tokens is chosen at random, what is the probability that it is not orange?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.88,
+      "accepted": [
+        "22/25",
+        "0.88"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "1 − 3/25 = 22/25.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "expected",
-      "family:pb_expected"
+      "grid-in",
+      "family:pb_gridin"
     ],
-    "answer_verification": "val=34"
+    "answer_verification": "val=22/25"
   },
   {
     "question_id": "psat-math-probability-medium-q04",
@@ -143,33 +129,78 @@
     "lesson_id": "psat-math-probability-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 106 responses. If one response is selected at random, what is the probability that it is from the Morning group and in the Yes category?",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "The probability that a randomly chosen part from a production line is defective is 1/6. If 30 parts are produced, how many are expected to be defective?",
     "choices": [
       {
         "id": "A",
-        "text": "6/17",
-        "rationale": "This conditions on the column instead of the grand total."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "6/53",
+        "text": "25",
+        "rationale": "That is the expected number of good parts."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Arithmetic slip; recompute 1/6 of 30."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "Multiply by the probability, not by its reciprocal."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "1/6 × 30 = 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "probability",
+      "expected",
+      "family:pb_expected"
+    ],
+    "answer_verification": "val=5"
+  },
+  {
+    "question_id": "psat-math-probability-medium-q05",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 54 responses. If one response is selected at random, what is the probability that it is from the Morning group and in the Member category?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17/27",
+        "rationale": "That is the whole row, not the single cell."
+      },
+      {
+        "id": "B",
+        "text": "4/9",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "12/41",
+        "text": "12/17",
         "rationale": "This conditions on the row instead of using the grand total."
       },
       {
         "id": "D",
-        "text": "41/106",
-        "rationale": "That is the whole row, not the single cell."
+        "text": "24/35",
+        "rationale": "This conditions on the column instead of the grand total."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The single cell holds 12 of the 106 responses: 6/53.",
+    "explanation": "The single cell holds 24 of the 54 responses: 4/9.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -182,64 +213,33 @@
         "caption": "Survey results",
         "headers": [
           "",
-          "Yes",
-          "No",
+          "Member",
+          "Non-member",
           "Total"
         ],
         "rows": [
           [
             "Morning",
-            "12",
-            "29",
-            "41"
+            "24",
+            "10",
+            "34"
           ],
           [
             "Afternoon",
-            "22",
-            "43",
-            "65"
+            "11",
+            "9",
+            "20"
           ],
           [
             "Total",
-            "34",
-            "72",
-            "106"
+            "35",
+            "19",
+            "54"
           ]
         ]
       }
     },
-    "answer_verification": "P=6/53"
-  },
-  {
-    "question_id": "psat-math-probability-medium-q05",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "simple_probability",
-    "prompt": "A bag contains 11 blue, 2 red, and 13 green marbles. If one of the marbles is chosen at random, what is the probability that it is not green?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.5,
-      "accepted": [
-        "1/2",
-        "0.5"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "1 − 13/26 = 1/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "probability",
-      "grid-in",
-      "family:pb_gridin"
-    ],
-    "answer_verification": "val=1/2"
+    "answer_verification": "P=4/9"
   },
   {
     "question_id": "psat-math-probability-medium-q06",
@@ -253,31 +253,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "In a group of 100 students, 58 play a sport, 25 play an instrument, and 18 do both. If one of the students is chosen at random, what is the probability that this person does neither?",
+    "prompt": "In a group of 40 visitors, 10 saw the exhibit, 13 bought a ticket online, and 5 do both. If one of the visitors is chosen at random, what is the probability that this person does neither?",
     "choices": [
       {
         "id": "A",
-        "text": "17/100",
-        "rationale": "Those who do both were subtracted twice; add 18 back."
+        "text": "1/8",
+        "rationale": "That is the probability of doing both."
       },
       {
         "id": "B",
-        "text": "7/20",
+        "text": "11/20",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "9/50",
-        "rationale": "That is the probability of doing both."
+        "text": "17/40",
+        "rationale": "Those who do both were subtracted twice; add 5 back."
       },
       {
         "id": "D",
-        "text": "13/20",
+        "text": "9/20",
         "rationale": "That is the probability of doing at least one."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Either or both: 58 + 25 − 18 = 65; neither: 100 − 65 = 35; probability 7/20.",
+    "explanation": "Either or both: 10 + 13 − 5 = 18; neither: 40 − 18 = 22; probability 11/20.",
     "estimated_time_seconds": 95,
     "tags": [
       "probability",
@@ -285,7 +285,7 @@
       "word-problem",
       "family:pb_conditional_words"
     ],
-    "answer_verification": "total=100,a=58,b=25,both=18"
+    "answer_verification": "total=40,a=10,b=13,both=5"
   },
   {
     "question_id": "psat-math-probability-medium-q07",
@@ -299,38 +299,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A point is chosen at random inside a rectangle that is 17 by 18. A smaller rectangle 3 by 4 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
+    "prompt": "A point is chosen at random inside a rectangle that is 16 by 6. A smaller rectangle 7 by 2 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
     "choices": [
       {
         "id": "A",
-        "text": "49/51",
-        "rationale": "That is the probability of landing OUTSIDE the small rectangle."
+        "text": "9/22",
+        "rationale": "Use areas, not perimeters."
       },
       {
         "id": "B",
-        "text": "3/17",
+        "text": "7/16",
         "rationale": "Use both dimensions (areas)."
       },
       {
         "id": "C",
-        "text": "2/51",
-        "rationale": "Correct."
+        "text": "41/48",
+        "rationale": "That is the probability of landing OUTSIDE the small rectangle."
       },
       {
         "id": "D",
-        "text": "1/5",
-        "rationale": "Use areas, not perimeters."
+        "text": "7/48",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Probability = area of small/area of large = 12/306 = 2/51.",
+    "correct_choice": "D",
+    "explanation": "Probability = area of small/area of large = 14/96 = 7/48.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "geometric",
       "family:pb_geometric"
     ],
-    "answer_verification": "P=2/51"
+    "answer_verification": "P=7/48"
   },
   {
     "question_id": "psat-math-probability-medium-q08",
@@ -342,40 +342,44 @@
     "lesson_id": "psat-math-probability-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A meal consists of one of 6 appetizers, one of 3 main courses, and one of 5 desserts. If a meal is chosen at random, what is the probability that it includes a particular appetizer and a particular dessert?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/6",
-        "rationale": "The dessert choice matters too."
-      },
-      {
-        "id": "B",
-        "text": "1/90",
-        "rationale": "Any of the 3 main courses works, so 3 meals qualify."
-      },
-      {
-        "id": "C",
-        "text": "11/30",
-        "rationale": "Independent choices multiply: (1/6)(1/5)."
-      },
-      {
-        "id": "D",
-        "text": "1/30",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "There are 90 meals in all; those with the given appetizer and dessert number 3 (one per main course): 3/90 = 1/30.",
-    "estimated_time_seconds": 95,
+    "prompt": "A bag contains 9 purple, 3 blue, and 8 green beads. If one of the beads is selected at random, what is the probability that it is not purple?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.55,
+      "accepted": [
+        "11/20",
+        "0.55"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.45,
+          "note": "This is the probability of drawing purple."
+        },
+        {
+          "value": 1.2222222222222223,
+          "note": "Keep the total in the denominator."
+        },
+        {
+          "value": 0.8181818181818182,
+          "note": "Compare favorable to total, not to the rest."
+        },
+        {
+          "value": 0.6666666666666666,
+          "note": "The colors are not equally likely."
+        }
+      ]
+    },
+    "explanation": "P(not purple) = 1 − 9/20 = 11/20.",
+    "estimated_time_seconds": 90,
     "tags": [
       "probability",
-      "counting",
-      "family:pb_counting"
+      "grid-in",
+      "family:ty_pb_single"
     ],
-    "answer_verification": "val=1/30"
+    "answer_verification": "P=11/20"
   },
   {
     "question_id": "psat-math-probability-medium-q09",
@@ -389,37 +393,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 5 yellow, 8 white, and 6 black marbles. If one of the marbles is selected at random, what is the probability that it is yellow or white?",
+    "prompt": "A meal consists of one of 6 appetizers, one of 3 main courses, and one of 2 desserts. If a meal is chosen at random, what is the probability that it includes a particular appetizer and a particular dessert?",
     "choices": [
       {
         "id": "A",
-        "text": "6/19",
-        "rationale": "This is the probability of the third color."
+        "text": "1/12",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "5/19",
-        "rationale": "This counts only the yellow marbles."
+        "text": "2/3",
+        "rationale": "Independent choices multiply: (1/6)(1/2)."
       },
       {
         "id": "C",
-        "text": "40/361",
-        "rationale": "'Or' with disjoint outcomes adds probabilities; it doesn't multiply."
+        "text": "1/6",
+        "rationale": "The dessert choice matters too."
       },
       {
         "id": "D",
-        "text": "13/19",
-        "rationale": "Correct."
+        "text": "1/36",
+        "rationale": "Any of the 3 main courses works, so 3 meals qualify."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(yellow or white) = (5 + 8)/19 = 13/19.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "There are 36 meals in all; those with the given appetizer and dessert number 3 (one per main course): 3/36 = 1/12.",
+    "estimated_time_seconds": 95,
     "tags": [
       "probability",
-      "family:pb_single"
+      "counting",
+      "family:pb_counting"
     ],
-    "answer_verification": "P=13/19"
+    "answer_verification": "val=1/12"
   },
   {
     "question_id": "psat-math-probability-medium-q10",
@@ -433,38 +438,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "Two events are independent. The probability that the first spinner lands on red is 2/3, and the probability that the second spinner lands on blue is 1/2. What is the probability that both events occur?",
+    "prompt": "A bag contains 11 orange, 12 black, and 3 white balls. If one of the balls is selected at random, what is the probability that it is orange or white?",
     "choices": [
       {
         "id": "A",
-        "text": "5/6",
-        "rationale": "That is P(at least one), not P(both)."
+        "text": "11/26",
+        "rationale": "This counts only the orange balls."
       },
       {
         "id": "B",
-        "text": "3/5",
-        "rationale": "Multiply numerators and denominators separately."
+        "text": "33/676",
+        "rationale": "'Or' with disjoint outcomes adds probabilities; it doesn't multiply."
       },
       {
         "id": "C",
-        "text": "1/4",
-        "rationale": "'Both' means multiply the probabilities, not add."
+        "text": "7/13",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/3",
-        "rationale": "Correct."
+        "text": "6/13",
+        "rationale": "This is the probability of the third color."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "For independent events, P(both) = 2/3 × 1/2 = 1/3.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "P(orange or white) = (11 + 3)/26 = 7/13.",
+    "estimated_time_seconds": 90,
     "tags": [
       "probability",
-      "independent",
-      "family:pb_compound"
+      "family:pb_single"
     ],
-    "answer_verification": "P=1/3"
+    "answer_verification": "P=7/13"
   },
   {
     "question_id": "psat-math-probability-medium-q11",
@@ -476,40 +480,44 @@
     "lesson_id": "psat-math-probability-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "The probability that a randomly chosen part from a production line is defective is 2/3. If 39 parts are produced, how many are expected to be defective?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "39",
-        "rationale": "Multiply 13 by the numerator 2."
-      },
-      {
-        "id": "B",
-        "text": "26",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "That is the expected number of good parts."
-      },
-      {
-        "id": "D",
-        "text": "20",
-        "rationale": "Multiply by the probability, not by its reciprocal."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "2/3 × 39 = 26.",
-    "estimated_time_seconds": 80,
+    "prompt": "Two events are independent. The probability that the first spinner lands on red is 1/5, and the probability that the second spinner lands on blue is 1/6. What is the probability that both events occur?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.03333333333333333,
+      "accepted": [
+        "1/30"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.36666666666666664,
+          "note": "'Both' means multiply the probabilities, not add."
+        },
+        {
+          "value": 0.3333333333333333,
+          "note": "That is P(at least one), not P(both)."
+        },
+        {
+          "value": 0.18181818181818182,
+          "note": "Multiply numerators and denominators separately."
+        },
+        {
+          "value": 0.2,
+          "note": "Both must happen, so the probability is less than either alone."
+        }
+      ]
+    },
+    "explanation": "For independent events, P(both) = 1/5 × 1/6 = 1/30.",
+    "estimated_time_seconds": 85,
     "tags": [
       "probability",
-      "expected",
-      "family:pb_expected"
+      "independent",
+      "grid-in",
+      "family:ty_pb_compound"
     ],
-    "answer_verification": "val=26"
+    "answer_verification": "P=1/30"
   },
   {
     "question_id": "psat-math-probability-medium-q12",
@@ -521,33 +529,123 @@
     "lesson_id": "psat-math-probability-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 115 responses. If one response is selected at random, what is the probability that it is from the Adults group and in the Prefers tea category?",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "Two events are independent. The probability that the first spinner lands on red is 2/5, and the probability that the second spinner lands on blue is 1/3. What is the probability that both events occur?",
     "choices": [
       {
         "id": "A",
-        "text": "44/67",
-        "rationale": "This conditions on the column instead of the grand total."
+        "text": "3/8",
+        "rationale": "Multiply numerators and denominators separately."
       },
       {
         "id": "B",
-        "text": "11/16",
+        "text": "2/15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "11/15",
+        "rationale": "'Both' means multiply the probabilities, not add."
+      },
+      {
+        "id": "D",
+        "text": "3/5",
+        "rationale": "That is P(at least one), not P(both)."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "For independent events, P(both) = 2/5 × 1/3 = 2/15.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "probability",
+      "independent",
+      "family:pb_compound"
+    ],
+    "answer_verification": "P=2/15"
+  },
+  {
+    "question_id": "psat-math-probability-medium-q13",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "The probability that a randomly chosen part from a production line is defective is 2/5. If 90 parts are produced, how many are expected to be defective?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "45",
+        "rationale": "Multiply by the probability, not by its reciprocal."
+      },
+      {
+        "id": "B",
+        "text": "54",
+        "rationale": "That is the expected number of good parts."
+      },
+      {
+        "id": "C",
+        "text": "36",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "72",
+        "rationale": "Multiply 18 by the numerator 2."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "2/5 × 90 = 36.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "probability",
+      "expected",
+      "family:pb_expected"
+    ],
+    "answer_verification": "val=36"
+  },
+  {
+    "question_id": "psat-math-probability-medium-q14",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 109 responses. If one response is selected at random, what is the probability that it is from the Adults group and in the Prefers tea category?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "19/109",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "19/39",
         "rationale": "This conditions on the row instead of using the grand total."
       },
       {
         "id": "C",
-        "text": "64/115",
+        "text": "39/109",
         "rationale": "That is the whole row, not the single cell."
       },
       {
         "id": "D",
-        "text": "44/115",
-        "rationale": "Correct."
+        "text": "19/53",
+        "rationale": "This conditions on the column instead of the grand total."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The single cell holds 44 of the 115 responses: 44/115.",
+    "correct_choice": "A",
+    "explanation": "The single cell holds 19 of the 109 responses: 19/109.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -567,103 +665,26 @@
         "rows": [
           [
             "Adults",
-            "44",
+            "19",
             "20",
-            "64"
+            "39"
           ],
           [
             "Children",
-            "23",
-            "28",
-            "51"
+            "34",
+            "36",
+            "70"
           ],
           [
             "Total",
-            "67",
-            "48",
-            "115"
+            "53",
+            "56",
+            "109"
           ]
         ]
       }
     },
-    "answer_verification": "P=44/115"
-  },
-  {
-    "question_id": "psat-math-probability-medium-q13",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "simple_probability",
-    "prompt": "A bag contains 14 white, 14 green, and 7 blue chips. If one of the chips is chosen at random, what is the probability that it is not blue?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.8,
-      "accepted": [
-        "4/5",
-        "0.8"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "1 − 7/35 = 4/5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "probability",
-      "grid-in",
-      "family:pb_gridin"
-    ],
-    "answer_verification": "val=4/5"
-  },
-  {
-    "question_id": "psat-math-probability-medium-q14",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "simple_probability",
-    "prompt": "In a group of 60 customers, 36 bought coffee, 15 bought a pastry, and 12 do both. If one of the customers is chosen at random, what is the probability that this person does neither?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/5",
-        "rationale": "That is the probability of doing both."
-      },
-      {
-        "id": "B",
-        "text": "13/20",
-        "rationale": "That is the probability of doing at least one."
-      },
-      {
-        "id": "C",
-        "text": "3/20",
-        "rationale": "Those who do both were subtracted twice; add 12 back."
-      },
-      {
-        "id": "D",
-        "text": "7/20",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Either or both: 36 + 15 − 12 = 39; neither: 60 − 39 = 21; probability 7/20.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
-    ],
-    "answer_verification": "total=60,a=36,b=15,both=12"
+    "answer_verification": "P=19/109"
   },
   {
     "question_id": "psat-math-probability-medium-q15",
@@ -675,40 +696,41 @@
     "lesson_id": "psat-math-probability-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "A point is chosen at random inside a rectangle that is 19 by 8. A smaller rectangle 15 by 6 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
+    "prompt": "In a group of 120 employees, 75 work remotely, 64 have a company laptop, and 51 do both. If one of the employees is chosen at random, what is the probability that this person does neither?",
     "choices": [
       {
         "id": "A",
-        "text": "45/76",
+        "text": "4/15",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "15/19",
-        "rationale": "Use both dimensions (areas)."
+        "text": "17/40",
+        "rationale": "That is the probability of doing both."
       },
       {
         "id": "C",
-        "text": "7/9",
-        "rationale": "Use areas, not perimeters."
+        "text": "11/15",
+        "rationale": "That is the probability of doing at least one."
       },
       {
         "id": "D",
-        "text": "31/76",
-        "rationale": "That is the probability of landing OUTSIDE the small rectangle."
+        "text": "83/120",
+        "rationale": "Those who do both were subtracted twice; add 51 back."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Probability = area of small/area of large = 90/152 = 45/76.",
-    "estimated_time_seconds": 90,
+    "explanation": "Either or both: 75 + 64 − 51 = 88; neither: 120 − 88 = 32; probability 4/15.",
+    "estimated_time_seconds": 95,
     "tags": [
       "probability",
-      "geometric",
-      "family:pb_geometric"
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
     ],
-    "answer_verification": "P=45/76"
+    "answer_verification": "total=120,a=75,b=64,both=51"
   },
   {
     "question_id": "psat-math-probability-medium-q16",
@@ -720,40 +742,36 @@
     "lesson_id": "psat-math-probability-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A meal consists of one of 6 appetizers, one of 5 main courses, and one of 3 desserts. If a meal is chosen at random, what is the probability that it includes a particular appetizer and a particular dessert?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/2",
-        "rationale": "Independent choices multiply: (1/6)(1/3)."
-      },
-      {
-        "id": "B",
-        "text": "1/18",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1/90",
-        "rationale": "Any of the 5 main courses works, so 5 meals qualify."
-      },
-      {
-        "id": "D",
-        "text": "1/6",
-        "rationale": "The dessert choice matters too."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "There are 90 meals in all; those with the given appetizer and dessert number 5 (one per main course): 5/90 = 1/18.",
-    "estimated_time_seconds": 95,
+    "prompt": "The probability that a randomly chosen part from a production line is defective is 1/8. If 200 parts are produced, how many are expected to be defective?",
+    "answer": {
+      "type": "numeric",
+      "value": 25,
+      "accepted": [
+        "25"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 175,
+          "note": "That is the expected number of good parts."
+        },
+        {
+          "value": 200,
+          "note": "Multiply by the probability, not by its reciprocal."
+        }
+      ]
+    },
+    "explanation": "1/8 × 200 = 25.",
+    "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "counting",
-      "family:pb_counting"
+      "expected",
+      "grid-in",
+      "family:ty_pb_expected"
     ],
-    "answer_verification": "val=1/18"
+    "answer_verification": "val=25"
   },
   {
     "question_id": "psat-math-probability-medium-q17",
@@ -767,37 +785,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 6 red, 7 purple, and 11 black tokens. If one of the tokens is selected at random, what is the probability that it is not red?",
+    "prompt": "A point is chosen at random inside a rectangle that is 15 by 10. A smaller rectangle 12 by 4 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Keep the total in the denominator."
+        "text": "17/25",
+        "rationale": "That is the probability of landing OUTSIDE the small rectangle."
       },
       {
         "id": "B",
-        "text": "1/4",
-        "rationale": "This is the probability of drawing red."
+        "text": "16/25",
+        "rationale": "Use areas, not perimeters."
       },
       {
         "id": "C",
-        "text": "1/3",
-        "rationale": "Compare favorable to total, not to the rest."
+        "text": "4/5",
+        "rationale": "Use both dimensions (areas)."
       },
       {
         "id": "D",
-        "text": "3/4",
+        "text": "8/25",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "P(not red) = 1 − 6/24 = 3/4.",
+    "explanation": "Probability = area of small/area of large = 48/150 = 8/25.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
-      "family:pb_single"
+      "geometric",
+      "family:pb_geometric"
     ],
-    "answer_verification": "P=3/4"
+    "answer_verification": "P=8/25"
   },
   {
     "question_id": "psat-math-probability-medium-q18",
@@ -811,38 +830,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "Two events are independent. The probability that the first spinner lands on red is 1/6, and the probability that the second spinner lands on blue is 1/2. What is the probability that both events occur?",
+    "prompt": "A meal consists of one of 3 appetizers, one of 3 main courses, and one of 3 desserts. If a meal is chosen at random, what is the probability that it includes a particular appetizer and a particular dessert?",
     "choices": [
       {
         "id": "A",
-        "text": "1/12",
-        "rationale": "Correct."
+        "text": "1/27",
+        "rationale": "Any of the 3 main courses works, so 3 meals qualify."
       },
       {
         "id": "B",
-        "text": "7/12",
-        "rationale": "That is P(at least one), not P(both)."
+        "text": "2/3",
+        "rationale": "Independent choices multiply: (1/3)(1/3)."
       },
       {
         "id": "C",
-        "text": "2/3",
-        "rationale": "'Both' means multiply the probabilities, not add."
+        "text": "1/9",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/4",
-        "rationale": "Multiply numerators and denominators separately."
+        "text": "1/3",
+        "rationale": "The dessert choice matters too."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "For independent events, P(both) = 1/6 × 1/2 = 1/12.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "There are 27 meals in all; those with the given appetizer and dessert number 3 (one per main course): 3/27 = 1/9.",
+    "estimated_time_seconds": 95,
     "tags": [
       "probability",
-      "independent",
-      "family:pb_compound"
+      "counting",
+      "family:pb_counting"
     ],
-    "answer_verification": "P=1/12"
+    "answer_verification": "val=1/9"
   },
   {
     "question_id": "psat-math-probability-medium-q19",
@@ -854,83 +873,42 @@
     "lesson_id": "psat-math-probability-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "The probability that a randomly chosen part from a production line is defective is 3/5. If 30 parts are produced, how many are expected to be defective?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "That is the expected number of good parts."
-      },
-      {
-        "id": "B",
-        "text": "24",
-        "rationale": "Multiply 6 by the numerator 3."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "Multiply by the probability, not by its reciprocal."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "3/5 × 30 = 18.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "probability",
-      "expected",
-      "family:pb_expected"
-    ],
-    "answer_verification": "val=18"
-  },
-  {
-    "question_id": "psat-math-probability-medium-q20",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 107 responses. If one response is selected at random, what is the probability that it is from the Morning group and in the Prefers tea category?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/9",
-        "rationale": "This conditions on the column instead of the grand total."
-      },
-      {
-        "id": "B",
-        "text": "40/61",
-        "rationale": "This conditions on the row instead of using the grand total."
-      },
-      {
-        "id": "C",
-        "text": "61/107",
-        "rationale": "That is the whole row, not the single cell."
-      },
-      {
-        "id": "D",
-        "text": "40/107",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The single cell holds 40 of the 107 responses: 40/107.",
+    "prompt": "The table summarizes 88 responses. If one response is selected at random, what is the probability that it is from the Morning group and in the Prefers tea category?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.2840909090909091,
+      "accepted": [
+        "25/88"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.7386363636363636,
+          "note": "'And' means the single cell, not the union."
+        },
+        {
+          "value": 0.4716981132075472,
+          "note": "This conditions on the column instead of the grand total."
+        },
+        {
+          "value": 0.42045454545454547,
+          "note": "That is the whole row, not the single cell."
+        },
+        {
+          "value": 0.6756756756756757,
+          "note": "This conditions on the row instead of using the grand total."
+        }
+      ]
+    },
+    "explanation": "The single cell holds 25 of the 88 responses: 25/88.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "table",
-      "family:pb_table"
+      "grid-in",
+      "family:ty_pb_table"
     ],
     "stimulus": {
       "type": "table",
@@ -945,25 +923,69 @@
         "rows": [
           [
             "Morning",
-            "40",
-            "21",
-            "61"
+            "25",
+            "12",
+            "37"
           ],
           [
             "Afternoon",
-            "32",
-            "14",
-            "46"
+            "28",
+            "23",
+            "51"
           ],
           [
             "Total",
-            "72",
+            "53",
             "35",
-            "107"
+            "88"
           ]
         ]
       }
     },
-    "answer_verification": "P=40/107"
+    "answer_verification": "P=25/88"
+  },
+  {
+    "question_id": "psat-math-probability-medium-q20",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A bag contains 6 orange, 7 green, and 14 purple tokens. If one of the tokens is selected at random, what is the probability that it is not orange?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7/9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "7/2",
+        "rationale": "Keep the total in the denominator."
+      },
+      {
+        "id": "C",
+        "text": "2/9",
+        "rationale": "This is the probability of drawing orange."
+      },
+      {
+        "id": "D",
+        "text": "2/7",
+        "rationale": "Compare favorable to total, not to the rest."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "P(not orange) = 1 − 6/27 = 7/9.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "family:pb_single"
+    ],
+    "answer_verification": "P=7/9"
   }
 ]

@@ -9,26 +9,41 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "elimination",
-    "prompt": "2x + 8y = 98\n7x − 5y = −20\nIf (x, y) satisfies the system of equations above, what is the value of xy?",
-    "answer": {
-      "type": "numeric",
-      "value": 55,
-      "accepted": [
-        "55"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Solving gives x = 5 and y = 11, so xy = 55.",
-    "estimated_time_seconds": 95,
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "Hana jogged at 7 miles per hour and then cycled at 11 miles per hour, covering 29 miles in 3 hours. How many miles did Hana cycle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "That is the cycling time in hours, not the distance."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "That is the jogging distance."
+      },
+      {
+        "id": "D",
+        "text": "11",
+        "rationale": "That uses the jogging time."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "j + c = 3 and 7j + 11c = 29 → c = 2 hours; cycling distance = 11·2 = 22 miles.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "grid-in",
-      "family:sys_gridin"
+      "word-problem",
+      "family:sys_rate_word"
     ],
-    "answer_verification": "x=5,y=11"
+    "answer_verification": "val=22"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0002",
@@ -40,41 +55,37 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "elimination",
-    "prompt": "4x + 8y = 29\n12x + ky = 87\nIn the system of equations above, k is a constant. If the system has infinitely many solutions, what is the value of k?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "k must be scaled by the same factor 3 as the other coefficients."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "That is the scale factor, not k."
-      },
-      {
-        "id": "D",
-        "text": "87",
-        "rationale": "k multiplies y; compare it with 8, not 29."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Infinitely many solutions means the second equation is a multiple of the first; 12/4 = 3, so k = 3·8 = 24.",
-    "estimated_time_seconds": 90,
+    "question_type": "student_produced",
+    "subskill": "substitution",
+    "prompt": "A theater sold 73 tickets for a show. Adult tickets cost $8 and child tickets cost $3, and the total collected was $479. How many adult tickets were sold?",
+    "answer": {
+      "type": "numeric",
+      "value": 52,
+      "accepted": [
+        "52"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 21,
+          "note": "This is the number of child tickets."
+        },
+        {
+          "value": 59,
+          "note": "Not all tickets were adult tickets."
+        }
+      ]
+    },
+    "explanation": "Let a + c = 73 and 8a + 3c = 479. Substituting c = 73 − a: 8a + 3(73 − a) = 479 → 5a = 260 → a = 52.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "dependent",
-      "family:sys_dependent"
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_word"
     ],
-    "answer_verification": "k=24"
+    "answer_verification": "val=52"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0003",
@@ -87,40 +98,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multi_step_math",
-    "subskill": "substitution",
-    "prompt": "y = −x − 7\n2x − 3y = −9\nWhat is the solution (x, y) to the system of equations above?",
+    "subskill": "elimination",
+    "prompt": "6x + y = 28\n7x + 6y = −6\nWhat is the value of x for the solution (x, y) of the system above?",
     "choices": [
       {
         "id": "A",
-        "text": "(−6, −1)",
-        "rationale": "Correct."
+        "text": "−8",
+        "rationale": "This is the other variable's value."
       },
       {
         "id": "B",
-        "text": "(−6, 1)",
-        "rationale": "Sign slip in y."
+        "text": "−2",
+        "rationale": "This combines the variables the wrong way."
       },
       {
         "id": "C",
-        "text": "(−1, −6)",
-        "rationale": "The coordinates are reversed."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(6, −1)",
-        "rationale": "Sign slip in x."
+        "text": "−6",
+        "rationale": "Sign slip in the elimination step."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Substitute y = −x − 7 into the second equation and solve: x = −6, y = −1.",
+    "correct_choice": "C",
+    "explanation": "Solving by elimination gives x = 6 and y = −8, so x = 6.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "intersection",
-      "family:sys_intersection_point"
+      "family:sys_solve"
     ],
-    "answer_verification": "(-6,-1)"
+    "answer_verification": "x=6,y=-8"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0004",
@@ -133,40 +143,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "elimination",
-    "prompt": "8x + 7y = 25\npx + qy = 50\nIn the system of equations above, p and q are constants. If the system has infinitely many solutions, what is the value of p + q?",
+    "subskill": "substitution",
+    "prompt": "y = 6x + 15\ny = 4x + 3\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
     "choices": [
       {
         "id": "A",
-        "text": "15",
-        "rationale": "Scale by the factor 2 = 50/25."
+        "text": "21",
+        "rationale": "Sign slip when collecting terms."
       },
       {
         "id": "B",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "−6",
+        "rationale": "That is the other coordinate of the intersection."
       },
       {
         "id": "C",
-        "text": "14",
-        "rationale": "That is q alone."
+        "text": "−21",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "That is p alone."
+        "text": "−12",
+        "rationale": "Divide by the difference of the slopes."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The second equation must be 2 times the first (since 50 = 2·25): p = 16, q = 14, so p + q = 30.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "C",
+    "explanation": "Set the right sides equal: 6x + 15 = 4x + 3 → 2x = −12 → x = −6. Then y = 6(−6) + 15 = −21.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "dependent",
-      "family:sys_dependent"
+      "family:sys_substitution"
     ],
-    "answer_verification": "p+q=30"
+    "answer_verification": "intersection (-6,-21)"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0005",
@@ -178,41 +187,40 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "y = −5x − 34\n5x + 6y = −4\nWhat is the solution (x, y) to the system of equations above?",
+    "prompt": "y = −5x + 4\ny = −2x + 1\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
     "choices": [
       {
         "id": "A",
-        "text": "(−8, −6)",
-        "rationale": "Sign slip in y."
+        "text": "1",
+        "rationale": "That is the other coordinate of the intersection."
       },
       {
         "id": "B",
-        "text": "(−8, 6)",
+        "text": "−1",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(6, −8)",
-        "rationale": "The coordinates are reversed."
+        "text": "−3",
+        "rationale": "Divide by the difference of the slopes."
       },
       {
         "id": "D",
-        "text": "(8, 6)",
-        "rationale": "Sign slip in x."
+        "text": "0",
+        "rationale": "Arithmetic slip; substitute back into both equations."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Substitute y = −5x − 34 into the second equation and solve: x = −8, y = 6.",
-    "estimated_time_seconds": 95,
+    "explanation": "Set the right sides equal: −5x + 4 = −2x + 1 → −3x = −3 → x = 1. Then y = −5(1) + 4 = −1.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "intersection",
-      "family:sys_intersection_point"
+      "family:sys_substitution"
     ],
-    "answer_verification": "(-8,6)"
+    "answer_verification": "intersection (1,-1)"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0006",
@@ -224,41 +232,40 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "elimination",
-    "prompt": "9x + 7y = 4\n27x + ky = 12\nIn the system of equations above, k is a constant. If the system has infinitely many solutions, what is the value of k?",
+    "prompt": "6x + y = 5\n2x − 2y = −24\nWhat is the value of y for the solution (x, y) of the system above?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "That is the scale factor, not k."
+        "text": "10",
+        "rationale": "This combines the variables the wrong way."
       },
       {
         "id": "B",
-        "text": "21",
-        "rationale": "Correct."
+        "text": "−1",
+        "rationale": "This is the other variable's value."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "k multiplies y; compare it with 7, not 4."
+        "text": "−11",
+        "rationale": "Sign slip in the elimination step."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "k must be scaled by the same factor 3 as the other coefficients."
+        "text": "11",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Infinitely many solutions means the second equation is a multiple of the first; 27/9 = 3, so k = 3·7 = 21.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Solving by elimination gives x = −1 and y = 11, so y = 11.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "dependent",
-      "family:sys_dependent"
+      "family:sys_solve"
     ],
-    "answer_verification": "k=21"
+    "answer_verification": "x=-1,y=11"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0007",
@@ -270,40 +277,26 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "In the xy-plane, the lines y = x + 10 and y = −x + 16 intersect at a single point. What is the x-coordinate of that point?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "Divide by the difference of the slopes."
-      },
-      {
-        "id": "B",
-        "text": "13",
-        "rationale": "That is the other coordinate of the intersection."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-3",
-        "rationale": "Sign slip when collecting terms."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Set the right sides equal: x + 10 = −x + 16 → 2x = 6 → x = 3. Then y = 1(3) + 10 = 13.",
-    "estimated_time_seconds": 85,
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "3x + 6y = 51\n2x − 7y = −43\nIf (x, y) satisfies the system of equations above, what is the value of x + y?",
+    "answer": {
+      "type": "numeric",
+      "value": 10,
+      "accepted": [
+        "10"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 3 and y = 7, so x + y = 10.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_substitution"
+      "grid-in",
+      "family:sys_gridin"
     ],
-    "answer_verification": "intersection (3,13)"
+    "answer_verification": "x=3,y=7"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0008",
@@ -317,39 +310,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "A theater sold 67 tickets for a show. Adult tickets cost $10 and child tickets cost $6, and the total collected was $542. How many adult tickets were sold?",
+    "prompt": "A food truck sells drinks for $4 and meals for $11. In one hour it sold 15 items for a total of $137. How much money, in dollars, came from meals?",
     "choices": [
       {
         "id": "A",
-        "text": "32",
-        "rationale": "This is the number of child tickets."
+        "text": "44",
+        "rationale": "That uses the number of drinks."
       },
       {
         "id": "B",
-        "text": "35",
-        "rationale": "Correct."
+        "text": "11",
+        "rationale": "That is the number of meals, not the money."
       },
       {
         "id": "C",
-        "text": "29",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "121",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "33",
-        "rationale": "Recheck which variable you solved for."
+        "text": "16",
+        "rationale": "That is the money from drinks."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Let a + c = 67 and 10a + 6c = 542. Substituting c = 67 − a: 10a + 6(67 − a) = 542 → 4a = 140 → a = 35.",
+    "correct_choice": "C",
+    "explanation": "d + m = 15, 4d + 11m = 137 → m = 11; meals brought in 11·11 = $121.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
       "word-problem",
-      "family:sys_word"
+      "family:sys_rate_word"
     ],
-    "answer_verification": "val=35"
+    "answer_verification": "val=121"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0009",
@@ -361,26 +354,40 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "elimination",
-    "prompt": "3x + 5y = 44\nx − y = −4\nIf (x, y) satisfies the system of equations above, what is the value of y?",
-    "answer": {
-      "type": "numeric",
-      "value": 7,
-      "accepted": [
-        "7"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Solving gives x = 3 and y = 7, so y = 7.",
-    "estimated_time_seconds": 95,
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the lines y = 3x − 5 and y = −3x + 43 intersect at a single point. What is the y-coordinate of that point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "48",
+        "rationale": "Divide by the difference of the slopes."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "That is the other coordinate of the intersection."
+      },
+      {
+        "id": "C",
+        "text": "−19",
+        "rationale": "Sign slip when collecting terms."
+      },
+      {
+        "id": "D",
+        "text": "19",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Set the right sides equal: 3x − 5 = −3x + 43 → 6x = 48 → x = 8. Then y = 3(8) − 5 = 19.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "grid-in",
-      "family:sys_gridin"
+      "family:sys_substitution"
     ],
-    "answer_verification": "x=3,y=7"
+    "answer_verification": "intersection (8,19)"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0010",
@@ -392,40 +399,37 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "substitution",
-    "prompt": "y = x − 7\ny = 5x + 9\nThe graphs of the equations above intersect at the point (x, y). What is the value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "Divide by the difference of the slopes."
-      },
-      {
-        "id": "C",
-        "text": "-11",
-        "rationale": "That is the other coordinate of the intersection."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Sign slip when collecting terms."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Set the right sides equal: x − 7 = 5x + 9 → −4x = 16 → x = −4. Then y = 1(−4) − 7 = −11.",
-    "estimated_time_seconds": 85,
+    "prompt": "Omar packs 34 boxes for shipping. Small boxes weigh 8 kg each and large boxes weigh 4 kg each, and the whole shipment weighs 168 kg. How many large boxes are in the shipment?",
+    "answer": {
+      "type": "numeric",
+      "value": 26,
+      "accepted": [
+        "26"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 42,
+          "note": "Not every box is large; use the system."
+        },
+        {
+          "value": 8,
+          "note": "This is the number of small boxes."
+        }
+      ]
+    },
+    "explanation": "s + l = 34 and 8s + 4l = 168. Substituting s = 34 − l gives −4l = −104, so l = 26.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_substitution"
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_word"
     ],
-    "answer_verification": "intersection (-4,-11)"
+    "answer_verification": "val=26"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0011",
@@ -437,26 +441,41 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "elimination",
-    "prompt": "7x + 7y = 105\n6x − 2y = 42\nIf (x, y) satisfies the system of equations above, what is the value of x?",
-    "answer": {
-      "type": "numeric",
-      "value": 9,
-      "accepted": [
-        "9"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Solving gives x = 9 and y = 6, so x = 9.",
-    "estimated_time_seconds": 95,
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "A food truck sells drinks for $3 and meals for $14. In one hour it sold 36 items for a total of $306. How much money, in dollars, came from meals?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18",
+        "rationale": "That is the number of meals, not the money."
+      },
+      {
+        "id": "B",
+        "text": "252",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "266",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "54",
+        "rationale": "That is the money from drinks."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "d + m = 36, 3d + 14m = 306 → m = 18; meals brought in 14·18 = $252.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "grid-in",
-      "family:sys_gridin"
+      "word-problem",
+      "family:sys_rate_word"
     ],
-    "answer_verification": "x=9,y=6"
+    "answer_verification": "val=252"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0012",
@@ -470,31 +489,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "In the xy-plane, the graphs of y = −3x − 19 and 4x − 4y = −36 intersect at which point?",
+    "prompt": "In the xy-plane, the graphs of y = x + 10 and 6x + y = 3 intersect at which point?",
     "choices": [
       {
         "id": "A",
-        "text": "(−7, 2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(7, 2)",
+        "text": "(1, 9)",
         "rationale": "Sign slip in x."
       },
       {
+        "id": "B",
+        "text": "(−1, −9)",
+        "rationale": "Sign slip in y."
+      },
+      {
         "id": "C",
-        "text": "(2, −7)",
-        "rationale": "The coordinates are reversed."
+        "text": "(−1, 9)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(−7, −2)",
-        "rationale": "Sign slip in y."
+        "text": "(9, −1)",
+        "rationale": "The coordinates are reversed."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Substitute y = −3x − 19 into the second equation and solve: x = −7, y = 2.",
+    "correct_choice": "C",
+    "explanation": "Substitute y = x + 10 into the second equation and solve: x = −1, y = 9.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
@@ -502,7 +521,7 @@
       "intersection",
       "family:sys_intersection_point"
     ],
-    "answer_verification": "(-7,2)"
+    "answer_verification": "(-1,9)"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0013",
@@ -516,38 +535,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "y = 6x + 4\ny = −6x + 76\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
+    "prompt": "A cyclist rode for a total of 4 hours. For part of the time she rode on flat ground at 13 miles per hour, and for the rest she climbed at 6 miles per hour, covering 38 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
     "choices": [
       {
         "id": "A",
-        "text": "40",
-        "rationale": "Correct."
+        "text": "f + c = 4; f/13 + c/6 = 38",
+        "rationale": "Distance is rate × time, not time ÷ rate."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "That is the other coordinate of the intersection."
+        "text": "f + c = 4; 13f + 6c = 38",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-40",
-        "rationale": "Sign slip when collecting terms."
+        "text": "f + c = 38; 13f + 6c = 4",
+        "rationale": "Hours add to 4, miles add to 38."
       },
       {
         "id": "D",
-        "text": "72",
-        "rationale": "Divide by the difference of the slopes."
+        "text": "f + c = 4; 6f + 13c = 38",
+        "rationale": "The speeds are matched to the wrong segments."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Set the right sides equal: 6x + 4 = −6x + 76 → 12x = 72 → x = 6. Then y = 6(6) + 4 = 40.",
+    "correct_choice": "B",
+    "explanation": "Times add to 4 hours; distances 13f and 6c add to 38 miles.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_substitution"
+      "model",
+      "family:sys_which_system"
     ],
-    "answer_verification": "intersection (6,40)"
+    "answer_verification": "system f + c = 4; 13f + 6c = 38"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0014",
@@ -560,39 +580,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multi_step_math",
-    "subskill": "elimination",
-    "prompt": "5x − 5y = −60\n4x − y = −12\nWhat is the value of y for the solution (x, y) of the system above?",
+    "subskill": "substitution",
+    "prompt": "y = x − 1\n4x − y = 4\nWhat is the solution (x, y) to the system of equations above?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "This is the other variable's value."
-      },
-      {
-        "id": "B",
-        "text": "-12",
-        "rationale": "Sign slip in the elimination step."
-      },
-      {
-        "id": "C",
-        "text": "12",
+        "text": "(1, 0)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(−1, 0)",
+        "rationale": "Sign slip in x."
+      },
+      {
+        "id": "C",
+        "text": "(1, 2)",
+        "rationale": "Sign slip in y."
+      },
+      {
         "id": "D",
-        "text": "13",
-        "rationale": "Arithmetic slip; substitute back to check."
+        "text": "(0, 1)",
+        "rationale": "The coordinates are reversed."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Solving by elimination gives x = 0 and y = 12, so y = 12.",
+    "correct_choice": "A",
+    "explanation": "Substitute y = x − 1 into the second equation and solve: x = 1, y = 0.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_solve"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "x=0,y=12"
+    "answer_verification": "(1,0)"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0015",
@@ -604,40 +625,37 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "substitution",
-    "prompt": "In the xy-plane, the lines y = −5x + 8 and y = x − 52 intersect at a single point. What is the x-coordinate of that point?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-60",
-        "rationale": "Divide by the difference of the slopes."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-10",
-        "rationale": "Sign slip when collecting terms."
-      },
-      {
-        "id": "D",
-        "text": "-42",
-        "rationale": "That is the other coordinate of the intersection."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Set the right sides equal: −5x + 8 = x − 52 → −6x = −60 → x = 10. Then y = −5(10) + 8 = −42.",
-    "estimated_time_seconds": 85,
+    "prompt": "A theater sold 93 tickets for a show. Adult tickets cost $20 and child tickets cost $3, and the total collected was $755. How many adult tickets were sold?",
+    "answer": {
+      "type": "numeric",
+      "value": 28,
+      "accepted": [
+        "28"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 37,
+          "note": "Not all tickets were adult tickets."
+        },
+        {
+          "value": 65,
+          "note": "This is the number of child tickets."
+        }
+      ]
+    },
+    "explanation": "Let a + c = 93 and 20a + 3c = 755. Substituting c = 93 − a: 20a + 3(93 − a) = 755 → 17a = 476 → a = 28.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_substitution"
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_word"
     ],
-    "answer_verification": "intersection (10,-42)"
+    "answer_verification": "val=28"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0016",
@@ -650,40 +668,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multi_step_math",
-    "subskill": "substitution",
-    "prompt": "Yara jogged at 9 miles per hour and then cycled at 20 miles per hour, covering 163 miles in 12 hours. How many miles did Yara cycle?",
+    "subskill": "elimination",
+    "prompt": "5x + 5y = 25\n2x − 2y = −10\nWhat is the value of x + y for the solution (x, y) of the system above?",
     "choices": [
       {
         "id": "A",
-        "text": "140",
-        "rationale": "That uses the jogging time."
+        "text": "−5",
+        "rationale": "This combines the variables the wrong way."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "That is the cycling time in hours, not the distance."
+        "text": "0",
+        "rationale": "This is the other variable's value."
       },
       {
         "id": "C",
-        "text": "100",
+        "text": "5",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "63",
-        "rationale": "That is the jogging distance."
+        "text": "6",
+        "rationale": "Arithmetic slip; substitute back to check."
       }
     ],
     "correct_choice": "C",
-    "explanation": "j + c = 12 and 9j + 20c = 163 → c = 5 hours; cycling distance = 20·5 = 100 miles.",
-    "estimated_time_seconds": 100,
+    "explanation": "Solving by elimination gives x = 0 and y = 5, so x + y = 5.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "word-problem",
-      "family:sys_rate_word"
+      "family:sys_solve"
     ],
-    "answer_verification": "val=100"
+    "answer_verification": "x=0,y=5"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0017",
@@ -697,31 +714,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "A cyclist rode for a total of 8 hours. For part of the time she rode on flat ground at 5 miles per hour, and for the rest she climbed at 8 miles per hour, covering 60 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "prompt": "A cyclist rode for a total of 3 hours. For part of the time she rode on flat ground at 16 miles per hour, and for the rest she climbed at 8 miles per hour, covering 32 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
     "choices": [
       {
         "id": "A",
-        "text": "f + c = 8; 5f + 8c = 60",
-        "rationale": "Correct."
+        "text": "f + c = 32; 16f + 8c = 3",
+        "rationale": "Hours add to 3, miles add to 32."
       },
       {
         "id": "B",
-        "text": "f + c = 60; 5f + 8c = 8",
-        "rationale": "Hours add to 8, miles add to 60."
+        "text": "f + c = 3; f/16 + c/8 = 32",
+        "rationale": "Distance is rate × time, not time ÷ rate."
       },
       {
         "id": "C",
-        "text": "f + c = 8; 8f + 5c = 60",
+        "text": "f + c = 3; 8f + 16c = 32",
         "rationale": "The speeds are matched to the wrong segments."
       },
       {
         "id": "D",
-        "text": "f + c = 8; f/5 + c/8 = 60",
-        "rationale": "Distance is rate × time, not time ÷ rate."
+        "text": "f + c = 3; 16f + 8c = 32",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Times add to 8 hours; distances 5f and 8c add to 60 miles.",
+    "correct_choice": "D",
+    "explanation": "Times add to 3 hours; distances 16f and 8c add to 32 miles.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -729,7 +746,7 @@
       "model",
       "family:sys_which_system"
     ],
-    "answer_verification": "system f + c = 8; 5f + 8c = 60"
+    "answer_verification": "system f + c = 3; 16f + 8c = 32"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0018",
@@ -741,41 +758,26 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "elimination",
-    "prompt": "6x + 5y = 14\n12x + ky = 28\nIn the system of equations above, k is a constant. If the system has infinitely many solutions, what is the value of k?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "k must be scaled by the same factor 2 as the other coefficients."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "That is the scale factor, not k."
-      },
-      {
-        "id": "D",
-        "text": "28",
-        "rationale": "k multiplies y; compare it with 5, not 14."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Infinitely many solutions means the second equation is a multiple of the first; 12/6 = 2, so k = 2·5 = 10.",
-    "estimated_time_seconds": 90,
+    "prompt": "3x + 2y = 13\n2x − 7y = −33\nIf (x, y) satisfies the system of equations above, what is the value of x + y?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "accepted": [
+        "6"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 1 and y = 5, so x + y = 6.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "dependent",
-      "family:sys_dependent"
+      "grid-in",
+      "family:sys_gridin"
     ],
-    "answer_verification": "k=10"
+    "answer_verification": "x=1,y=5"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0019",
@@ -787,40 +789,41 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "y = −5x + 13\ny = −4x + 13\nThe graphs of the equations above intersect at the point (x, y). What is the value of x?",
+    "prompt": "2x + 7y = 20\n6x − 2y = 14\nWhat is the solution (x, y) to the system of equations above?",
     "choices": [
       {
         "id": "A",
-        "text": "-5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "(2, 3)",
+        "rationale": "The coordinates are reversed."
       },
       {
         "id": "B",
-        "text": "-1",
-        "rationale": "Arithmetic slip; substitute back into both equations."
+        "text": "(3, −2)",
+        "rationale": "Sign slip in y."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "Correct."
+        "text": "(−3, 2)",
+        "rationale": "Sign slip in x."
       },
       {
         "id": "D",
-        "text": "13",
-        "rationale": "That is the other coordinate of the intersection."
+        "text": "(3, 2)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Set the right sides equal: −5x + 13 = −4x + 13 → −1x = 0 → x = 0. Then y = −5(0) + 13 = 13.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Eliminate one variable (multiply and subtract): x = 3, y = 2.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_substitution"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "intersection (0,13)"
+    "answer_verification": "(3,2)"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0020",
@@ -833,40 +836,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "elimination",
-    "prompt": "2x + 8y = 29\n4x + ky = 58\nIn the system of equations above, k is a constant. If the system has infinitely many solutions, what is the value of k?",
+    "subskill": "substitution",
+    "prompt": "A cyclist rode for a total of 3 hours. For part of the time she rode on flat ground at 13 miles per hour, and for the rest she climbed at 9 miles per hour, covering 35 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "That is the scale factor, not k."
-      },
-      {
-        "id": "B",
-        "text": "16",
+        "text": "f + c = 3; 13f + 9c = 35",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "f + c = 3; 9f + 13c = 35",
+        "rationale": "The speeds are matched to the wrong segments."
+      },
+      {
         "id": "C",
-        "text": "8",
-        "rationale": "k must be scaled by the same factor 2 as the other coefficients."
+        "text": "f + c = 3; f/13 + c/9 = 35",
+        "rationale": "Distance is rate × time, not time ÷ rate."
       },
       {
         "id": "D",
-        "text": "58",
-        "rationale": "k multiplies y; compare it with 8, not 29."
+        "text": "f + c = 35; 13f + 9c = 3",
+        "rationale": "Hours add to 3, miles add to 35."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Infinitely many solutions means the second equation is a multiple of the first; 4/2 = 2, so k = 2·8 = 16.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Times add to 3 hours; distances 13f and 9c add to 35 miles.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "dependent",
-      "family:sys_dependent"
+      "model",
+      "family:sys_which_system"
     ],
-    "answer_verification": "k=16"
+    "answer_verification": "system f + c = 3; 13f + 9c = 35"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0021",
@@ -878,41 +881,41 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "elimination",
-    "prompt": "5x + 8y = 18\n20x + 34y = 72\nHow many solutions does the system of equations above have?",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "y = 2x − 13\n5x − 6y = 50\nWhat is the solution (x, y) to the system of equations above?",
     "choices": [
       {
         "id": "A",
-        "text": "no solution",
-        "rationale": "Compare the ratios of the coefficients and constants."
+        "text": "(4, 5)",
+        "rationale": "Sign slip in y."
       },
       {
         "id": "B",
-        "text": "infinitely many solutions",
-        "rationale": "Compare the ratios of the coefficients and constants."
+        "text": "(−5, 4)",
+        "rationale": "The coordinates are reversed."
       },
       {
         "id": "C",
-        "text": "exactly two solutions",
-        "rationale": "Two distinct lines meet at most once."
+        "text": "(−4, −5)",
+        "rationale": "Sign slip in x."
       },
       {
         "id": "D",
-        "text": "exactly one solution",
+        "text": "(4, −5)",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The slopes differ, so the lines cross once.",
-    "estimated_time_seconds": 85,
+    "explanation": "Substitute y = 2x − 13 into the second equation and solve: x = 4, y = −5.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "reasoning",
-      "family:sys_solution_count"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "case=one"
+    "answer_verification": "(4,-5)"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0022",
@@ -926,39 +929,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "In the xy-plane, the graphs of 5x + 6y = 59 and 5x − 3y = −22 intersect at which point?",
+    "prompt": "Kwame packs 50 boxes for shipping. Small boxes weigh 8 kg each and large boxes weigh 7 kg each, and the whole shipment weighs 373 kg. How many large boxes are in the shipment?",
     "choices": [
       {
         "id": "A",
-        "text": "(1, −9)",
-        "rationale": "Sign slip in y."
+        "text": "53",
+        "rationale": "Not every box is large; use the system."
       },
       {
         "id": "B",
-        "text": "(1, 9)",
-        "rationale": "Correct."
+        "text": "23",
+        "rationale": "This is the number of small boxes."
       },
       {
         "id": "C",
-        "text": "(9, 1)",
-        "rationale": "The coordinates are reversed."
+        "text": "27",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(−1, 9)",
-        "rationale": "Sign slip in x."
+        "text": "24",
+        "rationale": "Recheck which variable you solved for."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Eliminate one variable (multiply and subtract): x = 1, y = 9.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "s + l = 50 and 8s + 7l = 373. Substituting s = 50 − l gives −l = −27, so l = 27.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "intersection",
-      "family:sys_intersection_point"
+      "word-problem",
+      "family:sys_word"
     ],
-    "answer_verification": "(1,9)"
+    "answer_verification": "val=27"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0023",
@@ -970,41 +973,26 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "A cyclist rode for a total of 2 hours. For part of the time she rode on flat ground at 9 miles per hour, and for the rest she climbed at 8 miles per hour, covering 57 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "f + c = 2; 8f + 9c = 57",
-        "rationale": "The speeds are matched to the wrong segments."
-      },
-      {
-        "id": "B",
-        "text": "f + c = 2; 9f + 8c = 57",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "f + c = 57; 9f + 8c = 2",
-        "rationale": "Hours add to 2, miles add to 57."
-      },
-      {
-        "id": "D",
-        "text": "f + c = 2; f/9 + c/8 = 57",
-        "rationale": "Distance is rate × time, not time ÷ rate."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Times add to 2 hours; distances 9f and 8c add to 57 miles.",
-    "estimated_time_seconds": 85,
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "7x + 7y = 91\nx − 2y = −20\nIf (x, y) satisfies the system of equations above, what is the value of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 2,
+      "accepted": [
+        "2"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 2 and y = 11, so x = 2.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "model",
-      "family:sys_which_system"
+      "grid-in",
+      "family:sys_gridin"
     ],
-    "answer_verification": "system f + c = 2; 9f + 8c = 57"
+    "answer_verification": "x=2,y=11"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0024",
@@ -1016,41 +1004,41 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "y = 5x − 11\n4x + 4y = 52\nWhat is the solution (x, y) to the system of equations above?",
+    "prompt": "A cyclist rode for a total of 5 hours. For part of the time she rode on flat ground at 19 miles per hour, and for the rest she climbed at 9 miles per hour, covering 65 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
     "choices": [
       {
         "id": "A",
-        "text": "(−4, 9)",
-        "rationale": "Sign slip in x."
+        "text": "f + c = 5; 19f + 9c = 65",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(4, −9)",
-        "rationale": "Sign slip in y."
+        "text": "f + c = 65; 19f + 9c = 5",
+        "rationale": "Hours add to 5, miles add to 65."
       },
       {
         "id": "C",
-        "text": "(9, 4)",
-        "rationale": "The coordinates are reversed."
+        "text": "f + c = 5; f/19 + c/9 = 65",
+        "rationale": "Distance is rate × time, not time ÷ rate."
       },
       {
         "id": "D",
-        "text": "(4, 9)",
-        "rationale": "Correct."
+        "text": "f + c = 5; 9f + 19c = 65",
+        "rationale": "The speeds are matched to the wrong segments."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Substitute y = 5x − 11 into the second equation and solve: x = 4, y = 9.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "Times add to 5 hours; distances 19f and 9c add to 65 miles.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "intersection",
-      "family:sys_intersection_point"
+      "model",
+      "family:sys_which_system"
     ],
-    "answer_verification": "(4,9)"
+    "answer_verification": "system f + c = 5; 19f + 9c = 65"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0025",
@@ -1063,39 +1051,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multi_step_math",
-    "subskill": "elimination",
-    "prompt": "7x + 4y = 57\n3x + 6y = 33\nIf (x, y) is the solution to the system of equations above, what is the value of 2x + y?",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the graphs of 4x + 4y = −4 and 4x − 6y = −64 intersect at which point?",
     "choices": [
       {
         "id": "A",
-        "text": "-16",
-        "rationale": "Sign slip in the elimination step."
+        "text": "(−7, −6)",
+        "rationale": "Sign slip in y."
       },
       {
         "id": "B",
-        "text": "16",
+        "text": "(−7, 6)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "This combines the variables the wrong way."
+        "text": "(6, −7)",
+        "rationale": "The coordinates are reversed."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "This is the other variable's value."
+        "text": "(7, 6)",
+        "rationale": "Sign slip in x."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Solving by elimination gives x = 7 and y = 2, so 2x + y = 16.",
+    "explanation": "Eliminate one variable (multiply and subtract): x = −7, y = 6.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_solve"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "x=7,y=2"
+    "answer_verification": "(-7,6)"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0026",
@@ -1107,40 +1096,41 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "elimination",
-    "prompt": "The system of equations 6x − 2y = −16 and x − 4y = 1 has solution (x, y). What is the value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1",
-        "rationale": "This is the other variable's value."
-      },
-      {
-        "id": "B",
-        "text": "-4",
-        "rationale": "This combines the variables the wrong way."
-      },
-      {
-        "id": "C",
-        "text": "-3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Sign slip in the elimination step."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Solving by elimination gives x = −3 and y = −1, so x = −3.",
-    "estimated_time_seconds": 95,
+    "question_type": "student_produced",
+    "subskill": "substitution",
+    "prompt": "A food truck sells drinks for $2 and meals for $13. In one hour it sold 23 items for a total of $244. How much money, in dollars, came from meals?",
+    "answer": {
+      "type": "numeric",
+      "value": 234,
+      "accepted": [
+        "234"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 65,
+          "note": "That uses the number of drinks."
+        },
+        {
+          "value": 18,
+          "note": "That is the number of meals, not the money."
+        },
+        {
+          "value": 10,
+          "note": "That is the money from drinks."
+        }
+      ]
+    },
+    "explanation": "d + m = 23, 2d + 13m = 244 → m = 18; meals brought in 13·18 = $234.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_solve"
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_rate_word"
     ],
-    "answer_verification": "x=-3,y=-1"
+    "answer_verification": "val=234"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0027",
@@ -1152,41 +1142,40 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "elimination",
-    "prompt": "5x + 8y = 22\n15x + ky = 66\nIn the system of equations above, k is a constant. If the system has infinitely many solutions, what is the value of k?",
+    "prompt": "4x + 3y = 40\nx + 6y = 10\nWhat is the value of y for the solution (x, y) of the system above?",
     "choices": [
       {
         "id": "A",
-        "text": "66",
-        "rationale": "k multiplies y; compare it with 8, not 22."
+        "text": "3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "k must be scaled by the same factor 3 as the other coefficients."
+        "text": "1",
+        "rationale": "Arithmetic slip; substitute back to check."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "That is the scale factor, not k."
+        "text": "10",
+        "rationale": "This is the other variable's value."
       },
       {
         "id": "D",
-        "text": "24",
+        "text": "0",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Infinitely many solutions means the second equation is a multiple of the first; 15/5 = 3, so k = 3·8 = 24.",
-    "estimated_time_seconds": 90,
+    "explanation": "Solving by elimination gives x = 10 and y = 0, so y = 0.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "dependent",
-      "family:sys_dependent"
+      "family:sys_solve"
     ],
-    "answer_verification": "k=24"
+    "answer_verification": "x=10,y=0"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0028",
@@ -1200,39 +1189,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "4x + 7y = 48\n5x + 6y = 49\nWhat is the solution (x, y) to the system of equations above?",
+    "prompt": "Kwame jogged at 6 miles per hour and then cycled at 15 miles per hour, covering 72 miles in 6 hours. How many miles did Kwame cycle?",
     "choices": [
       {
         "id": "A",
-        "text": "(5, −4)",
-        "rationale": "Sign slip in y."
-      },
-      {
-        "id": "B",
-        "text": "(5, 4)",
+        "text": "60",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "4",
+        "rationale": "That is the cycling time in hours, not the distance."
+      },
+      {
         "id": "C",
-        "text": "(4, 5)",
-        "rationale": "The coordinates are reversed."
+        "text": "30",
+        "rationale": "That uses the jogging time."
       },
       {
         "id": "D",
-        "text": "(−5, 4)",
-        "rationale": "Sign slip in x."
+        "text": "12",
+        "rationale": "That is the jogging distance."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Eliminate one variable (multiply and subtract): x = 5, y = 4.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "j + c = 6 and 6j + 15c = 72 → c = 4 hours; cycling distance = 15·4 = 60 miles.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "intersection",
-      "family:sys_intersection_point"
+      "word-problem",
+      "family:sys_rate_word"
     ],
-    "answer_verification": "(5,4)"
+    "answer_verification": "val=60"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0029",
@@ -1244,40 +1233,40 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "elimination",
-    "prompt": "4x + 2y = 40\n6x − 2y = 50\nIf (x, y) is the solution to the system of equations above, what is the value of x + y?",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the lines y = 5x − 7 and y = −6x − 18 intersect at a single point. What is the y-coordinate of that point?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
+        "text": "−12",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "This combines the variables the wrong way."
+        "text": "−11",
+        "rationale": "Divide by the difference of the slopes."
       },
       {
         "id": "C",
-        "text": "-11",
-        "rationale": "Sign slip in the elimination step."
+        "text": "12",
+        "rationale": "Sign slip when collecting terms."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "This is the other variable's value."
+        "text": "−1",
+        "rationale": "That is the other coordinate of the intersection."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Solving by elimination gives x = 9 and y = 2, so x + y = 11.",
-    "estimated_time_seconds": 95,
+    "explanation": "Set the right sides equal: 5x − 7 = −6x − 18 → 11x = −11 → x = −1. Then y = 5(−1) − 7 = −12.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_solve"
+      "family:sys_substitution"
     ],
-    "answer_verification": "x=9,y=2"
+    "answer_verification": "intersection (-1,-12)"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0030",
@@ -1289,41 +1278,40 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "elimination",
-    "prompt": "6x + 4y = 12\n24x + 16y = 52\nHow many solutions does the system of equations above have?",
+    "prompt": "2x + 6y = −14\n5x + y = 21\nWhat is the value of y for the solution (x, y) of the system above?",
     "choices": [
       {
         "id": "A",
-        "text": "no solution",
+        "text": "−4",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "exactly one solution",
-        "rationale": "Compare the ratios of the coefficients and constants."
+        "text": "5",
+        "rationale": "This is the other variable's value."
       },
       {
         "id": "C",
-        "text": "exactly two solutions",
-        "rationale": "Two distinct lines meet at most once."
+        "text": "4",
+        "rationale": "Sign slip in the elimination step."
       },
       {
         "id": "D",
-        "text": "infinitely many solutions",
-        "rationale": "Compare the ratios of the coefficients and constants."
+        "text": "1",
+        "rationale": "This combines the variables the wrong way."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The left sides are proportional but the right sides are not, so the lines are parallel.",
-    "estimated_time_seconds": 85,
+    "explanation": "Solving by elimination gives x = 5 and y = −4, so y = −4.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "reasoning",
-      "family:sys_solution_count"
+      "family:sys_solve"
     ],
-    "answer_verification": "case=none"
+    "answer_verification": "x=5,y=-4"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0031",
@@ -1335,41 +1323,37 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "substitution",
-    "prompt": "A cyclist rode for a total of 4 hours. For part of the time she rode on flat ground at 6 miles per hour, and for the rest she climbed at 3 miles per hour, covering 86 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "f + c = 4; 3f + 6c = 86",
-        "rationale": "The speeds are matched to the wrong segments."
-      },
-      {
-        "id": "B",
-        "text": "f + c = 86; 6f + 3c = 4",
-        "rationale": "Hours add to 4, miles add to 86."
-      },
-      {
-        "id": "C",
-        "text": "f + c = 4; f/6 + c/3 = 86",
-        "rationale": "Distance is rate × time, not time ÷ rate."
-      },
-      {
-        "id": "D",
-        "text": "f + c = 4; 6f + 3c = 86",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Times add to 4 hours; distances 6f and 3c add to 86 miles.",
-    "estimated_time_seconds": 85,
+    "prompt": "Zoe jogged at 6 miles per hour and then cycled at 11 miles per hour, covering 34 miles in 4 hours. How many miles did Zoe cycle?",
+    "answer": {
+      "type": "numeric",
+      "value": 22,
+      "accepted": [
+        "22"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2,
+          "note": "That is the cycling time in hours, not the distance."
+        },
+        {
+          "value": 12,
+          "note": "That is the jogging distance."
+        }
+      ]
+    },
+    "explanation": "j + c = 4 and 6j + 11c = 34 → c = 2 hours; cycling distance = 11·2 = 22 miles.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "model",
-      "family:sys_which_system"
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_rate_word"
     ],
-    "answer_verification": "system f + c = 4; 6f + 3c = 86"
+    "answer_verification": "val=22"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0032",
@@ -1383,39 +1367,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "A theater sold 100 tickets for a show. Adult tickets cost $19 and child tickets cost $5, and the total collected was $1494. How many adult tickets were sold?",
+    "prompt": "In the xy-plane, the graphs of y = −2x + 10 and 6x − 5y = −18 intersect at which point?",
     "choices": [
       {
         "id": "A",
-        "text": "29",
-        "rationale": "This is the number of child tickets."
+        "text": "(2, 6)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "78",
-        "rationale": "Not all tickets were adult tickets."
+        "text": "(−2, 6)",
+        "rationale": "Sign slip in x."
       },
       {
         "id": "C",
-        "text": "30",
-        "rationale": "Recheck which variable you solved for."
+        "text": "(6, 2)",
+        "rationale": "The coordinates are reversed."
       },
       {
         "id": "D",
-        "text": "71",
-        "rationale": "Correct."
+        "text": "(2, −6)",
+        "rationale": "Sign slip in y."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Let a + c = 100 and 19a + 5c = 1494. Substituting c = 100 − a: 19a + 5(100 − a) = 1494 → 14a = 994 → a = 71.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "Substitute y = −2x + 10 into the second equation and solve: x = 2, y = 6.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "word-problem",
-      "family:sys_word"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "val=71"
+    "answer_verification": "(2,6)"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0033",
@@ -1427,41 +1411,41 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "elimination",
-    "prompt": "9x + 6y = 2\n27x + 18y = 6\nHow many solutions does the system of equations above have?",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "A food truck sells drinks for $5 and meals for $14. In one hour it sold 14 items for a total of $97. How much money, in dollars, came from meals?",
     "choices": [
       {
         "id": "A",
-        "text": "infinitely many solutions",
-        "rationale": "Correct."
+        "text": "55",
+        "rationale": "That is the money from drinks."
       },
       {
         "id": "B",
-        "text": "exactly two solutions",
-        "rationale": "Two distinct lines meet at most once."
+        "text": "154",
+        "rationale": "That uses the number of drinks."
       },
       {
         "id": "C",
-        "text": "exactly one solution",
-        "rationale": "Compare the ratios of the coefficients and constants."
+        "text": "3",
+        "rationale": "That is the number of meals, not the money."
       },
       {
         "id": "D",
-        "text": "no solution",
-        "rationale": "Compare the ratios of the coefficients and constants."
+        "text": "42",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The second equation is 3 times the first: the same line.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "d + m = 14, 5d + 14m = 97 → m = 3; meals brought in 14·3 = $42.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "reasoning",
-      "family:sys_solution_count"
+      "word-problem",
+      "family:sys_rate_word"
     ],
-    "answer_verification": "case=inf"
+    "answer_verification": "val=42"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0034",
@@ -1473,41 +1457,40 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "elimination",
-    "prompt": "3x + 3y = 24\npx + qy = 48\nIn the system of equations above, p and q are constants. If the system has infinitely many solutions, what is the value of p + q?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Scale by the factor 2 = 48/24."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The second equation must be 2 times the first (since 48 = 2·24): p = 6, q = 6, so p + q = 12.",
-    "estimated_time_seconds": 100,
+    "prompt": "9x + 9y = 27\n5x − 3y = 55\nIf (x, y) is the solution to the system of equations above, what is the value of 2x + y?",
+    "answer": {
+      "type": "numeric",
+      "value": 11,
+      "accepted": [
+        "11"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -11,
+          "note": "Sign slip in the elimination step."
+        },
+        {
+          "value": 3,
+          "note": "This combines the variables the wrong way."
+        },
+        {
+          "value": 8,
+          "note": "This is the other variable's value."
+        }
+      ]
+    },
+    "explanation": "Solving by elimination gives x = 8 and y = −5, so 2x + y = 11.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "dependent",
-      "family:sys_dependent"
+      "grid-in",
+      "family:ty_sys_solve"
     ],
-    "answer_verification": "p+q=12"
+    "answer_verification": "x=8,y=-5"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0035",
@@ -1520,39 +1503,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multi_step_math",
-    "subskill": "elimination",
-    "prompt": "5x + y = 33\n5x − 6y = 12\nIf (x, y) is the solution to the system of equations above, what is the value of y?",
+    "subskill": "substitution",
+    "prompt": "A theater sold 67 tickets for a show. Adult tickets cost $13 and child tickets cost $3, and the total collected was $471. How many adult tickets were sold?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "36",
+        "rationale": "Not all tickets were adult tickets."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "This combines the variables the wrong way."
+        "text": "41",
+        "rationale": "Recheck which variable you solved for."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "This is the other variable's value."
+        "text": "40",
+        "rationale": "This is the number of child tickets."
       },
       {
         "id": "D",
-        "text": "-3",
-        "rationale": "Sign slip in the elimination step."
+        "text": "27",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Solving by elimination gives x = 6 and y = 3, so y = 3.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "Let a + c = 67 and 13a + 3c = 471. Substituting c = 67 − a: 13a + 3(67 − a) = 471 → 10a = 270 → a = 27.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "systems",
-      "family:sys_solve"
+      "word-problem",
+      "family:sys_word"
     ],
-    "answer_verification": "x=6,y=3"
+    "answer_verification": "val=27"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0036",
@@ -1564,41 +1548,40 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "elimination",
-    "prompt": "2x + 5y = 11\n6x + 15y = 39\nHow many solutions does the system of equations above have?",
+    "prompt": "5x − 7y = −42\n3x − 2y = −1\nWhat is the value of x + y for the solution (x, y) of the system above?",
     "choices": [
       {
         "id": "A",
-        "text": "exactly one solution",
-        "rationale": "Compare the ratios of the coefficients and constants."
+        "text": "−4",
+        "rationale": "This combines the variables the wrong way."
       },
       {
         "id": "B",
-        "text": "exactly two solutions",
-        "rationale": "Two distinct lines meet at most once."
+        "text": "7",
+        "rationale": "This is the other variable's value."
       },
       {
         "id": "C",
-        "text": "no solution",
-        "rationale": "Correct."
+        "text": "−18",
+        "rationale": "Sign slip in the elimination step."
       },
       {
         "id": "D",
-        "text": "infinitely many solutions",
-        "rationale": "Compare the ratios of the coefficients and constants."
+        "text": "18",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The left sides are proportional but the right sides are not, so the lines are parallel.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Solving by elimination gives x = 7 and y = 11, so x + y = 18.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "reasoning",
-      "family:sys_solution_count"
+      "family:sys_solve"
     ],
-    "answer_verification": "case=none"
+    "answer_verification": "x=7,y=11"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0037",
@@ -1610,41 +1593,41 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "A cyclist rode for a total of 5 hours. For part of the time she rode on flat ground at 4 miles per hour, and for the rest she climbed at 7 miles per hour, covering 75 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "prompt": "7x − 5y = 30\n2x + 7y = 17\nWhat is the solution (x, y) to the system of equations above?",
     "choices": [
       {
         "id": "A",
-        "text": "f + c = 75; 4f + 7c = 5",
-        "rationale": "Hours add to 5, miles add to 75."
-      },
-      {
-        "id": "B",
-        "text": "f + c = 5; 4f + 7c = 75",
+        "text": "(5, 1)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(1, 5)",
+        "rationale": "The coordinates are reversed."
+      },
+      {
         "id": "C",
-        "text": "f + c = 5; f/4 + c/7 = 75",
-        "rationale": "Distance is rate × time, not time ÷ rate."
+        "text": "(−5, 1)",
+        "rationale": "Sign slip in x."
       },
       {
         "id": "D",
-        "text": "f + c = 5; 7f + 4c = 75",
-        "rationale": "The speeds are matched to the wrong segments."
+        "text": "(5, −1)",
+        "rationale": "Sign slip in y."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Times add to 5 hours; distances 4f and 7c add to 75 miles.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Eliminate one variable (multiply and subtract): x = 5, y = 1.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "model",
-      "family:sys_which_system"
+      "intersection",
+      "family:sys_intersection_point"
     ],
-    "answer_verification": "system f + c = 5; 4f + 7c = 75"
+    "answer_verification": "(5,1)"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0038",
@@ -1658,31 +1641,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "substitution",
-    "prompt": "A vending machine sells snacks for $5 and drinks for $14. In one day it sold 18 items for a total of $126. How much money, in dollars, came from drinks?",
+    "prompt": "A food truck sells drinks for $2 and meals for $13. In one hour it sold 11 items for a total of $66. How much money, in dollars, came from meals?",
     "choices": [
       {
         "id": "A",
-        "text": "56",
-        "rationale": "Correct."
+        "text": "91",
+        "rationale": "That uses the number of drinks."
       },
       {
         "id": "B",
-        "text": "196",
-        "rationale": "That uses the number of snacks."
+        "text": "52",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "That is the number of drinks, not the money."
+        "text": "14",
+        "rationale": "That is the money from drinks."
       },
       {
         "id": "D",
-        "text": "70",
-        "rationale": "That is the money from snacks."
+        "text": "4",
+        "rationale": "That is the number of meals, not the money."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "s + d = 18, 5s + 14d = 126 → d = 4; drinks brought in 14·4 = $56.",
+    "correct_choice": "B",
+    "explanation": "d + m = 11, 2d + 13m = 66 → m = 4; meals brought in 13·4 = $52.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
@@ -1690,7 +1673,7 @@
       "word-problem",
       "family:sys_rate_word"
     ],
-    "answer_verification": "val=56"
+    "answer_verification": "val=52"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0039",
@@ -1702,41 +1685,26 @@
     "lesson_id": "psat89-math-systems-of-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "elimination",
-    "prompt": "3x + 3y = 28\n9x + ky = 84\nIn the system of equations above, k is a constant. If the system has infinitely many solutions, what is the value of k?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "k must be scaled by the same factor 3 as the other coefficients."
-      },
-      {
-        "id": "B",
-        "text": "84",
-        "rationale": "k multiplies y; compare it with 3, not 28."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "Multiply by 3; don't divide."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Infinitely many solutions means the second equation is a multiple of the first; 9/3 = 3, so k = 3·3 = 9.",
-    "estimated_time_seconds": 90,
+    "prompt": "4x + 4y = 56\nx − 6y = −28\nIf (x, y) satisfies the system of equations above, what is the value of y?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "accepted": [
+        "6"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 8 and y = 6, so y = 6.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "systems",
-      "dependent",
-      "family:sys_dependent"
+      "grid-in",
+      "family:sys_gridin"
     ],
-    "answer_verification": "k=9"
+    "answer_verification": "x=8,y=6"
   },
   {
     "question_id": "psat89-math-systems-of-equations-hard-b0040",
@@ -1750,37 +1718,2686 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "In the xy-plane, the lines y = −6x + 7 and y = −2x − 1 intersect at a single point. What is the x-coordinate of that point?",
+    "prompt": "y = x − 2\ny = 3x + 6\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
     "choices": [
       {
         "id": "A",
-        "text": "-8",
-        "rationale": "Divide by the difference of the slopes."
+        "text": "−4",
+        "rationale": "That is the other coordinate of the intersection."
       },
       {
         "id": "B",
-        "text": "-2",
+        "text": "6",
         "rationale": "Sign slip when collecting terms."
       },
       {
         "id": "C",
-        "text": "-5",
-        "rationale": "That is the other coordinate of the intersection."
+        "text": "−6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "8",
+        "rationale": "Divide by the difference of the slopes."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Set the right sides equal: −6x + 7 = −2x − 1 → −4x = −8 → x = 2. Then y = −6(2) + 7 = −5.",
+    "correct_choice": "C",
+    "explanation": "Set the right sides equal: x − 2 = 3x + 6 → −2x = 8 → x = −4. Then y = (−4) − 2 = −6.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "systems",
       "family:sys_substitution"
     ],
-    "answer_verification": "intersection (2,-5)"
+    "answer_verification": "intersection (-4,-6)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0041",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "A cyclist rode for a total of 6 hours. For part of the time she rode on flat ground at 13 miles per hour, and for the rest she climbed at 7 miles per hour, covering 60 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f + c = 6; 7f + 13c = 60",
+        "rationale": "The speeds are matched to the wrong segments."
+      },
+      {
+        "id": "B",
+        "text": "f + c = 6; f/13 + c/7 = 60",
+        "rationale": "Distance is rate × time, not time ÷ rate."
+      },
+      {
+        "id": "C",
+        "text": "f + c = 60; 13f + 7c = 6",
+        "rationale": "Hours add to 6, miles add to 60."
+      },
+      {
+        "id": "D",
+        "text": "f + c = 6; 13f + 7c = 60",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Times add to 6 hours; distances 13f and 7c add to 60 miles.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "model",
+      "family:sys_which_system"
+    ],
+    "answer_verification": "system f + c = 6; 13f + 7c = 60"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0042",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "substitution",
+    "prompt": "A theater sold 77 tickets for a show. Adult tickets cost $17 and child tickets cost $3, and the total collected was $679. How many adult tickets were sold?",
+    "answer": {
+      "type": "numeric",
+      "value": 32,
+      "accepted": [
+        "32"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 39,
+          "note": "Not all tickets were adult tickets."
+        },
+        {
+          "value": 45,
+          "note": "This is the number of child tickets."
+        }
+      ]
+    },
+    "explanation": "Let a + c = 77 and 17a + 3c = 679. Substituting c = 77 − a: 17a + 3(77 − a) = 679 → 14a = 448 → a = 32.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_word"
+    ],
+    "answer_verification": "val=32"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0043",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "Keiko jogged at 5 miles per hour and then cycled at 10 miles per hour, covering 35 miles in 4 hours. How many miles did Keiko cycle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "That is the jogging distance."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "That is the cycling time in hours, not the distance."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "That uses the jogging time."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "j + c = 4 and 5j + 10c = 35 → c = 3 hours; cycling distance = 10·3 = 30 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_rate_word"
+    ],
+    "answer_verification": "val=30"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0044",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "A food truck sells drinks for $6 and meals for $10. In one hour it sold 34 items for a total of $264. How much money, in dollars, came from meals?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "That is the number of meals, not the money."
+      },
+      {
+        "id": "B",
+        "text": "114",
+        "rationale": "That is the money from drinks."
+      },
+      {
+        "id": "C",
+        "text": "150",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "190",
+        "rationale": "That uses the number of drinks."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "d + m = 34, 6d + 10m = 264 → m = 15; meals brought in 10·15 = $150.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_rate_word"
+    ],
+    "answer_verification": "val=150"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0045",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "elimination",
+    "prompt": "The system of equations 2x − 2y = 32 and 5x + 7y = 8 has solution (x, y). What is the value of y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−9",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "−10",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "−12",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "−6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Solving by elimination gives x = 10 and y = −6, so y = −6.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_solve"
+    ],
+    "answer_verification": "x=10,y=-6"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0046",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "2x − 7y = 46\n4x − 2y = 20\nWhat is the solution (x, y) to the system of equations above?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2, −6)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(2, 6)",
+        "rationale": "Sign slip in y."
+      },
+      {
+        "id": "C",
+        "text": "(−2, −6)",
+        "rationale": "Sign slip in x."
+      },
+      {
+        "id": "D",
+        "text": "(−6, 2)",
+        "rationale": "The coordinates are reversed."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Eliminate one variable (multiply and subtract): x = 2, y = −6.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "intersection",
+      "family:sys_intersection_point"
+    ],
+    "answer_verification": "(2,-6)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0047",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "4x + 7y = 1\n3x − 2y = 8\nIf (x, y) is the solution to the system of equations above, what is the value of y?",
+    "answer": {
+      "type": "numeric",
+      "value": -1,
+      "accepted": [
+        "-1"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1,
+          "note": "This combines the variables the wrong way."
+        },
+        {
+          "value": 2,
+          "note": "This is the other variable's value."
+        }
+      ]
+    },
+    "explanation": "Solving by elimination gives x = 2 and y = −1, so y = −1.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "grid-in",
+      "family:ty_sys_solve"
+    ],
+    "answer_verification": "x=2,y=-1"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0048",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the lines y = 2x − 14 and y = −3x − 49 intersect at a single point. What is the x-coordinate of that point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−35",
+        "rationale": "Divide by the difference of the slopes."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "Sign slip when collecting terms."
+      },
+      {
+        "id": "C",
+        "text": "−28",
+        "rationale": "That is the other coordinate of the intersection."
+      },
+      {
+        "id": "D",
+        "text": "−7",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Set the right sides equal: 2x − 14 = −3x − 49 → 5x = −35 → x = −7. Then y = 2(−7) − 14 = −28.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (-7,-28)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0049",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "A cyclist rode for a total of 5 hours. For part of the time she rode on flat ground at 14 miles per hour, and for the rest she climbed at 7 miles per hour, covering 49 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f + c = 5; 7f + 14c = 49",
+        "rationale": "The speeds are matched to the wrong segments."
+      },
+      {
+        "id": "B",
+        "text": "f + c = 49; 14f + 7c = 5",
+        "rationale": "Hours add to 5, miles add to 49."
+      },
+      {
+        "id": "C",
+        "text": "f + c = 5; 14f + 7c = 49",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "f + c = 5; f/14 + c/7 = 49",
+        "rationale": "Distance is rate × time, not time ÷ rate."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Times add to 5 hours; distances 14f and 7c add to 49 miles.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "model",
+      "family:sys_which_system"
+    ],
+    "answer_verification": "system f + c = 5; 14f + 7c = 49"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0050",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "substitution",
+    "prompt": "A food truck sells drinks for $5 and meals for $13. In one hour it sold 31 items for a total of $267. How much money, in dollars, came from meals?",
+    "answer": {
+      "type": "numeric",
+      "value": 182,
+      "accepted": [
+        "182"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 221,
+          "note": "That uses the number of drinks."
+        },
+        {
+          "value": 85,
+          "note": "That is the money from drinks."
+        },
+        {
+          "value": 14,
+          "note": "That is the number of meals, not the money."
+        }
+      ]
+    },
+    "explanation": "d + m = 31, 5d + 13m = 267 → m = 14; meals brought in 13·14 = $182.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_rate_word"
+    ],
+    "answer_verification": "val=182"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0051",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "A theater sold 71 tickets for a show. Adult tickets cost $17 and child tickets cost $3, and the total collected was $759. How many adult tickets were sold?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "39",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "44",
+        "rationale": "Not all tickets were adult tickets."
+      },
+      {
+        "id": "C",
+        "text": "32",
+        "rationale": "This is the number of child tickets."
+      },
+      {
+        "id": "D",
+        "text": "33",
+        "rationale": "Recheck which variable you solved for."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Let a + c = 71 and 17a + 3c = 759. Substituting c = 71 − a: 17a + 3(71 − a) = 759 → 14a = 546 → a = 39.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_word"
+    ],
+    "answer_verification": "val=39"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0052",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "Noah packs 35 boxes for shipping. Small boxes weigh 4 kg each and large boxes weigh 2 kg each, and the whole shipment weighs 96 kg. How many large boxes are in the shipment?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "This is the number of small boxes."
+      },
+      {
+        "id": "B",
+        "text": "14",
+        "rationale": "Recheck which variable you solved for."
+      },
+      {
+        "id": "C",
+        "text": "21",
+        "rationale": "Arithmetic slip; check the total weight."
+      },
+      {
+        "id": "D",
+        "text": "22",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "s + l = 35 and 4s + 2l = 96. Substituting s = 35 − l gives −2l = −44, so l = 22.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_word"
+    ],
+    "answer_verification": "val=22"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0053",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the graphs of y = 3x − 2 and 3x + 6y = −12 intersect at which point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(0, 2)",
+        "rationale": "Sign slip in y."
+      },
+      {
+        "id": "B",
+        "text": "(−2, 0)",
+        "rationale": "The coordinates are reversed."
+      },
+      {
+        "id": "C",
+        "text": "(2, −2)",
+        "rationale": "Sign slip in x."
+      },
+      {
+        "id": "D",
+        "text": "(0, −2)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Substitute y = 3x − 2 into the second equation and solve: x = 0, y = −2.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "intersection",
+      "family:sys_intersection_point"
+    ],
+    "answer_verification": "(0,-2)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0054",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the graphs of y = −4x + 17 and 4x + 5y = −11 intersect at which point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−7, 6)",
+        "rationale": "The coordinates are reversed."
+      },
+      {
+        "id": "B",
+        "text": "(6, −7)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(6, 7)",
+        "rationale": "Sign slip in y."
+      },
+      {
+        "id": "D",
+        "text": "(−6, −7)",
+        "rationale": "Sign slip in x."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Substitute y = −4x + 17 into the second equation and solve: x = 6, y = −7.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "intersection",
+      "family:sys_intersection_point"
+    ],
+    "answer_verification": "(6,-7)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0055",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "The system of equations 9x − 5y = 38 and 8x − 5y = 36 has solution (x, y). What is the value of 2x + y?",
+    "answer": {
+      "type": "numeric",
+      "value": 0,
+      "accepted": [
+        "0"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -2,
+          "note": "This combines the variables the wrong way."
+        },
+        {
+          "value": 2,
+          "note": "This is the other variable's value."
+        }
+      ]
+    },
+    "explanation": "Solving by elimination gives x = 2 and y = −4, so 2x + y = 0.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "grid-in",
+      "family:ty_sys_solve"
+    ],
+    "answer_verification": "x=2,y=-4"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0056",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "elimination",
+    "prompt": "The system of equations 3x + 6y = 24 and 2x − 4y = 32 has solution (x, y). What is the value of y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "This combines the variables the wrong way."
+      },
+      {
+        "id": "C",
+        "text": "12",
+        "rationale": "This is the other variable's value."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "Sign slip in the elimination step."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Solving by elimination gives x = 12 and y = −2, so y = −2.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_solve"
+    ],
+    "answer_verification": "x=12,y=-2"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0057",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "y = 4x + 14\ny = −6x − 46\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−60",
+        "rationale": "Divide by the difference of the slopes."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Sign slip when collecting terms."
+      },
+      {
+        "id": "C",
+        "text": "−10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−6",
+        "rationale": "That is the other coordinate of the intersection."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set the right sides equal: 4x + 14 = −6x − 46 → 10x = −60 → x = −6. Then y = 4(−6) + 14 = −10.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (-6,-10)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0058",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "substitution",
+    "prompt": "Mila packs 32 boxes for shipping. Small boxes weigh 6 kg each and large boxes weigh 2 kg each, and the whole shipment weighs 108 kg. How many large boxes are in the shipment?",
+    "answer": {
+      "type": "numeric",
+      "value": 21,
+      "accepted": [
+        "21"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 54,
+          "note": "Not every box is large; use the system."
+        },
+        {
+          "value": 11,
+          "note": "This is the number of small boxes."
+        }
+      ]
+    },
+    "explanation": "s + l = 32 and 6s + 2l = 108. Substituting s = 32 − l gives −4l = −84, so l = 21.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_word"
+    ],
+    "answer_verification": "val=21"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0059",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "y = 2x + 6\nx − y = −6\nWhat is the solution (x, y) to the system of equations above?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(0, 6)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(6, 0)",
+        "rationale": "The coordinates are reversed."
+      },
+      {
+        "id": "C",
+        "text": "(2, 6)",
+        "rationale": "Sign slip in x."
+      },
+      {
+        "id": "D",
+        "text": "(0, −6)",
+        "rationale": "Sign slip in y."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Substitute y = 2x + 6 into the second equation and solve: x = 0, y = 6.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "intersection",
+      "family:sys_intersection_point"
+    ],
+    "answer_verification": "(0,6)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0060",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "y = 2x − 4\n3x + 5y = −20\nWhat is the solution (x, y) to the system of equations above?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2, −4)",
+        "rationale": "Sign slip in x."
+      },
+      {
+        "id": "B",
+        "text": "(0, 4)",
+        "rationale": "Sign slip in y."
+      },
+      {
+        "id": "C",
+        "text": "(−4, 0)",
+        "rationale": "The coordinates are reversed."
+      },
+      {
+        "id": "D",
+        "text": "(0, −4)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Substitute y = 2x − 4 into the second equation and solve: x = 0, y = −4.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "intersection",
+      "family:sys_intersection_point"
+    ],
+    "answer_verification": "(0,-4)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0061",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "A cyclist rode for a total of 5 hours. For part of the time she rode on flat ground at 13 miles per hour, and for the rest she climbed at 8 miles per hour, covering 50 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f + c = 5; f/13 + c/8 = 50",
+        "rationale": "Distance is rate × time, not time ÷ rate."
+      },
+      {
+        "id": "B",
+        "text": "f + c = 5; 8f + 13c = 50",
+        "rationale": "The speeds are matched to the wrong segments."
+      },
+      {
+        "id": "C",
+        "text": "f + c = 50; 13f + 8c = 5",
+        "rationale": "Hours add to 5, miles add to 50."
+      },
+      {
+        "id": "D",
+        "text": "f + c = 5; 13f + 8c = 50",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Times add to 5 hours; distances 13f and 8c add to 50 miles.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "model",
+      "family:sys_which_system"
+    ],
+    "answer_verification": "system f + c = 5; 13f + 8c = 50"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0062",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "A theater sold 106 tickets for a show. Adult tickets cost $11 and child tickets cost $6, and the total collected was $821. How many adult tickets were sold?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "70",
+        "rationale": "Recheck which variable you solved for."
+      },
+      {
+        "id": "B",
+        "text": "37",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "69",
+        "rationale": "This is the number of child tickets."
+      },
+      {
+        "id": "D",
+        "text": "74",
+        "rationale": "Not all tickets were adult tickets."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Let a + c = 106 and 11a + 6c = 821. Substituting c = 106 − a: 11a + 6(106 − a) = 821 → 5a = 185 → a = 37.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_word"
+    ],
+    "answer_verification": "val=37"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0063",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "7x + 2y = 34\nx − 5y = −11\nIf (x, y) satisfies the system of equations above, what is the value of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 4,
+      "accepted": [
+        "4"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 4 and y = 3, so x = 4.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "grid-in",
+      "family:sys_gridin"
+    ],
+    "answer_verification": "x=4,y=3"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0064",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "y = −4x − 5\ny = −6x − 3\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−17",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "−25",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "−23",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "−9",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Set the right sides equal: −4x − 5 = −6x − 3 → 2x = 2 → x = 1. Then y = −4(1) − 5 = −9.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (1,-9)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0065",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "y = −2x − 12\ny = 3x − 57\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−30",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "That is the other coordinate of the intersection."
+      },
+      {
+        "id": "C",
+        "text": "30",
+        "rationale": "Sign slip when collecting terms."
+      },
+      {
+        "id": "D",
+        "text": "−45",
+        "rationale": "Divide by the difference of the slopes."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Set the right sides equal: −2x − 12 = 3x − 57 → −5x = −45 → x = 9. Then y = −2(9) − 12 = −30.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (9,-30)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0066",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "The system of equations 7x + 2y = −30 and 4x − y = 0 has solution (x, y). What is the value of x + y?",
+    "answer": {
+      "type": "numeric",
+      "value": -10,
+      "accepted": [
+        "-10"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 10,
+          "note": "Sign slip in the elimination step."
+        },
+        {
+          "value": 6,
+          "note": "This combines the variables the wrong way."
+        },
+        {
+          "value": -2,
+          "note": "This is the other variable's value."
+        }
+      ]
+    },
+    "explanation": "Solving by elimination gives x = −2 and y = −8, so x + y = −10.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "grid-in",
+      "family:ty_sys_solve"
+    ],
+    "answer_verification": "x=-2,y=-8"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0067",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the graphs of 6x + 6y = 30 and 6x − 5y = 52 intersect at which point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−2, 7)",
+        "rationale": "The coordinates are reversed."
+      },
+      {
+        "id": "B",
+        "text": "(7, −2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(−7, −2)",
+        "rationale": "Sign slip in x."
+      },
+      {
+        "id": "D",
+        "text": "(7, 2)",
+        "rationale": "Sign slip in y."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Eliminate one variable (multiply and subtract): x = 7, y = −2.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "intersection",
+      "family:sys_intersection_point"
+    ],
+    "answer_verification": "(7,-2)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0068",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "A theater sold 150 tickets for a show. Adult tickets cost $13 and child tickets cost $5, and the total collected was $1358. How many adult tickets were sold?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "75",
+        "rationale": "Recheck which variable you solved for."
+      },
+      {
+        "id": "B",
+        "text": "76",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "74",
+        "rationale": "This is the number of child tickets."
+      },
+      {
+        "id": "D",
+        "text": "104",
+        "rationale": "Not all tickets were adult tickets."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Let a + c = 150 and 13a + 5c = 1358. Substituting c = 150 − a: 13a + 5(150 − a) = 1358 → 8a = 608 → a = 76.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_word"
+    ],
+    "answer_verification": "val=76"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0069",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "A cyclist rode for a total of 3 hours. For part of the time she rode on flat ground at 20 miles per hour, and for the rest she climbed at 9 miles per hour, covering 49 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f + c = 3; f/20 + c/9 = 49",
+        "rationale": "Distance is rate × time, not time ÷ rate."
+      },
+      {
+        "id": "B",
+        "text": "f + c = 3; 9f + 20c = 49",
+        "rationale": "The speeds are matched to the wrong segments."
+      },
+      {
+        "id": "C",
+        "text": "f + c = 3; 20f + 9c = 49",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "f + c = 49; 20f + 9c = 3",
+        "rationale": "Hours add to 3, miles add to 49."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Times add to 3 hours; distances 20f and 9c add to 49 miles.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "model",
+      "family:sys_which_system"
+    ],
+    "answer_verification": "system f + c = 3; 20f + 9c = 49"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0070",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "y = −6x − 15\ny = −x − 55\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−63",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "63",
+        "rationale": "Sign slip when collecting terms."
+      },
+      {
+        "id": "C",
+        "text": "−40",
+        "rationale": "Divide by the difference of the slopes."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "That is the other coordinate of the intersection."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Set the right sides equal: −6x − 15 = −x − 55 → −5x = −40 → x = 8. Then y = −6(8) − 15 = −63.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (8,-63)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0071",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "7x − 3y = −5\n6x − 3y = −9\nWhat is the value of x for the solution (x, y) of the system above?",
+    "answer": {
+      "type": "numeric",
+      "value": 4,
+      "accepted": [
+        "4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 15,
+          "note": "This combines the variables the wrong way."
+        },
+        {
+          "value": -4,
+          "note": "Sign slip in the elimination step."
+        },
+        {
+          "value": 11,
+          "note": "This is the other variable's value."
+        }
+      ]
+    },
+    "explanation": "Solving by elimination gives x = 4 and y = 11, so x = 4.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "grid-in",
+      "family:ty_sys_solve"
+    ],
+    "answer_verification": "x=4,y=11"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0072",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the lines y = 5x − 7 and y = 4x − 2 intersect at a single point. What is the x-coordinate of that point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18",
+        "rationale": "That is the other coordinate of the intersection."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "Arithmetic slip; substitute back into both equations."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−5",
+        "rationale": "Sign slip when collecting terms."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set the right sides equal: 5x − 7 = 4x − 2 → x = 5 → x = 5. Then y = 5(5) − 7 = 18.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (5,18)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0073",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "elimination",
+    "prompt": "5x − 7y = 70\n9x + 3y = 48\nIf (x, y) is the solution to the system of equations above, what is the value of xy?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "This is the other variable's value."
+      },
+      {
+        "id": "B",
+        "text": "35",
+        "rationale": "Sign slip in the elimination step."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "This combines the variables the wrong way."
+      },
+      {
+        "id": "D",
+        "text": "−35",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Solving by elimination gives x = 7 and y = −5, so xy = −35.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_solve"
+    ],
+    "answer_verification": "x=7,y=-5"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0074",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "5x + 7y = 69\n2x − y = 1\nIf (x, y) satisfies the system of equations above, what is the value of y?",
+    "answer": {
+      "type": "numeric",
+      "value": 7,
+      "accepted": [
+        "7"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 4 and y = 7, so y = 7.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "grid-in",
+      "family:sys_gridin"
+    ],
+    "answer_verification": "x=4,y=7"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0075",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "y = 5x + 5\ny = −4x + 68\nThe graphs of the equations above intersect at the point (x, y). What is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−7",
+        "rationale": "Sign slip when collecting terms."
+      },
+      {
+        "id": "B",
+        "text": "−1",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set the right sides equal: 5x + 5 = −4x + 68 → 9x = 63 → x = 7. Then y = 5(7) + 5 = 40.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (7,40)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0076",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "Omar jogged at 4 miles per hour and then cycled at 14 miles per hour, covering 36 miles in 4 hours. How many miles did Omar cycle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "That is the cycling time in hours, not the distance."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "That is the jogging distance."
+      },
+      {
+        "id": "C",
+        "text": "14",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "28",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "j + c = 4 and 4j + 14c = 36 → c = 2 hours; cycling distance = 14·2 = 28 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_rate_word"
+    ],
+    "answer_verification": "val=28"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0077",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "A theater sold 151 tickets for a show. Adult tickets cost $19 and child tickets cost $6, and the total collected was $1842. How many adult tickets were sold?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "80",
+        "rationale": "Recheck which variable you solved for."
+      },
+      {
+        "id": "B",
+        "text": "72",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "96",
+        "rationale": "Not all tickets were adult tickets."
+      },
+      {
+        "id": "D",
+        "text": "79",
+        "rationale": "This is the number of child tickets."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Let a + c = 151 and 19a + 6c = 1842. Substituting c = 151 − a: 19a + 6(151 − a) = 1842 → 13a = 936 → a = 72.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_word"
+    ],
+    "answer_verification": "val=72"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0078",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the graphs of y = −5x + 9 and 3x − y = −9 intersect at which point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2, 9)",
+        "rationale": "Sign slip in x."
+      },
+      {
+        "id": "B",
+        "text": "(0, 9)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(0, −9)",
+        "rationale": "Sign slip in y."
+      },
+      {
+        "id": "D",
+        "text": "(9, 0)",
+        "rationale": "The coordinates are reversed."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Substitute y = −5x + 9 into the second equation and solve: x = 0, y = 9.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "intersection",
+      "family:sys_intersection_point"
+    ],
+    "answer_verification": "(0,9)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0079",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "substitution",
+    "prompt": "Mila packs 46 boxes for shipping. Small boxes weigh 5 kg each and large boxes weigh 3 kg each, and the whole shipment weighs 182 kg. How many large boxes are in the shipment?",
+    "answer": {
+      "type": "numeric",
+      "value": 24,
+      "accepted": [
+        "24"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 60,
+          "note": "Not every box is large; use the system."
+        },
+        {
+          "value": 22,
+          "note": "This is the number of small boxes."
+        }
+      ]
+    },
+    "explanation": "s + l = 46 and 5s + 3l = 182. Substituting s = 46 − l gives −2l = −48, so l = 24.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_word"
+    ],
+    "answer_verification": "val=24"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0080",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the lines y = −x − 8 and y = −5x − 36 intersect at a single point. What is the y-coordinate of that point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−7",
+        "rationale": "That is the other coordinate of the intersection."
+      },
+      {
+        "id": "B",
+        "text": "−3",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "−1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−28",
+        "rationale": "Divide by the difference of the slopes."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set the right sides equal: −x − 8 = −5x − 36 → 4x = −28 → x = −7. Then y = −(−7) − 8 = −1.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (-7,-1)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0081",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the graphs of y = −5x + 26 and x + y = 2 intersect at which point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−4, 6)",
+        "rationale": "The coordinates are reversed."
+      },
+      {
+        "id": "B",
+        "text": "(−6, −4)",
+        "rationale": "Sign slip in x."
+      },
+      {
+        "id": "C",
+        "text": "(6, 4)",
+        "rationale": "Sign slip in y."
+      },
+      {
+        "id": "D",
+        "text": "(6, −4)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Substitute y = −5x + 26 into the second equation and solve: x = 6, y = −4.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "intersection",
+      "family:sys_intersection_point"
+    ],
+    "answer_verification": "(6,-4)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0082",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "substitution",
+    "prompt": "Diego packs 13 boxes for shipping. Small boxes weigh 6 kg each and large boxes weigh 3 kg each, and the whole shipment weighs 66 kg. How many large boxes are in the shipment?",
+    "answer": {
+      "type": "numeric",
+      "value": 4,
+      "accepted": [
+        "4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 22,
+          "note": "Not every box is large; use the system."
+        },
+        {
+          "value": 9,
+          "note": "This is the number of small boxes."
+        }
+      ]
+    },
+    "explanation": "s + l = 13 and 6s + 3l = 66. Substituting s = 13 − l gives −3l = −12, so l = 4.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_word"
+    ],
+    "answer_verification": "val=4"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0083",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the lines y = −x − 2 and y = −6x + 48 intersect at a single point. What is the x-coordinate of that point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−10",
+        "rationale": "Sign slip when collecting terms."
+      },
+      {
+        "id": "B",
+        "text": "−2",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−12",
+        "rationale": "That is the other coordinate of the intersection."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set the right sides equal: −x − 2 = −6x + 48 → 5x = 50 → x = 10. Then y = −(10) − 2 = −12.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (10,-12)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0084",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "y = 4x + 13\ny = −5x − 23\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−5",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "−4",
+        "rationale": "That is the other coordinate of the intersection."
+      },
+      {
+        "id": "C",
+        "text": "−3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−36",
+        "rationale": "Divide by the difference of the slopes."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set the right sides equal: 4x + 13 = −5x − 23 → 9x = −36 → x = −4. Then y = 4(−4) + 13 = −3.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (-4,-3)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0085",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "y = 6x − 4\ny = 3x + 2\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Divide by the difference of the slopes."
+      },
+      {
+        "id": "C",
+        "text": "−8",
+        "rationale": "Sign slip when collecting terms."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "That is the other coordinate of the intersection."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Set the right sides equal: 6x − 4 = 3x + 2 → 3x = 6 → x = 2. Then y = 6(2) − 4 = 8.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (2,8)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0086",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "A theater sold 75 tickets for a show. Adult tickets cost $17 and child tickets cost $6, and the total collected was $747. How many adult tickets were sold?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "48",
+        "rationale": "This is the number of child tickets."
+      },
+      {
+        "id": "B",
+        "text": "43",
+        "rationale": "Not all tickets were adult tickets."
+      },
+      {
+        "id": "C",
+        "text": "27",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "49",
+        "rationale": "Recheck which variable you solved for."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Let a + c = 75 and 17a + 6c = 747. Substituting c = 75 − a: 17a + 6(75 − a) = 747 → 11a = 297 → a = 27.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_word"
+    ],
+    "answer_verification": "val=27"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0087",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "substitution",
+    "prompt": "A food truck sells drinks for $4 and meals for $11. In one hour it sold 27 items for a total of $213. How much money, in dollars, came from meals?",
+    "answer": {
+      "type": "numeric",
+      "value": 165,
+      "accepted": [
+        "165"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 132,
+          "note": "That uses the number of drinks."
+        },
+        {
+          "value": 48,
+          "note": "That is the money from drinks."
+        },
+        {
+          "value": 15,
+          "note": "That is the number of meals, not the money."
+        }
+      ]
+    },
+    "explanation": "d + m = 27, 4d + 11m = 213 → m = 15; meals brought in 11·15 = $165.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_rate_word"
+    ],
+    "answer_verification": "val=165"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0088",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "A cyclist rode for a total of 3 hours. For part of the time she rode on flat ground at 13 miles per hour, and for the rest she climbed at 6 miles per hour, covering 32 miles in all. If f and c are the hours spent on flat ground and climbing, which system models the ride?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f + c = 3; 6f + 13c = 32",
+        "rationale": "The speeds are matched to the wrong segments."
+      },
+      {
+        "id": "B",
+        "text": "f + c = 3; f/13 + c/6 = 32",
+        "rationale": "Distance is rate × time, not time ÷ rate."
+      },
+      {
+        "id": "C",
+        "text": "f + c = 32; 13f + 6c = 3",
+        "rationale": "Hours add to 3, miles add to 32."
+      },
+      {
+        "id": "D",
+        "text": "f + c = 3; 13f + 6c = 32",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Times add to 3 hours; distances 13f and 6c add to 32 miles.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "model",
+      "family:sys_which_system"
+    ],
+    "answer_verification": "system f + c = 3; 13f + 6c = 32"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0089",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "A food truck sells drinks for $2 and meals for $7. In one hour it sold 21 items for a total of $117. How much money, in dollars, came from meals?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "105",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "42",
+        "rationale": "That uses the number of drinks."
+      },
+      {
+        "id": "C",
+        "text": "12",
+        "rationale": "That is the money from drinks."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "That is the number of meals, not the money."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "d + m = 21, 2d + 7m = 117 → m = 15; meals brought in 7·15 = $105.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_rate_word"
+    ],
+    "answer_verification": "val=105"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0090",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "2x + 5y = 47\n7x − y = −2\nIf (x, y) satisfies the system of equations above, what is the value of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 1,
+      "accepted": [
+        "1"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 1 and y = 9, so x = 1.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "grid-in",
+      "family:sys_gridin"
+    ],
+    "answer_verification": "x=1,y=9"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0091",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "6x + 7y = 2\n3x + 7y = 8\nWhat is the solution (x, y) to the system of equations above?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2, 2)",
+        "rationale": "Sign slip in x."
+      },
+      {
+        "id": "B",
+        "text": "(−2, 2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(−2, −2)",
+        "rationale": "Sign slip in y."
+      },
+      {
+        "id": "D",
+        "text": "(2, −2)",
+        "rationale": "The coordinates are reversed."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Eliminate one variable (multiply and subtract): x = −2, y = 2.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "intersection",
+      "family:sys_intersection_point"
+    ],
+    "answer_verification": "(-2,2)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0092",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "A food truck sells drinks for $3 and meals for $14. In one hour it sold 20 items for a total of $247. How much money, in dollars, came from meals?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "42",
+        "rationale": "That uses the number of drinks."
+      },
+      {
+        "id": "B",
+        "text": "238",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "That is the money from drinks."
+      },
+      {
+        "id": "D",
+        "text": "17",
+        "rationale": "That is the number of meals, not the money."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "d + m = 20, 3d + 14m = 247 → m = 17; meals brought in 14·17 = $238.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_rate_word"
+    ],
+    "answer_verification": "val=238"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0093",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "y = 5x + 2\ny = 6x + 7\nThe graphs of the equations above intersect at the point (x, y). What is the value of y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Divide by the difference of the slopes."
+      },
+      {
+        "id": "B",
+        "text": "−5",
+        "rationale": "That is the other coordinate of the intersection."
+      },
+      {
+        "id": "C",
+        "text": "−23",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "23",
+        "rationale": "Sign slip when collecting terms."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set the right sides equal: 5x + 2 = 6x + 7 → −x = 5 → x = −5. Then y = 5(−5) + 2 = −23.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "systems",
+      "family:sys_substitution"
+    ],
+    "answer_verification": "intersection (-5,-23)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0094",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "Keiko packs 24 boxes for shipping. Small boxes weigh 3 kg each and large boxes weigh 4 kg each, and the whole shipment weighs 76 kg. How many large boxes are in the shipment?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "21",
+        "rationale": "Recheck which variable you solved for."
+      },
+      {
+        "id": "B",
+        "text": "20",
+        "rationale": "This is the number of small boxes."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "19",
+        "rationale": "Not every box is large; use the system."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "s + l = 24 and 3s + 4l = 76. Substituting s = 24 − l gives l = 4, so l = 4.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_word"
+    ],
+    "answer_verification": "val=4"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0095",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "substitution",
+    "prompt": "A theater sold 58 tickets for a show. Adult tickets cost $13 and child tickets cost $7, and the total collected was $580. How many adult tickets were sold?",
+    "answer": {
+      "type": "numeric",
+      "value": 29,
+      "accepted": [
+        "29"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 44,
+          "note": "Not all tickets were adult tickets."
+        }
+      ]
+    },
+    "explanation": "Let a + c = 58 and 13a + 7c = 580. Substituting c = 58 − a: 13a + 7(58 − a) = 580 → 6a = 174 → a = 29.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "grid-in",
+      "family:ty_sys_word"
+    ],
+    "answer_verification": "val=29"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0096",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "A theater sold 137 tickets for a show. Adult tickets cost $12 and child tickets cost $4, and the total collected was $1156. How many adult tickets were sold?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "96",
+        "rationale": "Not all tickets were adult tickets."
+      },
+      {
+        "id": "B",
+        "text": "62",
+        "rationale": "Recheck which variable you solved for."
+      },
+      {
+        "id": "C",
+        "text": "61",
+        "rationale": "This is the number of child tickets."
+      },
+      {
+        "id": "D",
+        "text": "76",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Let a + c = 137 and 12a + 4c = 1156. Substituting c = 137 − a: 12a + 4(137 − a) = 1156 → 8a = 608 → a = 76.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_word"
+    ],
+    "answer_verification": "val=76"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0097",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "Mateo packs 31 boxes for shipping. Small boxes weigh 3 kg each and large boxes weigh 5 kg each, and the whole shipment weighs 115 kg. How many large boxes are in the shipment?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "23",
+        "rationale": "Not every box is large; use the system."
+      },
+      {
+        "id": "B",
+        "text": "11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "21",
+        "rationale": "Recheck which variable you solved for."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "This is the number of small boxes."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "s + l = 31 and 3s + 5l = 115. Substituting s = 31 − l gives 2l = 22, so l = 11.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "systems",
+      "word-problem",
+      "family:sys_word"
+    ],
+    "answer_verification": "val=11"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0098",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "elimination",
+    "prompt": "3x + y = 47\n3x − 2y = 14\nIf (x, y) satisfies the system of equations above, what is the value of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 12,
+      "accepted": [
+        "12"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Solving gives x = 12 and y = 11, so x = 12.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "grid-in",
+      "family:sys_gridin"
+    ],
+    "answer_verification": "x=12,y=11"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0099",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "y = 4x − 26\n2x − 4y = 20\nWhat is the solution (x, y) to the system of equations above?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(6, −2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(6, 2)",
+        "rationale": "Sign slip in y."
+      },
+      {
+        "id": "C",
+        "text": "(−6, −2)",
+        "rationale": "Sign slip in x."
+      },
+      {
+        "id": "D",
+        "text": "(−2, 6)",
+        "rationale": "The coordinates are reversed."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Substitute y = 4x − 26 into the second equation and solve: x = 6, y = −2.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "intersection",
+      "family:sys_intersection_point"
+    ],
+    "answer_verification": "(6,-2)"
+  },
+  {
+    "question_id": "psat89-math-systems-of-equations-hard-b0100",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "systems_of_equations",
+    "lesson_id": "psat89-math-systems-of-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "substitution",
+    "prompt": "In the xy-plane, the graphs of 2x + y = −5 and 4x + 6y = 18 intersect at which point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−6, −7)",
+        "rationale": "Sign slip in y."
+      },
+      {
+        "id": "B",
+        "text": "(−6, 7)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(6, 7)",
+        "rationale": "Sign slip in x."
+      },
+      {
+        "id": "D",
+        "text": "(7, −6)",
+        "rationale": "The coordinates are reversed."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Eliminate one variable (multiply and subtract): x = −6, y = 7.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "algebra",
+      "systems",
+      "intersection",
+      "family:sys_intersection_point"
+    ],
+    "answer_verification": "(-6,7)"
   }
 ]

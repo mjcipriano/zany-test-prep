@@ -31,6 +31,34 @@
         "worked_example": "A program keeps a player's points under the name score and updates them after each round. This illustrates “variable”: a named place that holds a value, which can change while a program runs."
       },
       {
+        "title": "Plan: a column for every variable",
+        "body": "Draw a table with one column for each variable and a new row for each line that runs. Work out the whole right side with the values in the last row. Then change only the variable on the left of the arrow. For a chance, list the equally likely values and count the ones that pass.",
+        "key_points": [
+          "MOD gives the remainder: 17 MOD 5 is 2, and 3 MOD 5 is 3.",
+          "n MOD 10 is the last digit of n, and (n − n MOD 10) / 10 is n without its last digit.",
+          "RANDOM(a, b) includes both ends: b − a + 1 values, all equally likely.",
+          "Trap: after x ← y, a later change to y does not change x."
+        ]
+      },
+      {
+        "title": "Worked example: three digits",
+        "body": "What does the program display?\n\nn ← 358\na ← n MOD 10\nn ← (n − a) / 10\nb ← n MOD 10\nn ← (n − b) / 10\nDISPLAY(100 * a + 10 * b + n)",
+        "key_points": [
+          "Three columns: n, a and b. n changes twice.",
+          "Lines 2 and 3 are repeated with b, so expect the same thing to happen to the next digit."
+        ],
+        "worked_example": "1. a ← 358 MOD 10 = 8.\n2. n ← (358 − 8) / 10 = 35.\n3. b ← 35 MOD 10 = 5, and n ← (35 − 5) / 10 = 3.\n4. 100 * 8 + 10 * 5 + 3 = 853.\nCheck: 853 is 358 with its digits in reverse order, so each digit was used once."
+      },
+      {
+        "title": "Building a chance out of RANDOM",
+        "body": "To make something happen a set percent of the time, turn the percent into a fraction, use the bottom as the number of values, and let the top be how many of them pass.",
+        "key_points": [
+          "RANDOM(1, 5) ≤ 2 is true for 1 and 2: 2 of 5 values, or 40% of the time.",
+          "RANDOM(0, 5) has 6 values, because 0 counts. The same test is then true for 3 of 6.",
+          "RANDOM(1, 5) < 2 is true for 1 alone: 20%. Check < and ≤ by listing the values."
+        ]
+      },
+      {
         "title": "More key ideas",
         "body": "These are easy to mix up, so learn what sets each one apart.",
         "key_points": [

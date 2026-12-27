@@ -347,7 +347,8 @@ def chemistry(i):
         k = float(n[1]) if n[2] == "mol" else float(n[1]) / num(re.search(r"is ([\d.]+) g/mol", p)[1])
         if n[2] == "g":
             return abs(h) * k
-        return f"{abs(h) * k:,.0f} kJ {'released' if h < 0 else 'absorbed'}"
+        exact = f"{abs(h) * k:,.1f}".removesuffix(".0")       # a number of moles gives an exact figure: 0.2 × 178 = 35.6
+        return f"{exact} kJ {'released' if h < 0 else 'absorbed'}"
     if "flat part" in p or "the substance?" in p:
         m = re.search(r"stays at (\S+)°C until (\d+) kJ, then rises to (\S+)°C at (\d+) kJ, then stays at \S+°C until (\d+) kJ", i.fig["alt"])
         lo, a1, hi, b0, b1 = map(num, m.groups())

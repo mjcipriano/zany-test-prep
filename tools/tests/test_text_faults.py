@@ -3,6 +3,7 @@
 
 The test draws 12 questions per family and tier. After writing or changing a family, look for rare
 ones with ``python3 tools/audit/text_faults.py --draw 400 <module>``."""
+import json
 import sys
 import unittest
 from fractions import Fraction as F
@@ -76,6 +77,28 @@ class DrawTests(unittest.TestCase):
         cards += [{"lesson_id": f"{exam}/{skill}", **card} for exam, own in teaching_psat.CARDS.items() for skill, card in own.items()]
         cards += [{"lesson_id": f"{exam}/{skill}", "screens": screens} for exam in PLANS for skill, screens in hard_lessons.load(exam).items()]
         self.assertEqual(T.sweep(cards), [])
+
+
+
+class MinusSignTests(unittest.TestCase):
+    def test_a_negative_number_has_a_true_minus(self):
+        for before, after in (("-7", "−7"), ("$-1", "−$1"), ("-$3", "−$3"), ("(-3, -5/2)", "(−3, −5/2)"), ("x = -.5", "x = −.5"),
+                              ("-√2", "−√2"), ("-3.87 to 20.27", "−3.87 to 20.27")):
+            self.assertEqual(U.true_minus(before), after)
+
+    def test_ranges_words_and_programs_are_left_alone(self):
+        for text in ("1914-18", "a 5-4 vote", "well-known", "pages 10-12", "COVID-19", "F-15", "− 3"):
+            self.assertEqual(U.true_minus(text), text)
+        program = {"type": "code", "text": "x ← -1"}
+        self.assertEqual(U.true_minus(program), program)
+
+    def test_no_built_question_uses_a_hyphen_for_a_minus(self):
+        for path in sorted((ROOT / "content" / "exams").glob("*/questions/**/*.json")):
+            if "/apcsp/" in path.as_posix():
+                continue
+            for q in json.loads(path.read_text()):
+                for c in q.get("choices") or []:
+                    self.assertEqual(U.true_minus(c["text"]), c["text"], q["question_id"])
 
 
 if __name__ == "__main__":

@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 20 and 21. What is the length of the hypotenuse?",
+    "prompt": "A right triangle has legs of length 4 and 3. What is the length of its hypotenuse?",
     "choices": [
       {
         "id": "A",
-        "text": "41",
-        "rationale": "You added the legs instead of using a² + b² = c²."
+        "text": "1",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "29",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "28",
+        "text": "4",
         "rationale": "Off by one; recompute the square root."
       },
       {
+        "id": "C",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "420",
-        "rationale": "This multiplies the legs; use the Pythagorean theorem."
+        "text": "3",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "c² = 20² + 21² = 400 + 441 = 841, so c = 29.",
+    "correct_choice": "C",
+    "explanation": "c² = 4² + 3² = 16 + 9 = 25, so c = 5.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
@@ -48,13 +48,13 @@
         "kind": "right_triangle",
         "caption": "Right triangle",
         "labels": {
-          "a": "20",
-          "b": "21",
+          "a": "4",
+          "b": "3",
           "c": "?"
         }
       }
     },
-    "answer_verification": "sides 20,21,29"
+    "answer_verification": "sides 4,3,5"
   },
   {
     "question_id": "psat-math-right-triangles-easy-q02",
@@ -72,26 +72,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "3, 5, 5",
+        "text": "3, 4, 6",
         "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
       },
       {
         "id": "B",
-        "text": "3, 4, 5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "4, 4, 5",
         "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
       },
       {
+        "id": "C",
+        "text": "3, 4, 5",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "3, 4, 6",
+        "text": "3, 5, 5",
         "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "3² + 4² = 9 + 16 = 25 = 5², so 3, 4, 5 satisfies the Pythagorean theorem.",
     "estimated_time_seconds": 85,
     "tags": [
@@ -112,38 +112,42 @@
     "lesson_id": "psat-math-right-triangles-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "A right triangle has legs 18 and 24 and hypotenuse 30. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "216",
-        "rationale": "That is the area."
-      },
-      {
-        "id": "B",
-        "text": "102",
-        "rationale": "Count each side once."
-      },
-      {
-        "id": "C",
-        "text": "42",
-        "rationale": "Include the hypotenuse."
-      },
-      {
-        "id": "D",
-        "text": "72",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Perimeter = 18 + 24 + 30 = 72.",
+    "prompt": "The right triangle shown has legs of length 10 and 24. What is the length of the hypotenuse?",
+    "answer": {
+      "type": "numeric",
+      "value": 26,
+      "accepted": [
+        "26"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 34,
+          "note": "You added the legs instead of using a² + b² = c²."
+        },
+        {
+          "value": 25,
+          "note": "Off by one; recompute the square root."
+        },
+        {
+          "value": 240,
+          "note": "This multiplies the legs; use the Pythagorean theorem."
+        },
+        {
+          "value": 676,
+          "note": "That is c²; take the square root."
+        }
+      ]
+    },
+    "explanation": "c² = 10² + 24² = 100 + 576 = 676, so c = 26.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "family:rt_area_perimeter"
+      "grid-in",
+      "family:ty_rt_pythagorean"
     ],
     "stimulus": {
       "type": "figure",
@@ -151,13 +155,13 @@
         "kind": "right_triangle",
         "caption": "Right triangle",
         "labels": {
-          "a": "18",
+          "a": "10",
           "b": "24",
-          "c": "30"
+          "c": "?"
         }
       }
     },
-    "answer_verification": "sides 18,24,30"
+    "answer_verification": "sides 10,24,26"
   },
   {
     "question_id": "psat-math-right-triangles-easy-q04",
@@ -171,39 +175,50 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "Two right triangles are similar. The smaller has legs 10 and 24. If the longer leg of the larger triangle is 48, what is the length of its hypotenuse?",
+    "prompt": "A right triangle has legs 24 and 32 and hypotenuse 40. What is its perimeter?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "That is the shorter leg of the larger triangle."
+        "text": "56",
+        "rationale": "Include the hypotenuse."
       },
       {
         "id": "B",
-        "text": "52",
-        "rationale": "Correct."
+        "text": "384",
+        "rationale": "That is the area."
       },
       {
         "id": "C",
-        "text": "26",
-        "rationale": "The larger triangle is scaled up."
+        "text": "136",
+        "rationale": "Count each side once."
       },
       {
         "id": "D",
-        "text": "50",
-        "rationale": "Scale multiplicatively, not by adding the difference."
+        "text": "96",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Scale factor 48/24 = 2; the smaller triangle's hypotenuse is 26, so the larger's is 52.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Perimeter = 24 + 32 + 40 = 96.",
+    "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "similar",
-      "family:rt_similar"
+      "family:rt_area_perimeter"
     ],
-    "answer_verification": "val=52"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "24",
+          "b": "32",
+          "c": "40"
+        }
+      }
+    },
+    "answer_verification": "sides 24,32,40"
   },
   {
     "question_id": "psat-math-right-triangles-easy-q05",
@@ -217,39 +232,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A rectangle is 56 by 105. What is the length of its diagonal?",
+    "prompt": "Two right triangles are similar. The smaller has legs 44 and 33. If the longer leg of the larger triangle is 264, what is the length of its hypotenuse?",
     "choices": [
       {
         "id": "A",
-        "text": "118",
-        "rationale": "Arithmetic slip."
+        "text": "275",
+        "rationale": "Scale multiplicatively, not by adding the difference."
       },
       {
         "id": "B",
-        "text": "113",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "198",
+        "rationale": "That is the shorter leg of the larger triangle."
       },
       {
         "id": "C",
-        "text": "119",
+        "text": "330",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "115",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "55",
+        "rationale": "The larger triangle is scaled up."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 56 and 105: √(56² + 105²) = 119.",
-    "estimated_time_seconds": 80,
+    "explanation": "Scale factor 264/44 = 6; the smaller triangle's hypotenuse is 55, so the larger's is 330.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
+      "similar",
+      "family:rt_similar"
     ],
-    "answer_verification": "val=119"
+    "answer_verification": "val=330"
   },
   {
     "question_id": "psat-math-right-triangles-easy-q06",
@@ -263,50 +278,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 9 and 40. What is the length of its hypotenuse?",
+    "prompt": "A rectangle is 48 by 90. What is the length of its diagonal?",
     "choices": [
       {
         "id": "A",
-        "text": "360",
-        "rationale": "This multiplies the legs; use the Pythagorean theorem."
+        "text": "102",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "40",
-        "rationale": "Off by one; recompute the square root."
+        "text": "138",
+        "rationale": "Use the Pythagorean theorem."
       },
       {
         "id": "C",
-        "text": "49",
-        "rationale": "You added the legs instead of using a² + b² = c²."
+        "text": "101",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "41",
-        "rationale": "Correct."
+        "text": "69",
+        "rationale": "The diagonal is not the average of the sides."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "c² = 9² + 40² = 81 + 1600 = 1681, so c = 41.",
+    "correct_choice": "A",
+    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 48 and 90: √(48² + 90²) = 102.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "family:rt_pythagorean"
+      "diagonal",
+      "family:rt_diagonal"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "9",
-          "b": "40",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 9,40,41"
+    "answer_verification": "val=102"
   },
   {
     "question_id": "psat-math-right-triangles-easy-q07",
@@ -320,39 +324,50 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "Which of the following sets of side lengths could form a right triangle?",
+    "prompt": "A right triangle has legs of length 3 and 4. What is the length of its hypotenuse?",
     "choices": [
       {
         "id": "A",
-        "text": "11, 24, 26",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "12",
+        "rationale": "This multiplies the legs; use the Pythagorean theorem."
       },
       {
         "id": "B",
-        "text": "10, 25, 26",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10, 24, 27",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "4",
+        "rationale": "Off by one; recompute the square root."
       },
       {
         "id": "D",
-        "text": "10, 24, 26",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "You added the legs instead of using a² + b² = c²."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "10² + 24² = 100 + 576 = 676 = 26², so 10, 24, 26 satisfies the Pythagorean theorem.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "c² = 3² + 4² = 9 + 16 = 25, so c = 5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "converse",
-      "family:rt_is_right"
+      "family:rt_pythagorean"
     ],
-    "answer_verification": "10,24,26"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "3",
+          "b": "4",
+          "c": "?"
+        }
+      }
+    },
+    "answer_verification": "sides 3,4,5"
   },
   {
     "question_id": "psat-math-right-triangles-easy-q08",
@@ -364,38 +379,42 @@
     "lesson_id": "psat-math-right-triangles-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 12 and 16. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "192",
-        "rationale": "You forgot the ½."
-      },
-      {
-        "id": "B",
-        "text": "120",
-        "rationale": "The legs are the base and height, not the hypotenuse."
-      },
-      {
-        "id": "C",
-        "text": "96",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "48",
-        "rationale": "That is the perimeter."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Area = ½ × 12 × 16 = 96.",
+    "prompt": "A right triangle has legs 9 and 12 and hypotenuse 15. What is its perimeter?",
+    "answer": {
+      "type": "numeric",
+      "value": 36,
+      "accepted": [
+        "36"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 54,
+          "note": "That is the area."
+        },
+        {
+          "value": 108,
+          "note": "Add the sides; don't multiply."
+        },
+        {
+          "value": 21,
+          "note": "Include the hypotenuse."
+        },
+        {
+          "value": 51,
+          "note": "Count each side once."
+        }
+      ]
+    },
+    "explanation": "Perimeter = 9 + 12 + 15 = 36.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "family:rt_area_perimeter"
+      "grid-in",
+      "family:ty_rt_area_perimeter"
     ],
     "stimulus": {
       "type": "figure",
@@ -403,12 +422,12 @@
         "kind": "right_triangle",
         "caption": "Right triangle",
         "labels": {
-          "a": "12",
-          "b": "16",
-          "c": "20"
+          "a": "9",
+          "b": "12",
+          "c": "15"
         }
       }
     },
-    "answer_verification": "sides 12,16,20"
+    "answer_verification": "sides 9,12,15"
   }
 ]

@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 24 and 18. What is the length of its hypotenuse?",
+    "prompt": "A right triangle has legs of length 24 and 10. What is the length of its hypotenuse?",
     "choices": [
       {
         "id": "A",
-        "text": "42",
-        "rationale": "You added the legs instead of using a² + b² = c²."
-      },
-      {
-        "id": "B",
-        "text": "30",
+        "text": "26",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "432",
+        "id": "B",
+        "text": "240",
         "rationale": "This multiplies the legs; use the Pythagorean theorem."
       },
       {
-        "id": "D",
-        "text": "29",
+        "id": "C",
+        "text": "25",
         "rationale": "Off by one; recompute the square root."
+      },
+      {
+        "id": "D",
+        "text": "34",
+        "rationale": "You added the legs instead of using a² + b² = c²."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "c² = 24² + 18² = 576 + 324 = 900, so c = 30.",
+    "correct_choice": "A",
+    "explanation": "c² = 24² + 10² = 576 + 100 = 676, so c = 26.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
@@ -49,12 +49,12 @@
         "caption": "Right triangle",
         "labels": {
           "a": "24",
-          "b": "18",
+          "b": "10",
           "c": "?"
         }
       }
     },
-    "answer_verification": "sides 24,18,30"
+    "answer_verification": "sides 24,10,26"
   },
   {
     "question_id": "sat-math-right-triangles-easy-q02",
@@ -72,26 +72,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "15, 20, 26",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "B",
         "text": "15, 21, 25",
         "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
       },
       {
+        "id": "B",
+        "text": "16, 20, 25",
+        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+      },
+      {
         "id": "C",
-        "text": "15, 20, 25",
-        "rationale": "Correct."
+        "text": "15, 20, 26",
+        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
       },
       {
         "id": "D",
-        "text": "16, 20, 25",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "15, 20, 25",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "D",
     "explanation": "15² + 20² = 225 + 400 = 625 = 25², so 15, 20, 25 satisfies the Pythagorean theorem.",
     "estimated_time_seconds": 85,
     "tags": [
@@ -112,187 +112,42 @@
     "lesson_id": "sat-math-right-triangles-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 10 and 24. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "120",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "240",
-        "rationale": "You forgot the ½."
-      },
-      {
-        "id": "C",
-        "text": "130",
-        "rationale": "The legs are the base and height, not the hypotenuse."
-      },
-      {
-        "id": "D",
-        "text": "60",
-        "rationale": "That is the perimeter."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Area = ½ × 10 × 24 = 120.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "10",
-          "b": "24",
-          "c": "26"
+    "prompt": "The right triangle shown has legs of length 12 and 35. What is the length of the hypotenuse?",
+    "answer": {
+      "type": "numeric",
+      "value": 37,
+      "accepted": [
+        "37"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1369,
+          "note": "That is c²; take the square root."
+        },
+        {
+          "value": 420,
+          "note": "This multiplies the legs; use the Pythagorean theorem."
+        },
+        {
+          "value": 36,
+          "note": "Off by one; recompute the square root."
+        },
+        {
+          "value": 47,
+          "note": "You added the legs instead of using a² + b² = c²."
         }
-      }
+      ]
     },
-    "answer_verification": "sides 10,24,26"
-  },
-  {
-    "question_id": "sat-math-right-triangles-easy-q04",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "Two right triangles are similar. The smaller has legs 20 and 48. If the longer leg of the larger triangle is 144, what is the length of its hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "148",
-        "rationale": "Scale multiplicatively, not by adding the difference."
-      },
-      {
-        "id": "B",
-        "text": "156",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "60",
-        "rationale": "That is the shorter leg of the larger triangle."
-      },
-      {
-        "id": "D",
-        "text": "52",
-        "rationale": "The larger triangle is scaled up."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Scale factor 144/48 = 3; the smaller triangle's hypotenuse is 52, so the larger's is 156.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "similar",
-      "family:rt_similar"
-    ],
-    "answer_verification": "val=156"
-  },
-  {
-    "question_id": "sat-math-right-triangles-easy-q05",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A rectangle is 70 by 24. What is the length of its diagonal?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "72",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "47",
-        "rationale": "The diagonal is not the average of the sides."
-      },
-      {
-        "id": "C",
-        "text": "73",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "74",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 70 and 24: √(70² + 24²) = 74.",
+    "explanation": "c² = 12² + 35² = 144 + 1225 = 1369, so c = 37.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "val=74"
-  },
-  {
-    "question_id": "sat-math-right-triangles-easy-q06",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 32 and 24. What is the length of the hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "37",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "39",
-        "rationale": "Off by one; recompute the square root."
-      },
-      {
-        "id": "D",
-        "text": "32",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "c² = 32² + 24² = 1024 + 576 = 1600, so c = 40.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
+      "grid-in",
+      "family:ty_rt_pythagorean"
     ],
     "stimulus": {
       "type": "figure",
@@ -300,62 +155,16 @@
         "kind": "right_triangle",
         "caption": "Right triangle",
         "labels": {
-          "a": "32",
-          "b": "24",
+          "a": "12",
+          "b": "35",
           "c": "?"
         }
       }
     },
-    "answer_verification": "sides 32,24,40"
+    "answer_verification": "sides 12,35,37"
   },
   {
-    "question_id": "sat-math-right-triangles-easy-q07",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "sat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "Which of the following sets of side lengths could form a right triangle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10, 24, 26",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "10, 24, 27",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "C",
-        "text": "10, 25, 26",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      },
-      {
-        "id": "D",
-        "text": "11, 24, 26",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "10² + 24² = 100 + 576 = 676 = 26², so 10, 24, 26 satisfies the Pythagorean theorem.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "converse",
-      "family:rt_is_right"
-    ],
-    "answer_verification": "10,24,26"
-  },
-  {
-    "question_id": "sat-math-right-triangles-easy-q08",
+    "question_id": "sat-math-right-triangles-easy-q04",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -370,13 +179,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "84",
-        "rationale": "Correct."
+        "text": "119",
+        "rationale": "Count each side once."
       },
       {
         "id": "B",
-        "text": "119",
-        "rationale": "Count each side once."
+        "text": "49",
+        "rationale": "Include the hypotenuse."
       },
       {
         "id": "C",
@@ -385,11 +194,11 @@
       },
       {
         "id": "D",
-        "text": "49",
-        "rationale": "Include the hypotenuse."
+        "text": "84",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "Perimeter = 21 + 28 + 35 = 84.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -410,5 +219,215 @@
       }
     },
     "answer_verification": "sides 21,28,35"
+  },
+  {
+    "question_id": "sat-math-right-triangles-easy-q05",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Two right triangles are similar. The smaller has legs 24 and 45. If the longer leg of the larger triangle is 225, what is the length of its hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "231",
+        "rationale": "Scale multiplicatively, not by adding the difference."
+      },
+      {
+        "id": "B",
+        "text": "51",
+        "rationale": "The larger triangle is scaled up."
+      },
+      {
+        "id": "C",
+        "text": "255",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "120",
+        "rationale": "That is the shorter leg of the larger triangle."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Scale factor 225/45 = 5; the smaller triangle's hypotenuse is 51, so the larger's is 255.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "similar",
+      "family:rt_similar"
+    ],
+    "answer_verification": "val=255"
+  },
+  {
+    "question_id": "sat-math-right-triangles-easy-q06",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A rectangular field measures 84 meters by 35 meters. How long, in meters, is a straight path from one corner to the opposite corner?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "91",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "119",
+        "rationale": "Use the Pythagorean theorem."
+      },
+      {
+        "id": "C",
+        "text": "120",
+        "rationale": "The diagonal is not the average of the sides."
+      },
+      {
+        "id": "D",
+        "text": "90",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 84 and 35: √(84² + 35²) = 91.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "family:rt_diagonal"
+    ],
+    "answer_verification": "val=91"
+  },
+  {
+    "question_id": "sat-math-right-triangles-easy-q07",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "The right triangle shown has legs of length 18 and 24. What is the length of the hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "42",
+        "rationale": "You added the legs instead of using a² + b² = c²."
+      },
+      {
+        "id": "B",
+        "text": "432",
+        "rationale": "This multiplies the legs; use the Pythagorean theorem."
+      },
+      {
+        "id": "C",
+        "text": "30",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "29",
+        "rationale": "Off by one; recompute the square root."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "c² = 18² + 24² = 324 + 576 = 900, so c = 30.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "18",
+          "b": "24",
+          "c": "?"
+        }
+      }
+    },
+    "answer_verification": "sides 18,24,30"
+  },
+  {
+    "question_id": "sat-math-right-triangles-easy-q08",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "sat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "A right triangle has legs 8 and 15 and hypotenuse 17. What is its perimeter?",
+    "answer": {
+      "type": "numeric",
+      "value": 40,
+      "accepted": [
+        "40"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 23,
+          "note": "Include the hypotenuse."
+        },
+        {
+          "value": 120,
+          "note": "Add the sides; don't multiply."
+        },
+        {
+          "value": 60,
+          "note": "That is the area."
+        },
+        {
+          "value": 57,
+          "note": "Count each side once."
+        }
+      ]
+    },
+    "explanation": "Perimeter = 8 + 15 + 17 = 40.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "grid-in",
+      "family:ty_rt_area_perimeter"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "8",
+          "b": "15",
+          "c": "17"
+        }
+      }
+    },
+    "answer_verification": "sides 8,15,17"
   }
 ]

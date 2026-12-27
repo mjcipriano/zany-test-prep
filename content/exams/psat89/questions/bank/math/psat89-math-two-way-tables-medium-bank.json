@@ -11,36 +11,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "In the table of 105 responses, one value is missing. How many responses were “Soccer” and “Rural”?",
+    "prompt": "The table shows 100 survey responses. If one response is chosen at random, what is the probability that it is both “Bus” and “Urban”?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "That is the other cell in the column."
+        "text": "1/7",
+        "rationale": "This conditions on the row instead of using the grand total."
       },
       {
         "id": "B",
-        "text": "35",
-        "rationale": "That is the known cell in the row."
+        "text": "1/20",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "73",
-        "rationale": "That is the row total; subtract the known cell."
+        "text": "7/20",
+        "rationale": "This is the whole row, not the single cell."
       },
       {
         "id": "D",
-        "text": "38",
-        "rationale": "Correct."
+        "text": "5/52",
+        "rationale": "This conditions on the column instead of the grand total."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Row total minus the known cell: 73 − 35 = 38 (check: column 38 + 11 = 49).",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "That single cell holds 5 of the 100 responses: 1/20.",
+    "estimated_time_seconds": 90,
     "tags": [
       "data",
+      "probability",
       "table",
-      "family:tw_count"
+      "family:tw_probability"
     ],
     "stimulus": {
       "type": "table",
@@ -54,27 +55,27 @@
         ],
         "rows": [
           [
-            "Soccer",
-            "35",
-            "?",
-            "73"
+            "Bus",
+            "5",
+            "30",
+            "35"
           ],
           [
-            "Basketball",
-            "21",
-            "11",
-            "32"
+            "Bike",
+            "47",
+            "18",
+            "65"
           ],
           [
             "Total",
-            "56",
-            "49",
-            "105"
+            "52",
+            "48",
+            "100"
           ]
         ]
       }
     },
-    "answer_verification": "val=38"
+    "answer_verification": "P=1/20"
   },
   {
     "question_id": "psat89-math-two-way-tables-medium-b0002",
@@ -86,44 +87,40 @@
     "lesson_id": "psat89-math-two-way-tables-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 132 responses, which statement correctly compares the two “Grade 9”/“Grade 10” groups?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A “Grade 10” response is more likely than a “Grade 9” response to be “Fiction”.",
-        "rationale": "Compare proportions: 50/106 ≈ 0.47 vs 9/26 ≈ 0.35."
-      },
-      {
-        "id": "B",
-        "text": "A “Grade 9” response is more likely to be “Fiction” because the “Grade 9” column has more responses.",
-        "rationale": "Likelihood depends on the proportion within the group, not the group's size."
-      },
-      {
-        "id": "C",
-        "text": "The two groups are equally likely to be “Fiction”.",
-        "rationale": "The proportions differ."
-      },
-      {
-        "id": "D",
-        "text": "A “Grade 9” response is more likely than a “Grade 10” response to be “Fiction”.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "P(Fiction | Grade 9) = 50/106 ≈ 0.47 and P(Fiction | Grade 10) = 9/26 ≈ 0.35; the larger is “Grade 9”.",
-    "estimated_time_seconds": 100,
+    "prompt": "The table shows relative frequencies for 50 responses. How many responses were “Left-handed” and “Grade 10”?",
+    "answer": {
+      "type": "numeric",
+      "value": 15,
+      "accepted": [
+        "15"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 30,
+          "note": "That is the whole row."
+        },
+        {
+          "value": 10,
+          "note": "That is the other cell in the column."
+        }
+      ]
+    },
+    "explanation": "0.30 × 50 = 15.",
+    "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
-      "compare",
-      "family:tw_compare"
+      "relative-frequency",
+      "grid-in",
+      "family:ty_tw_relative_freq"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Survey responses",
+        "caption": "Relative frequencies (n = 50)",
         "headers": [
           "",
           "Grade 9",
@@ -132,27 +129,27 @@
         ],
         "rows": [
           [
-            "Fiction",
-            "50",
-            "9",
-            "59"
+            "Left-handed",
+            "0.30",
+            "0.30",
+            "0.60"
           ],
           [
-            "Nonfiction",
-            "56",
-            "17",
-            "73"
+            "Right-handed",
+            "0.20",
+            "0.20",
+            "0.40"
           ],
           [
             "Total",
-            "106",
-            "26",
-            "132"
+            "0.50",
+            "0.50",
+            "1.00"
           ]
         ]
       }
     },
-    "answer_verification": "0.472 vs 0.346"
+    "answer_verification": "0.3,0.3,0.2,0.2"
   },
   {
     "question_id": "psat89-math-two-way-tables-medium-b0003",
@@ -166,71 +163,71 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows 88 survey responses. If one response is chosen at random, what is the probability that it is both “Soccer” and “Weekday”?",
+    "prompt": "The table shows relative frequencies for 50 responses. How many responses in total were “Urban”?",
     "choices": [
       {
         "id": "A",
-        "text": "31/88",
+        "text": "20",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "31/51",
-        "rationale": "This conditions on the row instead of using the grand total."
+        "text": "30",
+        "rationale": "That is the other column."
       },
       {
         "id": "C",
-        "text": "51/88",
-        "rationale": "This is the whole row, not the single cell."
+        "text": "12",
+        "rationale": "That is one cell only."
       },
       {
         "id": "D",
-        "text": "31/56",
-        "rationale": "This conditions on the column instead of the grand total."
+        "text": "40",
+        "rationale": "Multiply by 50."
       }
     ],
     "correct_choice": "A",
-    "explanation": "That single cell holds 31 of the 88 responses: 31/88.",
+    "explanation": "Column total 0.40 × 50 = 20.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
-      "probability",
       "table",
-      "family:tw_probability"
+      "relative-frequency",
+      "family:tw_relative_freq"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Survey responses",
+        "caption": "Relative frequencies (n = 50)",
         "headers": [
           "",
-          "Weekday",
-          "Weekend",
+          "Urban",
+          "Rural",
           "Total"
         ],
         "rows": [
           [
-            "Soccer",
-            "31",
-            "20",
-            "51"
+            "Cats",
+            "0.25",
+            "0.15",
+            "0.40"
           ],
           [
-            "Basketball",
-            "25",
-            "12",
-            "37"
+            "Dogs",
+            "0.15",
+            "0.45",
+            "0.60"
           ],
           [
             "Total",
-            "56",
-            "32",
-            "88"
+            "0.40",
+            "0.60",
+            "1.00"
           ]
         ]
       }
     },
-    "answer_verification": "P=31/88"
+    "answer_verification": "0.25,0.15,0.15,0.45"
   },
   {
     "question_id": "psat89-math-two-way-tables-medium-b0004",
@@ -242,24 +239,38 @@
     "lesson_id": "psat89-math-two-way-tables-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows 168 survey responses. How many responses were “Coffee” and “Students”?",
-    "answer": {
-      "type": "numeric",
-      "value": 52,
-      "accepted": [
-        "52"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Read the “Coffee” row, “Students” column: 52.",
-    "estimated_time_seconds": 85,
+    "prompt": "According to the table of 123 responses, how many responses came from the “Rural” group?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17",
+        "rationale": "That is one cell, not the whole column."
+      },
+      {
+        "id": "B",
+        "text": "22",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "12",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Add down the column: 5 + 17 = 22.",
+    "estimated_time_seconds": 75,
     "tags": [
       "data",
       "table",
-      "grid-in",
-      "family:tw_gridin"
+      "family:tw_count"
     ],
     "stimulus": {
       "type": "table",
@@ -267,33 +278,33 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Adults",
-          "Students",
+          "Urban",
+          "Rural",
           "Total"
         ],
         "rows": [
           [
-            "Coffee",
-            "56",
-            "52",
-            "108"
+            "Soccer",
+            "47",
+            "5",
+            "52"
           ],
           [
-            "Tea",
-            "12",
-            "48",
-            "60"
+            "Basketball",
+            "54",
+            "17",
+            "71"
           ],
           [
             "Total",
-            "68",
-            "100",
-            "168"
+            "101",
+            "22",
+            "123"
           ]
         ]
       }
     },
-    "answer_verification": "val=52"
+    "answer_verification": "val=22"
   },
   {
     "question_id": "psat89-math-two-way-tables-medium-b0005",
@@ -307,42 +318,42 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows 151 survey responses. If one response is chosen at random, what is the probability that it is both “Left-handed” and “Adults”?",
+    "prompt": "The table shows relative frequencies for 50 responses. How many responses in total were “Adults”?",
     "choices": [
       {
         "id": "A",
-        "text": "5/23",
-        "rationale": "This conditions on the column instead of the grand total."
-      },
-      {
-        "id": "B",
-        "text": "44/151",
-        "rationale": "This is the whole row, not the single cell."
-      },
-      {
-        "id": "C",
-        "text": "15/151",
+        "text": "11",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "39",
+        "rationale": "That is the other column."
+      },
+      {
+        "id": "C",
+        "text": "21",
+        "rationale": "That is a row total."
+      },
+      {
         "id": "D",
-        "text": "15/44",
-        "rationale": "This conditions on the row instead of using the grand total."
+        "text": "6",
+        "rationale": "That is one cell only."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "That single cell holds 15 of the 151 responses: 15/151.",
+    "correct_choice": "A",
+    "explanation": "Column total 0.22 × 50 = 11.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
-      "probability",
       "table",
-      "family:tw_probability"
+      "relative-frequency",
+      "family:tw_relative_freq"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Survey responses",
+        "caption": "Relative frequencies (n = 50)",
         "headers": [
           "",
           "Adults",
@@ -351,27 +362,27 @@
         ],
         "rows": [
           [
-            "Left-handed",
-            "15",
-            "29",
-            "44"
+            "Cats",
+            "0.12",
+            "0.30",
+            "0.42"
           ],
           [
-            "Right-handed",
-            "54",
-            "53",
-            "107"
+            "Dogs",
+            "0.10",
+            "0.48",
+            "0.58"
           ],
           [
             "Total",
-            "69",
-            "82",
-            "151"
+            "0.22",
+            "0.78",
+            "1.00"
           ]
         ]
       }
     },
-    "answer_verification": "P=15/151"
+    "answer_verification": "0.12,0.3,0.1,0.48"
   },
   {
     "question_id": "psat89-math-two-way-tables-medium-b0006",
@@ -383,24 +394,38 @@
     "lesson_id": "psat89-math-two-way-tables-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows 128 survey responses. How many responses were “Left-handed” and “Grade 10”?",
-    "answer": {
-      "type": "numeric",
-      "value": 34,
-      "accepted": [
-        "34"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Read the “Left-handed” row, “Grade 10” column: 34.",
-    "estimated_time_seconds": 85,
+    "prompt": "Based on the table of 120 responses, what fraction of the “Left-handed” responses were “Weekday”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/8",
+        "rationale": "Use the row total as the denominator, not the grand total."
+      },
+      {
+        "id": "B",
+        "text": "15/22",
+        "rationale": "That is the fraction of the column, not the row."
+      },
+      {
+        "id": "C",
+        "text": "15/64",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "49/64",
+        "rationale": "That is the fraction that were “Weekend”."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "15 of the 64 “Left-handed” responses were “Weekday”: 15/64.",
+    "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
-      "grid-in",
-      "family:tw_gridin"
+      "family:tw_fraction_percent"
     ],
     "stimulus": {
       "type": "table",
@@ -408,33 +433,33 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Grade 9",
-          "Grade 10",
+          "Weekday",
+          "Weekend",
           "Total"
         ],
         "rows": [
           [
             "Left-handed",
-            "40",
-            "34",
-            "74"
+            "15",
+            "49",
+            "64"
           ],
           [
             "Right-handed",
-            "13",
-            "41",
-            "54"
+            "7",
+            "49",
+            "56"
           ],
           [
             "Total",
-            "53",
-            "75",
-            "128"
+            "22",
+            "98",
+            "120"
           ]
         ]
       }
     },
-    "answer_verification": "val=34"
+    "answer_verification": "val=15/64"
   },
   {
     "question_id": "psat89-math-two-way-tables-medium-b0007",
@@ -446,73 +471,73 @@
     "lesson_id": "psat89-math-two-way-tables-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 132 responses, approximately what percent of the “Grade 9” responses were “Tea”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18%",
-        "rationale": "Divide by the column total, not the row total."
-      },
-      {
-        "id": "B",
-        "text": "8%",
-        "rationale": "Divide by the column total, not the grand total."
-      },
-      {
-        "id": "C",
-        "text": "85%",
-        "rationale": "That is the percent that were “Coffee”."
-      },
-      {
-        "id": "D",
-        "text": "15%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "10/66 × 100 ≈ 15%.",
+    "prompt": "The table summarizes 97 visitors. If one visitor in the “Children” column is chosen at random, what is the probability that the visitor took no book?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.8405797101449275,
+      "accepted": [
+        "58/69"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.5979381443298969,
+          "note": "The visitor is chosen from the “Children” column alone, so divide by 69, not by 97."
+        },
+        {
+          "value": 0.8055555555555556,
+          "note": "This divides by the row total. The condition names the column."
+        },
+        {
+          "value": 0.15942028985507245,
+          "note": "This is the probability for the other row."
+        }
+      ]
+    },
+    "explanation": "Only the “Children” column counts: 58 of its 69. The probability is 58/69.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
-      "percent",
-      "family:tw_fraction_percent"
+      "probability",
+      "grid-in",
+      "family:ty_two_way"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Survey responses",
+        "caption": "Library visits",
         "headers": [
           "",
-          "Grade 9",
-          "Grade 10",
+          "Adults",
+          "Children",
           "Total"
         ],
         "rows": [
           [
-            "Coffee",
-            "56",
-            "19",
-            "75"
+            "Took a book",
+            "14",
+            "11",
+            "25"
           ],
           [
-            "Tea",
-            "10",
-            "47",
-            "57"
+            "Took none",
+            "14",
+            "58",
+            "72"
           ],
           [
             "Total",
-            "66",
-            "66",
-            "132"
+            "28",
+            "69",
+            "97"
           ]
         ]
       }
     },
-    "answer_verification": "10/66"
+    "answer_verification": "answer=58/69"
   },
   {
     "question_id": "psat89-math-two-way-tables-medium-b0008",
@@ -526,41 +551,42 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 94 responses, what fraction of the “Left-handed” responses were “Adults”?",
+    "prompt": "The table shows relative frequencies for 500 responses. How many responses were “Soccer” and “Students”?",
     "choices": [
       {
         "id": "A",
-        "text": "20/47",
-        "rationale": "Use the row total as the denominator, not the grand total."
-      },
-      {
-        "id": "B",
-        "text": "4/5",
-        "rationale": "That is the fraction of the column, not the row."
-      },
-      {
-        "id": "C",
-        "text": "8/9",
+        "text": "75",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "195",
+        "rationale": "That is the whole row."
+      },
+      {
+        "id": "C",
+        "text": "120",
+        "rationale": "That is the other cell in the row."
+      },
+      {
         "id": "D",
-        "text": "1/9",
-        "rationale": "That is the fraction that were “Students”."
+        "text": "15",
+        "rationale": "Multiply by the total 500, not 100."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "40 of the 45 “Left-handed” responses were “Adults”: 8/9.",
+    "correct_choice": "A",
+    "explanation": "0.15 × 500 = 75.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
-      "family:tw_fraction_percent"
+      "relative-frequency",
+      "family:tw_relative_freq"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Survey responses",
+        "caption": "Relative frequencies (n = 500)",
         "headers": [
           "",
           "Adults",
@@ -569,27 +595,27 @@
         ],
         "rows": [
           [
-            "Left-handed",
-            "40",
-            "5",
-            "45"
+            "Soccer",
+            "0.24",
+            "0.15",
+            "0.39"
           ],
           [
-            "Right-handed",
-            "10",
-            "39",
-            "49"
+            "Basketball",
+            "0.20",
+            "0.41",
+            "0.61"
           ],
           [
             "Total",
-            "50",
-            "44",
-            "94"
+            "0.44",
+            "0.56",
+            "1.00"
           ]
         ]
       }
     },
-    "answer_verification": "val=8/9"
+    "answer_verification": "0.24,0.15,0.2,0.41"
   },
   {
     "question_id": "psat89-math-two-way-tables-medium-b0009",
@@ -601,73 +627,41 @@
     "lesson_id": "psat89-math-two-way-tables-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multi_step_math",
     "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 100 responses. How many responses in total were “Grade 9”?",
+    "prompt": "Of the 86 morning classes and afternoon classes surveyed, 56 were morning classes. 47 of the morning classes and 9 of the afternoon classes attended the workshop. If one of the surveyed is chosen at random, what is the probability that it is one of the afternoon classes who attended the workshop?",
     "choices": [
       {
         "id": "A",
-        "text": "45",
-        "rationale": "That is a row total."
+        "text": "9/56",
+        "rationale": "That conditions on the condition, not the whole group."
       },
       {
         "id": "B",
-        "text": "35",
-        "rationale": "Correct."
+        "text": "3/10",
+        "rationale": "Divide by the grand total, not the afternoon classes total."
       },
       {
         "id": "C",
-        "text": "15",
-        "rationale": "That is one cell only."
+        "text": "9/86",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "65",
-        "rationale": "That is the other column."
+        "text": "28/43",
+        "rationale": "That counts the morning classes who attended the workshop as well."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Column total 0.35 × 100 = 35.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "9 of the 86 fit both conditions: 9/86.",
+    "estimated_time_seconds": 100,
     "tags": [
       "data",
       "table",
-      "relative-frequency",
-      "family:tw_relative_freq"
+      "build",
+      "family:tw_build"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Relative frequencies (n = 100)",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "0.15",
-            "0.30",
-            "0.45"
-          ],
-          [
-            "Basketball",
-            "0.20",
-            "0.35",
-            "0.55"
-          ],
-          [
-            "Total",
-            "0.35",
-            "0.65",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.15,0.3,0.2,0.35"
+    "answer_verification": "cells 47,9,9,21"
   },
   {
     "question_id": "psat89-math-two-way-tables-medium-b0010",
@@ -679,44 +673,48 @@
     "lesson_id": "psat89-math-two-way-tables-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 250 responses. How many responses were “Coffee” and “Grade 10”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "45",
-        "rationale": "That is the other cell in the row."
-      },
-      {
-        "id": "B",
-        "text": "70",
-        "rationale": "That is the whole row."
-      },
-      {
-        "id": "C",
-        "text": "25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "10",
-        "rationale": "Multiply by the total 250, not 100."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "0.10 × 250 = 25.",
+    "prompt": "The table shows relative frequencies for 400 responses. How many responses were “Cats” and “Grade 10”?",
+    "answer": {
+      "type": "numeric",
+      "value": 80,
+      "accepted": [
+        "80"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 180,
+          "note": "That is the other cell in the column."
+        },
+        {
+          "value": 20,
+          "note": "Multiply by the total 400, not 100."
+        },
+        {
+          "value": 140,
+          "note": "That is the whole row."
+        },
+        {
+          "value": 60,
+          "note": "That is the other cell in the row."
+        }
+      ]
+    },
+    "explanation": "0.20 × 400 = 80.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
       "relative-frequency",
-      "family:tw_relative_freq"
+      "grid-in",
+      "family:ty_tw_relative_freq"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Relative frequencies (n = 250)",
+        "caption": "Relative frequencies (n = 400)",
         "headers": [
           "",
           "Grade 9",
@@ -725,27 +723,27 @@
         ],
         "rows": [
           [
-            "Coffee",
-            "0.18",
-            "0.10",
-            "0.28"
+            "Cats",
+            "0.15",
+            "0.20",
+            "0.35"
           ],
           [
-            "Tea",
-            "0.14",
-            "0.58",
-            "0.72"
+            "Dogs",
+            "0.20",
+            "0.45",
+            "0.65"
           ],
           [
             "Total",
-            "0.32",
-            "0.68",
+            "0.35",
+            "0.65",
             "1.00"
           ]
         ]
       }
     },
-    "answer_verification": "0.18,0.1,0.14,0.58"
+    "answer_verification": "0.15,0.2,0.2,0.45"
   },
   {
     "question_id": "psat89-math-two-way-tables-medium-b0011",
@@ -759,31 +757,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "In the table of 129 responses, one value is missing. How many responses were “Cats” and “Evening”?",
+    "prompt": "In the table of 175 responses, one value is missing. How many responses were “Cats” and “Weekend”?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "That is the other cell in the column."
+        "text": "60",
+        "rationale": "That is the known cell in the row."
       },
       {
         "id": "B",
-        "text": "31",
+        "text": "11",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "71",
-        "rationale": "That is the row total; subtract the known cell."
+        "text": "53",
+        "rationale": "That is the other cell in the column."
       },
       {
         "id": "D",
-        "text": "40",
-        "rationale": "That is the known cell in the row."
+        "text": "71",
+        "rationale": "That is the row total; subtract the known cell."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Row total minus the known cell: 71 − 40 = 31 (check: column 31 + 21 = 52).",
+    "explanation": "Row total minus the known cell: 71 − 60 = 11 (check: column 11 + 53 = 64).",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
@@ -796,33 +794,33 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Morning",
-          "Evening",
+          "Weekday",
+          "Weekend",
           "Total"
         ],
         "rows": [
           [
             "Cats",
-            "40",
+            "60",
             "?",
             "71"
           ],
           [
             "Dogs",
-            "37",
-            "21",
-            "58"
+            "51",
+            "53",
+            "104"
           ],
           [
             "Total",
-            "77",
-            "52",
-            "129"
+            "111",
+            "64",
+            "175"
           ]
         ]
       }
     },
-    "answer_verification": "val=31"
+    "answer_verification": "val=11"
   },
   {
     "question_id": "psat89-math-two-way-tables-medium-b0012",
@@ -834,702 +832,33 @@
     "lesson_id": "psat89-math-two-way-tables-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 92 survey responses. How many responses were “Left-handed” and “Rural”?",
-    "answer": {
-      "type": "numeric",
-      "value": 13,
-      "accepted": [
-        "13"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Read the “Left-handed” row, “Rural” column: 13.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "grid-in",
-      "family:tw_gridin"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Urban",
-          "Rural",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Left-handed",
-            "15",
-            "13",
-            "28"
-          ],
-          [
-            "Right-handed",
-            "57",
-            "7",
-            "64"
-          ],
-          [
-            "Total",
-            "72",
-            "20",
-            "92"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=13"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0013",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 100 responses. How many responses in total were “Weekday”?",
+    "prompt": "The table shows 156 survey responses. If one response is chosen at random, what is the probability that it is in the “Fiction” row?",
     "choices": [
       {
         "id": "A",
-        "text": "25",
-        "rationale": "Correct."
+        "text": "1/12",
+        "rationale": "This uses only one cell (13), not the whole row."
       },
       {
         "id": "B",
-        "text": "32",
-        "rationale": "That is a row total."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "That is one cell only."
-      },
-      {
-        "id": "D",
-        "text": "75",
-        "rationale": "That is the other column."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Column total 0.25 × 100 = 25.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "relative-frequency",
-      "family:tw_relative_freq"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Relative frequencies (n = 100)",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Coffee",
-            "0.10",
-            "0.22",
-            "0.32"
-          ],
-          [
-            "Tea",
-            "0.15",
-            "0.53",
-            "0.68"
-          ],
-          [
-            "Total",
-            "0.25",
-            "0.75",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.1,0.22,0.15,0.53"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0014",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 400 responses. How many responses were “Soccer” and “Rural”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "176",
-        "rationale": "That is the whole row."
-      },
-      {
-        "id": "B",
-        "text": "20",
-        "rationale": "Multiply by the total 400, not 100."
-      },
-      {
-        "id": "C",
-        "text": "80",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "96",
-        "rationale": "That is the other cell in the row."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "0.20 × 400 = 80.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "relative-frequency",
-      "family:tw_relative_freq"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Relative frequencies (n = 400)",
-        "headers": [
-          "",
-          "Urban",
-          "Rural",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "0.24",
-            "0.20",
-            "0.44"
-          ],
-          [
-            "Basketball",
-            "0.25",
-            "0.31",
-            "0.56"
-          ],
-          [
-            "Total",
-            "0.49",
-            "0.51",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.24,0.2,0.25,0.31"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0015",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "In the table of 120 responses, one value is missing. How many responses were “Cats” and “Grade 10”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "36",
-        "rationale": "That is the known cell in the row."
-      },
-      {
-        "id": "B",
-        "text": "39",
-        "rationale": "That is the other cell in the column."
-      },
-      {
-        "id": "C",
-        "text": "38",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "74",
-        "rationale": "That is the row total; subtract the known cell."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Row total minus the known cell: 74 − 36 = 38 (check: column 38 + 39 = 77).",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Cats",
-            "36",
-            "?",
-            "74"
-          ],
-          [
-            "Dogs",
-            "7",
-            "39",
-            "46"
-          ],
-          [
-            "Total",
-            "43",
-            "77",
-            "120"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=38"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0016",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "According to the table of 208 responses, how many responses came from the “Rural” group?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50",
-        "rationale": "That is one cell, not the whole column."
-      },
-      {
-        "id": "B",
-        "text": "54",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "94",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "44",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Add down the column: 44 + 50 = 94.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Urban",
-          "Rural",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Fiction",
-            "60",
-            "44",
-            "104"
-          ],
-          [
-            "Nonfiction",
-            "54",
-            "50",
-            "104"
-          ],
-          [
-            "Total",
-            "114",
-            "94",
-            "208"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=94"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0017",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "In the table of 95 responses, one value is missing. How many responses were “Soccer” and “Grade 10”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "23",
-        "rationale": "That is the other cell in the column."
-      },
-      {
-        "id": "B",
-        "text": "63",
-        "rationale": "That is the row total; subtract the known cell."
-      },
-      {
-        "id": "C",
-        "text": "25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "38",
-        "rationale": "That is the known cell in the row."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Row total minus the known cell: 63 − 38 = 25 (check: column 25 + 23 = 48).",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "38",
-            "?",
-            "63"
-          ],
-          [
-            "Basketball",
-            "9",
-            "23",
-            "32"
-          ],
-          [
-            "Total",
-            "47",
-            "48",
-            "95"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=25"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0018",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "Based on the table of 86 responses, which statement correctly compares the two “Grade 9”/“Grade 10” groups?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A “Grade 9” response is more likely than a “Grade 10” response to be “Fiction”.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "A “Grade 9” response is more likely to be “Fiction” because the “Grade 9” column has more responses.",
-        "rationale": "Likelihood depends on the proportion within the group, not the group's size."
-      },
-      {
-        "id": "C",
-        "text": "The two groups are equally likely to be “Fiction”.",
-        "rationale": "The proportions differ."
-      },
-      {
-        "id": "D",
-        "text": "A “Grade 10” response is more likely than a “Grade 9” response to be “Fiction”.",
-        "rationale": "Compare proportions: 27/32 ≈ 0.84 vs 28/54 ≈ 0.52."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "P(Fiction | Grade 9) = 27/32 ≈ 0.84 and P(Fiction | Grade 10) = 28/54 ≈ 0.52; the larger is “Grade 9”.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:tw_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Fiction",
-            "27",
-            "28",
-            "55"
-          ],
-          [
-            "Nonfiction",
-            "5",
-            "26",
-            "31"
-          ],
-          [
-            "Total",
-            "32",
-            "54",
-            "86"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.844 vs 0.519"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0019",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 100 survey responses. If one response is selected at random, what is the probability that it is “Dogs”?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.42,
-      "accepted": [
-        "21/50",
-        "0.42"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "(10 + 32)/100 = 21/50.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "grid-in",
-      "family:tw_gridin"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Cats",
-            "31",
-            "27",
-            "58"
-          ],
-          [
-            "Dogs",
-            "10",
-            "32",
-            "42"
-          ],
-          [
-            "Total",
-            "41",
-            "59",
-            "100"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=21/50"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0020",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "According to the table of 122 responses, how many responses came from the “Grade 10” group?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "30",
-        "rationale": "That is one cell, not the whole column."
-      },
-      {
-        "id": "B",
-        "text": "58",
-        "rationale": "That is the other column."
-      },
-      {
-        "id": "C",
-        "text": "64",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "51",
-        "rationale": "That is a row total."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Add down the column: 34 + 30 = 64.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Fiction",
-            "37",
-            "34",
-            "71"
-          ],
-          [
-            "Nonfiction",
-            "21",
-            "30",
-            "51"
-          ],
-          [
-            "Total",
-            "58",
-            "64",
-            "122"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=64"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0021",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 84 survey responses. If one response is chosen at random, what is the probability that it is both “Left-handed” and “Urban”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7/20",
-        "rationale": "This conditions on the column instead of the grand total."
-      },
-      {
-        "id": "B",
-        "text": "1/6",
+        "text": "41/156",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "47/84",
-        "rationale": "This is the whole row, not the single cell."
+        "text": "41/115",
+        "rationale": "Divide by the grand total, not the other row."
       },
       {
         "id": "D",
-        "text": "14/47",
-        "rationale": "This conditions on the row instead of using the grand total."
+        "text": "115/156",
+        "rationale": "This is the probability of the other row."
       }
     ],
     "correct_choice": "B",
-    "explanation": "That single cell holds 14 of the 84 responses: 1/6.",
+    "explanation": "The “Fiction” row totals 13 + 28 = 41 of 156: 41/156.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -1549,107 +878,30 @@
         ],
         "rows": [
           [
-            "Left-handed",
-            "14",
-            "33",
-            "47"
+            "Fiction",
+            "13",
+            "28",
+            "41"
           ],
           [
-            "Right-handed",
-            "26",
-            "11",
-            "37"
-          ],
-          [
-            "Total",
-            "40",
-            "44",
-            "84"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=1/6"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0022",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "According to the table of 145 responses, how many responses in all were “Soccer”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "75",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "43",
-        "rationale": "That is a column total."
-      },
-      {
-        "id": "C",
-        "text": "32",
-        "rationale": "That is one cell, not the whole row."
-      },
-      {
-        "id": "D",
-        "text": "70",
-        "rationale": "That is the other row."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Add across the row: 32 + 43 = 75.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Urban",
-          "Rural",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "32",
-            "43",
-            "75"
-          ],
-          [
-            "Basketball",
-            "11",
+            "Nonfiction",
+            "56",
             "59",
-            "70"
+            "115"
           ],
           [
             "Total",
-            "43",
-            "102",
-            "145"
+            "69",
+            "87",
+            "156"
           ]
         ]
       }
     },
-    "answer_verification": "val=75"
+    "answer_verification": "P=41/156"
   },
   {
-    "question_id": "psat89-math-two-way-tables-medium-b0023",
+    "question_id": "psat89-math-two-way-tables-medium-b0013",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -1660,109 +912,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 125 responses, approximately what percent of the “Grade 9” responses were “Basketball”?",
+    "prompt": "The table shows relative frequencies for 500 responses. How many responses in total were “Morning”?",
     "choices": [
       {
         "id": "A",
-        "text": "48%",
-        "rationale": "Divide by the column total, not the grand total."
-      },
-      {
-        "id": "B",
-        "text": "91%",
-        "rationale": "Divide by the column total, not the row total."
-      },
-      {
-        "id": "C",
-        "text": "43%",
-        "rationale": "That is the percent that were “Soccer”."
-      },
-      {
-        "id": "D",
-        "text": "57%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "60/105 × 100 ≈ 57%.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "percent",
-      "family:tw_fraction_percent"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "45",
-            "14",
-            "59"
-          ],
-          [
-            "Basketball",
-            "60",
-            "6",
-            "66"
-          ],
-          [
-            "Total",
-            "105",
-            "20",
-            "125"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "60/105"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0024",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 400 responses. How many responses were “Cats” and “Evening”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "48",
+        "text": "195",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Multiply by the total 400, not 100."
+        "text": "180",
+        "rationale": "That is a row total."
       },
       {
         "id": "C",
-        "text": "144",
-        "rationale": "That is the whole row."
+        "text": "305",
+        "rationale": "That is the other column."
       },
       {
         "id": "D",
-        "text": "96",
-        "rationale": "That is the other cell in the row."
+        "text": "120",
+        "rationale": "That is one cell only."
       }
     ],
     "correct_choice": "A",
-    "explanation": "0.12 × 400 = 48.",
+    "explanation": "Column total 0.39 × 500 = 195.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -1773,7 +947,7 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Relative frequencies (n = 400)",
+        "caption": "Relative frequencies (n = 500)",
         "headers": [
           "",
           "Morning",
@@ -1782,13 +956,13 @@
         ],
         "rows": [
           [
-            "Cats",
+            "Fiction",
             "0.24",
             "0.12",
             "0.36"
           ],
           [
-            "Dogs",
+            "Nonfiction",
             "0.15",
             "0.49",
             "0.64"
@@ -1805,7 +979,7 @@
     "answer_verification": "0.24,0.12,0.15,0.49"
   },
   {
-    "question_id": "psat89-math-two-way-tables-medium-b0025",
+    "question_id": "psat89-math-two-way-tables-medium-b0014",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -1816,151 +990,74 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 98 responses, which statement correctly compares the two “Grade 9”/“Grade 10” groups?",
+    "prompt": "The table shows relative frequencies for 400 responses. How many responses were “Coffee” and “Rural”?",
     "choices": [
       {
         "id": "A",
-        "text": "A “Grade 10” response is more likely than a “Grade 9” response to be “Cats”.",
+        "text": "60",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "A “Grade 9” response is more likely than a “Grade 10” response to be “Cats”.",
-        "rationale": "Compare proportions: 8/56 ≈ 0.14 vs 8/42 ≈ 0.19."
+        "text": "80",
+        "rationale": "That is the other cell in the row."
       },
       {
         "id": "C",
-        "text": "The two groups are equally likely to be “Cats”.",
-        "rationale": "The proportions differ."
+        "text": "140",
+        "rationale": "That is the whole row."
       },
       {
         "id": "D",
-        "text": "A “Grade 10” response is more likely to be “Cats” because the “Grade 10” column has more responses.",
-        "rationale": "Likelihood depends on the proportion within the group, not the group's size."
+        "text": "15",
+        "rationale": "Multiply by the total 400, not 100."
       }
     ],
     "correct_choice": "A",
-    "explanation": "P(Cats | Grade 9) = 8/56 ≈ 0.14 and P(Cats | Grade 10) = 8/42 ≈ 0.19; the larger is “Grade 10”.",
-    "estimated_time_seconds": 100,
+    "explanation": "0.15 × 400 = 60.",
+    "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
-      "compare",
-      "family:tw_compare"
+      "relative-frequency",
+      "family:tw_relative_freq"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Survey responses",
+        "caption": "Relative frequencies (n = 400)",
         "headers": [
           "",
-          "Grade 9",
-          "Grade 10",
+          "Urban",
+          "Rural",
           "Total"
         ],
         "rows": [
           [
-            "Cats",
-            "8",
-            "8",
-            "16"
+            "Coffee",
+            "0.20",
+            "0.15",
+            "0.35"
           ],
           [
-            "Dogs",
-            "48",
-            "34",
-            "82"
+            "Tea",
+            "0.10",
+            "0.55",
+            "0.65"
           ],
           [
             "Total",
-            "56",
-            "42",
-            "98"
+            "0.30",
+            "0.70",
+            "1.00"
           ]
         ]
       }
     },
-    "answer_verification": "0.143 vs 0.190"
+    "answer_verification": "0.2,0.15,0.1,0.55"
   },
   {
-    "question_id": "psat89-math-two-way-tables-medium-b0026",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "According to the table of 138 responses, how many responses came from the “Students” group?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "77",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "39",
-        "rationale": "That is one cell, not the whole column."
-      },
-      {
-        "id": "C",
-        "text": "84",
-        "rationale": "That is a row total."
-      },
-      {
-        "id": "D",
-        "text": "61",
-        "rationale": "That is the other column."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Add down the column: 38 + 39 = 77.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Adults",
-          "Students",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "16",
-            "38",
-            "54"
-          ],
-          [
-            "Basketball",
-            "45",
-            "39",
-            "84"
-          ],
-          [
-            "Total",
-            "61",
-            "77",
-            "138"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=77"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0027",
+    "question_id": "psat89-math-two-way-tables-medium-b0015",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -1971,59 +1068,74 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "conditional_probability",
-    "prompt": "The table shows 169 survey responses. If one response is selected at random, what is the probability that it is “Basketball”?",
+    "prompt": "The table summarizes 185 customers. If one customer in the “Members” column is chosen at random, what is the probability that the customer ordered soup?",
     "answer": {
       "type": "numeric",
-      "value": 0.48520710059171596,
+      "value": 0.6785714285714286,
       "accepted": [
-        "82/169"
+        "19/28"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.3081081081081081,
+          "note": "The customer is chosen from the “Members” column alone, so divide by 84, not by 185."
+        },
+        {
+          "value": 0.5428571428571428,
+          "note": "This divides by the row total. The condition names the column."
+        },
+        {
+          "value": 0.32142857142857145,
+          "note": "This is the probability for the other row."
+        }
+      ]
     },
-    "explanation": "(25 + 57)/169 = 82/169.",
-    "estimated_time_seconds": 85,
+    "explanation": "Only the “Members” column counts: 57 of its 84. The probability is 57/84 = 19/28.",
+    "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
+      "probability",
       "grid-in",
-      "family:tw_gridin"
+      "family:ty_two_way"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Survey responses",
+        "caption": "Lunch orders",
         "headers": [
           "",
-          "Weekday",
-          "Weekend",
+          "Members",
+          "Guests",
           "Total"
         ],
         "rows": [
           [
-            "Soccer",
+            "Soup",
             "57",
-            "30",
-            "87"
+            "48",
+            "105"
           ],
           [
-            "Basketball",
-            "25",
-            "57",
-            "82"
+            "Salad",
+            "27",
+            "53",
+            "80"
           ],
           [
             "Total",
-            "82",
-            "87",
-            "169"
+            "84",
+            "101",
+            "185"
           ]
         ]
       }
     },
-    "answer_verification": "val=82/169"
+    "answer_verification": "answer=19/28"
   },
   {
-    "question_id": "psat89-math-two-way-tables-medium-b0028",
+    "question_id": "psat89-math-two-way-tables-medium-b0016",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -2034,113 +1146,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "According to the table of 137 responses, how many responses in all were “Fiction”?",
+    "prompt": "Based on the table of 140 responses, which statement correctly compares the two “Morning”/“Evening” groups?",
     "choices": [
       {
         "id": "A",
-        "text": "50",
-        "rationale": "That is one cell, not the whole row."
+        "text": "A “Morning” response is more likely to be “Coffee” because the “Morning” column has more responses.",
+        "rationale": "Likelihood depends on the proportion within the group, not the group's size."
       },
       {
         "id": "B",
-        "text": "36",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "The two groups are equally likely to be “Coffee”.",
+        "rationale": "The proportions differ."
       },
       {
         "id": "C",
-        "text": "62",
-        "rationale": "That is the other row."
+        "text": "A “Morning” response is more likely than a “Evening” response to be “Coffee”.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "75",
-        "rationale": "Correct."
+        "text": "A “Evening” response is more likely than a “Morning” response to be “Coffee”.",
+        "rationale": "Compare proportions: 58/78 ≈ 0.74 vs 33/62 ≈ 0.53."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Add across the row: 50 + 25 = 75.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "P(Coffee | Morning) = 58/78 ≈ 0.74 and P(Coffee | Evening) = 33/62 ≈ 0.53; the larger is “Morning”.",
+    "estimated_time_seconds": 100,
     "tags": [
       "data",
       "table",
-      "family:tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Fiction",
-            "50",
-            "25",
-            "75"
-          ],
-          [
-            "Nonfiction",
-            "43",
-            "19",
-            "62"
-          ],
-          [
-            "Total",
-            "93",
-            "44",
-            "137"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=75"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0029",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "In the table of 102 responses, one value is missing. How many responses were “Bus” and “Evening”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "32",
-        "rationale": "That is the row total; subtract the known cell."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "That is the known cell in the row."
-      },
-      {
-        "id": "C",
-        "text": "54",
-        "rationale": "That is the other cell in the column."
-      },
-      {
-        "id": "D",
-        "text": "26",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Row total minus the known cell: 32 − 6 = 26 (check: column 26 + 54 = 80).",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_count"
+      "compare",
+      "family:tw_compare"
     ],
     "stimulus": {
       "type": "table",
@@ -2154,231 +1190,30 @@
         ],
         "rows": [
           [
-            "Bus",
-            "6",
-            "?",
-            "32"
+            "Coffee",
+            "58",
+            "33",
+            "91"
           ],
           [
-            "Bike",
-            "16",
-            "54",
-            "70"
+            "Tea",
+            "20",
+            "29",
+            "49"
           ],
           [
             "Total",
-            "22",
-            "80",
-            "102"
+            "78",
+            "62",
+            "140"
           ]
         ]
       }
     },
-    "answer_verification": "val=26"
+    "answer_verification": "0.744 vs 0.532"
   },
   {
-    "question_id": "psat89-math-two-way-tables-medium-b0030",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "conditional_probability",
-    "prompt": "Of the 75 morning classes and afternoon classes surveyed, 60 were morning classes. 18 of the morning classes and 7 of the afternoon classes were adopted. How many of the afternoon classes did NOT meet the condition (were adopted)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "That is all the afternoon classes."
-      },
-      {
-        "id": "B",
-        "text": "42",
-        "rationale": "That is the number of morning classes who did not."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "That is the number of afternoon classes who did."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Afternoon classes: 75 − 60 = 15; of those, 7 did, so 15 − 7 = 8 did not.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "build",
-      "family:tw_build"
-    ],
-    "answer_verification": "cells 18,42,7,8"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0031",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "conditional_probability",
-    "prompt": "Of the 124 seniors and juniors surveyed, 44 were seniors. 13 of the seniors and 40 of the juniors were full. If one of the surveyed is chosen at random, what is the probability that it is one of the juniors who were full?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/2",
-        "rationale": "Divide by the grand total, not the juniors total."
-      },
-      {
-        "id": "B",
-        "text": "40/53",
-        "rationale": "That conditions on the condition, not the whole group."
-      },
-      {
-        "id": "C",
-        "text": "53/124",
-        "rationale": "That counts the seniors who were full as well."
-      },
-      {
-        "id": "D",
-        "text": "10/31",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "40 of the 124 fit both conditions: 10/31.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "build",
-      "family:tw_build"
-    ],
-    "answer_verification": "cells 13,31,40,40"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0032",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "conditional_probability",
-    "prompt": "Of the 130 employees and managers surveyed, 57 were employees. 34 of the employees and 60 of the managers were full. How many of the managers did NOT meet the condition (were full)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "73",
-        "rationale": "That is all the managers."
-      },
-      {
-        "id": "B",
-        "text": "23",
-        "rationale": "That is the number of employees who did not."
-      },
-      {
-        "id": "C",
-        "text": "60",
-        "rationale": "That is the number of managers who did."
-      },
-      {
-        "id": "D",
-        "text": "13",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Managers: 130 − 57 = 73; of those, 60 did, so 73 − 60 = 13 did not.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "build",
-      "family:tw_build"
-    ],
-    "answer_verification": "cells 34,23,60,13"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0033",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 137 survey responses. If one response is selected at random, what is the probability that it is “Bike”?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.6934306569343066,
-      "accepted": [
-        "95/137"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "(53 + 42)/137 = 95/137.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "grid-in",
-      "family:tw_gridin"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Bus",
-            "8",
-            "34",
-            "42"
-          ],
-          [
-            "Bike",
-            "53",
-            "42",
-            "95"
-          ],
-          [
-            "Total",
-            "61",
-            "76",
-            "137"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=95/137"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0034",
+    "question_id": "psat89-math-two-way-tables-medium-b0017",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -2389,191 +1224,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 150 responses, which statement correctly compares the two “Urban”/“Rural” groups?",
+    "prompt": "Based on the table of 174 responses, approximately what percent of the “Weekday” responses were “Right-handed”?",
     "choices": [
       {
         "id": "A",
-        "text": "A “Urban” response is more likely than a “Rural” response to be “Soccer”.",
-        "rationale": "Correct."
+        "text": "54%",
+        "rationale": "Divide by the column total, not the row total."
       },
       {
         "id": "B",
-        "text": "A “Rural” response is more likely than a “Urban” response to be “Soccer”.",
-        "rationale": "Compare proportions: 24/63 ≈ 0.38 vs 30/87 ≈ 0.34."
+        "text": "48%",
+        "rationale": "That is the percent that were “Left-handed”."
       },
       {
         "id": "C",
-        "text": "The two groups are equally likely to be “Soccer”.",
-        "rationale": "The proportions differ."
+        "text": "25%",
+        "rationale": "Divide by the column total, not the grand total."
       },
       {
         "id": "D",
-        "text": "A “Urban” response is more likely to be “Soccer” because the “Urban” column has more responses.",
-        "rationale": "Likelihood depends on the proportion within the group, not the group's size."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "P(Soccer | Urban) = 24/63 ≈ 0.38 and P(Soccer | Rural) = 30/87 ≈ 0.34; the larger is “Urban”.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:tw_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Urban",
-          "Rural",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "24",
-            "30",
-            "54"
-          ],
-          [
-            "Basketball",
-            "39",
-            "57",
-            "96"
-          ],
-          [
-            "Total",
-            "63",
-            "87",
-            "150"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.381 vs 0.345"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0035",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 156 survey responses. If one response is chosen at random, what is the probability that it is both “Bus” and “Grade 9”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21/74",
-        "rationale": "This conditions on the row instead of using the grand total."
-      },
-      {
-        "id": "B",
-        "text": "21/61",
-        "rationale": "This conditions on the column instead of the grand total."
-      },
-      {
-        "id": "C",
-        "text": "7/52",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "37/78",
-        "rationale": "This is the whole row, not the single cell."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "That single cell holds 21 of the 156 responses: 7/52.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "probability",
-      "table",
-      "family:tw_probability"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Bus",
-            "21",
-            "53",
-            "74"
-          ],
-          [
-            "Bike",
-            "40",
-            "42",
-            "82"
-          ],
-          [
-            "Total",
-            "61",
-            "95",
-            "156"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=7/52"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0036",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "Based on the table of 98 responses, what fraction of the “Bus” responses were “Weekday”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4/9",
-        "rationale": "That is the fraction of the column, not the row."
-      },
-      {
-        "id": "B",
-        "text": "12/49",
-        "rationale": "Use the row total as the denominator, not the grand total."
-      },
-      {
-        "id": "C",
-        "text": "19/43",
-        "rationale": "That is the fraction that were “Weekend”."
-      },
-      {
-        "id": "D",
-        "text": "24/43",
+        "text": "52%",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "24 of the 43 “Bus” responses were “Weekday”: 24/43.",
+    "explanation": "44/84 × 100 ≈ 52%.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
+      "percent",
       "family:tw_fraction_percent"
     ],
     "stimulus": {
@@ -2588,30 +1268,30 @@
         ],
         "rows": [
           [
-            "Bus",
-            "24",
-            "19",
-            "43"
+            "Left-handed",
+            "40",
+            "52",
+            "92"
           ],
           [
-            "Bike",
-            "30",
-            "25",
-            "55"
+            "Right-handed",
+            "44",
+            "38",
+            "82"
           ],
           [
             "Total",
-            "54",
-            "44",
-            "98"
+            "84",
+            "90",
+            "174"
           ]
         ]
       }
     },
-    "answer_verification": "val=24/43"
+    "answer_verification": "44/84"
   },
   {
-    "question_id": "psat89-math-two-way-tables-medium-b0037",
+    "question_id": "psat89-math-two-way-tables-medium-b0018",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -2622,105 +1302,78 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "conditional_probability",
-    "prompt": "The table shows 173 survey responses. If one response is selected at random, what is the probability that it is “Dogs”?",
+    "prompt": "The table shows relative frequencies for 250 responses. How many responses were “Bus” and “Grade 10”?",
     "answer": {
       "type": "numeric",
-      "value": 0.3872832369942196,
+      "value": 50,
       "accepted": [
-        "67/173"
+        "50"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 105,
+          "note": "That is the other cell in the column."
+        },
+        {
+          "value": 20,
+          "note": "Multiply by the total 250, not 100."
+        },
+        {
+          "value": 110,
+          "note": "That is the whole row."
+        },
+        {
+          "value": 60,
+          "note": "That is the other cell in the row."
+        }
+      ]
     },
-    "explanation": "(53 + 14)/173 = 67/173.",
-    "estimated_time_seconds": 85,
+    "explanation": "0.20 × 250 = 50.",
+    "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
+      "relative-frequency",
       "grid-in",
-      "family:tw_gridin"
+      "family:ty_tw_relative_freq"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Survey responses",
+        "caption": "Relative frequencies (n = 250)",
         "headers": [
           "",
-          "Urban",
-          "Rural",
+          "Grade 9",
+          "Grade 10",
           "Total"
         ],
         "rows": [
           [
-            "Cats",
-            "57",
-            "49",
-            "106"
+            "Bus",
+            "0.24",
+            "0.20",
+            "0.44"
           ],
           [
-            "Dogs",
-            "53",
-            "14",
-            "67"
+            "Bike",
+            "0.14",
+            "0.42",
+            "0.56"
           ],
           [
             "Total",
-            "110",
-            "63",
-            "173"
+            "0.38",
+            "0.62",
+            "1.00"
           ]
         ]
       }
     },
-    "answer_verification": "val=67/173"
+    "answer_verification": "0.24,0.2,0.14,0.42"
   },
   {
-    "question_id": "psat89-math-two-way-tables-medium-b0038",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "conditional_probability",
-    "prompt": "Of the 142 employees and managers surveyed, 85 were employees. 48 of the employees and 52 of the managers attended the workshop. How many of the managers did NOT meet the condition (attended the workshop)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "57",
-        "rationale": "That is all the managers."
-      },
-      {
-        "id": "B",
-        "text": "52",
-        "rationale": "That is the number of managers who did."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "37",
-        "rationale": "That is the number of employees who did not."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Managers: 142 − 85 = 57; of those, 52 did, so 57 − 52 = 5 did not.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "build",
-      "family:tw_build"
-    ],
-    "answer_verification": "cells 48,37,52,5"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0039",
+    "question_id": "psat89-math-two-way-tables-medium-b0019",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -2731,37 +1384,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 140 responses, which statement correctly compares the two “Adults”/“Students” groups?",
+    "prompt": "Based on the table of 130 responses, approximately what percent of the “Adults” responses were “Tea”?",
     "choices": [
       {
         "id": "A",
-        "text": "A “Adults” response is more likely to be “Coffee” because the “Adults” column has more responses.",
-        "rationale": "Likelihood depends on the proportion within the group, not the group's size."
+        "text": "30%",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "A “Students” response is more likely than a “Adults” response to be “Coffee”.",
-        "rationale": "Compare proportions: 19/64 ≈ 0.30 vs 16/76 ≈ 0.21."
+        "text": "19%",
+        "rationale": "Divide by the column total, not the grand total."
       },
       {
         "id": "C",
-        "text": "The two groups are equally likely to be “Coffee”.",
-        "rationale": "The proportions differ."
+        "text": "66%",
+        "rationale": "Divide by the column total, not the row total."
       },
       {
         "id": "D",
-        "text": "A “Adults” response is more likely than a “Students” response to be “Coffee”.",
-        "rationale": "Correct."
+        "text": "70%",
+        "rationale": "That is the percent that were “Coffee”."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(Coffee | Adults) = 19/64 ≈ 0.30 and P(Coffee | Students) = 16/76 ≈ 0.21; the larger is “Adults”.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "25/83 × 100 ≈ 30%.",
+    "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
-      "compare",
-      "family:tw_compare"
+      "percent",
+      "family:tw_fraction_percent"
     ],
     "stimulus": {
       "type": "table",
@@ -2776,88 +1429,25 @@
         "rows": [
           [
             "Coffee",
-            "19",
-            "16",
-            "35"
+            "58",
+            "34",
+            "92"
           ],
           [
             "Tea",
-            "45",
-            "60",
-            "105"
+            "25",
+            "13",
+            "38"
           ],
           [
             "Total",
-            "64",
-            "76",
-            "140"
+            "83",
+            "47",
+            "130"
           ]
         ]
       }
     },
-    "answer_verification": "0.297 vs 0.211"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-medium-b0040",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 204 survey responses. How many responses were “Soccer” and “Weekend”?",
-    "answer": {
-      "type": "numeric",
-      "value": 55,
-      "accepted": [
-        "55"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Read the “Soccer” row, “Weekend” column: 55.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "grid-in",
-      "family:tw_gridin"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "52",
-            "55",
-            "107"
-          ],
-          [
-            "Basketball",
-            "43",
-            "54",
-            "97"
-          ],
-          [
-            "Total",
-            "95",
-            "109",
-            "204"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=55"
+    "answer_verification": "25/83"
   }
 ]

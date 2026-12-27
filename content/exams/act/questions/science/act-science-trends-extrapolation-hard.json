@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extrapolation",
-    "prompt": "Suppose the trend between 10 km/h and 12 km/h continued at the same rate. The heart rate at a speed of 14 km/h would be closest to:",
+    "prompt": "Suppose the trend between 25 min and 30 min continued at the same rate. The temperature of the water at a time of 35 min would be closest to:",
     "choices": [
       {
         "id": "A",
-        "text": "179 beats/min",
+        "text": "27.1 °C",
         "rationale": "This adds only half of the last change; the step size is the same as before."
       },
       {
         "id": "B",
-        "text": "171 beats/min",
-        "rationale": "This assumes no further change, but the trend continues."
+        "text": "25.5 °C",
+        "rationale": "Correct. The last change was −3.2; adding it again to 28.7 gives 25.5."
       },
       {
         "id": "C",
-        "text": "187 beats/min",
-        "rationale": "Correct. The last change was 16; adding it again to 171 gives 187."
+        "text": "between 28.7 °C and 31.9 °C",
+        "rationale": "This stays inside the measured range, but the trend carries the next value beyond the last row."
       },
       {
         "id": "D",
-        "text": "between 155 beats/min and 171 beats/min",
-        "rationale": "This stays inside the measured range, but the trend carries the next value beyond the last row."
+        "text": "28.7 °C",
+        "rationale": "This assumes no further change, but the trend continues."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The change between 10 km/h and 12 km/h is 171 − 155 = 16. One more step of 2 km/h adds the same change: 171 + (16) = 187 beats/min.",
+    "correct_choice": "B",
+    "explanation": "The change between 25 min and 30 min is 28.7 − 31.9 = −3.2. One more step of 5 min adds the same change: 28.7 + (−3.2) = 25.5 °C.",
     "estimated_time_seconds": 80,
     "tags": [
       "science",
@@ -45,38 +45,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Exercise Intensity and Heart Rate",
+      "title": "Cooling Curve",
       "table": {
-        "caption": "Table 1. Heart rate of a volunteer walking or running on a treadmill at several speeds.",
+        "caption": "Table 1. Temperature of hot water in an open cup at several times after pouring.",
         "headers": [
-          "Treadmill speed (km/h)",
-          "Heart rate (beats/min)"
+          "Time since pouring (min)",
+          "Water temperature (°C)"
         ],
         "rows": [
           [
-            "4",
-            "105"
-          ],
-          [
-            "6",
-            "122"
-          ],
-          [
-            "8",
-            "138"
+            "5",
+            "68.7"
           ],
           [
             "10",
-            "155"
+            "53.7"
           ],
           [
-            "12",
-            "171"
+            "15",
+            "43.6"
+          ],
+          [
+            "20",
+            "36.7"
+          ],
+          [
+            "25",
+            "31.9"
+          ],
+          [
+            "30",
+            "28.7"
           ]
         ]
       }
     },
-    "answer_verification": "science:extrap;x=14;col=1"
+    "answer_verification": "science:extrap;x=35;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q02",
@@ -90,31 +94,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "series_crossing",
-    "prompt": "According to Table 1, in which year were leopard frog count and bullfrog count most nearly equal?",
+    "prompt": "Based on Table 1, the two values in the table were closest to each other in which year?",
     "choices": [
       {
         "id": "A",
-        "text": "2021",
-        "rationale": "In 2021 the gap is 77, larger than in 2023."
+        "text": "2014",
+        "rationale": "Correct. In 2014 the values are 83 and 81, a gap of only 2."
       },
       {
         "id": "B",
-        "text": "2024",
-        "rationale": "In 2024 the gap is 34, larger than in 2023."
+        "text": "2013",
+        "rationale": "In 2013 the gap is 23, larger than in 2014."
       },
       {
         "id": "C",
-        "text": "2023",
-        "rationale": "Correct. In 2023 the values are 143 and 140, a gap of only 3."
+        "text": "2015",
+        "rationale": "In 2015 the gap is 19, larger than in 2014."
       },
       {
         "id": "D",
-        "text": "2022",
-        "rationale": "In 2022 the gap is 40, larger than in 2023."
+        "text": "2012",
+        "rationale": "In 2012 the gap is 44, larger than in 2014."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Find the difference between the two columns in each row; the smallest difference, 3, is in 2023.",
+    "correct_choice": "A",
+    "explanation": "Find the difference between the two columns in each row; the smallest difference, 2, is in 2014.",
     "estimated_time_seconds": 75,
     "tags": [
       "science",
@@ -124,49 +128,39 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Two Frog Species",
+      "title": "Native and Invasive Plants",
       "table": {
-        "caption": "Table 1. Counts of two frog species in a pond in the years after bullfrogs first appeared there.",
+        "caption": "Table 1. Stems of a native grass and of an invasive knapweed counted in a 1 m² plot each summer.",
         "headers": [
           "Year",
-          "Leopard frogs",
-          "Bullfrogs"
+          "Native grass stems",
+          "Knapweed stems"
         ],
         "rows": [
           [
-            "2018",
-            "213",
-            "25"
+            "2011",
+            "110",
+            "45"
           ],
           [
-            "2019",
-            "199",
-            "48"
+            "2012",
+            "101",
+            "57"
           ],
           [
-            "2020",
-            "185",
-            "71"
+            "2013",
+            "92",
+            "69"
           ],
           [
-            "2021",
-            "171",
-            "94"
+            "2014",
+            "83",
+            "81"
           ],
           [
-            "2022",
-            "157",
-            "117"
-          ],
-          [
-            "2023",
-            "143",
-            "140"
-          ],
-          [
-            "2024",
-            "129",
-            "163"
+            "2015",
+            "74",
+            "93"
           ]
         ]
       }
@@ -185,31 +179,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extrapolation",
-    "prompt": "If the rate of change shown in the last two rows of Table 1 continued, at approximately what altitude would the boiling point of the water fall to 82.9 °C?",
+    "prompt": "Assume the chirping rate continues to change at the same rate as between 27 °C and 30 °C. It would first reach 279 chirps/min at approximately what temperature?",
     "choices": [
       {
         "id": "A",
-        "text": "4500 m",
-        "rationale": "After 3 steps the value would be 84.6, not 82.9."
+        "text": "45 °C",
+        "rationale": "After 5 steps the value would be 301, not 279."
       },
       {
         "id": "B",
-        "text": "It would never fall to 82.9 °C if the trend continued",
-        "rationale": "Continuing the change of −1.7 per step reaches 82.9 after 4 steps."
+        "text": "It would never reach 279 chirps/min if the trend continued",
+        "rationale": "Continuing the change of 22 per step reaches 279 after 4 steps."
       },
       {
         "id": "C",
-        "text": "5000 m",
-        "rationale": "Correct. Each step of 500 m changes the value by −1.7; 4 more steps are needed to go from 89.7 to 82.9."
+        "text": "39 °C",
+        "rationale": "After 3 steps the value would be 257, not 279."
       },
       {
         "id": "D",
-        "text": "5500 m",
-        "rationale": "After 5 steps the value would be 81.2, not 82.9."
+        "text": "42 °C",
+        "rationale": "Correct. Each step of 3 °C changes the value by 22; 4 more steps are needed to go from 191 to 279."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The last change is −1.7 per 500 m. From 89.7, reaching 82.9 takes (82.9 − 89.7) ÷ (−1.7) = 4 steps, so altitude ≈ 5000 m.",
+    "correct_choice": "D",
+    "explanation": "The last change is 22 per 3 °C. From 191, reaching 279 takes (279 − 191) ÷ (22) = 4 steps, so temperature ≈ 42 °C.",
     "estimated_time_seconds": 90,
     "tags": [
       "science",
@@ -219,38 +213,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Altitude and Boiling Point",
+      "title": "Temperature and Cricket Chirps",
       "table": {
-        "caption": "Table 1. Boiling point of water measured at several altitudes.",
+        "caption": "Table 1. Number of chirps per minute made by a cricket at several air temperatures.",
         "headers": [
-          "Altitude (m)",
-          "Boiling point (°C)"
+          "Air temperature (°C)",
+          "Chirps per minute (chirps/min)"
         ],
         "rows": [
           [
-            "1000",
-            "96.6"
+            "15",
+            "82"
           ],
           [
-            "1500",
-            "94.8"
+            "18",
+            "104"
           ],
           [
-            "2000",
-            "93.1"
+            "21",
+            "126"
           ],
           [
-            "2500",
-            "91.4"
+            "24",
+            "147"
           ],
           [
-            "3000",
-            "89.7"
+            "27",
+            "169"
+          ],
+          [
+            "30",
+            "191"
           ]
         ]
       }
     },
-    "answer_verification": "science:reach;v=82.9;col=1"
+    "answer_verification": "science:reach;v=279;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q04",
@@ -264,31 +262,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "According to Table 1, the total decrease in the number of colonies from 5 µg/mL to 25 µg/mL was larger under which condition, and how much larger was it than under the other condition?",
+    "prompt": "According to Table 1, the total decrease in the dissolved oxygen concentration from 5 °C to 25 °C was larger under which condition, and how much larger was it than under the other condition?",
     "choices": [
       {
         "id": "A",
-        "text": "37°C, by 53 colonies",
-        "rationale": "Correct. 37°C: 169; 30°C: 116; the difference is 53."
+        "text": "Fresh water, by 0.6 mg/L",
+        "rationale": "Correct. fresh water: 4.2; sea water: 3.6; the difference is 0.6."
       },
       {
         "id": "B",
-        "text": "30°C, by 53 colonies",
-        "rationale": "The amount is right, but the larger overall change was for 37°C."
+        "text": "Fresh water, by 4.2 mg/L",
+        "rationale": "4.2 is the total change for fresh water, not the difference between the two conditions."
       },
       {
         "id": "C",
         "text": "Neither; both conditions changed by the same total amount",
-        "rationale": "The totals differ: 169 for 37°C versus 116 for 30°C."
+        "rationale": "The totals differ: 4.2 for fresh water versus 3.6 for sea water."
       },
       {
         "id": "D",
-        "text": "37°C, by 169 colonies",
-        "rationale": "169 is the total change for 37°C, not the difference between the two conditions."
+        "text": "Sea water, by 0.6 mg/L",
+        "rationale": "The amount is right, but the larger overall change was for fresh water."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Total change for 30°C: |7 − 123| = 116; for 37°C: |11 − 180| = 169. 37°C is larger by 53 colonies.",
+    "explanation": "Total change for fresh water: |8.8 − 13.0| = 4.2; for sea water: |7.4 − 11.0| = 3.6. Fresh water is larger by 0.6 mg/L.",
     "estimated_time_seconds": 85,
     "tags": [
       "science",
@@ -298,39 +296,39 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Antibiotic Dose and Bacterial Growth",
+      "title": "Water Temperature and Dissolved Oxygen",
       "table": {
-        "caption": "Table 1. Number of bacterial colonies on plates with several antibiotic concentrations. Results are shown for two conditions: 30°C and 37°C.",
+        "caption": "Table 1. Amount of oxygen that dissolves in water at several temperatures. Results are shown for two conditions: fresh water and sea water.",
         "headers": [
-          "Antibiotic concentration (µg/mL)",
-          "Colony count (colonies), 30°C",
-          "Colony count (colonies), 37°C"
+          "Water temperature (°C)",
+          "Dissolved oxygen (mg/L), fresh water",
+          "Dissolved oxygen (mg/L), sea water"
         ],
         "rows": [
           [
             "5",
-            "123",
-            "180"
+            "13.0",
+            "11.0"
           ],
           [
             "10",
-            "61",
-            "89"
+            "11.5",
+            "9.7"
           ],
           [
             "15",
-            "30",
-            "44"
+            "10.2",
+            "8.6"
           ],
           [
             "20",
-            "15",
-            "22"
+            "9.3",
+            "7.9"
           ],
           [
             "25",
-            "7",
-            "11"
+            "8.8",
+            "7.4"
           ]
         ]
       }
@@ -349,31 +347,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "According to Table 1, the rate of change of the water temperature from 4 m to 6 m was approximately how many times its rate of change from 8 m to 10 m?",
+    "prompt": "Compare the two intervals in Table 1. The mass of soil eroded changed about how many times as fast between 15° to 20° as between 5° to 10°?",
     "choices": [
       {
         "id": "A",
-        "text": "0.29",
-        "rationale": "This is the inverse ratio (slower interval over faster)."
+        "text": "85",
+        "rationale": "This is the change in soil eroded over the faster interval, not a ratio of rates."
       },
       {
         "id": "B",
-        "text": "3.4",
-        "rationale": "Correct. 1.2 ÷ 0.35 ≈ 3.4."
+        "text": "0.62",
+        "rationale": "This is the inverse ratio (slower interval over faster)."
       },
       {
         "id": "C",
-        "text": "6.8",
+        "text": "3.2",
         "rationale": "This doubles the ratio; recheck the division."
       },
       {
         "id": "D",
-        "text": "2.4",
-        "rationale": "This is the change in temperature over the faster interval, not a ratio of rates."
+        "text": "1.6",
+        "rationale": "Correct. 17 ÷ 10.6 ≈ 1.6."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Rate over 4 m to 6 m: 1.2 °C per m; over 8 m to 10 m: 0.35. Dividing gives about 3.4.",
+    "correct_choice": "D",
+    "explanation": "Rate over 15° to 20°: 17 g per °; over 5° to 10°: 10.6. Dividing gives about 1.6.",
     "estimated_time_seconds": 90,
     "tags": [
       "science",
@@ -384,42 +382,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Lake Temperature and Depth",
+      "title": "Slope and Soil Erosion",
       "table": {
-        "caption": "Table 1. Water temperature of a lake measured at several depths.",
+        "caption": "Table 1. Mass of soil washed from trays set at several slope angles.",
         "headers": [
-          "Depth (m)",
-          "Water temperature (°C)"
+          "Slope angle (°)",
+          "Soil eroded (g)"
         ],
         "rows": [
           [
-            "2",
-            "16.2"
-          ],
-          [
-            "4",
-            "11.7"
-          ],
-          [
-            "6",
-            "9.3"
-          ],
-          [
-            "8",
-            "8.0"
+            "5",
+            "36"
           ],
           [
             "10",
-            "7.3"
+            "89"
           ],
           [
-            "12",
-            "6.9"
+            "15",
+            "158"
+          ],
+          [
+            "20",
+            "243"
+          ],
+          [
+            "25",
+            "344"
           ]
         ]
       }
     },
-    "answer_verification": "science:ratecmp;a=4;b=8;col=1"
+    "answer_verification": "science:ratecmp;a=15;b=5;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q06",
@@ -433,31 +427,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "series_crossing",
-    "prompt": "Suppose both trends in Table 1 continue at the same rates as between the last two rows. The percent of electricity from solar would first exceed the percent of electricity from coal in which year?",
+    "prompt": "If the changes shown in the last two rows of Table 1 continue each year, solar share will first be greater than coal share in:",
     "choices": [
       {
         "id": "A",
         "text": "2020",
-        "rationale": "After 1 step: Coal ≈ 28, Solar ≈ 26; Solar is still behind."
+        "rationale": "After 4 steps: Coal ≈ 34, Solar ≈ 48; the crossing has already happened."
       },
       {
         "id": "B",
-        "text": "2021",
-        "rationale": "Correct. Each step Coal changes by −7 and Solar by 4; after 2 steps Solar is ahead for the first time."
+        "text": "Solar share would never exceed coal share",
+        "rationale": "Solar gains on Coal every step, so it must eventually pass it."
       },
       {
         "id": "C",
-        "text": "2022",
-        "rationale": "After 3 steps: Coal ≈ 14, Solar ≈ 34; the crossing has already happened."
+        "text": "2018",
+        "rationale": "After 2 steps: Coal ≈ 42, Solar ≈ 40; Solar is still behind."
       },
       {
         "id": "D",
-        "text": "Solar share would never exceed coal share",
-        "rationale": "Solar gains on Coal every step, so it must eventually pass it."
+        "text": "2019",
+        "rationale": "Correct. Each step Coal changes by −4 and Solar by 4; after 3 steps Solar is ahead for the first time."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Continue both columns: Coal 35 → … (changing −7 per step) and Solar 22 → … (changing 4 per step). Solar first passes Coal after 2 steps, in 2021.",
+    "correct_choice": "D",
+    "explanation": "Continue both columns: Coal 50 → … (changing −4 per step) and Solar 32 → … (changing 4 per step). Solar first passes Coal after 3 steps, in 2019.",
     "estimated_time_seconds": 95,
     "tags": [
       "science",
@@ -478,24 +472,29 @@
         ],
         "rows": [
           [
+            "2012",
+            "66",
+            "16"
+          ],
+          [
+            "2013",
+            "62",
+            "20"
+          ],
+          [
+            "2014",
+            "58",
+            "24"
+          ],
+          [
+            "2015",
+            "54",
+            "28"
+          ],
+          [
             "2016",
-            "56",
-            "10"
-          ],
-          [
-            "2017",
-            "49",
-            "14"
-          ],
-          [
-            "2018",
-            "42",
-            "18"
-          ],
-          [
-            "2019",
-            "35",
-            "22"
+            "50",
+            "32"
           ]
         ]
       }
@@ -514,31 +513,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extrapolation",
-    "prompt": "If the boiling point of the water kept changing at the same rate as it did between 2000 m and 2500 m, its value at an altitude of 3000 m would be closest to:",
+    "prompt": "If the number of colonies kept changing at the same rate as it did between 20 µg/mL and 25 µg/mL, its value at an antibiotic concentration of 30 µg/mL would be closest to:",
     "choices": [
       {
         "id": "A",
-        "text": "92.0 °C",
-        "rationale": "This assumes no further change, but the trend continues."
+        "text": "0 colonies",
+        "rationale": "Correct. The last change was −8; adding it again to 8 gives 0."
       },
       {
         "id": "B",
-        "text": "91.2 °C",
-        "rationale": "This adds only half of the last change; the step size is the same as before."
+        "text": "between 8 colonies and 16 colonies",
+        "rationale": "This stays inside the measured range, but the trend carries the next value beyond the last row."
       },
       {
         "id": "C",
-        "text": "90.4 °C",
-        "rationale": "Correct. The last change was −1.6; adding it again to 92.0 gives 90.4."
+        "text": "4 colonies",
+        "rationale": "This adds only half of the last change; the step size is the same as before."
       },
       {
         "id": "D",
-        "text": "between 92.0 °C and 93.6 °C",
-        "rationale": "This stays inside the measured range, but the trend carries the next value beyond the last row."
+        "text": "8 colonies",
+        "rationale": "This assumes no further change, but the trend continues."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The change between 2000 m and 2500 m is 92.0 − 93.6 = −1.6. One more step of 500 m adds the same change: 92.0 + (−1.6) = 90.4 °C.",
+    "correct_choice": "A",
+    "explanation": "The change between 20 µg/mL and 25 µg/mL is 8 − 16 = −8. One more step of 5 µg/mL adds the same change: 8 + (−8) = 0 colonies.",
     "estimated_time_seconds": 80,
     "tags": [
       "science",
@@ -548,42 +547,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Altitude and Boiling Point",
+      "title": "Antibiotic Dose and Bacterial Growth",
       "table": {
-        "caption": "Table 1. Boiling point of water measured at several altitudes.",
+        "caption": "Table 1. Number of bacterial colonies on plates with several antibiotic concentrations.",
         "headers": [
-          "Altitude (m)",
-          "Boiling point (°C)"
+          "Antibiotic concentration (µg/mL)",
+          "Colony count (colonies)"
         ],
         "rows": [
           [
             "0",
-            "100.0"
+            "257"
           ],
           [
-            "500",
-            "98.4"
+            "5",
+            "129"
           ],
           [
-            "1000",
-            "96.8"
+            "10",
+            "64"
           ],
           [
-            "1500",
-            "95.2"
+            "15",
+            "32"
           ],
           [
-            "2000",
-            "93.6"
+            "20",
+            "16"
           ],
           [
-            "2500",
-            "92.0"
+            "25",
+            "8"
           ]
         ]
       }
     },
-    "answer_verification": "science:extrap;x=3000;col=1"
+    "answer_verification": "science:extrap;x=30;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q08",
@@ -597,31 +596,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "series_crossing",
-    "prompt": "According to Table 1, leopard frogs counted were first outnumbered by bullfrogs counted in which year?",
+    "prompt": "Based on Table 1, in which year was solar share first greater than coal share?",
     "choices": [
       {
         "id": "A",
         "text": "2022",
-        "rationale": "Correct. In 2022, Bullfrogs (135) exceeds Leopard frogs (128) for the first time; the row before has 111 versus 143."
+        "rationale": "In 2022, Solar (27) was still below Coal (40)."
       },
       {
         "id": "B",
-        "text": "2023",
-        "rationale": "Bullfrogs already exceeded Leopard frogs before 2023."
+        "text": "2021",
+        "rationale": "In 2021, Solar (23) was still below Coal (47)."
       },
       {
         "id": "C",
-        "text": "2021",
-        "rationale": "In 2021, Bullfrogs (111) was still below Leopard frogs (143)."
+        "text": "2023",
+        "rationale": "In 2023, Solar (31) was still below Coal (33)."
       },
       {
         "id": "D",
-        "text": "2020",
-        "rationale": "In 2020, Bullfrogs (87) was still below Leopard frogs (158)."
+        "text": "2024",
+        "rationale": "Correct. In 2024, Solar (35) exceeds Coal (26) for the first time; the row before has 31 versus 33."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Compare the two columns row by row; 2022 is the first row where the Bullfrogs value is larger than the Leopard frogs value.",
+    "correct_choice": "D",
+    "explanation": "Compare the two columns row by row; 2024 is the first row where the Solar value is larger than the Coal value.",
     "estimated_time_seconds": 75,
     "tags": [
       "science",
@@ -631,49 +630,44 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Two Frog Species",
+      "title": "Electricity Sources",
       "table": {
-        "caption": "Table 1. Counts of two frog species in a pond in the years after bullfrogs first appeared there.",
+        "caption": "Table 1. Percent of a region's electricity generated from coal and from solar power each year.",
         "headers": [
           "Year",
-          "Leopard frogs",
-          "Bullfrogs"
+          "Coal (%)",
+          "Solar (%)"
         ],
         "rows": [
           [
-            "2018",
-            "188",
-            "39"
-          ],
-          [
             "2019",
-            "173",
-            "63"
+            "61",
+            "15"
           ],
           [
             "2020",
-            "158",
-            "87"
+            "54",
+            "19"
           ],
           [
             "2021",
-            "143",
-            "111"
+            "47",
+            "23"
           ],
           [
             "2022",
-            "128",
-            "135"
+            "40",
+            "27"
           ],
           [
             "2023",
-            "113",
-            "159"
+            "33",
+            "31"
           ],
           [
             "2024",
-            "98",
-            "183"
+            "26",
+            "35"
           ]
         ]
       }
@@ -692,31 +686,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extrapolation",
-    "prompt": "Assume the percent of electricity from coal continues to change at the same rate as between 2015 and 2016. It would first fall to 19% in approximately which year?",
+    "prompt": "If the rate of change shown in the last two rows of Table 1 continued, at approximately what sugar mass would the volume of carbon dioxide produced reach 61 mL?",
     "choices": [
       {
         "id": "A",
-        "text": "2019",
-        "rationale": "After 3 steps the value would be 14, not 19."
+        "text": "18 g",
+        "rationale": "After 4 steps the value would be 64, not 61."
       },
       {
         "id": "B",
-        "text": "2018",
-        "rationale": "Correct. Each step of 1 year changes the value by −5; 2 more steps are needed to go from 29 to 19."
+        "text": "It would never reach 61 mL if the trend continued",
+        "rationale": "Continuing the change of 3 per step reaches 61 after 3 steps."
       },
       {
         "id": "C",
-        "text": "It would never fall to 19% if the trend continued",
-        "rationale": "Continuing the change of −5 per step reaches 19 after 2 steps."
+        "text": "16 g",
+        "rationale": "Correct. Each step of 2 g changes the value by 3; 3 more steps are needed to go from 52 to 61."
       },
       {
         "id": "D",
-        "text": "2017",
-        "rationale": "After 1 step the value would be 24, not 19."
+        "text": "14 g",
+        "rationale": "After 2 steps the value would be 58, not 61."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The last change is −5 per 1 year. From 29, reaching 19 takes (19 − 29) ÷ (−5) = 2 steps, so year ≈ 2018.",
+    "correct_choice": "C",
+    "explanation": "The last change is 3 per 2 g. From 52, reaching 61 takes (61 − 52) ÷ (3) = 3 steps, so sugar mass ≈ 16 g.",
     "estimated_time_seconds": 90,
     "tags": [
       "science",
@@ -726,49 +720,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Electricity Sources",
+      "title": "Sugar and Yeast Fermentation",
       "table": {
-        "caption": "Table 1. Percent of a region's electricity generated from coal and from solar power each year.",
+        "caption": "Table 1. Volume of carbon dioxide produced in 30 minutes by yeast given several amounts of sugar.",
         "headers": [
-          "Year",
-          "Coal (%)",
-          "Solar (%)"
+          "Sugar (g)",
+          "CO₂ produced (mL)"
         ],
         "rows": [
           [
-            "2011",
-            "54",
-            "11"
+            "0",
+            "0"
           ],
           [
-            "2012",
-            "49",
-            "16"
-          ],
-          [
-            "2013",
-            "44",
-            "21"
-          ],
-          [
-            "2014",
-            "39",
+            "2",
             "26"
           ],
           [
-            "2015",
-            "34",
-            "31"
+            "4",
+            "37"
           ],
           [
-            "2016",
-            "29",
-            "36"
+            "6",
+            "44"
+          ],
+          [
+            "8",
+            "49"
+          ],
+          [
+            "10",
+            "52"
           ]
         ]
       }
     },
-    "answer_verification": "science:reach;v=19;col=1"
+    "answer_verification": "science:reach;v=61;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q10",
@@ -782,31 +769,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "Compare the overall change in the number of colonies between 0 µg/mL and 25 µg/mL under the two conditions in Table 1. Which condition showed the larger decrease, and by how much did its decrease exceed the other condition's?",
+    "prompt": "Compare the overall change in the pitch of the song between 20 g and 60 g under the two conditions in Table 1. Which condition showed the larger decrease, and by how much did its decrease exceed the other condition's?",
     "choices": [
       {
         "id": "A",
-        "text": "30°C, by 215 colonies",
-        "rationale": "The amount is right, but the larger overall change was for 37°C."
+        "text": "Open grassland, by 1.41 kHz",
+        "rationale": "1.41 is the total change for open grassland, not the difference between the two conditions."
       },
       {
         "id": "B",
         "text": "Neither; both conditions changed by the same total amount",
-        "rationale": "The totals differ: 585 for 37°C versus 370 for 30°C."
+        "rationale": "The totals differ: 1.41 for open grassland versus 1.06 for dense forest."
       },
       {
         "id": "C",
-        "text": "37°C, by 215 colonies",
-        "rationale": "Correct. 37°C: 585; 30°C: 370; the difference is 215."
+        "text": "Dense forest, by 0.35 kHz",
+        "rationale": "The amount is right, but the larger overall change was for open grassland."
       },
       {
         "id": "D",
-        "text": "37°C, by 585 colonies",
-        "rationale": "585 is the total change for 37°C, not the difference between the two conditions."
+        "text": "Open grassland, by 0.35 kHz",
+        "rationale": "Correct. open grassland: 1.41; dense forest: 1.06; the difference is 0.35."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Total change for 30°C: |11 − 381| = 370; for 37°C: |18 − 603| = 585. 37°C is larger by 215 colonies.",
+    "correct_choice": "D",
+    "explanation": "Total change for open grassland: |2.56 − 3.97| = 1.41; for dense forest: |1.92 − 2.98| = 1.06. Open grassland is larger by 0.35 kHz.",
     "estimated_time_seconds": 85,
     "tags": [
       "science",
@@ -816,44 +803,39 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Antibiotic Dose and Bacterial Growth",
+      "title": "Body Size and Song Pitch",
       "table": {
-        "caption": "Table 1. Number of bacterial colonies on plates with several antibiotic concentrations. Results are shown for two conditions: 30°C and 37°C.",
+        "caption": "Table 1. Average pitch of the song of several songbird species of different body mass. Results are shown for two conditions: open grassland and dense forest.",
         "headers": [
-          "Antibiotic concentration (µg/mL)",
-          "Colony count (colonies), 30°C",
-          "Colony count (colonies), 37°C"
+          "Body mass (g)",
+          "Song pitch (kHz), open grassland",
+          "Song pitch (kHz), dense forest"
         ],
         "rows": [
           [
-            "0",
-            "381",
-            "603"
-          ],
-          [
-            "5",
-            "188",
-            "298"
-          ],
-          [
-            "10",
-            "93",
-            "147"
-          ],
-          [
-            "15",
-            "46",
-            "73"
-          ],
-          [
             "20",
-            "23",
-            "36"
+            "3.97",
+            "2.98"
           ],
           [
-            "25",
-            "11",
-            "18"
+            "30",
+            "3.37",
+            "2.54"
+          ],
+          [
+            "40",
+            "3.01",
+            "2.26"
+          ],
+          [
+            "50",
+            "2.75",
+            "2.07"
+          ],
+          [
+            "60",
+            "2.56",
+            "1.92"
           ]
         ]
       }
@@ -872,31 +854,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "According to Table 1, the rate of change of the voltage of the battery from 4 h to 6 h was approximately how many times its rate of change from 0 h to 2 h?",
+    "prompt": "Compare the two intervals in Table 1. The salinity of the water changed about how many times as fast between 100 m to 200 m as between 200 m to 300 m?",
     "choices": [
       {
         "id": "A",
-        "text": "3.6",
-        "rationale": "This doubles the ratio; recheck the division."
+        "text": "0.46",
+        "rationale": "This is the change in salinity over the faster interval, not a ratio of rates."
       },
       {
         "id": "B",
+        "text": "1.8",
+        "rationale": "Correct. 0.0046 ÷ 0.0026 ≈ 1.8."
+      },
+      {
+        "id": "C",
         "text": "0.57",
         "rationale": "This is the inverse ratio (slower interval over faster)."
       },
       {
-        "id": "C",
-        "text": "0.14",
-        "rationale": "This is the change in voltage over the faster interval, not a ratio of rates."
-      },
-      {
         "id": "D",
-        "text": "1.8",
-        "rationale": "Correct. 0.07 ÷ 0.04 ≈ 1.8."
+        "text": "3.6",
+        "rationale": "This doubles the ratio; recheck the division."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Rate over 4 h to 6 h: 0.07 V per h; over 0 h to 2 h: 0.04. Dividing gives about 1.8.",
+    "correct_choice": "B",
+    "explanation": "Rate over 100 m to 200 m: 0.0046 g/kg per m; over 200 m to 300 m: 0.0026. Dividing gives about 1.8.",
     "estimated_time_seconds": 90,
     "tags": [
       "science",
@@ -907,38 +889,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Battery Voltage Over Time",
+      "title": "Ocean Salinity and Depth",
       "table": {
-        "caption": "Table 1. Voltage of a battery after several hours of powering a lamp.",
+        "caption": "Table 1. Salinity of seawater measured at several depths at one station.",
         "headers": [
-          "Time (h)",
-          "Voltage (V)"
+          "Depth (m)",
+          "Salinity (g/kg)"
         ],
         "rows": [
           [
-            "0",
-            "1.56"
+            "100",
+            "33.66"
           ],
           [
-            "2",
-            "1.48"
+            "200",
+            "34.12"
           ],
           [
-            "4",
-            "1.37"
+            "300",
+            "34.38"
           ],
           [
-            "6",
-            "1.23"
+            "400",
+            "34.53"
           ],
           [
-            "8",
-            "1.05"
+            "500",
+            "34.62"
+          ],
+          [
+            "600",
+            "34.67"
           ]
         ]
       }
     },
-    "answer_verification": "science:ratecmp;a=4;b=0;col=1"
+    "answer_verification": "science:ratecmp;a=100;b=200;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q12",
@@ -952,31 +938,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "series_crossing",
-    "prompt": "If the changes shown in the last two rows of Table 1 continue each year, bullfrog count will first be greater than leopard frog count in:",
+    "prompt": "Suppose both trends in Table 1 continue at the same rates as between the last two rows. The percent of electricity from solar would first exceed the percent of electricity from coal in which year?",
     "choices": [
       {
         "id": "A",
-        "text": "2022",
-        "rationale": "Correct. Each step Leopard frogs changes by −12 and Bullfrogs by 15; after 2 steps Bullfrogs is ahead for the first time."
+        "text": "2021",
+        "rationale": "After 3 steps: Coal ≈ 35, Solar ≈ 49; the crossing has already happened."
       },
       {
         "id": "B",
-        "text": "2021",
-        "rationale": "After 1 step: Leopard frogs ≈ 126, Bullfrogs ≈ 124; Bullfrogs is still behind."
+        "text": "2020",
+        "rationale": "Correct. Each step Coal changes by −5 and Solar by 6; after 2 steps Solar is ahead for the first time."
       },
       {
         "id": "C",
-        "text": "2023",
-        "rationale": "After 3 steps: Leopard frogs ≈ 102, Bullfrogs ≈ 154; the crossing has already happened."
+        "text": "Solar share would never exceed coal share",
+        "rationale": "Solar gains on Coal every step, so it must eventually pass it."
       },
       {
         "id": "D",
-        "text": "Bullfrog count would never exceed leopard frog count",
-        "rationale": "Bullfrogs gains on Leopard frogs every step, so it must eventually pass it."
+        "text": "2019",
+        "rationale": "After 1 step: Coal ≈ 45, Solar ≈ 37; Solar is still behind."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Continue both columns: Leopard frogs 138 → … (changing −12 per step) and Bullfrogs 109 → … (changing 15 per step). Bullfrogs first passes Leopard frogs after 2 steps, in 2022.",
+    "correct_choice": "B",
+    "explanation": "Continue both columns: Coal 50 → … (changing −5 per step) and Solar 31 → … (changing 6 per step). Solar first passes Coal after 2 steps, in 2020.",
     "estimated_time_seconds": 95,
     "tags": [
       "science",
@@ -987,34 +973,39 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Two Frog Species",
+      "title": "Electricity Sources",
       "table": {
-        "caption": "Table 1. Counts of two frog species in a pond in the years after bullfrogs first appeared there.",
+        "caption": "Table 1. Percent of a region's electricity generated from coal and from solar power each year.",
         "headers": [
           "Year",
-          "Leopard frogs",
-          "Bullfrogs"
+          "Coal (%)",
+          "Solar (%)"
         ],
         "rows": [
           [
+            "2014",
+            "70",
+            "7"
+          ],
+          [
+            "2015",
+            "65",
+            "13"
+          ],
+          [
+            "2016",
+            "60",
+            "19"
+          ],
+          [
             "2017",
-            "174",
-            "64"
+            "55",
+            "25"
           ],
           [
             "2018",
-            "162",
-            "79"
-          ],
-          [
-            "2019",
-            "150",
-            "94"
-          ],
-          [
-            "2020",
-            "138",
-            "109"
+            "50",
+            "31"
           ]
         ]
       }

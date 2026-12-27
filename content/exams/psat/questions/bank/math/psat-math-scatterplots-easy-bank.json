@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot passes through the points (6, −25) and (10, −57). What is the slope of the line?",
+    "prompt": "The scatterplot shows stock on hand (boxes) versus days since delivery, with the points trending along y = −3x + 56. Which statement best describes the association between the variables?",
     "choices": [
       {
         "id": "A",
-        "text": "-32",
-        "rationale": "Divide by the change in x."
+        "text": "The association is nonlinear, because y changes by different amounts between points.",
+        "rationale": "Small scatter around a line is still a linear association."
       },
       {
         "id": "B",
-        "text": "-1/8",
-        "rationale": "Rise over run, not run over rise."
+        "text": "There is no association between the variables, because the points do not all lie on one line.",
+        "rationale": "The points follow a clear linear trend."
       },
       {
         "id": "C",
-        "text": "-8",
+        "text": "There is a negative linear association: as x increases, y tends to decrease.",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "Sign slip."
+        "text": "There is a positive linear association: as x increases, y tends to increase.",
+        "rationale": "The trend goes the other way."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Slope = (−57 − (−25))/(10 − 6) = −32/4 = −8.",
-    "estimated_time_seconds": 80,
+    "explanation": "The slope of the trend is −3, so y tends to decrease as x increases.",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "slope",
-      "family:sp_line_from_points"
+      "association",
+      "family:sp_association"
     ],
     "stimulus": {
       "type": "figure",
@@ -51,41 +51,37 @@
         "points": [
           [
             2,
-            8
+            51
           ],
           [
-            4,
-            -7
-          ],
-          [
-            5,
-            -14
+            3,
+            50
           ],
           [
             6,
-            -23
+            39
+          ],
+          [
+            7,
+            37
           ],
           [
             9,
-            -52
+            32
           ],
           [
-            10,
-            -60
+            11,
+            24
           ],
           [
-            13,
-            -80
+            12,
+            19
           ]
         ],
-        "line": {
-          "m": -8,
-          "b": 23
-        },
-        "xlabel": "x"
+        "xlabel": "days since delivery"
       }
     },
-    "answer_verification": "m=-8"
+    "answer_verification": "m=-3"
   },
   {
     "question_id": "psat-math-scatterplots-easy-b0002",
@@ -97,33 +93,124 @@
     "lesson_id": "psat-math-scatterplots-easy",
     "difficulty": "easy",
     "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot is y = 2x + 14. Based on this model, what value of y is predicted when x = 3?",
+    "answer": {
+      "type": "numeric",
+      "value": 20,
+      "accepted": [
+        "20"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 19,
+          "note": "Multiply m by x; don't add."
+        },
+        {
+          "value": 44,
+          "note": "The slope multiplies x, not the intercept."
+        },
+        {
+          "value": -8,
+          "note": "Check the sign of the intercept term."
+        },
+        {
+          "value": 6,
+          "note": "You left off the y-intercept term."
+        }
+      ]
+    },
+    "explanation": "Substitute x = 3: y = 2(3) + 14 = 20.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "grid-in",
+      "family:ty_sp_predict"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            19
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            5,
+            25
+          ],
+          [
+            6,
+            28
+          ],
+          [
+            8,
+            27
+          ],
+          [
+            9,
+            32
+          ],
+          [
+            12,
+            39
+          ]
+        ],
+        "line": {
+          "m": 2,
+          "b": 14
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "y=20 at x=3"
+  },
+  {
+    "question_id": "psat-math-scatterplots-easy-b0003",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows 7 data points and the line of best fit y = 5x + 28. For how many of the data points is the actual y-value greater than the value predicted by the line?",
+    "prompt": "The scatterplot shows 7 data points and the line of best fit y = 6x + 3. For how many of the data points is the actual y-value greater than the value predicted by the line?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
+        "text": "1",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2",
+        "text": "5",
         "rationale": "That counts the points below the line."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Recount the points above the line."
+        "text": "7",
+        "rationale": "Not every point is above the line."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Not every point is above the line."
+        "text": "3",
+        "rationale": "Count only points strictly above the line."
       }
     ],
     "correct_choice": "A",
-    "explanation": "A point lies above the line when y > 5x + 28; that holds for 5 of the points.",
+    "explanation": "A point lies above the line when y > 6x + 3; that holds for 1 of the points.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -139,128 +226,41 @@
         "points": [
           [
             1,
-            36
+            7
           ],
           [
             2,
-            35
-          ],
-          [
-            3,
-            41
+            12
           ],
           [
             5,
-            54
+            31
           ],
           [
             7,
-            65
+            46
           ],
           [
             10,
-            79
+            60
           ],
           [
             11,
-            85
-          ]
-        ],
-        "line": {
-          "m": 5,
-          "b": 28
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "above=5"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0003",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 3x + 17. Based on this model, what value of y is predicted when x = 8?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "28",
-        "rationale": "Multiply m by x; don't add."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "Check the sign of the intercept term."
-      },
-      {
-        "id": "C",
-        "text": "41",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "24",
-        "rationale": "You left off the y-intercept term."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Substitute x = 8: y = 3·8 + 17 = 41.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "family:sp_predict"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            20
-          ],
-          [
-            3,
-            27
-          ],
-          [
-            4,
-            27
-          ],
-          [
-            8,
-            43
-          ],
-          [
-            10,
-            45
-          ],
-          [
-            11,
-            51
+            66
           ],
           [
             12,
-            56
+            75
           ]
         ],
         "line": {
-          "m": 3,
-          "b": 17
+          "m": 6,
+          "b": 3
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "y=41 at x=8"
+    "answer_verification": "above=1"
   },
   {
     "question_id": "psat-math-scatterplots-easy-b0004",
@@ -274,36 +274,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −3x − 4. Which statement best interprets the slope of this model?",
+    "prompt": "The line of best fit for the scatterplot is y = 6x + 36. Based on this model, what value of y is predicted when x = 9?",
     "choices": [
       {
         "id": "A",
-        "text": "For each increase of 1 in x, y decreases by about 3.",
-        "rationale": "Correct."
+        "text": "18",
+        "rationale": "Check the sign of the intercept term."
       },
       {
         "id": "B",
-        "text": "For each increase of 1 in y, x decreases by about 3.",
-        "rationale": "This reverses the roles of x and y."
+        "text": "90",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "For each increase of 1 in x, y decreases by about 4.",
-        "rationale": "That is the y-intercept's value, not the slope."
+        "text": "54",
+        "rationale": "You left off the y-intercept term."
       },
       {
         "id": "D",
-        "text": "When x is 0, y is about −3.",
-        "rationale": "That describes the intercept, not the slope; the slope is the rate."
+        "text": "51",
+        "rationale": "Multiply m by x; don't add."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "In y = −3x − 4, the slope −3 is the predicted change in y per unit increase in x.",
+    "correct_choice": "B",
+    "explanation": "Substitute x = 9: y = 6(9) + 36 = 90.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "family:sp_interpret"
+      "family:sp_predict"
     ],
     "stimulus": {
       "type": "figure",
@@ -312,42 +312,42 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
-            4,
-            -13
+            2,
+            48
           ],
           [
-            5,
-            -20
-          ],
-          [
-            6,
-            -23
+            3,
+            51
           ],
           [
             7,
-            -23
+            80
           ],
           [
-            9,
-            -30
+            8,
+            86
           ],
           [
-            10,
-            -36
+            11,
+            99
+          ],
+          [
+            12,
+            111
           ],
           [
             13,
-            -42
+            114
           ]
         ],
         "line": {
-          "m": -3,
-          "b": -4
+          "m": 6,
+          "b": 36
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "slope=-3"
+    "answer_verification": "y=90 at x=9"
   },
   {
     "question_id": "psat-math-scatterplots-easy-b0005",
@@ -361,191 +361,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows five data points and the line of best fit y = −4x + 6. Which data point is farthest from the line?",
+    "prompt": "The line of best fit for the scatterplot is y = 2x − 6. Which statement best interprets the slope of this model?",
     "choices": [
       {
         "id": "A",
-        "text": "(2, 2)",
-        "rationale": "Its y-value is 4 from the line's prediction, less than 9."
+        "text": "When x is 0, y is about 2.",
+        "rationale": "That describes the intercept, not the slope; the slope is the rate."
       },
       {
         "id": "B",
-        "text": "(8, −32)",
-        "rationale": "Its y-value is 6 from the line's prediction, less than 9."
-      },
-      {
-        "id": "C",
-        "text": "(6, −15)",
-        "rationale": "Its y-value is 3 from the line's prediction, less than 9."
-      },
-      {
-        "id": "D",
-        "text": "(5, −5)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Compare each point with the line: at x = 5 the line predicts −14, and the point is 9 away, the largest gap.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_outlier_point"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            2
-          ],
-          [
-            5,
-            -5
-          ],
-          [
-            6,
-            -15
-          ],
-          [
-            8,
-            -32
-          ],
-          [
-            9,
-            -32
-          ]
-        ],
-        "line": {
-          "m": -4,
-          "b": 6
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "res=[4, 9, 3, -6, -2]"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0006",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows five data points and the line of best fit y = −2x + 28. Which data point is farthest from the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(3, 26)",
-        "rationale": "Its y-value is 4 from the line's prediction, less than 8."
-      },
-      {
-        "id": "B",
-        "text": "(5, 13)",
-        "rationale": "Its y-value is 5 from the line's prediction, less than 8."
-      },
-      {
-        "id": "C",
-        "text": "(2, 30)",
-        "rationale": "Its y-value is 6 from the line's prediction, less than 8."
-      },
-      {
-        "id": "D",
-        "text": "(6, 24)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Compare each point with the line: at x = 6 the line predicts 16, and the point is 8 away, the largest gap.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_outlier_point"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            30
-          ],
-          [
-            3,
-            26
-          ],
-          [
-            5,
-            13
-          ],
-          [
-            6,
-            24
-          ],
-          [
-            7,
-            17
-          ]
-        ],
-        "line": {
-          "m": -2,
-          "b": 28
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "res=[6, 4, -5, 8, 3]"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0007",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −3x + 38. Which statement best interprets the slope of this model?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "For each increase of 1 in y, x decreases by about 3.",
+        "text": "For each increase of 1 in y, x increases by about 2.",
         "rationale": "This reverses the roles of x and y."
       },
       {
-        "id": "B",
-        "text": "For each increase of 1 in x, y increases by about 38.",
-        "rationale": "That is the y-intercept's value, not the slope."
-      },
-      {
         "id": "C",
-        "text": "For each increase of 1 in x, y decreases by about 3.",
+        "text": "For each increase of 1 in x, y increases by about 2.",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "When x is 0, y is about −3.",
-        "rationale": "That describes the intercept, not the slope; the slope is the rate."
+        "text": "For each increase of 1 in x, y decreases by about 6.",
+        "rationale": "That is the y-intercept's value, not the slope."
       }
     ],
     "correct_choice": "C",
-    "explanation": "In y = −3x + 38, the slope −3 is the predicted change in y per unit increase in x.",
+    "explanation": "In y = 2x − 6, the slope 2 is the predicted change in y per unit increase in x.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -560,41 +400,174 @@
         "points": [
           [
             1,
-            33
+            -5
           ],
           [
-            4,
-            23
+            2,
+            -2
           ],
           [
             5,
-            24
+            7
           ],
           [
-            8,
-            11
+            6,
+            7
           ],
           [
-            9,
+            7,
+            9
+          ],
+          [
+            10,
             13
           ],
           [
-            12,
-            5
-          ],
-          [
             13,
-            -2
+            18
           ]
         ],
         "line": {
-          "m": -3,
-          "b": 38
+          "m": 2,
+          "b": -6
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "slope=-3"
+    "answer_verification": "slope=2"
+  },
+  {
+    "question_id": "psat-math-scatterplots-easy-b0006",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The scatterplot shows 7 data points and the line of best fit y = −3x + 20. For how many of the data points is the actual y-value greater than the value predicted by the line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "That counts the points below the line."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "Not every point is above the line."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Count only points strictly above the line."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A point lies above the line when y > −3x + 20; that holds for 1 of the points.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "residual",
+      "family:sp_residual"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            14
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            7,
+            -3
+          ],
+          [
+            9,
+            -8
+          ],
+          [
+            12,
+            -13
+          ],
+          [
+            13,
+            -21
+          ]
+        ],
+        "line": {
+          "m": -3,
+          "b": 20
+        },
+        "xlabel": "x"
+      }
+    },
+    "answer_verification": "above=1"
+  },
+  {
+    "question_id": "psat-math-scatterplots-easy-b0007",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_interpret",
+    "prompt": "A line of best fit for a set of data is y = 2.4x + 27, where y is the cost of a taxi ride, in dollars, and x is the number of miles of the ride. What value of y does the line predict when x = 20?",
+    "answer": {
+      "type": "numeric",
+      "value": 75,
+      "accepted": [
+        "75"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 48,
+          "note": "Add 27 as well."
+        },
+        {
+          "value": 588,
+          "note": "Multiply 20 by 2.4 only, and then add 27."
+        },
+        {
+          "value": 49.4,
+          "note": "Multiply 2.4 by 20; do not add them."
+        }
+      ]
+    },
+    "explanation": "Substitute x = 20: y = 2.4 · 20 + 27 = 75.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "data",
+      "scatterplot",
+      "grid-in",
+      "family:ty_fit_context"
+    ],
+    "answer_verification": "answer=75"
   },
   {
     "question_id": "psat-math-scatterplots-easy-b0008",
@@ -608,177 +581,17 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows five data points and the line of best fit y = 4x + 28. Which data point is farthest from the line?",
+    "prompt": "The scatterplot shows price (dollars) versus years since 2010, with the points trending along y = 5x + 21. Which statement best describes the association between the variables?",
     "choices": [
       {
         "id": "A",
-        "text": "(7, 51)",
-        "rationale": "Its y-value is 5 from the line's prediction, less than 12."
-      },
-      {
-        "id": "B",
-        "text": "(5, 51)",
-        "rationale": "Its y-value is 3 from the line's prediction, less than 12."
-      },
-      {
-        "id": "C",
-        "text": "(6, 64)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(9, 70)",
-        "rationale": "Its y-value is 6 from the line's prediction, less than 12."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Compare each point with the line: at x = 6 the line predicts 52, and the point is 12 away, the largest gap.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_outlier_point"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            5,
-            51
-          ],
-          [
-            6,
-            64
-          ],
-          [
-            7,
-            51
-          ],
-          [
-            9,
-            70
-          ],
-          [
-            13,
-            78
-          ]
-        ],
-        "line": {
-          "m": 4,
-          "b": 28
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "res=[3, 12, -5, 6, -2]"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0009",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows five data points and the line of best fit y = −5x + 13. Which data point is farthest from the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(9, −30)",
-        "rationale": "Its y-value is 2 from the line's prediction, less than 11."
-      },
-      {
-        "id": "B",
-        "text": "(3, −8)",
-        "rationale": "Its y-value is 6 from the line's prediction, less than 11."
-      },
-      {
-        "id": "C",
-        "text": "(13, −63)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(6, −22)",
-        "rationale": "Its y-value is 5 from the line's prediction, less than 11."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Compare each point with the line: at x = 13 the line predicts −52, and the point is 11 away, the largest gap.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_outlier_point"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            3,
-            -8
-          ],
-          [
-            6,
-            -22
-          ],
-          [
-            9,
-            -30
-          ],
-          [
-            10,
-            -34
-          ],
-          [
-            13,
-            -63
-          ]
-        ],
-        "line": {
-          "m": -5,
-          "b": 13
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "res=[-6, -5, 2, 3, -11]"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0010",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows test score versus hours studied, with the points trending along y = 4x + 23. Which statement best describes the association between the variables?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "There is a positive linear association: as x increases, y tends to increase.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "There is no association between the variables, because the points do not all lie on one line.",
         "rationale": "The points follow a clear linear trend."
+      },
+      {
+        "id": "B",
+        "text": "There is a negative linear association: as x increases, y tends to decrease.",
+        "rationale": "The trend goes the other way."
       },
       {
         "id": "C",
@@ -787,12 +600,12 @@
       },
       {
         "id": "D",
-        "text": "There is a negative linear association: as x increases, y tends to decrease.",
-        "rationale": "The trend goes the other way."
+        "text": "There is a positive linear association: as x increases, y tends to increase.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The slope of the trend is 4, so y tends to increase as x increases.",
+    "correct_choice": "D",
+    "explanation": "The slope of the trend is 5, so y tends to increase as x increases.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -808,7 +621,7 @@
         "points": [
           [
             1,
-            25
+            24
           ],
           [
             2,
@@ -816,26 +629,202 @@
           ],
           [
             3,
-            38
+            35
           ],
           [
-            5,
-            44
+            6,
+            50
           ],
           [
-            8,
-            57
+            9,
+            64
           ],
           [
             10,
+            70
+          ],
+          [
+            12,
+            81
+          ]
+        ],
+        "xlabel": "years since 2010"
+      }
+    },
+    "answer_verification": "m=5"
+  },
+  {
+    "question_id": "psat-math-scatterplots-easy-b0009",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "model_interpret",
+    "prompt": "The scatterplot shows stock on hand (boxes) versus days since delivery, with the points trending along y = −x + 33. Which statement best describes the association between the variables?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The association is nonlinear, because y changes by different amounts between points.",
+        "rationale": "Small scatter around a line is still a linear association."
+      },
+      {
+        "id": "B",
+        "text": "There is a negative linear association: as x increases, y tends to decrease.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "There is a positive linear association: as x increases, y tends to increase.",
+        "rationale": "The trend goes the other way."
+      },
+      {
+        "id": "D",
+        "text": "There is no association between the variables, because the points do not all lie on one line.",
+        "rationale": "The points follow a clear linear trend."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The slope of the trend is −1, so y tends to decrease as x increases.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "scatterplot",
+      "association",
+      "family:sp_association"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            1,
+            30
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            4,
+            29
+          ],
+          [
+            5,
+            31
+          ],
+          [
+            7,
+            23
+          ],
+          [
+            8,
+            27
+          ],
+          [
+            12,
+            24
+          ]
+        ],
+        "xlabel": "days since delivery"
+      }
+    },
+    "answer_verification": "m=-1"
+  },
+  {
+    "question_id": "psat-math-scatterplots-easy-b0010",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "scatterplots",
+    "lesson_id": "psat-math-scatterplots-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_interpret",
+    "prompt": "The line of best fit for the scatterplot passes through the points (3, 42) and (9, 66). What is the slope of the line?",
+    "answer": {
+      "type": "numeric",
+      "value": 4,
+      "accepted": [
+        "4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.25,
+          "note": "Rise over run, not run over rise."
+        },
+        {
+          "value": 7.333333333333333,
+          "note": "Use the change between the two points."
+        },
+        {
+          "value": -4,
+          "note": "Sign slip."
+        },
+        {
+          "value": 24,
+          "note": "Divide by the change in x."
+        }
+      ]
+    },
+    "explanation": "Slope = (66 − (42))/(9 − 3) = 24/6 = 4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "data",
+      "scatterplot",
+      "slope",
+      "grid-in",
+      "family:ty_sp_line_from_points"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "scatter",
+        "caption": "Scatterplot with line of best fit",
+        "points": [
+          [
+            2,
+            35
+          ],
+          [
+            4,
+            46
+          ],
+          [
+            6,
+            56
+          ],
+          [
+            7,
+            61
+          ],
+          [
+            8,
             63
           ],
           [
-            13,
-            74
+            9,
+            68
+          ],
+          [
+            10,
+            72
           ]
         ],
-        "xlabel": "hours studied"
+        "line": {
+          "m": 4,
+          "b": 30
+        },
+        "xlabel": "x"
       }
     },
     "answer_verification": "m=4"
@@ -852,36 +841,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 2x + 17. Which statement best interprets the slope of this model?",
+    "prompt": "The scatterplot shows 7 data points and the line of best fit y = 4x + 26. For how many of the data points is the actual y-value greater than the value predicted by the line?",
     "choices": [
       {
         "id": "A",
-        "text": "For each increase of 1 in x, y increases by about 17.",
-        "rationale": "That is the y-intercept's value, not the slope."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "For each increase of 1 in y, x increases by about 2.",
-        "rationale": "This reverses the roles of x and y."
+        "text": "4",
+        "rationale": "Count only points strictly above the line."
       },
       {
         "id": "C",
-        "text": "When x is 0, y is about 2.",
-        "rationale": "That describes the intercept, not the slope; the slope is the rate."
+        "text": "5",
+        "rationale": "That counts the points below the line."
       },
       {
         "id": "D",
-        "text": "For each increase of 1 in x, y increases by about 2.",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "Not every point is above the line."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "In y = 2x + 17, the slope 2 is the predicted change in y per unit increase in x.",
+    "correct_choice": "A",
+    "explanation": "A point lies above the line when y > 4x + 26; that holds for 2 of the points.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "family:sp_interpret"
+      "residual",
+      "family:sp_residual"
     ],
     "stimulus": {
       "type": "figure",
@@ -891,41 +881,41 @@
         "points": [
           [
             1,
-            19
+            28
           ],
           [
             2,
-            24
-          ],
-          [
-            5,
-            25
-          ],
-          [
-            7,
             32
           ],
           [
-            10,
-            39
+            4,
+            40
+          ],
+          [
+            6,
+            48
+          ],
+          [
+            8,
+            60
           ],
           [
             11,
-            41
+            67
           ],
           [
-            13,
-            41
+            12,
+            76
           ]
         ],
         "line": {
-          "m": 2,
-          "b": 17
+          "m": 4,
+          "b": 26
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "slope=2"
+    "answer_verification": "above=2"
   },
   {
     "question_id": "psat-math-scatterplots-easy-b0012",
@@ -939,36 +929,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −3x + 7. Which statement best interprets the slope of this model?",
+    "prompt": "The scatterplot shows water in the tub (gallons) versus minutes since the drain opened, with the points trending along y = −3x + 47. Which statement best describes the association between the variables?",
     "choices": [
       {
         "id": "A",
-        "text": "For each increase of 1 in y, x decreases by about 3.",
-        "rationale": "This reverses the roles of x and y."
+        "text": "The association is nonlinear, because y changes by different amounts between points.",
+        "rationale": "Small scatter around a line is still a linear association."
       },
       {
         "id": "B",
-        "text": "For each increase of 1 in x, y decreases by about 3.",
-        "rationale": "Correct."
+        "text": "There is a positive linear association: as x increases, y tends to increase.",
+        "rationale": "The trend goes the other way."
       },
       {
         "id": "C",
-        "text": "When x is 0, y is about −3.",
-        "rationale": "That describes the intercept, not the slope; the slope is the rate."
+        "text": "There is no association between the variables, because the points do not all lie on one line.",
+        "rationale": "The points follow a clear linear trend."
       },
       {
         "id": "D",
-        "text": "For each increase of 1 in x, y increases by about 7.",
-        "rationale": "That is the y-intercept's value, not the slope."
+        "text": "There is a negative linear association: as x increases, y tends to decrease.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "In y = −3x + 7, the slope −3 is the predicted change in y per unit increase in x.",
+    "correct_choice": "D",
+    "explanation": "The slope of the trend is −3, so y tends to decrease as x increases.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "family:sp_interpret"
+      "association",
+      "family:sp_association"
     ],
     "stimulus": {
       "type": "figure",
@@ -977,42 +968,38 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
+            1,
+            41
+          ],
+          [
+            2,
+            39
+          ],
+          [
             6,
-            -13
+            29
           ],
           [
             7,
-            -13
-          ],
-          [
-            8,
-            -14
-          ],
-          [
-            9,
-            -22
+            24
           ],
           [
             10,
-            -22
+            17
           ],
           [
             12,
-            -29
+            14
           ],
           [
             13,
-            -30
+            10
           ]
         ],
-        "line": {
-          "m": -3,
-          "b": 7
-        },
-        "xlabel": "x"
+        "xlabel": "minutes since the drain opened"
       }
     },
-    "answer_verification": "slope=-3"
+    "answer_verification": "m=-3"
   },
   {
     "question_id": "psat-math-scatterplots-easy-b0013",
@@ -1024,24 +1011,39 @@
     "lesson_id": "psat-math-scatterplots-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 3x + 1. What value of y does the model predict when x = 6?",
-    "answer": {
-      "type": "numeric",
-      "value": 19,
-      "accepted": [
-        "19"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "3·6 + 1 = 19.",
+    "prompt": "The scatterplot shows five data points and the line of best fit y = 4x + 4. Which data point is farthest from the line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(3, 17)",
+        "rationale": "Its y-value is 1 from the line's prediction, less than 9."
+      },
+      {
+        "id": "B",
+        "text": "(5, 30)",
+        "rationale": "Its y-value is 6 from the line's prediction, less than 9."
+      },
+      {
+        "id": "C",
+        "text": "(6, 37)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(10, 41)",
+        "rationale": "Its y-value is 3 from the line's prediction, less than 9."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Compare each point with the line: at x = 6 the line predicts 28, and the point is 9 away, the largest gap.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "grid-in",
-      "family:sp_gridin"
+      "residual",
+      "family:sp_outlier_point"
     ],
     "stimulus": {
       "type": "figure",
@@ -1050,42 +1052,34 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
-            1,
-            1
-          ],
-          [
-            2,
-            6
+            3,
+            17
           ],
           [
             5,
-            18
+            30
           ],
           [
-            9,
-            25
+            6,
+            37
           ],
           [
             10,
-            33
-          ],
-          [
-            11,
-            36
+            41
           ],
           [
             13,
-            42
+            58
           ]
         ],
         "line": {
-          "m": 3,
-          "b": 1
+          "m": 4,
+          "b": 4
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "val=19"
+    "answer_verification": "res=[1, 6, 9, -3, 2]"
   },
   {
     "question_id": "psat-math-scatterplots-easy-b0014",
@@ -1099,37 +1093,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot passes through the points (3, 3) and (6, −12). What is the slope of the line?",
+    "prompt": "The scatterplot shows five data points and the line of best fit y = 2x + 23. Which data point is farthest from the line?",
     "choices": [
       {
         "id": "A",
-        "text": "-1/5",
-        "rationale": "Rise over run, not run over rise."
+        "text": "(4, 37)",
+        "rationale": "Its y-value is 6 from the line's prediction, less than 12."
       },
       {
         "id": "B",
-        "text": "-15",
-        "rationale": "Divide by the change in x."
+        "text": "(3, 41)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Sign slip."
+        "text": "(7, 33)",
+        "rationale": "Its y-value is 4 from the line's prediction, less than 12."
       },
       {
         "id": "D",
-        "text": "-5",
-        "rationale": "Correct."
+        "text": "(8, 38)",
+        "rationale": "Its y-value is 1 from the line's prediction, less than 12."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Slope = (−12 − (3))/(6 − 3) = −15/3 = −5.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Compare each point with the line: at x = 3 the line predicts 29, and the point is 12 away, the largest gap.",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "slope",
-      "family:sp_line_from_points"
+      "residual",
+      "family:sp_outlier_point"
     ],
     "stimulus": {
       "type": "figure",
@@ -1138,42 +1132,34 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
-            1,
-            12
+            3,
+            41
           ],
           [
-            2,
-            11
-          ],
-          [
-            5,
-            -6
-          ],
-          [
-            6,
-            -13
+            4,
+            37
           ],
           [
             7,
-            -20
+            33
           ],
           [
             8,
-            -23
+            38
           ],
           [
-            11,
-            -40
+            13,
+            52
           ]
         ],
         "line": {
-          "m": -5,
-          "b": 18
+          "m": 2,
+          "b": 23
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "m=-5"
+    "answer_verification": "res=[12, 6, -4, -1, 3]"
   },
   {
     "question_id": "psat-math-scatterplots-easy-b0015",
@@ -1185,83 +1171,40 @@
     "lesson_id": "psat-math-scatterplots-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows 7 data points and the line of best fit y = 5x + 17. For how many of the data points is the actual y-value greater than the value predicted by the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "That counts the points below the line."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "Not every point is above the line."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "Count only points strictly above the line."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A point lies above the line when y > 5x + 17; that holds for 2 of the points.",
-    "estimated_time_seconds": 85,
+    "prompt": "A line of best fit for a set of data is y = 4.5x + 17, where y is the number of pages printed, and x is the number of minutes after a printer was started. What value of y does the line predict when x = 22?",
+    "answer": {
+      "type": "numeric",
+      "value": 116,
+      "accepted": [
+        "116"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 99,
+          "note": "Add 17 as well."
+        },
+        {
+          "value": 473,
+          "note": "Multiply 22 by 4.5 only, and then add 17."
+        },
+        {
+          "value": 43.5,
+          "note": "Multiply 4.5 by 22; do not add them."
+        }
+      ]
+    },
+    "explanation": "Substitute x = 22: y = 4.5 · 22 + 17 = 116.",
+    "estimated_time_seconds": 70,
     "tags": [
       "data",
       "scatterplot",
-      "residual",
-      "family:sp_residual"
+      "grid-in",
+      "family:ty_fit_context"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            26
-          ],
-          [
-            4,
-            35
-          ],
-          [
-            6,
-            45
-          ],
-          [
-            7,
-            55
-          ],
-          [
-            9,
-            65
-          ],
-          [
-            10,
-            65
-          ],
-          [
-            11,
-            71
-          ]
-        ],
-        "line": {
-          "m": 5,
-          "b": 17
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "above=2"
+    "answer_verification": "answer=116"
   },
   {
     "question_id": "psat-math-scatterplots-easy-b0016",
@@ -1275,37 +1218,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The scatterplot shows 7 data points and the line of best fit y = 2x + 14. For how many of the data points is the actual y-value greater than the value predicted by the line?",
+    "prompt": "The line of best fit for the scatterplot is y = 8x + 9. Which statement best interprets the slope of this model?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "That counts the points below the line."
+        "text": "For each increase of 1 in y, x increases by about 8.",
+        "rationale": "This reverses the roles of x and y."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "Not every point is above the line."
+        "text": "For each increase of 1 in x, y increases by about 9.",
+        "rationale": "That is the y-intercept's value, not the slope."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "When x is 0, y is about 8.",
+        "rationale": "That describes the intercept, not the slope; the slope is the rate."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Count only points strictly above the line."
+        "text": "For each increase of 1 in x, y increases by about 8.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A point lies above the line when y > 2x + 14; that holds for 3 of the points.",
+    "correct_choice": "D",
+    "explanation": "In y = 8x + 9, the slope 8 is the predicted change in y per unit increase in x.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "residual",
-      "family:sp_residual"
+      "family:sp_interpret"
     ],
     "stimulus": {
       "type": "figure",
@@ -1315,41 +1257,41 @@
         "points": [
           [
             2,
-            15
+            26
           ],
           [
             4,
-            19
+            40
           ],
           [
             5,
-            27
+            49
           ],
           [
-            8,
-            31
+            6,
+            59
           ],
           [
             10,
-            31
+            91
           ],
           [
             11,
-            39
+            98
           ],
           [
-            13,
-            37
+            12,
+            104
           ]
         ],
         "line": {
-          "m": 2,
-          "b": 14
+          "m": 8,
+          "b": 9
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "above=3"
+    "answer_verification": "slope=8"
   },
   {
     "question_id": "psat-math-scatterplots-easy-b0017",
@@ -1363,37 +1305,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot passes through the points (6, 67) and (11, 107). What is the slope of the line?",
+    "prompt": "The scatterplot shows five data points and the line of best fit y = x + 20. Which data point is farthest from the line?",
     "choices": [
       {
         "id": "A",
-        "text": "-8",
-        "rationale": "Sign slip."
+        "text": "(9, 28)",
+        "rationale": "Its y-value is 1 from the line's prediction, less than 10."
       },
       {
         "id": "B",
-        "text": "1/8",
-        "rationale": "Rise over run, not run over rise."
+        "text": "(7, 30)",
+        "rationale": "Its y-value is 3 from the line's prediction, less than 10."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "(10, 32)",
+        "rationale": "Its y-value is 2 from the line's prediction, less than 10."
       },
       {
         "id": "D",
-        "text": "40",
-        "rationale": "Divide by the change in x."
+        "text": "(5, 15)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Slope = (107 − (67))/(11 − 6) = 40/5 = 8.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Compare each point with the line: at x = 5 the line predicts 25, and the point is 10 away, the largest gap.",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "scatterplot",
-      "slope",
-      "family:sp_line_from_points"
+      "residual",
+      "family:sp_outlier_point"
     ],
     "stimulus": {
       "type": "figure",
@@ -1402,42 +1344,34 @@
         "caption": "Scatterplot with line of best fit",
         "points": [
           [
-            1,
-            29
-          ],
-          [
-            3,
-            40
-          ],
-          [
-            4,
-            54
-          ],
-          [
             5,
-            57
+            15
+          ],
+          [
+            7,
+            30
           ],
           [
             9,
-            93
+            28
           ],
           [
-            11,
-            107
+            10,
+            32
           ],
           [
-            12,
-            113
+            13,
+            27
           ]
         ],
         "line": {
-          "m": 8,
-          "b": 19
+          "m": 1,
+          "b": 20
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "m=8"
+    "answer_verification": "res=[-10, 3, -1, 2, -6]"
   },
   {
     "question_id": "psat-math-scatterplots-easy-b0018",
@@ -1451,1673 +1385,41 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 2x + 9. What value of y does the model predict when x = 8?",
+    "prompt": "The line of best fit for the scatterplot passes through the points (1, 35) and (6, 70). What is the slope of the line?",
     "answer": {
       "type": "numeric",
-      "value": 25,
+      "value": 7,
       "accepted": [
-        "25"
+        "7"
       ],
-      "tolerance": 0.0
-    },
-    "explanation": "2·8 + 9 = 25.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "grid-in",
-      "family:sp_gridin"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            16
-          ],
-          [
-            3,
-            15
-          ],
-          [
-            4,
-            20
-          ],
-          [
-            7,
-            23
-          ],
-          [
-            8,
-            22
-          ],
-          [
-            11,
-            33
-          ],
-          [
-            12,
-            30
-          ]
-        ],
-        "line": {
-          "m": 2,
-          "b": 9
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -7,
+          "note": "Sign slip."
         },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "val=25"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0019",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows 7 data points and the line of best fit y = 6x + 15. For how many of the data points is the actual y-value greater than the value predicted by the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "That counts the points below the line."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "Not every point is above the line."
-      },
-      {
-        "id": "D",
-        "text": "5",
-        "rationale": "Count only points strictly above the line."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A point lies above the line when y > 6x + 15; that holds for 2 of the points.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_residual"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            26
-          ],
-          [
-            4,
-            41
-          ],
-          [
-            7,
-            58
-          ],
-          [
-            8,
-            63
-          ],
-          [
-            9,
-            68
-          ],
-          [
-            10,
-            73
-          ],
-          [
-            13,
-            93
-          ]
-        ],
-        "line": {
-          "m": 6,
-          "b": 15
+        {
+          "value": 11.666666666666666,
+          "note": "Use the change between the two points."
         },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "above=2"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0020",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows 7 data points and the line of best fit y = −4x + 13. For how many of the data points is the actual y-value greater than the value predicted by the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7",
-        "rationale": "Not every point is above the line."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Count only points strictly above the line."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "That counts the points below the line."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A point lies above the line when y > −4x + 13; that holds for 6 of the points.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_residual"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            12
-          ],
-          [
-            6,
-            -8
-          ],
-          [
-            8,
-            -19
-          ],
-          [
-            9,
-            -22
-          ],
-          [
-            11,
-            -28
-          ],
-          [
-            12,
-            -32
-          ],
-          [
-            13,
-            -38
-          ]
-        ],
-        "line": {
-          "m": -4,
-          "b": 13
+        {
+          "value": 0.14285714285714285,
+          "note": "Rise over run, not run over rise."
         },
-        "xlabel": "x"
-      }
+        {
+          "value": 35,
+          "note": "Divide by the change in x."
+        }
+      ]
     },
-    "answer_verification": "above=6"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0021",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 8x + 16. What value of y does the model predict when x = 13?",
-    "answer": {
-      "type": "numeric",
-      "value": 120,
-      "accepted": [
-        "120"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "8·13 + 16 = 120.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "grid-in",
-      "family:sp_gridin"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            22
-          ],
-          [
-            3,
-            37
-          ],
-          [
-            4,
-            48
-          ],
-          [
-            5,
-            53
-          ],
-          [
-            8,
-            83
-          ],
-          [
-            9,
-            91
-          ],
-          [
-            11,
-            104
-          ]
-        ],
-        "line": {
-          "m": 8,
-          "b": 16
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "val=120"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0022",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows heart rate (bpm) versus minutes of exercise, with the points trending along y = 2x + 14. Which statement best describes the association between the variables?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "There is a positive linear association: as x increases, y tends to increase.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "There is a negative linear association: as x increases, y tends to decrease.",
-        "rationale": "The trend goes the other way."
-      },
-      {
-        "id": "C",
-        "text": "The association is nonlinear, because y changes by different amounts between points.",
-        "rationale": "Small scatter around a line is still a linear association."
-      },
-      {
-        "id": "D",
-        "text": "There is no association between the variables, because the points do not all lie on one line.",
-        "rationale": "The points follow a clear linear trend."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The slope of the trend is 2, so y tends to increase as x increases.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            16
-          ],
-          [
-            3,
-            18
-          ],
-          [
-            7,
-            25
-          ],
-          [
-            8,
-            30
-          ],
-          [
-            9,
-            30
-          ],
-          [
-            11,
-            33
-          ],
-          [
-            12,
-            40
-          ]
-        ],
-        "xlabel": "minutes of exercise"
-      }
-    },
-    "answer_verification": "m=2"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0023",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "A line of best fit for the data shown is y = −3x + 6. According to the model, what is the predicted value of y for x = 11?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-27",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-33",
-        "rationale": "You left off the y-intercept term."
-      },
-      {
-        "id": "C",
-        "text": "14",
-        "rationale": "Multiply m by x; don't add."
-      },
-      {
-        "id": "D",
-        "text": "-39",
-        "rationale": "Check the sign of the intercept term."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Substitute x = 11: y = −3·11 + 6 = −27.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "family:sp_predict"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            -3
-          ],
-          [
-            3,
-            -4
-          ],
-          [
-            5,
-            -11
-          ],
-          [
-            6,
-            -10
-          ],
-          [
-            7,
-            -16
-          ],
-          [
-            9,
-            -24
-          ],
-          [
-            11,
-            -28
-          ]
-        ],
-        "line": {
-          "m": -3,
-          "b": 6
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "y=-27 at x=11"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0024",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 2x + 12. What value of y does the model predict when x = 13?",
-    "answer": {
-      "type": "numeric",
-      "value": 38,
-      "accepted": [
-        "38"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "2·13 + 12 = 38.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "grid-in",
-      "family:sp_gridin"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            3,
-            21
-          ],
-          [
-            6,
-            22
-          ],
-          [
-            7,
-            24
-          ],
-          [
-            9,
-            29
-          ],
-          [
-            11,
-            32
-          ],
-          [
-            12,
-            33
-          ],
-          [
-            13,
-            37
-          ]
-        ],
-        "line": {
-          "m": 2,
-          "b": 12
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "val=38"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0025",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 9x + 14. What value of y does the model predict when x = 9?",
-    "answer": {
-      "type": "numeric",
-      "value": 95,
-      "accepted": [
-        "95"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "9·9 + 14 = 95.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "grid-in",
-      "family:sp_gridin"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            5,
-            57
-          ],
-          [
-            6,
-            66
-          ],
-          [
-            7,
-            75
-          ],
-          [
-            10,
-            104
-          ],
-          [
-            11,
-            113
-          ],
-          [
-            12,
-            119
-          ],
-          [
-            13,
-            129
-          ]
-        ],
-        "line": {
-          "m": 9,
-          "b": 14
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "val=95"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0026",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = x + 39. Which statement best interprets the slope of this model?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "When x is 0, y is about 1.",
-        "rationale": "That describes the intercept, not the slope; the slope is the rate."
-      },
-      {
-        "id": "B",
-        "text": "For each increase of 1 in x, y increases by about 1.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "For each increase of 1 in x, y increases by about 39.",
-        "rationale": "That is the y-intercept's value, not the slope."
-      },
-      {
-        "id": "D",
-        "text": "For each increase of 1 in y, x increases by about 1.",
-        "rationale": "This reverses the roles of x and y."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "In y = x + 39, the slope 1 is the predicted change in y per unit increase in x.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "family:sp_interpret"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            42
-          ],
-          [
-            4,
-            44
-          ],
-          [
-            5,
-            45
-          ],
-          [
-            7,
-            44
-          ],
-          [
-            8,
-            50
-          ],
-          [
-            9,
-            48
-          ],
-          [
-            13,
-            55
-          ]
-        ],
-        "line": {
-          "m": 1,
-          "b": 39
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "slope=1"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0027",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows five data points and the line of best fit y = 2x + 5. Which data point is farthest from the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(11, 28)",
-        "rationale": "Its y-value is 1 from the line's prediction, less than 8."
-      },
-      {
-        "id": "B",
-        "text": "(7, 25)",
-        "rationale": "Its y-value is 6 from the line's prediction, less than 8."
-      },
-      {
-        "id": "C",
-        "text": "(2, 17)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(9, 25)",
-        "rationale": "Its y-value is 2 from the line's prediction, less than 8."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Compare each point with the line: at x = 2 the line predicts 9, and the point is 8 away, the largest gap.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_outlier_point"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            17
-          ],
-          [
-            7,
-            25
-          ],
-          [
-            9,
-            25
-          ],
-          [
-            11,
-            28
-          ],
-          [
-            12,
-            32
-          ]
-        ],
-        "line": {
-          "m": 2,
-          "b": 5
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "res=[8, 6, 2, 1, 3]"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0028",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 3x + 40. Based on this model, what value of y is predicted when x = 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "52",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "47",
-        "rationale": "Multiply m by x; don't add."
-      },
-      {
-        "id": "C",
-        "text": "-28",
-        "rationale": "Check the sign of the intercept term."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "You left off the y-intercept term."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Substitute x = 4: y = 3·4 + 40 = 52.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "family:sp_predict"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            44
-          ],
-          [
-            2,
-            49
-          ],
-          [
-            6,
-            57
-          ],
-          [
-            7,
-            63
-          ],
-          [
-            9,
-            66
-          ],
-          [
-            10,
-            68
-          ],
-          [
-            13,
-            81
-          ]
-        ],
-        "line": {
-          "m": 3,
-          "b": 40
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "y=52 at x=4"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0029",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −5x + 14. Which statement best interprets the slope of this model?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "For each increase of 1 in x, y increases by about 14.",
-        "rationale": "That is the y-intercept's value, not the slope."
-      },
-      {
-        "id": "B",
-        "text": "For each increase of 1 in y, x decreases by about 5.",
-        "rationale": "This reverses the roles of x and y."
-      },
-      {
-        "id": "C",
-        "text": "When x is 0, y is about −5.",
-        "rationale": "That describes the intercept, not the slope; the slope is the rate."
-      },
-      {
-        "id": "D",
-        "text": "For each increase of 1 in x, y decreases by about 5.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "In y = −5x + 14, the slope −5 is the predicted change in y per unit increase in x.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "family:sp_interpret"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            3,
-            0
-          ],
-          [
-            5,
-            -14
-          ],
-          [
-            6,
-            -14
-          ],
-          [
-            8,
-            -24
-          ],
-          [
-            11,
-            -38
-          ],
-          [
-            12,
-            -44
-          ],
-          [
-            13,
-            -52
-          ]
-        ],
-        "line": {
-          "m": -5,
-          "b": 14
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "slope=-5"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0030",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows 7 data points and the line of best fit y = −5x + 18. For how many of the data points is the actual y-value greater than the value predicted by the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "Not every point is above the line."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "That counts the points below the line."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Count only points strictly above the line."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A point lies above the line when y > −5x + 18; that holds for 2 of the points.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_residual"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            15
-          ],
-          [
-            2,
-            6
-          ],
-          [
-            3,
-            0
-          ],
-          [
-            4,
-            -5
-          ],
-          [
-            7,
-            -14
-          ],
-          [
-            9,
-            -30
-          ],
-          [
-            13,
-            -50
-          ]
-        ],
-        "line": {
-          "m": -5,
-          "b": 18
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "above=2"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0031",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows price (dollars) versus years since 2010, with the points trending along y = x + 16. Which statement best describes the association between the variables?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "There is a negative linear association: as x increases, y tends to decrease.",
-        "rationale": "The trend goes the other way."
-      },
-      {
-        "id": "B",
-        "text": "There is no association between the variables, because the points do not all lie on one line.",
-        "rationale": "The points follow a clear linear trend."
-      },
-      {
-        "id": "C",
-        "text": "There is a positive linear association: as x increases, y tends to increase.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "The association is nonlinear, because y changes by different amounts between points.",
-        "rationale": "Small scatter around a line is still a linear association."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The slope of the trend is 1, so y tends to increase as x increases.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            14
-          ],
-          [
-            2,
-            21
-          ],
-          [
-            3,
-            16
-          ],
-          [
-            6,
-            21
-          ],
-          [
-            7,
-            26
-          ],
-          [
-            10,
-            29
-          ],
-          [
-            13,
-            27
-          ]
-        ],
-        "xlabel": "years since 2010"
-      }
-    },
-    "answer_verification": "m=1"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0032",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows five data points and the line of best fit y = 3x + 12. Which data point is farthest from the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(9, 43)",
-        "rationale": "Its y-value is 4 from the line's prediction, less than 10."
-      },
-      {
-        "id": "B",
-        "text": "(6, 40)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(11, 43)",
-        "rationale": "Its y-value is 2 from the line's prediction, less than 10."
-      },
-      {
-        "id": "D",
-        "text": "(10, 39)",
-        "rationale": "Its y-value is 3 from the line's prediction, less than 10."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Compare each point with the line: at x = 6 the line predicts 30, and the point is 10 away, the largest gap.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "residual",
-      "family:sp_outlier_point"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            6,
-            40
-          ],
-          [
-            9,
-            43
-          ],
-          [
-            10,
-            39
-          ],
-          [
-            11,
-            43
-          ],
-          [
-            12,
-            43
-          ]
-        ],
-        "line": {
-          "m": 3,
-          "b": 12
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "res=[10, 4, -3, -2, -5]"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0033",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 7x + 18. What value of y does the model predict when x = 14?",
-    "answer": {
-      "type": "numeric",
-      "value": 116,
-      "accepted": [
-        "116"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "7·14 + 18 = 116.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "grid-in",
-      "family:sp_gridin"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            24
-          ],
-          [
-            2,
-            33
-          ],
-          [
-            3,
-            37
-          ],
-          [
-            6,
-            60
-          ],
-          [
-            9,
-            82
-          ],
-          [
-            10,
-            90
-          ],
-          [
-            11,
-            98
-          ]
-        ],
-        "line": {
-          "m": 7,
-          "b": 18
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "val=116"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0034",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = −8x − 2. Based on this model, what value of y is predicted when x = 12?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-96",
-        "rationale": "You left off the y-intercept term."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Multiply m by x; don't add."
-      },
-      {
-        "id": "C",
-        "text": "-98",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "-94",
-        "rationale": "Check the sign of the intercept term."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Substitute x = 12: y = −8·12 − 2 = −98.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "family:sp_predict"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            3,
-            -29
-          ],
-          [
-            4,
-            -31
-          ],
-          [
-            5,
-            -40
-          ],
-          [
-            6,
-            -48
-          ],
-          [
-            9,
-            -77
-          ],
-          [
-            10,
-            -80
-          ],
-          [
-            13,
-            -106
-          ]
-        ],
-        "line": {
-          "m": -8,
-          "b": -2
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "y=-98 at x=12"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0035",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "A line of best fit for the data shown is y = −x + 4. According to the model, what is the predicted value of y for x = 12?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-12",
-        "rationale": "You left off the y-intercept term."
-      },
-      {
-        "id": "B",
-        "text": "-8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-16",
-        "rationale": "Check the sign of the intercept term."
-      },
-      {
-        "id": "D",
-        "text": "15",
-        "rationale": "Multiply m by x; don't add."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Substitute x = 12: y = −1·12 + 4 = −8.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "family:sp_predict"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            2
-          ],
-          [
-            4,
-            -3
-          ],
-          [
-            5,
-            2
-          ],
-          [
-            6,
-            -1
-          ],
-          [
-            9,
-            -4
-          ],
-          [
-            10,
-            -3
-          ],
-          [
-            11,
-            -6
-          ]
-        ],
-        "line": {
-          "m": -1,
-          "b": 4
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "y=-8 at x=12"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0036",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows test score versus hours studied, with the points trending along y = −2x + 12. Which statement best describes the association between the variables?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "There is a negative linear association: as x increases, y tends to decrease.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The association is nonlinear, because y changes by different amounts between points.",
-        "rationale": "Small scatter around a line is still a linear association."
-      },
-      {
-        "id": "C",
-        "text": "There is a positive linear association: as x increases, y tends to increase.",
-        "rationale": "The trend goes the other way."
-      },
-      {
-        "id": "D",
-        "text": "There is no association between the variables, because the points do not all lie on one line.",
-        "rationale": "The points follow a clear linear trend."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The slope of the trend is −2, so y tends to decrease as x increases.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            3,
-            6
-          ],
-          [
-            5,
-            3
-          ],
-          [
-            6,
-            -3
-          ],
-          [
-            7,
-            1
-          ],
-          [
-            8,
-            -2
-          ],
-          [
-            9,
-            -7
-          ],
-          [
-            10,
-            -10
-          ]
-        ],
-        "xlabel": "hours studied"
-      }
-    },
-    "answer_verification": "m=-2"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0037",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 5x + 15. What value of y does the model predict when x = 8?",
-    "answer": {
-      "type": "numeric",
-      "value": 55,
-      "accepted": [
-        "55"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "5·8 + 15 = 55.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "grid-in",
-      "family:sp_gridin"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            2,
-            22
-          ],
-          [
-            4,
-            33
-          ],
-          [
-            6,
-            44
-          ],
-          [
-            7,
-            47
-          ],
-          [
-            9,
-            62
-          ],
-          [
-            11,
-            71
-          ],
-          [
-            13,
-            81
-          ]
-        ],
-        "line": {
-          "m": 5,
-          "b": 15
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "val=55"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0038",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot passes through the points (1, 22) and (4, 13). What is the slope of the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-1/3",
-        "rationale": "Rise over run, not run over rise."
-      },
-      {
-        "id": "B",
-        "text": "-9",
-        "rationale": "Divide by the change in x."
-      },
-      {
-        "id": "C",
-        "text": "-3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Sign slip."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Slope = (13 − (22))/(4 − 1) = −9/3 = −3.",
+    "explanation": "Slope = (70 − (35))/(6 − 1) = 35/5 = 7.",
     "estimated_time_seconds": 80,
     "tags": [
       "data",
       "scatterplot",
       "slope",
-      "family:sp_line_from_points"
+      "grid-in",
+      "family:ty_sp_line_from_points"
     ],
     "stimulus": {
       "type": "figure",
@@ -3125,213 +1427,42 @@
         "kind": "scatter",
         "caption": "Scatterplot with line of best fit",
         "points": [
-          [
-            1,
-            23
-          ],
-          [
-            3,
-            18
-          ],
-          [
-            5,
-            13
-          ],
-          [
-            6,
-            10
-          ],
-          [
-            8,
-            3
-          ],
-          [
-            12,
-            -8
-          ],
-          [
-            13,
-            -16
-          ]
-        ],
-        "line": {
-          "m": -3,
-          "b": 25
-        },
-        "xlabel": "x"
-      }
-    },
-    "answer_verification": "m=-3"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0039",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The line of best fit for the scatterplot is y = 5x − 8. Which statement best interprets the slope of this model?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "For each increase of 1 in x, y increases by about 5.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "When x is 0, y is about 5.",
-        "rationale": "That describes the intercept, not the slope; the slope is the rate."
-      },
-      {
-        "id": "C",
-        "text": "For each increase of 1 in x, y decreases by about 8.",
-        "rationale": "That is the y-intercept's value, not the slope."
-      },
-      {
-        "id": "D",
-        "text": "For each increase of 1 in y, x increases by about 5.",
-        "rationale": "This reverses the roles of x and y."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "In y = 5x − 8, the slope 5 is the predicted change in y per unit increase in x.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "family:sp_interpret"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            -4
-          ],
           [
             2,
-            -1
+            39
           ],
           [
             3,
-            4
+            49
           ],
           [
-            6,
-            20
+            4,
+            54
           ],
           [
             8,
-            33
+            82
           ],
           [
             10,
-            43
+            98
+          ],
+          [
+            11,
+            107
           ],
           [
             12,
-            49
+            109
           ]
         ],
         "line": {
-          "m": 5,
-          "b": -8
+          "m": 7,
+          "b": 28
         },
         "xlabel": "x"
       }
     },
-    "answer_verification": "slope=5"
-  },
-  {
-    "question_id": "psat-math-scatterplots-easy-b0040",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "scatterplots",
-    "lesson_id": "psat-math-scatterplots-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_interpret",
-    "prompt": "The scatterplot shows heart rate (bpm) versus minutes of exercise, with the points trending along y = 3x + 14. Which statement best describes the association between the variables?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "There is a negative linear association: as x increases, y tends to decrease.",
-        "rationale": "The trend goes the other way."
-      },
-      {
-        "id": "B",
-        "text": "The association is nonlinear, because y changes by different amounts between points.",
-        "rationale": "Small scatter around a line is still a linear association."
-      },
-      {
-        "id": "C",
-        "text": "There is a positive linear association: as x increases, y tends to increase.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "There is no association between the variables, because the points do not all lie on one line.",
-        "rationale": "The points follow a clear linear trend."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The slope of the trend is 3, so y tends to increase as x increases.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "scatterplot",
-      "association",
-      "family:sp_association"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "scatter",
-        "caption": "Scatterplot with line of best fit",
-        "points": [
-          [
-            1,
-            15
-          ],
-          [
-            7,
-            32
-          ],
-          [
-            8,
-            37
-          ],
-          [
-            9,
-            38
-          ],
-          [
-            11,
-            47
-          ],
-          [
-            12,
-            47
-          ],
-          [
-            13,
-            54
-          ]
-        ],
-        "xlabel": "minutes of exercise"
-      }
-    },
-    "answer_verification": "m=3"
+    "answer_verification": "m=7"
   }
 ]
