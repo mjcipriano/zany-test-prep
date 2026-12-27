@@ -940,7 +940,7 @@ def solve_word(q) -> Optional[Expect]:
          lambda a, b: a * b),
         (r"It takes (" + N + r") \w+ (" + N + r") hours to [\w ]+\. Working at the same rate, how many hours would it take (" + N + r") ",
          lambda n, h, m: n * h / m),
-        (r"recipe that serves (" + N + r") people calls for (" + N + r") cups of \w+\. How many cups of \w+ are needed to serve (" + N + r") people",
+        (r"recipe that serves (" + N + r") people calls for (" + N + r") cups? of \w+\. How many cups of \w+ are needed to serve (" + N + r") (?:people|person)",
          lambda a, c, b: c * b / a),
         (r"1 centimeter represents (" + N + r") kilometers\. Two towns are (" + N + r") centimeters apart",
          lambda k, d: k * d),
