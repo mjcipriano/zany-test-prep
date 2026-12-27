@@ -94,7 +94,7 @@ class LessonBottomBar extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.only(bottom: 6),
                           child: Text(
-                            'Answer: ${question.answer?.accepted.firstOrNull ?? ''}',
+                            'Answer: ${question.answer?.display ?? ''}',
                             style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
                         ),

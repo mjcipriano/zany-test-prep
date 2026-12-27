@@ -63,6 +63,9 @@ timed_test:
     # many tagged single questions it holds. On an adaptive plan, the most tagged
     # questions the harder second module takes among its hard ones; everywhere else in
     # that domain a tagged question is dealt only when its section has no other left.
+    # typed (optional), e.g. { algebra: 2, advanced_math: 1 }: on an adaptive plan, how many
+    # of each share's questions are typed (student_produced); the rest have options. The
+    # keys are keys of shares. Which difficulty they fall on is left to chance.
 # Score scale: sat_1600 (200-800 per section, summed), act_36 (1-36 per
 # section, composite = rounded mean of composite_domains) or percent.
 scoring:
@@ -185,16 +188,26 @@ a set carries the same stimulus and a `passage-set:<id>` tag.
   "type": "numeric" | "string",
   "value": 11,                 // canonical value (number or string)
   "accepted": ["11"],          // accepted textual forms (>= 1)
-  "tolerance": 0.0             // numeric tolerance for "close enough"
+  "tolerance": 0.0,            // numeric tolerance for "close enough"
+  "mistakes": [                // optional: common wrong answers, each with a note
+    { "value": 27, "note": "You forgot the factor of ½." }
+  ]
 }
 ```
 
+A question with several right answers ("What is one solution ...") lists every one of them
+in `accepted`, has the first as its `value`, and carries the tag `several-answers`. A typed
+question in the SAT suite has at least one exact form that fits the answer field: five
+characters, or six with a minus sign (`util.fits_field`). When a student types a value from
+`mistakes`, the lesson shows its note.
+
 The offline grader (`AnswerChecker` in `lib/domain/services/answer_checker.dart`)
-accepts an input if it exactly matches any `accepted` string, or — for numeric
-answers — parses to a value within `tolerance` of `value`/any accepted numeric
-form. It understands integers, decimals, simple fractions like `3/4`, and a
-trailing `%`. When `tolerance` is `0`, a small epsilon (`1e-6`) is still used so
-exact decimals compare cleanly.
+accepts an input if it exactly matches any `accepted` string, or, for numeric answers,
+if it equals `value` or any accepted number (within `tolerance`, or `1e-6`). It reads whole
+numbers, decimals and fractions like `3/4`, and it takes a decimal rounded or cut off to
+fill the field (`0.666`, `.6667` for 2/3; not `0.67`). A `$`, a `%` and commas between
+thousands are ignored, with a note that the test does not take them. A mixed number
+(`3 1/2`) or an entry with units is not graded: the field says how to type it.
 
 ### Example question (multiple choice)
 
