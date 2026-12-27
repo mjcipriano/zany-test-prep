@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
 PACKAGE = {"yaml": "pyyaml", "PIL": "pillow"}
 # Tools run by hand, which name their own requirement in their docstring; no test needs it.
-BY_HAND = {"sync_avatars.py", "gen_audio.py", "make_map_outlines.py", "add_image.py"}
+BY_HAND = {"sync_avatars.py", "gen_audio.py", "make_map_outlines.py"}
 
 
 class WorkflowTests(unittest.TestCase):
