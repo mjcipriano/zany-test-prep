@@ -296,16 +296,18 @@ def np_scientific(rng, d):
         return _text_mc(rng, prompt, correct, ds, subskill="scientific_notation", explanation=expl,
                         tags=["number", "scientific-notation"], est=85, verify=correct)
     m1 = rng.choice([1.2, 2.4, 3.6, 4.8, 6, 7.2, 8.4, 9.6, 1.5, 3, 4.5, 2.1])
-    e1 = rng.randint(6, 12)
+    # a country's grain, a data center, a star: each with the powers of ten that it can have
+    kind = rng.randrange(3)
+    e1 = rng.randint(*((6, 10), (12, 14), (14, 16))[kind])
     n = rng.choice([2, 3, 4, 5, 6, 8, 12])
     val_m = m1 / n
     e = e1
     while val_m < 1:
         val_m, e = val_m * 10, e - 1
     val_m = round(val_m, 4)
-    ctx = rng.choice([("A country produces {m1} × 10^{e1} kilograms of grain per year. If this is shared equally among {n} regions, how many kilograms does each region get?", "kilograms"),
+    ctx = ([("A country produces {m1} × 10^{e1} kilograms of grain per year. If this is shared equally among {n} regions, how many kilograms does each region get?", "kilograms"),
                       ("A data center stores {m1} × 10^{e1} bytes. If the storage is split evenly across {n} servers, how many bytes does each server hold?", "bytes"),
-                      ("A star is {m1} × 10^{e1} kilometers away. A probe travels this distance in {n} equal stages. How long, in kilometers, is each stage?", "kilometers")])
+                      ("A star is {m1} × 10^{e1} kilometers away. A probe travels this distance in {n} equal stages. How long, in kilometers, is each stage?", "kilometers")])[kind]
     prompt = ctx[0].format(m1=f"{m1:g}", e1=e1, n=n) + " (Express the answer in scientific notation.)"
     correct = f"{val_m:g} × 10^{e}"
     ds = [(f"{m1 / n:g} × 10^{e1}" if m1 / n < 1 else f"{val_m:g} × 10^{e + 1}", "Normalize so the coefficient is at least 1."),

@@ -237,7 +237,8 @@ def si_margin(rng, d):
 
 def si_estimate(rng, d):
     """Estimate a population count from a sample."""
-    pop, poss, one = rng.choice(_POP)
+    # 600 to 20,000 members: too few for all the adults of a county or the drivers of a state
+    pop, poss, one = rng.choice([p for p in _POP if "county" not in p[0] and "state" not in p[0]])
     topic = rng.choice(_TOPIC)
     n = rng.choice([50, 80, 100, 120, 150, 200, 250])
     k = rng.choice([v for v in range(10, n - 9) if (v * 100) % n == 0 or d != "easy"])
