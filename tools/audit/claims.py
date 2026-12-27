@@ -69,6 +69,7 @@ _SUB = "₀₁₂₃₄₅₆₇₈₉₊₋ₐₑₒₓₙₖₘₚₛₜᵢⱼ
 _FRAC = {"½": Fraction(1, 2), "⅓": Fraction(1, 3), "¼": Fraction(1, 4), "¾": Fraction(3, 4),
          "⅔": Fraction(2, 3), "⅕": Fraction(1, 5), "⅛": Fraction(1, 8), "⅙": Fraction(1, 6)}
 _FUNCS = {"sin", "cos", "tan", "sec", "csc", "cot", "arcsin", "arccos", "arctan", "ln"}
+_PRODUCTS = {"xy", "ax", "bx", "cx", "kx", "mx", "nx", "px", "qx", "rx", "ab", "ac", "bc", "pq", "mn"}
 _GREEK = "αβγδεζηθικλμνξορςστυφχψωΓΔΘΛΞΣΦΨΩℓ"
 
 _TOKEN = re.compile(r"""
@@ -85,8 +86,8 @@ _TOKEN = re.compile(r"""
   | (?P<const>π)
   | (?P<root>[√∛∜])
   | (?P<int>∫)
+  | (?P<arrow>->|=>|[→⇒⇌←↔])
   | (?P<rel><=|>=|[=≈<>≤≥≠≡≅~∝])
-  | (?P<arrow>[→⇒⇌←↔])
   | (?P<op>[-+−–×·⋅∙*÷/^!%%°±])
   | (?P<open>[(\[{])
   | (?P<close>[)\]}])
@@ -134,6 +135,13 @@ def tokenize(text: str) -> List[Tok]:
                     kind = "word"
             elif val == "sqrt":
                 kind, val = "root", "√"
+            elif val in _PRODUCTS:            # "x² + xy": two names side by side
+                for k, letter in enumerate(val[:-1]):
+                    out.append(Tok("name", letter, start + k, start + k + 1, sp and k == 0))
+                kind, val, start, sp = "name", val[-1], end - 1, False
+                tail = _NAME_TAIL.match(s, end)
+                if tail and tail.end() > end:
+                    val, end = val + tail.group(0), tail.end()
             elif re.fullmatch(r"d[a-zθ]", val):
                 kind = "diff"
             else:
@@ -149,7 +157,7 @@ def tokenize(text: str) -> List[Tok]:
         elif kind == "sup":
             val = "".join(_SUP[c] for c in val)
         elif kind == "arrow" or kind == "other":
-            kind = "punct"
+            kind, val = "punct", "→" if val in ("->", "=>", "⇒") else val
         elif kind == "op" and val == "!" and not (out and not sp and out[-1].kind in ("num", "name", "close")):
             kind = "punct"
         elif kind == "op" and val == "–" and not sp and out and out[-1].kind == "num" \
@@ -247,7 +255,7 @@ _UNITS = _table("""
     week weeks                 | 604800      | s
     month months               | 1           | month
     year years                 | 1           | year
-    ha                         | 1           | ha
+    ha                         | 10000       | m^2
     L liter liters             | 1/1000      | m^3
     mL milliliters             | 1/1000000   | m^3
     gallon gallons             | 1           | gal
@@ -290,7 +298,7 @@ _UNITS = _table("""
 """)
 _SCALE_WORDS = {"thousand", "million", "billion", "trillion"}
 
-Unit = Tuple[Fraction, Tuple[Tuple[str, int], ...], bool]  # factor, dimensions, "million"
+Unit = Tuple[Fraction, Tuple[Tuple[str, int], ...], Fraction]  # factor, dimensions, "million" in it
 
 
 def _dim_mul(a: Dict[str, int], b: Dict[str, int], sign: int = 1) -> Dict[str, int]:
@@ -324,6 +332,21 @@ def dimensions(node) -> Optional[Dict[str, int]]:
 
 # --------------------------------------------------------------------------
 # parser: tokens -> a small tree of tuples
+
+
+# Words in -s that do not name things counted
+_NOT_COUNTED = {"times", "plus", "minus", "gives", "equals", "makes", "leaves", "means", "less", "this", "does",
+                "goes", "yields", "adds", "falls", "rises", "always", "across", "its", "thus", "becomes", "is", "as"}
+
+
+def _is_label(toks: List[Tok], j: int) -> bool:
+    """"40 buses × 30,000": a plural noun between a number and an operator."""
+    t = toks[j]
+    if t.kind != "word" or not t.sp or t.val in _UNITS or t.val in _NOT_COUNTED \
+            or not re.fullmatch(r"[a-z]{3,}s", t.val) or j == 0 or toks[j - 1].kind not in ("num", "frac"):
+        return False
+    after = toks[j + 1] if j + 1 < len(toks) else None
+    return after is not None and (after.kind in ("rel", "close") or after.kind == "op")
 
 
 class _Parser:
@@ -475,6 +498,8 @@ class _Parser:
 
     def _unit_word(self, j: int, first: bool):
         t = self.t[j] if j < self.end else None
+        if first and t is not None and _is_label(self.t, j):
+            return Fraction(1), {t.val: 1}
         if t is None or t.kind not in ("word", "name") or t.val not in _UNITS:
             return None
         spaced = t.sp or t.val[0] == "°"      # "14°C" and "14 °C"
@@ -491,8 +516,8 @@ class _Parser:
 
         def powered(f, dims, j):
             t = self.t[j] if j < self.end else None
-            if t is not None and t.kind == "sup" and not t.sp and re.fullmatch(r"\d", t.val):
-                k = int(t.val)
+            if t is not None and t.kind == "sup" and not t.sp and re.fullmatch(r"−?\d", t.val):
+                k = int(t.val.replace("−", "-"))
                 return f ** k, {d: v * k for d, v in dims.items()}, j + 1
             return f, dims, j
 
@@ -525,7 +550,7 @@ class _Parser:
             self.i += 1
             _, more_dims, self.i = powered(more[0], more[1], self.i)
             f, dims = f * more[0], _dim_mul(dims, more_dims)
-        return f, tuple(sorted(dims.items())), word in _SCALE_WORDS
+        return f, tuple(sorted(dims.items())), _UNITS[word][0] if word in _SCALE_WORDS else Fraction(1)
 
     def atom(self):
         t = self.peek()
@@ -620,6 +645,10 @@ class _Parser:
             t = self.peek()
             if t is not None and t.kind in ("name", "const") and not t.sp:
                 node = ("mul", node, self.postfix(self.atom()))
+            elif t is not None and t.kind == "op" and t.val == "/" and not t.sp and _has(node, "pi") \
+                    and self.peek(1) is not None and self.peek(1).kind == "num":
+                self.i += 1                   # "sin 5π/6"
+                node = ("div", node, self.atom())
             else:
                 return node
 
@@ -651,6 +680,9 @@ class Context:
         self.points: Dict[str, List[Tuple[object, object]]] = {}
         self.blocked: set = set()
         self.carried: Dict[str, List[object]] = {}
+        self.given: Dict[tuple, object] = {}      # "If log 7 ≈ 0.85": log 7 is 0.85 here
+        self.values: Dict[tuple, object] = {}     # the same, while a claim is read that way
+        self.imaginary = False       # i is the square root of −1
         self.exact: set = set()      # decimals the question gives, or that came out even
 
     def known(self, name: str) -> bool:
@@ -675,11 +707,16 @@ def _prime(name: str) -> str:
     return name[:-1] + "″" if name.endswith("′") else name + "′"
 
 
+def _factor(node, units):
+    """What a unit multiplies by: nothing, its size, or only its "million"."""
+    return node[2] if units is True else node[4] if units == "scale" else 1
+
+
 class _Eval:
     def __init__(self, ctx: Optional[Context] = None, env: Optional[dict] = None,
-                 units: bool = False, subst: Optional[Dict[str, object]] = None):
+                 units: bool = False, subst: Optional[Dict[str, object]] = None, degrees: bool = False):
         self.ctx, self.env = ctx or Context(), env or {}
-        self.units, self.subst = units, subst or {}
+        self.units, self.subst, self.degrees = units, subst or {}, degrees
         self.approx = False          # a numerical method was used
         self.depth = 0
 
@@ -751,16 +788,20 @@ class _Eval:
 
     def _unit(self, n):
         v = self(n[1])
-        return v * n[2] if self.units else v
+        return v * _factor(n, self.units)
 
     def _abs(self, n):
         return abs(self(n[1]))
 
     def _root(self, n):
         v = self(n[2])
+        if self.ctx.imaginary and n[1] == 2 and v < 0:
+            return 1j * _sqrt(-v)
         return _sqrt(v) if n[1] == 2 else _root(v, n[1])
 
     def _log(self, n):
+        if n in self.ctx.values:
+            return self.ctx.values[n]
         x = float(self(n[2]))
         base = self.env.get(n[1]) if n[1].isalpha() else float(n[1])
         if base is None or x <= 0:
@@ -768,6 +809,8 @@ class _Eval:
         return _clean(math.log(x) / math.log(float(base)))
 
     def _fn(self, n):
+        if n in self.ctx.values:
+            return self.ctx.values[n]
         v = self(n[2])
         if n[1] == "ln":
             if v <= 0:
@@ -775,7 +818,8 @@ class _Eval:
             return _clean(math.log(float(v)))
         if n[1].startswith("arc"):
             return _clean({"arcsin": math.asin, "arccos": math.acos, "arctan": math.atan}[n[1]](float(v)))
-        x = float(v) * (math.pi / 180 if _has(n[2], "deg") else 1.0)
+        x = float(v) * (math.pi / 180 if _has(n[2], "deg") or self.degrees and _names(n[2])
+                        and not _has(n[2], "pi") else 1.0)
         s, c = math.sin(x), math.cos(x)
         s, c = (0.0 if abs(s) < 1e-12 else s), (0.0 if abs(c) < 1e-12 else c)
         if n[1] in ("tan", "sec") and c == 0 or n[1] in ("cot", "csc") and s == 0:
@@ -788,7 +832,18 @@ class _Eval:
             return self.env[n[1]]
         if n[1] == "e":
             return math.e
+        if n[1] == "i" and self.ctx.imaginary:
+            return 1j
         raise Unread(f"variable {n[1]}")
+
+    def _ddx(self, n):
+        if n[2] not in self.env:
+            raise Unread("derivative without a point")
+        self.approx = True
+        return _derivative(lambda u: float(self._at(n[1], n[2], u)), float(self.env[n[2]]))
+
+    def _anti(self, n):
+        raise Unread("integral without limits")
 
     def _call(self, n):
         name, arg = n[1], self(n[2])
@@ -908,6 +963,9 @@ def _has(node, kind: str) -> bool:
 
 
 def _names(node, kinds=("var", "call")) -> set:
+    if node[0] in ("int", "bracket"):         # the variable of integration is not free
+        body = _names(node[1], kinds) if isinstance(node[1], tuple) else set()
+        return (body - {node[2]}) | _names(node[3], kinds) | _names(node[4], kinds)
     out = set()
     if node[0] in kinds:
         out.add(node[1])
@@ -944,7 +1002,7 @@ def _one_var(node) -> Optional[str]:
 
 
 def merge_integrals(toks: List[Tok]) -> List[Tok]:
-    if not any(t.kind == "int" or t.val == "from" for t in toks):
+    if not any(t.kind in ("int", "diff") or t.val == "from" for t in toks):
         return toks
     out: List[Tok] = []
     i, n = 0, len(toks)
@@ -957,7 +1015,7 @@ def merge_integrals(toks: List[Tok]) -> List[Tok]:
         if t.kind == "int":
             p = _Parser(toks, i + 1, n)
             try:
-                body = p.expr()
+                body = toks_body = p.expr()
                 d = p.peek()
                 if d is not None and d.kind == "diff":
                     b = _bounds(toks, p.i + 1)
@@ -977,6 +1035,19 @@ def merge_integrals(toks: List[Tok]) -> List[Tok]:
                             put(("bracket", body, _one_var(body), b[0], b[1]), toks[k + 1], toks[b[2] - 1])
                             i = b[2]
                             continue
+                        put(("anti", toks_body, d.val[1:]), t, toks[k - 1])
+                        i = k
+                        continue
+            except _MATH_ERRORS:
+                pass
+        elif t.kind == "name" and t.val == "d" and i + 2 < n and toks[i + 1].val == "/" \
+                and toks[i + 2].kind == "diff" and not toks[i + 2].sp:
+            p = _Parser(toks, i + 3, n)       # "d/dx (3x + 1)⁴"
+            try:
+                body = p.term()
+                put(("ddx", body, toks[i + 2].val[1:]), t, toks[p.i - 1])
+                i = p.i
+                continue
             except _MATH_ERRORS:
                 pass
         elif t.kind == "word" and t.val.lower() == "integral":
@@ -1076,7 +1147,7 @@ def _left(toks: List[Tok], i: int) -> int:
             j = k
             continue
         if t.kind in _MATHY:
-            if nxt is not None and nxt.sp and t.kind != "op" and not (
+            if nxt is not None and nxt.sp and t.kind not in ("op", "fn", "log") and not (
                     nxt.val in _UNITS and _ends_number(t)) and not (
                     nxt.kind == "num" and t.val in _UNITS and j >= 2 and toks[j - 2].kind == "num"
                     and j + 1 < i and toks[j + 1].val in _UNITS) \
@@ -1084,7 +1155,8 @@ def _left(toks: List[Tok], i: int) -> int:
                 break                         # two figures side by side: not one expression
             j -= 1
             continue
-        if t.kind == "word" and t.val in _UNITS and j > 1 and _ends_number(toks[j - 2]):
+        if t.kind == "word" and (t.val in _UNITS and j > 1 and _ends_number(toks[j - 2])
+                                 or _is_label(toks, j - 1)):
             if nxt is not None and nxt.sp and nxt.kind != "op" and not (
                     nxt.kind == "num" and j + 1 < i and toks[j + 1].val in _UNITS):
                 break
@@ -1111,6 +1183,8 @@ def _check_before(toks: List[Tok], j: int) -> None:
         if t.val == ":" and j > 1 and toks[j - 2].kind in ("num", "frac", "close", "name") \
                 and (t.sp or not toks[j].sp):
             raise Unread("ratio")
+        if t.val in "′″‴∘":
+            raise Unread("a function in symbols")   # "(V⁻¹)′(50) = 0.25"
         if t.val in "±∓⟨,":
             if t.val == ",":
                 return
@@ -1120,17 +1194,19 @@ def _check_before(toks: List[Tok], j: int) -> None:
         w = t.val
         if not toks[j].sp:
             raise Unread("a function in words")
+        if toks[j].kind == "op" and j + 1 < len(toks) and toks[j + 1].sp:
+            raise Unread("the end of a sum")  # "base + 2y² = 28"
         if w == "of" and not (j > 1 and toks[j - 2].val in _OF_AFTER):
             raise Unread("a part of something")     # "half of 68% = 34%"
         if w.lower() in _NOT_BEFORE or w.lower() in _LABELS and toks[j].kind == "num":
             raise Unread(f"after {w!r}")
-        if w == "to" or w == "and":           # "from 0 to 3 =", "between 2 and 5 ="
-            opener = "from" if w == "to" else "between"
+        if w == "to" or w == "and":           # "from 0 to 3 =", "the LCM of 6 and 8 ="
+            opener = {"from"} if w == "to" else {"between", "of"}
             for k in range(j - 2, max(-1, j - 14), -1):
                 u = toks[k]
                 if u.kind in ("rel", "punct"):
                     break
-                if u.kind == "word" and u.val.lower() == opener:
+                if u.kind == "word" and u.val.lower() in opener:
                     raise Unread("limits")
         return
     if t.kind == "name" and toks[j].sp and not toks[j].kind == "op" and not (
@@ -1178,9 +1254,40 @@ class Claim(NamedTuple):
     start: int
     end: int
     after: str = ""    # the word that follows the right side
+    gives: Optional[tuple] = None   # the figure after "gives": "20 = 4v² gives 2.2 m/s"
     before: str = ""   # the word before the left side
+    empty: bool = False  # the sentence goes on to say that it has no solution
     aside: bool = False  # the left side may belong to something else: "the speed at t = 2 ≈ 2.27"
     defines: Optional[tuple] = None  # (name, (variable, body)) once the claim is judged
+
+
+_GIVEN = re.compile(r"\b(?:If|if|When|With|For|Let|Suppose|Given)\b[^.\n]*$")
+
+
+def _word_before(toks: List[Tok], j: int, src: str) -> str:
+    """"so", "gives", ":" … and "Check:" for a colon after a word."""
+    if j == 0:
+        return ""
+    if toks[j - 1].val == "and" and _GIVEN.search(src, 0, toks[j - 1].start):
+        return "given"                        # "If f(x) = x² and x = −3, …"
+    colon = toks[j - 1].val == ":" and j > 1 and toks[j - 2].kind == "word"
+    return f"{toks[j - 2].val}:" if colon and toks[j - 2].val in ("Check", "Test", "Try") else str(toks[j - 1].val)
+
+
+_NO_SOLUTION = re.compile(r"(?:[^.\n]|\.(?=\d))*?(?:\bno (?:real |other )?(?:solutions?|roots?|zeros?)|"
+                          r"must not|is impossible)\b")
+
+
+def _given_figure(toks: List[Tok], k: int) -> Optional[tuple]:
+    if k + 1 >= len(toks) or toks[k].val != "gives" or toks[k + 1].kind not in ("num", "frac", "root", "op"):
+        return None
+    p = _Parser(toks, k + 1, len(toks))
+    try:
+        node = p.expr()
+    except _MATH_ERRORS:
+        return None
+    t = p.peek()
+    return None if _names(node) or t is not None and t.kind in ("rel", "op") else node
 
 
 _RATIO = re.compile(r"(?<![\d:.,])(\d+(?:\.\d+)?(?:\s?:\s?\d+(?:\.\d+)?)+)\s*=\s*"
@@ -1189,6 +1296,36 @@ _RATIO = re.compile(r"(?<![\d:.,])(\d+(?:\.\d+)?(?:\s?:\s?\d+(?:\.\d+)?)+)\s*=\s
 
 def _ratio_node(text: str) -> tuple:
     return ("ratio", tuple(Fraction(x) for x in re.split(r"\s*:\s*", text.strip())))
+
+
+def _intervals(toks: List[Tok], src: str) -> List[Claim]:
+    """"0.60 ± 0.048 = 0.552 to 0.648", "0.40 ± 1.96(0.04) = 0.40 ± 0.0784"."""
+    out = []
+    for p in [i for i, t in enumerate(toks) if t.kind == "op" and t.val == "±"]:
+        try:
+            j = _left(toks, p)
+            a = _Parser(toks, j, p)
+            mid = a.expr()
+            b = _Parser(toks, p + 1, len(toks))
+            off = b.expr()
+            if a.i != p or b.peek() is None or b.peek().kind != "rel" or b.peek().val not in "=≈":
+                continue
+            rel = b.peek().val
+            c = _Parser(toks, b.i + 1, len(toks))
+            first = c.expr()
+            link = c.peek()
+            if link is None or link.val not in ("±", "to"):
+                continue
+            d = _Parser(toks, c.i + 1, len(toks))
+            second = d.expr()
+        except _MATH_ERRORS:
+            continue
+        start, end = toks[j].start, toks[d.i - 1].end
+        lhs, rhs = src[start:toks[b.i - 1].end], src[toks[b.i + 1].start:end]
+        pairs = [(mid, first), (off, second)] if link.val == "±" else \
+            [(("sub", mid, off), first), (("add", mid, off), second)]
+        out += [Claim(lhs, rhs, x, y, rel, None, start, end) for x, y in pairs]
+    return out
 
 
 def read_claims(text: str) -> Tuple[List[Claim], int]:
@@ -1218,24 +1355,28 @@ def read_claims(text: str) -> Tuple[List[Claim], int]:
             head = None                       # the chain "f(x) = … = …" is broken
         if left is not None and left[0] == "call" and left[2][0] == "var" and left[2][1] != "e":
             head = (left[1], left[2][1])
+        elif left is not None and left[0] in ("ddx", "anti"):
+            head = (left[0], left[2])
         prev_end = k
         if right is None:
             continue
         if left is not None and _has(left, "unit") and not _has(right, "unit") and printed(left) \
-                and k < len(toks) and toks[k].kind == "word":
-            continue                          # "1 yd = 3 paces": a unit this module does not list
+                and (left[0] != "deg"):
+            continue                          # "1 yd = 3 paces", "150 km = $375", "20 terms = 20(5 + 81)/2"
         if left is not None:
             var = None
             if head is not None:
                 free = _names(right, ("var",)) - {"e"}
-                if head[1] in free and (left[0] == "call" and left[1] == head[0] or
+                if head[1] in free and (left[0] in ("call", "ddx", "anti") and head[0] in left[:2] or
                                         head[1] in _names(left, ("var",))):
                     var = head[1]
             out.append(Claim(src[toks[j].start:toks[i - 1].end].strip(),
                              src[toks[i + 1].start:toks[k - 1].end].strip(),
                              left, right, toks[i].val, var, toks[j].start, toks[k - 1].end,
                              str(toks[k].val) if k < len(toks) and toks[k].kind == "word" else "",
-                             str(toks[j - 1].val) if j > 0 else "",
+                             _given_figure(toks, k),
+                             _word_before(toks, j, src),
+                             bool(_NO_SOLUTION.match(src, toks[k - 1].end)),
                              j > 2 and toks[j - 1].kind == "rel" and toks[j - 2].kind == "name"
                              and toks[j - 3].val in ("at", "when", "where")))
         if head is not None and left is not None and left[0] == "call" and left[1] == head[0] \
@@ -1243,6 +1384,7 @@ def read_claims(text: str) -> Tuple[List[Claim], int]:
             free = _names(right, ("var",)) - {"e"}
             if free == {head[1]}:
                 out[-1] = out[-1]._replace(var=head[1], defines=(head[0], (head[1], right)))
+    out += _intervals(toks, src)
     for m in _RATIO.finditer(src):
         out.append(Claim(m.group(1), m.group(2), _ratio_node(m.group(1)), _ratio_node(m.group(2)),
                          "=", None, m.start(), m.end()))
@@ -1259,19 +1401,24 @@ def context(prompt: str, given: str = "") -> Context:
     """The functions and values the prompt states. ``given``: what else the student
     sees (a table), whose decimals are data and not roundings."""
     ctx = Context()
+    ctx.imaginary = bool(_IMAGINARY.search(prompt))
     ctx.exact.update(re.findall(r"\d*\.\d+", (prompt + " " + given).replace(",", "")))
-    if "=" not in prompt:
+    if "=" not in prompt and "≈" not in prompt:
         return ctx
     toks = merge_integrals(tokenize(prompt))
     pieces = len(_CONDITION.findall(prompt))
     for i, t in enumerate(toks):
-        if t.kind != "rel" or t.val != "=":
+        if t.kind != "rel" or t.val not in "=≈":
             continue
         try:
             j = _left(toks, i)
             p = _Parser(toks, j, i)
             left = p.expr()
-            if p.i != i or left[0] != "call":
+            if left[0] in ("log", "fn") and p.i == i:
+                right, _ = _right(toks, i)
+                if printed(right):
+                    ctx.given[left] = _Eval()(right)
+            if p.i != i or left[0] != "call" or t.val != "=":
                 continue
         except _MATH_ERRORS:
             continue
@@ -1304,6 +1451,8 @@ def context(prompt: str, given: str = "") -> Context:
 def _close(a, b, rel: float = 1e-9) -> bool:
     if isinstance(a, Fraction) and isinstance(b, Fraction):
         return a == b
+    if isinstance(a, complex) or isinstance(b, complex):
+        return abs(a - b) <= rel * max(abs(a), abs(b)) + 1e-13
     fa, fb = float(a), float(b)
     return abs(fa - fb) <= rel * max(abs(fa), abs(fb)) + 1e-13
 
@@ -1335,7 +1484,7 @@ def printed(node, units: bool = False) -> Optional[_Printed]:
         return p and _Printed(p.value / 100, p.half / 100, p.whole, True)
     if kind == "unit":
         p = printed(node[1])
-        f = node[2] if units else 1
+        f = _factor(node, units)
         return p and _Printed(p.value * f, p.half * float(f), p.whole, p.percent)
     if kind == "mul" and node[1][0] == "num" and "." in node[1][2] and node[2][0] in ("pi", "root"):
         p = printed(node[1])                  # "0.27π"
@@ -1442,11 +1591,11 @@ def _readings(claim: Claim) -> List[bool]:
             return [True]
         return [False]                        # "3.2 mL ÷ 20 min = 0.16 mL per minute"
     scaled = any(_has_scale(side) for side in (claim.left, claim.right))
-    return [False, True] if scaled else [False]    # "400 ÷ 5 = 80 thousand", either way
+    return [False, "scale"] if scaled else [False]    # "400 ÷ 5 = 80 thousand", either way
 
 
 def _has_scale(node) -> bool:
-    if node[0] == "unit" and node[4]:
+    if node[0] == "unit" and node[4] != 1:
         return True
     return any(isinstance(c, tuple) and c and isinstance(c[0], str) and _has_scale(c) for c in node[1:])
 
@@ -1454,6 +1603,17 @@ def _has_scale(node) -> bool:
 def judge(claim: Claim, ctx: Optional[Context] = None, text: str = "") -> Optional[bool]:
     """True or False, or None when the claim cannot be evaluated."""
     ctx = ctx or Context()
+    verdict = _verdict(claim, ctx, text)
+    if verdict is False and ctx.given:        # "log 16807 = 5·log 7 ≈ 4.25", with the log 7 given
+        ctx.values = ctx.given
+        try:
+            verdict = _verdict(claim, ctx, text)
+        finally:
+            ctx.values = {}
+    return verdict
+
+
+def _verdict(claim: Claim, ctx: Context, text: str) -> Optional[bool]:
     if claim.left[0] == "ratio":
         a, b = claim.left[1], claim.right[1]
         if len(a) != len(b) or 0 in a or 0 in b:
@@ -1468,6 +1628,13 @@ def judge(claim: Claim, ctx: Optional[Context] = None, text: str = "") -> Option
         turns.append(True)                    # "7π/6 = 210°"
     verdict: Optional[bool] = None
     wrong = None if claim.aside else False
+    if claim.rel == "≈" and not printed(claim.right) and not printed(claim.left):
+        a, b = number(claim.left, ctx), number(claim.right, ctx)
+        if a is not None and b is not None:
+            if abs(float(a) - float(b)) <= _slack(claim, ctx, float(a) - float(b)):
+                return True                   # "log 2 + log 3 ≈ 0.30 + 0.48"
+            if abs(float(a) - float(b)) <= 0.01 * abs(float(b)):
+                return None                   # "e^0.1 ≈ 1 + 0.1 + 0.005": no figure to round
     for units in _readings(claim):
         for turn in turns:
             verdict = _judge(claim, ctx, units, turn, loose)
@@ -1476,6 +1643,19 @@ def judge(claim: Claim, ctx: Optional[Context] = None, text: str = "") -> Option
     if _readings(claim) == [True] and (r := _unit_ratio(claim)) not in (None, 1) and _factor_in(claim, r):
         verdict = _judge(claim, ctx, False, False, loose)
     return wrong if verdict is False else verdict
+
+
+def _slack(claim: Claim, ctx: Context, gap: float) -> float:
+    """How far the two sides can move apart if each decimal is a rounded figure."""
+    total = 0.0
+    for f in dict.fromkeys(_decimals(claim.left) + _decimals(claim.right)):
+        up = Fraction(f) + Fraction(1, 2 * 10 ** len(f.split(".")[1]))
+        ev = _Eval(ctx, subst={f: up})
+        try:
+            total += abs(float(ev(claim.left)) - float(ev(claim.right)) - gap)
+        except _MATH_ERRORS:
+            return 0.0
+    return total * (1 + 1e-9)
 
 
 def _unit_ratio(claim: Claim):
@@ -1504,7 +1684,7 @@ def _judge(claim: Claim, ctx: Context, units: bool, turn: bool, loose: bool) -> 
     except _MATH_ERRORS:
         return None
     if isinstance(a, complex) or isinstance(b, complex):
-        return None
+        return _close(a, b)
     if _agree(a, b, claim, units, loose, rel):
         _carry(claim.right, a, ctx, units)
         return True
@@ -1545,7 +1725,7 @@ def _carry(node, true, ctx: Context, units: bool = False) -> None:
         if node[0] == "neg":
             true = -true
         elif node[0] == "unit" and units:
-            true = true / node[2]
+            true = true / _factor(node, units)
         node = node[1]
     if node[0] == "num" and "." in node[2]:
         if _close(true, node[1]):
@@ -1577,7 +1757,11 @@ def _identity(claim: Claim, ctx: Context) -> Optional[bool]:
     letters (k, a, b) are constants, given values of their own."""
     if claim.right[0] == "call" and claim.left[0] == "call":
         return None                           # "f(x) = g(x)" is an equation to solve
+    if claim.left[0] == "anti":               # "∫ 5/x dx = 5 ln x + C"
+        claim = claim._replace(left=("ddx", claim.right, claim.var), right=claim.left[1])
     letters = (_names(claim.left, ("var",)) | _names(claim.right, ("var",))) - {"e"}
+    if ctx.imaginary:
+        letters -= {"i"}
     if any(len(v) > 1 for v in letters):
         return None
     given = _letters_of(claim.left, ctx)
@@ -1612,7 +1796,7 @@ def stated(claims: Iterable[Claim], ctx: Optional[Context] = None) -> Dict[str, 
         for a, b in ((c.left, c.right), (c.right, c.left)):
             if a[0] == "var" and a[1] != "e" and not _names(b, ("var",)) - {"e"}:
                 try:
-                    out.setdefault(a[1], []).append((_Eval(ctx)(b), printed(b)))
+                    out.setdefault(a[1], []).append((_Eval(ctx)(b), printed(b), _has(b, "deg")))
                 except _MATH_ERRORS:
                     pass
                 break
@@ -1620,10 +1804,10 @@ def stated(claims: Iterable[Claim], ctx: Optional[Context] = None) -> Dict[str, 
 
 
 def _solves(claim: Claim, letters: List[str], picks, ctx: Optional[Context]) -> bool:
-    env = {v: val for v, (val, _) in zip(letters, picks)}
+    env = {v: val for v, (val, _, _) in zip(letters, picks)}
 
     def gap(env):
-        ev = _Eval(ctx, env)
+        ev = _Eval(ctx, env, degrees=any(deg for _, _, deg in picks))
         a, b = float(ev(claim.left)), float(ev(claim.right))
         return a - b, abs(a) + abs(b)
 
@@ -1632,7 +1816,7 @@ def _solves(claim: Claim, letters: List[str], picks, ctx: Optional[Context]) -> 
         return True
     # a rounded solution solves the equation somewhere inside its rounding interval
     slack = 0.0
-    for v, (val, p) in zip(letters, picks):
+    for v, (val, p, _) in zip(letters, picks):
         if p is not None and not p.whole:
             lo, hi = gap({**env, v: float(val) - p.half})[0], gap({**env, v: float(val) + p.half})[0]
             if len(letters) == 1:
@@ -1652,11 +1836,20 @@ def solutions(text_claims: List[Claim], prompt_claims: List[Claim],
     the equations in its letter is returned as a failure too."""
     values = stated(text_claims, ctx)
     out: List[Tuple[Claim, bool]] = []
-    if not values:
-        return out
+    empty = {(c.lhs, c.rhs) for c in [*prompt_claims, *text_claims] if c.empty}
     for c in [*prompt_claims, *text_claims]:
-        if c.left[0] == "ratio":
+        if c.left[0] == "ratio" or c.rel == "≈" and not printed(c.right) or (c.lhs, c.rhs) in empty:
             continue
+        if c.gives is not None:               # its own solution, whatever else the text solves
+            own = (_names(c.left, ("var",)) | _names(c.right, ("var",))) - {"e"}
+            if len(own) == 1 and not _names(c.left, ("call",)) and not _names(c.right, ("call",)) \
+                    and c.left[0] != "var" and c.right[0] != "var":
+                try:
+                    ok = _solves(c, list(own), [(_Eval(ctx)(c.gives), printed(c.gives), _has(c.gives, "deg"))], ctx)
+                    out.append((c, ok))
+                    continue
+                except _MATH_ERRORS:
+                    pass
         called = _names(c.left, ("call",)) | _names(c.right, ("call",))
         if any(v not in values or ctx is not None and (ctx.known(v) or v in ctx.points) for v in called):
             continue                          # f(x) = 5; but w(w + 7) = 228 is a product
@@ -1682,12 +1875,12 @@ def solutions(text_claims: List[Claim], prompt_claims: List[Claim],
     single = [(next(iter(v)), c) for c, _ in out
               if len(v := (_names(c.left) | _names(c.right)) - {"e"}) == 1]
     for c in text_claims:
-        if c.left[0] != "var" or c.before not in _CONCLUDES or _names(c.right):
-            continue
+        if c.left[0] != "var" or c.before not in _CONCLUDES or c.after in ("gives", "both") or _names(c.right):
+            continue                          # "x = 1.9 gives C = 72.2" tries a value
         letter = c.left[1]
         equations = [eq for v, eq in single if v == letter]
         try:
-            pick = [(_Eval(ctx)(c.right), printed(c.right))]
+            pick = [(_Eval(ctx)(c.right), printed(c.right), _has(c.right, "deg"))]
             if equations and not any(_solves(eq, [letter], pick, ctx) for eq in equations):
                 out.append((c, False))
         except _MATH_ERRORS:
@@ -1728,12 +1921,12 @@ def value(text: str, ctx: Optional[Context] = None):
         return None
 
 
-def number(node):
+def number(node, ctx: Optional[Context] = None):
     """The value of one side of a claim, units left out, or None."""
     if node[0] == "ratio":
         return None
     try:
-        return _Eval()(node)
+        return _Eval(ctx)(node)
     except _MATH_ERRORS:
         return None
 
@@ -1746,13 +1939,18 @@ def is_value(claim: Claim) -> bool:
 def plain(claim: Claim) -> bool:
     """The claim is arithmetic only: no function, integral or variable in it."""
     return claim.var is None and claim.left[0] != "ratio" and not any(
-        _has(side, k) for side in (claim.left, claim.right) for k in ("var", "call", "int", "bracket"))
+        _has(side, k) for side in (claim.left, claim.right)
+        for k in ("var", "call", "int", "bracket", "anti", "ddx", "fn", "log"))
+
+
+_IMAGINARY = re.compile(r"imaginary|complex num|\bi² = −1|[Pp]owers of i\b|√\(?−")
 
 
 def judge_text(text: str, ctx: Optional[Context] = None) -> Tuple[List[Tuple[Claim, Optional[bool]]], int]:
     """Every claim in ``text`` with its verdict, and the number of signs seen."""
     ctx = ctx if ctx is not None else Context()
     claims, signs = read_claims(text)
+    ctx.imaginary = ctx.imaginary or bool(_IMAGINARY.search(text))
     out = []
     for c in claims:
         out.append((c, judge(c, ctx, text)))

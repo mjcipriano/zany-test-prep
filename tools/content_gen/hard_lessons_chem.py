@@ -295,7 +295,7 @@ HARD = {
                "2. Q = [M²⁺][X⁻]² = (0.0010)(0.015)² = 2.25 × 10⁻⁷.\n"
                "3. Q > Ksp, so MX₂ precipitates.\n"
                "4. At the limit [X⁻]² = 4.0 × 10⁻⁹ ÷ 0.0010 = 4.0 × 10⁻⁶, so [X⁻] = 0.0020 M.\n"
-               "5. Check: 0.015 is 7.5 times 0.0020, and 7.5² = 56. Q is 56 times Ksp as well."),
+               "5. Check: 0.015 is 7.5 times 0.0020, and 7.5² = 56.25. Q is 56.25 times Ksp as well."),
     ],
     "ph_weak_acids": [
         screen("Plan: what controls the H⁺?",
