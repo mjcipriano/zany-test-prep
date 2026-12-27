@@ -80,8 +80,8 @@ There is a woman. Sometimes there’s a dog.
 For once I don’t have anything to add.
 I stand there till my wrist begins to buzz.
 Packing is someone else’s job, at the far end.
-I tear off paper anyway, more than it needs,
-and lay the duck down in it, facing up.""",
+I carry the duck down there, tear off more paper
+than it needs, and lay it down, facing up.""",
 
     "interpreter": """\
 The doctor says there is a growth.
@@ -103,7 +103,7 @@ without being searched. I say the rest: the scan,
 the Thursday, the form. She is quiet, and then she asks
 
 whether she ought to water it.
-I don’t know what my face does.
+There is a chart of the ear on the wall. I read it.
 
 What did she say? the doctor asks, his pen
 already on the line where her answer goes.
@@ -156,7 +156,7 @@ The paper charged eleven dollars a line, and a line was forty-three characters, 
 
 “There’s room for ‘devoted,’” said Martin.
 
-The call hummed for a moment among the three kitchens. Martin, who taught eighth-grade science, explained. “Beloved” was about the three of them. It said what they felt, or what somebody reading the paper over breakfast would suppose they felt. “Devoted” was about him. It made a claim.
+For a moment nobody spoke in any of the three kitchens. Then Martin, who taught eighth-grade science, explained. “Beloved” was about the three of them. It said what they felt, or what somebody reading the paper over breakfast would suppose they felt. “Devoted” was about him. It made a claim.
 
 “Then I’d want to see the data,” Ruth said.
 
