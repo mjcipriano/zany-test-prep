@@ -31,9 +31,6 @@ final _outDir = Directory('docs/screenshots');
 final _boundaryKey = GlobalKey();
 
 final String _examsJson = File('assets/content/exams.json').readAsStringSync();
-final String _bundleJson = File(
-  'assets/content/sat.bundle.json',
-).readAsStringSync();
 final String _avatarCatalogJson = File(
   'assets/avatar/manifest/avatar_catalog.json',
 ).readAsStringSync();
@@ -48,8 +45,9 @@ Future<void> _pump(WidgetTester tester, MemoryStore store) async {
         overrides: [
           contentRepositoryProvider.overrideWithValue(
             ContentRepository(
-              reader: (path) async =>
-                  path.endsWith('exams.json') ? _examsJson : _bundleJson,
+              reader: (path) async => path.endsWith('exams.json')
+                  ? _examsJson
+                  : File(path).readAsStringSync(),
             ),
           ),
           avatarRepositoryProvider.overrideWithValue(

@@ -8,6 +8,7 @@ import 'package:zany_test_prep/data/repositories/json_asset.dart';
 import 'package:zany_test_prep/domain/models/avatar_catalog.dart';
 
 import '../helpers/adaptive_fixtures.dart';
+import '../helpers/split_exam.dart';
 
 Future<ByteData> _fromDisk(String path) async =>
     ByteData.sublistView(await File(path).readAsBytes());
@@ -90,13 +91,42 @@ void main() {
     },
   );
 
+  test('the first file is a whole exam without its practice bank', () async {
+    final desk = BankDesk();
+    final first = await desk.repository.loadBundle('apush');
+    final all = await desk.repository.loadAll('apush');
+    expect((first.complete, all.complete), (false, true));
+    expect(first.bankSize, greaterThan(500));
+    expect(all.lessons, same(first.lessons));
+    expect(all.freeResponse, isNotEmpty);
+    // The order is that of the exam in one file: the bank comes last.
+    expect(
+      [for (final q in all.questions) q.id],
+      [for (final q in realBundle('apush').questions) q.id],
+    );
+    for (final lesson in first.lessons) {
+      expect(first.questionsFor(lesson).length, lesson.questionIds.length);
+    }
+    final banked = all.questions.last.id;
+    expect(first.question(banked), isNull);
+    expect((first.mayHave(banked), first.isInBank(banked)), (true, true));
+    expect((all.mayHave(banked), all.isInBank(banked)), (true, false));
+    // Nothing else is taken for a question of this exam.
+    for (final id in ['apworld-wh-q01', 'apus-q', 'gone']) {
+      expect(first.mayHave(id), isFalse, reason: id);
+    }
+    expect(first.mayHave('apush-gone'), isTrue); // cannot be known yet
+    expect(all.mayHave('apush-gone'), isFalse);
+    expect(() => first.questions, throwsAssertionError);
+  });
+
   // The path the app takes (no reader): the bytes are parsed in a background
   // isolate and the models come back.
   test('a bundle parsed in the background is the same bundle', () async {
     final repo = ContentRepository(readBytes: _fromDisk);
     for (final exam in ['apush', 'apphysics1', 'apcsp']) {
       final here = realBundle(exam);
-      final there = await repo.loadBundle(exam);
+      final there = await repo.loadAll(exam);
       expect(there.exam.contentFingerprint, here.exam.contentFingerprint);
       expect(there.lessons.length, here.lessons.length);
       expect(there.freeResponse.length, here.freeResponse.length);
@@ -121,8 +151,7 @@ void main() {
   });
 
   test('loading the SAT leaves this isolate free to draw frames', () async {
-    final bytes = await _fromDisk('assets/content/sat.bundle.json');
-    final repo = ContentRepository(readBytes: (_) async => bytes);
+    final repo = ContentRepository(readBytes: _fromDisk);
     final clock = Stopwatch()..start();
     var last = Duration.zero;
     var longest = Duration.zero;
@@ -136,7 +165,7 @@ void main() {
       const Duration(milliseconds: 2),
       (_) => turn(),
     );
-    final bundle = await repo.loadBundle('sat');
+    final bundle = await repo.loadAll('sat');
     final total = clock.elapsed;
     turn();
     ticker.cancel();

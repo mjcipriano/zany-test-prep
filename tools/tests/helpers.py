@@ -24,6 +24,7 @@ if str(TOOLS) not in sys.path:
 from jsonschema import Draft7Validator  # noqa: E402
 
 from content_gen import registry  # noqa: E402
+from exam_files import load as load_exam  # noqa: E402,F401  (a shipped exam, both its files)
 
 _Q_SCHEMA = json.loads((ROOT / "content" / "schemas" / "question.schema.json").read_text())
 _Q_VALIDATOR = Draft7Validator(_Q_SCHEMA)

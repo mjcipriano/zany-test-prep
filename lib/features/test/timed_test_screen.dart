@@ -16,6 +16,7 @@ import '../../domain/services/game_service.dart';
 import '../../domain/services/scoring.dart';
 import '../../domain/services/timed_test.dart';
 import '../lessons/question_view.dart';
+import '../practice/all_questions.dart';
 import '../reference/reference_sheet_screen.dart';
 import 'test_result_views.dart';
 
@@ -29,7 +30,7 @@ enum _Phase { intro, module, breakScreen, results }
 /// routing module and the second module is assembled only after the first is
 /// submitted — harder or easier depending on the routing accuracy; see
 /// [TestAssembler]. Linear plans (the ACT) are dealt at random per domain.
-class TimedTestScreen extends ConsumerStatefulWidget {
+class TimedTestScreen extends StatelessWidget {
   const TimedTestScreen({super.key, this.random, this.plan});
 
   /// Source of all question-selection randomness (inject a seeded one in
@@ -40,10 +41,28 @@ class TimedTestScreen extends ConsumerStatefulWidget {
   final TimedTestPlan? plan;
 
   @override
-  ConsumerState<TimedTestScreen> createState() => _TimedTestScreenState();
+  Widget build(BuildContext context) => AllQuestions(
+    title: 'Practice Test',
+    builder: (bundle) => _TimedTest(bundle: bundle, random: random, plan: plan),
+  );
 }
 
-class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
+class _TimedTest extends ConsumerStatefulWidget {
+  const _TimedTest({
+    required this.bundle,
+    required this.random,
+    required this.plan,
+  });
+
+  final ContentBundle bundle;
+  final Random? random;
+  final TimedTestPlan? plan;
+
+  @override
+  ConsumerState<_TimedTest> createState() => _TimedTestState();
+}
+
+class _TimedTestState extends ConsumerState<_TimedTest> {
   _Phase _phase = _Phase.intro;
   late TestAssembler _assembler;
   // Questions per module; null until the module is assembled (routed modules
@@ -68,8 +87,7 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
     super.dispose();
   }
 
-  ContentBundle get _bundle =>
-      ref.read(appControllerProvider).valueOrNull!.bundle;
+  ContentBundle get _bundle => widget.bundle;
 
   Exam get _exam => _bundle.exam;
 

@@ -14,11 +14,13 @@ avoid them are in content_gen/util.py: term, joined, bracket, count, ordinal and
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import exam_files  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -96,7 +98,7 @@ def sweep(objects) -> list:
 
 
 def bundle(exam: str) -> list:
-    b = json.loads((ROOT / "assets" / "content" / f"{exam}.bundle.json").read_text())
+    b = exam_files.load(exam)
     return [*b.get("lessons", []), *b.get("questions", []), *b.get("free_response", [])]
 
 
@@ -166,7 +168,7 @@ def main():
     if args.draw:
         report(sweep(drawn(args.draw, (lambda fn: fn.__module__.split(".")[-1] in args.exams) if args.exams else None)), True)
         return
-    exams = args.exams or sorted(p.name.split(".")[0] for p in (ROOT / "assets" / "content").glob("*.bundle.json"))
+    exams = args.exams or exam_files.names()
     for exam in exams:
         print(exam)
         report(sweep(bundle(exam)), bool(args.exams))

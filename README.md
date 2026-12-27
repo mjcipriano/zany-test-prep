@@ -151,7 +151,7 @@ python tools/validate_content.py
 # Regenerate the canonical content JSON under content/exams/{sat,act}/
 python tools/generate_content.py            # or --exam act
 
-# Rebuild the app asset bundles (assets/content/*.bundle.json + exams.json);
+# Rebuild the app asset bundles (assets/content/*.bundle.json, *.bank.json, exams.json);
 # --bump raises content_version for any exam whose content changed
 python tools/build_bundle.py --bump
 
@@ -222,7 +222,7 @@ developer verification plan.
 ├── tools/                   # Python content pipeline
 │   ├── generate_content.py  # regenerate every exam's bank (walks exam_plans.py)
 │   ├── validate_content.py  # schema + referential + answer + variety checks (CI)
-│   ├── build_bundle.py      # build assets/content/<exam>.bundle.json + exams.json
+│   ├── build_bundle.py      # build assets/content/<exam>.bundle.json, .bank.json + exams.json
 │   ├── content_gen/         # question families: math, writing, passages, science, teaching
 │   └── tests/               # unittest suite for the tooling + every generator family
 ├── assets/content/          # built bundles the app loads at runtime (generated)

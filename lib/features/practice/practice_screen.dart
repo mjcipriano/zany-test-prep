@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/app_controller.dart';
+import '../../domain/models/content_bundle.dart';
+import '../../domain/models/progress.dart';
 import '../../domain/models/question.dart';
 import '../../domain/services/smart_practice.dart';
 import '../../domain/services/unlock_engine.dart';
 import '../lessons/lesson_player.dart';
+import 'all_questions.dart';
 import 'sampling.dart';
 
 /// Endless-style practice: a session of questions, one after another.
@@ -21,7 +24,7 @@ import 'sampling.dart';
 /// The sample is drawn once when the screen opens (not on every rebuild), so
 /// state changes while the session runs never swap the questions underneath
 /// the player.
-class PracticeScreen extends ConsumerStatefulWidget {
+class PracticeScreen extends StatelessWidget {
   const PracticeScreen({
     super.key,
     required this.mode,
@@ -43,33 +46,41 @@ class PracticeScreen extends ConsumerStatefulWidget {
   static const int smartCount = 12;
 
   @override
-  ConsumerState<PracticeScreen> createState() => _PracticeScreenState();
+  Widget build(BuildContext context) => AllQuestions(
+    title: 'Practice',
+    builder: (bundle) => _PracticeSession(screen: this, bundle: bundle),
+  );
 }
 
-class _PracticeScreenState extends ConsumerState<PracticeScreen> {
-  List<Question>? _questions;
-  SmartPracticeSession? _smart;
+class _PracticeSession extends ConsumerStatefulWidget {
+  const _PracticeSession({required this.screen, required this.bundle});
 
-  String get mode => widget.mode;
+  final PracticeScreen screen;
+  final ContentBundle bundle;
 
   @override
-  void initState() {
-    super.initState();
-    final data = ref.read(appControllerProvider).valueOrNull;
-    if (data != null) _questions = _sample(data);
-  }
+  ConsumerState<_PracticeSession> createState() => _PracticeSessionState();
+}
 
-  List<Question> _sample(AppData data) {
-    final bundle = data.bundle;
-    final rng = widget.rng ?? Random();
+class _PracticeSessionState extends ConsumerState<_PracticeSession> {
+  late final List<Question> _questions = _sample(
+    ref.read(appControllerProvider).requireValue.progress,
+  );
+  SmartPracticeSession? _smart;
+
+  String get mode => widget.screen.mode;
+
+  List<Question> _sample(AppProgress progress) {
+    final bundle = widget.bundle;
+    final rng = widget.screen.rng ?? Random();
     if (mode == 'smart') {
       final session = SmartPracticeSession.plan(
         bundle: bundle,
-        progress: data.progress,
+        progress: progress,
         now: DateTime.now(),
         rng: rng,
         count: PracticeScreen.smartCount,
-        focusSkill: widget.focusSkill,
+        focusSkill: widget.screen.focusSkill,
       );
       _smart = session;
       return session.questions;
@@ -85,29 +96,18 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
       bool lessonUnlocked(String lessonId) =>
           unlockedLessons.putIfAbsent(lessonId, () {
             final l = bundle.lesson(lessonId);
-            return l != null && unlock.isUnlocked(l, data.progress);
+            return l != null && unlock.isUnlocked(l, progress);
           });
       pool = bundle.questions.where((q) => lessonUnlocked(q.lessonId)).toList();
     }
 
     // A fresh, domain-balanced selection each time the screen is opened.
-    return balancedSample(pool, widget.count, rng);
+    return balancedSample(pool, widget.screen.count, rng);
   }
 
   @override
   Widget build(BuildContext context) {
     final questions = _questions;
-    if (questions == null) {
-      final data = ref.watch(appControllerProvider).valueOrNull;
-      if (data == null) {
-        return const Scaffold(body: Center(child: CircularProgressIndicator()));
-      }
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) setState(() => _questions = _sample(data));
-      });
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-
     if (questions.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: const Text('Practice')),

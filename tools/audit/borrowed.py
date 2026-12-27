@@ -1,9 +1,10 @@
 """Share of wrong options that are the right answer to a different question."""
-import json, sys, collections, glob, os
-root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'content', '')
-exams = sys.argv[1:] or sorted(os.path.basename(p).split('.')[0] for p in glob.glob(root + '*.bundle.json'))
+import collections, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import exam_files  # noqa: E402
+exams = sys.argv[1:] or exam_files.names()
 for ex in exams:
-    d = json.load(open(root + ex + '.bundle.json'))
+    d = exam_files.load(ex)
     qs = d['questions'] if isinstance(d['questions'], list) else list(d['questions'].values())
     mc = [q for q in qs if q.get('question_type') == 'multiple_choice' or 'source-set' in q.get('tags', [])]
     right = collections.defaultdict(set)

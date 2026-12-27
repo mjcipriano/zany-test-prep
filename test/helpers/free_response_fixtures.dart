@@ -26,7 +26,7 @@ List<FreeResponseTask> fixtureTasks(String examId) =>
 ContentRepository repositoryWithTasks({bool tasks = true}) => ContentRepository(
   reader: (path) async {
     final raw = File(path).readAsStringSync();
-    if (path.endsWith('exams.json')) return raw;
+    if (!path.endsWith('.bundle.json')) return raw;
     final examId = path.split('/').last.split('.').first;
     final bundle = jsonDecode(raw) as Map<String, dynamic>;
     bundle.remove('free_response');

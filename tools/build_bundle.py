@@ -2,8 +2,9 @@
 """Build the Flutter asset bundle(s) from the canonical content.
 
 Reads content/exams/<exam>/ (manifest + lessons + questions + exam.yaml +
-skills.yaml) and writes a single JSON bundle per exam into
-assets/content/<exam>.bundle.json, plus assets/content/exams.json describing
+skills.yaml) and writes two JSON files per exam into assets/content/: <exam>.bundle.json
+(the exam, its lessons and their questions) and <exam>.bank.json (the practice bank); see
+tools/exam_files.py. Writes assets/content/exams.json too, describing
 the enabled exams (id, name, display name, tagline) so the app's exam picker
 never has to parse a full bundle. The app loads bundles at startup for fast
 offline access.
@@ -34,6 +35,10 @@ import sys
 from pathlib import Path
 
 import yaml
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+import exam_files  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -219,11 +224,8 @@ def main():
             bundle = build_exam(exam_id)  # pick up the new version
         print(f"{exam_id}: content_version {version} "
               f"(fingerprint {bundle['exam']['content_fingerprint']}, {action})")
-        out = ASSETS / f"{exam_id}.bundle.json"
-        out.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")))
-        print(f"wrote {out.relative_to(ROOT)}  "
-              f"({len(bundle['lessons'])} lessons, {len(bundle['questions'])} questions, "
-              f"{out.stat().st_size // 1024} KB)")
+        written = " + ".join(f"{p.name} ({p.stat().st_size // 1024} KB)" for p in exam_files.write(bundle, ASSETS))
+        print(f"wrote {written}: {len(bundle['lessons'])} lessons, {len(bundle['questions'])} questions")
     index = exams_index()
     (ASSETS / "exams.json").write_text(json.dumps(index, indent=2) + "\n")
     print(f"enabled exams: {index['enabled']}")

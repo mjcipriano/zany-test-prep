@@ -45,9 +45,6 @@ Future<void> _shoot(WidgetTester tester, String name) async {
 }
 
 void main() {
-  final bundleJson = File(
-    'assets/content/aplang.bundle.json',
-  ).readAsStringSync();
   setUpAll(() => loadRealFonts(emoji: true));
 
   testWidgets('AP English Language previews', skip: !kRealFontsAvailable, (
@@ -74,8 +71,9 @@ void main() {
           overrides: [
             contentRepositoryProvider.overrideWithValue(
               ContentRepository(
-                reader: (path) async =>
-                    path.endsWith('exams.json') ? examsJson : bundleJson,
+                reader: (path) async => path.endsWith('exams.json')
+                    ? examsJson
+                    : File(path).readAsStringSync(),
               ),
             ),
             avatarRepositoryProvider.overrideWithValue(

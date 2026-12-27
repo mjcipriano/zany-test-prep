@@ -20,12 +20,7 @@ import 'fake_notification_gateway.dart';
 // via completed futures so bootstrap resolves through microtasks under the
 // test's controlled async — no real event loop / runAsync needed.
 final String _examsJson = File('assets/content/exams.json').readAsStringSync();
-final Map<String, String> _bundleJson = {};
-
-String _bundleFor(String examId) => _bundleJson.putIfAbsent(
-  examId,
-  () => File('assets/content/$examId.bundle.json').readAsStringSync(),
-);
+final Map<String, String> _files = {};
 
 /// Serves the real committed exam index and bundles. [examsJson] overrides
 /// assets/content/exams.json (e.g. to pretend only one exam ships).
@@ -33,8 +28,7 @@ ContentRepository testContentRepository({String? examsJson}) =>
     ContentRepository(
       reader: (path) async {
         if (path.endsWith('exams.json')) return examsJson ?? _examsJson;
-        final name = path.split('/').last; // <exam>.bundle.json
-        return _bundleFor(name.split('.').first);
+        return _files.putIfAbsent(path, () => File(path).readAsStringSync());
       },
     );
 

@@ -46,9 +46,9 @@ class ContentRepository {
   Future<List<String>> enabledExamIds() async =>
       (await enabledExams()).map((e) => e.id).toList();
 
-  /// Loads (and caches) the content bundle for an exam. Two calls at the same
-  /// time share one load; a load that fails is forgotten, so it can be tried
-  /// again.
+  /// Loads (and caches) an exam's bundle: everything but its practice bank,
+  /// for which see [loadAll]. Two calls at the same time share one load; a
+  /// load that fails is forgotten, so it can be tried again.
   Future<ContentBundle> loadBundle(String examId) async {
     final loading = _bundles.putIfAbsent(
       examId,
@@ -65,5 +65,19 @@ class ContentRepository {
       _bundles.removeWhere((_, load) => identical(load, loading));
       rethrow;
     }
+  }
+
+  /// Loads an exam with its practice bank. The bank is not cached: it is big,
+  /// and whoever shows the exam holds on to it.
+  Future<ContentBundle> loadAll(String examId) async {
+    final bundle = await loadBundle(examId);
+    if (bundle.complete) return bundle;
+    final bank = await loadJsonAsset(
+      'assets/content/$examId.bank.json',
+      QuestionBank.fromJson,
+      reader: reader,
+      readBytes: readBytes,
+    );
+    return bundle.withBank(bank);
   }
 }

@@ -96,7 +96,8 @@ returns a `LessonOutcome` for the UI to celebrate. See
   `MemoryStore` (used in tests). Keeping persistence behind an interface makes
   the app trivial to test without a real device.
 - `repositories/content_repository.dart` — loads and caches the offline content
-  bundle from `assets/content/<exam>.bundle.json` (and the enabled-exam list
+  bundle from `assets/content/<exam>.bundle.json`, adds the practice bank from
+  `<exam>.bank.json` when asked (and reads the enabled-exam list
   from `assets/content/exams.json`). The asset reader is injectable so tests can
   supply content directly.
 - `repositories/progress_repository.dart` — serializes `UserProfile` and
@@ -224,16 +225,33 @@ At startup the `AppController` asks the `ContentRepository` for the bundle of th
 active exam. The repository reads `assets/content/<exam>.bundle.json` (built from
 the canonical content by `tools/build_bundle.py`), parses it into a
 `ContentBundle`, and caches it. The bundle contains the exam descriptor, skill
-map, all lessons, and all questions, so the app has everything it needs offline
-from the first frame. See [content.md](content.md) for the bundle shape and the
+map, all lessons and their questions, and the free-response tasks: all that Home and
+the lessons need. See [content.md](content.md) for the bundle shape and the
 generate → validate → bundle pipeline.
 
-The bundles are big (the SAT's is 40 MB) and Dart runs on the app's main thread, so
-`loadJsonAsset` (`lib/data/repositories/json_asset.dart`) reads the bytes and builds the
-models in a background isolate. The splash keeps moving meanwhile, and an exam switch
-covers the app with a "Loading" card (`examLoadingProvider`). Whatever goes into a
-`ContentBundle` must therefore be plain data that can be sent between isolates.
-`tools/dev/bench_startup.dart` compares the times with parsing on the UI isolate.
+The other questions, the practice bank, are in `<exam>.bank.json`. The SAT's is 36 MB of
+40, so nobody waits for it at the start:
+
+- `AppData.bundle` is always the first file's. Home watches
+  `allQuestionsProvider(examId)` (`lib/app/all_questions.dart`), which loads the bank
+  behind it. When Home shows another exam nothing holds on to the old bank, and its
+  memory is freed.
+- A screen that draws from all questions (practice test, Smart, Quick and Challenge
+  practice, Survival, the placement check) wraps itself in `AllQuestions`
+  (`lib/features/practice/all_questions.dart`): a waiting page, a "Try again" page, then
+  the screen with a complete `ContentBundle`. Review and the progress page do so only if
+  one of the student's own questions is in the bank.
+- `ContentBundle.questions` asserts that the bundle is complete, so a screen that forgets
+  to wait fails in a test. Before that, `mayHave(id)` tells an exam's questions by the
+  prefix of their ids, so the count of due reviews is right from the start.
+
+Dart runs on the app's main thread, so `loadJsonAsset`
+(`lib/data/repositories/json_asset.dart`) reads the bytes and builds the models in a
+background isolate. An exam switch covers the app with a "Loading" card
+(`examLoadingProvider`) until the first file is in. Whatever goes into a `ContentBundle`
+must therefore be plain data that can be sent between isolates.
+`tools/dev/bench_startup.dart` and `integration_test/startup_test.dart` compare the times
+with loading everything first, on the UI isolate, as the app did up to v3.19.0.
 
 ## Testing seams
 

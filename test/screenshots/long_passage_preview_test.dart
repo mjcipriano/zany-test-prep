@@ -18,6 +18,7 @@ import 'package:zany_test_prep/data/repositories/content_repository.dart';
 import 'package:zany_test_prep/domain/models/profile.dart';
 import 'package:zany_test_prep/domain/models/question.dart';
 
+import '../helpers/adaptive_fixtures.dart';
 import '../helpers/fonts.dart';
 
 // Phone previews (360x780 logical, 3x) of the ACT long-passage reader inside
@@ -72,8 +73,9 @@ Future<void> _dragPassage(WidgetTester tester, double dy) async {
 }
 
 void main() {
-  final bundleJson = File('assets/content/act.bundle.json').readAsStringSync();
-  final hasSets = bundleJson.contains('"passage-set:');
+  final hasSets = realBundle(
+    'act',
+  ).questions.any((q) => q.passageSetId != null);
   setUpAll(() => loadRealFonts(emoji: true));
 
   testWidgets(
@@ -101,8 +103,9 @@ void main() {
             overrides: [
               contentRepositoryProvider.overrideWithValue(
                 ContentRepository(
-                  reader: (path) async =>
-                      path.endsWith('exams.json') ? examsJson : bundleJson,
+                  reader: (path) async => path.endsWith('exams.json')
+                      ? examsJson
+                      : File(path).readAsStringSync(),
                 ),
               ),
               avatarRepositoryProvider.overrideWithValue(

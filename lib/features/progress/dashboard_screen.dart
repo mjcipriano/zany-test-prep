@@ -5,8 +5,11 @@ import 'package:go_router/go_router.dart';
 import '../../app/app_controller.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
+import '../../domain/models/content_bundle.dart';
+import '../../domain/models/progress.dart';
 import '../../domain/services/progress_stats.dart';
 import '../../domain/services/scoring.dart';
+import '../practice/all_questions.dart';
 import '../rewards/avatar_view.dart';
 
 /// A progress dashboard: totals, an estimated SAT score, daily XP, a streak
@@ -20,9 +23,24 @@ class DashboardScreen extends ConsumerWidget {
     if (data == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final s = ProgressStats.from(data.progress, data.bundle);
+    // Answers to questions of the practice bank count only once it is known
+    // which skill each belongs to; without them the figures would be wrong.
+    final answered = data.progress.questionStats.keys;
+    return answered.any(data.bundle.isInBank)
+        ? AllQuestions(
+            title: 'Your progress',
+            builder: (bundle) => _dashboard(context, data.progress, bundle),
+          )
+        : _dashboard(context, data.progress, data.bundle);
+  }
+
+  Widget _dashboard(
+    BuildContext context,
+    AppProgress progress,
+    ContentBundle bundle,
+  ) {
+    final s = ProgressStats.from(progress, bundle);
     final scheme = Theme.of(context).colorScheme;
-    final bundle = data.bundle;
     final examName = bundle.exam.name;
     final scoring = ExamScoring(bundle.exam.scoring);
 
@@ -32,8 +50,8 @@ class DashboardScreen extends ConsumerWidget {
         padding: kPagePadding,
         children: [
           _RewardsEntryCard(
-            availableXp: data.progress.game.availableXp,
-            chests: data.progress.game.unopenedChests,
+            availableXp: progress.game.availableXp,
+            chests: progress.game.unopenedChests,
           ),
           Gap.m,
           // Estimated score — only once there's enough data in each section.

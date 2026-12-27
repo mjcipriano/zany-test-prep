@@ -658,7 +658,7 @@ class NotAQuestionTest(unittest.TestCase):
     def test_no_example_is_in_the_bank(self):
         words = lambda t: re.findall(r"[a-z]{3,}", t.lower())
         for name, exam in MODULES.items():
-            bank = json.loads((helpers.ROOT / "assets" / "content" / f"{exam}.bundle.json").read_text())["questions"]
+            bank = helpers.load_exam(exam)["questions"]
             bank = [(q["question_id"], q["skill"], q["prompt"]) for q in bank]
             for skill in LESSONS[name]:
                 body, _ = worked(skill)

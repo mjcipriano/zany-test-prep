@@ -307,7 +307,7 @@ class StoredTests(unittest.TestCase):
     def test_the_stored_exams_share_nothing(self):
         exams = {}
         for exam in SUITE:
-            bundle = json.loads((helpers.ROOT / "assets" / "content" / f"{exam}.bundle.json").read_text(encoding="utf-8"))
+            bundle = helpers.load_exam(exam)
             exams[exam] = bundle["questions"]
             self.assertGreater(len(exams[exam]), 1000)
         self.assertEqual(suite_split.check(exams)[:10], [], "generate the three exams and build the bundles again")

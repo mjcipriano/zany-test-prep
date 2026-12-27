@@ -60,6 +60,7 @@ if __package__ in (None, ""):
 else:
     from . import claims, solvers
     from .expr import ExprError, holds, num_equal, parse_number
+import exam_files  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLE_DIR = ROOT / "assets" / "content"
@@ -551,8 +552,7 @@ def enabled_exams(bundle_dir: Path = BUNDLE_DIR) -> Tuple[str, ...]:
 
 
 def load_questions(exam: str, bundle_dir: Path = BUNDLE_DIR) -> List[dict]:
-    data = json.loads((bundle_dir / f"{exam}.bundle.json").read_text(encoding="utf-8"))
-    return data["questions"]
+    return exam_files.load(exam, bundle_dir)["questions"]
 
 
 COUNTS = ("questions", "failed", "signs", "claims", "equations", "resolved")
@@ -618,7 +618,7 @@ def audit(exams: Optional[Sequence[str]] = None, bundle_dir: Path = BUNDLE_DIR, 
     shares = []
     for e in exams:
         if e not in given:
-            size = (bundle_dir / f"{e}.bundle.json").stat().st_size
+            size = sum(p.stat().st_size for p in exam_files.paths(e, bundle_dir))
             parts = 1 if jobs <= 1 else max(1, min(2 * jobs, round(size / _SHARE_BYTES)))
             shares += [(size / parts, (e, bundle_dir, examples, k, parts)) for k in range(parts)]
     shares.sort(key=lambda s: -s[0])          # the largest first

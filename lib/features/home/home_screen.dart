@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/all_questions.dart';
 import '../../app/app_controller.dart';
 import '../../app/reference_providers.dart';
 import '../../design/theme.dart';
@@ -46,9 +47,13 @@ class HomeScreen extends ConsumerWidget {
     );
     final dailyXp = game.dailyDay == dayKey(now) ? game.dailyXp : 0;
     final suggested = unlock.suggestNext(bundle, progress);
-    final reviewCount = const ReviewEngine().dueCount(progress, bundle: bundle);
+    // Asking here starts loading the practice bank, which nothing on this
+    // page waits for.
+    final all =
+        ref.watch(allQuestionsProvider(bundle.exam.id)).valueOrNull ?? bundle;
+    final reviewCount = const ReviewEngine().dueCount(progress, bundle: all);
     final recommendation = const RecommendationEngine().recommend(
-      bundle,
+      all,
       progress,
       now: now,
     );

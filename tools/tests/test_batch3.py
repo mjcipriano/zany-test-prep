@@ -33,7 +33,7 @@ OWN_WORDS = {"this is what you see in me", "come down handsomely"}
 
 
 def _bundle(exam):
-    data = json.loads((ASSETS / f"{exam}.bundle.json").read_text())
+    data = helpers.load_exam(exam)
     qs = data["questions"]
     return qs if isinstance(qs, list) else list(qs.values())
 

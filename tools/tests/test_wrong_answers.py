@@ -5,7 +5,6 @@ answers to other questions. These tests keep the purpose-written tables
 complete, distinct from every real answer, balanced in length, and in use.
 """
 import collections
-import json
 import re
 import sys
 import unittest
@@ -13,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import exam_files  # noqa: E402
 from content_gen import (apush_gen, concept_gen, lang_gen, lang_reading2, lang_sets, lang_writing2,  # noqa: E402,F401
                          world_gen)
 from content_gen import bio_gen, gov_gen, hug_gen, psych_gen, stats_gen  # noqa: E402,F401  (fill concept_gen.ROWS)
@@ -21,7 +21,6 @@ from content_gen import wrong_apush, wrong_concepts, wrong_world  # noqa: E402
 from content_gen.lang_reading import READ  # noqa: E402
 from content_gen.lang_writing import WRITE  # noqa: E402
 
-ASSETS = Path(__file__).resolve().parents[2] / "assets" / "content"
 FIELD = {"d": 2, "c": 3, "e": 4}       # description, cause, effect in a history entry
 
 
@@ -34,7 +33,7 @@ def _world_entries():
 
 
 def _bundle(exam):
-    data = json.loads((ASSETS / f"{exam}.bundle.json").read_text())
+    data = exam_files.load(exam)
     qs = data["questions"]
     return qs if isinstance(qs, list) else list(qs.values())
 

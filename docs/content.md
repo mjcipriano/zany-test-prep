@@ -30,8 +30,9 @@ content/
 
 The canonical content under `content/exams/<exam>/` is the **source of truth**. The
 app never loads it directly; instead `tools/build_bundle.py` compiles each exam into
-`assets/content/<exam>.bundle.json` and writes `assets/content/exams.json` (the list
-of shipped exams with display names), which the app loads at runtime.
+`assets/content/<exam>.bundle.json` and `<exam>.bank.json` and writes
+`assets/content/exams.json` (the list of shipped exams with display names), which the app
+loads at runtime.
 
 See the README for the current lesson/question counts per exam.
 
@@ -494,8 +495,8 @@ none above 50%) and cross-checks `exam.yaml`'s domains and timed-test modules ag
 ### 3. Bundle — `tools/build_bundle.py`
 
 Reads the manifest + lessons + questions + `exam.yaml` + `skills.yaml` and writes
-a single minified JSON bundle per exam to `assets/content/<exam>.bundle.json`,
-plus `assets/content/exams.json` describing the enabled exams (`id`, `name`,
+two minified JSON files per exam to `assets/content/` (below),
+plus `exams.json` describing the enabled exams (`id`, `name`,
 `display_name`, `tagline`). Lessons are sorted by the exam's domain order (as
 listed in `skills.yaml`), then by `order`, so the app's path is stable.
 
@@ -503,8 +504,15 @@ listed in `skills.yaml`), then by `order`, so the app's path is stable.
 python tools/build_bundle.py
 ```
 
-The bundle has the shape `{ schema_version, exam, skills, lessons[], questions[] }`
-and is what `ContentRepository` loads at runtime. **CI rebuilds the bundle and
+- `<exam>.bundle.json`: `{ schema_version, exam, skills, lessons[], questions[],
+  free_response[], bank }`. The questions are those of the lessons, and `bank` is how many
+  more there are. Home and the lessons need nothing else (SAT: 3 MB).
+- `<exam>.bank.json`: `{ schema_version, exam_id, content_fingerprint, questions[] }`, the
+  practice bank (SAT: 36 MB), which the app loads in the background afterwards.
+
+Tools and tests read an exam with `exam_files.load(exam)` (`tools/exam_files.py`), which
+puts the two together again and refuses files that are not from the same build. The
+version and the fingerprint are those of the whole exam. **CI rebuilds the files and
 fails if the committed `assets/content/` is stale**, so always run this and
 commit the result after content changes.
 
