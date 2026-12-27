@@ -79,9 +79,24 @@ The unit weights in the CEDs also match the `shares`. The sample questions of bo
 - **Chemistry 2.7.** Confirmed (pp. 51 and 52): the eleven shapes, from linear to square planar, are listed; hybridization with d orbitals is not assessed, and with more than
   four pairs "students are only responsible for the shape".
 - **Physics 1 for fall 2026.** Only numbers of questions and minutes changed.
+- **Physics 1: g = 10 or 9.8?** Both, so our 339 questions (of 1,692) that say "Use g = 10 m/s²" stay as they are.
+  - Course description, file of June 2026, boundary statement in 1.3 (p. 31): "For all situations in which a numerical quantity is required for g, the value
+    g ≈ 10 m/s² will be used. However, students will not be penalized for correctly using ... g = 9.81 m/s² or g = 9.8 m/s²." Also 2.6.B.2 (p. 51): g ≈ 10 N/kg.
+  - Its sample multiple-choice question 13 (p. 184, key D) asks for the tension that is "most nearly" 3mg for 3.0 kg: the choices are 4, 30, 60 and 90 N, so 10 gives the key exactly
+    and 9.8 (88 N) leads to the same choice.
+  - The table of information gives 9.8 m/s² and 9.8 N/kg, in the course description's appendix (p. 211) and on the sheet (© 2025, p. 1). The model answers for the
+    experiment question use 9.8 (scoring guidelines 2025, p. 12, and 2026, p. 13), and the point for the number is given for a range (2025: 0.90 to 1.15 kg).
+  - The fall 2026 clarifications say nothing about g.
+  - The card of `motion_1d` now says so. The note for the reference sheet is in the report to the coordinator, since that file is being changed on another branch.
 - **CS Principles reference sheet.** The pseudocode in `csp_*.py` and in the lessons is the sheet's: 1-based lists with an error that ends the program for a bad index;
   INSERT, APPEND, REMOVE and LENGTH as we use them; RANDOM(a, b) with both ends; MOD with the precedence of * and /; REPEAT UNTIL until the
   condition is true; RETURN leaves at once; a blocked robot stays where it is and the program ends. The sheet adds that DISPLAY prints a space after the value.
+
+- **Other points on the writers' lists, all confirmed**: Physics 1: L = mvr for an object on a straight line depends on the reference point
+  (6.3.A.2.ii), collisions in two dimensions only as far as setting up the equations (p. 84), total energy ½kA² (7.4.A.4.ii). Chemistry: 5.9 asks for the rate law when the
+  first step is not the slow one; Q against K after a stress (7.10.A.1). Biology: operons as inducible or repressible systems (6.5.B), water potential in bars, chi-square
+  with degrees of freedom. Environmental Science: birds and bats for wind (6.12), greenhouse gases (9.3) kept apart from ozone (9.1). Economics: constant-cost
+  industries (3.7), "capital and financial account" (6.1), productivity from technology, physical and human capital (5.6).
 
 ## Not stated by the pages, though the app teaches it
 
@@ -98,7 +113,7 @@ Counted by searching the text of every question for the topic's words, so a topi
 
 | Course | Topics with none | Three questions or fewer |
 |---|---|---|
-| Calculus AB, BC | 5.2 Extreme Value Theorem; BC also 10.5 integral test and 9.7 slope of a polar curve (one free-response task) | 6.10 completing the square and long division; 8.10 and 8.12 volumes about other axes |
+| Calculus AB, BC | 5.2 Extreme Value Theorem; BC also 10.4 integral test and 9.7 slope of a polar curve (one free-response task) | 6.10 completing the square and long division; 8.10 and 8.12 volumes about other axes |
 | Precalculus | 1.4 points of inflection and extrema of polynomials; 1.14, 2.5, 2.6 regression with technology; 3.5 frequency; 3.6 phase shift | 2.13 inequalities; 3.13 complex numbers in polar form |
 | Physics 1 | 6.6 escape speed and energy of an orbit (now taught in a hard lesson) | 2.3 pairs of forces; 2.9 banked curve and conical pendulum |
 | Chemistry | 4.4 physical against chemical change | 7.8 particle pictures of equilibrium |

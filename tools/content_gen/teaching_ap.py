@@ -341,7 +341,8 @@ TEACHING_AP = {
         "Kinematics describes motion without asking what causes it. With constant acceleration, three equations link "
         "displacement, velocity, acceleration and time, and each one leaves out exactly one of those quantities.",
         ["v = v₀ + at; Δx = v₀t + ½at²; v² = v₀² + 2aΔx.",
-         "Free fall: a = g downward (about 10 m/s²) at every point of the flight, including the top.",
+         "Free fall: a = g downward at every point of the flight, including the top.",
+         "The exam's sheet gives g = 9.8 m/s². Our questions say when to use 10, as the course does. The exam accepts both.",
          "Slope of position–time = velocity; slope of velocity–time = acceleration; area under velocity–time = displacement.",
          "Speeding up: velocity and acceleration point the same way. Slowing down: they point opposite ways."],
         "A car at 6 m/s accelerates at 2 m/s² for 4 s. v = 6 + (2)(4) = 14 m/s, and Δx = (6)(4) + ½(2)(4)² = 40 m.",
