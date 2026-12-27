@@ -523,11 +523,19 @@ def _(q):
 
 @solver("line_from_summary")
 def _(q):
-    if "explains" in q.p:
-        r2, way, sx, sy = q.need(r"explains #% .*tends to (increase|decrease).*deviation of x is # and that of y is #\.")
-        return value(math.sqrt(r2 / 100) * (1 if way == "increase" else -1) * sy / sx)(q)
-    mx, sx, my, sy, r, x = q.need(r"x has a mean of # and a standard deviation of #, and y has a mean of # and a standard deviation of #\. The correlation is #\. .*x = #\?")
-    return where(lambda o: abs((N(o) - my) / sy - r * (x - mx) / sx) < .006 / sy)(q)
+    """Fit the line to invented data that have the means given, instead of using the point of means."""
+    if "y-intercept" in q.p:
+        a, mx, my, x = q.need(r"y-intercept of #\. The mean of x is # and the mean of y is #\. .*x = #\?")
+        return value(np_line((0, a), (mx, my), x))(q)
+    b, mx, my, x, e = q.need(r"slope of #\. The mean of x is # and the mean of y is #\. An observation with x = # has a residual of #\.")
+    xs = [mx - 3, mx - 1, mx, mx + 4]
+    ys = [my + b * (v - mx) for v in xs]
+    slope, start = statistics.linear_regression(xs, ys)
+    return value(slope * x + start + e)(q)
+
+
+def np_line(p, q, x):
+    return p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0])
 
 
 @solver("regression_meaning")

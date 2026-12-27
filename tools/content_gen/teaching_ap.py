@@ -558,7 +558,7 @@ TEACHING_AP = {
          "numbers.",
          ["Ag⁺(aq) + Cl⁻(aq) → AgCl(s).", "H⁺(aq) + OH⁻(aq) → H₂O(l).", "Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)."]),
         ("Oxidation numbers", "Assign oxygen −2 (−1 in peroxides) and hydrogen +1 (−1 in metal hydrides), then make the "
-         "total equal the charge on the species. The oxidizing agent is the species that gets reduced.",
+         "total equal the charge on the species. An element whose number goes up is oxidized; one whose number goes down is reduced.",
          ["In H₂SO₄: 2(+1) + S + 4(−2) = 0, so S is +6.", "An element on its own has oxidation number 0."])),
     "kinetics": card(
         "Kinetics",
@@ -1090,7 +1090,7 @@ TEACHING_AP = {
         ["Compounds of Na⁺, K⁺, NH₄⁺ and NO₃⁻ are soluble.",
          "A precipitate forms when two ions make an insoluble compound: Ag⁺ + Cl⁻ → AgCl(s).",
          "Oxidation is loss of electrons (oxidation number rises); reduction is gain.",
-         "The oxidizing agent is the species that gets reduced."],
+         "In a redox reaction, electrons go from the species that is oxidized to the one that is reduced."],
         "Pb(NO₃)₂(aq) + 2KI(aq): the net ionic equation is Pb²⁺ + 2I⁻ → PbI₂(s); K⁺ and NO₃⁻ are spectators."),
     "mechanisms_energy": card(
         "Reaction Mechanisms & Energy Profiles",
@@ -1287,7 +1287,7 @@ TEACHING_AP = {
 for _old, (_new, _title, _keep) in {
     "rational_functions": ("rational_asymptotes", "Rational Functions: Asymptotes & End Behavior", False),
     "trig_equations_identities": ("trig_identities", "Trigonometric Identities", False),
-    "trig_functions": ("unit_circle_trig", "The Unit Circle, Radians & Triangles", True),   # the ACT keeps the original
+    "trig_functions": ("unit_circle_trig", "The Unit Circle & Radians", True),   # the ACT keeps the original
 }.items():
     _card = TEACHING_AP[_old] if _keep else TEACHING_AP.pop(_old)
     _card = {**_card, "screens": [dict(s) for s in _card["screens"]]}
@@ -1409,7 +1409,6 @@ _DROP = {
     "power_series": ["Geometric:", "p-series", "Alternating series"],
     "rational_asymptotes": ["Zeros:", "Even multiplicity"],
     "trig_identities": ["arcsin and arctan"],
-    "unit_circle_trig": ["y = a·sin", "Tangent has period"],
 }
 
 # key points to replace outright, where too few of the originals were on topic
@@ -1428,6 +1427,11 @@ _POINTS = {
         "Speed is |v|. The object speeds up when v and a have the same sign.",
         "The object changes direction where v changes sign.",
         "A derivative's units are the units of the output per unit of the input."],
+    "unit_circle_trig": [        # no laws of sines and cosines: they are in Unit 4, which the exam does not assess
+        "π radians = 180°; arc length s = rθ (θ in radians).",
+        "On a circle of radius r the point at angle θ is (r cos θ, r sin θ).",
+        "From a point (x, y) on it: sin θ = y/r, cos θ = x/r, tan θ = y/x.",
+        "Adding or subtracting 2π gives the same point, so sine and cosine do not change."],
 }
 
 # opening text (and, where given, the worked example) rewritten for the narrower topic
@@ -1490,7 +1494,7 @@ _TEXT = {
         "sin 2θ = 2(3/5)(−4/5) = −24/25."),
     "unit_circle_trig": (
         "On the unit circle, cos θ and sin θ are the x- and y-coordinates of the point at angle θ. Radians measure "
-        "an angle by arc length, and the laws of sines and cosines extend trigonometry to any triangle.",
+        "an angle by arc length.",
         "The angle 5π/6 has reference angle π/6 in Quadrant II, so sin(5π/6) = 1/2 and cos(5π/6) = −√3/2."),
 }
 

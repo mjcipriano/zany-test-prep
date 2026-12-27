@@ -3,29 +3,27 @@
 27 December 2026. Code: `tools/content_gen/hard_lessons_physics.py`, `hard_lessons_chem.py`, `hard_lessons_bio.py`,
 `hard_lessons_env.py`. Test: `tools/tests/test_hard_lessons_science.py`.
 
-`apcentral.collegeboard.org` could not be opened in this session. Lines about the course descriptions rest on what a web
-search returned from those pages ("search result only"), or on a report in this repository whose author did read them
-("from the gap report", `docs/gaps/`; "from frq-science", `docs/fact-checks/frq-science.md`). They should be confirmed
-when the pages can be opened.
+The lines about the course descriptions were first written from search results and earlier reports. The PDFs were read later the same day: "read:"
+gives the printed page. Editions and the corrections that followed are in `v320-verify-ap.md`.
 
 ## What the exams ask and grade
 
 | Point | Where from | Used in |
 |---|---|---|
-| Physics 1: naming a law ("conservation of energy") is not a complete answer | [CED](https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf), search result only | `rotational_energy`, a key point |
-| Physics 1: multiple choice asks for functional dependence and claims; g ≈ 10 | from the gap report (`apphysics1.md`, G1) | the "To keep ... the same" points; g = 10 m/s² |
-| Physics 1: a satellite escapes when the mechanical energy of the system is zero (6.6.A.3) | same CED, search result only | `angular_momentum_orbits`, third screen |
-| Physics 1: banked curves without friction are in topic 2.9 | from the gap report (G5) | `circular_gravity`, third screen |
-| Physics 1: some answers left out the principle that starts a derivation, or took a force for its torque | [Chief Reader Report 2025](https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-physics-1.pdf), search result only | "write every equation before you put any of them together" |
-| Chemistry: a point can require the right number of significant figures; readers want work shown with units | [2026 scoring guide](https://apcentral.collegeboard.org/media/pdf/ap26-sg-chemistry.pdf), [Chief Reader Report 2025](https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-chemistry.pdf), search result only | `solutions_spectroscopy`; units in every worked example |
-| Chemistry: M₁V₁ = M₂V₂ used where a mole ratio is needed is a common error | same report, search result only | `reaction_types` |
-| Chemistry: with more than four pairs only the shape is asked; d-orbital hybrids are not assessed; the seesaw, T-shaped, square planar and other shapes are listed (2.7) | [CED, Fall 2024](https://apcentral.collegeboard.org/media/pdf/ap-chemistry-course-and-exam-description-effective-fall-2024.pdf), search result only | `lewis_vsepr`, third screen |
-| Chemistry: a cell farther from equilibrium has a larger voltage, zero at Q = K; Le Châtelier's principle does not apply to a working cell (9.10) | same CED, search result only | `electrochemistry`, third screen |
-| Biology: a control group is often confused with controlled variables | [Chief Reader Report 2025](https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-biology.pdf), search result only | `bio_enzymes`, third screen |
-| Biology: Ψ = Ψp + Ψs, Ψs = −iCRT, p² + 2pq + q² = 1 are on the formula sheet | [sheet](https://apcentral.collegeboard.org/media/pdf/ap-biology-equations-and-formulas-sheet.pdf), search result only | `bio_membranes`, `bio_evolution` |
-| Environmental Science: seven practices, among them Mathematical Routines and Environmental Solutions; question 1 designs an investigation | [course page](https://apcentral.collegeboard.org/courses/ap-environmental-science), search result only | `env_data`, third screen; the drawback screen of `env_energy` |
-| Environmental Science: setup and answer are separate points in calculations | from frq-science (2026 paper and guide) | `env_energy`, a key point |
-| Environmental Science: rule of 70; furrow irrigation loses about 1/3 of the water, spray 1/4 or less, drip about 5% (5.5) | [CED](https://apcentral.collegeboard.org/media/pdf/ap-environmental-science-course-and-exam-description.pdf), search result only; also in `hard-sci.md` | `env_populations`, `env_agriculture` |
+| Physics 1: naming a law ("conservation of energy") is not a complete answer | read: CED p. 103 | `rotational_energy`, a key point |
+| Physics 1: multiple choice asks for functional dependence and claims; g ≈ 10 | read: CED pp. 31 (g = 10 m/s²; 9.8 and 9.81 accepted) and 172 (functional dependence 10 to 15%, claims 20 to 25%) | the "To keep ... the same" points; g = 10 m/s² |
+| Physics 1: a satellite escapes when the mechanical energy of the system is zero (6.6.A.3) | read: CED p. 117, 6.6.A.3 | `angular_momentum_orbits`, third screen |
+| Physics 1: banked curves without friction are in topic 2.9 | read: CED p. 58 (with friction only in words) | `circular_gravity`, third screen |
+| Physics 1: some answers left out the principle that starts a derivation, or took a force for its torque | read: Chief Reader Report 2025, Questions 1 and 3 | "write every equation before you put any of them together" |
+| Chemistry: a point can require the right number of significant figures; readers want work shown with units | read: guide 2026, p. 2 (Point 04); report 2025, pp. 18, 29 and 34 | `solutions_spectroscopy`; units in every worked example |
+| Chemistry: M₁V₁ = M₂V₂ used where a mole ratio is needed is a common error | read: report 2025, p. 13 | `reaction_types` |
+| Chemistry: with more than four pairs only the shape is asked; d-orbital hybrids are not assessed; the seesaw, T-shaped, square planar and other shapes are listed (2.7) | read: CED pp. 51 and 52 | `lewis_vsepr`, third screen |
+| Chemistry: a cell farther from equilibrium has a larger voltage, zero at Q = K; Le Châtelier's principle does not apply to a working cell (9.10) | read: CED p. 176, 9.10.A.1 to 9.10.A.3 | `electrochemistry`, third screen |
+| Biology: a control group is often confused with controlled variables | read: report 2025, p. 11 | `bio_enzymes`, third screen |
+| Biology: Ψ = Ψp + Ψs, Ψs = −iCRT, p² + 2pq + q² = 1 are on the formula sheet | read: equation sheet © 2025, pp. 1 and 2 (R = 0.0831 L·bar/(mol·K); 7.81 for 3 degrees of freedom at 0.05) | `bio_membranes`, `bio_evolution` |
+| Environmental Science: seven practices, among them Mathematical Routines and Environmental Solutions; question 1 designs an investigation | read: CED p. 225; exam page | `env_data`, third screen; the drawback screen of `env_energy` |
+| Environmental Science: setup and answer are separate points in calculations | read: guide 2026, pp. 8 and 9 (three calculations, two points each) | `env_energy`, a key point |
+| Environmental Science: rule of 70; furrow irrigation loses about 1/3 of the water, spray 1/4 or less, drip about 5% (5.5) | read: CED p. 72 (3.8) and pp. 99, 100 (5.5; flood irrigation loses about 20%) | `env_populations`, `env_agriculture` |
 
 ## Claims about the real world
 
@@ -42,7 +40,7 @@ when the pages can be opened.
 | A cell cannot finish mitosis if the cyclin is not broken down | S: PMC5084644, PMC4128882 | confirmed; the stage at which it stops depends on the cell, so none is named |
 | Mating among near neighbors gives fewer heterozygotes than expected | S: Wikipedia, Wahlund effect | confirmed in general; the snails are invented |
 | Oxygen use falls when ATP synthase is blocked and rises when H⁺ leaks | `hard-sci.md` | as there |
-| Drip lines and salt; no-till and herbicide; dams, nuclear and wind | `hard-sci.md`; 2012 scoring guide for Environmental Science (search result only) for birds and bats | confirmed |
+| Drip lines and salt; no-till and herbicide; dams, nuclear and wind | `hard-sci.md`; Environmental Science CED p. 132 (6.12) for birds and bats, read | confirmed |
 | 1 mm of sea level, methane at 30 times CO₂, half of CO₂ stays in the air | `hard-sci.md` | as there |
 
 Everything else is invented (islands, lakes, towns, fish stocks, compounds M, X, Q) or is standard course content that was
