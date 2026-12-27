@@ -159,6 +159,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   out; the validator compares the three tests).
 - A test holds only what its own framework lists. A topic that the SAT has and a PSAT leaves
   out is kept out of that PSAT's questions, lessons and practice tests.
+  Scope is read in Appendix B of the framework, in the test's own column: the summary
+  tables and the "What's on the test" web pages name topics that the column leaves out
+  (docs/fact-checks/v320-psat.md). A topic no column has (pronoun case, parallel structure,
+  Concision) may have lessons on the SAT but is not dealt in a practice test.
 
 ## 6. Passages
 
