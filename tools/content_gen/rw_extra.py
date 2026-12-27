@@ -93,12 +93,40 @@ def _tail(rng, base):
 _VT_TIME = {
     "past": ["Last year", "Yesterday", "A decade ago", "Last summer", "In 2009", "Two weeks ago"],
     # Cues that fit one tense only. "Each day", "Routinely" and "Every spring" were here and fit the
-    # past and the future as well ("Each day the farmers explored ..."); so did "Soon" among the future ones.
-    "present": ["At present", "These days", "Nowadays", "Today, as in past years", "Currently", "In the present day"],
+    # past and the future as well ("Each day the farmers explored ..."); so did "Soon" among the future ones
+    # and "Today, as in past years".
+    "present": ["At present", "These days", "Nowadays", "Currently", "In the present day"],
     "future": ["Next year", "Next month", "By next month", "In the coming weeks", "Tomorrow", "Later this year"],
 }
 _VT_NEED = {"past": "the past tense", "present": "the present tense",
             "future": "the future tense"}
+
+
+def _tense_pool(tense, plural, base, s3, past, pp, ing, sets):
+    """Wrong forms for a verb whose tense is fixed: (text, rationale) pairs, shorter and
+    longer than the right form. For a future time the simple present of the right number
+    is never offered: English uses it for plans ("Tomorrow the pilot travels to ...")."""
+    present, clash = (base, s3) if plural else (s3, base)
+    be, have = ("were", "have") if plural else ("was", "has")
+    num = "plural" if plural else "singular"
+    label = {"past": "the past tense", "present": "the present tense", "future": "the future tense"}
+    need = _VT_NEED[tense]
+    forms = {"past": past, "present": present, "future": f"will {base}"}
+    pool = [(forms[k], f"'{forms[k]}' is {label[k]}, but {sets} requires {need}.")
+            for k in forms if k != tense and not (tense == "future" and k == "present")]
+    pool += [(ing, "An -ing form alone cannot be the main verb of the sentence."),
+             (f"to {base}", "An infinitive cannot be the main verb of the sentence."),
+             (clash, f"'{clash}' does not agree with the {num} subject.")]
+    if tense == "past":
+        pool.append((f"{have} {pp}", f"The present perfect does not go with a finished past time; {sets} requires "
+                                     f"{need}."))
+    elif tense == "present":
+        pool.append((f"had {pp}", f"The past perfect places the action before another past event, but {sets} requires "
+                                  f"{need}."))
+    else:
+        pool += [(f"had {pp}", f"The past perfect looks back from a past moment, but {sets} requires {need}."),
+                 (f"{be} {ing}", f"The past progressive describes a past action, but {sets} requires {need}.")]
+    return forms[tense], pool
 
 
 @family(fill_in=True)
@@ -114,23 +142,15 @@ def vt_time_cue(rng, difficulty):
     base, s3, past, pp, ing = rng.choice(_VERBS if difficulty != "hard" else _VERBS + _IRREG)
     tail = _tail(rng, base)
     cue = rng.choice(_VT_TIME[tense])
-    present = base if plural else s3
-    forms = {"past": past, "present": present, "future": f"will {base}"}
-    right = forms[tense]
+    right, pool = _tense_pool(tense, plural, base, s3, past, pp, ing, f"the time marker '{cue}'")
     correct = (right, f"Correct. '{cue}' calls for {_VT_NEED[tense]}.")
-    labels = {"past": "the past tense", "present": "the present tense", "future": "the future tense"}
-    ds = [(forms[k], f"'{forms[k]}' is {labels[k]}, but the time marker '{cue}' requires "
-                     f"{_VT_NEED[tense]}.") for k in forms if k != tense]
-    if difficulty == "hard" and tense == "past":
-        ds[0] = (pp if pp != past else f"has {pp}", f"'{pp if pp != past else 'has ' + pp}' is not the "
-                                                   "simple past; the completed, dated action needs "
-                                                   f"'{past}'.")
-    ds.append((ing, "An -ing form alone cannot be the main verb of the sentence."))
+    if difficulty == "hard" and tense == "past" and pp != past:
+        pool.append((pp, f"'{pp}' is the past participle; the completed, dated action needs '{past}'."))
     text = f"{cue}, {subj} ___ {tail}."
     if difficulty == "hard":
         text = f"{cue}, {subj}, " + rng.choice(["after months of planning,", "despite the weather,",
                                                  "with help from the city,"]) + f" ___ {tail}."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds[:3], subskill="verb_tense",
+    return build(rng, fill(text, conv_stem(rng)), correct, [], pool=pool, subskill="verb_tense",
                  explanation=f"The time marker '{cue}' sets {_VT_NEED[tense]}, so '{right}' is correct.",
                  tags=["conventions", "verb-tense"])
 
@@ -273,7 +293,7 @@ def vt_irregular(rng, difficulty):
 _VT_SINCE = [
     ("Since 2015, the lab", "publish", "more than forty papers", False),
     ("For the past decade, the festival", "attract", "visitors from across the country", False),
-    ("Since the renovation, the library", "host", "a lecture every Thursday", False),
+    ("Since the renovation, the library", "host", "more than sixty lectures", False),
     ("Ever since the flood, the town", "maintain", "a wall of sandbags along the river", False),
     ("For three generations, the family", "run", "the mill on the hill", False),
     ("Since her first recital, {N}", "perform", "in more than twenty cities", False),
@@ -281,7 +301,7 @@ _VT_SINCE = [
     ("Since the merger, the company", "open", "offices in four countries", False),
     ("Since 2015, the lab's researchers", "publish", "more than forty papers", True),
     ("For the past decade, the organizers", "attract", "visitors from across the country", True),
-    ("Since the renovation, the librarians", "host", "a lecture every Thursday", True),
+    ("Since the renovation, the librarians", "host", "more than sixty lectures", True),
     ("Ever since the flood, the residents", "maintain", "a wall of sandbags along the river", True),
     ("For three generations, the Alvarez brothers", "run", "the mill on the hill", True),
     ("Over the last five years, the reefs", "recover", "much of their lost coral", True),
@@ -326,13 +346,13 @@ _VT_PASS = [
     ("In 1911 a crew of six set out to map the northern coast.", "past",
      "Along the way, the team", "record", "the location of every inlet", "Their charts were used for decades."),
     ("Every autumn the village holds a harvest fair on the green.", "present",
-     "Each year, the bakers", "sell", "hundreds of apple tarts before noon", "The recipe has not changed in a century."),
+     "Each year, the head baker", "sell", "hundreds of apple tarts before noon", "The recipe has not changed in a century."),
     ("The new observatory will open to the public next spring.", "future",
      "On clear nights, visitors", "view", "the rings of Saturn through the main telescope", "Tickets go on sale in March."),
     ("Last summer Hana spent two months at a marine station.", "past",
      "Most mornings, she", "count", "the fish along a stretch of reef", "The data went into a regional survey."),
     ("The city's streetcar line reopened in 2019 after a long closure.", "present",
-     "Today the cars", "carry", "about nine thousand riders a day", "A second line is planned."),
+     "Today the line", "carry", "about nine thousand riders a day", "A second line is planned."),
     ("The bakery plans to move to a larger shop next year.", "future",
      "After the move, the ovens", "run", "around the clock", "The owners expect to hire six more bakers."),
     ("In the 1950s the mill employed half the town.", "past",
@@ -348,7 +368,7 @@ _VT_PASS = [
     ("Every winter the pond behind the school freezes solid.", "present",
      "Most afternoons, students", "skate", "until the light fades", "A custodian checks the ice each morning."),
     ("Last spring a late frost hit the orchard.", "past",
-     "For a week, the growers", "light", "small fires between the rows at night", "Most of the blossoms survived."),
+     "For a week, the growers", "keep", "small fires burning between the rows at night", "Most of the blossoms survived."),
 ]
 _VT_FORMS = {"record": ("records", "record", "recorded", "will record", "recording"),
              "sell": ("sells", "sell", "sold", "will sell", "selling"),
@@ -360,8 +380,11 @@ _VT_FORMS = {"record": ("records", "record", "recorded", "will record", "recordi
              "walk": ("walks", "walk", "walked", "will walk", "walking"),
              "fill": ("fills", "fill", "filled", "will fill", "filling"),
              "skate": ("skates", "skate", "skated", "will skate", "skating"),
-             "light": ("lights", "light", "lit", "will light", "lighting")}
-_VT_SING_SUBJ = {"she", "he"}
+             "keep": ("keeps", "keep", "kept", "will keep", "keeping")}
+_VT_SING_SUBJ = {"she", "he", "baker", "line", "team"}
+
+
+_VT_PASS_PP = {"ran": "run"}
 
 
 @family(fill_in=True, small_space=True)
@@ -371,22 +394,20 @@ def vt_passage(rng, difficulty):
     s3, pl, past, fut, ing = _VT_FORMS[base]
     subj_word = pre.split()[-1]
     plural = subj_word not in _VT_SING_SUBJ
-    present = pl if plural else s3
-    forms = {"present": present, "past": past, "future": fut}
-    right = forms[tense]
     label = {"present": "present", "past": "past", "future": "future"}
+    right, pool = _tense_pool(tense, plural, pl, s3, past, _VT_PASS_PP.get(past, past), ing,
+                              "the time frame set by the first sentence")
     correct = (right, f"Correct. The passage is set in the {label[tense]}, so the verb keeps that tense.")
-    ds = [(forms[k], f"'{forms[k]}' shifts to the {label[k]} tense, breaking the time frame set by the "
-                     "first sentence.") for k in forms if k != tense]
-    ds.append((ing, "An -ing form alone cannot serve as the main verb."))
     if difficulty == "easy":
         text = f"{lead} {pre} ___ {obj}."
     elif difficulty == "medium":
         text = f"{lead} {pre} ___ {obj}. {close}"
     else:
-        text = f"{lead} {pre}, " + rng.choice(["as the records show,", "weather permitting,",
-                                                "according to the logbook,"]) + f" ___ {obj}. {close}"
-    return build(rng, fill(text, conv_stem(rng)), correct, ds[:3], subskill="verb_tense",
+        aside = {"past": ["as the records show,", "according to the logbook,"],
+                 "present": ["as anyone in town can tell you,", "whatever the weather,"],
+                 "future": ["weather permitting,", "if all goes well,"]}[tense]
+        text = f"{lead} {pre}, {rng.choice(aside)} ___ {obj}. {close}"
+    return build(rng, fill(text, conv_stem(rng)), correct, [], pool=pool, subskill="verb_tense",
                  explanation=("Keep the tense consistent with the time frame established by the "
                               f"surrounding sentences ({label[tense]})."),
                  tags=["conventions", "verb-tense", "passage"], est=55)
@@ -397,23 +418,20 @@ def vt_clause_options(rng, difficulty):
     """Options are whole clauses that differ in verb tense/form."""
     tense = rng.choice(["past", "present", "future"])
     cue = rng.choice(_VT_TIME[tense])
-    subj = rng.choice(_VT_SUBJ_PL + _VT_SUBJ_SG)
-    plural = subj in _VT_SUBJ_PL
+    # the present plural ("explore") is always the shortest form, so singular subjects lead there
+    plural = rng.random() < (0.35 if tense == "present" else 0.5)
+    subj = rng.choice(_VT_SUBJ_PL if plural else _VT_SUBJ_SG)
     base, s3, past, pp, ing = rng.choice(_VERBS)
     tail = _tail(rng, base)
-    present = base if plural else s3
-    forms = {"past": past, "present": present, "future": f"will {base}"}
-    right = forms[tense]
+    right, pool = _tense_pool(tense, plural, base, s3, past, pp, ing, f"the time marker '{cue}'")
     correct = (f"{subj} {right} {tail}", f"Correct. '{cue}' calls for {_VT_NEED[tense]}.")
-    ds = [(f"{subj} {forms[k]} {tail}", f"'{forms[k]}' is {_VT_NEED[k]}, which conflicts with '{cue}'.")
-          for k in forms if k != tense]
-    ds.append((f"{subj} {ing} {tail}", "An -ing form leaves the clause without a main verb."))
-    frame = rng.choice(["{cue}, ___.", "{cue}, as planned, ___.", "{cue} ___, to everyone's relief."])
+    pool = [(f"{subj} {form} {tail}", why) for form, why in pool]
+    # the agreement error is offered a little more often than chance: it is the shorter form
+    # beside every right answer but the present plural
+    must = [p for p in pool if "does not agree" in p[1]] if rng.random() < 0.4 else []
+    frame = rng.choice(["{cue}, ___.", "{cue}, as planned, ___.", "{cue}, ___, to everyone's relief."])
     text = frame.format(cue=cue)
-    if difficulty == "hard":
-        ds[2] = (f"{subj} {'have' if plural else 'has'} {pp} {tail}",
-                 "The present perfect does not fit a specific time marker like '{cue}'.".format(cue=cue))
-    return build(rng, fill(text, conv_stem(rng)), correct, ds[:3], subskill="verb_tense",
+    return build(rng, fill(text, conv_stem(rng)), correct, must, pool=pool, subskill="verb_tense",
                  explanation=f"The time marker '{cue}' fixes the tense of the whole clause as {_VT_NEED[tense]}.",
                  tags=["conventions", "verb-tense", "clause-options"], est=50)
 
@@ -483,20 +501,23 @@ def par_series(rng, difficulty):
 _PAR_CORR = [
     ("not only", "but also"), ("either", "or"), ("neither", "nor"), ("both", "and"),
 ]
-# (first quality, second quality, -ing distractor, clause distractor)
+# (first quality, second quality, -ing distractor, clause distractor, adjective distractor)
 _PAR_CORR_ITEMS = [
-    ("its clarity", "its humor", "being humorous", "that it is humorous"),
-    ("its speed", "its reliability", "being reliable", "that it is reliable"),
-    ("its low cost", "its simplicity", "being simple", "that it is simple"),
-    ("its originality", "its practicality", "being practical", "that it is practical"),
-    ("its maps", "its clear directions", "giving clear directions", "that its directions are clear"),
-    ("its detail", "its accuracy", "being accurate", "that it is accurate"),
-    ("its color", "its texture", "having texture", "that it has texture"),
-    ("its honesty", "its wit", "being witty", "that it is witty"),
+    ("its clarity", "its humor", "being humorous", "that it is humorous", "humorous"),
+    ("its speed", "its reliability", "being reliable", "that it is reliable", "reliable"),
+    ("its low cost", "its simplicity", "being simple", "that it is simple", "simple"),
+    ("its originality", "its practicality", "being practical", "that it is practical", "practical"),
+    ("its maps", "its clear directions", "giving clear directions", "that its directions are clear", "clear"),
+    ("its detail", "its accuracy", "being accurate", "that it is accurate", "accurate"),
+    ("its color", "its rich texture", "having a rich texture", "that it has a rich texture", "richly textured"),
+    ("its honesty", "its wit", "being witty", "that it is witty", "witty"),
 ]
+# (first verb phrase, second, -ing form of the second, a noun phrase with no verb)
 _PAR_CORR_VERBS = [
-    ("sing", "dance", "dancing", "to dance"), ("swim", "run", "running", "to run"),
-    ("paint", "sculpt", "sculpting", "to sculpt"), ("read", "write", "writing", "to write"),
+    ("sing", "play the piano", "playing the piano", "the piano"), ("paint", "make pottery", "making pottery", "pottery"),
+    ("cook", "bake bread", "baking bread", "bread"), ("swim", "row a boat", "rowing a boat", "a boat"),
+    ("dance", "juggle", "juggling", "a juggler"), ("sew", "knit scarves", "knitting scarves", "scarves"),
+    ("act", "write songs", "writing songs", "songs"),
 ]
 
 
@@ -506,7 +527,7 @@ def par_correlative(rng, difficulty):
     name = rng.choice(_NAMES)
     first, second = rng.choice(_PAR_CORR)
     if rng.random() < 0.5:
-        a, b, w1, w2 = rng.choice(_PAR_CORR_ITEMS)
+        a, b, w1, w2, adj = rng.choice(_PAR_CORR_ITEMS)
         frames = {
             "not only": f"The judges praised the entry not only for {a} but also for ___.",
             "either": f"The committee will reward the proposal either for {a} or for ___.",
@@ -516,34 +537,37 @@ def par_correlative(rng, difficulty):
         text = frames[first]
         correct = (b, f"Correct. After '{first}...for {a},' the second half repeats the same "
                       f"'for' + noun pattern: 'for {b}'.")
-        ds = [(w1, "An -ing phrase does not match the noun phrase in the first half."),
-              (f"its {w1}", "This wordy '-ing' nominalization does not match the simple noun phrase in the first half."),
-              (f"for {b}", "'for' is already supplied before the blank; repeating it doubles the preposition.")]
-        if difficulty == "hard":
-            ds[0] = (w2, "A clause does not match the noun phrase in the first half.")
+        pool = [(adj, f"'{adj}' only describes something; after 'for' the second half needs a noun phrase like '{a}'."),
+                (w1, "An -ing phrase does not match the noun phrase in the first half."),
+                (f"for {b}", "'for' is already supplied before the blank; repeating it doubles the preposition."),
+                (w2, "A clause does not match the noun phrase in the first half.")]
+        if difficulty == "easy":
+            pool.append((f"its {w1}", "This wordy '-ing' version does not match the simple noun phrase in the first half."))
     else:
-        a, b, g, inf = rng.choice(_PAR_CORR_VERBS)
+        a, b, g, noun = rng.choice(_PAR_CORR_VERBS)
         frames = {
             "not only": f"{name} can not only {a} but also ___.",
-            "either": f"At the recital, {name} will either {a} or ___.",
+            "either": f"At the talent show, {name} will either {a} or ___.",
             "neither": f"Under the new rules, contestants may neither {a} nor ___.",
             "both": f"The program teaches students both to {a} and ___.",
         }
         text = frames[first]
+        pool = [(g, "An -ing form does not match the verb in the first half."),
+                (noun, f"This has no verb, so it does not match '{a}' in the first half.")]
         if first == "both":
             correct = (f"to {b}", f"Correct. 'both to {a} and to {b}' keeps the infinitives parallel.")
-            ds = [(b, "Without 'to' the second item does not match 'to " + a + "'."),
-                  (g, "An -ing form does not match the infinitive in the first half."),
-                  (f"how to {b}", "'how to' adds a structure the first half lacks.")]
+            pool += [(f"how to {b}", "'how to' adds a structure the first half lacks."),
+                     (f"that they {b}", "A clause does not match the infinitive in the first half.")]
         else:
             correct = (b, f"Correct. '{first} {a} {second} {b}' pairs two matching base verbs.")
-            ds = [(g, "An -ing form does not match the base verb in the first half."),
-                  (inf, "An infinitive does not match the base verb in the first half."),
-                  (f"{name} can {b}" if first == "not only" else f"{name} will {b}" if first == "either" else f"they may {b}",
-                   "Repeating the subject and helping verb breaks the parallel pair.")]
+            clause = {"not only": f"{name} can {b}", "either": f"{name} will {b}", "neither": f"they may {b}"}[first]
+            pool += [(f"to {b}", "An infinitive does not match the base verb in the first half."),
+                     (clause, "Repeating the subject and helping verb breaks the parallel pair.")]
     if difficulty == "hard":
         text = text + " " + rng.choice(["Few disagreed.", "The decision was unanimous.", "Everyone noticed."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="parallel_structure",
+    brief = [p for p in pool if len(p[0]) < len(correct[0])]
+    must = [rng.choice(brief)] if brief and rng.random() < 0.3 else []
+    return build(rng, fill(text, conv_stem(rng)), correct, must, pool=pool, subskill="parallel_structure",
                  explanation=(f"Whatever follows '{first}' must have the same grammatical form as "
                               f"what follows '{second}'."),
                  tags=["conventions", "parallelism", "correlative"], est=50)
@@ -603,29 +627,30 @@ _PAR_VERB_SERIES = [
 ]
 
 
+_PAR_PAST = {"light": "lit", "log": "logged"}
+
+
 @family(fill_in=True)
 def par_verb_series(rng, difficulty):
     """Verbs in a series keep the same tense and form."""
     subj, v1, v2, base, right, ing, tense, pn = rng.choice(_PAR_VERB_SERIES)
-    plural = pn == "they"
+    rest = right[len(right.split()[0]):]
     correct = (right, f"Correct. The first two verbs are in the {tense} tense, so the third matches.")
     if tense == "present":
-        other = (f"{base}ed" if not base.endswith("e") else f"{base}d")
+        other = _PAR_PAST.get(base, f"{base}ed" if not base.endswith("e") else f"{base}d")
     else:
-        other = f"{base}s" if plural else f"{base}s"
-    if tense == "present" and not plural:
-        other = f"{base}ed" if not base.endswith("e") else f"{base}d"
-    other_phrase = other + right[len(right.split()[0]):]
-    ds = [(ing, "An -ing form breaks the series of finite verbs."),
-          (other_phrase, f"This shifts tense; the series is in the {tense} tense."),
-          (f"to {base}{right[len(right.split()[0]):]}", "An infinitive breaks the pattern of finite verbs.")]
+        other = f"{base}s"
+    pool = [(ing, "An -ing form breaks the series of finite verbs."),
+            (other + rest, f"This shifts tense; the series is in the {tense} tense."),
+            (f"to {base}{rest}", "An infinitive breaks the pattern of finite verbs."),
+            (rest.strip(), "The third item has no verb, so it does not match the first two.")]
     if difficulty != "easy":
-        ds[2] = (f"{pn} {right}", "Adding a new subject turns the last item into a clause, breaking the series.")
+        pool.append((f"{pn} {right}", "Adding a new subject turns the last item into a clause, breaking the series."))
     text = f"{subj} {v1}, {v2}, and ___."
     if difficulty == "hard":
         text = text + " " + rng.choice(["The work took all day.", "Nothing was left to chance.",
                                         "The routine never varies."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="parallel_structure",
+    return build(rng, fill(text, conv_stem(rng)), correct, [], pool=pool, subskill="parallel_structure",
                  explanation="Verbs in a series must share the same tense and form.",
                  tags=["conventions", "parallelism", "verb-series"], est=50)
 
@@ -650,27 +675,32 @@ def par_whole_sentence(rng, difficulty):
                  tags=["conventions", "parallelism", "whole-sentence"], est=55)
 
 
+# (opening, sentence with the series, closing, [(right form, two wrong forms, a noun phrase with no verb), ...])
 _PAR_PASS = [
     ("The community garden opened with twelve plots.", "Members spend their Saturdays {a}, {b}, and ___.",
      "Surplus vegetables go to a food bank.",
-     [("weeding the beds", "weed the beds", "weeded the beds"), ("watering seedlings", "water seedlings", "watered seedlings"),
-      ("trading tips with neighbors", "trade tips with neighbors", "traded tips with neighbors"),
-      ("repairing the fence", "repair the fence", "repaired the fence")]),
+     [("weeding the beds", "weed the beds", "weeded the beds", "the weeds"),
+      ("watering seedlings", "water seedlings", "watered seedlings", "seedlings"),
+      ("trading tips with neighbors", "trade tips with neighbors", "traded tips with neighbors", "neighbors' tips"),
+      ("repairing the fence", "repair the fence", "repaired the fence", "the fence")]),
     ("The expedition reached base camp on the third day.", "From there, the climbers planned to {a}, {b}, and ___.",
      "Weather delayed them a week.",
-     [("rest for a day", "resting for a day", "rested for a day"), ("sort their gear", "sorting their gear", "sorted their gear"),
-      ("scout the upper route", "scouting the upper route", "scouted the upper route"),
-      ("cache extra food", "caching extra food", "cached extra food")]),
+     [("rest for a day", "resting for a day", "rested for a day", "a day's rest"),
+      ("sort their gear", "sorting their gear", "sorted their gear", "their gear"),
+      ("scout the upper route", "scouting the upper route", "scouted the upper route", "the upper route"),
+      ("cache extra food", "caching extra food", "cached extra food", "extra food")]),
     ("The museum's conservation lab is open to visitors on Fridays.", "Guests can watch the staff {a}, {b}, and ___.",
      "Tours fill up weeks ahead.",
-     [("clean old canvases", "cleaning old canvases", "cleaned old canvases"), ("repair torn pages", "repairing torn pages", "repaired torn pages"),
-      ("rebind damaged books", "rebinding damaged books", "rebound damaged books"),
-      ("test pigments", "testing pigments", "tested pigments")]),
+     [("clean old canvases", "cleaning old canvases", "cleaned old canvases", "old canvases"),
+      ("repair torn pages", "repairing torn pages", "repaired torn pages", "torn pages"),
+      ("rebind damaged books", "rebinding damaged books", "rebound damaged books", "damaged books"),
+      ("test pigments", "testing pigments", "tested pigments", "pigments")]),
     ("Rosa's bakery runs on a strict morning routine.", "By six she has {a}, {b}, and ___.",
      "The doors open at seven.",
-     [("shaped the loaves", "shaping the loaves", "shape the loaves"), ("lit the ovens", "lighting the ovens", "light the ovens"),
-      ("brewed the first coffee", "brewing the first coffee", "brew the first coffee"),
-      ("swept the front step", "sweeping the front step", "sweep the front step")]),
+     [("shaped the loaves", "shaping the loaves", "shape the loaves", "the loaves"),
+      ("lit the ovens", "lighting the ovens", "light the ovens", "the ovens"),
+      ("brewed the first coffee", "brewing the first coffee", "brew the first coffee", "the first coffee"),
+      ("swept the front step", "sweeping the front step", "sweep the front step", "the front step")]),
 ]
 
 
@@ -678,20 +708,22 @@ _PAR_PASS = [
 def par_passage(rng, difficulty):
     """Mini passage; the series with the blank sits in the middle sentence."""
     lead, mid, close, items = rng.choice(_PAR_PASS)
-    (a_r, a_w1, a_w2), (b_r, b_w1, b_w2), (c_r, c_w1, c_w2) = rng.sample(items, 3)
+    a_r, b_r, (c_r, c_w1, c_w2, bare) = [x if i == 2 else x[0] for i, x in enumerate(rng.sample(items, 3))]
     text = mid.format(a=a_r, b=b_r)
     correct = (c_r, f"Correct. '{c_r}' matches the form of '{a_r}' and '{b_r}'.")
-    ds = [(c_w1, "This form does not match the first two items in the series."),
-          (c_w2, "This form breaks the pattern set by the first two items."),
-          (f"also {c_w1}", "Adding 'also' does not fix the mismatched form.")]
+    pool = [(c_w1, "This form does not match the first two items in the series."),
+            (c_w2, "This form breaks the pattern set by the first two items."),
+            (bare, "The third item has no verb, so it does not match the first two.")]
     if difficulty == "hard":
-        ds[2] = (f"they {c_w2}" if "has" not in mid else f"she {c_w2}",
-                 "A clause with its own subject breaks the series of matching phrases.")
+        pool.append((f"they {c_w2}" if "has" not in mid else f"she {c_r}",
+                     "A clause with its own subject breaks the series of matching phrases."))
+    else:
+        pool.append((f"also {c_w1}", "Adding 'also' does not fix the mismatched form."))
     if difficulty == "easy":
         full = f"{lead} {text}"
     else:
         full = f"{lead} {text} {close}"
-    return build(rng, fill(full, conv_stem(rng)), correct, ds, subskill="parallel_structure",
+    return build(rng, fill(full, conv_stem(rng)), correct, [], pool=pool, subskill="parallel_structure",
                  explanation="The blank completes a series, so it must match the form of the earlier items.",
                  tags=["conventions", "parallelism", "passage"], est=55)
 
@@ -699,28 +731,61 @@ def par_passage(rng, difficulty):
 # =========================================================================== #
 # PRONOUN-ANTECEDENT AGREEMENT
 # =========================================================================== #
-_PA_SING = ["The company", "The team", "The committee", "The school", "The city",
-            "The orchestra", "The museum", "The agency", "The university", "The startup",
-            "The clinic", "The council"]
+# Organizations and places, not groups of people ("the team", "the orchestra"): American
+# writing often follows those with "their", so they appear only where the sentence says that
+# the group acts as one (pa_collective).
+_PA_SING = ["The company", "The library", "The bakery", "The school", "The city",
+            "The foundation", "The museum", "The agency", "The university", "The startup",
+            "The clinic", "The hospital"]
 _PA_PLUR = ["The players", "The teachers", "The volunteers", "The residents", "The scientists",
             "The workers", "The artists", "Both companies", "The members", "The engineers",
             "The students", "The farmers", "The divers", "The founders"]
+
+
 _PA_TAILS = ["released ___ annual report on time", "celebrated ___ hard-won victory",
              "updated ___ official website", "defended ___ final decision",
              "published ___ research findings", "expanded ___ original plan",
              "renamed ___ summer program", "opened ___ doors to the public"]
-_PA_BAIT_SHORT = {"plural": ["of the two founders", "with the regional offices", "near the rival teams",
-                             "from the three towns"],
-                  "singular": ["on the national team", "from the central office", "in the league",
-                               "at the main campus"]}
-_PA_BAIT_LONG = {"plural": ["along with several partner organizations that joined last year",
-                            "together with the dozens of branches it had opened abroad",
-                            "despite objections from the neighboring districts"],
+_PA_BAIT_SHORT = {"plural": ["between the two rivers", "near the twin bridges", "beside the railroad tracks"],
+                  "singular": ["on the night shift", "from the coast", "in the northern valley"]}
+_PA_BAIT_LONG = {"plural": ["after several weeks of delays", "after two false starts",
+                            "despite objections from two neighboring districts"],
                  # used after PLURAL antecedents (often people): no "which"/"it" clauses,
                  # which would need a singular thing to attach to ("The members, which...")
                  "singular": ["after a long meeting with the regional director",
                               "despite a short delay",
                               "under the guidance of a single veteran coach"]}
+
+
+def _poss_opts(plural, noun, own=True):
+    """its / their: (right, must, pool). 'it' and 'them' are shorter or as short, so neither
+    pronoun is given away by its length."""
+    contraction = "is a contraction, not a possessive"
+    its = [("it's", f"'it's' means 'it is'; it {contraction}."), ("its'", "'its'' is not a word."),
+           ("it", "'it' does not show possession.")]
+    their = [("they're", f"'they're' means 'they are'; it {contraction}."), ("there", "'there' is not a possessive pronoun."),
+             ("theirs", "'theirs' stands alone; it cannot come before a noun."),
+             ("they", "'they' does not show possession."), ("them", "'them' does not show possession.")]
+    if plural:
+        must = [("its", f"Agreement error: '{noun}' is plural, but 'its' is singular.")]
+        return "their", must, their + its[:1] + its[2:]
+    must = [("their", f"Agreement error: '{noun}' is singular, but 'their' is plural.")]
+    return "its", must, its + their[:3]
+
+
+def _subj_opts(plural, noun, sing, plur, ing):
+    """it / they with its verb: (right, must, pool). ``sing`` and ``plur`` are the verb's forms
+    after 'it' and 'they'. Leaving the pronoun out is shorter; doubling it is longer."""
+    good, bad = ("they", "it") if plural else ("it", "they")
+    verb, other = (plur, sing) if plural else (sing, plur)
+    wrong_case = "them" if plural else "its"
+    num, anti = ("plural", "singular") if plural else ("singular", "plural")
+    must = [(f"{bad} {other}", f"'{noun}' is {num}, but '{bad}' is {anti}.")]
+    pool = [(verb, "Without a pronoun this part of the sentence has no subject."),
+            (ing, "Without a subject and a finite verb this is only a fragment."),
+            (f"{wrong_case} {verb}", f"'{wrong_case}' cannot be the subject of a verb."),
+            (f"and {good} {verb}", "'and' joins two main clauses, but what comes before it is not one.")]
+    return f"{good} {verb}", must, pool
 
 
 @family(fill_in=True)
@@ -736,39 +801,43 @@ def pa_possessive(rng, difficulty):
     else:
         mid = ", " + rng.choice(_PA_BAIT_LONG[bait]) + ","
     tail = rng.choice(_PA_TAILS)
-    right = "their" if plural else "its"
-    wrong = "its" if plural else "their"
     num = "plural" if plural else "singular"
+    right, ds, pool = _poss_opts(plural, ante)
     correct = (right, f"Correct. '{ante}' is {num}, so the pronoun is '{right}'.")
-    ds = [(wrong, f"Agreement error: '{ante}' is {num}, so the pronoun must be '{right}', not '{wrong}'."),
-          ("it's", "'it's' means 'it is' and is not a possessive pronoun."),
-          ("they're", "'they're' means 'they are' and is not a possessive pronoun.")]
     text = f"{ante}{mid} {tail}."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronoun_antecedent",
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="pronoun_antecedent",
                  explanation=f"A possessive pronoun agrees with its antecedent in number: '{ante}' takes '{right}'.",
                  tags=["conventions", "pronoun-antecedent"])
 
 
+# (opening clause, verb after the pronoun, its -ing form, rest of the sentence)
 _PA_SUBJ_FRAMES = [
-    ("When {A} met last week,", "voted to extend the season"),
-    ("After {A} reviewed the plans,", "asked for a second survey"),
-    ("Once {A} finished the tour,", "posted photographs online"),
-    ("Although {A} expected delays,", "finished ahead of schedule"),
-    ("Because {A} needed more space,", "moved to a larger building"),
-    ("As soon as {A} received the grant,", "ordered new equipment"),
+    ("After {A} reviewed the plans,", "asked", "asking", "for a second survey"),
+    ("Although {A} expected delays,", "finished", "finishing", "ahead of schedule"),
+    ("Because {A} needed more space,", "moved", "moving", "to a larger building"),
+    ("As soon as {A} received the grant,", "ordered", "ordering", "new equipment"),
+    ("Once {A} had raised enough money,", "hired", "hiring", "a second architect"),
+    ("When {A} ran short of paper,", "borrowed", "borrowing", "a few boxes from a neighbor"),
+    ("Although {A} had never entered a contest,", "won", "winning", "first prize in June"),
+    ("Because {A} had planned ahead,", "lost", "losing", "no time during the storm"),
 ]
-_PA_SUBJ_SING = ["the committee", "the team", "the orchestra", "the company", "the agency",
-                 "the council", "the startup", "the clinic", "the choir", "the museum"]
+
+
+_PA_SUBJ_SING = ["the bakery", "the library", "the company", "the agency",
+                 "the foundation", "the startup", "the clinic", "the museum", "the school", "the theater"]
+
+
 _PA_SUBJ_PLUR = ["the players", "the volunteers", "the scientists", "the engineers",
                  "the students", "the founders", "the divers", "the members", "the singers",
                  "the curators"]
-_PA_SUBJ_BAIT = {"plural": {"short": ["with offices in three towns", "of forty members",
-                                      "with dozens of volunteers"],
-                            "long": ["which had grown out of a single research lab downtown",
-                                     "together with the dozens of branches it had opened abroad"]},
-                 "singular": {"short": ["from the main office", "on the night shift", "in the league"],
-                              "long": ["along with a partner organization that joined last year",
-                                       "despite objections from the neighboring district"]}}
+# The bait has the other number but cannot itself do what the sentence says: "the startup of the
+# two founders ... they moved" would let "they" mean the founders.
+_PA_SUBJ_BAIT = {"plural": {"short": ["between the two rivers", "near the twin bridges", "beside the railroad tracks"],
+                            "long": ["which had grown out of two small workshops downtown",
+                                     "which sat between two busy streets", "after two long winters without heat"]},
+                 "singular": {"short": ["from the main office", "on the night shift", "in the northern valley"],
+                              "long": ["after a long meeting with the regional director",
+                                       "despite a cold and rainy spring"]}}
 
 
 @family(fill_in=True)
@@ -776,26 +845,20 @@ def pa_subject(rng, difficulty):
     """it / they as the subject referring back to a singular or plural noun."""
     plural = rng.random() < 0.5
     ante = rng.choice(_PA_SUBJ_PLUR if plural else _PA_SUBJ_SING)
-    frame, pred = rng.choice(_PA_SUBJ_FRAMES)
-    right = "they" if plural else "it"
-    wrong = "it" if plural else "they"
+    frame, verb, ing, rest = rng.choice(_PA_SUBJ_FRAMES)
     num = "plural" if plural else "singular"
-    ante = cap(ante)
-    correct = (right, f"Correct. '{ante}' is {num}, so the subject pronoun is '{right}'.")
-    ds = [(wrong, f"'{wrong}' does not agree with the {num} antecedent '{ante}'."),
-          ("them" if plural else "its", "This form cannot be the subject of the clause."),
-          ("one" if not plural else "those", "This pronoun does not refer clearly back to the antecedent.")]
-    a_low = low(ante)
-    text = f"{cap(frame.format(A=a_low))} ___ {pred}."
+    right, ds, pool = _subj_opts(plural, ante, verb, verb, ing)
+    pronoun = right.split()[0]
+    correct = (right, f"Correct. '{cap(ante)}' is {num}, so the subject pronoun is '{pronoun}'.")
     bait_num = "singular" if plural else "plural"
+    named = ante
     if difficulty == "medium":
-        bait = rng.choice(_PA_SUBJ_BAIT[bait_num]["short"])
-        text = f"{cap(frame.format(A=a_low + ' ' + bait))} ___ {pred}."
+        named = f"{ante} {rng.choice(_PA_SUBJ_BAIT[bait_num]['short'])}"
     elif difficulty == "hard":
-        bait = rng.choice(_PA_SUBJ_BAIT[bait_num]["long"])
-        text = f"{cap(frame.format(A=a_low + ', ' + bait + ','))} ___ {pred}."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronoun_antecedent",
-                 explanation=f"The pronoun refers to '{ante}', which is {num}, so '{right}' is required.",
+        named = f"{ante}, {rng.choice(_PA_SUBJ_BAIT[bait_num]['long'])},"
+    text = f"{cap(frame.format(A=named))} ___ {rest}."
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="pronoun_antecedent",
+                 explanation=f"The pronoun refers to '{ante}', which is {num}, so '{pronoun}' is required.",
                  tags=["conventions", "pronoun-antecedent", "subject-pronoun"])
 
 
@@ -850,30 +913,33 @@ def pa_ambiguous(rng, difficulty):
                  tags=["conventions", "pronoun-antecedent", "ambiguous"], est=50)
 
 
+# (first sentence, sentence with the blank, "its"/"their" or the verb after the pronoun
+#  as (singular, plural, -ing), plural?, noun meant, closing sentence)
 _PA_PASS = [
-    ("The orchestra toured for six weeks last spring.", "By the final concert, ___ members were exhausted", "its",
-     "Recordings from the tour were released in June."),
-    ("The city's three public pools open on the first of June.", "Lifeguards inspect ___ filters every morning", "their",
-     "Attendance peaks in late July."),
-    ("The committee met for nine hours on Tuesday.", "At midnight ___ finally approved the budget", "it",
-     "The vote was unanimous."),
-    ("Two rival bakeries share a wall on Elm Street.", "Every morning ___ ovens heat the whole block", "their",
-     "Neighbors say they do not mind."),
-    ("The research station sits above the Arctic Circle.", "During the winter ___ crew drops to six people", "its",
-     "Supplies arrive twice a year."),
-    ("The volunteers arrived before sunrise.", "Within an hour ___ had cleared the entire beach", "they",
-     "The city sent a thank-you note."),
-    ("The museum's oldest gallery was closed for a year.", "When ___ reopened, the ceiling had been restored", "it",
-     "Visitors lined up around the block."),
-    ("The founders of the company still work in the original garage.", "Most mornings ___ arrive before the staff", "they",
-     "The garage is now a small museum."),
-    ("The town's weather station has operated since 1952.", "Every morning ___ readings are posted at the post office", "its",
-     "Farmers still check them before planting."),
-    ("The twin lighthouses guard the northern channel.", "On foggy nights ___ horns sound every thirty seconds", "their",
-     "Ships still rely on them."),
-    ("The robotics club meets in a converted woodshop.", "Last month ___ won a regional title", "it",
-     "A banner now hangs in the lobby."),
-    ("The divers mapped the sunken ferry over two summers.", "By the second August ___ had photographed every deck", "they",
+    ("The bakery closed for six weeks last spring.", "By the reopening, ___ ovens had all been replaced", "poss", False,
+     "bakery", "Customers noticed the new crust at once."),
+    ("The city's three public pools open on the first of June.", "Lifeguards inspect ___ filters every morning", "poss",
+     True, "pools", "Attendance peaks in late July."),
+    ("The town council met for nine hours on Tuesday.", "At midnight, voting as one body, ___ the budget",
+     ("approved", "approved", "approving"), False, "council", "The vote was unanimous."),
+    ("Two rival bakeries share a wall on Elm Street.", "Every morning ___ ovens heat the whole block", "poss", True,
+     "bakeries", "Neighbors say they do not mind."),
+    ("The research station sits above the Arctic Circle.", "During the winter ___ crew drops to six people", "poss", False,
+     "station", "Supplies arrive twice a year."),
+    ("The volunteers arrived before sunrise.", "Within an hour ___ the entire beach",
+     ("had cleared", "had cleared", "having cleared"), True, "volunteers", "The city sent a thank-you note."),
+    ("The museum's oldest gallery was closed for a year.", "In May ___ with a restored ceiling",
+     ("reopened", "reopened", "reopening"), False, "gallery", "Visitors lined up around the block."),
+    ("The founders of the company still work in the original garage.", "For thirty years ___ before the staff",
+     ("has arrived", "have arrived", "having arrived"), True, "founders", "The garage is now a small museum."),
+    ("The town's weather station has operated since 1952.", "Every morning ___ readings are posted at the post office",
+     "poss", False, "station", "Farmers still check them before planting."),
+    ("The twin lighthouses guard the northern channel.", "On foggy nights ___ horns sound every thirty seconds", "poss",
+     True, "lighthouses", "Ships still rely on them."),
+    ("The old mill beside the falls was sold in 1998.", "By the next summer ___ a small theater",
+     ("had become", "had become", "becoming"), False, "mill", "The stage stands where the wheel once turned."),
+    ("The divers mapped the sunken ferry over two summers.", "By the second August ___ every deck",
+     ("had photographed", "had photographed", "having photographed"), True, "divers",
      "A museum has asked to display the images."),
 ]
 
@@ -881,28 +947,18 @@ _PA_PASS = [
 @family(fill_in=True, small_space=True)
 def pa_passage(rng, difficulty):
     """Antecedent in the previous sentence; pronoun in the middle sentence."""
-    lead, mid, right, close = rng.choice(_PA_PASS)
-    plural = right in ("their", "they")
+    lead, mid, what, plural, noun, close = rng.choice(_PA_PASS)
     num = "plural" if plural else "singular"
-    kind = "possessive" if right in ("its", "their") else "subject"
-    if kind == "possessive":
-        wrong = "its" if plural else "their"
-        ds = [(wrong, f"'{wrong}' does not agree with the {num} antecedent in the previous sentence."),
-              ("it's" if not plural else "they're", "This is a contraction, not a possessive."),
-              ("there", "'there' is not a possessive pronoun.")]
-    else:
-        wrong = "it" if plural else "they"
-        ds = [(wrong, f"'{wrong}' does not agree with the {num} antecedent in the previous sentence."),
-              ("them" if plural else "its", "This form cannot be the subject of the clause."),
-              ("one", "'one' does not refer back clearly to the antecedent.")]
-    correct = (right, f"Correct. The pronoun refers to a {num} noun in the previous sentence, so '{right}' agrees.")
+    right, ds, pool = _poss_opts(plural, noun) if what == "poss" else _subj_opts(plural, noun, *what)
+    correct = (right, f"Correct. The pronoun refers to '{noun}' in the previous sentence, which is {num}, "
+                      f"so '{right.split()[0]}' agrees.")
     text = f"{lead} {mid}." if difficulty == "easy" else f"{lead} {mid}. {close}"
     if difficulty == "hard":
         text = f"{lead} " + rng.choice(["As the local paper reported, ", "Not surprisingly, ",
                                         "According to the staff, "]) + low(mid) + f". {close}"
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronoun_antecedent",
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="pronoun_antecedent",
                  explanation=("Find the noun the pronoun stands for, even when it is in the previous "
-                              f"sentence; it is {num}, so the pronoun must be {num} too."),
+                              f"sentence. Here it is '{noun}', which is {num}, so the pronoun must be {num} too."),
                  tags=["conventions", "pronoun-antecedent", "passage"], est=55)
 
 
@@ -912,18 +968,15 @@ def pa_whole_sentence(rng, difficulty):
     plural = rng.random() < 0.5
     ante = rng.choice(_PA_PLUR if plural else _PA_SING)
     tail = rng.choice(_PA_TAILS)
-    right = "their" if plural else "its"
-    wrong = "its" if plural else "their"
     mid = "" if difficulty == "easy" else " " + rng.choice(_PA_BAIT_SHORT["singular" if plural else "plural"])
     def sent(pr):
         return f"{ante}{mid} {tail.replace('___', pr)}."
+    right, ds, pool = _poss_opts(plural, ante)
     correct = (sent(right), f"Correct. '{right}' agrees with the {'plural' if plural else 'singular'} '{ante}'.")
-    ds = [(sent(wrong), f"'{wrong}' does not agree with '{ante}'."),
-          (sent("it's" if not plural else "they're"), "A contraction cannot show possession."),
-          (sent("there"), "'there' is not a possessive pronoun.")]
     stem = rng.choice(["Which version of the sentence conforms to the conventions of Standard English?",
                        "In which choice does the pronoun agree with its antecedent?"])
-    return build(rng, stem, correct, ds, subskill="pronoun_antecedent",
+    return build(rng, stem, correct, [(sent(p), w) for p, w in ds], pool=[(sent(p), w) for p, w in pool],
+                 subskill="pronoun_antecedent",
                  explanation=f"The possessive pronoun must match '{ante}' in number.",
                  tags=["conventions", "pronoun-antecedent", "whole-sentence"], est=50)
 
@@ -933,15 +986,15 @@ def pa_whole_sentence(rng, difficulty):
 # =========================================================================== #
 _QE_TOPICS = [
     ("Annual rainfall", "the city", "millimeters", "rose"),
-    ("Library visits", "the downtown branch", "thousand", "increased"),
+    ("Library visits", "the downtown area", "thousand", "increased"),
     ("Solar installations", "the county", "units", "grew"),
     ("Recycling rate", "the town", "percent", "climbed"),
     ("Average commute", "the metro area", "minutes", "fell"),
     ("Wetland bird species", "the reserve", "species", "increased"),
-    ("Ticket sales", "the festival", "thousand", "rose"),
-    ("Coral cover", "the reef", "percent", "declined"),
+    ("Ticket sales", "the theater district", "thousand", "rose"),
+    ("Coral cover", "the bay", "percent", "declined"),
     ("Bicycle trips", "the river district", "thousand", "rose"),
-    ("Water use", "the campus", "million liters", "fell"),
+    ("Water use", "the harbor towns", "million liters", "fell"),
 ]
 _QE_STEMS = ["Which choice best uses data from the table to support the researcher's claim?",
              "Which statement is best supported by the data in the table?",
@@ -961,13 +1014,18 @@ def _poss(name):
     return name + ("'" if name.endswith("s") else "'s")
 
 
+def _gap_unit(unit):
+    """A difference between two percents is in percentage points."""
+    return "percentage points" if unit == "percent" else unit
+
+
 def _qe_table(caption, headers, rows):
     return {"type": "table", "table": {"caption": caption, "headers": headers,
                                        "rows": [[str(c) for c in r] for r in rows]}}
 
 
-def _qe_mc(rng, prompt, correct, ds, stimulus, explanation, est=80):
-    return build(rng, prompt, correct, ds, subskill="quantitative_evidence",
+def _qe_mc(rng, prompt, correct, ds, stimulus, explanation, est=80, pool=()):
+    return build(rng, prompt, correct, ds, pool=pool, subskill="quantitative_evidence",
                  qtype="data_interpretation", explanation=explanation,
                  tags=["reading", "evidence", "quantitative"], est=est, stimulus=stimulus)
 
@@ -992,6 +1050,9 @@ def qe_trend(rng, difficulty):
     if unit == "percent":
         start = rng.randint(10, 35)
         steps = [max(2, st // 3) for st in steps]
+    if difficulty != "easy" and len(set(steps)) == 1:
+        # equal steps would make the wrong statement "the same amount every year" true
+        steps[rng.randrange(n - 1)] += 1
     asc = [start]
     for st in steps:
         asc.append(asc[-1] + st)
@@ -1008,34 +1069,44 @@ def qe_trend(rng, difficulty):
     claim = (f"A researcher claims that {metric.lower()} in {place} {verb} steadily from "
              f"{years[0]} to {years[-1]}.")
     correct_text = rng.choice([
-        f"From {years[0]} to {years[-1]}, the value {dir_verb} every year, going from {first} to {last} {unit}.",
+        f"From {years[0]} to {years[-1]}, the value {dir_verb} every year, from {first} to {last} {unit}.",
         f"The value {dir_verb} each year, moving from {first} to {last} {unit} over the period.",
         f"Year over year the figure {dir_verb}, reaching {last} {unit} by {years[-1]} from {first} {unit}.",
         f"Across all {n} years shown, the value {dir_verb} from {first} to {last} {unit}.",
     ])
     correct = (correct_text, "Correct. This matches the steady, one-direction trend across every year shown.")
+    dir_past = "went up" if rising else "went down"
+    # each misreading in a long and a short wording, so the right statement is not
+    # given away by being the briefest
+    by = _gap_unit(unit)
     pool = {
-        "steady": (f"The value held steady near {first} {unit} for most of the span before a single "
-                   f"change late in {years[-1]}.", "The table shows the value changing every year, not holding steady."),
-        "peaked": (f"It peaked in {mid_year} at {mid_val} {unit} and then reversed course for the rest "
-                   "of the period.", "The largest value is at an endpoint, not the middle year."),
-        "mixed": (f"In some years the value moved {opp} and in others {direction}, rather than in a "
-                  "single direction.", "Every year moves the same direction, so this misreads the table."),
-        "constant": (f"The value changed by the same amount every year, a constant {avg_step} {unit} per year.",
-                     f"The year-to-year changes vary, so the change was not a constant {avg_step} {unit}."),
-        "subset": (f"Almost all of the change happened between {years[0]} and {years[1]}, with little "
-                   "movement afterward.", "The value changes in every year shown, not just the first span."),
-        "bigjump": (f"The value {dir_verb} by more than {big} {unit} in a single year.",
-                    f"The largest one-year change was only {max_step} {unit}."),
+        "steady": ([f"The value held steady near {first} {unit} for most of the span before a single "
+                    f"change late in {years[-1]}.", f"The value stayed near {first} {unit} throughout."],
+                   "The table shows the value changing every year, not holding steady."),
+        "peaked": ([f"It peaked in {mid_year} at {mid_val} {unit} and then reversed course for the rest "
+                    "of the period.", f"It reached its highest value in {mid_year}."],
+                   "The largest value is at an endpoint, not the middle year."),
+        "mixed": ([f"In some years the value moved {opp} and in others {direction}, rather than in a "
+                   "single direction.", f"The value went {opp} in some of the years."],
+                  "Every year moves the same direction, so this misreads the table."),
+        "constant": ([f"The value changed by the same amount every year, a constant {avg_step} {by} per year.",
+                      f"The value {dir_past} by {avg_step} {by} every year."],
+                     f"The year-to-year changes vary, so the change was not a constant {avg_step} {by}."),
+        "subset": ([f"Almost all of the change happened between {years[0]} and {years[1]}, with little "
+                    "movement afterward.", f"The value barely moved after {years[1]}."],
+                   "The value changes in every year shown, not just the first span."),
+        "bigjump": ([f"In one of the years shown, the value {dir_verb} by more than {big} {by} all at once.",
+                     f"One year's change was over {big} {by}."],
+                    f"The largest one-year change was only {max_step} {by}."),
     }
     keys = {"easy": ["steady", "peaked", "mixed"], "medium": ["constant", "peaked", "mixed"],
             "hard": ["constant", "subset", "bigjump"]}[difficulty]
-    ds = [pool[k] for k in keys]
+    wrong = [(text, pool[k][1], k) for k in keys for text in pool[k][0]]
     prompt = f"{claim}\n\n{rng.choice(_QE_STEMS)}"
-    return _qe_mc(rng, prompt, correct, ds,
+    return _qe_mc(rng, prompt, correct, [],
                   _qe_table(f"{metric} in {place} ({unit})", ["Year", metric], rows),
                   "The supporting statement must reflect the table's actual, consistent trend "
-                  "across all the years shown.")
+                  "across all the years shown.", pool=wrong)
 
 
 @family(fill_in=False)
@@ -1052,7 +1123,7 @@ def qe_category_max(rng, difficulty):
     gap = hi[1] - lo[1]
     # A difference of two percents is in percentage points ("34 percent higher"
     # would mean ×1.34).
-    gap_unit = "percentage points" if unit == "percent" else unit
+    gap_unit = _gap_unit(unit)
     claim = rng.choice([
         f"A student argues that the {measure} varied considerably across the {plural} studied.",
         f"A report claims that one {label.lower()} stood out from the others in {measure}.",
@@ -1101,6 +1172,7 @@ def qe_compare_two(rng, difficulty):
         b_vals[-1] = a_vals[-1] - rng.randint(1, 4)
     rows = [[y, av, bv] for y, av, bv in zip(years, a_vals, b_vals)]
     crossed = b_vals[-1] < a_vals[-1]
+    by = _gap_unit(unit)
     a_change = a_vals[-1] - a_vals[0]
     b_change = b_vals[0] - b_vals[-1]
     claim = f"A researcher claims that the gap between {b} and {a} in {measure} has been closing."
@@ -1112,30 +1184,37 @@ def qe_compare_two(rng, difficulty):
             f"By {years[-1]}, {a} ({a_vals[-1]} {unit}) had overtaken {b} ({b_vals[-1]} {unit}).",
         ])
         ds = [(f"{b} exceeded {a} in every year shown, finishing {years[-1]} at {b_vals[-1]} {unit} to {_poss(a)} {a_vals[-1]}.",
-               f"In {years[-1]} {a} was ahead, {a_vals[-1]} to {b_vals[-1]}."),
+               f"In {years[-1]} {a} was ahead, {a_vals[-1]} to {b_vals[-1]}.", "b"),
+              (f"{b} was ahead of {a} in every year shown.", f"In {years[-1]} {a} was ahead, {a_vals[-1]} to {b_vals[-1]}.", "b"),
               (f"{a} led {b} throughout the period, from {years[0]} ({a_vals[0]} {unit}) through {years[-1]} ({a_vals[-1]} {unit}).",
-               f"{b} was ahead in every year before {years[-1]}."),
+               f"{b} was ahead in every year before {years[-1]}.", "a"),
+              (f"{a} was ahead of {b} in every year shown.", f"{b} was ahead in every year before {years[-1]}.", "a"),
               (f"The gap between {a} and {b} widened each year, reaching its largest in {years[-1]}.",
-               "The gap shrank and then reversed.")]
+               "The gap shrank and then reversed.", "gap"),
+              (f"The gap between {a} and {b} grew each year.", "The gap shrank and then reversed.", "gap")]
     else:
         gap0, gap1 = b_vals[0] - a_vals[0], b_vals[-1] - a_vals[-1]
         correct_text = rng.choice([
-            f"The gap between {b} and {a} narrowed from {gap0} {unit} in {years[0]} to {gap1} {unit} in {years[-1]}.",
-            f"{a} rose by {a_change} {unit} over the period while {b} fell by {b_change} {unit}.",
-            f"{b} stayed ahead in every year, but its lead shrank from {gap0} to {gap1} {unit}.",
+            f"The gap between {b} and {a} narrowed from {gap0} {by} in {years[0]} to {gap1} in {years[-1]}.",
+            f"{a} rose by {a_change} {by} over the period while {b} fell by {b_change} {by}.",
+            f"{b} stayed ahead in every year, but its lead shrank from {gap0} to {gap1} {by}.",
         ])
-        ds = [(f"{a} exceeded {b} in {years[-1]}, finishing at {a_vals[-1]} {unit} to {_poss(b)} {b_vals[-1]} {unit}.",
-               f"{b} was still ahead in {years[-1]}, {b_vals[-1]} to {a_vals[-1]}."),
-              (f"The gap between {b} and {a} widened from {gap0} {unit} in {years[0]} to {gap0 + 4} {unit} in {years[-1]}.",
-               f"The gap actually narrowed to {gap1} {unit}."),
-              (f"{b} rose every year while {a} fell, so {b} pulled further ahead over the period.",
-               f"{a} rose and {b} fell, the opposite of this statement.")]
+        ds = [(f"{a} had moved ahead of {b} by the end of the period, finishing {years[-1]} at {a_vals[-1]} {unit} to {_poss(b)} {b_vals[-1]} {unit}.",
+               f"{b} was still ahead in {years[-1]}, {b_vals[-1]} to {a_vals[-1]}.", "a"),
+              (f"{a} had passed {b} by {years[-1]}.",
+               f"{b} was still ahead in {years[-1]}, {b_vals[-1]} to {a_vals[-1]}.", "a"),
+              (f"The gap between {b} and {a} widened over the period, from {gap0} {by} in {years[0]} to {gap0 + 4} {by} in {years[-1]}.",
+               f"The gap actually narrowed to {gap1} {by}.", "gap"),
+              (f"The gap between {b} and {a} grew by 4 {by}.", f"The gap actually narrowed, from {gap0} to {gap1} {by}.", "gap"),
+              (f"{b} rose every year while {a} fell, so {b} pulled further and further ahead of {a} over the whole period.",
+               f"{a} rose and {b} fell, the opposite of this statement.", "both"),
+              (f"{b} rose every year while {a} fell.", f"{a} rose and {b} fell, the opposite of this statement.", "both")]
     correct = (correct_text, "Correct. The statement matches the two columns year by year.")
     prompt = f"{claim}\n\n{rng.choice(_QE_STEMS)}"
-    return _qe_mc(rng, prompt, correct, ds,
+    return _qe_mc(rng, prompt, correct, [],
                   _qe_table(f"{cap(measure)} ({unit})", ["Year", a, b], rows),
                   "Compare the two columns in each row; note which is larger and how the "
-                  "difference changes over time.")
+                  "difference changes over time.", pool=ds)
 
 
 @family(fill_in=False)
@@ -1151,33 +1230,39 @@ def qe_undermine(rng, difficulty):
         v2 = v1 + rng.randint(3, 15)
         rows.append([nm, v1, v2])
     odd = rng.randrange(k)
-    drop = rng.randint(2, 9)
+    # smaller than the others' gains together, so that "the average rose" is true of the table
+    gains = sum(r[2] - r[1] for i, r in enumerate(rows) if i != odd)
+    drop = rng.randint(2, min(9, gains - 1))
     rows[odd][2] = rows[odd][1] - drop
     claim = f"A columnist claims that the {measure} improved for every {label.lower()} between {y1} and {y2}."
     o = rows[odd]
     correct_text = rng.choice([
         f"{o[0]} fell from {o[1]} to {o[2]} {unit}, so not every {label.lower()} improved.",
         f"For {o[0]}, the {y2} figure ({o[2]} {unit}) is lower than the {y1} figure ({o[1]} {unit}).",
-        f"{o[0]} declined by {drop} {unit} over the period.",
+        f"{o[0]} declined by {drop} {_gap_unit(unit)} over the period.",
     ])
     correct = (correct_text, "Correct. One category moved the opposite way, which directly contradicts "
                              "the claim that every category improved.")
     others = [r for i, r in enumerate(rows) if i != odd]
     r1 = others[0]
     r2 = others[1] if len(others) > 1 else others[0]
+    supports = "This supports the claim rather than weakening it."
+    average = "An average can rise even when one category falls; it does not test the word 'every'."
     ds = [(f"{r1[0]} rose from {r1[1]} to {r1[2]} {unit} between {y1} and {y2}, the pattern the columnist describes.",
-           "This supports the claim rather than weakening it."),
-          (f"{r2[0]} improved by {r2[2] - r2[1]} {unit}, one of the gains the columnist points to.",
-           "This is consistent with the claim; it does not undermine it."),
-          (f"The average across all {plural} was higher in {y2} than in {y1}, as the columnist suggests.",
-           "An average can rise even when one category falls; it does not test the word 'every'.")]
+           supports, "rose"),
+          (f"{r1[0]} rose from {r1[1]} to {r1[2]} {unit}.", supports, "rose"),
+          (f"{r2[0]} improved by {r2[2] - r2[1]} {_gap_unit(unit)}, one of the gains the columnist points to.",
+           "This is consistent with the claim; it does not undermine it.", "gain"),
+          (f"{r2[0]} gained {r2[2] - r2[1]} {_gap_unit(unit)}.", "This is consistent with the claim; it does not undermine it.", "gain"),
+          (f"The average across all {plural} was higher in {y2} than in {y1}, as the columnist suggests.", average, "average"),
+          (f"The average for all {k} {plural} rose.", average, "average")]
     prompt = (f"{claim}\n\n" + rng.choice([
         "Which choice uses data from the table to most directly challenge the columnist's claim?",
         "Which finding from the table most effectively undermines the claim?"]))
-    return _qe_mc(rng, prompt, correct, ds,
+    return _qe_mc(rng, prompt, correct, [],
                   _qe_table(f"{cap(measure)} ({unit})", [label, str(y1), str(y2)], rows),
                   "A claim about 'every' category is disproved by a single category that moved "
-                  "the other way; find the row whose value fell.")
+                  "the other way; find the row whose value fell.", pool=ds)
 
 
 @family(fill_in=False)
@@ -1200,7 +1285,7 @@ def qe_support_point(rng, difficulty):
     nxt = srt[1] if kind == "lowest" else srt[-2]
     correct_text = rng.choice([
         f"{tgt[0]} recorded {tgt[1]} {unit}, the {kind} value of any {label.lower()} in the table.",
-        f"At {tgt[1]} {unit}, {tgt[0]} was {abs(nxt[1] - tgt[1])} {unit} {'below' if kind == 'lowest' else 'above'} the next-{kind} {label.lower()}, {nxt[0]}.",
+        f"At {tgt[1]} {unit}, {tgt[0]} was {abs(nxt[1] - tgt[1])} {_gap_unit(unit)} {'below' if kind == 'lowest' else 'above'} the next-{kind} {label.lower()}, {nxt[0]}.",
     ])
     correct = (correct_text, f"Correct. {tgt[0]}'s figure is the {kind} in the table, which is exactly what the claim needs.")
     ds = [(f"{mid[0]} recorded {mid[1]} {unit}, placing it near the middle of the {plural} shown.",
@@ -1222,12 +1307,13 @@ def qe_support_point(rng, difficulty):
 # v2.1 ADDITIONS — VERB TENSE
 # =========================================================================== #
 _COND = [
-    ("If I ___ you, I would take the earlier train.", "were", ["was", "am", "would be"],
+    # "was" is not offered beside a contrary-to-fact "were": it is common in edited writing
+    ("If I ___ you, I would take the earlier train.", "were", ["am", "would be", "being"],
      "A wish or a situation contrary to fact uses the subjunctive 'were'."),
-    ("If the bridge ___ wider, trucks could use it.", "were", ["was", "is", "would be"],
+    ("If the bridge ___ wider, trucks could use it.", "were", ["is", "would be", "being"],
      "The bridge is not wider, so the contrary-to-fact subjunctive 'were' is required."),
-    ("The coach insisted that every player ___ on time.", "be", ["is", "was", "will be"],
-     "After verbs of demand such as 'insist that,' the base form (subjunctive) is used."),
+    ("The coach demanded that every player ___ on time.", "be", ["is", "was", "will be"],
+     "After verbs of demand such as 'demand that,' the base form (subjunctive) is used."),
     ("The committee recommended that the museum ___ its hours.", "extend", ["extends", "extended", "will extend"],
      "After 'recommend that,' the base form of the verb is used."),
     ("If {N} ___ the deadline, the grant would already be approved.", "had met", ["met", "has met", "would meet"],
@@ -1236,16 +1322,16 @@ _COND = [
      "An unreal past condition takes the past perfect."),
     ("It is essential that the sample ___ frozen immediately.", "be", ["is", "was", "will be"],
      "After 'it is essential that,' the subjunctive base form is used."),
-    ("If the river ___ to rise overnight, the lower road would close.", "were", ["was", "is", "will be"],
+    ("If the river ___ to rise overnight, the lower road would close.", "were", ["is", "will be", "being"],
      "A hypothetical future uses 'were to.'"),
     ("The judge requested that the witness ___ her answer.", "repeat", ["repeats", "repeated", "will repeat"],
      "After 'request that,' the base form is used."),
-    ("If {N} ___ here now, she would know what to do.", "were", ["was", "is", "had been"],
+    ("If {N} ___ here now, she would know what to do.", "were", ["is", "will be", "being"],
      "A present situation contrary to fact uses 'were.'"),
     ("The director demanded that the set ___ finished by Friday.", "be", ["is", "was", "will be"],
      "After 'demand that,' the subjunctive base form 'be' is used."),
-    ("The board suggested that the museum ___ free on Sundays.", "be", ["is", "was", "will be"],
-     "After 'suggest that,' the base form is used."),
+    ("The board asked that the museum ___ free on Sundays.", "be", ["is", "was", "will be"],
+     "After 'ask that,' the base form is used."),
     ("The rules require that each entry ___ original.", "be", ["is", "was", "will be"],
      "After 'require that,' the base form is used."),
     ("The guide asked that visitors ___ quiet in the nursery.", "remain", ["remains", "remained", "will remain"],
@@ -1255,7 +1341,7 @@ _COND = [
 
 @family(fill_in=True)
 def vt_conditional(rng, difficulty):
-    """Conditionals and the subjunctive (if I were, insist that he be, had met)."""
+    """Conditionals and the subjunctive (if I were, demand that he be, had met)."""
     pool = _COND if difficulty != "easy" else [c for c in _COND if c[1] in ("were", "be")]
     frame, right, wrongs, rule = rng.choice(pool)
     name = rng.choice(_NAMES)
@@ -1318,22 +1404,22 @@ def vt_future_perfect(rng, difficulty):
 # allows either tense ("said that the train is late" is standard), and a general truth may shift
 # back or stay; the first version of this family had both faults.
 _REPORTED = [
-    ("{N} said that the train", "was", "late the day before", ["is", "will be", "being"], "past"),
-    ("The guide explained that the castle", "was built", "in 1210", ["is built", "builds", "has built"], "past"),
+    ("{N} said that the train", "was", "late the day before", ["is", "will be", "being", "will have been"], "past"),
+    ("The guide explained that the castle", "was built", "in 1210", ["is built", "builds", "has built", "is being built"], "past"),
     ("Before the storm struck, the forecaster warned that it", "would reach", "the coast by dawn",
-     ["will reach", "reaches", "reaching"], "past"),
+     ["will reach", "reaches", "reaching", "will have reached"], "past"),
     ("The curator told us that the mural", "had been", "restored twice before the fire of 1890",
-     ["has been", "is", "being"], "past"),
+     ["has been", "is", "being", "will have been"], "past"),
     ("In 2015 {N} announced that the bakery", "would open", "a second shop the following year",
-     ["will open", "opens", "opening"], "past"),
+     ["will open", "opens", "opening", "will have opened"], "past"),
     ("Every year the teacher reminds the class that water", "boils", "at 100 degrees Celsius at sea level",
-     ["boiled", "would boil", "boiling"], "fact"),
+     ["boiled", "would boil", "boiling", "had boiled"], "fact"),
     ("The pilot reported that the runway", "was", "clear when she landed an hour earlier",
-     ["is", "will be", "being"], "past"),
-    ("The mayor admitted that the budget", "had run", "out in March", ["has run", "runs", "running"], "past"),
-    ("The lecturer often notes that light", "travels", "faster than sound", ["traveled", "would travel", "traveling"], "fact"),
+     ["is", "will be", "being", "will have been"], "past"),
+    ("The mayor admitted that the budget", "had run", "out in March", ["has run", "runs", "running", "will have run"], "past"),
+    ("The lecturer often notes that light", "travels", "faster than sound", ["traveled", "would travel", "traveling", "had traveled"], "fact"),
     ("After the final, the coach said that the team", "had practiced", "in silence all the week before",
-     ["has practiced", "practices", "practicing"], "past"),
+     ["has practiced", "practices", "practicing", "has been practicing"], "past"),
 ]
 
 
@@ -1357,7 +1443,7 @@ def vt_reported(rng, difficulty):
     if difficulty == "hard":
         text = text + " " + rng.choice(["Nobody questioned it.", "The remark was repeated later.",
                                         "The claim turned out to be right."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="verb_tense",
+    return build(rng, fill(text, conv_stem(rng)), correct, [], pool=ds, subskill="verb_tense",
                  explanation=rule, tags=["conventions", "verb-tense", "reported-speech"])
 
 
@@ -1438,37 +1524,44 @@ def par_infinitive_gerund(rng, difficulty):
                  tags=["conventions", "parallelism", "infinitive-gerund"], est=50)
 
 
+# (first half, right verb phrase, [-ing form, clause, infinitive], a shorter wrong form)
 _CORR_VERBS = [
-    ("The committee will either approve the plan or ___", "reject it", ["rejecting it", "it will reject it", "to reject it"]),
-    ("The storm not only flooded the road but also ___", "toppled the old oak", ["toppling the old oak", "the old oak toppled", "to topple the old oak"]),
-    ("Visitors may neither touch the exhibits nor ___", "photograph them", ["photographing them", "they may photograph them", "to photograph them"]),
-    ("{N} both repaired the engine and ___", "repainted the hull", ["repainting the hull", "the hull was repainted", "to repaint the hull"]),
-    ("The new filter not only removes sediment but also ___", "improves the taste", ["improving the taste", "the taste improves", "to improve the taste"]),
-    ("The guide would rather walk the ridge than ___", "drive the valley road", ["driving the valley road", "she would drive the valley road", "to drive the valley road"]),
-    ("Each spring the farmers either plow the lower field or ___", "let it rest", ["letting it rest", "it is left to rest", "to let it rest"]),
-    ("The library will not only extend its hours but also ___", "add a second reading room", ["adding a second reading room", "a second reading room will be added", "to add a second reading room"]),
-    ("The ranger either closes the trail or ___", "posts a warning at the gate", ["posting a warning at the gate", "a warning is posted at the gate", "to post a warning at the gate"]),
-    ("{N} would rather repair the old canoe than ___", "buy a new one", ["buying a new one", "she would buy a new one", "to buy a new one"]),
-    ("The drought not only withered the corn but also ___", "dried the creek", ["drying the creek", "the creek dried", "to dry the creek"]),
-    ("The choir will both record an album and ___", "tour the coast", ["touring the coast", "a tour of the coast", "to tour the coast"]),
+    ("The committee will either approve the plan or ___", "reject it", ["rejecting it", "it will reject it", "to reject it"], "rejects"),
+    ("The storm not only flooded the road but also ___", "toppled the old oak", ["toppling the old oak", "the old oak toppled", "to topple the old oak"], "topple the old oak"),
+    ("Visitors may neither touch the exhibits nor ___", "photograph them", ["photographing them", "they may photograph them", "to photograph them"], "photographed"),
+    ("{N} both repaired the engine and ___", "repainted the hull", ["repainting the hull", "the hull was repainted", "to repaint the hull"], "repaint the hull"),
+    ("The new filter not only removes sediment but also ___", "improves the taste", ["improving the taste", "the taste improves", "to improve the taste"], "improve the taste"),
+    ("The guide would rather walk the ridge than ___", "drive the valley road", ["driving the valley road", "she would drive the valley road", "to drive the valley road"], "by valley road"),
+    ("Each spring the farmers either plow the lower field or ___", "let it rest", ["letting it rest", "it is left to rest", "to let it rest"], "resting"),
+    ("The library will not only extend its hours but also ___", "add a second reading room", ["adding a second reading room", "a second reading room will be added", "to add a second reading room"], "a second reading room"),
+    ("The ranger either closes the trail or ___", "posts a warning at the gate", ["posting a warning at the gate", "a warning is posted at the gate", "to post a warning at the gate"], "post a warning at the gate"),
+    ("{N} would rather repair the old canoe than ___", "buy a new one", ["buying a new one", "she would buy a new one", "to buy a new one"], "bought one"),
+    ("The drought not only withered the corn but also ___", "dried the creek", ["drying the creek", "the creek dried", "to dry the creek"], "dry the creek"),
+    ("The choir will both record an album and ___", "tour the coast", ["touring the coast", "it will tour the coast", "to tour the coast"], "a coast tour"),
+    ("The coach neither raised her voice nor ___", "changed the lineup", ["changing the lineup", "she changed the lineup", "to change the lineup"], "change the lineup"),
+    ("The new rule not only shortens the day but also ___", "cuts the budget", ["cutting the budget", "the budget is cut", "to cut the budget"], "cut the budget"),
+    ("{N} will either fix the pump or ___", "call a plumber", ["calling a plumber", "a plumber will be called", "to call a plumber"], "calls one"),
 ]
 
 
 @family(fill_in=True, small_space=True)
 def par_correlative_verbs(rng, difficulty):
     """Correlative pairs joining verb phrases."""
-    frame, right, wrongs = rng.choice(_CORR_VERBS)
+    frame, right, wrongs, brief = rng.choice(_CORR_VERBS)
     name = rng.choice(_NAMES)
+    she = pron(name)[0]
     text = frame.format(N=name) + "."
     correct = (right, f"Correct. '{right}' matches the verb phrase after the first half of the pair.")
-    ds = [(wrongs[0], "An -ing phrase does not match the verb phrase in the first half."),
-          (wrongs[1], "A full clause does not match the verb phrase in the first half."),
-          (wrongs[2], "An infinitive does not match the finite verb phrase in the first half.")]
+    clause = wrongs[1].replace("she ", f"{she} ", 1) if "{N}" in frame else wrongs[1]
+    pool = [(wrongs[0], "An -ing phrase does not match the verb phrase in the first half."),
+            (clause, "A full clause does not match the verb phrase in the first half."),
+            (wrongs[2], "An infinitive does not match the finite verb phrase in the first half."),
+            (brief, "This does not have the same form as the verb phrase in the first half.")]
     if difficulty != "easy":
         text = rng.choice(["As expected, ", "According to the minutes, ", "In the end, "]) + soft_low(text)
     if difficulty == "hard":
         text = text + " " + rng.choice(["The vote was unanimous.", "Nobody was surprised.", "The work took all summer."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="parallel_structure",
+    return build(rng, fill(text, conv_stem(rng)), correct, [], pool=pool, subskill="parallel_structure",
                  explanation=("With correlative pairs (either/or, not only/but also, neither/nor), the words "
                               "after each half must have the same form."),
                  tags=["conventions", "parallelism", "correlative-verbs"], est=50)
@@ -1477,6 +1570,8 @@ def par_correlative_verbs(rng, difficulty):
 # =========================================================================== #
 # v2.1 ADDITIONS — PRONOUN-ANTECEDENT
 # =========================================================================== #
+
+
 # Bodies that act as one unit (vote, announce, approve). "Cast", "crew" and
 # "faculty" are left out: their members usually act individually ("their
 # bows"), and plural "they" is standard there too.
@@ -1498,11 +1593,9 @@ def _pa_plural_group(rng, difficulty):
     text = f"{ante} {pred}." if difficulty == "easy" else \
         f"{ante}, {rng.choice(['after a long debate', 'meeting for the third time', 'to no one\'s surprise'])}, {pred}."
     noun = ante.split()[1]
+    right, ds, pool = _poss_opts(True, noun)
     return build(rng, fill(text, conv_stem(rng)),
-                 ("their", f"Correct. '{noun}' is plural, so the possessive pronoun is 'their'."),
-                 [("its", f"'its' is singular, but '{noun}' names several people."),
-                  ("they're", "'they're' means 'they are' and is not possessive."),
-                  ("there", "'there' is not a possessive pronoun.")],
+                 (right, f"Correct. '{noun}' is plural, so the possessive pronoun is 'their'."), ds, pool=pool,
                  subskill="pronoun_antecedent",
                  explanation=(f"A plural noun such as '{noun}' takes a plural pronoun; a collective noun such as "
                               "'jury' or 'board', acting as one body, takes a singular one."),
@@ -1522,41 +1615,34 @@ def pa_collective(rng, difficulty):
     members = rng.choice(["voting as a single body", "acting as one group",
                           "speaking with one voice", "deciding as a single body"])
     if kind == "poss":
-        right, wrong = "its", "their"
         pred = rng.choice([f"announced ___ {thing} at noon", f"revised ___ {thing} twice", f"defended ___ {thing}"])
-        ds = [(wrong, f"'{noun}' acts as a single unit here, so the possessive is 'its', not 'their'."),
-              ("it's", "'it's' means 'it is' and is not possessive."),
-              ("there", "'there' is not a possessive pronoun.")]
-    else:
-        right, wrong = "it", "they"
-        pred = rng.choice([f"when ___ announced the {thing}", f"before ___ revised the {thing}",
-                           f"after ___ approved the {thing}"])
-        ds = [(wrong, f"'{noun}' acts as one unit, so the subject pronoun is 'it'."),
-              ("them", "'them' is objective and cannot be the subject."),
-              ("one", "'one' does not refer back to the collective noun.")]
-    correct = (right, f"Correct. '{ante}' is a collective noun acting as one unit, so '{right}' agrees with it.")
-    if kind == "poss":
+        right, ds, pool = _poss_opts(False, noun)
         text = f"{ante} as a whole {pred}." if difficulty == "easy" else f"{ante}, {members}, {pred}."
     else:
         # No other singular/plural noun may sit near the blank: "The hall fell silent
         # when ___ announced..." let "it" mean the hall (and "they" the reporters).
+        verb, ing = rng.choice([("announced", "announcing"), ("revised", "revising"), ("approved", "approving")])
+        right, ds, pool = _subj_opts(False, noun, verb, verb, ing)
         when = rng.choice(["Shortly before midnight,", "Late that evening,", "At last,"])
-        clause = pred.split(" ", 1)[1]  # "___ announced the verdict"
-        lead = f"{ante}, {members}, met for nine hours."
-        text = f"{lead} {when} {clause}."
+        text = f"{ante}, {members}, met for nine hours. {when} ___ the {thing}."
+    correct = (right, f"Correct. '{ante}' is a collective noun acting as one unit, so '{right.split()[0]}' agrees with it.")
     if difficulty == "hard" and kind == "poss":
         text = text + " " + rng.choice(["The announcement surprised no one.", "Reporters had waited all day."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronoun_antecedent",
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="pronoun_antecedent",
                  explanation=(f"A collective noun such as '{noun}' names one group acting together; "
                               "the pronoun that refers to it is singular."),
                  tags=["conventions", "pronoun-antecedent", "collective"])
 
 
-_PA_INDEF = [("Neither of the companies", "released ___ annual report"), ("Each of the branches", "updated ___ hours"),
-             ("One of the ferries", "changed ___ schedule"), ("Either of the proposals", "could win on ___ merits"),
-             ("Every one of the clinics", "posted ___ address at the gate"), ("Neither of the bridges", "has had ___ deck replaced"),
+# "Neither of the" and "either of the" are left out: a plural after them is common in edited
+# writing (docs/fact-checks/v320-grammar.md).
+
+
+_PA_INDEF = [("Just one of the companies", "released ___ annual report"), ("Each of the branches", "updated ___ hours"),
+             ("One of the ferries", "changed ___ schedule"), ("Each of the proposals", "was judged on ___ own merits"),
+             ("Every one of the clinics", "posted ___ address at the gate"), ("Only one of the bridges", "has had ___ deck replaced"),
              ("Each of the orchards", "sells ___ harvest at the market"), ("One of the museums", "reopened ___ east wing"),
-             ("Neither of the choirs", "has chosen ___ program"), ("Each of the ferries", "carries ___ own mechanic"),
+             ("Not one of the libraries", "has changed ___ hours"), ("Each of the ferries", "carries ___ own mechanic"),
              ("One of the bakeries", "doubled ___ staff"), ("Every one of the lighthouses", "still has ___ original lens")]
 
 
@@ -1570,84 +1656,82 @@ _PA_INDEF_PLURAL = [("Both of the companies", "released ___ annual reports"),
 
 @family(fill_in=True)
 def pa_indefinite(rng, difficulty):
-    """Indefinite pronouns (each, neither, one of) are singular antecedents."""
-    if rng.random() < 0.35:
+    """Indefinite pronouns (each, one of, every one of) are singular antecedents."""
+    leads = ["According to the newsletter, ", "As of this month, ", "To the surprise of many, "]
+    if rng.random() < 0.42:
         # the contrast case, so that "its" is not right every time: both, several, many, a few are plural
         ante, pred = rng.choice(_PA_INDEF_PLURAL)
         head = "A few" if ante.startswith("A few") else ante.split()[0]
         text = f"{ante} {pred}."
         if difficulty != "easy":
-            text = rng.choice(["According to the newsletter, ", "As of this month, ", "To the surprise of many, "]) + low(text)
+            text = rng.choice(leads) + low(text)
+        right, ds, pool = _poss_opts(True, head)
         return build(rng, fill(text, conv_stem(rng)),
-                     ("their", f"Correct. '{head}' is plural, so the pronoun is 'their'."),
-                     [("its", f"'its' is singular, but '{head.lower()}' refers to more than one."),
-                      ("they're", "'they're' means 'they are' and cannot show possession."),
-                      ("it's", "'it's' means 'it is' and cannot show possession.")],
+                     (right, f"Correct. '{head}' is plural, so the pronoun is 'their'."), ds, pool=pool,
                      subskill="pronoun_antecedent",
-                     explanation=("'Each', 'neither' and 'one' are singular; 'both', 'several', 'many' and 'a few' "
+                     explanation=("'Each', 'one' and 'every one' are singular; 'both', 'several', 'many' and 'a few' "
                                   "are plural, whatever noun follows 'of'."),
                      tags=["conventions", "pronoun-antecedent", "indefinite"])
     ante, pred = rng.choice(_PA_INDEF)
-    head = ante.split()[0]
+    head = ante.split(" of ")[0]
     plural_noun = ante.split()[-1]
     pred = pred + rng.choice(["", ", as the newsletter reports", ", to nobody's surprise"])
-    correct = ("its", f"Correct. '{head}' is singular, so the pronoun is 'its'; the plural '{plural_noun}' "
+    right, _, pool = _poss_opts(False, head)
+    correct = (right, f"Correct. '{head}' is singular, so the pronoun is 'its'; the plural '{plural_noun}' "
                       "is the object of 'of', not the antecedent.")
-    ds = [("their", f"'their' agrees with '{plural_noun}', but the antecedent is the singular '{head}'."),
-          ("its'", "'its'' is not a word."),
-          ("it's", "'it's' means 'it is' and cannot show possession.")]
+    ds = [("their", f"'their' agrees with '{plural_noun}', but the antecedent is the singular '{head}'.")]
     text = f"{ante} {pred}."
     if difficulty == "medium":
-        text = rng.choice(["According to the newsletter, ", "As of this month, ", "To the surprise of many, "]) + low(text)
+        text = rng.choice(leads) + low(text)
     elif difficulty == "hard":
-        text = f"{ante}, {rng.choice(['after months of debate', 'along with its partners', 'despite the cost'])}, {pred}. " + \
+        text = f"{ante}, {rng.choice(['after months of debate', 'like many others', 'despite the cost'])}, {pred}. " + \
             rng.choice(["The decision drew little notice.", "Nobody noticed at first.", "The change was overdue."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronoun_antecedent",
-                 explanation=f"Indefinite pronouns such as '{head.lower()}' are singular, whatever plural noun follows 'of'.",
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="pronoun_antecedent",
+                 explanation=f"'{head}' is singular, whatever plural noun follows 'of'.",
                  tags=["conventions", "pronoun-antecedent", "indefinite"])
 
 
+# (first sentence, a sentence with a nearer noun of the other number, sentence with the
+#  blank, "poss" or the verb forms, plural?, noun meant)
 _PA_DISTANT = [
-    ("The lighthouse was built in 1874.", "For a century a keeper lived in the cottage beside it, trimming the wick each night.",
-     "Today ___ lamp switches on by itself at dusk", "its", "lighthouse"),
+    ("The lighthouse was built in 1874.", "Ships bound for the harbor steered by the light for a century.",
+     "Today ___ lamp switches on by itself at dusk", "poss", False, "lighthouse"),
     ("The three founders still meet every Friday.", "The company they started has grown to four hundred employees.",
-     "Even so, ___ keep the same corner table at the diner", "they", "founders"),
-    ("The orchestra toured six cities last spring.", "Critics in every city praised the young soloist.",
-     "By the final concert ___ members were exhausted but elated", "its", "orchestra"),
+     "Even so, for thirty years ___ the same corner table at the diner", ("has kept", "have kept", "keeping"), True, "founders"),
+    ("The theater closed for repairs last spring.", "Three rival stages in town stayed open.",
+     "By the reopening ___ seats had all been rebuilt", "poss", False, "theater"),
     ("The divers mapped the sunken ferry over two summers.", "The wreck lies in forty feet of murky water.",
-     "By the second August ___ had photographed every deck", "they", "divers"),
+     "By the second August ___ every deck", ("had photographed", "had photographed", "having photographed"), True, "divers"),
     ("The weather station has operated since 1952.", "Farmers in the valley check the readings before planting.",
-     "Every morning ___ instruments are inspected at six", "its", "station"),
-    ("The twin lighthouses guard the northern channel.", "Ships bound for the harbor pass between them.",
-     "On foggy nights ___ horns sound every thirty seconds", "their", "lighthouses"),
+     "Every morning ___ roof sensors are inspected at six", "poss", False, "station"),
+    ("The twin lighthouses guard the northern channel.", "The water between them is deep enough for tankers.",
+     "On foggy nights ___ horns sound every thirty seconds", "poss", True, "lighthouses"),
     ("The bakery's starter is more than forty years old.", "Customers line up before the doors open.",
-     "The owners feed ___ every morning before dawn", "it", "starter"),
+     "Every morning ___ with rye flour before dawn", ("is mixed", "are mixed", "being mixed"), False, "starter"),
     ("The volunteers arrived before sunrise.", "The beach was littered with debris from the storm.",
-     "Within an hour ___ had cleared the entire shoreline", "they", "volunteers"),
+     "Within an hour ___ the entire shoreline", ("had cleared", "had cleared", "having cleared"), True, "volunteers"),
+    ("The two old bridges were repainted in the fall.", "The river was low enough to wade across.",
+     "Since then ___ railings have not rusted", "poss", True, "bridges"),
+    ("The library opened a second branch in March.", "Eleven villages had asked for one.",
+     "By summer ___ twice as many books", ("was lending", "were lending", "lending"), False, "library"),
 ]
 
 
 @family(fill_in=True, small_space=True)
 def pa_distant(rng, difficulty):
     """The antecedent is two sentences back, with a closer noun of the other number as bait."""
-    s1, s2, s3, right, ante = rng.choice(_PA_DISTANT)
-    plural = right in ("their", "they")
+    s1, s2, s3, what, plural, ante = rng.choice(_PA_DISTANT)
     num = "plural" if plural else "singular"
-    if right in ("its", "their"):
-        wrong = "their" if right == "its" else "its"
-        ds = [(wrong, f"'{wrong}' agrees with a nearer noun, but the pronoun refers to '{ante}', which is {num}."),
-              ("it's" if not plural else "they're", "A contraction cannot show possession."),
-              ("there", "'there' is not a possessive pronoun.")]
-    elif right in ("it", "they"):
-        wrong = "they" if right == "it" else "it"
-        ds = [(wrong, f"'{wrong}' matches a nearer noun, but the antecedent '{ante}' is {num}."),
-              ("them" if plural else "its", "This form cannot be the subject of the clause."),
-              ("one", "'one' does not refer back to the antecedent.")]
+    right, ds, pool = _poss_opts(plural, ante) if what == "poss" else _subj_opts(plural, ante, *what)
+    wrong = ds[0][0].split()[0]
+    ds = [(ds[0][0], f"'{wrong}' agrees with a nearer noun, but the pronoun refers to '{ante}', which is {num}.")]
     correct = (right, f"Correct. The pronoun refers to '{ante}' in the first sentence, which is {num}.")
     text = f"{s1} {s2} {s3}." if difficulty != "easy" else f"{s1} {s3}."
+    if difficulty == "easy":
+        ds = [(ds[0][0], f"'{wrong}' does not agree with '{ante}', which is {num}.")]
     if difficulty == "hard":
-        text = text + " " + rng.choice(["Visitors rarely notice.", "The routine never varies.", "Few people know this."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronoun_antecedent",
+        text = text + " " + rng.choice(["Visitors rarely notice.", "The local paper ran a story on it.", "Few people know this."])
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="pronoun_antecedent",
                  explanation=("Trace the pronoun back to the noun it really stands for, even when another "
                               "noun sits closer to it."),
                  tags=["conventions", "pronoun-antecedent", "distant"], est=55)

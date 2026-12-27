@@ -76,6 +76,16 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Length: across an exam the right answer is the longest choice, and the shortest, no
   more often than chance plus 0.08. Write wrong choices about as long as the right one,
   some longer. Check after every edit; the first draft is usually too short.
+- Length again, per family: the averages of an exam and of a skill hide a family. "Its"
+  beside "it's / their / they're" was the shortest option in 73% of one family's
+  questions while the SAT as a whole stood at 27%. Run `python3
+  tools/audit/quality_report.py --families`; `tools/tests/test_length_tells.py` holds
+  every Reading and Writing family to a third (0.40 in one tier), and names the few
+  families of other modules that are still above it. Write a pool of wrong answers that
+  has some shorter and some longer than the right one, and let `rw_gen.by_length` choose
+  among them. A shorter wrong answer breaks the grammar or loses the meaning.
+- Shape: the right answer is not the only noun phrase among clauses, or the only option
+  with a different opening. Offer the same noun phrase in a form that fails.
 - Wording: the right answer does not share a first word, a hedge ("often", "may"), a
   grammatical fit with the stem, or a level of detail that the others lack. Extreme words
   ("always", "never") are not reserved for wrong answers.
@@ -191,6 +201,18 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   needs an anchor that leaves one tense: a past time named in the sentence ("the day
   before", "in 1210"), or a present reporting verb for a general truth
   (`rw_extra._REPORTED`; 319 questions were rewritten).
+- Stay off usage that careful writers dispute; an option that a dictionary accepts is not a
+  wrong answer. Not asked, or not offered as an error: a verb after "neither of the",
+  "either of the", "none of the", "more than one of the" or "one of the people who";
+  "only" before the verb; "different than"; "between" with three; "anxious" for "eager";
+  "if I was"; a singular "they"; commas around a list that has commas of its own; the
+  simple present for a planned future ("Tomorrow the pilot travels"). The searches behind
+  the list are in `docs/fact-checks/v320-grammar.md`.
+- A wrong opening for a sentence must not be a good subordinate clause. "After volunteers
+  had restored it, the old carousel reopened" was offered as a dangling modifier.
+- A noun placed as bait between a pronoun and its antecedent must not be able to do what the
+  sentence says: "the startup of the two founders ... they moved" let "they" mean the
+  founders. The same goes for bait in the sentence before.
 - A concession item ("Although A, B") is wrong if "Because A, B" also makes sense:
   "the museum is free / it relies entirely on donations" did, and so did the glacier and
   the greener valley. Read each pair with "Because" before keeping it.
