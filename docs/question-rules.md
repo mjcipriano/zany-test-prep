@@ -153,6 +153,15 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   time phrase must begin with "since". With "for several years" the simple past is also
   correct English ("it seemed fragile for several years"), so the item has two answers
   (ACT report G8; 19 questions across four exams were rewritten).
+- AP English Language sets of the exam's length (`lang_reading2.py`, `lang_writing2.py`, built
+  whole by `lang_sets.py`): a passage of 550 to 850 words with twelve questions in the order of
+  the text, or a draft of 250 to 350 words with eight, two for each writing category. The
+  passage starts with a line of background in square brackets. The app numbers the paragraphs
+  itself and gives no number to one that is wholly in square brackets (`passage_panel.dart`),
+  so never type paragraph numbers, and look at a rendered question: the first draft of these
+  sets showed two sets of numbers that disagreed. The title line holds about 60 characters.
+- A sentence offered to replace or join another in a draft is read with the sentence after it:
+  in the first draft "It lost the only reporter" had lost its "It" once sentence 1 was replaced.
 - Single-question short texts for the SAT suite (`short_texts.py`): 25 to 150 words; the
   item states its own tier; the right answer is written first and shuffled by the
   builder; every wrong answer has its own note. In a notes question the wrong answers

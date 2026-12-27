@@ -143,17 +143,22 @@ def _lit(Course):
 
 
 def _lang(Course):
-    # AP English Language: three concept topics plus reading and revision
-    # questions written by hand, which come in fixed numbers per tier.
+    # AP English Language: reading and revision questions written by hand, which come
+    # in fixed numbers per tier, and three concept topics as a warm-up. The practice
+    # test deals only the exam-length sets (lang_sets.py): one text printed before 1900
+    # and one since, then three drafts.
     from . import concept_gen, lang_gen
     return Course(
         "aplang", "AP Lang", "AP English Language & Composition", "Rhetoric, argument & revision", 20261220,
         ("english_language", "English Language"), "lang", list(lang_gen.UNITS),
         [("Section I · Multiple choice", 45, 60, {"sets": [
-            {"tag": "reading", "count": 2, "size": 12}, {"tag": "writing", "count": 3, "size": 7}]})],
-        "This mirrors the multiple-choice section: 45 questions in 60 minutes. Two nonfiction passages come first, "
-        "with twelve reading questions each, then three student drafts with seven writing questions each. The exam "
-        "has the same split: 23 to 25 reading questions and 20 to 22 writing questions. The three essays are "
-        "practiced separately, from the home screen.\n",
+            {"tag": "reading-earlier", "count": 1, "size": 12}, {"tag": "reading-later", "count": 1, "size": 12},
+            {"tag": "writing-draft", "count": 2, "size": 8}, {"tag": "writing-draft", "count": 1, "size": 5}]})],
+        "This mirrors the multiple-choice section: 45 questions in 60 minutes. Two nonfiction passages of 600 to 850 "
+        "words come first, one printed before 1900 and one since, with twelve reading questions each. Then come three "
+        "student drafts of about 300 words, with eight, eight and five writing questions. The exam has the same "
+        "split: 23 to 25 reading questions and 20 to 22 writing questions. With twelve "
+        "passages and nine drafts, you can take three tests before a draft comes back. The three essays are practiced "
+        "separately, from the home screen.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lang_gen.TITLES}, tiers=dict(lang_gen.TIERS), bank=dict(lang_gen.BANK))

@@ -89,12 +89,29 @@ class Stimulus {
   /// numbered paragraphs). The short shared pool stays well under it.
   static const longPassageWords = 400;
 
+  /// A student's draft at least this long, its sentences numbered, gets the
+  /// same layout: eight questions in a row refer to its paragraphs, and two
+  /// screens of text above each of them would hide the question.
+  static const longDraftWords = 240;
+
+  static final _sentenceNumber = RegExp(r'^\(\d+\) ');
+
+  /// Every paragraph opens with a sentence number, as in AP English Language
+  /// drafts. (ACT essays number sentences in at most some paragraphs.)
+  bool get _isNumberedDraft =>
+      type == 'passage' &&
+      paragraphs.isNotEmpty &&
+      paragraphs.every(_sentenceNumber.hasMatch);
+
   /// Words in [text] plus [textB].
   int get wordCount => _countWords(text) + _countWords(textB);
 
-  /// An ACT-length prose passage (single or paired).
+  /// An ACT-length prose passage (single or paired), or a long draft.
   bool get isLongPassage =>
-      !isTable && !isFigure && wordCount >= longPassageWords;
+      !isTable &&
+      !isFigure &&
+      (wordCount >= longPassageWords ||
+          (wordCount >= longDraftWords && _isNumberedDraft));
 
   /// [text] split into paragraphs (blank-line separated).
   List<String> get paragraphs => _splitParagraphs(text);

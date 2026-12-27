@@ -350,6 +350,8 @@ class Builder:
             self.build_history_sets()
         if self.plan.exam_id == "aplit":
             self.build_reading_sets()
+        if self.plan.exam_id == "aplang":
+            self.build_lang_sets()
         if self.plan.english_essays:
             self.build_essay_sets()
         if self.plan.science_sets:
@@ -418,6 +420,11 @@ class Builder:
         text, its twelve questions in authored order."""
         from content_gen import lit_gen
         self._authored_sets(lit_gen.authored_sets(self.plan.seed), "english_literature", "reading set")
+
+    def build_lang_sets(self):
+        """AP English Language passages and drafts of the exam's length (lang_sets.py): one bank file per set."""
+        from content_gen import lang_sets
+        self._authored_sets(lang_sets.build_sets(), next(iter(self.plan.domain_slug)), "English Language set")
 
     def build_essay_sets(self):
         """ACT English essays (act_essays.py): one bank file per essay, its ten questions in
