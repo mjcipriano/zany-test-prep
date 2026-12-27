@@ -4,6 +4,7 @@ their teaching cards (tools/content_gen/teaching_science.py).
 Run from the repo root:  python3 -m unittest discover -s tools/tests -t .
 """
 import json
+import math
 import random
 import re
 import unittest
@@ -375,7 +376,9 @@ class ScienceCorrectnessTests(unittest.TestCase):
             self.assertEqual(int(correct), n, where)
         elif kind == "condavg":
             r = xs.index(kw["x"])
-            self.assertAlmostEqual(_num(correct), round((cols[0][r] + cols[1][r]) / 2, dec), places=6, msg=where)
+            # a tie is rounded up, as students are taught: 212.5 to 213
+            avg = math.floor((cols[0][r] + cols[1][r]) / 2 * 10 ** dec + 0.5 + 1e-9) / 10 ** dec
+            self.assertAlmostEqual(_num(correct), avg, places=6, msg=where)
         elif kind == "gap_extreme":
             gaps = [abs(p - q) for p, q in zip(cols[0], cols[1])]
             k = gaps.index((max if kw["mode"] == "max" else min)(gaps))

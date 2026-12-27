@@ -4817,7 +4817,8 @@ def tr_radians(rng, d):
         prompt = f"What is {deg}° expressed in radians?"
         val = rad
         expl = f"Multiply by π/180: {deg}·π/180 = {rad}."
-        others = [r for dg, r in pairs if r != rad]
+        # not the angle that "180π/deg" comes to: 180π/120 is 3π/2
+        others = [r for dg, r in pairs if r != rad and dg * deg != 180 * 180]
         picks = rng.sample(others, 3)
         ds = [(picks[0], "Recompute: degrees × π/180."), (f"{deg}π", "Divide by 180."),
               (_t(180 // deg, "π") if Fraction(180, deg).denominator == 1 else f"180π/{deg}", "This inverts the conversion factor."),
@@ -6141,7 +6142,7 @@ def pb_geometric(rng, d):
             prompt = f"A semicircle of radius {r} is drawn inside a rectangle that is {2 * r} by {r}, with its diameter along the longer side. If a point is chosen at random in the rectangle, what is the probability that it lies inside the semicircle, in terms of π?"
             correct = "π/4"
             ds = [("π/2", "The semicircle's area is ½πr² and the rectangle's is 2r², giving π/4."), ("1/2", "The semicircle's area involves π."), ("π/8", "The rectangle's area is 2r², not 4r²."), ("2/π", "That is the inverse-type ratio for a square in a circle.")]
-            expl = f"Semicircle area ½π·{r}² = {num_str(Fraction(r * r, 2))}π; rectangle area {2 * r}·{r} = {2 * r * r}; ratio = π/4."
+            expl = f"Semicircle area ½π·{r}² = {_t(Fraction(r * r, 2), 'π')}; rectangle area {2 * r}·{r} = {2 * r * r}; ratio = π/4."
         return _text_mc(rng, prompt, correct, ds, subskill="simple_probability", explanation=expl, tags=["probability", "geometric"], est=90, verify=f"{kind} {correct}")
     return _numeric_mc(rng, prompt, val, ds, subskill="simple_probability", explanation=expl, tags=["probability", "geometric"], est=75 if d == "easy" else 90, verify=f"P={num_str(val)}")
 
@@ -6208,8 +6209,8 @@ def av_inscribed(rng, d):
         w, h = rng.choice([4, 6, 8, 10, 12, 14, 16, 20]), rng.randint(3, 15)
         r = w // 2
         prompt = f"A figure consists of a rectangle {w} by {h} with a semicircle attached along one of its sides of length {w}. What is the total area of the figure, in terms of π?"
-        correct = f"{w * h} + {Fraction(r * r, 2)}π" if (r * r) % 2 else f"{w * h} + {r * r // 2}π"
         half = Fraction(r * r, 2)
+        correct = f"{w * h} + {_t(half, 'π')}"
         ds = [(f"{w * h} + {r * r}π", "A semicircle has half the area of a full circle."), (f"{w * h} + {_t(Fraction(w * w, 2), 'π')}", "The radius is half of {0}, i.e. {1}.".format(w, r)), (f"{w * h} + {_t(Fraction(r, 2), 'π')}", "The semicircle's area is ½πr², not ½πr."), (f"{2 * (w + h)} + {_t(half, 'π')}", "Add areas, not perimeters.")]
         expl = f"Rectangle area {w}·{h} = {w * h}; semicircle radius {r}, area ½π·{r}² = {_t(half, 'π')}; total {correct}."
     return _text_mc(rng, prompt, correct, ds, subskill="area", explanation=expl, tags=["geometry", "area", "inscribed"], est=90 if d != "easy" else 80, verify=correct)
