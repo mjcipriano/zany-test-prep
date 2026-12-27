@@ -2,14 +2,16 @@
 exam_id: psat
 exam_name: "PSAT"
 display_name: "PSAT/NMSQT & PSAT 10"
-tagline: "Reading, Writing & Math"
+tagline: "Grades 10 and 11 · National Merit"
 enabled: true
 content_version: "1.13.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
 description: >
-  Original practice for the digital PSAT/NMSQT and PSAT 10, covering the Reading
-  and Writing section and the Math section. The question types are the SAT's; the
-  score scale tops out at 1520. All content is original and contains no
-  copyrighted College Board material.
+  Original practice for the digital PSAT/NMSQT and PSAT 10, taken in grades 10 and
+  11, covering the Reading and Writing section and the Math section. The question
+  types are the SAT's, the questions are not: none of them is also in the SAT
+  course. The score scale tops out at 1520, and the PSAT/NMSQT is the way into the
+  National Merit program. All content is original and contains no copyrighted
+  College Board material.
 domains:
   - reading_writing
   - math
@@ -31,8 +33,13 @@ timed_test:
   adaptive:
     route_threshold: 0.6
   intro: >
-    This mirrors the digital PSAT/NMSQT: two Reading & Writing modules, then two
-    Math modules, each timed.
+    This mirrors the digital PSAT/NMSQT, and the PSAT 10, which is the same test at
+    another time of year: two Reading & Writing modules, then two Math modules, each
+    timed. Scores run from 320 to 1520. The PSAT/NMSQT is also how students enter the
+    National Merit program, usually in grade 11. National Merit goes by the Selection
+    Index: double the Reading & Writing score, add the Math score, and divide by 10.
+    It runs from 48 to 228. The index needed differs from state to state and from year
+    to year, so no single number is safe to aim for.
   modules:
     # shares: the official weight of each content domain (SAT Suite assessment framework,
     # read December 2026). Each module is dealt in these proportions, whatever the
@@ -56,10 +63,10 @@ timed_test:
     # 3-4, 2-3, 2-3 and 1-2 of the 40 scored questions. Here 11 of 44 (docs/fact-checks/v320-typed.md).
     - { name: "Math — Module 1", domain: math, count: 22, minutes: 35,
         typed: { algebra: 2, advanced_math: 1, problem_solving_data: 1, geometry_trigonometry: 1 },
-        shares: { algebra: 35, advanced_math: 35, problem_solving_data: 15, geometry_trigonometry: 15 } }
+        shares: { algebra: 35, advanced_math: 32.5, problem_solving_data: 20, geometry_trigonometry: 12.5 } }
     - { name: "Math — Module 2", domain: math, count: 22, minutes: 35, quotas: [ { tag: multistep, count: 5 } ],
         typed: { algebra: 2, advanced_math: 2, problem_solving_data: 1, geometry_trigonometry: 1 },
-        shares: { algebra: 35, advanced_math: 35, problem_solving_data: 15, geometry_trigonometry: 15 } }
+        shares: { algebra: 35, advanced_math: 32.5, problem_solving_data: 20, geometry_trigonometry: 12.5 } }
 # How raw accuracy maps to the reported scale: each section 160-760, total =
 # sum of the two sections (320-1520).
 scoring:

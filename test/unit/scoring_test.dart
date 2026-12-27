@@ -55,6 +55,20 @@ void main() {
       expect(psat.sectionCeiling(SectionRoute.easier), 600);
       expect(psat.sectionCeiling(SectionRoute.harder), 760);
     });
+
+    test('the Selection Index is twice R&W plus Math, over ten', () {
+      int? index(ExamScoring exam, int rw, int math) =>
+          exam.selectionIndex({'reading_writing': rw, 'math': math});
+      expect(index(psat, 160, 160), 48);
+      expect(index(psat, 760, 760), 228);
+      expect(index(psat, 730, 690), 215);
+      expect(index(psat, 690, 730), 211);
+      expect(psat.selectionIndex({'math': 700}), isNull);
+      // Only the PSAT/NMSQT counts for National Merit.
+      expect(index(sat, 700, 700), isNull);
+      const p89 = ExamScoring(ScoringSpec(scale: ScoreScale.psat1440));
+      expect(index(p89, 700, 700), isNull);
+    });
   });
 
   group('SAT scoring', () {

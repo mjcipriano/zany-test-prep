@@ -26,6 +26,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_gen import registry, util, passages, rw_gen, short_texts, short_texts2  # noqa: E402
 from content_gen import act_essays, act_science_sets, ap_data, free_response, hard_lessons  # noqa: E402
+from content_gen import psat_math, suite_split, teaching_psat  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
 from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
 
@@ -117,8 +118,8 @@ class Builder:
     def __init__(self, plan: ExamPlan, families: dict, teaching: dict):
         self.plan = plan
         self.families = families
-        self.teaching = teaching
-        self.hard_screens = hard_lessons.load(plan.exam_id)
+        self.teaching = {**teaching, **teaching_psat.CARDS.get(plan.exam_id, {})}
+        self.hard_screens = self.in_scope(hard_lessons.load(plan.exam_id))
         self.rng = random.Random(plan.seed)
         self.skill_index = load_skill_index(plan.exam_id)
         self.seen = set()
@@ -141,6 +142,12 @@ class Builder:
                 self.reading[spec.source], self.reading_bank[spec.skill] = passages.split_reading(
                     self.reading[spec.source], [n for _, n in spec.tiers])
         self.cross_text = passages.build_cross_text(self.rng)
+        self.texts = {}
+        if self.plan.suite:
+            if self.plan.exam_id == "sat":
+                self.keep_own_texts()
+            else:
+                self.texts = suite_split.authored(self.plan.exam_id, self.plan.seed)
         self._skill_rngs = {}
         self._in_bank = False
         self.lessons = []
@@ -149,15 +156,39 @@ class Builder:
         self.order = 0
 
     # ---- helpers ---------------------------------------------------------
+    def in_scope(self, screens: dict) -> dict:
+        """Hard-tier screens without those of a skill whose card the test has replaced, or that
+        teach something the test leaves out: such a skill keeps its whole card at every tier."""
+        own = teaching_psat.CARDS.get(self.plan.exam_id, {})
+        out = self.plan.left_out
+        return {skill: added for skill, added in screens.items() if skill not in own
+                and not (out and out.search(json.dumps(added, ensure_ascii=False)))}
+
     def lesson_id(self, spec: SkillSpec, diff: str) -> str:
         domain, _ = self.skill_index[spec.skill]
         return f"{self.plan.exam_id}-{self.plan.domain_slug[domain]}-{spec.skill.replace('_', '-')}-{diff}"
+
+    def keep_own_texts(self):
+        """The SAT's side of the split (suite_split.py). Its lessons must hold only its own
+        passages; its bank leaves the others out and keeps the ids of the rest."""
+        own = {p["text"] for p in passages.PASSAGES if suite_split.passage_owner(p["id"]) == "sat"}
+        for key, items in self.reading.items():
+            for body in items:
+                if body["stimulus"]["text"] not in own:
+                    raise RuntimeError(f"a {key} lesson of the SAT has a passage of another test: {body['stimulus']['title']}")
+        for tiers in self.reading_bank.values():
+            for tier, items in tiers.items():
+                tiers[tier] = [b if b["stimulus"]["text"] in own else None for b in items]
+        pairs = {p["text_a"] for p in passages.PAIRED if suite_split.paired_owner(p["id"]) == "sat"}
+        self.cross_text = [b for b in self.cross_text if b["stimulus"]["text"] in pairs]
 
     def family_fns(self, spec: SkillSpec, diff: str, domain: str, typed: bool | None = None):
         """The families of a skill at a level; with ``typed``, only those whose questions are
         typed (True) or have options (False), if there are any."""
         fns = registry.families_for(self.families, spec.family_key, diff)
-        kept = [fn for fn in fns if not self.plan.exclude_family(fn, domain)]
+        fns = fns + psat_math.EXTRA.get(self.plan.exam_id, {}).get(spec.skill, {}).get(diff, [])
+        kept = [fn for fn in fns if not self.plan.exclude_family(fn, domain)
+                and self.plan.in_scope(registry.family_name(fn), diff)]
         if typed is not None:
             kept = [fn for fn in kept if bool(getattr(fn, "sat_only", False)) == typed] or kept
         if not kept:
@@ -207,12 +238,18 @@ class Builder:
         rng = self.rng_for(spec) if spec else self.rng
         util.set_option_count(self.plan.option_count_for(domain))
         order = [registry.round_robin(fns, index + k) for k in range(len(fns))]
+        if self.plan.suite:                # many draws are another test's (suite_split.owner)
+            tries *= 2 if self.plan.exam_id == "sat" else suite_split.SHARES
         for attempt in range(tries):
             fn = order[0] if attempt < tries // 2 else order[attempt % len(order)]
             body = registry.run_family(fn, rng, diff)
             for tf in self.plan.transforms:
                 body = tf(body, domain, rng)
             if not self.plan.accept_body(body, domain):
+                continue
+            if self.plan.left_out and domain == "math" and self.plan.left_out.search(body["prompt"]):
+                continue
+            if self.plan.suite and suite_split.owner(body) != self.plan.exam_id:
                 continue
             k = self.signature(body, spec)
             if k in self.seen:
@@ -240,9 +277,29 @@ class Builder:
             return body
         return None
 
+    def level_for(self, spec: SkillSpec, diff: str, domain: str, index: int) -> str:
+        """The plan's level, or an easier one where the test's scope leaves too few families for
+        variety, or no family with a typed answer for a place that wants one."""
+        level = self.plan.level(diff, index)
+        if self.plan.typed_at(domain, index) and self.plan.out_of_scope:
+            for level in dict.fromkeys((level, "medium", "easy", "hard")):
+                if any(getattr(fn, "sat_only", False) for fn in self.family_fns(spec, level, domain)):
+                    return level
+            return self.plan.level(diff, index)
+        for easier in ("medium", "easy"):
+            if level == "easy" or not self.plan.out_of_scope or self.count_in_scope(spec, level) >= 3:
+                break
+            level = easier
+        return level
+
+    def count_in_scope(self, spec: SkillSpec, level: str) -> int:
+        """Families with options that the test has at a level."""
+        fns = registry.families_for(self.families, spec.family_key, level)
+        return sum(self.plan.in_scope(registry.family_name(fn), level) and not getattr(fn, "sat_only", False) for fn in fns)
+
     def body_for(self, spec: SkillSpec, diff: str, domain: str, index: int):
         if spec.kind == "family":
-            level, typed = self.plan.level(diff, index), self.plan.typed_at(domain, index)
+            level, typed = self.level_for(spec, diff, domain, index), self.plan.typed_at(domain, index)
             # typed questions and questions with options each go round their own families
             turn = index if typed is None else sum(self.plan.typed_at(domain, i) == typed for i in range(index))
             body = self._draw(self.family_fns(spec, level, domain, typed), level, domain, turn, tries=600,
@@ -258,6 +315,8 @@ class Builder:
             body = self.reading[spec.source].pop()
         elif spec.kind == "cross_text":
             body = self.cross_text.pop()
+        elif spec.kind == "authored":
+            body = self.texts[spec.skill][diff][index]
         else:
             raise ValueError(spec.kind)
         util.set_option_count(self.plan.option_count_for(domain))
@@ -320,9 +379,22 @@ class Builder:
                 for tier, (diff, _n) in enumerate(spec.tiers):
                     lid = self.lesson_id(spec, diff)
                     qs = []
-                    for body in self.reading_bank[spec.skill].get(tier, []):
+                    for place, body in enumerate(self.reading_bank[spec.skill].get(tier, []), 1):
+                        if body is None:            # another test's (keep_own_texts)
+                            continue
                         for tf in self.plan.transforms:
                             body = tf(body, domain, self.rng)
+                        self.seen.add(item_signature(body))
+                        qs.append(self.finalize(body, spec.skill, lid, f"{lid}-b{place:04d}", diff))
+                    if qs:
+                        self.bank_files[f"{lid}-bank"] = (domain, qs)
+                continue
+            if spec.kind == "authored":             # what the lessons left of the test's own texts
+                domain, _ = self.skill_index[spec.skill]
+                for diff, n in spec.tiers:
+                    lid = self.lesson_id(spec, diff)
+                    qs = []
+                    for body in self.texts[spec.skill][diff][n:]:
                         self.seen.add(item_signature(body))
                         qs.append(self.finalize(body, spec.skill, lid, f"{lid}-b{len(qs) + 1:04d}", diff))
                     if qs:
@@ -341,7 +413,7 @@ class Builder:
                 idx = 1
                 fails = 0
                 while len(qs) < target and fails < 40:
-                    level = self.plan.level(diff, idx)
+                    level = self.level_for(spec, diff, domain, idx)
                     # a skill that runs out of typed questions goes on with options
                     fns = self.family_fns(spec, level, domain, self.plan.typed_at(domain, idx) if fails < 20 else None)
                     start = self.rng_for(spec).randrange(len(fns))
@@ -377,6 +449,7 @@ class Builder:
         else, so no other question changes."""
         rng = random.Random(self.plan.seed ^ zlib.crc32(b"data"))
         for skill, fn, counts in ap_data.load().get(self.plan.exam_id, []):
+            skill = self.plan.refile.get(skill, skill)
             domain, _ = self.skill_index[skill]
             util.set_option_count(self.plan.option_count_for(domain))
             for diff in ("easy", "medium", "hard"):
@@ -414,14 +487,20 @@ class Builder:
         after everything else, so no other question changes."""
         rng = random.Random(self.plan.seed ^ zlib.crc32(b"short_texts"))
         specs = {s.skill: s for s in self.plan.skills}
-        for skill, diff, body in short_texts.bodies(rng, ceiling=self.plan.reading_ceiling):
+        first = {}                                  # questions the bank had before, by lesson
+        for place, skill, diff, body in suite_split.short_texts_for(self.plan.exam_id, rng):
             spec = specs[skill]
+            if spec.kind == "authored":             # already in its lessons and bank
+                continue
             domain, _ = self.skill_index[skill]
             util.set_option_count(self.plan.option_count_for(domain))
             lid = self.lesson_id(spec, diff)
             _, qs = self.bank_files.get(f"{lid}-bank", (domain, []))
+            if lid not in first:                    # ids go on from the last one, or from the places left out
+                tier = [d for d, _ in spec.tiers].index(diff)
+                first[lid] = max(len(qs), len(self.reading_bank.get(skill, {}).get(tier, [])))
             self.seen.add(item_signature(body))
-            qs.append(self.finalize(body, skill, lid, f"{lid}-b{len(qs) + 1:04d}", diff))
+            qs.append(self.finalize(body, skill, lid, f"{lid}-b{first[lid] + place:04d}", diff))
             self.bank_files[f"{lid}-bank"] = (domain, qs)
 
     def build_history_sets(self):
