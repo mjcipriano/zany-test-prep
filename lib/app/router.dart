@@ -13,6 +13,7 @@ import '../features/practice/practice_screen.dart';
 import '../features/practice/survival_screen.dart';
 import '../features/progress/dashboard_screen.dart';
 import '../features/progress/skills_screen.dart';
+import '../features/reference/reference_sheet_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/rewards/avatar_screen.dart';
 import '../features/rewards/chest_reveal_screen.dart';
@@ -86,6 +87,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/free-response/:id',
         builder: (context, state) =>
             FreeResponseScreen(taskId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/reference',
+        builder: (context, state) => const ReferenceSheetScreen(),
       ),
       GoRoute(
         path: '/skills',

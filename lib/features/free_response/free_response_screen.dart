@@ -11,6 +11,7 @@ import '../../design/theme.dart';
 import '../../design/widgets.dart';
 import '../../domain/models/free_response.dart';
 import '../../domain/models/free_response_draft.dart';
+import '../reference/reference_sheet_screen.dart';
 import 'free_response_list_screen.dart';
 import 'practice_clock.dart';
 import 'task_bars.dart';
@@ -243,6 +244,7 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(_scoring ? 'Scoring guide' : 'Free response'),
+          actions: const [ReferenceButton()],
         ),
         bottomNavigationBar: _scoring
             ? ScoreBar(
