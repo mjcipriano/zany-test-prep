@@ -19,7 +19,7 @@ import random
 import zlib
 
 from .ap_core import passage
-from .lang_reading2 import SETS2, numbered
+from .lang_reading2 import SETS2, shown
 from .lang_writing2 import DRAFTS2
 from .util import mc
 
@@ -32,11 +32,9 @@ TERM = {"easy": 85, "medium": 90, "hard": 95}      # seconds a reading question 
 
 
 def stimulus(s):
-    """The text as the student sees it: a line of background where one is needed, then the numbered text."""
     if "paragraphs" not in s:
         return passage(s["text"], f"{s['title']} · a student’s draft")
-    text = numbered(s["paragraphs"])
-    return passage(f"{s['note']}\n\n{text}" if s["note"] else text, f"{s['title']} · {s['source']}")
+    return passage(shown(s), f"{s['title']} · {s['source']}")
 
 
 def _build(s, kind, tags, est):

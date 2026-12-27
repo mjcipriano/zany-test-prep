@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from content_gen import concept_gen, lang_gen, lang_reading, lang_sets, lang_texts, lang_writing  # noqa: E402
 from content_gen import lit_texts, lit_texts2  # noqa: E402
-from content_gen.lang_reading2 import SETS2, numbered  # noqa: E402
+from content_gen.lang_reading2 import SETS2, shown  # noqa: E402
 from content_gen.lang_writing2 import DRAFTS2, SHORT_AUD  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -101,6 +101,15 @@ class TextTests(unittest.TestCase):
         for s in own:
             self.assertTrue(s["source"].endswith("written for this app"), s["title"])
             self.assertEqual(s["era"], "later")
+
+    def test_a_line_of_background_comes_first_and_the_title_fits_its_card(self):
+        for s in SETS2:
+            first, second = shown(s).split("\n\n")[:2]
+            self.assertEqual(first, f"[{s['note']}]")
+            self.assertFalse(re.search(r"[\[\]]", s["note"]), s["id"])
+            self.assertFalse(second.startswith("["), s["id"])
+            self.assertLessEqual(len(lang_sets.stimulus(s)["title"]), 62, s["title"])     # two lines on a phone
+            self.assertEqual(lang_sets.stimulus(s)["text"].count("[1]"), 0, "the app numbers the paragraphs")
 
     def test_the_writers_differ(self):
         authors = [c["author"] for c in lang_texts.CREDITS.values()]
@@ -201,7 +210,8 @@ class QuestionTests(unittest.TestCase):
 
     def test_paragraph_and_sentence_numbers_exist(self):
         for s in SETS2:
-            count = len(re.findall(r"^\[\d+\] ", numbered(s["paragraphs"]), re.M))
+            # the app numbers every paragraph but those in square brackets (passage_panel.dart)
+            count = sum(not (p.startswith("[") and p.endswith("]")) for p in shown(s).split("\n\n"))
             for q in s["questions"]:
                 fields = " ".join([q[1], q[2], q[4], *(x for pair in q[3] for x in pair)])
                 for n in re.findall(r"[Pp]aragraphs? (\d+)", fields) + re.findall(r"[Pp]aragraphs \d+(?:, \d+)* (?:and|through|to) (\d+)", fields):

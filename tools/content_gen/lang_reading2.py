@@ -22,19 +22,15 @@ from .lang_texts import CREDITS, TEXTS
 SETS2 = []         # {"id", "tier", "title", "source", "era", "key", "paragraphs", "note", "questions"}
 
 
-def numbered(paragraphs):
-    """The passage as shown: each paragraph with its number, except a line of verse or an editor's note."""
-    out, n = [], 0
-    for p in paragraphs:
-        if p.startswith("[") or p.startswith("“Entbehren"):
-            out.append(p)
-        else:
-            n += 1
-            out.append(f"[{n}] {p}")
-    return "\n\n".join(out)
+def shown(s):
+    """The passage as it goes to the app, which numbers the paragraphs itself (PassageBody) but gives no
+    number to one in square brackets. The line of verse that Du Bois quotes stays with its paragraph."""
+    text = "\n\n".join(s["paragraphs"]).replace("\n\n“Entbehren", "\n“Entbehren")
+    return f"[{s['note']}]\n\n{text}"
 
 
-def _p(sid, tier, title, source, questions, *, key=None, body=None, note=""):
+def _p(sid, tier, title, source, questions, *, key=None, body=None, note):
+    """The title line of a card holds about 60 characters; `note` is the line of background above the text."""
     text = TEXTS[key] if key else body.strip()
     era = "earlier" if key and CREDITS[key]["year"] < 1900 else "later"
     assert len(questions) == 12, title
@@ -42,12 +38,13 @@ def _p(sid, tier, title, source, questions, *, key=None, body=None, note=""):
                   "paragraphs": text.split("\n\n"), "note": note, "questions": questions})
 
 
-_p("birds", "easy", "Ninety-One Mallards", "a volunteer bird counter’s essay for a nature magazine, written for this app", body="""
+_p("birds", "easy", "Ninety-One Mallards", "an essay written for this app",
+   note="A volunteer bird counter writes for a nature magazine.", body="""
 On the Saturday before Christmas I counted ninety-one mallards, four killdeer that should have left in November, and one thing in a hedgerow that was either a fox sparrow or a leaf. I wrote down the mallards and the killdeer. The leaf I left off.
 
 My section of the count circle is eleven miles of gravel road, two cattle ponds and the parking lot of a closed furniture store. It has been mine for twenty-two years. Every circle in the Christmas Bird Count is fifteen miles across, and on one day between December 14 and January 5 the people who have signed up for it go out, split the ground among them, and put down every bird they see or hear. The count began on Christmas Day in 1900, when an ornithologist named Frank Chapman proposed it as a replacement for the holiday “side hunt,” in which teams went out to see who could shoot the most. Twenty-five places took part that year. Nobody had to be an expert then, and nobody has to be one now.
 
-This is the point at which people who know statistics begin to look worried, and they are right to. I am a school nurse. My partner on the road for most of those years was my neighbor Walt, who could name a hawk at half a mile and could not hear a kinglet at six feet. We have counted in fog. One year the heater in the truck broke and we went home at noon. If my sheet shows fewer cardinals in the year of the heater than in the year before, the cardinals are not to blame.
+This is the point at which people who know statistics begin to look worried, and they are right to. I am a school nurse, and I cannot hear a kinglet at six feet. My neighbor Walt, who could name a hawk at half a mile, rode with me for nineteen years and then moved away. We counted in fog more than once. One year the heater in the truck broke, and we went home at noon. If my sheet shows fewer cardinals in the year of the heater than in the year before, the cardinals are not to blame.
 
 So the sheet has a second column, which nobody mentions when they describe the count as a charming tradition. We write down how many hours each party was out and how many miles it covered, on foot and by car. Scientists who use the figures can then ask how many birds were seen for each hour of looking, which is a fairer question than how many were seen. It does not cure everything. Some of the hours that get reported are plainly wrong, and a person at a kitchen window with a feeder outside sees more chickadees in an hour than a person walking a fence line. But a mistake that is made the same way every year has a use. My bad ear for kinglets is, by now, a very steady bad ear.
 
@@ -81,7 +78,7 @@ There is a quicker way to do some of this now. An app on my daughter’s phone w
       ("excuses herself in advance for having found so few birds this year", "The paragraph is about the count in general, and she has not said that this year’s total was low."),
       ("signals that the essay is meant for specialists and not for general readers", "She explains the count from the beginning, as one would for readers who are not specialists.")],
      "She grants the point before anyone can press it, then supplies the examples against herself."),
-    ("rea", "Walt’s hearing, the fog and the broken heater (paragraph 3) are alike in that each one",
+    ("rea", "Walt’s moving away, the fog and the broken heater (paragraph 3) are alike in that each one",
      "could alter the sheet when the birds had not changed",
      [("explains why the writer now prefers to do her counting alone", "She does not count alone: her daughter is with her in paragraph 7."),
       ("is a problem that disappeared as the writer gained experience", "She does not say that any of them was solved by experience."),
@@ -131,7 +128,8 @@ There is a quicker way to do some of this now. An app on my daughter’s phone w
      "Like the column for hours, her remark records how the counting was done, “so that whoever compares the years will know.”"),
 ])
 
-_p("board", "easy", "Statement to the Hospital Board", "remarks at a public meeting by a woman who interpreted for her mother as a child, written for this app", body="""
+_p("board", "easy", "Statement to the Hospital Board", "written for this app",
+   note="Remarks at a public meeting by a woman who interpreted for her mother as a child.", body="""
 Good evening. My name is Teresa Medeiros, and I have lived in this county for thirty-one years. I teach seventh-grade math, so I am used to speaking to rooms where people are watching the clock. I will use my five minutes and no more.
 
 When I was ten I told my mother that she had a shadow on her lung. The doctor had said it to me, in English, because I was the one in the room who would understand him. I did not know the Portuguese word for a person’s lung. I knew the one that butchers use, because my father had worked for a butcher, so that is the word I said. My mother laughed. Then she looked at the doctor’s face and stopped.
@@ -222,7 +220,8 @@ My mother is eighty-one. She asked what I was going to say to you, and I told he
      "Her subject is messages carried faithfully, and she reports her mother’s correction as carefully as she would want an interpreter to."),
 ])
 
-_p("german", "easy", "The Awful German Language", "Mark Twain, from A Tramp Abroad, 1880", key="german", questions=[
+_p("german", "easy", "The Awful German Language", "Mark Twain, 1880", key="german",
+   note="From A Tramp Abroad, an account of travels in Europe.", questions=[
     ("sit", "By beginning with the story of the castle keeper, the narrator presents himself to readers as",
      "a man whose pride in his German they are meant to doubt",
      [("a scholar whose judgment of languages can be relied on", "The keeper’s offer to put his German in a museum suggests that it was far from correct."),
@@ -297,8 +296,8 @@ _p("german", "easy", "The Awful German Language", "Mark Twain, from A Tramp Abro
      "He finds “more exceptions to the rule than instances of it,” and the bird in the blacksmith shop is his proof."),
 ])
 
-_p("touch", "easy", "The Power of Touch", "Helen Keller, from The World I Live In, 1908", key="touch",
-   note="Keller (1880–1968) had been deaf and blind since early childhood.", questions=[
+_p("touch", "easy", "The Power of Touch", "Helen Keller, 1908", key="touch",
+   note="From The World I Live In. Keller had been deaf and blind since early childhood.", questions=[
     ("sit", "What prompted Keller to write the passage?",
      "A printed notice saying that the blind should not read about sight",
      [("A private letter urging her to stop publishing poems about nature", "The words she quotes come from a newspaper, and they are about a magazine, not about her."),
@@ -373,7 +372,8 @@ _p("touch", "easy", "The Power of Touch", "Helen Keller, from The World I Live I
      "The notice would keep “moonbeams, rainbows, starlight, clouds” from her; the last paragraph lists faces, flowers, trees, winds and vibrations that she knows by touch."),
 ])
 
-_p("variety", "medium", "Variety", "Florence Nightingale, from Notes on Nursing, 1859", key="variety", questions=[
+_p("variety", "medium", "Notes on Nursing", "Florence Nightingale, 1859", key="variety",
+   note="From the chapter on variety.", questions=[
     ("sit", "The passage as a whole is addressed chiefly to",
      "healthy people who have charge of the sick and may misjudge their needs",
      [("patients who have lost hope of recovery and want encouragement", "Patients are described in the third person; it is the nurse and visitor who are advised."),
@@ -448,7 +448,8 @@ _p("variety", "medium", "Variety", "Florence Nightingale, from Notes on Nursing,
      "A sick person who can “speak without being savage” is already “exercising self-control,” more than the reader will know “till you are sick yourself.”"),
 ])
 
-_p("neave", "medium", "On Learning to Swim", "Benjamin Franklin, letter to Oliver Neave, printed 1769", key="neave", questions=[
+_p("neave", "medium", "On Learning to Swim", "Benjamin Franklin, 1769", key="neave",
+   note="A letter to Oliver Neave, printed in 1769. Corks and bladders were used to keep a swimmer afloat.", questions=[
     ("sit", "Paragraph 1 suggests that Neave, before receiving the letter,",
      "feared the water and thought himself too old to learn to swim",
      [("had tried to learn and given up after a frightening accident", "Franklin mentions a “dread” but no earlier attempt and no accident."),
@@ -523,7 +524,8 @@ _p("neave", "medium", "On Learning to Swim", "Benjamin Franklin, letter to Olive
      "He names the reader’s dread without mocking it, gives a reason for each step, and shows how to stand up at any moment."),
 ])
 
-_p("chalk", "medium", "On a Piece of Chalk", "Thomas Henry Huxley, from a lecture to the working men of Norwich, England, 1868", key="chalk", questions=[
+_p("chalk", "medium", "On a Piece of Chalk", "Thomas Henry Huxley, 1868", key="chalk",
+   note="From a lecture to the working men of Norwich, England.", questions=[
     ("rea", "The two questions that make up paragraph 1 serve mainly to",
      "name the problem that the rest of the passage sets out to solve",
      [("test whether the listeners already know what chalk is made of", "He does not wait for an answer, and he goes on to explain its makeup himself."),
@@ -598,8 +600,8 @@ _p("chalk", "medium", "On a Piece of Chalk", "Thomas Henry Huxley, from a lectur
      "If chemistry were all we had, the chalk could be “a kind of gigantic fur” in a kettle, so another kind of evidence is needed."),
 ])
 
-_p("retrospection", "medium", "Retrospection", "Zitkala-Ša, from “An Indian Teacher Among Indians,” 1900", key="retrospection",
-   note="Zitkala-Ša (1876–1938), a Yankton Sioux writer, had taught at the Carlisle Indian School in Pennsylvania.", questions=[
+_p("retrospection", "medium", "An Indian Teacher Among Indians", "Zitkala-Ša, 1900", key="retrospection",
+   note="Zitkala-Ša, a Yankton Sioux writer, had taught at the Carlisle Indian School in Pennsylvania.", questions=[
     ("sty", "In paragraphs 1 and 2, the word “creed” is used ironically because",
      "a word for faith is applied to teachers who served themselves",
      [("the teachers knew little about the religion that they claimed to teach", "Their knowledge is not in question; their motives are."),
@@ -674,8 +676,8 @@ _p("retrospection", "medium", "Retrospection", "Zitkala-Ša, from “An Indian T
      "Few “have paused to question whether real life or long-lasting death lies beneath this semblance of civilization.”"),
 ])
 
-_p("ingrafting", "hard", "A Useful Invention", "Lady Mary Wortley Montagu, letter from Adrianople, written 1717, printed 1763", key="ingrafting",
-   note="Montagu’s husband was the British ambassador to the Ottoman Empire. “Ingrafting” was an early form of protection against smallpox.", questions=[
+_p("ingrafting", "hard", "Letter from Adrianople", "Lady Mary Wortley Montagu, 1763", key="ingrafting",
+   note="Written to a friend in 1717 and printed in 1763. Montagu’s husband was the British ambassador to the Ottoman Empire. “Ingrafting” was an early form of protection against smallpox.", questions=[
     ("sit", "The main purpose of the letter is to",
      "report a practice unknown at home and urge its adoption there",
      [("calm a friend who is afraid that the writer has caught the plague", "The plague fills only the first paragraph, and the friend’s fears are for the country in general."),
@@ -750,7 +752,7 @@ _p("ingrafting", "hard", "A Useful Invention", "Lady Mary Wortley Montagu, lette
      "Paragraph 1 is about the plague, 2 and 3 about ingrafting, and 4 about England."),
 ])
 
-_p("idler", "hard", "The Disguises of Idleness", "Samuel Johnson, from The Idler, No. 31, 1758", key="idler",
+_p("idler", "hard", "The Idler, No. 31", "Samuel Johnson, 1758", key="idler",
    note="The Idler was a series of essays in a London weekly, written in the character of an idle man.", questions=[
     ("cla", "According to paragraph 1, idleness is seldom noticed because it",
      "does no harm to others and so gives no one a motive to expose it",
@@ -826,8 +828,8 @@ _p("idler", "hard", "The Disguises of Idleness", "Samuel Johnson, from The Idler
      "“No man is so much open to conviction as the Idler, but there is none on whom it operates so little”: this is said of Sober, and it is also the writer’s own signature."),
 ])
 
-_p("atalanta", "hard", "The Hundred Hills", "W. E. B. Du Bois, from The Souls of Black Folk, 1903", key="atalanta",
-   note="Du Bois was teaching at Atlanta University when he wrote this. The German line, from Goethe’s Faust, says that one must do without.", questions=[
+_p("atalanta", "hard", "The Souls of Black Folk", "W. E. B. Du Bois, 1903", key="atalanta",
+   note="From the chapter “Of the Wings of Atalanta.” Du Bois was teaching at Atlanta University when he wrote it. The German line, from Goethe’s Faust, says that one must do without.", questions=[
     ("rea", "The first sentence of the passage serves mainly to",
      "set the university apart from the city’s pursuit of industry",
      [("complain that the city has too few factories for its people", "He has no quarrel with the number of factories; he turns to the hill that has none."),
@@ -902,7 +904,8 @@ _p("atalanta", "hard", "The Hundred Hills", "W. E. B. Du Bois, from The Souls of
      "He defends a college whose goal is “not to earn meat,” and founders who were laughed at for beginning “upon the University.”"),
 ])
 
-_p("patron", "hard", "The Patron and the Crocus", "Virginia Woolf, from The Common Reader, 1925", key="patron", questions=[
+_p("patron", "hard", "The Patron and the Crocus", "Virginia Woolf, 1925", key="patron",
+   note="From The Common Reader. A patron was at first a person who supported a writer with money.", questions=[
     ("rea", "Paragraph 1 introduces the subject by",
      "describing some common advice in order to say what it leaves out",
      [("giving young writers three rules that the rest of the essay explains", "The rules belong to other people, and she calls them “impracticable.”"),

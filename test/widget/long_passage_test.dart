@@ -109,6 +109,37 @@ void main() {
       },
     );
     expect(table.stimulus!.isLongPassage, isFalse);
+
+    // A numbered draft of about 300 words is long; an unnumbered text of that
+    // length, or a short draft, is not.
+    Stimulus passage(String text) =>
+        _question(stimulus: {'type': 'passage', 'text': text}).stimulus!;
+    final half = 'word ' * 150;
+    expect(passage('(1) $half\n\n(9) $half').isLongPassage, isTrue);
+    expect(passage('(1) $half\n\n$half').isLongPassage, isFalse);
+    expect(passage('(1) A short draft. (2) It ends.').isLongPassage, isFalse);
+  });
+
+  testWidgets('a bracketed note in a long passage has no number', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      _question(
+        stimulus: {
+          'type': 'passage',
+          'title': 'A Letter',
+          'text':
+              '[An editor wrote this line.]\n\nFirst ${'word ' * 220}\n\n'
+              '[Part of the letter is left out.]\n\nSecond ${'word ' * 220}',
+        },
+      ),
+    );
+    expect(find.byType(LongPassagePanel), findsOneWidget);
+    expect(find.text('[An editor wrote this line.]'), findsOneWidget);
+    expect(find.bySemanticsLabel('Paragraph 1'), findsOneWidget);
+    expect(find.bySemanticsLabel('Paragraph 2'), findsOneWidget);
+    expect(find.bySemanticsLabel('Paragraph 3'), findsNothing);
   });
 
   testWidgets('a long passage sits in a capped, scrollable panel with the '
