@@ -290,8 +290,8 @@ COURSES = [
            [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 12, "size": 3}]})],
            "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Thirty-six of "
            "them come in twelve sets of three, each on a source: a document, a passage by a historian, a chart or a table. "
-           "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
-           "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n",
+           "The rest test causes, effects, chronology and short source passages. On the real exam questions usually "
+           "come in sets of three or four. The short-answer and essay parts are practiced separately, from the home screen.\n",
            bank_per_tier=10, stems=True, numeric=False),
 ]
 
