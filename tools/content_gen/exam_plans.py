@@ -417,41 +417,49 @@ def _sizes(**by_size):
 
 # Official domain shares, PSAT/NMSQT and PSAT 10: Algebra 35, Advanced Math 32.5, Problem-Solving
 # and Data Analysis 20, Geometry and Trigonometry 12.5.
-# Left out: circles (SAT only), margin of error and the evaluation of statistical claims (estimates
-# from a sample stay, among the Statistics questions: psat_math.py), radians, and Concision, which
-# is no skill of any test of the suite.
+# Left out, by the test's own column in Appendix B of the framework: circles and radians, the evaluation
+# of statistical claims, the sine and cosine of complementary angles, rational expressions, rational
+# exponents and polynomials beyond the quadratic (all SAT only); and what no column has: Concision,
+# quartiles, counting without a probability. Estimates from a sample and the reading of a margin of error are among the
+# Statistics questions (psat_math.py). Absolute value belongs to Advanced Math on every test of the suite.
 PSAT_PLAN = replace(
     SAT_PLAN, exam_id="psat", exam_name="PSAT", seed=20261213,
     skills=_suite_skills({"circles", "statistical_inference", "concision"}, _sizes(
-        n76="linear_equations linear_inequalities systems_of_equations word_problems absolute_value",
-        n54="functions quadratics exponents_radicals polynomials nonlinear_equations exponential",
+        n95="linear_equations linear_inequalities systems_of_equations word_problems",
+        n54="functions quadratics polynomials nonlinear_equations exponential",
+        n30="absolute_value", n28="exponents_radicals",
         n18="ratios_percentages_units proportions data_analysis statistics probability two_way_tables scatterplots",
-        n28="area_volume angles_polygons right_triangles trigonometry")),
+        n27="area_volume angles_polygons right_triangles trigonometry")),
     bank_per_kind={"math": 40, "reading_writing": 70},
     refile={"statistical_inference": "statistics"},
     out_of_scope={
-        "tr_radians": "emh", "ap_diagonals": "emh",
+        "tr_radians": "emh", "tr_complementary": "emh", "ap_diagonals": "emh", "pb_counting": "e",
+        "st_quartiles": "emh", "ne_expressions": "emh", "ne_quartic": "mh", "poly_divide": "emh", "poly_evaluate": "h",
+        "ex_rewrite_radical": "h", "ex_evaluate": "h", "ex_gridin": "h", "ty_power_rule": "h",   # rational exponents
         # one step, or the medium question again: not a hard question on this test
         "le_two_step": "h", "sys_substitution": "h", "fn_evaluate": "h", "fn_gridin": "h", "poly_expand": "h",
         "av_gridin": "h", "rt_area_perimeter": "h", "pr_direct": "h", "wp_expression": "h", "ap_pairs": "h",
         "pb_gridin": "h",
     },
-    left_out=re.compile(r"margin of error|randomly assign|random assignment|radian", re.IGNORECASE),
+    left_out=re.compile(r"randomly assign|random assignment|radian|four times as large|quartile|x⁴|\^\(1/|"
+                        r"(sin|cos)\([^)]*\)° = (sin|cos)", re.IGNORECASE),
 )
 
 # The PSAT 8/9 is pitched at grades 8 and 9. Its tiers sit a step below the PSAT's: medium is half
 # easy material, hard is two thirds medium, and the densest third of the reading passages is left
 # out. Official shares: Algebra 42.5, Advanced Math 20, Problem-Solving and Data Analysis 25,
-# Geometry 12.5. Left out besides the PSAT's own list: trigonometry, rational and radical equations
-# and expressions, absolute value, estimates from a sample, standard deviation, predictions from a
-# line of best fit, graphs that are moved, the discriminant, systems without a single solution,
-# similar triangles, special right triangles and angle theorems other than the angle sum of a triangle.
+# Geometry 12.5. Left out besides the PSAT's own list: trigonometry, rational and radical equations,
+# absolute value, estimates from a sample, standard deviation, predictions from a line of best fit,
+# models that the student makes (an exponential function for a context, linear against exponential
+# growth), graphs that are moved, the discriminant, equations and systems without a single solution,
+# polynomials beyond the quadratic, similar triangles, special right triangles and angle theorems other
+# than the angle sum of a triangle.
 PSAT89_PLAN = replace(
     PSAT_PLAN, exam_id="psat89", exam_name="PSAT 8/9", seed=20261216,
     skills=_suite_skills({"circles", "statistical_inference", "concision", "trigonometry", "absolute_value",
                           "nonlinear_equations"}, _sizes(
         n100="linear_equations linear_inequalities systems_of_equations word_problems",
-        n24="functions quadratics exponents_radicals polynomials exponential",
+        n27="functions quadratics polynomials exponential", n12="exponents_radicals",
         n19="ratios_percentages_units proportions data_analysis statistics probability two_way_tables scatterplots",
         n45="area_volume angles_polygons")),
     skill_titles={**SKILL_TITLES, "exponents_radicals": "Exponents", "angles_polygons": "Angles & Triangles"},
@@ -460,9 +468,11 @@ PSAT89_PLAN = replace(
     no_bank_skills=frozenset({"right_triangles"}),
     refile={"nonlinear_equations": "quadratics"},
     out_of_scope={
-        "le_literal": "h", "fn_undefined": "emh", "ex_radicals": "emh", "ex_radical_ops": "emh", "ex_rewrite_radical": "emh",
-        "ex_gridin": "mh", "ex_evaluate": "h", "ex_solve_exponential": "h", "ex_compound": "h",
-        "poly_divide": "emh", "poly_evaluate": "h", "poly_zeros": "h", "fn_compose_transform": "emh",
+        "le_literal": "h",                          # some have a letter in a denominator; psat_math.pl_formula instead
+        "fn_undefined": "emh", "ex_radicals": "emh", "ex_radical_ops": "emh", "ex_rewrite_radical": "emh",
+        "ex_gridin": "mh", "ex_evaluate": "h", "ex_solve_exponential": "h", "ex_compound": "mh",
+        "ex_model": "emh", "ex_identify_type": "mh", "ty_growth_exponent": "h", "ty_power_rule": "h",
+        "poly_divide": "emh", "poly_evaluate": "h", "poly_zeros": "mh", "fn_compose_transform": "emh",
         "q_discriminant": "emh", "sys_dependent": "emh", "sys_solution_count": "emh",
         "st_spread": "mh", "st_compare_tables": "emh", "st_quartiles": "emh",
         "pb_compound": "mh", "pb_counting": "emh", "pb_expected": "h", "pb_geometric": "h",
@@ -473,7 +483,8 @@ PSAT89_PLAN = replace(
         "rt_special": "emh", "rt_similar": "emh", "rt_diagonal": "m",
         "ty_fit_context": "emh",                    # typed_gen.py: a prediction from a line of best fit
     },
-    left_out=re.compile(r"margin of error|randomly assign|random assignment|radian|random sample|standard deviation|√|"
+    left_out=re.compile(r"margin of error|randomly assign|random assignment|radian|random sample|quartile|standard deviation|"
+                        r"(?<!± )√|"
                         r"no solution|infinitely many|real solution|discriminant|similar|parallel lines|translated|"
                         r"\b(sin|cos|tan)\b|\bpredict", re.IGNORECASE),
 )

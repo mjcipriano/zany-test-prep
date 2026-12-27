@@ -16,7 +16,8 @@ CARDS = {
             "body": "Mean, median and range each sum up a data set in one number. A random sample lets you estimate the mean, "
                     "or a count, for the whole group it was drawn from.",
             "key_points": ["Mean = sum ÷ count.", "Median = middle value (order the data first).",
-                           "Estimate for the population = sample proportion × population."],
+                           "Estimate for the population = sample proportion × population.",
+                           "Plausible values = estimate ± margin of error."],
             "screens": [
                 _screen("Center: mean, median, mode",
                         "The mean is the sum divided by the count. The median is the middle value of the sorted list; with an even "
@@ -35,10 +36,86 @@ CARDS = {
                 _screen("From a sample to the population",
                         "A random sample stands for the group it was drawn from. If 18 of 120 sampled students cycle, "
                         "about 15% of all the students do. Multiply the population by that share, or by the mean of the sample if "
-                        "the question asks for a total.",
+                        "the question asks for a total. A margin of error gives a range: the true value is probably within one "
+                        "margin of the estimate, on either side.",
                         ["Count: population × (part of the sample ÷ size of the sample).", "Total: population × mean of the sample.",
-                         "It is an estimate, so expect the word 'about'."],
-                        "18 of 120 students cycle; the school has 1,000. 18/120 × 1,000 = 150."),
+                         "The margin is about the whole group's mean or percent, not about each member."],
+                        "18 of 120 students cycle; the school has 1,000: 18/120 × 1,000 = 150.\nAn estimate of 24.6 with a margin of "
+                        "0.4: plausibly from 24.2 to 25."),
+            ],
+        },
+        "quadratics": {
+            "title": "Quadratic Equations",
+            "body": "A quadratic has an x² term. Factor it if you can: (x − r₁)(x − r₂) = 0 has the solutions r₁ and r₂. If it does "
+                    "not factor, complete the square or use the quadratic formula.",
+            "key_points": ["Set each factor equal to zero.", "x = (−b ± √(b² − 4ac))/(2a).",
+                           "b² − 4ac tells how many real solutions there are."],
+            "screens": [
+                _screen("Solutions from factors",
+                        "Find two numbers that multiply to c and add to b; they go into the factors. A product is zero when one of its "
+                        "factors is zero, so (x − 5) gives +5 and (x + 2) gives −2.",
+                        ["Product c, sum b.", "The sign flips: (x − r) gives r."],
+                        "x² + 3x − 10 = (x + 5)(x − 2), so x = −5 or x = 2."),
+                _screen("When it does not factor",
+                        "Move the constant across and add the square of half the number in front of x to both sides. Or use the "
+                        "quadratic formula. The root may stay in the answer.",
+                        ["Half of b, squared, goes on both sides.", "x = (−b ± √(b² − 4ac))/(2a)."],
+                        "x² − 6x + 4 = 0 → x² − 6x + 9 = 5 → (x − 3)² = 5 → x = 3 ± √5."),
+                _screen("How many real solutions?",
+                        "The discriminant b² − 4ac is the part under the root. Positive: two real solutions. Zero: one. Negative: none.",
+                        ["b² − 4ac > 0: two. = 0: one. < 0: none."],
+                        "x² + x + 4 = 0: 1 − 16 = −15, so there is no real solution."),
+                _screen("Sum and product",
+                        "The solutions of ax² + bx + c = 0 add to −b/a and multiply to c/a. Use this when only the sum or the product "
+                        "is asked for.",
+                        ["Sum = −b/a.", "Product = c/a."],
+                        "2x² − 10x + 8 = 0: the sum is 10/2 = 5 and the product is 8/2 = 4. The solutions are 1 and 4."),
+            ],
+        },
+        "nonlinear_equations": {
+            "title": "Nonlinear Equations & Systems",
+            "body": "Clear a denominator by multiplying and a square root by squaring. Both steps can bring in a value that does not "
+                    "solve the equation you started with, so check.",
+            "key_points": ["Fraction: multiply both sides by the denominator.", "Root: isolate it, then square both sides.",
+                           "Check each value in the original equation.", "Line and parabola: set the expressions for y equal."],
+            "screens": [
+                _screen("A variable in the denominator",
+                        "Multiply both sides by the denominator and solve what is left. A value that makes the denominator zero is no "
+                        "solution.",
+                        ["Multiply by the denominator.", "Reject a value that makes it zero."],
+                        "12/(x − 1) = 3 → 12 = 3(x − 1) → x = 5. Check: 12/4 = 3."),
+                _screen("A variable under a root",
+                        "Get the root alone on one side, square both sides, and solve. Then put each value into the original equation: "
+                        "a root is never negative.",
+                        ["Isolate, square, solve, check."],
+                        "√(x + 3) = x − 3: squaring gives x² − 7x + 6 = 0, so x = 1 or 6. Only x = 6 checks: at x = 1 the left side is "
+                        "2 and the right side is −2."),
+                _screen("A line and a parabola",
+                        "Where the graphs meet, both equations give the same y. Set them equal, bring everything to one side and solve. "
+                        "If the graphs touch at one point, the discriminant of that quadratic is zero.",
+                        ["Set the two expressions for y equal.", "One meeting point: b² − 4ac = 0."],
+                        "y = x² and y = x + 6: x² − x − 6 = 0, so x = 3 or x = −2. The points are (3, 9) and (−2, 4)."),
+            ],
+        },
+        "exponents_radicals": {
+            "title": "Exponents and Radicals",
+            "body": "Exponent rules let you combine powers of the same base: add when you multiply, subtract when you divide, "
+                    "multiply for a power of a power. Roots of a product can be split into roots of its factors.",
+            "key_points": ["aᵐ·aⁿ = aᵐ⁺ⁿ, aᵐ/aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ.", "a⁻ⁿ = 1/aⁿ.", "√(ab) = √a · √b."],
+            "screens": [
+                _screen("The three core rules",
+                        "With the same base, multiplying adds the exponents and dividing subtracts them. A power of a power multiplies "
+                        "them. The base never changes. A negative exponent means one over the power.",
+                        ["Multiply → add; divide → subtract.", "Power of a power → multiply.", "x⁻ⁿ = 1/xⁿ."],
+                        "(2³)² ÷ 2⁸ = 2⁶⁻⁸ = 2⁻² = 1/4."),
+                _screen("Find a missing exponent",
+                        "Write both sides as powers of the same base. Then the exponents must be equal.",
+                        ["Same base on both sides, then compare exponents."],
+                        "4ˣ = 32: 2²ˣ = 2⁵, so 2x = 5 and x = 5/2."),
+                _screen("Simplify a square root",
+                        "Take out the largest square that divides the number. Roots of the same number can then be added like terms.",
+                        ["√(square · rest) = whole number · √rest.", "Only like roots add."],
+                        "√75 = √(25·3) = 5√3, and 5√3 + 2√3 = 7√3."),
             ],
         },
     },
@@ -76,14 +153,15 @@ CARDS = {
                            "The vertex is the lowest or highest point of the parabola."],
             "screens": [
                 _screen("Solutions from factors",
-                        "When a product is zero, one of its factors is zero. Set each factor equal to zero and solve. Watch the "
-                        "signs: (x − 5) gives +5 and (x + 2) gives −2.",
-                        ["Set each factor equal to zero.", "The sign flips: (x − r) gives r."],
-                        "x² − 5x + 6 = 0 → (x − 2)(x − 3) = 0 → x = 2 or x = 3."),
-                _screen("Factor x² + bx + c",
-                        "Find two numbers that multiply to c and add to b. They go into the factors with their signs.",
-                        ["Product c, sum b.", "Multiply out again to check."],
-                        "x² + 3x − 10: 5 and −2 multiply to −10 and add to 3, so (x + 5)(x − 2)."),
+                        "Find two numbers that multiply to c and add to b; they go into the factors. A product is zero when one of its "
+                        "factors is zero, so (x − 5) gives +5 and (x + 2) gives −2.",
+                        ["Product c, sum b.", "The sign flips: (x − r) gives r."],
+                        "x² + 3x − 10: 5 and −2 multiply to −10 and add to 3. So (x + 5)(x − 2) = 0, and x = −5 or x = 2."),
+                _screen("When it does not factor",
+                        "Complete the square. Move the constant across, then add the square of half the number in front of x to both "
+                        "sides. Take the square root; it may stay in the answer.",
+                        ["Half of b, squared, goes on both sides.", "± gives two solutions."],
+                        "x² − 6x + 4 = 0 → x² − 6x + 9 = 5 → (x − 3)² = 5 → x = 3 ± √5."),
                 _screen("The vertex",
                         "In y = (x − h)² + k the vertex is (h, k). The square is never below zero, so k is the least value of y. "
                         "Halfway between the two x-intercepts is the x-coordinate of the vertex.",

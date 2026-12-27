@@ -1,16 +1,23 @@
 """Math families that only one of the two PSATs uses, or uses under another skill.
 
-* The PSAT/NMSQT asks for estimates from a sample, but not for a margin of error and not what a
-  study's design lets one conclude: those are SAT only (docs/fact-checks/v320-psat.md). A skill
-  of three lessons cannot be made of the estimates alone, so they are among its Statistics
-  questions: ``ps_count`` (a count in the population) and ``ps_mean`` (a total or a mean).
+* The PSAT/NMSQT asks for estimates from a sample, but not what a study's design lets one conclude:
+  that is SAT only (docs/fact-checks/v320-psat.md). A skill of three lessons cannot be made of the
+  estimates alone, so they are among its Statistics questions: ``ps_count`` (a count in the
+  population) and ``ps_mean`` (a total or a mean).
+* The reading of a margin of error is among them too (``ps_margin`` for a mean, ``si_margin`` for a
+  percent). College Board's papers disagree here: the framework gives it to the SAT alone, but Skills
+  Insight (July 2026) and the official PSAT/NMSQT practice tests 1 and 3 have it. That a larger sample
+  has a smaller margin stays with the SAT.
 * The PSAT 8/9 has a line and a parabola, but no rational or radical equation, so ``ne_system``
   is among its Quadratics questions.
+* The PSAT 8/9 has formulas to solve for one of their letters (``pl_formula``), without a letter in a
+  denominator.
+* Both ask for the solutions of a quadratic that does not factor (``qs_solve``).
 """
 from __future__ import annotations
 
 from .ap_core import F, Degenerate, by_rank, retrying, text
-from .gaps_gen import ne_system
+from .gaps_gen import ne_system, si_margin
 from .util import spr
 
 _GROUPS = [("a school", "students", "play a team sport"), ("a town", "households", "have a garden"),
@@ -138,9 +145,120 @@ def ps_gridin(rng, d):
 ps_gridin.sat_only = True          # a typed answer, as the mark is used in math_gen
 
 
+@retrying
+def ps_margin(rng, d):
+    """What a sample mean and its margin of error say about the mean of the whole."""
+    things, one, unit, (lo, hi) = rng.choice(_THINGS)
+    n, ten = rng.choice([40, 50, 60, 80, 100]), rng.randint(lo * 10, hi * 10)
+    off = rng.choice([v for v in range(2, 10) if v % 10])
+    show = lambda tenths: f"{tenths / 10:g}"
+    low, high = ten - off, ten + off
+    base = (f"The mean of a random sample of {n} {things} from a large shipment is {show(ten)} {unit} per {one}, with a margin of "
+            f"error of {show(off)} {unit}.")
+    why = f"The mean of the whole shipment is plausibly within {show(off)} of {show(ten)}: from {show(low)} to {show(high)}."
+    tags = dict(sub="margin_of_error", tags=["statistics", "margin-of-error"], why=why)
+    if d == "easy":
+        return text(rng, f"{base} Which range is most plausible for the mean of the whole shipment, in {unit}?",
+                    f"From {show(low)} to {show(high)}",
+                    rng.sample([(f"From {show(ten)} to {show(high)}", "The margin goes to both sides of the estimate."),
+                                (f"From {show(low)} to {show(ten)}", "The margin goes to both sides of the estimate."),
+                                (f"From {show(ten)} to {show(ten + 2 * off)}", "The margin goes to both sides of the estimate."),
+                                (f"From {show(ten - 2 * off)} to {show(ten)}", "The margin goes to both sides of the estimate."),
+                                (f"From {show(ten - 2 * off)} to {show(ten + 2 * off)}", "Go one margin to each side, not two.")], 3), **tags)
+    if d == "medium":
+        right, under = rng.choice([v for v in range(low + 1, high) if v != ten]), rng.randint(0, 3)
+        wrong = rng.sample(range(low - 2 * off, low - 1), under) + rng.sample(range(high + 2, high + 2 * off + 1), 3 - under)
+        options = [(show(v), f"That is more than {show(off)} away from {show(ten)}.") for v in wrong]
+        return text(rng, f"{base} Which of these is a plausible value for the mean of the whole shipment, in {unit}?", show(right),
+                    options, **tags)
+    return text(rng, f"{base} Which conclusion about the whole shipment is most appropriate?",
+                f"Its mean is plausibly between {show(low)} and {show(high)} {unit}.",
+                [(f"Every {one} in it holds between {show(low)} and {show(high)} {unit}.", f"The margin is about the mean, not about each {one}."),
+                 (f"Its mean cannot be below {show(low)} or above {show(high)} {unit}.", "Such a mean is unlikely, not impossible."),
+                 (f"Its mean is exactly {show(ten)} {unit}, as in the sample.", "The mean of a sample is an estimate.")], **tags)
+
+
+@retrying
+def qs_solve(rng, d):
+    """The solutions of a quadratic that does not factor over the integers, root and all."""
+    squarefree = lambda v: v > 1 and all(v % (k * k) for k in range(2, int(v ** 0.5) + 1))
+    term = lambda v, x: "" if not v else f" {'+' if v > 0 else '−'} {'' if abs(v) == 1 and x else abs(v)}{x}"
+    neg = lambda v: f"−{-v}" if v < 0 else f"{v}"
+    if d == "hard":
+        a, b, c = rng.randint(1, 3), rng.choice([v for v in range(-9, 10) if v % 2]), rng.choice([v for v in range(-7, 8) if v])
+        k, slip = b * b - 4 * a * c, b * b + 4 * a * c
+        if not squarefree(k) or slip < 2 or int(slip ** 0.5) ** 2 == slip:
+            raise Degenerate("rational solutions, a root that can be simplified, or a slip that shows")
+        equation = f"{a if a > 1 else ''}x²{term(b, 'x')}{term(c, '')} = 0"
+        roots = lambda b, k: f"x = ({neg(-b)} ± √{k})/{2 * a}"
+        sign, under = "The formula begins with −b.", "Under the root is b² − 4ac."
+        right, wrong = roots(b, k), [(roots(-b, k), sign), (roots(b, slip), under), (roots(-b, slip), f"{sign} {under}")]
+        why = f"By the quadratic formula, b² − 4ac = {b * b} − 4·{a}·{f'({neg(c)})' if c < 0 else c} = {k}, so {right}."
+    else:
+        h, k = rng.choice([v for v in range(-7, 8) if v]), rng.choice([2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19])
+        c = h * h - k                                             # (x − h)² = k
+        slip = abs(h * h + c)
+        if not c or slip < 2 or slip == k or int(slip ** 0.5) ** 2 == slip:
+            raise Degenerate("no constant term, or a slip that shows")
+        roots = lambda h, k: f"x = {neg(h)} ± √{k}"
+        equation, right = f"x²{term(-2 * h, 'x')}{term(c, '')} = 0", roots(h, k)
+        sign, under = f"The square is (x{term(-h, '')})², so x = {neg(h)} plus or minus the root.", f"Move {neg(c)} across with the opposite sign, then add {h * h}."
+        wrong = [(roots(-h, k), sign), (roots(h, slip), under), (roots(-h, slip), f"{sign} {under}")]
+        why = f"Complete the square: x²{term(-2 * h, 'x')} + {h * h} = {k}, so (x{term(-h, '')})² = {k} and {right}."
+    return text(rng, f"What are the solutions to {equation}?", right, wrong, sub="roots", tags=["quadratics", "formula"], why=why)
+
+
+_LETTERS = ["dgm", "hkn", "prt", "tuv", "wab", "qrs", "bcf", "ngh"]
+
+
+@retrying
+def pl_formula(rng, d):
+    """A formula solved for one of its letters."""
+    p, q, r = rng.choice(_LETTERS)
+    if rng.random() < 0.5:
+        q, r = r, q
+    a, b = rng.randint(3, 9), rng.randint(2, 9)
+    kind = rng.choice({"easy": ("product", "sum"), "medium": ("bracket", "line"), "hard": ("line", "over")}[d])
+    if kind == "product":
+        a = rng.randint(6, 48)
+        rule, right = f"{p} = {a}{q}{r}", f"{r} = {p}/({a}{q})"
+        wrong = [(f"{r} = {a}{q}/{p}", "This is the reciprocal."), (f"{r} = {a}{p}{q}", "Divide by what multiplies the letter; do not multiply."),
+                 (f"{r} = {p} − {a}{q}", f"{r} is multiplied by {a}{q}, so divide; do not subtract."), (f"{r} = {p}{q}/{a}", f"Divide by {q} too.")]
+        why = f"Divide both sides by {a}{q}: {right}."
+    elif kind == "sum":
+        a = rng.randint(6, 48)
+        rule, right = f"{p} = {q} + {r} − {a}", f"{r} = {p} − {q} + {a}"
+        wrong = [(f"{r} = {p} − {q} − {a}", f"To undo − {a}, add {a}."), (f"{r} = {p} + {q} + {a}", f"To undo + {q}, subtract {q}."),
+                 (f"{r} = {p} + {q} − {a}", "Each term changes its sign when it moves across."), (f"{r} = {q} − {p} + {a}", f"{p} keeps its sign.")]
+        why = f"Subtract {q} and add {a} on both sides: {right}."
+    elif kind == "bracket":
+        rule, right = f"{p} = {a}({q} + {r})", f"{r} = {p}/{a} − {q}"
+        wrong = [(f"{r} = ({p} − {q})/{a}", f"Divide by {a} first; {q} is inside the parentheses."), (f"{r} = {p}/{a} + {q}", f"Subtract {q}; do not add it."),
+                 (f"{r} = {p} − {a}{q}", f"This is {a}{r}. Divide by {a} as well."), (f"{r} = {a}{p} − {q}", f"Divide by {a}; do not multiply.")]
+        why = f"Divide by {a}: {p}/{a} = {q} + {r}. Subtract {q}: {right}."
+    elif kind == "line":
+        rule, right = f"{a}{q} + {b}{r} = {p}", f"{r} = ({p} − {a}{q})/{b}"
+        wrong = [(f"{r} = ({p} + {a}{q})/{b}", f"Subtract {a}{q}; do not add it."), (f"{r} = {p} − {a}{q}/{b}", f"Divide the whole right side by {b}."),
+                 (f"{r} = ({p} − {b}{q})/{a}", f"{r} is multiplied by {b}, not by {a}."), (f"{r} = {b}({p} − {a}{q})", f"Divide by {b}; do not multiply.")]
+        why = f"Subtract {a}{q}: {b}{r} = {p} − {a}{q}. Divide by {b}: {right}."
+        if a == b:
+            raise Degenerate("the two numbers are equal")
+    else:
+        rule, right = f"{p} = ({a}{r} + {q})/{b}", f"{r} = ({b}{p} − {q})/{a}"
+        wrong = [(f"{r} = ({p} − {q})/{a}", f"Multiply both sides by {b} first."), (f"{r} = {b}({p} − {q})/{a}", f"Only {p} is multiplied by {b}."),
+                 (f"{r} = ({b}{p} + {q})/{a}", f"Subtract {q}; do not add it."), (f"{r} = {a}({b}{p} − {q})", f"Divide by {a}; do not multiply.")]
+        why = f"Multiply by {b}: {b}{p} = {a}{r} + {q}. Subtract {q} and divide by {a}: {right}."
+        if a == b:
+            raise Degenerate("the two numbers are equal")
+    prompt = f"In the formula {rule}, the letters stand for positive numbers. Which equation gives {r} in terms of {' and '.join(sorted((p, q)))}?"
+    return text(rng, prompt, right, rng.sample(wrong, 3), sub="multistep" if d == "hard" else "one_variable", tags=["linear", "formula"], why=why)
+
+
 # exam -> skill -> level -> families added to those of the skill
 EXTRA = {
-    "psat": {"statistics": {"easy": [ps_count, ps_mean], "medium": [ps_count, ps_mean, ps_gridin],
-                            "hard": [ps_count, ps_mean, ps_gridin]}},
-    "psat89": {"quadratics": {"easy": [ne_system], "medium": [ne_system]}},
+    "psat": {"statistics": {"easy": [ps_count, ps_mean, si_margin, ps_margin], "medium": [ps_count, ps_mean, si_margin, ps_margin, ps_gridin],
+                            "hard": [ps_count, ps_mean, ps_margin, ps_gridin]},
+             "quadratics": {"medium": [qs_solve], "hard": [qs_solve]}},
+    "psat89": {"linear_equations": {"easy": [pl_formula], "medium": [pl_formula], "hard": [pl_formula]},
+               "quadratics": {"easy": [ne_system], "medium": [ne_system, qs_solve], "hard": [qs_solve]}},
 }
