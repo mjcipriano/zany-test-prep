@@ -12,6 +12,9 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Facts (dates, laws, definitions, formulas, exam formats) are checked against a source,
   not recalled. Exam formats and unit lists are looked up on the official course page at
   the time of writing, because they change.
+- An AP course description marks what the exam leaves out ("Exclusion statement", "Boundary statement", the topic
+  notes at the end). Read those before writing for a course, lessons included: we had taught the new pH of a buffer after
+  acid is added, "oxidizing agent" and the law of sines in Precalculus. `tools/tests/test_course_scope.py` keeps a list.
 - A script cannot judge meaning. Hand-written questions are all read once more after the
   last edit; generated questions are read in samples from every family and tier.
 - Every question has an explanation of the right answer and a reason for each wrong one.
@@ -159,6 +162,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   out; the validator compares the three tests).
 - A test holds only what its own framework lists. A topic that the SAT has and a PSAT leaves
   out is kept out of that PSAT's questions, lessons and practice tests.
+  Scope is read in Appendix B of the framework, in the test's own column: the summary
+  tables and the "What's on the test" web pages name topics that the column leaves out
+  (docs/fact-checks/v320-psat.md). A topic no column has (pronoun case, parallel structure,
+  Concision) may have lessons on the SAT but is not dealt in a practice test.
 
 ## 6. Passages
 

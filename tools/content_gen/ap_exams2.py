@@ -26,7 +26,8 @@ CONCEPT_COURSES = [
      ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60, {"quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. The first 42 ask you to define "
      "concepts, apply them to places and situations and read maps; the last 18 use tables and graphs. The real exam "
-     "also uses photographs and satellite images. Free-response tasks are practiced separately, from the home screen.\n", {}),
+     "also uses photographs and satellite images, and the College Board's sample questions have five choices, where these "
+     "have four. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
      ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first 37 ask you to define "
@@ -34,17 +35,17 @@ CONCEPT_COURSES = [
      "charts. The real exam also uses text excerpts and political cartoons. Free-response tasks are practiced "
      "separately, from the home screen.\n", {}),
     ("world_gen", "apworld", "AP World", "AP World History: Modern", "1200 to the present", 20261218,
-     ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 12, "size": 3}]})],
-     "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Thirty-six of "
-     "them come in twelve sets of three, each on a source: a document, a passage by a historian, a chart or a table. "
-     "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
-     "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n", {}),
+     ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 18, "size": 3}]})],
+     "This mirrors the multiple-choice part of the exam: 55 questions in 55 minutes. Fifty-four of them come "
+     "in eighteen sets of three, each on a source: a document, a passage by a historian, a picture, a map, a "
+     "chart or a table. One question stands alone. On the real exam the sets have three or four questions. The "
+     "short-answer and essay parts are practiced separately, from the home screen.\n", {}),
     ("euro_gen", "apeuro", "AP Euro", "AP European History", "1450 to the present", 20261225,
-     ("european_history", "European History"), "eu", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 12, "size": 3}]})],
-     "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Thirty-six of "
-     "them come in twelve sets of three, each on a source: a document, a passage by a historian, a chart or a table. "
-     "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
-     "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n", {}),
+     ("european_history", "European History"), "eu", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 18, "size": 3}]})],
+     "This mirrors the multiple-choice part of the exam: 55 questions in 55 minutes. Fifty-four of them come "
+     "in eighteen sets of three, each on a source: a document, a passage by a historian, a picture, a map, a "
+     "chart or a table. One question stands alone. On the real exam the sets have three or four questions. The "
+     "short-answer and essay parts are practiced separately, from the home screen.\n", {}),
     ("bio_gen", "apbio", "AP Bio", "AP Biology", "Cells, genes, evolution & ecology", 20261219,
      ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 27}, {"tag": "multistep", "count": 6}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. The first 27 ask you to define "
@@ -132,8 +133,8 @@ def _lit(Course):
             {"count": 1, "size": 11}]})],
         "This mirrors the multiple-choice section: 55 questions in 60 minutes, in five sets of eleven, each on one "
         "poem or one passage of fiction or drama. At least two sets are poetry and two are prose, as on the exam, "
-        "whose sets run from 8 to 13 questions. The reading questions cover 60 texts, 29 poems and 31 passages of "
-        "fiction or drama, from Shakespeare and Bradstreet to Hurston, Toomer, Woolf and Faulkner. Of these, 55 were "
+        "whose sets run from 8 to 13 questions. The reading questions cover 61 texts, 29 poems and 32 passages of "
+        "fiction or drama, from Shakespeare and Bradstreet to Hurston, Toomer, Woolf and Faulkner. Of these, 56 were "
         "first published in 1930 or earlier, because later writing is still in copyright in the United States. The "
         "exam draws more on recent work, so three poems and two stories were written for this app; their title lines "
         "say so. The three essays are "

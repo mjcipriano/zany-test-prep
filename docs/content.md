@@ -69,6 +69,9 @@ timed_test:
     # typed (optional), e.g. { algebra: 2, advanced_math: 1 }: on an adaptive plan, how many
     # of each share's questions are typed (student_produced); the rest have options. The
     # keys are keys of shares. Which difficulty they fall on is left to chance.
+    # order (optional), a list of sections or skills: on an adaptive plan, the questions are
+    # shown in that order, each part from easy to hard. Without it the whole module runs
+    # from easy to hard.
 # Score scale: sat_1600 (200-800 per section, summed), act_36 (1-36 per
 # section, composite = rounded mean of composite_domains) or percent.
 scoring:
@@ -464,7 +467,7 @@ A sheet has `title`, `about` (one paragraph on where it comes from) and `section
 | `shape` | the same with a drawing: `shape` is a key of `ShapeDrawing.descriptions` |
 | `fact` | `text` |
 | `symbols` | `rows` of `[symbol, meaning]` |
-| `table` | `headers` (up to four), `rows`, `caption`, `note` |
+| `table` | `headers` (up to four), `rows`, `caption`, `note`; with `typed`, the last column is what to type on a keyboard and is shown as it is |
 | `grid` | a large table with headings that stay in view: `corner`, `columns`, `rows` (`h`, `v`), optional `second` line of headings. Alone in its section |
 | `code` | `label`, `code`, `text` |
 | `elements` | the 118 elements |
@@ -474,8 +477,10 @@ A sheet has `title`, `about` (one paragraph on where it comes from) and `section
 
 `verified` is true only when every row was read against the exam owner's own page.
 `tools/tests/test_reference_sheets.py` fails on anything unverified once its switch
-`ALLOW_UNVERIFIED` is `False`, which it must be for a release. In `index.json`, `gives` with no
-`sheet` means the exam hands one out that the app does not have; `note` is what the student reads.
+`ALLOW_UNVERIFIED` is `False`, which it must be for a release. In `index.json`, `note` is what the
+student reads on the practice test's first page when the exam gives no sheet. The sheets change:
+compare them with College Board's page every fall (`docs/fact-checks/v320-refsheets.md` has the
+editions).
 
 ## The pipeline: generate → validate → bundle
 

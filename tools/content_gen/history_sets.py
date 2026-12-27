@@ -1,6 +1,6 @@
 """Source sets for the AP histories: a source and three questions on it.
 
-On the exam every multiple-choice question belongs to a set of three or four on a source
+On the exam multiple-choice questions typically come in sets of three or four on a source
 (docs/gap-report.md, C). The sets are in ``history_sets_apush.py``, ``history_sets_world.py``
 and ``history_sets_euro.py``, each with a list ``SETS`` of
 

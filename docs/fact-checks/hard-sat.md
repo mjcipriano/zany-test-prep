@@ -1,7 +1,8 @@
 # Hard math for the SAT suite (`hard-sat`)
 
-410 questions tagged `multistep`: SAT 192 (8 for each of 24 skills), PSAT 138 (6 for each of 23), PSAT 8/9 80
-(4 for each of 20 skills). 87 families in `hard_sat_algebra.py` (with the shared parts), `_advanced`, `_data`
+410 questions tagged `multistep`: SAT 192 (8 for each of 24 skills), PSAT 138, PSAT 8/9 80. (On 27 December 2026
+the two PSATs' lists were corrected against the framework's own pages, `v320-psat.md`: no complementary angles, rational
+exponents or factors of a cubic on the PSAT/NMSQT; the quadratic formula on both.) 87 families in `hard_sat_algebra.py` (with the shared parts), `_advanced`, `_data`
 and `_geometry`; `hard_sat.py` holds the plan of who takes what. Each question's numbers are drawn; no
 question is adapted from a real one. All settings (shops, clubs, surveys, studies) are invented.
 

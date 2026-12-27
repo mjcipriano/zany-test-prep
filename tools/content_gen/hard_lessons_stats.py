@@ -380,23 +380,23 @@ HARD = {
     ],
     "stat_regression": [
         screen("Plan: start at the point of means",
-               "Two facts build the whole line. The slope is b = r·(s_y/s_x), and the line passes through (x̄, ȳ). "
-               "For a prediction you can skip the intercept: start at ȳ, see how far x is from x̄, and add slope × "
-               "that distance.",
+               "The least-squares line always passes through (x̄, ȳ). So the two means and one more fact, the slope or "
+               "the intercept, give the whole line. For a prediction you can skip the intercept: start at ȳ, see how far "
+               "x is from x̄, and add slope × that distance.",
                ["Residual = observed − predicted. Write it with its sign, then solve for the missing part.",
                 "Slope in words: for each extra unit of x, the predicted y changes by b units.",
                 "Line drawn by eye, and residuals that climb steadily: its slope is too small. A curve: wrong model.",
                 "Trap: a residual compares a point with the line, not with the mean of y."]),
-        screen("Worked example: from summaries to a residual",
-               "For a class, hours of study have a mean of 12 and a standard deviation of 4. Exam scores have a mean of "
-               "70 and a standard deviation of 10. The correlation is 0.6. A student who studied 18 hours scored 76. "
-               "What is that student's residual?",
+        screen("Worked example: from the means to a residual",
+               "For a class, the least-squares line for exam score against hours of study crosses the y-axis at 52. The "
+               "mean number of hours is 12 and the mean score is 70. A student who studied 18 hours scored 76. What is "
+               "that student's residual?",
                ["Asked: observed − predicted. The prediction is missing.",
-                "Link: the slope comes from r and the two standard deviations."],
-               steps("1. Slope: 0.6 × 10 ÷ 4 = 1.5 points for each hour.",
+                "Link: the line passes through (0, 52) and through the point of means, (12, 70)."],
+               steps("1. Slope: (70 − 52) ÷ 12 = 1.5 points for each hour.",
                      "2. 18 hours is 18 − 12 = 6 above the mean.",
                      "3. Predicted score: 70 + 1.5 × 6 = 79.",
                      "4. Residual: 76 − 79 = −3. The student scored 3 points below the line's prediction.",
-                     "Check: 6 hours is 1.5 SDs of x. 0.6 × 1.5 = 0.9 SDs of y, or 9 points, and 70 + 9 = 79.")),
+                     "Check: from the intercept, 52 + 1.5 × 18 = 79 as well.")),
     ],
 }

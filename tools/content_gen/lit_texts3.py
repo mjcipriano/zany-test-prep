@@ -343,6 +343,39 @@ TEXTS = {
         '\n'
         'How old she looks, how worn she looks, Lily thought, and how remote. Then when she turned to William Bankes, smiling, it was as if the ship had turned and the sun had struck its sails again, and Lily thought with some amusement because she was relieved, Why does she pity him? For that was the impression she gave, when she told him that his letters were in the hall. Poor William Bankes, she seemed to be saying, as if her own weariness had been partly pitying people, and the life in her, her resolve to live again, had been stirred by pity. And it was not true, Lily thought; it was one of those misjudgments of hers that seemed to be instinctive and to arise from some need of her own rather than of other people’s. He is not in the least pitiable. He has his work, Lily said to herself. She remembered, all of a sudden as if she had found a treasure, that she too had her work. In a flash she saw her picture, and thought, Yes, I shall put the tree further in the middle; then I shall avoid that awkward space. That’s what I shall do. That’s what has been puzzling me. She took up the salt cellar and put it down again on a flower in the pattern in the tablecloth, so as to remind herself to move the tree.\n'
     ),
+    'snow': (
+        'About midnight Don Mariano awoke, startled; he had heard nothing, and yet he awoke with a sense of having been summoned to arise. He sat up and looked around, but saw nothing. The darkness of the sky had changed from inky black to a leaden hue, and the clouds hung down among the tall trees like curtains of ashy gray, draping them entirely out of view. The fires were out, and yet he did not feel cold. He thought it strange that all the fires should have burned out, when they had put on such heavy logs before going to sleep. He struck a light to look at his watch, for he had no idea what the hour might be. By the light he saw that his blankets seemed covered with flour. He brushed off the white dust, and found that snowflakes had invaded even their retreat under the shelter of oak trees.\n'
+        '\n'
+        '“There must have been some wind to blow this snow under the thick foliage of these oaks,” said he, hurriedly putting his coat and shoes on, these being the only articles of his dress he had removed, “and I did not hear it. How stealthily this enemy came upon us. I fear it will be a winding-sheet for my poor cattle.” He now proceeded to awake everybody, and a hard task it was, for the treacherous drowsiness spread over them with that snow-white coverlet was hard to shake off. But he persisted, and when he made believe he was losing his patience, then all arose, slowly, reluctantly, but they were on their feet.\n'
+        '\n'
+        '“Come on, boys, let us build fires, fires! Fires under every tree, if we have to put up barricades to keep off snow-drifts. Come on; we must drink coffee all night to keep us awake.”\n'
+        '\n'
+        'In a short time several fires were started under oak trees which had widely-spreading branches or under pines which clustered together.\n'
+        '\n'
+        'Don Mariano had a consultation with his mayordomo, and both agreed that it would be best to drive the cattle back for a few miles and wait until the snow had melted sufficiently for them to see the trails, else all might plunge unawares into hidden pitfalls and gulches covered over by snow-drifts.\n'
+        '\n'
+        '“Yes, this is our only course,” said Don Mariano, “and now we must start them up. Sleep under snow cannot be any better for cattle than it is for men. Let us have some coffee, and then we must whip up and rouse the cattle; they seem dead already; they are too quiet.”\n'
+        '\n'
+        'He was going back to the tree where he had slept, when he was met by his brother Augustin, who came to say that Victoriano wished to see him.\n'
+        '\n'
+        '“What? Still in bed?” said he, seeing Victoriano lying down. “This won’t do. Up with you, boy.”\n'
+        '\n'
+        '“Come here to me, father,” said Victoriano’s voice, very sadly. His father was quickly by his side.\n'
+        '\n'
+        '“What is the matter, my boy?” asked he.\n'
+        '\n'
+        '“Father, I cannot stand up. From my knees down I have lost all feeling, and have no control of my limbs at all.”\n'
+        '\n'
+        '“Have you rubbed them to start circulation? They are benumbed with the cold, I suppose.”\n'
+        '\n'
+        '“I have been rubbing them, but without any effect, it seems. I don’t feel pain though, nor cold either.”\n'
+        '\n'
+        'This was the saddest perplexity yet. There was nothing to be done but to wait for daylight to take Victoriano home. In the meantime, a fire was made near his bed. His limbs were wrapped in warm blankets; he drank a large cup of warm coffee and lay down to wait for the dawn of day to appear.\n'
+        '\n'
+        'As soon as all the herders had drank plenty of warm coffee, all mounted their horses, and the work of rousing the cattle began.\n'
+        '\n'
+        'The shouts of the vaqueros, bellowing of cattle and barking of dogs resounded throughout the valley, the echo repeating them from hill to hill and mountain side. In a short time everything living was in motion, and the peaceful little valley seemed the battle-ground where a fiercely contested, hand-to-hand fight was raging.\n'
+    ),
 }
 TEXTS = {k: "".join(v).rstrip("\n") for k, v in TEXTS.items()}
 
@@ -370,7 +403,7 @@ CREDITS = {
         'title': 'The Widow’s Lament in Springtime',
         'year': 1921,
         'published': 'Sour Grapes (Four Seas Company, Boston, 1921)',
-        'checked': 'https://www.ebsco.com/research-starters/literature-and-writing/widows-lament-springtime-william-carlos-williams',
+        'checked': 'https://en.wikipedia.org/wiki/Sour_Grapes_(poetry_collection)',
         'source': 'https://raw.githubusercontent.com/standardebooks/william-carlos-williams_poetry/a96340e105d1833adf81d9b7a82caf4a22f2e70c/src/epub/text/poetry.xhtml',
     },
     'sunday': {
@@ -378,7 +411,7 @@ CREDITS = {
         'title': 'Sunday Morning, parts I and II',
         'year': 1915,
         'published': 'Poetry, November 1915, in five parts; text from The New Poetry: An Anthology, ed. Harriet Monroe and Alice Corbin Henderson (Macmillan, 1917), which reprints the five-part version. In Harmonium (1923), with eight parts, these are I and VIII',
-        'checked': 'https://rpo.library.utoronto.ca/content/sunday-morning',
+        'checked': 'https://en.wikipedia.org/wiki/Sunday_Morning_(poem)',
         'source': 'https://raw.githubusercontent.com/GITenberg/The-New-Poetry-An-Anthology_65807/a62342c554262fe509682118d65a8806fb0cc9fc/65807-0.txt',
     },
     'fish': {
@@ -394,7 +427,7 @@ CREDITS = {
         'title': '“The Soft-Hearted Sioux”',
         'year': 1901,
         'published': 'Harper’s Monthly Magazine, March 1901; American Indian Stories (Hayworth, Washington, 1921), the text used',
-        'checked': 'https://libcat.library.tamu.edu/Record/in00000573571/Description',
+        'checked': 'https://en.wikipedia.org/wiki/Zitkala-Sa',
         'source': 'https://raw.githubusercontent.com/standardebooks/zitkala-sa_american-indian-stories/96057ee90972840963425fece5ce06a0ebe9597b/src/epub/text/the-softhearted-sioux.xhtml',
     },
     'kitchen': {
@@ -418,7 +451,7 @@ CREDITS = {
         'title': '“Sweat”',
         'year': 1926,
         'published': 'Fire!!, November 1926, its only number, the text used',
-        'checked': 'https://scalar.lehigh.edu/african-american-poetry-a-digital-anthology/editors-note-zora-neale-hurstons-sweat-1926',
+        'checked': 'https://www.gutenberg.org/ebooks/71448',
         'source': 'https://raw.githubusercontent.com/GITenberg/Fire-b-A-quarterly-devoted-to-the-younger-Negro-artists-Volume-1-Number-1_71448/b7dd76238b087553626c65c7ac273173d5c94afa/71448-0.txt',
     },
     'joan': {
@@ -452,5 +485,13 @@ CREDITS = {
         'published': 'Hogarth Press, London, 5 May 1927, and Harcourt, Brace, New York, 1927',
         'checked': 'https://en.wikipedia.org/wiki/To_the_Lighthouse',
         'source': 'https://raw.githubusercontent.com/standardebooks/virginia-woolf_to-the-lighthouse/cdd07910623bed8db6ae399ad8694cedf3b74b31/src/epub/text/chapter-1-17.xhtml',
+    },
+    'snow': {
+        'author': 'María Amparo Ruiz de Burton',
+        'title': 'The Squatter and the Don',
+        'year': 1885,
+        'published': 'San Francisco, 1885, as by “C. Loyal”; chapter XXXI, “A Snow Storm”',
+        'checked': 'https://en.wikipedia.org/wiki/The_Squatter_and_the_Don',
+        'source': 'https://raw.githubusercontent.com/GITenberg/The-Squatter-and-the-Don_35538/399aa6b9f1dc5d0c3cfe829eb6a864d0eb598f91/35538-0.txt',
     },
 }

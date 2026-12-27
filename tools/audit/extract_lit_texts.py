@@ -36,7 +36,7 @@ read; where a detail could not be confirmed the entry says so. The rule is for
 the United States only: several of these authors died after 1955, so their work
 is still protected in countries that count 70 years from the author's death.
 
-Third batch (lit_texts3.py, 13 texts, December 2026). FILES3 names each file at the
+Third batch (lit_texts3.py, 14 texts, December 2026). FILES3 names each file at the
 commit it was read at; `python3 extract_lit_texts.py --third` downloads what is missing
 into the folder it runs in and writes lit_texts3.py alone. The rule is the same (first
 published in 1930 or earlier) and so are the changes made to a text, with two additions:
@@ -362,6 +362,7 @@ FILES3 = {
     'joan.xhtml': _at('standardebooks/george-bernard-shaw_saint-joan', 'd0bcf9cff55bd709b780cecdfb35179575b1b52e', 'src/epub/text/scene-5.xhtml'),
     'gulliver.xhtml': _at('standardebooks/jonathan-swift_gullivers-travels', 'be4a1b631da29fda52c10348361f8916cf623d32',
                           'src/epub/text/chapter-2-7.xhtml'),
+    'squatter.txt': _at('GITenberg/The-Squatter-and-the-Don_35538', '399aa6b9f1dc5d0c3cfe829eb6a864d0eb598f91', '35538-0.txt'),
 }
 
 def single_quoted(t):
@@ -391,12 +392,12 @@ def third_batch():
         'johnson.xhtml', poem('johnson.xhtml', 'Don’t knock at my door, little child,', 'I must not give you birth!'))
     new('widow', 'William Carlos Williams', 'The Widow’s Lament in Springtime', 1921,
         'Sour Grapes (Four Seas Company, Boston, 1921)',
-        'https://www.ebsco.com/research-starters/literature-and-writing/widows-lament-springtime-william-carlos-williams',
+        'https://en.wikipedia.org/wiki/Sour_Grapes_(poetry_collection)',
         'williams.xhtml', poem('williams.xhtml', 'Sorrow is my own yard', 'and sink into the marsh near them.'))
     new('sunday', 'Wallace Stevens', 'Sunday Morning, parts I and II', 1915,
         'Poetry, November 1915, in five parts; text from The New Poetry: An Anthology, ed. Harriet Monroe and Alice Corbin '
         'Henderson (Macmillan, 1917), which reprints the five-part version. In Harmonium (1923), with eight parts, these are I and VIII',
-        'https://rpo.library.utoronto.ca/content/sunday-morning', 'newpoetry.txt',
+        'https://en.wikipedia.org/wiki/Sunday_Morning_(poem)', 'newpoetry.txt',
         re.sub(r'\n+II\n+', '\n\n', poem('newpoetry.txt', 'Complacencies of the peignoir, and late', 'Downward to darkness, on extended wings.')))
     new('fish', 'Marianne Moore', 'The Fish', 1918,
         'The Egoist, London, August 1918; Poems (The Egoist Press, London, 1921), the text used. Printings differ '
@@ -406,7 +407,7 @@ def third_batch():
     # ---- prose fiction and drama
     new('sioux', 'Zitkala-Ša', '“The Soft-Hearted Sioux”', 1901,
         'Harper’s Monthly Magazine, March 1901; American Indian Stories (Hayworth, Washington, 1921), the text used',
-        'https://libcat.library.tamu.edu/Record/in00000573571/Description', 'sioux.xhtml',
+        'https://en.wikipedia.org/wiki/Zitkala-Sa', 'sioux.xhtml',
         prose('sioux.xhtml', 'Nine winters’ snows had buried deep that night', 'when the sacred man was gone.'))
     new('kitchen', 'Anzia Yezierska', '“The Lost ‘Beautifulness’”', 1920,
         'Hungry Hearts (Houghton Mifflin, Boston and New York, 1920); an earlier magazine printing was not found',
@@ -419,7 +420,7 @@ def third_batch():
         single_quoted(no_notes(prose('mashi.txt', "The postmaster said: 'I am going away to-morrow, Ratan.'", 'Alas for the foolish human heart!'))))
     new('sweat', 'Zora Neale Hurston', '“Sweat”', 1926,
         'Fire!!, November 1926, its only number, the text used',
-        'https://scalar.lehigh.edu/african-american-poetry-a-digital-anthology/editors-note-zora-neale-hurstons-sweat-1926', 'fire.txt',
+        'https://www.gutenberg.org/ebooks/71448', 'fire.txt',
         prose('fire.txt', 'for no fuss t’night Sykes', 'indifference to all that he was or did.'))
     new('joan', 'Bernard Shaw', 'Saint Joan', 1924,
         'First acted at the Garrick Theatre, New York, 28 December 1923; printed in 1924 (Constable, London; Brentano’s, New York)',
@@ -437,6 +438,10 @@ def third_batch():
         'Hogarth Press, London, 5 May 1927, and Harcourt, Brace, New York, 1927',
         'https://en.wikipedia.org/wiki/To_the_Lighthouse', 'lighthouse.xhtml',
         prose('lighthouse.xhtml', 'But what have I done with my life?', 'remind herself to move the tree.'))
+    new('snow', 'María Amparo Ruiz de Burton', 'The Squatter and the Don', 1885,
+        'San Francisco, 1885, as by “C. Loyal”; chapter XXXI, “A Snow Storm”',
+        'https://en.wikipedia.org/wiki/The_Squatter_and_the_Don', 'squatter.txt',
+        prose('squatter.txt', 'About midnight Don Mariano awoke, startled', 'hand-to-hand fight was raging.', end_at='hand-to-hand fight was raging.'))
     write_new('LIT_TEXTS3_OUT', 'lit_texts3.py', '"""More public-domain texts for AP English Literature (third batch).\n\n'
               'Written by tools/audit/extract_lit_texts.py --third from Project Gutenberg editions (GITenberg mirrors)\n'
               'and Standard Ebooks transcriptions, so the wording is the source\'s; only line wrapping,\n'

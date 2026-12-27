@@ -8,6 +8,8 @@ answer first and builds the numbers around it, and each wrong option is the resu
 slip. ``number`` spreads the rank of the right answer among the options and turns about three
 numeric questions in ten into typed ones, a fifth of the whole.
 
+The PSAT/NMSQT takes nothing that only the SAT's column of the framework holds: no circle or radian,
+no sine and cosine of complementary angles, no rational exponent, no factor of a cubic, no study.
 The PSAT 8/9 takes only what its own column of the framework holds: no absolute value, no
 discriminant, no equation or system without a single solution, no rational or radical equation,
 no rational exponent, no graph moved, no standard deviation, no prediction from a line, no
@@ -40,10 +42,10 @@ PLAN = {
     "systems_of_equations": [(sy_count, 4, 2, 0), (sy_coefficients, 2, 2, 1), (sy_context, 2, 2, 3)],
     "word_problems": [(wp_pace, 4, 2, 2), (wp_parts, 2, 2, 1), (wp_tiers, 2, 2, 1)],
     "absolute_value": [(ab_constants, 3, 2, 0), (ab_check, 3, 2, 0), (ab_graph, 2, 2, 0)],
-    "functions": [(fn_moved, 3, 2, 0), (fn_rule, 2, 2, 2), (fn_twice, 1, 0, 0), (fn_linear, 2, 2, 2)],
-    "quadratics": [(qu_solutions, 3, 2, 0), (qu_form, 1, 1, 0), (qu_roots, 1, 1, 2), (qu_formula, 1, 0, 0), (qu_symmetry, 2, 2, 2)],
-    "exponents_radicals": [(ex_linked, 1, 1, 2), (ex_solve, 2, 2, 2), (ex_rational, 3, 2, 0), (ex_radical, 2, 1, 0)],
-    "polynomials": [(po_match, 3, 2, 2), (po_factors, 3, 2, 0), (po_identity, 2, 2, 2)],
+    "functions": [(fn_moved, 3, 2, 0), (fn_rule, 2, 2, 2), (fn_twice, 1, 0, 0), (fn_linear, 2, 3, 2)],
+    "quadratics": [(qu_solutions, 3, 2, 0), (qu_form, 1, 1, 0), (qu_roots, 1, 1, 2), (qu_formula, 1, 1, 2), (qu_symmetry, 2, 2, 2)],
+    "exponents_radicals": [(ex_linked, 1, 1, 1), (ex_solve, 2, 2, 1), (ex_rational, 3, 0, 0), (ex_radical, 2, 1, 0)],
+    "polynomials": [(po_match, 3, 3, 2), (po_factors, 3, 0, 0), (po_identity, 2, 3, 2)],
     "nonlinear_equations": [(ne_touch, 2, 1, 0), (ne_meet, 1, 1, 2), (ne_radical, 2, 1, 0), (ne_shared, 1, 1, 0), (ne_formula, 2, 1, 0), (ne_dimension, 0, 1, 2)],
     "exponential": [(ex_units, 3, 2, 0), (ex_points, 4, 3, 3), (ex_meaning, 1, 1, 1)],
     "ratios_percentages_units": [(rp_chain, 3, 2, 2), (rp_units, 3, 2, 1), (rp_groups, 2, 2, 1)],
@@ -53,13 +55,14 @@ PLAN = {
     "probability": [(pb_unknown, 3, 2, 2), (pb_groups, 3, 2, 1), (pb_overlap, 2, 2, 1)],
     "two_way_tables": [(tw_missing, 3, 2, 2), (tw_union, 3, 2, 1), (tw_rates, 2, 2, 1)],
     "scatterplots": [(sp_units, 1, 1, 2), (sp_residual, 2, 2, 0), (sp_points, 3, 2, 2), (sp_model, 2, 1, 0)],
-    # The PSAT has estimates from a sample, but no margin of error and no claims from studies.
+    # The PSAT has estimates from a sample and no claims from studies (the plain reading of a margin of
+    # error, which the papers disagree on, is in psat_math.py).
     "statistical_inference": [(si_poll, 2, 0, 0), (si_scope, 3, 0, 0), (si_samples, 1, 0, 0), (si_bounds, 2, 0, 0), (si_estimate, 0, 6, 0)],
     "area_volume": [(av_equal, 4, 2, 0), (av_scaled, 2, 2, 2), (av_border, 2, 2, 2)],
     # The framework gives circles to the SAT alone.
     "circles": [(ci_plane, 4, 0, 0), (ci_radians, 2, 0, 0), (ci_chord, 2, 0, 0)],
     "right_triangles": [(rt_theorem, 3, 2, 4), (rt_special, 3, 2, 0), (rt_altitude, 2, 2, 0)],
-    "trigonometry": [(tr_cofunction, 2, 2, 0), (tr_ratio, 3, 3, 0), (tr_height, 1, 1, 0), (tr_radian, 2, 0, 0)],
+    "trigonometry": [(tr_cofunction, 2, 0, 0), (tr_ratio, 3, 4, 0), (tr_height, 1, 2, 0), (tr_radian, 2, 0, 0)],
     "angles_polygons": [(an_parallel, 2, 1, 0), (an_triangle, 3, 2, 4), (an_similar, 2, 2, 0), (an_polygon, 1, 1, 0)],
 }
 

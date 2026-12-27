@@ -2,16 +2,13 @@
  "schema_version": 1,
  "id": "apbio",
  "title": "Biology reference",
- "about": "The AP Biology Exam gives a sheet of equations and formulas for both sections. The order and labels here are our own.",
+ "about": "The AP Biology Exam gives these equations and formulas for both sections. The order and labels here are our own.",
  "sections": [
   {
    "id": "stats",
    "title": "Statistics",
-   "verified": false,
-   "sources": [
-    "https://apcentral.collegeboard.org/media/pdf/ap-biology-equations-and-formulas-sheet.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap24-frq-biology.pdf"
-   ],
+   "verified": true,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-biology-equations-and-formulas-sheet.pdf"],
    "items": [
     {"type": "formula", "label": "Mean", "lines": [{"math": "\\bar{x} = \\frac{1}{n}Σx_i"}]},
     {
@@ -41,12 +38,23 @@
      "caption": "Chi-square critical values",
      "note": "Degrees of freedom: the number of possible outcomes minus one."
     },
-    {"type": "symbols", "rows": [["n", "sample size"], ["o", "observed count"], ["e", "expected count"]]},
+    {
+     "type": "symbols",
+     "rows": [
+      ["\\bar{x}", "sample mean"],
+      ["n", "sample size"],
+      ["s", "sample standard deviation"],
+      ["o", "observed results"],
+      ["e", "expected results"],
+      ["Σ", "add them all up"]
+     ]
+    },
     {
      "type": "symbols",
      "rows": [
       ["Mode", "the value that shows up most often"],
-      ["Median", "the middle value when the data are in order"],
+      ["Median", "the middle value: half of the data lie above it and half below"],
+      ["Mean", "all the values added up, divided by how many there are"],
       ["Range", "the largest value minus the smallest"]
      ]
     }
@@ -55,11 +63,8 @@
   {
    "id": "genes",
    "title": "Chance and genetics",
-   "verified": false,
-   "sources": [
-    "https://apcentral.collegeboard.org/media/pdf/ap-biology-equations-and-formulas-sheet.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap24-frq-biology.pdf"
-   ],
+   "verified": true,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-biology-equations-and-formulas-sheet.pdf"],
    "items": [
     {
      "type": "formula",
@@ -76,17 +81,17 @@
      "label": "Hardy-Weinberg",
      "lines": [{"math": "p + q = 1", "name": "alleles"}, {"math": "p^2 + 2pq + q^2 = 1", "name": "genotypes"}]
     },
-    {"type": "symbols", "rows": [["p", "frequency of one allele"], ["q", "frequency of the other allele"]]}
+    {
+     "type": "symbols",
+     "rows": [["p", "frequency of allele 1 in a population"], ["q", "frequency of allele 2 in a population"]]
+    }
    ]
   },
   {
    "id": "growth",
    "title": "Rates and populations",
-   "verified": false,
-   "sources": [
-    "https://apcentral.collegeboard.org/media/pdf/ap-biology-equations-and-formulas-sheet.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap24-frq-biology.pdf"
-   ],
+   "verified": true,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-biology-equations-and-formulas-sheet.pdf"],
    "items": [
     {
      "type": "formula",
@@ -102,44 +107,42 @@
      "lines": [{"math": "\\frac{dN}{dt} = r_{max}N\\paren{\\frac{K − N}{K}}"}]
     },
     {
-     "type": "formula",
-     "label": "Simpson’s diversity index",
-     "lines": [{"math": "1 − Σ\\paren{\\frac{n}{N}}^2"}],
-     "note": "Here n is the count of one species and N the count of all of them."
-    },
-    {
      "type": "symbols",
      "rows": [
+      ["dN", "change in population size"],
+      ["dt", "change in time"],
       ["N", "population size"],
       ["B", "birth rate"],
       ["D", "death rate"],
       ["K", "carrying capacity"],
       ["r_{max}", "maximum growth rate per individual"]
      ]
+    },
+    {
+     "type": "formula",
+     "label": "Simpson’s diversity index",
+     "lines": [{"math": "1 − Σ\\paren{\\frac{n}{N}}^2"}],
+     "note": "Here n is the number of organisms of one species and N the number of all species together."
     }
    ]
   },
   {
    "id": "water",
-   "title": "Water and pH",
-   "verified": false,
-   "sources": [
-    "https://apcentral.collegeboard.org/media/pdf/ap-biology-equations-and-formulas-sheet.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap24-frq-biology.pdf"
-   ],
+   "title": "Water potential",
+   "verified": true,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-biology-equations-and-formulas-sheet.pdf"],
    "items": [
-    {"type": "formula", "label": "Water potential", "lines": [{"math": "Ψ = Ψ_p + Ψ_s"}]},
-    {"type": "formula", "label": "Solute potential", "lines": [{"math": "Ψ_s = −iCRT"}]},
-    {"type": "formula", "label": "pH", "lines": [{"math": "pH = −log[H^+]"}]},
+    {"type": "formula", "label": "Water potential", "lines": [{"math": "Ψ = Ψ_P + Ψ_S"}]},
+    {"type": "formula", "label": "Solute potential", "lines": [{"math": "Ψ_S = −iCRT"}]},
     {
      "type": "symbols",
      "rows": [
-      ["Ψ_p", "pressure potential"],
-      ["Ψ_s", "solute potential"],
-      ["i", "ionization constant"],
+      ["Ψ_P", "pressure potential"],
+      ["Ψ_S", "solute potential"],
+      ["i", "ionization constant: 1.0 for sucrose, which does not ionize"],
       ["C", "molar concentration"],
-      ["R", "0.0831 L·bar/(mol·K)"],
-      ["T", "temperature in kelvins"]
+      ["R", "pressure constant, 0.0831 L·bar/(mol·K)"],
+      ["T", "temperature in kelvins, °C + 273"]
      ]
     },
     {
@@ -151,11 +154,8 @@
   {
    "id": "size",
    "title": "Surface area and volume",
-   "verified": false,
-   "sources": [
-    "https://apcentral.collegeboard.org/media/pdf/ap-biology-equations-and-formulas-sheet.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap24-frq-biology.pdf"
-   ],
+   "verified": true,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-biology-equations-and-formulas-sheet.pdf"],
    "items": [
     {
      "type": "shape",

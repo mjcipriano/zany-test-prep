@@ -213,10 +213,15 @@ class TableItem extends ReferenceItem {
     required this.rows,
     this.caption = '',
     this.note = '',
+    this.typed = false,
   });
 
   final String caption;
   final List<String> headers;
+
+  /// The last column is what to type on a keyboard ("p-hat_1"): shown as it
+  /// is, in the code face, and never read as markup.
+  final bool typed;
   final List<List<String>> rows;
   final String note;
 
@@ -225,6 +230,7 @@ class TableItem extends ReferenceItem {
     headers: asStringList(json['headers']),
     rows: [for (final r in asList(json['rows'])) asStringList(r)],
     note: asString(json['note']),
+    typed: asBool(json['typed']),
   );
 }
 

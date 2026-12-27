@@ -42,7 +42,7 @@ AP_TITLES = {
     "rational_asymptotes": "Rational Functions: Asymptotes & End Behavior",
     "rational_zeros": "Rational Functions: Zeros, Holes & Inequalities",
     "exp_log_models": "Exponential & Log Equations and Models",
-    "unit_circle_trig": "The Unit Circle, Radians & Triangles",
+    "unit_circle_trig": "The Unit Circle & Radians",
     "sinusoidal_functions": "Sinusoidal & Tangent Functions",
     "inverse_trig_equations": "Inverse Trig & Trig Equations", "trig_identities": "Trigonometric Identities",
     "function_composition_inverses": "Composition & Inverses", "trig_functions": "Trigonometric Functions",
@@ -287,11 +287,11 @@ COURSES = [
             ("period_7", "Period 7 · 1890–1945", ["apush_p7_progressive_era", "apush_p7_depression_war"]),
             ("period_8", "Period 8 · 1945–1980", ["apush_p8_cold_war", "apush_p8_rights_reform"]),
             ("period_9", "Period 9 · 1980–present", ["apush_period_9"])],
-           [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 12, "size": 3}]})],
-           "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Thirty-six of "
-           "them come in twelve sets of three, each on a source: a document, a passage by a historian, a chart or a table. "
-           "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
-           "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n",
+           [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 18, "size": 3}]})],
+           "This mirrors the multiple-choice part of the exam: 55 questions in 55 minutes. Fifty-four of them come "
+           "in eighteen sets of three, each on a source: a document, a passage by a historian, a picture, a map, a "
+           "chart or a table. One question stands alone. On the real exam the sets have three or four questions. The "
+           "short-answer and essay parts are practiced separately, from the home screen.\n",
            bank_per_tier=10, stems=True, numeric=False),
 ]
 

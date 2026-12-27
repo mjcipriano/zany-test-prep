@@ -342,11 +342,11 @@ def correlation(n, _):
 
 
 def regression(n, _):
-    mx, sx, my, sy, r, x, y = n
-    b = r * sy / sx
-    predicted = my + b * (x - mx)
-    z = (x - mx) / sx
-    return {1: [b], 2: [x - mx], 3: [predicted], 4: [y - predicted], "check": [z, r * z, r * z * sy, predicted]}
+    a, mx, my, x, y = n
+    # every least-squares line through data with these means: the intercept picks one
+    slope = next(k / 100 for k in range(-1000, 1001) if abs(my - k / 100 * mx - a) < 1e-9)
+    predicted = a + slope * x
+    return {1: [slope], 2: [x - mx], 3: [predicted], 4: [y - predicted], "check": [predicted]}
 
 
 # ------------------------------------------------------------------- macroeconomics

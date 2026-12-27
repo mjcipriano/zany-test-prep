@@ -289,9 +289,20 @@ def salt_ph():
     return [kb, kb * 0.40, math.sqrt(kb * 0.40), -math.log10(oh), 14, 14 + math.log10(oh), 7, 100 * oh / 0.40]
 
 
-def acid_in_buffer():
-    base, acid = 0.30 - 0.10, 0.30 + 0.10
-    return [base, acid, base / acid, 4.70 + math.log10(base / acid), -math.log10(0.10 / 1.0), 0.30]
+def part_titrated():
+    """Drop by drop: each 0.1 mL of NaOH turns its millimoles of HA into A⁻."""
+    start = acid = 6.00
+    base, half, ends = 0.0, None, None
+    for k in range(1, 601):
+        step = 0.1 * 0.100
+        acid, base = acid - step, base + step
+        if k == 200:
+            left, made, pka = acid, base, 4.40 - math.log10(base / acid)
+        if half is None and base >= acid - 1e-9:
+            half = k / 10
+        if acid < 1e-9:
+            ends = k / 10
+    return [start, 20.0, 0.100, made, left, made / left, 4.40, pka, ends, half, -math.log10(0.50)]
 
 
 def new_temperature():
@@ -497,7 +508,7 @@ SOLVED = {
     "solutions_spectroscopy": iron_tablet, "stoichiometry": aluminum_chloride, "reaction_types": permanganate,
     "rate_laws": initial_rates, "mechanisms_energy": lambda: [2, 4], "calorimetry": ice_needed, "enthalpy": propane,
     "equilibrium_constants": pcl5, "equilibrium_shifts": will_it_fall, "ph_weak_acids": salt_ph,
-    "buffers_titrations": acid_in_buffer, "entropy_free_energy": new_temperature, "electrochemistry": copper_and_silver,
+    "buffers_titrations": part_titrated, "entropy_free_energy": new_temperature, "electrochemistry": copper_and_silver,
     "bio_chemistry": starch, "bio_cells": flat_cell, "bio_membranes": salt_water, "bio_enzymes": mold,
     "bio_energetics": break_even, "bio_signaling": pigment, "bio_cell_cycle": to_an_egg, "bio_heredity": rare_gamete,
     "bio_expression": lost_base, "bio_regulation": lac, "bio_evolution": snails, "bio_ecology": lake_bottles,
@@ -517,7 +528,7 @@ ANSWERS = {
     "stoichiometry": ["89.9%"], "reaction_types": ["0.0720 M"], "rate_laws": ["Rate = k[A]²[B]", "1/(M²·s)"],
     "mechanisms_energy": ["rate = k₂K[NO]²[O₂]"], "calorimetry": ["47.1 g"], "enthalpy": ["444 kJ"],
     "equilibrium_constants": ["0.033", "toward PCl₅"], "equilibrium_shifts": ["MX₂ precipitates", "0.0020 M"], "ph_weak_acids": ["10.50"],
-    "buffers_titrations": ["4.40"], "entropy_free_energy": ["+10.0 kJ/mol", "450 K"], "electrochemistry": ["64 min", "21.6 g"],
+    "buffers_titrations": ["60.0 mL", "4.70"], "entropy_free_energy": ["+10.0 kJ/mol", "450 K"], "electrochemistry": ["64 min", "21.6 g"],
     "bio_chemistry": ["81,018 g/mol", "249 waters"], "bio_cells": ["3.7 times"], "bio_membranes": ["into the cell", "4.0 bars"],
     "bio_enzymes": ["W → Y → X → Z", "Y builds up"], "bio_energetics": ["16 mg", "6 hours"], "bio_signaling": ["The pigment is made"],
     "bio_cell_cycle": ["13 chromosomes", "2.5 pg"], "bio_heredity": ["= 24"], "bio_expression": ["Met–Leu–Ile"],

@@ -25,7 +25,9 @@ final _outDir = Directory('build/previews');
 final _boundaryKey = GlobalKey();
 
 /// An exam for each sheet.
-const _exams = ['sat', 'apstats', 'apphysics1', 'apchem', 'apbio', 'apcsp'];
+const _exams = [
+  'sat', 'apstats', 'apphysics1', 'apchem', 'apbio', 'apes', 'apcsp', //
+];
 
 Future<void> _shoot(WidgetTester tester, String name) async {
   await tester.pumpAndSettle();
@@ -66,20 +68,21 @@ Future<ReferenceSheet> _sheet(String examId) async {
 
 Future<void> _pick(WidgetTester tester, String section) async {
   final chip = find.byKey(Key('reference-section-$section'));
+  if (chip.evaluate().isEmpty) return;
   await tester.ensureVisible(chip);
   await tester.pumpAndSettle();
   await tester.tap(chip);
   await tester.pumpAndSettle();
 }
 
-/// The height that shows a whole section without empty space under it.
+/// The height that shows a whole section.
 double _pageHeight(WidgetTester tester) {
   final list = tester
       .stateList<ScrollableState>(find.byType(Scrollable))
       .where((s) => s.position.axis == Axis.vertical)
       .last;
   final extra = list.position.maxScrollExtent;
-  return 780 + (extra.isFinite ? extra : 0);
+  return tester.view.physicalSize.height + (extra.isFinite ? extra : 0);
 }
 
 void main() {
@@ -97,7 +100,12 @@ void main() {
         for (final s in sheet.sections) {
           await _pick(tester, s.id);
           final grid = s.items.any((i) => i is GridItem);
-          if (!grid) _height(tester, _pageHeight(tester));
+          // Twice, because the list guesses the height of what it has not
+          // built yet.
+          for (var i = 0; i < 2 && !grid; i++) {
+            _height(tester, _pageHeight(tester));
+            await tester.pumpAndSettle();
+          }
           await _shoot(tester, 'ref_${sheet.id}_${s.id}_$theme');
           _height(tester, 780);
           await tester.pumpAndSettle();

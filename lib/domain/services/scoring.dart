@@ -70,7 +70,7 @@ class ExamScoring {
   ];
 
   /// SAT section routed to the EASIER module 2: a perfect section tops out at
-  /// [satEasierCap] (the real test caps this route in the low-to-mid 600s).
+  /// [satEasierCap] (the app's own estimate).
   static const satEasierCurve = <(double, int)>[
     (0.00, 200),
     (0.10, 210),

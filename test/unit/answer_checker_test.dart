@@ -194,9 +194,9 @@ void main() {
     });
     test('what the field cannot hold is not graded, and says why', () {
       for (final (input, says) in [
-        ('3 1/2', 'as 31/2. Type 7/2 or 3.5.'),
+        ('3 1/2', 'gets no credit there. Type 7/2 or 3.5.'),
         ('-2 1/4', 'Type −9/4 or −2.25.'),
-        ('1 2/3', 'as 12/3. Type 5/3.'),
+        ('1 2/3', 'gets no credit there. Type 5/3.'),
         ('12 cm', 'without units'),
         ('x = 12', 'number only'),
         ('5, 6', 'one answer only'),

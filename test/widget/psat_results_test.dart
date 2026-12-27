@@ -49,7 +49,7 @@ void main() {
       find.text('National Merit Selection Index: about 170 (48 to 228)'),
       findsOneWidget,
     );
-    expect(find.textContaining('differs by state'), findsOneWidget);
+    expect(find.textContaining('varies from state to state'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -411,7 +411,7 @@ void main() {
     expect(math.sublist(37).every(several), isTrue);
   });
 
-  test('the AP history practice tests open with twelve sets of three', () {
+  test('the AP history practice tests open with eighteen sets of three', () {
     for (final exam in ['apush', 'apworld', 'apeuro']) {
       final bundle = realBundle(exam);
       for (final seed in [1, 2, 3]) {
@@ -421,14 +421,14 @@ void main() {
           Random(seed),
         ).buildModule(0);
         expect(module, hasLength(55), reason: exam);
-        final sets = module.sublist(0, 36);
+        final sets = module.sublist(0, 54);
         expect(sets.every((q) => q.tags.contains('source-set')), isTrue);
-        for (var i = 0; i < 36; i += 3) {
+        for (var i = 0; i < 54; i += 3) {
           final one = sets.sublist(i, i + 3);
           expect(one.map((q) => q.passageSetId).toSet(), hasLength(1));
         }
-        expect(sets.map((q) => q.passageSetId).toSet(), hasLength(12));
-        final rest = module.sublist(36);
+        expect(sets.map((q) => q.passageSetId).toSet(), hasLength(18));
+        final rest = module.sublist(54);
         expect(rest.any((q) => q.tags.contains('source-set')), isFalse);
       }
     }

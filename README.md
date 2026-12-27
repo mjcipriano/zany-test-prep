@@ -53,9 +53,9 @@ no network.
     AD–AS, the money market, loanable funds, foreign exchange); Computer Science
     Principles 14 / 42 / 1,059 (programs in the exam's pseudocode, robot-grid
     programs, reading sets and two-answer questions); European History
-    10 / 30 / 792 (with a map of the European Union's growth); English Literature 10 / 30 / 792 (21 poems and 21 passages
-    of fiction and drama, from Shakespeare to Faulkner, all in the public domain,
-    every question written by hand).
+    10 / 30 / 792 (with a map of the European Union's growth); English Literature 10 / 30 / 1,020 (29 poems and 32 passages
+    of fiction and drama, from Shakespeare to Faulkner; 56 are in the public domain and
+    five were written for the app; every question on them written by hand).
     The three histories have 24 source sets each (a document, a historian's passage, a
     chart or a table with three questions). Eight math and science courses, the SAT suite and ACT Math have
     questions of several steps that practice tests set aside as their hardest.
