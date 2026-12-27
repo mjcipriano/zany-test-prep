@@ -47,6 +47,34 @@ Future<_SlowStore> _open(WidgetTester tester, {String task = _task}) async {
 FreeResponseDraft? _stored(MemoryStore store) =>
     ProgressRepository(store).loadDrafts().get(_exam, _task);
 
+/// Android tells the app that it is going away; after this it may be killed
+/// at any time. (The states back to resumed are only for the test binding,
+/// which is shared; the screen does not store anything at those.)
+Future<void> _background(WidgetTester tester) async {
+  for (final state in [
+    AppLifecycleState.inactive,
+    AppLifecycleState.hidden,
+    AppLifecycleState.paused,
+    AppLifecycleState.hidden,
+    AppLifecycleState.inactive,
+    AppLifecycleState.resumed,
+  ]) {
+    tester.binding.handleAppLifecycleStateChanged(state);
+  }
+  await tester.idle();
+}
+
+/// The app dies without another word, and is opened again [away] later.
+Future<void> _killAndReopen(
+  WidgetTester tester,
+  MemoryStore store, {
+  Duration away = Duration.zero,
+}) async {
+  await tester.pumpWidget(const SizedBox());
+  await tester.pump(away);
+  await pumpPhone(tester, store: store, content: repositoryWithTasks());
+}
+
 void main() {
   setUpAll(() async {
     if (kRealFontsAvailable) await loadRealFonts();
@@ -71,31 +99,50 @@ void main() {
     final store = await _open(tester);
     await reveal(tester, _field);
     await tester.enterText(_field, 'Time belongs to the worker.');
-    // Android tells the app it is going away, and may then kill it.
-    for (final state in [
-      AppLifecycleState.inactive,
-      AppLifecycleState.hidden,
-      AppLifecycleState.paused,
-    ]) {
-      tester.binding.handleAppLifecycleStateChanged(state);
-    }
-    await tester.idle();
+    await _background(tester);
     expect(_stored(store)!.responses['A'], 'Time belongs to the worker.');
-    for (final state in [
-      AppLifecycleState.hidden,
-      AppLifecycleState.inactive,
-      AppLifecycleState.resumed,
-    ]) {
-      tester.binding.handleAppLifecycleStateChanged(state);
-    }
-
-    await tester.pumpWidget(const SizedBox());
-    await pumpPhone(tester, store: store, content: repositoryWithTasks());
+    await _killAndReopen(tester, store);
     await openRoute(tester, '/free-response');
     expect(find.text('In progress'), findsOneWidget);
     await tapKey(tester, 'frq-task-$_task');
     await reveal(tester, _field);
     expect(find.text('Time belongs to the worker.'), findsOneWidget);
+  });
+
+  testWidgets('the clock goes on when the app is killed on the desk', (
+    tester,
+  ) async {
+    final store = await _open(tester);
+    await tester.tap(find.byKey(const Key('frq-clock')));
+    await tester.pump(const Duration(minutes: 1));
+    await _background(tester);
+    await _killAndReopen(tester, store, away: const Duration(minutes: 8));
+    await openRoute(tester, '/free-response/$_task');
+    expect(find.text('9:00 of 12 min'), findsOneWidget);
+    await tester.pump(const Duration(minutes: 1)); // and it still runs
+    expect(find.text('10:00 of 12 min'), findsOneWidget);
+
+    // Leaving stops it, however long the student stays away.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await _killAndReopen(tester, store, away: const Duration(minutes: 30));
+    await openRoute(tester, '/free-response/$_task');
+    expect(find.text('10:00 of 12 min'), findsOneWidget);
+    await tester.pump(const Duration(minutes: 1));
+    expect(find.text('10:00 of 12 min'), findsOneWidget);
+  });
+
+  testWidgets('a clock left running overnight stops where it was', (
+    tester,
+  ) async {
+    final store = await _open(tester);
+    await tester.tap(find.byKey(const Key('frq-clock')));
+    await _background(tester); // in the first second
+    await tester.pump(const Duration(minutes: 1));
+    await _background(tester);
+    await _killAndReopen(tester, store, away: const Duration(hours: 9));
+    await openRoute(tester, '/free-response/$_task');
+    expect(find.text('1:00 of 12 min'), findsOneWidget);
   });
 
   testWidgets('a screen replaced while typing still saves', (tester) async {
