@@ -137,6 +137,9 @@ class Course:
     # come in a fixed number: lesson sizes by tier, and practice-bank size.
     tiers: Dict[str, tuple] = field(default_factory=dict)
     bank: Dict[str, int] = field(default_factory=dict)
+    # Skills whose questions and lesson come from another key of FAMILIES and TEACHING, because an
+    # exam that shares the skill's name asks for other things (sums of sequences: the ACT only).
+    sources: Dict[str, str] = field(default_factory=dict)
 
     @property
     def skills(self) -> List[str]:
@@ -145,7 +148,7 @@ class Course:
     def plan(self) -> ExamPlan:
         return ExamPlan(
             exam_id=self.id, exam_name=self.name, seed=self.seed,
-            skills=[SkillSpec(s, tiers=self.tiers.get(s, AP3), bank_per_tier=self.bank.get(s))
+            skills=[SkillSpec(s, source=self.sources.get(s), tiers=self.tiers.get(s, AP3), bank_per_tier=self.bank.get(s))
                     for s in self.skills],
             domain_slug={self.domain[0]: self.slug},
             skill_titles={**SKILL_TITLES, **AP_TITLES, **self.titles},
@@ -235,7 +238,8 @@ COURSES = [
            "Part B take several steps. Free-response tasks are practiced separately, from the home screen.\n",
            bank_per_tier=24,
            titles={"polynomials": "Polynomial Algebra", "exponential": "Exponential Functions",
-                   "sequences": "Sequences", "logarithms": "Logarithms"}),
+                   "sequences": "Sequences", "logarithms": "Logarithms"},
+           sources={"sequences": "sequences_as_functions"}),
     Course("apphysics1", "AP Physics 1", "AP Physics 1: Algebra-Based", "Mechanics, rotation & fluids", 20261204,
            ("physics", "Physics 1"), "phys",
            [("kinematics", "Unit 1 · Kinematics", ["motion_1d", "motion_2d"]),

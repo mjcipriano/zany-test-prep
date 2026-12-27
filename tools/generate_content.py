@@ -73,7 +73,7 @@ def load_families() -> dict:
         table = getattr(mod, "FAMILIES", None)
         tables.append(table if table else _legacy_table(mod, legacy))
     for name in ("math_act", "rw_act", "science_gen", "gaps_gen", "typed_gen", "calc_gen", "calc_bc", "calc_topics", "precalc_topics",
-                 "precalc_gen", "physics_gen", "chem_gen", "apush_gen", "stats_gen", "psych_gen", "hug_gen", "gov_gen", "world_gen", "bio_gen", "lang_gen", "env_gen", "macro_gen", "micro_gen", "csp_gen", "euro_gen", "lit_gen"):
+                 "precalc_sequences", "precalc_gen", "physics_gen", "chem_gen", "apush_gen", "stats_gen", "psych_gen", "hug_gen", "gov_gen", "world_gen", "bio_gen", "lang_gen", "env_gen", "macro_gen", "micro_gen", "csp_gen", "euro_gen", "lit_gen"):
         try:
             mod = __import__(f"content_gen.{name}", fromlist=["FAMILIES"])
         except ImportError:
@@ -89,7 +89,8 @@ def load_teaching() -> dict:
                        ("teaching_rw_act", "TEACHING_ACT"),
                        ("teaching_science", "TEACHING_SCIENCE"),
                        ("teaching_ap", "TEACHING_AP"),
-                       ("teaching_ap2", "TEACHING_AP2")):
+                       ("teaching_ap2", "TEACHING_AP2"),
+                       ("precalc_sequences", "TEACHING")):
         try:
             mod = __import__(f"content_gen.{name}", fromlist=[attr])
         except ImportError:
@@ -285,7 +286,8 @@ class Builder:
                 if self.plan.exam_id in ap_data.load() and spec.skill in ap_data.SCREENS:
                     title, body, points = ap_data.SCREENS[spec.skill]
                     added.append({"title": title, "body": body, "key_points": list(points)})
-                tcard = hard_lessons.for_tier(self.teaching[spec.skill], spec.skill, diff, self.hard_screens, added)
+                card = self.teaching.get(spec.family_key if spec.kind == "family" else spec.skill) or self.teaching[spec.skill]
+                tcard = hard_lessons.for_tier(card, spec.skill, diff, self.hard_screens, added)
                 tcard["title"] = f"{tcard['title']} ({DIFF_LABEL[diff]})"
                 lesson = {
                     "lesson_id": lid, "exam_id": self.plan.exam_id,

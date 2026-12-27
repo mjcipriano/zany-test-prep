@@ -36,16 +36,30 @@ Representations, Communication and Reasoning (course at a glance, search result 
 
 ## Taught although the course description does not ask for it
 
-- `sequences`, third screen: sums of arithmetic and geometric sequences. The course description's topics (as read
-  for `docs/gaps/apprecalc.md`) do not include them, but 15 of the 40 hard questions of this skill ask for one, and
-  only the medium and easy lessons show the formulas. If those questions go, the screen should go too.
-- `unit_circle_trig` keeps its law of cosines on the first screen for the same reason.
+- `unit_circle_trig` keeps its law of cosines on the first screen, because the bank of this skill asks
+  for it (`tf_triangle_laws`).
+
+## Sequences: what Topic 2.1 asks (second round, 27 December 2026)
+
+The course drew its `sequences` questions from the ACT's families: 15 of 40 hard questions asked for a sum and others for
+a term of a recursive rule. `docs/gaps/apprecalc.md` lists sums and two-term recursive rules as outside the course; the
+other recursive rules, which are neither arithmetic nor geometric, went with them. The skill now has its own families
+and card (`tools/content_gen/precalc_sequences.py`); the ACT keeps its own.
+
+| Used in the families and the card | Source | Result |
+|---|---|---|
+| A sequence is a function of whole numbers, and its graph is a set of separate points | Fiveable's guide to Topic 2.1 (whole numbers); Flipped Math words the learning objective with natural numbers | search result only, and the two differ. The questions say which n are meant, or name the terms, so neither reading changes a key |
+| aₙ = aₖ + d(n − k), and the same from any term of a geometric sequence | UWorld's study document for 2.1 (`PRECAL-2.1-First-Edition.pdf`) | search result only; an identity, and the test checks it |
+| Equal differences mean arithmetic, equal ratios mean geometric | Fiveable and Varsity Tutors pages on 2.1 | search result only; a definition |
+
+The College Board's own text of Topic 2.1 was not found in a search result. Its clarification document changes
+2.1.B.3; the new wording was not seen.
 
 ## Real-world claims
 
-None that needs a source. The tanks, soup, drone, vine, pendulum, garage and drug are invented, and nothing is
+None that needs a source. The tanks, soup, drone, vine, garage and drug are invented, and nothing is
 stated about real ones. Speeds, sizes and prices were chosen to be possible (a drone descending at 5 m/s, soup at
-90°C, a pendulum swing of 48 cm).
+90°C).
 
 ## Numbers
 
@@ -57,6 +71,7 @@ formulas and numbers in the bodies and key points are checked as well.
 ## Problems in existing content
 
 - `teaching_ap.py`, curve_analysis: "Optimisation ... optimise" is now "Optimization ... optimize".
-- Seen in the bank, not changed: "1eˣ + 1x·eˣ" and "−5eˣ + −5x·eˣ" (`dv_transcendental`), "1 liters" (`ia_accumulation`),
-  "r = 1sec θ" (`pp_convert`), "(1√2, 7π/4)" (`pf_points`), "the 23th term" (`sq_*`), "after 1 years" (`ex_compound`),
-  "How many subscribers to a newsletter will there be" (`ex_value`).
+- "1eˣ", "+ −5x·eˣ", "1 liters per hour", "r = 1sec θ", "1√2", "the 23th term", "after 1 years", "How many
+  subscribers to a newsletter will there be": fixed in the generators in the second round, with the same slips in
+  the other modules. `tools/audit/text_faults.py` counts them, and `tools/tests/test_text_faults.py` fails when a
+  family makes one.
