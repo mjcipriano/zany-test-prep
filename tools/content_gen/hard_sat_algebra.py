@@ -303,7 +303,7 @@ def li_context(rng, d):
         b = a + (p - q) * (n - 1) + off           # equal at n − 1 when off is 0
         return number(rng, f"{place} offers two plans. Plan A costs ${a} to join and ${p} for each {unit}. Plan B costs ${b} to join and ${q} for each {unit}. What is the least number of {units} for which plan B costs less than plan A?", n,
                       [(n - 1, "At this number the plans cost the same, and plan B has to cost less." if off == 0 else "Plan A is still the cheaper one here."), (n + 1, "Plan B already costs less one sooner."), (math.ceil(F(b, p - q)), f"This leaves out the ${a} that plan A costs to join."), (math.ceil(F(b - a, p)), f"The gap closes by ${p - q} each time, not by ${p}."), (math.ceil(F(b - a, q)), f"Plan A costs ${p} each time as well, so plan B gains only ${p - q}.")],
-                      f"Plan B costs less when {b} + {q}n < {a} + {p}n, so {p - q}n > {b - a} and n > {cents((b - a) / (p - q))}. The least whole number is {n}.", pos=True)
+                      f"Plan B costs less when {b} + {q}n < {a} + {p}n, so {coef(p - q, 'n')} > {b - a}{'' if p - q == 1 else f' and n > {cents((b - a) / (p - q))}'}. The least whole number is {n}.", pos=True)
     n, target = rng.choice((5, 6)), rng.randint(82, 93)
     scores = [rng.randint(68, 98) for _ in range(n - 2)]
     x = n * target - sum(scores) - 100

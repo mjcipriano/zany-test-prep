@@ -6,7 +6,7 @@ from fractions import Fraction as F
 
 from .hard_sat_algebra import dec, need, number, nz, par, percent, show, two, words
 from .math_gen import _lin as lin
-from .util import term
+from .util import count, term
 
 _TRIPLES = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (9, 40, 41)]
 
@@ -333,7 +333,7 @@ def tr_height(rng, d):
         top, low, (on, what) = int(D * x), int(D * y), rng.choice(_TALL)
         return number(rng, f"From a point on level ground {D} feet from the base, the top of {on} is seen at an angle A above the ground, and the bottom of the {what} at an angle B above the ground. If tan A = {show(x)} and tan B = {show(y)}, how many feet tall is the {what}?", top - low,
                       [(top, f"This is the height of the top of the {what} above the ground."), (low, f"This is the height of the bottom of the {what} above the ground."), (top + low, "This adds the two heights."), (D / y - D / x, "The tangent is the height divided by the distance along the ground, so multiply the distance by it."), (D, "This is the distance along the ground."), (abs(D - top), "This compares the height of the top with the distance along the ground."), (abs(D - low), f"This compares the height of the bottom of the {what} with the distance along the ground.")],
-                      f"The top is {D} × {show(x)} = {top} feet above the ground, and the bottom is {D} × {show(y)} = {low} feet. The {what} is {top} − {low} = {top - low} feet tall.", pos=True, whole=True)
+                      f"The top is {D} × {show(x)} = {top} feet above the ground, and the bottom is {D} × {show(y)} = {low} feet. The {what} is {top} − {low} = {count(top - low, 'feet')} tall.", pos=True, whole=True)
     high, far = int(D * x), D * x / y
     need(far.denominator == 1 and far - D < 400)
     far = int(far)
