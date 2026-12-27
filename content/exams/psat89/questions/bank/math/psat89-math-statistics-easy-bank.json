@@ -9,68 +9,40 @@
     "lesson_id": "psat89-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data about games. How many games are represented in the table in total?",
+    "prompt": "The mean of four numbers is 13. Three of the numbers are 8, 20, 8. What is the fourth number?",
     "choices": [
       {
         "id": "A",
-        "text": "18",
+        "text": "16",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "That is one frequency, not the total."
+        "text": "13",
+        "rationale": "That is the mean itself, not the missing number."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "Add the frequencies, not the values."
+        "text": "52",
+        "rationale": "That is the total of all four; subtract the three shown."
       },
       {
         "id": "D",
-        "text": "43",
-        "rationale": "That is the total of all the values, not the number of games."
+        "text": "36",
+        "rationale": "That is the sum of the three known numbers."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Add the frequencies: 4 + 4 + 9 + 1 = 18.",
-    "estimated_time_seconds": 80,
+    "explanation": "The four numbers total 13×4 = 52; 52 − 36 = 16.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "table",
-      "family:st_frequency_table"
+      "mean",
+      "family:st_missing_value"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Goals scored",
-          "Number of games"
-        ],
-        "rows": [
-          [
-            "1",
-            "4"
-          ],
-          [
-            "2",
-            "4"
-          ],
-          [
-            "3",
-            "9"
-          ],
-          [
-            "4",
-            "1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=18"
+    "answer_verification": "missing=16"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0002",
@@ -84,38 +56,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "The ages, in years, of 6 trees were 33, 18, 18, 21, 14, and 34. What is the mean of these values?",
+    "prompt": "The mean of four numbers is 7. Three of the numbers are 6, 8, 8. What is the fourth number?",
     "answer": {
       "type": "numeric",
-      "value": 23,
+      "value": 6,
       "accepted": [
-        "23"
+        "6"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 138,
-          "note": "This is the sum. Divide it by 6."
+          "value": 7.333333333333333,
+          "note": "The mean of the three shown isn't the missing value."
         },
         {
-          "value": 19.5,
-          "note": "This is the median, the middle value."
+          "value": 7,
+          "note": "That is the mean itself, not the missing number."
         },
         {
-          "value": 27.6,
-          "note": "There are 6 values, not 5."
+          "value": 28,
+          "note": "That is the total of all four; subtract the three shown."
+        },
+        {
+          "value": 22,
+          "note": "That is the sum of the three known numbers."
         }
       ]
     },
-    "explanation": "Add the values and divide by how many there are: 138/6 = 23.",
-    "estimated_time_seconds": 75,
+    "explanation": "The four numbers total 7×4 = 28; 28 − 22 = 6.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "data",
+      "statistics",
       "mean",
       "grid-in",
-      "family:ty_mean_table"
+      "family:ty_st_missing_value"
     ],
-    "answer_verification": "answer=23"
+    "answer_verification": "missing=6"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0003",
@@ -129,38 +105,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "What is the median of the data set 11, 5, 7, 25, 14?",
+    "prompt": "The data set 23, 26, 28, 32, 33, 37, 45 has mean 32 and median 32. If the value 90 is added to the set, which statistic changes by more?",
     "choices": [
       {
         "id": "A",
-        "text": "62/5",
-        "rationale": "This is the mean, not the median."
+        "text": "The median, which increases from 32 to 65/2.",
+        "rationale": "The median moves only to 65/2; the mean moves to 157/4."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "This is the range, not the median."
-      },
-      {
-        "id": "C",
-        "text": "11",
+        "text": "The mean, which increases from 32 to 157/4.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "Neither changes, because one value cannot affect a summary statistic.",
+        "rationale": "Every value affects the mean."
+      },
+      {
         "id": "D",
-        "text": "5",
-        "rationale": "The median is the middle value of the ordered data, not the smallest."
+        "text": "Both change by the same amount.",
+        "rationale": "The mean is pulled by the outlier much more than the median."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Order the data: 5, 7, 11, 14, 25. The middle value is 11.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "New mean = (224 + 90)/8 = 157/4; new median = 65/2. The mean changes far more.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "median",
-      "family:st_center_list"
+      "outlier",
+      "family:st_outlier_effect"
     ],
-    "answer_verification": "median=11"
+    "answer_verification": "mean 32->157/4, median 32->65/2"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0004",
@@ -174,38 +150,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "spread",
-    "prompt": "The scores on a quiz were 23, 17, 11, 19, 27, 45, 12. What is the range of the scores?",
+    "prompt": "What is the range of the data set 8, 6, 14, 35, 14, 7?",
     "choices": [
       {
         "id": "A",
-        "text": "45",
-        "rationale": "This is the greatest value, not the range."
+        "text": "41",
+        "rationale": "Subtract the least from the greatest; don't add."
       },
       {
         "id": "B",
-        "text": "19",
-        "rationale": "This is the median, not the range."
+        "text": "35",
+        "rationale": "This is the greatest value, not the range."
       },
       {
         "id": "C",
-        "text": "34",
-        "rationale": "Correct."
+        "text": "14",
+        "rationale": "This is the mean, not the range."
       },
       {
         "id": "D",
-        "text": "22",
-        "rationale": "This is the mean, not the range."
+        "text": "29",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Range = greatest − least = 45 − 11 = 34.",
+    "correct_choice": "D",
+    "explanation": "Range = greatest − least = 35 − 6 = 29.",
     "estimated_time_seconds": 65,
     "tags": [
       "statistics",
       "range",
       "family:st_spread"
     ],
-    "answer_verification": "range=34"
+    "answer_verification": "range=29"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0005",
@@ -217,68 +193,41 @@
     "lesson_id": "psat89-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data about readers. How many readers are represented in the table in total?",
+    "prompt": "The mean of the data set 5, 7, 8, 17, 23 is 12. If 1 is added to every value, what is the new mean?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Add the frequencies, not the values."
+        "text": "12",
+        "rationale": "The mean shifts by the same amount as the data."
       },
       {
         "id": "B",
-        "text": "26",
-        "rationale": "Correct."
+        "text": "61/5",
+        "rationale": "Every value increases by 1, so the mean does too (not by 1/5)."
       },
       {
         "id": "C",
-        "text": "40",
-        "rationale": "That is the total of all the values, not the number of readers."
+        "text": "13",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "That is one frequency, not the total."
+        "text": "12.33",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Add the frequencies: 8 + 5 + 4 + 9 = 26.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Adding 1 to every value adds 1 to the mean: 12 + 1 = 13.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "table",
-      "family:st_frequency_table"
+      "mean",
+      "change",
+      "family:st_change_effect"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Books read",
-          "Number of readers"
-        ],
-        "rows": [
-          [
-            "0",
-            "8"
-          ],
-          [
-            "1",
-            "5"
-          ],
-          [
-            "2",
-            "4"
-          ],
-          [
-            "3",
-            "9"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=26"
+    "answer_verification": "val=13"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0006",
@@ -292,38 +241,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The daily high temperatures, in °F, over 5 days were 15, 22, 7, 6, 15. What was the median high temperature?",
+    "prompt": "The mean of four numbers is 15. Three of the numbers are 29, 3, 5. What is the fourth number?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "This is the range, not the median."
+        "text": "15",
+        "rationale": "That is the mean itself, not the missing number."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "The median is the middle value of the ordered data, not the smallest."
+        "text": "23",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "13",
-        "rationale": "This is the mean, not the median."
+        "text": "60",
+        "rationale": "That is the total of all four; subtract the three shown."
       },
       {
         "id": "D",
-        "text": "15",
-        "rationale": "Correct."
+        "text": "37",
+        "rationale": "That is the sum of the three known numbers."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Order the data: 6, 7, 15, 15, 22. The middle value is 15.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "The four numbers total 15×4 = 60; 60 − 37 = 23.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "median",
-      "family:st_center_list"
+      "mean",
+      "family:st_missing_value"
     ],
-    "answer_verification": "median=15"
+    "answer_verification": "missing=23"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0007",
@@ -337,23 +286,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "What is the mean of the data set 2, 3, 14, 11, 20?",
+    "prompt": "The ages, in years, of 5 trees were 14, 9, 7, 11, and 34. What is the mean of these values?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 15,
       "accepted": [
-        "10"
+        "15"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 75,
+          "note": "This is the sum. Divide it by 5."
+        },
+        {
+          "value": 11,
+          "note": "This is the median, the middle value."
+        },
+        {
+          "value": 18.75,
+          "note": "There are 5 values, not 4."
+        }
+      ]
     },
-    "explanation": "50 ÷ 5 = 10.",
-    "estimated_time_seconds": 80,
+    "explanation": "Add the values and divide by how many there are: 75/5 = 15.",
+    "estimated_time_seconds": 75,
     "tags": [
-      "statistics",
+      "data",
+      "mean",
       "grid-in",
-      "family:st_gridin"
+      "family:ty_mean_table"
     ],
-    "answer_verification": "val=10"
+    "answer_verification": "answer=15"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0008",
@@ -366,39 +330,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 20. Three of the numbers are 2, 25, 27. What is the fourth number?",
+    "subskill": "spread",
+    "prompt": "What is the range of the data set 31, 26, 38, 13, 31, 24?",
     "choices": [
       {
         "id": "A",
-        "text": "26",
-        "rationale": "Correct."
+        "text": "31",
+        "rationale": "This is the median, not the range."
       },
       {
         "id": "B",
-        "text": "14",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "163/6",
+        "rationale": "This is the mean, not the range."
       },
       {
         "id": "C",
-        "text": "18",
-        "rationale": "The mean of the three shown isn't the missing value."
+        "text": "38",
+        "rationale": "This is the greatest value, not the range."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "That is the mean itself, not the missing number."
+        "text": "25",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The four numbers total 20×4 = 80; 80 − 54 = 26.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Range = greatest − least = 38 − 13 = 25.",
+    "estimated_time_seconds": 65,
     "tags": [
       "statistics",
-      "mean",
-      "family:st_missing_value"
+      "range",
+      "family:st_spread"
     ],
-    "answer_verification": "missing=26"
+    "answer_verification": "range=25"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0009",
@@ -410,68 +374,41 @@
     "lesson_id": "psat89-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data about games. How many games are represented in the table in total?",
+    "prompt": "The mean of the data set 5, 7, 10, 14, 24 is 12. If 4 is added to every value, what is the new mean?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Add the frequencies, not the values."
+        "text": "12",
+        "rationale": "The mean shifts by the same amount as the data."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "That is one frequency, not the total."
+        "text": "64/5",
+        "rationale": "Every value increases by 4, so the mean does too (not by 4/5)."
       },
       {
         "id": "C",
-        "text": "43",
-        "rationale": "That is the total of all the values, not the number of games."
+        "text": "16",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "19",
-        "rationale": "Correct."
+        "text": "48",
+        "rationale": "The values are shifted, not multiplied."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Add the frequencies: 7 + 4 + 4 + 4 = 19.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Adding 4 to every value adds 4 to the mean: 12 + 4 = 16.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "table",
-      "family:st_frequency_table"
+      "mean",
+      "change",
+      "family:st_change_effect"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Goals scored",
-          "Number of games"
-        ],
-        "rows": [
-          [
-            "1",
-            "7"
-          ],
-          [
-            "2",
-            "4"
-          ],
-          [
-            "3",
-            "4"
-          ],
-          [
-            "4",
-            "4"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=19"
+    "answer_verification": "val=16"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0010",
@@ -484,43 +421,24 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "spread",
-    "prompt": "What is the range of the data set 45, 10, 13, 32, 31?",
+    "subskill": "mean_median_mode",
+    "prompt": "What is the mean of the data set 2, 11, 23, 8, 26?",
     "answer": {
       "type": "numeric",
-      "value": 35,
+      "value": 14,
       "accepted": [
-        "35"
+        "14"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 45,
-          "note": "This is the greatest value, not the range."
-        },
-        {
-          "value": 31,
-          "note": "This is the median, not the range."
-        },
-        {
-          "value": 26.2,
-          "note": "This is the mean, not the range."
-        },
-        {
-          "value": 55,
-          "note": "Subtract the least from the greatest; don't add."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Range = greatest − least = 45 − 10 = 35.",
-    "estimated_time_seconds": 65,
+    "explanation": "70 ÷ 5 = 14.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "range",
       "grid-in",
-      "family:ty_st_spread"
+      "family:st_gridin"
     ],
-    "answer_verification": "range=35"
+    "answer_verification": "val=14"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0011",
@@ -534,38 +452,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 18. Three of the numbers are 24, 5, 18. What is the fourth number?",
+    "prompt": "The mean of four numbers is 17. Three of the numbers are 25, 24, 7. What is the fourth number?",
     "choices": [
       {
         "id": "A",
-        "text": "25",
-        "rationale": "Correct."
+        "text": "56",
+        "rationale": "That is the sum of the three known numbers."
       },
       {
         "id": "B",
-        "text": "18",
+        "text": "17",
         "rationale": "That is the mean itself, not the missing number."
       },
       {
         "id": "C",
-        "text": "47",
-        "rationale": "That is the sum of the three known numbers."
+        "text": "12",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "72",
+        "text": "68",
         "rationale": "That is the total of all four; subtract the three shown."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The four numbers total 18×4 = 72; 72 − 47 = 25.",
+    "correct_choice": "C",
+    "explanation": "The four numbers total 17×4 = 68; 68 − 56 = 12.",
     "estimated_time_seconds": 90,
     "tags": [
       "statistics",
       "mean",
       "family:st_missing_value"
     ],
-    "answer_verification": "missing=25"
+    "answer_verification": "missing=12"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0012",
@@ -578,39 +496,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "A sample of 5 packages had weights, in pounds, of 29, 8, 18, 9, 21. What is the mean weight?",
+    "subskill": "spread",
+    "prompt": "What is the range of the data set 19, 7, 34, 5, 35?",
     "choices": [
       {
         "id": "A",
-        "text": "18",
-        "rationale": "This is the median, not the mean."
-      },
-      {
-        "id": "B",
-        "text": "21",
-        "rationale": "This is the range, not the mean."
-      },
-      {
-        "id": "C",
-        "text": "17",
+        "text": "30",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "35",
+        "rationale": "This is the greatest value, not the range."
+      },
+      {
+        "id": "C",
+        "text": "19",
+        "rationale": "This is the median, not the range."
+      },
+      {
         "id": "D",
-        "text": "85",
-        "rationale": "This is the sum; divide by the count."
+        "text": "20",
+        "rationale": "This is the mean, not the range."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Mean = sum ÷ count = 85 ÷ 5 = 17.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "Range = greatest − least = 35 − 5 = 30.",
+    "estimated_time_seconds": 65,
     "tags": [
       "statistics",
-      "mean",
-      "family:st_center_list"
+      "range",
+      "family:st_spread"
     ],
-    "answer_verification": "mean=17"
+    "answer_verification": "range=30"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0013",
@@ -624,38 +542,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "What is the mean (average) of the data set 12, 7, 16, 14, 11?",
+    "prompt": "The mean of four numbers is 15. Three of the numbers are 22, 24, 13. What is the fourth number?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "15",
+        "rationale": "That is the mean itself, not the missing number."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "This is the range, not the mean."
+        "text": "59",
+        "rationale": "That is the sum of the three known numbers."
       },
       {
         "id": "C",
-        "text": "60",
-        "rationale": "This is the sum; divide by the count."
+        "text": "1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "13",
-        "rationale": "Recheck the sum before dividing."
+        "text": "60",
+        "rationale": "That is the total of all four; subtract the three shown."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Mean = sum ÷ count = 60 ÷ 5 = 12.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "The four numbers total 15×4 = 60; 60 − 59 = 1.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
       "mean",
-      "family:st_center_list"
+      "family:st_missing_value"
     ],
-    "answer_verification": "mean=12"
+    "answer_verification": "missing=1"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0014",
@@ -668,39 +586,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 15, 15, 23, 31, 34, 35, 36 has mean 27 and median 31. If the value 69 is added to the set, which statistic changes by more?",
+    "subskill": "spread",
+    "prompt": "The scores on a quiz were 10, 25, 13, 27, 3, 24, 22. What is the range of the scores?",
     "choices": [
       {
         "id": "A",
-        "text": "Neither changes, because one value cannot affect a summary statistic.",
-        "rationale": "Every value affects the mean."
+        "text": "124/7",
+        "rationale": "This is the mean, not the range."
       },
       {
         "id": "B",
-        "text": "The median, which increases from 31 to 65/2.",
-        "rationale": "The median moves only to 65/2; the mean moves to 129/4."
+        "text": "27",
+        "rationale": "This is the greatest value, not the range."
       },
       {
         "id": "C",
-        "text": "Both change by the same amount.",
-        "rationale": "The mean is pulled by the outlier much more than the median."
+        "text": "22",
+        "rationale": "This is the median, not the range."
       },
       {
         "id": "D",
-        "text": "The mean, which increases from 27 to 129/4.",
+        "text": "24",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "New mean = (189 + 69)/8 = 129/4; new median = 65/2. The mean changes far more.",
-    "estimated_time_seconds": 85,
+    "explanation": "Range = greatest − least = 27 − 3 = 24.",
+    "estimated_time_seconds": 65,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_outlier_effect"
+      "range",
+      "family:st_spread"
     ],
-    "answer_verification": "mean 27->129/4, median 31->65/2"
+    "answer_verification": "range=24"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0015",
@@ -713,39 +631,43 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "The lengths, in minutes, of 5 phone calls were 13, 35, 35, 9, and 3. What is the mean of these values?",
+    "subskill": "spread",
+    "prompt": "What is the range of the data set 12, 5, 25, 22, 43, 11, 40?",
     "answer": {
       "type": "numeric",
-      "value": 19,
+      "value": 38,
       "accepted": [
-        "19"
+        "38"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 95,
-          "note": "This is the sum. Divide it by 5."
+          "value": 22.571428571428573,
+          "note": "This is the mean, not the range."
         },
         {
-          "value": 13,
-          "note": "This is the median, the middle value."
+          "value": 22,
+          "note": "This is the median, not the range."
         },
         {
-          "value": 23.75,
-          "note": "There are 5 values, not 4."
+          "value": 43,
+          "note": "This is the greatest value, not the range."
+        },
+        {
+          "value": 48,
+          "note": "Subtract the least from the greatest; don't add."
         }
       ]
     },
-    "explanation": "Add the values and divide by how many there are: 95/5 = 19.",
-    "estimated_time_seconds": 75,
+    "explanation": "Range = greatest − least = 43 − 5 = 38.",
+    "estimated_time_seconds": 65,
     "tags": [
-      "data",
-      "mean",
+      "statistics",
+      "range",
       "grid-in",
-      "family:ty_mean_table"
+      "family:ty_st_spread"
     ],
-    "answer_verification": "answer=19"
+    "answer_verification": "range=38"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0016",
@@ -759,38 +681,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The data set 14, 23, 24, 29, 30 has mean 24 and median 24. If the value 93 is added to the set, which statistic changes by more?",
+    "prompt": "The mean of four numbers is 19. Three of the numbers are 11, 29, 25. What is the fourth number?",
     "choices": [
       {
         "id": "A",
-        "text": "The median, which increases from 24 to 53/2.",
-        "rationale": "The median moves only to 53/2; the mean moves to 71/2."
+        "text": "65",
+        "rationale": "That is the sum of the three known numbers."
       },
       {
         "id": "B",
-        "text": "Neither changes, because one value cannot affect a summary statistic.",
-        "rationale": "Every value affects the mean."
+        "text": "76",
+        "rationale": "That is the total of all four; subtract the three shown."
       },
       {
         "id": "C",
-        "text": "The mean, which increases from 24 to 71/2.",
+        "text": "11",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Both change by the same amount.",
-        "rationale": "The mean is pulled by the outlier much more than the median."
+        "text": "19",
+        "rationale": "That is the mean itself, not the missing number."
       }
     ],
     "correct_choice": "C",
-    "explanation": "New mean = (120 + 93)/6 = 71/2; new median = 53/2. The mean changes far more.",
-    "estimated_time_seconds": 85,
+    "explanation": "The four numbers total 19×4 = 76; 76 − 65 = 11.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_outlier_effect"
+      "mean",
+      "family:st_missing_value"
     ],
-    "answer_verification": "mean 24->71/2, median 24->53/2"
+    "answer_verification": "missing=11"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0017",
@@ -804,39 +726,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The mean of the data set 6, 23, 25, 26, 40 is 24. If 7 is added to every value, what is the new mean?",
+    "prompt": "The daily high temperatures, in °F, over 5 days were 11, 4, 24, 13, 17. What was the median high temperature?",
     "choices": [
       {
         "id": "A",
-        "text": "127/5",
-        "rationale": "Every value increases by 7, so the mean does too (not by 7/5)."
+        "text": "13",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "168",
-        "rationale": "The values are shifted, not multiplied."
+        "text": "69/5",
+        "rationale": "This is the mean, not the median."
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "The mean shifts by the same amount as the data."
+        "text": "20",
+        "rationale": "This is the range, not the median."
       },
       {
         "id": "D",
-        "text": "31",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "The median is the middle value of the ordered data, not the smallest."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Adding 7 to every value adds 7 to the mean: 24 + 7 = 31.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Order the data: 4, 11, 13, 17, 24. The middle value is 13.",
+    "estimated_time_seconds": 75,
     "tags": [
       "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
+      "median",
+      "family:st_center_list"
     ],
-    "answer_verification": "val=31"
+    "answer_verification": "median=13"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0018",
@@ -850,38 +771,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "The numbers of goals 6 teams scored in a season were 15, 10, 11, 8, 24, and 34. What is the mean of these values?",
+    "prompt": "The mean of four numbers is 19. Three of the numbers are 12, 21, 13. What is the fourth number?",
     "answer": {
       "type": "numeric",
-      "value": 17,
+      "value": 30,
       "accepted": [
-        "17"
+        "30"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 102,
-          "note": "This is the sum. Divide it by 6."
+          "value": 19,
+          "note": "That is the mean itself, not the missing number."
         },
         {
-          "value": 13,
-          "note": "This is the median, the middle value."
+          "value": 46,
+          "note": "That is the sum of the three known numbers."
         },
         {
-          "value": 20.4,
-          "note": "There are 6 values, not 5."
+          "value": 15.333333333333334,
+          "note": "The mean of the three shown isn't the missing value."
+        },
+        {
+          "value": 76,
+          "note": "That is the total of all four; subtract the three shown."
         }
       ]
     },
-    "explanation": "Add the values and divide by how many there are: 102/6 = 17.",
-    "estimated_time_seconds": 75,
+    "explanation": "The four numbers total 19×4 = 76; 76 − 46 = 30.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "data",
+      "statistics",
       "mean",
       "grid-in",
-      "family:ty_mean_table"
+      "family:ty_st_missing_value"
     ],
-    "answer_verification": "answer=17"
+    "answer_verification": "missing=30"
   },
   {
     "question_id": "psat89-math-statistics-easy-b0019",
@@ -894,38 +819,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 16. Three of the numbers are 19, 21, 19. What is the fourth number?",
+    "subskill": "spread",
+    "prompt": "What is the range of the data set 23, 26, 10, 39, 41, 40?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "39",
+        "rationale": "This is the median, not the range."
       },
       {
         "id": "B",
-        "text": "59",
-        "rationale": "That is the sum of the three known numbers."
+        "text": "41",
+        "rationale": "This is the greatest value, not the range."
       },
       {
         "id": "C",
-        "text": "16",
-        "rationale": "That is the mean itself, not the missing number."
+        "text": "179/6",
+        "rationale": "This is the mean, not the range."
       },
       {
         "id": "D",
-        "text": "64",
-        "rationale": "That is the total of all four; subtract the three shown."
+        "text": "31",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The four numbers total 16×4 = 64; 64 − 59 = 5.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Range = greatest − least = 41 − 10 = 31.",
+    "estimated_time_seconds": 65,
     "tags": [
       "statistics",
-      "mean",
-      "family:st_missing_value"
+      "range",
+      "family:st_spread"
     ],
-    "answer_verification": "missing=5"
+    "answer_verification": "range=31"
   }
 ]

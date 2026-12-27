@@ -15,15 +15,15 @@ no network.
   at onboarding and
   switch any time by tapping the exam name in the Home title, or in Settings
   (XP, streaks and rewards carry across; each exam
-  keeps its own path). AP practice is multiple choice only, laid out by course
+  keeps its own path). AP practice is laid out by course
   unit and, within each unit, by the topics a class works through in order (Calculus
   AB Unit 1 is estimating limits, limit algebra, continuity, then limits at
   infinity), with a 1–5 estimate from the multiple-choice section.
 - **Content:** every question is original and generated from a library of
   **question families** — many distinct forms per skill, mixed within each lesson
   so nothing feels like one template with new numbers.
-  - SAT: 126 lessons, 33,888 questions
-    (18,432 Math, 15,456 Reading & Writing, 591 of them on a short text of their own).
+  - SAT: 126 lessons, 33,389 questions
+    (18,432 Math, a quarter of them typed answers, and 14,957 Reading & Writing).
   - ACT: 156 lessons, 24,328 questions
     (6,703 English, 15,438 Math, 615 Reading incl.
     15 ACT-length passage sets, 1,572 Science), with 4-choice Math and NO CHANGE-style English.
@@ -40,29 +40,33 @@ no network.
     (the five-unit course examined from May 2027, with histograms, box plots,
     normal curves, scatterplots and residual plots to read); Physics 1
     17 / 51 / 1,692 (with motion graphs, free-body diagrams and lab data);
-    Chemistry 19 / 57 / 1,822; Biology 12 / 36 / 1,129; U.S. History 16 / 48 / 1,128 (with a map of the states in 1861);
-    World History 15 / 45 / 1,120; U.S. Government 10 / 30 / 867; Psychology
+    Chemistry 19 / 57 / 1,822; Biology 12 / 36 / 1,129; U.S. History 16 / 48 / 1,218;
+    World History 15 / 45 / 1,210; U.S. Government 10 / 30 / 867; Psychology
     13 / 39 / 1,149; Human Geography 11 / 33 / 954 (with maps to read: an invented
     country in Unit 1, real states and the organizations they belong to in
-    Unit 4); English Language 10 / 30 / 396
-    (nine nonfiction passages and six student drafts, every question written by
-    hand); Environmental Science 12 / 36 / 914 (with data tables, graphs and
+    Unit 4); English Language 11 / 33 / 636
+    (21 nonfiction passages and 15 student drafts, twelve and nine of them of the exam's
+    length, every question written by hand); Environmental Science 12 / 36 / 914 (with data tables, graphs and
     diagrams to read: food webs, matter cycles, soil and atmosphere layers);
     Macroeconomics 11 / 33 / 907 and Microeconomics 11 / 33 / 904 (with
     graphs to read: supply and demand, monopoly, production possibilities,
     AD–AS, the money market, loanable funds, foreign exchange); Computer Science
     Principles 14 / 42 / 1,059 (programs in the exam's pseudocode, robot-grid
     programs, reading sets and two-answer questions); European History
-    10 / 30 / 792 (with a map of the European Union's growth); English Literature 10 / 30 / 1,020 (29 poems and 32 passages
+    10 / 30 / 882; English Literature 10 / 30 / 1,020 (29 poems and 32 passages
     of fiction and drama, from Shakespeare to Faulkner; 56 are in the public domain and
     five were written for the app; every question on them written by hand).
-    The three histories have 24 source sets each (a document, a historian's passage, a
-    chart or a table with three questions). Eight math and science courses, the SAT suite and ACT Math have
+    The three histories have 54 source sets each (a document, a historian's passage, a
+    picture, a map, a chart or a table with three questions), and a practice test is made of them.
+    In every AP course the hard lessons teach how to plan a problem of several steps. Eight math and science courses, the SAT suite and ACT Math have
     questions of several steps that practice tests set aside as their hardest.
   - **Free response:** 100 tasks across all nineteen AP courses (document-based questions,
     essays, long and short problems, investigations), each with the exam's point structure
     as a checklist and a model answer. The student marks the work; the app does not grade
     writing.
+  - **Reference sheets** for the exams that give one (SAT and PSAT Math, AP Statistics, Physics 1,
+    Chemistry with a periodic table, Biology, Computer Science Principles, Environmental Science),
+    compared with the official ones and open during lessons, tests and free response.
   - No copyrighted College Board or ACT, Inc. material.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"
   picks and Smart practice that adapts difficulty, per-question lesson resume, an

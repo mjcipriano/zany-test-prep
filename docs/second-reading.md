@@ -60,6 +60,24 @@ beside their scoring guides: two wrong values, five false or contradictory state
 answers and about a dozen rows that refused correct work were fixed
 (`docs/fact-checks/frq-*.md`).
 
+## v3.20.0
+
+Read in the same way, each set by a session that had not written it, before its doubts were fixed.
+
+| Set | Questions | Agree with the key | Doubts that led to a change |
+|---|---|---|---|
+| AP Literature, 18 texts | 216 | 216 | 26 questions reworded; the changed ones read again, 26 of 26 |
+| AP Literature, one more text | 12 | 12 | none |
+| AP Language, passages, drafts, audience | 240 | 240 | 87 questions touched, among them a poll of caption users quoted as a poll of all adults; read again, 87 of 87, nine more wordings |
+| PSAT and PSAT 8/9 short texts | 115 | 115 | 41 questions reworded or moved; read again, 41 of 41 |
+| AP U.S. History source sets | 90 | 90 | listed in `docs/fact-checks/v320-hist-us.md` |
+| AP European History source sets | 90 | 90 | listed in `docs/fact-checks/v320-hist-eu.md` |
+| AP World History source sets | 90 | 90 | listed in `docs/fact-checks/v320-hist-world.md` |
+| The three histories, questions changed after that | 82 | 82 | none |
+
+Samples of generated questions were also worked without the key: 42 of 42 grammar items and 30 of
+30 typed math items agree.
+
 ## Limits
 
 - One reader, once. The reader was a new Claude session that had not seen the keys, and

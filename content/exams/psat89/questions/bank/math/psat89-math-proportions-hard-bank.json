@@ -10,39 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "If (x − 9)/9 = 24/8, what is the value of x?",
+    "subskill": "scaling",
+    "prompt": "A trip takes 7 hours at an average speed of 63 miles per hour. How many hours would the same trip take at an average speed of 49 miles per hour?",
     "choices": [
       {
         "id": "A",
-        "text": "35",
-        "rationale": "Arithmetic slip in the division."
+        "text": "441",
+        "rationale": "That is the distance, not the time."
       },
       {
         "id": "B",
-        "text": "36",
+        "text": "9",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "18",
-        "rationale": "Move −9 to the other side with the opposite sign."
+        "text": "21",
+        "rationale": "Inverse proportion is multiplicative."
       },
       {
         "id": "D",
-        "text": "27",
-        "rationale": "That is x − 9; add 9."
+        "text": "49/9",
+        "rationale": "Faster means less time; the proportion is inverted."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Cross-multiply: 8(x − 9) = 9·24 = 216, so x − 9 = 27 and x = 36.",
-    "estimated_time_seconds": 85,
+    "explanation": "Distance = 63×7 = 441 miles; at 49 mph the time is 441/49 = 9 hours.",
+    "estimated_time_seconds": 95,
     "tags": [
       "proportion",
-      "solve",
-      "family:pr_solve"
+      "inverse",
+      "family:pr_inverse"
     ],
-    "answer_verification": "x=36"
+    "answer_verification": "val=9"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0002",
@@ -55,24 +55,44 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "direct_proportion",
-    "prompt": "6 identical tickets cost $54. How much, in dollars, do 7 of the same tickets cost?",
+    "subskill": "scaling",
+    "prompt": "A car gets 33 miles per gallon. Gasoline costs $3.10 per gallon. How much does the gasoline for a 330-mile trip cost, in dollars?",
     "answer": {
       "type": "numeric",
-      "value": 63,
+      "value": 31,
       "accepted": [
-        "63"
+        "31"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 34.1,
+          "note": "Off by one gallon."
+        },
+        {
+          "value": 102.3,
+          "note": "Use the gallons for the trip, not the miles per gallon."
+        },
+        {
+          "value": 1023,
+          "note": "Convert miles to gallons before pricing."
+        },
+        {
+          "value": 10,
+          "note": "That is the number of gallons, not the cost."
+        }
+      ]
     },
-    "explanation": "Each ticket is $9; 7 × 9 = 63.",
-    "estimated_time_seconds": 75,
+    "explanation": "Gallons needed: 330 ÷ 33 = 10; cost = 10 × $3.10 = $31.",
+    "estimated_time_seconds": 95,
     "tags": [
       "proportion",
+      "rate",
+      "fuel",
       "grid-in",
-      "family:pr_gridin"
+      "family:ty_pr_fuel"
     ],
-    "answer_verification": "val=63"
+    "answer_verification": "cost=31"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0003",
@@ -84,40 +104,41 @@
     "lesson_id": "psat89-math-proportions-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "If 4/8 = 16/x, what is the value of x?",
+    "question_type": "multi_step_math",
+    "subskill": "scaling",
+    "prompt": "A car gets 37 miles per gallon. Gasoline costs $3.80 per gallon. How much does the gasoline for a 518-mile trip cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "Scale multiplicatively."
+        "text": "$1,968.40",
+        "rationale": "Convert miles to gallons before pricing."
       },
       {
         "id": "B",
-        "text": "128",
-        "rationale": "That is 4x; divide by 4."
-      },
-      {
-        "id": "C",
-        "text": "32",
+        "text": "$53.20",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "$14",
+        "rationale": "That is the number of gallons, not the cost."
+      },
+      {
         "id": "D",
-        "text": "8",
-        "rationale": "x is in the denominator here; cross-multiply carefully."
+        "text": "$140.60",
+        "rationale": "Use the gallons for the trip, not the miles per gallon."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Cross-multiply: 4x = 8·16 = 128, so x = 32.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "B",
+    "explanation": "Gallons needed: 518 ÷ 37 = 14; cost = 14 × $3.80 = $53.20.",
+    "estimated_time_seconds": 95,
     "tags": [
       "proportion",
-      "solve",
-      "family:pr_solve"
+      "rate",
+      "fuel",
+      "family:pr_fuel"
     ],
-    "answer_verification": "x=32"
+    "answer_verification": "cost=266/5"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0004",
@@ -130,39 +151,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "If (x − 1)/9 = 30/6, what is the value of x?",
+    "subskill": "scaling",
+    "prompt": "A trip takes 5 hours at an average speed of 32 miles per hour. How many hours would the same trip take at an average speed of 40 miles per hour?",
     "choices": [
       {
         "id": "A",
-        "text": "44",
-        "rationale": "Move −1 to the other side with the opposite sign."
+        "text": "−3",
+        "rationale": "Inverse proportion is multiplicative."
       },
       {
         "id": "B",
-        "text": "46",
-        "rationale": "Correct."
+        "text": "25/4",
+        "rationale": "Faster means less time; the proportion is inverted."
       },
       {
         "id": "C",
-        "text": "49",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "160",
+        "rationale": "That is the distance, not the time."
       },
       {
         "id": "D",
-        "text": "45",
-        "rationale": "That is x − 1; add 1."
+        "text": "4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Cross-multiply: 6(x − 1) = 9·30 = 270, so x − 1 = 45 and x = 46.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Distance = 32×5 = 160 miles; at 40 mph the time is 160/40 = 4 hours.",
+    "estimated_time_seconds": 95,
     "tags": [
       "proportion",
-      "solve",
-      "family:pr_solve"
+      "inverse",
+      "family:pr_inverse"
     ],
-    "answer_verification": "x=46"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0005",
@@ -176,38 +197,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "scaling",
-    "prompt": "It takes 5 painters 8 hours to paint a house. Working at the same rate, how many hours would it take 4 painters?",
+    "prompt": "It takes 5 painters 96 hours to paint a house. Working at the same rate, how many hours would it take 12 painters?",
     "choices": [
       {
         "id": "A",
         "text": "40",
-        "rationale": "That is total painter-hours, not the time for 4 painters."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "This ignores the change in the number of painters."
-      },
-      {
-        "id": "C",
-        "text": "10",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "480",
+        "rationale": "That is total painter-hours, not the time for 12 painters."
+      },
+      {
+        "id": "C",
+        "text": "96",
+        "rationale": "This ignores the change in the number of painters."
+      },
+      {
         "id": "D",
-        "text": "32/5",
+        "text": "1152/5",
         "rationale": "More painters means less time; this scales the wrong way."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Total work = 5×8 = 40 painter-hours; ÷ 4 painters = 10 hours.",
+    "correct_choice": "A",
+    "explanation": "Total work = 5×96 = 480 painter-hours; ÷ 12 painters = 40 hours.",
     "estimated_time_seconds": 95,
     "tags": [
       "proportion",
       "inverse",
       "family:pr_inverse"
     ],
-    "answer_verification": "val=10"
+    "answer_verification": "val=40"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0006",
@@ -221,31 +242,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "scaling",
-    "prompt": "A car gets 19 miles per gallon. Gasoline costs $4.50 per gallon. How much does the gasoline for a 114-mile trip cost, in dollars?",
+    "prompt": "A car gets 20 miles per gallon. Gasoline costs $3.80 per gallon. How much does the gasoline for a 360-mile trip cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "$6",
+        "text": "$18",
         "rationale": "That is the number of gallons, not the cost."
       },
       {
         "id": "B",
-        "text": "$513",
+        "text": "$1,368",
         "rationale": "Convert miles to gallons before pricing."
       },
       {
         "id": "C",
-        "text": "$85.50",
+        "text": "$76",
         "rationale": "Use the gallons for the trip, not the miles per gallon."
       },
       {
         "id": "D",
-        "text": "$27",
+        "text": "$68.40",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Gallons needed: 114 ÷ 19 = 6; cost = 6 × $4.50 = $27.",
+    "explanation": "Gallons needed: 360 ÷ 20 = 18; cost = 18 × $3.80 = $68.40.",
     "estimated_time_seconds": 95,
     "tags": [
       "proportion",
@@ -253,7 +274,7 @@
       "fuel",
       "family:pr_fuel"
     ],
-    "answer_verification": "cost=27"
+    "answer_verification": "cost=342/5"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0007",
@@ -267,23 +288,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "direct_proportion",
-    "prompt": "It takes 5 workers 18 hours to complete a job. At the same rate, how many hours would 9 workers take?",
+    "prompt": "The quantity y is directly proportional to x. When x = 20, y = 20. What is the value of y when x = 25?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 25,
       "accepted": [
-        "10"
+        "25"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1,
+          "note": "That is the constant of proportionality; multiply it by the new x."
+        },
+        {
+          "value": 16,
+          "note": "That is an inverse-proportion computation."
+        }
+      ]
     },
-    "explanation": "5 × 18 = 90 worker-hours; ÷ 9 = 10.",
-    "estimated_time_seconds": 75,
+    "explanation": "y = kx with k = 20/20 = 1; y = 1·25 = 25.",
+    "estimated_time_seconds": 90,
     "tags": [
       "proportion",
+      "rate",
       "grid-in",
-      "family:pr_gridin"
+      "family:ty_pr_direct"
     ],
-    "answer_verification": "val=10"
+    "answer_verification": "val=25"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0008",
@@ -296,39 +328,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "What value of x makes 9/9 and 36/x equal?",
+    "subskill": "scaling",
+    "prompt": "A recipe that serves 6 people calls for 3/4 cup of flour. How many cups of flour are needed to serve 9 people?",
     "choices": [
       {
         "id": "A",
-        "text": "27",
-        "rationale": "Arithmetic slip; recheck."
+        "text": "27/4",
+        "rationale": "Divide by the original number of servings first."
       },
       {
         "id": "B",
-        "text": "324",
-        "rationale": "That is 9x; divide by 9."
+        "text": "9/8",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "42",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "15/4",
+        "rationale": "Scale multiplicatively, not by adding the extra servings."
       },
       {
         "id": "D",
-        "text": "36",
-        "rationale": "Correct."
+        "text": "1/2",
+        "rationale": "The recipe is scaled up, not down."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Cross-multiply: 9x = 9·36 = 324, so x = 36.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "B",
+    "explanation": "The recipe is scaled by 9/6 = 3/2; 3/4 × 3/2 = 9/8 cups.",
+    "estimated_time_seconds": 75,
     "tags": [
       "proportion",
-      "solve",
-      "family:pr_solve"
+      "recipe",
+      "family:pr_recipe"
     ],
-    "answer_verification": "x=36"
+    "answer_verification": "val=9/8"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0009",
@@ -342,38 +374,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "direct_proportion",
-    "prompt": "If 1/6 = 6/x, what is the value of x?",
+    "prompt": "If 4/10 = 32/x, what is the value of x?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "Scale multiplicatively."
-      },
-      {
-        "id": "B",
-        "text": "36",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1",
+        "text": "64/5",
         "rationale": "x is in the denominator here; cross-multiply carefully."
       },
       {
+        "id": "B",
+        "text": "38",
+        "rationale": "Scale multiplicatively."
+      },
+      {
+        "id": "C",
+        "text": "80",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "30",
-        "rationale": "Arithmetic slip; recheck."
+        "text": "320",
+        "rationale": "That is 4x; divide by 4."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Cross-multiply: x = 6·6 = 36, so x = 36.",
+    "correct_choice": "C",
+    "explanation": "Cross-multiply: 4x = 10·32 = 320, so x = 80.",
     "estimated_time_seconds": 70,
     "tags": [
       "proportion",
       "solve",
       "family:pr_solve"
     ],
-    "answer_verification": "x=36"
+    "answer_verification": "x=80"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0010",
@@ -387,39 +419,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "scaling",
-    "prompt": "A generator uses 6 gallons of fuel every 2 hours. It starts with a full 50-gallon tank and runs for 12 hours. How many gallons of fuel remain?",
+    "prompt": "A trip takes 4 hours at an average speed of 55 miles per hour. How many hours would the same trip take at an average speed of 44 miles per hour?",
     "answer": {
       "type": "numeric",
-      "value": 14,
+      "value": 5,
       "accepted": [
-        "14"
+        "5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 36,
-          "note": "That is the fuel used, not what remains."
+          "value": 3.2,
+          "note": "Faster means less time; the proportion is inverted."
         },
         {
-          "value": 46,
-          "note": "The rate is 6 gallons per 2 hours, not the reverse."
+          "value": 220,
+          "note": "That is the distance, not the time."
         },
         {
-          "value": -22,
-          "note": "Divide by 2 hours per 6 gallons."
+          "value": 15,
+          "note": "Inverse proportion is multiplicative."
         }
       ]
     },
-    "explanation": "Fuel used: 6/2 × 12 = 36 gallons; remaining = 50 − 36 = 14.",
-    "estimated_time_seconds": 100,
+    "explanation": "Distance = 55×4 = 220 miles; at 44 mph the time is 220/44 = 5 hours.",
+    "estimated_time_seconds": 95,
     "tags": [
       "proportion",
-      "rate",
-      "fuel",
+      "inverse",
       "grid-in",
-      "family:ty_pr_fuel"
+      "family:ty_pr_inverse"
     ],
-    "answer_verification": "left=14"
+    "answer_verification": "val=5"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0011",
@@ -432,39 +463,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "6 notebooks cost $12. At the same rate, how much do 19 notebooks cost, in dollars?",
+    "subskill": "scaling",
+    "prompt": "It takes 4 painters 20 hours to paint a house. Working at the same rate, how many hours would it take 10 painters?",
     "choices": [
       {
         "id": "A",
-        "text": "38",
-        "rationale": "Correct."
+        "text": "20",
+        "rationale": "This ignores the change in the number of painters."
       },
       {
         "id": "B",
-        "text": "26",
-        "rationale": "This prices only the extra items."
+        "text": "8",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "25",
-        "rationale": "Each extra item costs the unit price, not $1."
+        "text": "50",
+        "rationale": "More painters means less time; this scales the wrong way."
       },
       {
         "id": "D",
-        "text": "228",
-        "rationale": "Divide by 6 to get the unit price first."
+        "text": "80",
+        "rationale": "That is total painter-hours, not the time for 10 painters."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Unit price = 12 ÷ 6 = $2; 19 × 2 = $38.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Total work = 4×20 = 80 painter-hours; ÷ 10 painters = 8 hours.",
+    "estimated_time_seconds": 95,
     "tags": [
       "proportion",
-      "rate",
-      "family:pr_direct"
+      "inverse",
+      "family:pr_inverse"
     ],
-    "answer_verification": "val=38"
+    "answer_verification": "val=8"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0012",
@@ -477,39 +508,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "What value of x makes 4/9 and 12/x equal?",
+    "subskill": "scaling",
+    "prompt": "A recipe that serves 8 people calls for 3/2 cups of oats. How many cups of oats are needed to serve 24 people?",
     "choices": [
       {
         "id": "A",
-        "text": "27",
-        "rationale": "Correct."
+        "text": "36",
+        "rationale": "Divide by the original number of servings first."
       },
       {
         "id": "B",
-        "text": "17",
-        "rationale": "Scale multiplicatively."
+        "text": "35/2",
+        "rationale": "Scale multiplicatively, not by adding the extra servings."
       },
       {
         "id": "C",
-        "text": "108",
-        "rationale": "That is 4x; divide by 4."
+        "text": "1/2",
+        "rationale": "The recipe is scaled up, not down."
       },
       {
         "id": "D",
-        "text": "16/3",
-        "rationale": "x is in the denominator here; cross-multiply carefully."
+        "text": "9/2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Cross-multiply: 4x = 9·12 = 108, so x = 27.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "D",
+    "explanation": "The recipe is scaled by 24/8 = 3; 3/2 × 3 = 9/2 cups.",
+    "estimated_time_seconds": 75,
     "tags": [
       "proportion",
-      "solve",
-      "family:pr_solve"
+      "recipe",
+      "family:pr_recipe"
     ],
-    "answer_verification": "x=27"
+    "answer_verification": "val=9/2"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0013",
@@ -521,40 +552,40 @@
     "lesson_id": "psat89-math-proportions-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "scaling",
-    "prompt": "A 70-liter solution is 25% acid. How many liters of pure acid must be added to make the solution 50% acid?",
+    "question_type": "multiple_choice",
+    "subskill": "direct_proportion",
+    "prompt": "If (x − 6)/4 = 16/4, what is the value of x?",
     "choices": [
       {
         "id": "A",
-        "text": "35",
-        "rationale": "Correct."
+        "text": "21",
+        "rationale": "Arithmetic slip in the division."
       },
       {
         "id": "B",
-        "text": "35/2",
-        "rationale": "The added acid also increases the total volume."
+        "text": "10",
+        "rationale": "Move −6 to the other side with the opposite sign."
       },
       {
         "id": "C",
-        "text": "37",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "16",
+        "rationale": "That is x − 6; add 6."
       },
       {
         "id": "D",
-        "text": "105",
-        "rationale": "That is the new total volume, not the amount added."
+        "text": "22",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Acid: 25% of 70 = 17.5 L. Adding x liters: (17.5 + x)/(70 + x) = 50/100, so x = 35.",
-    "estimated_time_seconds": 110,
+    "correct_choice": "D",
+    "explanation": "Cross-multiply: 4(x − 6) = 4·16 = 64, so x − 6 = 16 and x = 22.",
+    "estimated_time_seconds": 85,
     "tags": [
       "proportion",
-      "mixture",
-      "family:pr_recipe"
+      "solve",
+      "family:pr_solve"
     ],
-    "answer_verification": "x=35"
+    "answer_verification": "x=22"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0014",
@@ -567,39 +598,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "What value of x makes 7/9 and 63/x equal?",
+    "subskill": "scaling",
+    "prompt": "It takes 6 painters 24 hours to paint a house. Working at the same rate, how many hours would it take 8 painters?",
     "choices": [
       {
         "id": "A",
-        "text": "65",
-        "rationale": "Scale multiplicatively."
-      },
-      {
-        "id": "B",
-        "text": "49",
-        "rationale": "x is in the denominator here; cross-multiply carefully."
-      },
-      {
-        "id": "C",
-        "text": "81",
+        "text": "18",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "144",
+        "rationale": "That is total painter-hours, not the time for 8 painters."
+      },
+      {
+        "id": "C",
+        "text": "24",
+        "rationale": "This ignores the change in the number of painters."
+      },
+      {
         "id": "D",
-        "text": "567",
-        "rationale": "That is 7x; divide by 7."
+        "text": "32",
+        "rationale": "More painters means less time; this scales the wrong way."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Cross-multiply: 7x = 9·63 = 567, so x = 81.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "A",
+    "explanation": "Total work = 6×24 = 144 painter-hours; ÷ 8 painters = 18 hours.",
+    "estimated_time_seconds": 95,
     "tags": [
       "proportion",
-      "solve",
-      "family:pr_solve"
+      "inverse",
+      "family:pr_inverse"
     ],
-    "answer_verification": "x=81"
+    "answer_verification": "val=18"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0015",
@@ -613,42 +644,45 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "scaling",
-    "prompt": "It takes 5 painters 24 hours to paint a house. Working at the same rate, how many hours would it take 6 painters?",
+    "prompt": "A car gets 43 miles per gallon. Gasoline costs $3.80 per gallon. How much does the gasoline for a 688-mile trip cost, in dollars?",
     "answer": {
       "type": "numeric",
-      "value": 20,
+      "value": 60.8,
       "accepted": [
-        "20"
+        "60.80",
+        "304/5",
+        "60.8"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 23,
-          "note": "Inverse proportion is multiplicative, not additive."
+          "value": 16,
+          "note": "That is the number of gallons, not the cost."
         },
         {
-          "value": 24,
-          "note": "This ignores the change in the number of painters."
+          "value": 64.6,
+          "note": "Off by one gallon."
         },
         {
-          "value": 120,
-          "note": "That is total painter-hours, not the time for 6 painters."
+          "value": 2614.4,
+          "note": "Convert miles to gallons before pricing."
         },
         {
-          "value": 28.8,
-          "note": "More painters means less time; this scales the wrong way."
+          "value": 163.4,
+          "note": "Use the gallons for the trip, not the miles per gallon."
         }
       ]
     },
-    "explanation": "Total work = 5×24 = 120 painter-hours; ÷ 6 painters = 20 hours.",
+    "explanation": "Gallons needed: 688 ÷ 43 = 16; cost = 16 × $3.80 = $60.80.",
     "estimated_time_seconds": 95,
     "tags": [
       "proportion",
-      "inverse",
+      "rate",
+      "fuel",
       "grid-in",
-      "family:ty_pr_inverse"
+      "family:ty_pr_fuel"
     ],
-    "answer_verification": "val=20"
+    "answer_verification": "cost=304/5"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0016",
@@ -660,40 +694,40 @@
     "lesson_id": "psat89-math-proportions-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "The quantity y is directly proportional to x. When x = 12, y = 54. What is the value of y when x = 2?",
+    "question_type": "multi_step_math",
+    "subskill": "scaling",
+    "prompt": "A 20-liter solution is 30% acid. How many liters of pure acid must be added to make the solution 60% acid?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "35",
+        "rationale": "That is the new total volume, not the amount added."
       },
       {
         "id": "B",
-        "text": "44",
-        "rationale": "Proportional change is multiplicative, not additive."
+        "text": "15",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "9/2",
-        "rationale": "That is the constant of proportionality; multiply it by the new x."
+        "text": "6",
+        "rationale": "The added acid also increases the total volume."
       },
       {
         "id": "D",
-        "text": "4/9",
-        "rationale": "Direct proportion: y/x is constant, so y₂ = y₁·(x₂/x₁)."
+        "text": "10",
+        "rationale": "The denominator should be 100 − 60."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "y = kx with k = 54/12 = 9/2; y = 9/2·2 = 9.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Acid: 30% of 20 = 6 L. Adding x liters: (6 + x)/(20 + x) = 60/100, so x = 15.",
+    "estimated_time_seconds": 110,
     "tags": [
       "proportion",
-      "rate",
-      "family:pr_direct"
+      "mixture",
+      "family:pr_recipe"
     ],
-    "answer_verification": "val=9"
+    "answer_verification": "x=15"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0017",
@@ -707,38 +741,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "scaling",
-    "prompt": "A recipe that serves 8 people calls for 2 cups of milk. How many cups of milk are needed to serve 28 people?",
+    "prompt": "A recipe that serves 2 people calls for 5/2 cups of oats. How many cups of oats are needed to serve 1 person?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "Scale down when serving fewer people."
       },
       {
         "id": "B",
-        "text": "4/7",
-        "rationale": "The recipe is scaled up, not down."
+        "text": "5/2",
+        "rationale": "Divide by the original number of servings first."
       },
       {
         "id": "C",
-        "text": "22",
+        "text": "3/2",
         "rationale": "Scale multiplicatively, not by adding the extra servings."
       },
       {
         "id": "D",
-        "text": "56",
-        "rationale": "Divide by the original number of servings first."
+        "text": "5/4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The recipe is scaled by 28/8 = 7/2; 2 × 7/2 = 7 cups.",
+    "correct_choice": "D",
+    "explanation": "The recipe is scaled by 1/2 = 1/2; 5/2 × 1/2 = 5/4 cups.",
     "estimated_time_seconds": 75,
     "tags": [
       "proportion",
       "recipe",
       "family:pr_recipe"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "val=5/4"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0018",
@@ -751,24 +785,43 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "direct_proportion",
-    "prompt": "4 identical tickets cost $48. How much, in dollars, do 9 of the same tickets cost?",
+    "subskill": "scaling",
+    "prompt": "It takes 2 painters 54 hours to paint a house. Working at the same rate, how many hours would it take 9 painters?",
     "answer": {
       "type": "numeric",
-      "value": 108,
+      "value": 12,
       "accepted": [
-        "108"
+        "12"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 54,
+          "note": "This ignores the change in the number of painters."
+        },
+        {
+          "value": 243,
+          "note": "More painters means less time; this scales the wrong way."
+        },
+        {
+          "value": 108,
+          "note": "That is total painter-hours, not the time for 9 painters."
+        },
+        {
+          "value": 47,
+          "note": "Inverse proportion is multiplicative, not additive."
+        }
+      ]
     },
-    "explanation": "Each ticket is $12; 9 × 12 = 108.",
-    "estimated_time_seconds": 75,
+    "explanation": "Total work = 2×54 = 108 painter-hours; ÷ 9 painters = 12 hours.",
+    "estimated_time_seconds": 95,
     "tags": [
       "proportion",
+      "inverse",
       "grid-in",
-      "family:pr_gridin"
+      "family:ty_pr_inverse"
     ],
-    "answer_verification": "val=108"
+    "answer_verification": "val=12"
   },
   {
     "question_id": "psat89-math-proportions-hard-b0019",
@@ -780,39 +833,40 @@
     "lesson_id": "psat89-math-proportions-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "scaling",
-    "prompt": "A trip takes 4 hours at an average speed of 34 miles per hour. How many hours would the same trip take at an average speed of 68 miles per hour?",
+    "prompt": "A generator uses 7 gallons of fuel every 8 hours. It starts with a full 82-gallon tank and runs for 88 hours. How many gallons of fuel remain?",
     "choices": [
       {
         "id": "A",
-        "text": "−30",
-        "rationale": "Inverse proportion is multiplicative."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Faster means less time; the proportion is inverted."
-      },
-      {
-        "id": "C",
-        "text": "2",
+        "text": "5",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−534",
+        "rationale": "Divide by 8 hours per 7 gallons."
+      },
+      {
+        "id": "C",
+        "text": "−18",
+        "rationale": "The rate is 7 gallons per 8 hours, not the reverse."
+      },
+      {
         "id": "D",
-        "text": "136",
-        "rationale": "That is the distance, not the time."
+        "text": "77",
+        "rationale": "That is the fuel used, not what remains."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Distance = 34×4 = 136 miles; at 68 mph the time is 136/68 = 2 hours.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "Fuel used: 7/8 × 88 = 77 gallons; remaining = 82 − 77 = 5.",
+    "estimated_time_seconds": 100,
     "tags": [
       "proportion",
-      "inverse",
-      "family:pr_inverse"
+      "rate",
+      "fuel",
+      "family:pr_fuel"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "left=5"
   }
 ]

@@ -472,39 +472,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the third quartile of the data set 38, 53, 10, 2, 25, 40, 5, 12?",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of 40 students of a college, 32 work part time. The college has 960 students in all. Based on the sample, about how many of them work part time?",
     "choices": [
       {
         "id": "A",
-        "text": "15/2",
-        "rationale": "That is the first quartile."
+        "text": "30",
+        "rationale": "Multiply the population by the share of the sample; do not divide by the count."
       },
       {
         "id": "B",
-        "text": "53",
-        "rationale": "That is the minimum/maximum, not a quartile."
+        "text": "192",
+        "rationale": "That is the estimate for those who do not."
       },
       {
         "id": "C",
-        "text": "37/2",
-        "rationale": "That is the median (second quartile)."
+        "text": "768",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "39",
-        "rationale": "Correct."
+        "text": "32",
+        "rationale": "That is the count in the sample; scale it up to the population."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Order the data: 2, 5, 10, 12, 25, 38, 40, 53. The median is 37/2; the third quartile is the median of the upper half: 39.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "32/40 of 960 is 768.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "quartiles",
-      "family:st_quartiles"
+      "sample",
+      "family:ps_count"
     ],
-    "answer_verification": "q1=15/2,q3=39"
+    "answer_verification": "768"
   },
   {
     "question_id": "psat-math-statistics-easy-q11",
@@ -518,34 +518,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 14. Three of the numbers are 13, 7, 29. What is the fourth number?",
+    "prompt": "The mean of four numbers is 13. Three of the numbers are 15, 17, 6. What is the fourth number?",
     "answer": {
       "type": "numeric",
-      "value": 7,
+      "value": 14,
       "accepted": [
-        "7"
+        "14"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 49,
-          "note": "That is the sum of the three known numbers."
-        },
-        {
-          "value": 16.333333333333332,
-          "note": "The mean of the three shown isn't the missing value."
-        },
-        {
-          "value": 14,
+          "value": 13,
           "note": "That is the mean itself, not the missing number."
         },
         {
-          "value": 56,
+          "value": 52,
           "note": "That is the total of all four; subtract the three shown."
+        },
+        {
+          "value": 12.666666666666666,
+          "note": "The mean of the three shown isn't the missing value."
+        },
+        {
+          "value": 38,
+          "note": "That is the sum of the three known numbers."
         }
       ]
     },
-    "explanation": "The four numbers total 14×4 = 56; 56 − 49 = 7.",
+    "explanation": "The four numbers total 13×4 = 52; 52 − 38 = 14.",
     "estimated_time_seconds": 90,
     "tags": [
       "statistics",
@@ -553,7 +553,7 @@
       "grid-in",
       "family:ty_st_missing_value"
     ],
-    "answer_verification": "missing=7"
+    "answer_verification": "missing=14"
   },
   {
     "question_id": "psat-math-statistics-easy-q12",
@@ -567,38 +567,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sample_estimates",
-    "prompt": "In a random sample of 150 members of a library, 60 borrowed a book last month. The library has 900 members in all. Based on the sample, about how many of them borrowed a book last month?",
+    "prompt": "A random sample of rolls of cable from a shipment has a mean of 80 meters per roll. The shipment holds 300 in all. Based on the sample, about how many meters is that in total?",
     "choices": [
       {
         "id": "A",
-        "text": "540",
-        "rationale": "That is the estimate for those who do not."
-      },
-      {
-        "id": "B",
-        "text": "360",
+        "text": "24,000",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "4",
+        "rationale": "Multiply by the mean; do not divide by it."
+      },
+      {
         "id": "C",
-        "text": "750",
-        "rationale": "That is how many were not in the sample."
+        "text": "380",
+        "rationale": "Multiply the mean by the number in the shipment."
       },
       {
         "id": "D",
-        "text": "60",
-        "rationale": "That is the count in the sample; scale it up to the population."
+        "text": "300",
+        "rationale": "That is the number in the shipment, not the meters."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "60/150 of 900 is 360.",
+    "correct_choice": "A",
+    "explanation": "300 × 80 = 24,000.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "sample",
-      "family:ps_count"
+      "family:ps_mean"
     ],
-    "answer_verification": "360"
+    "answer_verification": "24,000"
   },
   {
     "question_id": "psat-math-statistics-easy-q13",
@@ -611,42 +611,87 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "A random sample of boxes of tiles from a shipment has a mean of 45 pounds per box. The shipment holds 400 in all. Based on the sample, about how many pounds is that in total?",
+    "subskill": "margin_of_error",
+    "prompt": "In a random sample of customers of a streaming service, 52% favor a later start time. The margin of error for the estimate is 2 percentage points. Which is the most plausible range for the percentage of all the service's customers who favor a later start time?",
     "choices": [
       {
         "id": "A",
-        "text": "445",
-        "rationale": "Multiply the mean by the number in the shipment."
+        "text": "Between 48% and 52%",
+        "rationale": "The interval is centered on the estimate."
       },
       {
         "id": "B",
-        "text": "18,000",
+        "text": "Exactly 52%",
+        "rationale": "A sample gives an estimate, not the exact population value."
+      },
+      {
+        "id": "C",
+        "text": "Between 52% and 54%",
+        "rationale": "The margin of error extends on both sides of the estimate."
+      },
+      {
+        "id": "D",
+        "text": "Between 50% and 54%",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Estimate ± margin of error: 52% − 2 to 52% + 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "margin-of-error",
+      "family:si_margin"
+    ],
+    "answer_verification": "Between 50% and 54%"
+  },
+  {
+    "question_id": "psat-math-statistics-easy-q14",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "margin_of_error",
+    "prompt": "The mean of a random sample of 100 bags of sand from a large shipment is 57.5 pounds per bag, with a margin of error of 0.5 pounds. Which range is most plausible for the mean of the whole shipment, in pounds?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "From 57 to 57.5",
+        "rationale": "The margin goes to both sides of the estimate."
+      },
+      {
+        "id": "B",
+        "text": "From 57 to 58",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "Multiply by the mean; do not divide by it."
+        "text": "From 57.5 to 58.5",
+        "rationale": "The margin goes to both sides of the estimate."
       },
       {
         "id": "D",
-        "text": "400",
-        "rationale": "That is the number in the shipment, not the pounds."
+        "text": "From 57.5 to 58",
+        "rationale": "The margin goes to both sides of the estimate."
       }
     ],
     "correct_choice": "B",
-    "explanation": "400 × 45 = 18,000.",
+    "explanation": "The mean of the whole shipment is plausibly within 0.5 of 57.5: from 57 to 58.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "sample",
-      "family:ps_mean"
+      "margin-of-error",
+      "family:ps_margin"
     ],
-    "answer_verification": "18,000"
+    "answer_verification": "From 57 to 58"
   },
   {
-    "question_id": "psat-math-statistics-easy-q14",
+    "question_id": "psat-math-statistics-easy-q15",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -691,51 +736,6 @@
     "answer_verification": "mean=16"
   },
   {
-    "question_id": "psat-math-statistics-easy-q15",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "The scores on a quiz were 16, 8, 24, 42, 26, 7. What is the range of the scores?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24",
-        "rationale": "This is the median, not the range."
-      },
-      {
-        "id": "B",
-        "text": "41/2",
-        "rationale": "This is the mean, not the range."
-      },
-      {
-        "id": "C",
-        "text": "35",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "42",
-        "rationale": "This is the greatest value, not the range."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Range = greatest − least = 42 − 7 = 35.",
-    "estimated_time_seconds": 65,
-    "tags": [
-      "statistics",
-      "range",
-      "family:st_spread"
-    ],
-    "answer_verification": "range=35"
-  },
-  {
     "question_id": "psat-math-statistics-easy-q16",
     "exam_id": "psat",
     "exam_name": "PSAT",
@@ -747,30 +747,30 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "The mean of the data set 20, 20, 21, 26, 28 is 23. If 5 is added to every value, what is the new mean?",
+    "prompt": "The mean of the data set 9, 10, 36, 37, 43 is 27. If 7 is added to every value, what is the new mean?",
     "answer": {
       "type": "numeric",
-      "value": 28,
+      "value": 34,
       "accepted": [
-        "28"
+        "34"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 24,
-          "note": "Every value increases by 5, so the mean does too (not by 5/5)."
+          "value": 189,
+          "note": "The values are shifted, not multiplied."
         },
         {
-          "value": 23,
+          "value": 27,
           "note": "The mean shifts by the same amount as the data."
         },
         {
-          "value": 115,
-          "note": "The values are shifted, not multiplied."
+          "value": 28.4,
+          "note": "Every value increases by 7, so the mean does too (not by 7/5)."
         }
       ]
     },
-    "explanation": "Adding 5 to every value adds 5 to the mean: 23 + 5 = 28.",
+    "explanation": "Adding 7 to every value adds 7 to the mean: 27 + 7 = 34.",
     "estimated_time_seconds": 85,
     "tags": [
       "statistics",
@@ -779,7 +779,7 @@
       "grid-in",
       "family:ty_st_change_effect"
     ],
-    "answer_verification": "val=28"
+    "answer_verification": "val=34"
   },
   {
     "question_id": "psat-math-statistics-easy-q17",
@@ -792,39 +792,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 20. Three of the numbers are 26, 23, 2. What is the fourth number?",
+    "subskill": "spread",
+    "prompt": "The scores on a quiz were 45, 7, 18, 33, 36, 2. What is the range of the scores?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "That is the mean itself, not the missing number."
+        "text": "45",
+        "rationale": "This is the greatest value, not the range."
       },
       {
         "id": "B",
-        "text": "29",
-        "rationale": "Correct."
+        "text": "33",
+        "rationale": "This is the median, not the range."
       },
       {
         "id": "C",
-        "text": "80",
-        "rationale": "That is the total of all four; subtract the three shown."
+        "text": "47/2",
+        "rationale": "This is the mean, not the range."
       },
       {
         "id": "D",
-        "text": "51",
-        "rationale": "That is the sum of the three known numbers."
+        "text": "43",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The four numbers total 20×4 = 80; 80 − 51 = 29.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Range = greatest − least = 45 − 2 = 43.",
+    "estimated_time_seconds": 65,
     "tags": [
       "statistics",
-      "mean",
-      "family:st_missing_value"
+      "range",
+      "family:st_spread"
     ],
-    "answer_verification": "missing=29"
+    "answer_verification": "range=43"
   },
   {
     "question_id": "psat-math-statistics-easy-q18",
@@ -836,68 +836,40 @@
     "lesson_id": "psat-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data about games. How many games are represented in the table in total?",
+    "prompt": "The mean of four numbers is 18. Three of the numbers are 13, 20, 19. What is the fourth number?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Add the frequencies, not the values."
+        "text": "72",
+        "rationale": "That is the total of all four; subtract the three shown."
       },
       {
         "id": "B",
-        "text": "18",
+        "text": "20",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "44",
-        "rationale": "That is the total of all the values, not the number of games."
+        "text": "52",
+        "rationale": "That is the sum of the three known numbers."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "That is one frequency, not the total."
+        "text": "18",
+        "rationale": "That is the mean itself, not the missing number."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Add the frequencies: 7 + 1 + 5 + 5 = 18.",
-    "estimated_time_seconds": 80,
+    "explanation": "The four numbers total 18×4 = 72; 72 − 52 = 20.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "table",
-      "family:st_frequency_table"
+      "mean",
+      "family:st_missing_value"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Goals scored",
-          "Number of games"
-        ],
-        "rows": [
-          [
-            "1",
-            "7"
-          ],
-          [
-            "2",
-            "1"
-          ],
-          [
-            "3",
-            "5"
-          ],
-          [
-            "4",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=18"
+    "answer_verification": "missing=20"
   },
   {
     "question_id": "psat-math-statistics-easy-q19",
@@ -911,26 +883,26 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "The numbers of goals 6 teams scored in a season were 27, 4, 15, 31, 10, and 21. What is the mean of these values?",
+    "prompt": "The numbers of pages that a student read on 6 days were 9, 35, 30, 33, 12, and 7. What is the mean of these values?",
     "answer": {
       "type": "numeric",
-      "value": 18,
+      "value": 21,
       "accepted": [
-        "18"
+        "21"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 108,
+          "value": 126,
           "note": "This is the sum. Divide it by 6."
         },
         {
-          "value": 21.6,
+          "value": 25.2,
           "note": "There are 6 values, not 5."
         }
       ]
     },
-    "explanation": "Add the values and divide by how many there are: 108/6 = 18.",
+    "explanation": "Add the values and divide by how many there are: 126/6 = 21.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -938,7 +910,7 @@
       "grid-in",
       "family:ty_mean_table"
     ],
-    "answer_verification": "answer=18"
+    "answer_verification": "answer=21"
   },
   {
     "question_id": "psat-math-statistics-easy-q20",
@@ -950,40 +922,67 @@
     "lesson_id": "psat-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "data_interpretation",
     "subskill": "mean_median_mode",
-    "prompt": "The mean of the data set 9, 15, 20, 27, 44 is 23. If 7 is added to every value, what is the new mean?",
+    "prompt": "The table summarizes data for 23 readers. What is the mode of the data?",
     "choices": [
       {
         "id": "A",
-        "text": "23",
-        "rationale": "The mean shifts by the same amount as the data."
+        "text": "1",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "122/5",
-        "rationale": "Every value increases by 7, so the mean does too (not by 7/5)."
+        "text": "9",
+        "rationale": "That is the frequency, not the value that occurs most."
       },
       {
         "id": "C",
-        "text": "161",
-        "rationale": "The values are shifted, not multiplied."
+        "text": "3",
+        "rationale": "The mode is the most frequent value, not the largest."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "23",
+        "rationale": "That is the number of readers."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Adding 7 to every value adds 7 to the mean: 23 + 7 = 30.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "The mode is the value with the greatest frequency: 1 (frequency 9).",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
+      "table",
+      "family:st_frequency_table"
     ],
-    "answer_verification": "val=30"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Books read",
+          "Number of readers"
+        ],
+        "rows": [
+          [
+            "0",
+            "7"
+          ],
+          [
+            "1",
+            "9"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=1"
   }
 ]

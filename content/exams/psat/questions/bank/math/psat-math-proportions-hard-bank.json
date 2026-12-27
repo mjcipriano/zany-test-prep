@@ -9,40 +9,40 @@
     "lesson_id": "psat-math-proportions-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "If (x + 1)/8 = 12/6, what is the value of x?",
+    "question_type": "multi_step_math",
+    "subskill": "scaling",
+    "prompt": "A 20-liter solution is 30% acid. How many liters of pure acid must be added to make the solution 50% acid?",
     "choices": [
       {
         "id": "A",
-        "text": "17",
-        "rationale": "Move 1 to the other side with the opposite sign."
-      },
-      {
-        "id": "B",
-        "text": "15",
+        "text": "8",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "4",
+        "rationale": "The added acid also increases the total volume."
+      },
+      {
         "id": "C",
-        "text": "14",
-        "rationale": "Arithmetic slip in the division."
+        "text": "28/3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "That is x + 1; subtract 1."
+        "text": "28",
+        "rationale": "That is the new total volume, not the amount added."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Cross-multiply: 6(x + 1) = 8·12 = 96, so x + 1 = 16 and x = 15.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Acid: 30% of 20 = 6 L. Adding x liters: (6 + x)/(20 + x) = 50/100, so x = 8.",
+    "estimated_time_seconds": 110,
     "tags": [
       "proportion",
-      "solve",
-      "family:pr_solve"
+      "mixture",
+      "family:pr_recipe"
     ],
-    "answer_verification": "x=15"
+    "answer_verification": "x=8"
   },
   {
     "question_id": "psat-math-proportions-hard-b0002",
@@ -56,34 +56,39 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "scaling",
-    "prompt": "A 60-liter solution is 40% acid. How many liters of pure acid must be added to make the solution 50% acid?",
+    "prompt": "A person 5 feet tall stands 11 feet from the base of a streetlight and casts a shadow 11 feet long. How tall is the streetlight, in feet?",
     "answer": {
       "type": "numeric",
-      "value": 12,
+      "value": 10,
       "accepted": [
-        "12"
+        "10"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 72,
-          "note": "That is the new total volume, not the amount added."
+          "value": 2.5,
+          "note": "The proportion is inverted."
         },
         {
-          "value": 6,
-          "note": "The added acid also increases the total volume."
+          "value": 16,
+          "note": "Use similar triangles, not addition."
+        },
+        {
+          "value": 5,
+          "note": "The light's triangle has base 11 + 11, not 11."
         }
       ]
     },
-    "explanation": "Acid: 40% of 60 = 24 L. Adding x liters: (24 + x)/(60 + x) = 50/100, so x = 12.",
-    "estimated_time_seconds": 110,
+    "explanation": "Similar triangles: H/(11 + 11) = 5/11, so H = 5·22/11 = 10.",
+    "estimated_time_seconds": 105,
     "tags": [
       "proportion",
-      "mixture",
+      "similar",
+      "shadow",
       "grid-in",
-      "family:ty_pr_recipe"
+      "family:ty_pr_shadow"
     ],
-    "answer_verification": "x=12"
+    "answer_verification": "H=10"
   },
   {
     "question_id": "psat-math-proportions-hard-b0003",
@@ -95,43 +100,406 @@
     "lesson_id": "psat-math-proportions-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "scaling",
-    "prompt": "A rectangular photo 4 inches wide and 8 inches tall is enlarged so that its width becomes 8 inches. What is the area, in square inches, of the enlarged photo?",
+    "prompt": "A 30-liter solution is 20% acid. How many liters of pure acid must be added to make the solution 50% acid?",
     "choices": [
       {
         "id": "A",
-        "text": "256",
-        "rationale": "Area scales by k², not k³ (that is for volume)."
+        "text": "19",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "32",
-        "rationale": "That is the original area."
+        "text": "18",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "64",
-        "rationale": "Both dimensions scale, so area scales by k², not k."
+        "text": "9",
+        "rationale": "The added acid also increases the total volume."
       },
       {
         "id": "D",
-        "text": "128",
-        "rationale": "Correct."
+        "text": "48",
+        "rationale": "That is the new total volume, not the amount added."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Scale factor 2: new dimensions 8 by 16, area 8×16 = 128.",
+    "correct_choice": "B",
+    "explanation": "Acid: 20% of 30 = 6 L. Adding x liters: (6 + x)/(30 + x) = 50/100, so x = 18.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "proportion",
+      "mixture",
+      "family:pr_recipe"
+    ],
+    "answer_verification": "x=18"
+  },
+  {
+    "question_id": "psat-math-proportions-hard-b0004",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "proportions",
+    "lesson_id": "psat-math-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "scaling",
+    "prompt": "A rectangular photo 5 inches wide and 7 inches tall is enlarged so that its width becomes 15 inches. What is the area, in square inches, of the enlarged photo?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "35",
+        "rationale": "That is the original area."
+      },
+      {
+        "id": "B",
+        "text": "945",
+        "rationale": "Area scales by k², not k³ (that is for volume)."
+      },
+      {
+        "id": "C",
+        "text": "315",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "105",
+        "rationale": "Both dimensions scale, so area scales by k², not k."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Scale factor 3: new dimensions 15 by 21, area 15×21 = 315.",
     "estimated_time_seconds": 95,
     "tags": [
       "proportion",
       "similar",
       "family:pr_similar"
     ],
-    "answer_verification": "val=128"
+    "answer_verification": "val=315"
   },
   {
-    "question_id": "psat-math-proportions-hard-b0004",
+    "question_id": "psat-math-proportions-hard-b0005",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "proportions",
+    "lesson_id": "psat-math-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "scaling",
+    "prompt": "A person 4 feet tall stands 21 feet from the base of a streetlight and casts a shadow 4 feet long. How tall is the streetlight, in feet?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16/25",
+        "rationale": "The proportion is inverted."
+      },
+      {
+        "id": "B",
+        "text": "21",
+        "rationale": "The light's triangle has base 21 + 4, not 21."
+      },
+      {
+        "id": "C",
+        "text": "29",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "25",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Similar triangles: H/(21 + 4) = 4/4, so H = 4·25/4 = 25.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "proportion",
+      "similar",
+      "shadow",
+      "family:pr_shadow"
+    ],
+    "answer_verification": "H=25"
+  },
+  {
+    "question_id": "psat-math-proportions-hard-b0006",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "proportions",
+    "lesson_id": "psat-math-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "scaling",
+    "prompt": "A rectangular photo 11 inches wide and 12 inches tall is enlarged so that its width becomes 33 inches. What is the area, in square inches, of the enlarged photo?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1188",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "396",
+        "rationale": "Both dimensions scale, so area scales by k², not k."
+      },
+      {
+        "id": "C",
+        "text": "132",
+        "rationale": "That is the original area."
+      },
+      {
+        "id": "D",
+        "text": "3564",
+        "rationale": "Area scales by k², not k³ (that is for volume)."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Scale factor 3: new dimensions 33 by 36, area 33×36 = 1188.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "proportion",
+      "similar",
+      "family:pr_similar"
+    ],
+    "answer_verification": "val=1188"
+  },
+  {
+    "question_id": "psat-math-proportions-hard-b0007",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "proportions",
+    "lesson_id": "psat-math-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "scaling",
+    "prompt": "A trip takes 3 hours at an average speed of 68 miles per hour. How many hours would the same trip take at an average speed of 34 miles per hour?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "accepted": [
+        "6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1.5,
+          "note": "Faster means less time; the proportion is inverted."
+        },
+        {
+          "value": 37,
+          "note": "Inverse proportion is multiplicative."
+        },
+        {
+          "value": 204,
+          "note": "That is the distance, not the time."
+        }
+      ]
+    },
+    "explanation": "Distance = 68×3 = 204 miles; at 34 mph the time is 204/34 = 6 hours.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "proportion",
+      "inverse",
+      "grid-in",
+      "family:ty_pr_inverse"
+    ],
+    "answer_verification": "val=6"
+  },
+  {
+    "question_id": "psat-math-proportions-hard-b0008",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "proportions",
+    "lesson_id": "psat-math-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "scaling",
+    "prompt": "A generator uses 6 gallons of fuel every 9 hours. It starts with a full 40-gallon tank and runs for 45 hours. How many gallons of fuel remain?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−230",
+        "rationale": "Divide by 9 hours per 6 gallons."
+      },
+      {
+        "id": "B",
+        "text": "−32",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−27",
+        "rationale": "The rate is 6 gallons per 9 hours, not the reverse."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Fuel used: 6/9 × 45 = 30 gallons; remaining = 40 − 30 = 10.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "proportion",
+      "rate",
+      "fuel",
+      "family:pr_fuel"
+    ],
+    "answer_verification": "left=10"
+  },
+  {
+    "question_id": "psat-math-proportions-hard-b0009",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "proportions",
+    "lesson_id": "psat-math-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "scaling",
+    "prompt": "A 30-liter solution is 20% acid. How many liters of pure acid must be added to make the solution 50% acid?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "13",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "The added acid also increases the total volume."
+      },
+      {
+        "id": "D",
+        "text": "48",
+        "rationale": "That is the new total volume, not the amount added."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Acid: 20% of 30 = 6 L. Adding x liters: (6 + x)/(30 + x) = 50/100, so x = 18.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "proportion",
+      "mixture",
+      "family:pr_recipe"
+    ],
+    "answer_verification": "x=18"
+  },
+  {
+    "question_id": "psat-math-proportions-hard-b0010",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "proportions",
+    "lesson_id": "psat-math-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "scaling",
+    "prompt": "A 90-liter solution is 40% acid. How many liters of pure acid must be added to make the solution 60% acid?",
+    "answer": {
+      "type": "numeric",
+      "value": 45,
+      "accepted": [
+        "45"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 135,
+          "note": "That is the new total volume, not the amount added."
+        },
+        {
+          "value": 30,
+          "note": "The denominator should be 100 − 60."
+        },
+        {
+          "value": 18,
+          "note": "The added acid also increases the total volume."
+        }
+      ]
+    },
+    "explanation": "Acid: 40% of 90 = 36 L. Adding x liters: (36 + x)/(90 + x) = 60/100, so x = 45.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "proportion",
+      "mixture",
+      "grid-in",
+      "family:ty_pr_recipe"
+    ],
+    "answer_verification": "x=45"
+  },
+  {
+    "question_id": "psat-math-proportions-hard-b0011",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "proportions",
+    "lesson_id": "psat-math-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "scaling",
+    "prompt": "A generator uses 9 gallons of fuel every 10 hours. It starts with a full 127-gallon tank and runs for 120 hours. How many gallons of fuel remain?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "108",
+        "rationale": "That is the fuel used, not what remains."
+      },
+      {
+        "id": "B",
+        "text": "19",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−953",
+        "rationale": "Divide by 10 hours per 9 gallons."
+      },
+      {
+        "id": "D",
+        "text": "−6",
+        "rationale": "The rate is 9 gallons per 10 hours, not the reverse."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Fuel used: 9/10 × 120 = 108 gallons; remaining = 127 − 108 = 19.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "proportion",
+      "rate",
+      "fuel",
+      "family:pr_fuel"
+    ],
+    "answer_verification": "left=19"
+  },
+  {
+    "question_id": "psat-math-proportions-hard-b0012",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -151,13 +519,13 @@
       },
       {
         "id": "B",
-        "text": "7/2",
-        "rationale": "Faster means less time; the proportion is inverted."
+        "text": "392",
+        "rationale": "That is the distance, not the time."
       },
       {
         "id": "C",
-        "text": "392",
-        "rationale": "That is the distance, not the time."
+        "text": "7/2",
+        "rationale": "Faster means less time; the proportion is inverted."
       },
       {
         "id": "D",
@@ -176,7 +544,7 @@
     "answer_verification": "val=14"
   },
   {
-    "question_id": "psat-math-proportions-hard-b0005",
+    "question_id": "psat-math-proportions-hard-b0013",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -187,41 +555,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "scaling",
-    "prompt": "A trip takes 9 hours at an average speed of 30 miles per hour. How many hours would the same trip take at an average speed of 27 miles per hour?",
+    "prompt": "A trip takes 9 hours at an average speed of 68 miles per hour. How many hours would the same trip take at an average speed of 36 miles per hour?",
     "choices": [
       {
         "id": "A",
-        "text": "81/10",
+        "text": "81/17",
         "rationale": "Faster means less time; the proportion is inverted."
       },
       {
         "id": "B",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "12",
+        "text": "41",
         "rationale": "Inverse proportion is multiplicative."
       },
       {
-        "id": "D",
-        "text": "270",
+        "id": "C",
+        "text": "612",
         "rationale": "That is the distance, not the time."
+      },
+      {
+        "id": "D",
+        "text": "17",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Distance = 30×9 = 270 miles; at 27 mph the time is 270/27 = 10 hours.",
+    "correct_choice": "D",
+    "explanation": "Distance = 68×9 = 612 miles; at 36 mph the time is 612/36 = 17 hours.",
     "estimated_time_seconds": 95,
     "tags": [
       "proportion",
       "inverse",
       "family:pr_inverse"
     ],
-    "answer_verification": "val=10"
+    "answer_verification": "val=17"
   },
   {
-    "question_id": "psat-math-proportions-hard-b0006",
+    "question_id": "psat-math-proportions-hard-b0014",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -232,41 +600,177 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "scaling",
-    "prompt": "A 70-liter solution is 30% acid. How many liters of pure acid must be added to make the solution 40% acid?",
+    "prompt": "A generator uses 5 gallons of fuel every 4 hours. It starts with a full 25-gallon tank and runs for 12 hours. How many gallons of fuel remain?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "The added acid also increases the total volume."
+        "text": "15",
+        "rationale": "That is the fuel used, not what remains."
       },
       {
         "id": "B",
-        "text": "35/3",
-        "rationale": "Correct."
+        "text": "−35",
+        "rationale": "Divide by 4 hours per 5 gallons."
       },
       {
         "id": "C",
-        "text": "35/2",
-        "rationale": "The denominator should be 100 − 40."
+        "text": "16",
+        "rationale": "The rate is 5 gallons per 4 hours, not the reverse."
       },
       {
         "id": "D",
-        "text": "245/3",
-        "rationale": "That is the new total volume, not the amount added."
+        "text": "10",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Acid: 30% of 70 = 21 L. Adding x liters: (21 + x)/(70 + x) = 40/100, so x = 35/3.",
+    "correct_choice": "D",
+    "explanation": "Fuel used: 5/4 × 12 = 15 gallons; remaining = 25 − 15 = 10.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "proportion",
+      "rate",
+      "fuel",
+      "family:pr_fuel"
+    ],
+    "answer_verification": "left=10"
+  },
+  {
+    "question_id": "psat-math-proportions-hard-b0015",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "proportions",
+    "lesson_id": "psat-math-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "scaling",
+    "prompt": "A 100-liter solution is 30% acid. How many liters of pure acid must be added to make the solution 60% acid?",
+    "answer": {
+      "type": "numeric",
+      "value": 75,
+      "accepted": [
+        "75"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 175,
+          "note": "That is the new total volume, not the amount added."
+        },
+        {
+          "value": 50,
+          "note": "The denominator should be 100 − 60."
+        },
+        {
+          "value": 30,
+          "note": "The added acid also increases the total volume."
+        }
+      ]
+    },
+    "explanation": "Acid: 30% of 100 = 30 L. Adding x liters: (30 + x)/(100 + x) = 60/100, so x = 75.",
     "estimated_time_seconds": 110,
     "tags": [
       "proportion",
       "mixture",
-      "family:pr_recipe"
+      "grid-in",
+      "family:ty_pr_recipe"
     ],
-    "answer_verification": "x=35/3"
+    "answer_verification": "x=75"
   },
   {
-    "question_id": "psat-math-proportions-hard-b0007",
+    "question_id": "psat-math-proportions-hard-b0016",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "proportions",
+    "lesson_id": "psat-math-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "scaling",
+    "prompt": "A trip takes 2 hours at an average speed of 69 miles per hour. How many hours would the same trip take at an average speed of 46 miles per hour?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4/3",
+        "rationale": "Faster means less time; the proportion is inverted."
+      },
+      {
+        "id": "C",
+        "text": "138",
+        "rationale": "That is the distance, not the time."
+      },
+      {
+        "id": "D",
+        "text": "25",
+        "rationale": "Inverse proportion is multiplicative."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Distance = 69×2 = 138 miles; at 46 mph the time is 138/46 = 3 hours.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "proportion",
+      "inverse",
+      "family:pr_inverse"
+    ],
+    "answer_verification": "val=3"
+  },
+  {
+    "question_id": "psat-math-proportions-hard-b0017",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "proportions",
+    "lesson_id": "psat-math-proportions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "scaling",
+    "prompt": "A rectangular photo 7 inches wide and 12 inches tall is enlarged so that its width becomes 21 inches. What is the area, in square inches, of the enlarged photo?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2268",
+        "rationale": "Area scales by k², not k³ (that is for volume)."
+      },
+      {
+        "id": "B",
+        "text": "252",
+        "rationale": "Both dimensions scale, so area scales by k², not k."
+      },
+      {
+        "id": "C",
+        "text": "756",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "84",
+        "rationale": "That is the original area."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Scale factor 3: new dimensions 21 by 36, area 21×36 = 756.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "proportion",
+      "similar",
+      "family:pr_similar"
+    ],
+    "answer_verification": "val=756"
+  },
+  {
+    "question_id": "psat-math-proportions-hard-b0018",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -294,490 +798,5 @@
       "family:pr_gridin"
     ],
     "answer_verification": "val=15"
-  },
-  {
-    "question_id": "psat-math-proportions-hard-b0008",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "proportions",
-    "lesson_id": "psat-math-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "scaling",
-    "prompt": "A generator uses 5 gallons of fuel every 8 hours. It starts with a full 45-gallon tank and runs for 48 hours. How many gallons of fuel remain?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−195",
-        "rationale": "Divide by 8 hours per 5 gallons."
-      },
-      {
-        "id": "B",
-        "text": "−31",
-        "rationale": "The rate is 5 gallons per 8 hours, not the reverse."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "30",
-        "rationale": "That is the fuel used, not what remains."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Fuel used: 5/8 × 48 = 30 gallons; remaining = 45 − 30 = 15.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "proportion",
-      "rate",
-      "fuel",
-      "family:pr_fuel"
-    ],
-    "answer_verification": "left=15"
-  },
-  {
-    "question_id": "psat-math-proportions-hard-b0009",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "proportions",
-    "lesson_id": "psat-math-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "scaling",
-    "prompt": "A 90-liter solution is 10% acid. How many liters of pure acid must be added to make the solution 25% acid?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "108",
-        "rationale": "That is the new total volume, not the amount added."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "54",
-        "rationale": "The denominator should be 100 − 25."
-      },
-      {
-        "id": "D",
-        "text": "27/2",
-        "rationale": "The added acid also increases the total volume."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Acid: 10% of 90 = 9 L. Adding x liters: (9 + x)/(90 + x) = 25/100, so x = 18.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "proportion",
-      "mixture",
-      "family:pr_recipe"
-    ],
-    "answer_verification": "x=18"
-  },
-  {
-    "question_id": "psat-math-proportions-hard-b0010",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "proportions",
-    "lesson_id": "psat-math-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "direct_proportion",
-    "prompt": "It takes 6 workers 15 hours to complete a job. At the same rate, how many hours would 3 workers take?",
-    "answer": {
-      "type": "numeric",
-      "value": 30,
-      "accepted": [
-        "30"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "6 × 15 = 90 worker-hours; ÷ 3 = 30.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "proportion",
-      "grid-in",
-      "family:pr_gridin"
-    ],
-    "answer_verification": "val=30"
-  },
-  {
-    "question_id": "psat-math-proportions-hard-b0011",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "proportions",
-    "lesson_id": "psat-math-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "If (x − 7)/3 = 18/6, what is the value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Move −7 to the other side with the opposite sign."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "That is x − 7; add 7."
-      },
-      {
-        "id": "D",
-        "text": "15",
-        "rationale": "Arithmetic slip in the division."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Cross-multiply: 6(x − 7) = 3·18 = 54, so x − 7 = 9 and x = 16.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "proportion",
-      "solve",
-      "family:pr_solve"
-    ],
-    "answer_verification": "x=16"
-  },
-  {
-    "question_id": "psat-math-proportions-hard-b0012",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "proportions",
-    "lesson_id": "psat-math-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "If (x − 3)/9 = 5/5, what is the value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "Move −3 to the other side with the opposite sign."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "That is x − 3; add 3."
-      },
-      {
-        "id": "D",
-        "text": "11",
-        "rationale": "Arithmetic slip in the division."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Cross-multiply: 5(x − 3) = 9·5 = 45, so x − 3 = 9 and x = 12.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "proportion",
-      "solve",
-      "family:pr_solve"
-    ],
-    "answer_verification": "x=12"
-  },
-  {
-    "question_id": "psat-math-proportions-hard-b0013",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "proportions",
-    "lesson_id": "psat-math-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "scaling",
-    "prompt": "A trip takes 9 hours at an average speed of 60 miles per hour. How many hours would the same trip take at an average speed of 27 miles per hour?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "540",
-        "rationale": "That is the distance, not the time."
-      },
-      {
-        "id": "B",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "42",
-        "rationale": "Inverse proportion is multiplicative."
-      },
-      {
-        "id": "D",
-        "text": "81/20",
-        "rationale": "Faster means less time; the proportion is inverted."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Distance = 60×9 = 540 miles; at 27 mph the time is 540/27 = 20 hours.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "proportion",
-      "inverse",
-      "family:pr_inverse"
-    ],
-    "answer_verification": "val=20"
-  },
-  {
-    "question_id": "psat-math-proportions-hard-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "proportions",
-    "lesson_id": "psat-math-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "scaling",
-    "prompt": "A generator uses 2 gallons of fuel every 8 hours. It starts with a full 41-gallon tank and runs for 56 hours. How many gallons of fuel remain?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "27",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "14",
-        "rationale": "That is the fuel used, not what remains."
-      },
-      {
-        "id": "C",
-        "text": "−183",
-        "rationale": "The rate is 2 gallons per 8 hours, not the reverse."
-      },
-      {
-        "id": "D",
-        "text": "−71",
-        "rationale": "Divide by 8 hours per 2 gallons."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Fuel used: 2/8 × 56 = 14 gallons; remaining = 41 − 14 = 27.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "proportion",
-      "rate",
-      "fuel",
-      "family:pr_fuel"
-    ],
-    "answer_verification": "left=27"
-  },
-  {
-    "question_id": "psat-math-proportions-hard-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "proportions",
-    "lesson_id": "psat-math-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "scaling",
-    "prompt": "A 50-liter solution is 30% acid. How many liters of pure acid must be added to make the solution 60% acid?",
-    "answer": {
-      "type": "numeric",
-      "value": 37.5,
-      "accepted": [
-        "75/2",
-        "37.5"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 15,
-          "note": "The added acid also increases the total volume."
-        },
-        {
-          "value": 87.5,
-          "note": "That is the new total volume, not the amount added."
-        },
-        {
-          "value": 25,
-          "note": "The denominator should be 100 − 60."
-        }
-      ]
-    },
-    "explanation": "Acid: 30% of 50 = 15 L. Adding x liters: (15 + x)/(50 + x) = 60/100, so x = 75/2.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "proportion",
-      "mixture",
-      "grid-in",
-      "family:ty_pr_recipe"
-    ],
-    "answer_verification": "x=75/2"
-  },
-  {
-    "question_id": "psat-math-proportions-hard-b0016",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "proportions",
-    "lesson_id": "psat-math-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "If (x + 9)/2 = 28/4, what is the value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "That is x + 9; subtract 9."
-      },
-      {
-        "id": "B",
-        "text": "23",
-        "rationale": "Move 9 to the other side with the opposite sign."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "Arithmetic slip in the division."
-      },
-      {
-        "id": "D",
-        "text": "5",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Cross-multiply: 4(x + 9) = 2·28 = 56, so x + 9 = 14 and x = 5.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "proportion",
-      "solve",
-      "family:pr_solve"
-    ],
-    "answer_verification": "x=5"
-  },
-  {
-    "question_id": "psat-math-proportions-hard-b0017",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "proportions",
-    "lesson_id": "psat-math-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "scaling",
-    "prompt": "A generator uses 6 gallons of fuel every 3 hours. It starts with a full 68-gallon tank and runs for 18 hours. How many gallons of fuel remain?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "59",
-        "rationale": "The rate is 6 gallons per 3 hours, not the reverse."
-      },
-      {
-        "id": "B",
-        "text": "32",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "36",
-        "rationale": "That is the fuel used, not what remains."
-      },
-      {
-        "id": "D",
-        "text": "−40",
-        "rationale": "Divide by 3 hours per 6 gallons."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Fuel used: 6/3 × 18 = 36 gallons; remaining = 68 − 36 = 32.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "proportion",
-      "rate",
-      "fuel",
-      "family:pr_fuel"
-    ],
-    "answer_verification": "left=32"
-  },
-  {
-    "question_id": "psat-math-proportions-hard-b0018",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "proportions",
-    "lesson_id": "psat-math-proportions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "scaling",
-    "prompt": "A generator uses 3 gallons of fuel every 4 hours. It starts with a full 41-gallon tank and runs for 24 hours. How many gallons of fuel remain?",
-    "answer": {
-      "type": "numeric",
-      "value": 23,
-      "accepted": [
-        "23"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 18,
-          "note": "That is the fuel used, not what remains."
-        },
-        {
-          "value": 9,
-          "note": "The rate is 3 gallons per 4 hours, not the reverse."
-        },
-        {
-          "value": -31,
-          "note": "Divide by 4 hours per 3 gallons."
-        }
-      ]
-    },
-    "explanation": "Fuel used: 3/4 × 24 = 18 gallons; remaining = 41 − 18 = 23.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "proportion",
-      "rate",
-      "fuel",
-      "grid-in",
-      "family:ty_pr_fuel"
-    ],
-    "answer_verification": "left=23"
   }
 ]

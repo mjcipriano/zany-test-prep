@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 8 purple, 2 blue, and 7 green chips. If one of the chips is selected at random, what is the probability that it is green or purple?",
+    "prompt": "A bag contains 6 green, 10 yellow, and 3 purple balls. If one of the balls is selected at random, what is the probability that it is not green?",
     "choices": [
       {
         "id": "A",
-        "text": "56/289",
-        "rationale": "'Or' with disjoint outcomes adds probabilities; it doesn't multiply."
+        "text": "6/19",
+        "rationale": "This is the probability of drawing green."
       },
       {
         "id": "B",
-        "text": "7/17",
-        "rationale": "This counts only the green chips."
+        "text": "6/13",
+        "rationale": "Compare favorable to total, not to the rest."
       },
       {
         "id": "C",
-        "text": "2/17",
-        "rationale": "This is the probability of the third color."
+        "text": "13/6",
+        "rationale": "Keep the total in the denominator."
       },
       {
         "id": "D",
-        "text": "15/17",
+        "text": "13/19",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "P(green or purple) = (7 + 8)/17 = 15/17.",
+    "explanation": "P(not green) = 1 − 6/19 = 13/19.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=15/17"
+    "answer_verification": "P=13/19"
   },
   {
     "question_id": "psat89-math-probability-hard-q02",
@@ -55,31 +55,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 77 responses. If a response in the Member category is selected at random, what is the probability that it is from the Freshmen group?",
+    "prompt": "The table summarizes 101 responses. If a response in the Prefers tea category is selected at random, what is the probability that it is from the Freshmen group?",
     "choices": [
       {
         "id": "A",
-        "text": "15/22",
-        "rationale": "Condition on the column, not the row."
-      },
-      {
-        "id": "B",
-        "text": "10/13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "30/77",
+        "text": "37/101",
         "rationale": "Condition on the column total, not the grand total."
       },
       {
-        "id": "D",
-        "text": "3/13",
+        "id": "B",
+        "text": "37/62",
+        "rationale": "Condition on the column, not the row."
+      },
+      {
+        "id": "C",
+        "text": "23/60",
         "rationale": "That is the probability of the Sophomores group within the column."
+      },
+      {
+        "id": "D",
+        "text": "37/60",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Restrict to the Member column (39 responses); 30 are Freshmen: 10/13.",
+    "correct_choice": "D",
+    "explanation": "Restrict to the Prefers tea column (60 responses); 37 are Freshmen: 37/60.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -92,33 +92,33 @@
         "caption": "Survey results",
         "headers": [
           "",
-          "Member",
-          "Non-member",
+          "Prefers tea",
+          "Prefers coffee",
           "Total"
         ],
         "rows": [
           [
             "Freshmen",
-            "30",
-            "14",
-            "44"
+            "37",
+            "25",
+            "62"
           ],
           [
             "Sophomores",
-            "9",
-            "24",
-            "33"
+            "23",
+            "16",
+            "39"
           ],
           [
             "Total",
-            "39",
-            "38",
-            "77"
+            "60",
+            "41",
+            "101"
           ]
         ]
       }
     },
-    "answer_verification": "P=10/13"
+    "answer_verification": "P=37/60"
   },
   {
     "question_id": "psat89-math-probability-hard-q03",
@@ -132,24 +132,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 11 yellow, 3 green, and 2 black marbles. If one of the marbles is chosen at random, what is the probability that it is not black?",
+    "prompt": "A bag contains 4 white, 2 red, and 2 purple beads. If one of the beads is chosen at random, what is the probability that it is not white?",
     "answer": {
       "type": "numeric",
-      "value": 0.875,
+      "value": 0.5,
       "accepted": [
-        "7/8",
-        "0.875"
+        "1/2",
+        "0.5"
       ],
       "tolerance": 0.0
     },
-    "explanation": "1 − 2/16 = 7/8.",
+    "explanation": "1 − 4/8 = 1/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "grid-in",
       "family:pb_gridin"
     ],
-    "answer_verification": "val=7/8"
+    "answer_verification": "val=1/2"
   },
   {
     "question_id": "psat89-math-probability-hard-q04",
@@ -163,31 +163,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 109 responses. If one response is selected at random, what is the probability that it is from the Morning group and in the Passed category?",
+    "prompt": "The table summarizes 101 responses. If one response is selected at random, what is the probability that it is from the Freshmen group and in the Passed category?",
     "choices": [
       {
         "id": "A",
-        "text": "30/109",
-        "rationale": "Correct."
+        "text": "10/51",
+        "rationale": "This conditions on the row instead of using the grand total."
       },
       {
         "id": "B",
-        "text": "50/109",
+        "text": "51/101",
         "rationale": "That is the whole row, not the single cell."
       },
       {
         "id": "C",
-        "text": "3/5",
-        "rationale": "This conditions on the row instead of using the grand total."
+        "text": "10/101",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "30/71",
-        "rationale": "This conditions on the column instead of the grand total."
+        "text": "92/101",
+        "rationale": "'And' means the single cell, not the union."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The single cell holds 30 of the 109 responses: 30/109.",
+    "correct_choice": "C",
+    "explanation": "The single cell holds 10 of the 101 responses: 10/101.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -206,27 +206,27 @@
         ],
         "rows": [
           [
-            "Morning",
-            "30",
-            "20",
+            "Freshmen",
+            "10",
+            "41",
+            "51"
+          ],
+          [
+            "Sophomores",
+            "41",
+            "9",
             "50"
           ],
           [
-            "Afternoon",
-            "41",
-            "18",
-            "59"
-          ],
-          [
             "Total",
-            "71",
-            "38",
-            "109"
+            "51",
+            "50",
+            "101"
           ]
         ]
       }
     },
-    "answer_verification": "P=30/109"
+    "answer_verification": "P=10/101"
   },
   {
     "question_id": "psat89-math-probability-hard-q05",
@@ -240,37 +240,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a survey, 34% of respondents own a bicycle, 10% own a scooter, and 4% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
+    "prompt": "In a survey, 50% of respondents own a bicycle, 26% own a scooter, and 15% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/25",
-        "rationale": "That is P(both), not P(either)."
+        "text": "19/25",
+        "rationale": "Subtract the overlap; it was counted twice."
       },
       {
         "id": "B",
-        "text": "2/5",
+        "text": "61/100",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "11/25",
-        "rationale": "Subtract the overlap; it was counted twice."
+        "text": "3/20",
+        "rationale": "That is P(both), not P(either)."
       },
       {
         "id": "D",
-        "text": "12/25",
+        "text": "91/100",
         "rationale": "The overlap is subtracted, not added."
       }
     ],
     "correct_choice": "B",
-    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (34 + 10 − 4)/100 = 2/5.",
+    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (50 + 26 − 15)/100 = 61/100.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=2/5"
+    "answer_verification": "P=61/100"
   },
   {
     "question_id": "psat89-math-probability-hard-q06",
@@ -284,38 +284,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A point is chosen at random inside a rectangle that is 8 by 15. A smaller rectangle 6 by 14 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
+    "prompt": "A point is chosen at random inside a rectangle that is 19 by 20. A smaller rectangle 2 by 5 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
     "choices": [
       {
         "id": "A",
-        "text": "20/23",
+        "text": "7/39",
         "rationale": "Use areas, not perimeters."
       },
       {
         "id": "B",
-        "text": "3/4",
-        "rationale": "Use both dimensions (areas)."
-      },
-      {
-        "id": "C",
-        "text": "7/10",
+        "text": "1/38",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "3/10",
+        "id": "C",
+        "text": "37/38",
         "rationale": "That is the probability of landing OUTSIDE the small rectangle."
+      },
+      {
+        "id": "D",
+        "text": "2/19",
+        "rationale": "Use both dimensions (areas)."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Probability = area of small/area of large = 84/120 = 7/10.",
+    "correct_choice": "B",
+    "explanation": "Probability = area of small/area of large = 10/380 = 1/38.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "geometric",
       "family:pb_geometric"
     ],
-    "answer_verification": "P=7/10"
+    "answer_verification": "P=1/38"
   },
   {
     "question_id": "psat89-math-probability-hard-q07",
@@ -329,37 +329,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 12 green, 5 yellow, and 4 orange beads. If one of the beads is selected at random, what is the probability that it is not yellow?",
+    "prompt": "A bag contains 8 purple, 4 blue, and 2 red marbles. If one of the marbles is selected at random, what is the probability that it is purple or red?",
     "choices": [
       {
         "id": "A",
-        "text": "5/21",
-        "rationale": "This is the probability of drawing yellow."
+        "text": "4/49",
+        "rationale": "'Or' with disjoint outcomes adds probabilities; it doesn't multiply."
       },
       {
         "id": "B",
-        "text": "5/16",
-        "rationale": "Compare favorable to total, not to the rest."
+        "text": "4/7",
+        "rationale": "This counts only the purple marbles."
       },
       {
         "id": "C",
-        "text": "16/5",
-        "rationale": "Keep the total in the denominator."
+        "text": "2/7",
+        "rationale": "This is the probability of the third color."
       },
       {
         "id": "D",
-        "text": "16/21",
+        "text": "5/7",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "P(not yellow) = 1 − 5/21 = 16/21.",
+    "explanation": "P(purple or red) = (8 + 2)/14 = 5/7.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=16/21"
+    "answer_verification": "P=5/7"
   },
   {
     "question_id": "psat89-math-probability-hard-q08",
@@ -373,42 +373,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "In a survey, 46% of respondents own a bicycle, 40% own a scooter, and 4% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
+    "prompt": "In a survey, 48% of respondents own a bicycle, 34% own a scooter, and 10% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
     "answer": {
       "type": "numeric",
-      "value": 0.82,
+      "value": 0.72,
       "accepted": [
-        "41/50",
-        "0.82"
+        "18/25",
+        "0.72"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.86,
-          "note": "Subtract the overlap; it was counted twice."
-        },
-        {
-          "value": 0.184,
-          "note": "Multiplying is for independent 'and', not for 'or'."
-        },
-        {
-          "value": 0.9,
+          "value": 0.92,
           "note": "The overlap is subtracted, not added."
         },
         {
-          "value": 0.04,
+          "value": 0.82,
+          "note": "Subtract the overlap; it was counted twice."
+        },
+        {
+          "value": 0.1,
           "note": "That is P(both), not P(either)."
+        },
+        {
+          "value": 0.1632,
+          "note": "Multiplying is for independent 'and', not for 'or'."
         }
       ]
     },
-    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (46 + 40 − 4)/100 = 41/50.",
+    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (48 + 34 − 10)/100 = 18/25.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "grid-in",
       "family:ty_pb_single"
     ],
-    "answer_verification": "P=41/50"
+    "answer_verification": "P=18/25"
   },
   {
     "question_id": "psat89-math-probability-hard-q09",
@@ -422,38 +422,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "The probability that a randomly chosen part from a production line is defective is 3/10. If 100 parts are produced, how many are expected to be defective?",
+    "prompt": "The probability that a randomly chosen part from a production line is defective is 1/8. If 280 parts are produced, how many are expected to be defective?",
     "choices": [
       {
         "id": "A",
-        "text": "34",
-        "rationale": "Multiply by the probability, not by its reciprocal."
+        "text": "70",
+        "rationale": "Arithmetic slip; recompute 1/8 of 280."
       },
       {
         "id": "B",
-        "text": "70",
-        "rationale": "That is the expected number of good parts."
+        "text": "35",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "90",
-        "rationale": "Multiply 10 by the numerator 3."
+        "text": "245",
+        "rationale": "That is the expected number of good parts."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "280",
+        "rationale": "Multiply by the probability, not by its reciprocal."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "3/10 × 100 = 30.",
+    "correct_choice": "B",
+    "explanation": "1/8 × 280 = 35.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "expected",
       "family:pb_expected"
     ],
-    "answer_verification": "val=30"
+    "answer_verification": "val=35"
   },
   {
     "question_id": "psat89-math-probability-hard-q10",
@@ -467,31 +467,280 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 91 responses. If one response is selected at random, what is the probability that it is from the Morning group and in the Passed category?",
+    "prompt": "The table summarizes 76 responses. If one response is selected at random, what is the probability that it is from the Morning group and in the Member category?",
     "choices": [
       {
         "id": "A",
-        "text": "37/91",
-        "rationale": "Correct."
+        "text": "7/19",
+        "rationale": "That is the whole row, not the single cell."
       },
       {
         "id": "B",
-        "text": "37/45",
-        "rationale": "This conditions on the row instead of using the grand total."
+        "text": "5/38",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "37/47",
+        "text": "10/31",
         "rationale": "This conditions on the column instead of the grand total."
       },
       {
         "id": "D",
-        "text": "45/91",
-        "rationale": "That is the whole row, not the single cell."
+        "text": "5/14",
+        "rationale": "This conditions on the row instead of using the grand total."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The single cell holds 10 of the 76 responses: 5/38.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "table",
+      "family:pb_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey results",
+        "headers": [
+          "",
+          "Member",
+          "Non-member",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Morning",
+            "10",
+            "18",
+            "28"
+          ],
+          [
+            "Afternoon",
+            "21",
+            "27",
+            "48"
+          ],
+          [
+            "Total",
+            "31",
+            "45",
+            "76"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=5/38"
+  },
+  {
+    "question_id": "psat89-math-probability-hard-q11",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 147 responses. If a response in the Prefers tea category is selected at random, what is the probability that it is from the Online group?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.5652173913043478,
+      "accepted": [
+        "13/23"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.46938775510204084,
+          "note": "That is the probability of the column itself."
+        },
+        {
+          "value": 0.43478260869565216,
+          "note": "That is the probability of the In store group within the column."
+        },
+        {
+          "value": 0.5342465753424658,
+          "note": "Condition on the column, not the row."
+        },
+        {
+          "value": 0.2653061224489796,
+          "note": "Condition on the column total, not the grand total."
+        }
+      ]
+    },
+    "explanation": "Restrict to the Prefers tea column (69 responses); 39 are Online: 13/23.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "table",
+      "grid-in",
+      "family:ty_pb_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey results",
+        "headers": [
+          "",
+          "Prefers tea",
+          "Prefers coffee",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Online",
+            "39",
+            "34",
+            "73"
+          ],
+          [
+            "In store",
+            "30",
+            "44",
+            "74"
+          ],
+          [
+            "Total",
+            "69",
+            "78",
+            "147"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=13/23"
+  },
+  {
+    "question_id": "psat89-math-probability-hard-q12",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "simple_probability",
+    "prompt": "In a group of 80 employees, 26 work remotely, 45 have a company laptop, and 2 do both. If one of the employees is chosen at random, what is the probability that this person does neither?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "69/80",
+        "rationale": "That is the probability of doing at least one."
+      },
+      {
+        "id": "B",
+        "text": "11/80",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "9/80",
+        "rationale": "Those who do both were subtracted twice; add 2 back."
+      },
+      {
+        "id": "D",
+        "text": "1/40",
+        "rationale": "That is the probability of doing both."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Either or both: 26 + 45 − 2 = 69; neither: 80 − 69 = 11; probability 11/80.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "probability",
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
+    ],
+    "answer_verification": "total=80,a=26,b=45,both=2"
+  },
+  {
+    "question_id": "psat89-math-probability-hard-q13",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A point is chosen at random inside a rectangle that is 6 by 10. A smaller rectangle 5 by 3 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/4",
+        "rationale": "That is the probability of landing OUTSIDE the small rectangle."
+      },
+      {
+        "id": "B",
+        "text": "1/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1/2",
+        "rationale": "Use areas, not perimeters."
+      },
+      {
+        "id": "D",
+        "text": "5/6",
+        "rationale": "Use both dimensions (areas)."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Probability = area of small/area of large = 15/60 = 1/4.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "geometric",
+      "family:pb_geometric"
+    ],
+    "answer_verification": "P=1/4"
+  },
+  {
+    "question_id": "psat89-math-probability-hard-q14",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 118 responses. If a response in the Passed category is selected at random, what is the probability that it is from the Freshmen group?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6/11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "18/59",
+        "rationale": "Condition on the column total, not the grand total."
+      },
+      {
+        "id": "C",
+        "text": "18/25",
+        "rationale": "Condition on the column, not the row."
+      },
+      {
+        "id": "D",
+        "text": "5/11",
+        "rationale": "That is the probability of the Sophomores group within the column."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The single cell holds 37 of the 91 responses: 37/91.",
+    "explanation": "Restrict to the Passed column (66 responses); 36 are Freshmen: 6/11.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -510,157 +759,30 @@
         ],
         "rows": [
           [
-            "Morning",
-            "37",
-            "8",
-            "45"
-          ],
-          [
-            "Afternoon",
-            "10",
-            "36",
-            "46"
-          ],
-          [
-            "Total",
-            "47",
-            "44",
-            "91"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=37/91"
-  },
-  {
-    "question_id": "psat89-math-probability-hard-q11",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 115 responses. If a response in the Member category is selected at random, what is the probability that it is from the Freshmen group?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.15151515151515152,
-      "accepted": [
-        "5/33"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 0.043478260869565216,
-          "note": "Condition on the column total, not the grand total."
-        },
-        {
-          "value": 0.8484848484848485,
-          "note": "That is the probability of the Sophomores group within the column."
-        },
-        {
-          "value": 0.28695652173913044,
-          "note": "That is the probability of the column itself."
-        },
-        {
-          "value": 0.11904761904761904,
-          "note": "Condition on the column, not the row."
-        }
-      ]
-    },
-    "explanation": "Restrict to the Member column (33 responses); 5 are Freshmen: 5/33.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "probability",
-      "table",
-      "grid-in",
-      "family:ty_pb_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "",
-          "Member",
-          "Non-member",
-          "Total"
-        ],
-        "rows": [
-          [
             "Freshmen",
-            "5",
-            "37",
-            "42"
+            "36",
+            "14",
+            "50"
           ],
           [
             "Sophomores",
-            "28",
-            "45",
-            "73"
+            "30",
+            "38",
+            "68"
           ],
           [
             "Total",
-            "33",
-            "82",
-            "115"
+            "66",
+            "52",
+            "118"
           ]
         ]
       }
     },
-    "answer_verification": "P=5/33"
+    "answer_verification": "P=6/11"
   },
   {
-    "question_id": "psat89-math-probability-hard-q12",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "simple_probability",
-    "prompt": "In a group of 40 employees, 17 work remotely, 20 have a company laptop, and 3 do both. If one of the employees is chosen at random, what is the probability that this person does neither?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6/37",
-        "rationale": "Divide by the whole group."
-      },
-      {
-        "id": "B",
-        "text": "3/40",
-        "rationale": "Those who do both were subtracted twice; add 3 back."
-      },
-      {
-        "id": "C",
-        "text": "3/20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "17/20",
-        "rationale": "That is the probability of doing at least one."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Either or both: 17 + 20 − 3 = 34; neither: 40 − 34 = 6; probability 3/20.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
-    ],
-    "answer_verification": "total=40,a=17,b=20,both=3"
-  },
-  {
-    "question_id": "psat89-math-probability-hard-q13",
+    "question_id": "psat89-math-probability-hard-q15",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -671,41 +793,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A point is chosen at random inside a rectangle that is 18 by 20. A smaller rectangle 2 by 19 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
+    "prompt": "The probability that a randomly chosen part from a production line is defective is 3/10. If 330 parts are produced, how many are expected to be defective?",
     "choices": [
       {
         "id": "A",
-        "text": "161/180",
-        "rationale": "That is the probability of landing OUTSIDE the small rectangle."
+        "text": "231",
+        "rationale": "That is the expected number of good parts."
       },
       {
         "id": "B",
-        "text": "21/38",
-        "rationale": "Use areas, not perimeters."
+        "text": "297",
+        "rationale": "Multiply 33 by the numerator 3."
       },
       {
         "id": "C",
-        "text": "19/180",
-        "rationale": "Correct."
+        "text": "110",
+        "rationale": "Multiply by the probability, not by its reciprocal."
       },
       {
         "id": "D",
-        "text": "1/9",
-        "rationale": "Use both dimensions (areas)."
+        "text": "99",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Probability = area of small/area of large = 38/360 = 19/180.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "3/10 × 330 = 99.",
+    "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "geometric",
-      "family:pb_geometric"
+      "expected",
+      "family:pb_expected"
     ],
-    "answer_verification": "P=19/180"
+    "answer_verification": "val=99"
   },
   {
-    "question_id": "psat89-math-probability-hard-q14",
+    "question_id": "psat89-math-probability-hard-q16",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -714,38 +836,42 @@
     "lesson_id": "psat89-math-probability-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 84 responses. If a response in the Yes category is selected at random, what is the probability that it is from the Morning group?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10/19",
-        "rationale": "That is the probability of the Afternoon group within the column."
-      },
-      {
-        "id": "B",
-        "text": "3/14",
-        "rationale": "Condition on the column total, not the grand total."
-      },
-      {
-        "id": "C",
-        "text": "9/19",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "9/25",
-        "rationale": "Condition on the column, not the row."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Restrict to the Yes column (38 responses); 18 are Morning: 9/19.",
+    "prompt": "The table summarizes 99 responses. If one response is selected at random, what is the probability that it is from the Morning group and in the Yes category?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.16161616161616163,
+      "accepted": [
+        "16/99"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.5757575757575758,
+          "note": "'And' means the single cell, not the union."
+        },
+        {
+          "value": 0.48484848484848486,
+          "note": "This conditions on the row instead of using the grand total."
+        },
+        {
+          "value": 0.4,
+          "note": "This conditions on the column instead of the grand total."
+        },
+        {
+          "value": 0.3333333333333333,
+          "note": "That is the whole row, not the single cell."
+        }
+      ]
+    },
+    "explanation": "The single cell holds 16 of the 99 responses: 16/99.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "table",
-      "family:pb_table"
+      "grid-in",
+      "family:ty_pb_table"
     ],
     "stimulus": {
       "type": "table",
@@ -760,152 +886,26 @@
         "rows": [
           [
             "Morning",
-            "18",
-            "32",
-            "50"
+            "16",
+            "17",
+            "33"
           ],
           [
             "Afternoon",
-            "20",
-            "14",
-            "34"
+            "24",
+            "42",
+            "66"
           ],
           [
             "Total",
-            "38",
-            "46",
-            "84"
+            "40",
+            "59",
+            "99"
           ]
         ]
       }
     },
-    "answer_verification": "P=9/19"
-  },
-  {
-    "question_id": "psat89-math-probability-hard-q15",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "The probability that a randomly chosen part from a production line is defective is 1/4. If 140 parts are produced, how many are expected to be defective?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "140",
-        "rationale": "Multiply by the probability, not by its reciprocal."
-      },
-      {
-        "id": "B",
-        "text": "70",
-        "rationale": "Arithmetic slip; recompute 1/4 of 140."
-      },
-      {
-        "id": "C",
-        "text": "35",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "105",
-        "rationale": "That is the expected number of good parts."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "1/4 × 140 = 35.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "probability",
-      "expected",
-      "family:pb_expected"
-    ],
-    "answer_verification": "val=35"
-  },
-  {
-    "question_id": "psat89-math-probability-hard-q16",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 89 responses. If one response is selected at random, what is the probability that it is from the Morning group and in the Passed category?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.3258426966292135,
-      "accepted": [
-        "29/89"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 0.5842696629213483,
-          "note": "That is the whole row, not the single cell."
-        },
-        {
-          "value": 0.7631578947368421,
-          "note": "This conditions on the column instead of the grand total."
-        },
-        {
-          "value": 0.5576923076923077,
-          "note": "This conditions on the row instead of using the grand total."
-        },
-        {
-          "value": 0.6853932584269663,
-          "note": "'And' means the single cell, not the union."
-        }
-      ]
-    },
-    "explanation": "The single cell holds 29 of the 89 responses: 29/89.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "probability",
-      "table",
-      "grid-in",
-      "family:ty_pb_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "",
-          "Passed",
-          "Failed",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Morning",
-            "29",
-            "23",
-            "52"
-          ],
-          [
-            "Afternoon",
-            "9",
-            "28",
-            "37"
-          ],
-          [
-            "Total",
-            "38",
-            "51",
-            "89"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=29/89"
+    "answer_verification": "P=16/99"
   },
   {
     "question_id": "psat89-math-probability-hard-q17",
@@ -919,37 +919,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a survey, 42% of respondents own a bicycle, 26% own a scooter, and 12% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
+    "prompt": "In a survey, 34% of respondents own a bicycle, 40% own a scooter, and 5% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
     "choices": [
       {
         "id": "A",
-        "text": "4/5",
-        "rationale": "The overlap is subtracted, not added."
+        "text": "1/20",
+        "rationale": "That is P(both), not P(either)."
       },
       {
         "id": "B",
-        "text": "14/25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "17/25",
+        "text": "37/50",
         "rationale": "Subtract the overlap; it was counted twice."
       },
       {
+        "id": "C",
+        "text": "69/100",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "3/25",
-        "rationale": "That is P(both), not P(either)."
+        "text": "79/100",
+        "rationale": "The overlap is subtracted, not added."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (42 + 26 − 12)/100 = 14/25.",
+    "correct_choice": "C",
+    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (34 + 40 − 5)/100 = 69/100.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=14/25"
+    "answer_verification": "P=69/100"
   },
   {
     "question_id": "psat89-math-probability-hard-q18",
@@ -963,31 +963,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "In a group of 60 students, 38 play a sport, 25 play an instrument, and 5 do both. If one of the students is chosen at random, what is the probability that this person does neither?",
+    "prompt": "In a group of 120 students, 32 play a sport, 89 play an instrument, and 30 do both. If one of the students is chosen at random, what is the probability that this person does neither?",
     "choices": [
       {
         "id": "A",
-        "text": "7/60",
-        "rationale": "Those who do both were subtracted twice; add 5 back."
+        "text": "29/120",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "29/30",
-        "rationale": "That is the probability of doing at least one."
+        "text": "59/120",
+        "rationale": "Those who do both were subtracted twice; add 30 back."
       },
       {
         "id": "C",
-        "text": "1/12",
+        "text": "1/4",
         "rationale": "That is the probability of doing both."
       },
       {
         "id": "D",
-        "text": "1/30",
-        "rationale": "Correct."
+        "text": "91/120",
+        "rationale": "That is the probability of doing at least one."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Either or both: 38 + 25 − 5 = 58; neither: 60 − 58 = 2; probability 1/30.",
+    "correct_choice": "A",
+    "explanation": "Either or both: 32 + 89 − 30 = 91; neither: 120 − 91 = 29; probability 29/120.",
     "estimated_time_seconds": 95,
     "tags": [
       "probability",
@@ -995,7 +995,7 @@
       "word-problem",
       "family:pb_conditional_words"
     ],
-    "answer_verification": "total=60,a=38,b=25,both=5"
+    "answer_verification": "total=120,a=32,b=89,both=30"
   },
   {
     "question_id": "psat89-math-probability-hard-q19",
@@ -1009,30 +1009,27 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A point is chosen at random inside a rectangle that is 13 by 9. A smaller rectangle 3 by 5 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
+    "prompt": "A point is chosen at random inside a rectangle that is 20 by 9. A smaller rectangle 15 by 3 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
     "answer": {
       "type": "numeric",
-      "value": 0.1282051282051282,
+      "value": 0.25,
       "accepted": [
-        "5/39"
+        "1/4",
+        "0.25"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.23076923076923078,
+          "value": 0.75,
           "note": "Use both dimensions (areas)."
         },
         {
-          "value": 0.36363636363636365,
+          "value": 0.6206896551724138,
           "note": "Use areas, not perimeters."
-        },
-        {
-          "value": 0.8717948717948718,
-          "note": "That is the probability of landing OUTSIDE the small rectangle."
         }
       ]
     },
-    "explanation": "Probability = area of small/area of large = 15/117 = 5/39.",
+    "explanation": "Probability = area of small/area of large = 45/180 = 1/4.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -1040,7 +1037,7 @@
       "grid-in",
       "family:ty_pb_geometric"
     ],
-    "answer_verification": "P=5/39"
+    "answer_verification": "P=1/4"
   },
   {
     "question_id": "psat89-math-probability-hard-q20",
@@ -1054,31 +1051,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "In a group of 40 visitors, 13 saw the exhibit, 21 bought a ticket online, and 4 do both. If one of the visitors who do NOT saw the exhibit is chosen at random, what is the probability that this person bought a ticket online?",
+    "prompt": "In a group of 80 students, 52 play a sport, 11 play an instrument, and 2 do both. If one of the students who do NOT play a sport is chosen at random, what is the probability that this person plays an instrument?",
     "choices": [
       {
         "id": "A",
-        "text": "17/27",
-        "rationale": "Correct."
+        "text": "9/80",
+        "rationale": "Condition on the 28 who do not play a sport."
       },
       {
         "id": "B",
-        "text": "4/27",
-        "rationale": "Those who do both DO saw the exhibit."
-      },
-      {
-        "id": "C",
-        "text": "7/9",
+        "text": "11/28",
         "rationale": "Those who do both are in the other group; subtract them."
       },
       {
+        "id": "C",
+        "text": "1/14",
+        "rationale": "Those who do both DO play a sport."
+      },
+      {
         "id": "D",
-        "text": "17/40",
-        "rationale": "Condition on the 27 who do not saw the exhibit."
+        "text": "9/28",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Those who do not saw the exhibit: 40 − 13 = 27; of them, 21 − 4 = 17 bought a ticket online: 17/27.",
+    "correct_choice": "D",
+    "explanation": "Those who do not play a sport: 80 − 52 = 28; of them, 11 − 2 = 9 play an instrument: 9/28.",
     "estimated_time_seconds": 95,
     "tags": [
       "probability",
@@ -1086,6 +1083,6 @@
       "word-problem",
       "family:pb_conditional_words"
     ],
-    "answer_verification": "total=40,a=13,b=21,both=4"
+    "answer_verification": "total=80,a=52,b=11,both=2"
   }
 ]

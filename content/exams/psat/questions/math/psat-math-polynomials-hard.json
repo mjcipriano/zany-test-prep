@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (5x² + 6x − 1) − (2x² + 6x − 10)?",
+    "prompt": "Which of the following is equivalent to (7x² + 9x + 5) − (9x² + 21x − 9)?",
     "choices": [
       {
         "id": "A",
-        "text": "3x² + 9",
+        "text": "−2x² − 12x + 14",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−3x² − 9",
-        "rationale": "This subtracts in the wrong order."
-      },
-      {
-        "id": "C",
-        "text": "3x² + 12x − 11",
+        "text": "−2x² + 30x − 4",
         "rationale": "The minus sign must be distributed to every term, not just the first."
       },
       {
-        "id": "D",
-        "text": "7x² + 12x − 11",
+        "id": "C",
+        "text": "16x² + 30x − 4",
         "rationale": "This adds instead of subtracting."
+      },
+      {
+        "id": "D",
+        "text": "2x² + 12x − 14",
+        "rationale": "This subtracts in the wrong order."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 3x² + 9.",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −2x² − 12x + 14.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "add-subtract",
       "family:poly_add_sub"
     ],
-    "answer_verification": "result [3, 0, 9]"
+    "answer_verification": "result [-2, -12, 14]"
   },
   {
     "question_id": "psat-math-polynomials-hard-q02",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² − 6x − 27?",
+    "prompt": "Which of the following is a factor of x² − 144?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 2)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
-      },
-      {
-        "id": "B",
-        "text": "(x + 3)",
+        "text": "(x + 12)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(x + 13)",
+        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+      },
+      {
         "id": "C",
-        "text": "(x + 9)",
+        "text": "(x − 13)",
         "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
       },
       {
         "id": "D",
-        "text": "(x − 3)",
+        "text": "(x + 11)",
         "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x² − 6x − 27 factors as (x − (−3))(x − (9)); the roots are −3 and 9, so (x + 3) is a factor.",
+    "correct_choice": "A",
+    "explanation": "x² − 144 factors as (x − (−12))(x − (12)); the roots are −12 and 12, so (x + 12) is a factor.",
     "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
       "factoring",
       "family:poly_factor"
     ],
-    "answer_verification": "factor (x + 3)"
+    "answer_verification": "factor (x + 12)"
   },
   {
     "question_id": "psat-math-polynomials-hard-q03",
@@ -101,42 +101,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "The polynomial p(x) = x³ − 7x² − 3x + k, where k is a constant, has (x + 4) as a factor. What is the value of k?",
+    "prompt": "When (x² + 6x − 2)(x + 4) is expanded and written in standard form, what is the coefficient of x?",
     "answer": {
       "type": "numeric",
-      "value": 164,
+      "value": 22,
       "accepted": [
-        "164"
+        "22"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -41,
-          "note": "x³ means the cube of x, not the square."
+          "value": -22,
+          "note": "Check the signs when multiplying."
         },
         {
-          "value": -188,
-          "note": "Check the sign of the linear term when substituting."
+          "value": 24,
+          "note": "Two products contribute to this term; add both."
         },
         {
-          "value": 60,
-          "note": "(x + r) is a factor when p(−r) = 0; here the root is −4."
+          "value": 10,
+          "note": "That is a different coefficient of the product."
         },
         {
-          "value": -164,
-          "note": "p(r) = 0 means k is the opposite of the other terms' sum."
+          "value": -8,
+          "note": "That is a different coefficient of the product."
         }
       ]
     },
-    "explanation": "If (x − r) is a factor then p(r) = 0. Substituting x = −4: −64 − 112 + 12 + k = 0, so k = 164.",
-    "estimated_time_seconds": 100,
+    "explanation": "Multiply each term: x³ + (6 + 4)x² + (−2 + (6)(4))x + (−2)(4) = x³ + 10x² + 22x − 8; the requested value is 22.",
+    "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "evaluate",
+      "expand",
       "grid-in",
-      "family:ty_poly_evaluate"
+      "family:ty_poly_product_coeff"
     ],
-    "answer_verification": "val=164"
+    "answer_verification": "[1, 10, 22, -8]"
   },
   {
     "question_id": "psat-math-polynomials-hard-q04",
@@ -150,38 +150,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "The polynomial p(x) = x³ + 3x² − 7x + k, where k is a constant, has (x − 4) as a factor. What is the value of k?",
+    "prompt": "When (x² − x + 3)(x − 4) is expanded and written in standard form, what is the coefficient of x?",
     "choices": [
       {
         "id": "A",
-        "text": "84",
-        "rationale": "p(r) = 0 means k is the opposite of the other terms' sum."
+        "text": "7",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−12",
-        "rationale": "(x + r) is a factor when p(−r) = 0; here the root is 4."
+        "text": "−5",
+        "rationale": "That is a different coefficient of the product."
       },
       {
         "id": "C",
-        "text": "140",
-        "rationale": "Check the sign of the linear term when substituting."
+        "text": "4",
+        "rationale": "Two products contribute to this term; add both."
       },
       {
         "id": "D",
-        "text": "−84",
-        "rationale": "Correct."
+        "text": "−12",
+        "rationale": "That is a different coefficient of the product."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "If (x − r) is a factor then p(r) = 0. Substituting x = 4: 64 + 48 − 28 + k = 0, so k = −84.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "Multiply each term: x³ + (−1 − 4)x² + (3 + (−1)(−4))x + (3)(−4) = x³ − 5x² + 7x − 12; the requested value is 7.",
+    "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "expand",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "val=-84"
+    "answer_verification": "[1, -5, 7, -12]"
   },
   {
     "question_id": "psat-math-polynomials-hard-q05",
@@ -194,39 +194,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "When (x² − 3x + 9)(x − 4) is expanded and written in standard form, what is the constant term?",
+    "subskill": "factoring",
+    "prompt": "The function f is defined by f(x) = (5x − 6)(x + 4)(x² + 6). How many real zeros does f have, and what is their sum?",
     "choices": [
       {
         "id": "A",
-        "text": "−6",
-        "rationale": "Two products contribute to this term; add both."
+        "text": "4 real zeros with sum −14/5",
+        "rationale": "The quadratic factor contributes no real zeros."
       },
       {
         "id": "B",
-        "text": "−36",
+        "text": "2 real zeros with sum −14/5",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−7",
-        "rationale": "That is a different coefficient of the product."
+        "text": "2 real zeros with sum −19/6",
+        "rationale": "The zero of 5x − 6 is 6/5, not 5/6."
       },
       {
         "id": "D",
-        "text": "21",
-        "rationale": "That is a different coefficient of the product."
+        "text": "3 real zeros with sum −14/5",
+        "rationale": "x² + c = 0 has no real solutions for c > 0."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Multiply each term: x³ + (−3 − 4)x² + (9 + (−3)(−4))x + (9)(−4) = x³ − 7x² + 21x − 36; the requested value is −36.",
-    "estimated_time_seconds": 95,
+    "explanation": "Real zeros: x = 6/5 and x = −4 (the factor x² + c has none); their sum is −14/5.",
+    "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
-      "expand",
-      "family:poly_product_coeff"
+      "zeros",
+      "family:poly_zeros"
     ],
-    "answer_verification": "[1, -7, 21, -36]"
+    "answer_verification": "2 real zeros with sum -14/5"
   },
   {
     "question_id": "psat-math-polynomials-hard-q06",
@@ -239,39 +239,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What is the remainder when 3x² − 6x − 4 is divided by (x + 3)?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (3x² − 9x + 6) − (21x² − 9x + 24)?",
     "choices": [
       {
         "id": "A",
-        "text": "−41",
-        "rationale": "Sign slip."
-      },
-      {
-        "id": "B",
-        "text": "41",
+        "text": "−18x² − 18",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−18x² − 18x + 30",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
+      },
+      {
         "id": "C",
-        "text": "−4",
-        "rationale": "The remainder is p(r), not the constant term."
+        "text": "18x² + 18",
+        "rationale": "This subtracts in the wrong order."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Evaluate at x = −3, not 3."
+        "text": "24x² − 18x + 30",
+        "rationale": "This adds instead of subtracting."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "By the remainder theorem the remainder is p(−3) = 3(−3)² − 6(−3) − 4 = 41.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −18x² − 18.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "remainder",
-      "family:poly_divide"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "p(-3)=41"
+    "answer_verification": "result [-18, 0, -18]"
   },
   {
     "question_id": "psat-math-polynomials-hard-q07",
@@ -285,38 +285,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "The function f is defined by f(x) = (4x + 5)(x + 2)(x² + 2). How many real zeros does f have, and what is their sum?",
+    "prompt": "Which of the following is a factor of x² + x − 90?",
     "choices": [
       {
         "id": "A",
-        "text": "3 real zeros with sum −13/4",
-        "rationale": "x² + c = 0 has no real solutions for c > 0."
+        "text": "(x + 9)",
+        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
       },
       {
         "id": "B",
-        "text": "2 real zeros with sum −13/4",
+        "text": "(x + 10)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4 real zeros with sum −13/4",
-        "rationale": "The quadratic factor contributes no real zeros."
+        "text": "(x − 10)",
+        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
       },
       {
         "id": "D",
-        "text": "2 real zeros with sum −14/5",
-        "rationale": "The zero of 4x + 5 is −5/4, not −4/5."
+        "text": "(x + 11)",
+        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Real zeros: x = −5/4 and x = −2 (the factor x² + c has none); their sum is −13/4.",
-    "estimated_time_seconds": 100,
+    "explanation": "x² + x − 90 factors as (x − (−10))(x − (9)); the roots are −10 and 9, so (x + 10) is a factor.",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "factoring",
+      "family:poly_factor"
     ],
-    "answer_verification": "2 real zeros with sum -13/4"
+    "answer_verification": "factor (x + 10)"
   },
   {
     "question_id": "psat-math-polynomials-hard-q08",
@@ -330,42 +330,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "When (x² + 3x + 2)(x + 2) is expanded and written in standard form, what is the coefficient of x?",
+    "prompt": "(6x − 2)(9x² + kx − 8) = 54x³ − 48x² − 38x + 16\nIn the given equation, k is a constant and the equation is true for all values of x. What is the value of k?",
     "answer": {
       "type": "numeric",
-      "value": 8,
+      "value": -5,
       "accepted": [
-        "8"
+        "-5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 6,
-          "note": "Two products contribute to this term; add both."
+          "value": -48,
+          "note": "This is the coefficient of x² in the product. Set up an equation for k."
         },
         {
           "value": 5,
-          "note": "That is a different coefficient of the product."
+          "note": "Check the sign when you solve for k."
         },
         {
           "value": -8,
-          "note": "Check the signs when multiplying."
+          "note": "The term −2 · 9x² also counts toward the x²-term."
         },
         {
-          "value": 4,
-          "note": "That is a different coefficient of the product."
+          "value": -30,
+          "note": "Divide by 6."
         }
       ]
     },
-    "explanation": "Multiply each term: x³ + (3 + 2)x² + (2 + (3)(2))x + (2)(2) = x³ + 5x² + 8x + 4; the requested value is 8.",
-    "estimated_time_seconds": 95,
+    "explanation": "Match the x²-terms: 6x · kx and −2 · 9x² give 6k − 18, which must equal −48. So 6k = −30 and k = −5. (The x-terms agree: 6 · (−8) + (−2) · (−5) = −38.)",
+    "estimated_time_seconds": 120,
     "tags": [
       "polynomials",
-      "expand",
+      "coefficients",
       "grid-in",
-      "family:ty_poly_product_coeff"
+      "family:ty_poly_combine"
     ],
-    "answer_verification": "[1, 5, 8, 4]"
+    "answer_verification": "answer=-5"
   },
   {
     "question_id": "psat-math-polynomials-hard-q09",
@@ -379,38 +379,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² + 5x + 5) − (4x² + 8x + 6)?",
+    "prompt": "When (x² − x + 6)(x + 2) is expanded and written in standard form, what is the constant term?",
     "choices": [
       {
         "id": "A",
-        "text": "−3x² − 3x − 1",
+        "text": "12",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "5x² + 13x + 11",
-        "rationale": "This adds instead of subtracting."
+        "text": "2",
+        "rationale": "Two products contribute to this term; add both."
       },
       {
         "id": "C",
-        "text": "−3x² + 13x + 11",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "4",
+        "rationale": "That is a different coefficient of the product."
       },
       {
         "id": "D",
-        "text": "3x² + 3x + 1",
-        "rationale": "This subtracts in the wrong order."
+        "text": "1",
+        "rationale": "That is a different coefficient of the product."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −3x² − 3x − 1.",
-    "estimated_time_seconds": 80,
+    "explanation": "Multiply each term: x³ + (−1 + 2)x² + (6 + (−1)(2))x + (6)(2) = x³ + x² + 4x + 12; the requested value is 12.",
+    "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "expand",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "result [-3, -3, -1]"
+    "answer_verification": "[1, 1, 4, 12]"
   },
   {
     "question_id": "psat-math-polynomials-hard-q10",
@@ -424,38 +424,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² + 2x − 35?",
+    "prompt": "The function f is defined by f(x) = (4x − 7)(x + 7)(x² + 3). How many real zeros does f have, and what is their sum?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 7)",
-        "rationale": "Correct."
+        "text": "2 real zeros with sum −45/7",
+        "rationale": "The zero of 4x − 7 is 7/4, not 4/7."
       },
       {
         "id": "B",
-        "text": "(x + 5)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "4 real zeros with sum −21/4",
+        "rationale": "The quadratic factor contributes no real zeros."
       },
       {
         "id": "C",
-        "text": "(x − 7)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "3 real zeros with sum −21/4",
+        "rationale": "x² + c = 0 has no real solutions for c > 0."
       },
       {
         "id": "D",
-        "text": "(x + 6)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "2 real zeros with sum −21/4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x² + 2x − 35 factors as (x − (−7))(x − (5)); the roots are −7 and 5, so (x + 7) is a factor.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Real zeros: x = 7/4 and x = −7 (the factor x² + c has none); their sum is −21/4.",
+    "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "zeros",
+      "family:poly_zeros"
     ],
-    "answer_verification": "factor (x + 7)"
+    "answer_verification": "2 real zeros with sum -21/4"
   },
   {
     "question_id": "psat-math-polynomials-hard-q11",
@@ -468,43 +468,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "factoring",
-    "prompt": "What is the remainder when x² + 8x + 7 is divided by (x − 5)?",
+    "subskill": "operations",
+    "prompt": "When (x² − x + 7)(x + 4) is expanded and written in standard form, what is the constant term?",
     "answer": {
       "type": "numeric",
-      "value": 72,
+      "value": 28,
       "accepted": [
-        "72"
+        "28"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -72,
-          "note": "Sign slip."
+          "value": 3,
+          "note": "That is a different coefficient of the product."
         },
         {
-          "value": 7,
-          "note": "The remainder is p(r), not the constant term."
+          "value": 4,
+          "note": "Two products contribute to this term; add both."
         },
         {
-          "value": -8,
-          "note": "Evaluate at x = 5, not −5."
-        },
-        {
-          "value": 65,
-          "note": "Include the constant term."
+          "value": -28,
+          "note": "Check the signs when multiplying."
         }
       ]
     },
-    "explanation": "By the remainder theorem the remainder is p(5) = (5)² + 8(5) + 7 = 72.",
+    "explanation": "Multiply each term: x³ + (−1 + 4)x² + (7 + (−1)(4))x + (7)(4) = x³ + 3x² + 3x + 28; the requested value is 28.",
     "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "remainder",
+      "expand",
       "grid-in",
-      "family:ty_poly_divide"
+      "family:ty_poly_product_coeff"
     ],
-    "answer_verification": "p(5)=72"
+    "answer_verification": "[1, 3, 3, 28]"
   },
   {
     "question_id": "psat-math-polynomials-hard-q12",
@@ -518,41 +514,86 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "The polynomial p(x) = 2x³ − 5x² + 6x + k, where k is a constant, has (x − 1) as a factor. What is the value of k?",
+    "prompt": "Which of the following is equivalent to (9x² + x + 7) − (8x² + 28x + 12)?",
     "choices": [
       {
         "id": "A",
-        "text": "13",
-        "rationale": "(x + r) is a factor when p(−r) = 0; here the root is 1."
+        "text": "x² − 27x − 5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−9",
-        "rationale": "Check the sign of the linear term when substituting."
+        "text": "x² + 29x + 19",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "p(r) = 0 means k is the opposite of the other terms' sum."
+        "text": "17x² + 29x + 19",
+        "rationale": "This adds instead of subtracting."
       },
       {
         "id": "D",
-        "text": "−3",
-        "rationale": "Correct."
+        "text": "−x² + 27x + 5",
+        "rationale": "This subtracts in the wrong order."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "If (x − r) is a factor then p(r) = 0. Substituting x = 1: 2 − 5 + 6 + k = 0, so k = −3.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: x² − 27x − 5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "val=-3"
+    "answer_verification": "result [1, -27, -5]"
   },
   {
     "question_id": "psat-math-polynomials-hard-q13",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of x² + 6x − 55?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x + 10)",
+        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+      },
+      {
+        "id": "B",
+        "text": "(x + 11)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(x + 5)",
+        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+      },
+      {
+        "id": "D",
+        "text": "(x − 11)",
+        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "x² + 6x − 55 factors as (x − (−11))(x − (5)); the roots are −11 and 5, so (x + 11) is a factor.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor (x + 11)"
+  },
+  {
+    "question_id": "psat-math-polynomials-hard-q14",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -597,51 +638,6 @@
     "answer_verification": "[1, 5, -12, 6]"
   },
   {
-    "question_id": "psat-math-polynomials-hard-q14",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What is the remainder when x² − 5x − 2 is divided by (x + 4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−2",
-        "rationale": "The remainder is p(r), not the constant term."
-      },
-      {
-        "id": "B",
-        "text": "34",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "−6",
-        "rationale": "Evaluate at x = −4, not 4."
-      },
-      {
-        "id": "D",
-        "text": "−34",
-        "rationale": "Sign slip."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "By the remainder theorem the remainder is p(−4) = (−4)² − 5(−4) − 2 = 34.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "polynomials",
-      "remainder",
-      "family:poly_divide"
-    ],
-    "answer_verification": "p(-4)=34"
-  },
-  {
     "question_id": "psat-math-polynomials-hard-q15",
     "exam_id": "psat",
     "exam_name": "PSAT",
@@ -653,38 +649,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "The function f is defined by f(x) = (3x + 1)(x + 9)(x² + 5). How many real zeros does f have, and what is their sum?",
+    "prompt": "The function f is defined by f(x) = (3x − 7)(x − 8)(x² + 7). How many real zeros does f have, and what is their sum?",
     "choices": [
       {
         "id": "A",
-        "text": "2 real zeros with sum −12",
-        "rationale": "The zero of 3x + 1 is −1/3, not −3."
+        "text": "2 real zeros with sum 59/7",
+        "rationale": "The zero of 3x − 7 is 7/3, not 3/7."
       },
       {
         "id": "B",
-        "text": "4 real zeros with sum −28/3",
-        "rationale": "The quadratic factor contributes no real zeros."
+        "text": "2 real zeros with sum 31/3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "3 real zeros with sum −28/3",
+        "text": "3 real zeros with sum 31/3",
         "rationale": "x² + c = 0 has no real solutions for c > 0."
       },
       {
         "id": "D",
-        "text": "2 real zeros with sum −28/3",
-        "rationale": "Correct."
+        "text": "4 real zeros with sum 31/3",
+        "rationale": "The quadratic factor contributes no real zeros."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Real zeros: x = −1/3 and x = −9 (the factor x² + c has none); their sum is −28/3.",
+    "correct_choice": "B",
+    "explanation": "Real zeros: x = 7/3 and x = 8 (the factor x² + c has none); their sum is 31/3.",
     "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
       "zeros",
       "family:poly_zeros"
     ],
-    "answer_verification": "2 real zeros with sum -28/3"
+    "answer_verification": "2 real zeros with sum 31/3"
   },
   {
     "question_id": "psat-math-polynomials-hard-q16",
@@ -698,34 +694,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "(6x + 2)(3x² + kx − 8) = 18x³ − 12x² − 54x − 16\nIn the given equation, k is a constant and the equation is true for all values of x. What is the value of k?",
+    "prompt": "(6x − 7)(6x² + kx + 8) = 36x³ − 48x² + 55x − 56\nIn the given equation, k is a constant and the equation is true for all values of x. What is the value of k?",
     "answer": {
       "type": "numeric",
-      "value": -3,
+      "value": -1,
       "accepted": [
-        "-3"
+        "-1"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -12,
+          "value": -48,
           "note": "This is the coefficient of x² in the product. Set up an equation for k."
         },
         {
-          "value": 3,
+          "value": 1,
           "note": "Check the sign when you solve for k."
         },
         {
-          "value": -2,
-          "note": "The term 2 · 3x² also counts toward the x²-term."
+          "value": -8,
+          "note": "The term −7 · 6x² also counts toward the x²-term."
         },
         {
-          "value": -18,
+          "value": -6,
           "note": "Divide by 6."
         }
       ]
     },
-    "explanation": "Match the x²-terms: 6x · kx and 2 · 3x² give 6k + 6, which must equal −12. So 6k = −18 and k = −3. (The x-terms agree: 6 · (−8) + 2 · (−3) = −54.)",
+    "explanation": "Match the x²-terms: 6x · kx and −7 · 6x² give 6k − 42, which must equal −48. So 6k = −6 and k = −1. (The x-terms agree: 6 · 8 + (−7) · (−1) = 55.)",
     "estimated_time_seconds": 120,
     "tags": [
       "polynomials",
@@ -733,7 +729,7 @@
       "grid-in",
       "family:ty_poly_combine"
     ],
-    "answer_verification": "answer=-3"
+    "answer_verification": "answer=-1"
   },
   {
     "question_id": "psat-math-polynomials-hard-q17",
@@ -747,38 +743,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (2x² + 4x + 7) − (2x² − 4x − 14)?",
+    "prompt": "Which of the following is equivalent to (x² + 9x + 4) − (32x² − 28x + 24)?",
     "choices": [
       {
         "id": "A",
-        "text": "−8x − 21",
-        "rationale": "This subtracts in the wrong order."
+        "text": "−31x² + 37x − 20",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−7",
+        "text": "−31x² − 19x + 28",
         "rationale": "The minus sign must be distributed to every term, not just the first."
       },
       {
         "id": "C",
-        "text": "8x + 21",
-        "rationale": "Correct."
+        "text": "31x² − 37x + 20",
+        "rationale": "This subtracts in the wrong order."
       },
       {
         "id": "D",
-        "text": "4x² − 7",
+        "text": "33x² − 19x + 28",
         "rationale": "This adds instead of subtracting."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 8x + 21.",
+    "correct_choice": "A",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −31x² + 37x − 20.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "add-subtract",
       "family:poly_add_sub"
     ],
-    "answer_verification": "result [0, 8, 21]"
+    "answer_verification": "result [-31, 37, -20]"
   },
   {
     "question_id": "psat-math-polynomials-hard-q18",
@@ -792,38 +788,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² + 7x − 120?",
+    "prompt": "Which of the following is a factor of x² − x − 110?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 14)",
+        "text": "(x + 11)",
         "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
       },
       {
         "id": "B",
-        "text": "(x − 15)",
+        "text": "(x − 10)",
         "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
       },
       {
         "id": "C",
-        "text": "(x + 8)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "(x + 10)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(x + 15)",
-        "rationale": "Correct."
+        "text": "(x + 9)",
+        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "x² + 7x − 120 factors as (x − (−15))(x − (8)); the roots are −15 and 8, so (x + 15) is a factor.",
+    "correct_choice": "C",
+    "explanation": "x² − x − 110 factors as (x − (−10))(x − (11)); the roots are −10 and 11, so (x + 10) is a factor.",
     "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
       "factoring",
       "family:poly_factor"
     ],
-    "answer_verification": "factor (x + 15)"
+    "answer_verification": "factor (x + 10)"
   },
   {
     "question_id": "psat-math-polynomials-hard-q19",
@@ -837,38 +833,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "The polynomial p(x) = x³ − 2x² + 8x + k, where k is a constant, has (x − 1) as a factor. What is the value of k?",
+    "prompt": "When (x² + 3x − 5)(x + 6) is expanded and written in standard form, what is the coefficient of x²?",
     "answer": {
       "type": "numeric",
-      "value": -7,
+      "value": 9,
       "accepted": [
-        "-7"
+        "9"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 11,
-          "note": "(x + r) is a factor when p(−r) = 0; here the root is 1."
+          "value": 13,
+          "note": "That is a different coefficient of the product."
+        },
+        {
+          "value": -30,
+          "note": "That is a different coefficient of the product."
+        },
+        {
+          "value": 10,
+          "note": "Two products contribute to this term; add both."
         },
         {
           "value": -9,
-          "note": "Check the sign of the linear term when substituting."
-        },
-        {
-          "value": 7,
-          "note": "p(r) = 0 means k is the opposite of the other terms' sum."
+          "note": "Check the signs when multiplying."
         }
       ]
     },
-    "explanation": "If (x − r) is a factor then p(r) = 0. Substituting x = 1: 1 − 2 + 8 + k = 0, so k = −7.",
-    "estimated_time_seconds": 100,
+    "explanation": "Multiply each term: x³ + (3 + 6)x² + (−5 + (3)(6))x + (−5)(6) = x³ + 9x² + 13x − 30; the requested value is 9.",
+    "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "evaluate",
+      "expand",
       "grid-in",
-      "family:ty_poly_evaluate"
+      "family:ty_poly_product_coeff"
     ],
-    "answer_verification": "val=-7"
+    "answer_verification": "[1, 9, 13, -30]"
   },
   {
     "question_id": "psat-math-polynomials-hard-q20",
@@ -882,37 +882,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "The polynomial p(x) = 3x³ + 7x² − 4x + k, where k is a constant, has (x + 5) as a factor. What is the value of k?",
+    "prompt": "When (x² + 7x + 4)(x − 2) is expanded and written in standard form, what is the coefficient of x?",
     "choices": [
       {
         "id": "A",
-        "text": "−180",
-        "rationale": "p(r) = 0 means k is the opposite of the other terms' sum."
+        "text": "−8",
+        "rationale": "That is a different coefficient of the product."
       },
       {
         "id": "B",
-        "text": "180",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "That is a different coefficient of the product."
       },
       {
         "id": "C",
-        "text": "−530",
-        "rationale": "(x + r) is a factor when p(−r) = 0; here the root is −5."
+        "text": "−14",
+        "rationale": "Two products contribute to this term; add both."
       },
       {
         "id": "D",
-        "text": "−220",
-        "rationale": "Check the sign of the linear term when substituting."
+        "text": "−10",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "If (x − r) is a factor then p(r) = 0. Substituting x = −5: −375 + 175 + 20 + k = 0, so k = 180.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "Multiply each term: x³ + (7 − 2)x² + (4 + (7)(−2))x + (4)(−2) = x³ + 5x² − 10x − 8; the requested value is −10.",
+    "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "expand",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "val=180"
+    "answer_verification": "[1, 5, -10, -8]"
   }
 ]

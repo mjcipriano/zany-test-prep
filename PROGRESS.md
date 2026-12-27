@@ -29,7 +29,34 @@ docs/release.md). If a check fails, nothing is published. Never push tags by han
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.19.0)
+## Latest state (v3.20.0)
+
+Branch `integrate/v3.20`, 27 December 2026. A review of the work of December, then everything it
+proposed, by many helpers at once, each on a branch of its own.
+
+- **Checks.** CI had hidden failing Python tests since v3.6.0 (a pipe into `tail`); fixed, with the
+  tests in parallel (`tools/dev/run_tests.py`). Releases wait for CI. The answer-key audit covers
+  all 23 exams, the lessons and the free-response tasks (`tools/audit/claims.py`) and is a CI step.
+  It found one wrong key (Chemistry, 250 K for 260 K), "25/2π" printed for 25π/2 and wrong signs in
+  explanations. 2,575 slips of text ("1x", "23th", "1 years") are gone and swept for.
+- **App.** Home loads from a small file and the practice bank follows, off the UI thread (SAT home
+  on an emulator 1.2–1.5 s, now 0.5–0.6 s). Free-response writing is saved while typing goes on.
+  Leaving a practice test asks first. Reference sheets, picture sources, a credits page.
+- **PSATs of their own.** No question shared among SAT, PSAT and PSAT 8/9; scope and weights from the
+  framework; 115 new texts; the Selection Index.
+- **Typed answers** are a quarter of SAT-suite math, 11 of 44 in every practice test.
+- **Grammar.** The shortest option is no longer the likely answer; no comma-pair option that a
+  teacher could defend.
+- **AP lessons.** Every hard lesson in all 19 courses teaches how to plan its problems (580 screens).
+- **AP histories.** 30 more source sets each (54), with 26 pictures and eight maps of the past; a
+  practice test is eighteen sets and one question.
+- **AP English.** Language: 12 passages and 9 drafts of the exam's length. Literature: 19 texts, five
+  of them written for the app.
+- **Read blind** by sessions that had not written them: AP Literature 216, AP Language 240, PSAT 115,
+  the histories 270; no key was wrong, and the readers' doubts led to well over a hundred
+  rewordings (`docs/second-reading.md`).
+
+## Earlier: v3.19.0
 
 Branch `content/big-projects`, 22 December 2026. Written by many agents at once, each in its
 own module, and read again by others (`docs/handoff.md`, "Several writers at once").

@@ -10,39 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "The graph of y = x² − 8x + 19 in the xy-plane is a parabola. What is the x-coordinate of its vertex?",
+    "subskill": "roots",
+    "prompt": "What are the solutions to x² − 12x + 31 = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Divide by 2a, not a."
+        "text": "x = 6 ± √67",
+        "rationale": "Move 31 across with the opposite sign, then add 36."
       },
       {
         "id": "B",
-        "text": "−4",
-        "rationale": "x = −b/(2a); watch the sign."
+        "text": "x = 6 ± √5",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "That is the y-coordinate of the vertex."
+        "text": "x = −6 ± √67",
+        "rationale": "The square is (x − 6)², so x = 6 plus or minus the root. Move 31 across with the opposite sign, then add 36."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "x = −6 ± √5",
+        "rationale": "The square is (x − 6)², so x = 6 plus or minus the root."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The vertex is at x = −b/(2a) = 8/(2) = 4.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Complete the square: x² − 12x + 36 = 5, so (x − 6)² = 5 and x = 6 ± √5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
-      "vertex",
-      "family:q_vertex"
+      "formula",
+      "family:qs_solve"
     ],
-    "answer_verification": "vertex (4,3)"
+    "answer_verification": "x = 6 ± √5"
   },
   {
     "question_id": "psat89-math-quadratics-medium-b0002",
@@ -55,39 +55,43 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "roots",
-    "prompt": "The graph of y = (x − 6)(x + 1) in the xy-plane has x-intercepts at x = p and x = q. What is the value of p + q?",
+    "subskill": "vertex",
+    "prompt": "The function f is defined by f(x) = −(x − 8)² + 14. What is the maximum value of f?",
     "answer": {
       "type": "numeric",
-      "value": 5,
+      "value": 14,
       "accepted": [
-        "5"
+        "14"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -5,
-          "note": "Each factor x − r is 0 at x = r, not −r."
+          "value": 8,
+          "note": "That is the x-coordinate of the vertex, not the extreme value."
         },
         {
-          "value": -6,
-          "note": "That is the product of the intercepts (the y-intercept)."
+          "value": 22,
+          "note": "Don't add the two coordinates."
         },
         {
-          "value": 7,
-          "note": "Add the intercepts; don't subtract."
+          "value": -8,
+          "note": "That is the opposite of the vertex's x-coordinate."
+        },
+        {
+          "value": -14,
+          "note": "The vertical shift k keeps its sign in the output."
         }
       ]
     },
-    "explanation": "The x-intercepts are where each factor is 0: x = 6 and x = −1; their sum is 5.",
+    "explanation": "In vertex form the vertex is (8, 14); the maximum value is 14.",
     "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
-      "intercepts",
+      "vertex",
       "grid-in",
-      "family:ty_q_intercepts"
+      "family:ty_q_vertex"
     ],
-    "answer_verification": "roots 6,-1"
+    "answer_verification": "vertex (8,14)"
   },
   {
     "question_id": "psat89-math-quadratics-medium-b0003",
@@ -100,42 +104,839 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "What is the greater of the two solutions to x² − x − 42 = 0?",
+    "subskill": "vertex",
+    "prompt": "Which of the following is equivalent to −x² + 12x − 56?",
     "choices": [
       {
         "id": "A",
-        "text": "−42",
-        "rationale": "That is the product/sum of the roots, not what was asked."
+        "text": "−(x − 6)² − 56",
+        "rationale": "Subtract a·h² = −36 from the constant."
       },
       {
         "id": "B",
+        "text": "−(x + 6)² − 20",
+        "rationale": "Sign inside the parentheses is wrong."
+      },
+      {
+        "id": "C",
+        "text": "−(x − 6)² − 20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−(x − 6)² − 92",
+        "rationale": "Subtract a·h², not h²."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Factor −1 from the x-terms: −(x² − 12x) − 56 = −(x − 6)² + 36 − 56 = −(x − 6)² − 20.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "quadratics",
+      "vertex-form",
+      "family:q_complete_square"
+    ],
+    "answer_verification": "−(x − 6)² − 20"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0004",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "nonlinear_systems",
+    "prompt": "The graphs of y = x² − 12x + 18 and y = −3x − 2 intersect at two points. What are the x-coordinates of those points?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4 and 5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−5 and −4",
+        "rationale": "Solve each factor for x; mind the signs."
+      },
+      {
+        "id": "C",
+        "text": "4 only",
+        "rationale": "The quadratic has two roots."
+      },
+      {
+        "id": "D",
+        "text": "9 and 20",
+        "rationale": "Those are the sum and product of the roots."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Setting them equal gives x² − 9x + 20 = 0, so x = 4 or x = 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "quadratic",
+      "family:ne_system"
+    ],
+    "answer_verification": "4 and 5"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0005",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − 8x + 11 and y = −x + 5 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "That is y at the solution with the smaller x-value."
+      },
+      {
+        "id": "C",
+        "text": "−2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "That is the x-coordinate."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The x-values are 1 and 6; at x = 6, y = −(6) + 5 = −1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "quadratic",
+      "family:ne_system"
+    ],
+    "answer_verification": "val=-1"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0006",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vertex",
+    "prompt": "Which of the following is equivalent to x² − 12x + 56?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x − 6)² − 20",
+        "rationale": "Check the sign of the constant after completing the square."
+      },
+      {
+        "id": "B",
+        "text": "(x + 6)² + 20",
+        "rationale": "The sign inside the parentheses is wrong: (x − h)² expands to x² − 2hx + h²."
+      },
+      {
+        "id": "C",
+        "text": "(x − 6)² + 20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(x − 6)² + 56",
+        "rationale": "Subtract h² = 36 from the constant."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "x² − 12x = (x − 6)² − 36; so the expression is (x − 6)² + 56 − 36 = (x − 6)² + 20.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "quadratics",
+      "vertex-form",
+      "family:q_complete_square"
+    ],
+    "answer_verification": "(x − 6)² + 20"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0007",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "roots",
+    "prompt": "What is the sum of the solutions to x² − 49 = 0?",
+    "answer": {
+      "type": "numeric",
+      "value": 0,
+      "accepted": [
+        "0"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -7,
+          "note": "That is the other root."
+        },
+        {
+          "value": -49,
+          "note": "That is the product/sum of the roots, not what was asked."
+        }
+      ]
+    },
+    "explanation": "The expression factors as (x − (−7))(x − (7)) = 0, so x = −7 or x = 7; the sum of the solutions is 0.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "quadratics",
+      "factoring",
+      "grid-in",
+      "family:ty_q_roots"
+    ],
+    "answer_verification": "val=0"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0008",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "roots",
+    "prompt": "What is the positive solution to x² − 1764 = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "41",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "−42",
+        "rationale": "The question asks for the positive solution."
+      },
+      {
+        "id": "C",
+        "text": "42",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "36",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "x = √1764 = 42 (taking the positive root).",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "quadratics",
+      "square-root",
+      "family:q_square_root"
+    ],
+    "answer_verification": "val=42"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0009",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² + 2x − 20 and y = 3x has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "That is the x-coordinate."
+      },
+      {
+        "id": "B",
+        "text": "−12",
+        "rationale": "That is y at the solution with the smaller x-value."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−20",
+        "rationale": "Substitute the x-value into either equation."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The x-values are −4 and 5; at x = 5, y = 3(5) = 15.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "quadratic",
+      "family:ne_system"
+    ],
+    "answer_verification": "val=15"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0010",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "roots",
+    "prompt": "If (x − 11)(x + 11) = 0 and x > 0, what is the value of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 11,
+      "accepted": [
+        "11"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "x² = 121, so x = 11.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "quadratics",
+      "grid-in",
+      "family:q_gridin"
+    ],
+    "answer_verification": "x=11"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0011",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vertex",
+    "prompt": "The graph of y = x² − 10x + 31 in the xy-plane is a parabola. What is the x-coordinate of its vertex?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−5",
+        "rationale": "x = −b/(2a); watch the sign."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "That is the y-coordinate of the vertex."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "10",
+        "rationale": "Divide by 2a, not a."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The vertex is at x = −b/(2a) = 10/(2) = 5.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "quadratics",
+      "vertex",
+      "family:q_vertex"
+    ],
+    "answer_verification": "vertex (5,6)"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0012",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "roots",
+    "prompt": "The length of a rectangle is 2 more than its width, and its area is 48. What is the width of the rectangle?",
+    "choices": [
+      {
+        "id": "A",
         "text": "7",
+        "rationale": "Check: 7·9 ≠ 48."
+      },
+      {
+        "id": "B",
+        "text": "6",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−7",
-        "rationale": "Check the signs when reading roots from the factors."
+        "text": "24",
+        "rationale": "Set up w(w + k) = A; don't divide the area by 2."
       },
       {
         "id": "D",
-        "text": "−6",
-        "rationale": "That is the other root."
+        "text": "8",
+        "rationale": "That is the length."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The expression factors as (x − (−6))(x − (7)) = 0, so x = −6 or x = 7; the greater of the two solutions is 7.",
+    "explanation": "w(w + 2) = 48 → w² + 2w − 48 = 0 → (w − 6)(w + 8) = 0 → w = 6.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "quadratics",
+      "word-problem",
+      "family:q_word"
+    ],
+    "answer_verification": "val=6"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0013",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "roots",
+    "prompt": "If (x − 11)² = 81, what is the greatest possible value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "92",
+        "rationale": "Take the square root before solving for x."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "That is the lesser solution."
+      },
+      {
+        "id": "C",
+        "text": "11",
+        "rationale": "That is the center of the two solutions."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Take square roots: x − 11 = ±9, so x = 20 or x = 2. The greatest is 20.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "quadratics",
+      "square-root",
+      "family:q_square_root"
+    ],
+    "answer_verification": "val=20"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0014",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vertex",
+    "prompt": "The function f is defined by f(x) = −(x − 2)² + 14. What is the maximum value of f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−2",
+        "rationale": "That is the opposite of the vertex's x-coordinate."
+      },
+      {
+        "id": "B",
+        "text": "−14",
+        "rationale": "The vertical shift k keeps its sign in the output."
+      },
+      {
+        "id": "C",
+        "text": "14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "That is the x-coordinate of the vertex, not the extreme value."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "In vertex form the vertex is (2, 14); the maximum value is 14.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "quadratics",
+      "vertex",
+      "family:q_vertex"
+    ],
+    "answer_verification": "vertex (2,14)"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0015",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "roots",
+    "prompt": "What is one possible value of x if x² + 2x = 120?",
+    "answer": {
+      "type": "numeric",
+      "value": -12,
+      "accepted": [
+        "-12",
+        "10"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 12,
+          "note": "Set each factor equal to 0 and solve: the sign changes."
+        },
+        {
+          "value": -10,
+          "note": "Set each factor equal to 0 and solve: the sign changes."
+        },
+        {
+          "value": -2,
+          "note": "This is the sum of the two solutions."
+        }
+      ]
+    },
+    "explanation": "Write the equation as x² + 2x − 120 = 0. It factors as (x + 12)(x − 10) = 0, so x = −12 or x = 10. Either one is a correct answer; type only one.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "quadratics",
+      "factoring",
+      "grid-in",
+      "several-answers",
+      "family:ty_one_root"
+    ],
+    "answer_verification": "answer=-12 or 10"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0016",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "roots",
+    "prompt": "The length of a rectangle is 7 more than its width, and its area is 330. What is the width of the rectangle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16",
+        "rationale": "Check: 16·23 ≠ 330."
+      },
+      {
+        "id": "B",
+        "text": "22",
+        "rationale": "That is the length."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "17",
+        "rationale": "Set up w(w + k) = A; don't divide the area by 7."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "w(w + 7) = 330 → w² + 7w − 330 = 0 → (w − 15)(w + 22) = 0 → w = 15.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "quadratics",
+      "word-problem",
+      "family:q_word"
+    ],
+    "answer_verification": "val=15"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0017",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "roots",
+    "prompt": "If (x + 3)² = 49, what is the greatest possible value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "46",
+        "rationale": "Take the square root before solving for x."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−3",
+        "rationale": "That is the center of the two solutions."
+      },
+      {
+        "id": "D",
+        "text": "−10",
+        "rationale": "That is the lesser solution."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Take square roots: x + 3 = ±7, so x = 4 or x = −10. The greatest is 4.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "quadratics",
+      "square-root",
+      "family:q_square_root"
+    ],
+    "answer_verification": "val=4"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0018",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "vertex",
+    "prompt": "The function f is defined by f(x) = −(x − 2)² + 12. What is the maximum value of f?",
+    "answer": {
+      "type": "numeric",
+      "value": 12,
+      "accepted": [
+        "12"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2,
+          "note": "That is the x-coordinate of the vertex, not the extreme value."
+        },
+        {
+          "value": -2,
+          "note": "That is the opposite of the vertex's x-coordinate."
+        },
+        {
+          "value": 14,
+          "note": "Don't add the two coordinates."
+        },
+        {
+          "value": -12,
+          "note": "The vertical shift k keeps its sign in the output."
+        }
+      ]
+    },
+    "explanation": "In vertex form the vertex is (2, 12); the maximum value is 12.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "quadratics",
+      "vertex",
+      "grid-in",
+      "family:ty_q_vertex"
+    ],
+    "answer_verification": "vertex (2,12)"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0019",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "roots",
+    "prompt": "What are the solutions to x² − 2x − 6 = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x = 1 ± √5",
+        "rationale": "Move −6 across with the opposite sign, then add 1."
+      },
+      {
+        "id": "B",
+        "text": "x = 1 ± √7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "x = −1 ± √7",
+        "rationale": "The square is (x − 1)², so x = 1 plus or minus the root."
+      },
+      {
+        "id": "D",
+        "text": "x = −1 ± √5",
+        "rationale": "The square is (x − 1)², so x = 1 plus or minus the root. Move −6 across with the opposite sign, then add 1."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Complete the square: x² − 2x + 1 = 7, so (x − 1)² = 7 and x = 1 ± √7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "quadratics",
+      "formula",
+      "family:qs_solve"
+    ],
+    "answer_verification": "x = 1 ± √7"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0020",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "roots",
+    "prompt": "What is the greater of the two solutions to the equation x(x + 6) = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−6",
+        "rationale": "That is the lesser solution."
+      },
+      {
+        "id": "D",
+        "text": "−2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A product is 0 when a factor is 0: x = 0 or x = −6. The greater is 0.",
     "estimated_time_seconds": 85,
     "tags": [
       "quadratics",
       "factoring",
       "family:q_roots"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "val=0"
   },
   {
-    "question_id": "psat89-math-quadratics-medium-b0004",
+    "question_id": "psat89-math-quadratics-medium-b0021",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vertex",
+    "prompt": "The graph of y = x² − 4x in the xy-plane is a parabola. What is the x-coordinate of its vertex?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−2",
+        "rationale": "x = −b/(2a); watch the sign."
+      },
+      {
+        "id": "B",
+        "text": "−4",
+        "rationale": "That is the y-coordinate of the vertex."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Divide by 2a, not a."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The vertex is at x = −b/(2a) = 4/(2) = 2.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "quadratics",
+      "vertex",
+      "family:q_vertex"
+    ],
+    "answer_verification": "vertex (2,-4)"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0022",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -150,26 +951,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Each factor x − r is 0 at x = r, not −r."
+        "text": "20",
+        "rationale": "That is the product of the intercepts (the y-intercept)."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Add the intercepts; don't subtract."
-      },
-      {
-        "id": "C",
         "text": "−9",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "9",
+        "rationale": "Each factor x − r is 0 at x = r, not −r."
+      },
+      {
         "id": "D",
-        "text": "20",
-        "rationale": "That is the product of the intercepts (the y-intercept)."
+        "text": "1",
+        "rationale": "Add the intercepts; don't subtract."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "The x-intercepts are where each factor is 0: x = −4 and x = −5; their sum is −9.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -178,784 +979,6 @@
       "family:q_intercepts"
     ],
     "answer_verification": "roots -4,-5"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0005",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "The graph of y = x² + 12x + 43 in the xy-plane is a parabola. What is the x-coordinate of its vertex?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−12",
-        "rationale": "Divide by 2a, not a."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "x = −b/(2a); watch the sign."
-      },
-      {
-        "id": "C",
-        "text": "−6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "That is the y-coordinate of the vertex."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The vertex is at x = −b/(2a) = −12/(2) = −6.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "quadratics",
-      "vertex",
-      "family:q_vertex"
-    ],
-    "answer_verification": "vertex (-6,7)"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0006",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "roots",
-    "prompt": "The length of a rectangle is 7 more than its width, and its area is 120. What is the width of the rectangle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "Set up w(w + k) = A; don't divide the area by 7."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "Check: 9·16 ≠ 120."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "That is the length."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "w(w + 7) = 120 → w² + 7w − 120 = 0 → (w − 8)(w + 15) = 0 → w = 8.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "quadratics",
-      "word-problem",
-      "family:q_word"
-    ],
-    "answer_verification": "val=8"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0007",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "roots",
-    "prompt": "The product of two consecutive positive integers is 870. What is the larger integer?",
-    "answer": {
-      "type": "numeric",
-      "value": 30,
-      "accepted": [
-        "30"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 31,
-          "note": "Check: 30·31 ≠ 870."
-        },
-        {
-          "value": 435,
-          "note": "The integers multiply to 870; halving isn't the way."
-        },
-        {
-          "value": 29,
-          "note": "That is the smaller integer."
-        }
-      ]
-    },
-    "explanation": "n(n + 1) = 870 → n² + n − 870 = 0 → (n − 29)(n + 30) = 0 → n = 29; the larger is 30.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "quadratics",
-      "word-problem",
-      "grid-in",
-      "family:ty_q_word"
-    ],
-    "answer_verification": "val=30"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0008",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "The graph of y = x(x + 1) in the xy-plane has x-intercepts at x = p and x = q. What is the value of p + q?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "That is the product of the intercepts (the y-intercept)."
-      },
-      {
-        "id": "B",
-        "text": "−1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "Each factor x − r is 0 at x = r, not −r."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The x-intercepts are where each factor is 0: x = 0 and x = −1; their sum is −1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "quadratics",
-      "intercepts",
-      "family:q_intercepts"
-    ],
-    "answer_verification": "roots 0,-1"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0009",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "What is the product of the solutions to x² + 3x − 18 = 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−3",
-        "rationale": "That is the product/sum of the roots, not what was asked."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "Check the signs when reading roots from the factors."
-      },
-      {
-        "id": "C",
-        "text": "−18",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−6",
-        "rationale": "That is the other root."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The expression factors as (x − (−6))(x − (3)) = 0, so x = −6 or x = 3; the product of the solutions is −18.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "factoring",
-      "family:q_roots"
-    ],
-    "answer_verification": "val=-18"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0010",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "roots",
-    "prompt": "If x² − 729 = 0 and x > 0, what is the value of x?",
-    "answer": {
-      "type": "numeric",
-      "value": 27,
-      "accepted": [
-        "27"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "x² = 729, so x = 27.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "grid-in",
-      "family:q_gridin"
-    ],
-    "answer_verification": "x=27"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0011",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "Which of the following is equivalent to −2x² + 36x − 171?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−2(x − 9)² − 252",
-        "rationale": "Subtract a·h², not h²."
-      },
-      {
-        "id": "B",
-        "text": "−2(x − 9)² − 9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "−2(x + 9)² − 9",
-        "rationale": "Sign inside the parentheses is wrong."
-      },
-      {
-        "id": "D",
-        "text": "−2(x − 9)² − 171",
-        "rationale": "Subtract a·h² = −162 from the constant."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Factor −2 from the x-terms: −2(x² − 18x) − 171 = −2(x − 9)² + 162 − 171 = −2(x − 9)² − 9.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "vertex-form",
-      "family:q_complete_square"
-    ],
-    "answer_verification": "−2(x − 9)² − 9"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0012",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "Which of the following is equivalent to x² − 8x + 10?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x + 4)² − 6",
-        "rationale": "The sign inside the parentheses is wrong: (x − h)² expands to x² − 2hx + h²."
-      },
-      {
-        "id": "B",
-        "text": "(x − 4)² − 6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(x − 4)² + 10",
-        "rationale": "Subtract h² = 16 from the constant."
-      },
-      {
-        "id": "D",
-        "text": "(x − 4)² + 6",
-        "rationale": "Check the sign of the constant after completing the square."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x² − 8x = (x − 4)² − 16; so the expression is (x − 4)² + 10 − 16 = (x − 4)² − 6.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "vertex-form",
-      "family:q_complete_square"
-    ],
-    "answer_verification": "(x − 4)² − 6"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0013",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "The graph of y = (x + 4)(x − 7) in the xy-plane crosses the y-axis at (0, c). What is the value of c?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−4",
-        "rationale": "That is an x-intercept, not the y-intercept."
-      },
-      {
-        "id": "B",
-        "text": "−28",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "That is the sum of the x-intercepts."
-      },
-      {
-        "id": "D",
-        "text": "28",
-        "rationale": "Check the signs: (−r₁)(−r₂) = r₁r₂."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Set x = 0: y = (4)(−7) = −28.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "quadratics",
-      "intercepts",
-      "family:q_intercepts"
-    ],
-    "answer_verification": "roots -4,7"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0014",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "Which of the following is equivalent to x² + 16x + 82?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x + 8)² + 18",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(x + 8)² + 82",
-        "rationale": "Subtract h² = 64 from the constant."
-      },
-      {
-        "id": "C",
-        "text": "(x + 8)² − 18",
-        "rationale": "Check the sign of the constant after completing the square."
-      },
-      {
-        "id": "D",
-        "text": "(x − 8)² + 18",
-        "rationale": "The sign inside the parentheses is wrong: (x − h)² expands to x² − 2hx + h²."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "x² + 16x = (x + 8)² − 64; so the expression is (x + 8)² + 82 − 64 = (x + 8)² + 18.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "vertex-form",
-      "family:q_complete_square"
-    ],
-    "answer_verification": "(x + 8)² + 18"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0015",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "roots",
-    "prompt": "What is the positive solution to the equation x² − 2x − 3 = 0?",
-    "answer": {
-      "type": "numeric",
-      "value": 3,
-      "accepted": [
-        "3"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Factor: (x − 3)(x + 1) = 0, so the positive solution is 3.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "grid-in",
-      "family:q_gridin"
-    ],
-    "answer_verification": "x=3"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0016",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "roots",
-    "prompt": "The length of a rectangle is 4 more than its width, and its area is 77. What is the width of the rectangle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11",
-        "rationale": "That is the length."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Check: 8·12 ≠ 77."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Set up w(w + k) = A; don't divide the area by 4."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "w(w + 4) = 77 → w² + 4w − 77 = 0 → (w − 7)(w + 11) = 0 → w = 7.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "quadratics",
-      "word-problem",
-      "family:q_word"
-    ],
-    "answer_verification": "val=7"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0017",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "The graph of y = (x + 7)(x + 6) in the xy-plane crosses the y-axis at (0, c). What is the value of c?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "42",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−13",
-        "rationale": "That is the sum of the x-intercepts."
-      },
-      {
-        "id": "C",
-        "text": "−42",
-        "rationale": "Check the signs: (−r₁)(−r₂) = r₁r₂."
-      },
-      {
-        "id": "D",
-        "text": "−7",
-        "rationale": "That is an x-intercept, not the y-intercept."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Set x = 0: y = (7)(6) = 42.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "quadratics",
-      "intercepts",
-      "family:q_intercepts"
-    ],
-    "answer_verification": "roots -7,-6"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0018",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "roots",
-    "prompt": "What is one solution to the equation (x − 3)(x + 5) = 0?",
-    "answer": {
-      "type": "numeric",
-      "value": 3,
-      "accepted": [
-        "3",
-        "-5"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": -3,
-          "note": "Set the factor x − 3 equal to 0 and solve: the sign changes."
-        },
-        {
-          "value": 5,
-          "note": "Set the factor x + 5 equal to 0 and solve: the sign changes."
-        }
-      ]
-    },
-    "explanation": "A product is 0 when one of its factors is 0. So x = 3 or x = −5. Either one is a correct answer; type only one.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "quadratics",
-      "factoring",
-      "grid-in",
-      "several-answers",
-      "family:ty_one_root"
-    ],
-    "answer_verification": "answer=3 or -5"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0019",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "Which of the following is equivalent to −x² − 10x − 32?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−(x + 5)² − 32",
-        "rationale": "Subtract a·h² = −25 from the constant."
-      },
-      {
-        "id": "B",
-        "text": "−(x + 5)² − 57",
-        "rationale": "Subtract a·h², not h²."
-      },
-      {
-        "id": "C",
-        "text": "−(x + 5)² − 7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−(x − 5)² − 7",
-        "rationale": "Sign inside the parentheses is wrong."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Factor −1 from the x-terms: −(x² + 10x) − 32 = −(x + 5)² + 25 − 32 = −(x + 5)² − 7.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "vertex-form",
-      "family:q_complete_square"
-    ],
-    "answer_verification": "−(x + 5)² − 7"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0020",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "roots",
-    "prompt": "The length of a rectangle is 1 more than its width, and its area is 42. What is the width of the rectangle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "42",
-        "rationale": "Set up w(w + k) = A; don't divide the area by 1."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "That is the length."
-      },
-      {
-        "id": "D",
-        "text": "15",
-        "rationale": "Area, not perimeter, is given."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "w(w + 1) = 42 → w² + w − 42 = 0 → (w − 6)(w + 7) = 0 → w = 6.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "quadratics",
-      "word-problem",
-      "family:q_word"
-    ],
-    "answer_verification": "val=6"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0021",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² + 3x − 27 and y = 4x + 3 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−30",
-        "rationale": "Substitute the x-value into either equation."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "That is the x-coordinate."
-      },
-      {
-        "id": "C",
-        "text": "27",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−17",
-        "rationale": "That is y at the solution with the smaller x-value."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The x-values are −5 and 6; at x = 6, y = 4(6) + 3 = 27.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
-    ],
-    "answer_verification": "val=27"
-  },
-  {
-    "question_id": "psat89-math-quadratics-medium-b0022",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "Which of the following is equivalent to x² − 16x + 58?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x − 8)² + 58",
-        "rationale": "Subtract h² = 64 from the constant."
-      },
-      {
-        "id": "B",
-        "text": "(x − 8)² − 6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(x − 8)² + 6",
-        "rationale": "Check the sign of the constant after completing the square."
-      },
-      {
-        "id": "D",
-        "text": "(x + 8)² − 6",
-        "rationale": "The sign inside the parentheses is wrong: (x − h)² expands to x² − 2hx + h²."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x² − 16x = (x − 8)² − 64; so the expression is (x − 8)² + 58 − 64 = (x − 8)² − 6.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "vertex-form",
-      "family:q_complete_square"
-    ],
-    "answer_verification": "(x − 8)² − 6"
   },
   {
     "question_id": "psat89-math-quadratics-medium-b0023",
@@ -969,23 +992,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "roots",
-    "prompt": "What is the positive solution to the equation x² + 4x − 117 = 0?",
+    "prompt": "If n and n + 1 are positive integers with n² + (n + 1)² = 1985, what is n?",
     "answer": {
       "type": "numeric",
-      "value": 9,
+      "value": 31,
       "accepted": [
-        "9"
+        "31"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 961,
+          "note": "Both squares are included in the sum."
+        },
+        {
+          "value": 30,
+          "note": "Check: 30² + 31² ≠ 1985."
+        },
+        {
+          "value": 32,
+          "note": "That is the larger integer."
+        }
+      ]
     },
-    "explanation": "Factor: (x − 9)(x + 13) = 0, so the positive solution is 9.",
-    "estimated_time_seconds": 85,
+    "explanation": "n² + (n + 1)² = 1985 → 2n² + 2n + 1 = 1985 → n² + n − 992 = 0 → n = 31.",
+    "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
+      "word-problem",
       "grid-in",
-      "family:q_gridin"
+      "family:ty_q_word"
     ],
-    "answer_verification": "x=9"
+    "answer_verification": "val=31"
   },
   {
     "question_id": "psat89-math-quadratics-medium-b0024",
@@ -998,38 +1036,177 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "If x² = 225, what is the greater of the two solutions?",
+    "subskill": "vertex",
+    "prompt": "The function f is defined by f(x) = (x − 3)² − 8. At what value of x does f reach its minimum?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "Recheck: (30)² = 900, not 225."
+        "text": "−3",
+        "rationale": "x − h = 0 when x = h, so the sign flips from what's written."
       },
       {
         "id": "B",
-        "text": "−15",
-        "rationale": "The question asks for the positive solution."
+        "text": "−8",
+        "rationale": "That is the extreme value, not where it occurs."
       },
       {
         "id": "C",
-        "text": "15",
+        "text": "3",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "112",
-        "rationale": "Halving is not the inverse of squaring."
+        "text": "8",
+        "rationale": "That is the opposite of the extreme value."
       }
     ],
     "correct_choice": "C",
-    "explanation": "x = √225 = 15 (taking the positive root).",
-    "estimated_time_seconds": 75,
+    "explanation": "The vertex of (x − h)² + k is at x = h; here h = 3.",
+    "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
-      "square-root",
-      "family:q_square_root"
+      "vertex",
+      "family:q_vertex"
     ],
-    "answer_verification": "val=15"
+    "answer_verification": "vertex (3,-8)"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0025",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² + 4x and y = −x has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−10",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "That is y at the solution with the smaller x-value."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The x-values are −5 and 0; at x = 0, y = −(0) = 0.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "quadratic",
+      "family:ne_system"
+    ],
+    "answer_verification": "val=0"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0026",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "roots",
+    "prompt": "The graph of y = (x − 7)(x − 2) in the xy-plane has x-intercepts at x = p and x = q. What is the value of p + q?",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "accepted": [
+        "9"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 14,
+          "note": "That is the product of the intercepts (the y-intercept)."
+        },
+        {
+          "value": 5,
+          "note": "Add the intercepts; don't subtract."
+        },
+        {
+          "value": 11,
+          "note": "Keep the signs of the intercepts."
+        },
+        {
+          "value": -9,
+          "note": "Each factor x − r is 0 at x = r, not −r."
+        }
+      ]
+    },
+    "explanation": "The x-intercepts are where each factor is 0: x = 7 and x = 2; their sum is 9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "quadratics",
+      "intercepts",
+      "grid-in",
+      "family:ty_q_intercepts"
+    ],
+    "answer_verification": "roots 7,2"
+  },
+  {
+    "question_id": "psat89-math-quadratics-medium-b0027",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "roots",
+    "prompt": "What is the lesser of the two solutions to x² + x − 72 = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−72",
+        "rationale": "That is the product/sum of the roots, not what was asked."
+      },
+      {
+        "id": "B",
+        "text": "−39",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "−29",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "−9",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The expression factors as (x − (−9))(x − (8)) = 0, so x = −9 or x = 8; the lesser of the two solutions is −9.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "quadratics",
+      "factoring",
+      "family:q_roots"
+    ],
+    "answer_verification": "val=-9"
   }
 ]

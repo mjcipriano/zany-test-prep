@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "In the expansion of (x + 5)(7x + 2), what is the coefficient of x²?",
+    "prompt": "When (x² − 7x − 2)(x + 3) is expanded and written in standard form, what is the coefficient of x²?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "This is the constant term, not the x² coefficient."
+        "text": "−4",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "37",
-        "rationale": "This is the coefficient of x, not x²."
+        "text": "−6",
+        "rationale": "That is a different coefficient of the product."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Multiply the leading coefficients; don't add them."
+        "text": "−23",
+        "rationale": "That is a different coefficient of the product."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Correct."
+        "text": "−3",
+        "rationale": "Two products contribute to this term; add both."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The x² term is x·7x = 7x².",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Multiply each term: x³ + (−7 + 3)x² + (−2 + (−7)(3))x + (−2)(3) = x³ − 4x² − 23x − 6; the requested value is −4.",
+    "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "expand",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "x2=7,x=37,c=10"
+    "answer_verification": "[1, -4, -23, -6]"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0002",
@@ -56,42 +56,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "factoring",
-    "prompt": "How many distinct real zeros does the function f(x) = x(x + 8)²(x + 4) have?",
+    "prompt": "The expression x² + 15x + 54 is equivalent to (x + 9)(x + p), where p is a constant. What is the value of p?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 6,
       "accepted": [
-        "3"
+        "6"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 1,
-          "note": "Each distinct factor gives a zero."
+          "value": -6,
+          "note": "With this sign the product of the constants would be −54."
         },
         {
-          "value": 5,
-          "note": "Count distinct factors, not the degree plus one."
+          "value": 15,
+          "note": "This is the coefficient of x, the sum of the two constants."
         },
         {
-          "value": 4,
-          "note": "The repeated factor (x + 8)² gives one zero, not two."
-        },
-        {
-          "value": 2,
-          "note": "Don't forget the factor x, which gives the zero 0."
+          "value": 54,
+          "note": "This is the constant term, the product of the two constants."
         }
       ]
     },
-    "explanation": "The zeros are 0, −8 (repeated), and −4: 3 distinct zeros.",
+    "explanation": "The constants multiply to 54, so 9 · p = 54 and p = 6. Check the middle term: 9 + 6 = 15.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "zeros",
+      "factoring",
       "grid-in",
-      "family:ty_poly_zeros"
+      "family:ty_poly_combine"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "answer=6"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0003",
@@ -105,38 +101,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (6x + 9)²?",
+    "prompt": "Which of the following is equivalent to (2x − 7)²?",
     "choices": [
       {
         "id": "A",
-        "text": "36x² + 108x + 81",
-        "rationale": "Correct."
+        "text": "4x² − 28x − 49",
+        "rationale": "The last term is q², which is positive."
       },
       {
         "id": "B",
-        "text": "36x² + 81",
-        "rationale": "(p + q)² has a middle term 2pq."
-      },
-      {
-        "id": "C",
-        "text": "36x² + 54x + 81",
+        "text": "4x² − 14x + 49",
         "rationale": "The middle term is 2·p·q, not p·q."
       },
       {
+        "id": "C",
+        "text": "4x² + 49",
+        "rationale": "(p + q)² has a middle term 2pq."
+      },
+      {
         "id": "D",
-        "text": "36x² + 108x − 81",
-        "rationale": "The last term is q², which is positive."
+        "text": "4x² − 28x + 49",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(6x + 9)² = (6x + 9)(6x + 9) = 36x² + 108x + 81.",
+    "correct_choice": "D",
+    "explanation": "(2x − 7)² = (2x − 7)(2x − 7) = 4x² − 28x + 49.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "square",
       "family:poly_product_coeff"
     ],
-    "answer_verification": "36x² + 108x + 81"
+    "answer_verification": "4x² − 28x + 49"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0004",
@@ -149,39 +145,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² + 6x − 135?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (9x² − x + 1) − (9x² + 6x − 12)?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 14)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
-      },
-      {
-        "id": "B",
-        "text": "(x − 15)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
-      },
-      {
-        "id": "C",
-        "text": "(x + 15)",
+        "text": "−7x + 13",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "5x − 11",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
+      },
+      {
+        "id": "C",
+        "text": "7x − 13",
+        "rationale": "This subtracts in the wrong order."
+      },
+      {
         "id": "D",
-        "text": "(x + 9)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "18x² + 5x − 11",
+        "rationale": "This adds instead of subtracting."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x² + 6x − 135 factors as (x − (−15))(x − (9)); the roots are −15 and 9, so (x + 15) is a factor.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −7x + 13.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "factor (x + 15)"
+    "answer_verification": "result [0, -7, 13]"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0005",
@@ -194,136 +190,42 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (3x − 8)(4x − 2), what is the coefficient of x²?",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 16x² − 196?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "This is the constant term, not the x² coefficient."
+        "text": "(4x + 14)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−38",
-        "rationale": "This is the coefficient of x, not x²."
+        "text": "(16x + 14)",
+        "rationale": "Take the square root of the leading coefficient as well."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "Multiply the leading coefficients; don't add them."
+        "text": "(4x + 196)",
+        "rationale": "Take the square root of 196, which is 14."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "(4x + 28)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √196 = 14."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The x² term is 3x·4x = 12x².",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "16x² − 196 is a difference of squares: (4x + 14)(4x − 14).",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "factoring",
+      "family:poly_factor"
     ],
-    "answer_verification": "x2=12,x=-38,c=16"
+    "answer_verification": "factor (4x + 14)"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0006",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat89-math-polynomials-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (7x² + 4x + 6) − (4x² − 8x − 8)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11x² − 4x − 2",
-        "rationale": "This adds instead of subtracting."
-      },
-      {
-        "id": "B",
-        "text": "3x² − 4x − 2",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
-      },
-      {
-        "id": "C",
-        "text": "3x² + 12x + 14",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−3x² − 12x − 14",
-        "rationale": "This subtracts in the wrong order."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 3x² + 12x + 14.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
-    ],
-    "answer_verification": "result [3, 12, 14]"
-  },
-  {
-    "question_id": "psat89-math-polynomials-hard-b0007",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat89-math-polynomials-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "When (x² + 7x − 6)(x − 5) is expanded and written in standard form, what is the coefficient of x?",
-    "answer": {
-      "type": "numeric",
-      "value": -41,
-      "accepted": [
-        "-41"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 2,
-          "note": "That is a different coefficient of the product."
-        },
-        {
-          "value": -35,
-          "note": "Two products contribute to this term; add both."
-        },
-        {
-          "value": 41,
-          "note": "Check the signs when multiplying."
-        },
-        {
-          "value": 30,
-          "note": "That is a different coefficient of the product."
-        }
-      ]
-    },
-    "explanation": "Multiply each term: x³ + (7 − 5)x² + (−6 + (7)(−5))x + (−6)(−5) = x³ + 2x² − 41x + 30; the requested value is −41.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "polynomials",
-      "expand",
-      "grid-in",
-      "family:ty_poly_product_coeff"
-    ],
-    "answer_verification": "[1, 2, -41, 30]"
-  },
-  {
-    "question_id": "psat89-math-polynomials-hard-b0008",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -338,26 +240,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "9x² + 4",
-        "rationale": "(p + q)² has a middle term 2pq."
-      },
-      {
-        "id": "B",
-        "text": "9x² + 12x + 4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "9x² + 6x + 4",
         "rationale": "The middle term is 2·p·q, not p·q."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "9x² + 12x − 4",
         "rationale": "The last term is q², which is positive."
+      },
+      {
+        "id": "C",
+        "text": "9x² + 4",
+        "rationale": "(p + q)² has a middle term 2pq."
+      },
+      {
+        "id": "D",
+        "text": "9x² + 12x + 4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "(3x + 2)² = (3x + 2)(3x + 2) = 9x² + 12x + 4.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -366,6 +268,100 @@
       "family:poly_product_coeff"
     ],
     "answer_verification": "9x² + 12x + 4"
+  },
+  {
+    "question_id": "psat89-math-polynomials-hard-b0007",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat89-math-polynomials-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "When (x² + 2x + 6)(x − 5) is expanded and written in standard form, what is the coefficient of x?",
+    "answer": {
+      "type": "numeric",
+      "value": -4,
+      "accepted": [
+        "-4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -3,
+          "note": "That is a different coefficient of the product."
+        },
+        {
+          "value": -30,
+          "note": "That is a different coefficient of the product."
+        },
+        {
+          "value": 4,
+          "note": "Check the signs when multiplying."
+        },
+        {
+          "value": -10,
+          "note": "Two products contribute to this term; add both."
+        }
+      ]
+    },
+    "explanation": "Multiply each term: x³ + (2 − 5)x² + (6 + (2)(−5))x + (6)(−5) = x³ − 3x² − 4x − 30; the requested value is −4.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "polynomials",
+      "expand",
+      "grid-in",
+      "family:ty_poly_product_coeff"
+    ],
+    "answer_verification": "[1, -3, -4, -30]"
+  },
+  {
+    "question_id": "psat89-math-polynomials-hard-b0008",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat89-math-polynomials-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (x − 12)²?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x² − 12x + 144",
+        "rationale": "The middle term is 2·p·q, not p·q."
+      },
+      {
+        "id": "B",
+        "text": "x² − 24x + 144",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "x² + 144",
+        "rationale": "(p + q)² has a middle term 2pq."
+      },
+      {
+        "id": "D",
+        "text": "x² − 24x − 144",
+        "rationale": "The last term is q², which is positive."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "(x − 12)² = (x − 12)(x − 12) = x² − 24x + 144.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "square",
+      "family:poly_product_coeff"
+    ],
+    "answer_verification": "x² − 24x + 144"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0009",
@@ -378,39 +374,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² − 7x − 4) − (5x² − 2x − 6)?",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 16x² − 289?",
     "choices": [
       {
         "id": "A",
-        "text": "−4x² − 5x + 2",
-        "rationale": "Correct."
+        "text": "(16x + 17)",
+        "rationale": "Take the square root of the leading coefficient as well."
       },
       {
         "id": "B",
-        "text": "4x² + 5x − 2",
-        "rationale": "This subtracts in the wrong order."
+        "text": "(4x + 289)",
+        "rationale": "Take the square root of 289, which is 17."
       },
       {
         "id": "C",
-        "text": "6x² − 9x − 10",
-        "rationale": "This adds instead of subtracting."
+        "text": "(4x + 34)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √289 = 17."
       },
       {
         "id": "D",
-        "text": "−4x² − 9x − 10",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "(4x + 17)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −4x² − 5x + 2.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "16x² − 289 is a difference of squares: (4x + 17)(4x − 17).",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "factoring",
+      "family:poly_factor"
     ],
-    "answer_verification": "result [-4, -5, 2]"
+    "answer_verification": "factor (4x + 17)"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0010",
@@ -424,34 +420,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "When (x² + x + 8)(x − 2) is expanded and written in standard form, what is the constant term?",
+    "prompt": "When (x² + 3x + 2)(x − 5) is expanded and written in standard form, what is the coefficient of x²?",
     "answer": {
       "type": "numeric",
-      "value": -16,
+      "value": -2,
       "accepted": [
-        "-16"
+        "-2"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -1,
-          "note": "That is a different coefficient of the product."
-        },
-        {
-          "value": 16,
+          "value": 2,
           "note": "Check the signs when multiplying."
         },
         {
-          "value": 0,
-          "note": "Two products contribute to this term; add both."
+          "value": -10,
+          "note": "That is a different coefficient of the product."
         },
         {
-          "value": 6,
+          "value": -13,
           "note": "That is a different coefficient of the product."
+        },
+        {
+          "value": -1,
+          "note": "Two products contribute to this term; add both."
         }
       ]
     },
-    "explanation": "Multiply each term: x³ + (1 − 2)x² + (8 + (1)(−2))x + (8)(−2) = x³ − x² + 6x − 16; the requested value is −16.",
+    "explanation": "Multiply each term: x³ + (3 − 5)x² + (2 + (3)(−5))x + (2)(−5) = x³ − 2x² − 13x − 10; the requested value is −2.",
     "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
@@ -459,7 +455,7 @@
       "grid-in",
       "family:ty_poly_product_coeff"
     ],
-    "answer_verification": "[1, -1, 6, -16]"
+    "answer_verification": "[1, -2, -13, -10]"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0011",
@@ -472,39 +468,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "How many distinct real zeros does the function f(x) = x(x − 9)²(x − 5) have?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (4x² + 2x + 2) − (9x² + 4x + 2)?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
+        "text": "−5x² − 2x",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Each distinct factor gives a zero."
+        "text": "−5x² + 6x + 4",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "The repeated factor (x − 9)² gives one zero, not two."
+        "text": "5x² + 2x",
+        "rationale": "This subtracts in the wrong order."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Don't forget the factor x, which gives the zero 0."
+        "text": "13x² + 6x + 4",
+        "rationale": "This adds instead of subtracting."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The zeros are 0, 9 (repeated), and 5: 3 distinct zeros.",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −5x² − 2x.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "result [-5, -2, 0]"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0012",
@@ -517,39 +513,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What is the sum of the zeros of the function f(x) = (x + 4)(x + 1)(x − 8)?",
+    "subskill": "operations",
+    "prompt": "In the expansion of (5x + 2)(6x + 8), what is the constant term?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
+        "text": "16",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−5",
-        "rationale": "Include all three zeros."
+        "text": "10",
+        "rationale": "Multiply the constants; don't add them."
       },
       {
         "id": "C",
-        "text": "32",
-        "rationale": "That is the product of the zeros."
+        "text": "52",
+        "rationale": "This is the coefficient of x, not the constant."
       },
       {
         "id": "D",
-        "text": "−3",
-        "rationale": "The zeros are r, not −r, for factors x − r."
+        "text": "30",
+        "rationale": "This is the coefficient of x², not the constant."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The zeros are −4, −1, 8; their sum is 3.",
+    "explanation": "The constant term is (2)·(8) = 16.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "foil",
+      "family:poly_expand"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "x2=30,x=52,c=16"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0013",
@@ -562,39 +558,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² + x − 110?",
+    "subskill": "operations",
+    "prompt": "When (x² + x + 8)(x − 2) is expanded and written in standard form, what is the constant term?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 11)",
+        "text": "−16",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(x + 12)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "−1",
+        "rationale": "That is a different coefficient of the product."
       },
       {
         "id": "C",
-        "text": "(x + 10)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "6",
+        "rationale": "That is a different coefficient of the product."
       },
       {
         "id": "D",
-        "text": "(x − 11)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "0",
+        "rationale": "Two products contribute to this term; add both."
       }
     ],
     "correct_choice": "A",
-    "explanation": "x² + x − 110 factors as (x − (−11))(x − (10)); the roots are −11 and 10, so (x + 11) is a factor.",
-    "estimated_time_seconds": 85,
+    "explanation": "Multiply each term: x³ + (1 − 2)x² + (8 + (1)(−2))x + (8)(−2) = x³ − x² + 6x − 16; the requested value is −16.",
+    "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "expand",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "factor (x + 11)"
+    "answer_verification": "[1, -1, 6, -16]"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0014",
@@ -607,39 +603,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What is the sum of the zeros of the function f(x) = (x + 4)(x − 8)(x + 6)?",
+    "subskill": "operations",
+    "prompt": "In the expansion of (6x + 9)(7x + 4), what is the coefficient of x?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Include all three zeros."
+        "text": "24",
+        "rationale": "This includes only one of the two x-terms."
       },
       {
         "id": "B",
-        "text": "192",
-        "rationale": "That is the product of the zeros."
+        "text": "36",
+        "rationale": "This is the constant term, not the x coefficient."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "The zeros are r, not −r, for factors x − r."
+        "text": "42",
+        "rationale": "This is the coefficient of x², not x."
       },
       {
         "id": "D",
-        "text": "−2",
+        "text": "87",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The zeros are −4, 8, −6; their sum is −2.",
+    "explanation": "Using FOIL, the x-terms are 6x·(4) and (9)·7x, giving (24) + (63) = 87.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "foil",
+      "family:poly_expand"
     ],
-    "answer_verification": "val=-2"
+    "answer_verification": "x2=42,x=87,c=36"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0015",
@@ -653,34 +649,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "factoring",
-    "prompt": "What is the sum of the zeros of the function f(x) = x(x + 1)(x − 6)?",
+    "prompt": "The expression x² + 4x − 12 is equivalent to (x + 6)(x + p), where p is a constant. What is the value of p?",
     "answer": {
       "type": "numeric",
-      "value": 5,
+      "value": -2,
       "accepted": [
-        "5"
+        "-2"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0,
-          "note": "That is the product of the zeros."
+          "value": 2,
+          "note": "With this sign the product of the constants would be 12."
         },
         {
-          "value": -5,
-          "note": "The zeros are r, not −r, for factors x − r."
+          "value": 4,
+          "note": "This is the coefficient of x, the sum of the two constants."
+        },
+        {
+          "value": -12,
+          "note": "This is the constant term, the product of the two constants."
         }
       ]
     },
-    "explanation": "The zeros are −1, 6, 0; their sum is 5.",
+    "explanation": "The constants multiply to −12, so 6 · p = −12 and p = −2. Check the middle term: 6 + (−2) = 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "zeros",
+      "factoring",
       "grid-in",
-      "family:ty_poly_zeros"
+      "family:ty_poly_combine"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "answer=-2"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0016",
@@ -693,39 +693,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² + 11x − 26?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (5x² − 8x + 6) − (14x² + 16x + 2)?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 2)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
-      },
-      {
-        "id": "B",
-        "text": "(x + 13)",
+        "text": "−9x² − 24x + 4",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "9x² + 24x − 4",
+        "rationale": "This subtracts in the wrong order."
+      },
+      {
         "id": "C",
-        "text": "(x − 13)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "19x² + 8x + 8",
+        "rationale": "This adds instead of subtracting."
       },
       {
         "id": "D",
-        "text": "(x + 12)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "−9x² + 8x + 8",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x² + 11x − 26 factors as (x − (−13))(x − (2)); the roots are −13 and 2, so (x + 13) is a factor.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −9x² − 24x + 4.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "factor (x + 13)"
+    "answer_verification": "result [-9, -24, 4]"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0017",
@@ -739,38 +739,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "In the expansion of (2x − 4)(7x + 5), what is the constant term?",
+    "prompt": "In the expansion of (3x + 9)(5x − 3), what is the constant term?",
     "choices": [
       {
         "id": "A",
-        "text": "−18",
-        "rationale": "This is the coefficient of x, not the constant."
-      },
-      {
-        "id": "B",
-        "text": "1",
+        "text": "6",
         "rationale": "Multiply the constants; don't add them."
       },
       {
-        "id": "C",
-        "text": "−20",
+        "id": "B",
+        "text": "−27",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "36",
+        "rationale": "This is the coefficient of x, not the constant."
+      },
+      {
         "id": "D",
-        "text": "14",
+        "text": "15",
         "rationale": "This is the coefficient of x², not the constant."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The constant term is (−4)·(5) = −20.",
+    "correct_choice": "B",
+    "explanation": "The constant term is (9)·(−3) = −27.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "foil",
       "family:poly_expand"
     ],
-    "answer_verification": "x2=14,x=-18,c=-20"
+    "answer_verification": "x2=15,x=36,c=-27"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0018",
@@ -783,43 +783,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "If x = 2, what is the value of (x − 7)²?",
+    "subskill": "factoring",
+    "prompt": "The expression x² + 7x + 6 is equivalent to (x + 6)(x + p), where p is a constant. What is the value of p?",
     "answer": {
       "type": "numeric",
-      "value": 25,
+      "value": 1,
       "accepted": [
-        "25"
+        "1"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -10,
-          "note": "Square the value; don't double it."
+          "value": -1,
+          "note": "With this sign the product of the constants would be −6."
         },
         {
-          "value": -5,
-          "note": "Don't forget to square."
+          "value": 7,
+          "note": "This is the coefficient of x, the sum of the two constants."
         },
         {
-          "value": 53,
-          "note": "(p + q)² = p² + 2pq + q²; the middle term is missing."
-        },
-        {
-          "value": -25,
-          "note": "A square is never negative."
+          "value": 6,
+          "note": "This is the constant term, the product of the two constants."
         }
       ]
     },
-    "explanation": "(2) − 7 = −5, and (−5)² = 25.",
-    "estimated_time_seconds": 75,
+    "explanation": "The constants multiply to 6, so 6 · p = 6 and p = 1. Check the middle term: 6 + 1 = 7.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "evaluate",
+      "factoring",
       "grid-in",
-      "family:ty_poly_evaluate"
+      "family:ty_poly_combine"
     ],
-    "answer_verification": "val=25"
+    "answer_verification": "answer=1"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0019",
@@ -832,39 +828,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² + 3x − 130?",
+    "subskill": "operations",
+    "prompt": "When (x² − 6x − 6)(x − 1) is expanded and written in standard form, what is the coefficient of x²?",
     "choices": [
       {
         "id": "A",
-        "text": "(x − 13)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "−7",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(x + 12)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "6",
+        "rationale": "That is a different coefficient of the product."
       },
       {
         "id": "C",
-        "text": "(x + 10)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "−6",
+        "rationale": "Two products contribute to this term; add both."
       },
       {
         "id": "D",
-        "text": "(x + 13)",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "That is a different coefficient of the product."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "x² + 3x − 130 factors as (x − (−13))(x − (10)); the roots are −13 and 10, so (x + 13) is a factor.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Multiply each term: x³ + (−6 − 1)x² + (−6 + (−6)(−1))x + (−6)(−1) = x³ − 7x² + 6; the requested value is −7.",
+    "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "expand",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "factor (x + 13)"
+    "answer_verification": "[1, -7, 0, 6]"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0020",
@@ -877,39 +873,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (9x² + 3x − 4) − (6x² − 9x − 1)?",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 36x² − 81?",
     "choices": [
       {
         "id": "A",
-        "text": "15x² − 6x − 5",
-        "rationale": "This adds instead of subtracting."
+        "text": "(6x + 81)",
+        "rationale": "Take the square root of 81, which is 9."
       },
       {
         "id": "B",
-        "text": "3x² − 6x − 5",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "(6x + 9)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−3x² − 12x + 3",
-        "rationale": "This subtracts in the wrong order."
+        "text": "(36x + 9)",
+        "rationale": "Take the square root of the leading coefficient as well."
       },
       {
         "id": "D",
-        "text": "3x² + 12x − 3",
-        "rationale": "Correct."
+        "text": "(6x + 18)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √81 = 9."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 3x² + 12x − 3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "36x² − 81 is a difference of squares: (6x + 9)(6x − 9).",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "factoring",
+      "family:poly_factor"
     ],
-    "answer_verification": "result [3, 12, -3]"
+    "answer_verification": "factor (6x + 9)"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0021",
@@ -922,39 +918,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of 4x² − 49?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (4x² + 2x − 5) − (4x² − 6x − 1)?",
     "choices": [
       {
         "id": "A",
-        "text": "(2x + 14)",
-        "rationale": "a² − b² = (a + b)(a − b); b is √49 = 7."
+        "text": "−8x + 4",
+        "rationale": "This subtracts in the wrong order."
       },
       {
         "id": "B",
-        "text": "(2x + 49)",
-        "rationale": "Take the square root of 49, which is 7."
+        "text": "8x² − 4x − 6",
+        "rationale": "This adds instead of subtracting."
       },
       {
         "id": "C",
-        "text": "(2x + 7)",
+        "text": "8x − 4",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(4x + 7)",
-        "rationale": "Take the square root of the leading coefficient as well."
+        "text": "−4x − 6",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
       }
     ],
     "correct_choice": "C",
-    "explanation": "4x² − 49 is a difference of squares: (2x + 7)(2x − 7).",
-    "estimated_time_seconds": 85,
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 8x − 4.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "factor (2x + 7)"
+    "answer_verification": "result [0, 8, -4]"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0022",
@@ -968,38 +964,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "If (2x + 3)(4x + 3) is written in the form px² + qx + r, what is the value of q?",
+    "prompt": "When (x² − 2x − 8)(x + 2) is expanded and written in standard form, what is the constant term?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "This is the constant term, not the x coefficient."
+        "text": "−12",
+        "rationale": "That is a different coefficient of the product."
       },
       {
         "id": "B",
-        "text": "18",
+        "text": "−16",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "This includes only one of the two x-terms."
+        "text": "1",
+        "rationale": "Two products contribute to this term; add both."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "This is the coefficient of x², not x."
+        "text": "0",
+        "rationale": "That is a different coefficient of the product."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Using FOIL, the x-terms are 2x·(3) and (3)·4x, giving (6) + (12) = 18.",
-    "estimated_time_seconds": 80,
+    "explanation": "Multiply each term: x³ + (−2 + 2)x² + (−8 + (−2)(2))x + (−8)(2) = x³ − 12x − 16; the requested value is −16.",
+    "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "expand",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "x2=8,x=18,c=9"
+    "answer_verification": "[1, 0, -12, -16]"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0023",
@@ -1012,39 +1008,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "factoring",
-    "prompt": "The expression x² + 3x − 40 is equivalent to (x + 8)(x + p), where p is a constant. What is the value of p?",
+    "subskill": "operations",
+    "prompt": "If x = 4, what is the value of (x − 2)²?",
     "answer": {
       "type": "numeric",
-      "value": -5,
+      "value": 4,
       "accepted": [
-        "-5"
+        "4"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 5,
-          "note": "With this sign the product of the constants would be 40."
+          "value": 2,
+          "note": "Don't forget to square."
         },
         {
-          "value": 3,
-          "note": "This is the coefficient of x, the sum of the two constants."
+          "value": 20,
+          "note": "(p + q)² = p² + 2pq + q²; the middle term is missing."
         },
         {
-          "value": -40,
-          "note": "This is the constant term, the product of the two constants."
+          "value": -4,
+          "note": "A square is never negative."
         }
       ]
     },
-    "explanation": "The constants multiply to −40, so 8 · p = −40 and p = −5. Check the middle term: 8 + (−5) = 3.",
-    "estimated_time_seconds": 80,
+    "explanation": "(4) − 2 = 2, and (2)² = 4.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "factoring",
+      "evaluate",
       "grid-in",
-      "family:ty_poly_combine"
+      "family:ty_poly_evaluate"
     ],
-    "answer_verification": "answer=-5"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "psat89-math-polynomials-hard-b0024",
@@ -1058,37 +1054,168 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (6x² + 2x − 9) − (8x² + 7x + 3)?",
+    "prompt": "If x = 2, what is the value of (4x − 8)²?",
     "choices": [
       {
         "id": "A",
-        "text": "14x² + 9x − 6",
-        "rationale": "This adds instead of subtracting."
+        "text": "3",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "−2x² − 5x − 12",
-        "rationale": "Correct."
+        "text": "128",
+        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
       },
       {
         "id": "C",
-        "text": "−2x² + 9x − 6",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "−2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "2x² + 5x + 12",
-        "rationale": "This subtracts in the wrong order."
+        "text": "0",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −2x² − 5x − 12.",
+    "correct_choice": "D",
+    "explanation": "4(2) − 8 = 0, and (0)² = 0.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "family:poly_evaluate"
+    ],
+    "answer_verification": "val=0"
+  },
+  {
+    "question_id": "psat89-math-polynomials-hard-b0025",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat89-math-polynomials-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of x² + 10x − 11?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x + 11)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(x − 11)",
+        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+      },
+      {
+        "id": "C",
+        "text": "(x + 10)",
+        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+      },
+      {
+        "id": "D",
+        "text": "(x + 1)",
+        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "x² + 10x − 11 factors as (x − (−11))(x − (1)); the roots are −11 and 1, so (x + 11) is a factor.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor (x + 11)"
+  },
+  {
+    "question_id": "psat89-math-polynomials-hard-b0026",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat89-math-polynomials-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "factoring",
+    "prompt": "The expression x² + 10x + 9 is equivalent to (x + 1)(x + p), where p is a constant. What is the value of p?",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "accepted": [
+        "9"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -9,
+          "note": "With this sign the product of the constants would be −9."
+        },
+        {
+          "value": 10,
+          "note": "This is the coefficient of x, the sum of the two constants."
+        }
+      ]
+    },
+    "explanation": "The constants multiply to 9, so 1 · p = 9 and p = 9. Check the middle term: 1 + 9 = 10.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "factoring",
+      "grid-in",
+      "family:ty_poly_combine"
     ],
-    "answer_verification": "result [-2, -5, -12]"
+    "answer_verification": "answer=9"
+  },
+  {
+    "question_id": "psat89-math-polynomials-hard-b0027",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat89-math-polynomials-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "If x = 3, what is the value of (2x − 1)²?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Square the value; don't double it."
+      },
+      {
+        "id": "B",
+        "text": "37",
+        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+      },
+      {
+        "id": "C",
+        "text": "25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−25",
+        "rationale": "A square is never negative."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "2(3) − 1 = 5, and (5)² = 25.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "family:poly_evaluate"
+    ],
+    "answer_verification": "val=25"
   }
 ]

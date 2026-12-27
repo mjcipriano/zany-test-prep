@@ -322,6 +322,15 @@ other courses, which still stand alone); part of 6 (reasoning families for four 
 1,184 questions of several steps; no lessons for a tier); 8 except the calculator-tagged
 pools and reference screens. Open: 7, and the parts named here.
 
+**Done in v3.20.0 (27 December 2026):** the scope and level of the PSATs, and no question shared
+between them and the SAT (F); pictures and maps as history sources, 54 sets a course, and practice
+tests made of sets (C, histories); hard-tier lessons for every AP course (B, for AP); a quarter of
+SAT-suite math typed, and reference sheets (H, in part); exam-length passages in AP English Language
+and more modern texts in AP Literature; the formats and scopes read again on the official pages.
+Open: hard-tier lessons for the SAT, PSAT and ACT; several data questions on one study;
+calculator-tagged pools; five choices for Human Geography and economics; 7 (the list in
+`docs/roadmap.md`).
+
 1. **Errors E1 to E7 and E9** (S each): generator fixes with a test that recomputes the
    answer, regenerate, release. E6 changes 673 questions' options.
 2. **Out of date** (S to M): ACT Math to four options; the four Government documents;

@@ -101,38 +101,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "For a set of data, r = 0.8, the standard deviation of x is 2 and the standard deviation of y is 5. What is the slope of the least-squares line?",
+    "prompt": "A least-squares line has slope 2. The mean of x is 10 and the mean of y is 78. What does the line predict for y when x = 14?",
     "choices": [
       {
         "id": "A",
-        "text": "0.32",
-        "rationale": "Slope = r·(s_y/s_x)."
+        "text": "106",
+        "rationale": "Multiply the slope by the distance of x from its mean, not by x."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "82",
+        "rationale": "Multiply the distance from the mean by the slope."
       },
       {
         "id": "C",
-        "text": "0.8",
-        "rationale": "Rescale r by the ratio of standard deviations."
+        "text": "70",
+        "rationale": "Check the direction: the slope is 2, and x is 4 above its mean."
       },
       {
         "id": "D",
-        "text": "2.5",
-        "rationale": "Multiply by r."
+        "text": "86",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "b = r·s_y/s_x = (0.8)(5)/2 = 2.",
+    "correct_choice": "D",
+    "explanation": "The line passes through (10, 78). x = 14 is 4 above the mean, so the prediction is 78 + 2(4) = 86.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "slope",
+      "prediction",
+      "point_of_means",
       "family:rg_line"
     ],
-    "answer_verification": "2"
+    "answer_verification": "86"
   },
   {
     "question_id": "apstats-stat-stat-regression-medium-q04",
@@ -146,31 +147,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "The scatterplot shows energy used and time on a treadmill for six workouts, with the least-squares line. One of the data points is (20, 820). What is the residual for this point?",
+    "prompt": "The scatterplot shows daily heating cost and outdoor temperature for six winter days, with the least-squares line. One of the data points is (20, 8.8). What is the residual for this point?",
     "choices": [
       {
         "id": "A",
-        "text": "80 kilojoules",
-        "rationale": "A residual is the observed value minus the predicted value, in that order."
-      },
-      {
-        "id": "B",
-        "text": "−80 kilojoules",
+        "text": "−3.2 dollars",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−6.4 dollars",
+        "rationale": "Read the height of the line above the point's position and subtract it from the observed value."
+      },
+      {
         "id": "C",
-        "text": "900 kilojoules",
-        "rationale": "That is the predicted value. Subtract it from the observed value."
+        "text": "3.2 dollars",
+        "rationale": "A residual is the observed value minus the predicted value, in that order."
       },
       {
         "id": "D",
-        "text": "−160 kilojoules",
-        "rationale": "Read the height of the line above the point's position and subtract it from the observed value."
+        "text": "12 dollars",
+        "rationale": "That is the predicted value. Subtract it from the observed value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Above 20, the line predicts 900 kilojoules. Residual = observed − predicted = 820 − 900 = −80 kilojoules.",
+    "correct_choice": "A",
+    "explanation": "Above 20, the line predicts 12 dollars. Residual = observed − predicted = 8.8 − 12 = −3.2 dollars.",
     "estimated_time_seconds": 90,
     "tags": [
       "regression",
@@ -185,42 +186,41 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Energy used and time on a treadmill",
-        "x_label": "Time (minutes)",
-        "y_label": "Energy used (kilojoules)",
+        "caption": "Heating cost and outdoor temperature",
+        "x_label": "Temperature (°C)",
+        "y_label": "Heating cost (dollars)",
         "x_min": 0,
-        "x_max": 30,
-        "y_min": 0.0,
-        "y_max": 1400.0,
+        "x_max": 24,
+        "y_min": 8.0,
+        "y_max": 32.0,
         "x_ticks": [
           0,
-          5,
-          10,
-          15,
+          4,
+          8,
+          12,
+          16,
           20,
-          25,
-          30
+          24
         ],
         "y_ticks": [
-          0,
-          200,
-          400,
-          600,
-          800,
-          1000,
-          1200,
-          1400
+          8,
+          12,
+          16,
+          20,
+          24,
+          28,
+          32
         ],
         "lines": [
           {
             "points": [
               [
                 0,
-                100.0
+                32.0
               ],
               [
-                30,
-                1300.0
+                24,
+                8.0
               ]
             ],
             "color": "ink"
@@ -228,40 +228,40 @@
         ],
         "points": [
           {
-            "x": 5,
-            "y": 300.0,
+            "x": 4,
+            "y": 29.6,
             "color": "accent"
           },
           {
-            "x": 10,
-            "y": 500.0,
+            "x": 8,
+            "y": 20.8,
             "color": "accent"
           },
           {
-            "x": 15,
-            "y": 780.0,
+            "x": 12,
+            "y": 21.6,
+            "color": "accent"
+          },
+          {
+            "x": 16,
+            "y": 17.6,
             "color": "accent"
           },
           {
             "x": 20,
-            "y": 820.0,
+            "y": 8.8,
             "color": "accent"
           },
           {
-            "x": 25,
-            "y": 1020.0,
-            "color": "accent"
-          },
-          {
-            "x": 30,
-            "y": 1380.0,
+            "x": 24,
+            "y": 9.6,
             "color": "accent"
           }
         ],
-        "alt": "Scatterplot of 6 points: (5, 300), (10, 500), (15, 780), (20, 820), (25, 1020), (30, 1380). The line runs from (0, 100) to (30, 1300). Horizontal axis: Time (minutes), 0 to 30. Vertical axis: Energy used (kilojoules), 0 to 1400."
+        "alt": "Scatterplot of 6 points: (4, 29.6), (8, 20.8), (12, 21.6), (16, 17.6), (20, 8.8), (24, 9.6). The line runs from (0, 32) to (24, 8). Horizontal axis: Temperature (°C), 0 to 24. Vertical axis: Heating cost (dollars), 8 to 32."
       }
     },
-    "answer_verification": "−80 kilojoules"
+    "answer_verification": "−3.2 dollars"
   },
   {
     "question_id": "apstats-stat-stat-regression-medium-q05",
@@ -275,31 +275,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line is predicted taxi fare = 3 + 2.5(distance). An observation has distance = 7 and actual taxi fare = 25.5. What is its residual?",
+    "prompt": "A least-squares line is predicted exam score = 40 + 5(hours studied). An observation has hours studied = 6 and actual exam score = 75. What is its residual?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "−5",
         "rationale": "Residual = actual − predicted."
       },
       {
+        "id": "B",
+        "text": "75",
+        "rationale": "Subtract the predicted value."
+      },
+      {
         "id": "C",
-        "text": "20.5",
-        "rationale": "That is the predicted value."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "25.5",
-        "rationale": "Subtract the predicted value."
+        "text": "70",
+        "rationale": "That is the predicted value."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Predicted = 20.5; residual = 25.5 − 20.5 = 5.",
+    "correct_choice": "C",
+    "explanation": "Predicted = 70; residual = 75 − 70 = 5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -320,12 +320,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line is predicted ice cream cones sold = 20 + 8(temperature). By how much does the predicted ice cream cones sold change when temperature increases by 2?",
+    "prompt": "A least-squares line is predicted ice cream cones sold = 20 + 8(temperature). By how much does the predicted ice cream cones sold change when temperature increases by 5?",
     "choices": [
       {
         "id": "A",
-        "text": "16 cones",
-        "rationale": "Correct."
+        "text": "20 cones",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "B",
@@ -334,24 +334,24 @@
       },
       {
         "id": "C",
-        "text": "40 cones",
-        "rationale": "Use the slope."
+        "text": "30 cones",
+        "rationale": "Recheck the set-up and the arithmetic."
       },
       {
         "id": "D",
-        "text": "36 cones",
-        "rationale": "The intercept does not affect the change."
+        "text": "40 cones",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "8 × 2 = 16 cones.",
+    "correct_choice": "D",
+    "explanation": "8 × 5 = 40 cones.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "slope",
       "family:rg_slope"
     ],
-    "answer_verification": "16 cones"
+    "answer_verification": "40 cones"
   },
   {
     "question_id": "apstats-stat-stat-regression-medium-q07",
@@ -365,38 +365,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "For a set of data, r = 0.5, the standard deviation of x is 4 and the standard deviation of y is 6. What is the slope of the least-squares line?",
+    "prompt": "A least-squares line has slope −3. The mean of x is 23 and the mean of y is 65. What does the line predict for y when x = 29?",
     "choices": [
       {
         "id": "A",
-        "text": "1.5",
-        "rationale": "Multiply by r."
+        "text": "71",
+        "rationale": "Multiply the distance from the mean by the slope."
       },
       {
         "id": "B",
-        "text": "0.33",
-        "rationale": "Slope = r·(s_y/s_x)."
+        "text": "−22",
+        "rationale": "Multiply the slope by the distance of x from its mean, not by x."
       },
       {
         "id": "C",
-        "text": "0.5",
-        "rationale": "Rescale r by the ratio of standard deviations."
+        "text": "47",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.75",
-        "rationale": "Correct."
+        "text": "83",
+        "rationale": "Check the direction: the slope is −3, and x is 6 above its mean."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "b = r·s_y/s_x = (0.5)(6)/4 = 0.75.",
+    "correct_choice": "C",
+    "explanation": "The line passes through (23, 65). x = 29 is 6 above the mean, so the prediction is 65 − 3(6) = 47.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "slope",
+      "prediction",
+      "point_of_means",
       "family:rg_line"
     ],
-    "answer_verification": "0.75"
+    "answer_verification": "47"
   },
   {
     "question_id": "apstats-stat-stat-regression-medium-q08",
@@ -410,31 +411,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "The scatterplot shows weekly sales and advertising for six weeks, with the least-squares line. One of the data points is (3, 72). What is the residual for this point?",
+    "prompt": "The scatterplot shows energy used and time on a treadmill for six workouts, with the least-squares line. One of the data points is (25, 840). What is the residual for this point?",
     "choices": [
       {
         "id": "A",
-        "text": "80 units",
-        "rationale": "That is the predicted value. Subtract it from the observed value."
-      },
-      {
-        "id": "B",
-        "text": "8 units",
-        "rationale": "A residual is the observed value minus the predicted value, in that order."
-      },
-      {
-        "id": "C",
-        "text": "72 units",
+        "text": "840 kilojoules",
         "rationale": "That is the observed value. Subtract the predicted value from it."
       },
       {
+        "id": "B",
+        "text": "800 kilojoules",
+        "rationale": "That is the predicted value. Subtract it from the observed value."
+      },
+      {
+        "id": "C",
+        "text": "−40 kilojoules",
+        "rationale": "A residual is the observed value minus the predicted value, in that order."
+      },
+      {
         "id": "D",
-        "text": "−8 units",
+        "text": "40 kilojoules",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Above 3, the line predicts 80 units. Residual = observed − predicted = 72 − 80 = −8 units.",
+    "explanation": "Above 25, the line predicts 800 kilojoules. Residual = observed − predicted = 840 − 800 = 40 kilojoules.",
     "estimated_time_seconds": 90,
     "tags": [
       "regression",
@@ -449,41 +450,40 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Weekly sales and advertising",
-        "x_label": "Advertising (hundreds of dollars)",
-        "y_label": "Weekly sales (units)",
+        "caption": "Energy used and time on a treadmill",
+        "x_label": "Time (minutes)",
+        "y_label": "Energy used (kilojoules)",
         "x_min": 0,
-        "x_max": 6,
-        "y_min": 20.0,
-        "y_max": 140.0,
+        "x_max": 30,
+        "y_min": 0.0,
+        "y_max": 1000.0,
         "x_ticks": [
           0,
-          1,
-          2,
-          3,
-          4,
           5,
-          6
+          10,
+          15,
+          20,
+          25,
+          30
         ],
         "y_ticks": [
-          20,
-          40,
-          60,
-          80,
-          100,
-          120,
-          140
+          0,
+          200,
+          400,
+          600,
+          800,
+          1000
         ],
         "lines": [
           {
             "points": [
               [
                 0,
-                20.0
+                50.0
               ],
               [
-                6,
-                140.0
+                30,
+                950.0
               ]
             ],
             "color": "ink"
@@ -491,40 +491,40 @@
         ],
         "points": [
           {
-            "x": 1,
-            "y": 40.0,
-            "color": "accent"
-          },
-          {
-            "x": 2,
-            "y": 68.0,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 72.0,
-            "color": "accent"
-          },
-          {
-            "x": 4,
-            "y": 92.0,
-            "color": "accent"
-          },
-          {
             "x": 5,
-            "y": 128.0,
+            "y": 200.0,
             "color": "accent"
           },
           {
-            "x": 6,
-            "y": 140.0,
+            "x": 10,
+            "y": 390.0,
+            "color": "accent"
+          },
+          {
+            "x": 15,
+            "y": 460.0,
+            "color": "accent"
+          },
+          {
+            "x": 20,
+            "y": 610.0,
+            "color": "accent"
+          },
+          {
+            "x": 25,
+            "y": 840.0,
+            "color": "accent"
+          },
+          {
+            "x": 30,
+            "y": 950.0,
             "color": "accent"
           }
         ],
-        "alt": "Scatterplot of 6 points: (1, 40), (2, 68), (3, 72), (4, 92), (5, 128), (6, 140). The line runs from (0, 20) to (6, 140). Horizontal axis: Advertising (hundreds of dollars), 0 to 6. Vertical axis: Weekly sales (units), 20 to 140."
+        "alt": "Scatterplot of 6 points: (5, 200), (10, 390), (15, 460), (20, 610), (25, 840), (30, 950). The line runs from (0, 50) to (30, 950). Horizontal axis: Time (minutes), 0 to 30. Vertical axis: Energy used (kilojoules), 0 to 1000."
       }
     },
-    "answer_verification": "−8 units"
+    "answer_verification": "40 kilojoules"
   },
   {
     "question_id": "apstats-stat-stat-regression-medium-q09",
@@ -538,38 +538,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line is predicted exam score = 40 + 5(hours studied). An observation has hours studied = 7 and actual exam score = 82.5. What is its residual?",
+    "prompt": "A least-squares line is predicted height of a tree = 3 + 1.5(age). An observation has age = 17 and actual height of a tree = 26. What is its residual?",
     "choices": [
       {
         "id": "A",
-        "text": "−7.5",
-        "rationale": "Residual = actual − predicted."
-      },
-      {
-        "id": "B",
-        "text": "75",
-        "rationale": "That is the predicted value."
-      },
-      {
-        "id": "C",
-        "text": "7.5",
+        "text": "−2.5",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "82.5",
+        "id": "B",
+        "text": "26",
         "rationale": "Subtract the predicted value."
+      },
+      {
+        "id": "C",
+        "text": "28.5",
+        "rationale": "That is the predicted value."
+      },
+      {
+        "id": "D",
+        "text": "2.5",
+        "rationale": "Residual = actual − predicted."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Predicted = 75; residual = 82.5 − 75 = 7.5.",
+    "correct_choice": "A",
+    "explanation": "Predicted = 28.5; residual = 26 − 28.5 = −2.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "residual",
       "family:rg_predict"
     ],
-    "answer_verification": "7.5"
+    "answer_verification": "−2.5"
   },
   {
     "question_id": "apstats-stat-stat-regression-medium-q10",
@@ -583,38 +583,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line is predicted exam score = 40 + 5(hours studied). By how much does the predicted exam score change when hours studied increases by 2?",
+    "prompt": "A least-squares line is predicted height of a tree = 3 + 1.5(age). By how much does the predicted height of a tree change when age increases by 3?",
     "choices": [
       {
         "id": "A",
-        "text": "10 points",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "80 points",
+        "text": "9 feet",
         "rationale": "Use the slope."
       },
       {
+        "id": "B",
+        "text": "1.5 feet",
+        "rationale": "Multiply the slope by the change in x."
+      },
+      {
         "id": "C",
-        "text": "50 points",
+        "text": "7.5 feet",
         "rationale": "The intercept does not affect the change."
       },
       {
         "id": "D",
-        "text": "5 points",
-        "rationale": "Multiply the slope by the change in x."
+        "text": "4.5 feet",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "5 × 2 = 10 points.",
+    "correct_choice": "D",
+    "explanation": "1.5 × 3 = 4.5 feet.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "slope",
       "family:rg_slope"
     ],
-    "answer_verification": "10 points"
+    "answer_verification": "4.5 feet"
   },
   {
     "question_id": "apstats-stat-stat-regression-medium-q11",
@@ -628,38 +628,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "For a set of data, r = −0.6, the standard deviation of x is 3 and the standard deviation of y is 9. What is the slope of the least-squares line?",
+    "prompt": "A least-squares line has slope −3. The mean of x is 16 and the mean of y is 99. What does the line predict for y when x = 20?",
     "choices": [
       {
         "id": "A",
-        "text": "−1.8",
+        "text": "87",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "Multiply by r."
+        "text": "39",
+        "rationale": "Multiply the slope by the distance of x from its mean, not by x."
       },
       {
         "id": "C",
-        "text": "−0.6",
-        "rationale": "Rescale r by the ratio of standard deviations."
+        "text": "111",
+        "rationale": "Check the direction: the slope is −3, and x is 4 above its mean."
       },
       {
         "id": "D",
-        "text": "−0.2",
-        "rationale": "Slope = r·(s_y/s_x)."
+        "text": "103",
+        "rationale": "Multiply the distance from the mean by the slope."
       }
     ],
     "correct_choice": "A",
-    "explanation": "b = r·s_y/s_x = (−0.6)(9)/3 = −1.8.",
+    "explanation": "The line passes through (16, 99). x = 20 is 4 above the mean, so the prediction is 99 − 3(4) = 87.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "slope",
+      "prediction",
+      "point_of_means",
       "family:rg_line"
     ],
-    "answer_verification": "−1.8"
+    "answer_verification": "87"
   },
   {
     "question_id": "apstats-stat-stat-regression-medium-q12",
@@ -673,31 +674,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "The scatterplot shows weekly sales and advertising for six weeks, with the least-squares line. One of the data points is (6, 122). What is the residual for this point?",
+    "prompt": "The scatterplot shows value of a used car and age for six used cars, with the least-squares line. One of the data points is (2, 17.4). What is the residual for this point?",
     "choices": [
       {
         "id": "A",
-        "text": "8 units",
+        "text": "−0.4 thousand dollars",
         "rationale": "A residual is the observed value minus the predicted value, in that order."
       },
       {
         "id": "B",
-        "text": "−8 units",
+        "text": "0.4 thousand dollars",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "130 units",
-        "rationale": "That is the predicted value. Subtract it from the observed value."
+        "text": "−0.8 thousand dollars",
+        "rationale": "A residual is the observed value minus the predicted value, in that order."
       },
       {
         "id": "D",
-        "text": "−16 units",
-        "rationale": "Read the height of the line above the point's position and subtract it from the observed value."
+        "text": "17 thousand dollars",
+        "rationale": "That is the predicted value. Subtract it from the observed value."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Above 6, the line predicts 130 units. Residual = observed − predicted = 122 − 130 = −8 units.",
+    "explanation": "Above 2, the line predicts 17 thousand dollars. Residual = observed − predicted = 17.4 − 17 = 0.4 thousand dollars.",
     "estimated_time_seconds": 90,
     "tags": [
       "regression",
@@ -712,13 +713,13 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Weekly sales and advertising",
-        "x_label": "Advertising (hundreds of dollars)",
-        "y_label": "Weekly sales (units)",
+        "caption": "Value and age of used cars",
+        "x_label": "Age (years)",
+        "y_label": "Value (thousands of dollars)",
         "x_min": 0,
         "x_max": 6,
-        "y_min": 40.0,
-        "y_max": 140.0,
+        "y_min": 10.0,
+        "y_max": 20.0,
         "x_ticks": [
           0,
           1,
@@ -729,23 +730,23 @@
           6
         ],
         "y_ticks": [
-          40,
-          60,
-          80,
-          100,
-          120,
-          140
+          10,
+          12,
+          14,
+          16,
+          18,
+          20
         ],
         "lines": [
           {
             "points": [
               [
                 0,
-                40.0
+                20.0
               ],
               [
                 6,
-                130.0
+                11.0
               ]
             ],
             "color": "ink"
@@ -754,38 +755,38 @@
         "points": [
           {
             "x": 1,
-            "y": 55.0,
+            "y": 18.1,
             "color": "accent"
           },
           {
             "x": 2,
-            "y": 78.0,
+            "y": 17.4,
             "color": "accent"
           },
           {
             "x": 3,
-            "y": 69.0,
+            "y": 15.9,
             "color": "accent"
           },
           {
             "x": 4,
-            "y": 100.0,
+            "y": 13.6,
             "color": "accent"
           },
           {
             "x": 5,
-            "y": 131.0,
+            "y": 12.5,
             "color": "accent"
           },
           {
             "x": 6,
-            "y": 122.0,
+            "y": 11.0,
             "color": "accent"
           }
         ],
-        "alt": "Scatterplot of 6 points: (1, 55), (2, 78), (3, 69), (4, 100), (5, 131), (6, 122). The line runs from (0, 40) to (6, 130). Horizontal axis: Advertising (hundreds of dollars), 0 to 6. Vertical axis: Weekly sales (units), 40 to 140."
+        "alt": "Scatterplot of 6 points: (1, 18.1), (2, 17.4), (3, 15.9), (4, 13.6), (5, 12.5), (6, 11). The line runs from (0, 20) to (6, 11). Horizontal axis: Age (years), 0 to 6. Vertical axis: Value (thousands of dollars), 10 to 20."
       }
     },
-    "answer_verification": "−8 units"
+    "answer_verification": "0.4 thousand dollars"
   }
 ]

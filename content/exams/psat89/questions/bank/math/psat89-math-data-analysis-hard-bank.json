@@ -10,72 +10,68 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "Based on the table, what is the ratio of tickets for Tue to tickets for Thu?",
+    "subskill": "graphs",
+    "prompt": "The values in the table follow a linear relationship. Which equation gives the second quantity y in terms of the first quantity x?",
     "choices": [
       {
         "id": "A",
-        "text": "24/11",
+        "text": "y = 5x + 19",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "8/33",
-        "rationale": "That compares Tue to the total, not to Thu."
+        "text": "y = 5x + 24",
+        "rationale": "24 is y when x = 1, not when x = 0."
       },
       {
         "id": "C",
-        "text": "13/11",
-        "rationale": "A ratio is a quotient, not a difference over a value."
+        "text": "y = 19x + 5",
+        "rationale": "The slope and the constant are swapped."
       },
       {
         "id": "D",
-        "text": "11/24",
-        "rationale": "The ratio is in the wrong order."
+        "text": "y = 5x",
+        "rationale": "The relationship has a nonzero starting value; check x = 0."
       }
     ],
     "correct_choice": "A",
-    "explanation": "48:22 = 24:11, i.e. 24/11.",
-    "estimated_time_seconds": 85,
+    "explanation": "Between rows, y changes by 5 per unit of x, so the rate is 5; then 24 = 5·1 + b gives b = 19.",
+    "estimated_time_seconds": 100,
     "tags": [
       "data",
       "table",
-      "ratio",
-      "family:da_read"
+      "linear",
+      "family:da_rate_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily ticket sales",
+        "caption": "Recorded values",
         "headers": [
-          "Day",
-          "Tickets sold"
+          "Minutes",
+          "Gallons pumped"
         ],
         "rows": [
           [
-            "Mon",
-            "54"
+            "1",
+            "24"
           ],
           [
-            "Tue",
-            "48"
-          ],
-          [
-            "Wed",
+            "3",
             "34"
           ],
           [
-            "Thu",
-            "22"
+            "6",
+            "49"
           ],
           [
-            "Fri",
-            "40"
+            "9",
+            "64"
           ]
         ]
       }
     },
-    "answer_verification": "48/22"
+    "answer_verification": "y=5x+19"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0002",
@@ -89,71 +85,71 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the mean number of points per team?",
+    "prompt": "The table shows the number of meals for five days, with one value missing. The mean of the five values is 320. What is the missing value?",
     "answer": {
       "type": "numeric",
-      "value": 29,
+      "value": 185,
       "accepted": [
-        "29"
+        "185"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 145,
-          "note": "This is the total; divide by the number of teams."
+          "value": 320,
+          "note": "This is the mean of the five values, not the missing value."
         },
         {
-          "value": 33,
-          "note": "This is the range, not the mean."
+          "value": 353.75,
+          "note": "This is the mean of the four known values."
         },
         {
-          "value": 44,
-          "note": "This is the largest value, not the average."
+          "value": 1415,
+          "note": "This is the sum of the four known values."
         }
       ]
     },
-    "explanation": "Mean = total ÷ count = 145 ÷ 5 = 29.",
-    "estimated_time_seconds": 85,
+    "explanation": "The five values add up to 5 · 320 = 1,600. The four known values add up to 1,415. The missing value is 1,600 − 1,415 = 185.",
+    "estimated_time_seconds": 95,
     "tags": [
       "data",
       "table",
       "mean",
       "grid-in",
-      "family:ty_da_mean_from_table"
+      "family:ty_table_mean"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Points scored",
+        "caption": "Meals served",
         "headers": [
-          "Team",
-          "Points scored"
+          "Day",
+          "Meals served"
         ],
         "rows": [
           [
-            "Hawks",
-            "11"
+            "Monday",
+            "440"
           ],
           [
-            "Bears",
-            "23"
+            "Tuesday",
+            "285"
           ],
           [
-            "Otters",
-            "34"
+            "Wednesday",
+            "320"
           ],
           [
-            "Lynx",
-            "33"
+            "Thursday",
+            "370"
           ],
           [
-            "Wolves",
-            "44"
+            "Friday",
+            "?"
           ]
         ]
       }
     },
-    "answer_verification": "mean=29"
+    "answer_verification": "answer=185"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0003",
@@ -167,37 +163,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the mean number of millimeters of rain per month?",
+    "prompt": "The table shows the rainfall, in millimeters, in each of 5 months, in two parts. The values add up to 399. For which month does the “Days 1–15” value exceed the “Days 16 on” value by the greatest amount?",
     "choices": [
       {
         "id": "A",
-        "text": "22",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "Feb",
+        "rationale": "For Feb the difference is 43 − 60 = −17, which is not the greatest."
       },
       {
         "id": "B",
-        "text": "42",
-        "rationale": "This is the median, not the mean."
+        "text": "Apr",
+        "rationale": "For Apr the difference is 23 − 77 = −54, which is not the greatest."
       },
       {
         "id": "C",
-        "text": "47",
+        "text": "Mar",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "27",
-        "rationale": "This is the range, not the mean."
+        "text": "Jan",
+        "rationale": "For Jan the difference is 28 − 23 = 5, which is not the greatest."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Mean = total ÷ count = 235 ÷ 5 = 47.",
+    "explanation": "Subtract the “Days 16 on” value from the “Days 1–15” value in each row. The greatest difference is 54 − 14 = 40, for Mar.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
       "table",
-      "mean",
-      "family:da_mean_from_table"
+      "two-series",
+      "family:da_two_series"
     ],
     "stimulus": {
       "type": "table",
@@ -205,33 +201,39 @@
         "caption": "Monthly rainfall",
         "headers": [
           "Month",
-          "Rainfall (mm)"
+          "Days 1–15",
+          "Days 16 on"
         ],
         "rows": [
           [
             "Jan",
-            "38"
+            "28",
+            "23"
           ],
           [
             "Feb",
-            "42"
+            "43",
+            "60"
           ],
           [
             "Mar",
-            "37"
+            "54",
+            "14"
           ],
           [
             "Apr",
-            "54"
+            "23",
+            "77"
           ],
           [
             "May",
-            "64"
+            "14",
+            "63"
           ]
         ]
       }
     },
-    "answer_verification": "mean=47"
+    "answer_verification": "Mar"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0004",
@@ -245,71 +247,72 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the ratio of tickets for Tue to tickets for Fri?",
+    "prompt": "The table groups 39 members by age. Approximately what percent of the members fall in the 35–39 interval?",
     "choices": [
       {
         "id": "A",
-        "text": "4/3",
-        "rationale": "A ratio is a quotient, not a difference over a value."
+        "text": "95%",
+        "rationale": "That is the cumulative percent up to this interval."
       },
       {
         "id": "B",
-        "text": "7/3",
-        "rationale": "Correct."
+        "text": "12%",
+        "rationale": "That is the count, not a percent."
       },
       {
         "id": "C",
-        "text": "3/7",
-        "rationale": "The ratio is in the wrong order."
+        "text": "31%",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "7/26",
-        "rationale": "That compares Tue to the total, not to Fri."
+        "text": "44%",
+        "rationale": "Divide by the total 39, not the rest."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "56:24 = 7:3, i.e. 7/3.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "12/39 × 100 ≈ 31%.",
+    "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
-      "ratio",
-      "family:da_read"
+      "histogram",
+      "percent",
+      "family:da_interval_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily ticket sales",
+        "caption": "Frequency table",
         "headers": [
-          "Day",
-          "Tickets sold"
+          "Age",
+          "Number of members"
         ],
         "rows": [
           [
-            "Mon",
-            "56"
+            "20–24",
+            "2"
           ],
           [
-            "Tue",
-            "56"
+            "25–29",
+            "13"
           ],
           [
-            "Wed",
-            "14"
+            "30–34",
+            "10"
           ],
           [
-            "Thu",
-            "58"
+            "35–39",
+            "12"
           ],
           [
-            "Fri",
-            "24"
+            "40–44",
+            "2"
           ]
         ]
       }
     },
-    "answer_verification": "56/24"
+    "answer_verification": "12/39"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0005",
@@ -323,72 +326,71 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table groups 57 students by score. In which interval does the median score lie?",
+    "prompt": "Based on the table, approximately what percent of the total millimeters of rain were recorded for Apr?",
     "choices": [
       {
         "id": "A",
-        "text": "115–119",
-        "rationale": "The cumulative count reaches the middle position (57 values → position 29) in a different interval."
-      },
-      {
-        "id": "B",
-        "text": "110–114",
+        "text": "28%",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "39%",
+        "rationale": "Divide by the total of all rows, not the other rows."
+      },
+      {
         "id": "C",
-        "text": "100–104",
-        "rationale": "The cumulative count reaches the middle position (57 values → position 29) in a different interval."
+        "text": "72%",
+        "rationale": "That is the percent for all the other rows."
       },
       {
         "id": "D",
-        "text": "105–109",
-        "rationale": "The cumulative count reaches the middle position (57 values → position 29) in a different interval."
+        "text": "57%",
+        "rationale": "That is the count, not a percent."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The median is the 29th value of 57; cumulative frequencies reach that position in the 110–114 interval.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "57/203 × 100 ≈ 28%.",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "table",
-      "histogram",
-      "median",
-      "family:da_interval_table"
+      "percent",
+      "family:da_read"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Frequency table",
+        "caption": "Monthly rainfall",
         "headers": [
-          "Score",
-          "Number of students"
+          "Month",
+          "Rainfall (mm)"
         ],
         "rows": [
           [
-            "100–104",
-            "11"
+            "Jan",
+            "17"
           ],
           [
-            "105–109",
-            "12"
+            "Feb",
+            "59"
           ],
           [
-            "110–114",
-            "10"
+            "Mar",
+            "54"
           ],
           [
-            "115–119",
-            "12"
+            "Apr",
+            "57"
           ],
           [
-            "120–124",
-            "12"
+            "May",
+            "16"
           ]
         ]
       }
     },
-    "answer_verification": "median interval 110–114"
+    "answer_verification": "57/203"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0006",
@@ -402,77 +404,77 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of bikes for 5 stores in 2023 and 2024 (a total of 246 in 2023 and 265 in 2024). Which store had the greatest decrease in bikes from 2023 to 2024?",
+    "prompt": "The table shows the number of tickets sold on each of 5 days, in two parts. The values add up to 439. For which day does the “Adult” value exceed the “Student” value by the greatest amount?",
     "choices": [
       {
         "id": "A",
-        "text": "East",
-        "rationale": "East changed by 20, which is not the greatest decrease."
+        "text": "Fri",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "South",
-        "rationale": "South changed by −14, which is not the greatest decrease."
+        "text": "Wed",
+        "rationale": "For Wed the difference is 11 − 71 = −60, which is not the greatest."
       },
       {
         "id": "C",
-        "text": "West",
-        "rationale": "West changed by 25, which is not the greatest decrease."
+        "text": "Mon",
+        "rationale": "For Mon the difference is 29 − 78 = −49, which is not the greatest."
       },
       {
         "id": "D",
-        "text": "North",
-        "rationale": "Correct."
+        "text": "Tue",
+        "rationale": "For Tue the difference is 18 − 46 = −28, which is not the greatest."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "North went from 26 to 5, a decrease of 21, the largest drop.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "Subtract the “Student” value from the “Adult” value in each row. The greatest difference is 53 − 15 = 38, for Fri.",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "table",
-      "compare",
-      "family:da_two_year"
+      "two-series",
+      "family:da_two_series"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store, 2023 and 2024",
+        "caption": "Daily ticket sales",
         "headers": [
-          "Store",
-          "2023",
-          "2024"
+          "Day",
+          "Adult",
+          "Student"
         ],
         "rows": [
           [
-            "North",
-            "26",
-            "5"
+            "Mon",
+            "29",
+            "78"
           ],
           [
-            "South",
-            "47",
-            "33"
+            "Tue",
+            "18",
+            "46"
           ],
           [
-            "East",
-            "42",
-            "62"
+            "Wed",
+            "11",
+            "71"
           ],
           [
-            "West",
-            "71",
-            "96"
+            "Thu",
+            "46",
+            "72"
           ],
           [
-            "Central",
-            "60",
-            "69"
+            "Fri",
+            "53",
+            "15"
           ]
         ]
       }
     },
-    "answer_verification": "North"
+    "answer_verification": "Fri"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0007",
@@ -486,75 +488,75 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the ratio of tickets for Fri to tickets for Wed?",
+    "prompt": "The table shows five values. After two more values, equal to each other, are added to the data set, the mean of all 7 values is 46. What is the value of each added number?",
     "answer": {
       "type": "numeric",
-      "value": 0.36666666666666664,
+      "value": 41,
       "accepted": [
-        "11/30"
+        "41"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.1,
-          "note": "That compares Fri to the total, not to Wed."
+          "value": 46,
+          "note": "Adding values equal to 46 would leave the mean between the old mean, 48, and 46."
         },
         {
-          "value": -0.6333333333333333,
-          "note": "A ratio is a quotient, not a difference over a value."
+          "value": 82,
+          "note": "This is the sum of the two added values."
         },
         {
-          "value": 2.727272727272727,
-          "note": "The ratio is in the wrong order."
+          "value": 322,
+          "note": "This is the total that all 7 values must have."
         },
         {
-          "value": 0.3548387096774194,
-          "note": "Read the correct rows."
+          "value": 44,
+          "note": "The five old values count five times as much as one new value."
         }
       ]
     },
-    "explanation": "11:30 = 11:30, i.e. 11/30.",
-    "estimated_time_seconds": 85,
+    "explanation": "The five values add up to 240. For 7 values with a mean of 46, the total must be 7 · 46 = 322. The two added values make up 322 − 240 = 82, so each is 41.",
+    "estimated_time_seconds": 120,
     "tags": [
       "data",
       "table",
-      "ratio",
+      "mean",
       "grid-in",
-      "family:ty_da_read"
+      "family:ty_table_mean"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily ticket sales",
+        "caption": "Bicycles rented",
         "headers": [
           "Day",
-          "Tickets sold"
+          "Bicycles rented"
         ],
         "rows": [
           [
-            "Mon",
-            "29"
-          ],
-          [
-            "Tue",
+            "Monday",
             "23"
           ],
           [
-            "Wed",
-            "30"
+            "Tuesday",
+            "89"
           ],
           [
-            "Thu",
-            "17"
+            "Wednesday",
+            "24"
           ],
           [
-            "Fri",
-            "11"
+            "Thursday",
+            "26"
+          ],
+          [
+            "Friday",
+            "78"
           ]
         ]
       }
     },
-    "answer_verification": "11/30"
+    "answer_verification": "answer=41"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0008",
@@ -568,31 +570,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "graphs",
-    "prompt": "The table shows a constant rate. At this rate, what is the distance when the first column is 17?",
+    "prompt": "The table shows a constant rate. At this rate, what is the cost when the first column is 18?",
     "choices": [
       {
         "id": "A",
-        "text": "26",
-        "rationale": "Multiply the rate by 17; don't add."
+        "text": "326",
+        "rationale": "Each unit adds 45, not 1."
       },
       {
         "id": "B",
-        "text": "89",
-        "rationale": "Each unit adds 9, not 1."
-      },
-      {
-        "id": "C",
-        "text": "1377",
+        "text": "5670",
         "rationale": "Use the unit rate, not the last table value."
       },
       {
-        "id": "D",
-        "text": "153",
+        "id": "C",
+        "text": "810",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "63",
+        "rationale": "Multiply the rate by 18; don't add."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Rate = 18/2 = 9; 9 × 17 = 153.",
+    "correct_choice": "C",
+    "explanation": "Rate = 45/1 = 45; 45 × 18 = 810.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -605,30 +607,30 @@
       "table": {
         "caption": "Recorded values",
         "headers": [
-          "Time (hours)",
-          "Distance (miles)"
+          "Number of items",
+          "Cost (dollars)"
         ],
         "rows": [
           [
-            "2",
-            "18"
+            "1",
+            "45"
           ],
           [
-            "3",
-            "27"
+            "4",
+            "180"
+          ],
+          [
+            "5",
+            "225"
           ],
           [
             "7",
-            "63"
-          ],
-          [
-            "9",
-            "81"
+            "315"
           ]
         ]
       }
     },
-    "answer_verification": "r=9,val=153"
+    "answer_verification": "r=45,val=810"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0009",
@@ -642,71 +644,77 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the mean number of tickets per day?",
+    "prompt": "The table shows the number of points that each of 5 teams scored, in two parts. The values add up to 475. For which team does the “First half” value exceed the “Second half” value by the greatest amount?",
     "choices": [
       {
         "id": "A",
-        "text": "235",
-        "rationale": "This is the total; divide by the number of days."
-      },
-      {
-        "id": "B",
-        "text": "47",
+        "text": "Hawks",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Otters",
+        "rationale": "For Otters the difference is 62 − 45 = 17, which is not the greatest."
+      },
+      {
         "id": "C",
-        "text": "58",
-        "rationale": "This is the largest value, not the average."
+        "text": "Bears",
+        "rationale": "For Bears the difference is 27 − 54 = −27, which is not the greatest."
       },
       {
         "id": "D",
-        "text": "36",
-        "rationale": "This is the range, not the mean."
+        "text": "Lynx",
+        "rationale": "For Lynx the difference is 32 − 71 = −39, which is not the greatest."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Mean = total ÷ count = 235 ÷ 5 = 47.",
+    "correct_choice": "A",
+    "explanation": "Subtract the “Second half” value from the “First half” value in each row. The greatest difference is 40 − 19 = 21, for Hawks.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
       "table",
-      "mean",
-      "family:da_mean_from_table"
+      "two-series",
+      "family:da_two_series"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily ticket sales",
+        "caption": "Points scored",
         "headers": [
-          "Day",
-          "Tickets sold"
+          "Team",
+          "First half",
+          "Second half"
         ],
         "rows": [
           [
-            "Mon",
-            "58"
+            "Hawks",
+            "40",
+            "19"
           ],
           [
-            "Tue",
-            "22"
+            "Bears",
+            "27",
+            "54"
           ],
           [
-            "Wed",
-            "50"
+            "Otters",
+            "62",
+            "45"
           ],
           [
-            "Thu",
-            "58"
+            "Lynx",
+            "32",
+            "71"
           ],
           [
-            "Fri",
-            "47"
+            "Wolves",
+            "45",
+            "80"
           ]
         ]
       }
     },
-    "answer_verification": "mean=47"
+    "answer_verification": "Hawks"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0010",
@@ -720,71 +728,71 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "One value in the table is missing. The value for January is 30% of the sum of the values for February and May. What is the missing value?",
+    "prompt": "The table shows five values. After one more value is added to the data set, the mean of all 6 values is 223. What is the added value?",
     "answer": {
       "type": "numeric",
-      "value": 114,
+      "value": 198,
       "accepted": [
-        "114"
+        "198"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 130,
-          "note": "This is the sum for February and May. Subtract the value for February."
+          "value": 223,
+          "note": "Adding a value equal to 223 would leave the mean between the old mean, 228, and 223."
         },
         {
-          "value": 11.7,
-          "note": "The value for January is 30% of the sum, so divide by 0.3; do not multiply."
+          "value": 1338,
+          "note": "This is the total that all 6 values must have."
         },
         {
-          "value": 23,
-          "note": "This leaves out the percent."
+          "value": 218,
+          "note": "The five old values count five times as much as one new value."
         }
       ]
     },
-    "explanation": "The value for January, 39, is 30% of the sum, so the sum is 39/0.3 = 130. The value for May is 130 − 16 = 114.",
+    "explanation": "The five values add up to 1,140. For 6 values with a mean of 223, the total must be 6 · 223 = 1,338. The added value is 1,338 − 1,140 = 198.",
     "estimated_time_seconds": 120,
     "tags": [
       "data",
       "table",
-      "percent",
+      "mean",
       "grid-in",
-      "family:ty_table_percent"
+      "family:ty_table_mean"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Cars repaired",
+        "caption": "Meals served",
         "headers": [
-          "Month",
-          "Cars repaired"
+          "Day",
+          "Meals served"
         ],
         "rows": [
           [
-            "January",
-            "39"
+            "Monday",
+            "410"
           ],
           [
-            "February",
-            "16"
+            "Tuesday",
+            "155"
           ],
           [
-            "March",
-            "29"
+            "Wednesday",
+            "180"
           ],
           [
-            "April",
-            "63"
+            "Thursday",
+            "230"
           ],
           [
-            "May",
-            "?"
+            "Friday",
+            "165"
           ]
         ]
       }
     },
-    "answer_verification": "answer=114"
+    "answer_verification": "answer=198"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0011",
@@ -798,72 +806,67 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table groups 51 students by score. In which interval does the median score lie?",
+    "prompt": "The table shows the number of centimeters recorded for 4 plants, 266 in all. Which of the following statements is supported by the data?",
     "choices": [
       {
         "id": "A",
-        "text": "30–39",
-        "rationale": "The cumulative count reaches the middle position (51 values → position 26) in a different interval."
+        "text": "D recorded 119 more centimeters than C.",
+        "rationale": "That is the sum, not the difference, of the two values."
       },
       {
         "id": "B",
-        "text": "40–49",
-        "rationale": "Correct."
+        "text": "C recorded 49 more centimeters than D.",
+        "rationale": "The comparison is reversed."
       },
       {
         "id": "C",
-        "text": "50–59",
-        "rationale": "The cumulative count reaches the middle position (51 values → position 26) in a different interval."
+        "text": "D recorded 49 more centimeters than C.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "20–29",
-        "rationale": "The cumulative count reaches the middle position (51 values → position 26) in a different interval."
+        "text": "The mean number of centimeters is 84.",
+        "rationale": "The mean is 266/4 = 66.5."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The median is the 26th value of 51; cumulative frequencies reach that position in the 40–49 interval.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "84 − 35 = 49.",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "table",
-      "histogram",
-      "median",
-      "family:da_interval_table"
+      "statement",
+      "family:da_statement"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Frequency table",
+        "caption": "Plant heights",
         "headers": [
-          "Score",
-          "Number of students"
+          "Plant",
+          "Height (cm)"
         ],
         "rows": [
           [
-            "20–29",
-            "13"
+            "A",
+            "66"
           ],
           [
-            "30–39",
-            "11"
+            "B",
+            "81"
           ],
           [
-            "40–49",
-            "5"
+            "C",
+            "35"
           ],
           [
-            "50–59",
-            "10"
-          ],
-          [
-            "60–69",
-            "12"
+            "D",
+            "84"
           ]
         ]
       }
     },
-    "answer_verification": "median interval 40–49"
+    "answer_verification": "statement"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0012",
@@ -877,71 +880,77 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, approximately what percent of the total tickets were recorded for Thu?",
+    "prompt": "The table shows the number of centimeters for 5 plants in 2022 and 2023 (a total of 185 in 2022 and 175 in 2023). Which plant had the greatest decrease in centimeters from 2022 to 2023?",
     "choices": [
       {
         "id": "A",
-        "text": "83%",
-        "rationale": "That is the percent for all the other rows."
+        "text": "B",
+        "rationale": "B changed by 0, which is not the greatest decrease."
       },
       {
         "id": "B",
-        "text": "29%",
-        "rationale": "That is the count, not a percent."
+        "text": "A",
+        "rationale": "A changed by 7, which is not the greatest decrease."
       },
       {
         "id": "C",
-        "text": "21%",
-        "rationale": "Divide by the total of all rows, not the other rows."
+        "text": "D",
+        "rationale": "D changed by 3, which is not the greatest decrease."
       },
       {
         "id": "D",
-        "text": "17%",
+        "text": "C",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "29/166 × 100 ≈ 17%.",
-    "estimated_time_seconds": 85,
+    "explanation": "C went from 23 to 8, a decrease of 15, the largest drop.",
+    "estimated_time_seconds": 100,
     "tags": [
       "data",
       "table",
-      "percent",
-      "family:da_read"
+      "compare",
+      "family:da_two_year"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily ticket sales",
+        "caption": "Plant heights, 2022 and 2023",
         "headers": [
-          "Day",
-          "Tickets sold"
+          "Plant",
+          "2022",
+          "2023"
         ],
         "rows": [
           [
-            "Mon",
-            "41"
+            "A",
+            "70",
+            "77"
           ],
           [
-            "Tue",
-            "11"
+            "B",
+            "25",
+            "25"
           ],
           [
-            "Wed",
+            "C",
+            "23",
+            "8"
+          ],
+          [
+            "D",
+            "41",
             "44"
           ],
           [
-            "Thu",
-            "29"
-          ],
-          [
-            "Fri",
-            "41"
+            "E",
+            "26",
+            "21"
           ]
         ]
       }
     },
-    "answer_verification": "29/166"
+    "answer_verification": "C"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0013",
@@ -954,78 +963,68 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of tickets sold on each of 5 days, in two parts. The values add up to 445. Approximately what percent of the sum of all the values in the table is in the “Matinee” column?",
+    "subskill": "graphs",
+    "prompt": "The values in the table follow a linear relationship. Which equation gives the second quantity y in terms of the first quantity x?",
     "choices": [
       {
         "id": "A",
-        "text": "193%",
-        "rationale": "Divide by the grand total, not the other column."
+        "text": "y = 5x + 2",
+        "rationale": "The slope and the constant are swapped."
       },
       {
         "id": "B",
-        "text": "66%",
-        "rationale": "Correct."
+        "text": "y = 2x + 7",
+        "rationale": "7 is y when x = 1, not when x = 0."
       },
       {
         "id": "C",
-        "text": "293%",
-        "rationale": "That is a count, not a percent."
+        "text": "y = 2x",
+        "rationale": "The relationship has a nonzero starting value; check x = 0."
       },
       {
         "id": "D",
-        "text": "34%",
-        "rationale": "That is the share of the “Evening” column."
+        "text": "y = 2x + 5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "293/(293 + 152) × 100 ≈ 66%.",
+    "correct_choice": "D",
+    "explanation": "Between rows, y changes by 2 per unit of x, so the rate is 2; then 7 = 2·1 + b gives b = 5.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
       "table",
-      "two-series",
-      "family:da_two_series"
+      "linear",
+      "family:da_rate_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily ticket sales",
+        "caption": "Recorded values",
         "headers": [
-          "Day",
-          "Matinee",
-          "Evening"
+          "Number of items",
+          "Cost (dollars)"
         ],
         "rows": [
           [
-            "Mon",
-            "76",
-            "12"
+            "1",
+            "7"
           ],
           [
-            "Tue",
-            "73",
-            "51"
+            "4",
+            "13"
           ],
           [
-            "Wed",
-            "34",
+            "5",
+            "15"
+          ],
+          [
+            "6",
             "17"
-          ],
-          [
-            "Thu",
-            "77",
-            "26"
-          ],
-          [
-            "Fri",
-            "33",
-            "46"
           ]
         ]
       }
     },
-    "answer_verification": "s1=293,s2=152"
+    "answer_verification": "y=2x+5"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0014",
@@ -1038,68 +1037,68 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of millimeters of rain recorded for 4 months, 216 in all. Which of the following statements is supported by the data?",
+    "subskill": "graphs",
+    "prompt": "The table shows a constant rate. At this rate, what is the amount when the first column is 18?",
     "choices": [
       {
         "id": "A",
-        "text": "Apr recorded 54 more millimeters of rain than Jan.",
-        "rationale": "The comparison is reversed."
+        "text": "1296",
+        "rationale": "Use the unit rate, not the last table value."
       },
       {
         "id": "B",
-        "text": "The mean number of millimeters of rain is 75.",
-        "rationale": "The mean is 216/4 = 54.0."
+        "text": "81",
+        "rationale": "Each unit adds 8, not 1."
       },
       {
         "id": "C",
-        "text": "Jan recorded 96 more millimeters of rain than Apr.",
-        "rationale": "That is the sum, not the difference, of the two values."
+        "text": "26",
+        "rationale": "Multiply the rate by 18; don't add."
       },
       {
         "id": "D",
-        "text": "Jan recorded 54 more millimeters of rain than Apr.",
+        "text": "144",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "75 − 21 = 54.",
-    "estimated_time_seconds": 85,
+    "explanation": "Rate = 8/1 = 8; 8 × 18 = 144.",
+    "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
-      "statement",
-      "family:da_statement"
+      "rate",
+      "family:da_rate_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Monthly rainfall",
+        "caption": "Recorded values",
         "headers": [
-          "Month",
-          "Rainfall (mm)"
+          "Minutes",
+          "Gallons pumped"
         ],
         "rows": [
           [
-            "Jan",
-            "75"
+            "1",
+            "8"
           ],
           [
-            "Feb",
-            "66"
+            "2",
+            "16"
           ],
           [
-            "Mar",
-            "54"
+            "7",
+            "56"
           ],
           [
-            "Apr",
-            "21"
+            "9",
+            "72"
           ]
         ]
       }
     },
-    "answer_verification": "statement"
+    "answer_verification": "r=8,val=144"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0015",
@@ -1113,75 +1112,75 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "The table shows the number of books for five weeks. By what percent did the number decrease from Week 1 to Week 3?",
+    "prompt": "Based on the table, what is the mean number of bikes per store?",
     "answer": {
       "type": "numeric",
-      "value": 5,
+      "value": 36,
       "accepted": [
-        "5"
+        "36"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 9,
-          "note": "This is the change itself. Divide it by the first value and write it as a percent."
+          "value": 60,
+          "note": "This is the largest value, not the average."
         },
         {
-          "value": 95,
-          "note": "This compares the second value with the first. The question asks for the change."
+          "value": 44,
+          "note": "This is the range, not the mean."
         },
         {
-          "value": 5.2631578947368425,
-          "note": "Divide by the first value, not the second."
+          "value": 180,
+          "note": "This is the total; divide by the number of stores."
         },
         {
-          "value": 0.05,
-          "note": "The question asks for a percent. Multiply by 100."
+          "value": 29,
+          "note": "This is the median, not the mean."
         }
       ]
     },
-    "explanation": "The change is 9. Divide by the first value: 9/180 = 0.05, which is 5%. Type 5.",
-    "estimated_time_seconds": 95,
+    "explanation": "Mean = total ÷ count = 180 ÷ 5 = 36.",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "table",
-      "percent",
+      "mean",
       "grid-in",
-      "family:ty_table_percent"
+      "family:ty_da_mean_from_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Books checked out",
+        "caption": "Bike sales by store",
         "headers": [
-          "Week",
-          "Books checked out"
+          "Store",
+          "Bikes sold"
         ],
         "rows": [
           [
-            "Week 1",
-            "180"
+            "North",
+            "26"
           ],
           [
-            "Week 2",
-            "70"
+            "South",
+            "16"
           ],
           [
-            "Week 3",
-            "171"
+            "East",
+            "60"
           ],
           [
-            "Week 4",
-            "176"
+            "West",
+            "49"
           ],
           [
-            "Week 5",
-            "86"
+            "Central",
+            "29"
           ]
         ]
       }
     },
-    "answer_verification": "answer=5"
+    "answer_verification": "mean=36"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0016",
@@ -1194,72 +1193,68 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of tickets recorded for 5 days, 282 in all. Which of the following statements is supported by the data?",
+    "subskill": "graphs",
+    "prompt": "The values in the table follow a linear relationship. Which equation gives the second quantity y in terms of the first quantity x?",
     "choices": [
       {
         "id": "A",
-        "text": "Exactly 3 of the days recorded more tickets than the mean.",
-        "rationale": "Correct."
+        "text": "y = 27x + 20",
+        "rationale": "The slope and the constant are swapped."
       },
       {
         "id": "B",
-        "text": "The median number of tickets equals the mean.",
-        "rationale": "The median is 61 and the mean is 56.4."
+        "text": "y = 20x + 47",
+        "rationale": "47 is y when x = 1, not when x = 0."
       },
       {
         "id": "C",
-        "text": "Wed accounts for more than half of the total tickets.",
-        "rationale": "73 is less than half of 282."
+        "text": "y = 20x",
+        "rationale": "The relationship has a nonzero starting value; check x = 0."
       },
       {
         "id": "D",
-        "text": "Exactly 2 of the days recorded more tickets than the mean.",
-        "rationale": "The mean is 56.4; count the values above it: 3."
+        "text": "y = 20x + 27",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The mean is 282/5 = 56.4; the values above it are Mon, Tue, Wed (3 of them).",
-    "estimated_time_seconds": 105,
+    "correct_choice": "D",
+    "explanation": "Between rows, y changes by 20 per unit of x, so the rate is 20; then 47 = 20·1 + b gives b = 27.",
+    "estimated_time_seconds": 100,
     "tags": [
       "data",
       "table",
-      "statement",
-      "family:da_statement"
+      "linear",
+      "family:da_rate_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily ticket sales",
+        "caption": "Recorded values",
         "headers": [
-          "Day",
-          "Tickets sold"
+          "Number of items",
+          "Cost (dollars)"
         ],
         "rows": [
           [
-            "Mon",
-            "66"
+            "1",
+            "47"
           ],
           [
-            "Tue",
-            "61"
+            "6",
+            "147"
           ],
           [
-            "Wed",
-            "73"
+            "7",
+            "167"
           ],
           [
-            "Thu",
-            "42"
-          ],
-          [
-            "Fri",
-            "40"
+            "9",
+            "207"
           ]
         ]
       }
     },
-    "answer_verification": "statement"
+    "answer_verification": "y=20x+27"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0017",
@@ -1273,71 +1268,77 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, approximately what percent of the total points were recorded for Lynx?",
+    "prompt": "The table shows the number of bikes for 5 stores in 2022 and 2023 (a total of 220 in 2022 and 234 in 2023). Which store had the greatest decrease in bikes from 2022 to 2023?",
     "choices": [
       {
         "id": "A",
-        "text": "40%",
-        "rationale": "That is the count, not a percent."
+        "text": "South",
+        "rationale": "South changed by 15, which is not the greatest decrease."
       },
       {
         "id": "B",
-        "text": "22%",
-        "rationale": "Correct."
+        "text": "North",
+        "rationale": "North changed by −13, which is not the greatest decrease."
       },
       {
         "id": "C",
-        "text": "28%",
-        "rationale": "Divide by the total of all rows, not the other rows."
+        "text": "East",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "78%",
-        "rationale": "That is the percent for all the other rows."
+        "text": "West",
+        "rationale": "West changed by 5, which is not the greatest decrease."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "40/181 × 100 ≈ 22%.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "East went from 32 to 18, a decrease of 14, the largest drop.",
+    "estimated_time_seconds": 100,
     "tags": [
       "data",
       "table",
-      "percent",
-      "family:da_read"
+      "compare",
+      "family:da_two_year"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Points scored",
+        "caption": "Bike sales by store, 2022 and 2023",
         "headers": [
-          "Team",
-          "Points scored"
+          "Store",
+          "2022",
+          "2023"
         ],
         "rows": [
           [
-            "Hawks",
-            "51"
-          ],
-          [
-            "Bears",
-            "10"
-          ],
-          [
-            "Otters",
-            "43"
-          ],
-          [
-            "Lynx",
-            "40"
-          ],
-          [
-            "Wolves",
+            "North",
+            "50",
             "37"
+          ],
+          [
+            "South",
+            "50",
+            "65"
+          ],
+          [
+            "East",
+            "32",
+            "18"
+          ],
+          [
+            "West",
+            "36",
+            "41"
+          ],
+          [
+            "Central",
+            "52",
+            "73"
           ]
         ]
       }
     },
-    "answer_verification": "40/181"
+    "answer_verification": "East"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0018",
@@ -1351,34 +1352,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "The table shows the number of books for five weeks. By what percent did the number decrease from Week 4 to Week 5?",
+    "prompt": "The table shows the number of visitors for five months. By what percent did the number increase from May to July?",
     "answer": {
       "type": "numeric",
-      "value": 25,
+      "value": 75,
       "accepted": [
-        "25"
+        "75"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 15,
+          "value": 630,
           "note": "This is the change itself. Divide it by the first value and write it as a percent."
         },
         {
-          "value": 75,
+          "value": 175,
           "note": "This compares the second value with the first. The question asks for the change."
         },
         {
-          "value": 33.333333333333336,
+          "value": 42.857142857142854,
           "note": "Divide by the first value, not the second."
         },
         {
-          "value": 0.25,
+          "value": 0.75,
           "note": "The question asks for a percent. Multiply by 100."
         }
       ]
     },
-    "explanation": "The change is 15. Divide by the first value: 15/60 = 0.25, which is 25%. Type 25.",
+    "explanation": "The change is 630. Divide by the first value: 630/840 = 0.75, which is 75%. Type 75.",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
@@ -1390,36 +1391,36 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Books checked out",
+        "caption": "Visitors to a museum",
         "headers": [
-          "Week",
-          "Books checked out"
+          "Month",
+          "Visitors to a museum"
         ],
         "rows": [
           [
-            "Week 1",
-            "156"
+            "April",
+            "580"
           ],
           [
-            "Week 2",
-            "68"
+            "May",
+            "840"
           ],
           [
-            "Week 3",
-            "64"
+            "June",
+            "910"
           ],
           [
-            "Week 4",
-            "60"
+            "July",
+            "1,470"
           ],
           [
-            "Week 5",
-            "45"
+            "August",
+            "510"
           ]
         ]
       }
     },
-    "answer_verification": "answer=25"
+    "answer_verification": "answer=75"
   },
   {
     "question_id": "psat89-math-data-analysis-hard-b0019",
@@ -1433,70 +1434,70 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "A sixth store is to be added to the table. How many bikes must it have so that the mean for all 6 stores is 46?",
+    "prompt": "The table shows the number of centimeters recorded for 5 plants, 207 in all. Which of the following statements is supported by the data?",
     "choices": [
       {
         "id": "A",
-        "text": "46",
-        "rationale": "The new value must pull the mean up; it is larger than the target mean."
-      },
-      {
-        "id": "B",
-        "text": "276",
-        "rationale": "That is the required total, not the added value."
-      },
-      {
-        "id": "C",
-        "text": "86",
+        "text": "Exactly 3 of the plants recorded more centimeters than the mean.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Exactly 2 of the plants recorded more centimeters than the mean.",
+        "rationale": "The mean is 41.4; count the values above it: 3."
+      },
+      {
+        "id": "C",
+        "text": "The median number of centimeters equals the mean.",
+        "rationale": "The median is 53 and the mean is 41.4."
+      },
+      {
         "id": "D",
-        "text": "40",
-        "rationale": "Use 6 rows after the addition, not 5."
+        "text": "C accounts for more than half of the total centimeters.",
+        "rationale": "56 is less than half of 207."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Needed total = 46 × 6 = 276; minus the current total 190 gives 86.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "The mean is 207/5 = 41.4; the values above it are B, C, E (3 of them).",
+    "estimated_time_seconds": 105,
     "tags": [
       "data",
       "table",
-      "mean",
-      "family:da_mean_from_table"
+      "statement",
+      "family:da_statement"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store",
+        "caption": "Plant heights",
         "headers": [
-          "Store",
-          "Bikes sold"
+          "Plant",
+          "Height (cm)"
         ],
         "rows": [
           [
-            "North",
-            "18"
+            "A",
+            "11"
           ],
           [
-            "South",
-            "31"
+            "B",
+            "54"
           ],
           [
-            "East",
-            "57"
+            "C",
+            "56"
           ],
           [
-            "West",
-            "60"
+            "D",
+            "33"
           ],
           [
-            "Central",
-            "24"
+            "E",
+            "53"
           ]
         ]
       }
     },
-    "answer_verification": "mean=38;val=86"
+    "answer_verification": "statement"
   }
 ]

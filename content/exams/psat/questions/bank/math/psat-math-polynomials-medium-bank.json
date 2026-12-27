@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (3x − 7)²?",
+    "prompt": "In the expansion of (4x + 7)(2x + 5), what is the coefficient of x²?",
     "choices": [
       {
         "id": "A",
-        "text": "9x² + 49",
-        "rationale": "(p + q)² has a middle term 2pq."
+        "text": "35",
+        "rationale": "This is the constant term, not the x² coefficient."
       },
       {
         "id": "B",
-        "text": "9x² − 42x + 49",
+        "text": "8",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "9x² − 21x + 49",
-        "rationale": "The middle term is 2·p·q, not p·q."
+        "text": "6",
+        "rationale": "Multiply the leading coefficients; don't add them."
       },
       {
         "id": "D",
-        "text": "9x² − 42x − 49",
-        "rationale": "The last term is q², which is positive."
+        "text": "34",
+        "rationale": "This is the coefficient of x, not x²."
       }
     ],
     "correct_choice": "B",
-    "explanation": "(3x − 7)² = (3x − 7)(3x − 7) = 9x² − 42x + 49.",
+    "explanation": "The x² term is 4x·2x = 8x².",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "square",
-      "family:poly_product_coeff"
+      "foil",
+      "family:poly_expand"
     ],
-    "answer_verification": "9x² − 42x + 49"
+    "answer_verification": "x2=8,x=34,c=35"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0002",
@@ -55,43 +55,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "If x = 2, what is the value of (3x − 1)²?",
+    "subskill": "factoring",
+    "prompt": "The expression x² + 2x − 15 is equivalent to (x − 3)(x + p), where p is a constant. What is the value of p?",
     "answer": {
       "type": "numeric",
-      "value": 25,
+      "value": 5,
       "accepted": [
-        "25"
+        "5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 37,
-          "note": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+          "value": -5,
+          "note": "With this sign the product of the constants would be 15."
         },
         {
-          "value": 5,
-          "note": "Don't forget to square."
+          "value": 2,
+          "note": "This is the coefficient of x, the sum of the two constants."
         },
         {
-          "value": -25,
-          "note": "A square is never negative."
-        },
-        {
-          "value": 10,
-          "note": "Square the value; don't double it."
+          "value": -15,
+          "note": "This is the constant term, the product of the two constants."
         }
       ]
     },
-    "explanation": "3(2) − 1 = 5, and (5)² = 25.",
-    "estimated_time_seconds": 75,
+    "explanation": "The constants multiply to −15, so −3 · p = −15 and p = 5. Check the middle term: −3 + 5 = 2.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "evaluate",
+      "factoring",
       "grid-in",
-      "family:ty_poly_evaluate"
+      "family:ty_poly_combine"
     ],
-    "answer_verification": "val=25"
+    "answer_verification": "answer=5"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0003",
@@ -105,38 +101,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (4x² + x + 9) − (5x² − 3x + 1)?",
+    "prompt": "If x = 6, what is the value of (x − 5)²?",
     "choices": [
       {
         "id": "A",
-        "text": "−x² + 4x + 8",
-        "rationale": "Correct."
+        "text": "−1",
+        "rationale": "A square is never negative."
       },
       {
         "id": "B",
-        "text": "9x² − 2x + 10",
-        "rationale": "This adds instead of subtracting."
+        "text": "61",
+        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
       },
       {
         "id": "C",
-        "text": "−x² − 2x + 10",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x² − 4x − 8",
-        "rationale": "This subtracts in the wrong order."
+        "text": "2",
+        "rationale": "Square the value; don't double it."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −x² + 4x + 8.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "(6) − 5 = 1, and (1)² = 1.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "evaluate",
+      "family:poly_evaluate"
     ],
-    "answer_verification": "result [-1, 4, 8]"
+    "answer_verification": "val=1"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0004",
@@ -149,39 +145,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "How many distinct real zeros does the function f(x) = x(x − 3)²(x − 6) have?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (3x² + x + 6) − (x² − 4x + 4)?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Each distinct factor gives a zero."
+        "text": "2x² + 5x + 2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "The repeated factor (x − 3)² gives one zero, not two."
+        "text": "−2x² − 5x − 2",
+        "rationale": "This subtracts in the wrong order."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Don't forget the factor x, which gives the zero 0."
+        "text": "4x² − 3x + 10",
+        "rationale": "This adds instead of subtracting."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "2x² − 3x + 10",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The zeros are 0, 3 (repeated), and 6: 3 distinct zeros.",
+    "correct_choice": "A",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 2x² + 5x + 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "result [2, 5, 2]"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0005",
@@ -194,39 +190,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "If x = 5, what is the value of (x + 6)²?",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 25x² − 81?",
     "choices": [
       {
         "id": "A",
-        "text": "−121",
-        "rationale": "A square is never negative."
+        "text": "(5x + 81)",
+        "rationale": "Take the square root of 81, which is 9."
       },
       {
         "id": "B",
-        "text": "22",
-        "rationale": "Square the value; don't double it."
+        "text": "(5x + 18)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √81 = 9."
       },
       {
         "id": "C",
-        "text": "121",
-        "rationale": "Correct."
+        "text": "(25x + 9)",
+        "rationale": "Take the square root of the leading coefficient as well."
       },
       {
         "id": "D",
-        "text": "61",
-        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+        "text": "(5x + 9)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "(5) + 6 = 11, and (11)² = 121.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "25x² − 81 is a difference of squares: (5x + 9)(5x − 9).",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "factoring",
+      "family:poly_factor"
     ],
-    "answer_verification": "val=121"
+    "answer_verification": "factor (5x + 9)"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0006",
@@ -240,38 +236,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (5x² + 6x − 8) − (5x² − 6x − 6)?",
+    "prompt": "Which of the following is equivalent to (6x² − 7x + 2) − (6x² − 4x − 4)?",
     "choices": [
       {
         "id": "A",
-        "text": "10x² − 14",
+        "text": "12x² − 11x − 2",
         "rationale": "This adds instead of subtracting."
       },
       {
         "id": "B",
-        "text": "12x − 2",
+        "text": "−3x + 6",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−14",
+        "text": "−11x − 2",
         "rationale": "The minus sign must be distributed to every term, not just the first."
       },
       {
         "id": "D",
-        "text": "−12x + 2",
+        "text": "3x − 6",
         "rationale": "This subtracts in the wrong order."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 12x − 2.",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −3x + 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "add-subtract",
       "family:poly_add_sub"
     ],
-    "answer_verification": "result [0, 12, -2]"
+    "answer_verification": "result [0, -3, 6]"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0007",
@@ -285,34 +281,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "If x = 1, what is the value of (2x + 3)²?",
+    "prompt": "If x = 3, what is the value of (4x + 1)²?",
     "answer": {
       "type": "numeric",
-      "value": 25,
+      "value": 169,
       "accepted": [
-        "25"
+        "169"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
           "value": 13,
-          "note": "(p + q)² = p² + 2pq + q²; the middle term is missing."
-        },
-        {
-          "value": 10,
-          "note": "Square the value; don't double it."
-        },
-        {
-          "value": 5,
           "note": "Don't forget to square."
         },
         {
-          "value": -25,
+          "value": 145,
+          "note": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+        },
+        {
+          "value": 26,
+          "note": "Square the value; don't double it."
+        },
+        {
+          "value": -169,
           "note": "A square is never negative."
         }
       ]
     },
-    "explanation": "2(1) + 3 = 5, and (5)² = 25.",
+    "explanation": "4(3) + 1 = 13, and (13)² = 169.",
     "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
@@ -320,374 +316,10 @@
       "grid-in",
       "family:ty_poly_evaluate"
     ],
-    "answer_verification": "val=25"
+    "answer_verification": "val=169"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0008",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² − 13x + 40) ÷ (x − 8) for x ≠ 8?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x − 13",
-        "rationale": "Factor the trinomial; the quotient is the other factor."
-      },
-      {
-        "id": "B",
-        "text": "x − 5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "x − 8",
-        "rationale": "That is the divisor itself."
-      },
-      {
-        "id": "D",
-        "text": "x + 5",
-        "rationale": "Check the sign: the other factor's root is 5."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x² − 13x + 40 = (x − 8)(x − 5), so dividing by (x − 8) leaves x − 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "division",
-      "family:poly_divide"
-    ],
-    "answer_verification": "x − 5"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0009",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What is the sum of the zeros of the function f(x) = (x − 3)(x + 7)(x − 4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−4",
-        "rationale": "Include all three zeros."
-      },
-      {
-        "id": "C",
-        "text": "−1",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "−84",
-        "rationale": "That is the product of the zeros."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The zeros are 3, −7, 4; their sum is 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "zeros",
-      "family:poly_zeros"
-    ],
-    "answer_verification": "val=0"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0010",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "factoring",
-    "prompt": "The expression x² − x − 12 is equivalent to (x + 3)(x + p), where p is a constant. What is the value of p?",
-    "answer": {
-      "type": "numeric",
-      "value": -4,
-      "accepted": [
-        "-4"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 4,
-          "note": "With this sign the product of the constants would be 12."
-        },
-        {
-          "value": -1,
-          "note": "This is the coefficient of x, the sum of the two constants."
-        },
-        {
-          "value": -12,
-          "note": "This is the constant term, the product of the two constants."
-        }
-      ]
-    },
-    "explanation": "The constants multiply to −12, so 3 · p = −12 and p = −4. Check the middle term: 3 + (−4) = −1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "factoring",
-      "grid-in",
-      "family:ty_poly_combine"
-    ],
-    "answer_verification": "answer=-4"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0011",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² − 12x + 35) ÷ (x − 5) for x ≠ 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x + 7",
-        "rationale": "Check the sign: the other factor's root is 7."
-      },
-      {
-        "id": "B",
-        "text": "x − 7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "x − 5",
-        "rationale": "That is the divisor itself."
-      },
-      {
-        "id": "D",
-        "text": "x − 12",
-        "rationale": "Factor the trinomial; the quotient is the other factor."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x² − 12x + 35 = (x − 5)(x − 7), so dividing by (x − 5) leaves x − 7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "division",
-      "family:poly_divide"
-    ],
-    "answer_verification": "x − 7"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0012",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (8x² + 8x + 7) − (x² + 2x + 7)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9x² + 10x + 14",
-        "rationale": "This adds instead of subtracting."
-      },
-      {
-        "id": "B",
-        "text": "−7x² − 6x",
-        "rationale": "This subtracts in the wrong order."
-      },
-      {
-        "id": "C",
-        "text": "7x² + 10x + 14",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
-      },
-      {
-        "id": "D",
-        "text": "7x² + 6x",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 7x² + 6x.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
-    ],
-    "answer_verification": "result [7, 6, 0]"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0013",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² − 100?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x + 10)²",
-        "rationale": "A difference of squares has two different factors, not a square."
-      },
-      {
-        "id": "B",
-        "text": "(x + 100)",
-        "rationale": "Take the square root of 100, which is 10."
-      },
-      {
-        "id": "C",
-        "text": "(x + 10)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(x + 20)",
-        "rationale": "a² − b² = (a + b)(a − b); b is √100 = 10."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "x² − 100 is a difference of squares: (x + 10)(x − 10).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "polynomials",
-      "factoring",
-      "family:poly_factor"
-    ],
-    "answer_verification": "factor (x + 10)"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² + x − 12) ÷ (x + 4) for x ≠ −4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x + 4",
-        "rationale": "That is the divisor itself."
-      },
-      {
-        "id": "B",
-        "text": "x + 3",
-        "rationale": "Check the sign: the other factor's root is 3."
-      },
-      {
-        "id": "C",
-        "text": "x − 3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "x + 1",
-        "rationale": "Factor the trinomial; the quotient is the other factor."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "x² + x − 12 = (x + 4)(x − 3), so dividing by (x + 4) leaves x − 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "division",
-      "family:poly_divide"
-    ],
-    "answer_verification": "x − 3"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "factoring",
-    "prompt": "How many distinct real zeros does the function f(x) = x(x − 5)²(x + 6) have?",
-    "answer": {
-      "type": "numeric",
-      "value": 3,
-      "accepted": [
-        "3"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 1,
-          "note": "Each distinct factor gives a zero."
-        },
-        {
-          "value": 5,
-          "note": "Count distinct factors, not the degree plus one."
-        },
-        {
-          "value": 4,
-          "note": "The repeated factor (x − 5)² gives one zero, not two."
-        },
-        {
-          "value": 2,
-          "note": "Don't forget the factor x, which gives the zero 0."
-        }
-      ]
-    },
-    "explanation": "The zeros are 0, 5 (repeated), and −6: 3 distinct zeros.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "zeros",
-      "grid-in",
-      "family:ty_poly_zeros"
-    ],
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0016",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -702,26 +334,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "16x² + 64x + 64",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "16x² + 64x − 64",
         "rationale": "The last term is q², which is positive."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "16x² + 32x + 64",
         "rationale": "The middle term is 2·p·q, not p·q."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "16x² + 64",
         "rationale": "(p + q)² has a middle term 2pq."
+      },
+      {
+        "id": "D",
+        "text": "16x² + 64x + 64",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "(4x + 8)² = (4x + 8)(4x + 8) = 16x² + 64x + 64.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -730,6 +362,366 @@
       "family:poly_product_coeff"
     ],
     "answer_verification": "16x² + 64x + 64"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0009",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "If x = 4, what is the value of (x + 7)²?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−121",
+        "rationale": "A square is never negative."
+      },
+      {
+        "id": "B",
+        "text": "121",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "22",
+        "rationale": "Square the value; don't double it."
+      },
+      {
+        "id": "D",
+        "text": "65",
+        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "(4) + 7 = 11, and (11)² = 121.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "family:poly_evaluate"
+    ],
+    "answer_verification": "val=121"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0010",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "factoring",
+    "prompt": "The expression x + 6 is a factor of x² + bx − 6, where b is a constant. What is the value of b?",
+    "answer": {
+      "type": "numeric",
+      "value": 5,
+      "accepted": [
+        "5"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -1,
+          "note": "This is the constant in the other factor. Add the two constants to get b."
+        },
+        {
+          "value": -5,
+          "note": "Check the signs of the two constants."
+        },
+        {
+          "value": 7,
+          "note": "Add the two constants; do not subtract."
+        }
+      ]
+    },
+    "explanation": "The other factor must be x − 1, because 6 · (−1) = −6. Then b = 6 + (−1) = 5.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "grid-in",
+      "family:ty_poly_combine"
+    ],
+    "answer_verification": "answer=5"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0011",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "How many distinct real zeros does the function f(x) = x(x + 5)²(x − 7) have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Don't forget the factor x, which gives the zero 0."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "Each distinct factor gives a zero."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "The repeated factor (x + 5)² gives one zero, not two."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The zeros are 0, −5 (repeated), and 7: 3 distinct zeros.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "zeros",
+      "family:poly_zeros"
+    ],
+    "answer_verification": "val=3"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0012",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "What is the sum of the zeros of the function f(x) = (x − 3)(x − 5)(x − 2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "Include all three zeros."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−10",
+        "rationale": "The zeros are r, not −r, for factors x − r."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "That is the product of the zeros."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The zeros are 3, 5, 2; their sum is 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "zeros",
+      "family:poly_zeros"
+    ],
+    "answer_verification": "val=10"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0013",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "In the expansion of (3x + 7)(x − 8), what is the constant term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−17",
+        "rationale": "This is the coefficient of x, not the constant."
+      },
+      {
+        "id": "B",
+        "text": "−56",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−1",
+        "rationale": "Multiply the constants; don't add them."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "This is the coefficient of x², not the constant."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The constant term is (7)·(−8) = −56.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "family:poly_expand"
+    ],
+    "answer_verification": "x2=3,x=-17,c=-56"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0014",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of x² − 100?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x + 20)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √100 = 10."
+      },
+      {
+        "id": "B",
+        "text": "(x + 100)",
+        "rationale": "Take the square root of 100, which is 10."
+      },
+      {
+        "id": "C",
+        "text": "(x + 10)²",
+        "rationale": "A difference of squares has two different factors, not a square."
+      },
+      {
+        "id": "D",
+        "text": "(x + 10)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "x² − 100 is a difference of squares: (x + 10)(x − 10).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor (x + 10)"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0015",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "If x = 4, what is the value of (x − 3)²?",
+    "answer": {
+      "type": "numeric",
+      "value": 1,
+      "accepted": [
+        "1"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2,
+          "note": "Square the value; don't double it."
+        },
+        {
+          "value": 25,
+          "note": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+        },
+        {
+          "value": -1,
+          "note": "A square is never negative."
+        }
+      ]
+    },
+    "explanation": "(4) − 3 = 1, and (1)² = 1.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "grid-in",
+      "family:ty_poly_evaluate"
+    ],
+    "answer_verification": "val=1"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0016",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (4x² − 4x − 8) − (4x² + 5x + 1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9x + 9",
+        "rationale": "This subtracts in the wrong order."
+      },
+      {
+        "id": "B",
+        "text": "−9x − 9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "x − 7",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
+      },
+      {
+        "id": "D",
+        "text": "8x² + x − 7",
+        "rationale": "This adds instead of subtracting."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −9x − 9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "add-subtract",
+      "family:poly_add_sub"
+    ],
+    "answer_verification": "result [0, -9, -9]"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0017",
@@ -742,39 +734,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (4x² − 6x + 8) − (2x² − 3x + 1)?",
+    "subskill": "factoring",
+    "prompt": "What is the sum of the zeros of the function f(x) = (x − 4)(x − 6)(x + 1)?",
     "choices": [
       {
         "id": "A",
-        "text": "−2x² + 3x − 7",
-        "rationale": "This subtracts in the wrong order."
+        "text": "−9",
+        "rationale": "The zeros are r, not −r, for factors x − r."
       },
       {
         "id": "B",
-        "text": "2x² − 3x + 7",
+        "text": "9",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6x² − 9x + 9",
-        "rationale": "This adds instead of subtracting."
+        "text": "−24",
+        "rationale": "That is the product of the zeros."
       },
       {
         "id": "D",
-        "text": "2x² − 9x + 9",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "10",
+        "rationale": "Include all three zeros."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 2x² − 3x + 7.",
+    "explanation": "The zeros are 4, 6, −1; their sum is 9.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "zeros",
+      "family:poly_zeros"
     ],
-    "answer_verification": "result [2, -3, 7]"
+    "answer_verification": "val=9"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0018",
@@ -787,31 +779,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "If x = 3, what is the value of (2x − 6)²?",
+    "subskill": "factoring",
+    "prompt": "What is the sum of the zeros of the function f(x) = (x − 8)(x − 2)(x + 6)?",
     "answer": {
       "type": "numeric",
-      "value": 0,
+      "value": 4,
       "accepted": [
-        "0"
+        "4"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 72,
-          "note": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+          "value": 10,
+          "note": "Include all three zeros."
+        },
+        {
+          "value": -4,
+          "note": "The zeros are r, not −r, for factors x − r."
+        },
+        {
+          "value": -96,
+          "note": "That is the product of the zeros."
         }
       ]
     },
-    "explanation": "2(3) − 6 = 0, and (0)² = 0.",
-    "estimated_time_seconds": 75,
+    "explanation": "The zeros are 8, 2, −6; their sum is 4.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "evaluate",
+      "zeros",
       "grid-in",
-      "family:ty_poly_evaluate"
+      "family:ty_poly_zeros"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0019",
@@ -825,38 +825,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "Which of the following is a factor of 36x² − 121?",
+    "prompt": "Which of the following is a factor of 25x² − 100?",
     "choices": [
       {
         "id": "A",
-        "text": "(6x + 22)",
-        "rationale": "a² − b² = (a + b)(a − b); b is √121 = 11."
-      },
-      {
-        "id": "B",
-        "text": "(6x + 121)",
-        "rationale": "Take the square root of 121, which is 11."
-      },
-      {
-        "id": "C",
-        "text": "(6x + 11)",
+        "text": "(5x + 10)",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "(36x + 11)",
+        "id": "B",
+        "text": "(5x + 20)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √100 = 10."
+      },
+      {
+        "id": "C",
+        "text": "(25x + 10)",
         "rationale": "Take the square root of the leading coefficient as well."
+      },
+      {
+        "id": "D",
+        "text": "(5x + 100)",
+        "rationale": "Take the square root of 100, which is 10."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "36x² − 121 is a difference of squares: (6x + 11)(6x − 11).",
+    "correct_choice": "A",
+    "explanation": "25x² − 100 is a difference of squares: (5x + 10)(5x − 10).",
     "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
       "factoring",
       "family:poly_factor"
     ],
-    "answer_verification": "factor (6x + 11)"
+    "answer_verification": "factor (5x + 10)"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0020",
@@ -870,38 +870,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (9x² − x − 7) − (5x² + 6x − 5)?",
+    "prompt": "If x = 6, what is the value of (3x − 2)²?",
     "choices": [
       {
         "id": "A",
-        "text": "−4x² + 7x + 2",
-        "rationale": "This subtracts in the wrong order."
+        "text": "32",
+        "rationale": "Square the value; don't double it."
       },
       {
         "id": "B",
-        "text": "14x² + 5x − 12",
-        "rationale": "This adds instead of subtracting."
+        "text": "−256",
+        "rationale": "A square is never negative."
       },
       {
         "id": "C",
-        "text": "4x² + 5x − 12",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "256",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4x² − 7x − 2",
-        "rationale": "Correct."
+        "text": "16",
+        "rationale": "Don't forget to square."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 4x² − 7x − 2.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "3(6) − 2 = 16, and (16)² = 256.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "evaluate",
+      "family:poly_evaluate"
     ],
-    "answer_verification": "result [4, -7, -2]"
+    "answer_verification": "val=256"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0021",
@@ -915,38 +915,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "If (3x + 4)(4x + 9) is written in the form px² + qx + r, what is the value of q?",
+    "prompt": "Which of the following is equivalent to (9x² + 3x + 7) − (4x² + 3x + 6)?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "This is the coefficient of x², not x."
+        "text": "13x² + 6x + 13",
+        "rationale": "This adds instead of subtracting."
       },
       {
         "id": "B",
-        "text": "43",
+        "text": "5x² + 1",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "36",
-        "rationale": "This is the constant term, not the x coefficient."
+        "text": "−5x² − 1",
+        "rationale": "This subtracts in the wrong order."
       },
       {
         "id": "D",
-        "text": "27",
-        "rationale": "This includes only one of the two x-terms."
+        "text": "5x² + 6x + 13",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Using FOIL, the x-terms are 3x·(9) and (4)·4x, giving (27) + (16) = 43.",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 5x² + 1.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "x2=12,x=43,c=36"
+    "answer_verification": "result [5, 0, 1]"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0022",
@@ -960,38 +960,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "If x = 4, what is the value of (3x + 7)²?",
+    "prompt": "If x = 2, what is the value of (3x − 8)²?",
     "choices": [
       {
         "id": "A",
-        "text": "361",
-        "rationale": "Correct."
+        "text": "−2",
+        "rationale": "Don't forget to square."
       },
       {
         "id": "B",
-        "text": "−361",
-        "rationale": "A square is never negative."
+        "text": "−4",
+        "rationale": "Square the value; don't double it."
       },
       {
         "id": "C",
-        "text": "193",
-        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+        "text": "−44",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "D",
-        "text": "38",
-        "rationale": "Square the value; don't double it."
+        "text": "4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "3(4) + 7 = 19, and (19)² = 361.",
+    "correct_choice": "D",
+    "explanation": "3(2) − 8 = −2, and (−2)² = 4.",
     "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
       "evaluate",
       "family:poly_evaluate"
     ],
-    "answer_verification": "val=361"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0023",
@@ -1005,30 +1005,30 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "factoring",
-    "prompt": "The expression x + 2 is a factor of x² + bx + 14, where b is a constant. What is the value of b?",
+    "prompt": "The expression x + 8 is a factor of x² + bx + 48, where b is a constant. What is the value of b?",
     "answer": {
       "type": "numeric",
-      "value": 9,
+      "value": 14,
       "accepted": [
-        "9"
+        "14"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 7,
+          "value": 6,
           "note": "This is the constant in the other factor. Add the two constants to get b."
         },
         {
-          "value": -9,
+          "value": -14,
           "note": "Check the signs of the two constants."
         },
         {
-          "value": -5,
+          "value": 2,
           "note": "Add the two constants; do not subtract."
         }
       ]
     },
-    "explanation": "The other factor must be x + 7, because 2 · 7 = 14. Then b = 2 + 7 = 9.",
+    "explanation": "The other factor must be x + 6, because 8 · 6 = 48. Then b = 8 + 6 = 14.",
     "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
@@ -1036,7 +1036,7 @@
       "grid-in",
       "family:ty_poly_combine"
     ],
-    "answer_verification": "answer=9"
+    "answer_verification": "answer=14"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0024",
@@ -1049,39 +1049,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "How many distinct real zeros does the function f(x) = x(x + 3)²(x + 6) have?",
+    "subskill": "operations",
+    "prompt": "If x = 4, what is the value of (x − 5)²?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
+        "text": "1",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Each distinct factor gives a zero."
+        "text": "−2",
+        "rationale": "Square the value; don't double it."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "The repeated factor (x + 3)² gives one zero, not two."
+        "text": "41",
+        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Don't forget the factor x, which gives the zero 0."
+        "text": "−1",
+        "rationale": "A square is never negative."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The zeros are 0, −3 (repeated), and −6: 3 distinct zeros.",
-    "estimated_time_seconds": 80,
+    "explanation": "(4) − 5 = −1, and (−1)² = 1.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "evaluate",
+      "family:poly_evaluate"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "val=1"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0025",
@@ -1094,39 +1094,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² + 3x − 28) ÷ (x − 4) for x ≠ 4?",
+    "subskill": "factoring",
+    "prompt": "How many distinct real zeros does the function f(x) = x(x − 7)²(x + 5) have?",
     "choices": [
       {
         "id": "A",
-        "text": "x + 3",
-        "rationale": "Factor the trinomial; the quotient is the other factor."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "x − 4",
-        "rationale": "That is the divisor itself."
+        "text": "2",
+        "rationale": "Don't forget the factor x, which gives the zero 0."
       },
       {
         "id": "C",
-        "text": "x − 7",
-        "rationale": "Check the sign: the other factor's root is −7."
+        "text": "1",
+        "rationale": "Each distinct factor gives a zero."
       },
       {
         "id": "D",
-        "text": "x + 7",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "The repeated factor (x − 7)² gives one zero, not two."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "x² + 3x − 28 = (x − 4)(x + 7), so dividing by (x − 4) leaves x + 7.",
+    "correct_choice": "A",
+    "explanation": "The zeros are 0, 7 (repeated), and −5: 3 distinct zeros.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "zeros",
+      "family:poly_zeros"
     ],
-    "answer_verification": "x + 7"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0026",
@@ -1140,38 +1140,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "factoring",
-    "prompt": "What is the sum of the zeros of the function f(x) = (x + 8)(x − 1)(x + 7)?",
+    "prompt": "The expression x² + 4x − 45 is equivalent to (x − 5)(x + p), where p is a constant. What is the value of p?",
     "answer": {
       "type": "numeric",
-      "value": -14,
+      "value": 9,
       "accepted": [
-        "-14"
+        "9"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 14,
-          "note": "The zeros are r, not −r, for factors x − r."
+          "value": -9,
+          "note": "With this sign the product of the constants would be 45."
         },
         {
-          "value": -7,
-          "note": "Include all three zeros."
+          "value": 4,
+          "note": "This is the coefficient of x, the sum of the two constants."
         },
         {
-          "value": 56,
-          "note": "That is the product of the zeros."
+          "value": -45,
+          "note": "This is the constant term, the product of the two constants."
         }
       ]
     },
-    "explanation": "The zeros are −8, 1, −7; their sum is −14.",
+    "explanation": "The constants multiply to −45, so −5 · p = −45 and p = 9. Check the middle term: −5 + 9 = 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "zeros",
+      "factoring",
       "grid-in",
-      "family:ty_poly_zeros"
+      "family:ty_poly_combine"
     ],
-    "answer_verification": "val=-14"
+    "answer_verification": "answer=9"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0027",
@@ -1184,39 +1184,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (6x − 7)(2x + 3), what is the constant term?",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 25x² − 16?",
     "choices": [
       {
         "id": "A",
-        "text": "−4",
-        "rationale": "Multiply the constants; don't add them."
+        "text": "(25x + 4)",
+        "rationale": "Take the square root of the leading coefficient as well."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "This is the coefficient of x², not the constant."
-      },
-      {
-        "id": "C",
-        "text": "−21",
+        "text": "(5x + 4)",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "(5x + 16)",
+        "rationale": "Take the square root of 16, which is 4."
+      },
+      {
         "id": "D",
-        "text": "4",
-        "rationale": "This is the coefficient of x, not the constant."
+        "text": "(5x + 8)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √16 = 4."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The constant term is (−7)·(3) = −21.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "25x² − 16 is a difference of squares: (5x + 4)(5x − 4).",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "factoring",
+      "family:poly_factor"
     ],
-    "answer_verification": "x2=12,x=4,c=-21"
+    "answer_verification": "factor (5x + 4)"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0028",
@@ -1230,38 +1230,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "If x = 2, what is the value of (4x − 6)²?",
+    "prompt": "In the expansion of (7x + 7)(6x + 3), what is the coefficient of x²?",
     "choices": [
       {
         "id": "A",
-        "text": "−4",
-        "rationale": "A square is never negative."
-      },
-      {
-        "id": "B",
-        "text": "4",
+        "text": "42",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "21",
+        "rationale": "This is the constant term, not the x² coefficient."
+      },
+      {
         "id": "C",
-        "text": "100",
-        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+        "text": "63",
+        "rationale": "This is the coefficient of x, not x²."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Don't forget to square."
+        "text": "13",
+        "rationale": "Multiply the leading coefficients; don't add them."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "4(2) − 6 = 2, and (2)² = 4.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "The x² term is 7x·6x = 42x².",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "foil",
+      "family:poly_expand"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "x2=42,x=63,c=21"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0029",
@@ -1274,39 +1274,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What is the sum of the zeros of the function f(x) = (x + 8)(x + 5)(x − 6)?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (2x + 4)²?",
     "choices": [
       {
         "id": "A",
-        "text": "240",
-        "rationale": "That is the product of the zeros."
+        "text": "4x² + 16",
+        "rationale": "(p + q)² has a middle term 2pq."
       },
       {
         "id": "B",
-        "text": "−7",
+        "text": "4x² + 16x + 16",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "The zeros are r, not −r, for factors x − r."
+        "text": "4x² + 16x − 16",
+        "rationale": "The last term is q², which is positive."
       },
       {
         "id": "D",
-        "text": "−13",
-        "rationale": "Include all three zeros."
+        "text": "4x² + 8x + 16",
+        "rationale": "The middle term is 2·p·q, not p·q."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The zeros are −8, −5, 6; their sum is −7.",
+    "explanation": "(2x + 4)² = (2x + 4)(2x + 4) = 4x² + 16x + 16.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "square",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "val=-7"
+    "answer_verification": "4x² + 16x + 16"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0030",
@@ -1319,39 +1319,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (3x² + 9x + 4) − (6x² + 6x − 6)?",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 25x² − 9?",
     "choices": [
       {
         "id": "A",
-        "text": "9x² + 15x − 2",
-        "rationale": "This adds instead of subtracting."
-      },
-      {
-        "id": "B",
-        "text": "−3x² + 3x + 10",
+        "text": "(5x + 3)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(5x + 9)",
+        "rationale": "Take the square root of 9, which is 3."
+      },
+      {
         "id": "C",
-        "text": "−3x² + 15x − 2",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "(25x + 3)",
+        "rationale": "Take the square root of the leading coefficient as well."
       },
       {
         "id": "D",
-        "text": "3x² − 3x − 10",
-        "rationale": "This subtracts in the wrong order."
+        "text": "(5x + 6)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √9 = 3."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −3x² + 3x + 10.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "25x² − 9 is a difference of squares: (5x + 3)(5x − 3).",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "factoring",
+      "family:poly_factor"
     ],
-    "answer_verification": "result [-3, 3, 10]"
+    "answer_verification": "factor (5x + 3)"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0031",
@@ -1365,7 +1365,502 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "factoring",
-    "prompt": "How many distinct real zeros does the function f(x) = x(x + 1)²(x + 2) have?",
+    "prompt": "What is the sum of the zeros of the function f(x) = (x − 5)(x + 3)(x − 4)?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "accepted": [
+        "6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2,
+          "note": "Include all three zeros."
+        },
+        {
+          "value": -6,
+          "note": "The zeros are r, not −r, for factors x − r."
+        },
+        {
+          "value": -60,
+          "note": "That is the product of the zeros."
+        }
+      ]
+    },
+    "explanation": "The zeros are 5, −3, 4; their sum is 6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "zeros",
+      "grid-in",
+      "family:ty_poly_zeros"
+    ],
+    "answer_verification": "val=6"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0032",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "If x = 6, what is the value of (x + 1)²?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "49",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−49",
+        "rationale": "A square is never negative."
+      },
+      {
+        "id": "C",
+        "text": "14",
+        "rationale": "Square the value; don't double it."
+      },
+      {
+        "id": "D",
+        "text": "37",
+        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "(6) + 1 = 7, and (7)² = 49.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "family:poly_evaluate"
+    ],
+    "answer_verification": "val=49"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0033",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 9x² − 169?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(3x + 169)",
+        "rationale": "Take the square root of 169, which is 13."
+      },
+      {
+        "id": "B",
+        "text": "(3x + 13)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(3x + 26)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √169 = 13."
+      },
+      {
+        "id": "D",
+        "text": "(9x + 13)",
+        "rationale": "Take the square root of the leading coefficient as well."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "9x² − 169 is a difference of squares: (3x + 13)(3x − 13).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor (3x + 13)"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0034",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "factoring",
+    "prompt": "What is the sum of the zeros of the function f(x) = (x + 9)(x − 8)(x + 4)?",
+    "answer": {
+      "type": "numeric",
+      "value": -5,
+      "accepted": [
+        "-5"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -1,
+          "note": "Include all three zeros."
+        },
+        {
+          "value": 288,
+          "note": "That is the product of the zeros."
+        },
+        {
+          "value": 5,
+          "note": "The zeros are r, not −r, for factors x − r."
+        }
+      ]
+    },
+    "explanation": "The zeros are −9, 8, −4; their sum is −5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "zeros",
+      "grid-in",
+      "family:ty_poly_zeros"
+    ],
+    "answer_verification": "val=-5"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0035",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (8x² + 6x − 6) − (3x² + 9x − 5)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11x² + 15x − 11",
+        "rationale": "This adds instead of subtracting."
+      },
+      {
+        "id": "B",
+        "text": "5x² + 15x − 11",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
+      },
+      {
+        "id": "C",
+        "text": "−5x² + 3x + 1",
+        "rationale": "This subtracts in the wrong order."
+      },
+      {
+        "id": "D",
+        "text": "5x² − 3x − 1",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 5x² − 3x − 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "add-subtract",
+      "family:poly_add_sub"
+    ],
+    "answer_verification": "result [5, -3, -1]"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0036",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "If x = 6, what is the value of (x + 8)²?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−196",
+        "rationale": "A square is never negative."
+      },
+      {
+        "id": "B",
+        "text": "100",
+        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+      },
+      {
+        "id": "C",
+        "text": "196",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "28",
+        "rationale": "Square the value; don't double it."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "(6) + 8 = 14, and (14)² = 196.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "family:poly_evaluate"
+    ],
+    "answer_verification": "val=196"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0037",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 4x² − 121?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2x + 11)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(2x + 22)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √121 = 11."
+      },
+      {
+        "id": "C",
+        "text": "(4x + 11)",
+        "rationale": "Take the square root of the leading coefficient as well."
+      },
+      {
+        "id": "D",
+        "text": "(2x + 121)",
+        "rationale": "Take the square root of 121, which is 11."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "4x² − 121 is a difference of squares: (2x + 11)(2x − 11).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor (2x + 11)"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0038",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of x² − 144?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x + 144)",
+        "rationale": "Take the square root of 144, which is 12."
+      },
+      {
+        "id": "B",
+        "text": "(x + 12)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(x + 12)²",
+        "rationale": "A difference of squares has two different factors, not a square."
+      },
+      {
+        "id": "D",
+        "text": "(x + 24)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √144 = 12."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "x² − 144 is a difference of squares: (x + 12)(x − 12).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor (x + 12)"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0039",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "factoring",
+    "prompt": "The expression x + 4 is a factor of x² + bx − 12, where b is a constant. What is the value of b?",
+    "answer": {
+      "type": "numeric",
+      "value": 1,
+      "accepted": [
+        "1"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -3,
+          "note": "This is the constant in the other factor. Add the two constants to get b."
+        },
+        {
+          "value": -1,
+          "note": "Check the signs of the two constants."
+        },
+        {
+          "value": 7,
+          "note": "Add the two constants; do not subtract."
+        }
+      ]
+    },
+    "explanation": "The other factor must be x − 3, because 4 · (−3) = −12. Then b = 4 + (−3) = 1.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "grid-in",
+      "family:ty_poly_combine"
+    ],
+    "answer_verification": "answer=1"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0040",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "If (5x − 6)(x − 9) is written in the form px² + qx + r, what is the value of q?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−51",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−81",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "−69",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "−75",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Using FOIL, the x-terms are 5x·(−9) and (−6)·x, giving (−45) + (−6) = −51.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "family:poly_expand"
+    ],
+    "answer_verification": "x2=5,x=-51,c=54"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0041",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 25x² − 361?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(5x + 38)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √361 = 19."
+      },
+      {
+        "id": "B",
+        "text": "(5x + 361)",
+        "rationale": "Take the square root of 361, which is 19."
+      },
+      {
+        "id": "C",
+        "text": "(25x + 19)",
+        "rationale": "Take the square root of the leading coefficient as well."
+      },
+      {
+        "id": "D",
+        "text": "(5x + 19)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "25x² − 361 is a difference of squares: (5x + 19)(5x − 19).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor (5x + 19)"
+  },
+  {
+    "question_id": "psat-math-polynomials-medium-b0042",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "factoring",
+    "prompt": "How many distinct real zeros does the function f(x) = x(x + 4)²(x − 7) have?",
     "answer": {
       "type": "numeric",
       "value": 3,
@@ -1376,7 +1871,7 @@
       "mistakes": [
         {
           "value": 4,
-          "note": "The repeated factor (x + 1)² gives one zero, not two."
+          "note": "The repeated factor (x + 4)² gives one zero, not two."
         },
         {
           "value": 1,
@@ -1392,7 +1887,7 @@
         }
       ]
     },
-    "explanation": "The zeros are 0, −1 (repeated), and −2: 3 distinct zeros.",
+    "explanation": "The zeros are 0, −4 (repeated), and 7: 3 distinct zeros.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
@@ -1401,505 +1896,6 @@
       "family:ty_poly_zeros"
     ],
     "answer_verification": "val=3"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0032",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (4x + 1)²?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16x² + 8x + 1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "16x² + 1",
-        "rationale": "(p + q)² has a middle term 2pq."
-      },
-      {
-        "id": "C",
-        "text": "16x² + 8x − 1",
-        "rationale": "The last term is q², which is positive."
-      },
-      {
-        "id": "D",
-        "text": "16x² + 4x + 1",
-        "rationale": "The middle term is 2·p·q, not p·q."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(4x + 1)² = (4x + 1)(4x + 1) = 16x² + 8x + 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "square",
-      "family:poly_product_coeff"
-    ],
-    "answer_verification": "16x² + 8x + 1"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0033",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "If x = 1, what is the value of (3x − 6)²?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "45",
-        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
-      },
-      {
-        "id": "C",
-        "text": "−6",
-        "rationale": "Square the value; don't double it."
-      },
-      {
-        "id": "D",
-        "text": "−9",
-        "rationale": "A square is never negative."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "3(1) − 6 = −3, and (−3)² = 9.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
-    ],
-    "answer_verification": "val=9"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0034",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "If x = 2, what is the value of (4x + 2)²?",
-    "answer": {
-      "type": "numeric",
-      "value": 100,
-      "accepted": [
-        "100"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 10,
-          "note": "Don't forget to square."
-        },
-        {
-          "value": 20,
-          "note": "Square the value; don't double it."
-        },
-        {
-          "value": -100,
-          "note": "A square is never negative."
-        },
-        {
-          "value": 68,
-          "note": "(p + q)² = p² + 2pq + q²; the middle term is missing."
-        }
-      ]
-    },
-    "explanation": "4(2) + 2 = 10, and (10)² = 100.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "grid-in",
-      "family:ty_poly_evaluate"
-    ],
-    "answer_verification": "val=100"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0035",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² − 3x − 28) ÷ (x + 4) for x ≠ −4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x − 3",
-        "rationale": "Factor the trinomial; the quotient is the other factor."
-      },
-      {
-        "id": "B",
-        "text": "x + 4",
-        "rationale": "That is the divisor itself."
-      },
-      {
-        "id": "C",
-        "text": "x + 7",
-        "rationale": "Check the sign: the other factor's root is 7."
-      },
-      {
-        "id": "D",
-        "text": "x − 7",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "x² − 3x − 28 = (x + 4)(x − 7), so dividing by (x + 4) leaves x − 7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "division",
-      "family:poly_divide"
-    ],
-    "answer_verification": "x − 7"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0036",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What is the sum of the zeros of the function f(x) = (x − 7)(x − 8)(x − 2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−17",
-        "rationale": "The zeros are r, not −r, for factors x − r."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Include all three zeros."
-      },
-      {
-        "id": "D",
-        "text": "11",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The zeros are 7, 8, 2; their sum is 17.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "zeros",
-      "family:poly_zeros"
-    ],
-    "answer_verification": "val=17"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0037",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "If x = 6, what is the value of (4x − 9)²?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "225",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "Square the value; don't double it."
-      },
-      {
-        "id": "C",
-        "text": "−225",
-        "rationale": "A square is never negative."
-      },
-      {
-        "id": "D",
-        "text": "657",
-        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "4(6) − 9 = 15, and (15)² = 225.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
-    ],
-    "answer_verification": "val=225"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0038",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of 49x² − 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(7x + 2)²",
-        "rationale": "A difference of squares has two different factors, not a square."
-      },
-      {
-        "id": "B",
-        "text": "(7x + 2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(7x + 4)",
-        "rationale": "Take the square root of 4, which is 2."
-      },
-      {
-        "id": "D",
-        "text": "(49x + 2)",
-        "rationale": "Take the square root of the leading coefficient as well."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "49x² − 4 is a difference of squares: (7x + 2)(7x − 2).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "polynomials",
-      "factoring",
-      "family:poly_factor"
-    ],
-    "answer_verification": "factor (7x + 2)"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0039",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "factoring",
-    "prompt": "The expression x² − 4x − 5 is equivalent to (x + 1)(x + p), where p is a constant. What is the value of p?",
-    "answer": {
-      "type": "numeric",
-      "value": -5,
-      "accepted": [
-        "-5"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 5,
-          "note": "With this sign the product of the constants would be 5."
-        },
-        {
-          "value": -4,
-          "note": "This is the coefficient of x, the sum of the two constants."
-        }
-      ]
-    },
-    "explanation": "The constants multiply to −5, so 1 · p = −5 and p = −5. Check the middle term: 1 + (−5) = −4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "factoring",
-      "grid-in",
-      "family:ty_poly_combine"
-    ],
-    "answer_verification": "answer=-5"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0040",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "How many distinct real zeros does the function f(x) = x(x + 2)²(x − 6) have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Each distinct factor gives a zero."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Don't forget the factor x, which gives the zero 0."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "The repeated factor (x + 2)² gives one zero, not two."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The zeros are 0, −2 (repeated), and 6: 3 distinct zeros.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "zeros",
-      "family:poly_zeros"
-    ],
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0041",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (4x − 2)(4x − 3), what is the coefficient of x²?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "Multiply the leading coefficients; don't add them."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "This is the constant term, not the x² coefficient."
-      },
-      {
-        "id": "C",
-        "text": "16",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−20",
-        "rationale": "This is the coefficient of x, not x²."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The x² term is 4x·4x = 16x².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "foil",
-      "family:poly_expand"
-    ],
-    "answer_verification": "x2=16,x=-20,c=6"
-  },
-  {
-    "question_id": "psat-math-polynomials-medium-b0042",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "If x = 3, what is the value of (3x + 5)²?",
-    "answer": {
-      "type": "numeric",
-      "value": 196,
-      "accepted": [
-        "196"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 14,
-          "note": "Don't forget to square."
-        },
-        {
-          "value": 28,
-          "note": "Square the value; don't double it."
-        },
-        {
-          "value": 106,
-          "note": "(p + q)² = p² + 2pq + q²; the middle term is missing."
-        },
-        {
-          "value": -196,
-          "note": "A square is never negative."
-        }
-      ]
-    },
-    "explanation": "3(3) + 5 = 14, and (14)² = 196.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "grid-in",
-      "family:ty_poly_evaluate"
-    ],
-    "answer_verification": "val=196"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0043",
@@ -1912,39 +1908,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of 16x² − 49?",
+    "subskill": "operations",
+    "prompt": "In the expansion of (6x − 6)(5x + 7), what is the coefficient of x²?",
     "choices": [
       {
         "id": "A",
-        "text": "(4x + 7)",
-        "rationale": "Correct."
+        "text": "−42",
+        "rationale": "This is the constant term, not the x² coefficient."
       },
       {
         "id": "B",
-        "text": "(4x + 14)",
-        "rationale": "a² − b² = (a + b)(a − b); b is √49 = 7."
+        "text": "12",
+        "rationale": "This is the coefficient of x, not x²."
       },
       {
         "id": "C",
-        "text": "(16x + 7)",
-        "rationale": "Take the square root of the leading coefficient as well."
+        "text": "30",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(4x + 49)",
-        "rationale": "Take the square root of 49, which is 7."
+        "text": "11",
+        "rationale": "Multiply the leading coefficients; don't add them."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "16x² − 49 is a difference of squares: (4x + 7)(4x − 7).",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "The x² term is 6x·5x = 30x².",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "foil",
+      "family:poly_expand"
     ],
-    "answer_verification": "factor (4x + 7)"
+    "answer_verification": "x2=30,x=12,c=-42"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0044",
@@ -1958,38 +1954,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "Which of the following is a factor of 25x² − 9?",
+    "prompt": "Which of the following is a factor of 16x² − 9?",
     "choices": [
       {
         "id": "A",
-        "text": "(25x + 3)",
-        "rationale": "Take the square root of the leading coefficient as well."
-      },
-      {
-        "id": "B",
-        "text": "(5x + 3)",
+        "text": "(4x + 3)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(16x + 3)",
+        "rationale": "Take the square root of the leading coefficient as well."
+      },
+      {
         "id": "C",
-        "text": "(5x + 6)",
+        "text": "(4x + 6)",
         "rationale": "a² − b² = (a + b)(a − b); b is √9 = 3."
       },
       {
         "id": "D",
-        "text": "(5x + 9)",
+        "text": "(4x + 9)",
         "rationale": "Take the square root of 9, which is 3."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "25x² − 9 is a difference of squares: (5x + 3)(5x − 3).",
+    "correct_choice": "A",
+    "explanation": "16x² − 9 is a difference of squares: (4x + 3)(4x − 3).",
     "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
       "factoring",
       "family:poly_factor"
     ],
-    "answer_verification": "factor (5x + 3)"
+    "answer_verification": "factor (4x + 3)"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0045",
@@ -2003,38 +1999,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x − 9)²?",
+    "prompt": "Which of the following is equivalent to (2x² + 3x − 7) − (6x² − 5x − 3)?",
     "choices": [
       {
         "id": "A",
-        "text": "x² − 18x + 81",
+        "text": "−4x² + 8x − 4",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "x² − 18x − 81",
-        "rationale": "The last term is q², which is positive."
+        "text": "8x² − 2x − 10",
+        "rationale": "This adds instead of subtracting."
       },
       {
         "id": "C",
-        "text": "x² − 9x + 81",
-        "rationale": "The middle term is 2·p·q, not p·q."
+        "text": "4x² − 8x + 4",
+        "rationale": "This subtracts in the wrong order."
       },
       {
         "id": "D",
-        "text": "x² + 81",
-        "rationale": "(p + q)² has a middle term 2pq."
+        "text": "−4x² − 2x − 10",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
       }
     ],
     "correct_choice": "A",
-    "explanation": "(x − 9)² = (x − 9)(x − 9) = x² − 18x + 81.",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −4x² + 8x − 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "square",
-      "family:poly_product_coeff"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "x² − 18x + 81"
+    "answer_verification": "result [-4, 8, -4]"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0046",
@@ -2048,38 +2044,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "If x = 6, what is the value of (2x + 2)²?",
+    "prompt": "If (6x − 9)(2x + 8) is written in the form px² + qx + r, what is the value of q?",
     "choices": [
       {
         "id": "A",
-        "text": "−196",
-        "rationale": "A square is never negative."
+        "text": "12",
+        "rationale": "This is the coefficient of x², not x."
       },
       {
         "id": "B",
-        "text": "196",
+        "text": "30",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "28",
-        "rationale": "Square the value; don't double it."
+        "text": "48",
+        "rationale": "This includes only one of the two x-terms."
       },
       {
         "id": "D",
-        "text": "148",
-        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+        "text": "−72",
+        "rationale": "This is the constant term, not the x coefficient."
       }
     ],
     "correct_choice": "B",
-    "explanation": "2(6) + 2 = 14, and (14)² = 196.",
-    "estimated_time_seconds": 75,
+    "explanation": "Using FOIL, the x-terms are 6x·(8) and (−9)·2x, giving (48) + (−18) = 30.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "foil",
+      "family:poly_expand"
     ],
-    "answer_verification": "val=196"
+    "answer_verification": "x2=12,x=30,c=-72"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0047",
@@ -2092,39 +2088,43 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "factoring",
-    "prompt": "What is the sum of the zeros of the function f(x) = (x − 3)(x − 8)(x + 3)?",
+    "subskill": "operations",
+    "prompt": "If x = 4, what is the value of (4x − 7)²?",
     "answer": {
       "type": "numeric",
-      "value": 8,
+      "value": 81,
       "accepted": [
-        "8"
+        "81"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -72,
-          "note": "That is the product of the zeros."
+          "value": 305,
+          "note": "(p + q)² = p² + 2pq + q²; the middle term is missing."
         },
         {
-          "value": -8,
-          "note": "The zeros are r, not −r, for factors x − r."
+          "value": 9,
+          "note": "Don't forget to square."
         },
         {
-          "value": 11,
-          "note": "Include all three zeros."
+          "value": -81,
+          "note": "A square is never negative."
+        },
+        {
+          "value": 18,
+          "note": "Square the value; don't double it."
         }
       ]
     },
-    "explanation": "The zeros are 3, 8, −3; their sum is 8.",
-    "estimated_time_seconds": 80,
+    "explanation": "4(4) − 7 = 9, and (9)² = 81.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "zeros",
+      "evaluate",
       "grid-in",
-      "family:ty_poly_zeros"
+      "family:ty_poly_evaluate"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "val=81"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0048",
@@ -2137,39 +2137,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² − x − 6) ÷ (x + 2) for x ≠ −2?",
+    "subskill": "factoring",
+    "prompt": "What is the sum of the zeros of the function f(x) = (x + 8)(x − 3)(x − 8)?",
     "choices": [
       {
         "id": "A",
-        "text": "x + 2",
-        "rationale": "That is the divisor itself."
+        "text": "−192",
+        "rationale": "That is the product of the zeros."
       },
       {
         "id": "B",
-        "text": "x − 3",
-        "rationale": "Correct."
+        "text": "−5",
+        "rationale": "Include all three zeros."
       },
       {
         "id": "C",
-        "text": "x − 1",
-        "rationale": "Factor the trinomial; the quotient is the other factor."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x + 3",
-        "rationale": "Check the sign: the other factor's root is 3."
+        "text": "−3",
+        "rationale": "The zeros are r, not −r, for factors x − r."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x² − x − 6 = (x + 2)(x − 3), so dividing by (x + 2) leaves x − 3.",
+    "correct_choice": "C",
+    "explanation": "The zeros are −8, 3, 8; their sum is 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "zeros",
+      "family:poly_zeros"
     ],
-    "answer_verification": "x − 3"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0049",
@@ -2182,39 +2182,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of 25x² − 16?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (2x + 2)²?",
     "choices": [
       {
         "id": "A",
-        "text": "(5x + 8)",
-        "rationale": "a² − b² = (a + b)(a − b); b is √16 = 4."
+        "text": "4x² + 8x − 4",
+        "rationale": "The last term is q², which is positive."
       },
       {
         "id": "B",
-        "text": "(25x + 4)",
-        "rationale": "Take the square root of the leading coefficient as well."
-      },
-      {
-        "id": "C",
-        "text": "(5x + 4)",
+        "text": "4x² + 8x + 4",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "4x² + 4x + 4",
+        "rationale": "The middle term is 2·p·q, not p·q."
+      },
+      {
         "id": "D",
-        "text": "(5x + 16)",
-        "rationale": "Take the square root of 16, which is 4."
+        "text": "4x² + 4",
+        "rationale": "(p + q)² has a middle term 2pq."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "25x² − 16 is a difference of squares: (5x + 4)(5x − 4).",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "(2x + 2)² = (2x + 2)(2x + 2) = 4x² + 8x + 4.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "square",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "factor (5x + 4)"
+    "answer_verification": "4x² + 8x + 4"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0050",
@@ -2227,39 +2227,43 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "factoring",
-    "prompt": "The expression x² − 13x + 36 is equivalent to (x − 4)(x + p), where p is a constant. What is the value of p?",
+    "subskill": "operations",
+    "prompt": "If x = 5, what is the value of (4x − 4)²?",
     "answer": {
       "type": "numeric",
-      "value": -9,
+      "value": 256,
       "accepted": [
-        "-9"
+        "256"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 9,
-          "note": "With this sign the product of the constants would be −36."
+          "value": 16,
+          "note": "Don't forget to square."
         },
         {
-          "value": -13,
-          "note": "This is the coefficient of x, the sum of the two constants."
+          "value": 416,
+          "note": "(p + q)² = p² + 2pq + q²; the middle term is missing."
         },
         {
-          "value": 36,
-          "note": "This is the constant term, the product of the two constants."
+          "value": -256,
+          "note": "A square is never negative."
+        },
+        {
+          "value": 32,
+          "note": "Square the value; don't double it."
         }
       ]
     },
-    "explanation": "The constants multiply to 36, so −4 · p = 36 and p = −9. Check the middle term: −4 + (−9) = −13.",
-    "estimated_time_seconds": 80,
+    "explanation": "4(5) − 4 = 16, and (16)² = 256.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "factoring",
+      "evaluate",
       "grid-in",
-      "family:ty_poly_combine"
+      "family:ty_poly_evaluate"
     ],
-    "answer_verification": "answer=-9"
+    "answer_verification": "val=256"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0051",
@@ -2272,39 +2276,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (5x − 7)(6x − 5), what is the coefficient of x²?",
+    "subskill": "factoring",
+    "prompt": "What is the sum of the zeros of the function f(x) = (x − 3)(x − 4)(x − 8)?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "Multiply the leading coefficients; don't add them."
+        "text": "96",
+        "rationale": "That is the product of the zeros."
       },
       {
         "id": "B",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "Include all three zeros."
       },
       {
         "id": "C",
-        "text": "−67",
-        "rationale": "This is the coefficient of x, not x²."
+        "text": "−15",
+        "rationale": "The zeros are r, not −r, for factors x − r."
       },
       {
         "id": "D",
-        "text": "35",
-        "rationale": "This is the constant term, not the x² coefficient."
+        "text": "15",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The x² term is 5x·6x = 30x².",
+    "correct_choice": "D",
+    "explanation": "The zeros are 3, 4, 8; their sum is 15.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "zeros",
+      "family:poly_zeros"
     ],
-    "answer_verification": "x2=30,x=-67,c=35"
+    "answer_verification": "val=15"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0052",
@@ -2318,38 +2322,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² − 2x − 15) ÷ (x + 3) for x ≠ −3?",
+    "prompt": "In the expansion of (5x − 4)(2x − 2), what is the constant term?",
     "choices": [
       {
         "id": "A",
-        "text": "x − 2",
-        "rationale": "Factor the trinomial; the quotient is the other factor."
-      },
-      {
-        "id": "B",
-        "text": "x − 5",
+        "text": "8",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "10",
+        "rationale": "This is the coefficient of x², not the constant."
+      },
+      {
         "id": "C",
-        "text": "x + 5",
-        "rationale": "Check the sign: the other factor's root is 5."
+        "text": "−18",
+        "rationale": "This is the coefficient of x, not the constant."
       },
       {
         "id": "D",
-        "text": "x + 3",
-        "rationale": "That is the divisor itself."
+        "text": "−6",
+        "rationale": "Multiply the constants; don't add them."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x² − 2x − 15 = (x + 3)(x − 5), so dividing by (x + 3) leaves x − 5.",
+    "correct_choice": "A",
+    "explanation": "The constant term is (−4)·(−2) = 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "foil",
+      "family:poly_expand"
     ],
-    "answer_verification": "x − 5"
+    "answer_verification": "x2=10,x=-18,c=8"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0053",
@@ -2363,38 +2367,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "If x = 2, what is the value of (4x + 4)²?",
+    "prompt": "If x = 1, what is the value of (2x + 3)²?",
     "choices": [
       {
         "id": "A",
-        "text": "80",
-        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+        "text": "−25",
+        "rationale": "A square is never negative."
       },
       {
         "id": "B",
-        "text": "144",
+        "text": "25",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−144",
-        "rationale": "A square is never negative."
+        "text": "10",
+        "rationale": "Square the value; don't double it."
       },
       {
         "id": "D",
-        "text": "24",
-        "rationale": "Square the value; don't double it."
+        "text": "13",
+        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
       }
     ],
     "correct_choice": "B",
-    "explanation": "4(2) + 4 = 12, and (12)² = 144.",
+    "explanation": "2(1) + 3 = 5, and (5)² = 25.",
     "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
       "evaluate",
       "family:poly_evaluate"
     ],
-    "answer_verification": "val=144"
+    "answer_verification": "val=25"
   },
   {
     "question_id": "psat-math-polynomials-medium-b0054",
@@ -2407,38 +2411,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² − 4x − 5) ÷ (x − 5) for x ≠ 5?",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 16x² − 144?",
     "choices": [
       {
         "id": "A",
-        "text": "x + 1",
-        "rationale": "Correct."
+        "text": "(4x + 144)",
+        "rationale": "Take the square root of 144, which is 12."
       },
       {
         "id": "B",
-        "text": "x − 4",
-        "rationale": "Factor the trinomial; the quotient is the other factor."
+        "text": "(4x + 24)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √144 = 12."
       },
       {
         "id": "C",
-        "text": "x − 5",
-        "rationale": "That is the divisor itself."
+        "text": "(4x + 12)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x − 1",
-        "rationale": "Check the sign: the other factor's root is −1."
+        "text": "(16x + 12)",
+        "rationale": "Take the square root of the leading coefficient as well."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x² − 4x − 5 = (x − 5)(x + 1), so dividing by (x − 5) leaves x + 1.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "16x² − 144 is a difference of squares: (4x + 12)(4x − 12).",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "factoring",
+      "family:poly_factor"
     ],
-    "answer_verification": "x + 1"
+    "answer_verification": "factor (4x + 12)"
   }
 ]
