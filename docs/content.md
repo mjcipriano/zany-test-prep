@@ -360,7 +360,7 @@ drawn in order. Angles are in degrees, counter-clockwise from "to the right" (90
 | `force` | `from`, and `to` or `angle` and `length`; `label` is written past the arrowhead |
 | `male`, `female` | `x`, `y`, `size`, `filled` (affected), `half` (carrier), `label`: pedigree symbols |
 
-Shapes and lines also take `fill`, `stroke`, `solid` (a full fill, not a tint), `dashed`,
+Shapes and lines also take `fill`, `stroke`, `solid` (a full fill, not a tint), `hatch` (stripes over the tint), `dashed`,
 `line_width`, and labels take `size` (`xs`, `s`, `m`, `l`), `weight` (`normal`) and
 `color`. Colours are never hex values. They are palette slots, mapped to the light and
 the dark theme by the app: `ink`, `accent`, `amber`, `teal`, `rose`, `muted`, `surface`
