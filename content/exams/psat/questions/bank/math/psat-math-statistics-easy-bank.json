@@ -9,40 +9,79 @@
     "lesson_id": "psat-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "data_interpretation",
     "subskill": "spread",
-    "prompt": "What is the first quartile of the data set 56, 20, 36, 46, 43, 23, 39, 23?",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 22 responses, Group B: 17). Which group's data has the greater standard deviation?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "That is the minimum/maximum, not a quartile."
-      },
-      {
-        "id": "B",
-        "text": "23",
+        "text": "Group A, because its responses are spread farther from the center.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Group B, because its responses cluster near the center.",
+        "rationale": "Clustering near the center means a SMALLER standard deviation."
+      },
+      {
         "id": "C",
-        "text": "75/2",
-        "rationale": "That is the median (second quartile)."
+        "text": "The groups have the same standard deviation, because they have the same values.",
+        "rationale": "The frequencies differ, so the spreads differ."
       },
       {
         "id": "D",
-        "text": "89/2",
-        "rationale": "That is the third quartile."
+        "text": "Group B, because it has more responses at a single value.",
+        "rationale": "A tall peak at the center indicates less spread."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Order the data: 20, 23, 23, 36, 39, 43, 46, 56. The median is 75/2; the first quartile is the median of the lower half: 23.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Group A has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "quartiles",
-      "family:st_quartiles"
+      "table",
+      "standard-deviation",
+      "family:st_compare_tables"
     ],
-    "answer_verification": "q1=23,q3=89/2"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Number of responses by value",
+        "headers": [
+          "Value",
+          "Group A",
+          "Group B"
+        ],
+        "rows": [
+          [
+            "1",
+            "8",
+            "1"
+          ],
+          [
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "2",
+            "9"
+          ],
+          [
+            "4",
+            "2",
+            "4"
+          ],
+          [
+            "5",
+            "8",
+            "1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "wide=A"
   },
   {
     "question_id": "psat-math-statistics-easy-b0002",
@@ -55,24 +94,43 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "What is the mean of the data set 13, 3, 24, 9, 6?",
+    "subskill": "spread",
+    "prompt": "The scores on a quiz were 36, 27, 6, 40, 9. What is the range of the scores?",
     "answer": {
       "type": "numeric",
-      "value": 11,
+      "value": 34,
       "accepted": [
-        "11"
+        "34"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 23.6,
+          "note": "This is the mean, not the range."
+        },
+        {
+          "value": 27,
+          "note": "This is the median, not the range."
+        },
+        {
+          "value": 46,
+          "note": "Subtract the least from the greatest; don't add."
+        },
+        {
+          "value": 40,
+          "note": "This is the greatest value, not the range."
+        }
+      ]
     },
-    "explanation": "55 ÷ 5 = 11.",
-    "estimated_time_seconds": 80,
+    "explanation": "Range = greatest − least = 40 − 6 = 34.",
+    "estimated_time_seconds": 65,
     "tags": [
       "statistics",
+      "range",
       "grid-in",
-      "family:st_gridin"
+      "family:ty_st_spread"
     ],
-    "answer_verification": "val=11"
+    "answer_verification": "range=34"
   },
   {
     "question_id": "psat-math-statistics-easy-b0003",
@@ -84,25 +142,40 @@
     "lesson_id": "psat-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "What is the mean of the data set 11, 17, 14, 17, 21?",
-    "answer": {
-      "type": "numeric",
-      "value": 16,
-      "accepted": [
-        "16"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "80 ÷ 5 = 16.",
+    "question_type": "multiple_choice",
+    "subskill": "margin_of_error",
+    "prompt": "The mean of a random sample of 100 sacks of rice from a large shipment is 39.1 pounds per sack, with a margin of error of 0.4 pounds. Which range is most plausible for the mean of the whole shipment, in pounds?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "From 38.7 to 39.5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "From 39.1 to 39.9",
+        "rationale": "The margin goes to both sides of the estimate."
+      },
+      {
+        "id": "C",
+        "text": "From 39.1 to 39.5",
+        "rationale": "The margin goes to both sides of the estimate."
+      },
+      {
+        "id": "D",
+        "text": "From 38.7 to 39.1",
+        "rationale": "The margin goes to both sides of the estimate."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The mean of the whole shipment is plausibly within 0.4 of 39.1: from 38.7 to 39.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "grid-in",
-      "family:st_gridin"
+      "margin-of-error",
+      "family:ps_margin"
     ],
-    "answer_verification": "val=16"
+    "answer_verification": "From 38.7 to 39.5"
   },
   {
     "question_id": "psat-math-statistics-easy-b0004",
@@ -114,68 +187,40 @@
     "lesson_id": "psat-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 11 students. What is the mode of the data?",
+    "question_type": "multiple_choice",
+    "subskill": "margin_of_error",
+    "prompt": "In a random sample of adults in a county, 42% read at least one book a month. The margin of error for the estimate is 6 percentage points. Which is the most plausible range for the percentage of all the county's adults who read at least one book a month?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "That value occurs least often."
+        "text": "Between 30% and 42%",
+        "rationale": "The interval is centered on the estimate."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "Exactly 42%",
+        "rationale": "A sample gives an estimate, not the exact population value."
       },
       {
         "id": "C",
-        "text": "11",
-        "rationale": "That is the number of students."
+        "text": "Between 36% and 48%",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "That is the frequency, not the value that occurs most."
+        "text": "Between 42% and 48%",
+        "rationale": "The margin of error extends on both sides of the estimate."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The mode is the value with the greatest frequency: 3 (frequency 5).",
+    "correct_choice": "C",
+    "explanation": "Estimate ± margin of error: 42% − 6 to 42% + 6.",
     "estimated_time_seconds": 80,
     "tags": [
-      "statistics",
-      "table",
-      "family:st_frequency_table"
+      "inference",
+      "margin-of-error",
+      "family:si_margin"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Number of pets",
-          "Number of students"
-        ],
-        "rows": [
-          [
-            "0",
-            "2"
-          ],
-          [
-            "1",
-            "2"
-          ],
-          [
-            "2",
-            "2"
-          ],
-          [
-            "3",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=3"
+    "answer_verification": "Between 36% and 48%"
   },
   {
     "question_id": "psat-math-statistics-easy-b0005",
@@ -189,38 +234,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The data set 11, 13, 17, 20, 29 has mean 18 and median 17. If the value 96 is added to the set, which statistic changes by more?",
+    "prompt": "The data set 10, 12, 13, 13, 25, 30, 44 has mean 21 and median 13. If the value 116 is added to the set, which statistic changes by more?",
     "choices": [
       {
         "id": "A",
-        "text": "The mean, which increases from 18 to 31.",
-        "rationale": "Correct."
+        "text": "The median, which increases from 13 to 19.",
+        "rationale": "The median moves only to 19; the mean moves to 263/8."
       },
       {
         "id": "B",
-        "text": "The median, which increases from 17 to 37/2.",
-        "rationale": "The median moves only to 37/2; the mean moves to 31."
-      },
-      {
-        "id": "C",
         "text": "Neither changes, because one value cannot affect a summary statistic.",
         "rationale": "Every value affects the mean."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "Both change by the same amount.",
         "rationale": "The mean is pulled by the outlier much more than the median."
+      },
+      {
+        "id": "D",
+        "text": "The mean, which increases from 21 to 263/8.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "New mean = (90 + 96)/6 = 31; new median = 37/2. The mean changes far more.",
+    "correct_choice": "D",
+    "explanation": "New mean = (147 + 116)/8 = 263/8; new median = 19. The mean changes far more.",
     "estimated_time_seconds": 85,
     "tags": [
       "statistics",
       "outlier",
       "family:st_outlier_effect"
     ],
-    "answer_verification": "mean 18->31, median 17->37/2"
+    "answer_verification": "mean 21->263/8, median 13->19"
   },
   {
     "question_id": "psat-math-statistics-easy-b0006",
@@ -232,25 +277,79 @@
     "lesson_id": "psat-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "What is the mean of the data set 23, 21, 14, 7, 25?",
-    "answer": {
-      "type": "numeric",
-      "value": 18,
-      "accepted": [
-        "18"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "90 ÷ 5 = 18.",
-    "estimated_time_seconds": 80,
+    "question_type": "data_interpretation",
+    "subskill": "spread",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 16 responses, Group B: 11). Which group's data has the greater standard deviation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The groups have the same standard deviation, because they have the same values.",
+        "rationale": "The frequencies differ, so the spreads differ."
+      },
+      {
+        "id": "B",
+        "text": "Group B, because its responses are spread farther from the center.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Group A, because its responses cluster near the center.",
+        "rationale": "Clustering near the center means a SMALLER standard deviation."
+      },
+      {
+        "id": "D",
+        "text": "Group A, because it has more responses at a single value.",
+        "rationale": "A tall peak at the center indicates less spread."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Group B has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "grid-in",
-      "family:st_gridin"
+      "table",
+      "standard-deviation",
+      "family:st_compare_tables"
     ],
-    "answer_verification": "val=18"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Number of responses by value",
+        "headers": [
+          "Value",
+          "Group A",
+          "Group B"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "4"
+          ],
+          [
+            "2",
+            "3",
+            "1"
+          ],
+          [
+            "3",
+            "9",
+            "0"
+          ],
+          [
+            "4",
+            "3",
+            "1"
+          ],
+          [
+            "5",
+            "1",
+            "5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "wide=B"
   },
   {
     "question_id": "psat-math-statistics-easy-b0007",
@@ -262,41 +361,41 @@
     "lesson_id": "psat-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "The mean of the data set 19, 21, 30, 31, 34 is 27. If 9 is added to every value, what is the new mean?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "27",
-        "rationale": "The mean shifts by the same amount as the data."
-      },
-      {
-        "id": "B",
-        "text": "243",
-        "rationale": "The values are shifted, not multiplied."
-      },
-      {
-        "id": "C",
-        "text": "36",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "144/5",
-        "rationale": "Every value increases by 9, so the mean does too (not by 9/5)."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Adding 9 to every value adds 9 to the mean: 27 + 9 = 36.",
+    "prompt": "The mean of the data set 10, 12, 14, 28, 31 is 19. If 2 is added to every value, what is the new mean?",
+    "answer": {
+      "type": "numeric",
+      "value": 21,
+      "accepted": [
+        "21"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 19.4,
+          "note": "Every value increases by 2, so the mean does too (not by 2/5)."
+        },
+        {
+          "value": 19,
+          "note": "The mean shifts by the same amount as the data."
+        },
+        {
+          "value": 38,
+          "note": "The values are shifted, not multiplied."
+        }
+      ]
+    },
+    "explanation": "Adding 2 to every value adds 2 to the mean: 19 + 2 = 21.",
     "estimated_time_seconds": 85,
     "tags": [
       "statistics",
       "mean",
       "change",
-      "family:st_change_effect"
+      "grid-in",
+      "family:ty_st_change_effect"
     ],
-    "answer_verification": "val=36"
+    "answer_verification": "val=21"
   },
   {
     "question_id": "psat-math-statistics-easy-b0008",
@@ -309,39 +408,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 10, 13, 16, 28, 43 has mean 22 and median 16. If the value 122 is added to the set, which statistic changes by more?",
+    "subskill": "spread",
+    "prompt": "The scores on a quiz were 20, 44, 4, 42, 14, 32. What is the range of the scores?",
     "choices": [
       {
         "id": "A",
-        "text": "The median, which increases from 16 to 22.",
-        "rationale": "The median moves only to 22; the mean moves to 116/3."
+        "text": "44",
+        "rationale": "This is the greatest value, not the range."
       },
       {
         "id": "B",
-        "text": "Both change by the same amount.",
-        "rationale": "The mean is pulled by the outlier much more than the median."
+        "text": "40",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Neither changes, because one value cannot affect a summary statistic.",
-        "rationale": "Every value affects the mean."
+        "text": "26",
+        "rationale": "This is the mean, not the range."
       },
       {
         "id": "D",
-        "text": "The mean, which increases from 22 to 116/3.",
-        "rationale": "Correct."
+        "text": "32",
+        "rationale": "This is the median, not the range."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "New mean = (110 + 122)/6 = 116/3; new median = 22. The mean changes far more.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Range = greatest − least = 44 − 4 = 40.",
+    "estimated_time_seconds": 65,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_outlier_effect"
+      "range",
+      "family:st_spread"
     ],
-    "answer_verification": "mean 22->116/3, median 16->22"
+    "answer_verification": "range=40"
   },
   {
     "question_id": "psat-math-statistics-easy-b0009",
@@ -354,39 +453,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 12, 14, 16, 28, 30, 35, 40 has mean 25 and median 28. If the value 81 is added to the set, which statistic changes by more?",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of 150 students of a college, 60 work part time. The college has 3,600 students in all. Based on the sample, about how many of them work part time?",
     "choices": [
       {
         "id": "A",
-        "text": "Neither changes, because one value cannot affect a summary statistic.",
-        "rationale": "Every value affects the mean."
+        "text": "2,160",
+        "rationale": "That is the estimate for those who do not."
       },
       {
         "id": "B",
-        "text": "The mean, which increases from 25 to 32.",
-        "rationale": "Correct."
+        "text": "60",
+        "rationale": "That is the count in the sample; scale it up to the population."
       },
       {
         "id": "C",
-        "text": "Both change by the same amount.",
-        "rationale": "The mean is pulled by the outlier much more than the median."
+        "text": "1,440",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The median, which increases from 28 to 29.",
-        "rationale": "The median moves only to 29; the mean moves to 32."
+        "text": "720",
+        "rationale": "Check the share: the count over the size of the sample."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "New mean = (175 + 81)/8 = 32; new median = 29. The mean changes far more.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "60/150 of 3,600 is 1,440.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_outlier_effect"
+      "sample",
+      "family:ps_count"
     ],
-    "answer_verification": "mean 25->32, median 28->29"
+    "answer_verification": "1,440"
   },
   {
     "question_id": "psat-math-statistics-easy-b0010",
@@ -398,40 +497,44 @@
     "lesson_id": "psat-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the first quartile of the data set 36, 39, 19, 10, 33, 4, 36, 20?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "29/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "That is the minimum/maximum, not a quartile."
-      },
-      {
-        "id": "C",
-        "text": "36",
-        "rationale": "That is the third quartile."
-      },
-      {
-        "id": "D",
-        "text": "53/2",
-        "rationale": "That is the median (second quartile)."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Order the data: 4, 10, 19, 20, 33, 36, 36, 39. The median is 53/2; the first quartile is the median of the lower half: 29/2.",
-    "estimated_time_seconds": 85,
+    "question_type": "student_produced",
+    "subskill": "mean_median_mode",
+    "prompt": "The mean of four numbers is 19. Three of the numbers are 3, 17, 21. What is the fourth number?",
+    "answer": {
+      "type": "numeric",
+      "value": 35,
+      "accepted": [
+        "35"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 41,
+          "note": "That is the sum of the three known numbers."
+        },
+        {
+          "value": 13.666666666666666,
+          "note": "The mean of the three shown isn't the missing value."
+        },
+        {
+          "value": 76,
+          "note": "That is the total of all four; subtract the three shown."
+        },
+        {
+          "value": 19,
+          "note": "That is the mean itself, not the missing number."
+        }
+      ]
+    },
+    "explanation": "The four numbers total 19×4 = 76; 76 − 41 = 35.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "quartiles",
-      "family:st_quartiles"
+      "mean",
+      "grid-in",
+      "family:ty_st_missing_value"
     ],
-    "answer_verification": "q1=29/2,q3=36"
+    "answer_verification": "missing=35"
   },
   {
     "question_id": "psat-math-statistics-easy-b0011",
@@ -444,39 +547,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the range of the data set 5, 27, 18, 41, 30, 24?",
+    "subskill": "margin_of_error",
+    "prompt": "In a random sample of drivers licensed in a state, 53% exercise at least three times a week. The margin of error for the estimate is 4 percentage points. Which is the most plausible range for the percentage of all the state's licensed drivers who exercise at least three times a week?",
     "choices": [
       {
         "id": "A",
-        "text": "36",
-        "rationale": "Correct."
+        "text": "Between 45% and 53%",
+        "rationale": "The interval is centered on the estimate."
       },
       {
         "id": "B",
-        "text": "41",
-        "rationale": "This is the greatest value, not the range."
+        "text": "Between 53% and 57%",
+        "rationale": "The margin of error extends on both sides of the estimate."
       },
       {
         "id": "C",
-        "text": "145/6",
-        "rationale": "This is the mean, not the range."
+        "text": "Between 49% and 57%",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "27",
-        "rationale": "This is the median, not the range."
+        "text": "Exactly 53%",
+        "rationale": "A sample gives an estimate, not the exact population value."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Range = greatest − least = 41 − 5 = 36.",
-    "estimated_time_seconds": 65,
+    "correct_choice": "C",
+    "explanation": "Estimate ± margin of error: 53% − 4 to 53% + 4.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "statistics",
-      "range",
-      "family:st_spread"
+      "inference",
+      "margin-of-error",
+      "family:si_margin"
     ],
-    "answer_verification": "range=36"
+    "answer_verification": "Between 49% and 57%"
   },
   {
     "question_id": "psat-math-statistics-easy-b0012",
@@ -488,68 +591,40 @@
     "lesson_id": "psat-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 7 children. What is the mode of the data?",
+    "question_type": "multiple_choice",
+    "subskill": "margin_of_error",
+    "prompt": "The mean of a random sample of 100 boxes of tiles from a large shipment is 42 pounds per box, with a margin of error of 0.4 pounds. Which range is most plausible for the mean of the whole shipment, in pounds?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "That value occurs least often."
+        "text": "From 41.2 to 42.8",
+        "rationale": "Go one margin to each side, not two."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "The mode is the most frequent value, not the largest."
-      },
-      {
-        "id": "C",
-        "text": "3",
+        "text": "From 41.6 to 42.4",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "From 41.2 to 42",
+        "rationale": "The margin goes to both sides of the estimate."
+      },
+      {
         "id": "D",
-        "text": "7",
-        "rationale": "That is the number of children."
+        "text": "From 41.6 to 42",
+        "rationale": "The margin goes to both sides of the estimate."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The mode is the value with the greatest frequency: 3 (frequency 3).",
+    "correct_choice": "B",
+    "explanation": "The mean of the whole shipment is plausibly within 0.4 of 42: from 41.6 to 42.4.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "table",
-      "family:st_frequency_table"
+      "margin-of-error",
+      "family:ps_margin"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Siblings",
-          "Number of children"
-        ],
-        "rows": [
-          [
-            "1",
-            "1"
-          ],
-          [
-            "2",
-            "2"
-          ],
-          [
-            "3",
-            "3"
-          ],
-          [
-            "4",
-            "1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=3"
+    "answer_verification": "From 41.6 to 42.4"
   },
   {
     "question_id": "psat-math-statistics-easy-b0013",
@@ -561,25 +636,79 @@
     "lesson_id": "psat-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "What is the mean of the data set 4, 23, 4, 9, 10?",
-    "answer": {
-      "type": "numeric",
-      "value": 10,
-      "accepted": [
-        "10"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "50 ÷ 5 = 10.",
-    "estimated_time_seconds": 80,
+    "question_type": "data_interpretation",
+    "subskill": "spread",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 15 responses, Group B: 14). Which group's data has the greater standard deviation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The groups have the same standard deviation, because they have the same values.",
+        "rationale": "The frequencies differ, so the spreads differ."
+      },
+      {
+        "id": "B",
+        "text": "Group A, because it has more responses at a single value.",
+        "rationale": "A tall peak at the center indicates less spread."
+      },
+      {
+        "id": "C",
+        "text": "Group B, because its responses are spread farther from the center.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Group A, because its responses cluster near the center.",
+        "rationale": "Clustering near the center means a SMALLER standard deviation."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Group B has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "grid-in",
-      "family:st_gridin"
+      "table",
+      "standard-deviation",
+      "family:st_compare_tables"
     ],
-    "answer_verification": "val=10"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Number of responses by value",
+        "headers": [
+          "Value",
+          "Group A",
+          "Group B"
+        ],
+        "rows": [
+          [
+            "1",
+            "0",
+            "4"
+          ],
+          [
+            "2",
+            "4",
+            "2"
+          ],
+          [
+            "3",
+            "8",
+            "1"
+          ],
+          [
+            "4",
+            "2",
+            "2"
+          ],
+          [
+            "5",
+            "1",
+            "5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "wide=B"
   },
   {
     "question_id": "psat-math-statistics-easy-b0014",
@@ -592,39 +721,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the range of the data set 43, 35, 32, 20, 32, 41?",
+    "subskill": "mean_median_mode",
+    "prompt": "The ages, in years, of 5 trees in a park are 22, 13, 14, 20, 12. What is the median age?",
     "choices": [
       {
         "id": "A",
-        "text": "43",
-        "rationale": "This is the greatest value, not the range."
+        "text": "12",
+        "rationale": "The median is the middle value of the ordered data, not the smallest."
       },
       {
         "id": "B",
-        "text": "203/6",
-        "rationale": "This is the mean, not the range."
+        "text": "10",
+        "rationale": "This is the range, not the median."
       },
       {
         "id": "C",
-        "text": "35",
-        "rationale": "This is the median, not the range."
+        "text": "14",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "23",
-        "rationale": "Correct."
+        "text": "81/5",
+        "rationale": "This is the mean, not the median."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Range = greatest − least = 43 − 20 = 23.",
-    "estimated_time_seconds": 65,
+    "correct_choice": "C",
+    "explanation": "Order the data: 12, 13, 14, 20, 22. The middle value is 14.",
+    "estimated_time_seconds": 75,
     "tags": [
       "statistics",
-      "range",
-      "family:st_spread"
+      "median",
+      "family:st_center_list"
     ],
-    "answer_verification": "range=23"
+    "answer_verification": "median=14"
   },
   {
     "question_id": "psat-math-statistics-easy-b0015",
@@ -636,40 +765,25 @@
     "lesson_id": "psat-math-statistics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 15. Three of the numbers are 23, 8, 20. What is the fourth number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "15",
-        "rationale": "That is the mean itself, not the missing number."
-      },
-      {
-        "id": "C",
-        "text": "51",
-        "rationale": "That is the sum of the three known numbers."
-      },
-      {
-        "id": "D",
-        "text": "60",
-        "rationale": "That is the total of all four; subtract the three shown."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The four numbers total 15×4 = 60; 60 − 51 = 9.",
-    "estimated_time_seconds": 90,
+    "prompt": "What is the mean of the data set 23, 12, 17, 9, 14?",
+    "answer": {
+      "type": "numeric",
+      "value": 15,
+      "accepted": [
+        "15"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "75 ÷ 5 = 15.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "mean",
-      "family:st_missing_value"
+      "grid-in",
+      "family:st_gridin"
     ],
-    "answer_verification": "missing=9"
+    "answer_verification": "val=15"
   },
   {
     "question_id": "psat-math-statistics-easy-b0016",
@@ -682,39 +796,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 20, 27, 37, 39, 42 has mean 33 and median 37. If the value 107 is added to the set, which statistic changes by more?",
+    "subskill": "spread",
+    "prompt": "The scores on a quiz were 38, 4, 43, 34, 14, 15, 45. What is the range of the scores?",
     "choices": [
       {
         "id": "A",
-        "text": "Both change by the same amount.",
-        "rationale": "The mean is pulled by the outlier much more than the median."
+        "text": "45",
+        "rationale": "This is the greatest value, not the range."
       },
       {
         "id": "B",
-        "text": "The median, which increases from 37 to 38.",
-        "rationale": "The median moves only to 38; the mean moves to 136/3."
+        "text": "34",
+        "rationale": "This is the median, not the range."
       },
       {
         "id": "C",
-        "text": "Neither changes, because one value cannot affect a summary statistic.",
-        "rationale": "Every value affects the mean."
+        "text": "193/7",
+        "rationale": "This is the mean, not the range."
       },
       {
         "id": "D",
-        "text": "The mean, which increases from 33 to 136/3.",
+        "text": "41",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "New mean = (165 + 107)/6 = 136/3; new median = 38. The mean changes far more.",
-    "estimated_time_seconds": 85,
+    "explanation": "Range = greatest − least = 45 − 4 = 41.",
+    "estimated_time_seconds": 65,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_outlier_effect"
+      "range",
+      "family:st_spread"
     ],
-    "answer_verification": "mean 33->136/3, median 37->38"
+    "answer_verification": "range=41"
   },
   {
     "question_id": "psat-math-statistics-easy-b0017",
@@ -728,39 +842,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The mean of the data set 14, 23, 27, 29, 37 is 26. If 8 is added to every value, what is the new mean?",
+    "prompt": "The daily high temperatures, in °F, over 5 days were 25, 2, 17, 3, 10. What was the median high temperature?",
     "choices": [
       {
         "id": "A",
-        "text": "26",
-        "rationale": "The mean shifts by the same amount as the data."
+        "text": "2",
+        "rationale": "The median is the middle value of the ordered data, not the smallest."
       },
       {
         "id": "B",
-        "text": "208",
-        "rationale": "The values are shifted, not multiplied."
+        "text": "57/5",
+        "rationale": "This is the mean, not the median."
       },
       {
         "id": "C",
-        "text": "138/5",
-        "rationale": "Every value increases by 8, so the mean does too (not by 8/5)."
+        "text": "10",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "34",
-        "rationale": "Correct."
+        "text": "23",
+        "rationale": "This is the range, not the median."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Adding 8 to every value adds 8 to the mean: 26 + 8 = 34.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Order the data: 2, 3, 10, 17, 25. The middle value is 10.",
+    "estimated_time_seconds": 75,
     "tags": [
       "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
+      "median",
+      "family:st_center_list"
     ],
-    "answer_verification": "val=34"
+    "answer_verification": "median=10"
   },
   {
     "question_id": "psat-math-statistics-easy-b0018",
@@ -773,1127 +886,42 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "What is the mean of the data set 2, 16, 16, 11, 5?",
-    "answer": {
-      "type": "numeric",
-      "value": 10,
-      "accepted": [
-        "10"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "50 ÷ 5 = 10.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "grid-in",
-      "family:st_gridin"
-    ],
-    "answer_verification": "val=10"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0019",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The numbers of points Elena scored in 5 games were 20, 24, 3, 10, 3. What was the mean number of points per game?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "This is the median, not the mean."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Mean = sum ÷ count = 60 ÷ 5 = 12.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_center_list"
-    ],
-    "answer_verification": "mean=12"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0020",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 16. Three of the numbers are 10, 17, 3. What is the fourth number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16",
-        "rationale": "That is the mean itself, not the missing number."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "That is the sum of the three known numbers."
-      },
-      {
-        "id": "C",
-        "text": "64",
-        "rationale": "That is the total of all four; subtract the three shown."
-      },
-      {
-        "id": "D",
-        "text": "34",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The four numbers total 16×4 = 64; 64 − 30 = 34.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_missing_value"
-    ],
-    "answer_verification": "missing=34"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0021",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "What is the mean of the data set 24, 25, 15, 23, 23?",
-    "answer": {
-      "type": "numeric",
-      "value": 22,
-      "accepted": [
-        "22"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "110 ÷ 5 = 22.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "grid-in",
-      "family:st_gridin"
-    ],
-    "answer_verification": "val=22"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0022",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data about students. How many students are represented in the table in total?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "27",
-        "rationale": "That is the total of all the values, not the number of students."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Add the frequencies, not the values."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "That is one frequency, not the total."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Add the frequencies: 6 + 7 + 1 + 6 = 20.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "table",
-      "family:st_frequency_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Number of pets",
-          "Number of students"
-        ],
-        "rows": [
-          [
-            "0",
-            "6"
-          ],
-          [
-            "1",
-            "7"
-          ],
-          [
-            "2",
-            "1"
-          ],
-          [
-            "3",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=20"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0023",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "spread",
-    "prompt": "What is the first quartile of the data set 45, 17, 17, 5, 58, 3, 50, 6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "That is the minimum/maximum, not a quartile."
-      },
-      {
-        "id": "C",
-        "text": "17",
-        "rationale": "That is the median (second quartile)."
-      },
-      {
-        "id": "D",
-        "text": "95/2",
-        "rationale": "That is the third quartile."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Order the data: 3, 5, 6, 17, 17, 45, 50, 58. The median is 17; the first quartile is the median of the lower half: 11/2.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "quartiles",
-      "family:st_quartiles"
-    ],
-    "answer_verification": "q1=11/2,q3=95/2"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0024",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "What is the mean of the data set 3, 5, 22, 13, 7?",
+    "prompt": "The scores on a quiz were 15, 38, 39, 20, 39, 22, 12. What is the range of the scores?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 27,
       "accepted": [
-        "10"
+        "27"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 39,
+          "note": "This is the greatest value, not the range."
+        },
+        {
+          "value": 22,
+          "note": "This is the median, not the range."
+        },
+        {
+          "value": 51,
+          "note": "Subtract the least from the greatest; don't add."
+        },
+        {
+          "value": 26.428571428571427,
+          "note": "This is the mean, not the range."
+        }
+      ]
     },
-    "explanation": "50 ÷ 5 = 10.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "grid-in",
-      "family:st_gridin"
-    ],
-    "answer_verification": "val=10"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0025",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 15 responses, Group B: 17). Which group's data has the greater standard deviation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Group B, because it has more responses at a single value.",
-        "rationale": "A tall peak at the center indicates less spread."
-      },
-      {
-        "id": "B",
-        "text": "The groups have the same standard deviation, because they have the same values.",
-        "rationale": "The frequencies differ, so the spreads differ."
-      },
-      {
-        "id": "C",
-        "text": "Group A, because its responses are spread farther from the center.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Group B, because its responses cluster near the center.",
-        "rationale": "Clustering near the center means a SMALLER standard deviation."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Group A has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "table",
-      "standard-deviation",
-      "family:st_compare_tables"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Number of responses by value",
-        "headers": [
-          "Value",
-          "Group A",
-          "Group B"
-        ],
-        "rows": [
-          [
-            "1",
-            "5",
-            "0"
-          ],
-          [
-            "2",
-            "2",
-            "3"
-          ],
-          [
-            "3",
-            "1",
-            "10"
-          ],
-          [
-            "4",
-            "2",
-            "3"
-          ],
-          [
-            "5",
-            "5",
-            "1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "wide=A"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0026",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "What is the mean (average) of the data set 8, 24, 15, 5, 13?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "19",
-        "rationale": "This is the range, not the mean."
-      },
-      {
-        "id": "B",
-        "text": "65",
-        "rationale": "This is the sum; divide by the count."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "14",
-        "rationale": "Recheck the sum before dividing."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Mean = sum ÷ count = 65 ÷ 5 = 13.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_center_list"
-    ],
-    "answer_verification": "mean=13"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0027",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "What is the mean of the data set 14, 19, 20, 20, 27?",
-    "answer": {
-      "type": "numeric",
-      "value": 20,
-      "accepted": [
-        "20"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "100 ÷ 5 = 20.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "grid-in",
-      "family:st_gridin"
-    ],
-    "answer_verification": "val=20"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0028",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the range of the data set 17, 22, 36, 16, 24, 41, 25?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "41",
-        "rationale": "This is the greatest value, not the range."
-      },
-      {
-        "id": "B",
-        "text": "25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "24",
-        "rationale": "This is the median, not the range."
-      },
-      {
-        "id": "D",
-        "text": "181/7",
-        "rationale": "This is the mean, not the range."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Range = greatest − least = 41 − 16 = 25.",
+    "explanation": "Range = greatest − least = 39 − 12 = 27.",
     "estimated_time_seconds": 65,
     "tags": [
       "statistics",
       "range",
-      "family:st_spread"
-    ],
-    "answer_verification": "range=25"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0029",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of the data set 4, 13, 17, 29, 37 is 20. If 6 is added to every value, what is the new mean?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "26",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "120",
-        "rationale": "The values are shifted, not multiplied."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "The mean shifts by the same amount as the data."
-      },
-      {
-        "id": "D",
-        "text": "106/5",
-        "rationale": "Every value increases by 6, so the mean does too (not by 6/5)."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Adding 6 to every value adds 6 to the mean: 20 + 6 = 26.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
-    ],
-    "answer_verification": "val=26"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0030",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data about children. How many children are represented in the table in total?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "That is one frequency, not the total."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Add the frequencies, not the values."
-      },
-      {
-        "id": "C",
-        "text": "62",
-        "rationale": "That is the total of all the values, not the number of children."
-      },
-      {
-        "id": "D",
-        "text": "26",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Add the frequencies: 7 + 6 + 9 + 4 = 26.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "table",
-      "family:st_frequency_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Siblings",
-          "Number of children"
-        ],
-        "rows": [
-          [
-            "1",
-            "7"
-          ],
-          [
-            "2",
-            "6"
-          ],
-          [
-            "3",
-            "9"
-          ],
-          [
-            "4",
-            "4"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=26"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0031",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The ages of 5 volunteers are 9, 13, 25, 12, 16. What is the median age?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "The median is the middle value of the ordered data, not the smallest."
-      },
-      {
-        "id": "B",
-        "text": "13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "16",
-        "rationale": "This is the range, not the median."
-      },
-      {
-        "id": "D",
-        "text": "15",
-        "rationale": "This is the mean, not the median."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Order the data: 9, 12, 13, 16, 25. The middle value is 13.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "statistics",
-      "median",
-      "family:st_center_list"
-    ],
-    "answer_verification": "median=13"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0032",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The mean of four numbers is 9. Three of the numbers are 7, 16, 7. What is the fourth number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "30",
-        "rationale": "That is the sum of the three known numbers."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "36",
-        "rationale": "That is the total of all four; subtract the three shown."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "That is the mean itself, not the missing number."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The four numbers total 9×4 = 36; 36 − 30 = 6.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_missing_value"
-    ],
-    "answer_verification": "missing=6"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0033",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the first quartile of the data set 8, 10, 54, 14, 41, 53, 9, 9?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "That is the median (second quartile)."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "That is the minimum/maximum, not a quartile."
-      },
-      {
-        "id": "D",
-        "text": "47",
-        "rationale": "That is the third quartile."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Order the data: 8, 9, 9, 10, 14, 41, 53, 54. The median is 12; the first quartile is the median of the lower half: 9.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "quartiles",
-      "family:st_quartiles"
-    ],
-    "answer_verification": "q1=9,q3=47"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0034",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The daily high temperatures, in °F, over 5 days were 6, 6, 5, 25, 2. What was the median high temperature?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "The median is the middle value of the ordered data, not the smallest."
-      },
-      {
-        "id": "C",
-        "text": "23",
-        "rationale": "This is the range, not the median."
-      },
-      {
-        "id": "D",
-        "text": "44/5",
-        "rationale": "This is the mean, not the median."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Order the data: 2, 5, 6, 6, 25. The middle value is 6.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "statistics",
-      "median",
-      "family:st_center_list"
-    ],
-    "answer_verification": "median=6"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0035",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the first quartile of the data set 46, 14, 53, 27, 27, 29, 14, 42?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "41/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "14",
-        "rationale": "That is the minimum/maximum, not a quartile."
-      },
-      {
-        "id": "C",
-        "text": "44",
-        "rationale": "That is the third quartile."
-      },
-      {
-        "id": "D",
-        "text": "28",
-        "rationale": "That is the median (second quartile)."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Order the data: 14, 14, 27, 27, 29, 42, 46, 53. The median is 28; the first quartile is the median of the lower half: 41/2.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "quartiles",
-      "family:st_quartiles"
-    ],
-    "answer_verification": "q1=41/2,q3=44"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0036",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 16 responses, Group B: 14). Which group's data has the greater standard deviation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Group B, because it has more responses at a single value.",
-        "rationale": "A tall peak at the center indicates less spread."
-      },
-      {
-        "id": "B",
-        "text": "Group B, because its responses cluster near the center.",
-        "rationale": "Clustering near the center means a SMALLER standard deviation."
-      },
-      {
-        "id": "C",
-        "text": "Group A, because its responses are spread farther from the center.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "The groups have the same standard deviation, because they have the same values.",
-        "rationale": "The frequencies differ, so the spreads differ."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Group A has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "table",
-      "standard-deviation",
-      "family:st_compare_tables"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Number of responses by value",
-        "headers": [
-          "Value",
-          "Group A",
-          "Group B"
-        ],
-        "rows": [
-          [
-            "1",
-            "4",
-            "0"
-          ],
-          [
-            "2",
-            "1",
-            "4"
-          ],
-          [
-            "3",
-            "1",
-            "8"
-          ],
-          [
-            "4",
-            "3",
-            "2"
-          ],
-          [
-            "5",
-            "7",
-            "0"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "wide=A"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0037",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the first quartile of the data set 9, 37, 54, 7, 22, 55, 34, 37?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "71/2",
-        "rationale": "That is the median (second quartile)."
-      },
-      {
-        "id": "B",
-        "text": "31/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "That is the minimum/maximum, not a quartile."
-      },
-      {
-        "id": "D",
-        "text": "91/2",
-        "rationale": "That is the third quartile."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Order the data: 7, 9, 22, 34, 37, 37, 54, 55. The median is 71/2; the first quartile is the median of the lower half: 31/2.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "quartiles",
-      "family:st_quartiles"
-    ],
-    "answer_verification": "q1=31/2,q3=91/2"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0038",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the first quartile of the data set 24, 36, 55, 28, 56, 18, 14, 12?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "91/2",
-        "rationale": "That is the third quartile."
-      },
-      {
-        "id": "C",
-        "text": "26",
-        "rationale": "That is the median (second quartile)."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "That is the minimum/maximum, not a quartile."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Order the data: 12, 14, 18, 24, 28, 36, 55, 56. The median is 26; the first quartile is the median of the lower half: 16.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "quartiles",
-      "family:st_quartiles"
-    ],
-    "answer_verification": "q1=16,q3=91/2"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0039",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 22 responses, Group B: 16). Which group's data has the greater standard deviation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Group B, because its responses cluster near the center.",
-        "rationale": "Clustering near the center means a SMALLER standard deviation."
-      },
-      {
-        "id": "B",
-        "text": "The groups have the same standard deviation, because they have the same values.",
-        "rationale": "The frequencies differ, so the spreads differ."
-      },
-      {
-        "id": "C",
-        "text": "Group B, because it has more responses at a single value.",
-        "rationale": "A tall peak at the center indicates less spread."
-      },
-      {
-        "id": "D",
-        "text": "Group A, because its responses are spread farther from the center.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Group A has many responses at the extreme values and few in the middle, so its spread (standard deviation) is larger.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "table",
-      "standard-deviation",
-      "family:st_compare_tables"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Number of responses by value",
-        "headers": [
-          "Value",
-          "Group A",
-          "Group B"
-        ],
-        "rows": [
-          [
-            "1",
-            "8",
-            "1"
-          ],
-          [
-            "2",
-            "2",
-            "4"
-          ],
-          [
-            "3",
-            "2",
-            "7"
-          ],
-          [
-            "4",
-            "2",
-            "3"
-          ],
-          [
-            "5",
-            "8",
-            "1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "wide=A"
-  },
-  {
-    "question_id": "psat-math-statistics-easy-b0040",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "What is the mean of the data set 8, 21, 5, 24, 27?",
-    "answer": {
-      "type": "numeric",
-      "value": 17,
-      "accepted": [
-        "17"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "85 ÷ 5 = 17.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
       "grid-in",
-      "family:st_gridin"
+      "family:ty_st_spread"
     ],
-    "answer_verification": "val=17"
+    "answer_verification": "range=27"
   }
 ]

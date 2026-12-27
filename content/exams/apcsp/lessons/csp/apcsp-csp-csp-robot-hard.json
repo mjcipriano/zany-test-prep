@@ -28,6 +28,25 @@
         ]
       },
       {
+        "title": "Plan: write the square and the direction",
+        "body": "After every command, write two things: the square (row, column) and the way the robot faces. A turn changes only the direction, and a move changes only the square. In a loop, test the condition again on each pass, from the square where the robot is now.",
+        "key_points": [
+          "Left and right are the robot's own. When it faces down, its left is on your right.",
+          "Clockwise: up, right, down, left. ROTATE_RIGHT goes one step on, ROTATE_LEFT one step back.",
+          "To repair a program, draw a path that reaches the goal, then compare it with the code part by part.",
+          "Trap: a move into a blocked square or off the grid ends the program. Later lines do not run."
+        ]
+      },
+      {
+        "title": "Worked example: stop at the wall, then turn",
+        "body": "A grid has 4 rows, numbered from the top, and 5 columns, numbered from the left. Only row 2, column 4 is blocked. The robot is in row 2, column 1, facing right. Where does it end?\n\nREPEAT UNTIL(NOT CAN_MOVE(forward))\n{\n   MOVE_FORWARD()\n}\nROTATE_RIGHT()\nMOVE_FORWARD()\nMOVE_FORWARD()\nROTATE_LEFT()\nMOVE_FORWARD()",
+        "key_points": [
+          "Sketch the grid and mark the blocked square.",
+          "The loop stops because of the blocked square, not at the edge."
+        ],
+        "worked_example": "1. The robot moves to column 2, then column 3. Column 4 is blocked, so the loop ends in row 2, column 3.\n2. ROTATE_RIGHT: from facing right to facing down.\n3. Two moves down: row 4, column 3.\n4. ROTATE_LEFT: from facing down to facing right. One move: row 4, column 4.\nCheck: it made 2 + 2 + 1 = 5 moves. From row 2, column 1 to row 4, column 4 is 2 down and 3 right, also 5."
+      },
+      {
         "title": "Worked example",
         "body": "A robot facing right runs REPEAT 2 TIMES { MOVE_FORWARD() }, ROTATE_LEFT(), MOVE_FORWARD(). It goes two squares right, turns to face up, and goes one square up.",
         "key_points": [

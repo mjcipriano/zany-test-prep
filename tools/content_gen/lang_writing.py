@@ -179,7 +179,7 @@ _d("easy", "Phone-Free Lunch", """
 ])
 
 _d("medium", "When the Paper Closed", """
-(1) When the Harlow Courier closed in 2019, the town lost more than a newspaper. (2) It lost the only reporter who attended every meeting of the water board. (3) Within two years, water rates rose three times. (4) Few residents knew until the bills arrived. (5) Some argue that social media has replaced local papers. (6) Anyone can post what happens at a meeting. (7) Posting is not reporting. (8) A reporter is paid to sit through the dull meetings as well as the angry ones and to ask who benefits. (9) Newspapers also print comics and crossword puzzles. (10) Towns should treat local news as a public service, like a library.
+(1) When the Harlow Courier closed in 2019, the town lost more than a newspaper. (2) It lost the only reporter who attended every meeting of the water board. (3) Within two years, water rates went up three separate times. (4) Few residents knew until the bills arrived. (5) Some argue that social media has replaced local papers. (6) Anyone can post what happens at a meeting. (7) Posting is not reporting. (8) A reporter is paid to sit through the dull meetings as well as the angry ones and to ask who benefits. (9) Newspapers also print comics and crossword puzzles. (10) Towns should treat local news as a public service, like a library.
 """, [
     ("evi", "The writer wants to add evidence after sentence 4 showing that the lack of coverage had a cost. Which sentence does this best?",
      "The third increase passed at a meeting attended by two members of the public.",
@@ -230,10 +230,10 @@ _d("medium", "When the Paper Closed", """
       "deleted, because it repeats sentence 2"],
      "“Posting is not reporting” needs sentence 8 to say what reporting is."),
     ("rev", "Which is the most effective way to combine sentences 3 and 4?",
-     "Within two years, water rates rose three times, and few residents knew until the bills arrived.",
-     ["Within two years, water rates rose three times, few residents knew until the bills arrived.",
-      "Water rates, which few residents knew until the bills arrived, rose three times within two years.",
-      "Because few residents knew until the bills arrived, water rates rose three times within two years."],
+     "Within two years, water rates went up three separate times, and few residents knew until the bills arrived.",
+     ["Within two years, water rates went up three separate times, few residents knew until the bills arrived.",
+      "Water rates, which few residents knew until the bills arrived, went up three separate times within two years.",
+      "Because few residents knew until the bills arrived, water rates went up three separate times within two years."],
      "The others are a comma splice, a garbled clause and a false statement of cause."),
     ("rev", "The writer is considering expanding sentence 7 (“Posting is not reporting”). Which is the best reason to leave it short?",
      "Its brevity gives weight to the distinction on which the argument depends.",
@@ -300,12 +300,12 @@ _d("medium", "Shade on Mercer Avenue", """
       "The city council meets again next month, and trees are one of several items on its agenda.",
       "Air conditioning was invented in 1902."],
      "It goes back to the hot pavement of sentence 1 and shows it changed."),
-    ("org", "The writer is considering moving sentence 8 so that it follows sentence 5. Should the writer do this?",
-     "Yes, because the delay is part of the critics' case and should come before the writer's reply.",
-     ["Yes, because it describes Mercer Avenue.",
-      "No, because it is the paragraph's thesis and belongs just before the final sentence, where it is now.",
-      "No, because it supports sentence 2."],
-     "As it stands, the objection arrives after the reply and just before the conclusion, where it undercuts it."),
+    ("org", "The writer is considering moving sentence 8 so that it follows sentence 2. Should the writer do this?",
+     "No, because the delay matters only once planting trees has been proposed.",
+     ["Yes, because the delay explains why Linden Street is cooler.",
+      "Yes, because sentence 8 is about trees and should stand beside sentence 3.",
+      "No, because the delay is the main claim of the paragraph and should come near the end."],
+     "The plan to plant trees first appears in sentence 4. Before that, a reader could not tell why ten years is a problem."),
     ("rev", "Which is the most effective way to combine sentences 1 and 2?",
      "On a July afternoon, the pavement on Mercer Avenue can reach 140 degrees, while two blocks away, under the oaks on Linden Street, the sidewalk is thirty degrees cooler.",
      ["On a July afternoon, the pavement on Mercer Avenue can reach 140 degrees, two blocks away, under the oaks on Linden Street, the sidewalk is thirty degrees cooler.",

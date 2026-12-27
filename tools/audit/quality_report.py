@@ -2,6 +2,8 @@
 """Quality report over the shipped bundles: answer tells, tier spread, repetition.
 
     python tools/audit/quality_report.py [--exam ID ...] [--detail]
+    python tools/audit/quality_report.py --tells              cues per skill
+    python tools/audit/quality_report.py --families [--all]   length cues per question family
 
 What it measures, per exam:
 
@@ -27,13 +29,16 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import exam_files  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLES = ROOT / "assets" / "content"
 ABSOLUTE = re.compile(r"\b(always|never|only|all|none|every|must|cannot|impossible|no one)\b", re.I)
 
 
 def load(exam):
-    return json.loads((BUNDLES / f"{exam}.bundle.json").read_text(encoding="utf-8"))["questions"]
+    return exam_files.load(exam, BUNDLES)["questions"]
 
 
 def exams():
@@ -178,12 +183,68 @@ def tells(exam, min_n=30):
     return out
 
 
+SHOWN = re.compile(r"\[([^\]]*)\]")
+
+
+def option_texts(q):
+    """The options as the student weighs them. On the ACT's revision items "NO CHANGE"
+    stands for the bracketed wording, so its length is that wording's length."""
+    texts = {c["id"]: c["text"] for c in q["choices"]}
+    if "act-no-change" in (q.get("tags") or []):
+        shown = SHOWN.search(q["prompt"])
+        if shown:
+            texts = {i: shown.group(1) if t == "NO CHANGE" else t for i, t in texts.items()}
+    return texts
+
+
+def family_of(q):
+    """The generator family of a question, or its skill in brackets for hand-written pools."""
+    return next((t[len("family:"):] for t in q.get("tags") or [] if t.startswith("family:")), f"[{q['skill']}]")
+
+
+def length_tells(questions):
+    """family -> {n, skill, shortest, longest}: the share of questions whose right answer is
+    strictly shorter (longer) than every other option. An exam-wide or skill-wide average
+    hides a family: "its" beside "it's / their / they're" was the shortest option in 7 of
+    10 questions of one family while the exam's own rate was 0.27. A fair share is about
+    1 divided by the number of options."""
+    rows = {}
+    for q in questions:
+        if not q.get("choices"):
+            continue
+        texts = option_texts(q)
+        size = len(texts.pop(q["correct_choice"]))
+        others = [len(t) for t in texts.values()]
+        r = rows.setdefault(family_of(q), {"n": 0, "skill": q["skill"], "shortest": 0, "longest": 0})
+        r["n"] += 1
+        r["shortest"] += size < min(others)
+        r["longest"] += size > max(others)
+    for r in rows.values():
+        r["shortest"] /= r["n"]
+        r["longest"] /= r["n"]
+    return rows
+
+
+def family_tells(exam, min_n=25):
+    return {f: r for f, r in length_tells(load(exam)).items() if r["n"] >= min_n}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--exam", action="append")
     ap.add_argument("--detail", action="store_true")
     ap.add_argument("--tells", action="store_true", help="length, numeric-rank and catch-all cues per skill")
+    ap.add_argument("--families", action="store_true", help="shortest and longest rates of the right answer per family")
+    ap.add_argument("--all", action="store_true", help="with --families: every family, not only those above 0.33")
     args = ap.parse_args(argv)
+    if args.families:
+        for exam in args.exam or exams():
+            for fam, t in sorted(family_tells(exam).items(), key=lambda kv: (kv[1]["skill"], kv[0])):
+                high = " ".join(k.upper() for k in ("shortest", "longest") if t[k] > 0.33)
+                if high or args.all:
+                    print(f"{exam:11} {t['skill']:30} {fam:28} n={t['n']:5} shortest={t['shortest']:.2f} "
+                          f"longest={t['longest']:.2f} {high}")
+        return 0
     if args.tells:
         for exam in args.exam or exams():
             for key, t in sorted(tells(exam).items()):

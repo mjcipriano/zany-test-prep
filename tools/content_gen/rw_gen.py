@@ -20,7 +20,9 @@ Reading-comprehension items live in passages.py.
 from __future__ import annotations
 
 import random
+from itertools import combinations
 
+from . import util
 from .util import mc, shuffle_with_correct
 
 NAMES = ["Maya", "Liam", "Aria", "Noah", "Priya", "Diego", "Ivy", "Omar",
@@ -82,11 +84,51 @@ def family(fill_in: bool, small_space: bool = False):
     return deco
 
 
+def by_length(rng, right, must, pool, n=None):
+    """Choose the wrong options so that the length of the right one says nothing.
+
+    ``must`` (the trap the question is about) is always offered; the rest come from
+    ``pool``. Every choice of the rest makes the right answer the shortest option, the
+    longest one, or neither; the outcome is drawn first, in the proportions 1 : 1 : 2
+    that chance gives four options, from the outcomes this question allows, and then one
+    of the choices that gives it. Both lists hold (text, rationale) pairs; a pool entry may
+    carry a third item, the name of its idea, and two wordings of one idea are never
+    offered together. Write the pool with options shorter *and* longer than the right
+    answer, all of them plainly wrong.
+    """
+    n = (util.OPTION_COUNT - 1) if n is None else n
+    seen = {right.strip()}
+    keep, spare = [], []
+    idea = {}
+    for source, out in ((must, keep), (pool, spare)):
+        for text, why, *name in source:
+            if text.strip() not in seen:
+                seen.add(text.strip())
+                out.append((text, why))
+                idea[text] = name[0] if name else text
+    need = min(n - len(keep), len({idea[t] for t, _ in spare}))
+    if need <= 0:
+        return keep
+    outcomes = {"shortest": [], "longest": [], "neither": []}
+    for rest in combinations(spare, need):
+        if len({idea[t] for t, _ in rest}) < need:
+            continue
+        lens = [len(t) for t, _ in (*keep, *rest)]
+        outcomes["shortest" if len(right) < min(lens) else
+                 "longest" if len(right) > max(lens) else "neither"].append(rest)
+    names = [k for k, v in outcomes.items() if v]
+    outcome = rng.choices(names, weights=[2 if k == "neither" else 1 for k in names])[0]
+    return keep + list(rng.choice(outcomes[outcome]))
+
+
 def build(rng, prompt, correct, distractors, *, subskill, explanation, tags,
-          est=45, qtype="grammar_editing", stimulus=None):
+          est=45, qtype="grammar_editing", stimulus=None, pool=()):
     """Shuffle (correct, rationale) with [(text, rationale)...] into an MC body.
     Distractors that duplicate the key or each other are dropped (the family
-    pools are written so at least three survive)."""
+    pools are written so at least three survive). With a ``pool``, ``distractors``
+    are always offered and the rest are drawn from the pool by ``by_length``."""
+    if pool:
+        distractors = by_length(rng, correct[0], distractors, pool)
     seen = {correct[0].strip()}
     clean = []
     for t, r in distractors:
@@ -113,17 +155,31 @@ def dispatch(table, rng, difficulty):
 # Verb forms: (singular, plural, past, -ing, tail) split by subject category so
 # the sentences stay plausible (people vs. things).
 _SVA_VERBS_T = [
-    ("requires", "require", "required", "requiring", "careful handling"),
+    ("requires", "require", "required", "requiring", "careful attention"),
     ("remains", "remain", "remained", "remaining", "a subject of debate"),
     ("appears", "appear", "appeared", "appearing", "in the final report"),
     ("reflects", "reflect", "reflected", "reflecting", "decades of change"),
     ("attracts", "attract", "attracted", "attracting", "attention every year"),
-    ("belongs", "belong", "belonged", "belonging", "to the city archive"),
-    ("seems", "seem", "seemed", "seeming", "surprisingly fragile"),
-    ("suggests", "suggest", "suggested", "suggesting", "a different explanation"),
+    ("belongs", "belong", "belonged", "belonging", "to the county"),
+    ("seems", "seem", "seemed", "seeming", "surprisingly plain"),
+    ("matches", "match", "matched", "matching", "the old description"),
     ("needs", "need", "needed", "needing", "a second look"),
     ("deserves", "deserve", "deserved", "deserving", "closer study"),
 ]
+# Things that cannot be handled, owned or matched with a description (a price, a history).
+_SVA_ABSTRACT = ("The sound of", "The price of", "The flavor of", "The history of", "The ingredients in", "The results of",
+                 "The list of", "The set of")
+
+
+def _sva_verb(rng, cat, subj=""):
+    """A verb that makes sense for a person, a thing or an abstract subject."""
+    if cat == "p":
+        return rng.choice(_SVA_VERBS_P)
+    if subj.startswith(_SVA_ABSTRACT):
+        return rng.choice([v for v in _SVA_VERBS_T if v[0] not in ("belongs", "seems", "matches")])
+    return rng.choice(_SVA_VERBS_T)
+
+
 _SVA_VERBS_P = [
     ("arrives", "arrive", "arrived", "arriving", "before the deadline"),
     ("works", "work", "worked", "working", "late during the festival"),
@@ -170,60 +226,99 @@ _SVA_INTER_HARD = [
     "much to the surprise of the visiting inspectors",
     "together with the notes that accompanied the original donation",
 ]
+_SVA_INTER_HARD_P = [           # ... and for people
+    "together with a colleague from the coast",
+    "unlike the visitors who came the week before",
+    "despite what the newspaper had predicted",
+    "along with two assistants from the main office",
+    "much to the surprise of the visiting inspectors",
+]
+# Past participles that differ from the simple past (the verb rows carry the past only).
+_PP = {"spoke": "spoken", "drew": "drawn", "grew": "grown", "began": "begun", "fell": "fallen",
+       "took": "taken", "became": "become"}
+# Verbs that name a state: "is belonging" is wrong for two reasons, so it is not offered.
+_STATIVE = {"belong", "seem", "need", "deserve", "prefer", "appear", "remain", "hold", "include", "require",
+            "own", "contain"}
 
 
-def _ing(verb_phrase: str) -> str:
-    """-ing form of the first word of a plural-form verb phrase ('take' -> 'taking')."""
-    w = verb_phrase.split()[0]
-    if w in ("are", "were", "have", "has", "is", "was"):
-        return "being"
-    if w.endswith("ie"):
-        return w[:-2] + "ying"
-    if w.endswith("e") and not w.endswith("ee"):
-        return w[:-1] + "ing"
-    if len(w) > 2 and w[-1] in "tnpgm" and w[-2] in "aeiou" and w[-3] not in "aeiou" and w not in ("open",):
-        return w + w[-1] + "ing"
-    return w + "ing"
+def _be_opts(rng, plural, forms=("simple", "past", "perfect"), tense=None):
+    """The verb 'be' for a subject of known number: (correct, must, pool, right).
 
-
-def _sva_opts(plural, verbs, hard_tense=False):
-    sing, plur, past, ing, tail = verbs
-    right, wrong = (plur, sing) if plural else (sing, plur)
-    num = "plural" if plural else "singular"
-    anti = "singular" if plural else "plural"
-    if hard_tense:
-        aux_r, aux_w = ("have", "has") if plural else ("has", "have")
-        pp = past
-        correct = (f"{aux_r} {pp}", f"Correct. The subject is {num}, and 'since' marks a period that "
-                   f"reaches the present, which calls for the present perfect: '{aux_r} {pp}'.")
-        ds = [(f"{aux_w} {pp}", f"Agreement error: '{aux_w}' is {anti}, but the subject is {num}."),
-              (past, "'Since' describes a period reaching to the present, which needs the "
-                     "present perfect, not the simple past."),
-              (f"{aux_w} been {ing}", f"'{aux_w}' is {anti}, so this form does not agree with the "
-                                       f"{num} subject.")]
-        return correct, ds, f"{aux_r} {pp}"
+    The finite wrong options all have the other number, so none of them fits in any
+    tense. With ``tense`` ("past") the sentence names a past time, and a present form of
+    the right number is wrong as well."""
+    table = {"simple": ("is", "are"), "past": ("was", "were"), "perfect": ("has been", "have been")}
+    num, anti = ("plural", "singular") if plural else ("singular", "plural")
+    # 'is' is the shortest verb there is, so it is right a little less often than the other forms
+    form = "past" if tense == "past" else rng.choices(
+        forms, weights=[1 if f == "simple" and not plural else 2 for f in forms])[0]
+    right, wrong = table[form][plural], table[form][not plural]
     correct = (right, f"Correct. The subject is {num}, so the verb must be '{right}'.")
-    ds = [(wrong, f"Agreement error: '{wrong}' is {anti}, but the true subject is {num}. "
-                  "Ignore the words between the subject and the verb."),
-          (ing, "An -ing form alone cannot serve as the main verb of the sentence."),
-          (f"to {plur}" if plur != "are" else "to be",
-           "An infinitive cannot serve as the main verb here.")]
-    return correct, ds, right
+    must = [(wrong, f"Agreement error: '{wrong}' is {anti}, but the subject is {num}.")]
+    pool = [(table[f][not plural], f"Agreement error: '{table[f][not plural]}' is {anti}, but the subject is {num}.")
+            for f in table if f != form]
+    pool += [("being", "'being' cannot stand alone as the main verb."),
+             ("to be", "An infinitive cannot serve as the main verb."),
+             ("having been", "'having been' has no helping verb that could make it the main verb.")]
+    if tense == "past":
+        now = table["simple"][plural]
+        pool.append((now, f"'{now}' agrees with the subject, but the sentence describes a past time."))
+    return correct, must, pool, right
+
+
+def _sva_opts(rng, plural, verbs, perfect=None, since=False):
+    """Options for a verb whose subject has a known number: (correct, must, pool, right).
+
+    The right form is the simple present or the present perfect; the wrong ones have the
+    other number or are not finite, so no wrong option fits in any tense. ``since``: the
+    sentence has a 'since ...' phrase, which rules out the simple past and present too."""
+    sing, plur, past, ing = verbs[:4]
+    if sing == "is":
+        return _be_opts(rng, plural, forms=("simple", "past"))
+    pp = _PP.get(past, past)
+    num, anti = ("plural", "singular") if plural else ("singular", "plural")
+    aux_r, aux_w = ("have", "has") if plural else ("has", "have")
+    be_w = "is" if plural else "are"
+    right_s, wrong_s = (plur, sing) if plural else (sing, plur)
+    if perfect is None:                 # the plural simple form is the shortest there is: use it a little less often
+        perfect = rng.random() < (0.65 if plural else 0.4)
+    clash = f"Agreement error: '{{}}' is {anti}, but the subject is {num}."
+    finite = {"simple": (wrong_s, clash.format(wrong_s)),
+              "perfect": (f"{aux_w} {pp}", clash.format(aux_w))}
+    pool = [(ing, "An -ing form alone cannot serve as the main verb of the sentence."),
+            (f"to {plur}", "An infinitive cannot serve as the main verb here."),
+            (f"having {pp}", "'having' plus a participle cannot serve as the main verb.")]
+    if plur not in _STATIVE:
+        pool.append((f"{be_w} {ing}", clash.format(be_w)))
+    if perfect or since:
+        right = f"{aux_r} {pp}"
+        must, pool = [finite["perfect"]], pool + [finite["simple"]]
+        why = f"Correct. The subject is {num}, so the verb must be '{right}'."
+        if since:
+            why = (f"Correct. The subject is {num}, and 'since' marks a period that reaches the present, "
+                   f"which calls for the present perfect: '{right}'.")
+            pool += [(past, "'Since' describes a period reaching to the present, which needs the "
+                            "present perfect, not the simple past.")]
+    else:
+        right = right_s
+        must, pool = [finite["simple"]], pool + [finite["perfect"]]
+        why = f"Correct. The subject is {num}, so the verb must be '{right}'."
+    return (right, why), must, pool, right
 
 
 @family(fill_in=True)
 def sva_of_phrase(rng, difficulty):
     """Head noun + 'of' phrase whose nearer noun has the opposite number."""
     subj, plural, cat = rng.choice(_SVA_OF)
-    verbs = rng.choice(_SVA_VERBS_P if cat == "p" else _SVA_VERBS_T)
+    verbs = _sva_verb(rng, cat, subj)
     hard = difficulty == "hard"
     if difficulty == "easy":
         mid = ""
     elif difficulty == "medium":
         mid = ", " + rng.choice(_SVA_INTER_MED) + ","
     else:
-        mid = ", " + rng.choice(_SVA_INTER_HARD) + ","
-    correct, ds, right = _sva_opts(plural, verbs, hard_tense=hard)
+        mid = ", " + rng.choice(_SVA_INTER_HARD_P if cat == "p" else _SVA_INTER_HARD) + ","
+    correct, ds, pool, right = _sva_opts(rng, plural, verbs, since=hard)
     tail = verbs[4]
     if hard:
         # 'since' only: with 'for several years' the simple past offered among the options is
@@ -231,7 +326,7 @@ def sva_of_phrase(rng, difficulty):
         tail = tail + " " + rng.choice(["since 2019", "since last spring", "since the renovation"])
     head = subj.split(" of ")[0] if " of " in subj else " ".join(subj.split()[:2])
     text = f"{subj}{mid} ___ {tail}."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds,
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
                  explanation=(f"The verb agrees with the head of the subject ('{head}'), "
                               f"not with the noun closest to it, so '{right}' is correct."),
@@ -253,10 +348,9 @@ def sva_compound(rng, difficulty):
     pairs = _SVA_PAIRS_P if cat == "p" else _SVA_PAIRS_T
     a, b = rng.choice(pairs)
     verbs = rng.choice(_SVA_VERBS_P if cat == "p" else _SVA_VERBS_T)
-    sing, plur, past, ing, tail = verbs
-    kinds = {"easy": ["and", "and", "or_near_plural"],
-             "medium": ["or_near_plural", "or_near_sing", "nor"],
-             "hard": ["as_well_as", "nor_sing", "or_near_sing"]}[difficulty]
+    kinds = {"easy": ["and", "and", "or_near_plural", "or_near_sing"],
+             "medium": ["or_near_plural", "or_near_sing", "nor", "with"],
+             "hard": ["as_well_as", "nor_sing", "or_near_sing", "nor"]}[difficulty]
     kind = rng.choice(kinds)
     if kind == "and":
         subj = f"{cap(a)} and {b}"
@@ -274,28 +368,36 @@ def sva_compound(rng, difficulty):
         subj = f"Neither {b} nor {a}"
         plural, rule = False, "with 'neither...nor' the verb agrees with the nearer subject, which is singular"
     else:
-        subj = f"{cap(a)}, as well as {b},"
-        plural, rule = False, ("'as well as' does not make a compound subject, so the verb "
-                               "agrees with the first subject, which is singular")
-    correct, ds, right = _sva_opts(plural, verbs)
-    text = f"{subj} ___ {tail}."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds,
+        link = "together with" if kind == "with" else "as well as"
+        first, second = (b, a) if rng.random() < 0.4 else (a, b)
+        subj = f"{cap(first)}, {link} {second},"
+        plural = first == b
+        rule = (f"'{link}' does not make a compound subject, so the verb "
+                f"agrees with the first subject, which is {'plural' if plural else 'singular'}")
+    correct, ds, pool, right = _sva_opts(rng, plural, verbs)
+    text = f"{subj} ___ {verbs[4]}."
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
                  explanation=f"Here {rule}, so '{right}' is correct.",
                  tags=["conventions", "agreement", "compound-subject"])
 
 
+# Left out on purpose because careful writers disagree about the verb: "neither of the" and
+# "either of the" (a plural verb is common after the plural noun), "none of the", and
+# "more than one of the". See docs/fact-checks/v320-grammar.md.
 _SVA_INDEF = {
     "easy": [("Each of the", True, False), ("Everyone among the", True, False),
              ("Every one of the", True, False), ("Several of the", True, True),
              ("Both of the", True, True), ("Many of the", True, True)],
-    "medium": [("Neither of the", True, False), ("Either of the", True, False),
-               ("One of the", True, False), ("Few of the", True, True),
+    "medium": [("Just one of the", True, False), ("Few of the", True, True),
+               ("One of the", True, False), ("A few of the", True, True),
                ("Each of the", True, False), ("Most of the", True, True)],
     "hard": [("A number of the", True, True), ("The number of", True, False),
-             ("Not one of the", True, False), ("More than one of the", True, False),
-             ("A majority of the", True, True), ("Each one of the", True, False)],
+             ("Not one of the", True, False), ("Only one of the", True, False),
+             ("A majority of the", True, True), ("Quite a few of the", True, True)],
 }
+
+
 _SVA_GROUPS_P = ["new employees", "visiting scholars", "student volunteers",
                  "festival musicians", "junior architects", "exchange students"]
 _SVA_GROUPS_T = ["proposals", "old manuscripts", "sample jars", "wooden bridges",
@@ -307,17 +409,17 @@ _SVA_INDEF_RULE = {
     "Several of the": "'several' is plural",
     "Both of the": "'both' is plural",
     "Many of the": "'many' is plural",
-    "Neither of the": "'neither' is singular",
-    "Either of the": "'either' is singular",
+    "Just one of the": "'one' is singular; the plural noun after 'of' is not the subject",
     "One of the": "'one' is singular; the plural noun after 'of' is not the subject",
     "Few of the": "'few' is plural",
+    "A few of the": "'a few' is plural",
     "Most of the": "'most' takes the number of the noun it refers to, which is plural here",
     "A number of the": "'a number of' means 'several' and is plural",
     "The number of": "'the number of' names a single quantity and is singular",
     "Not one of the": "'not one' is singular",
-    "More than one of the": "'more than one' is treated as singular",
+    "Only one of the": "'only one' is singular",
     "A majority of the": "'a majority of' takes the number of the following plural noun",
-    "Each one of the": "'each one' is singular",
+    "Quite a few of the": "'quite a few' means 'many' and is plural",
 }
 
 
@@ -325,53 +427,62 @@ _SVA_INDEF_RULE = {
 def sva_indefinite(rng, difficulty):
     """Indefinite pronouns and quantity phrases (each, several, a number of)."""
     quant, _, plural = rng.choice(_SVA_INDEF[difficulty])
-    cat = rng.choice(["p", "t"])
+    cat = "p" if quant.startswith("Everyone") else rng.choice(["p", "t"])
     group = rng.choice(_SVA_GROUPS_P if cat == "p" else _SVA_GROUPS_T)
     verbs = rng.choice(_SVA_VERBS_P if cat == "p" else _SVA_VERBS_T)
     if quant == "The number of":
-        verbs = rng.choice([("has grown", "have grown", "grew", "growing", "every year"),
+        verbs = rng.choice([("grows", "grow", "grew", "growing", "every year"),
                             ("surprises", "surprise", "surprised", "surprising", "the organizers"),
                             ("remains", "remain", "remained", "remaining", "small")])
-    correct, ds, right = _sva_opts(plural, verbs)
+    correct, ds, pool, right = _sva_opts(rng, plural, verbs)
     text = f"{quant} {group} ___ {verbs[4]}."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds,
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
                  explanation=f"Here {_SVA_INDEF_RULE[quant]}, so '{right}' is correct.",
                  tags=["conventions", "agreement", "indefinite-pronoun"])
 
 
+_STAND = ("stands", "stand", "stood", "standing")
+_LIE = ("lies", "lie", "lay", "lying")
+_SIT = ("sits", "sit", "sat", "sitting")
+_HANG = ("hangs", "hang", "hung", "hanging")
+_PP["lay"] = "lain"
 _SVA_INV = [
-    # (opening, noun phrase (after verb), plural, cat)
-    ("There", "several reasons for the delay", True, "t"),
-    ("There", "a simple reason for the delay", False, "t"),
-    ("There", "two entrances to the garden", True, "t"),
-    ("There", "only one entrance to the garden", False, "t"),
-    ("Here", "the keys to the storeroom", True, "t"),
-    ("Here", "the key to the storeroom", False, "t"),
-    ("There", "a long line outside the bakery", False, "t"),
-    ("There", "many ways to reach the summit", True, "t"),
-    ("There", "no shortage of volunteers", False, "t"),
-    ("There", "three candidates for the position", True, "p"),
-    ("Here", "the photographs from the expedition", True, "t"),
-    ("Here", "a map of the old quarry", False, "t"),
-    ("There", "a reason the bridge was closed", False, "t"),
-    ("There", "several errors in the first draft", True, "t"),
-    ("Across the valley", "the ruins of a stone mill", True, "t"),
-    ("Across the valley", "a single stone mill", False, "t"),
-    ("Inside the envelope", "two faded tickets", True, "t"),
-    ("Inside the envelope", "a single faded ticket", False, "t"),
-    ("Next to the fountain", "the statues of the founders", True, "t"),
-    ("Next to the fountain", "a statue of the founder", False, "t"),
-    ("Among the exhibits", "a rare map of the harbor", False, "t"),
-    ("Among the exhibits", "three maps of the harbor", True, "t"),
-    ("Beneath the floorboards", "a bundle of letters", False, "t"),
-    ("Beneath the floorboards", "dozens of letters", True, "t"),
-    ("At the end of the hallway", "the offices of the dean", True, "t"),
-    ("At the end of the hallway", "the office of the dean", False, "t"),
-    ("On the committee", "two former mayors", True, "p"),
-    ("On the committee", "a former mayor", False, "p"),
-    ("Behind the curtain", "the musicians", True, "p"),
-    ("Behind the curtain", "the conductor", False, "p"),
+    # (opening, noun phrase (after verb), plural, a verb of place or None for 'be' only)
+    ("There", "several reasons for the delay", True, None),
+    ("There", "a simple reason for the delay", False, None),
+    ("There", "two entrances to the garden", True, None),
+    ("There", "only one entrance to the garden", False, None),
+    ("Here", "the keys to the storeroom", True, None),
+    ("Here", "the key to the storeroom", False, None),
+    ("There", "a long line outside the bakery", False, None),
+    ("There", "many ways to reach the summit", True, None),
+    ("There", "no shortage of volunteers", False, None),
+    ("There", "three candidates for the position", True, None),
+    ("Here", "the photographs from the expedition", True, None),
+    ("Here", "a map of the old quarry", False, None),
+    ("There", "a reason the bridge is closed", False, None),
+    ("There", "several errors in the first draft", True, None),
+    ("Across the valley", "the ruins of a stone mill", True, _LIE),
+    ("Across the valley", "a single stone mill", False, _STAND),
+    ("Inside the envelope", "two faded tickets", True, None),
+    ("Inside the envelope", "a single faded ticket", False, None),
+    ("Next to the fountain", "the statues of the founders", True, _STAND),
+    ("Next to the fountain", "a statue of the founder", False, _STAND),
+    ("Among the exhibits", "a rare map of the harbor", False, None),
+    ("Among the exhibits", "three maps of the harbor", True, None),
+    ("Beneath the floorboards", "a bundle of letters", False, _LIE),
+    ("Beneath the floorboards", "dozens of letters", True, _LIE),
+    ("At the end of the hallway", "the offices of the dean", True, None),
+    ("At the end of the hallway", "the office of the dean", False, None),
+    ("On the committee", "two former mayors", True, _SIT),
+    ("On the committee", "a former mayor", False, _SIT),
+    ("Behind the curtain", "the musicians", True, _STAND),
+    ("Behind the curtain", "the conductor", False, _STAND),
+    ("Above the fireplace", "the portraits of two sea captains", True, _HANG),
+    ("Above the fireplace", "a portrait of the first owner", False, _HANG),
+    ("Along the harbor wall", "the nets of the morning crew", True, _HANG),
+    ("On the shelf by the window", "a row of glass jars", False, _SIT),
 ]
 
 
@@ -379,120 +490,147 @@ _SVA_INV = [
 def sva_inverted(rng, difficulty):
     """Inverted order: the subject follows the verb ('There ___ several...')."""
     pool = [x for x in _SVA_INV if (x[0] in ("There", "Here")) == (difficulty == "easy")]
-    opening, np_, plural, cat = rng.choice(pool)
-    tense = rng.choice(["present", "past"]) if difficulty == "hard" else "present"
-    if tense == "present":
-        right, wrong = ("are", "is") if plural else ("is", "are")
-        others = [("was" if plural else "were"), "being"]
-    else:
-        right, wrong = ("were", "was") if plural else ("was", "were")
-        others = [("is" if plural else "are"), "being"]
-        np_ = np_ + rng.choice([" at the time", " when the inspectors visited"])
+    opening, np_, plural, place = rng.choice(pool)
     num = "plural" if plural else "singular"
-    correct = (right, f"Correct. The subject comes after the verb and is {num}, so "
-                      f"'{right}' is needed.")
-    ds = [(wrong, f"Agreement error: the subject ('{np_.split(' of ')[0]}') is {num}."),
-          (others[0], "This form is the wrong tense for the sentence and does not match "
-                      "the subject's number."),
-          (others[1], "'being' cannot stand alone as the main verb.")]
+    if difficulty == "hard" and rng.random() < 0.5:
+        np_ = np_ + rng.choice([" at the time", " when the inspectors visited"])
+        correct, ds, more, right = _be_opts(rng, plural, tense="past")
+    elif place and rng.random() < 0.8:
+        correct, ds, more, right = _sva_opts(rng, plural, place, perfect=rng.random() < (0.5 if plural else 0.35))
+    elif opening in ("There", "Here"):
+        # "Here has been the key" is not English, and "is" is the shortest word there is
+        forms = ("simple",) if opening == "Here" else ("simple", "past", "perfect")
+        if "bridge is closed" in np_:
+            forms = ("simple",)
+        correct, ds, more, right = _be_opts(rng, plural, forms=forms)
+    else:
+        correct, ds, more, right = _be_opts(rng, plural, forms=("simple", "past"))
     text = f"{opening} ___ {np_}."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds,
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=more,
                  subskill="subject_verb_agreement",
                  explanation=(f"When a sentence opens with '{opening}', the subject follows "
                               f"the verb. That subject is {num}, so '{right}' is correct."),
                  tags=["conventions", "agreement", "inverted-order"])
 
 
-# (plural noun, relative pronoun, verb sing, verb plural, -ing, past participle, object, category)
+# (noun, relative pronoun, verb forms (singular, plural, past, -ing), past participle, object, category)
 _SVA_REL = [
-    ("researchers", "who", "oversees", "oversee", "overseeing", "overseen", "the study", "p"),
-    ("architects", "who", "designs", "design", "designing", "designed", "the plaza", "p"),
-    ("volunteers", "who", "runs", "run", "running", "run", "the shelter", "p"),
-    ("engineers", "who", "maintains", "maintain", "maintaining", "maintained", "the dam", "p"),
-    ("novels", "that", "describes", "describe", "describing", "described", "the harbor town", "t"),
-    ("bridges", "that", "spans", "span", "spanning", "spanned", "the river", "t"),
-    ("theories", "that", "explains", "explain", "explaining", "explained", "the data", "t"),
-    ("murals", "that", "decorates", "decorate", "decorating", "decorated", "the station", "t"),
+    ("researchers", "who", ("oversees", "oversee", "oversaw", "overseeing"), "the study", "p"),
+    ("architects", "who", ("designs", "design", "designed", "designing"), "the plazas", "p"),
+    ("volunteers", "who", ("runs", "run", "ran", "running"), "the shelter", "p"),
+    ("engineers", "who", ("maintains", "maintain", "maintained", "maintaining"), "the dam", "p"),
+    ("gardeners", "who", ("waters", "water", "watered", "watering"), "the rose beds", "p"),
+    ("novels", "that", ("describes", "describe", "described", "describing"), "the harbor town", "t"),
+    ("bridges", "that", ("spans", "span", "spanned", "spanning"), "the river", "t"),
+    ("theories", "that", ("explains", "explain", "explained", "explaining"), "the data", "t"),
+    ("murals", "that", ("decorates", "decorate", "decorated", "decorating"), "the station", "t"),
+    ("tunnels", "that", ("connects", "connect", "connected", "connecting"), "the two valleys", "t"),
 ]
+_PP.update({"oversaw": "overseen", "ran": "run"})
 
 
 @family(fill_in=True)
 def sva_relative(rng, difficulty):
-    """Relative clauses: 'one of the X who ___' (plural) vs 'the only one of the X who ___'."""
-    noun, rel, sing, plur, ing, pp, obj, cat = rng.choice(_SVA_REL)
-    name = rng.choice(NAMES)
-    lead = {"p": f"{name} is", "t": f"The {noun[:-1]} {name} chose is"}[cat]
-    form = rng.choice({"easy": ["plain"], "medium": ["one_of", "plain"],
-                       "hard": ["one_of", "only_one"]}[difficulty])
+    """Relative clauses: the verb agrees with the noun that 'who' or 'that' stands for.
+
+    'One of the X who ___' is left out: many careful writers use a singular verb there."""
+    nouns, rel, verbs, obj, cat = rng.choice(_SVA_REL)
+    noun = "theory" if nouns == "theories" else nouns[:-1]
+    name, other = rng.sample(NAMES, 2)
+    form = rng.choice({"easy": ["plain", "plural"], "medium": ["plain", "plural", "subject"],
+                       "hard": ["only_one", "subject", "the_one"]}[difficulty])
+    plural = form in ("plural", "subject")
+    rest = "."
     if form == "plain":
-        plural = False
-        text = f"{lead} the {noun[:-1]} {rel} ___ {obj}."
-        rule = f"the pronoun '{rel}' refers to the singular '{noun[:-1]}'"
-    elif form == "one_of":
-        plural = True
-        text = f"{lead} one of the {noun} {rel} ___ {obj}."
-        rule = (f"'{rel}' refers to the plural '{noun}' (several {noun} do this, and "
-                f"{name if cat == 'p' else 'this one'} is one of them)")
+        lead = f"{name} is the {noun}" if cat == "p" else f"{name} chose the {noun}"
+        rule = f"the pronoun '{rel}' refers to the singular '{noun}'"
+    elif form == "plural":
+        lead = f"{name} and {other} are the {nouns}" if cat == "p" else f"{name} chose the {nouns}"
+        rule = f"the pronoun '{rel}' refers to the plural '{nouns}'"
+    elif form == "subject":
+        lead = f"The {nouns}"
+        rest = f" include {name}." if cat == "p" else f" were {name}'s choice."
+        rule = f"the pronoun '{rel}' refers to the plural '{nouns}'"
+    elif form == "the_one":
+        lead = (f"Of all the {nouns} on the staff, {name} is the one" if cat == "p"
+                else f"Of the four {nouns} on the list, {name} chose the one")
+        rule = f"the pronoun '{rel}' refers to 'the one', not to the group named earlier, so it is singular"
     else:
-        plural = False
-        text = f"{lead} the only one of the {noun} {rel} ___ {obj}."
-        rule = (f"'the only one' makes '{rel}' refer to a single {noun[:-1]}, so the "
+        lead = (f"{name} is the only one of the {nouns}" if cat == "p"
+                else f"{name} chose the only one of the {nouns}")
+        rule = (f"'the only one' makes '{rel}' refer to a single {noun}, so the "
                 "verb is singular")
-    right, wrong = (plur, sing) if plural else (sing, plur)
-    num = "plural" if plural else "singular"
+    text = f"{lead} {rel} ___ {obj}{rest}"
+    correct, ds, pool, right = _sva_opts(rng, plural, verbs)
     correct = (right, f"Correct. In this clause {rule}, so '{right}' is required.")
-    ds = [(wrong, f"Agreement error: the verb's subject here is {num}."),
-          (ing, "An -ing form alone cannot serve as the verb of the clause."),
-          (f"having {pp}", "This participle phrase leaves the relative clause without a finite verb.")]
-    return build(rng, fill(text, conv_stem(rng)), correct, ds,
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
                  explanation=(f"Find what the relative pronoun stands for: {rule}. "
                               f"So '{right}' is correct."),
                  tags=["conventions", "agreement", "relative-clause"])
 
 
+# Groups that act as one body. "Faculty", "cast", "crew", "family" and "audience" are left
+# out: their members often act separately, and a plural verb is then standard too.
+
+
 _SVA_COLL = [("The committee", "p"), ("The jury", "p"), ("The orchestra", "p"),
-             ("The faculty", "p"), ("The audience", "p"), ("The crew", "p"),
-             ("The family", "p"), ("The board", "p"), ("The cast", "p")]
-_SVA_COLL_PH = ["of twelve members", "of forty musicians", "of retired judges",
+             ("The board", "p"), ("The council", "p"), ("The choir", "p"),
+             ("The company", "p"), ("The agency", "p"), ("The club", "p")]
+_SVA_COLL_PH = ["of twelve members", "of retired judges",
                 "of volunteers from three towns", "of young performers",
                 "of parents and teachers"]
+_SVA_COLL_FITS = {"The jury": ["of twelve members", "of volunteers from three towns"],
+                  "The orchestra": ["of forty musicians", "of young performers"],
+                  "The choir": ["of forty singers", "of young performers"],
+                  "The company": ["of forty employees", "with offices in three towns"],
+                  "The agency": ["with offices in three towns", "of forty employees"]}
 _SVA_FIELDS = ["Economics", "Physics", "Statistics", "Mathematics", "Linguistics",
                "Gymnastics"]
 _SVA_FIELD_TAILS = ["a demanding subject for first-year students",
                     "the department's most popular elective",
                     "offered only in the spring term"]
+_SVA_FIELD_TAILS_PL = ["demanding subjects for first-year students",
+                       "the department's most popular electives",
+                       "offered only in the spring term"]
 
 
 @family(fill_in=True)
 def sva_collective(rng, difficulty):
-    """Collective nouns and -ics subjects are singular; plural-looking bait."""
-    if difficulty == "easy":
-        subj, cat = rng.choice(_SVA_COLL)
-        verbs = rng.choice(_SVA_VERBS_P if cat == "p" else _SVA_VERBS_T)
+    """Collective nouns and -ics subjects are singular; 'the members of' one, or two
+    fields, are plural, so the singular verb is not right every time."""
+    subj, cat = rng.choice(_SVA_COLL)
+    noun = subj.split()[1]
+    verbs = rng.choice(_SVA_VERBS_P)
+    plural = rng.random() < 0.35
+    if plural and not (difficulty == "hard" and rng.random() < 0.5):
+        text_subj = f"The members of {low(subj)}" if difficulty == "easy" else \
+            f"The members of {low(subj)}, " + rng.choice(["according to the notice", "in most years", "as a rule"]) + ","
+        rule = f"the subject is the plural 'members'; '{noun}' is inside the phrase after 'of'"
+    elif plural:
+        one, two = rng.sample(_SVA_FIELDS, 2)
+        verbs = ("is", "are", "was", "being", rng.choice(_SVA_FIELD_TAILS_PL))
+        text_subj = f"{one} and {low(two)}"
+        rule = "two fields of study joined by 'and' form a plural subject"
+    elif difficulty == "easy":
         text_subj = subj
-        rule = f"a collective noun like '{subj.split()[1]}' acting as a unit is singular"
+        rule = f"a collective noun like '{noun}' acting as a unit is singular"
     elif difficulty == "medium":
-        subj, cat = rng.choice(_SVA_COLL)
-        verbs = rng.choice(_SVA_VERBS_P if cat == "p" else _SVA_VERBS_T)
-        text_subj = f"{subj} {rng.choice(_SVA_COLL_PH)}"
-        rule = (f"the collective noun '{subj.split()[1]}' is singular even though the "
-                "phrase after it names many members")
+        text_subj = f"{subj} {rng.choice(_SVA_COLL_FITS.get(subj, _SVA_COLL_PH))}"
+        rule = (f"the collective noun '{noun}' is singular even though the "
+                "phrase after it names many people")
+    elif rng.random() < 0.5:
+        field = rng.choice(_SVA_FIELDS)
+        verbs = ("is", "are", "was", "being", rng.choice(_SVA_FIELD_TAILS))
+        text_subj = f"{field}, like most of the courses that end with the letter s,"
+        rule = f"'{field}' names one field of study and is singular despite its -s ending"
     else:
-        if rng.random() < 0.5:
-            field = rng.choice(_SVA_FIELDS)
-            verbs = ("is", "are", "was", "being", rng.choice(_SVA_FIELD_TAILS))
-            text_subj = f"{field}, like most of the courses that end with the letter s,"
-            rule = f"'{field}' names one field of study and is singular despite its -s ending"
-        else:
-            subj, cat = rng.choice(_SVA_COLL)
-            verbs = rng.choice(_SVA_VERBS_P if cat == "p" else _SVA_VERBS_T)
-            text_subj = (f"{subj}, whose members {rng.choice(['rarely agree on anything', 'come from six countries', 'were chosen by lottery'])},")
-            rule = (f"'{subj.split()[1]}' is a singular collective noun; the plural "
-                    "'members' inside the clause is not the subject")
-    correct, ds, right = _sva_opts(False, verbs)
+        text_subj = (f"{subj}, whose members {rng.choice(['come from six countries', 'were chosen by lottery', 'serve for three years'])},")
+        rule = (f"'{noun}' is a singular collective noun; the plural "
+                "'members' inside the clause is not the subject")
+    correct, ds, pool, right = _sva_opts(rng, plural, verbs)
     text = f"{text_subj} ___ {verbs[4]}."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds,
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
                  explanation=f"Here {rule}, so '{right}' is correct.",
                  tags=["conventions", "agreement", "collective-noun"])
@@ -564,16 +702,10 @@ _SVA_PASSAGES = [
 def sva_passage(rng, difficulty):
     """Two- or three-sentence passage with the agreement blank in the middle."""
     lead, subj, plural, verbs, close = rng.choice(_SVA_PASSAGES)
-    sing, plur, past, ing, tail = verbs
-    right, wrong = (plur, sing) if plural else (sing, plur)
+    tail = verbs[4]
     num = "plural" if plural else "singular"
-    anti = "singular" if plural else "plural"
-    aux_w = "have" if not plural else "has"
+    correct, ds, pool, right = _sva_opts(rng, plural, verbs)
     correct = (right, f"Correct. The subject of this sentence is {num}, so '{right}' agrees with it.")
-    ds = [(wrong, f"Agreement error: '{wrong}' is {anti}, but the subject is {num}; the "
-                  "noun nearest the blank is not the subject."),
-          (ing, "An -ing form alone leaves the sentence without a main verb."),
-          (f"{aux_w} been {ing}", f"'{aux_w}' is {anti} and does not agree with the {num} subject.")]
     if difficulty == "easy":
         text = f"{lead} {subj} ___ {tail}."
     elif difficulty == "medium":
@@ -583,19 +715,45 @@ def sva_passage(rng, difficulty):
                             ", at least according to the records,"])
         s = subj.rstrip(",")
         text = f"{lead} {s}{extra} ___ {tail}. {close}"
-    return build(rng, fill(text, conv_stem(rng)), correct, ds,
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
                  explanation=(f"Locate the subject of the sentence with the blank: it is "
                               f"{num}, so the verb is '{right}'."),
                  tags=["conventions", "agreement", "passage"], est=55)
 
 
+# The same subject said more briefly, for a wrong option that is shorter than the right one.
+_SVA_OF_SHORT = {
+    "The collection of rare coins": "the rare coin collection", "The list of approved vendors": "the approved vendor list",
+    "The box of old photographs": "the old photograph box", "The team of researchers": "the research team",
+    "The set of instructions": "the instruction set", "A bouquet of fresh flowers": "a fresh flower bouquet",
+    "The leader of the expeditions": "the expedition leader", "The sound of the church bells": "the church bell sound",
+    "The captain of the rowers": "the rowers' captain", "The author of the essays": "the essays' author",
+    "The results of the experiment": "the experiment results", "The shelves near the entrance": "the entrance shelves",
+    "The players on the team": "the team's players", "The paintings in the gallery": "the gallery paintings",
+    "The windows of the old house": "the old house windows", "The ingredients in the sauce": "the sauce ingredients",
+    "The editors of the magazine": "the magazine editors", "The trails through the forest": "the forest trails",
+    "The nurses on the night shift": "the night shift nurses", "The founders of the company": "the company founders",
+    "The price of the tickets": "the ticket price", "The flavor of the peppers": "the pepper flavor",
+    "The history of the islands": "the island history", "The manager of the stores": "the store manager",
+    "The spokesperson for the unions": "the unions' spokesperson", "The pilot of the gliders": "the glider pilot",
+    "The keys to the cabinet": "the cabinet keys", "The branches of the old oak": "the old oak branches",
+    "The members of the council": "the council members",
+    "The guards at the gate": "the gate guards", "The photographs in the album": "the album photographs",
+    "The ferries across the bay": "the bay ferries",
+}
+
+
 @family(fill_in=True)
 def sva_clause_options(rng, difficulty):
     """The blank covers subject + verb; each option is a whole clause opener."""
-    subj, plural, cat = rng.choice(_SVA_OF)
-    sing, plur, past, ing, tail = rng.choice(_SVA_VERBS_P if cat == "p" else _SVA_VERBS_T)
+    subj, plural, cat = rng.choice([x for x in _SVA_OF if x[0] in _SVA_OF_SHORT])
+    sing, plur, past, ing, tail = _sva_verb(rng, cat, subj)
+    pp = _PP.get(past, past)
+    aux_r, aux_w = ("have", "has") if plural else ("has", "have")
     right, wrong = (plur, sing) if plural else (sing, plur)
+    if rng.random() < 0.4:
+        right, wrong = f"{aux_r} {pp}", f"{aux_w} {pp}"
     num = "plural" if plural else "singular"
     head = subj.split(" of ")[0] if " of " in subj else " ".join(subj.split()[:2])
     frame = rng.choice(["According to the newsletter, ___ {t}.",
@@ -603,17 +761,19 @@ def sva_clause_options(rng, difficulty):
                         "Visitors soon learn that ___ {t}.",
                         "By all accounts, ___ {t}."])
     sl = low(subj)
+    short = _SVA_OF_SHORT[subj]
     correct = (f"{sl} {right}", f"Correct. The head of the subject ('{low(head)}') is {num} "
                                 f"and takes '{right}'.")
     ds = [(f"{sl} {wrong}", f"The verb '{wrong}' agrees with the nearer noun, not with the "
-                            f"{num} head noun '{low(head)}'."),
-          (f"{sl}, {right}", "A comma must not separate a subject from its verb."),
-          (f"{sl} {ing}", "An -ing form alone cannot be the main verb of the clause.")]
-    if difficulty != "easy":
-        ds[2] = (f"{sl}, which {right}", "Adding 'which' turns the clause into a fragment "
-                                        "with no main verb.")
+                            f"{num} head noun '{low(head)}'.")]
+    pool = [(f"{short} {wrong}", f"The rewording does not change the number: '{short}' is {num}, and "
+                                 f"'{wrong}' is not."),
+            (f"{short} {ing}", "An -ing form alone cannot be the main verb of the clause."),
+            (f"{sl}, {right}", "A comma must not separate a subject from its verb."),
+            (f"{sl}, which {right}", "Adding 'which' turns the clause into a fragment with no main verb."),
+            (f"{sl} {ing}", "An -ing form alone cannot be the main verb of the clause.")]
     text = frame.format(t=tail)
-    return build(rng, fill(text, conv_stem(rng)), correct, ds,
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
                  explanation=(f"The subject's head noun is '{low(head)}' ({num}), so the "
                               f"clause needs '{right}' with no comma between subject and verb."),
@@ -899,6 +1059,7 @@ def bnd_dependent(rng, difficulty):
     a, b, rel = rng.choice(_BND)
     sub = rng.choice(_BND_SUB[rel])
     conj = _BND_CONJ[rel]
+    pool = ()
     if difficulty == "easy":
         correct = (f"{low(a)}, {b}", f"Correct. The clause beginning with '{sub}' is dependent "
                                      "and is joined to the main clause with a comma.")
@@ -914,10 +1075,12 @@ def bnd_dependent(rng, difficulty):
         a_first, a_rest = low(aw[0]), " ".join(aw[1:])
         correct = (f"{low(sub)} {a_first}", f"Correct. When the '{low(sub)}' clause comes second, "
                                             "it attaches without extra punctuation.")
-        ds = [(f"; {low(sub)} {a_first}", "A semicolon cannot precede a dependent clause."),
-              (f". {sub} {a_first}", f"'{sub} {low(a)}' cannot stand alone; it is a fragment."),
-              (f", {conj} {low(sub)} {a_first}", f"'{conj}' plus '{low(sub)}' doubles the connector "
-                                                  "and leaves the structure muddled.")]
+        ds = [(f". {sub} {a_first}", f"'{sub} {low(a)}' cannot stand alone; it is a fragment.")]
+        pool = [(f"; {low(sub)} {a_first}", "A semicolon cannot precede a dependent clause."),
+                (f", {conj} {low(sub)} {a_first}", f"'{conj}' plus '{low(sub)}' doubles the connector "
+                                                    "and leaves the structure muddled."),
+                (f", {a_first}", "Comma splice: with no connecting word, a comma alone cannot join two independent clauses."),
+                (f"{a_first}", "With no punctuation or connecting word, two sentences run together.")]
         text = f"{cap(b)} ___ {a_rest}."
     else:
         # relative clause fragment: "which" trap
@@ -933,7 +1096,7 @@ def bnd_dependent(rng, difficulty):
         text = f"{a}, ___ {b_rest}."
     prompt = fill(text, conv_stem(rng))
     est = 45
-    return build(rng, prompt, correct, ds, subskill="clause_joining",
+    return build(rng, prompt, correct, ds, pool=pool, subskill="clause_joining",
                  explanation=("A dependent clause cannot stand alone as a sentence and cannot be "
                               "attached with a semicolon; it joins the main clause with a comma "
                               "(or no punctuation when it comes second)."),
@@ -1008,8 +1171,11 @@ def bnd_passage(rng, difficulty):
               (f"{a_last}; {conj} {b_first}", f"A semicolon should not be paired with '{conj}'."),
               (f"{a_last}, {adv}, {b_first}", f"'{adv}' does not have the joining power of a "
                                               "conjunction; this is a comma splice.")]
-    ds_all.append((f"{a_last}, {conj} {adv}, {b_first}", f"'{conj}' and '{adv}' signal the same "
-                                                         "link; pairing them is redundant."))
+    if rel == "sequence":                   # "and then then"
+        ds_all.append((f"{a_last} {adv}, {b_first}", f"'{adv}' does not join two clauses, so nothing ends the first one."))
+    else:
+        ds_all.append((f"{a_last}, {conj} {adv}, {b_first}", f"'{conj}' and '{adv}' signal the same "
+                                                             "link; pairing them is redundant."))
     ds = ds_all[:3] if kind != "semi_adv" else [ds_all[3], ds_all[0], ds_all[4]]
     if difficulty == "hard" and kind == "conj":
         ds = [ds_all[0], ds_all[3], ds_all[2]]
@@ -1118,17 +1284,23 @@ _ITS = [
 def punct_its(rng, difficulty):
     """its (possessive) vs. it's (it is / it has)."""
     text, kind = rng.choice(_ITS)
+    nonword = ("its'", "'its'' is not a word.")
     if kind == "poss":
         correct = ("its", "Correct. The possessive 'its' has no apostrophe.")
-        ds = [("it's", "'it's' means 'it is' or 'it has,' which makes no sense here."),
-              ("its'", "'its'' is not a word."),
-              ("their", "'their' is plural, but the owner is a singular noun.")]
+        ds = [("it's", "'it's' means 'it is' or 'it has,' which makes no sense here.")]
+        pool = [nonword,
+                ("it", "'it' names the owner but does not show that the owner has anything."),
+                ("their", "'their' is plural, but the owner is a singular noun."),
+                ("they're", "'they're' means 'they are,' which makes no sense here."),
+                ("there", "'there' points to a place; it does not show ownership.")]
         expl = "The pronoun shows ownership, so it is the possessive 'its' (no apostrophe)."
     else:
         correct = ("it's", "Correct. 'it's' is the contraction of 'it is' or 'it has.'")
-        ds = [("its", "The possessive 'its' cannot replace 'it is' or 'it has.'"),
-              ("its'", "'its'' is not a word."),
-              ("it", "'it' alone leaves the clause without a verb.")]
+        ds = [("its", "The possessive 'its' cannot replace 'it is' or 'it has.'")]
+        pool = [nonword,
+                ("it", "'it' alone leaves the clause without a verb."),
+                ("they're", "'they're' means 'they are,' but nothing plural is meant here."),
+                ("their", "'their' shows ownership; the clause needs a subject and a verb.")]
         expl = "Read the sentence with 'it is' or 'it has' in the blank: it works, so 'it's' is correct."
     if difficulty != "easy":
         close = rng.choice(["The announcement surprised no one.", "Few people noticed at first.",
@@ -1143,7 +1315,7 @@ def punct_its(rng, difficulty):
             text = f"{text}."
     else:
         text = f"{text}."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation",
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="punctuation",
                  explanation=expl, tags=["conventions", "punctuation", "its-its"])
 
 
@@ -1264,26 +1436,74 @@ _NO_COMMA = [
 ]
 
 
+# (opening dependent clause without its last word, that word, main subject, rest). The
+# contrast case for the family: here one comma is needed, so "no comma" is not a rule
+# that works, and the right answer is not always the option with the fewest marks.
+_ONE_COMMA = [
+    ("When the storm finally", "passed", "the crew", "returned to the dock"),
+    ("Because the road had", "flooded", "the school", "opened two hours late"),
+    ("As the tide", "rose", "the divers", "climbed back into the boat"),
+    ("After the last guests", "left", "the staff", "folded the chairs"),
+    ("Although the trail is", "short", "the climb", "takes most hikers an hour"),
+    ("Once the glue has", "dried", "the frame", "can hold a heavy mirror"),
+    ("If the test batch", "fails", "the baker", "starts over with new yeast"),
+    ("While the orchestra", "rehearsed", "the stagehands", "hung the lights"),
+    ("Before the museum", "opens", "the guards", "check every window"),
+    ("Since the new bridge", "opened", "the ferry", "has carried half as many cars"),
+    ("Until the parts", "arrive", "the old pump", "will run at half speed"),
+    ("When the whistle", "blew", "the players", "left the field"),
+    ("Because the soil was", "dry", "the seeds", "sprouted a week late"),
+    ("Although the letter was", "short", "the reply", "ran to six pages"),
+    ("Whenever the river", "rises", "the farmers", "move their cattle uphill"),
+    ("Because the only key was", "lost", "the locksmith", "drilled out the lock"),
+    ("Although the engine was", "cold", "the truck", "started on the first try"),
+    ("When the second bell", "rang", "the actors", "took their places"),
+    ("If the wind", "shifts", "the balloon crew", "waits another day"),
+    ("After the last frost", "ended", "the growers", "moved the trays outside"),
+    ("As the lights", "dimmed", "the audience", "stopped talking"),
+    ("Unless the snow", "melts", "the upper trail", "stays closed until June"),
+    ("Because the map was", "old", "the route", "took them past a missing bridge"),
+    ("Before the paint", "dried", "a gust", "covered the porch with leaves"),
+]
+
+
 @family(fill_in=True)
 def punct_no_comma(rng, difficulty):
-    """Unnecessary commas between subject and verb or verb and object."""
-    subj, verb, obj = rng.choice(_NO_COMMA)
-    correct = (f"{verb}", "Correct. No comma separates a subject from its verb or a verb "
-                          "from its object.")
-    ds = [(f", {verb}", "A comma must not separate the subject from its verb."),
-          (f"{verb},", "A comma must not separate the verb from its object."),
-          (f", {verb},", "Commas around the verb wrongly cut it off from both subject and object.")]
-    if difficulty == "easy":
-        text = f"{subj} ___ {obj}."
-    elif difficulty == "medium":
-        text = f"{subj} ___ {obj}, " + rng.choice(["and nobody objected", "which surprised no one",
-                                                    "as planned"]) + "."
+    """Commas only where they belong: none inside subject-verb-object, one after an
+    opening dependent clause."""
+    if rng.random() < 0.3:
+        subj, verb, obj = rng.choice(_NO_COMMA)
+        correct = (f"{verb}", "Correct. No comma separates a subject from its verb or a verb "
+                              "from its object.")
+        ds = [(f", {verb}", "A comma must not separate the subject from its verb."),
+              (f"{verb},", "A comma must not separate the verb from its object."),
+              (f", {verb},", "Commas around the verb wrongly cut it off from both subject and object.")]
+        pool = ()
+        if difficulty == "easy":
+            text = f"{subj} ___ {obj}."
+        else:
+            lead = rng.choice(["Despite the forecast, ", "As the records show, ", "In the end, "])
+            text = f"{lead}{low(subj)} ___ {obj}."
+        expl = ("Commas set off extra material; they never split the core of a "
+                "clause (subject, verb, object).")
     else:
-        lead = rng.choice(["Despite the forecast, ", "As the records show, ", "In the end, "])
-        text = f"{lead}{low(subj)} ___ {obj}."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation",
-                 explanation=("Commas set off extra material; they never split the core of a "
-                              "clause (subject–verb–object)."),
+        opening, word, subj, rest = rng.choice(_ONE_COMMA)
+        correct = (f"{word}, {subj}", "Correct. One comma marks the end of the opening dependent clause, and "
+                                      "nothing separates the main subject from its verb.")
+        ds = [(f"{word}, {subj},", "The first comma is right, but the second one splits the main subject from its verb.")]
+        pool = [(f"{word} {subj}", "Without a comma the opening clause runs straight into the main clause."),
+                (f"{word}; {subj}", "A semicolon needs an independent clause on each side; the opening clause is dependent."),
+                (f"{word}. {cap(subj)}", "A period leaves the opening clause as a fragment."),
+                (f"{word} {subj},", "The comma is in the wrong place: it splits the main subject from its verb and "
+                                    "leaves the opening clause unmarked.")]
+        text = f"{opening} ___ {rest}."
+        if difficulty == "hard":
+            text = text + " " + rng.choice(["The log records the exact time.", "Nobody had planned for it.",
+                                            "It has happened twice since then."])
+        expl = ("An opening dependent clause ends with one comma. No comma goes between the main subject "
+                "and its verb.")
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="punctuation",
+                 explanation=expl,
                  tags=["conventions", "punctuation", "unnecessary-comma"])
 
 
@@ -1488,20 +1708,18 @@ _WHOSE_THINGS = ["first novel became a bestseller", "research changed the field"
                  "idea launched the company", "photographs toured the country"]
 _WHO_FRAMES = ["The prize went to {p} ___ {a}.", "Reporters interviewed {p} ___ {a}.",
                "{P} ___ {a} spoke briefly at the ceremony.", "Few people know {p} ___ {a}."]
+_WHICH_FRAMES = ["Visitors still ask about {p}, ___ {a}.", "The article describes {p}, ___ {a}.",
+                 "Two of the photographs show {p}, ___ {a}."]
 
 
 @family(fill_in=True)
 def pron_who_whom(rng, difficulty):
-    """who / whom / whose / which, chosen evenly so no wording tell appears."""
+    """who / whom / whose / which, chosen so no wording tell appears ('who' is always
+    the shortest option, so it is right in a little over a quarter of the questions)."""
     person = rng.choice(_PERSONS)
-    roll = rng.random()
-    if difficulty == "easy":
-        kinds = ["who", "whose", "which"]
-    elif difficulty == "medium":
-        kinds = ["who", "whom", "whose"]
-    else:
-        kinds = ["whom", "who", "whose", "whom_prep"]
-    kind = rng.choice(kinds)
+    kinds = {"easy": ["who", "whose", "which"], "medium": ["who", "whom", "whose"],
+             "hard": ["who", "whom", "whose", "whom_prep"]}[difficulty]
+    kind = rng.choices(kinds, weights=[3 if k == "who" else 4 for k in kinds])[0]
     frame = rng.choice(_WHO_FRAMES)
     if kind == "who":
         act = rng.choice(_WHO_ACTS)
@@ -1520,15 +1738,21 @@ def pron_who_whom(rng, difficulty):
     elif kind == "whom_prep":
         act = rng.choice(["the award was given", "the letter was addressed", "the lab was named",
                           "the team owed its success"])
+        if act == "the lab was named":
+            act = "the lab was handed over"
         correct = ("to whom", "Correct. After a preposition the pronoun is an object: 'to whom'.")
         ds = [("to who", "'who' is subjective and cannot be the object of a preposition."),
               ("whom", "The preposition 'to' is needed to complete the idiom with the verb that follows."),
               ("to which", "'which' refers to things, not people.")]
         expl = "A pronoun that is the object of a preposition takes the objective case: 'to whom'."
     elif kind == "which":
+        frame = rng.choice(_WHICH_FRAMES)
         person = rng.choice(["the mural", "the bridge", "the novel", "the telescope", "the recipe"])
-        act = rng.choice(["was finished last year", "took a decade to complete", "drew record crowds",
-                          "won the design award"])
+        act = rng.choice({"the mural": ["was finished last year", "covers an entire wall"],
+                          "the bridge": ["took a decade to complete", "opened in 1902"],
+                          "the novel": ["won a national prize", "took a decade to complete"],
+                          "the telescope": ["sits on a remote plateau", "opened in 1902"],
+                          "the recipe": ["calls for rye flour", "won first prize at the fair"]}[person])
         correct = ("which", "Correct. 'which' refers to a thing.")
         ds = [("who", "'who' refers to people, not things."),
               ("whom", "'whom' refers to people, not things."),
@@ -1710,21 +1934,25 @@ def pron_clause_options(rng, difficulty):
     if rng.random() < 0.5:
         act = rng.choice(_WHO_ACTS)
         correct = (f"who {act}", "Correct. 'who' is the subject of the verb in the clause.")
-        ds = [(f"whom {act}", "'whom' is objective, but the pronoun is doing the action."),
-              (f"which {act}", "'which' cannot refer to a person."),
-              (f"whose {act}", "'whose' is possessive and leaves the clause without a subject.")]
+        ds = [(f"whom {act}", "'whom' is objective, but the pronoun is doing the action.")]
+        pool = [(act, "With no 'who,' a second verb is added to a sentence that already has one."),
+                (f"which {act}", "'which' cannot refer to a person."),
+                (f"whose {act}", "'whose' is possessive and leaves the clause without a subject."),
+                (f"who they {act}", "The clause already has 'who' as its subject; 'they' is one too many.")]
     else:
         act = rng.choice(_WHOM_ACTS)
         correct = (f"whom {act}", "Correct. The pronoun is the object of the clause's verb, so 'whom'.")
-        ds = [(f"who {act}", "'who' is subjective, but the clause already has a subject; the pronoun is its object."),
-              (f"which {act}", "'which' cannot refer to a person."),
-              (f"that {act}, whom", "This doubles the relative pronoun and makes the clause ungrammatical.")]
+        ds = [(f"who {act}", "'who' is subjective, but the clause already has a subject; the pronoun is its object.")]
+        pool = [(f"which {act}", "'which' cannot refer to a person."),
+                (f"whose {act}", "'whose' is possessive, and nothing here belongs to the person."),
+                (f"that {act}, whom", "This doubles the relative pronoun and makes the clause ungrammatical."),
+                (f"whom {act} them", "'whom' is already the object of the verb; 'them' repeats it.")]
     frames = [f"{name} introduced {person} ___.", f"Everyone wanted to meet {person} ___.",
               f"The documentary profiles {person} ___."]
     text = rng.choice(frames)
     if difficulty == "hard":
         text = text.replace(" ___", ", a longtime friend of the family, ___")
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="pronouns",
                  explanation=("Look inside the relative clause: if the pronoun performs the verb, "
                               "use 'who'; if it receives the action, use 'whom'."),
                  tags=["conventions", "pronouns", "clause-options"], est=50)
@@ -1768,7 +1996,7 @@ _MODIFIERS = [
      "raced into the room", "The first day of the robotics course had arrived.", "The teacher could barely keep up."),
     ("Damaged by the flood,", "the records", "the clerk", "the weather report", "the summer",
      "had to be carefully restored", "Water rose two feet in the archive.", "The work took eighteen months."),
-    ("Covered in fresh snow,", "the field", "the children", "the morning", "the forecast",
+    ("Covered in fresh snow,", "the field", "the storm", "the morning", "the forecast",
      "looked completely transformed", "The storm ended just before dawn.", "By noon the snow had melted."),
     ("Sealed for a hundred years,", "the letter", "the historian", "the mail carrier", "the family",
      "revealed a forgotten secret", "The envelope was found in an attic trunk.", "The family had never heard the story."),
@@ -1793,23 +2021,28 @@ def _possessive(np_):
     return np_ + ("'" if np_.endswith("s") else "'s")
 
 
+_NO_DOER = "'there' names nothing, so the opening phrase has no noun to describe and the verb has no subject."
+
+
 @family(fill_in=False, small_space=True)
 def mod_whole_sentence(rng, difficulty):
     """Whole-sentence options; the subject after the modifier changes."""
     mod, right, w1, w2, w3, pred, lead, close = rng.choice(_MODIFIERS)
     correct = (f"{mod} {right} {pred}.", f"Correct. The modifier '{mod[:-1]}' logically describes "
                                          f"'{right}', which directly follows it.")
-    ds = [(f"{mod} {w1} {pred}.", f"Dangling modifier: '{mod[:-1]}' cannot logically describe '{w1}'."),
-          (f"{mod} {w2} {pred}.", f"The opening phrase does not sensibly modify '{w2}'."),
-          (f"{mod} {w3} {pred}.", f"The opening phrase does not sensibly modify '{w3}'.")]
+    pool = [(f"{mod} {w1} {pred}.", f"Dangling modifier: '{mod[:-1]}' cannot logically describe '{w1}'."),
+            (f"{mod} {w2} {pred}.", f"The opening phrase does not sensibly modify '{w2}'."),
+            (f"{mod} {w3} {pred}.", f"The opening phrase does not sensibly modify '{w3}'."),
+            (f"{mod} there {pred}.", _NO_DOER)]
+    ds = []
     if difficulty == "hard" or (difficulty == "easy" and rng.random() < 0.5):
-        ds[2] = (f"{mod} {_possessive(right)} {w2.split()[-1]} {pred}.",
-                 f"The modifier must describe '{right}', not something that belongs to them.")
+        pool.append((f"{mod} {_possessive(right)} {w2.split()[-1]} {pred}.",
+                     f"The modifier must describe '{right}', not something that belongs to them."))
     prompt = rng.choice([_MOD_STEM, "Which choice places the noun that the opening phrase describes "
                                     "directly after that phrase?"]) if difficulty == "easy" else (
         f"{lead}\n\nWhich choice gives the sentence that should come next, so that its "
         "introductory phrase modifies the correct noun?")
-    return build(rng, prompt, correct, ds, subskill="modifiers",
+    return build(rng, prompt, correct, ds, pool=pool, subskill="modifiers",
                  explanation=("An introductory modifier must be immediately followed by the noun "
                               "it describes; otherwise it 'dangles.'"),
                  tags=["conventions", "modifiers"], est=50)
@@ -1820,82 +2053,106 @@ def mod_blank_subject(rng, difficulty):
     """The blank is the subject right after the modifier; options are nouns."""
     mod, right, w1, w2, w3, pred, lead, close = rng.choice(_MODIFIERS)
     correct = (right, f"Correct. '{mod[:-1]}' describes '{right}', so that noun must come right after the phrase.")
-    ds = [(w1, f"'{mod[:-1]}' cannot describe '{w1}'; the modifier would dangle."),
-          (w2, f"The opening phrase does not sensibly describe '{w2}'."),
-          (w3, f"The opening phrase does not sensibly describe '{w3}'.")]
-    if difficulty != "easy":
-        ds[1] = (f"{_possessive(right)} {w2.split()[-1]}",
-                 f"The modifier describes '{right}', not something belonging to them; the "
-                 "possessive makes the wrong noun the subject.")
+    ds = []
+    pool = [(w1, f"'{mod[:-1]}' cannot describe '{w1}'; the modifier would dangle."),
+            (w2, f"The opening phrase does not sensibly describe '{w2}'."),
+            (w3, f"The opening phrase does not sensibly describe '{w3}'.")]
+    owned = (f"{_possessive(right)} {w2.split()[-1]}",
+             f"The modifier describes '{right}', not something belonging to them; the "
+             "possessive makes the wrong noun the subject.")
+    pool += [owned, ("there", _NO_DOER)]
+    if difficulty != "easy" and rng.random() < 0.6:
+        ds = [owned]
     if difficulty == "hard":
-        ds[2] = (f"it was {right} who", "This rewrites the clause so that 'it' follows the "
-                                        "modifier, leaving the phrase dangling.")
+        pool.append((f"it was {right} that", "This rewrites the clause so that 'it' follows the "
+                                             "modifier, leaving the phrase dangling."))
     text = f"{mod} ___ {pred}."
     if difficulty == "medium" or (difficulty == "easy" and rng.random() < 0.5):
         text = f"{lead} {text}"
     elif difficulty == "hard":
         text = f"{lead} {text} {close}"
-    if difficulty == "easy" and rng.random() < 0.5:
-        ds[2] = (f"{_possessive(right)} {w3.split()[-1]}",
-                 f"The possessive makes '{w3.split()[-1]}' the subject, which the modifier does not describe.")
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="modifiers",
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="modifiers",
                  explanation=(f"Ask who or what '{mod[:-1]}' describes: '{right}'. That noun must "
                               "immediately follow the opening phrase."),
                  tags=["conventions", "modifiers", "blank-subject"], est=50)
 
 
-# (correct opening phrase, dangling 1, dangling 2, splice/awkward, rest of sentence)
+# (opening that describes the subject, an opening that does not, a full clause, a shorter
+# wrong opening, rest of the sentence). An opening such as "After volunteers had restored it"
+# or "With fog delaying them" is not a wrong answer: it is good English before the same
+# subject. The wrong ones make the subject do something it did not do ("Having restored it,
+# the carousel ..."), name a thing where a description is needed, or use the wrong form.
 _MOD_OPENINGS = [
-    ("Built more than a century ago", "Having built it more than a century ago",
-     "Being more than a century old by its builders", "Engineers built it more than a century ago",
-     "the bridge still carries thousands of cars each day"),
-    ("Hoping to finish before dark", "To be finished before dark",
-     "With the hope of it being finished before dark by them", "The crew hoped to finish before dark",
-     "the crew skipped its afternoon break"),
-    ("Exhausted after the climb", "After the exhausting climb was over for them",
-     "Being that the climb was exhausting", "The climb exhausted them",
-     "the hikers rested at the summit"),
-    ("Written in a single week", "Having written it in a single week",
-     "Taking only a single week by its author", "The author wrote it in a single week",
-     "the novel reads like a long letter"),
-    ("Delayed by fog", "Because of being foggy that morning",
-     "With fog delaying them that morning", "Fog delayed them",
-     "the ferries ran two hours late"),
-    ("Trained as a chemist", "With her training as a chemist complete",
-     "Being trained as a chemist by her teachers", "She was trained as a chemist",
-     "Rosa approached cooking like a laboratory experiment"),
-    ("Unsure of the route", "The route being uncertain to him",
-     "Without being sure what the route was to him", "He was unsure of the route",
-     "Samir stopped to check the map"),
-    ("Restored by volunteers", "After volunteers had restored it over the summer",
-     "With its restoration by volunteers over the summer", "Volunteers restored it over the summer",
-     "the old carousel reopened in June"),
-    ("Startled by the thunder", "When the thunder startled them",
-     "Being that the thunder was startling", "The thunder startled them",
-     "the horses bolted across the field"),
-    ("Discovered in a flea market", "Having discovered it in a flea market",
-     "Being found by a collector in a flea market", "A collector discovered it in a flea market",
-     "the painting turned out to be worth a fortune"),
-    ("Raised on a farm", "With a farm upbringing behind her",
-     "Being that she was raised on a farm", "She was raised on a farm",
-     "Imani was comfortable around large animals"),
-    ("Hidden behind a false wall", "Because the wall was false and hid it",
-     "With a false wall hiding it for decades", "A false wall hid it for decades",
-     "the staircase went unnoticed for decades"),
+    ("Built more than a century ago", "Having built it more than a century ago", "Engineers built it more than a century ago",
+     "Building it a century ago", "the bridge still carries thousands of cars each day"),
+    ("Hoping to finish before dark", "High hopes of finishing before dark", "The crew hoped to finish before dark",
+     "Hoped to finish by dark", "the crew skipped its afternoon break"),
+    ("Exhausted after the climb", "Having exhausted them on the climb", "The climb exhausted them",
+     "Exhausting the climb", "the hikers rested at the summit"),
+    ("Written in a single week", "Having written it in a single week", "The author wrote it in a single week",
+     "Writing it in a week", "the novel reads like a long letter"),
+    ("Delayed by fog", "Having delayed them because of fog", "Fog delayed them",
+     "Delaying fog", "the ferries ran two hours late"),
+    ("Trained as a chemist", "Having trained her as a chemist", "She was trained as a chemist",
+     "Train as a chemist", "Rosa approached cooking like a laboratory experiment"),
+    ("Unsure of the route", "His unsureness about the route", "He was unsure of the route",
+     "Not sure the route", "Samir stopped to check the map"),
+    ("Restored by volunteers", "Having restored it over the summer", "Volunteers restored it over the summer",
+     "Restoring volunteers", "the old carousel reopened in June"),
+    ("Startled by the thunder", "Having startled them with its thunder", "The thunder startled them",
+     "Startling the thunder", "the horses bolted across the field"),
+    ("Discovered in a flea market", "Having discovered it in a flea market", "A collector discovered it in a flea market",
+     "Finding it at a market", "the painting turned out to be worth a fortune"),
+    ("Raised on a farm", "Having raised her on a farm", "She was raised on a farm",
+     "Raise on a farm", "Imani was comfortable around large animals"),
+    ("Hidden behind a false wall", "Having hidden it behind a false wall", "A false wall hid it for decades",
+     "Hiding it with a wall", "the staircase went unnoticed for decades"),
+    ("Worried about the forecast", "Having worried them about the forecast", "They worried about the forecast",
+     "Worrying the forecast", "the organizers moved the concert indoors"),
+    ("Praised by every critic", "Having praised it in every review", "Every critic praised it",
+     "Praising every critic", "the novel sold out in a week"),
+    ("Fed twice a day", "Having fed them twice a day", "The farmer fed them twice a day",
+     "Daily feeding", "the goats grew fat by spring"),
+    ("Alarmed by the smoke", "Having alarmed them with its smoke", "The smoke alarmed them",
+     "Alarming the smoke", "the neighbors called the fire department"),
+    ("Known for her patience", "Having known her for her patience", "She was known for her patience",
+     "Known her patience", "the teacher waited for the room to settle"),
+    ("Carved from a single log", "Having carved it from a single log", "The maker carved it from a single log",
+     "Carving a single log", "the canoe weighs less than fifty pounds"),
+    ("Grounded by heavy fog", "Having grounded them because of fog", "Heavy fog grounded them",
+     "Grounding heavy fog", "the planes sat on the runway until noon"),
+    ("Perched on the cliff", "Having perched it on the cliff", "Its builders perched it on the cliff",
+     "Perching the cliff", "the lighthouse can be seen for twenty miles"),
+    ("Nervous before the audition", "Having made her nervous before the audition", "She was nervous before the audition",
+     "Nerves before the audition", "Chloe practiced the opening bars once more"),
+    ("Impressed by the design", "Having impressed them with the design", "The design impressed them",
+     "Impressing the design", "the judges awarded first prize to the students"),
+    ("Rebuilt after the fire", "Having rebuilt it after the fire", "The farmer rebuilt it after the fire",
+     "Rebuilding the fire", "the barn now has a metal roof"),
+    ("Grateful for the rain", "Having made them grateful for the rain", "The rain was welcome to them",
+     "Gratitude for rain", "the farmers postponed the irrigation"),
 ]
 
 
 @family(fill_in=True)
 def mod_opening_phrase(rng, difficulty):
     """Options are the opening phrase itself; only one fits the subject that follows."""
-    good, d1, d2, splice, rest = rng.choice(_MOD_OPENINGS)
+    good, dangling, splice, brief, rest = rng.choice(_MOD_OPENINGS)
     subj = " ".join(rest.split()[:2]) if rest.startswith("the ") else rest.split()[0]
+    person = not rest.startswith("the ") or rest.split()[1] in ("crew", "hikers", "organizers", "neighbors", "teacher",
+                                                                "judges", "farmers")
+    many = subj.endswith("s") or subj == "the crew"
     correct = (good, f"Correct. '{good}' describes '{subj}', the noun that follows the comma.")
-    ds = [(d1, f"This phrase does not describe '{subj}'; it dangles."),
-          (d2, "This version is wordy and still fails to modify the subject that follows."),
-          (splice, "This is an independent clause, so a comma alone creates a comma splice.")]
+    pool = [(dangling, f"This says that '{subj}' did something to someone or something else, so the phrase dangles."
+             if dangling.startswith("Having") else f"This names a thing; it does not describe '{subj}'."),
+            (f"{'Who' if person else 'Which'} {'were' if many else 'was'} {low(good)}",
+             f"A clause that begins with '{'who' if person else 'which'}' has to follow the noun it describes; it "
+             "cannot open the sentence."),
+            (splice, "This is an independent clause, so a comma alone creates a comma splice."),
+            (brief, f"This is not a form that can describe '{subj}': set beside that noun, it "
+                    "says something impossible or breaks the grammar.")]
     text = f"___, {rest}."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="modifiers",
+    return build(rng, fill(text, conv_stem(rng)), correct, [], pool=pool, subskill="modifiers",
                  explanation=(f"The phrase before the comma must describe the subject that follows "
                               f"it ('{subj}'), and it must be a phrase, not a complete clause."),
                  tags=["conventions", "modifiers", "opening-phrase"], est=50)
@@ -1978,16 +2235,19 @@ def mod_passage(rng, difficulty):
     """Three-sentence passage; the dangling-modifier blank is in the middle."""
     mod, right, w1, w2, w3, pred, lead, close = rng.choice(_MODIFIERS)
     correct = (f"{right} {pred}", f"Correct. '{mod[:-1]}' describes '{right}', which follows it directly.")
-    ds = [(f"{w1} {pred}", f"'{mod[:-1]}' cannot describe '{w1}'; the modifier dangles."),
-          (f"{_possessive(right)} {w2.split()[-1]} {pred}",
-           f"The possessive makes '{w2.split()[-1]}' the subject, which the modifier does not describe."),
-          (f"there was {right} that {pred}", "Beginning with 'there was' leaves the modifier with "
-                                            "nothing sensible to describe.")]
-    if difficulty == "easy":
-        ds[1] = (f"{w2} {pred}", f"The opening phrase does not sensibly describe '{w2}'.")
-        ds[2] = (f"{w3} {pred}", f"The opening phrase does not sensibly describe '{w3}'.")
+    ds = []
+    pool = [(f"{w1} {pred}", f"'{mod[:-1]}' cannot describe '{w1}'; the modifier dangles."),
+            (f"{w2} {pred}", f"The opening phrase does not sensibly describe '{w2}'."),
+            (f"{w3} {pred}", f"The opening phrase does not sensibly describe '{w3}'.")]
+    if difficulty != "easy":
+        owned = (f"{_possessive(right)} {w2.split()[-1]} {pred}",
+                 f"The possessive makes '{w2.split()[-1]}' the subject, which the modifier does not describe.")
+        ds = [owned] if rng.random() < 0.6 else []
+        pool += [owned, (f"there {pred}", _NO_DOER)]
+        pool.append((f"there was {right} that {pred}", "Beginning with 'there was' leaves the modifier with "
+                                                      "nothing sensible to describe."))
     text = f"{lead} {mod} ___. {close}" if not (difficulty == "easy" and rng.random() < 0.5) else f"{lead} {mod} ___."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="modifiers",
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="modifiers",
                  explanation=("Read the opening phrase and ask who or what it describes; that noun "
                               "must be the subject that comes right after the comma."),
                  tags=["conventions", "modifiers", "passage"], est=55)
@@ -2077,7 +2337,24 @@ _TRANS_STEMS = [
 ]
 
 
-def _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: w, n=3):
+def _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: w, n=3, right=None, beside=()):
+    """Wrong transitions for an item keyed to ``rel`` (see ``_draw_transitions``). With the
+    ``right`` one given, eight draws are made and one is kept so that the right word is
+    the shortest or the longest option about as often as chance would make it.
+    ``beside`` holds options already fixed ("DELETE it")."""
+    if right is None:
+        return _draw_transitions(rng, rel, difficulty, used, fmt, n)
+    outcomes = {"shortest": [], "longest": [], "neither": []}
+    for _ in range(8):
+        ds = _draw_transitions(rng, rel, difficulty, set(used), fmt, n)
+        lens = [len(t) for t, _ in ds] + [len(t) for t in beside]
+        size = len(fmt(right))
+        outcomes["shortest" if size < min(lens) else "longest" if size > max(lens) else "neither"].append(ds)
+    names = [k for k, v in outcomes.items() if v]
+    return outcomes[rng.choices(names, weights=[2 if k == "neither" else 1 for k in names])[0]][0]
+
+
+def _draw_transitions(rng, rel, difficulty, used, fmt, n):
     """``n`` wrong transitions for an item keyed to ``rel``, drawn only from
     relations that cannot also fit (see ``_TRANS_DISTRACTOR_RELS``). Each
     allowed relation is used once before any repeats; on hard items the first
@@ -2110,7 +2387,7 @@ def trans_blank(rng, difficulty):
     s1, s2, rel = rng.choice(_TRANS_ITEMS)
     word = rng.choice(_TRANS_BANK[rel])
     used = {word.lower()}
-    ds = _trans_distractors(rng, rel, difficulty, used)
+    ds = _trans_distractors(rng, rel, difficulty, used, right=word)
     correct = (word, f"Correct. The link between the ideas is {_TRANS_REL_NAMES[rel]}.")
     text = f"{s1} ___, {s2}"
     return build(rng, fill(text, rng.choice(_TRANS_STEMS)), correct, ds,
@@ -2126,7 +2403,7 @@ def trans_opener(rng, difficulty):
     s1, s2, rel = rng.choice(_TRANS_ITEMS)
     word = rng.choice(_TRANS_BANK[rel])
     used = {word.lower()}
-    ds = _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: f"{w},")
+    ds = _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: f"{w},", right=word)
     correct = (f"{word},", f"Correct. '{word}' signals {_TRANS_REL_NAMES[rel]}, which is how the "
                            "second sentence relates to the first.")
     if difficulty != "easy":
@@ -2243,7 +2520,7 @@ def trans_passage(rng, difficulty):
     lead, s1, s2, rel, close = rng.choice(_TRANS_PASS)
     word = rng.choice(_TRANS_BANK[rel])
     used = {word.lower()}
-    ds = _trans_distractors(rng, rel, difficulty, used)
+    ds = _trans_distractors(rng, rel, difficulty, used, right=word)
     correct = (word, f"Correct. The sentence after the blank expresses {_TRANS_REL_NAMES[rel]} "
                      "relative to the one before it.")
     text = f"{lead} {s1} ___, {s2}" if difficulty == "easy" else f"{lead} {s1} ___, {s2} {close}"
@@ -2276,7 +2553,7 @@ _TRANS_STEPS = [
     ("At the start of each shift,", "the baker feeds the sourdough starter.", "she mixes the first batch of dough.",
      "she lights the ovens."),
 ]
-_SEQ_WORDS = ["Next", "Then", "After that"]
+_SEQ_WORDS = ["Next", "Then", "After that", "Afterward"]
 _SEQ_FINAL = ["Finally", "Lastly"]
 
 
@@ -2287,20 +2564,29 @@ def trans_sequence(rng, difficulty):
     fin = rng.choice(_SEQ_FINAL)
     word = rng.choice(_SEQ_WORDS)
     correct = (word, f"Correct. '{word}' marks the next step in the sequence of actions.")
-    pool = {"easy": [("However", "'However' signals a contrast, but this is simply the next step."),
-                     ("For example", "The step is not an example of the previous one."),
-                     ("In conclusion", "The passage continues after this step; it is not the conclusion.")],
-            "medium": [("Consequently", "The second step is not a result of the first; it just follows it."),
-                       ("Meanwhile", "'Meanwhile' means at the same time, but these steps happen in order."),
-                       ("In other words", "The step restates nothing; it adds a new action.")],
-            "hard": [("Previously", "'Previously' points backward in time, but this step comes after the first."),
-                     ("Likewise", "'Likewise' signals a similar idea, not the next step in a process."),
-                     ("Consequently", "The second step is not caused by the first; it merely follows it.")]}
-    ds = pool[difficulty]
+    notes = {"However": "'However' signals a contrast, but this is simply the next step.",
+             "Still": "'Still' signals a contrast, but this is simply the next step.",
+             "Yet": "'Yet' signals a contrast, but this is simply the next step.",
+             "Even so": "'Even so' signals a contrast, but this is simply the next step.",
+             "Thus": "'Thus' signals a result, but this step is not caused by the one before it.",
+             "Hence": "'Hence' signals a result, but this step is not caused by the one before it.",
+             "Consequently": "The second step is not a result of the first; it just follows it.",
+             "For example": "The step is not an example of the previous one.",
+             "That is": "'That is' introduces a restatement, but this is a new action.",
+             "In other words": "The step restates nothing; it adds a new action.",
+             "In conclusion": "The passage continues after this step; it is not the conclusion.",
+             "In short": "'In short' introduces a summary, but the passage is still listing steps.",
+             "Previously": "'Previously' points backward in time, but this step comes after the first.",
+             "Earlier": "'Earlier' points backward in time, but this step comes after the first.",
+             "Likewise": "'Likewise' signals a similar idea, not the next step in a process.",
+             "Instead": "'Instead' would mean that this step replaces the first one."}
+    pool = {"easy": ["However", "For example", "In conclusion", "Still", "Yet", "Thus", "In short"],
+            "medium": ["Consequently", "However", "In other words", "Thus", "Instead", "That is"],
+            "hard": ["Previously", "Likewise", "Consequently", "Earlier", "Even so", "Hence", "Thus"]}[difficulty]
     text = f"{lead} {a} ___, {b} {fin}, {c}"
-    return build(rng, fill(text, rng.choice(_TRANS_STEMS)), correct, ds,
+    return build(rng, fill(text, rng.choice(_TRANS_STEMS)), correct, [], pool=[(w, notes[w]) for w in pool],
                  subskill="logical_transitions", qtype="multiple_choice",
-                 explanation=("The passage lists steps in order (ending with 'Finally'), so the middle "
+                 explanation=(f"The passage lists steps in order (ending with '{fin}'), so the middle "
                               "step takes a sequence transition."),
                  tags=["expression", "transitions", "sequence"], est=50)
 
@@ -2308,6 +2594,8 @@ def trans_sequence(rng, difficulty):
 # =========================================================================== #
 # v2.1 ADDITIONS — SENTENCE BOUNDARIES
 # =========================================================================== #
+
+
 _BND_MORE = [
     ("The ferry runs only twice a day in winter", "islanders plan their errands carefully", "cause"),
     ("The violinist broke a string during the finale", "she finished the piece on three strings", "contrast"),
@@ -2475,7 +2763,6 @@ _SVA_QTY = [
     ("Three hours", "not enough time for the climb", "span of time"),
     ("Five miles", "a long way to walk in the heat", "distance"),
     ("Ten percent of the budget", "set aside for repairs", "single share"),
-    ("Two cups of flour", "all the recipe requires", "quantity"),
     ("Six weeks", "the usual wait for a permit", "span of time"),
     ("Forty acres", "enough land for the orchard", "area"),
     ("Half a ton of gravel", "needed for the path", "quantity"),
@@ -2484,15 +2771,29 @@ _SVA_QTY = [
     ("Fifteen dollars", "the usual fee for the ferry", "amount of money"),
     ("Three quarters of the orchard", "planted with apples", "single share"),
     ("Nine innings", "the standard length of a game", "span"),
-    ("A thousand pounds of ice", "delivered every morning", "quantity"),
+    ("Sixty feet", "the height of the old mast", "distance"),
+    ("Ten years", "a long time to wait for a harvest", "span of time"),
 ]
+# Amounts that are counted one by one: plural, so that the singular is not right every time.
+_SVA_QTY_PL = [
+    ("Twenty silver dollars", "displayed in the lobby case", "separate coins"),
+    ("Three dozen lanterns", "needed for the parade", "separate lanterns"),
+    ("Two hundred pages of the diary", "missing from the archive", "separate pages"),
+    ("Ten percent of the seats", "reserved for students", "seats that can be counted"),
+    ("Three quarters of the apples", "shipped north by rail", "apples that can be counted"),
+    ("Half of the tickets", "sold by noon", "tickets that can be counted"),
+    ("Forty of the acres", "too steep to plow", "separate acres"),
+    ("Most of the hours on the timesheet", "spent on repairs", "hours that can be counted"),
+]
+
+
 _SVA_TITLES = [
     ("'Tales of the Harbor'", "a collection of twelve stories"),
     ("'The Gardeners'", "the author's best-known play"),
     ("The Hollow Hills", "a village of two hundred people"),
     ("'Notes on Weather'", "assigned in every section of the course"),
     ("Mathematics", "offered at eight in the morning"),
-    ("'Letters from the Mill'", "being reprinted this year"),
+    ("'Letters from the Mill'", "available in most libraries"),
     ("'Bridges of the North'", "the museum's most popular exhibit"),
     ("The United Islands", "home to fewer than a thousand people"),
     ("'Three Sisters'", "performed every spring by the drama club"),
@@ -2502,77 +2803,86 @@ _SVA_TITLES = [
 
 @family(fill_in=True)
 def sva_quantity(rng, difficulty):
-    """Amounts, titles, and plural-looking singulars take singular verbs."""
-    if difficulty == "easy" or rng.random() < 0.6:
+    """Amounts and titles take singular verbs; things counted one by one take plural ones."""
+    plural = rng.random() < 0.45
+    title = False
+    if plural:
+        subj, tail, kind = rng.choice(_SVA_QTY_PL)
+        rule = f"'{subj}' names {kind}, so it takes a plural verb"
+    elif difficulty == "easy" or rng.random() < 0.6:
         subj, tail, kind = rng.choice(_SVA_QTY)
         rule = f"'{subj}' names one {kind}, so it takes a singular verb"
     else:
+        title = True
         subj, tail = rng.choice(_SVA_TITLES)
         rule = f"{subj} is a single title or name even though it looks plural, so the verb is singular"
-    pairs = {"easy": [("is", "are", "were"), ("was", "were", "are")],
-             "medium": [("is", "are", "were"), ("was", "were", "are"), ("has been", "have been", "being")],
-             "hard": [("was", "were", "are"), ("has been", "have been", "being"), ("is", "are", "were")]}[difficulty]
-    right, wrong, other = rng.choice(pairs)
+    forms = ("simple", "past", "perfect") if title or plural else ("simple", "past")
+    correct, ds, pool, right = _be_opts(rng, plural, forms=forms)
     correct = (right, f"Correct. {cap(rule)}.")
-    ds = [(wrong, "Agreement error: the subject is grammatically singular despite the plural word in it."),
-          (other, "This form is the wrong number or cannot serve as the main verb here."),
-          ("to be", "An infinitive cannot be the main verb.")]
     text = f"{subj} ___ {tail}."
     if difficulty == "hard":
         text = rng.choice(["According to the guide, ", "As the clerk explained, ", "In the end, "]) + \
-            (low(text) if not subj.startswith("'") and subj not in ("Mathematics", "The Hollow Hills") else text)
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="subject_verb_agreement",
+            (low(text) if not subj.startswith("'") else text)
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="subject_verb_agreement",
                  explanation=f"{cap(rule)}.", tags=["conventions", "agreement", "quantity-title"])
 
 
+_PP["became"] = "become"
 _SVA_GERUND = [
-    ("Running marathons", "the runners", "requires", "require", "months of training"),
-    ("Collecting old maps", "the maps", "has become", "have become", "her favorite pastime"),
-    ("Restoring antique clocks", "the clocks", "demands", "demand", "patience and a steady hand"),
-    ("Reading the letters aloud", "the letters", "brings", "bring", "the history to life"),
-    ("Counting the nests each spring", "the nests", "takes", "take", "the volunteers a full week"),
-    ("Mapping the sea caves", "the caves", "was", "were", "the expedition's main goal"),
-    ("Baking the festival loaves", "the loaves", "begins", "begin", "before dawn"),
-    ("Grading the essays", "the essays", "keeps", "keep", "the teachers busy all weekend"),
-    ("Photographing the migrating cranes", "the cranes", "is", "are", "harder than it looks"),
-    ("Repairing the stone walls", "the walls", "falls", "fall", "to the oldest farmers"),
-    ("Translating the diaries", "the diaries", "has taken", "have taken", "three summers"),
-    ("Feeding the goats", "the goats", "starts", "start", "the day on the farm"),
-    ("Sorting the donated books", "the books", "occupies", "occupy", "most of the volunteers' morning"),
-    ("Tuning the organ's pipes", "the pipes", "requires", "require", "a specialist from the city"),
-    ("Painting the lighthouses", "the lighthouses", "was", "were", "once a summer job for sailors"),
-    ("Replanting the dunes", "the dunes", "protects", "protect", "the road behind them"),
+    # (gerund phrase, plural noun in it, verb forms (singular, plural, past, -ing), rest of the sentence)
+    ("Running marathons", "marathons", ("requires", "require", "required", "requiring"), "months of training"),
+    ("Collecting old maps", "maps", ("remains", "remain", "remained", "remaining"), "her favorite pastime"),
+    ("Restoring antique clocks", "clocks", ("demands", "demand", "demanded", "demanding"), "patience and a steady hand"),
+    ("Reading the letters aloud", "letters", ("brings", "bring", "brought", "bringing"), "the history to life"),
+    ("Counting the nests each spring", "nests", ("takes", "take", "took", "taking"), "the volunteers a full week"),
+    ("Mapping the sea caves", "caves", ("is", "are", "was", "being"), "the expedition's main goal"),
+    ("Baking the festival loaves", "loaves", ("begins", "begin", "began", "beginning"), "before dawn"),
+    ("Grading the essays", "essays", ("keeps", "keep", "kept", "keeping"), "the teachers busy all weekend"),
+    ("Photographing the migrating cranes", "cranes", ("is", "are", "was", "being"), "harder than it looks"),
+    ("Repairing the stone walls", "walls", ("falls", "fall", "fell", "falling"), "to the oldest farmers"),
+    ("Translating the diaries", "diaries", ("takes", "take", "took", "taking"), "three translators a whole summer"),
+    ("Feeding the goats", "goats", ("starts", "start", "started", "starting"), "the day on the farm"),
+    ("Sorting the donated books", "books", ("fills", "fill", "filled", "filling"), "most of the volunteers' morning"),
+    ("Tuning the organ's pipes", "pipes", ("requires", "require", "required", "requiring"), "a specialist from the city"),
+    ("Painting the lighthouses", "lighthouses", ("costs", "cost", "cost", "costing"), "the county a small fortune"),
+    ("Replanting the dunes", "dunes", ("protects", "protect", "protected", "protecting"), "the road behind them"),
+]
+# The contrast case: the -ing phrase only describes a plural noun, which is the subject.
+_SVA_ING_NOUN = [
+    ("Runners preparing for a marathon", "runners", ("needs", "need", "needed", "needing"), "months of training"),
+    ("Volunteers counting the nests", "volunteers", ("spends", "spend", "spent", "spending"), "a full week on the marsh"),
+    ("Divers mapping the sea caves", "divers", ("carries", "carry", "carried", "carrying"), "two lights each"),
+    ("Bakers shaping the festival loaves", "bakers", ("begins", "begin", "began", "beginning"), "before dawn"),
+    ("Teachers grading the final essay", "teachers", ("works", "work", "worked", "working"), "through the weekend"),
+    ("Masons repairing the stone wall", "masons", ("charges", "charge", "charged", "charging"), "by the hour"),
+    ("Students translating the diary", "students", ("meets", "meet", "met", "meeting"), "in the archive on Fridays"),
+    ("Farmers replanting the hillside", "farmers", ("prefers", "prefer", "preferred", "preferring"), "native grasses"),
 ]
 
 
 @family(fill_in=True)
 def sva_gerund(rng, difficulty):
-    """A gerund phrase is a singular subject, whatever plural noun it contains."""
-    ger, bait, sing, plur, tail = rng.choice(_SVA_GERUND)
-    head = ger.split()[0]
-    correct = (sing, f"Correct. The subject is the gerund phrase '{ger}', a single activity, so the "
-                     f"verb is singular.")
-    ds = [(plur, f"Agreement error: '{bait.split()[-1]}' is not the subject; the activity '{head.lower()}' is."),
-          (_ing(plur), "This form cannot serve as the main verb."),
-          (f"to {plur.split()[0]}" if plur not in ("are", "were") else "to be",
-           "An infinitive cannot be the main verb here.")]
+    """A gerund phrase is a singular subject, whatever plural noun it contains; a plural
+    noun described by an -ing phrase is still plural."""
+    plural = rng.random() < 0.4
+    ger, bait, verbs, tail = rng.choice(_SVA_ING_NOUN if plural else _SVA_GERUND)
+    if plural:
+        rule = (f"the subject is the plural noun '{bait}'; the -ing phrase only says which {bait} are meant")
+    else:
+        rule = (f"the subject is the whole activity '{low(ger)}', which is one thing; '{bait}' is only part of it")
     if difficulty == "easy":
         text = f"{ger} ___ {tail}."
     elif difficulty == "medium":
-        text = f"{ger}, {rng.choice(['as any volunteer will tell you', 'according to the guide', 'in most years'])}, ___ {tail}."
+        text = f"{ger}, {rng.choice(['as the newsletter points out', 'for better or worse', 'in most years'])}, ___ {tail}."
     else:
-        pair = rng.choice(_SVA_GERUND)
-        text = f"{ger} and {low(pair[0])} ___ {tail}." if pair is not ger and rng.random() < 0.5 else \
-            f"{ger}, together with {low(pair[0]) if pair[0] != ger else 'everything else'}, ___ {tail}."
-        if " and " in text:
-            correct = (plur, "Correct. Two gerund phrases joined by 'and' form a plural subject.")
-            ds = [(sing, "Agreement error: two activities joined by 'and' make a plural subject."),
-                  ("being", "'being' cannot stand alone as the main verb."),
-                  (f"to {plur.split()[0]}" if plur not in ("are", "were") else "to be",
-                   "An infinitive cannot be the main verb here.")]
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="subject_verb_agreement",
-                 explanation=("A gerund phrase ('-ing' activity) is one thing and takes a singular verb; "
-                              "two gerund phrases joined by 'and' take a plural verb."),
+        text = f"{ger}, " + rng.choice(["whatever the older books may say", "as the newspaper's long article explained",
+                                         "despite the claims of several experts", "to the surprise of most visitors"]) + \
+            f", ___ {tail}."
+    correct, ds, pool, right = _sva_opts(rng, plural, verbs)
+    correct = (right, f"Correct. Here {rule}, so the verb is {'plural' if plural else 'singular'}.")
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="subject_verb_agreement",
+                 explanation=("An activity named by an -ing phrase is one thing and takes a singular verb. When the "
+                              f"-ing phrase only describes a noun, the verb agrees with that noun. Here {rule}."),
                  tags=["conventions", "agreement", "gerund-subject"])
 
 
@@ -2595,12 +2905,12 @@ def sva_either_or(rng, difficulty):
     frames = {"either": f"Either {first} or {second}", "neither": f"Neither {first} nor {second}",
               "not only": f"Not only {first} but also {second}"}
     subj = frames[pair]
-    correct, ds, right = _sva_opts(near_plural, verbs)
+    correct, ds, pool, right = _sva_opts(rng, near_plural, verbs)
     text = f"{subj} ___ {verbs[4]}."
     if difficulty == "hard":
         text = f"{subj}, " + rng.choice(["according to the report,", "as a rule,", "for better or worse,"]) + f" ___ {verbs[4]}."
     nearer = second.split()[-1]
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="subject_verb_agreement",
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="subject_verb_agreement",
                  explanation=(f"With '{pair}...', the verb agrees with the subject nearer to it "
                               f"('{nearer}'), which is {'plural' if near_plural else 'singular'}: '{right}'."),
                  tags=["conventions", "agreement", "proximity-rule"])
@@ -2752,32 +3062,41 @@ _DASH_PAREN = [
 
 @family(fill_in=True, small_space=True)
 def punct_dash_paren(rng, difficulty):
-    """An interruption that itself contains commas needs dashes (or parentheses), not commas."""
+    """An interrupting list needs a matched pair of dashes or parentheses.
+
+    A pair of commas around the list is never offered: many guides call that less clear
+    rather than wrong ("The oldest trees, two oaks, an elm, and a beech, predate the
+    village"). Every wrong option leaves the pair unmatched or unfinished, or uses a mark
+    that cannot enclose a phrase. See docs/fact-checks/v320-grammar.md."""
     head, inner, pred = rng.choice(_DASH_PAREN)
     use_paren = difficulty != "easy" and rng.random() < 0.4
+    no_close = "The interruption is opened but never closed, so the list runs into the verb."
     if use_paren:
-        correct = (f" ({inner})", "Correct. Parentheses enclose the interruption and keep its internal commas "
-                                  "from confusing the reader.")
-        ds = [(f", {inner},", "Commas around an interruption that already contains commas leave the reader "
-                              "unable to see where the aside begins and ends."),
-              (f" ({inner},", "The closing parenthesis is missing."),
-              (f" ({inner}) which", "Adding 'which' turns the rest of the sentence into a relative clause "
-                                   "with no main verb.")]
+        correct = (f" ({inner})", "Correct. A pair of parentheses encloses the interrupting list.")
+        ds = [(f" ({inner},", "The parenthesis is never closed; a comma cannot close it.")]
+        pool = [(f" ({inner}", no_close),
+                (f" {inner})", "The parenthesis is closed but never opened."),
+                (f" ({inner} —", "A dash cannot close a parenthesis; the marks must match."),
+                (f": {inner}", "A colon here cuts the subject off from its verb."),
+                (f" ({inner}) which", "Adding 'which' turns the rest of the sentence into a relative clause "
+                                      "with no main verb.")]
     else:
-        correct = (f" — {inner} —", "Correct. A pair of dashes sets off the interruption, whose internal "
-                                    "commas would be confusing between ordinary commas.")
-        ds = [(f", {inner},", "Commas around an interruption that already contains commas leave the reader "
-                              "unable to see where the aside begins and ends."),
-              (f" — {inner},", "The punctuation must match on both sides: dash with dash."),
-              (f" — {inner} — which", "Adding 'which' turns the rest of the sentence into a relative "
-                                     "clause with no main verb.")]
+        correct = (f" — {inner} —", "Correct. A pair of dashes sets off the interrupting list.")
+        ds = [(f" — {inner},", "The marks must match: an interruption opened with a dash is closed with a dash.")]
+        pool = [(f" — {inner}", no_close),
+                (f", {inner} —", "The marks must match: a comma cannot be paired with a dash."),
+                (f"; {inner};", "Semicolons cannot enclose a phrase; they join independent clauses."),
+                (f": {inner}", "A colon here cuts the subject off from its verb."),
+                (f" — {inner} — which", "Adding 'which' turns the rest of the sentence into a relative "
+                                        "clause with no main verb."),
+                (f" — {inner}) —", "The parenthesis is closed but never opened.")]
     text = f"{head}___ {pred}."
     if difficulty == "hard":
         text = text + " " + rng.choice(["The story is well known locally.", "Few people remember the details.",
                                         "A plaque marks the spot."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation",
-                 explanation=("When an interrupting phrase contains its own commas, enclose it in a "
-                              "matched pair of dashes or parentheses so its boundaries stay clear."),
+    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="punctuation",
+                 explanation=("Whatever opens an interruption must also close it. Here the interruption is a list, "
+                              "and a matched pair of dashes or parentheses shows where it begins and ends."),
                  tags=["conventions", "punctuation", "dash-paren"], est=50)
 
 
@@ -2787,105 +3106,199 @@ def punct_dash_paren(rng, difficulty):
 _SHIFT = [
     ("If one wants to master the cello,", "must practice every day", "one"),
     ("When you reach the summit,", "can see three states", "you"),
-    ("Once a person learns to sail,", "never forgets the feel of the wind", "he or she"),
     ("If one reads the manual carefully,", "will find the answer on the first page", "one"),
     ("When you plant tomatoes too early,", "risk losing them to frost", "you"),
-    ("If a visitor arrives after noon,", "will find the gates locked", "he or she"),
     ("Once one has tasted the rye loaf,", "rarely goes back to white bread", "one"),
     ("When you enter the archive,", "must sign the register", "you"),
-    ("If a student misses the deadline,", "forfeits the deposit", "he or she"),
     ("When one volunteers at the shelter,", "learns patience quickly", "one"),
     ("If you want the best seats,", "should arrive an hour early", "you"),
-    ("When a hiker reaches the ridge,", "can see the whole valley", "he or she"),
     ("If one studies the tide tables,", "can predict the best time to launch", "one"),
     ("When you taste the rye loaf,", "understand why the line is so long", "you"),
-    ("If a traveler misses the last ferry,", "must stay the night on the island", "he or she"),
     ("Once one has learned the knots,", "never forgets them", "one"),
+    ("When we crossed the pass,", "could see the whole valley", "we"),
+    ("Because we had missed the last ferry,", "spent the night on the island", "we"),
+    ("When we opened the trunk,", "found a stack of old letters", "we"),
+    ("If we leave before dawn,", "will reach the reef by noon", "we"),
+    ("Although we had studied the map,", "took the wrong turn twice", "we"),
+    ("Once we had learned the song,", "sang it at every campfire", "we"),
+    ("When visitors arrive after noon,", "will find the gates locked", "they"),
+    ("If students miss the deadline,", "forfeit the deposit", "they"),
+    ("Once the hikers reach the ridge,", "can see the whole valley", "they"),
+    ("If travelers miss the last ferry,", "must stay the night on the island", "they"),
+    ("When new members sign the book,", "receive a key to the workshop", "they"),
+    ("If divers stay down too long,", "run short of air", "they"),
+    ("If a visitor arrives after closing,", "will find the gates locked", "he or she"),
+    ("Once a person learns to sail,", "never forgets the feel of the wind", "he or she"),
 ]
-# Never offer "they" beside a keyed "he or she": singular "they" is standard
-# for "a visitor", so both would be right. "I" is an unambiguous shift instead.
-# Nor "one" beside "he or she": both can refer back to "a person" (generic "one").
-_SHIFT_WRONG = {"one": ["you", "I", "we"], "you": ["one", "I", "we"],
-                "he or she": ["you", "I", "we"]}
+# Never offer "they" beside "he or she": singular "they" is standard for "a visitor", so
+# both would be right. Nor "one" beside "he or she", "we" or "they", where a general "one"
+# can be defended. "I" is the shortest option there is and an unmistakable shift.
+_SHIFT_WRONG = {"one": ["you", "I", "we", "people"], "you": ["one", "I", "we", "he or she", "people"],
+                "we": ["you", "I", "they", "people"], "they": ["you", "I", "we", "a person"],
+                "he or she": ["you", "I", "we", "people"]}
 
 
 @family(fill_in=True)
 def pron_shift(rng, difficulty):
-    """Keep the point of view consistent (one / you / a person)."""
+    """Keep the point of view consistent (one / you / we / they)."""
     lead, pred, right = rng.choice(_SHIFT)
-    wrongs = _SHIFT_WRONG[right]
-    rationale = {"you": "Shifting to 'you' changes the point of view established in the first clause.",
-                 "one": "Shifting to 'one' changes the point of view established in the first clause.",
-                 "they": "'they' does not match the singular, consistent point of view of the first clause.",
-                 "we": "'we' introduces a new point of view not used earlier.",
-                 "I": "'I' shifts to the first person, a point of view not used earlier."}
-    if right == "he or she":
-        correct = (right, "Correct. The first clause is about one person in the third person, so the "
-                          "second clause keeps that point of view.")
+    rationale = {"you": "Shifting to 'you' changes the point of view set in the first clause.",
+                 "one": "Shifting to 'one' changes the point of view set in the first clause.",
+                 "they": "'they' brings in other people; the first clause is about 'we'.",
+                 "we": "'we' brings in the writer, who is not part of the first clause.",
+                 "I": "'I' shifts to the first person singular, a point of view the first clause does not use.",
+                 "people": "'people' starts over with a new, general noun instead of keeping the point of view "
+                           "of the first clause.",
+                 "a person": "'a person' is singular and general, but the first clause is about a plural group.",
+                 "he or she": "'he or she' changes the point of view: the first clause speaks to 'you'."}
+    if right in ("he or she", "they"):
+        correct = (right, "Correct. The first clause is in the third person "
+                          f"{'singular' if right == 'he or she' else 'plural'}, so the second clause keeps that "
+                          "point of view.")
     else:
         correct = (right, f"Correct. The first clause uses '{right}', so the second clause keeps the same "
                           "point of view.")
-    ds = [(w, rationale[w]) for w in wrongs]
+    pool = [(w, rationale[w]) for w in _SHIFT_WRONG[right]]
     text = f"{lead} ___ {pred}."
+    story = right == "we" and " had " in f"{lead} " or lead.startswith(("When we crossed", "When we opened"))
     if difficulty != "easy":
-        lead = rng.choice(["As the guide puts it, ", "Everyone agrees on one thing: ", "The rule is simple. "])
-        text = lead + (text if lead.endswith(". ") else low(text))
+        text = rng.choice(["It happened last summer. ", "The story is told often. ", "The trip began badly. "] if story else
+                          ["The guidebook has a section on this. ", "Ask anyone who has done it. ",
+                           "The advice is old but sound. "]) + text
     if difficulty == "hard":
-        text = text + " " + rng.choice(["There are no exceptions.", "The lesson is quickly learned.",
+        text = text + " " + rng.choice(["Nobody minded.", "There is a photograph of that day.",
+                                        "The whole trip took a week."] if story else
+                                       ["It happens every year.", "The lesson is quickly learned.",
                                         "Most people find this out the hard way."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
-                 explanation="A sentence must not shift between 'one', 'you', and third-person pronouns.",
+    return build(rng, fill(text, conv_stem(rng)), correct, [], pool=pool, subskill="pronouns",
+                 explanation=("A sentence keeps one point of view: if it begins with 'one', 'you', 'we' or a "
+                              "third-person noun, it does not switch partway through."),
                  tags=["conventions", "pronouns", "shift"])
 
 
-# (lead clause, clear noun phrase, tail shared by the vague versions)
+# Form 1. (two clauses, noun phrase that sums them up, its noun, plural?, what it did)
 _VAGUE = [
-    ("The ferry was canceled and the road flooded", "a combination that stranded the island for two days",
+    ("The ferry was canceled and the road flooded", "a combination", "combination", False,
      "stranded the island for two days"),
-    ("The company cut prices and doubled its staff", "moves that paid off within a year", "paid off within a year"),
-    ("The orchestra lost its conductor and its hall in the same month", "two blows that nearly ended the season",
+    ("The company cut prices and doubled its staff", "moves", "moves", True, "paid off within a year"),
+    ("The orchestra lost its conductor and its hall in the same month", "two blows", "blows", True,
      "nearly ended the season"),
-    ("The river rose and the levee held", "an outcome that surprised the engineers", "surprised the engineers"),
-    ("The bakery raised its prices and shortened its hours", "changes that cost it several regulars",
-     "cost it several regulars"),
-    ("The team practiced in silence for a week", "an experiment that the coach called a success",
-     "was something the coach called a success"),
-    ("The library closed on Mondays and opened later on Saturdays", "hours that confused many patrons",
+    ("The river rose and the levee held", "an outcome", "outcome", False, "surprised the engineers"),
+    ("The bakery raised its prices and shortened its hours", "changes", "changes", True, "cost it several regulars"),
+    ("The team practiced in silence for a week", "an experiment", "experiment", False, "pleased the coach"),
+    ("The library closed on Mondays and opened later on Saturdays", "a schedule", "schedule", False,
      "confused many patrons"),
-    ("The storm toppled the old oak and spared the barn", "the result the farmer still cannot explain",
-     "is something the farmer still cannot explain"),
-    ("The clinic added evening hours and hired two nurses", "steps that cut waiting times in half",
-     "cut waiting times in half"),
-    ("The mural was finished a week early and under budget", "news that delighted the council",
-     "delighted the council"),
-    ("The glacier retreated and the valley greened", "a shift that puzzled the first surveyors",
-     "puzzled the first surveyors"),
-    ("The team lost its first six games and then won nine straight", "a turnaround no one had predicted",
-     "was a turnaround no one had predicted"),
+    ("The storm toppled the old oak and spared the barn", "a result", "result", False, "still puzzles the farmer"),
+    ("The clinic added evening hours and hired two nurses", "steps", "steps", True, "cut waiting times in half"),
+    ("The mural was finished a week early and under budget", "a finish", "finish", False, "delighted the council"),
+    ("The glacier retreated and the valley greened", "a shift", "shift", False, "puzzled the first surveyors"),
+    ("The team lost its first six games and then won nine straight", "a turnaround", "turnaround", False,
+     "stunned the league"),
+    ("The museum lowered its fee and stayed open until nine", "two decisions", "decisions", True,
+     "doubled its evening crowd"),
+    ("The printer jammed and the backup had no ink", "a pair of failures", "failures", True,
+     "delayed the program by an hour"),
+    ("The town rerouted trucks and planted trees along Main Street", "improvements", "improvements", True,
+     "brought shoppers back"),
+    ("The guide forgot the map and took the wrong fork", "mistakes", "mistakes", True, "added four miles to the hike"),
+]
+# Form 2. (sentence with two nouns, clause after the blank, the noun meant, sentence that settles it)
+_VAGUE_TWO = [
+    ("The truck clipped the gate on its way into the yard, and", "had to be replaced", "the gate",
+     "The truck had only a scratch."),
+    ("The kite struck the lantern as it fell, and", "was torn beyond repair", "the kite",
+     "The lantern was not even dented."),
+    ("When the canoe hit the dock,", "cracked along one side", "the canoe", "The dock showed no mark at all."),
+    ("The ladder fell against the window, but", "did not break", "the window", "The ladder lost two rungs."),
+    ("The new pump was joined to the old pipe, and by morning", "was leaking", "the old pipe",
+     "The pump itself was dry."),
+    ("The clock stood beside the mirror until", "was sold", "the clock", "The mirror is still in the hall."),
+    ("The ferry passed the tanker just before", "ran aground", "the tanker", "The ferry docked on time."),
+    ("The letter was tucked inside the atlas, so", "was found first", "the atlas",
+     "The letter slipped out a week later."),
+    ("The piano arrived on the same truck as the stage curtain, but", "was too wide for the door",
+     "the piano", "The curtain was hung that night."),
+    ("The bridge replaced a wooden crossing, and", "washed out twice in its first ten years", "the wooden crossing",
+     "The bridge has never closed."),
+]
+# Form 3. (source, verb, plural?, rest of the sentence)
+_VAGUE_SOURCE = [
+    ("report", "states", "that the bridge is safe for another decade"),
+    ("letter", "explains", "why the family left the valley in 1911"),
+    ("guidebook", "claims", "that the trail takes three hours"),
+    ("weather map", "shows", "that the front will pass by noon"),
+    ("manual", "recommends", "that the filter be changed twice a year"),
+    ("newspaper", "reports", "that the mill will reopen in the spring"),
+    ("map legend", "explains", "what the dotted lines mean"),
+    ("ship's log", "records", "that the crew saw land on the ninth day"),
+    ("park brochure", "warns", "that the lower falls are closed in winter"),
+    ("exhibit label", "says", "that the vase was mended in 1850"),
 ]
 
 
 @family(fill_in=True)
 def pron_vague(rng, difficulty):
-    """Vague 'this' / 'which' with no single noun antecedent: supply a noun instead."""
-    lead, noun_phrase, tail = rng.choice(_VAGUE)
-    adv = rng.choice(["ultimately", "predictably", "unfortunately", "in the end,"])
-    correct = (noun_phrase, "Correct. Naming the idea with a noun gives the clause a clear antecedent.")
-    # No "which" option: broad-reference "which" ("..., which confused many
-    # patrons") is accepted by many editors, so it made two answers defensible.
-    ds = [(f"that {adv} {tail}", "'that' has no single noun to refer to, and after a comma it starts a "
-                                 "new independent clause, creating a comma splice."),
-          (f"this {adv} {tail}", "'this' has no clear antecedent and creates a comma splice."),
-          (f"it {adv} {tail}", "'it' has no clear antecedent, and the clause becomes a comma splice.")]
-    text = f"{lead}, ___."
-    if difficulty != "easy":
-        text = rng.choice(["Last winter, ", "In 2019, ", "That spring, "]) + low(text)
-    if difficulty == "hard":
-        text = text + " " + rng.choice(["Nobody had predicted it.", "The lesson was not lost on anyone.",
-                                        "The story is still told in town."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
-                 explanation=("A pronoun must point to one specific noun; when it would refer to a whole "
-                              "idea, replace it with a noun phrase that names that idea."),
+    """A pronoun needs one clear noun. Three forms: sum up two events with a noun phrase
+    that fits the grammar; name which of two things is meant; name a source without an
+    extra pronoun. No option begins with a broad 'which', which many editors accept."""
+    form = rng.choices([1, 2, 3], weights=[4, 3, 3] if difficulty == "hard" else [5, 3, 2])[0]
+    stem = conv_stem(rng)
+    lead_ins = ["Last winter, ", "In 2019, ", "That spring, "]
+    if form == 1:
+        lead, phrase, noun, plural, tail = rng.choice(_VAGUE)
+        it, this = ("they", "these") if plural else ("it", "this")
+        correct = (f"{phrase} that {tail}", f"Correct. '{cap(phrase)}' names the idea, and 'that' ties the rest to it, so "
+                                            "the sentence keeps one main clause.")
+        ds = [(f"{phrase} {tail}", "The noun is there, but without 'that' this is a second complete sentence joined "
+                                   "by a comma: a comma splice.")]
+        pool = [(f"{it} {tail}", f"'{it}' has no one noun to refer to, and the comma joins two sentences."),
+                (f"{this} {tail}", f"'{this}' has no one noun to refer to, and the comma joins two sentences."),
+                (f"{this} {noun} {tail}", "The noun is clear, but this is a complete sentence, so the comma before it "
+                                          "makes a splice."),
+                (f"{phrase} that {it} {tail}", f"'that' is already the subject of the verb; '{it}' is one too many."),
+                (f"and {phrase} that {tail}", "After 'and' the reader expects a second main clause, but this part has "
+                                              "no main verb.")]
+        text = f"{lead}, ___."
+        if difficulty != "easy":
+            text = rng.choice(lead_ins) + low(text)
+        if difficulty == "hard":
+            text = text + " " + rng.choice(["Nobody had predicted it.", "The town still talks about that year.",
+                                            "A reporter wrote about it in May."])
+        expl = ("A pronoun must point to one noun. When it would have to stand for a whole idea, name the idea with a "
+                "noun phrase, and attach that phrase to the sentence without making a comma splice.")
+    elif form == 2:
+        lead, clause, meant, settle = rng.choice(_VAGUE_TWO)
+        stem = rng.choice(["Which choice makes the sentence clearest?",
+                           "Which choice leaves no doubt about what the sentence means?"])
+        correct = (meant, f"Correct. The sentence names two things, so repeating '{meant}' shows which one is meant.")
+        vague = "This could be either of the two things just named."
+        pool = [("it", vague), ("that", vague), ("that one", vague), ("this one", vague),
+                ("one of them", "This does not say which of the two is meant."),
+                ("one or the other", "This does not say which of the two is meant."),
+                ("something there", "This is vaguer still: it does not say that either of the two things is meant.")]
+        ds = []
+        text = f"{lead} ___ {clause}. {settle}"
+        if difficulty == "hard":
+            text = text + " " + rng.choice(["That was in March.", "A neighbor saw it happen.",
+                                            "The whole street heard about it."])
+        expl = "When two nouns could be the one a pronoun stands for, repeat the noun that is meant."
+    else:
+        source, verb, rest = rng.choice(_VAGUE_SOURCE)
+        base = {"says": "say", "claims": "claim"}.get(verb, verb[:-1])
+        correct = (f"The {source} {verb}", f"Correct. '{cap(source)}' is the subject, so no extra pronoun is needed.")
+        ds = [(f"The {source}, it {verb}", f"'it' repeats the subject: '{source}' and 'it' are the same thing.")]
+        pool = [(f"In the {source}, they {base}", "'they' has no noun to refer to; nobody has been named."),
+                (f"In the {source} {verb}", f"The verb has no subject: '{source}' is inside the phrase after 'In'."),
+                (f"The {source} it {verb}", "'it' is one subject too many, and the sentence has no main verb."),
+                (f"It {verb}", "'It' has no noun to refer to, so the reader cannot tell what the source is."),
+                (f"They {base}", "'They' has no noun to refer to, so the reader cannot tell who is meant.")]
+        text = f"___ {rest}."
+        if difficulty != "easy":
+            text = text + " " + rng.choice(["Two readers wrote in to disagree.", "Few people noticed.",
+                                            "A second source says the same."])
+        expl = "Make the source the subject of the verb. A pronoun beside it repeats the subject or points to nothing."
+    return build(rng, fill(text, stem), correct, ds, pool=pool, subskill="pronouns",
+                 explanation=expl,
                  tags=["conventions", "pronouns", "vague-reference"], est=50)
 
 
@@ -2957,7 +3370,7 @@ _MODIFIERS.extend([
      "contained three spelling errors", "The deadline fell on a Friday.", "The errors were caught the next morning."),
     ("Warned about the ice,", "the drivers", "the road", "the bridge", "the night",
      "slowed to a crawl", "A cold front had arrived at dusk.", "No accidents were reported."),
-    ("Fed twice a day,", "the goats", "the farmer", "the barn", "the winter",
+    ("Fed twice a day,", "the goats", "the hay", "the barn", "the winter",
      "grew fat by spring", "The hay came from the upper field.", "The kids were born in April."),
     ("Carved from a single log,", "the canoe", "the carver", "the river", "the village",
      "weighs less than fifty pounds", "The log came from a fallen cedar.", "It has crossed the lake many times."),
@@ -2986,91 +3399,114 @@ _MODIFIERS.extend([
     ("Impressed by the design,", "the judges", "the bridge", "the drawings", "the ceremony",
      "awarded first prize to the students", "The competition drew entries from six schools.", "The bridge will be built next year."),
 ])
-_MOD_OPENINGS.extend([
-    ("Worried about the forecast", "With the forecast being a worry to them",
-     "Being that the forecast was worrying", "They worried about the forecast",
-     "the organizers moved the concert indoors"),
-    ("Praised by every critic", "Having praised it, every critic",
-     "With every critic's praise of it", "Every critic praised it",
-     "the novel sold out in a week"),
-    ("Fed twice a day", "Being fed by the farmer twice a day by him",
-     "With twice-daily feedings from the farmer", "The farmer fed them twice a day",
-     "the goats grew fat by spring"),
-    ("Alarmed by the smoke", "Because the smoke was alarming to them",
-     "With smoke alarming them", "The smoke alarmed them",
-     "the neighbors called the fire department"),
-    ("Known for her patience", "With her patience being well known",
-     "Being that she was known for patience", "She was known for her patience",
-     "the teacher waited for the room to settle"),
-    ("Carved from a single log", "Having carved it from a single log",
-     "With its carving from a single log by the maker", "The maker carved it from a single log",
-     "the canoe weighs less than fifty pounds"),
-    ("Delayed by fog", "With fog delaying them for hours",
-     "Being that there was fog that morning", "Fog delayed them for hours",
-     "the ferries ran two hours late"),
-    ("Perched on the cliff", "With its perch being on the cliff",
-     "Having been perched there by its builders", "Its builders perched it on the cliff",
-     "the lighthouse can be seen for twenty miles"),
-    ("Nervous before the audition", "With her nerves before the audition",
-     "Being that she was nervous", "She was nervous before the audition",
-     "Chloe practiced the opening bars once more"),
-    ("Impressed by the design", "Having impressed them with the design",
-     "With the design being impressive to them", "The design impressed them",
-     "the judges awarded first prize to the students"),
-    ("Rebuilt after the fire", "After the farmer rebuilt it following the fire",
-     "With its rebuilding after the fire by the farmer", "The farmer rebuilt it after the fire",
-     "the barn now has a metal roof"),
-    ("Grateful for the rain", "With gratitude for the rain being theirs",
-     "Being that the rain was welcome", "The rain was welcome to them",
-     "the farmers postponed the irrigation"),
-])
-
+# The first sentence fixes the meaning; each wrong option moves the limiting word so that the
+# second sentence says something else, or breaks the word order. "Only" directly before the
+# verb ("Maya only answered three") is never offered: it is standard English in edited prose
+# (docs/fact-checks/v320-grammar.md), so it could be defended.
+# (first sentence, second sentence, right wording, [(wrong wording, what it says instead), ...])
 _ONLY = [
-    ("Of the ten questions on the quiz, Maya answered three.", "In other words, Maya ___ three questions.",
-     "answered only", "only answered", "answered three only of the", "only three answered"),
-    ("The museum opens on Saturdays and no other day.", "That is, the museum ___ on Saturdays.",
-     "opens only", "only opens", "opens on only", "only Saturdays opens"),
-    ("The recipe calls for one egg, not two.", "Put another way, the recipe ___ one egg.",
-     "calls for only", "only calls for", "calls only for", "only one calls for"),
-    ("Nearly every seat was taken; a handful were empty.", "In other words, the hall was ___ full.",
-     "almost", "almost not", "fully almost", "nearly not"),
-    ("The ferry crosses to the island and nowhere else.", "That is, the ferry ___ to the island.",
-     "crosses only", "only crosses", "crosses to only", "only to crosses"),
-    ("Of the five bridges, two are open to trucks.", "In other words, ___ two bridges are open to trucks.",
-     "only", "two only", "only to", "just only"),
-    ("The lab's budget covers equipment, but nothing else.", "Put simply, the budget ___ equipment.",
-     "covers only", "only covers", "covers only for", "only equipment covers"),
-    ("Theo has read the first chapter and no more.", "In other words, Theo has ___ the first chapter.",
-     "read only", "only read", "read only of", "only of read"),
-    ("The bakery sells rye bread on Fridays and on no other day.", "That is, the bakery ___ on Fridays.",
-     "sells rye bread only", "only sells rye bread", "sells only rye bread", "only on sells rye bread"),
-    ("Two of the twelve divers reached the lower deck.", "Put another way, ___ two divers reached the lower deck.",
-     "only", "two only", "only of", "just only"),
-    ("The telescope can be used by staff and by nobody else.", "In other words, the telescope ___ by staff.",
-     "can be used only", "only can be used", "can only be used by only", "can be used by only staff"),
-    ("Nearly all the tickets were sold; a dozen remained.", "That is, the concert was ___ sold out.",
-     "almost", "almost not", "nearly not", "not almost"),
+    ("Of the ten questions on the quiz, Maya answered three.", "In other words, ___ questions.",
+     "Maya answered only three",
+     [("only Maya answered three", "This says that nobody except Maya answered three."),
+      ("only three answered", "This says that three people answered questions."),
+      ("Maya answered almost three", "This says that she answered fewer than three."),
+      ("the only Maya answered three", "This says that there is just one person named Maya.")]),
+    ("The museum opens on Saturdays and on no other day.", "That is, ___ Saturdays.",
+     "the museum opens only on",
+     [("only the museum opens on", "This says that every other place is closed on Saturdays."),
+      ("the only museum opens on", "This says that there is just one museum."),
+      ("only museums open on", "This says that no other kind of place is open on Saturdays."),
+      ("the museum almost opens on", "This says that the museum does not quite open.")]),
+    ("The recipe calls for one egg, not two.", "Put another way, ___ one egg.",
+     "the recipe calls for only",
+     [("only the recipe calls for", "This says that nothing else calls for an egg."),
+      ("the only recipe calls for", "This says that there is just one recipe."),
+      ("only recipes call for", "This says that nothing but recipes calls for an egg."),
+      ("the recipe almost calls for", "This says that the recipe does not quite call for an egg.")]),
+    ("The ferry crosses to the island and goes nowhere else.", "That is, ___ to the island.",
+     "the ferry crosses only",
+     [("only the ferry crosses", "This says that nothing else crosses to the island."),
+      ("the only ferry crosses", "This says that there is just one ferry."),
+      ("only ferries cross", "This says that no other kind of boat crosses to the island."),
+      ("the ferry almost crosses", "This says that the ferry does not quite get there.")]),
+    ("Of the five bridges, two are open to trucks.", "In other words, ___ to trucks.",
+     "only two bridges are open",
+     [("two bridges are open only", "This says that the two bridges are closed to everything except trucks."),
+      ("the only two bridges are open", "This says that there are just two bridges in all."),
+      ("almost two bridges are open", "This says that fewer than two bridges are open."),
+      ("only bridges are open", "This says that nothing but bridges is open to trucks.")]),
+    ("The lab's budget covers equipment and nothing else.", "Put simply, ___ equipment.",
+     "the budget covers only",
+     [("only the budget covers", "This says that no other fund covers equipment."),
+      ("the only budget covers", "This says that there is just one budget."),
+      ("only budgets cover", "This says that nothing but budgets covers equipment."),
+      ("the budget nearly covers", "This says that the money falls a little short.")]),
+    ("Theo has read the first chapter and no more.", "In other words, ___ the first chapter.",
+     "Theo has read only",
+     [("only Theo has read", "This says that nobody else has read the chapter."),
+      ("Theo has not read", "This contradicts the first sentence."),
+      ("the only Theo has read", "This says that there is just one person named Theo."),
+      ("Theo has read all but", "This says that he has read everything except the first chapter.")]),
+    ("The bakery sells rye bread on Fridays and on no other day.", "That is, ___ Fridays.",
+     "the bakery sells rye bread only on",
+     [("the bakery sells only rye bread on", "This says that rye bread is all the bakery sells on Fridays."),
+      ("only the bakery sells rye bread on", "This says that no other shop sells rye bread on Fridays."),
+      ("the only bakery sells rye bread on", "This says that there is just one bakery."),
+      ("the bakery sells the only rye on", "This says that no other shop has rye on Fridays.")]),
+    ("Two of the twelve divers reached the lower deck.", "Put another way, ___ the lower deck.",
+     "only two divers reached",
+     [("two divers reached only", "This says that the two divers reached nothing except the lower deck."),
+      ("the only two divers reached", "This says that there were just two divers in all."),
+      ("two divers almost reached", "This says that the two divers did not quite get there."),
+      ("only divers reached", "This says that nobody but divers got there.")]),
+    ("The telescope can be used by staff and by nobody else.", "In other words, ___ staff.",
+     "the telescope can be used only by",
+     [("only the telescope can be used by", "This says that staff can use nothing except the telescope."),
+      ("the only telescope can be used by", "This says that there is just one telescope."),
+      ("only telescopes can be used by", "This says that staff can use nothing except telescopes."),
+      ("the telescope can be used by all but", "This says that everyone except the staff can use it.")]),
+    ("Nearly every seat was taken; a handful were empty.", "In other words, ___ full.",
+     "the hall was almost",
+     [("almost every hall was", "This speaks of many halls, but the first sentence is about one."),
+      ("the almost hall was", "'almost' cannot describe the noun 'hall'."),
+      ("the hall was not at all", "This says the opposite: that the hall was empty."),
+      ("no hall was", "This says that every hall had empty seats.")]),
+    ("Nearly all the tickets were sold; a dozen remained.", "That is, ___ sold.",
+     "almost every ticket was",
+     [("every ticket was almost", "This says that no ticket was quite sold."),
+      ("almost no ticket was", "This says the opposite: that hardly any were sold."),
+      ("every ticket was", "This says that no tickets remained."),
+      ("every single almost ticket was", "'almost' cannot describe the noun 'ticket'.")]),
+    ("The orchestra plays the symphony in May and at no other time.", "In short, ___ in May.",
+     "the orchestra plays the symphony only",
+     [("the orchestra plays only the symphony", "This says that the orchestra plays nothing else in May."),
+      ("only the orchestra plays the symphony", "This says that no other group plays the symphony in May."),
+      ("the only orchestra plays the symphony", "This says that there is just one orchestra."),
+      ("only orchestras play the symphony", "This says that no other kind of group plays it.")]),
+    ("The ranger checks the north trail and leaves the south one alone.", "That is, ___ the north trail.",
+     "the ranger checks only",
+     [("only the ranger checks", "This says that nobody else checks the north trail."),
+      ("the only ranger checks", "This says that there is just one ranger."),
+      ("only rangers check", "This says that nobody but rangers checks the north trail."),
+      ("the ranger almost checks", "This says that the ranger stops short of checking it.")]),
 ]
 
 
 @family(fill_in=True, small_space=True)
 def mod_only(rng, difficulty):
     """Place 'only'/'almost' next to the word it limits (meaning fixed by a context sentence)."""
-    context, frame, right, w1, w2, w3 = rng.choice(_ONLY)
+    context, frame, right, wrongs = rng.choice(_ONLY)
     correct = (right, "Correct. The limiting word sits directly before the word it limits, matching "
                       "the meaning of the first sentence.")
-    ds = [(w1, "Placed here, the limiting word modifies the verb, suggesting that nothing else was done."),
-          (w2, "This placement is unidiomatic and does not express the intended limit."),
-          (w3, "This word order is ungrammatical.")]
     text = f"{context} {frame}"
     if difficulty == "hard":
-        text = text + " " + rng.choice(["The distinction matters.", "Nobody disputes the figure.",
+        text = text + " " + rng.choice(["The distinction matters.", "Nobody disputes this.",
                                         "The point is easy to miss."])
     stem = rng.choice(["Which choice completes the second sentence so that it matches the meaning of the first?",
-                       conv_stem(rng)])
-    return build(rng, fill(text, stem), correct, ds, subskill="modifiers",
-                 explanation=("Words like 'only' and 'almost' limit whatever comes right after them; put "
-                              "them directly before the word the meaning calls for."),
+                       "Which choice gives the second sentence the same meaning as the first?"])
+    return build(rng, fill(text, stem), correct, [], pool=wrongs, subskill="modifiers",
+                 explanation=("Words like 'only' and 'almost' limit what comes right after them, so moving them "
+                              "changes what the sentence says. Read each choice and ask what it claims."),
                  tags=["conventions", "modifiers", "only-placement"], est=50)
 
 
@@ -3298,7 +3734,7 @@ def trans_paragraph(rng, difficulty):
     p1, p2, rel = rng.choice(_TRANS_PARA)
     word = rng.choice(_TRANS_BANK[rel])
     used = {word.lower()}
-    ds = _trans_distractors(rng, rel, difficulty, used)
+    ds = _trans_distractors(rng, rel, difficulty, used, right=word)
     correct = (word, f"Correct. The second paragraph stands in {_TRANS_REL_NAMES[rel]} to the first.")
     text = f"{p1}\n\n___, {p2}"
     stem = rng.choice(["Which transition most logically begins the second paragraph?",
@@ -3340,13 +3776,13 @@ def trans_delete(rng, difficulty):
         # ("Moreover"), a sequence word ("Next") or an example marker ("For instance,
         # a tapestry hangs...") could arguably stay.
         others = [w for r in ("contrast", "cause") for w in _TRANS_BANK[r] if w != shown]
-        rng.shuffle(others)
         correct = (_DELETE_TEXT, "Correct. The second sentence simply adds a detail; no cause, contrast, or "
                                  "example is being signaled, so any transition word is misleading.")
         ds = []
-        for w in others[:3]:
+        for w in others:
             rel = [r for r in _TRANS_BANK if w in _TRANS_BANK[r]][0]
             ds.append((f"{w},", f"'{w}' signals {_TRANS_REL_NAMES[rel]}, a relationship the two sentences do not have."))
+        ds = by_length(rng, _DELETE_TEXT, [], ds)
         expl = ("Transitions must signal a real relationship between ideas; when the second sentence merely "
                 "continues the description, no transition is needed.")
     else:
@@ -3357,7 +3793,7 @@ def trans_delete(rng, difficulty):
         word = rng.choice(_TRANS_BANK[rel])
         shown = rng.choice([w for r in _TRANS_DISTRACTOR_RELS[rel] for w in _TRANS_BANK[r]])
         used = {word.lower(), shown.lower()}
-        ds = _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: f"{w},")[:2]
+        ds = _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: f"{w},", n=2, right=word, beside=[_DELETE_TEXT])
         ds.append((_DELETE_TEXT, f"Deleting the transition hides the {_TRANS_REL_NAMES[rel]} between the sentences."))
         correct = (f"{word},", f"Correct. The second sentence expresses {_TRANS_REL_NAMES[rel]}, which '{word}' signals.")
         expl = (f"The second sentence stands in {_TRANS_REL_NAMES[rel]} to the first, so a transition that "
@@ -3387,34 +3823,46 @@ def trans_concession(rng, difficulty):
     """Concession (although/even though) vs. contrast adverbs (however) and wrong logic."""
     a, b = rng.choice(_CONCESSION)
     hard = difficulty == "hard"
+    adverb = "it cannot introduce a dependent clause joined with a comma."
+    phrase = "must be followed by a noun phrase, not a full clause."
     if difficulty == "easy" or rng.random() < 0.5:
         word = rng.choice(["Although", "Even though", "Though", "While"])
         correct = (word, f"Correct. '{word}' concedes the first point and lets the main clause contrast with it.")
-        ds = [("However", "'However' is a conjunctive adverb; it cannot introduce a dependent clause "
-                          "joined with a comma."),
-              ("Because", "'Because' claims a cause-and-effect link that the ideas do not have."),
-              ("In spite of", "'In spite of' must be followed by a noun phrase, not a full clause.")]
+        ds = [("However", f"'However' is a conjunctive adverb; {adverb}")]
+        pool = [("Because", "'Because' claims a cause-and-effect link that the ideas do not have."),
+                ("In spite of", f"'In spite of' {phrase}"),
+                ("But", "'But' joins two main clauses; at the start it leaves the sentence as two clauses held "
+                        "together by a comma."),
+                ("Yet", "'Yet' joins two main clauses; at the start it leaves the sentence as two clauses held "
+                        "together by a comma.")]
         if hard:
             # every choice signals contrast; only the grammar separates them
-            ds = [ds[0], ("Despite", "'Despite' must be followed by a noun phrase, not a full clause."),
-                  ("Nevertheless", "'Nevertheless' is an adverb; it cannot introduce a dependent clause "
-                                   "joined with a comma.")]
+            pool = [("Despite", f"'Despite' {phrase}"),
+                    ("Nevertheless", f"'Nevertheless' is an adverb; {adverb}"),
+                    ("Even so", f"'Even so' is an adverb phrase; {adverb}"),
+                    ("In spite of", f"'In spite of' {phrase}"), pool[2], pool[3]]
         text = f"___ {a}, {b}."
         expl = "A concession clause begins with a subordinator such as 'although'; 'however' cannot do that job."
     else:
-        word = rng.choice(["however", "nevertheless", "even so", "still"])
+        # "still" would stand beside the "still" that some of the second clauses already have
+        word = rng.choice(["however", "nevertheless", "even so"] + ([] if " still " in f" {b} " else ["still"]))
         correct = (word, f"Correct. After a semicolon, the adverb '{word}' signals the contrast between two "
                          "independent clauses.")
-        ds = [("although", "'although' makes the second clause dependent, which cannot follow a semicolon."),
-              ("therefore", "'therefore' signals a result, but the second idea contrasts with the first."),
-              ("for example", "'for example' signals an illustration, not a contrast.")]
+        ds = [("although", "'although' makes the second clause dependent, which cannot follow a semicolon.")]
+        pool = [("therefore", "'therefore' signals a result, but the second idea contrasts with the first."),
+                ("for example", "'for example' signals an illustration, not a contrast."),
+                ("thus", "'thus' signals a result, but the second idea contrasts with the first."),
+                ("in other words", "'in other words' signals a restatement, not a contrast.")]
         if hard:
-            ds = [ds[0], ("despite", "'despite' needs a noun phrase after it; it cannot join two clauses."),
-                  ("whereas", "'whereas' makes the second clause dependent, which cannot follow a semicolon.")]
+            pool = [("despite", "'despite' needs a noun phrase after it; it cannot join two clauses."),
+                    ("whereas", "'whereas' makes the second clause dependent, which cannot follow a semicolon."),
+                    ("even though", "'even though' makes the second clause dependent, which cannot follow a semicolon."),
+                    ("in spite of", "'in spite of' needs a noun phrase after it; it cannot join two clauses."),
+                    ("but", "'but' joins two clauses by itself; it does not take a comma after it.")]
         text = f"{cap(a)}; ___, {b}."
         expl = ("Two independent clauses joined by a semicolon take a contrast adverb; a subordinator like "
                 "'although' cannot follow a semicolon.")
-    return build(rng, fill(text, rng.choice(_TRANS_STEMS)), correct, ds, subskill="logical_transitions",
+    return build(rng, fill(text, rng.choice(_TRANS_STEMS)), correct, ds, pool=pool, subskill="logical_transitions",
                  qtype="multiple_choice", explanation=expl,
                  tags=["expression", "transitions", "concession"], est=50)
 
@@ -3612,162 +4060,20 @@ def pool_transitions(rng: random.Random):
 
 
 # --------------------------------------------------------------------------- #
-# Authored pool: concision
+# Authored pool: concision (the items are in rw_concision.py)
 # --------------------------------------------------------------------------- #
-_CONCISION = [
-    ("the meeting was postponed", "the meeting was postponed until a later time",
-     "the meeting, which had been on the schedule, was put off and postponed",
-     "due to the fact that of scheduling, the meeting was postponed"),
-    ("the results were unexpected", "the results were unexpected and not what was expected",
-     "the results, in terms of what they were, were unexpected",
-     "the results were a surprise that surprised everyone unexpectedly"),
-    ("she completed the project early", "she completed and finished the project early ahead of time",
-     "she, being someone who works fast, completed the project early",
-     "the project was completed early by her at an earlier time than expected"),
-    ("the museum is free on Sundays", "the museum, on the day of Sunday, is free of charge",
-     "the museum is free and costs nothing on Sundays",
-     "on Sundays, which come once a week, the museum is free"),
-    ("the bridge connects the two towns", "the bridge connects together the two separate towns",
-     "the bridge, in terms of connection, connects the two towns",
-     "the bridge joins and connects the two towns to each other"),
-    ("the data clearly support the theory", "the data, which is information, clearly support the theory",
-     "the data support and back up the theory in a clear and obvious way",
-     "the data clearly and obviously support the theory in a clear manner"),
-    ("the recipe requires three eggs", "the recipe requires a total of three eggs in number",
-     "the recipe, for it to work, requires three eggs",
-     "three eggs are what the recipe requires in order to be made"),
-    ("the storm caused widespread damage", "the storm caused damage that was widespread and broad",
-     "the storm, being severe, caused widespread damage everywhere",
-     "widespread damage was the result that the storm caused"),
-    ("the author revised the final chapter", "the author revised and rewrote the final last chapter",
-     "the author, who wrote the book, revised the final chapter",
-     "the final chapter was revised by the author who changed it"),
-    ("volunteers cleaned the entire park", "volunteers cleaned the entire whole park completely",
-     "volunteers, a group of people, cleaned the entire park",
-     "the entire park was cleaned completely by volunteers in full"),
-    ("the train arrives every hour", "the train arrives each and every single hour",
-     "the train, which runs on a schedule, arrives every hour",
-     "every hour is when the train arrives on an hourly basis"),
-    ("the experiment confirmed the prediction", "the experiment confirmed and verified the prediction",
-     "the experiment, in its results, confirmed the prediction",
-     "the prediction was confirmed by the experiment which proved it true"),
-    ("the new law reduced traffic", "the new law reduced and lowered the amount of traffic",
-     "the new law, once passed, reduced traffic on the roads",
-     "traffic was reduced by the new law that lowered it"),
-    ("the lecture lasted two hours", "the lecture lasted for a duration of two hours in length",
-     "the lecture, given by the professor, lasted two hours",
-     "two hours is how long the lecture lasted in terms of time"),
-    ("the garden attracts many butterflies", "the garden attracts and draws in many butterflies",
-     "the garden, full of flowers, attracts many butterflies",
-     "many butterflies are attracted to the garden that draws them"),
-    ("the report omitted key details", "the report omitted and left out key important details",
-     "the report, when finished, omitted key details",
-     "key details were omitted and left out of the report"),
-    ("the company expanded into new markets", "the company expanded and grew into new markets",
-     "the company, seeking growth, expanded into new markets",
-     "new markets were entered by the company as it expanded"),
-    ("the path winds along the coast", "the path winds and curves along the coastline by the coast",
-     "the path, which is scenic, winds along the coast",
-     "along the coast is where the path winds in a curving way"),
-    ("the policy improved air quality", "the policy improved and bettered the quality of the air",
-     "the policy, after enactment, improved air quality",
-     "air quality was improved by the policy that made it better"),
-    ("the choir rehearsed twice a week", "the choir rehearsed two times a week on a weekly basis",
-     "the choir, made of singers, rehearsed twice a week",
-     "twice a week is when the choir rehearsed on a regular basis"),
-    ("the device saves energy", "the device saves and conserves energy efficiently",
-     "the device, being modern, saves energy",
-     "energy is saved by the device that conserves it"),
-    ("the city repaired the old roads", "the city repaired and fixed the old, aging roads",
-     "the city, using its budget, repaired the old roads",
-     "the old roads were repaired by the city that fixed them"),
-    ("the film received strong reviews", "the film received strong and positive good reviews",
-     "the film, after release, received strong reviews",
-     "strong reviews were received by the film that critics liked"),
-    ("the species adapts quickly", "the species adapts and adjusts quickly and fast",
-     "the species, when threatened, adapts quickly",
-     "quick adaptation is something the species does rapidly"),
-    ("the museum reopened in May", "the museum reopened once again in the month of May",
-     "the museum, after being closed, reopened in May",
-     "May was the month in which the museum reopened to visitors"),
-    ("the bridge is closed for repairs", "the bridge is closed and shut for repairs and fixes",
-     "the bridge, which spans the river, is closed for repairs",
-     "for repairs, the bridge is currently in a closed condition"),
-    ("the survey reached many readers", "the survey reached and got to many different readers",
-     "the survey, once distributed, reached many readers",
-     "many readers are the ones whom the survey reached"),
-    ("the engine runs on solar power", "the engine runs and operates on solar power from the sun",
-     "the engine, which is modern, runs on solar power",
-     "solar power is the source on which the engine runs"),
-    ("the team practiced every morning", "the team practiced each and every single morning",
-     "the team, eager to improve, practiced every morning",
-     "every morning was when the team did its practicing"),
-    ("the report was finished on time", "the report was finished and completed on time punctually",
-     "the report, after much work, was finished on time",
-     "on time is when the report ended up being finished"),
-    ("the trail reopened to hikers", "the trail reopened and was opened again to hikers",
-     "the trail, now cleared, reopened to hikers",
-     "hikers are the people to whom the trail reopened"),
-    ("the bakery lowered its prices", "the bakery lowered and reduced its prices to be cheaper",
-     "the bakery, hoping for sales, lowered its prices",
-     "its prices were lowered by the bakery to draw customers"),
-    ("the lake froze in December", "the lake froze solid and icy in the month of December",
-     "the lake, which is shallow, froze in December",
-     "December was the time during which the lake froze"),
-    ("the author thanked her editor", "the author thanked and expressed gratitude to her editor",
-     "the author, in her speech, thanked her editor",
-     "her editor was the person whom the author thanked"),
-    ("the school added new courses", "the school added and introduced brand-new courses",
-     "the school, responding to demand, added new courses",
-     "new courses are what the school decided to add"),
-    ("the garden needs little water", "the garden needs only a little bit of minimal water",
-     "the garden, full of cacti, needs little water",
-     "little water is all that the garden actually needs"),
-    ("the festival drew large crowds", "the festival drew and attracted large, sizable crowds",
-     "the festival, held downtown, drew large crowds",
-     "large crowds were drawn to the festival that weekend"),
-    ("the printer jammed again", "the printer jammed and got stuck yet again once more",
-     "the printer, an old model, jammed again",
-     "again is when the printer experienced another jam"),
-    ("the coach praised the rookie", "the coach praised and complimented the new rookie player",
-     "the coach, pleased with the win, praised the rookie",
-     "the rookie was the one whom the coach chose to praise"),
-    ("the road curves near the cliff", "the road curves and bends sharply near the steep cliff",
-     "the road, which is narrow, curves near the cliff",
-     "near the cliff is the place where the road curves"),
-]
-
-
 def pool_concision(rng: random.Random):
-    """48 items in tier order (the plan draws 16 per tier).
-
-    Easy: one tight sentence against three padded ones. Medium and hard show a
-    wordy original and ask for the revision that is concise and still complete
-    (``rw_concision``): the shortest choice may drop a fact, and on hard items
-    the padding is a subtle repeated idea ("collaborate together")."""
+    """48 items in tier order (the plan draws 16 per tier). Each shows a wordy
+    original and asks for the revision that is concise and still complete: the
+    shortest choice may drop a fact, and on hard items the padding is a subtle
+    repeated idea ("collaborate together")."""
     from . import rw_concision
     items = []
-    ordered = sorted(
-        _CONCISION,
-        key=lambda it: len(it[0]) + max(len(w) for w in it[1:]),
-    )[:16]
-    for concise, *wordy in ordered:
-        correct = (concise[0].upper() + concise[1:] + ".",
-                   "Correct. This version states the idea without redundancy or padding.")
-        distractors = [(w[0].upper() + w[1:] + ".",
-                        "Wordy: this repeats ideas or adds words that don't add meaning.")
-                       for w in wordy]
-        options, ci, rats = shuffle_with_correct(rng, correct, distractors)
-        prompt = ("Which choice best states the idea while following the convention "
-                  "of concision (no redundancy or wordiness)?")
-        items.append(mc(prompt, options, ci, rats, subskill="eliminate_redundancy",
-                        qtype="multiple_choice",
-                        explanation=("The concise choice keeps the meaning while "
-                                     "removing repeated ideas and filler phrases."),
-                        tags=["expression", "concision"], est=45))
-    for tier in (rw_concision.MEDIUM, rw_concision.HARD):
+    for tier, choices, est in ((rw_concision.EASY, rw_concision.easy_choices, 45),
+                               (rw_concision.MEDIUM, rw_concision.choices, 60),
+                               (rw_concision.HARD, rw_concision.choices, 60)):
         for item in tier:
-            best, wrong = rw_concision.choices(item)
+            best, wrong = choices(item)
             options, ci, rats = shuffle_with_correct(
                 rng, (best, "Correct. Every repeated idea is gone and every fact is still there."), wrong)
             items.append(mc(rw_concision.PROMPT.format(original=item[0]), options, ci, rats,
@@ -3775,7 +4081,7 @@ def pool_concision(rng: random.Random):
                             explanation=("Cut words that repeat an idea already stated, but keep every fact "
                                          "the original gives: the best revision is the shortest one that "
                                          "is still complete."),
-                            tags=["expression", "concision", "revision"], est=60))
+                            tags=["expression", "concision", "revision"], est=est))
     return items
 
 
@@ -3933,7 +4239,6 @@ def pool_synthesis(rng: random.Random):
 
 # Extend the authored pools with additional original items (kept in a separate
 # module so it can be generated/expanded independently).
-from .pools_extra import TRANS2, CONCISION2, SYNTH2  # noqa: E402
+from .pools_extra import TRANS2, SYNTH2  # noqa: E402
 _TRANS_ITEMS.extend(TRANS2)
-_CONCISION.extend(CONCISION2)
 _SYNTHESIS.extend(SYNTH2)

@@ -9,72 +9,40 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multi_step_math",
     "subskill": "evaluate",
-    "prompt": "The table gives values of the linear function f. What is the value of f(2)?",
+    "prompt": "The functions f and g are defined by f(x) = 3x + 6 and g(x) = 3x − 5. What is the value of f(g(5))?",
     "choices": [
       {
         "id": "A",
-        "text": "-16",
-        "rationale": "Off by one step of the pattern."
+        "text": "210",
+        "rationale": "Composition is not multiplication."
       },
       {
         "id": "B",
-        "text": "-10",
+        "text": "36",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-2",
-        "rationale": "Multiply the slope by k; don't add."
+        "text": "58",
+        "rationale": "This computes g(f(k)); evaluate g first."
       },
       {
         "id": "D",
-        "text": "-12",
-        "rationale": "Include the constant term b."
+        "text": "10",
+        "rationale": "That is g(k); now apply f."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The outputs change by −6 for each increase of 1 in x, so f(x) = −6x + 2 and f(2) = −10.",
-    "estimated_time_seconds": 85,
+    "explanation": "First g(5) = 3(5) − 5 = 10. Then f(10) = 3·(10) + 6 = 36.",
+    "estimated_time_seconds": 95,
     "tags": [
       "functions",
-      "table",
-      "family:fn_table"
+      "composition",
+      "family:fn_compose_transform"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "-1",
-            "8"
-          ],
-          [
-            "0",
-            "2"
-          ],
-          [
-            "5",
-            "-28"
-          ],
-          [
-            "7",
-            "-40"
-          ],
-          [
-            "9",
-            "-52"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=-10"
+    "answer_verification": "val=36"
   },
   {
     "question_id": "psat-math-functions-medium-b0002",
@@ -86,40 +54,40 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = x² − 6x + 5. What is the average rate of change of f over the interval from x = 5 to x = 6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-5",
-        "rationale": "Sign slip."
-      },
-      {
-        "id": "B",
-        "text": "5/6",
-        "rationale": "Use the change in f over the change in x, not f(x₂)/x₂."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "5/2",
-        "rationale": "Average rate of change is not the average of the outputs."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f(5) = 0 and f(6) = 5; average rate = (5 − (0))/(6 − (5)) = 5.",
-    "estimated_time_seconds": 95,
+    "prompt": "What is the zero of the function f(x) = 7x + 49?",
+    "answer": {
+      "type": "numeric",
+      "value": -7,
+      "accepted": [
+        "-7"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 7,
+          "note": "Sign slip when moving the constant."
+        },
+        {
+          "value": 49,
+          "note": "That is f(0), the y-intercept, not the zero."
+        },
+        {
+          "value": -0.14285714285714285,
+          "note": "This inverts the division."
+        }
+      ]
+    },
+    "explanation": "Set 7x + 49 = 0: 7x = −49, so x = −7.",
+    "estimated_time_seconds": 80,
     "tags": [
       "functions",
-      "rate-of-change",
-      "family:fn_rate_of_change"
+      "solve",
+      "grid-in",
+      "family:ty_fn_solve_input"
     ],
-    "answer_verification": "rate=5"
+    "answer_verification": "x=-7"
   },
   {
     "question_id": "psat-math-functions-medium-b0003",
@@ -132,39 +100,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "For the function f defined by f(x) = 3x² + 2x − 12, what is f(5)?",
+    "subskill": "interpret",
+    "prompt": "The function f is defined by f(x) = x² − 6x − 8. What is the average rate of change of f over the interval from x = 3 to x = 8?",
     "choices": [
       {
         "id": "A",
-        "text": "-77",
-        "rationale": "(−k)² is positive; don't carry the sign through the square."
+        "text": "25",
+        "rationale": "Divide by the change in x."
       },
       {
         "id": "B",
-        "text": "13",
-        "rationale": "This squares only the coefficient, not x."
+        "text": "−5",
+        "rationale": "Sign slip."
       },
       {
         "id": "C",
-        "text": "73",
+        "text": "5",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "53",
-        "rationale": "Watch the sign on the middle term."
+        "text": "1",
+        "rationale": "Use the change in f over the change in x, not f(x₂)/x₂."
       }
     ],
     "correct_choice": "C",
-    "explanation": "f(5) = 3·(5)² + 2·(5) − 12 = 75 + 10 − 12 = 73.",
-    "estimated_time_seconds": 85,
+    "explanation": "f(3) = −17 and f(8) = 8; average rate = (8 − (−17))/(8 − (3)) = 5.",
+    "estimated_time_seconds": 95,
     "tags": [
       "functions",
-      "evaluate",
-      "family:fn_evaluate"
+      "rate-of-change",
+      "family:fn_rate_of_change"
     ],
-    "answer_verification": "f(5)=73"
+    "answer_verification": "rate=5"
   },
   {
     "question_id": "psat-math-functions-medium-b0004",
@@ -178,38 +146,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpret",
-    "prompt": "What is the zero of the function f(x) = 8x − 32?",
+    "prompt": "If f(x) = x² − x + 9, what is the average rate of change of f between x = −3 and x = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "-32",
-        "rationale": "That is f(0), the y-intercept, not the zero."
+        "text": "−6",
+        "rationale": "Divide by the change in x."
       },
       {
         "id": "B",
-        "text": "-4",
-        "rationale": "Sign slip when moving the constant."
+        "text": "1",
+        "rationale": "Sign slip."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "Use the change in f over the change in x, not f(x₂)/x₂."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "The zero is −b/a, not the coefficient."
+        "text": "−1",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Set 8x − 32 = 0: 8x = 32, so x = 4.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "f(−3) = 21 and f(3) = 15; average rate = (15 − (21))/(3 − (−3)) = −1.",
+    "estimated_time_seconds": 95,
     "tags": [
       "functions",
-      "solve",
-      "family:fn_solve_input"
+      "rate-of-change",
+      "family:fn_rate_of_change"
     ],
-    "answer_verification": "x=4"
+    "answer_verification": "rate=-1"
   },
   {
     "question_id": "psat-math-functions-medium-b0005",
@@ -222,39 +190,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "The function f is defined by f(x) = 2x² + 6. What is the value of f(−4)?",
+    "subskill": "interpret",
+    "prompt": "The function h(t) = 47 + 8t gives the height, in centimeters, of a plant t weeks after it was planted. Which of the following is the best interpretation of h(0) = 47?",
     "choices": [
       {
         "id": "A",
-        "text": "-2",
-        "rationale": "This squares only the coefficient, not x."
+        "text": "the number of weeks that the plant takes to grow 47 centimeters",
+        "rationale": "This makes 47 an input. It is an output."
       },
       {
         "id": "B",
-        "text": "38",
-        "rationale": "Correct."
+        "text": "the height after 47 weeks",
+        "rationale": "In h(0) the input is 0, not 47."
       },
       {
         "id": "C",
-        "text": "40",
-        "rationale": "Arithmetic slip in squaring; recompute (k)²."
+        "text": "the height of the plant when it was planted",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-26",
-        "rationale": "(−k)² is positive; don't carry the sign through the square."
+        "text": "the growth, in centimeters, each week",
+        "rationale": "That is the coefficient of the variable, the rate of change."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(−4) = 2·(−4)² + 0·(−4) + 6 = 32 + 0 + 6 = 38.",
+    "correct_choice": "C",
+    "explanation": "h(0) is the output when the input is 0, so 47 is the height of the plant when it was planted.",
     "estimated_time_seconds": 85,
     "tags": [
       "functions",
-      "evaluate",
-      "family:fn_evaluate"
+      "interpret",
+      "family:fn_interpret"
     ],
-    "answer_verification": "f(-4)=38"
+    "answer_verification": "interpret h(0)"
   },
   {
     "question_id": "psat-math-functions-medium-b0006",
@@ -267,39 +235,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "interpret",
-    "prompt": "If f(x) = x² − 6x + 2, what is the average rate of change of f between x = −5 and x = −2?",
+    "subskill": "evaluate",
+    "prompt": "The function f is defined by f(x) = 5x² − 4. What is the value of f(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "-9",
-        "rationale": "Use the change in f over the change in x, not f(x₂)/x₂."
+        "text": "21",
+        "rationale": "Arithmetic slip in squaring; recompute (k)²."
       },
       {
         "id": "B",
-        "text": "-13",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "This squares only the coefficient, not x."
       },
       {
         "id": "C",
-        "text": "13",
-        "rationale": "Sign slip."
+        "text": "16",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-39",
-        "rationale": "Divide by the change in x."
+        "text": "−24",
+        "rationale": "(−k)² is positive; don't carry the sign through the square."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(−5) = 57 and f(−2) = 18; average rate = (18 − (57))/(−2 − (−5)) = -13.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "f(2) = 5·(2)² + 0·(2) − 4 = 20 + 0 − 4 = 16.",
+    "estimated_time_seconds": 85,
     "tags": [
       "functions",
-      "rate-of-change",
-      "family:fn_rate_of_change"
+      "evaluate",
+      "family:fn_evaluate"
     ],
-    "answer_verification": "rate=-13"
+    "answer_verification": "f(2)=16"
   },
   {
     "question_id": "psat-math-functions-medium-b0007",
@@ -311,40 +279,44 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = x² − 3x − 3. What is the average rate of change of f over the interval from x = 4 to x = 9?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-10",
-        "rationale": "Sign slip."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "17/3",
-        "rationale": "Use the change in f over the change in x, not f(x₂)/x₂."
-      },
-      {
-        "id": "D",
-        "text": "50",
-        "rationale": "Divide by the change in x."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f(4) = 1 and f(9) = 51; average rate = (51 − (1))/(9 − (4)) = 10.",
+    "prompt": "The function f is defined by f(x) = x² + 5x − 1. What is the average rate of change of f over the interval from x = 3 to x = 7?",
+    "answer": {
+      "type": "numeric",
+      "value": 15,
+      "accepted": [
+        "15"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -15,
+          "note": "Sign slip."
+        },
+        {
+          "value": 11.857142857142858,
+          "note": "Use the change in f over the change in x, not f(x₂)/x₂."
+        },
+        {
+          "value": 53,
+          "note": "Average rate of change is not the average of the outputs."
+        },
+        {
+          "value": 60,
+          "note": "Divide by the change in x."
+        }
+      ]
+    },
+    "explanation": "f(3) = 23 and f(7) = 83; average rate = (83 − (23))/(7 − (3)) = 15.",
     "estimated_time_seconds": 95,
     "tags": [
       "functions",
       "rate-of-change",
-      "family:fn_rate_of_change"
+      "grid-in",
+      "family:ty_fn_rate_of_change"
     ],
-    "answer_verification": "rate=10"
+    "answer_verification": "rate=15"
   },
   {
     "question_id": "psat-math-functions-medium-b0008",
@@ -356,25 +328,40 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "evaluate",
-    "prompt": "If f(x) = 2x − 6 and f(x) = 2, what is the value of x?",
-    "answer": {
-      "type": "numeric",
-      "value": 4,
-      "accepted": [
-        "4"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "2x = 8, so x = 4.",
-    "estimated_time_seconds": 75,
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function f is defined by f(x) = 7x + 49. For what value of x is f(x) = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "Sign slip when moving the constant."
+      },
+      {
+        "id": "C",
+        "text": "−1/7",
+        "rationale": "This inverts the division."
+      },
+      {
+        "id": "D",
+        "text": "49",
+        "rationale": "That is f(0), the y-intercept, not the zero."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Set 7x + 49 = 0: 7x = −49, so x = −7.",
+    "estimated_time_seconds": 80,
     "tags": [
       "functions",
-      "grid-in",
-      "family:fn_gridin"
+      "solve",
+      "family:fn_solve_input"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "x=-7"
   },
   {
     "question_id": "psat-math-functions-medium-b0009",
@@ -388,38 +375,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpret",
-    "prompt": "The function C(n) = 4n + 198 gives the cost, in dollars, of printing n posters. Which of the following is the best interpretation of C(0) = 198?",
+    "prompt": "If f(x) = x² + 5x + 5, what is the average rate of change of f between x = 3 and x = 6?",
     "choices": [
       {
         "id": "A",
-        "text": "the number of posters that cost $198",
-        "rationale": "That would be an input (a time or count) set equal to the output, which reverses the roles."
+        "text": "42",
+        "rationale": "Divide by the change in x."
       },
       {
         "id": "B",
-        "text": "the cost before any posters are printed",
-        "rationale": "Correct."
+        "text": "71/6",
+        "rationale": "Use the change in f over the change in x, not f(x₂)/x₂."
       },
       {
         "id": "C",
-        "text": "the cost per poster",
-        "rationale": "That describes the coefficient of the variable, the rate of change."
+        "text": "14",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "the total change in the output of the function over the first 198 units of input",
-        "rationale": "The constant term is a starting value, not a change over an interval."
+        "text": "−14",
+        "rationale": "Sign slip."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "C(0) is the output when the input is 0, so 198 is the cost before any posters are printed.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "f(3) = 29 and f(6) = 71; average rate = (71 − (29))/(6 − (3)) = 14.",
+    "estimated_time_seconds": 95,
     "tags": [
       "functions",
-      "interpret",
-      "family:fn_interpret"
+      "rate-of-change",
+      "family:fn_rate_of_change"
     ],
-    "answer_verification": "interpret C(0)"
+    "answer_verification": "rate=14"
   },
   {
     "question_id": "psat-math-functions-medium-b0010",
@@ -431,40 +418,25 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "evaluate",
-    "prompt": "The functions f and g are defined by f(x) = 6x − 8 and g(x) = 5x + 3. What is the value of f(g(3))?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18",
-        "rationale": "That is g(k); now apply f."
-      },
-      {
-        "id": "B",
-        "text": "100",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "180",
-        "rationale": "Composition is not multiplication."
-      },
-      {
-        "id": "D",
-        "text": "53",
-        "rationale": "This computes g(f(k)); evaluate g first."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "First g(3) = 5(3) + 3 = 18. Then f(18) = 6·(18) − 8 = 100.",
-    "estimated_time_seconds": 95,
+    "prompt": "If f(x) = 9x + 4 and f(x) = 121, what is the value of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 13,
+      "accepted": [
+        "13"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "9x = 117, so x = 13.",
+    "estimated_time_seconds": 75,
     "tags": [
       "functions",
-      "composition",
-      "family:fn_compose_transform"
+      "grid-in",
+      "family:fn_gridin"
     ],
-    "answer_verification": "val=100"
+    "answer_verification": "val=13"
   },
   {
     "question_id": "psat-math-functions-medium-b0011",
@@ -476,570 +448,43 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "evaluate",
-    "prompt": "The functions f and g are defined by f(x) = 4x and g(x) = 4x − 2. What is the value of f(g(1))?",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function p(t) = 118 − 9t gives the amount of water, in gallons, remaining in a tank t minutes after a valve opens. Which of the following is the best interpretation of p(0) = 118?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "This computes g(f(k)); evaluate g first."
+        "text": "the number of gallons drained each minute",
+        "rationale": "That is the coefficient of the variable, the rate of change."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "Composition is not addition."
+        "text": "the water left after 118 minutes",
+        "rationale": "In p(0) the input is 0, not 118."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "That is g(k); now apply f."
+        "text": "the amount of water in the tank when the valve opens",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "the minutes until the tank is empty",
+        "rationale": "This makes 118 an input. It is an output."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "First g(1) = 4(1) − 2 = 2. Then f(2) = 4·(2) + 0 = 8.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "p(0) is the output when the input is 0, so 118 is the amount of water in the tank when the valve opens.",
+    "estimated_time_seconds": 85,
     "tags": [
       "functions",
-      "composition",
-      "family:fn_compose_transform"
+      "interpret",
+      "family:fn_interpret"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "interpret p(0)"
   },
   {
     "question_id": "psat-math-functions-medium-b0012",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "evaluate",
-    "prompt": "If f(x) = 2x − 11 and f(x) = 13, what is the value of x?",
-    "answer": {
-      "type": "numeric",
-      "value": 12,
-      "accepted": [
-        "12"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "2x = 24, so x = 12.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "functions",
-      "grid-in",
-      "family:fn_gridin"
-    ],
-    "answer_verification": "val=12"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0013",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "evaluate",
-    "prompt": "If f(x) = 8x + 9 and f(x) = 65, what is the value of x?",
-    "answer": {
-      "type": "numeric",
-      "value": 7,
-      "accepted": [
-        "7"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "8x = 56, so x = 7.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "functions",
-      "grid-in",
-      "family:fn_gridin"
-    ],
-    "answer_verification": "val=7"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "evaluate",
-    "prompt": "If f(x) = 3x − 10 and f(x) = 32, what is the value of x?",
-    "answer": {
-      "type": "numeric",
-      "value": 14,
-      "accepted": [
-        "14"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "3x = 42, so x = 14.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "functions",
-      "grid-in",
-      "family:fn_gridin"
-    ],
-    "answer_verification": "val=14"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "Which of the following points lies on the graph of y = x² + 1 in the xy-plane?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(4, 17)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(−5, 28)",
-        "rationale": "At x = −5, y = 26, not 28."
-      },
-      {
-        "id": "C",
-        "text": "(−1, 5)",
-        "rationale": "At x = −1, y = 2, not 5."
-      },
-      {
-        "id": "D",
-        "text": "(3, 8)",
-        "rationale": "At x = 3, y = 10, not 8."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Substitute x = 4: y = (4)² + 1 = 17.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "functions",
-      "graph",
-      "family:fn_graph_point"
-    ],
-    "answer_verification": "(4, 17)"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0016",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "If f(x) = 5x² + 3x, what is f(−1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "Arithmetic slip in squaring; recompute (k)²."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "Watch the sign on the middle term."
-      },
-      {
-        "id": "D",
-        "text": "-8",
-        "rationale": "This squares only the coefficient, not x."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f(−1) = 5·(−1)² + 3·(−1) + 0 = 5 − 3 + 0 = 2.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "functions",
-      "evaluate",
-      "family:fn_evaluate"
-    ],
-    "answer_verification": "f(-1)=2"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0017",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = x² − 4x − 9. What is the average rate of change of f over the interval from x = 1 to x = 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "Divide by the change in x."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-4/5",
-        "rationale": "Use the change in f over the change in x, not f(x₂)/x₂."
-      },
-      {
-        "id": "D",
-        "text": "-2",
-        "rationale": "Sign slip."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f(1) = −12 and f(5) = −4; average rate = (−4 − (−12))/(5 − (1)) = 2.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "functions",
-      "rate-of-change",
-      "family:fn_rate_of_change"
-    ],
-    "answer_verification": "rate=2"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0018",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "evaluate",
-    "prompt": "The functions f and g are defined by f(x) = 4x − 8 and g(x) = 5x + 4. What is the value of f(g(4))?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24",
-        "rationale": "That is g(k); now apply f."
-      },
-      {
-        "id": "B",
-        "text": "192",
-        "rationale": "Composition is not multiplication."
-      },
-      {
-        "id": "C",
-        "text": "44",
-        "rationale": "This computes g(f(k)); evaluate g first."
-      },
-      {
-        "id": "D",
-        "text": "88",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "First g(4) = 5(4) + 4 = 24. Then f(24) = 4·(24) − 8 = 88.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "functions",
-      "composition",
-      "family:fn_compose_transform"
-    ],
-    "answer_verification": "val=88"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0019",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "evaluate",
-    "prompt": "The table gives values of the linear function f. What is the value of f(4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Include the constant term b."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "That is f(0); extend the pattern to x = 4."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The outputs change by 1 for each increase of 1 in x, so f(x) = x + 5 and f(4) = 9.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "functions",
-      "table",
-      "family:fn_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "-4",
-            "1"
-          ],
-          [
-            "-1",
-            "4"
-          ],
-          [
-            "1",
-            "6"
-          ],
-          [
-            "7",
-            "12"
-          ],
-          [
-            "8",
-            "13"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=9"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0020",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "If f(x) = 5x² − 7x + 10, what is f(5)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "170",
-        "rationale": "Watch the sign on the middle term."
-      },
-      {
-        "id": "B",
-        "text": "-150",
-        "rationale": "(−k)² is positive; don't carry the sign through the square."
-      },
-      {
-        "id": "C",
-        "text": "100",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "This squares only the coefficient, not x."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f(5) = 5·(5)² − 7·(5) + 10 = 125 − 35 + 10 = 100.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "functions",
-      "evaluate",
-      "family:fn_evaluate"
-    ],
-    "answer_verification": "f(5)=100"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0021",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "interpret",
-    "prompt": "The function p(t) = 336 − 15t gives the amount of water, in gallons, remaining in a tank t minutes after a valve opens. Which of the following is the best interpretation of p(0) = 336?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "the amount of water in the tank when the valve opens",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "the total change in the output of the function over the first 336 units of input",
-        "rationale": "The constant term is a starting value, not a change over an interval."
-      },
-      {
-        "id": "C",
-        "text": "the number of gallons drained each minute",
-        "rationale": "That describes the coefficient of the variable, the rate of change."
-      },
-      {
-        "id": "D",
-        "text": "the number of minutes until the tank is empty",
-        "rationale": "That would be an input (a time or count) set equal to the output, which reverses the roles."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "p(0) is the output when the input is 0, so 336 is the amount of water in the tank when the valve opens.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "functions",
-      "interpret",
-      "family:fn_interpret"
-    ],
-    "answer_verification": "interpret p(0)"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0022",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "interpret",
-    "prompt": "The function p(t) = 245 − 2t gives the amount of water, in gallons, remaining in a tank t minutes after a valve opens. Which of the following is the best interpretation of p(0) = 245?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "the total change in the output of the function over the first 245 units of input",
-        "rationale": "The constant term is a starting value, not a change over an interval."
-      },
-      {
-        "id": "B",
-        "text": "the amount of water in the tank when the valve opens",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "the number of minutes until the tank is empty",
-        "rationale": "That would be an input (a time or count) set equal to the output, which reverses the roles."
-      },
-      {
-        "id": "D",
-        "text": "the number of gallons drained each minute",
-        "rationale": "That describes the coefficient of the variable, the rate of change."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "p(0) is the output when the input is 0, so 245 is the amount of water in the tank when the valve opens.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "functions",
-      "interpret",
-      "family:fn_interpret"
-    ],
-    "answer_verification": "interpret p(0)"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0023",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "psat-math-functions-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "For the function f defined by f(x) = x² − 2x, what is f(3)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-3",
-        "rationale": "This squares only the coefficient, not x."
-      },
-      {
-        "id": "B",
-        "text": "15",
-        "rationale": "Watch the sign on the middle term."
-      },
-      {
-        "id": "C",
-        "text": "-15",
-        "rationale": "(−k)² is positive; don't carry the sign through the square."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f(3) = 1·(3)² − 2·(3) + 0 = 9 − 6 + 0 = 3.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "functions",
-      "evaluate",
-      "family:fn_evaluate"
-    ],
-    "answer_verification": "f(3)=3"
-  },
-  {
-    "question_id": "psat-math-functions-medium-b0024",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1054,34 +499,595 @@
     "choices": [
       {
         "id": "A",
-        "text": "(−4, 9)",
-        "rationale": "Correct."
+        "text": "(−2, 0)",
+        "rationale": "At x = −2, y = −3, not 0."
       },
       {
         "id": "B",
-        "text": "(5, 20)",
-        "rationale": "At x = 5, y = 18, not 20."
+        "text": "(2, −3)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(−1, −7)",
-        "rationale": "At x = −1, y = −6, not −7."
+        "text": "(−4, 11)",
+        "rationale": "At x = −4, y = 9, not 11."
       },
       {
         "id": "D",
-        "text": "(−3, 0)",
-        "rationale": "At x = −3, y = 2, not 0."
+        "text": "(0, −10)",
+        "rationale": "At x = 0, y = −7, not −10."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Substitute x = −4: y = (−4)² − 7 = 9.",
+    "correct_choice": "B",
+    "explanation": "Substitute x = 2: y = (2)² − 7 = −3.",
     "estimated_time_seconds": 75,
     "tags": [
       "functions",
       "graph",
       "family:fn_graph_point"
     ],
-    "answer_verification": "(−4, 9)"
+    "answer_verification": "(2, −3)"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0013",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function C(n) = 18n + 52 gives the cost, in dollars, of printing n posters. Which of the following is the best interpretation of C(0) = 52?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "the cost before any posters are printed",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "the total change in cost over the first 52 posters",
+        "rationale": "This is a starting value, not a change."
+      },
+      {
+        "id": "C",
+        "text": "the cost, in dollars, of printing each additional poster",
+        "rationale": "That is the coefficient of the variable, the rate of change."
+      },
+      {
+        "id": "D",
+        "text": "the posters printed for $52",
+        "rationale": "This makes 52 an input. It is an output."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "C(0) is the output when the input is 0, so 52 is the cost before any posters are printed.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "interpret",
+      "family:fn_interpret"
+    ],
+    "answer_verification": "interpret C(0)"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0014",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function C(n) = 11n + 317 gives the cost, in dollars, of printing n posters. Which of the following is the best interpretation of C(0) = 317?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "the cost before any posters are printed",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "the cost, in dollars, of printing 317 posters",
+        "rationale": "In C(0) the input is 0, not 317."
+      },
+      {
+        "id": "C",
+        "text": "the cost per poster",
+        "rationale": "That is the coefficient of the variable, the rate of change."
+      },
+      {
+        "id": "D",
+        "text": "the total change in cost over the first 317 posters",
+        "rationale": "This is a starting value, not a change."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "C(0) is the output when the input is 0, so 317 is the cost before any posters are printed.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "interpret",
+      "family:fn_interpret"
+    ],
+    "answer_verification": "interpret C(0)"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0015",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "evaluate",
+    "prompt": "If f(x) = 2x + 3 and f(x) = 9, what is the value of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 3,
+      "accepted": [
+        "3"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "2x = 6, so x = 3.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "functions",
+      "grid-in",
+      "family:fn_gridin"
+    ],
+    "answer_verification": "val=3"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0016",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function f is defined by f(x) = 3x − 3. For what value of x is f(x) = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "The zero is −b/a, not the coefficient."
+      },
+      {
+        "id": "B",
+        "text": "−1",
+        "rationale": "Sign slip when moving the constant."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−3",
+        "rationale": "That is f(0), the y-intercept, not the zero."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set 3x − 3 = 0: 3x = 3, so x = 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "functions",
+      "solve",
+      "family:fn_solve_input"
+    ],
+    "answer_verification": "x=1"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0017",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "evaluate",
+    "prompt": "The functions f and g are defined by f(x) = 6x − 3 and g(x) = 5x − 5. What is the value of f(g(4))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "100",
+        "rationale": "This computes g(f(k)); evaluate g first."
+      },
+      {
+        "id": "B",
+        "text": "87",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "That is g(k); now apply f."
+      },
+      {
+        "id": "D",
+        "text": "315",
+        "rationale": "Composition is not multiplication."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "First g(4) = 5(4) − 5 = 15. Then f(15) = 6·(15) − 3 = 87.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "functions",
+      "composition",
+      "family:fn_compose_transform"
+    ],
+    "answer_verification": "val=87"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0018",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "interpret",
+    "prompt": "If f(x) = x² − 2x + 4, what is the average rate of change of f between x = 3 and x = 7?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 32,
+          "note": "Divide by the change in x."
+        },
+        {
+          "value": 23,
+          "note": "Average rate of change is not the average of the outputs."
+        },
+        {
+          "value": 5.571428571428571,
+          "note": "Use the change in f over the change in x, not f(x₂)/x₂."
+        },
+        {
+          "value": -8,
+          "note": "Sign slip."
+        }
+      ]
+    },
+    "explanation": "f(3) = 7 and f(7) = 39; average rate = (39 − (7))/(7 − (3)) = 8.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "functions",
+      "rate-of-change",
+      "grid-in",
+      "family:ty_fn_rate_of_change"
+    ],
+    "answer_verification": "rate=8"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0019",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function h(t) = 48 + 4t gives the height, in centimeters, of a plant t weeks after it was planted. Which of the following is the best interpretation of h(0) = 48?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "the height of the plant when it was planted",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "the weeks until it is 48 cm tall",
+        "rationale": "This makes 48 an input. It is an output."
+      },
+      {
+        "id": "C",
+        "text": "the height after 48 weeks",
+        "rationale": "In h(0) the input is 0, not 48."
+      },
+      {
+        "id": "D",
+        "text": "the growth, in centimeters, each week",
+        "rationale": "That is the coefficient of the variable, the rate of change."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "h(0) is the output when the input is 0, so 48 is the height of the plant when it was planted.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "interpret",
+      "family:fn_interpret"
+    ],
+    "answer_verification": "interpret h(0)"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0020",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate",
+    "prompt": "If f(x) = x² + 4x + 4, what is f(1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "(−k)² is positive; don't carry the sign through the square."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "Watch the sign on the middle term."
+      },
+      {
+        "id": "D",
+        "text": "10",
+        "rationale": "Arithmetic slip in squaring; recompute (k)²."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f(1) = 1·(1)² + 4·(1) + 4 = 1 + 4 + 4 = 9.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "evaluate",
+      "family:fn_evaluate"
+    ],
+    "answer_verification": "f(1)=9"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0021",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "evaluate",
+    "prompt": "The functions f and g are defined by f(x) = 6x − 1 and g(x) = 5x + 1. What is the value of f(g(−1))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−4",
+        "rationale": "That is g(k); now apply f."
+      },
+      {
+        "id": "C",
+        "text": "−34",
+        "rationale": "This computes g(f(k)); evaluate g first."
+      },
+      {
+        "id": "D",
+        "text": "28",
+        "rationale": "Composition is not multiplication."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "First g(−1) = 5(−1) + 1 = −4. Then f(−4) = 6·(−4) − 1 = −25.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "functions",
+      "composition",
+      "family:fn_compose_transform"
+    ],
+    "answer_verification": "val=-25"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0022",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "What is the zero of the function f(x) = 2x − 18?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "The zero is −b/a, not the coefficient."
+      },
+      {
+        "id": "B",
+        "text": "−9",
+        "rationale": "Sign slip when moving the constant."
+      },
+      {
+        "id": "C",
+        "text": "−18",
+        "rationale": "That is f(0), the y-intercept, not the zero."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Set 2x − 18 = 0: 2x = 18, so x = 9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "functions",
+      "solve",
+      "family:fn_solve_input"
+    ],
+    "answer_verification": "x=9"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0023",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "interpret",
+    "prompt": "If f(x) = x² − 4x − 5, what is the average rate of change of f between x = 3 and x = 5?",
+    "answer": {
+      "type": "numeric",
+      "value": 4,
+      "accepted": [
+        "4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0,
+          "note": "Use the change in f over the change in x, not f(x₂)/x₂."
+        },
+        {
+          "value": 8,
+          "note": "Divide by the change in x."
+        },
+        {
+          "value": -4,
+          "note": "Sign slip."
+        }
+      ]
+    },
+    "explanation": "f(3) = −8 and f(5) = 0; average rate = (0 − (−8))/(5 − (3)) = 4.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "functions",
+      "rate-of-change",
+      "grid-in",
+      "family:ty_fn_rate_of_change"
+    ],
+    "answer_verification": "rate=4"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0024",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "evaluate",
+    "prompt": "The table gives values of the linear function f. What is the value of f(12)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−17",
+        "rationale": "Off by one step of the pattern."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "Multiply the slope by k; don't add."
+      },
+      {
+        "id": "D",
+        "text": "−12",
+        "rationale": "Include the constant term b."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The outputs change by −1 for each increase of 1 in x, so f(x) = −x − 4 and f(12) = −16.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "table",
+      "family:fn_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "−3",
+            "−1"
+          ],
+          [
+            "2",
+            "−6"
+          ],
+          [
+            "4",
+            "−8"
+          ],
+          [
+            "6",
+            "−10"
+          ],
+          [
+            "8",
+            "−12"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-16"
   },
   {
     "question_id": "psat-math-functions-medium-b0025",
@@ -1094,39 +1100,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "The function f is defined by f(x) = x² + 5x + 2. What is the value of f(5)?",
+    "subskill": "interpret",
+    "prompt": "If f(x) = x² − x − 9, what is the average rate of change of f between x = 5 and x = 10?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Watch the sign on the middle term."
-      },
-      {
-        "id": "B",
-        "text": "52",
+        "text": "14",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "81/10",
+        "rationale": "Use the change in f over the change in x, not f(x₂)/x₂."
+      },
+      {
         "id": "C",
-        "text": "32",
-        "rationale": "This squares only the coefficient, not x."
+        "text": "−14",
+        "rationale": "Sign slip."
       },
       {
         "id": "D",
-        "text": "53",
-        "rationale": "Arithmetic slip in squaring; recompute (k)²."
+        "text": "70",
+        "rationale": "Divide by the change in x."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(5) = 1·(5)² + 5·(5) + 2 = 25 + 25 + 2 = 52.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "f(5) = 11 and f(10) = 81; average rate = (81 − (11))/(10 − (5)) = 14.",
+    "estimated_time_seconds": 95,
     "tags": [
       "functions",
-      "evaluate",
-      "family:fn_evaluate"
+      "rate-of-change",
+      "family:fn_rate_of_change"
     ],
-    "answer_verification": "f(5)=52"
+    "answer_verification": "rate=14"
   },
   {
     "question_id": "psat-math-functions-medium-b0026",
@@ -1138,72 +1144,40 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "evaluate",
-    "prompt": "The table gives values of the linear function f. What is the value of f(2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "23",
-        "rationale": "Off by one step of the pattern."
-      },
-      {
-        "id": "B",
-        "text": "17",
-        "rationale": "Multiply the slope by k; don't add."
-      },
-      {
-        "id": "C",
-        "text": "19",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "Include the constant term b."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The outputs change by 4 for each increase of 1 in x, so f(x) = 4x + 11 and f(2) = 19.",
-    "estimated_time_seconds": 85,
+    "prompt": "The functions f and g are defined by f(x) = 2x + 7 and g(x) = 4x. What is the value of f(g(1))?",
+    "answer": {
+      "type": "numeric",
+      "value": 15,
+      "accepted": [
+        "15"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 13,
+          "note": "Composition is not addition."
+        },
+        {
+          "value": 4,
+          "note": "That is g(k); now apply f."
+        },
+        {
+          "value": 36,
+          "note": "This computes g(f(k)); evaluate g first."
+        }
+      ]
+    },
+    "explanation": "First g(1) = 4(1) + 0 = 4. Then f(4) = 2·(4) + 7 = 15.",
+    "estimated_time_seconds": 95,
     "tags": [
       "functions",
-      "table",
-      "family:fn_table"
+      "composition",
+      "grid-in",
+      "family:ty_fn_compose_transform"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "-1",
-            "7"
-          ],
-          [
-            "3",
-            "23"
-          ],
-          [
-            "4",
-            "27"
-          ],
-          [
-            "5",
-            "31"
-          ],
-          [
-            "9",
-            "47"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=19"
+    "answer_verification": "val=15"
   },
   {
     "question_id": "psat-math-functions-medium-b0027",
@@ -1215,25 +1189,40 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "If f(x) = 3x + 1 and f(x) = 16, what is the value of x?",
-    "answer": {
-      "type": "numeric",
-      "value": 5,
-      "accepted": [
-        "5"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "3x = 15, so x = 5.",
+    "prompt": "Which of the following points lies on the graph of y = x² + 9 in the xy-plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(4, 25)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(−4, 27)",
+        "rationale": "At x = −4, y = 25, not 27."
+      },
+      {
+        "id": "C",
+        "text": "(−1, 7)",
+        "rationale": "At x = −1, y = 10, not 7."
+      },
+      {
+        "id": "D",
+        "text": "(2, 16)",
+        "rationale": "At x = 2, y = 13, not 16."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Substitute x = 4: y = (4)² + 9 = 25.",
     "estimated_time_seconds": 75,
     "tags": [
       "functions",
-      "grid-in",
-      "family:fn_gridin"
+      "graph",
+      "family:fn_graph_point"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "(4, 25)"
   },
   {
     "question_id": "psat-math-functions-medium-b0028",
@@ -1245,72 +1234,40 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multi_step_math",
     "subskill": "evaluate",
-    "prompt": "The table gives values of the linear function f. What is the value of f(−4)?",
+    "prompt": "The functions f and g are defined by f(x) = 6x − 1 and g(x) = 2x + 5. What is the value of f(g(−4))?",
     "choices": [
       {
         "id": "A",
-        "text": "-12",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "75",
+        "rationale": "Composition is not multiplication."
       },
       {
         "id": "B",
-        "text": "-13",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "−3",
+        "rationale": "That is g(k); now apply f."
       },
       {
         "id": "C",
-        "text": "-6",
+        "text": "−19",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-11",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "−45",
+        "rationale": "This computes g(f(k)); evaluate g first."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The outputs change by 1 for each increase of 1 in x, so f(x) = x − 2 and f(−4) = −6.",
-    "estimated_time_seconds": 85,
+    "explanation": "First g(−4) = 2(−4) + 5 = −3. Then f(−3) = 6·(−3) − 1 = −19.",
+    "estimated_time_seconds": 95,
     "tags": [
       "functions",
-      "table",
-      "family:fn_table"
+      "composition",
+      "family:fn_compose_transform"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "-3",
-            "-5"
-          ],
-          [
-            "-2",
-            "-4"
-          ],
-          [
-            "0",
-            "-2"
-          ],
-          [
-            "4",
-            "2"
-          ],
-          [
-            "6",
-            "4"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=-6"
+    "answer_verification": "val=-19"
   },
   {
     "question_id": "psat-math-functions-medium-b0029",
@@ -1324,31 +1281,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "evaluate",
-    "prompt": "The table gives values of the linear function f. What is the value of f(4)?",
+    "prompt": "The table gives values of the linear function f. What is the value of f(12)?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "16",
+        "text": "48",
         "rationale": "Include the constant term b."
       },
       {
+        "id": "B",
+        "text": "53",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "2",
+        "text": "21",
         "rationale": "Multiply the slope by k; don't add."
       },
       {
         "id": "D",
-        "text": "14",
+        "text": "57",
         "rationale": "Off by one step of the pattern."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The outputs change by 4 for each increase of 1 in x, so f(x) = 4x − 6 and f(4) = 10.",
+    "correct_choice": "B",
+    "explanation": "The outputs change by 4 for each increase of 1 in x, so f(x) = 4x + 5 and f(12) = 53.",
     "estimated_time_seconds": 85,
     "tags": [
       "functions",
@@ -1365,29 +1322,29 @@
         ],
         "rows": [
           [
-            "-4",
-            "-22"
+            "1",
+            "9"
           ],
           [
-            "0",
-            "-6"
+            "3",
+            "17"
           ],
           [
             "6",
-            "18"
+            "29"
           ],
           [
             "7",
-            "22"
+            "33"
           ],
           [
-            "8",
-            "26"
+            "9",
+            "41"
           ]
         ]
       }
     },
-    "answer_verification": "val=10"
+    "answer_verification": "val=53"
   },
   {
     "question_id": "psat-math-functions-medium-b0030",
@@ -1399,40 +1356,72 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = 3x + 6. For what value of x is f(x) = 0?",
+    "question_type": "data_interpretation",
+    "subskill": "evaluate",
+    "prompt": "The table gives values of the linear function f. What is the value of f(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Sign slip when moving the constant."
-      },
-      {
-        "id": "B",
-        "text": "-2",
+        "text": "9",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−33",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
         "id": "C",
-        "text": "3",
-        "rationale": "The zero is −b/a, not the coefficient."
+        "text": "−9",
+        "rationale": "That is f(0); extend the pattern to x = 3."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "That is f(0), the y-intercept, not the zero."
+        "text": "0",
+        "rationale": "Multiply the slope by k; don't add."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Set 3x + 6 = 0: 3x = −6, so x = −2.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The outputs change by 6 for each increase of 1 in x, so f(x) = 6x − 9 and f(3) = 9.",
+    "estimated_time_seconds": 85,
     "tags": [
       "functions",
-      "solve",
-      "family:fn_solve_input"
+      "table",
+      "family:fn_table"
     ],
-    "answer_verification": "x=-2"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "1",
+            "−3"
+          ],
+          [
+            "4",
+            "15"
+          ],
+          [
+            "6",
+            "27"
+          ],
+          [
+            "7",
+            "33"
+          ],
+          [
+            "9",
+            "45"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=9"
   },
   {
     "question_id": "psat-math-functions-medium-b0031",
@@ -1444,40 +1433,76 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "evaluate",
-    "prompt": "The functions f and g are defined by f(x) = 4x − 6 and g(x) = 5x + 4. What is the value of f(g(0))?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-26",
-        "rationale": "This computes g(f(k)); evaluate g first."
-      },
-      {
-        "id": "B",
-        "text": "-24",
-        "rationale": "Composition is not multiplication."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "That is g(k); now apply f."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "First g(0) = 5(0) + 4 = 4. Then f(4) = 4·(4) − 6 = 10.",
-    "estimated_time_seconds": 95,
+    "prompt": "The table gives values of the linear function f. What is the value of f(8)?",
+    "answer": {
+      "type": "numeric",
+      "value": -5,
+      "accepted": [
+        "-5"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 10,
+          "note": "Multiply the slope by k; don't add."
+        },
+        {
+          "value": -6,
+          "note": "Off by one step of the pattern."
+        },
+        {
+          "value": -8,
+          "note": "Include the constant term b."
+        },
+        {
+          "value": 3,
+          "note": "That is f(0); extend the pattern to x = 8."
+        }
+      ]
+    },
+    "explanation": "The outputs change by −1 for each increase of 1 in x, so f(x) = −x + 3 and f(8) = −5.",
+    "estimated_time_seconds": 85,
     "tags": [
       "functions",
-      "composition",
-      "family:fn_compose_transform"
+      "table",
+      "grid-in",
+      "family:ty_fn_table"
     ],
-    "answer_verification": "val=10"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "−1",
+            "4"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "0"
+          ],
+          [
+            "5",
+            "−2"
+          ],
+          [
+            "6",
+            "−3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-5"
   },
   {
     "question_id": "psat-math-functions-medium-b0032",
@@ -1489,40 +1514,72 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "data_interpretation",
     "subskill": "evaluate",
-    "prompt": "For the function f defined by f(x) = 6x² + 9x − 1, what is f(2)?",
+    "prompt": "The table gives values of the linear function f. What is the value of f(0)?",
     "choices": [
       {
         "id": "A",
-        "text": "-7",
-        "rationale": "(−k)² is positive; don't carry the sign through the square."
+        "text": "0",
+        "rationale": "Include the constant term b."
       },
       {
         "id": "B",
-        "text": "41",
-        "rationale": "Correct."
+        "text": "−5",
+        "rationale": "Multiply the slope by k; don't add."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Watch the sign on the middle term."
+        "text": "−7",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "29",
-        "rationale": "This squares only the coefficient, not x."
+        "text": "−4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(2) = 6·(2)² + 9·(2) − 1 = 24 + 18 − 1 = 41.",
+    "correct_choice": "D",
+    "explanation": "The outputs change by −1 for each increase of 1 in x, so f(x) = −x − 4 and f(0) = −4.",
     "estimated_time_seconds": 85,
     "tags": [
       "functions",
-      "evaluate",
-      "family:fn_evaluate"
+      "table",
+      "family:fn_table"
     ],
-    "answer_verification": "f(2)=41"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "2",
+            "−6"
+          ],
+          [
+            "3",
+            "−7"
+          ],
+          [
+            "4",
+            "−8"
+          ],
+          [
+            "5",
+            "−9"
+          ],
+          [
+            "8",
+            "−12"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-4"
   },
   {
     "question_id": "psat-math-functions-medium-b0033",
@@ -1536,38 +1593,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpret",
-    "prompt": "The function C(n) = 14n + 353 gives the cost, in dollars, of printing n posters. Which of the following is the best interpretation of C(0) = 353?",
+    "prompt": "The function f is defined by f(x) = 9x + 45. For what value of x is f(x) = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "the cost before any posters are printed",
-        "rationale": "Correct."
+        "text": "9",
+        "rationale": "The zero is −b/a, not the coefficient."
       },
       {
         "id": "B",
-        "text": "the cost per poster",
-        "rationale": "That describes the coefficient of the variable, the rate of change."
+        "text": "45",
+        "rationale": "That is f(0), the y-intercept, not the zero."
       },
       {
         "id": "C",
-        "text": "the total change in the output of the function over the first 353 units of input",
-        "rationale": "The constant term is a starting value, not a change over an interval."
+        "text": "−5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "the number of posters that cost $353",
-        "rationale": "That would be an input (a time or count) set equal to the output, which reverses the roles."
+        "text": "5",
+        "rationale": "Sign slip when moving the constant."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "C(0) is the output when the input is 0, so 353 is the cost before any posters are printed.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Set 9x + 45 = 0: 9x = −45, so x = −5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "functions",
-      "interpret",
-      "family:fn_interpret"
+      "solve",
+      "family:fn_solve_input"
     ],
-    "answer_verification": "interpret C(0)"
+    "answer_verification": "x=-5"
   },
   {
     "question_id": "psat-math-functions-medium-b0034",
@@ -1579,40 +1636,36 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "evaluate",
-    "prompt": "The functions f and g are defined by f(x) = 2x − 4 and g(x) = 5x + 4. What is the value of f(g(5))?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "34",
-        "rationale": "This computes g(f(k)); evaluate g first."
-      },
-      {
-        "id": "B",
-        "text": "29",
-        "rationale": "That is g(k); now apply f."
-      },
-      {
-        "id": "C",
-        "text": "174",
-        "rationale": "Composition is not multiplication."
-      },
-      {
-        "id": "D",
-        "text": "54",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "First g(5) = 5(5) + 4 = 29. Then f(29) = 2·(29) − 4 = 54.",
-    "estimated_time_seconds": 95,
+    "question_type": "student_produced",
+    "subskill": "interpret",
+    "prompt": "What is the zero of the function f(x) = 7x?",
+    "answer": {
+      "type": "numeric",
+      "value": 0,
+      "accepted": [
+        "0"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1,
+          "note": "This inverts the division."
+        },
+        {
+          "value": 7,
+          "note": "The zero is −b/a, not the coefficient."
+        }
+      ]
+    },
+    "explanation": "Set 7x = 0: 7x = 0, so x = 0.",
+    "estimated_time_seconds": 80,
     "tags": [
       "functions",
-      "composition",
-      "family:fn_compose_transform"
+      "solve",
+      "grid-in",
+      "family:ty_fn_solve_input"
     ],
-    "answer_verification": "val=54"
+    "answer_verification": "x=0"
   },
   {
     "question_id": "psat-math-functions-medium-b0035",
@@ -1626,38 +1679,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = 6x − 54. For what value of x is f(x) = 0?",
+    "prompt": "The function h(t) = 34 + 7t gives the height, in centimeters, of a plant t weeks after it was planted. Which of the following is the best interpretation of h(0) = 34?",
     "choices": [
       {
         "id": "A",
-        "text": "-54",
-        "rationale": "That is f(0), the y-intercept, not the zero."
+        "text": "the total change in the height of the plant over the first 34 weeks",
+        "rationale": "This is a starting value, not a change over time."
       },
       {
         "id": "B",
-        "text": "-9",
-        "rationale": "Sign slip when moving the constant."
+        "text": "the height of the plant when it was planted",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "The zero is −b/a, not the coefficient."
+        "text": "the height, in centimeters, that the plant reaches after 34 weeks",
+        "rationale": "In h(0) the input is 0, not 34."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "the growth, in centimeters, each week",
+        "rationale": "That is the coefficient of the variable, the rate of change."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Set 6x − 54 = 0: 6x = 54, so x = 9.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "h(0) is the output when the input is 0, so 34 is the height of the plant when it was planted.",
+    "estimated_time_seconds": 85,
     "tags": [
       "functions",
-      "solve",
-      "family:fn_solve_input"
+      "interpret",
+      "family:fn_interpret"
     ],
-    "answer_verification": "x=9"
+    "answer_verification": "interpret h(0)"
   },
   {
     "question_id": "psat-math-functions-medium-b0036",
@@ -1671,38 +1724,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "The function f is defined by f(x) = 3x² − 8x + 12. What is the value of f(3)?",
+    "prompt": "Which of the following points lies on the graph of y = x² + 1 in the xy-plane?",
     "choices": [
       {
         "id": "A",
-        "text": "63",
-        "rationale": "Watch the sign on the middle term."
-      },
-      {
-        "id": "B",
-        "text": "-3",
-        "rationale": "This squares only the coefficient, not x."
-      },
-      {
-        "id": "C",
-        "text": "15",
+        "text": "(0, 1)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(3, 11)",
+        "rationale": "At x = 3, y = 10, not 11."
+      },
+      {
+        "id": "C",
+        "text": "(1, −1)",
+        "rationale": "At x = 1, y = 2, not −1."
+      },
+      {
         "id": "D",
-        "text": "-39",
-        "rationale": "(−k)² is positive; don't carry the sign through the square."
+        "text": "(5, 24)",
+        "rationale": "At x = 5, y = 26, not 24."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f(3) = 3·(3)² − 8·(3) + 12 = 27 − 24 + 12 = 15.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Substitute x = 0: y = (0)² + 1 = 1.",
+    "estimated_time_seconds": 75,
     "tags": [
       "functions",
-      "evaluate",
-      "family:fn_evaluate"
+      "graph",
+      "family:fn_graph_point"
     ],
-    "answer_verification": "f(3)=15"
+    "answer_verification": "(0, 1)"
   },
   {
     "question_id": "psat-math-functions-medium-b0037",
@@ -1716,38 +1769,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = x² − 6x + 10. What is the average rate of change of f over the interval from x = −1 to x = 1?",
+    "prompt": "The function f is defined by f(x) = 8x − 40. For what value of x is f(x) = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Use the change in f over the change in x, not f(x₂)/x₂."
+        "text": "−5",
+        "rationale": "Sign slip when moving the constant."
       },
       {
         "id": "B",
-        "text": "-12",
-        "rationale": "Divide by the change in x."
+        "text": "8",
+        "rationale": "The zero is −b/a, not the coefficient."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "Sign slip."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-6",
-        "rationale": "Correct."
+        "text": "−40",
+        "rationale": "That is f(0), the y-intercept, not the zero."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f(−1) = 17 and f(1) = 5; average rate = (5 − (17))/(1 − (−1)) = -6.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "Set 8x − 40 = 0: 8x = 40, so x = 5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "functions",
-      "rate-of-change",
-      "family:fn_rate_of_change"
+      "solve",
+      "family:fn_solve_input"
     ],
-    "answer_verification": "rate=-6"
+    "answer_verification": "x=5"
   },
   {
     "question_id": "psat-math-functions-medium-b0038",
@@ -1761,38 +1814,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "Which of the following points lies on the graph of y = x² − 9 in the xy-plane?",
+    "prompt": "For the function f defined by f(x) = 5x² − 3x − 7, what is f(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "(−3, −1)",
-        "rationale": "At x = −3, y = 0, not −1."
-      },
-      {
-        "id": "B",
-        "text": "(−2, −5)",
+        "text": "29",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−1",
+        "rationale": "This squares only the coefficient, not x."
+      },
+      {
         "id": "C",
-        "text": "(−1, −7)",
-        "rationale": "At x = −1, y = −8, not −7."
+        "text": "−61",
+        "rationale": "(−k)² is positive; don't carry the sign through the square."
       },
       {
         "id": "D",
-        "text": "(−5, 19)",
-        "rationale": "At x = −5, y = 16, not 19."
+        "text": "47",
+        "rationale": "Watch the sign on the middle term."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Substitute x = −2: y = (−2)² − 9 = −5.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "f(3) = 5·(3)² − 3·(3) − 7 = 45 − 9 − 7 = 29.",
+    "estimated_time_seconds": 85,
     "tags": [
       "functions",
-      "graph",
-      "family:fn_graph_point"
+      "evaluate",
+      "family:fn_evaluate"
     ],
-    "answer_verification": "(−2, −5)"
+    "answer_verification": "f(3)=29"
   },
   {
     "question_id": "psat-math-functions-medium-b0039",
@@ -1804,40 +1857,44 @@
     "lesson_id": "psat-math-functions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "evaluate",
-    "prompt": "For the function f defined by f(x) = 4x² + 6x + 4, what is f(5)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-66",
-        "rationale": "(−k)² is positive; don't carry the sign through the square."
-      },
-      {
-        "id": "B",
-        "text": "74",
-        "rationale": "Watch the sign on the middle term."
-      },
-      {
-        "id": "C",
-        "text": "54",
-        "rationale": "This squares only the coefficient, not x."
-      },
-      {
-        "id": "D",
-        "text": "134",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f(5) = 4·(5)² + 6·(5) + 4 = 100 + 30 + 4 = 134.",
-    "estimated_time_seconds": 85,
+    "prompt": "The functions f and g are defined by f(x) = 5x + 2 and g(x) = 4x. What is the value of f(g(−3))?",
+    "answer": {
+      "type": "numeric",
+      "value": -58,
+      "accepted": [
+        "-58"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 156,
+          "note": "Composition is not multiplication."
+        },
+        {
+          "value": -25,
+          "note": "Composition is not addition."
+        },
+        {
+          "value": -52,
+          "note": "This computes g(f(k)); evaluate g first."
+        },
+        {
+          "value": -12,
+          "note": "That is g(k); now apply f."
+        }
+      ]
+    },
+    "explanation": "First g(−3) = 4(−3) + 0 = −12. Then f(−12) = 5·(−12) + 2 = −58.",
+    "estimated_time_seconds": 95,
     "tags": [
       "functions",
-      "evaluate",
-      "family:fn_evaluate"
+      "composition",
+      "grid-in",
+      "family:ty_fn_compose_transform"
     ],
-    "answer_verification": "f(5)=134"
+    "answer_verification": "val=-58"
   },
   {
     "question_id": "psat-math-functions-medium-b0040",
@@ -1850,38 +1907,655 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "interpret",
-    "prompt": "The function h(t) = 482 + 17t gives the height, in centimeters, of a plant t weeks after it was planted. Which of the following is the best interpretation of h(0) = 482?",
+    "subskill": "evaluate",
+    "prompt": "If f(x) = 3x² + 6x − 10, what is f(−2)?",
     "choices": [
       {
         "id": "A",
-        "text": "the number of weeks until it reaches 482 cm",
-        "rationale": "That would be an input (a time or count) set equal to the output, which reverses the roles."
+        "text": "14",
+        "rationale": "Watch the sign on the middle term."
       },
       {
         "id": "B",
-        "text": "the height of the plant when it was planted",
+        "text": "−10",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "the total change in the output of the function over the first 482 units of input",
-        "rationale": "The constant term is a starting value, not a change over an interval."
+        "text": "−28",
+        "rationale": "This squares only the coefficient, not x."
       },
       {
         "id": "D",
-        "text": "the growth, in centimeters, each week",
-        "rationale": "That describes the coefficient of the variable, the rate of change."
+        "text": "−34",
+        "rationale": "(−k)² is positive; don't carry the sign through the square."
       }
     ],
     "correct_choice": "B",
-    "explanation": "h(0) is the output when the input is 0, so 482 is the height of the plant when it was planted.",
+    "explanation": "f(−2) = 3·(−2)² + 6·(−2) − 10 = 12 − 12 − 10 = −10.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "evaluate",
+      "family:fn_evaluate"
+    ],
+    "answer_verification": "f(-2)=-10"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0041",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function C(n) = 2n + 163 gives the cost, in dollars, of printing n posters. Which of the following is the best interpretation of C(0) = 163?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "the cost of 163 posters",
+        "rationale": "In C(0) the input is 0, not 163."
+      },
+      {
+        "id": "B",
+        "text": "the total change in cost over the first 163 posters",
+        "rationale": "This is a starting value, not a change."
+      },
+      {
+        "id": "C",
+        "text": "the cost before any posters are printed",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "the cost per poster",
+        "rationale": "That is the coefficient of the variable, the rate of change."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "C(0) is the output when the input is 0, so 163 is the cost before any posters are printed.",
     "estimated_time_seconds": 85,
     "tags": [
       "functions",
       "interpret",
       "family:fn_interpret"
     ],
-    "answer_verification": "interpret h(0)"
+    "answer_verification": "interpret C(0)"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0042",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "evaluate",
+    "prompt": "If f(x) = 4x − 4 and f(x) = 32, what is the value of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "accepted": [
+        "9"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "4x = 36, so x = 9.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "functions",
+      "grid-in",
+      "family:fn_gridin"
+    ],
+    "answer_verification": "val=9"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0043",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate",
+    "prompt": "Which of the following points lies on the graph of y = x² + 9 in the xy-plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2, 10)",
+        "rationale": "At x = 2, y = 13, not 10."
+      },
+      {
+        "id": "B",
+        "text": "(−1, 10)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(0, 7)",
+        "rationale": "At x = 0, y = 9, not 7."
+      },
+      {
+        "id": "D",
+        "text": "(−4, 26)",
+        "rationale": "At x = −4, y = 25, not 26."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Substitute x = −1: y = (−1)² + 9 = 10.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "functions",
+      "graph",
+      "family:fn_graph_point"
+    ],
+    "answer_verification": "(−1, 10)"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0044",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate",
+    "prompt": "Which of the following points lies on the graph of y = x² − 7 in the xy-plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2, −2)",
+        "rationale": "At x = 2, y = −3, not −2."
+      },
+      {
+        "id": "B",
+        "text": "(−3, 3)",
+        "rationale": "At x = −3, y = 2, not 3."
+      },
+      {
+        "id": "C",
+        "text": "(−1, −6)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(5, 21)",
+        "rationale": "At x = 5, y = 18, not 21."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Substitute x = −1: y = (−1)² − 7 = −6.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "functions",
+      "graph",
+      "family:fn_graph_point"
+    ],
+    "answer_verification": "(−1, −6)"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0045",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "evaluate",
+    "prompt": "The table gives values of the linear function f. What is the value of f(−6)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−30",
+        "rationale": "Include the constant term b."
+      },
+      {
+        "id": "B",
+        "text": "−37",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−32",
+        "rationale": "Off by one step of the pattern."
+      },
+      {
+        "id": "D",
+        "text": "−8",
+        "rationale": "Multiply the slope by k; don't add."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The outputs change by 5 for each increase of 1 in x, so f(x) = 5x − 7 and f(−6) = −37.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "table",
+      "family:fn_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "−2",
+            "−17"
+          ],
+          [
+            "0",
+            "−7"
+          ],
+          [
+            "2",
+            "3"
+          ],
+          [
+            "4",
+            "13"
+          ],
+          [
+            "8",
+            "33"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-37"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0046",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "evaluate",
+    "prompt": "The functions f and g are defined by f(x) = 5x − 4 and g(x) = 5x − 1. What is the value of f(g(−1))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−46",
+        "rationale": "This computes g(f(k)); evaluate g first."
+      },
+      {
+        "id": "B",
+        "text": "−6",
+        "rationale": "That is g(k); now apply f."
+      },
+      {
+        "id": "C",
+        "text": "−34",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "54",
+        "rationale": "Composition is not multiplication."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "First g(−1) = 5(−1) − 1 = −6. Then f(−6) = 5·(−6) − 4 = −34.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "functions",
+      "composition",
+      "family:fn_compose_transform"
+    ],
+    "answer_verification": "val=-34"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0047",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "evaluate",
+    "prompt": "If f(x) = 4x and f(x) = 60, what is the value of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 15,
+      "accepted": [
+        "15"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "4x = 60, so x = 15.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "functions",
+      "grid-in",
+      "family:fn_gridin"
+    ],
+    "answer_verification": "val=15"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0048",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function C(n) = 23n + 247 gives the cost, in dollars, of printing n posters. Which of the following is the best interpretation of C(0) = 247?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "the number of posters that can be printed for $247",
+        "rationale": "This makes 247 an input. It is an output."
+      },
+      {
+        "id": "B",
+        "text": "the total change in cost over the first 247 posters",
+        "rationale": "This is a starting value, not a change."
+      },
+      {
+        "id": "C",
+        "text": "the cost before any posters are printed",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "the cost of 247 posters",
+        "rationale": "In C(0) the input is 0, not 247."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "C(0) is the output when the input is 0, so 247 is the cost before any posters are printed.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "interpret",
+      "family:fn_interpret"
+    ],
+    "answer_verification": "interpret C(0)"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0049",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function f is defined by f(x) = 4x − 32. For what value of x is f(x) = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−32",
+        "rationale": "That is f(0), the y-intercept, not the zero."
+      },
+      {
+        "id": "B",
+        "text": "−8",
+        "rationale": "Sign slip when moving the constant."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "The zero is −b/a, not the coefficient."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Set 4x − 32 = 0: 4x = 32, so x = 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "functions",
+      "solve",
+      "family:fn_solve_input"
+    ],
+    "answer_verification": "x=8"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0050",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "evaluate",
+    "prompt": "If f(x) = 3x + 7 and f(x) = 16, what is the value of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 3,
+      "accepted": [
+        "3"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "3x = 9, so x = 3.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "functions",
+      "grid-in",
+      "family:fn_gridin"
+    ],
+    "answer_verification": "val=3"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0051",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "evaluate",
+    "prompt": "The functions f and g are defined by f(x) = 5x − 3 and g(x) = 5x + 5. What is the value of f(g(−2))?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−28",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "65",
+        "rationale": "Composition is not multiplication."
+      },
+      {
+        "id": "C",
+        "text": "−60",
+        "rationale": "This computes g(f(k)); evaluate g first."
+      },
+      {
+        "id": "D",
+        "text": "−5",
+        "rationale": "That is g(k); now apply f."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "First g(−2) = 5(−2) + 5 = −5. Then f(−5) = 5·(−5) − 3 = −28.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "functions",
+      "composition",
+      "family:fn_compose_transform"
+    ],
+    "answer_verification": "val=-28"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0052",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate",
+    "prompt": "If f(x) = x² + 4x + 9, what is f(2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Watch the sign on the middle term."
+      },
+      {
+        "id": "B",
+        "text": "21",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "13",
+        "rationale": "(−k)² is positive; don't carry the sign through the square."
+      },
+      {
+        "id": "D",
+        "text": "19",
+        "rationale": "This squares only the coefficient, not x."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f(2) = 1·(2)² + 4·(2) + 9 = 4 + 8 + 9 = 21.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "evaluate",
+      "family:fn_evaluate"
+    ],
+    "answer_verification": "f(2)=21"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0053",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function p(t) = 188 − 3t gives the amount of water, in gallons, remaining in a tank t minutes after a valve opens. Which of the following is the best interpretation of p(0) = 188?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "the amount of water in the tank when the valve opens",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "the number of minutes that the water takes to run out of the tank",
+        "rationale": "This makes 188 an input. It is an output."
+      },
+      {
+        "id": "C",
+        "text": "the amount of water that remains in the tank after 188 minutes",
+        "rationale": "In p(0) the input is 0, not 188."
+      },
+      {
+        "id": "D",
+        "text": "the amount of water, in gallons, that leaves the tank every minute",
+        "rationale": "That is the coefficient of the variable, the rate of change."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "p(0) is the output when the input is 0, so 188 is the amount of water in the tank when the valve opens.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "interpret",
+      "family:fn_interpret"
+    ],
+    "answer_verification": "interpret p(0)"
+  },
+  {
+    "question_id": "psat-math-functions-medium-b0054",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "psat-math-functions-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate",
+    "prompt": "Which of the following points lies on the graph of y = x² + 1 in the xy-plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−1, 2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(4, 18)",
+        "rationale": "At x = 4, y = 17, not 18."
+      },
+      {
+        "id": "C",
+        "text": "(−2, 4)",
+        "rationale": "At x = −2, y = 5, not 4."
+      },
+      {
+        "id": "D",
+        "text": "(−4, 14)",
+        "rationale": "At x = −4, y = 17, not 14."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Substitute x = −1: y = (−1)² + 1 = 2.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "functions",
+      "graph",
+      "family:fn_graph_point"
+    ],
+    "answer_verification": "(−1, 2)"
   }
 ]

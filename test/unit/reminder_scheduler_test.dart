@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:zany_test_prep/app/app_controller.dart';
+import 'package:zany_test_prep/core/notifications/local_notification_gateway.dart';
 import 'package:zany_test_prep/core/notifications/notification_gateway.dart';
 import 'package:zany_test_prep/core/notifications/reminder_scheduler.dart';
 import 'package:zany_test_prep/data/local/key_value_store.dart';
@@ -182,6 +183,24 @@ void main() {
       await pumpEventQueue();
       expect(gateway.pending, isEmpty);
     });
+  });
+
+  test('every name Android has for a time zone is known', () {
+    final summer = DateTime.utc(2026, 7);
+    for (final (id, hours) in [
+      ('UTC', 0.0),
+      ('Etc/UTC', 0.0), // the emulator
+      ('GMT', 0.0),
+      ('Etc/GMT', 0.0),
+      ('America/New_York', -4.0),
+      ('Asia/Kolkata', 5.5),
+      ('Asia/Calcutta', 5.5), // names Android still uses
+      ('Europe/Kiev', 3.0),
+      ('America/Buenos_Aires', -3.0),
+    ]) {
+      final there = tz.TZDateTime.from(summer, locationNamed(id));
+      expect(there.timeZoneOffset.inMinutes / 60, hours, reason: id);
+    }
   });
 }
 

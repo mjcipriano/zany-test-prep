@@ -31,13 +31,32 @@
         "worked_example": "A user types a search term into an app. This illustrates “program input”: data sent to a program for it to process."
       },
       {
-        "title": "More key ideas",
-        "body": "These are easy to mix up, so learn what sets each one apart.",
+        "title": "Plan: find the input where the two differ",
+        "body": "To show that a program is wrong you need one input where what it does differs from what it should do. Write two columns, “should” and “does,” and fill them in for a few values. An input for which the columns agree says nothing about the error, even if the error is there.",
         "key_points": [
-          "Incremental development: a process of building a program in small pieces, making sure each works before adding the next.",
-          "Program documentation: a written description of what a program or part of a program does and how it was developed.",
-          "Comment: a note inside the code that explains it to people and is ignored when the program runs.",
-          "Pair programming: a practice in which two people write code together at one computer, one typing and one reviewing."
+          "A condition with < or ≤: try the boundary value itself.",
+          "AND written where OR is meant, or the reverse: try a value that passes exactly one of the two tests.",
+          "A search for the largest that starts at 0: try a list with only negative numbers.",
+          "Trap: do not ask which input looks odd. Ask which one gets the wrong answer."
+        ]
+      },
+      {
+        "title": "Worked example: which test shows the error?",
+        "body": "Riders must be at least 48 and at most 80 inches tall. Which of the heights 40, 48, 60 and 80 shows that this program is wrong?\n\nIF((h > 48) AND (h ≤ 80))\n{\n   DISPLAY(\"ride\")\n}\nELSE\n{\n   DISPLAY(\"wait\")\n}",
+        "key_points": [
+          "Turn the words into conditions: h ≥ 48 and h ≤ 80.",
+          "Two of the four heights are boundaries. Expect one of those to matter."
+        ],
+        "worked_example": "1. Should: 40 wait, 48 ride, 60 ride, 80 ride.\n2. Does: 40 > 48 is false, so wait. 60 passes both tests, so ride. 80 passes both, so ride.\n3. 48 > 48 is false, so the program displays “wait” for 48. It should display “ride.”\n4. 48 shows the error. The first test should be h ≥ 48.\nCheck: with h ≥ 48 the program displays “ride” for 48, and the other three do not change."
+      },
+      {
+        "title": "Which kind of error is it?",
+        "body": "Ask when the trouble shows: before the program can run, in the middle of a run, or only in the answer. Then look for one special case: a number too large to be stored.",
+        "key_points": [
+          "It breaks the rules of the language and cannot run: syntax error.",
+          "It starts, then stops, for example by asking for item 6 of a list of 5: run-time error.",
+          "It runs to the end and gives a wrong result: logic error.",
+          "A number needs more bits than were set aside for it: overflow error."
         ]
       },
       {

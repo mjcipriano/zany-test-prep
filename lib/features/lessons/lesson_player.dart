@@ -11,6 +11,7 @@ import '../../domain/models/lesson_resume.dart';
 import '../../domain/models/question.dart';
 import '../../domain/services/answer_checker.dart';
 import '../../domain/services/game_service.dart';
+import '../reference/reference_sheet_screen.dart';
 import 'lesson_bottom_bar.dart';
 import 'lesson_summary.dart';
 import 'question_view.dart';
@@ -83,7 +84,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
 
   bool get _canCheck {
     if (_q.type.isStudentProduced) {
-      return _textController.text.trim().isNotEmpty;
+      return _checker.canCheck(_q, _textController.text);
     }
     return _selectedChoiceId != null;
   }
@@ -192,7 +193,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
     String? answer;
     if (!correct) {
       if (q.type.isStudentProduced) {
-        answer = q.answer?.accepted.firstOrNull;
+        answer = q.answer?.display;
       } else {
         final c = q.correct;
         if (c != null) answer = '${c.id}: ${c.text}';
@@ -332,6 +333,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
+              ReferenceButton(domain: _q.domain),
             ],
           ),
         ),
@@ -363,7 +365,10 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
   }
 
   String? _chosenRationale() {
-    if (!_answered || _q.type.isStudentProduced) return null;
+    if (!_answered) return null;
+    if (_q.type.isStudentProduced) {
+      return _checker.explainMiss(_q, _textController.text);
+    }
     for (final c in _q.choices) {
       if (c.id == _selectedChoiceId) return c.rationale;
     }

@@ -56,7 +56,87 @@ class ZanyTestPrepApp extends ConsumerWidget {
       // Tapped reminder notifications open Home or Quick Practice.
       builder: (context, child) => NotificationRouteHandler(
         router: router,
-        child: child ?? const SizedBox.shrink(),
+        child: _ExamLoadingCover(child: child ?? const SizedBox.shrink()),
+      ),
+    );
+  }
+}
+
+/// Covers the app while another exam's content loads, so that nothing can be
+/// started in the exam being left. A load too short to notice shows nothing.
+class _ExamLoadingCover extends ConsumerWidget {
+  const _ExamLoadingCover({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final examId = ref.watch(examLoadingProvider);
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        child,
+        if (examId != null)
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 400),
+            curve: const Interval(0.4, 1),
+            builder: (context, opacity, cover) =>
+                Opacity(opacity: opacity, child: cover),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                const BlockSemantics(
+                  child: ModalBarrier(
+                    dismissible: false,
+                    color: Colors.black54,
+                  ),
+                ),
+                _LoadingCard(
+                  name:
+                      ref
+                          .read(appControllerProvider)
+                          .valueOrNull
+                          ?.exams
+                          .where((e) => e.id == examId)
+                          .firstOrNull
+                          ?.name ??
+                      'exam',
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _LoadingCard extends StatelessWidget {
+  const _LoadingCard({required this.name});
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: kPagePadding,
+      child: AppCard(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const CircularProgressIndicator(),
+            Gap.m,
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                'Loading $name…',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -19,8 +19,10 @@ content/
 │   │   ├── questions/bank/{rw,math}/   # practice-bank items (not bound to a lesson)
 │   │   └── manifest.json      # lists every lesson + question file for the builder
 │   └── act/                   # same layout; domains english/math/reading/science
+├── reference/                 # reference sheets, read by the app as they are (see below)
 ├── schemas/
 │   ├── question.schema.json   # JSON Schema (draft-07) for a question
+│   ├── reference.schema.json  # JSON Schema (draft-07) for a reference sheet
 │   └── lesson.schema.json     # JSON Schema (draft-07) for a lesson
 ├── prompts/                   # reusable AI content-generation prompts
 └── validators/README.md       # what the validator checks
@@ -28,8 +30,9 @@ content/
 
 The canonical content under `content/exams/<exam>/` is the **source of truth**. The
 app never loads it directly; instead `tools/build_bundle.py` compiles each exam into
-`assets/content/<exam>.bundle.json` and writes `assets/content/exams.json` (the list
-of shipped exams with display names), which the app loads at runtime.
+`assets/content/<exam>.bundle.json` and `<exam>.bank.json` and writes
+`assets/content/exams.json` (the list of shipped exams with display names), which the app
+loads at runtime.
 
 See the README for the current lesson/question counts per exam.
 
@@ -63,6 +66,12 @@ timed_test:
     # many tagged single questions it holds. On an adaptive plan, the most tagged
     # questions the harder second module takes among its hard ones; everywhere else in
     # that domain a tagged question is dealt only when its section has no other left.
+    # typed (optional), e.g. { algebra: 2, advanced_math: 1 }: on an adaptive plan, how many
+    # of each share's questions are typed (student_produced); the rest have options. The
+    # keys are keys of shares. Which difficulty they fall on is left to chance.
+    # order (optional), a list of sections or skills: on an adaptive plan, the questions are
+    # shown in that order, each part from easy to hard. Without it the whole module runs
+    # from easy to hard.
 # Score scale: sat_1600 (200-800 per section, summed), act_36 (1-36 per
 # section, composite = rounded mean of composite_domains) or percent.
 scoring:
@@ -159,7 +168,7 @@ is typically `"Correct."`). Every choice must have a non-empty rationale.
 
 ```jsonc
 {
-  "type": "passage" | "table" | "paired_passages" | "figure" | "code" | "set",
+  "type": "passage" | "table" | "paired_passages" | "figure" | "image" | "code" | "set",
   "title": "optional title",
   "text": "passage text",          // primary passage / table intro
   "text_b": "second passage",      // only for paired_passages
@@ -169,14 +178,47 @@ is typically `"Correct."`). Every choice must have a non-empty rationale.
     "rows": [["2019", "120"], ["2020", "98"]]
   },
   "figure": { "kind": "graph", "alt": "..." },  // only for figure stimuli; see Figures below
+  "image": { "id": "apush-...", "alt": "...", "credit": "..." },  // only for image stimuli; see Picture sources
   "parts": [ { "type": "passage", ... }, { "type": "table", ... } ]   // only for set stimuli
 }
 ```
 
 A `set` stimulus is several pieces under one title, shown one under another: an
-introduction (a `passage` part with its own title), then `table` or `figure` parts. ACT
+introduction (a `passage` part with its own title), then `table`, `figure` or `image` parts. ACT
 Science passage sets use it (`tools/content_gen/act_science_sets.py`). Every question of
 a set carries the same stimulus and a `passage-set:<id>` tag.
+
+#### Picture sources
+
+A cartoon, poster, photograph or old map is an `image` stimulus (AP history courses; build
+it with `history_sets.image`). The app shows it at the width of the card with its `title`
+above and its `credit` below; a tap opens it full screen with pinch zoom.
+
+- File: `assets/images/sources/<id>.webp`, 320 to 900 px wide, at most 90 KB, at most twice
+  as tall as wide. The id is `<exam>-<slug>`.
+- Ledger: one entry in `content/images/<exam>.json` with `id`, `title`, `creator`, `date`,
+  `source_url`, `rights` (the holder's own words), `rights_url`, `checked` (the day the page
+  was read), `width`, `height`. The app shows the ledger under About, Sources and credits;
+  the screen's other entries (maps, texts, fonts, sounds) are in `content/credits.json`.
+- Only items the holder marks as public domain or "no known restrictions", published before
+  1931 or made by the U.S. government.
+- `alt` says everything that is seen and every word that can be read, at least 25 words, and
+  nothing about what it means. It is the screen reader's text and stands in for a missing file.
+
+`tools/dev/add_image.py URL ID` downloads a picture from the Library of Congress or Wikimedia
+Commons, crops and scales it, and writes the file and the entry. The validator
+(`tools/content_gen/source_images.py`) checks the limits, that every entry is complete, that
+every picture shown has an entry and that every entry is shown.
+
+#### Maps of the past
+
+`tools/content_gen/history_maps.py` draws eight maps for the history sets (Europe about 1550, after
+1648, in 1815, 1914 and 1955; Eurasia about 1700; the Mongol khanates about 1300; Africa in 1914) with
+the letters, names and shading a question needs, and writes their `alt`. The outlines are in
+`tools/content_gen/data/history_outlines.json`, made by `tools/make_history_outlines.py` from
+Cliopatria (CC BY 4.0, credited in the app) and Natural Earth. `docs/fact-checks/v320-images.md`
+says what was checked and which borders no question may turn on. After a change run
+`python3 tools/audit/history_maps.py` and look at the previews.
 
 ### The `answer` object (student-produced / grid-in)
 
@@ -185,16 +227,26 @@ a set carries the same stimulus and a `passage-set:<id>` tag.
   "type": "numeric" | "string",
   "value": 11,                 // canonical value (number or string)
   "accepted": ["11"],          // accepted textual forms (>= 1)
-  "tolerance": 0.0             // numeric tolerance for "close enough"
+  "tolerance": 0.0,            // numeric tolerance for "close enough"
+  "mistakes": [                // optional: common wrong answers, each with a note
+    { "value": 27, "note": "You forgot the factor of ½." }
+  ]
 }
 ```
 
+A question with several right answers ("What is one solution ...") lists every one of them
+in `accepted`, has the first as its `value`, and carries the tag `several-answers`. A typed
+question in the SAT suite has at least one exact form that fits the answer field: five
+characters, or six with a minus sign (`util.fits_field`). When a student types a value from
+`mistakes`, the lesson shows its note.
+
 The offline grader (`AnswerChecker` in `lib/domain/services/answer_checker.dart`)
-accepts an input if it exactly matches any `accepted` string, or — for numeric
-answers — parses to a value within `tolerance` of `value`/any accepted numeric
-form. It understands integers, decimals, simple fractions like `3/4`, and a
-trailing `%`. When `tolerance` is `0`, a small epsilon (`1e-6`) is still used so
-exact decimals compare cleanly.
+accepts an input if it exactly matches any `accepted` string, or, for numeric answers,
+if it equals `value` or any accepted number (within `tolerance`, or `1e-6`). It reads whole
+numbers, decimals and fractions like `3/4`, and it takes a decimal rounded or cut off to
+fill the field (`0.666`, `.6667` for 2/3; not `0.67`). A `$`, a `%` and commas between
+thousands are ignored, with a note that the test does not take them. A mixed number
+(`3 1/2`) or an entry with units is not graded: the field says how to type it.
 
 ### Example question (multiple choice)
 
@@ -322,7 +374,7 @@ drawn in order. Angles are in degrees, counter-clockwise from "to the right" (90
 | `force` | `from`, and `to` or `angle` and `length`; `label` is written past the arrowhead |
 | `male`, `female` | `x`, `y`, `size`, `filled` (affected), `half` (carrier), `label`: pedigree symbols |
 
-Shapes and lines also take `fill`, `stroke`, `solid` (a full fill, not a tint), `dashed`,
+Shapes and lines also take `fill`, `stroke`, `solid` (a full fill, not a tint), `hatch` (stripes over the tint), `dashed`,
 `line_width`, and labels take `size` (`xs`, `s`, `m`, `l`), `weight` (`normal`) and
 `color`. Colours are never hex values. They are palette slots, mapped to the light and
 the dark theme by the app: `ink`, `accent`, `amber`, `teal`, `rose`, `muted`, `surface`
@@ -398,6 +450,38 @@ such entry. The tasks are written in `tools/content_gen/frq_<group>.py`; the doc
 The student marks their own work; the app adds up the ticked rows and never judges the
 writing. Text is plain: line breaks are kept, Markdown is not interpreted.
 
+## Reference sheets
+
+`content/reference/` holds what the real exams give students on test day, in our own layout:
+`index.json` says for every exam whether it gives a sheet and which file the app shows for it, and
+each other file is one sheet (the SAT and both PSATs share one). They are written by
+`tools/make_reference.py` from `tools/content_gen/reference_sheets.py`; edit that, not the JSON.
+`pubspec.yaml` lists the folder, so there is no copy in `assets/`.
+
+A sheet has `title`, `about` (one paragraph on where it comes from) and `sections`; a section has
+`id`, `title`, optional `intro`, `sources` (URLs), `verified`, and `items`:
+
+| `type` | Holds |
+| --- | --- |
+| `formula` | `label`, `lines` (each `math`, with an optional `name` and an optional `say` for screen readers), `note` |
+| `shape` | the same with a drawing: `shape` is a key of `ShapeDrawing.descriptions` |
+| `fact` | `text` |
+| `symbols` | `rows` of `[symbol, meaning]` |
+| `table` | `headers` (up to four), `rows`, `caption`, `note`; with `typed`, the last column is what to type on a keyboard and is shown as it is |
+| `grid` | a large table with headings that stay in view: `corner`, `columns`, `rows` (`h`, `v`), optional `second` line of headings. Alone in its section |
+| `code` | `label`, `code`, `text` |
+| `elements` | the 118 elements |
+
+`math`, labels and cells may use a small markup: `x_1`, `x^{ab}`, `\frac{a}{b}`, `\sqrt{a}`,
+`\paren{a}`, `\bar{x}`, `\hat{p}`, `\vec{F}`, `\choose{n}{x}`, `\propto`.
+
+`verified` is true only when every row was read against the exam owner's own page.
+`tools/tests/test_reference_sheets.py` fails on anything unverified once its switch
+`ALLOW_UNVERIFIED` is `False`, which it must be for a release. In `index.json`, `note` is what the
+student reads on the practice test's first page when the exam gives no sheet. The sheets change:
+compare them with College Board's page every fall (`docs/fact-checks/v320-refsheets.md` has the
+editions).
+
 ## The pipeline: generate → validate → bundle
 
 Three Python tools live under `tools/`. Run them inside the activated env
@@ -449,8 +533,8 @@ none above 50%) and cross-checks `exam.yaml`'s domains and timed-test modules ag
 ### 3. Bundle — `tools/build_bundle.py`
 
 Reads the manifest + lessons + questions + `exam.yaml` + `skills.yaml` and writes
-a single minified JSON bundle per exam to `assets/content/<exam>.bundle.json`,
-plus `assets/content/exams.json` describing the enabled exams (`id`, `name`,
+two minified JSON files per exam to `assets/content/` (below),
+plus `exams.json` describing the enabled exams (`id`, `name`,
 `display_name`, `tagline`). Lessons are sorted by the exam's domain order (as
 listed in `skills.yaml`), then by `order`, so the app's path is stable.
 
@@ -458,8 +542,15 @@ listed in `skills.yaml`), then by `order`, so the app's path is stable.
 python tools/build_bundle.py
 ```
 
-The bundle has the shape `{ schema_version, exam, skills, lessons[], questions[] }`
-and is what `ContentRepository` loads at runtime. **CI rebuilds the bundle and
+- `<exam>.bundle.json`: `{ schema_version, exam, skills, lessons[], questions[],
+  free_response[], bank }`. The questions are those of the lessons, and `bank` is how many
+  more there are. Home and the lessons need nothing else (SAT: 3 MB).
+- `<exam>.bank.json`: `{ schema_version, exam_id, content_fingerprint, questions[] }`, the
+  practice bank (SAT: 36 MB), which the app loads in the background afterwards.
+
+Tools and tests read an exam with `exam_files.load(exam)` (`tools/exam_files.py`), which
+puts the two together again and refuses files that are not from the same build. The
+version and the fingerprint are those of the whole exam. **CI rebuilds the files and
 fails if the committed `assets/content/` is stale**, so always run this and
 commit the result after content changes.
 

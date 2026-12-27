@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a survey, 12% of respondents own a bicycle, 16% own a scooter, and 8% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
+    "prompt": "In a survey, 26% of respondents own a bicycle, 28% own a scooter, and 5% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
     "choices": [
       {
         "id": "A",
-        "text": "9/25",
+        "text": "59/100",
         "rationale": "The overlap is subtracted, not added."
       },
       {
         "id": "B",
-        "text": "2/25",
-        "rationale": "That is P(both), not P(either)."
+        "text": "49/100",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7/25",
+        "text": "27/50",
         "rationale": "Subtract the overlap; it was counted twice."
       },
       {
         "id": "D",
-        "text": "1/5",
-        "rationale": "Correct."
+        "text": "1/20",
+        "rationale": "That is P(both), not P(either)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (12 + 16 − 8)/100 = 1/5.",
+    "correct_choice": "B",
+    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (26 + 28 − 5)/100 = 49/100.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=1/5"
+    "answer_verification": "P=49/100"
   },
   {
     "question_id": "psat-math-probability-hard-q02",
@@ -55,38 +55,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 8 orange, 3 yellow, and 8 white marbles. Two marbles are drawn at random without replacement. What is the probability that the first is yellow and the second is white?",
+    "prompt": "A bag contains 9 blue, 10 yellow, and 4 black tokens. Two tokens are drawn at random without replacement. What is the probability that the first is yellow and the second is blue?",
     "choices": [
       {
         "id": "A",
-        "text": "7/114",
-        "rationale": "The white count doesn't drop after drawing a yellow."
+        "text": "90/529",
+        "rationale": "The second draw is from 22 tokens, not 23."
       },
       {
         "id": "B",
-        "text": "4/57",
+        "text": "45/253",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "11/19",
+        "text": "19/23",
         "rationale": "'And' for two draws multiplies; it doesn't add."
       },
       {
         "id": "D",
-        "text": "24/361",
-        "rationale": "The second draw is from 18 marbles, not 19."
+        "text": "40/253",
+        "rationale": "The blue count doesn't drop after drawing a yellow."
       }
     ],
     "correct_choice": "B",
-    "explanation": "P = 3/19 × 8/18 = 4/57.",
+    "explanation": "P = 10/23 × 9/22 = 45/253.",
     "estimated_time_seconds": 100,
     "tags": [
       "probability",
       "without-replacement",
       "family:pb_compound"
     ],
-    "answer_verification": "P=4/57"
+    "answer_verification": "P=45/253"
   },
   {
     "question_id": "psat-math-probability-hard-q03",
@@ -98,40 +98,44 @@
     "lesson_id": "psat-math-probability-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "In a random sample of 200 light bulbs from a factory, 10 were defective. Based on the sample, approximately how many defective bulbs would be expected in a shipment of 2500 bulbs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "That is the number defective in the sample, not the shipment."
-      },
-      {
-        "id": "B",
-        "text": "2000",
-        "rationale": "Use the fraction defective (k/n), not n/k."
-      },
-      {
-        "id": "C",
-        "text": "250",
-        "rationale": "Divide by the sample size 200, not by 100."
-      },
-      {
-        "id": "D",
-        "text": "125",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Sample rate = 10/200 = 1/20; × 2500 = 125.",
-    "estimated_time_seconds": 80,
+    "prompt": "In a survey, 54% of respondents own a bicycle, 26% own a scooter, and 8% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.72,
+      "accepted": [
+        "18/25",
+        "0.72"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.8,
+          "note": "Subtract the overlap; it was counted twice."
+        },
+        {
+          "value": 0.88,
+          "note": "The overlap is subtracted, not added."
+        },
+        {
+          "value": 0.1404,
+          "note": "Multiplying is for independent 'and', not for 'or'."
+        },
+        {
+          "value": 0.08,
+          "note": "That is P(both), not P(either)."
+        }
+      ]
+    },
+    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (54 + 26 − 8)/100 = 18/25.",
+    "estimated_time_seconds": 90,
     "tags": [
       "probability",
-      "expected",
-      "family:pb_expected"
+      "grid-in",
+      "family:ty_pb_single"
     ],
-    "answer_verification": "val=125"
+    "answer_verification": "P=18/25"
   },
   {
     "question_id": "psat-math-probability-hard-q04",
@@ -143,33 +147,78 @@
     "lesson_id": "psat-math-probability-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 71 responses. If a response in the Passed category is selected at random, what is the probability that it is from the Freshmen group?",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "In a random sample of 400 light bulbs from a factory, 20 were defective. Based on the sample, approximately how many defective bulbs would be expected in a shipment of 1500 bulbs?",
     "choices": [
       {
         "id": "A",
-        "text": "3/10",
-        "rationale": "Condition on the column, not the row."
+        "text": "75",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2/3",
-        "rationale": "That is the probability of the Sophomores group within the column."
+        "text": "20",
+        "rationale": "That is the number defective in the sample, not the shipment."
       },
       {
         "id": "C",
-        "text": "1/3",
+        "text": "300",
+        "rationale": "Divide by the sample size 400, not by 100."
+      },
+      {
+        "id": "D",
+        "text": "2000",
+        "rationale": "Use the fraction defective (k/n), not n/k."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Sample rate = 20/400 = 1/20; × 1500 = 75.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "probability",
+      "expected",
+      "family:pb_expected"
+    ],
+    "answer_verification": "val=75"
+  },
+  {
+    "question_id": "psat-math-probability-hard-q05",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 69 responses. If a response in the Prefers tea category is selected at random, what is the probability that it is from the Adults group?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17/27",
+        "rationale": "That is the probability of the Children group within the column."
+      },
+      {
+        "id": "B",
+        "text": "10/69",
+        "rationale": "Condition on the column total, not the grand total."
+      },
+      {
+        "id": "C",
+        "text": "10/27",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "9/71",
-        "rationale": "Condition on the column total, not the grand total."
+        "text": "10/43",
+        "rationale": "Condition on the column, not the row."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Restrict to the Passed column (27 responses); 9 are Freshmen: 1/3.",
+    "explanation": "Restrict to the Prefers tea column (27 responses); 10 are Adults: 10/27.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -182,63 +231,33 @@
         "caption": "Survey results",
         "headers": [
           "",
-          "Passed",
-          "Failed",
+          "Prefers tea",
+          "Prefers coffee",
           "Total"
         ],
         "rows": [
           [
-            "Freshmen",
-            "9",
-            "21",
-            "30"
+            "Adults",
+            "10",
+            "33",
+            "43"
           ],
           [
-            "Sophomores",
-            "18",
-            "23",
-            "41"
+            "Children",
+            "17",
+            "9",
+            "26"
           ],
           [
             "Total",
             "27",
-            "44",
-            "71"
+            "42",
+            "69"
           ]
         ]
       }
     },
-    "answer_verification": "P=1/3"
-  },
-  {
-    "question_id": "psat-math-probability-hard-q05",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "simple_probability",
-    "prompt": "The probability that a randomly selected customer uses a coupon is 16%. Of 400 customers, how many are expected to use a coupon?",
-    "answer": {
-      "type": "numeric",
-      "value": 64,
-      "accepted": [
-        "64"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "16/100 × 400 = 64.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "probability",
-      "grid-in",
-      "family:pb_gridin"
-    ],
-    "answer_verification": "val=64"
+    "answer_verification": "P=10/27"
   },
   {
     "question_id": "psat-math-probability-hard-q06",
@@ -252,31 +271,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "In a group of 60 students, 27 play a sport, 24 play an instrument, and 4 do both. If one of the students who do NOT play a sport is chosen at random, what is the probability that this person plays an instrument?",
+    "prompt": "In a group of 80 students, 38 play a sport, 12 play an instrument, and 8 do both. If one of the students who do NOT play a sport is chosen at random, what is the probability that this person plays an instrument?",
     "choices": [
       {
         "id": "A",
-        "text": "1/3",
-        "rationale": "Condition on the 33 who do not play a sport."
-      },
-      {
-        "id": "B",
-        "text": "20/33",
+        "text": "2/21",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "4/33",
+        "id": "B",
+        "text": "4/21",
         "rationale": "Those who do both DO play a sport."
       },
       {
+        "id": "C",
+        "text": "1/20",
+        "rationale": "Condition on the 42 who do not play a sport."
+      },
+      {
         "id": "D",
-        "text": "8/11",
+        "text": "2/7",
         "rationale": "Those who do both are in the other group; subtract them."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Those who do not play a sport: 60 − 27 = 33; of them, 24 − 4 = 20 play an instrument: 20/33.",
+    "correct_choice": "A",
+    "explanation": "Those who do not play a sport: 80 − 38 = 42; of them, 12 − 8 = 4 play an instrument: 2/21.",
     "estimated_time_seconds": 95,
     "tags": [
       "probability",
@@ -284,7 +303,7 @@
       "word-problem",
       "family:pb_conditional_words"
     ],
-    "answer_verification": "total=60,a=27,b=24,both=4"
+    "answer_verification": "total=80,a=38,b=12,both=8"
   },
   {
     "question_id": "psat-math-probability-hard-q07",
@@ -298,38 +317,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A square is inscribed in a circle of radius 21. If a point is chosen at random inside the circle, what is the probability that it lies inside the square, in terms of π?",
+    "prompt": "A semicircle of radius 6 is drawn inside a rectangle that is 12 by 6, with its diameter along the longer side. If a point is chosen at random in the rectangle, what is the probability that it lies inside the semicircle, in terms of π?",
     "choices": [
       {
         "id": "A",
         "text": "π/4",
-        "rationale": "That is the probability for a circle inscribed in a square."
-      },
-      {
-        "id": "B",
-        "text": "1/2",
-        "rationale": "The circle's area involves π."
-      },
-      {
-        "id": "C",
-        "text": "2/π",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "π/2",
+        "rationale": "The semicircle's area is ½πr² and the rectangle's is 2r², giving π/4."
+      },
+      {
+        "id": "C",
+        "text": "π/8",
+        "rationale": "The rectangle's area is 2r², not 4r²."
+      },
+      {
         "id": "D",
-        "text": "4/π",
-        "rationale": "The probability must be less than 1."
+        "text": "1/2",
+        "rationale": "The semicircle's area involves π."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The square's diagonal is 2·21 = 42, so its area is 882; circle area 441π; ratio = 2/π.",
+    "correct_choice": "A",
+    "explanation": "Semicircle area ½π·6² = 18π; rectangle area 12·6 = 72; ratio = π/4.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "geometric",
       "family:pb_geometric"
     ],
-    "answer_verification": "square_in_circle 2/π"
+    "answer_verification": "semicircle π/4"
   },
   {
     "question_id": "psat-math-probability-hard-q08",
@@ -341,40 +360,44 @@
     "lesson_id": "psat-math-probability-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "If a fair coin is tossed 4 times, what is the probability of getting exactly 2 heads?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3/8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1/2",
-        "rationale": "Count sequences out of 2^4."
-      },
-      {
-        "id": "C",
-        "text": "1/16",
-        "rationale": "Count the arrangements of the heads: C(4, 2) = 6."
-      },
-      {
-        "id": "D",
-        "text": "3/4",
-        "rationale": "The denominator is 2^4 = 16."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "There are 2^4 = 16 equally likely sequences; exactly 2 heads can occur in C(4, 2) = 6 ways: 6/16 = 3/8.",
-    "estimated_time_seconds": 95,
+    "prompt": "A bag contains 10 black, 6 orange, and 4 green marbles. Two marbles are drawn at random without replacement. What is the probability that the first is orange and the second is green?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.06315789473684211,
+      "accepted": [
+        "6/95"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.5,
+          "note": "'And' for two draws multiplies; it doesn't add."
+        },
+        {
+          "value": 0.06,
+          "note": "The second draw is from 19 marbles, not 20."
+        },
+        {
+          "value": 0.3,
+          "note": "That is only the first draw."
+        },
+        {
+          "value": 0.04736842105263158,
+          "note": "The green count doesn't drop after drawing a orange."
+        }
+      ]
+    },
+    "explanation": "P = 6/20 × 4/19 = 6/95.",
+    "estimated_time_seconds": 100,
     "tags": [
       "probability",
-      "counting",
-      "family:pb_counting"
+      "without-replacement",
+      "grid-in",
+      "family:ty_pb_compound"
     ],
-    "answer_verification": "val=3/8"
+    "answer_verification": "P=6/95"
   },
   {
     "question_id": "psat-math-probability-hard-q09",
@@ -388,37 +411,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a survey, 24% of respondents own a bicycle, 34% own a scooter, and 5% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
+    "prompt": "What is the probability that the two numbers showing on a pair of fair dice add to 9?",
     "choices": [
       {
         "id": "A",
-        "text": "29/50",
-        "rationale": "Subtract the overlap; it was counted twice."
+        "text": "1/3",
+        "rationale": "There are 36 outcomes, not 12."
       },
       {
         "id": "B",
-        "text": "53/100",
-        "rationale": "Correct."
+        "text": "1/11",
+        "rationale": "The 11 possible sums are not equally likely."
       },
       {
         "id": "C",
-        "text": "63/100",
-        "rationale": "The overlap is subtracted, not added."
+        "text": "1/9",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/20",
-        "rationale": "That is P(both), not P(either)."
+        "text": "1/36",
+        "rationale": "More than one pair of numbers adds to 9."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (24 + 34 − 5)/100 = 53/100.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "There are 36 equally likely outcomes; 4 of them have sum 9: 4/36 = 1/9.",
+    "estimated_time_seconds": 95,
     "tags": [
       "probability",
-      "family:pb_single"
+      "counting",
+      "family:pb_counting"
     ],
-    "answer_verification": "P=53/100"
+    "answer_verification": "val=1/9"
   },
   {
     "question_id": "psat-math-probability-hard-q10",
@@ -432,38 +456,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 5 orange, 2 white, and 14 blue beads. Two beads are drawn at random without replacement. What is the probability that the first is white and the second is blue?",
+    "prompt": "In a survey, 24% of respondents own a bicycle, 14% own a scooter, and 8% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
     "choices": [
       {
         "id": "A",
-        "text": "4/63",
-        "rationale": "The second draw is from 20 beads, not 21."
-      },
-      {
-        "id": "B",
-        "text": "13/210",
-        "rationale": "The blue count doesn't drop after drawing a white."
-      },
-      {
-        "id": "C",
-        "text": "1/15",
+        "text": "3/10",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "2/25",
+        "rationale": "That is P(both), not P(either)."
+      },
+      {
+        "id": "C",
+        "text": "19/50",
+        "rationale": "Subtract the overlap; it was counted twice."
+      },
+      {
         "id": "D",
-        "text": "16/21",
-        "rationale": "'And' for two draws multiplies; it doesn't add."
+        "text": "23/50",
+        "rationale": "The overlap is subtracted, not added."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "P = 2/21 × 14/20 = 1/15.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (24 + 14 − 8)/100 = 3/10.",
+    "estimated_time_seconds": 90,
     "tags": [
       "probability",
-      "without-replacement",
-      "family:pb_compound"
+      "family:pb_single"
     ],
-    "answer_verification": "P=1/15"
+    "answer_verification": "P=3/10"
   },
   {
     "question_id": "psat-math-probability-hard-q11",
@@ -475,40 +498,76 @@
     "lesson_id": "psat-math-probability-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "In a random sample of 300 light bulbs from a factory, 15 were defective. Based on the sample, approximately how many defective bulbs would be expected in a shipment of 5000 bulbs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "That is the number defective in the sample, not the shipment."
-      },
-      {
-        "id": "B",
-        "text": "2000",
-        "rationale": "Use the fraction defective (k/n), not n/k."
-      },
-      {
-        "id": "C",
-        "text": "250",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "750",
-        "rationale": "Divide by the sample size 300, not by 100."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Sample rate = 15/300 = 1/20; × 5000 = 250.",
-    "estimated_time_seconds": 80,
+    "question_type": "student_produced",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 124 responses. If a response in the Passed category is selected at random, what is the probability that it is from the Online group?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.49295774647887325,
+      "accepted": [
+        "35/71"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.28225806451612906,
+          "note": "Condition on the column total, not the grand total."
+        },
+        {
+          "value": 0.5070422535211268,
+          "note": "That is the probability of the In store group within the column."
+        },
+        {
+          "value": 0.5147058823529411,
+          "note": "Condition on the column, not the row."
+        },
+        {
+          "value": 0.5725806451612904,
+          "note": "That is the probability of the column itself."
+        }
+      ]
+    },
+    "explanation": "Restrict to the Passed column (71 responses); 35 are Online: 35/71.",
+    "estimated_time_seconds": 90,
     "tags": [
       "probability",
-      "expected",
-      "family:pb_expected"
+      "table",
+      "grid-in",
+      "family:ty_pb_table"
     ],
-    "answer_verification": "val=250"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey results",
+        "headers": [
+          "",
+          "Passed",
+          "Failed",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Online",
+            "35",
+            "33",
+            "68"
+          ],
+          [
+            "In store",
+            "36",
+            "20",
+            "56"
+          ],
+          [
+            "Total",
+            "71",
+            "53",
+            "124"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=35/71"
   },
   {
     "question_id": "psat-math-probability-hard-q12",
@@ -520,72 +579,40 @@
     "lesson_id": "psat-math-probability-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 124 responses. If a response in the Yes category is selected at random, what is the probability that it is from the Morning group?",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A bag contains 6 purple, 12 yellow, and 5 red chips. Two chips are drawn at random without replacement. What is the probability that both are yellow?",
     "choices": [
       {
         "id": "A",
-        "text": "17/38",
-        "rationale": "Correct."
+        "text": "144/529",
+        "rationale": "Without replacement, the second draw has one fewer yellow and one fewer total."
       },
       {
         "id": "B",
-        "text": "17/37",
-        "rationale": "Condition on the column, not the row."
+        "text": "12/23",
+        "rationale": "This is the probability for a single draw."
       },
       {
         "id": "C",
-        "text": "21/38",
-        "rationale": "That is the probability of the Afternoon group within the column."
+        "text": "132/529",
+        "rationale": "Reduce the total by one on the second draw as well."
       },
       {
         "id": "D",
-        "text": "17/62",
-        "rationale": "Condition on the column total, not the grand total."
+        "text": "6/23",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Restrict to the Yes column (76 responses); 34 are Morning: 17/38.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "P(both yellow) = 12/23 × 11/22 = 6/23.",
+    "estimated_time_seconds": 100,
     "tags": [
       "probability",
-      "table",
-      "family:pb_table"
+      "without-replacement",
+      "family:pb_compound"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "",
-          "Yes",
-          "No",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Morning",
-            "34",
-            "40",
-            "74"
-          ],
-          [
-            "Afternoon",
-            "42",
-            "8",
-            "50"
-          ],
-          [
-            "Total",
-            "76",
-            "48",
-            "124"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=17/38"
+    "answer_verification": "P=6/23"
   },
   {
     "question_id": "psat-math-probability-hard-q13",
@@ -597,25 +624,40 @@
     "lesson_id": "psat-math-probability-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "The probability that a randomly selected customer uses a coupon is 20%. Of 150 customers, how many are expected to use a coupon?",
-    "answer": {
-      "type": "numeric",
-      "value": 30,
-      "accepted": [
-        "30"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "20/100 × 150 = 30.",
+    "prompt": "In a random sample of 300 light bulbs from a factory, 33 were defective. Based on the sample, approximately how many defective bulbs would be expected in a shipment of 5000 bulbs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1650",
+        "rationale": "Divide by the sample size 300, not by 100."
+      },
+      {
+        "id": "B",
+        "text": "33",
+        "rationale": "That is the number defective in the sample, not the shipment."
+      },
+      {
+        "id": "C",
+        "text": "1100",
+        "rationale": "Use the fraction defective (k/n), not n/k."
+      },
+      {
+        "id": "D",
+        "text": "550",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Sample rate = 33/300 = 11/100; × 5000 = 550.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "grid-in",
-      "family:pb_gridin"
+      "expected",
+      "family:pb_expected"
     ],
-    "answer_verification": "val=30"
+    "answer_verification": "val=550"
   },
   {
     "question_id": "psat-math-probability-hard-q14",
@@ -627,303 +669,33 @@
     "lesson_id": "psat-math-probability-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "simple_probability",
-    "prompt": "In a group of 60 employees, 15 work remotely, 17 have a company laptop, and 3 do both. If one of the employees who do NOT work remotely is chosen at random, what is the probability that this person has a company laptop?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14/45",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "7/30",
-        "rationale": "Condition on the 45 who do not work remotely."
-      },
-      {
-        "id": "C",
-        "text": "17/45",
-        "rationale": "Those who do both are in the other group; subtract them."
-      },
-      {
-        "id": "D",
-        "text": "1/15",
-        "rationale": "Those who do both DO work remotely."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Those who do not work remotely: 60 − 15 = 45; of them, 17 − 3 = 14 have a company laptop: 14/45.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
-    ],
-    "answer_verification": "total=60,a=15,b=17,both=3"
-  },
-  {
-    "question_id": "psat-math-probability-hard-q15",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A square is inscribed in a circle of radius 27. If a point is chosen at random inside the circle, what is the probability that it lies inside the square, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2/π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4/π",
-        "rationale": "The probability must be less than 1."
-      },
-      {
-        "id": "C",
-        "text": "π/4",
-        "rationale": "That is the probability for a circle inscribed in a square."
-      },
-      {
-        "id": "D",
-        "text": "1/2",
-        "rationale": "The circle's area involves π."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The square's diagonal is 2·27 = 54, so its area is 1458; circle area 729π; ratio = 2/π.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "probability",
-      "geometric",
-      "family:pb_geometric"
-    ],
-    "answer_verification": "square_in_circle 2/π"
-  },
-  {
-    "question_id": "psat-math-probability-hard-q16",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "If a fair coin is tossed 3 times, what is the probability of getting exactly 2 heads?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2/3",
-        "rationale": "Count sequences out of 2^3."
-      },
-      {
-        "id": "B",
-        "text": "1/8",
-        "rationale": "Count the arrangements of the heads: C(3, 2) = 3."
-      },
-      {
-        "id": "C",
-        "text": "3/8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1/2",
-        "rationale": "The denominator is 2^3 = 8."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "There are 2^3 = 8 equally likely sequences; exactly 2 heads can occur in C(3, 2) = 3 ways: 3/8 = 3/8.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "probability",
-      "counting",
-      "family:pb_counting"
-    ],
-    "answer_verification": "val=3/8"
-  },
-  {
-    "question_id": "psat-math-probability-hard-q17",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "In a survey, 24% of respondents own a bicycle, 32% own a scooter, and 15% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3/20",
-        "rationale": "That is P(both), not P(either)."
-      },
-      {
-        "id": "B",
-        "text": "41/100",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "71/100",
-        "rationale": "The overlap is subtracted, not added."
-      },
-      {
-        "id": "D",
-        "text": "14/25",
-        "rationale": "Subtract the overlap; it was counted twice."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (24 + 32 − 15)/100 = 41/100.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "probability",
-      "family:pb_single"
-    ],
-    "answer_verification": "P=41/100"
-  },
-  {
-    "question_id": "psat-math-probability-hard-q18",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A bag contains 10 orange, 12 yellow, and 7 purple chips. Two chips are drawn at random without replacement. What is the probability that the first is purple and the second is yellow?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "19/29",
-        "rationale": "'And' for two draws multiplies; it doesn't add."
-      },
-      {
-        "id": "B",
-        "text": "84/841",
-        "rationale": "The second draw is from 28 chips, not 29."
-      },
-      {
-        "id": "C",
-        "text": "3/29",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "11/116",
-        "rationale": "The yellow count doesn't drop after drawing a purple."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "P = 7/29 × 12/28 = 3/29.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "probability",
-      "without-replacement",
-      "family:pb_compound"
-    ],
-    "answer_verification": "P=3/29"
-  },
-  {
-    "question_id": "psat-math-probability-hard-q19",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "In a random sample of 800 light bulbs from a factory, 48 were defective. Based on the sample, approximately how many defective bulbs would be expected in a shipment of 5000 bulbs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "48",
-        "rationale": "That is the number defective in the sample, not the shipment."
-      },
-      {
-        "id": "B",
-        "text": "2400",
-        "rationale": "Divide by the sample size 800, not by 100."
-      },
-      {
-        "id": "C",
-        "text": "300",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "600",
-        "rationale": "Use the fraction defective (k/n), not n/k."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Sample rate = 48/800 = 3/50; × 5000 = 300.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "probability",
-      "expected",
-      "family:pb_expected"
-    ],
-    "answer_verification": "val=300"
-  },
-  {
-    "question_id": "psat-math-probability-hard-q20",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 111 responses. If a response in the Yes category is selected at random, what is the probability that it is from the Freshmen group?",
+    "prompt": "The table summarizes 118 responses. If a response in the Yes category is selected at random, what is the probability that it is from the Freshmen group?",
     "choices": [
       {
         "id": "A",
-        "text": "20/37",
-        "rationale": "That is the probability of the column itself."
-      },
-      {
-        "id": "B",
-        "text": "10/37",
+        "text": "16/59",
         "rationale": "Condition on the column total, not the grand total."
       },
       {
+        "id": "B",
+        "text": "32/43",
+        "rationale": "Condition on the column, not the row."
+      },
+      {
         "id": "C",
-        "text": "1/2",
+        "text": "32/73",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "15/29",
-        "rationale": "Condition on the column, not the row."
+        "text": "41/73",
+        "rationale": "That is the probability of the Sophomores group within the column."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Restrict to the Yes column (60 responses); 30 are Freshmen: 1/2.",
+    "explanation": "Restrict to the Yes column (73 responses); 32 are Freshmen: 32/73.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -943,25 +715,303 @@
         "rows": [
           [
             "Freshmen",
-            "30",
-            "28",
-            "58"
+            "32",
+            "11",
+            "43"
           ],
           [
             "Sophomores",
-            "30",
-            "23",
-            "53"
+            "41",
+            "34",
+            "75"
           ],
           [
             "Total",
-            "60",
-            "51",
-            "111"
+            "73",
+            "45",
+            "118"
           ]
         ]
       }
     },
-    "answer_verification": "P=1/2"
+    "answer_verification": "P=32/73"
+  },
+  {
+    "question_id": "psat-math-probability-hard-q15",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "simple_probability",
+    "prompt": "In a group of 120 employees, 39 work remotely, 91 have a company laptop, and 21 do both. If one of the employees who do NOT work remotely is chosen at random, what is the probability that this person has a company laptop?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7/27",
+        "rationale": "Those who do both DO work remotely."
+      },
+      {
+        "id": "B",
+        "text": "91/81",
+        "rationale": "Those who do both are in the other group; subtract them."
+      },
+      {
+        "id": "C",
+        "text": "7/12",
+        "rationale": "Condition on the 81 who do not work remotely."
+      },
+      {
+        "id": "D",
+        "text": "70/81",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Those who do not work remotely: 120 − 39 = 81; of them, 91 − 21 = 70 have a company laptop: 70/81.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "probability",
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
+    ],
+    "answer_verification": "total=120,a=39,b=91,both=21"
+  },
+  {
+    "question_id": "psat-math-probability-hard-q16",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "simple_probability",
+    "prompt": "In a survey, 40% of respondents own a bicycle, 22% own a scooter, and 2% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.6,
+      "accepted": [
+        "3/5",
+        "0.6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.64,
+          "note": "The overlap is subtracted, not added."
+        },
+        {
+          "value": 0.02,
+          "note": "That is P(both), not P(either)."
+        },
+        {
+          "value": 0.62,
+          "note": "Subtract the overlap; it was counted twice."
+        },
+        {
+          "value": 0.088,
+          "note": "Multiplying is for independent 'and', not for 'or'."
+        }
+      ]
+    },
+    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (40 + 22 − 2)/100 = 3/5.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "grid-in",
+      "family:ty_pb_single"
+    ],
+    "answer_verification": "P=3/5"
+  },
+  {
+    "question_id": "psat-math-probability-hard-q17",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A square is inscribed in a circle of radius 15. If a point is chosen at random inside the circle, what is the probability that it lies inside the square, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "π/4",
+        "rationale": "That is the probability for a circle inscribed in a square."
+      },
+      {
+        "id": "B",
+        "text": "1/2",
+        "rationale": "The circle's area involves π."
+      },
+      {
+        "id": "C",
+        "text": "4/π",
+        "rationale": "The probability must be less than 1."
+      },
+      {
+        "id": "D",
+        "text": "2/π",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The square's diagonal is 2·15 = 30, so its area is 450; circle area 225π; ratio = 2/π.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "geometric",
+      "family:pb_geometric"
+    ],
+    "answer_verification": "square_in_circle 2/π"
+  },
+  {
+    "question_id": "psat-math-probability-hard-q18",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A fair coin is flipped 4 times. What is the probability that it lands heads up exactly 2 times?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/16",
+        "rationale": "Count the arrangements of the heads: C(4, 2) = 6."
+      },
+      {
+        "id": "B",
+        "text": "1/2",
+        "rationale": "Count sequences out of 2^4."
+      },
+      {
+        "id": "C",
+        "text": "3/4",
+        "rationale": "The denominator is 2^4 = 16."
+      },
+      {
+        "id": "D",
+        "text": "3/8",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "There are 2^4 = 16 equally likely sequences; exactly 2 heads can occur in C(4, 2) = 6 ways: 6/16 = 3/8.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "probability",
+      "counting",
+      "family:pb_counting"
+    ],
+    "answer_verification": "val=3/8"
+  },
+  {
+    "question_id": "psat-math-probability-hard-q19",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "simple_probability",
+    "prompt": "A bag contains 11 blue, 7 black, and 6 orange marbles. Two marbles are drawn at random without replacement. What is the probability that the first is orange and the second is blue?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.11956521739130435,
+      "accepted": [
+        "11/92"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.7083333333333334,
+          "note": "'And' for two draws multiplies; it doesn't add."
+        },
+        {
+          "value": 0.25,
+          "note": "That is only the first draw."
+        },
+        {
+          "value": 0.10869565217391304,
+          "note": "The blue count doesn't drop after drawing a orange."
+        },
+        {
+          "value": 0.11458333333333333,
+          "note": "The second draw is from 23 marbles, not 24."
+        }
+      ]
+    },
+    "explanation": "P = 6/24 × 11/23 = 11/92.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "probability",
+      "without-replacement",
+      "grid-in",
+      "family:ty_pb_compound"
+    ],
+    "answer_verification": "P=11/92"
+  },
+  {
+    "question_id": "psat-math-probability-hard-q20",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "In a survey, 28% of respondents own a bicycle, 38% own a scooter, and 2% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "33/50",
+        "rationale": "Subtract the overlap; it was counted twice."
+      },
+      {
+        "id": "B",
+        "text": "1/50",
+        "rationale": "That is P(both), not P(either)."
+      },
+      {
+        "id": "C",
+        "text": "17/25",
+        "rationale": "The overlap is subtracted, not added."
+      },
+      {
+        "id": "D",
+        "text": "16/25",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (28 + 38 − 2)/100 = 16/25.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "family:pb_single"
+    ],
+    "answer_verification": "P=16/25"
   }
 ]

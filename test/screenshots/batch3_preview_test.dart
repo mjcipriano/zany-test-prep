@@ -16,11 +16,11 @@ import 'package:zany_test_prep/data/local/key_value_store.dart';
 import 'package:zany_test_prep/data/repositories/avatar_repository.dart';
 import 'package:zany_test_prep/data/repositories/content_repository.dart';
 import 'package:zany_test_prep/design/theme.dart';
-import 'package:zany_test_prep/domain/models/content_bundle.dart';
 import 'package:zany_test_prep/domain/models/profile.dart';
 import 'package:zany_test_prep/domain/models/question.dart';
 import 'package:zany_test_prep/features/lessons/question_view.dart';
 
+import '../helpers/adaptive_fixtures.dart';
 import '../helpers/fonts.dart';
 
 // Phone previews (360x780 logical, 3x) of the third group of exams: the AP
@@ -50,9 +50,6 @@ Future<void> _shoot(WidgetTester tester, String name) async {
 }
 
 void main() {
-  final bundleJson = File(
-    'assets/content/aplit.bundle.json',
-  ).readAsStringSync();
   setUpAll(() => loadRealFonts(emoji: true));
 
   testWidgets('AP English Literature previews', skip: !kRealFontsAvailable, (
@@ -79,8 +76,9 @@ void main() {
           overrides: [
             contentRepositoryProvider.overrideWithValue(
               ContentRepository(
-                reader: (path) async =>
-                    path.endsWith('exams.json') ? examsJson : bundleJson,
+                reader: (path) async => path.endsWith('exams.json')
+                    ? examsJson
+                    : File(path).readAsStringSync(),
               ),
             ),
             avatarRepositoryProvider.overrideWithValue(
@@ -124,14 +122,10 @@ void main() {
     tester.view.physicalSize = const Size(360, 780);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
-    ContentBundle load(String exam) => ContentBundle.fromJson(
-      jsonDecode(File('assets/content/$exam.bundle.json').readAsStringSync())
-          as Map<String, dynamic>,
-    );
-    final csp = load('apcsp');
-    final micro = load('apmicro');
-    final macro = load('apmacro');
-    final enviro = load('apes');
+    final csp = realBundle('apcsp');
+    final micro = realBundle('apmicro');
+    final macro = realBundle('apmacro');
+    final enviro = realBundle('apes');
     bool lines(Question q, int n) =>
         (q.stimulus?.figure?['lines'] as List?)?.length == n;
     final picks = <String, Question>{

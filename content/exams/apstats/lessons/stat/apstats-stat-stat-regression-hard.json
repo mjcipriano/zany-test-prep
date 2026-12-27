@@ -12,7 +12,7 @@
     "title": "Least-Squares Regression (Hard)",
     "body": "The least-squares line, ŷ = a + bx, predicts the response from the explanatory variable by making the sum of squared residuals as small as possible.",
     "key_points": [
-      "Slope b: the predicted change in y for each one-unit increase in x. b = r·(s_y/s_x).",
+      "Slope b: the predicted change in y for each one-unit increase in x. Technology gives a, b and r.",
       "The line passes through (x̄, ȳ), so a = ȳ − b·x̄.",
       "Residual = actual − predicted. A residual plot with no pattern supports a linear model.",
       "Do not extrapolate far beyond the data."
@@ -23,12 +23,31 @@
         "title": "Least-Squares Regression",
         "body": "The least-squares line, ŷ = a + bx, predicts the response from the explanatory variable by making the sum of squared residuals as small as possible.",
         "key_points": [
-          "Slope b: the predicted change in y for each one-unit increase in x. b = r·(s_y/s_x).",
+          "Slope b: the predicted change in y for each one-unit increase in x. Technology gives a, b and r.",
           "The line passes through (x̄, ȳ), so a = ȳ − b·x̄.",
           "Residual = actual − predicted. A residual plot with no pattern supports a linear model.",
           "Do not extrapolate far beyond the data."
         ],
         "worked_example": "ŷ = 40 + 5x for score against hours studied. For 6 hours, ŷ = 70; a student who scored 76 has a residual of +6."
+      },
+      {
+        "title": "Plan: start at the point of means",
+        "body": "The least-squares line always passes through (x̄, ȳ). So the two means and one more fact, the slope or the intercept, give the whole line. For a prediction you can skip the intercept: start at ȳ, see how far x is from x̄, and add slope × that distance.",
+        "key_points": [
+          "Residual = observed − predicted. Write it with its sign, then solve for the missing part.",
+          "Slope in words: for each extra unit of x, the predicted y changes by b units.",
+          "Line drawn by eye, and residuals that climb steadily: its slope is too small. A curve: wrong model.",
+          "Trap: a residual compares a point with the line, not with the mean of y."
+        ]
+      },
+      {
+        "title": "Worked example: from the means to a residual",
+        "body": "For a class, the least-squares line for exam score against hours of study crosses the y-axis at 52. The mean number of hours is 12 and the mean score is 70. A student who studied 18 hours scored 76. What is that student's residual?",
+        "key_points": [
+          "Asked: observed − predicted. The prediction is missing.",
+          "Link: the line passes through (0, 52) and through the point of means, (12, 70)."
+        ],
+        "worked_example": "1. Slope: (70 − 52) ÷ 12 = 1.5 points for each hour.\n2. 18 hours is 18 − 12 = 6 above the mean.\n3. Predicted score: 70 + 1.5 × 6 = 79.\n4. Residual: 76 − 79 = −3. The student scored 3 points below the line's prediction.\nCheck: from the intercept, 52 + 1.5 × 18 = 79 as well."
       },
       {
         "title": "Lines and residual plots",
@@ -65,5 +84,5 @@
     "hard"
   ],
   "version": "1.0.0",
-  "estimated_minutes": 17
+  "estimated_minutes": 18
 }

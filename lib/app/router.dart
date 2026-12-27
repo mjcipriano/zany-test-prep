@@ -13,6 +13,7 @@ import '../features/practice/practice_screen.dart';
 import '../features/practice/survival_screen.dart';
 import '../features/progress/dashboard_screen.dart';
 import '../features/progress/skills_screen.dart';
+import '../features/reference/reference_sheet_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/rewards/avatar_screen.dart';
 import '../features/rewards/chest_reveal_screen.dart';
@@ -20,6 +21,7 @@ import '../features/rewards/rewards_screen.dart';
 import '../features/rewards/store_screen.dart';
 import '../features/settings/about_screen.dart';
 import '../features/settings/backup_screen.dart';
+import '../features/settings/credits_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/test/timed_test_screen.dart';
 import 'app_controller.dart';
@@ -88,6 +90,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             FreeResponseScreen(taskId: state.pathParameters['id']!),
       ),
       GoRoute(
+        path: '/reference',
+        builder: (context, state) => const ReferenceSheetScreen(),
+      ),
+      GoRoute(
         path: '/skills',
         builder: (context, state) => const SkillsScreen(),
       ),
@@ -121,6 +127,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const SettingsScreen(),
       ),
       GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
+      GoRoute(
+        path: '/credits',
+        builder: (context, state) => const CreditsScreen(),
+      ),
       GoRoute(
         path: '/backup',
         builder: (context, state) => const BackupScreen(),

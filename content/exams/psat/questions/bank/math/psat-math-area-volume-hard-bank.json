@@ -10,39 +10,50 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A trapezoid has parallel sides of length 11 and 21 and a height of 11. What is its area?",
+    "subskill": "volume",
+    "prompt": "The cylinder shown has radius 2 and height 9. What is its volume, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "231",
-        "rationale": "Use both parallel sides."
+        "text": "4π",
+        "rationale": "This is the base area; multiply by the height too."
       },
       {
         "id": "B",
-        "text": "176",
-        "rationale": "Correct."
+        "text": "144π",
+        "rationale": "Use the radius, not the diameter."
       },
       {
         "id": "C",
-        "text": "121",
-        "rationale": "Use both parallel sides."
+        "text": "18π",
+        "rationale": "Volume is πr²h, not πrh."
       },
       {
         "id": "D",
-        "text": "352",
-        "rationale": "Average the two bases (multiply by ½)."
+        "text": "36π",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Area = ½(b₁ + b₂)h = ½(11 + 21)·11 = 176.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Volume = πr²h = π·2²·9 = 36π.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "area",
-      "family:av_rect_tri"
+      "volume",
+      "family:av_volume"
     ],
-    "answer_verification": "area=176"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "cylinder",
+        "caption": "Cylinder",
+        "labels": {
+          "r": "2",
+          "h": "9"
+        }
+      }
+    },
+    "answer_verification": "36π"
   },
   {
     "question_id": "psat-math-area-volume-hard-b0002",
@@ -54,40 +65,55 @@
     "lesson_id": "psat-math-area-volume-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A parallelogram has a base of 12, a slanted side of length 18, and a height of 11 measured perpendicular to the base. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "132",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "66",
-        "rationale": "The ½ is for triangles."
-      },
-      {
-        "id": "C",
-        "text": "60",
-        "rationale": "That is the perimeter."
-      },
-      {
-        "id": "D",
-        "text": "216",
-        "rationale": "Use the perpendicular height, not the slanted side."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Area of a parallelogram = base × height = 12 × 11 = 132 (the slanted side is not used).",
-    "estimated_time_seconds": 85,
+    "question_type": "student_produced",
+    "subskill": "volume",
+    "prompt": "The cylinder shown has radius 8 and height 11. Its volume can be written as kπ, where k is a constant. What is the value of k?",
+    "answer": {
+      "type": "numeric",
+      "value": 704,
+      "accepted": [
+        "704"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2816,
+          "note": "Use the radius, not the diameter."
+        },
+        {
+          "value": 88,
+          "note": "Volume is πr²h, not πrh."
+        },
+        {
+          "value": 64,
+          "note": "This is the base area; multiply by the height too."
+        },
+        {
+          "value": 176,
+          "note": "This uses r instead of r²; volume is πr²h."
+        }
+      ]
+    },
+    "explanation": "Volume = πr²h = π·8²·11 = 704π. So k = 704.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "area",
-      "family:av_rect_tri"
+      "volume",
+      "grid-in",
+      "family:ty_av_volume"
     ],
-    "answer_verification": "area=132"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "cylinder",
+        "caption": "Cylinder",
+        "labels": {
+          "r": "8",
+          "h": "11"
+        }
+      }
+    },
+    "answer_verification": "704π"
   },
   {
     "question_id": "psat-math-area-volume-hard-b0003",
@@ -101,763 +127,42 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The side lengths of a triangle are each multiplied by 15. The area of the new triangle is how many times the area of the original?",
+    "prompt": "A pentagon-shaped sign is made from a rectangle 8 wide and 4 tall topped by a triangle with the same base 8 and height 5. What is the area of the sign?",
     "choices": [
       {
         "id": "A",
-        "text": "15",
-        "rationale": "Area scales by the square of the length factor."
+        "text": "32",
+        "rationale": "Include the triangle."
       },
       {
         "id": "B",
-        "text": "225",
+        "text": "52",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "3375",
-        "rationale": "The cube applies to volume, not area."
+        "text": "60",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Scale factor squared, not doubled."
+        "text": "72",
+        "rationale": "The triangle's area needs the factor ½."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Area depends on the square of the lengths, so it scales by 15² = 225.",
-    "estimated_time_seconds": 85,
+    "explanation": "Rectangle 8·4 = 32; triangle ½·8·5 = 20; total 52.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
+      "area",
       "composite",
-      "family:av_composite"
+      "family:av_composite_shapes"
     ],
-    "answer_verification": "val=225"
+    "answer_verification": "val=52"
   },
   {
     "question_id": "psat-math-area-volume-hard-b0004",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed cylinder has radius 2 and height 13. What is its total surface area, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "60π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "56π",
-        "rationale": "There are two ends."
-      },
-      {
-        "id": "C",
-        "text": "34π",
-        "rationale": "The side is 2πrh."
-      },
-      {
-        "id": "D",
-        "text": "52π",
-        "rationale": "Add the two circular ends (2πr²)."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "SA = 2πr² + 2πrh = 2π·2² + 2π·2·13 = 60π.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "surface-area",
-      "solids",
-      "family:av_solids"
-    ],
-    "answer_verification": "60π"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0005",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A parallelogram has a base of 7, a slanted side of length 18, and a height of 13 measured perpendicular to the base. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50",
-        "rationale": "That is the perimeter."
-      },
-      {
-        "id": "B",
-        "text": "91",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "126",
-        "rationale": "Use the perpendicular height, not the slanted side."
-      },
-      {
-        "id": "D",
-        "text": "45",
-        "rationale": "The ½ is for triangles."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Area of a parallelogram = base × height = 7 × 13 = 91 (the slanted side is not used).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "area",
-      "family:av_rect_tri"
-    ],
-    "answer_verification": "area=91"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0006",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A parallelogram has a base of 6, a slanted side of length 23, and a height of 14 measured perpendicular to the base. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "84",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "42",
-        "rationale": "The ½ is for triangles."
-      },
-      {
-        "id": "C",
-        "text": "138",
-        "rationale": "Use the perpendicular height, not the slanted side."
-      },
-      {
-        "id": "D",
-        "text": "58",
-        "rationale": "That is the perimeter."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Area of a parallelogram = base × height = 6 × 14 = 84 (the slanted side is not used).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "area",
-      "family:av_rect_tri"
-    ],
-    "answer_verification": "area=84"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0007",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A figure consists of a rectangle 8 by 13 with a semicircle attached along one of its sides of length 8. What is the total area of the figure, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "104 + 16π",
-        "rationale": "A semicircle has half the area of a full circle."
-      },
-      {
-        "id": "B",
-        "text": "104 + 8π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "104 + 2π",
-        "rationale": "The semicircle's area is ½πr², not ½πr."
-      },
-      {
-        "id": "D",
-        "text": "104 + 32π",
-        "rationale": "The radius is half of 8, i.e. 4."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Rectangle area 8·13 = 104; semicircle radius 4, area ½π·4² = 8π; total 104 + 8π.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "area",
-      "inscribed",
-      "family:av_inscribed"
-    ],
-    "answer_verification": "104 + 8π"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0008",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A trapezoid has parallel sides of length 8 and 16 and a height of 5. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "60",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "120",
-        "rationale": "Average the two bases (multiply by ½)."
-      },
-      {
-        "id": "C",
-        "text": "80",
-        "rationale": "Use both parallel sides."
-      },
-      {
-        "id": "D",
-        "text": "40",
-        "rationale": "Use both parallel sides."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Area = ½(b₁ + b₂)h = ½(8 + 16)·5 = 60.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "area",
-      "family:av_rect_tri"
-    ],
-    "answer_verification": "area=60"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0009",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "The side lengths of a square are each multiplied by 3. The area of the new square is how many times the area of the original?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Area scales by the square of the length factor."
-      },
-      {
-        "id": "B",
-        "text": "27",
-        "rationale": "The cube applies to volume, not area."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Scale factor squared, not doubled."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Area depends on the square of the lengths, so it scales by 3² = 9.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "composite",
-      "family:av_composite"
-    ],
-    "answer_verification": "val=9"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0010",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "The radius of a circle is multiplied by 15. The area of the new circle is how many times the area of the original?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3375",
-        "rationale": "The cube applies to volume, not area."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "Scale factor squared, not doubled."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Area scales by the square of the length factor."
-      },
-      {
-        "id": "D",
-        "text": "225",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Area depends on the square of the lengths, so it scales by 15² = 225.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "composite",
-      "family:av_composite"
-    ],
-    "answer_verification": "val=225"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0011",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A figure consists of a rectangle 16 by 3 with a semicircle attached along one of its sides of length 16. What is the total area of the figure, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "48 + 32π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "48 + 64π",
-        "rationale": "A semicircle has half the area of a full circle."
-      },
-      {
-        "id": "C",
-        "text": "48 + 128π",
-        "rationale": "The radius is half of 16, i.e. 8."
-      },
-      {
-        "id": "D",
-        "text": "48 + 4π",
-        "rationale": "The semicircle's area is ½πr², not ½πr."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Rectangle area 16·3 = 48; semicircle radius 8, area ½π·8² = 32π; total 48 + 32π.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "area",
-      "inscribed",
-      "family:av_inscribed"
-    ],
-    "answer_verification": "48 + 32π"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0012",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A cylindrical tank has a radius of 6 meters and a height of 10 meters. What is its volume, in cubic meters, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "120π",
-        "rationale": "This uses r instead of r²; volume is πr²h."
-      },
-      {
-        "id": "B",
-        "text": "36π",
-        "rationale": "This is the base area; multiply by the height too."
-      },
-      {
-        "id": "C",
-        "text": "360π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "60π",
-        "rationale": "Volume is πr²h, not πrh."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Volume = πr²h = π·6²·10 = 360π.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "volume",
-      "family:av_volume"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "cylinder",
-        "caption": "Cylinder",
-        "labels": {
-          "r": "6",
-          "h": "10"
-        }
-      }
-    },
-    "answer_verification": "360π"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0013",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A parallelogram has a base of 3, a slanted side of length 17, and a height of 10 measured perpendicular to the base. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "51",
-        "rationale": "Use the perpendicular height, not the slanted side."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "The ½ is for triangles."
-      },
-      {
-        "id": "D",
-        "text": "40",
-        "rationale": "That is the perimeter."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Area of a parallelogram = base × height = 3 × 10 = 30 (the slanted side is not used).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "area",
-      "family:av_rect_tri"
-    ],
-    "answer_verification": "area=30"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed cylinder has radius 5 and height 15. What is its total surface area, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "150π",
-        "rationale": "Add the two circular ends (2πr²)."
-      },
-      {
-        "id": "B",
-        "text": "200π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "375π",
-        "rationale": "That is the volume coefficient."
-      },
-      {
-        "id": "D",
-        "text": "175π",
-        "rationale": "There are two ends."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "SA = 2πr² + 2πrh = 2π·5² + 2π·5·15 = 200π.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "surface-area",
-      "solids",
-      "family:av_solids"
-    ],
-    "answer_verification": "200π"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A trapezoid has parallel sides of length 8 and 18 and a height of 18. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "234",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "144",
-        "rationale": "Use both parallel sides."
-      },
-      {
-        "id": "C",
-        "text": "468",
-        "rationale": "Average the two bases (multiply by ½)."
-      },
-      {
-        "id": "D",
-        "text": "324",
-        "rationale": "Use both parallel sides."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Area = ½(b₁ + b₂)h = ½(8 + 18)·18 = 234.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "area",
-      "family:av_rect_tri"
-    ],
-    "answer_verification": "area=234"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0016",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "The side lengths of a triangle are each multiplied by 8. The area of the new triangle is how many times the area of the original?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16",
-        "rationale": "Scale factor squared, not doubled."
-      },
-      {
-        "id": "B",
-        "text": "32",
-        "rationale": "Area scales by k², i.e. 8²."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "Area scales by the square of the length factor."
-      },
-      {
-        "id": "D",
-        "text": "64",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Area depends on the square of the lengths, so it scales by 8² = 64.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "composite",
-      "family:av_composite"
-    ],
-    "answer_verification": "val=64"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0017",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A figure consists of a rectangle 10 by 4 with a semicircle attached along one of its sides of length 10. What is the total area of the figure, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40 + 50π",
-        "rationale": "The radius is half of 10, i.e. 5."
-      },
-      {
-        "id": "B",
-        "text": "40 + 5/2π",
-        "rationale": "The semicircle's area is ½πr², not ½πr."
-      },
-      {
-        "id": "C",
-        "text": "40 + 25/2π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "40 + 25π",
-        "rationale": "A semicircle has half the area of a full circle."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Rectangle area 10·4 = 40; semicircle radius 5, area ½π·5² = 25/2π; total 40 + 25/2π.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "area",
-      "inscribed",
-      "family:av_inscribed"
-    ],
-    "answer_verification": "40 + 25/2π"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0018",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "What is the surface area of a sphere with radius 9, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "972π",
-        "rationale": "That is the volume, (4/3)πr³."
-      },
-      {
-        "id": "B",
-        "text": "162π",
-        "rationale": "The factor is 4, not 2."
-      },
-      {
-        "id": "C",
-        "text": "81π",
-        "rationale": "The surface area of a sphere is 4πr²."
-      },
-      {
-        "id": "D",
-        "text": "324π",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "SA = 4πr² = 4π·9² = 324π.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "surface-area",
-      "solids",
-      "family:av_solids"
-    ],
-    "answer_verification": "324π"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0019",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "area",
-    "prompt": "A rectangular box is 11 by 12 by 12. If its volume is V, what is the value of V ÷ 11?",
-    "answer": {
-      "type": "numeric",
-      "value": 144,
-      "accepted": [
-        "144"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "V = 11·12·12 = 1584; V ÷ 11 = 144.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "geometry",
-      "grid-in",
-      "family:av_gridin"
-    ],
-    "answer_verification": "val=144"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0020",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -872,8 +177,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Scale factor cubed, not tripled."
+        "text": "64",
+        "rationale": "Correct."
       },
       {
         "id": "B",
@@ -882,16 +187,16 @@
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Volume scales by the cube of the length factor."
+        "text": "68",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "64",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "Volume scales by the cube of the length factor."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "A",
     "explanation": "Volume depends on the cube of the lengths, so it scales by 4³ = 64.",
     "estimated_time_seconds": 85,
     "tags": [
@@ -902,7 +207,7 @@
     "answer_verification": "val=64"
   },
   {
-    "question_id": "psat-math-area-volume-hard-b0021",
+    "question_id": "psat-math-area-volume-hard-b0005",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -913,86 +218,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The length of a rectangle is 5 more than 2 times its width. If the perimeter of the rectangle is 100, what is its width?",
+    "prompt": "The radius of a circle is multiplied by 6. The area of the new circle is how many times the area of the original?",
     "choices": [
       {
         "id": "A",
-        "text": "35",
-        "rationale": "That is the length, not the width."
+        "text": "6",
+        "rationale": "Area scales by the square of the length factor."
       },
       {
         "id": "B",
-        "text": "15",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "Scale factor squared, not doubled."
       },
       {
         "id": "C",
-        "text": "25",
-        "rationale": "The sides are not equal; set up the equation."
+        "text": "216",
+        "rationale": "The cube applies to volume, not area."
       },
       {
         "id": "D",
-        "text": "525",
-        "rationale": "That is the area."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Let width = w, length = 2w + 5. 2(w + 2w + 5) = 100 → 6w = 90 → w = 15.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "perimeter",
-      "family:av_perimeter"
-    ],
-    "answer_verification": "val=15"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0022",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "Every dimension of a cube is multiplied by 8. The volume of the new cube is how many times the volume of the original?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "512",
+        "text": "36",
         "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "64",
-        "rationale": "The square applies to area; volume uses the cube."
-      },
-      {
-        "id": "C",
-        "text": "520",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "Volume scales by the cube of the length factor."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Volume depends on the cube of the lengths, so it scales by 8³ = 512.",
+    "correct_choice": "D",
+    "explanation": "Area depends on the square of the lengths, so it scales by 6² = 36.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "composite",
       "family:av_composite"
     ],
-    "answer_verification": "val=512"
+    "answer_verification": "val=36"
   },
   {
-    "question_id": "psat-math-area-volume-hard-b0023",
+    "question_id": "psat-math-area-volume-hard-b0006",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1003,279 +263,42 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The length of a rectangle is 5 more than 2 times its width. If the perimeter of the rectangle is 46, what is its width?",
+    "prompt": "A figure consists of a rectangle 8 by 12 with a semicircle attached along one of its sides of length 8. What is the total area of the figure, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "96 + 32π",
+        "rationale": "The radius is half of 8, i.e. 4."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "96 + 2π",
+        "rationale": "The semicircle's area is ½πr², not ½πr."
       },
       {
         "id": "C",
-        "text": "6",
+        "text": "96 + 8π",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "96 + 16π",
+        "rationale": "A semicircle has half the area of a full circle."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Let width = w, length = 2w + 5. 2(w + 2w + 5) = 46 → 6w = 36 → w = 6.",
+    "explanation": "Rectangle area 8·12 = 96; semicircle radius 4, area ½π·4² = 8π; total 96 + 8π.",
     "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "perimeter",
-      "family:av_perimeter"
-    ],
-    "answer_verification": "val=6"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0024",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "Every dimension of a sphere is multiplied by 5. The volume of the new sphere is how many times the volume of the original?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "125",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "130",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "25",
-        "rationale": "The square applies to area; volume uses the cube."
-      },
-      {
-        "id": "D",
-        "text": "5",
-        "rationale": "Volume scales by the cube of the length factor."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Volume depends on the cube of the lengths, so it scales by 5³ = 125.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "composite",
-      "family:av_composite"
-    ],
-    "answer_verification": "val=125"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0025",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A cylindrical tank has a radius of 9 meters and a height of 11 meters. What is its volume, in cubic meters, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "198π",
-        "rationale": "This uses r instead of r²; volume is πr²h."
-      },
-      {
-        "id": "B",
-        "text": "891π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "99π",
-        "rationale": "Volume is πr²h, not πrh."
-      },
-      {
-        "id": "D",
-        "text": "81π",
-        "rationale": "This is the base area; multiply by the height too."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Volume = πr²h = π·9²·11 = 891π.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "volume",
-      "family:av_volume"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "cylinder",
-        "caption": "Cylinder",
-        "labels": {
-          "r": "9",
-          "h": "11"
-        }
-      }
-    },
-    "answer_verification": "891π"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0026",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "The length of a rectangle is 1 more than 3 times its width. If the perimeter of the rectangle is 34, what is its width?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "52",
-        "rationale": "That is the area."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "The sides are not equal; set up the equation."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "That is the length, not the width."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Let width = w, length = 3w + 1. 2(w + 3w + 1) = 34 → 8w = 32 → w = 4.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "perimeter",
-      "family:av_perimeter"
-    ],
-    "answer_verification": "val=4"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0027",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A pentagon-shaped sign is made from a rectangle 16 wide and 9 tall topped by a triangle with the same base 16 and height 5. What is the area of the sign?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "224",
-        "rationale": "The triangle's area needs the factor ½."
-      },
-      {
-        "id": "B",
-        "text": "200",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "144",
-        "rationale": "Include the triangle."
-      },
-      {
-        "id": "D",
-        "text": "184",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Rectangle 16·9 = 144; triangle ½·16·5 = 40; total 184.",
-    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "area",
-      "composite",
-      "family:av_composite_shapes"
+      "inscribed",
+      "family:av_inscribed"
     ],
-    "answer_verification": "val=184"
+    "answer_verification": "96 + 8π"
   },
   {
-    "question_id": "psat-math-area-volume-hard-b0028",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed cylinder has radius 5 and height 6. What is its total surface area, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "110π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "85π",
-        "rationale": "There are two ends."
-      },
-      {
-        "id": "C",
-        "text": "60π",
-        "rationale": "Add the two circular ends (2πr²)."
-      },
-      {
-        "id": "D",
-        "text": "150π",
-        "rationale": "That is the volume coefficient."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "SA = 2πr² + 2πrh = 2π·5² + 2π·5·6 = 110π.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "surface-area",
-      "solids",
-      "family:av_solids"
-    ],
-    "answer_verification": "110π"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0029",
+    "question_id": "psat-math-area-volume-hard-b0007",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1286,26 +309,41 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "area",
-    "prompt": "A rectangular box is 6 by 12 by 5. If its volume is V, what is the value of V ÷ 6?",
+    "prompt": "The length of a rectangle is 4 more than 3 times its width. If the perimeter of the rectangle is 32, what is its width?",
     "answer": {
       "type": "numeric",
-      "value": 60,
+      "value": 3,
       "accepted": [
-        "60"
+        "3"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 13,
+          "note": "That is the length, not the width."
+        },
+        {
+          "value": 8,
+          "note": "The sides are not equal; set up the equation."
+        },
+        {
+          "value": 39,
+          "note": "That is the area."
+        }
+      ]
     },
-    "explanation": "V = 6·12·5 = 360; V ÷ 6 = 60.",
-    "estimated_time_seconds": 70,
+    "explanation": "Let width = w, length = 3w + 4. 2(w + 3w + 4) = 32 → 8w = 24 → w = 3.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
+      "perimeter",
       "grid-in",
-      "family:av_gridin"
+      "family:ty_av_perimeter"
     ],
-    "answer_verification": "val=60"
+    "answer_verification": "val=3"
   },
   {
-    "question_id": "psat-math-area-volume-hard-b0030",
+    "question_id": "psat-math-area-volume-hard-b0008",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1316,31 +354,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "A cone with radius 8 and height 9 is carved out of a cylinder with the same radius and height. What is the volume of the remaining solid, in terms of π?",
+    "prompt": "What is the surface area of a sphere with radius 4, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "384π",
+        "text": "64π",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "576π",
-        "rationale": "Subtract the cone's volume."
+        "text": "256π",
+        "rationale": "That is the volume, (4/3)πr³."
       },
       {
         "id": "C",
-        "text": "192π",
-        "rationale": "That is the cone's volume, not what remains."
+        "text": "32π",
+        "rationale": "The factor is 4, not 2."
       },
       {
         "id": "D",
-        "text": "288π",
-        "rationale": "The cone is ⅓ of the cylinder, so ⅔ remains."
+        "text": "16π",
+        "rationale": "The surface area of a sphere is 4πr²."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Cylinder 576π minus cone ⅓·576π = 192π leaves 384π (two thirds of the cylinder).",
+    "explanation": "SA = 4πr² = 4π·4² = 64π.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -1348,10 +386,10 @@
       "solids",
       "family:av_solids"
     ],
-    "answer_verification": "384π"
+    "answer_verification": "64π"
   },
   {
-    "question_id": "psat-math-area-volume-hard-b0031",
+    "question_id": "psat-math-area-volume-hard-b0009",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1362,76 +400,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A parallelogram has a base of 4, a slanted side of length 12, and a height of 10 measured perpendicular to the base. What is its area?",
+    "prompt": "A figure consists of a rectangle 10 by 15 with a semicircle attached along one of its sides of length 10. What is the total area of the figure, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "48",
-        "rationale": "Use the perpendicular height, not the slanted side."
-      },
-      {
-        "id": "B",
-        "text": "20",
-        "rationale": "The ½ is for triangles."
-      },
-      {
-        "id": "C",
-        "text": "40",
+        "text": "150 + 25π/2",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "32",
-        "rationale": "That is the perimeter."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Area of a parallelogram = base × height = 4 × 10 = 40 (the slanted side is not used).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "area",
-      "family:av_rect_tri"
-    ],
-    "answer_verification": "area=40"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0032",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A figure consists of a rectangle 6 by 6 with a semicircle attached along one of its sides of length 6. What is the total area of the figure, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "36 + 9π",
+        "id": "B",
+        "text": "150 + 25π",
         "rationale": "A semicircle has half the area of a full circle."
       },
       {
-        "id": "B",
-        "text": "36 + 9/2π",
-        "rationale": "Correct."
-      },
-      {
         "id": "C",
-        "text": "36 + 3/2π",
+        "text": "150 + 5π/2",
         "rationale": "The semicircle's area is ½πr², not ½πr."
       },
       {
         "id": "D",
-        "text": "36 + 18π",
-        "rationale": "The radius is half of 6, i.e. 3."
+        "text": "150 + 50π",
+        "rationale": "The radius is half of 10, i.e. 5."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Rectangle area 6·6 = 36; semicircle radius 3, area ½π·3² = 9/2π; total 36 + 9/2π.",
+    "correct_choice": "A",
+    "explanation": "Rectangle area 10·15 = 150; semicircle radius 5, area ½π·5² = 25π/2; total 150 + 25π/2.",
     "estimated_time_seconds": 90,
     "tags": [
       "geometry",
@@ -1439,10 +432,10 @@
       "inscribed",
       "family:av_inscribed"
     ],
-    "answer_verification": "36 + 9/2π"
+    "answer_verification": "150 + 25π/2"
   },
   {
-    "question_id": "psat-math-area-volume-hard-b0033",
+    "question_id": "psat-math-area-volume-hard-b0010",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1451,38 +444,42 @@
     "lesson_id": "psat-math-area-volume-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "volume",
-    "prompt": "The cylinder shown has radius 9 and height 4. What is its volume, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "81π",
-        "rationale": "This is the base area; multiply by the height too."
-      },
-      {
-        "id": "B",
-        "text": "72π",
-        "rationale": "This uses r instead of r²; volume is πr²h."
-      },
-      {
-        "id": "C",
-        "text": "36π",
-        "rationale": "Volume is πr²h, not πrh."
-      },
-      {
-        "id": "D",
-        "text": "324π",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Volume = πr²h = π·9²·4 = 324π.",
+    "prompt": "The cylinder shown has radius 5 and height 12. Its volume can be written as kπ, where k is a constant. What is the value of k?",
+    "answer": {
+      "type": "numeric",
+      "value": 300,
+      "accepted": [
+        "300"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1200,
+          "note": "Use the radius, not the diameter."
+        },
+        {
+          "value": 25,
+          "note": "This is the base area; multiply by the height too."
+        },
+        {
+          "value": 120,
+          "note": "This uses r instead of r²; volume is πr²h."
+        },
+        {
+          "value": 60,
+          "note": "Volume is πr²h, not πrh."
+        }
+      ]
+    },
+    "explanation": "Volume = πr²h = π·5²·12 = 300π. So k = 300.",
     "estimated_time_seconds": 90,
     "tags": [
       "geometry",
       "volume",
-      "family:av_volume"
+      "grid-in",
+      "family:ty_av_volume"
     ],
     "stimulus": {
       "type": "figure",
@@ -1490,15 +487,15 @@
         "kind": "cylinder",
         "caption": "Cylinder",
         "labels": {
-          "r": "9",
-          "h": "4"
+          "r": "5",
+          "h": "12"
         }
       }
     },
-    "answer_verification": "324π"
+    "answer_verification": "300π"
   },
   {
-    "question_id": "psat-math-area-volume-hard-b0034",
+    "question_id": "psat-math-area-volume-hard-b0011",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1509,132 +506,86 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A figure consists of a rectangle 16 by 7 with a semicircle attached along one of its sides of length 16. What is the total area of the figure, in terms of π?",
+    "prompt": "A trapezoid has parallel sides of length 15 and 23 and a height of 17. What is its area?",
     "choices": [
       {
         "id": "A",
-        "text": "112 + 32π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "112 + 64π",
-        "rationale": "A semicircle has half the area of a full circle."
-      },
-      {
-        "id": "C",
-        "text": "112 + 128π",
-        "rationale": "The radius is half of 16, i.e. 8."
-      },
-      {
-        "id": "D",
-        "text": "112 + 4π",
-        "rationale": "The semicircle's area is ½πr², not ½πr."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Rectangle area 16·7 = 112; semicircle radius 8, area ½π·8² = 32π; total 112 + 32π.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "area",
-      "inscribed",
-      "family:av_inscribed"
-    ],
-    "answer_verification": "112 + 32π"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0035",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A parallelogram has a base of 17, a slanted side of length 12, and a height of 6 measured perpendicular to the base. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "58",
-        "rationale": "That is the perimeter."
-      },
-      {
-        "id": "B",
-        "text": "102",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "51",
-        "rationale": "The ½ is for triangles."
-      },
-      {
-        "id": "D",
-        "text": "204",
-        "rationale": "Use the perpendicular height, not the slanted side."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Area of a parallelogram = base × height = 17 × 6 = 102 (the slanted side is not used).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "area",
-      "family:av_rect_tri"
-    ],
-    "answer_verification": "area=102"
-  },
-  {
-    "question_id": "psat-math-area-volume-hard-b0036",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A trapezoid has parallel sides of length 7 and 15 and a height of 12. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "84",
+        "text": "391",
         "rationale": "Use both parallel sides."
       },
       {
         "id": "B",
-        "text": "264",
+        "text": "646",
         "rationale": "Average the two bases (multiply by ½)."
       },
       {
         "id": "C",
-        "text": "132",
+        "text": "323",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "180",
+        "text": "255",
         "rationale": "Use both parallel sides."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Area = ½(b₁ + b₂)h = ½(7 + 15)·12 = 132.",
+    "explanation": "Area = ½(b₁ + b₂)h = ½(15 + 23)·17 = 323.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "area",
       "family:av_rect_tri"
     ],
-    "answer_verification": "area=132"
+    "answer_verification": "area=323"
   },
   {
-    "question_id": "psat-math-area-volume-hard-b0037",
+    "question_id": "psat-math-area-volume-hard-b0012",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "The side lengths of a square are each multiplied by 12. The area of the new square is how many times the area of the original?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "24",
+        "rationale": "Scale factor squared, not doubled."
+      },
+      {
+        "id": "B",
+        "text": "12",
+        "rationale": "Area scales by the square of the length factor."
+      },
+      {
+        "id": "C",
+        "text": "144",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1728",
+        "rationale": "The cube applies to volume, not area."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Area depends on the square of the lengths, so it scales by 12² = 144.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "composite",
+      "family:av_composite"
+    ],
+    "answer_verification": "val=144"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0013",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1645,36 +596,271 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "The cylinder shown has radius 4 and height 6. What is its volume, in terms of π?",
+    "prompt": "A cone with radius 2 and height 6 is carved out of a cylinder with the same radius and height. What is the volume of the remaining solid, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "24π",
-        "rationale": "Volume is πr²h, not πrh."
+        "text": "16π",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "16π",
-        "rationale": "This is the base area; multiply by the height too."
+        "text": "12π",
+        "rationale": "The cone is ⅓ of the cylinder, so ⅔ remains."
       },
       {
         "id": "C",
-        "text": "96π",
+        "text": "24π",
+        "rationale": "Subtract the cone's volume."
+      },
+      {
+        "id": "D",
+        "text": "8π",
+        "rationale": "That is the cone's volume, not what remains."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Cylinder 24π minus cone ⅓·24π = 8π leaves 16π (two thirds of the cylinder).",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "surface-area",
+      "solids",
+      "family:av_solids"
+    ],
+    "answer_verification": "16π"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0014",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "The length of a rectangle is 5 more than 2 times its width. If the perimeter of the rectangle is 34, what is its width?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "That is the length, not the width."
+      },
+      {
+        "id": "B",
+        "text": "52",
+        "rationale": "That is the area."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "The sides are not equal; set up the equation."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Let width = w, length = 2w + 5. 2(w + 2w + 5) = 34 → 6w = 24 → w = 4.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "perimeter",
+      "family:av_perimeter"
+    ],
+    "answer_verification": "val=4"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0015",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "volume",
+    "prompt": "A cone with radius 10 and height 12 is carved out of a cylinder with the same radius and height. The volume of the remaining solid can be written as kπ, where k is a constant. What is the value of k?",
+    "answer": {
+      "type": "numeric",
+      "value": 800,
+      "accepted": [
+        "800"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 240,
+          "note": "Use the volume formulas, πr²h and ⅓πr²h."
+        },
+        {
+          "value": 1200,
+          "note": "Subtract the cone's volume."
+        },
+        {
+          "value": 600,
+          "note": "The cone is ⅓ of the cylinder, so ⅔ remains."
+        },
+        {
+          "value": 400,
+          "note": "That is the cone's volume, not what remains."
+        }
+      ]
+    },
+    "explanation": "Cylinder 1200π minus cone ⅓·1200π = 400π leaves 800π (two thirds of the cylinder). So k = 800.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "surface-area",
+      "solids",
+      "grid-in",
+      "family:ty_av_solids"
+    ],
+    "answer_verification": "800π"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0016",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "The length of a rectangle is 3 times its width. If the perimeter of the rectangle is 88, what is its area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11",
+        "rationale": "That is the width, not the area."
+      },
+      {
+        "id": "B",
+        "text": "484",
+        "rationale": "The sides are not equal."
+      },
+      {
+        "id": "C",
+        "text": "33",
+        "rationale": "That is the length, not the area."
+      },
+      {
+        "id": "D",
+        "text": "363",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "2(w + 3w) = 88 → 8w = 88 → w = 11, length = 33; area = 11·33 = 363.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "perimeter",
+      "family:av_perimeter"
+    ],
+    "answer_verification": "val=363"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0017",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "The length of a rectangle is 4 more than 2 times its width. If the perimeter of the rectangle is 74, what is its width?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "26",
+        "rationale": "That is the length, not the width."
+      },
+      {
+        "id": "B",
+        "text": "18",
+        "rationale": "The sides are not equal; set up the equation."
+      },
+      {
+        "id": "C",
+        "text": "11",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "48π",
-        "rationale": "This uses r instead of r²; volume is πr²h."
+        "text": "286",
+        "rationale": "That is the area."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Volume = πr²h = π·4²·6 = 96π.",
+    "explanation": "Let width = w, length = 2w + 4. 2(w + 2w + 4) = 74 → 6w = 66 → w = 11.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "perimeter",
+      "family:av_perimeter"
+    ],
+    "answer_verification": "val=11"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0018",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "volume",
+    "prompt": "The cylinder shown has radius 4 and height 6. Its volume can be written as kπ, where k is a constant. What is the value of k?",
+    "answer": {
+      "type": "numeric",
+      "value": 96,
+      "accepted": [
+        "96"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 16,
+          "note": "This is the base area; multiply by the height too."
+        },
+        {
+          "value": 384,
+          "note": "Use the radius, not the diameter."
+        },
+        {
+          "value": 24,
+          "note": "Volume is πr²h, not πrh."
+        },
+        {
+          "value": 48,
+          "note": "This uses r instead of r²; volume is πr²h."
+        }
+      ]
+    },
+    "explanation": "Volume = πr²h = π·4²·6 = 96π. So k = 96.",
     "estimated_time_seconds": 90,
     "tags": [
       "geometry",
       "volume",
-      "family:av_volume"
+      "grid-in",
+      "family:ty_av_volume"
     ],
     "stimulus": {
       "type": "figure",
@@ -1690,7 +876,53 @@
     "answer_verification": "96π"
   },
   {
-    "question_id": "psat-math-area-volume-hard-b0038",
+    "question_id": "psat-math-area-volume-hard-b0019",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "A closed cylinder has radius 2 and height 11. What is its total surface area, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "48π",
+        "rationale": "There are two ends."
+      },
+      {
+        "id": "B",
+        "text": "30π",
+        "rationale": "The side is 2πrh."
+      },
+      {
+        "id": "C",
+        "text": "52π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "44π",
+        "rationale": "Add the two circular ends (2πr²)."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "SA = 2πr² + 2πrh = 2π·2² + 2π·2·11 = 52π.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "surface-area",
+      "solids",
+      "family:av_solids"
+    ],
+    "answer_verification": "52π"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0020",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1701,42 +933,98 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A figure consists of a rectangle 20 by 8 with a semicircle attached along one of its sides of length 20. What is the total area of the figure, in terms of π?",
+    "prompt": "A pentagon-shaped sign is made from a rectangle 14 wide and 7 tall topped by a triangle with the same base 14 and height 5. What is the area of the sign?",
     "choices": [
       {
         "id": "A",
-        "text": "160 + 200π",
-        "rationale": "The radius is half of 20, i.e. 10."
+        "text": "98",
+        "rationale": "Include the triangle."
       },
       {
         "id": "B",
-        "text": "160 + 50π",
-        "rationale": "Correct."
+        "text": "147",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "160 + 100π",
-        "rationale": "A semicircle has half the area of a full circle."
+        "text": "133",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "160 + 5π",
-        "rationale": "The semicircle's area is ½πr², not ½πr."
+        "text": "168",
+        "rationale": "The triangle's area needs the factor ½."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Rectangle area 20·8 = 160; semicircle radius 10, area ½π·10² = 50π; total 160 + 50π.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Rectangle 14·7 = 98; triangle ½·14·5 = 35; total 133.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "area",
-      "inscribed",
-      "family:av_inscribed"
+      "composite",
+      "family:av_composite_shapes"
     ],
-    "answer_verification": "160 + 50π"
+    "answer_verification": "val=133"
   },
   {
-    "question_id": "psat-math-area-volume-hard-b0039",
+    "question_id": "psat-math-area-volume-hard-b0021",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "A cylindrical tank has a radius of 4 meters and a height of 3 meters. What is its volume, in cubic meters, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "48π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "12π",
+        "rationale": "Volume is πr²h, not πrh."
+      },
+      {
+        "id": "C",
+        "text": "16π",
+        "rationale": "This is the base area; multiply by the height too."
+      },
+      {
+        "id": "D",
+        "text": "24π",
+        "rationale": "This uses r instead of r²; volume is πr²h."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Volume = πr²h = π·4²·3 = 48π.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "volume",
+      "family:av_volume"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "cylinder",
+        "caption": "Cylinder",
+        "labels": {
+          "r": "4",
+          "h": "3"
+        }
+      }
+    },
+    "answer_verification": "48π"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0022",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1747,41 +1035,83 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The length of a rectangle is 3 more than 3 times its width. If the perimeter of the rectangle is 118, what is its width?",
+    "prompt": "The length of a rectangle is 5 more than 2 times its width. If the perimeter of the rectangle is 34, what is its width?",
     "choices": [
       {
         "id": "A",
-        "text": "45",
-        "rationale": "That is the length, not the width."
+        "text": "1",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "29",
-        "rationale": "The sides are not equal; set up the equation."
+        "text": "2",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "C",
-        "text": "630",
-        "rationale": "That is the area."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "14",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Let width = w, length = 3w + 3. 2(w + 3w + 3) = 118 → 8w = 112 → w = 14.",
+    "correct_choice": "C",
+    "explanation": "Let width = w, length = 2w + 5. 2(w + 2w + 5) = 34 → 6w = 24 → w = 4.",
     "estimated_time_seconds": 90,
     "tags": [
       "geometry",
       "perimeter",
       "family:av_perimeter"
     ],
-    "answer_verification": "val=14"
+    "answer_verification": "val=4"
   },
   {
-    "question_id": "psat-math-area-volume-hard-b0040",
+    "question_id": "psat-math-area-volume-hard-b0023",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "area",
+    "prompt": "A pentagon-shaped sign is made from a rectangle 6 wide and 8 tall topped by a triangle with the same base 6 and height 4. What is the area of the sign?",
+    "answer": {
+      "type": "numeric",
+      "value": 60,
+      "accepted": [
+        "60"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 72,
+          "note": "The triangle's area needs the factor ½."
+        },
+        {
+          "value": 48,
+          "note": "Include the triangle."
+        }
+      ]
+    },
+    "explanation": "Rectangle 6·8 = 48; triangle ½·6·4 = 12; total 60.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "area",
+      "composite",
+      "grid-in",
+      "family:ty_av_composite_shapes"
+    ],
+    "answer_verification": "val=60"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0024",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1792,37 +1122,174 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A trapezoid has parallel sides of length 14 and 24 and a height of 7. What is its area?",
+    "prompt": "The length of a rectangle is 1 more than 3 times its width. If the perimeter of the rectangle is 58, what is its width?",
     "choices": [
       {
         "id": "A",
-        "text": "28",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "7",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "63",
+        "text": "154",
+        "rationale": "That is the area."
+      },
+      {
+        "id": "C",
+        "text": "22",
+        "rationale": "That is the length, not the width."
+      },
+      {
+        "id": "D",
+        "text": "14",
+        "rationale": "The sides are not equal; set up the equation."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Let width = w, length = 3w + 1. 2(w + 3w + 1) = 58 → 8w = 56 → w = 7.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "perimeter",
+      "family:av_perimeter"
+    ],
+    "answer_verification": "val=7"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0025",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "A pentagon-shaped sign is made from a rectangle 8 wide and 5 tall topped by a triangle with the same base 8 and height 5. What is the area of the sign?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40",
+        "rationale": "Include the triangle."
+      },
+      {
+        "id": "B",
+        "text": "36",
         "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "C",
-        "text": "98",
-        "rationale": "Use both parallel sides."
+        "text": "44",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "D",
-        "text": "133",
+        "text": "60",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Area = ½(b₁ + b₂)h = ½(14 + 24)·7 = 133.",
-    "estimated_time_seconds": 85,
+    "explanation": "Rectangle 8·5 = 40; triangle ½·8·5 = 20; total 60.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "area",
-      "family:av_rect_tri"
+      "composite",
+      "family:av_composite_shapes"
     ],
-    "answer_verification": "area=133"
+    "answer_verification": "val=60"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0026",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "area",
+    "prompt": "The length of a rectangle is 1 more than 4 times its width. If the perimeter of the rectangle is 132, what is its width?",
+    "answer": {
+      "type": "numeric",
+      "value": 13,
+      "accepted": [
+        "13"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 53,
+          "note": "That is the length, not the width."
+        },
+        {
+          "value": 33,
+          "note": "The sides are not equal; set up the equation."
+        },
+        {
+          "value": 689,
+          "note": "That is the area."
+        }
+      ]
+    },
+    "explanation": "Let width = w, length = 4w + 1. 2(w + 4w + 1) = 132 → 10w = 130 → w = 13.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "perimeter",
+      "grid-in",
+      "family:ty_av_perimeter"
+    ],
+    "answer_verification": "val=13"
+  },
+  {
+    "question_id": "psat-math-area-volume-hard-b0027",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "A closed cylinder has radius 6 and height 13. What is its total surface area, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "468π",
+        "rationale": "That is the volume coefficient."
+      },
+      {
+        "id": "B",
+        "text": "192π",
+        "rationale": "There are two ends."
+      },
+      {
+        "id": "C",
+        "text": "156π",
+        "rationale": "Add the two circular ends (2πr²)."
+      },
+      {
+        "id": "D",
+        "text": "228π",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "SA = 2πr² + 2πrh = 2π·6² + 2π·6·13 = 228π.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "surface-area",
+      "solids",
+      "family:av_solids"
+    ],
+    "answer_verification": "228π"
   }
 ]

@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # versionName is the part before '+', versionCode the part after.
 # Keep versionName in sync with kAppVersion (lib/core/app_info.dart).
-version: 3.19.0+51
+version: 3.20.0+52
 
 environment:
   sdk: ^3.9.2
@@ -70,6 +70,14 @@ flutter:
   # Offline content bundle, built from content/ by tools/build_bundle.py.
   assets:
     - assets/content/
+    # Reference sheets, written by tools/make_reference.py and read in place.
+    - content/reference/
+    # Pictures used as sources in the history courses, and the ledger of where
+    # each comes from (tools/dev/add_image.py; docs/content.md).
+    - assets/images/sources/
+    - content/images/
+    # Everything else the app owes to others, for the credits screen.
+    - content/credits.json
     - assets/audio/
     # Avatar customization pack (vendored from
     # mjcipriano/zany-test-prep-avatars). Managed by tools/sync_avatars.py;

@@ -52,6 +52,8 @@ final Map<String, _Visit> _screens = {
   },
   'settings': (t) => openRoute(t, '/settings'),
   'about + backup': (t) async {
+    await openRoute(t, '/credits');
+    await scrollThrough(t);
     await openRoute(t, '/about');
     await scrollThrough(t);
     await openRoute(t, '/backup');

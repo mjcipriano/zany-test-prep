@@ -1057,10 +1057,11 @@ def rx_redox(rng, d):
     ask, right, why = rng.choice([
         ("is oxidized", ox, f"{ox} loses electrons, becoming {pox}."),
         ("is reduced", red, f"{red} gains electrons, becoming {pred}."),
-        ("is the oxidizing agent", red, f"{red} is reduced, so it takes electrons from {ox} and is the oxidizing agent."),
-        ("is the reducing agent", ox, f"{ox} is oxidized, so it gives electrons to {red} and is the reducing agent.")])
+        ("takes electrons from the other reactant", red, f"{red} becomes {pred}, so it takes electrons from {ox}: it is reduced."),
+        ("gives electrons to the other reactant", ox, f"{ox} becomes {pox}, so it gives electrons to {red}: it is oxidized.")])
+    # The terms oxidizing agent and reducing agent are excluded from the exam (course description, 4.7.A.3).
     return text(rng, f"In the reaction {eq}, which species {ask}?", right,
-                [(s, "Oxidation is loss of electrons; the oxidizing agent is the species that is reduced.")
+                [(s, "Oxidation is loss of electrons, and reduction is gain. Compare each reactant with what it becomes.")
                  for s in (ox, red, pox, pred) if s != right],
                 sub="redox_roles", tags=["reactions", "redox"], why=why)
 
@@ -1467,12 +1468,12 @@ _TH_CONCEPTS = {
               ("Steam is hotter than liquid water at the boiling point", "At the boiling point both are at the same temperature."),
               ("Melting releases energy", "Melting absorbs energy.")],
              "Nearly all the intermolecular attractions must be overcome to form a gas, but only some to form a liquid."),
-        Item("Enthalpy is a state function. What does this imply about ΔH for a reaction?",
-             "It depends only on the initial and final states, not on the pathway",
-             [("It depends on how fast the reaction occurs", "Rate does not affect ΔH."),
-              ("It depends on the number of steps in the mechanism", "The pathway does not matter."),
-              ("It is always negative", "ΔH can have either sign.")],
-             "Because enthalpy is a state function, ΔH values for steps can be added (Hess's law)."),
+        Item("The same reactants can form the same products in one step or in several steps. What is true of ΔH for the overall change?",
+             "It is the same, however many steps there are",
+             [("It is larger when there are more steps", "The ΔH values of the steps add up to that of the single step."),
+              ("It is smaller when the steps are faster", "How fast a reaction goes does not affect ΔH."),
+              ("It is always negative for several steps", "ΔH can have either sign, whatever the number of steps.")],
+             "ΔH for the overall change is the sum of the ΔH values of the steps (Hess's law), so the route makes no difference."),
         Item("A 10 g sample of metal A and a 10 g sample of metal B, both at 100°C, are placed in identical "
              "cups of cool water. The water with metal A ends up warmer. What can be concluded?",
              "Metal A has the higher specific heat",
@@ -2070,13 +2071,14 @@ def te_gibbs(rng, d):
                  why=f"ΔG° = ΔH° − TΔS° = {f(dh)} − ({t})({f(ds / 1000)}) = {f(round(dg, 2))} kJ/mol.")
     t, ds = rng.choice([250, 300, 400, 500, 800]), rng.choice([50, 100, 200])
     sign = rng.choice([-1, 1])
-    dh = sign * t * ds // 1000
+    dh = sign * t * ds / 1000             # 250 K and 50 J/K need 12.5 kJ, not 12 or 13
+    dh = int(dh) if dh == int(dh) else dh
     f = lambda v: str(v).replace("-", "−")
     return q(rng, f"For a reaction, ΔH° = {f(dh)} kJ/mol and ΔS° = {f(sign * ds)} J/(mol·K). At what temperature "
                   f"does ΔG° equal zero, so that the reaction switches between favorable and unfavorable?", t, "K",
              [(t / 1000, "Convert kJ to J so the units match."), (t * 2, "Set ΔH° = TΔS°."), (abs(dh) * ds, "T = ΔH°/ΔS°.")],
              sub="gibbs", tags=["thermodynamics", "gibbs"],
-             why=f"ΔG° = 0 when T = ΔH°/ΔS° = {abs(dh) * 1000} J ÷ {ds} J/K = {t} K.")
+             why=f"ΔG° = 0 when T = ΔH°/ΔS° = {t * ds} J ÷ {ds} J/K = {t} K.")
 
 
 # (half-reaction, metal, E° in volts, electrons)

@@ -118,6 +118,30 @@ class FigureInk {
     return i < 0 ? null : tones[i];
   }
 
+  /// Diagonal stripes inside [path]: a second way, beside colour, to tell one
+  /// shaded area from another. The stripes of neighbouring areas line up.
+  void hatch(Canvas c, Path path, Color color) {
+    const gap = 6.0;
+    final b = path.getBounds();
+    final stripe = Paint()
+      ..color = color.withValues(alpha: 0.75)
+      ..strokeWidth = 1.1;
+    c.save();
+    c.clipPath(path);
+    for (
+      var sum = ((b.left + b.top) / gap).floor() * gap;
+      sum < b.right + b.bottom;
+      sum += gap
+    ) {
+      c.drawLine(
+        Offset(sum - b.bottom, b.bottom),
+        Offset(sum - b.top, b.top),
+        stripe,
+      );
+    }
+    c.restore();
+  }
+
   /// A soft version of a mark colour, for an area that carries text.
   Color tint(Color color) => color.withValues(alpha: dark ? 0.30 : 0.18);
 

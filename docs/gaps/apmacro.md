@@ -77,6 +77,8 @@ App share is by content (graph, debt and quantity-theory items moved to their of
 - Official: every sample question in the Fall 2026 CED has options A–E; the exam page gives no number.
 - App: all 792 have four.
 - Suggested work: confirm on a released item; add a fifth option (Microeconomics too) or say so in the test intro.
+- Status, 27 December 2026: open. Questions have four choices, the exam's samples five (course description effective Fall 2026, pp. 134 to 138). The
+  College Board's list of course changes records no cut to four for this course. The practice test's intro now says so; no question was changed.
 - Size: M
 
 ### G8. Thin spots elsewhere in the outline

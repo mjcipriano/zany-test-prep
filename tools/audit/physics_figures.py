@@ -73,9 +73,9 @@ def nums(text):
 
 
 def lead(text):
-    """The number an option starts with ("−4 m/s²" -> −4.0), or None."""
-    m = re.match(rf"\s*({_NUM})", str(text))
-    return _f(m.group(1)) if m else None
+    """The number an option starts with ("−4 m/s²" -> −4.0, "π cm/s" -> 1.0), or None."""
+    m = re.match(rf"\s*(?:({_NUM})|π)", str(text))
+    return _f(m.group(1) or "1") if m else None
 
 
 def grab(pattern, text, cast=float):
@@ -740,7 +740,7 @@ class Check:
             same(body, m, 1e-6)
         else:                                                     # T^2 = (4 pi^2 / g) L: g in units of pi^2
             only(body, lambda t: t.startswith("It equals 4π²/g,") and t.endswith("π² m/s²")
-                 and abs(grab(rf"g = ({_NUM})π²", t) - 4 / m) < 1e-6, "g from the slope")
+                 and abs(lead(t.split("g = ")[1]) - 4 / m) < 1e-6, "g from the slope")
 
     def pf_lab_tank(self, body, tier):
         p = body["prompt"]

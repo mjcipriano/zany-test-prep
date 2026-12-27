@@ -572,7 +572,7 @@ CHEM = [
                "ΔG° = ΔH° − TΔS° = 58.0 kJ/mol − (298 K)(0.160 kJ/(mol·K)) = 58.0 − 47.7 = +10.3 kJ/mol."),
             _p("C(iii)", "Calculate the temperature above which the reaction is thermodynamically favored under standard conditions.",
                "363 K (accept 362 to 363 K), from ΔH° ÷ ΔS°.",
-               "At the temperature where ΔG° = 0, T = ΔH° ÷ ΔS° = (58.0 kJ/mol) ÷ (0.160 kJ/(mol·K)) = 363 K. Above it TΔS° is greater than "
+               "At the temperature where ΔG° = 0, T = ΔH° ÷ ΔS° = (58.0 kJ/mol) ÷ (0.160 kJ/(mol·K)) = 362.5 K, or 363 K. Above it TΔS° is greater than "
                "ΔH°, and ΔG° is negative."),
             _p("D", "The experiment is repeated at 620 K. In terms of molecular collisions and energy, explain why the rate constant is "
                     "greater.",
@@ -613,7 +613,7 @@ CHEM = [
             _p("B(iii)", "Calculate ΔG° for the overall reaction, in kJ per mole of O₂ consumed.",
                "−641 kJ/mol (accept −640), from −nFE° with n = 4. Accept an answer that follows correctly from part B(ii). An answer of −320 "
                "with n = 2 does not earn the point, since that is per mole of Zn.",
-               "One mole of O₂ takes up 4 moles of electrons. ΔG° = −nFE° = −(4)(96,485 C/mol)(1.66 J/C) = −641,000 J/mol = −641 kJ/mol."),
+               "One mole of O₂ takes up 4 moles of electrons. ΔG° = −nFE° = −(4)(96,485 C/mol)(1.66 J/C) ≈ −640,660 J/mol, or −641 kJ/mol."),
             _p("C(i)", "A cell delivers a constant current of 1.50 mA for 400. hours. Calculate the number of moles of electrons that pass "
                        "through the hearing aid.",
                "0.0224 mol, from (0.00150 A)(400 × 3600 s) ÷ 96,485 C/mol.",
@@ -735,7 +735,7 @@ CHEM = [
             _p("A", "Calculate the quantity of heat, in kJ, that is transferred from the solution as the salt dissolves.",
                "1.9 kJ (accept 1.85), from q = mcΔT with a mass of 108.0 g and a temperature change of 4.1°C. A mass of 100.0 g does not earn "
                "the point.",
-               "q = mcΔT = (108.0 g)(4.18 J/(g·°C))(4.1°C) = 1850 J, or 1.9 kJ to two significant figures."),
+               "q = mcΔT = (108.0 g)(4.18 J/(g·°C))(4.1°C) = 1851 J, or 1.9 kJ to two significant figures."),
             _p("B", "Calculate the enthalpy of solution of KCl, in kJ/mol. Include the sign.",
                "+17 kJ/mol, from 1.85 kJ ÷ 0.107 mol (accept +18 from a rounded 1.9 kJ). The sign must be positive, or the answer must say "
                "that the process is endothermic. Accept an answer that follows correctly from part A.",

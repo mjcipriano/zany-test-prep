@@ -679,8 +679,8 @@ def boxplot(caption, x_label, boxes, x, *, alt=None):
 
 # =========================================================================== diagram elements
 
-def _style(fill=None, stroke=None, solid=False, dashed=False, size=None, color=None, line_width=None, weight=None):
-    return {"fill": fill, "stroke": stroke, "solid": solid, "dashed": dashed, "size": size, "color": color,
+def _style(fill=None, stroke=None, solid=False, hatch=False, dashed=False, size=None, color=None, line_width=None, weight=None):
+    return {"fill": fill, "stroke": stroke, "solid": solid, "hatch": hatch, "dashed": dashed, "size": size, "color": color,
             "line_width": line_width, "weight": weight}
 
 

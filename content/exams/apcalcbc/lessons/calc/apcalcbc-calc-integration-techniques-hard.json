@@ -29,6 +29,33 @@
         "worked_example": "∫ x·eˣ dx with u = x, dv = eˣ dx: x·eˣ − ∫ eˣ dx = x·eˣ − eˣ + C."
       },
       {
+        "title": "Plan: choose the tool by the shape",
+        "body": "Look at the shape before you integrate.\nA product of two different kinds, such as x times eˣ or x² times ln x: parts.\nA fraction whose bottom factors: partial fractions.\nAn infinite limit, or a bottom that is 0 in the interval: write a limit first, then use one of the other tools.",
+        "key_points": [
+          "Parts: let u be the factor that gets simpler. ln x comes first, then powers of x.",
+          "Parts with an unknown f: for ∫ x·f′(x) dx take u = x. You then need only values of f and ∫ f(x) dx.",
+          "∫ 1/xᵃ dx from 1 to ∞ converges only for a > 1; from 0 to 1, only for a < 1."
+        ]
+      },
+      {
+        "title": "Example: parts with an unknown function",
+        "body": "f itself is not given, only values and one integral. Parts moves the derivative from f to the other factor, and then the given facts are enough.",
+        "key_points": [
+          "Put both ends into u·v, the lower end with a minus sign.",
+          "Slip: forgetting du = 2 dx. The integral of f is multiplied by 2."
+        ],
+        "worked_example": "f′ is continuous, f(0) = 1, f(2) = 5 and ∫ f(x) dx from 0 to 2 is 3. Find ∫ (2x + 1)·f′(x) dx from 0 to 2.\n1. u = 2x + 1 and dv = f′(x) dx, so du = 2 dx and v = f(x).\n2. u·v from 0 to 2: 5(5) − 1(1) = 24.\n3. Subtract ∫ 2f(x) dx = 2(3) = 6.\n4. The answer is 24 − 6 = 18.\nCheck by splitting: 2∫ x·f′(x) dx = 2(10 − 3) = 14 and ∫ f′(x) dx = 5 − 1 = 4. Together 18."
+      },
+      {
+        "title": "An infinite limit with partial fractions",
+        "body": "Write the integral up to b, find it, and let b → ∞ last. Each logarithm alone grows without bound, so do not take the limit term by term. Join them into the logarithm of one quotient first.",
+        "key_points": [
+          "ln A − ln B = ln(A/B). As b → ∞ the quotient has a limit, although A and B do not.",
+          "Compare for large x to see whether to expect a number: like 1/x² converges, like 1/x does not."
+        ],
+        "worked_example": "Find ∫ 2/(x(x + 2)) dx from 1 to ∞.\n1. 2/(x(x + 2)) = 1/x − 1/(x + 2).\n2. Up to b: ln(b/(b + 2)) − ln(1/3).\n3. As b → ∞, b/(b + 2) → 1 and its logarithm → 0.\n4. The value is −ln(1/3) = ln 3 ≈ 1.10.\nCheck: for large x the function behaves like 2/x², so a finite value makes sense."
+      },
+      {
         "title": "Improper integrals",
         "body": "Replace the infinite limit (or the point where the integrand blows up) with a variable, integrate, and take the limit. If the limit is finite the integral converges; otherwise it diverges.",
         "key_points": [

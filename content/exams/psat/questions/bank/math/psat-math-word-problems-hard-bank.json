@@ -11,39 +11,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "A tank contains 104 liters of water and is drained at a constant rate so that it is empty after 13 minutes. Which equation gives the volume V, in liters, after m minutes (0 ≤ m ≤ 13)?",
+    "prompt": "The sum of the squares of two consecutive odd integers is 69194. What is the larger integer, if both are positive?",
     "choices": [
       {
         "id": "A",
-        "text": "V = 8m",
-        "rationale": "That is the amount drained, not the amount remaining."
+        "text": "185",
+        "rationale": "That is the smaller integer."
       },
       {
         "id": "B",
-        "text": "V = 104 + 8m",
-        "rationale": "The volume decreases."
+        "text": "187",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "V = 104 − 13m",
-        "rationale": "The rate is 104/13 = 8 liters per minute."
+        "text": "189",
+        "rationale": "Consecutive odd integers differ by 2."
       },
       {
         "id": "D",
-        "text": "V = 104 − 8m",
-        "rationale": "Correct."
+        "text": "186",
+        "rationale": "Set up the equation; don't just halve and take a root."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Translate each quantity into its term: V = 104 − 8m.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "n² + (n + 2)² = 69194 → 2n² + 4n + 4 = 69194 → n² + 2n − 34595 = 0 → n = 185; the larger is 187.",
+    "estimated_time_seconds": 110,
     "tags": [
       "algebra",
       "word-problem",
-      "model",
-      "family:wp_expression"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "model V = 104 − 8m"
+    "answer_verification": "n=185"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0002",
@@ -55,41 +55,37 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Mateo earns the same amount of simple interest from two accounts over 1 years. The first holds $720 at 4% per year. If the second account earns 2% per year, how much, in dollars, is in the second account?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "28.8",
-        "rationale": "That is the interest, not the principal."
-      },
-      {
-        "id": "B",
-        "text": "720",
-        "rationale": "The rates differ, so the principals must differ."
-      },
-      {
-        "id": "C",
-        "text": "1440",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "360",
-        "rationale": "Divide by the second rate, not multiply by it."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Interest from the first: 720·0.04·1 = 28.8. Then P₂·0.02·1 = 28.8 → P₂ = 1440.",
+    "prompt": "A jar contains 33 coins, all quarters and dimes, worth $5.85 in total. How many quarters are in the jar?",
+    "answer": {
+      "type": "numeric",
+      "value": 17,
+      "accepted": [
+        "17"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 16,
+          "note": "That is the number of dimes."
+        },
+        {
+          "value": 23,
+          "note": "Not all coins are quarters."
+        }
+      ]
+    },
+    "explanation": "q + d = 33 and 25q + 10d = 585. Substituting d = 33 − q: 15q = 255 → q = 17.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "interest",
-      "family:wp_interest"
+      "coins",
+      "grid-in",
+      "family:ty_wp_age_money"
     ],
-    "answer_verification": "P2=1440"
+    "answer_verification": "q=17,d=16"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0003",
@@ -101,41 +97,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "The sum of the squares of two consecutive odd integers is 130. What is the larger integer, if both are positive?",
+    "prompt": "One pump can fill a pool in 12 hours, and a second pump can fill the same pool in 22 hours. Working together at these rates, how many hours would the two pumps take to fill the pool?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
+        "text": "132/17",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "That is the smaller integer."
+        "text": "17",
+        "rationale": "Averaging the times is wrong; add the rates."
       },
       {
         "id": "C",
-        "text": "11",
-        "rationale": "Consecutive odd integers differ by 2."
+        "text": "34",
+        "rationale": "Together they are faster than either alone."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "Set up the equation; don't just halve and take a root."
+        "text": "17/132",
+        "rationale": "That is the part of the pool done in one hour; the time is its reciprocal."
       }
     ],
     "correct_choice": "A",
-    "explanation": "n² + (n + 2)² = 130 → 2n² + 4n + 4 = 130 → n² + 2n − 63 = 0 → n = 7; the larger is 9.",
-    "estimated_time_seconds": 110,
+    "explanation": "In one hour they do 1/12 + 1/22 = 34/264 of the pool. The time, in hours, is the reciprocal, 264/34 = 132/17.",
+    "estimated_time_seconds": 105,
     "tags": [
       "algebra",
       "word-problem",
-      "consecutive",
-      "family:wp_consecutive"
+      "work-rate",
+      "family:wp_rate_time"
     ],
-    "answer_verification": "n=7"
+    "answer_verification": "12*22/(12+22)=132/17"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0004",
@@ -149,39 +145,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Imani earns the same amount of simple interest from two accounts over 5 years. The first holds $720 at 5% per year. If the second account earns 4% per year, how much, in dollars, is in the second account?",
+    "prompt": "A jar contains 30 coins, all quarters and dimes, worth $5.10 in total. How many quarters are in the jar?",
     "choices": [
       {
         "id": "A",
-        "text": "180",
-        "rationale": "That is the interest, not the principal."
+        "text": "14",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "576",
-        "rationale": "Divide by the second rate, not multiply by it."
+        "text": "16",
+        "rationale": "That is the number of dimes."
       },
       {
         "id": "C",
-        "text": "720",
-        "rationale": "The rates differ, so the principals must differ."
+        "text": "20",
+        "rationale": "Not all coins are quarters."
       },
       {
         "id": "D",
-        "text": "900",
-        "rationale": "Correct."
+        "text": "17",
+        "rationale": "Recheck which coin you solved for."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Interest from the first: 720·0.05·5 = 180. Then P₂·0.04·5 = 180 → P₂ = 900.",
+    "correct_choice": "A",
+    "explanation": "q + d = 30 and 25q + 10d = 510. Substituting d = 30 − q: 15q = 210 → q = 14.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "interest",
-      "family:wp_interest"
+      "coins",
+      "family:wp_age_money"
     ],
-    "answer_verification": "P2=900"
+    "answer_verification": "q=14,d=16"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0005",
@@ -193,40 +189,40 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 140. The larger number is 2 more than 5 times the smaller. What is the larger number?",
+    "prompt": "Two electricians quote prices for the same job. The first charges $26 plus $56 per hour; the second charges $56 plus $46 per hour. For how many hours would the two quotes be equal?",
     "choices": [
       {
         "id": "A",
-        "text": "23",
-        "rationale": "This is the smaller number, not the larger."
-      },
-      {
-        "id": "B",
-        "text": "117",
+        "text": "3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "30",
+        "rationale": "Divide the difference in fees by the difference in rates."
+      },
+      {
         "id": "C",
-        "text": "115",
-        "rationale": "Add the extra 2."
+        "text": "10",
+        "rationale": "That is the difference in rates, not the number of hours."
       },
       {
         "id": "D",
-        "text": "70/3",
-        "rationale": "Subtract 2 before dividing by 6."
+        "text": "4",
+        "rationale": "Arithmetic slip; substitute back to check."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "n + (5n + 2) = 140 → 6n = 138 → n = 23; larger = 5·23 + 2 = 117.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Set 26 + 56h = 56 + 46h: 10h = 30, so h = 3.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "family:wp_fee_rate"
     ],
-    "answer_verification": "117"
+    "answer_verification": "26+56*3=56+46*3"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0006",
@@ -240,39 +236,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Imani can paint a fence in 12 hours, and Kwame can paint the same fence in 17 hours. Working together at these rates, how many hours would it take them to paint the fence?",
+    "prompt": "A jar contains 36 coins, all quarters and dimes, worth $6.15 in total. How many quarters are in the jar?",
     "choices": [
       {
         "id": "A",
-        "text": "29",
-        "rationale": "Together they are faster than either alone."
+        "text": "19",
+        "rationale": "That is the number of dimes."
       },
       {
         "id": "B",
-        "text": "29/2",
-        "rationale": "Averaging the times is wrong; add the rates."
+        "text": "24",
+        "rationale": "Not all coins are quarters."
       },
       {
         "id": "C",
-        "text": "204/29",
+        "text": "17",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "29/204",
-        "rationale": "That is the combined rate (jobs per hour); the time is its reciprocal."
+        "text": "20",
+        "rationale": "Recheck which coin you solved for."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Rates: 1/12 + 1/17 = 29/204 pool per hour; time = 204/29 = 204/29 hours.",
-    "estimated_time_seconds": 105,
+    "explanation": "q + d = 36 and 25q + 10d = 615. Substituting d = 36 − q: 15q = 255 → q = 17.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "work-rate",
-      "family:wp_rate_time"
+      "coins",
+      "family:wp_age_money"
     ],
-    "answer_verification": "12*17/(12+17)=204/29"
+    "answer_verification": "q=17,d=19"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0007",
@@ -284,41 +280,26 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "A jar contains 22 coins, all quarters and dimes, worth $3.40 in total. How many quarters are in the jar?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "Recheck which coin you solved for."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "Not all coins are quarters."
-      },
-      {
-        "id": "D",
-        "text": "14",
-        "rationale": "That is the number of dimes."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "q + d = 22 and 25q + 10d = 340. Substituting d = 22 − q: 15q = 120 → q = 8.",
-    "estimated_time_seconds": 100,
+    "prompt": "Two numbers have a sum of 50. The larger is 4 times the smaller. What is the larger number?",
+    "answer": {
+      "type": "numeric",
+      "value": 40,
+      "accepted": [
+        "40"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "5n = 50 → n = 10; larger = 40.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "coins",
-      "family:wp_age_money"
+      "grid-in",
+      "family:wp_gridin"
     ],
-    "answer_verification": "q=8,d=14"
+    "answer_verification": "val=40"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0008",
@@ -330,41 +311,40 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "The sum of the squares of two consecutive odd integers is 970. What is the larger integer, if both are positive?",
+    "prompt": "Two painters quote prices for the same job. The first charges $54 plus $41 per hour; the second charges $30 plus $44 per hour. For how many hours would the two quotes be equal?",
     "choices": [
       {
         "id": "A",
-        "text": "23",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "Divide the difference in fees by the difference in rates."
       },
       {
         "id": "B",
-        "text": "22",
-        "rationale": "Set up the equation; don't just halve and take a root."
+        "text": "9",
+        "rationale": "Arithmetic slip; substitute back to check."
       },
       {
         "id": "C",
-        "text": "25",
-        "rationale": "Consecutive odd integers differ by 2."
+        "text": "3",
+        "rationale": "That is the difference in rates, not the number of hours."
       },
       {
         "id": "D",
-        "text": "21",
-        "rationale": "That is the smaller integer."
+        "text": "8",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "n² + (n + 2)² = 970 → 2n² + 4n + 4 = 970 → n² + 2n − 483 = 0 → n = 21; the larger is 23.",
-    "estimated_time_seconds": 110,
+    "correct_choice": "D",
+    "explanation": "Set 54 + 41h = 30 + 44h: −3h = −24, so h = 8.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "consecutive",
-      "family:wp_consecutive"
+      "family:wp_fee_rate"
     ],
-    "answer_verification": "n=21"
+    "answer_verification": "54+41*8=30+44*8"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0009",
@@ -376,41 +356,40 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "The sum of the squares of two consecutive odd integers is 31754. What is the larger integer, if both are positive?",
+    "prompt": "Two rental companies quote prices for the same job. The first charges $58 plus $28 per day; the second charges $44 plus $29 per day. For how many days would the two quotes be equal?",
     "choices": [
       {
         "id": "A",
-        "text": "127",
-        "rationale": "Correct."
+        "text": "34/19",
+        "rationale": "Subtract, don't add, when setting the quotes equal."
       },
       {
         "id": "B",
-        "text": "124",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "14",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "125",
-        "rationale": "That is the smaller integer."
+        "text": "1",
+        "rationale": "That is the difference in rates, not the number of days."
       },
       {
         "id": "D",
-        "text": "126",
-        "rationale": "Set up the equation; don't just halve and take a root."
+        "text": "15",
+        "rationale": "Arithmetic slip; substitute back to check."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "n² + (n + 2)² = 31754 → 2n² + 4n + 4 = 31754 → n² + 2n − 15875 = 0 → n = 125; the larger is 127.",
-    "estimated_time_seconds": 110,
+    "correct_choice": "B",
+    "explanation": "Set 58 + 28h = 44 + 29h: −h = −14, so h = 14.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "consecutive",
-      "family:wp_consecutive"
+      "family:wp_fee_rate"
     ],
-    "answer_verification": "n=125"
+    "answer_verification": "58+28*14=44+29*14"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0010",
@@ -422,41 +401,26 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "The sum of the squares of two consecutive odd integers is 12170. What is the larger integer, if both are positive?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "77",
-        "rationale": "That is the smaller integer."
-      },
-      {
-        "id": "B",
-        "text": "78",
-        "rationale": "Set up the equation; don't just halve and take a root."
-      },
-      {
-        "id": "C",
-        "text": "79",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "81",
-        "rationale": "Consecutive odd integers differ by 2."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "n² + (n + 2)² = 12170 → 2n² + 4n + 4 = 12170 → n² + 2n − 6083 = 0 → n = 77; the larger is 79.",
-    "estimated_time_seconds": 110,
+    "prompt": "Two numbers have a sum of 105. The larger is 6 times the smaller. What is the larger number?",
+    "answer": {
+      "type": "numeric",
+      "value": 90,
+      "accepted": [
+        "90"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "7n = 105 → n = 15; larger = 90.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "consecutive",
-      "family:wp_consecutive"
+      "grid-in",
+      "family:wp_gridin"
     ],
-    "answer_verification": "n=77"
+    "answer_verification": "val=90"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0011",
@@ -468,40 +432,40 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 103. The larger number is 3 more than 4 times the smaller. What is the larger number?",
+    "prompt": "Two painters quote prices for the same job. The first charges $53 plus $35 per hour; the second charges $125 plus $27 per hour. For how many hours would the two quotes be equal?",
     "choices": [
       {
         "id": "A",
-        "text": "83",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "Arithmetic slip; substitute back to check."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "This is the smaller number, not the larger."
+        "text": "9",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "80",
-        "rationale": "Add the extra 3."
+        "text": "8",
+        "rationale": "That is the difference in rates, not the number of hours."
       },
       {
         "id": "D",
-        "text": "103/5",
-        "rationale": "Subtract 3 before dividing by 5."
+        "text": "72",
+        "rationale": "Divide the difference in fees by the difference in rates."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "n + (4n + 3) = 103 → 5n = 100 → n = 20; larger = 4·20 + 3 = 83.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Set 53 + 35h = 125 + 27h: 8h = 72, so h = 9.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "family:wp_fee_rate"
     ],
-    "answer_verification": "83"
+    "answer_verification": "53+35*9=125+27*9"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0012",
@@ -515,31 +479,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two trains leave stations 404 miles apart at the same time and travel toward each other on parallel tracks at 51 and 50 miles per hour. How many miles from the first train's station do they pass each other?",
+    "prompt": "Two trains leave stations 550 miles apart at the same time and travel toward each other on parallel tracks at 52 and 58 miles per hour. How many miles from the first train's station do they pass each other?",
     "choices": [
       {
         "id": "A",
-        "text": "202",
-        "rationale": "They meet at the midpoint only if the speeds are equal."
-      },
-      {
-        "id": "B",
-        "text": "4",
+        "text": "5",
         "rationale": "That is the time, not a distance."
       },
       {
+        "id": "B",
+        "text": "260",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "200",
-        "rationale": "That is the distance from the second station."
+        "text": "275",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
       },
       {
         "id": "D",
-        "text": "204",
-        "rationale": "Correct."
+        "text": "290",
+        "rationale": "That is the distance from the second station."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "They meet after 404/(51 + 50) = 4 hours; the first train has gone 51·4 = 204 miles.",
+    "correct_choice": "B",
+    "explanation": "They meet after 550/(52 + 58) = 5 hours; the first train has gone 52·5 = 260 miles.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
@@ -547,7 +511,7 @@
       "rate",
       "family:wp_meeting"
     ],
-    "answer_verification": "val=204"
+    "answer_verification": "val=260"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0013",
@@ -561,31 +525,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of the squares of two consecutive odd integers is 16930. What is the larger integer, if both are positive?",
+    "prompt": "The sum of the squares of two consecutive odd integers is 21634. What is the larger integer, if both are positive?",
     "choices": [
       {
         "id": "A",
-        "text": "92",
+        "text": "104",
         "rationale": "Set up the equation; don't just halve and take a root."
       },
       {
         "id": "B",
-        "text": "93",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "91",
+        "text": "103",
         "rationale": "That is the smaller integer."
       },
       {
-        "id": "D",
-        "text": "95",
+        "id": "C",
+        "text": "107",
         "rationale": "Consecutive odd integers differ by 2."
+      },
+      {
+        "id": "D",
+        "text": "105",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "n² + (n + 2)² = 16930 → 2n² + 4n + 4 = 16930 → n² + 2n − 8463 = 0 → n = 91; the larger is 93.",
+    "correct_choice": "D",
+    "explanation": "n² + (n + 2)² = 21634 → 2n² + 4n + 4 = 21634 → n² + 2n − 10815 = 0 → n = 103; the larger is 105.",
     "estimated_time_seconds": 110,
     "tags": [
       "algebra",
@@ -593,7 +557,7 @@
       "consecutive",
       "family:wp_consecutive"
     ],
-    "answer_verification": "n=91"
+    "answer_verification": "n=103"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0014",
@@ -607,39 +571,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two trains leave stations 249 miles apart at the same time and travel toward each other on parallel tracks at 31 and 52 miles per hour. How many miles from the first train's station do they pass each other?",
+    "prompt": "A jar contains 36 coins, all quarters and dimes, worth $6.00 in total. How many quarters are in the jar?",
     "choices": [
       {
         "id": "A",
-        "text": "156",
-        "rationale": "That is the distance from the second station."
+        "text": "20",
+        "rationale": "That is the number of dimes."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "That is the time, not a distance."
+        "text": "21",
+        "rationale": "Recheck which coin you solved for."
       },
       {
         "id": "C",
-        "text": "124",
-        "rationale": "They meet at the midpoint only if the speeds are equal."
+        "text": "16",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "93",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "Not all coins are quarters."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "They meet after 249/(31 + 52) = 3 hours; the first train has gone 31·3 = 93 miles.",
+    "correct_choice": "C",
+    "explanation": "q + d = 36 and 25q + 10d = 600. Substituting d = 36 − q: 15q = 240 → q = 16.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "rate",
-      "family:wp_meeting"
+      "coins",
+      "family:wp_age_money"
     ],
-    "answer_verification": "val=93"
+    "answer_verification": "q=16,d=20"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0015",
@@ -651,41 +615,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Jonas can paint a fence in 2 hours, and Priya can paint the same fence in 2 hours. Working together at these rates, how many hours would it take them to paint the fence?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Together they are faster than either alone."
-      },
-      {
-        "id": "C",
-        "text": "7/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Averaging the times is wrong; add the rates."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Rates: 1/2 + 1/2 = 4/4 pool per hour; time = 4/4 = 1 hours.",
-    "estimated_time_seconds": 105,
+    "prompt": "Two trains leave stations 348 miles apart at the same time and travel toward each other on parallel tracks at 34 and 53 miles per hour. How many miles from the first train's station do they pass each other?",
+    "answer": {
+      "type": "numeric",
+      "value": 136,
+      "accepted": [
+        "136"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 212,
+          "note": "That is the distance from the second station."
+        },
+        {
+          "value": 174,
+          "note": "They meet at the midpoint only if the speeds are equal."
+        },
+        {
+          "value": 4,
+          "note": "That is the time, not a distance."
+        }
+      ]
+    },
+    "explanation": "They meet after 348/(34 + 53) = 4 hours; the first train has gone 34·4 = 136 miles.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "work-rate",
-      "family:wp_rate_time"
+      "rate",
+      "grid-in",
+      "family:ty_wp_meeting"
     ],
-    "answer_verification": "2*2/(2+2)=1"
+    "answer_verification": "val=136"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0016",
@@ -697,41 +661,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Two trains leave stations 432 miles apart at the same time and travel toward each other on parallel tracks at 59 and 49 miles per hour. How many miles from the first train's station do they pass each other?",
+    "prompt": "The sum of the squares of two consecutive odd integers is 6730. What is the larger integer, if both are positive?",
     "choices": [
       {
         "id": "A",
-        "text": "236",
-        "rationale": "Correct."
+        "text": "61",
+        "rationale": "Consecutive odd integers differ by 2."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "That is the time, not a distance."
+        "text": "57",
+        "rationale": "That is the smaller integer."
       },
       {
         "id": "C",
-        "text": "216",
-        "rationale": "They meet at the midpoint only if the speeds are equal."
+        "text": "59",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "196",
-        "rationale": "That is the distance from the second station."
+        "text": "58",
+        "rationale": "Set up the equation; don't just halve and take a root."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "They meet after 432/(59 + 49) = 4 hours; the first train has gone 59·4 = 236 miles.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "C",
+    "explanation": "n² + (n + 2)² = 6730 → 2n² + 4n + 4 = 6730 → n² + 2n − 3363 = 0 → n = 57; the larger is 59.",
+    "estimated_time_seconds": 110,
     "tags": [
       "algebra",
       "word-problem",
-      "rate",
-      "family:wp_meeting"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "val=236"
+    "answer_verification": "n=57"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0017",
@@ -745,31 +709,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of the squares of two consecutive odd integers is 84874. What is the larger integer, if both are positive?",
+    "prompt": "The sum of the squares of two consecutive odd integers is 7690. What is the larger integer, if both are positive?",
     "choices": [
       {
         "id": "A",
-        "text": "206",
-        "rationale": "Set up the equation; don't just halve and take a root."
-      },
-      {
-        "id": "B",
-        "text": "209",
-        "rationale": "Consecutive odd integers differ by 2."
-      },
-      {
-        "id": "C",
-        "text": "207",
+        "text": "63",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "205",
+        "id": "B",
+        "text": "61",
         "rationale": "That is the smaller integer."
+      },
+      {
+        "id": "C",
+        "text": "65",
+        "rationale": "Consecutive odd integers differ by 2."
+      },
+      {
+        "id": "D",
+        "text": "62",
+        "rationale": "Set up the equation; don't just halve and take a root."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "n² + (n + 2)² = 84874 → 2n² + 4n + 4 = 84874 → n² + 2n − 42435 = 0 → n = 205; the larger is 207.",
+    "correct_choice": "A",
+    "explanation": "n² + (n + 2)² = 7690 → 2n² + 4n + 4 = 7690 → n² + 2n − 3843 = 0 → n = 61; the larger is 63.",
     "estimated_time_seconds": 110,
     "tags": [
       "algebra",
@@ -777,7 +741,7 @@
       "consecutive",
       "family:wp_consecutive"
     ],
-    "answer_verification": "n=205"
+    "answer_verification": "n=61"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0018",
@@ -791,24 +755,35 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 72. The larger is 2 times the smaller. What is the larger number?",
+    "prompt": "A jar contains 23 coins, all quarters and dimes, worth $5.00 in total. How many quarters are in the jar?",
     "answer": {
       "type": "numeric",
-      "value": 48,
+      "value": 18,
       "accepted": [
-        "48"
+        "18"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 20,
+          "note": "Not all coins are quarters."
+        },
+        {
+          "value": 5,
+          "note": "That is the number of dimes."
+        }
+      ]
     },
-    "explanation": "3n = 72 → n = 24; larger = 48.",
-    "estimated_time_seconds": 85,
+    "explanation": "q + d = 23 and 25q + 10d = 500. Substituting d = 23 − q: 15q = 270 → q = 18.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
+      "coins",
       "grid-in",
-      "family:wp_gridin"
+      "family:ty_wp_age_money"
     ],
-    "answer_verification": "val=48"
+    "answer_verification": "q=18,d=5"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0019",
@@ -820,40 +795,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 99. The larger number is 9 more than 5 times the smaller. What is the larger number?",
+    "prompt": "Sofia earns the same amount of simple interest from two accounts over 6 years. The first holds $2560 at 3% per year. If the second account earns 8% per year, how much, in dollars, is in the second account?",
     "choices": [
       {
         "id": "A",
-        "text": "15",
-        "rationale": "This is the smaller number, not the larger."
+        "text": "460.8",
+        "rationale": "That is the interest, not the principal."
       },
       {
         "id": "B",
-        "text": "75",
-        "rationale": "Add the extra 9."
+        "text": "2560",
+        "rationale": "The rates differ, so the principals must differ."
       },
       {
         "id": "C",
-        "text": "84",
-        "rationale": "Correct."
+        "text": "1060",
+        "rationale": "Divide by the second rate, not multiply by it."
       },
       {
         "id": "D",
-        "text": "33/2",
-        "rationale": "Subtract 9 before dividing by 6."
+        "text": "960",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "n + (5n + 9) = 99 → 6n = 90 → n = 15; larger = 5·15 + 9 = 84.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Interest from the first: 2560·0.03·6 = 460.8. Then P₂·0.08·6 = 460.8 → P₂ = 960.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "interest",
+      "family:wp_interest"
     ],
-    "answer_verification": "84"
+    "answer_verification": "P2=960"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0020",
@@ -867,38 +843,38 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two print shops quote prices for the same job. The first charges $19 plus $26 per page; the second charges $209 plus $16 per page. For how many pages would the two quotes be equal?",
+    "prompt": "Two painters quote prices for the same job. The first charges $47 plus $43 per hour; the second charges $147 plus $33 per hour. For how many hours would the two quotes be equal?",
     "choices": [
       {
         "id": "A",
-        "text": "190",
+        "text": "100",
         "rationale": "Divide the difference in fees by the difference in rates."
       },
       {
         "id": "B",
-        "text": "19",
+        "text": "10",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "That is the difference in rates, not the number of pages."
+        "text": "11",
+        "rationale": "Arithmetic slip; substitute back to check."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "Arithmetic slip; substitute back to check."
+        "text": "97/38",
+        "rationale": "Subtract, don't add, when setting the quotes equal."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Set 19 + 26h = 209 + 16h: 10h = 190, so h = 19.",
+    "explanation": "Set 47 + 43h = 147 + 33h: 10h = 100, so h = 10.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
       "family:wp_fee_rate"
     ],
-    "answer_verification": "19+26*19=209+16*19"
+    "answer_verification": "47+43*10=147+33*10"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0021",
@@ -910,41 +886,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "A car rental costs $80 per day plus $8 per mile driven. Which equation gives the cost C, in dollars, of renting the car for d days and driving x miles?",
+    "prompt": "A jar contains 21 coins, all quarters and dimes, worth $4.80 in total. How many quarters are in the jar?",
     "choices": [
       {
         "id": "A",
-        "text": "C = 8d + 80x",
-        "rationale": "The daily rate and the per-mile rate are swapped."
+        "text": "4",
+        "rationale": "Recheck which coin you solved for."
       },
       {
         "id": "B",
-        "text": "C = 80d · 8x",
-        "rationale": "Costs add."
+        "text": "3",
+        "rationale": "That is the number of dimes."
       },
       {
         "id": "C",
-        "text": "C = 88(d + x)",
-        "rationale": "Days and miles have different rates."
+        "text": "18",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "C = 80d + 8x",
-        "rationale": "Correct."
+        "text": "19",
+        "rationale": "Not all coins are quarters."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Translate each quantity into its term: C = 80d + 8x.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "q + d = 21 and 25q + 10d = 480. Substituting d = 21 − q: 15q = 270 → q = 18.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "model",
-      "family:wp_expression"
+      "coins",
+      "family:wp_age_money"
     ],
-    "answer_verification": "model C = 80d + 8x"
+    "answer_verification": "q=18,d=3"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0022",
@@ -958,39 +934,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "One pump can fill a pool in 10 hours, and a second pump can fill the same pool in 15 hours. Working together at these rates, how many hours would the two pumps take to fill the pool?",
+    "prompt": "A jar contains 16 coins, all quarters and dimes, worth $2.20 in total. How many quarters are in the jar?",
     "choices": [
       {
         "id": "A",
-        "text": "25/2",
-        "rationale": "Averaging the times is wrong; add the rates."
+        "text": "12",
+        "rationale": "That is the number of dimes."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "Together they are faster than either alone."
+        "text": "8",
+        "rationale": "Not all coins are quarters."
       },
       {
         "id": "C",
-        "text": "1/6",
-        "rationale": "That is the combined rate (jobs per hour); the time is its reciprocal."
+        "text": "13",
+        "rationale": "Recheck which coin you solved for."
       },
       {
         "id": "D",
-        "text": "6",
+        "text": "4",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Rates: 1/10 + 1/15 = 25/150 pool per hour; time = 150/25 = 6 hours.",
-    "estimated_time_seconds": 105,
+    "explanation": "q + d = 16 and 25q + 10d = 220. Substituting d = 16 − q: 15q = 60 → q = 4.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "work-rate",
-      "family:wp_rate_time"
+      "coins",
+      "family:wp_age_money"
     ],
-    "answer_verification": "10*15/(10+15)=6"
+    "answer_verification": "q=4,d=12"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0023",
@@ -1002,41 +978,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Ivy earns the same amount of simple interest from two accounts over 1 years. The first holds $1050 at 4% per year. If the second account earns 3% per year, how much, in dollars, is in the second account?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1400",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1050",
-        "rationale": "The rates differ, so the principals must differ."
-      },
-      {
-        "id": "C",
-        "text": "42",
-        "rationale": "That is the interest, not the principal."
-      },
-      {
-        "id": "D",
-        "text": "1000",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Interest from the first: 1050·0.04·1 = 42. Then P₂·0.03·1 = 42 → P₂ = 1400.",
-    "estimated_time_seconds": 100,
+    "prompt": "The sum of the squares of two consecutive odd integers is 89890. What is the larger integer, if both are positive?",
+    "answer": {
+      "type": "numeric",
+      "value": 213,
+      "accepted": [
+        "213"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 215,
+          "note": "Consecutive odd integers differ by 2."
+        },
+        {
+          "value": 211,
+          "note": "That is the smaller integer."
+        },
+        {
+          "value": 212,
+          "note": "Set up the equation; don't just halve and take a root."
+        }
+      ]
+    },
+    "explanation": "n² + (n + 2)² = 89890 → 2n² + 4n + 4 = 89890 → n² + 2n − 44943 = 0 → n = 211; the larger is 213.",
+    "estimated_time_seconds": 110,
     "tags": [
       "algebra",
       "word-problem",
-      "interest",
-      "family:wp_interest"
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
     ],
-    "answer_verification": "P2=1400"
+    "answer_verification": "n=211"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0024",
@@ -1050,39 +1026,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "A large printer finishes a job in 5 minutes and a smaller printer finishes the same job in 23 minutes. If both printers work on the job together, how many minutes does it take?",
+    "prompt": "Jonas earns the same amount of simple interest from two accounts over 3 years. The first holds $1980 at 8% per year. If the second account earns 6% per year, how much, in dollars, is in the second account?",
     "choices": [
       {
         "id": "A",
-        "text": "28",
-        "rationale": "Together they are faster than either alone."
-      },
-      {
-        "id": "B",
-        "text": "28/115",
-        "rationale": "That is the combined rate (jobs per hour); the time is its reciprocal."
-      },
-      {
-        "id": "C",
-        "text": "115/28",
+        "text": "2640",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1980",
+        "rationale": "The rates differ, so the principals must differ."
+      },
+      {
+        "id": "C",
+        "text": "475.2",
+        "rationale": "That is the interest, not the principal."
+      },
+      {
         "id": "D",
-        "text": "14",
-        "rationale": "Averaging the times is wrong; add the rates."
+        "text": "1485",
+        "rationale": "Divide by the second rate, not multiply by it."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Rates: 1/5 + 1/23 = 28/115 pool per hour; time = 115/28 = 115/28 hours.",
-    "estimated_time_seconds": 105,
+    "correct_choice": "A",
+    "explanation": "Interest from the first: 1980·0.08·3 = 475.2. Then P₂·0.06·3 = 475.2 → P₂ = 2640.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "work-rate",
-      "family:wp_rate_time"
+      "interest",
+      "family:wp_interest"
     ],
-    "answer_verification": "5*23/(5+23)=115/28"
+    "answer_verification": "P2=2640"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0025",
@@ -1094,41 +1070,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Lena earns the same amount of simple interest from two accounts over 5 years. The first holds $1400 at 8% per year. If the second account earns 5% per year, how much, in dollars, is in the second account?",
+    "prompt": "The sum of the squares of two consecutive odd integers is 100354. What is the larger integer, if both are positive?",
     "choices": [
       {
         "id": "A",
-        "text": "875",
-        "rationale": "Divide by the second rate, not multiply by it."
+        "text": "224",
+        "rationale": "Set up the equation; don't just halve and take a root."
       },
       {
         "id": "B",
-        "text": "1400",
-        "rationale": "The rates differ, so the principals must differ."
+        "text": "227",
+        "rationale": "Consecutive odd integers differ by 2."
       },
       {
         "id": "C",
-        "text": "560",
-        "rationale": "That is the interest, not the principal."
+        "text": "223",
+        "rationale": "That is the smaller integer."
       },
       {
         "id": "D",
-        "text": "2240",
+        "text": "225",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Interest from the first: 1400·0.08·5 = 560. Then P₂·0.05·5 = 560 → P₂ = 2240.",
-    "estimated_time_seconds": 100,
+    "explanation": "n² + (n + 2)² = 100354 → 2n² + 4n + 4 = 100354 → n² + 2n − 50175 = 0 → n = 223; the larger is 225.",
+    "estimated_time_seconds": 110,
     "tags": [
       "algebra",
       "word-problem",
-      "interest",
-      "family:wp_interest"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "P2=2240"
+    "answer_verification": "n=223"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0026",
@@ -1140,40 +1116,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 59. The larger number is 5 more than 2 times the smaller. What is the larger number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "36",
-        "rationale": "Add the extra 5."
-      },
-      {
-        "id": "B",
-        "text": "41",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "This is the smaller number, not the larger."
-      },
-      {
-        "id": "D",
-        "text": "59/3",
-        "rationale": "Subtract 5 before dividing by 3."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "n + (2n + 5) = 59 → 3n = 54 → n = 18; larger = 2·18 + 5 = 41.",
-    "estimated_time_seconds": 90,
+    "prompt": "Two trains leave stations 545 miles apart at the same time and travel toward each other on parallel tracks at 56 and 53 miles per hour. How many miles from the first train's station do they pass each other?",
+    "answer": {
+      "type": "numeric",
+      "value": 280,
+      "accepted": [
+        "280"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 272,
+          "note": "They meet at the midpoint only if the speeds are equal."
+        },
+        {
+          "value": 5,
+          "note": "That is the time, not a distance."
+        },
+        {
+          "value": 265,
+          "note": "That is the distance from the second station."
+        }
+      ]
+    },
+    "explanation": "They meet after 545/(56 + 53) = 5 hours; the first train has gone 56·5 = 280 miles.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "rate",
+      "grid-in",
+      "family:ty_wp_meeting"
     ],
-    "answer_verification": "41"
+    "answer_verification": "val=280"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0027",
@@ -1185,41 +1162,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "A tank contains 121 liters of water and is drained at a constant rate so that it is empty after 11 minutes. Which equation gives the volume V, in liters, after m minutes (0 ≤ m ≤ 11)?",
+    "prompt": "A jar contains 31 coins, all quarters and dimes, worth $5.95 in total. How many quarters are in the jar?",
     "choices": [
       {
         "id": "A",
-        "text": "V = 11m",
-        "rationale": "That is the amount drained, not the amount remaining."
+        "text": "13",
+        "rationale": "Recheck which coin you solved for."
       },
       {
         "id": "B",
-        "text": "V = 121 + 11m",
-        "rationale": "The volume decreases."
+        "text": "12",
+        "rationale": "That is the number of dimes."
       },
       {
         "id": "C",
-        "text": "V = 121 − m/11",
-        "rationale": "The rate multiplies m."
+        "text": "19",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "V = 121 − 11m",
-        "rationale": "Correct."
+        "text": "23",
+        "rationale": "Not all coins are quarters."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Translate each quantity into its term: V = 121 − 11m.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "q + d = 31 and 25q + 10d = 595. Substituting d = 31 − q: 15q = 285 → q = 19.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "model",
-      "family:wp_expression"
+      "coins",
+      "family:wp_age_money"
     ],
-    "answer_verification": "model V = 121 − 11m"
+    "answer_verification": "q=19,d=12"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0028",
@@ -1231,26 +1208,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 265. The larger is 4 times the smaller. What is the larger number?",
-    "answer": {
-      "type": "numeric",
-      "value": 212,
-      "accepted": [
-        "212"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "5n = 265 → n = 53; larger = 212.",
-    "estimated_time_seconds": 85,
+    "prompt": "A jar contains 21 coins, all quarters and dimes, worth $3.45 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Arithmetic slip; check the total value."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "12",
+        "rationale": "That is the number of dimes."
+      },
+      {
+        "id": "D",
+        "text": "13",
+        "rationale": "Recheck which coin you solved for."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "q + d = 21 and 25q + 10d = 345. Substituting d = 21 − q: 15q = 135 → q = 9.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "grid-in",
-      "family:wp_gridin"
+      "coins",
+      "family:wp_age_money"
     ],
-    "answer_verification": "val=212"
+    "answer_verification": "q=9,d=12"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0029",
@@ -1264,38 +1256,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two electricians quote prices for the same job. The first charges $71 plus $12 per hour; the second charges $50 plus $15 per hour. For how many hours would the two quotes be equal?",
+    "prompt": "Sofia earns the same amount of simple interest from two accounts over 3 years. The first holds $1600 at 2% per year. If the second account earns 4% per year, how much, in dollars, is in the second account?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "Correct."
+        "text": "96",
+        "rationale": "That is the interest, not the principal."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "Arithmetic slip; substitute back to check."
+        "text": "1600",
+        "rationale": "The rates differ, so the principals must differ."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "That is the difference in rates, not the number of hours."
+        "text": "3200",
+        "rationale": "Divide by the second rate, not multiply by it."
       },
       {
         "id": "D",
-        "text": "21",
-        "rationale": "Divide the difference in fees by the difference in rates."
+        "text": "800",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Set 71 + 12h = 50 + 15h: −3h = −21, so h = 7.",
+    "correct_choice": "D",
+    "explanation": "Interest from the first: 1600·0.02·3 = 96. Then P₂·0.04·3 = 96 → P₂ = 800.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_fee_rate"
+      "interest",
+      "family:wp_interest"
     ],
-    "answer_verification": "71+12*7=50+15*7"
+    "answer_verification": "P2=800"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0030",
@@ -1307,26 +1300,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 132. The larger is 3 times the smaller. What is the larger number?",
-    "answer": {
-      "type": "numeric",
-      "value": 99,
-      "accepted": [
-        "99"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "4n = 132 → n = 33; larger = 99.",
-    "estimated_time_seconds": 85,
+    "prompt": "Two trains leave stations 279 miles apart at the same time and travel toward each other on parallel tracks at 49 and 44 miles per hour. How many miles from the first train's station do they pass each other?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "139",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
+      },
+      {
+        "id": "B",
+        "text": "147",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "132",
+        "rationale": "That is the distance from the second station."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "That is the time, not a distance."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "They meet after 279/(49 + 44) = 3 hours; the first train has gone 49·3 = 147 miles.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "grid-in",
-      "family:wp_gridin"
+      "rate",
+      "family:wp_meeting"
     ],
-    "answer_verification": "val=99"
+    "answer_verification": "val=147"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0031",
@@ -1338,40 +1346,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 96. The larger number is 8 more than 3 times the smaller. What is the larger number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "74",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "24",
-        "rationale": "Subtract 8 before dividing by 4."
-      },
-      {
-        "id": "C",
-        "text": "22",
-        "rationale": "This is the smaller number, not the larger."
-      },
-      {
-        "id": "D",
-        "text": "66",
-        "rationale": "Add the extra 8."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "n + (3n + 8) = 96 → 4n = 88 → n = 22; larger = 3·22 + 8 = 74.",
-    "estimated_time_seconds": 90,
+    "prompt": "The sum of the squares of two consecutive odd integers is 802. What is the larger integer, if both are positive?",
+    "answer": {
+      "type": "numeric",
+      "value": 21,
+      "accepted": [
+        "21"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 20,
+          "note": "Set up the equation; don't just halve and take a root."
+        },
+        {
+          "value": 23,
+          "note": "Consecutive odd integers differ by 2."
+        },
+        {
+          "value": 19,
+          "note": "That is the smaller integer."
+        }
+      ]
+    },
+    "explanation": "n² + (n + 2)² = 802 → 2n² + 4n + 4 = 802 → n² + 2n − 399 = 0 → n = 19; the larger is 21.",
+    "estimated_time_seconds": 110,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
     ],
-    "answer_verification": "74"
+    "answer_verification": "n=19"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0032",
@@ -1383,41 +1392,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "A car rental costs $70 per day plus $7 per mile driven. Which equation gives the cost C, in dollars, of renting the car for d days and driving x miles?",
+    "prompt": "A jar contains 15 coins, all quarters and dimes, worth $2.70 in total. How many quarters are in the jar?",
     "choices": [
       {
         "id": "A",
-        "text": "C = 7d + 70x",
-        "rationale": "The daily rate and the per-mile rate are swapped."
+        "text": "9",
+        "rationale": "Arithmetic slip; check the total value."
       },
       {
         "id": "B",
-        "text": "C = 77(d + x)",
-        "rationale": "Days and miles have different rates."
+        "text": "8",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "C = 70d · 7x",
-        "rationale": "Costs add."
+        "text": "10",
+        "rationale": "Not all coins are quarters."
       },
       {
         "id": "D",
-        "text": "C = 70d + 7x",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "That is the number of dimes."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Translate each quantity into its term: C = 70d + 7x.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "q + d = 15 and 25q + 10d = 270. Substituting d = 15 − q: 15q = 120 → q = 8.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "model",
-      "family:wp_expression"
+      "coins",
+      "family:wp_age_money"
     ],
-    "answer_verification": "model C = 70d + 7x"
+    "answer_verification": "q=8,d=7"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0033",
@@ -1431,39 +1440,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Keiko earns the same amount of simple interest from two accounts over 1 years. The first holds $480 at 6% per year. If the second account earns 4% per year, how much, in dollars, is in the second account?",
+    "prompt": "One pump can fill a pool in 7 hours, and a second pump can fill the same pool in 12 hours. Working together at these rates, how many hours would the two pumps take to fill the pool?",
     "choices": [
       {
         "id": "A",
-        "text": "28.8",
-        "rationale": "That is the interest, not the principal."
+        "text": "19/2",
+        "rationale": "Averaging the times is wrong; add the rates."
       },
       {
         "id": "B",
-        "text": "480",
-        "rationale": "The rates differ, so the principals must differ."
+        "text": "19/84",
+        "rationale": "That is the part of the pool done in one hour; the time is its reciprocal."
       },
       {
         "id": "C",
-        "text": "320",
-        "rationale": "Divide by the second rate, not multiply by it."
+        "text": "19",
+        "rationale": "Together they are faster than either alone."
       },
       {
         "id": "D",
-        "text": "720",
+        "text": "84/19",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Interest from the first: 480·0.06·1 = 28.8. Then P₂·0.04·1 = 28.8 → P₂ = 720.",
-    "estimated_time_seconds": 100,
+    "explanation": "In one hour they do 1/7 + 1/12 = 19/84 of the pool. The time, in hours, is the reciprocal, 84/19.",
+    "estimated_time_seconds": 105,
     "tags": [
       "algebra",
       "word-problem",
-      "interest",
-      "family:wp_interest"
+      "work-rate",
+      "family:wp_rate_time"
     ],
-    "answer_verification": "P2=720"
+    "answer_verification": "7*12/(7+12)=84/19"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0034",
@@ -1475,40 +1484,41 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Two dog walkers quote prices for the same job. The first charges $46 plus $23 per walk; the second charges $206 plus $15 per walk. For how many walks would the two quotes be equal?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "160",
-        "rationale": "Divide the difference in fees by the difference in rates."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "That is the difference in rates, not the number of walks."
-      },
-      {
-        "id": "C",
-        "text": "21",
-        "rationale": "Arithmetic slip; substitute back to check."
-      },
-      {
-        "id": "D",
-        "text": "20",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Set 46 + 23h = 206 + 15h: 8h = 160, so h = 20.",
-    "estimated_time_seconds": 100,
+    "prompt": "The sum of the squares of two consecutive odd integers is 13450. What is the larger integer, if both are positive?",
+    "answer": {
+      "type": "numeric",
+      "value": 83,
+      "accepted": [
+        "83"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 82,
+          "note": "Set up the equation; don't just halve and take a root."
+        },
+        {
+          "value": 85,
+          "note": "Consecutive odd integers differ by 2."
+        },
+        {
+          "value": 81,
+          "note": "That is the smaller integer."
+        }
+      ]
+    },
+    "explanation": "n² + (n + 2)² = 13450 → 2n² + 4n + 4 = 13450 → n² + 2n − 6723 = 0 → n = 81; the larger is 83.",
+    "estimated_time_seconds": 110,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_fee_rate"
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
     ],
-    "answer_verification": "46+23*20=206+15*20"
+    "answer_verification": "n=81"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0035",
@@ -1522,38 +1532,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 41. The larger number is 9 more than 3 times the smaller. What is the larger number?",
+    "prompt": "The sum of the squares of two consecutive odd integers is 2314. What is the larger integer, if both are positive?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "This is the smaller number, not the larger."
+        "text": "37",
+        "rationale": "Consecutive odd integers differ by 2."
       },
       {
         "id": "B",
-        "text": "24",
-        "rationale": "Add the extra 9."
+        "text": "33",
+        "rationale": "That is the smaller integer."
       },
       {
         "id": "C",
-        "text": "41/4",
-        "rationale": "Subtract 9 before dividing by 4."
+        "text": "35",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "33",
-        "rationale": "Correct."
+        "text": "34",
+        "rationale": "Set up the equation; don't just halve and take a root."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "n + (3n + 9) = 41 → 4n = 32 → n = 8; larger = 3·8 + 9 = 33.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "n² + (n + 2)² = 2314 → 2n² + 4n + 4 = 2314 → n² + 2n − 1155 = 0 → n = 33; the larger is 35.",
+    "estimated_time_seconds": 110,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "33"
+    "answer_verification": "n=33"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0036",
@@ -1567,31 +1578,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Jonas can paint a fence in 9 hours, and Ravi can paint the same fence in 20 hours. Working together at these rates, how many hours would it take them to paint the fence?",
+    "prompt": "Imani can paint a fence in 6 hours, and Ivy can paint the same fence in 13 hours. Working together at these rates, how many hours would it take them to paint the fence?",
     "choices": [
       {
         "id": "A",
-        "text": "29/2",
+        "text": "19/2",
         "rationale": "Averaging the times is wrong; add the rates."
       },
       {
         "id": "B",
-        "text": "29/180",
-        "rationale": "That is the combined rate (jobs per hour); the time is its reciprocal."
-      },
-      {
-        "id": "C",
-        "text": "29",
+        "text": "19",
         "rationale": "Together they are faster than either alone."
       },
       {
-        "id": "D",
-        "text": "180/29",
+        "id": "C",
+        "text": "78/19",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "19/78",
+        "rationale": "That is the part of the fence done in one hour; the time is its reciprocal."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Rates: 1/9 + 1/20 = 29/180 pool per hour; time = 180/29 = 180/29 hours.",
+    "correct_choice": "C",
+    "explanation": "In one hour they do 1/6 + 1/13 = 19/78 of the fence. The time, in hours, is the reciprocal, 78/19.",
     "estimated_time_seconds": 105,
     "tags": [
       "algebra",
@@ -1599,7 +1610,7 @@
       "work-rate",
       "family:wp_rate_time"
     ],
-    "answer_verification": "9*20/(9+20)=180/29"
+    "answer_verification": "6*13/(6+13)=78/19"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0037",
@@ -1613,38 +1624,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two dog walkers quote prices for the same job. The first charges $76 plus $26 per walk; the second charges $236 plus $10 per walk. For how many walks would the two quotes be equal?",
+    "prompt": "A jar contains 30 coins, all quarters and dimes, worth $4.80 in total. How many quarters are in the jar?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Correct."
+        "text": "13",
+        "rationale": "Arithmetic slip; check the total value."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "19",
+        "rationale": "Recheck which coin you solved for."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "18",
+        "rationale": "That is the number of dimes."
       },
       {
         "id": "D",
-        "text": "26/3",
-        "rationale": "Subtract, don't add, when setting the quotes equal."
+        "text": "12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Set 76 + 26h = 236 + 10h: 16h = 160, so h = 10.",
+    "correct_choice": "D",
+    "explanation": "q + d = 30 and 25q + 10d = 480. Substituting d = 30 − q: 15q = 180 → q = 12.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_fee_rate"
+      "coins",
+      "family:wp_age_money"
     ],
-    "answer_verification": "76+26*10=236+10*10"
+    "answer_verification": "q=12,d=18"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0038",
@@ -1658,39 +1670,39 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "A jar contains 12 coins, all quarters and dimes, worth $2.40 in total. How many quarters are in the jar?",
+    "prompt": "One pump can fill a pool in 6 hours, and a second pump can fill the same pool in 22 hours. Working together at these rates, how many hours would the two pumps take to fill the pool?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "That is the number of dimes."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "Not all coins are quarters."
-      },
-      {
-        "id": "C",
-        "text": "8",
+        "text": "33/7",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "14",
+        "rationale": "Averaging the times is wrong; add the rates."
+      },
+      {
+        "id": "C",
+        "text": "7/33",
+        "rationale": "That is the part of the pool done in one hour; the time is its reciprocal."
+      },
+      {
         "id": "D",
-        "text": "5",
-        "rationale": "Recheck which coin you solved for."
+        "text": "28",
+        "rationale": "Together they are faster than either alone."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "q + d = 12 and 25q + 10d = 240. Substituting d = 12 − q: 15q = 120 → q = 8.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "In one hour they do 1/6 + 1/22 = 28/132 of the pool. The time, in hours, is the reciprocal, 132/28 = 33/7.",
+    "estimated_time_seconds": 105,
     "tags": [
       "algebra",
       "word-problem",
-      "coins",
-      "family:wp_age_money"
+      "work-rate",
+      "family:wp_rate_time"
     ],
-    "answer_verification": "q=8,d=4"
+    "answer_verification": "6*22/(6+22)=33/7"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0039",
@@ -1704,24 +1716,44 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Two numbers have a sum of 80. The larger is 7 times the smaller. What is the larger number?",
+    "prompt": "A large printer finishes a job in 6 minutes and a smaller printer finishes the same job in 9 minutes. If both printers work on the job together, how many minutes does it take?",
     "answer": {
       "type": "numeric",
-      "value": 70,
+      "value": 3.6,
       "accepted": [
-        "70"
+        "18/5",
+        "3.6"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 15,
+          "note": "Together they are faster than either alone."
+        },
+        {
+          "value": 27,
+          "note": "Divide ab by a + b, not by 2."
+        },
+        {
+          "value": 0.2777777777777778,
+          "note": "That is the part of the job done in one minute; the time is its reciprocal."
+        },
+        {
+          "value": 7.5,
+          "note": "Averaging the times is wrong; add the rates."
+        }
+      ]
     },
-    "explanation": "8n = 80 → n = 10; larger = 70.",
-    "estimated_time_seconds": 85,
+    "explanation": "In one minute they do 1/6 + 1/9 = 15/54 of the job. The time, in minutes, is the reciprocal, 54/15 = 18/5.",
+    "estimated_time_seconds": 105,
     "tags": [
       "algebra",
       "word-problem",
+      "work-rate",
       "grid-in",
-      "family:wp_gridin"
+      "family:ty_wp_rate_time"
     ],
-    "answer_verification": "val=70"
+    "answer_verification": "6*9/(6+9)=18/5"
   },
   {
     "question_id": "psat-math-word-problems-hard-b0040",
@@ -1735,37 +1767,2483 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "Two electricians quote prices for the same job. The first charges $58 plus $15 per hour; the second charges $69 plus $14 per hour. For how many hours would the two quotes be equal?",
+    "prompt": "Two rental companies quote prices for the same job. The first charges $38 plus $70 per day; the second charges $68 plus $60 per day. For how many days would the two quotes be equal?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
+        "text": "3",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "127/29",
-        "rationale": "Subtract, don't add, when setting the quotes equal."
+        "text": "10",
+        "rationale": "That is the difference in rates, not the number of days."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "That is the difference in rates, not the number of hours."
+        "text": "30",
+        "rationale": "Divide the difference in fees by the difference in rates."
       },
       {
         "id": "D",
-        "text": "12",
+        "text": "4",
         "rationale": "Arithmetic slip; substitute back to check."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Set 58 + 15h = 69 + 14h: 1h = 11, so h = 11.",
+    "explanation": "Set 38 + 70h = 68 + 60h: 10h = 30, so h = 3.",
     "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
       "family:wp_fee_rate"
     ],
-    "answer_verification": "58+15*11=69+14*11"
+    "answer_verification": "38+70*3=68+60*3"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0041",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of the squares of two consecutive odd integers is 5002. What is the larger integer, if both are positive?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "51",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "53",
+        "rationale": "Consecutive odd integers differ by 2."
+      },
+      {
+        "id": "C",
+        "text": "50",
+        "rationale": "Set up the equation; don't just halve and take a root."
+      },
+      {
+        "id": "D",
+        "text": "49",
+        "rationale": "That is the smaller integer."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "n² + (n + 2)² = 5002 → 2n² + 4n + 4 = 5002 → n² + 2n − 2499 = 0 → n = 49; the larger is 51.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=49"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0042",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Two trains leave stations 327 miles apart at the same time and travel toward each other on parallel tracks at 50 and 59 miles per hour. How many miles from the first train's station do they pass each other?",
+    "answer": {
+      "type": "numeric",
+      "value": 150,
+      "accepted": [
+        "150"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 163,
+          "note": "They meet at the midpoint only if the speeds are equal."
+        },
+        {
+          "value": 177,
+          "note": "That is the distance from the second station."
+        },
+        {
+          "value": 3,
+          "note": "That is the time, not a distance."
+        }
+      ]
+    },
+    "explanation": "They meet after 327/(50 + 59) = 3 hours; the first train has gone 50·3 = 150 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "grid-in",
+      "family:ty_wp_meeting"
+    ],
+    "answer_verification": "val=150"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0043",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 27 coins, all quarters and dimes, worth $4.65 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "Recheck which coin you solved for."
+      },
+      {
+        "id": "B",
+        "text": "14",
+        "rationale": "That is the number of dimes."
+      },
+      {
+        "id": "C",
+        "text": "13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "18",
+        "rationale": "Not all coins are quarters."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "q + d = 27 and 25q + 10d = 465. Substituting d = 27 − q: 15q = 195 → q = 13.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=13,d=14"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0044",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 23 coins, all quarters and dimes, worth $3.50 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "q + d = 23 and 25q + 10d = 350. Substituting d = 23 − q: 15q = 120 → q = 8.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=8,d=15"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0045",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two plumbers quote prices for the same job. The first charges $83 plus $60 per hour; the second charges $140 plus $41 per hour. For how many hours would the two quotes be equal?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "57",
+        "rationale": "Divide the difference in fees by the difference in rates."
+      },
+      {
+        "id": "B",
+        "text": "19",
+        "rationale": "That is the difference in rates, not the number of hours."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "Arithmetic slip; substitute back to check."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Set 83 + 60h = 140 + 41h: 19h = 57, so h = 3.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "83+60*3=140+41*3"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0046",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A large printer finishes a job in 10 minutes and a smaller printer finishes the same job in 12 minutes. If both printers work on the job together, how many minutes does it take?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22",
+        "rationale": "Together they are faster than either alone."
+      },
+      {
+        "id": "B",
+        "text": "11",
+        "rationale": "Averaging the times is wrong; add the rates."
+      },
+      {
+        "id": "C",
+        "text": "11/60",
+        "rationale": "That is the part of the job done in one minute; the time is its reciprocal."
+      },
+      {
+        "id": "D",
+        "text": "60/11",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "In one minute they do 1/10 + 1/12 = 22/120 of the job. The time, in minutes, is the reciprocal, 120/22 = 60/11.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "work-rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "10*12/(10+12)=60/11"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0047",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 23 coins, all quarters and dimes, worth $4.85 in total. How many quarters are in the jar?",
+    "answer": {
+      "type": "numeric",
+      "value": 17,
+      "accepted": [
+        "17"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 19,
+          "note": "Not all coins are quarters."
+        },
+        {
+          "value": 6,
+          "note": "That is the number of dimes."
+        }
+      ]
+    },
+    "explanation": "q + d = 23 and 25q + 10d = 485. Substituting d = 23 − q: 15q = 255 → q = 17.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "grid-in",
+      "family:ty_wp_age_money"
+    ],
+    "answer_verification": "q=17,d=6"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0048",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Lucas earns the same amount of simple interest from two accounts over 4 years. The first holds $1750 at 4% per year. If the second account earns 5% per year, how much, in dollars, is in the second account?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "280",
+        "rationale": "That is the interest, not the principal."
+      },
+      {
+        "id": "B",
+        "text": "1500",
+        "rationale": "Divide by the second rate, not multiply by it."
+      },
+      {
+        "id": "C",
+        "text": "1750",
+        "rationale": "The rates differ, so the principals must differ."
+      },
+      {
+        "id": "D",
+        "text": "1400",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Interest from the first: 1750·0.04·4 = 280. Then P₂·0.05·4 = 280 → P₂ = 1400.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "interest",
+      "family:wp_interest"
+    ],
+    "answer_verification": "P2=1400"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0049",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two numbers have a sum of 97. The larger number is 7 more than 5 times the smaller. What is the larger number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "This is the smaller number, not the larger."
+      },
+      {
+        "id": "B",
+        "text": "82",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "75",
+        "rationale": "Add the extra 7."
+      },
+      {
+        "id": "D",
+        "text": "97/6",
+        "rationale": "Subtract 7 before dividing by 6."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "n + (5n + 7) = 97 → 6n = 90 → n = 15; larger = 5·15 + 7 = 82.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "82"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0050",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Two electricians quote prices for the same job. The first charges $58 plus $81 per hour; the second charges $136 plus $68 per hour. For how many hours would the two quotes be equal?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "accepted": [
+        "6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1.3020134228187918,
+          "note": "Subtract, don't add, when setting the quotes equal."
+        },
+        {
+          "value": 13,
+          "note": "That is the difference in rates, not the number of hours."
+        },
+        {
+          "value": 78,
+          "note": "Divide the difference in fees by the difference in rates."
+        }
+      ]
+    },
+    "explanation": "Set 58 + 81h = 136 + 68h: 13h = 78, so h = 6.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:ty_wp_fee_rate"
+    ],
+    "answer_verification": "58+81*6=136+68*6"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0051",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Arjun earns the same amount of simple interest from two accounts over 3 years. The first holds $480 at 3% per year. If the second account earns 6% per year, how much, in dollars, is in the second account?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "960",
+        "rationale": "Divide by the second rate, not multiply by it."
+      },
+      {
+        "id": "B",
+        "text": "480",
+        "rationale": "The rates differ, so the principals must differ."
+      },
+      {
+        "id": "C",
+        "text": "240",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "43.2",
+        "rationale": "That is the interest, not the principal."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Interest from the first: 480·0.03·3 = 43.2. Then P₂·0.06·3 = 43.2 → P₂ = 240.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "interest",
+      "family:wp_interest"
+    ],
+    "answer_verification": "P2=240"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0052",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two caterers quote prices for the same job. The first charges $76 plus $29 per guest; the second charges $91 plus $28 per guest. For how many guests would the two quotes be equal?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "Arithmetic slip; substitute back to check."
+      },
+      {
+        "id": "C",
+        "text": "167/57",
+        "rationale": "Subtract, don't add, when setting the quotes equal."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "That is the difference in rates, not the number of guests."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Set 76 + 29h = 91 + 28h: h = 15, so h = 15.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "76+29*15=91+28*15"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0053",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Keiko earns the same amount of simple interest from two accounts over 4 years. The first holds $930 at 6% per year. If the second account earns 3% per year, how much, in dollars, is in the second account?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "223.2",
+        "rationale": "That is the interest, not the principal."
+      },
+      {
+        "id": "B",
+        "text": "1860",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "930",
+        "rationale": "The rates differ, so the principals must differ."
+      },
+      {
+        "id": "D",
+        "text": "465",
+        "rationale": "Divide by the second rate, not multiply by it."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Interest from the first: 930·0.06·4 = 223.2. Then P₂·0.03·4 = 223.2 → P₂ = 1860.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "interest",
+      "family:wp_interest"
+    ],
+    "answer_verification": "P2=1860"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0054",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two trains leave stations 356 miles apart at the same time and travel toward each other on parallel tracks at 44 and 45 miles per hour. How many miles from the first train's station do they pass each other?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "178",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "That is the time, not a distance."
+      },
+      {
+        "id": "C",
+        "text": "180",
+        "rationale": "That is the distance from the second station."
+      },
+      {
+        "id": "D",
+        "text": "176",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "They meet after 356/(44 + 45) = 4 hours; the first train has gone 44·4 = 176 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=176"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0055",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Two numbers have a sum of 225. The larger is 4 times the smaller. What is the larger number?",
+    "answer": {
+      "type": "numeric",
+      "value": 180,
+      "accepted": [
+        "180"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "5n = 225 → n = 45; larger = 180.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:wp_gridin"
+    ],
+    "answer_verification": "val=180"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0056",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 18 coins, all quarters and dimes, worth $3.15 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Recheck which coin you solved for."
+      },
+      {
+        "id": "B",
+        "text": "12",
+        "rationale": "Not all coins are quarters."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "q + d = 18 and 25q + 10d = 315. Substituting d = 18 − q: 15q = 135 → q = 9.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=9,d=9"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0057",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Lucas can paint a fence in 7 hours, and Yara can paint the same fence in 17 hours. Working together at these rates, how many hours would it take them to paint the fence?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "24/119",
+        "rationale": "That is the part of the fence done in one hour; the time is its reciprocal."
+      },
+      {
+        "id": "B",
+        "text": "12",
+        "rationale": "Averaging the times is wrong; add the rates."
+      },
+      {
+        "id": "C",
+        "text": "24",
+        "rationale": "Together they are faster than either alone."
+      },
+      {
+        "id": "D",
+        "text": "119/24",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "In one hour they do 1/7 + 1/17 = 24/119 of the fence. The time, in hours, is the reciprocal, 119/24.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "work-rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "7*17/(7+17)=119/24"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0058",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 29 coins, all quarters and dimes, worth $5.90 in total. How many quarters are in the jar?",
+    "answer": {
+      "type": "numeric",
+      "value": 20,
+      "accepted": [
+        "20"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 23,
+          "note": "Not all coins are quarters."
+        },
+        {
+          "value": 9,
+          "note": "That is the number of dimes."
+        }
+      ]
+    },
+    "explanation": "q + d = 29 and 25q + 10d = 590. Substituting d = 29 − q: 15q = 300 → q = 20.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "grid-in",
+      "family:ty_wp_age_money"
+    ],
+    "answer_verification": "q=20,d=9"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0059",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 23 coins, all quarters and dimes, worth $5.15 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "19",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "That is the number of dimes."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Recheck which coin you solved for."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "Not all coins are quarters."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "q + d = 23 and 25q + 10d = 515. Substituting d = 23 − q: 15q = 285 → q = 19.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=19,d=4"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0060",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 23 coins, all quarters and dimes, worth $4.55 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "Recheck which coin you solved for."
+      },
+      {
+        "id": "B",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "Not all coins are quarters."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "That is the number of dimes."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "q + d = 23 and 25q + 10d = 455. Substituting d = 23 − q: 15q = 225 → q = 15.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=15,d=8"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0061",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 16 coins, all quarters and dimes, worth $2.35 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "Not all coins are quarters."
+      },
+      {
+        "id": "C",
+        "text": "11",
+        "rationale": "That is the number of dimes."
+      },
+      {
+        "id": "D",
+        "text": "12",
+        "rationale": "Recheck which coin you solved for."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "q + d = 16 and 25q + 10d = 235. Substituting d = 16 − q: 15q = 75 → q = 5.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=5,d=11"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0062",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two trains leave stations 216 miles apart at the same time and travel toward each other on parallel tracks at 55 and 53 miles per hour. How many miles from the first train's station do they pass each other?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "110",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "108",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
+      },
+      {
+        "id": "C",
+        "text": "106",
+        "rationale": "That is the distance from the second station."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "That is the time, not a distance."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "They meet after 216/(55 + 53) = 2 hours; the first train has gone 55·2 = 110 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=110"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0063",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Two trains leave stations 396 miles apart at the same time and travel toward each other on parallel tracks at 49 and 50 miles per hour. How many miles from the first train's station do they pass each other?",
+    "answer": {
+      "type": "numeric",
+      "value": 196,
+      "accepted": [
+        "196"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 200,
+          "note": "That is the distance from the second station."
+        },
+        {
+          "value": 198,
+          "note": "They meet at the midpoint only if the speeds are equal."
+        },
+        {
+          "value": 4,
+          "note": "That is the time, not a distance."
+        }
+      ]
+    },
+    "explanation": "They meet after 396/(49 + 50) = 4 hours; the first train has gone 49·4 = 196 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "grid-in",
+      "family:ty_wp_meeting"
+    ],
+    "answer_verification": "val=196"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0064",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Jonas can paint a fence in 4 hours, and Caleb can paint the same fence in 12 hours. Working together at these rates, how many hours would it take them to paint the fence?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "Together they are faster than either alone."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Averaging the times is wrong; add the rates."
+      },
+      {
+        "id": "D",
+        "text": "1/3",
+        "rationale": "That is the part of the fence done in one hour; the time is its reciprocal."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "In one hour they do 1/4 + 1/12 = 16/48 of the fence. The time, in hours, is the reciprocal, 48/16 = 3.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "work-rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "4*12/(4+12)=3"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0065",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of the squares of two consecutive odd integers is 45002. What is the larger integer, if both are positive?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "150",
+        "rationale": "Set up the equation; don't just halve and take a root."
+      },
+      {
+        "id": "B",
+        "text": "151",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "153",
+        "rationale": "Consecutive odd integers differ by 2."
+      },
+      {
+        "id": "D",
+        "text": "149",
+        "rationale": "That is the smaller integer."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "n² + (n + 2)² = 45002 → 2n² + 4n + 4 = 45002 → n² + 2n − 22499 = 0 → n = 149; the larger is 151.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=149"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0066",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Two tutors quote prices for the same job. The first charges $14 plus $54 per hour; the second charges $50 plus $50 per hour. For how many hours would the two quotes be equal?",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "accepted": [
+        "9"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 36,
+          "note": "Divide the difference in fees by the difference in rates."
+        },
+        {
+          "value": 0.6153846153846154,
+          "note": "Subtract, don't add, when setting the quotes equal."
+        },
+        {
+          "value": 4,
+          "note": "That is the difference in rates, not the number of hours."
+        }
+      ]
+    },
+    "explanation": "Set 14 + 54h = 50 + 50h: 4h = 36, so h = 9.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:ty_wp_fee_rate"
+    ],
+    "answer_verification": "14+54*9=50+50*9"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0067",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 26 coins, all quarters and dimes, worth $5.00 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "20",
+        "rationale": "Not all coins are quarters."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "That is the number of dimes."
+      },
+      {
+        "id": "C",
+        "text": "16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "11",
+        "rationale": "Recheck which coin you solved for."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "q + d = 26 and 25q + 10d = 500. Substituting d = 26 − q: 15q = 240 → q = 16.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=16,d=10"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0068",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two tutors quote prices for the same job. The first charges $58 plus $29 per hour; the second charges $38 plus $30 per hour. For how many hours would the two quotes be equal?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "That is the difference in rates, not the number of hours."
+      },
+      {
+        "id": "B",
+        "text": "21",
+        "rationale": "Arithmetic slip; substitute back to check."
+      },
+      {
+        "id": "C",
+        "text": "96/59",
+        "rationale": "Subtract, don't add, when setting the quotes equal."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Set 58 + 29h = 38 + 30h: −h = −20, so h = 20.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "58+29*20=38+30*20"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0069",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Tariq earns the same amount of simple interest from two accounts over 6 years. The first holds $350 at 4% per year. If the second account earns 5% per year, how much, in dollars, is in the second account?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "380",
+        "rationale": "Divide by the second rate, not multiply by it."
+      },
+      {
+        "id": "B",
+        "text": "84",
+        "rationale": "That is the interest, not the principal."
+      },
+      {
+        "id": "C",
+        "text": "350",
+        "rationale": "The rates differ, so the principals must differ."
+      },
+      {
+        "id": "D",
+        "text": "280",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Interest from the first: 350·0.04·6 = 84. Then P₂·0.05·6 = 84 → P₂ = 280.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "interest",
+      "family:wp_interest"
+    ],
+    "answer_verification": "P2=280"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0070",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two trains leave stations 202 miles apart at the same time and travel toward each other on parallel tracks at 47 and 54 miles per hour. How many miles from the first train's station do they pass each other?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "94",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "45",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "80",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "That is the time, not a distance."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "They meet after 202/(47 + 54) = 2 hours; the first train has gone 47·2 = 94 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=94"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0071",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Two numbers have a sum of 76. The larger is 3 times the smaller. What is the larger number?",
+    "answer": {
+      "type": "numeric",
+      "value": 57,
+      "accepted": [
+        "57"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "4n = 76 → n = 19; larger = 57.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:wp_gridin"
+    ],
+    "answer_verification": "val=57"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0072",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "One pump can fill a pool in 8 hours, and a second pump can fill the same pool in 11 hours. Working together at these rates, how many hours would the two pumps take to fill the pool?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "19/88",
+        "rationale": "That is the part of the pool done in one hour; the time is its reciprocal."
+      },
+      {
+        "id": "B",
+        "text": "19",
+        "rationale": "Together they are faster than either alone."
+      },
+      {
+        "id": "C",
+        "text": "88/19",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "19/2",
+        "rationale": "Averaging the times is wrong; add the rates."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "In one hour they do 1/8 + 1/11 = 19/88 of the pool. The time, in hours, is the reciprocal, 88/19.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "work-rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "8*11/(8+11)=88/19"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0073",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two numbers have a sum of 50. The larger number is 8 more than 5 times the smaller. What is the larger number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "43",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "This is the smaller number, not the larger."
+      },
+      {
+        "id": "C",
+        "text": "35",
+        "rationale": "Add the extra 8."
+      },
+      {
+        "id": "D",
+        "text": "25/3",
+        "rationale": "Subtract 8 before dividing by 6."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "n + (5n + 8) = 50 → 6n = 42 → n = 7; larger = 5·7 + 8 = 43.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "43"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0074",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Two print shops quote prices for the same job. The first charges $10 plus $10 per poster; the second charges $40 plus $5 per poster. For how many posters would the two quotes be equal?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "accepted": [
+        "6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 3.3333333333333335,
+          "note": "Subtract, don't add, when setting the quotes equal."
+        },
+        {
+          "value": 5,
+          "note": "That is the difference in rates, not the number of posters."
+        },
+        {
+          "value": 30,
+          "note": "Divide the difference in fees by the difference in rates."
+        }
+      ]
+    },
+    "explanation": "Set 10 + 10h = 40 + 5h: 5h = 30, so h = 6.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:ty_wp_fee_rate"
+    ],
+    "answer_verification": "10+10*6=40+5*6"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0075",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two trains leave stations 640 miles apart at the same time and travel toward each other on parallel tracks at 59 and 69 miles per hour. How many miles from the first train's station do they pass each other?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "That is the time, not a distance."
+      },
+      {
+        "id": "B",
+        "text": "345",
+        "rationale": "That is the distance from the second station."
+      },
+      {
+        "id": "C",
+        "text": "320",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
+      },
+      {
+        "id": "D",
+        "text": "295",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "They meet after 640/(59 + 69) = 5 hours; the first train has gone 59·5 = 295 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=295"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0076",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two caterers quote prices for the same job. The first charges $132 plus $24 per guest; the second charges $102 plus $26 per guest. For how many guests would the two quotes be equal?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "That is the difference in rates, not the number of guests."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "Arithmetic slip; substitute back to check."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "Divide the difference in fees by the difference in rates."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set 132 + 24h = 102 + 26h: −2h = −30, so h = 15.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "132+24*15=102+26*15"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0077",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 8 coins, all quarters and dimes, worth $1.25 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Arithmetic slip; check the total value."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "That is the number of dimes."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Recheck which coin you solved for."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "q + d = 8 and 25q + 10d = 125. Substituting d = 8 − q: 15q = 45 → q = 3.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=3,d=5"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0078",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two numbers have a sum of 43. The larger number is 4 more than 2 times the smaller. What is the larger number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "43/3",
+        "rationale": "Subtract 4 before dividing by 3."
+      },
+      {
+        "id": "B",
+        "text": "13",
+        "rationale": "This is the smaller number, not the larger."
+      },
+      {
+        "id": "C",
+        "text": "26",
+        "rationale": "Add the extra 4."
+      },
+      {
+        "id": "D",
+        "text": "30",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "n + (2n + 4) = 43 → 3n = 39 → n = 13; larger = 2·13 + 4 = 30.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "30"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0079",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Lucas can paint a fence in 3 hours, and Ravi can paint the same fence in 5 hours. Working together at these rates, how many hours would it take them to paint the fence?",
+    "answer": {
+      "type": "numeric",
+      "value": 1.875,
+      "accepted": [
+        "15/8",
+        "1.875"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 4,
+          "note": "Averaging the times is wrong; add the rates."
+        },
+        {
+          "value": 7.5,
+          "note": "Divide ab by a + b, not by 2."
+        },
+        {
+          "value": 0.5333333333333333,
+          "note": "That is the part of the fence done in one hour; the time is its reciprocal."
+        },
+        {
+          "value": 8,
+          "note": "Together they are faster than either alone."
+        }
+      ]
+    },
+    "explanation": "In one hour they do 1/3 + 1/5 = 8/15 of the fence. The time, in hours, is the reciprocal, 15/8.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "work-rate",
+      "grid-in",
+      "family:ty_wp_rate_time"
+    ],
+    "answer_verification": "3*5/(3+5)=15/8"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0080",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of the squares of two consecutive odd integers is 2594. What is the larger integer, if both are positive?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "36",
+        "rationale": "Set up the equation; don't just halve and take a root."
+      },
+      {
+        "id": "B",
+        "text": "39",
+        "rationale": "Consecutive odd integers differ by 2."
+      },
+      {
+        "id": "C",
+        "text": "35",
+        "rationale": "That is the smaller integer."
+      },
+      {
+        "id": "D",
+        "text": "37",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "n² + (n + 2)² = 2594 → 2n² + 4n + 4 = 2594 → n² + 2n − 1295 = 0 → n = 35; the larger is 37.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=35"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0081",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two numbers have a sum of 47. The larger number is 5 more than 5 times the smaller. What is the larger number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "35",
+        "rationale": "Add the extra 5."
+      },
+      {
+        "id": "C",
+        "text": "47/6",
+        "rationale": "Subtract 5 before dividing by 6."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "This is the smaller number, not the larger."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "n + (5n + 5) = 47 → 6n = 42 → n = 7; larger = 5·7 + 5 = 40.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "40"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0082",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Two numbers have a sum of 156. The larger is 3 times the smaller. What is the larger number?",
+    "answer": {
+      "type": "numeric",
+      "value": 117,
+      "accepted": [
+        "117"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "4n = 156 → n = 39; larger = 117.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:wp_gridin"
+    ],
+    "answer_verification": "val=117"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0083",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 27 coins, all quarters and dimes, worth $5.40 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "That is the number of dimes."
+      },
+      {
+        "id": "B",
+        "text": "21",
+        "rationale": "Not all coins are quarters."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "10",
+        "rationale": "Recheck which coin you solved for."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "q + d = 27 and 25q + 10d = 540. Substituting d = 27 − q: 15q = 270 → q = 18.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=18,d=9"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0084",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two caterers quote prices for the same job. The first charges $86 plus $14 per guest; the second charges $106 plus $13 per guest. For how many guests would the two quotes be equal?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "That is the difference in rates, not the number of guests."
+      },
+      {
+        "id": "B",
+        "text": "64/9",
+        "rationale": "Subtract, don't add, when setting the quotes equal."
+      },
+      {
+        "id": "C",
+        "text": "20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Arithmetic slip; substitute back to check."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set 86 + 14h = 106 + 13h: h = 20, so h = 20.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "86+14*20=106+13*20"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0085",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 16 coins, all quarters and dimes, worth $2.50 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "That is the number of dimes."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "Arithmetic slip; check the total value."
+      },
+      {
+        "id": "C",
+        "text": "11",
+        "rationale": "Recheck which coin you solved for."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "q + d = 16 and 25q + 10d = 250. Substituting d = 16 − q: 15q = 90 → q = 6.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=6,d=10"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0086",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 11 coins, all quarters and dimes, worth $2.30 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Recheck which coin you solved for."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "Not all coins are quarters."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "That is the number of dimes."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "q + d = 11 and 25q + 10d = 230. Substituting d = 11 − q: 15q = 120 → q = 8.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=8,d=3"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0087",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Two numbers have a sum of 170. The larger is 4 times the smaller. What is the larger number?",
+    "answer": {
+      "type": "numeric",
+      "value": 136,
+      "accepted": [
+        "136"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "5n = 170 → n = 34; larger = 136.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:wp_gridin"
+    ],
+    "answer_verification": "val=136"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0088",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Felix can paint a fence in 11 hours, and Omar can paint the same fence in 14 hours. Working together at these rates, how many hours would it take them to paint the fence?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25/154",
+        "rationale": "That is the part of the fence done in one hour; the time is its reciprocal."
+      },
+      {
+        "id": "B",
+        "text": "25",
+        "rationale": "Together they are faster than either alone."
+      },
+      {
+        "id": "C",
+        "text": "25/2",
+        "rationale": "Averaging the times is wrong; add the rates."
+      },
+      {
+        "id": "D",
+        "text": "154/25",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "In one hour they do 1/11 + 1/14 = 25/154 of the fence. The time, in hours, is the reciprocal, 154/25.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "work-rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "11*14/(11+14)=154/25"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0089",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Two numbers have a sum of 103. The larger number is 3 more than 3 times the smaller. What is the larger number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "103/4",
+        "rationale": "Subtract 3 before dividing by 4."
+      },
+      {
+        "id": "B",
+        "text": "78",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "75",
+        "rationale": "Add the extra 3."
+      },
+      {
+        "id": "D",
+        "text": "25",
+        "rationale": "This is the smaller number, not the larger."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "n + (3n + 3) = 103 → 4n = 100 → n = 25; larger = 3·25 + 3 = 78.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "78"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0090",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 30 coins, all quarters and dimes, worth $5.70 in total. How many quarters are in the jar?",
+    "answer": {
+      "type": "numeric",
+      "value": 18,
+      "accepted": [
+        "18"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 12,
+          "note": "That is the number of dimes."
+        },
+        {
+          "value": 22,
+          "note": "Not all coins are quarters."
+        }
+      ]
+    },
+    "explanation": "q + d = 30 and 25q + 10d = 570. Substituting d = 30 − q: 15q = 270 → q = 18.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "grid-in",
+      "family:ty_wp_age_money"
+    ],
+    "answer_verification": "q=18,d=12"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0091",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of the squares of two consecutive odd integers is 45002. What is the larger integer, if both are positive?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "149",
+        "rationale": "That is the smaller integer."
+      },
+      {
+        "id": "B",
+        "text": "150",
+        "rationale": "Set up the equation; don't just halve and take a root."
+      },
+      {
+        "id": "C",
+        "text": "148",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "151",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "n² + (n + 2)² = 45002 → 2n² + 4n + 4 = 45002 → n² + 2n − 22499 = 0 → n = 149; the larger is 151.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=149"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0092",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two trains leave stations 339 miles apart at the same time and travel toward each other on parallel tracks at 56 and 57 miles per hour. How many miles from the first train's station do they pass each other?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "169",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "That is the time, not a distance."
+      },
+      {
+        "id": "C",
+        "text": "168",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "171",
+        "rationale": "That is the distance from the second station."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "They meet after 339/(56 + 57) = 3 hours; the first train has gone 56·3 = 168 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=168"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0093",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 21 coins, all quarters and dimes, worth $3.30 in total. How many quarters are in the jar?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "13",
+        "rationale": "That is the number of dimes."
+      },
+      {
+        "id": "C",
+        "text": "14",
+        "rationale": "Recheck which coin you solved for."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "Arithmetic slip; check the total value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "q + d = 21 and 25q + 10d = 330. Substituting d = 21 − q: 15q = 120 → q = 8.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "q=8,d=13"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0094",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Two trains leave stations 186 miles apart at the same time and travel toward each other on parallel tracks at 50 and 43 miles per hour. How many miles from the first train's station do they pass each other?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "93",
+        "rationale": "They meet at the midpoint only if the speeds are equal."
+      },
+      {
+        "id": "B",
+        "text": "100",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "86",
+        "rationale": "That is the distance from the second station."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "That is the time, not a distance."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "They meet after 186/(50 + 43) = 2 hours; the first train has gone 50·2 = 100 miles.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=100"
+  },
+  {
+    "question_id": "psat-math-word-problems-hard-b0095",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat-math-word-problems-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A jar contains 13 coins, all quarters and dimes, worth $1.75 in total. How many quarters are in the jar?",
+    "answer": {
+      "type": "numeric",
+      "value": 3,
+      "accepted": [
+        "3"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 7,
+          "note": "Not all coins are quarters."
+        },
+        {
+          "value": 10,
+          "note": "That is the number of dimes."
+        }
+      ]
+    },
+    "explanation": "q + d = 13 and 25q + 10d = 175. Substituting d = 13 − q: 15q = 45 → q = 3.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "coins",
+      "grid-in",
+      "family:ty_wp_age_money"
+    ],
+    "answer_verification": "q=3,d=10"
   }
 ]

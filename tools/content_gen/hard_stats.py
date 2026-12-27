@@ -21,6 +21,7 @@ from .ap_core import Degenerate, dec, nz, table
 from .ap_data import both_ways
 from .hard_calc import n_, par, say, val
 from .hard_tasks import hard
+from .util import joined, term
 
 
 def two_by_two(rng, prompt, verdicts, reasons, right, note, why, stim=None, **kw):
@@ -477,7 +478,7 @@ def rv_missing(rng, d):
     wrong += [(v, f"Then P(X = {Y}) would be {dec(float(left - v), 3)} and the mean would be {dec(float(known + X * v + Y * (left - v)), 3)}.") for v in (ans + F(1, 10), ans - F(1, 10), ans + F(1, 20), ans - F(1, 20)) if 0 < v < left]
     wrong = [(v, t) for v, t in wrong if 0 < v < 1 and (1000 * v).denominator == 1]
     return val(rng, f"{what} has the distribution in the table, with two probabilities missing. The mean of X is {dec(float(mu), 2)}. What is P(X = {X})?", ans, wrong,
-               f"The missing probabilities add to {dec(float(left))}. Their products with x must add to {dec(float(mu), 2)} − {dec(float(known), 2)} = {dec(float(mu - known), 2)}. Solving {xs[i]}a + {xs[j]}b = {dec(float(mu - known), 2)} with a + b = {dec(float(left))} gives P(X = {X}) = {dec(float(ans))}.",
+               f"The missing probabilities add to {dec(float(left))}. Their products with x must add to {dec(float(mu), 2)} − {dec(float(known), 2)} = {dec(float(mu - known), 2)}. Solving {joined(term(xs[i], 'a'), term(xs[j], 'b'))} = {dec(float(mu - known), 2)} with a + b = {dec(float(left))} gives P(X = {X}) = {dec(float(ans))}.",
                table("Distribution of X", ["x", "P(X = x)"], [[str(x), c] for x, c in zip(xs, cells)]), fmt=lambda v: dec(float(v), 3))
 
 
@@ -1130,26 +1131,39 @@ def corr_explanation(rng, d):
 
 
 def line_from_summary(rng, d):
-    """Build the least-squares line from summary statistics, then use it."""
-    r = rng.choice([-1, 1]) * F(rng.choice([4, 5, 6, 8, 9]), 10)
-    sx, sy = rng.choice([2, 4, 5, 10]), rng.choice([4, 6, 8, 10, 12, 15, 20])
-    b = r * sy / sx
-    xb, yb = rng.randint(15, 40), rng.randint(60, 120)
-    k = rng.choice([1, 2, 3, -1, -2])
-    x = xb + k * (sx if rng.random() < 0.4 else 1) * rng.choice([1, 2])
-    ans = yb + b * (x - xb)
-    if (100 * b).denominator > 1 or abs(b) == 1 or x <= 0 or ans.denominator > 100 or sx == sy or abs(x - xb) > 2.5 * sx:
+    """Use the point of means: find the slope from it and the intercept, or go from it to an observation. The course
+    leaves slopes and r to technology (5.5.A.2 to 5.5.A.4), so neither is worked out from standard deviations."""
+    b = rng.choice([-1, 1]) * rng.choice([F(1, 2), F(3, 2), F(2), F(5, 2), F(3), F(4)])
+    xb, yb = rng.randint(8, 30), rng.randint(50, 140)
+    k = rng.choice([-10, -8, -6, -4, 4, 6, 8, 10])
+    x, step = xb + k, b * k
+    if x <= 0 or x == xb:
         raise Degenerate
     D = lambda v: dec(float(v), 2).replace("-", "−")
-    if rng.random() < 0.35:
-        # r² and the direction give r, then the slope
-        r2, sign = r * r, 1 if r > 0 else -1
-        return val(rng, f"For a set of data, a least-squares line explains {n_(100 * r2)}% of the variation in y, and y tends to {'increase' if r > 0 else 'decrease'} as x increases. The standard deviation of x is {sx} and that of y is {sy}. What is the slope of the line?", b,
-                   [(r2 * sy / sx * sign, "Take the square root of r² first."), (r * sx / sy, "The slope is r times the standard deviation of y over that of x."), (r, "That is the correlation. Multiply it by the ratio of the standard deviations."), (F(sy, sx) * sign, "Multiply by r as well."), (r * sy, "Divide by the standard deviation of x.")],
-                   f"r² = {D(r2)} and the relationship is {'positive' if r > 0 else 'negative'}, so r = {D(r)}. The slope is r·(s of y)/(s of x) = {D(r)}·{sy}/{sx} = {D(b)}.", fmt=D)
-    wrong = [(yb + F(sy, sx) * (x - xb), "Multiply the ratio of the standard deviations by r."), (yb + r * F(sx, sy) * (x - xb), "The slope is r times the standard deviation of y over that of x."), (yb - b * (x - xb), "Check the sign of the change."), (yb + r * (x - xb), "The slope is r·(s of y)/(s of x), not r."), (yb + r * r * F(sy, sx) * (x - xb) * (1 if r > 0 else -1), "The slope uses r, not r²."), (yb, f"That is the prediction at x = {xb}."), (yb + b * x, "Multiply the slope by the distance of x from its mean.")]
-    return val(rng, f"For a set of data, x has a mean of {xb} and a standard deviation of {sx}, and y has a mean of {yb} and a standard deviation of {sy}. The correlation is {D(r)}. What does the least-squares line predict for y when x = {x}?", ans, [(v, t) for v, t in wrong if abs(v - yb) <= 4 * sy],
-               f"The slope is {D(r)}·{sy}/{sx} = {D(b)}, and the line passes through ({xb}, {yb}). x = {x} is {n_(abs(x - xb))} {'above' if x > xb else 'below'} the mean, so the prediction is {yb} {'+' if b * (x - xb) >= 0 else '−'} {D(abs(b * (x - xb)))} = {D(ans)}.", fmt=D)
+    side = f"{abs(k)} {'above' if k > 0 else 'below'} the mean"
+    move = f"{'+' if step > 0 else '−'} {D(abs(step))}"
+    if rng.random() < 0.5:
+        a = yb - b * xb
+        ans = yb + step
+        if a == 0 or abs(a) > 150:
+            raise Degenerate
+        wrong = [(F(yb * x, xb), "That takes ȳ ÷ x̄ as the slope, which works only for a line through the origin. Use the intercept."),
+                 (yb - step, f"Check the direction: the slope is {D(b)}, and x is {side}."),
+                 (a + step, f"Start at the intercept with all of x, or at the mean with the distance from it. This mixes the two."),
+                 (yb + b * x, "From the point of means, multiply the slope by the distance of x from its mean."), (yb, f"That is the prediction at x = {xb}.")]
+        return val(rng, f"A least-squares line has a y-intercept of {D(a)}. The mean of x is {xb} and the mean of y is {yb}. What does the line predict for y when x = {x}?", ans,
+                   [(v, t) for v, t in wrong if abs(v - yb) <= 5 * abs(step) + 20 and (100 * v).denominator == 1],
+                   f"The line passes through the point of means, so its slope is ({yb} − {par(a)})/{xb} = {D(b)}. x = {x} is {side}, so the prediction is {yb} {move} = {D(ans)}.", fmt=D)
+    e = nz(rng, -9, 9)
+    if abs(e) in (abs(step), 1):
+        raise Degenerate
+    ans = yb + step + e
+    wrong = [(yb + step - e, "Residual = observed − predicted, so the observed value is the prediction plus the residual."), (yb + step, "That is the prediction. Add the residual."),
+             (yb + e, "The residual is measured from the line, not from the mean of y."), (yb - step + e, f"Check the direction: the slope is {D(b)}, and x is {side}."),
+             (yb + b * x + e, "Multiply the slope by the distance of x from its mean, not by x.")]
+    return val(rng, f"A least-squares line has a slope of {D(b)}. The mean of x is {xb} and the mean of y is {yb}. An observation with x = {x} has a residual of {n_(e)}. What is its value of y?", ans,
+               [(v, t) for v, t in wrong if abs(v - yb) <= 5 * abs(step) + 20],
+               f"The line passes through ({xb}, {yb}). x = {x} is {side}, so the prediction is {yb} {move} = {D(yb + step)}. The observed value is {D(yb + step)} {'+' if e > 0 else '−'} {abs(e)} = {D(ans)}.", fmt=D)
 
 
 # x and y in full, one unit of x, x at 0, y in short, units of y, slopes, intercepts, an x, sizes of the residual

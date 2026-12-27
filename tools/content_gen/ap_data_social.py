@@ -9,6 +9,7 @@ from __future__ import annotations
 from . import figures as F
 from .ap_core import Degenerate, dec, table
 from .ap_data import ask, both_ways, course
+from .util import count
 
 AGES = ["18–29", "30–44", "45–64", "65+"]
 
@@ -588,7 +589,7 @@ def job_sectors(rng, d):
         best = 0 if losing else km
         val = cost(best)
         return _hug(rng, f"The mine and the market are {km} km apart, and moving one ton one kilometer costs $1. What is the lowest possible daily cost of transport for a factory at the mine, at the market or halfway between?", f"${val:,}", [(f"${cost(km - best):,}", "That is the cost at the other end."), (f"${cost(km // 2):,}", "That is the cost halfway between."), (f"${(raw + out) * km:,}", "Only one of the two loads must travel the whole way."), (f"${abs(raw - out) * km:,}", "Add up the ton-kilometers; do not subtract them.")],
-                    f"At the {'mine' if losing else 'market'} only the {'goods' if losing else 'ore'} must be moved: {min(raw, out)} tons × {km} km = ${val:,}.", stim)
+                    f"At the {'mine' if losing else 'market'} only the {'goods' if losing else 'ore'} must be moved: {count(min(raw, out), 'tons')} × {km} km = ${val:,}.", stim)
     a, b = "the product weighs less than the material it is made from", "the product weighs more than the material it is made from"
     right, wrong = both_ways(["Near the mine", "Near the market"], [a, b], "Near the mine" if losing else "Near the market", a if losing else b, lambda v, r: "Compare the two weights, then place the factory so that the heavier load travels the shorter way.")
     return _hug(rng, "By Weber's least cost theory, where should the factory be built?", right, wrong, ("This is a bulk-reducing industry: it costs less to ship the lighter goods than the heavy ore." if losing else "This is a bulk-gaining industry: the heavier goods should travel as short a way as possible."), stim)

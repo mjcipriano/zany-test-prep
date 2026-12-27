@@ -170,7 +170,7 @@ def le_line(rng, d):
         need(n not in (slope, -slope) and b and abs(b) < 60 and k != a and abs(k) > 1)
         return number(rng, f"In the xy-plane, a line with slope {show(slope)} passes through the points ({show(a)}, {show(b)}) and (k, {n}k), where k is a constant. What is the value of k?", k,
                       [(n * k, "This is the y-coordinate of the second point."), (F(b + slope * a, n - slope), f"The product of {show(slope)} and {show(-a)} has the wrong sign."), (F(b - slope * a, n + slope), "The terms with k are combined with the wrong sign."), (-k, "Check the sign when dividing."), (b - slope * a, "This is the y-intercept of the line.")],
-                      f"The slope gives {n}k − {par(b)} = {show(slope)}(k − {par(a)}). Collecting terms, {coef(n - slope, 'k')} = {show(b - slope * a)}, so k = {show(k)}.")
+                      f"The slope gives {n}k − {par(b)} = {coef(slope, f'(k − {par(a)})')}. Collecting terms, {coef(n - slope, 'k')} = {show(b - slope * a)}, so k = {show(k)}.")
     a, b, h, way = rng.randint(2, 7), nz(rng, -7, 7), rng.randint(2, 8), rng.choice((1, -1))
     need(abs(b) > 1 and a != abs(b))
     inside = lambda v: f"({v} {'−' if way > 0 else '+'} {h})"
@@ -303,7 +303,7 @@ def li_context(rng, d):
         b = a + (p - q) * (n - 1) + off           # equal at n − 1 when off is 0
         return number(rng, f"{place} offers two plans. Plan A costs ${a} to join and ${p} for each {unit}. Plan B costs ${b} to join and ${q} for each {unit}. What is the least number of {units} for which plan B costs less than plan A?", n,
                       [(n - 1, "At this number the plans cost the same, and plan B has to cost less." if off == 0 else "Plan A is still the cheaper one here."), (n + 1, "Plan B already costs less one sooner."), (math.ceil(F(b, p - q)), f"This leaves out the ${a} that plan A costs to join."), (math.ceil(F(b - a, p)), f"The gap closes by ${p - q} each time, not by ${p}."), (math.ceil(F(b - a, q)), f"Plan A costs ${p} each time as well, so plan B gains only ${p - q}.")],
-                      f"Plan B costs less when {b} + {q}n < {a} + {p}n, so {p - q}n > {b - a} and n > {cents((b - a) / (p - q))}. The least whole number is {n}.", pos=True)
+                      f"Plan B costs less when {b} + {q}n < {a} + {p}n, so {coef(p - q, 'n')} > {b - a}{'' if p - q == 1 else f' and n > {cents((b - a) / (p - q))}'}. The least whole number is {n}.", pos=True)
     n, target = rng.choice((5, 6)), rng.randint(82, 93)
     scores = [rng.randint(68, 98) for _ in range(n - 2)]
     x = n * target - sum(scores) - 100

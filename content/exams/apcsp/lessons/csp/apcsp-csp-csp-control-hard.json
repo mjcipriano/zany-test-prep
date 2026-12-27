@@ -31,6 +31,35 @@
         "worked_example": "A program asks for a name, then stores it, then displays a greeting, in that order. This illustrates “sequencing”: the execution of statements one after another in the order they are written."
       },
       {
+        "title": "Plan: say what stays true after each pass",
+        "body": "When a condition is missing, put into words what a variable should hold after every pass, such as “best is the largest number seen so far.” Choose the condition that keeps the sentence true. Then test your choice on a short list that contains a tie.",
+        "key_points": [
+          "Largest so far: replace best when item > best. Smallest so far: when item < best.",
+          "Position wanted: compare the values, list[i] with list[place], and then store i.",
+          "Infinite loop: nothing in the body moves the tested value toward the stopping condition.",
+          "Trap: REPEAT UNTIL goes on while its condition is false, and stops when it is true."
+        ]
+      },
+      {
+        "title": "Worked example: counting the rises",
+        "body": "The program should display how many numbers in temps are greater than the number just before them. What condition is missing?\n\nprev ← temps[1]\ncount ← 0\nFOR EACH item IN temps\n{\n   IF(<MISSING CONDITION>)\n   {\n      count ← count + 1\n   }\n   prev ← item\n}\nDISPLAY(count)",
+        "key_points": [
+          "In words: at the IF, prev holds the number just before item.",
+          "On the first pass, item and prev are the same number. That must not count."
+        ],
+        "worked_example": "1. count must grow when item is greater than the one before: item > prev.\n2. Test it on [4, 7, 7, 9, 2]. prev is 4, 4, 7, 7, 9 on the five passes.\n3. item > prev is true for the first 7 and for 9. The program displays 2.\n4. Try item ≥ prev: it also counts the 4 and the second 7, and displays 4.\nCheck: the list goes up twice, from 4 to 7 and from 7 to 9, so 2 is right."
+      },
+      {
+        "title": "Naming what you see in the code",
+        "body": "In the naming questions, find the one feature that decides. How often do the lines run, and what decides that? Is a symbol comparing two values, or joining two conditions?",
+        "key_points": [
+          "Runs a set number of times: counted loop. Runs until a test is true: condition-controlled loop.",
+          "Runs once or not at all: conditional statement (selection).",
+          "Compares two values (=, <, ≥): relational operator. Joins or reverses conditions: logical operator.",
+          "An IF inside another IF is nested: the inner one is tested only when the outer one lets it."
+        ]
+      },
+      {
         "title": "More key ideas",
         "body": "These are easy to mix up, so learn what sets each one apart.",
         "key_points": [

@@ -869,7 +869,7 @@ TEACHING_SCREENS = {
                   "(the dog's leash). Plural owner already ending in -s: add just an "
                   "apostrophe (the dogs' leashes). A plain -s with no apostrophe just makes "
                   "a plural."),
-         "key_points": ["Singular owner: 's.  Plural owner ending in -s: s'.",
+         "key_points": ["Singular owner: 's. Plural owner ending in -s: s'.",
                         "No apostrophe = plural, not possessive."]},
         {"title": "its / it's and commas",
          "body": ("'It's' always means 'it is' or 'it has'; the possessive 'its' has no "
@@ -1094,7 +1094,7 @@ TEACHING_SCREENS = {
          "body": ("x² − 5x + 6 = 0 factors as (x − 2)(x − 3) = 0, so x = 2 or 3 (sum 5, "
                   "product 6). For x² + x + 4 = 0, the discriminant 1 − 16 = −15 < 0, so "
                   "there are no real solutions."),
-         "worked_example": "(x−2)(x−3)=0 -> x=2,3.  D = 1−16 = −15 < 0 -> no real roots."},
+         "worked_example": "(x−2)(x−3)=0 -> x=2,3.\nD = 1−16 = −15 < 0 -> no real roots."},
     ],
     "exponents_radicals": [
         {"title": "The three core rules",
@@ -1169,7 +1169,7 @@ TEACHING_SCREENS = {
          "body": ("A fee of $20 plus $15/hour totals $95: 20 + 15h = 95 -> 15h = 75 -> "
                   "h = 5. Sum of two numbers is 40 and one is 6 more: larger = "
                   "(40 + 6)/2 = 23."),
-         "worked_example": "20 + 15h = 95 -> h = 5.  larger = (sum+diff)/2 = (40+6)/2 = 23."},
+         "worked_example": "20 + 15h = 95 -> h = 5.\nlarger = (sum+diff)/2 = (40+6)/2 = 23."},
     ],
     "absolute_value": [
         {"title": "Two cases",
@@ -1193,7 +1193,7 @@ TEACHING_SCREENS = {
         {"title": "Try the moves",
          "body": ("|x − 3| = 5 -> x − 3 = 5 or −5 -> x = 8 or −2. And |x − 3| ≤ 5 means "
                   "−2 ≤ x ≤ 8, which contains 8 − (−2) + 1 = 11 integers."),
-         "worked_example": "|x−3|=5 -> x=8 or −2.  |x−3|≤5 -> 11 integers (−2…8)."},
+         "worked_example": "|x−3|=5 -> x=8 or −2.\n|x−3|≤5 -> 11 integers (−2…8)."},
     ],
     "exponential": [
         {"title": "Multiply, don't add",
@@ -1218,7 +1218,7 @@ TEACHING_SCREENS = {
          "body": ("5 bacteria triple every hour: after 3 hours, 5 × 3³ = 5 × 27 = 135. A "
                   "model for 'n₀ doubles every hour' after t hours is n₀·2^t — not n₀·2·t "
                   "(that's linear)."),
-         "worked_example": "5 × 3³ = 135.  Model: n₀ doubling -> n₀·2^t."},
+         "worked_example": "5 × 3³ = 135.\nModel: n₀ doubling -> n₀·2^t."},
     ],
     "ratios_percentages_units": [
         {"title": "Percent means 'per 100'",
@@ -1242,7 +1242,7 @@ TEACHING_SCREENS = {
         {"title": "Try the moves",
          "body": ("20% of 150 = 0.20 × 150 = 30. From 40 to 50 is (50−40)/40 × 100 = 25%. "
                   "If a price after a 25% increase is 100, the original was 100 ÷ 1.25 = 80."),
-         "worked_example": "0.2×150=30;  (50−40)/40=25%;  100 ÷ 1.25 = 80."},
+         "worked_example": "0.2×150=30\n(50−40)/40=25%\n100 ÷ 1.25 = 80."},
     ],
     "proportions": [
         {"title": "Set up the ratio",
@@ -1267,7 +1267,7 @@ TEACHING_SCREENS = {
          "body": ("3 machines in 2 hours -> 12 in x hours? Direct: 3/2 = 12/x -> x = 8. "
                   "But 4 workers take 6 hours, so 3 workers (inverse) take 4·6 ÷ 3 = 8 "
                   "hours — fewer workers, more time."),
-         "worked_example": "Direct: 3/2 = 12/x -> x=8.  Inverse: 4·6 ÷ 3 = 8 hours."},
+         "worked_example": "Direct: 3/2 = 12/x -> x=8.\nInverse: 4·6 ÷ 3 = 8 hours."},
     ],
     "data_analysis": [
         {"title": "Read the table first",
@@ -1291,7 +1291,7 @@ TEACHING_SCREENS = {
         {"title": "Try the moves",
          "body": ("Days sold 10, 20, 30, 20: total 80, mean 80 ÷ 4 = 20. The busiest day "
                   "(30) is 30 − 20 = 10 above the mean."),
-         "worked_example": "mean = 80 ÷ 4 = 20;  busiest 30 is 10 above the mean."},
+         "worked_example": "mean = 80 ÷ 4 = 20\nbusiest 30 is 10 above the mean."},
     ],
     "statistics": [
         {"title": "Center: mean, median, mode",
@@ -1316,7 +1316,7 @@ TEACHING_SCREENS = {
          "body": ("Mean of 4, 6, 8, 10, 12 is 40 ÷ 5 = 8; median is 8; range is 12 − 4 = 8. "
                   "If five numbers average 10 and four are 8, 9, 11, 12 (sum 40), the fifth "
                   "is 50 − 40 = 10."),
-         "worked_example": "mean=40÷5=8.  Missing: 10·5 − 40 = 10."},
+         "worked_example": "mean=40÷5=8.\nMissing: 10·5 − 40 = 10."},
     ],
     "probability": [
         {"title": "Favorable over total",
@@ -1339,7 +1339,7 @@ TEACHING_SCREENS = {
         {"title": "Try the moves",
          "body": ("Bag of 3 red, 5 blue (8 total): P(red) = 3/8; P(not red) = 5/8. Two "
                   "reds without replacement: 3/8 × 2/7 = 6/56 = 3/28."),
-         "worked_example": "P(red)=3/8;  two reds = 3/8 × 2/7 = 3/28."},
+         "worked_example": "P(red)=3/8\ntwo reds = 3/8 × 2/7 = 3/28."},
     ],
     "two_way_tables": [
         {"title": "Rows, columns, totals",
@@ -1364,7 +1364,7 @@ TEACHING_SCREENS = {
          "body": ("Suppose 20 of 50 responses are in the Cats row, and within the Weekday "
                   "column (total 30) 12 are Cats. P(Cats) = 20/50 = 2/5. P(Cats given "
                   "Weekday) = 12/30 = 2/5 — note the different denominator."),
-         "worked_example": "P(Cats)=20/50.  P(Cats | Weekday)=12/30 (column total, not 50)."},
+         "worked_example": "P(Cats)=20/50.\nP(Cats | Weekday)=12/30 (column total, not 50)."},
     ],
     "area_volume": [
         {"title": "Area formulas",
@@ -1372,7 +1372,7 @@ TEACHING_SCREENS = {
                   "height. Triangle = ½ × base × height (it's half a rectangle). Circle = "
                   "πr². Match the formula to the shape in the figure."),
          "key_points": ["Rectangle: base × height.",
-                        "Triangle: ½ × base × height.  Circle: πr²."]},
+                        "Triangle: ½ × base × height. Circle: πr²."]},
         {"title": "Volume formulas",
          "body": ("Volume measures the space inside a solid. Rectangular box = length × "
                   "width × height. Cylinder = πr²h (base area × height). Volume always "
@@ -1388,7 +1388,7 @@ TEACHING_SCREENS = {
         {"title": "Try the moves",
          "body": ("A triangle with base 6 and height 8 has area ½·6·8 = 24. A cylinder "
                   "with radius 3 and height 5 has volume π·3²·5 = 45π."),
-         "worked_example": "Triangle ½·6·8 = 24.  Cylinder π·3²·5 = 45π."},
+         "worked_example": "Triangle ½·6·8 = 24.\nCylinder π·3²·5 = 45π."},
     ],
     "circles": [
         {"title": "Radius, diameter, and π",
@@ -1412,7 +1412,7 @@ TEACHING_SCREENS = {
         {"title": "Try the moves",
          "body": ("Radius 6: circumference 2π·6 = 12π, area π·6² = 36π. A 90° sector is "
                   "¼ of the circle, so its area is ¼·36π = 9π."),
-         "worked_example": "C=12π, A=36π;  90° sector = ¼·36π = 9π."},
+         "worked_example": "C=12π, A=36π\n90° sector = ¼·36π = 9π."},
     ],
     "right_triangles": [
         {"title": "The Pythagorean theorem",
@@ -1437,7 +1437,7 @@ TEACHING_SCREENS = {
          "body": ("Legs 3 and 4: hypotenuse √(9+16) = √25 = 5. A 45-45-90 triangle with "
                   "legs 5 has hypotenuse 5√2. A 30-60-90 with short leg 6 has longer leg "
                   "6√3 and hypotenuse 12."),
-         "worked_example": "√(3²+4²)=5;  45-45-90 leg 5 -> 5√2;  30-60-90 short 6 -> 6√3."},
+         "worked_example": "√(3²+4²)=5\n45-45-90 leg 5 -> 5√2\n30-60-90 short 6 -> 6√3."},
     ],
     "trigonometry": [
         {"title": "SOH-CAH-TOA",
@@ -1462,7 +1462,7 @@ TEACHING_SCREENS = {
          "body": ("With opposite 3, adjacent 4, hypotenuse 5: sin θ = 3/5, cos θ = 4/5, "
                   "tan θ = 3/4. If sin θ = 3/5 and the hypotenuse is 20, the opposite "
                   "side is 3/5 × 20 = 12."),
-         "worked_example": "sin θ=3/5, cos θ=4/5;  opposite = 3/5 × 20 = 12."},
+         "worked_example": "sin θ=3/5, cos θ=4/5\nopposite = 3/5 × 20 = 12."},
     ],
     "scatterplots": [
         {"title": "The line of best fit",
@@ -1486,7 +1486,7 @@ TEACHING_SCREENS = {
         {"title": "Try the moves",
          "body": ("For y = 3x + 5: the slope 3 means y rises about 3 for each +1 in x; the "
                   "intercept 5 is the predicted y at x = 0. At x = 4, y ≈ 3·4 + 5 = 17."),
-         "worked_example": "y=3x+5: slope 3, intercept 5;  at x=4, y=17."},
+         "worked_example": "y=3x+5: slope 3, intercept 5\nat x=4, y=17."},
     ],
 }
 

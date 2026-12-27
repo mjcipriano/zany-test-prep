@@ -10,14 +10,16 @@ import 'package:zany_test_prep/domain/models/skill.dart';
 
 final Map<String, ContentBundle> _real = {};
 
-/// The committed runtime bundle for [examId] ('sat' / 'act'), parsed once.
-ContentBundle realBundle(String examId) => _real.putIfAbsent(
-  examId,
-  () => ContentBundle.fromJson(
-    jsonDecode(File('assets/content/$examId.bundle.json').readAsStringSync())
-        as Map<String, dynamic>,
-  ),
-);
+/// The shipped exam [examId], both its files, parsed once.
+ContentBundle realBundle(String examId) => _real.putIfAbsent(examId, () {
+  Map<String, dynamic> read(String part) =>
+      jsonDecode(File('assets/content/$examId.$part.json').readAsStringSync())
+          as Map<String, dynamic>;
+  final bundle = ContentBundle.fromJson(read('bundle'));
+  return bundle.complete
+      ? bundle
+      : bundle.withBank(QuestionBank.fromJson(read('bank')));
+});
 
 /// A skill in a synthetic bundle: `(domain, section, skillId)`.
 typedef SkillSpec = (String domain, String section, String skill);

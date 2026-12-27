@@ -19,6 +19,7 @@ from fractions import Fraction as F
 from . import figures as fig
 from .ap_core import Degenerate, m, pi, poly, root, sg, sup, table
 from .hard_tasks import ask, hard
+from .util import bracket, count as counted, factor, joined, ordinal, term as cterm, units
 
 EACH = 2
 NAMES = ["Amara", "Ben", "Carla", "Deshawn", "Elena", "Farid", "Grace", "Hugo", "Imani", "Jonah", "Keiko", "Luis"]
@@ -66,11 +67,7 @@ def cents(v):
 
 
 def hrs(k):
-    return f"{k} hour{'' if k == 1 else 's'}"
-
-
-def ordinal(k):
-    return f"{k}{'th' if 10 <= k % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(k % 10, 'th')}"
+    return counted(k, "hours")
 
 
 def _spread(rng, right_key, wrong, key):
@@ -237,13 +234,13 @@ def ex_same_base(rng, d):
     if recip:                                   # (1/B)^(x − s) = C^(x + t):  −p(x − s) = q(x + t)
         val = F(p * s - q * t, p + q)
         left, right = f"(1/{b ** p})^(x − {s})", f"{b ** q}^(x + {t})"
-        ds = [(F(p * s + q * t, q - p), f"1/{b ** p} is {b} to the power −{p}, not {p}."), (F(s - t, 2), "The exponents can be set equal only when the bases are the same."), (F(-p * s - q * t, p + q), f"−{p}(x − {s}) is −{p}x + {p * s}: watch the signs."), (F(s - t, p + q), f"Multiply the whole exponent, {s} and {t} included."), (F(q * s - p * t, p + q), f"The powers of {b} are the wrong way round: {b ** p} = {b}{sup(p) if p > 1 else ''}.")]
-        why = f"Write both sides as powers of {b}: {b}^(−{p if p > 1 else ''}(x − {s})) = {b}^({q}(x + {t})). So −{p if p > 1 else ''}(x − {s}) = {q}(x + {t}), which gives {p * s} − {q * t} = {p + q}x and x = {n(val)}."
+        ds = [(F(p * s + q * t, q - p), f"1/{b ** p} is {b} to the power −{p}, not {p}."), (F(s - t, 2), "The exponents can be set equal only when the bases are the same."), (F(-p * s - q * t, p + q), f"{cterm(-p, f'(x − {s})')} is {cterm(-p, 'x')} + {p * s}: watch the signs."), (F(s - t, p + q), f"Multiply the whole exponent, {s} and {t} included."), (F(q * s - p * t, p + q), f"The powers of {b} are the wrong way round: {b ** p} = {b}{sup(p) if p > 1 else ''}.")]
+        why = f"Write both sides as powers of {b}: {b}^(−{p if p > 1 else ''}(x − {s})) = {b}^({cterm(q, f'(x + {t})')}). So −{p if p > 1 else ''}(x − {s}) = {cterm(q, f'(x + {t})')}, which gives {p * s} − {q * t} = {p + q}x and x = {n(val)}."
     else:
         val = F(p * s + q * t, q - p)
         left, right = f"{b ** p}^(x + {s})", f"{b ** q}^(x − {t})"
-        ds = [(F(s + t, q - p), f"Multiply the whole exponent, {s} and {t} included."), (F(p * s - q * t, q - p), f"{q}(x − {t}) is {q}x − {q * t}; adding {q * t} to both sides leaves a plus sign."), (F(p * s + q * t, q + p), f"Subtract {p if p > 1 else ''}x from {q}x; do not add them."), (F(q * s + p * t, q - p), f"The powers of {b} are the wrong way round: check which base is {b}{sup(q)}."), (F(s + t, 1), "The exponents can be set equal only when the bases are the same."), (F(p * s + q * t, 1), f"One step is left: divide by {q - p}.")]
-        why = f"Write both sides as powers of {b}: {b}^({one(f'x + {s}')}) = {b}^({q}(x − {t})). So {one(f'x + {s}')} = {q}(x − {t}), which gives {p * s} + {q * t} = {q - p if q - p > 1 else ''}x and x = {n(val)}."
+        ds = [(F(s + t, q - p), f"Multiply the whole exponent, {s} and {t} included."), (F(p * s - q * t, q - p), f"{cterm(q, f'(x − {t})')} is {cterm(q, 'x')} − {q * t}; adding {q * t} to both sides leaves a plus sign."), (F(p * s + q * t, q + p), f"Subtract {p if p > 1 else ''}x from {cterm(q, 'x')}; do not add them."), (F(q * s + p * t, q - p), f"The powers of {b} are the wrong way round: check which base is {b}{sup(q)}."), (F(s + t, 1), "The exponents can be set equal only when the bases are the same."), (F(p * s + q * t, 1), f"One step is left: divide by {q - p}.")]
+        why = f"Write both sides as powers of {b}: {b}^({one(f'x + {s}')}) = {b}^({cterm(q, f'(x − {t})')}). So {one(f'x + {s}')} = {cterm(q, f'(x − {t})')}, which gives {p * s} + {q * t} = {q - p if q - p > 1 else ''}x and x = {n(val)}."
     return nums(rng, f"If {left} = {right}, what is the value of x?", val, ds, why, pos=False)
 
 
@@ -360,7 +357,7 @@ def mv_commute(rng, d):
     k, low = u * a + v, u * e + v
     return nums(rng, f"Let A = {_mat([[a, b], [c, e]])} and B = {_mat([['k', u * b], [u * c, low]])}. {ROWS} For what value of k does AB = BA?", k,
                 [(u * a, f"The off-diagonal entries of B are {u} times those of A, but the diagonal entries need not be."), (low, "That makes B's two diagonal entries equal, and then AB = BA would need equal diagonal entries in A as well."), (low + a - e, f"The difference of B's diagonal entries must be {u} times the difference of A's."), (low - u * (a - e), "The difference is taken in the wrong order."), (a, "B need not share an entry with A.")],
-                f"Compare the entries in row 1, column 2. In AB it is {a} · {u * b} + {b} · {m(low)} = {n(a * u * b + b * low)}; in BA it is {'' if b == 1 else b}k + {u * b} · {e} = {'' if b == 1 else b}k + {u * b * e}. These are equal when k = {n(k)}, and the other entries then agree too.", pos=False)
+                f"Compare the entries in row 1, column 2. In AB it is {a} · {u * b} + {b} · {bracket(low)} = {n(a * u * b + b * low)}; in BA it is {'' if b == 1 else b}k + {u * b} · {e} = {'' if b == 1 else b}k + {u * b * e}. These are equal when k = {n(k)}, and the other entries then agree too.", pos=False)
 
 
 def mv_determinant(rng, d):
@@ -412,7 +409,7 @@ def mv_combination(rng, d):
     t = (k * u[0] + j * w[0], k * u[1] + j * w[1])
     return nums(rng, f"Let u = {_vec(*u)} and v = {_vec(*w)}. If au + bv = {_vec(*t)} for real numbers a and b, what is the value of a + b?", F(k + j),
                 [(F(k - j), "That is a − b."), (F(k), "That is a alone."), (F(j), "That is b alone."), (F(k * j), "That is the product ab."), (F(-(k + j)), "Check the signs when you eliminate one of the unknowns."), (F(t[0] + t[1], u[0] + w[0] + u[1] + w[1]) if u[0] + w[0] + u[1] + w[1] else None, "Each component gives its own equation; they cannot be added up into one.")],
-                f"The components give two equations: {m(u[0])}a {sg(w[0])}b = {m(t[0])} and {m(u[1])}a {sg(w[1])}b = {m(t[1])}. Their solution is a = {m(k)}, b = {m(j)}, so a + b = {n(k + j)}.", pos=False)
+                f"The components give two equations: {joined(cterm(u[0], 'a'), cterm(w[0], 'b'))} = {m(t[0])} and {joined(cterm(u[1], 'a'), cterm(w[1], 'b'))} = {m(t[1])}. Their solution is a = {m(k)}, b = {m(j)}, so a + b = {n(k + j)}.", pos=False)
 
 
 def mv_opposite(rng, d):
@@ -611,7 +608,7 @@ def wp_pump_stops(rng, d):
     tank = rng.choice(["tank", "pool", "cistern"])
     return nums(rng, f"Pump A alone fills an empty {tank} in {a} hours, and pump B alone fills it in {b} hours. Both pumps start on the empty {tank} and run together for {hrs(t)}. Then pump B stops. How many more hours does pump A need to finish filling the {tank}?", val,
                 [(F(a - t), f"That ignores what pump B put in during the first {'hour' if t == 1 else hrs(t)}."), (val + t, "That is the total time pump A runs; the question asks for the time after pump B stops."), (b * left, "That is how long pump B would need to finish."), (left / (F(1, a) + F(1, b)), "That is the time both pumps together would need to finish."), (left * 10 if left * 10 == int(left * 10) else None, "Divide what is left by pump A's rate."), (a * (1 - left), f"That is how long pump A would need for the part already filled.")],
-                f"In {hrs(t)} the pumps fill {n(F(t, a))} + {n(F(t, b))} = {n(1 - left)} of the {tank}, so {n(left)} is left. Pump A fills 1/{a} each hour and needs {n(left)} · {a} = {n(val)} hours.")
+                f"In {hrs(t)} the pumps fill {n(F(t, a))} + {n(F(t, b))} = {n(1 - left)} of the {tank}, so {n(left)} is left. Pump A fills 1/{a} each hour and needs {n(left)} · {a} = {n(val)} {units(val, 'hours')}.")
 
 
 def wp_current(rng, d):
@@ -648,7 +645,7 @@ def wp_shared_cost(rng, d):
     val = F(first + k) if later else F(first)
     return nums(rng, f"A group of {who} agreed to {what} for ${cost} and to share the cost equally. Then {k} more {'person' if k == 1 else 'people'} joined, and each share fell by ${less}. How many people " + ("were in the group after that?" if later else "were in the group at first?"), val,
                 [(F(first) if later else F(first + k), f"That is the number {'at first' if later else 'after the others joined'}."), (cost / first, "That is the share, in dollars, at first."), (cost / (first + k), "That is the share, in dollars, after the others joined."), (cost / less / k if (cost / less / k).denominator == 1 else None, "The drop in the share is a difference of two quotients, not the cost divided by the drop."), (F(k * less), "That multiplies the number of new people by the drop in each share."), (val + k if later else F(first + 2 * k), "Check the solution: the share must fall by exactly the amount given.")],
-                f"With x people at first, {cost}/x − {cost}/(x + {k}) = {less}. Multiplying by x(x + {k}) gives {cost * k:,} = {less}x(x + {k}), so x(x + {k}) = {n(cost * k / less)} and x = {first}." + (f" After {k} more joined there were {first + k}." if later else ""), whole=True)
+                f"With x people at first, {cost}/x − {cost}/(x + {k}) = {less}. Multiplying by x(x + {k}) gives {n(cost * k)} = {less}x(x + {k}), so x(x + {k}) = {n(cost * k / less)} and x = {first}." + (f" After {k} more joined there were {first + k}." if later else ""), whole=True)
 
 
 def _abs(a, b):
@@ -945,7 +942,7 @@ def qu_symmetry(rng, d):
     val = f(x)
     return nums(rng, f"The quadratic function f has a least value of {m(k)}. If f({m(h - w)}) = f({m(h + w)}) = {m(y)}, what is the value of f({m(x)})?", F(val),
                 [(F((x - h) ** 2 + k), f"The coefficient of the square is not 1: use f({m(h + w)}) = {m(y)} to find it."), (F(a * (x - h) ** 2), f"The least value, {m(k)}, has to be added."), (F(a * x * x + k), f"The vertex is at x = {m(h)}, not at x = 0."), (F(y + (y - k)), "f is not linear: the values do not rise in equal steps."), (F(a * abs(x - h) + k), f"The distance from x = {m(h)} has to be squared."), (F(a * (x - h) ** 2 - k), "Check the sign of the least value.")],
-                f"Equal values lie at equal distances from the axis of symmetry, so the vertex is at x = {m(h)}, and f(x) = a(x {sg(-h)})² {sg(k)}. From f({m(h + w)}) = {m(y)}, " + ("" if w == 1 else f"{w * w}a = {m(F(y - k))} and ") + f"a = {n(a)}. Then f({m(x)}) = {n(a)} · {(x - h) ** 2} {sg(k)} = {n(val)}.", pos=False)
+                f"Equal values lie at equal distances from the axis of symmetry, so the vertex is at x = {m(h)}, and f(x) = a{factor(-h)}² {sg(k)}. From f({m(h + w)}) = {m(y)}, " + ("" if w == 1 else f"{w * w}a = {m(F(y - k))} and ") + f"a = {n(a)}. Then f({m(x)}) = {n(a)} · {(x - h) ** 2} {sg(k)} = {n(val)}.", pos=False)
 
 
 def qu_discriminant_range(rng, d):
@@ -1357,12 +1354,12 @@ def rt_altitude_parts(rng, d):
     p1, q1 = rng.sample([p, q], 2)
     val = F((p + q) * h, 2)
     if rng.random() < 0.55:
-        return nums(rng, f"In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are {p1} and {q1} units long. What is the area of the triangle, in square units?", val,
+        return nums(rng, f"In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are {p1} and {counted(q1, 'units')} long. What is the area of the triangle, in square units?", val,
                     [(F((p + q) * h), "The area of a triangle is half of base times height."), (F(p * q, 2), "The segments are not the legs of the triangle."), (F((p + q) * F(p + q, 2), 2), "The altitude is the square root of the product of the segments, not their average."), (F(p * q * (p + q), 2), f"The altitude is √({p} · {q}), not {p} · {q}."), (F(h * q, 2), "That is the area of only one of the two parts."), (F(h * p, 2), "That is the area of only one of the two parts.")],
                     f"The altitude forms two triangles similar to each other, so {p}/h = h/{q} and h = √({p * q}) = {h}. The hypotenuse is {p} + {q} = {p + q}. The area is ½ · {p + q} · {h} = {n(val)}.", est=130)
     long = rng.random() < 0.5
     v2 = (q if long else p) * (p + q)
-    return nums(rng, f"In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are {p1} and {q1} units long. How long is the {'longer' if long else 'shorter'} leg of the triangle, in units?", v2,
+    return nums(rng, f"In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are {p1} and {counted(q1, 'units')} long. How long is the {'longer' if long else 'shorter'} leg of the triangle, in units?", v2,
                 [(p * q, "That is the altitude."), ((p if long else q) * (p + q), f"That is the {'shorter' if long else 'longer'} leg."), ((p + q) ** 2, "That is the hypotenuse."), (abs((q if long else p) ** 2 - p * q) or None, "The segment and the altitude are the legs of a small right triangle, so add their squares."), (q * q + p * p, "The two segments lie on one line; they are not the legs of a right triangle."), ((q if long else p) ** 2, "That is only the segment next to this leg.")],
                 f"The altitude squared is {p} · {q} = {p * q}. The {'longer' if long else 'shorter'} leg is the hypotenuse of a small right triangle whose legs are the altitude and the segment {q if long else p}: √({p * q} + {(q if long else p) ** 2}) = √{v2}{'' if root(v2) == f'√{v2}' else ' = ' + root(v2)}.", fmt=root, est=130)
 
@@ -1469,7 +1466,7 @@ def tf_sinusoid_fit(rng, d):
     f = lambda A, B, D: f"y = {A} cos({rate(B)}(t − {t0})) + {D}"
     b = F(1, half)
     wrong = [(f(amp, 2 * b, mid), f"From a greatest value to the next least value is half a cycle, so a full cycle takes {2 * half} {tu}, not {half}."), (f(2 * amp, b, lo), f"The amplitude is half the difference between {hi} and {lo}, and the midline is halfway between them."), (f(amp, b / 2, mid), f"A full cycle takes {2 * half} {tu}, not {4 * half}."), (f(amp, b, lo), f"The midline is halfway between {lo} and {hi}, not at the least value."), (f(2 * amp, b, mid), f"The amplitude is half the difference between {hi} and {lo}.")]       # at most two have the wrong midline, so the right one never stands alone
-    return texts(rng, f"Over time, {what} rises and falls like a cosine curve. It reaches its greatest value, {hi} {unit}, at t = {t0} {tu}, and it next reaches its least value, {lo} {unit}, at t = {t0 + half} {tu}. Which equation gives the value y, in {unit}, at time t?", f(amp, b, mid), wrong,
+    return texts(rng, f"Over time, {what} rises and falls like a cosine curve. It reaches its greatest value, {hi} {unit}, at t = {counted(t0, tu)}, and it next reaches its least value, {lo} {unit}, at t = {t0 + half} {tu}. Which equation gives the value y, in {unit}, at time t?", f(amp, b, mid), wrong,
                  f"The midline is ({hi} + {lo})/2 = {mid} and the amplitude is ({hi} − {lo})/2 = {amp}. Half a cycle takes {half} {tu}, so the period is {2 * half} and the coefficient of t is 2π/{2 * half} = {pi(b)}. The cosine starts at its greatest value, at t = {t0}.")
 
 
@@ -1579,8 +1576,8 @@ def cg_equidistant(rng, d):
     line_hit = (x1 - F(y1 * dx, dy) if on_x else y1 - F(x1 * dy, dx))
     slip = F(x2 * x2 - y2 * y2 - x1 * x1 + y1 * y1, 2 * dx) if on_x else F(y2 * y2 - x2 * x2 - y1 * y1 + x1 * x1, 2 * dy)
     P = "(p, 0)" if on_x else "(0, p)"
-    lhs = f"(p {sg(-x1)})² + ({m(y1)})²" if on_x else f"({m(x1)})² + (p {sg(-y1)})²"
-    rhs = f"(p {sg(-x2)})² + ({m(y2)})²" if on_x else f"({m(x2)})² + (p {sg(-y2)})²"
+    lhs = f"{factor(-x1, 'p')}² + ({m(y1)})²" if on_x else f"({m(x1)})² + {factor(-y1, 'p')}²"
+    rhs = f"{factor(-x2, 'p')}² + ({m(y2)})²" if on_x else f"({m(x2)})² + {factor(-y2, 'p')}²"
     return nums(rng, f"In the standard (x, y) coordinate plane, the point {P} is the same distance from A({m(x1)}, {m(y1)}) as it is from B({m(x2)}, {m(y2)}). What is the value of p?", val,
                 [(mid, f"The midpoint of AB is the same distance from A and B, but it is not on the {'x' if on_x else 'y'}-axis."), (line_hit if line_hit.denominator <= 4 else None, f"That is where the line through A and B crosses the {'x' if on_x else 'y'}-axis."), (2 * val, "One step is left: divide by 2."), (-val, "Check the signs when you expand the squares."), (other, "That is the other coordinate of the midpoint."), (slip if slip.denominator <= 4 else None, f"The squares of the {'y' if on_x else 'x'}-coordinates are added on both sides, not subtracted.")],
                 f"Set the squares of the distances equal: {lhs} = {rhs}. The p² terms cancel, which leaves {m(2 * ((x2 - x1) if on_x else (y2 - y1)))}p = {m(x2 * x2 + y2 * y2 - x1 * x1 - y1 * y1)}, so p = {n(val)}.", pos=False, est=130)
@@ -1721,7 +1718,7 @@ def pr_committee(rng, d):
     at_least = sum(F(C(a, i) * C(b, k - i), C(a + b, k)) for i in range(j, k + 1))
     return nums(rng, f"A {body} has {a} {A} and {b} {B}. A {group} of {k} is chosen at random from all {a + b}. What is the probability that the {group} has exactly {j} of the {A}?", val,
                 [(alone, "That is the probability for one particular order; the members can be drawn in several orders."), (F(j, k), f"That is the share of {A} in the {group}, not a probability."), (at_least, f"That is the probability of at least {j}, not exactly {j}."), (F(C(b, j) * C(a, k - j), C(a + b, k)), f"That is the probability for exactly {j} of the {B}."), (F(C(a, j), C(a + b, k)), f"The {k - j} other member{'s have' if k - j > 1 else ' has'} to be chosen too."), (F(a, a + b), f"That is the probability that one chosen person is one of the {A}."), (each, "The same person cannot be chosen twice, and the order does not matter.")],
-                f"There are {C(a, j)} ways to choose {j} of the {a} {A} and {C(b, k - j)} ways to choose {k - j} of the {b} {B}, so {C(a, j) * C(b, k - j)} {group}s fit. There are {C(a + b, k)} {group}s in all. The probability is {same(C(a, j) * C(b, k - j), C(a + b, k))}.", cap=F(99, 100), est=130)
+                f"There {'is' if C(a, j) == 1 else 'are'} {counted(C(a, j), 'ways')} to choose {j} of the {a} {A} and {counted(C(b, k - j), 'ways')} to choose {k - j} of the {b} {B}, so {C(a, j) * C(b, k - j)} {group}s fit. There are {C(a + b, k)} {group}s in all. The probability is {same(C(a, j) * C(b, k - j), C(a + b, k))}.", cap=F(99, 100), est=130)
 
 
 def pr_fair_game(rng, d):

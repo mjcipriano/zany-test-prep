@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "The circle shown has diameter 18. What is its area, in terms of π?",
+    "prompt": "The circle shown has diameter 110. What is its circumference, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "9π",
-        "rationale": "Area uses r²."
+        "text": "3025π",
+        "rationale": "That is the area coefficient."
       },
       {
         "id": "B",
-        "text": "324π",
-        "rationale": "Use the radius (9), not the diameter, in πr²."
+        "text": "220π",
+        "rationale": "Circumference is πd or 2πr, not 2πd."
       },
       {
         "id": "C",
-        "text": "18π",
-        "rationale": "That would be πd, which is not a formula for area."
+        "text": "110π",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "81π",
-        "rationale": "Correct."
+        "text": "55π",
+        "rationale": "Circumference is 2πr, not πr."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Radius = 18/2 = 9; area = π·9² = 81π.",
+    "correct_choice": "C",
+    "explanation": "Circumference = πd = π·110 = 110π (equivalently 2πr with r = 55).",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
@@ -48,11 +48,11 @@
         "kind": "circle",
         "caption": "Circle",
         "labels": {
-          "d": "18"
+          "d": "110"
         }
       }
     },
-    "answer_verification": "81π"
+    "answer_verification": "110π"
   },
   {
     "question_id": "sat-math-circles-hard-q02",
@@ -66,38 +66,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "A circle has an area of 576π. What is its circumference, in terms of π?",
+    "prompt": "The circumference of a circle is 16π. What is its area, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "96π",
-        "rationale": "Circumference is 2πr, not 4πr."
+        "text": "64π",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "24π",
-        "rationale": "Circumference is 2πr."
+        "text": "8π",
+        "rationale": "Area uses r²."
       },
       {
         "id": "C",
-        "text": "576π",
-        "rationale": "That is the area again."
+        "text": "256π",
+        "rationale": "Use r, not the diameter, in πr²."
       },
       {
         "id": "D",
-        "text": "48π",
-        "rationale": "Correct."
+        "text": "16π",
+        "rationale": "That is the circumference again."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "πr² = 576π → r = 24; circumference = 2π·24 = 48π.",
+    "correct_choice": "A",
+    "explanation": "2πr = 16π → r = 8; area = π·8² = 64π.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
       "family:ci_reverse"
     ],
-    "answer_verification": "48π"
+    "answer_verification": "64π"
   },
   {
     "question_id": "sat-math-circles-hard-q03",
@@ -109,33 +109,83 @@
     "lesson_id": "sat-math-circles-hard",
     "difficulty": "hard",
     "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "circumference_area",
+    "prompt": "The equation x² + y² − 16x + 18y + 96 = 0 represents a circle in the xy-plane. What is the radius of the circle?",
+    "answer": {
+      "type": "numeric",
+      "value": 7,
+      "accepted": [
+        "7"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 49,
+          "note": "That is r²; take the square root."
+        },
+        {
+          "value": 96,
+          "note": "The constant term is not the radius; complete the square."
+        },
+        {
+          "value": 14,
+          "note": "That is the diameter."
+        },
+        {
+          "value": 17,
+          "note": "Complete the square for both x and y."
+        }
+      ]
+    },
+    "explanation": "Complete the square: (x − 8)² + (y + 9)² = 64 + 81 − (96) = 49, so r = 7.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "geometry",
+      "circle",
+      "equation",
+      "grid-in",
+      "family:ty_ci_equation"
+    ],
+    "answer_verification": "r=7"
+  },
+  {
+    "question_id": "sat-math-circles-hard-q04",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_sector",
-    "prompt": "In the circle shown, the radius is 36 and the shaded sector has a central angle of 40°. What is the area of the sector, in terms of π?",
+    "prompt": "In the circle shown, the radius is 60 and the shaded sector has a central angle of 36°. What is the area of the sector, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "8π",
+        "text": "12π",
         "rationale": "That's the arc length, not the sector area."
       },
       {
         "id": "B",
-        "text": "144π",
+        "text": "360π",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1296π",
+        "text": "3600π",
         "rationale": "This is the whole circle's area, not the sector."
       },
       {
         "id": "D",
-        "text": "36π",
+        "text": "60π",
         "rationale": "Use πr² (not πr) before taking the fraction."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Sector area = (θ/360)·πr² = (40/360)·π·36² = 144π.",
+    "explanation": "Sector area = (θ/360)·πr² = (36/360)·π·60² = 360π.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -149,59 +199,13 @@
         "kind": "circle",
         "caption": "Circle",
         "labels": {
-          "r": "36",
-          "angle": "40°"
+          "r": "60",
+          "angle": "36°"
         },
-        "sector": 40
+        "sector": 36
       }
     },
-    "answer_verification": "144π"
-  },
-  {
-    "question_id": "sat-math-circles-hard-q04",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "circumference_area",
-    "prompt": "The equation x² + y² − 14x + 16y − 31 = 0 represents a circle in the xy-plane. What is the radius of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "Complete the square for both x and y."
-      },
-      {
-        "id": "B",
-        "text": "144",
-        "rationale": "That is r²; take the square root."
-      },
-      {
-        "id": "C",
-        "text": "31",
-        "rationale": "The constant term is not the radius; complete the square."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Complete the square: (x − 7)² + (y + 8)² = 49 + 64 − (−31) = 144, so r = 12.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "geometry",
-      "circle",
-      "equation",
-      "family:ci_equation"
-    ],
-    "answer_verification": "r=12"
+    "answer_verification": "360π"
   },
   {
     "question_id": "sat-math-circles-hard-q05",
@@ -213,41 +217,41 @@
     "lesson_id": "sat-math-circles-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "circumference_area",
-    "prompt": "A circle has radius 96. From an external point P, the two tangent segments to the circle each have length 28. What is the perimeter of the quadrilateral formed by P, the two points of tangency, and the center of the circle?",
+    "prompt": "The equation x² + y² − 18x − 10y + 90 = 0 represents a circle in the xy-plane. What is the radius of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "448",
-        "rationale": "Diagonals are not part of the perimeter."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "224",
-        "rationale": "The distance from P to the center is a diagonal, not a side."
+        "text": "16",
+        "rationale": "That is r²; take the square root."
       },
       {
         "id": "C",
-        "text": "56",
-        "rationale": "Include the two radii."
+        "text": "90",
+        "rationale": "The constant term is not the radius; complete the square."
       },
       {
         "id": "D",
-        "text": "248",
-        "rationale": "Correct."
+        "text": "14",
+        "rationale": "Complete the square for both x and y."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The quadrilateral has two radii (96 each) and two tangent segments (28 each): perimeter 2·96 + 2·28 = 248.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "Complete the square: (x − 9)² + (y − 5)² = 81 + 25 − (90) = 16, so r = 4.",
+    "estimated_time_seconds": 110,
     "tags": [
       "geometry",
       "circle",
-      "tangent",
-      "family:ci_tangent"
+      "equation",
+      "family:ci_equation"
     ],
-    "answer_verification": "triple 96,28,100"
+    "answer_verification": "r=4"
   },
   {
     "question_id": "sat-math-circles-hard-q06",
@@ -260,40 +264,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "In a circle, an inscribed angle measures 66°. What is the measure of the central angle that intercepts the same arc?",
+    "subskill": "circumference_area",
+    "prompt": "Two tangent segments from a point P to a circle with center O each have length 48, and the circle's radius is 14. What is the perimeter of the kite with vertices P, O, and the two points of tangency?",
     "choices": [
       {
         "id": "A",
-        "text": "114",
-        "rationale": "They are not supplementary."
+        "text": "224",
+        "rationale": "Diagonals are not part of the perimeter."
       },
       {
         "id": "B",
-        "text": "66",
-        "rationale": "The central angle is twice the inscribed angle."
+        "text": "112",
+        "rationale": "The distance from P to the center is a diagonal, not a side."
       },
       {
         "id": "C",
-        "text": "132",
+        "text": "124",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "33",
-        "rationale": "Double, don't halve."
+        "text": "96",
+        "rationale": "Include the two radii."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The central angle is twice the inscribed angle on the same arc: 2·66 = 132°.",
-    "estimated_time_seconds": 85,
+    "explanation": "The quadrilateral has two radii (14 each) and two tangent segments (48 each): perimeter 2·14 + 2·48 = 124.",
+    "estimated_time_seconds": 100,
     "tags": [
       "geometry",
       "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
+      "tangent",
+      "family:ci_tangent"
     ],
-    "answer_verification": "val=132"
+    "answer_verification": "triple 14,48,50"
   },
   {
     "question_id": "sat-math-circles-hard-q07",
@@ -307,39 +311,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_sector",
-    "prompt": "In a circle of radius 34, a 90° sector is drawn and the triangle formed by the two radii and the chord is shaded. What is the area of the part of the sector that is NOT shaded, in terms of π?",
+    "prompt": "In a circle, an inscribed angle measures 60°. What is the measure of the central angle that intercepts the same arc?",
     "choices": [
       {
         "id": "A",
-        "text": "1156π − 578",
-        "rationale": "A quarter circle has area ¼πR²."
+        "text": "120",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "289π − 1156",
-        "rationale": "The triangle's area is ½·R·R, not R²."
+        "text": "240",
+        "rationale": "That is the reflex angle / rest of the circle."
       },
       {
         "id": "C",
-        "text": "578 − 289π",
-        "rationale": "Subtract the triangle from the sector, not the reverse."
+        "text": "60",
+        "rationale": "The central angle is twice the inscribed angle."
       },
       {
         "id": "D",
-        "text": "289π − 578",
-        "rationale": "Correct."
+        "text": "30",
+        "rationale": "Double, don't halve."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Quarter circle ¼π·34² = 289π; triangle ½·34·34 = 578; region = 289π − 578.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "The central angle is twice the inscribed angle on the same arc: 2·60 = 120°.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "segment",
-      "family:ci_ring"
+      "inscribed",
+      "family:ci_inscribed_angle"
     ],
-    "answer_verification": "289π − 578"
+    "answer_verification": "val=120"
   },
   {
     "question_id": "sat-math-circles-hard-q08",
@@ -351,49 +355,43 @@
     "lesson_id": "sat-math-circles-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "circumference_area",
-    "prompt": "The circle shown has diameter 22. What is its area, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11π",
-        "rationale": "Area uses r²."
-      },
-      {
-        "id": "B",
-        "text": "484π",
-        "rationale": "Use the radius (11), not the diameter, in πr²."
-      },
-      {
-        "id": "C",
-        "text": "121π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "22π",
-        "rationale": "That would be πd, which is not a formula for area."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Radius = 22/2 = 11; area = π·11² = 121π.",
-    "estimated_time_seconds": 80,
+    "prompt": "A circle has an area of 1444π. Its circumference can be written as kπ, where k is a constant. What is the value of k?",
+    "answer": {
+      "type": "numeric",
+      "value": 76,
+      "accepted": [
+        "76"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 38,
+          "note": "Circumference is 2πr."
+        },
+        {
+          "value": 152,
+          "note": "Circumference is 2πr, not 4πr."
+        },
+        {
+          "value": 2888,
+          "note": "Find r = √1444 first."
+        },
+        {
+          "value": 1444,
+          "note": "That is the area again."
+        }
+      ]
+    },
+    "explanation": "πr² = 1444π → r = 38; circumference = 2π·38 = 76π. So k = 76.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "family:ci_basic"
+      "grid-in",
+      "family:ty_ci_reverse"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "d": "22"
-        }
-      }
-    },
-    "answer_verification": "121π"
+    "answer_verification": "76π"
   }
 ]

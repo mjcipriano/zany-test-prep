@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "In the expansion of (4x + 6)(5x + 4), what is the coefficient of x?",
+    "prompt": "In the expansion of (2x + 8)(x + 7), what is the constant term?",
     "choices": [
       {
         "id": "A",
-        "text": "46",
-        "rationale": "Correct."
+        "text": "15",
+        "rationale": "Multiply the constants; don't add them."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "This includes only one of the two x-terms."
+        "text": "2",
+        "rationale": "This is the coefficient of x², not the constant."
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "This is the constant term, not the x coefficient."
+        "text": "56",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "This is the coefficient of x², not x."
+        "text": "22",
+        "rationale": "This is the coefficient of x, not the constant."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Using FOIL, the x-terms are 4x·(4) and (6)·5x, giving (16) + (30) = 46.",
+    "correct_choice": "C",
+    "explanation": "The constant term is (8)·(7) = 56.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "foil",
       "family:poly_expand"
     ],
-    "answer_verification": "x2=20,x=46,c=24"
+    "answer_verification": "x2=2,x=22,c=56"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q02",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (7x² + x + 6) − (2x² − 6x + 2)?",
+    "prompt": "Which of the following is equivalent to (8x² − 8x + 9) − (6x² + x − 9)?",
     "choices": [
       {
         "id": "A",
-        "text": "5x² + 7x + 4",
+        "text": "2x² − 9x + 18",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−5x² − 7x − 4",
-        "rationale": "This subtracts in the wrong order."
+        "text": "14x² − 7x",
+        "rationale": "This adds instead of subtracting."
       },
       {
         "id": "C",
-        "text": "5x² − 5x + 8",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "−2x² + 9x − 18",
+        "rationale": "This subtracts in the wrong order."
       },
       {
         "id": "D",
-        "text": "9x² − 5x + 8",
-        "rationale": "This adds instead of subtracting."
+        "text": "2x² − 7x",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 5x² + 7x + 4.",
+    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 2x² − 9x + 18.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "add-subtract",
       "family:poly_add_sub"
     ],
-    "answer_verification": "result [5, 7, 4]"
+    "answer_verification": "result [2, -9, 18]"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q03",
@@ -99,40 +99,44 @@
     "lesson_id": "psat89-math-polynomials-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 6x² + 15x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3(2x + 5)",
-        "rationale": "x is also a common factor of both terms."
-      },
-      {
-        "id": "B",
-        "text": "3x(2x + 5)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3x(2x − 5)",
-        "rationale": "Check the sign of the second term."
-      },
-      {
-        "id": "D",
-        "text": "x(6x + 15)",
-        "rationale": "Factor out the common numerical factor 3 as well."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Both terms share the factor 3x: 6x² + 15x = 3x(2x + 5).",
-    "estimated_time_seconds": 85,
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "If (2x + 1)(2x + 8) is written in the form px² + qx + r, what is the value of q?",
+    "answer": {
+      "type": "numeric",
+      "value": 18,
+      "accepted": [
+        "18"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 14,
+          "note": "Add the Outer and Inner products; don't subtract."
+        },
+        {
+          "value": 16,
+          "note": "This includes only one of the two x-terms."
+        },
+        {
+          "value": 4,
+          "note": "This is the coefficient of x², not x."
+        },
+        {
+          "value": 8,
+          "note": "This is the constant term, not the x coefficient."
+        }
+      ]
+    },
+    "explanation": "Using FOIL, the x-terms are 2x·(8) and (1)·2x, giving (16) + (2) = 18.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "foil",
+      "grid-in",
+      "family:ty_poly_expand"
     ],
-    "answer_verification": "factor 3x(2x + 5)"
+    "answer_verification": "x2=4,x=18,c=8"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q04",
@@ -145,39 +149,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "If x = 2, what is the value of (3x + 5)²?",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 4x² − 49?",
     "choices": [
       {
         "id": "A",
-        "text": "61",
-        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+        "text": "(4x + 7)",
+        "rationale": "Take the square root of the leading coefficient as well."
       },
       {
         "id": "B",
-        "text": "121",
-        "rationale": "Correct."
+        "text": "(2x + 49)",
+        "rationale": "Take the square root of 49, which is 7."
       },
       {
         "id": "C",
-        "text": "22",
-        "rationale": "Square the value; don't double it."
+        "text": "(2x + 7)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-121",
-        "rationale": "A square is never negative."
+        "text": "(2x + 14)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √49 = 7."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "3·2 + 5 = 11, and (11)² = 121.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "4x² − 49 is a difference of squares: (2x + 7)(2x − 7).",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "factoring",
+      "family:poly_factor"
     ],
-    "answer_verification": "val=121"
+    "answer_verification": "factor (2x + 7)"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q05",
@@ -191,38 +195,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (36x² + 12x) ÷ 6x?",
+    "prompt": "What is the value of 3x² − 3x − 5 when x = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "6x + 2",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "B",
-        "text": "6x² + 2x",
-        "rationale": "Divide each term by x as well: the degree drops by 1."
+        "text": "1",
+        "rationale": "Arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "36x + 2",
-        "rationale": "Divide every term by 6x."
+        "text": "−1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "6x + 12",
-        "rationale": "Divide the second term by 6 too."
+        "text": "−5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Divide term by term: 36x²/6x = 6x and 12x/6x = 2: 6x + 2.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Substitute: 3(0)² − 3(0) − 5 = 0 + 0 − 5 = −5.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "evaluate",
+      "family:poly_evaluate"
     ],
-    "answer_verification": "6x + 2"
+    "answer_verification": "val=-5"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q06",
@@ -236,38 +240,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² − 4x − 45) ÷ (x − 9) for x ≠ 9?",
+    "prompt": "Which of the following is equivalent to (7x + 8)²?",
     "choices": [
       {
         "id": "A",
-        "text": "x − 4",
-        "rationale": "Factor the trinomial; the quotient is the other factor."
+        "text": "49x² + 56x + 64",
+        "rationale": "The middle term is 2·p·q, not p·q."
       },
       {
         "id": "B",
-        "text": "x − 5",
-        "rationale": "Check the sign: the other factor's root is −5."
+        "text": "49x² + 112x − 64",
+        "rationale": "The last term is q², which is positive."
       },
       {
         "id": "C",
-        "text": "x + 5",
+        "text": "49x² + 112x + 64",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x − 9",
-        "rationale": "That is the divisor itself."
+        "text": "49x² + 64",
+        "rationale": "(p + q)² has a middle term 2pq."
       }
     ],
     "correct_choice": "C",
-    "explanation": "x² − 4x − 45 = (x − 9)(x + 5), so dividing by (x − 9) leaves x + 5.",
+    "explanation": "(7x + 8)² = (7x + 8)(7x + 8) = 49x² + 112x + 64.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "square",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "x + 5"
+    "answer_verification": "49x² + 112x + 64"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q07",
@@ -281,38 +285,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "In the expansion of (3x + 8)(4x + 6), what is the coefficient of x?",
+    "prompt": "In the expansion of (5x + 6)(x + 6), what is the constant term?",
     "choices": [
       {
         "id": "A",
         "text": "12",
-        "rationale": "This is the coefficient of x², not x."
+        "rationale": "Multiply the constants; don't add them."
       },
       {
         "id": "B",
-        "text": "50",
+        "text": "36",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "48",
-        "rationale": "This is the constant term, not the x coefficient."
+        "text": "5",
+        "rationale": "This is the coefficient of x², not the constant."
       },
       {
         "id": "D",
-        "text": "18",
-        "rationale": "This includes only one of the two x-terms."
+        "text": "−36",
+        "rationale": "Check the signs of the two constants."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Using FOIL, the x-terms are 3x·(6) and (8)·4x, giving (18) + (32) = 50.",
+    "explanation": "The constant term is (6)·(6) = 36.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "foil",
       "family:poly_expand"
     ],
-    "answer_verification": "x2=12,x=50,c=48"
+    "answer_verification": "x2=5,x=36,c=36"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q08",
@@ -324,40 +328,40 @@
     "lesson_id": "psat89-math-polynomials-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (4x − 4)(7x + 4), what is the coefficient of x²?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "28",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-12",
-        "rationale": "This is the coefficient of x, not x²."
-      },
-      {
-        "id": "C",
-        "text": "11",
-        "rationale": "Multiply the leading coefficients; don't add them."
-      },
-      {
-        "id": "D",
-        "text": "-16",
-        "rationale": "This is the constant term, not the x² coefficient."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The x² term is 4x·7x = 28x².",
+    "question_type": "student_produced",
+    "subskill": "factoring",
+    "prompt": "The expression x² − 7x − 8 is equivalent to (x − 8)(x + p), where p is a constant. What is the value of p?",
+    "answer": {
+      "type": "numeric",
+      "value": 1,
+      "accepted": [
+        "1"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -1,
+          "note": "With this sign the product of the constants would be 8."
+        },
+        {
+          "value": -7,
+          "note": "This is the coefficient of x, the sum of the two constants."
+        },
+        {
+          "value": -8,
+          "note": "This is the constant term, the product of the two constants."
+        }
+      ]
+    },
+    "explanation": "The constants multiply to −8, so −8 · p = −8 and p = 1. Check the middle term: −8 + 1 = −7.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "factoring",
+      "grid-in",
+      "family:ty_poly_combine"
     ],
-    "answer_verification": "x2=28,x=-12,c=-16"
+    "answer_verification": "answer=1"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q09",
@@ -370,39 +374,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 35x² + 20x?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (3x² + 5x + 5) + (x² + 9x + 9)?",
     "choices": [
       {
         "id": "A",
-        "text": "5(7x + 4)",
-        "rationale": "x is also a common factor of both terms."
+        "text": "2x² − 4x − 4",
+        "rationale": "This subtracts instead of adding."
       },
       {
         "id": "B",
-        "text": "5x(7x − 4)",
-        "rationale": "Check the sign of the second term."
-      },
-      {
-        "id": "C",
-        "text": "5x(7x + 4)",
+        "text": "4x² + 14x + 14",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "3x² + 14x + 14",
+        "rationale": "Like terms add; coefficients aren't multiplied."
+      },
+      {
         "id": "D",
-        "text": "x(35x + 20)",
-        "rationale": "Factor out the common numerical factor 5 as well."
+        "text": "4x² + 14x + 45",
+        "rationale": "Constants add; they aren't multiplied."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Both terms share the factor 5x: 35x² + 20x = 5x(7x + 4).",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Add like terms: (3 + 1)x² + (5 + 9)x + (5 + 9) = 4x² + 14x + 14.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "factor 5x(7x + 4)"
+    "answer_verification": "result [4, 14, 14]"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q10",
@@ -416,38 +420,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² − 64?",
+    "prompt": "Which of the following is a factor of 4x² − 144?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 8)²",
-        "rationale": "A difference of squares has two different factors, not a square."
+        "text": "(4x + 12)",
+        "rationale": "Take the square root of the leading coefficient as well."
       },
       {
         "id": "B",
-        "text": "(x + 64)",
-        "rationale": "Take the square root of 64, which is 8."
-      },
-      {
-        "id": "C",
-        "text": "(x + 8)",
+        "text": "(2x + 12)",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "(2x + 24)",
+        "rationale": "a² − b² = (a + b)(a − b); b is √144 = 12."
+      },
+      {
         "id": "D",
-        "text": "(x + 16)",
-        "rationale": "a² − b² = (a + b)(a − b); b is √64 = 8."
+        "text": "(2x + 144)",
+        "rationale": "Take the square root of 144, which is 12."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x² − 64 is a difference of squares: (x + 8)(x − 8).",
+    "correct_choice": "B",
+    "explanation": "4x² − 144 is a difference of squares: (2x + 12)(2x − 12).",
     "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
       "factoring",
       "family:poly_factor"
     ],
-    "answer_verification": "factor (x + 8)"
+    "answer_verification": "factor (2x + 12)"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q11",
@@ -459,40 +463,39 @@
     "lesson_id": "psat89-math-polynomials-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (18x² + 6x) ÷ 3x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6x + 6",
-        "rationale": "Divide the second term by 3 too."
-      },
-      {
-        "id": "B",
-        "text": "18x + 2",
-        "rationale": "Divide every term by 3x."
-      },
-      {
-        "id": "C",
-        "text": "6x² + 2x",
-        "rationale": "Divide each term by x as well: the degree drops by 1."
-      },
-      {
-        "id": "D",
-        "text": "6x + 2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Divide term by term: 18x²/3x = 6x and 6x/3x = 2: 6x + 2.",
-    "estimated_time_seconds": 80,
+    "prompt": "The expression (6x² + 5x + 9) − (4x² − 4x − 4) is equivalent to ax² + bx + c, where a, b, and c are constants. What is the value of b?",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "accepted": [
+        "9"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1,
+          "note": "The minus sign applies to every term in the second parentheses."
+        },
+        {
+          "value": 13,
+          "note": "This is the value of c."
+        },
+        {
+          "value": 2,
+          "note": "This is the value of a."
+        }
+      ]
+    },
+    "explanation": "Subtract like terms: the x-terms give 5 − (−4) = 9.",
+    "estimated_time_seconds": 70,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "grid-in",
+      "family:ty_poly_combine"
     ],
-    "answer_verification": "6x + 2"
+    "answer_verification": "answer=9"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q12",
@@ -506,38 +509,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (7x + 5)²?",
+    "prompt": "If x = 6, what is the value of (4x + 6)²?",
     "choices": [
       {
         "id": "A",
-        "text": "49x² + 25",
-        "rationale": "(p + q)² has a middle term 2pq."
+        "text": "612",
+        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
       },
       {
         "id": "B",
-        "text": "49x² + 70x − 25",
-        "rationale": "The last term is q², which is positive."
+        "text": "900",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "49x² + 35x + 25",
-        "rationale": "The middle term is 2·p·q, not p·q."
+        "text": "60",
+        "rationale": "Square the value; don't double it."
       },
       {
         "id": "D",
-        "text": "49x² + 70x + 25",
-        "rationale": "Correct."
+        "text": "−900",
+        "rationale": "A square is never negative."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "(7x + 5)² = (7x + 5)(7x + 5) = 49x² + 70x + 25.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "4(6) + 6 = 30, and (30)² = 900.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "square",
-      "family:poly_product_coeff"
+      "evaluate",
+      "family:poly_evaluate"
     ],
-    "answer_verification": "49x² + 70x + 25"
+    "answer_verification": "val=900"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q13",
@@ -550,39 +553,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (6x + 4)(5x + 3), what is the coefficient of x?",
+    "subskill": "factoring",
+    "prompt": "What are the zeros of the function f(x) = (x + 1)(x + 2)?",
     "choices": [
       {
         "id": "A",
-        "text": "38",
-        "rationale": "Correct."
+        "text": "x = −3",
+        "rationale": "That is the sum of the zeros, not a zero."
       },
       {
         "id": "B",
-        "text": "18",
-        "rationale": "This includes only one of the two x-terms."
+        "text": "x = 2 and x = 1",
+        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "This is the constant term, not the x coefficient."
+        "text": "x = −2 and x = −1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "This is the coefficient of x², not x."
+        "text": "x = −1 only",
+        "rationale": "Both factors give a zero."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Using FOIL, the x-terms are 6x·(3) and (4)·5x, giving (18) + (20) = 38.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Set each factor to 0: x = −1 or x = −2.",
+    "estimated_time_seconds": 70,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "zeros",
+      "family:poly_zeros"
     ],
-    "answer_verification": "x2=30,x=38,c=12"
+    "answer_verification": "x = −2 and x = −1"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q14",
@@ -595,39 +598,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What is the sum of the zeros of the function f(x) = (x − 5)(x − 8)(x + 2)?",
+    "subskill": "operations",
+    "prompt": "If (2x + 3)(6x + 3) is written in the form px² + qx + r, what is the value of q?",
     "choices": [
       {
         "id": "A",
-        "text": "-80",
-        "rationale": "That is the product of the zeros."
-      },
-      {
-        "id": "B",
-        "text": "-11",
-        "rationale": "The zeros are r, not −r, for factors x − r."
-      },
-      {
-        "id": "C",
-        "text": "11",
+        "text": "24",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "9",
+        "rationale": "This is the constant term, not the x coefficient."
+      },
+      {
+        "id": "C",
+        "text": "12",
+        "rationale": "This is the coefficient of x², not x."
+      },
+      {
         "id": "D",
-        "text": "13",
-        "rationale": "Include all three zeros."
+        "text": "6",
+        "rationale": "This includes only one of the two x-terms."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The zeros are 5, 8, −2; their sum is 11.",
+    "correct_choice": "A",
+    "explanation": "Using FOIL, the x-terms are 2x·(3) and (3)·6x, giving (6) + (18) = 24.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "foil",
+      "family:poly_expand"
     ],
-    "answer_verification": "val=11"
+    "answer_verification": "x2=12,x=24,c=9"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q15",
@@ -640,39 +643,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 30x² − 54x?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (6x² + 5x + 7) + (6x² + 4x + 7)?",
     "choices": [
       {
         "id": "A",
-        "text": "6x(5x − 9)",
-        "rationale": "Correct."
+        "text": "36x² + 9x + 14",
+        "rationale": "Like terms add; coefficients aren't multiplied."
       },
       {
         "id": "B",
-        "text": "6(5x − 9)",
-        "rationale": "x is also a common factor of both terms."
+        "text": "12x² + 9x + 14",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "x(30x − 54)",
-        "rationale": "Factor out the common numerical factor 6 as well."
+        "text": "12x² + 9x + 49",
+        "rationale": "Constants add; they aren't multiplied."
       },
       {
         "id": "D",
-        "text": "6x(5x + 9)",
-        "rationale": "Check the sign of the second term."
+        "text": "x",
+        "rationale": "This subtracts instead of adding."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Both terms share the factor 6x: 30x² − 54x = 6x(5x − 9).",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Add like terms: (6 + 6)x² + (5 + 4)x + (7 + 7) = 12x² + 9x + 14.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "factor 6x(5x − 9)"
+    "answer_verification": "result [12, 9, 14]"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q16",
@@ -684,40 +687,40 @@
     "lesson_id": "psat89-math-polynomials-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (8x² + 5x + 6) − (9x² − x + 3)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x² − 6x − 3",
-        "rationale": "This subtracts in the wrong order."
-      },
-      {
-        "id": "B",
-        "text": "17x² + 4x + 9",
-        "rationale": "This adds instead of subtracting."
-      },
-      {
-        "id": "C",
-        "text": "−x² + 4x + 9",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
-      },
-      {
-        "id": "D",
-        "text": "−x² + 6x + 3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −x² + 6x + 3.",
-    "estimated_time_seconds": 80,
+    "question_type": "student_produced",
+    "subskill": "factoring",
+    "prompt": "The expression x − 3 is a factor of x² + bx − 15, where b is a constant. What is the value of b?",
+    "answer": {
+      "type": "numeric",
+      "value": 2,
+      "accepted": [
+        "2"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 5,
+          "note": "This is the constant in the other factor. Add the two constants to get b."
+        },
+        {
+          "value": -2,
+          "note": "Check the signs of the two constants."
+        },
+        {
+          "value": -8,
+          "note": "Add the two constants; do not subtract."
+        }
+      ]
+    },
+    "explanation": "The other factor must be x + 5, because −3 · 5 = −15. Then b = −3 + 5 = 2.",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "factoring",
+      "grid-in",
+      "family:ty_poly_combine"
     ],
-    "answer_verification": "result [-1, 6, 3]"
+    "answer_verification": "answer=2"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q17",
@@ -730,39 +733,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (12x² + 54x) ÷ 6x?",
+    "subskill": "factoring",
+    "prompt": "Which of the following is the completely factored form of 18x² + 3x?",
     "choices": [
       {
         "id": "A",
-        "text": "2x + 9",
+        "text": "3x(6x + 1)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2x² + 9x",
-        "rationale": "Divide each term by x as well: the degree drops by 1."
+        "text": "3x(6x − 1)",
+        "rationale": "Check the sign of the second term."
       },
       {
         "id": "C",
-        "text": "12x + 9",
-        "rationale": "Divide every term by 6x."
+        "text": "x(18x + 3)",
+        "rationale": "Factor out the common numerical factor 3 as well."
       },
       {
         "id": "D",
-        "text": "2x + 54",
-        "rationale": "Divide the second term by 6 too."
+        "text": "3(6x + 1)",
+        "rationale": "x is also a common factor of both terms."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Divide term by term: 12x²/6x = 2x and 54x/6x = 9: 2x + 9.",
-    "estimated_time_seconds": 80,
+    "explanation": "Both terms share the factor 3x: 18x² + 3x = 3x(6x + 1).",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "factoring",
+      "family:poly_factor"
     ],
-    "answer_verification": "2x + 9"
+    "answer_verification": "factor 3x(6x + 1)"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q18",
@@ -776,38 +779,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "If x = 5, what is the value of (3x + 6)²?",
+    "prompt": "If x = 3, what is the value of (3x − 3)²?",
     "choices": [
       {
         "id": "A",
-        "text": "42",
-        "rationale": "Square the value; don't double it."
+        "text": "6",
+        "rationale": "Don't forget to square."
       },
       {
         "id": "B",
-        "text": "261",
-        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
-      },
-      {
-        "id": "C",
-        "text": "441",
+        "text": "36",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "12",
+        "rationale": "Square the value; don't double it."
+      },
+      {
         "id": "D",
-        "text": "-441",
+        "text": "−36",
         "rationale": "A square is never negative."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "3·5 + 6 = 21, and (21)² = 441.",
+    "correct_choice": "B",
+    "explanation": "3(3) − 3 = 6, and (6)² = 36.",
     "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
       "evaluate",
       "family:poly_evaluate"
     ],
-    "answer_verification": "val=441"
+    "answer_verification": "val=36"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q19",
@@ -819,40 +822,40 @@
     "lesson_id": "psat89-math-polynomials-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "In the expansion of (3x + 9)(3x + 6), what is the constant term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "Multiply the constants; don't add them."
-      },
-      {
-        "id": "B",
-        "text": "54",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "45",
-        "rationale": "This is the coefficient of x, not the constant."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "This is the coefficient of x², not the constant."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The constant term is (9)·(6) = 54.",
-    "estimated_time_seconds": 80,
+    "prompt": "What is the value of 4x² + 5x − 2 when x = −3?",
+    "answer": {
+      "type": "numeric",
+      "value": 19,
+      "accepted": [
+        "19"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 49,
+          "note": "Check the sign of the x-term."
+        },
+        {
+          "value": -53,
+          "note": "A squared negative is positive."
+        },
+        {
+          "value": -29,
+          "note": "x² means square x before multiplying by 4."
+        }
+      ]
+    },
+    "explanation": "Substitute: 4(−3)² + 5(−3) − 2 = 36 − 15 − 2 = 19.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "evaluate",
+      "grid-in",
+      "family:ty_poly_evaluate"
     ],
-    "answer_verification": "x2=9,x=45,c=54"
+    "answer_verification": "val=19"
   },
   {
     "question_id": "psat89-math-polynomials-medium-q20",
@@ -866,37 +869,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² + 11x + 24) ÷ (x + 8) for x ≠ −8?",
+    "prompt": "Which of the following is equivalent to (6x − 1)²?",
     "choices": [
       {
         "id": "A",
-        "text": "x − 3",
-        "rationale": "Check the sign: the other factor's root is −3."
+        "text": "36x² + 1",
+        "rationale": "(p + q)² has a middle term 2pq."
       },
       {
         "id": "B",
-        "text": "x + 11",
-        "rationale": "Factor the trinomial; the quotient is the other factor."
-      },
-      {
-        "id": "C",
-        "text": "x + 3",
+        "text": "36x² − 12x + 1",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "36x² − 12x − 1",
+        "rationale": "The last term is q², which is positive."
+      },
+      {
         "id": "D",
-        "text": "x + 8",
-        "rationale": "That is the divisor itself."
+        "text": "36x² − 6x + 1",
+        "rationale": "The middle term is 2·p·q, not p·q."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x² + 11x + 24 = (x + 8)(x + 3), so dividing by (x + 8) leaves x + 3.",
+    "correct_choice": "B",
+    "explanation": "(6x − 1)² = (6x − 1)(6x − 1) = 36x² − 12x + 1.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "square",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "x + 3"
+    "answer_verification": "36x² − 12x + 1"
   }
 ]

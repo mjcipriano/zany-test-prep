@@ -7,6 +7,7 @@ import math
 
 from .ap_core import F, coef, m, nz, num, pi, pick, poly, sg, sup, table, table_of, text
 from .calc_gen import ekx
+from .util import joined, term
 
 DIV = "The integral diverges."
 
@@ -75,15 +76,15 @@ def bi_partial(rng, d):
 
         def co(v):
             # a whole coefficient is written bare, so that "(6)·ln" and "6·ln" cannot both appear
-            return m(v) if v.denominator == 1 else f"({m(v)})"
+            return ("" if v == 1 else "−" if v == -1 else m(v) + "·") if v.denominator == 1 else f"({m(v)})·"
         return text(rng, f"Which is the indefinite integral of {c}/({den}) with respect to x?",
-                    f"{co(k)}·ln|(x {sg(-a)})/(x {sg(-b)})| + C",
-                    [(f"{co(k)}·ln|(x {sg(-a)})(x {sg(-b)})| + C", "The two logarithms have opposite signs, giving a quotient."),
-                     (f"{c}·ln|{den}| + C", "Decompose into partial fractions before integrating."),
-                     (f"{co(-k)}·ln|(x {sg(-a)})/(x {sg(-b)})| + C", "Check which factor carries the positive coefficient."),
+                    f"{co(k)}ln|(x {sg(-a)})/(x {sg(-b)})| + C",
+                    [(f"{co(k)}ln|(x {sg(-a)})(x {sg(-b)})| + C", "The two logarithms have opposite signs, giving a quotient."),
+                     (f"{co(F(c))}ln|{den}| + C", "Decompose into partial fractions before integrating."),
+                     (f"{co(-k)}ln|(x {sg(-a)})/(x {sg(-b)})| + C", "Check which factor carries the positive coefficient."),
                      (f"−{c}/({den})² + C", "This is not a power-rule integral.")],
                     sub="partial_fractions", tags=["partial-fractions"],
-                    why=f"The integrand is ({m(k)})(1/(x {sg(-a)}) − 1/(x {sg(-b)})); integrating gives a "
+                    why=f"The integrand is {'' if k == 1 else f'({m(k)})'}(1/(x {sg(-a)}) − 1/(x {sg(-b)})); integrating gives a "
                         f"difference of logarithms.")
     p = rng.randint(1, 9)
     top, bot = (p + 1) ** 2, p * (p + 2)
@@ -207,17 +208,17 @@ def pp_slope(rng, d):
         a = rng.choice([v for v in range(-4, 5) if abs(v) != c])
         right = f"t = −{c} and t = {c}" if kind == "horizontal" else f"t = {m(a)}"
         other = f"t = {m(a)}" if kind == "horizontal" else f"t = −{c} and t = {c}"
-        return text(rng, f"A curve is defined by x(t) = t² {sg(-2 * a)}t and y(t) = t³ − {3 * c * c}t. For which "
+        return text(rng, f"A curve is defined by x(t) = {joined('t²', term(-2 * a, 't'))} and y(t) = t³ − {3 * c * c}t. For which "
                          f"values of t does the curve have a {kind} tangent line?", right,
                     [(other, f"There the tangent is {'vertical' if kind == 'horizontal' else 'horizontal'}."),
                      ("t = 0", "Solve dy/dt = 0 or dx/dt = 0, as required."), (f"t = {c} only", "The quadratic 3t² − 3c² has two zeros."),
                      (f"t = {m(2 * a)}", "dx/dt = 2t − 2a.")],
                     sub="parametric_derivatives", tags=["parametric"],
-                    why=f"dx/dt = 2t {sg(-2 * a)} and dy/dt = 3t² − {3 * c * c}. A horizontal tangent needs dy/dt = 0 "
+                    why=f"dx/dt = {joined('2t', m(-2 * a))} and dy/dt = 3t² − {3 * c * c}. A horizontal tangent needs dy/dt = 0 "
                         f"(t = ±{c}); a vertical tangent needs dx/dt = 0 (t = {m(a)}).")
     while 2 * t + a == 0:
         a += 1
-    xs, ys = (f"t² {sg(a)}t", f"{coef(b, 't')}") if d == "easy" else (f"t² {sg(a)}t", f"t³ {sg(b)}t")
+    xs, ys = (f"{joined('t²', term(a, 't'))}", f"{coef(b, 't')}") if d == "easy" else (f"{joined('t²', term(a, 't'))}", f"{joined('t³', term(b, 't'))}")
     dy = b if d == "easy" else 3 * t * t + b
     val = F(dy, 2 * t + a)
     return num(rng, f"A curve is defined by x(t) = {xs} and y(t) = {ys}. What is dy/dx at t = {t}?", val,
@@ -278,17 +279,17 @@ def pp_polar_area(rng, d):
                     why=f"r = {2 * a}{fn} θ is a circle of diameter {2 * a} (radius {a}), so its area is {pi(a * a)}.")
     if rng.random() < 0.5:
         v = F(a * a, 8)
-        return text(rng, f"What is the area of one petal of the polar curve r = {a}sin(2θ)?", pi(v),
+        return text(rng, f"What is the area of one petal of the polar curve r = {coef(a, 'sin(2θ)')}?", pi(v),
                     [(pi(F(a * a, 4)), "One petal spans 0 ≤ θ ≤ π/2, and sin² averages 1/2."), (pi(F(a * a, 2)), "That is the area of all four petals."),
                      (pi(F(a * a, 16)), "Integrate over the whole petal."), (pi(a * a), "That is the circle that contains the rose.")],
                     sub="polar_area", tags=["polar"],
-                    why=f"(1/2)∫{a * a}sin²(2θ) dθ from 0 to π/2 = (1/2)({a * a})(π/4) = {pi(v)}.")
+                    why=f"(1/2)∫{coef(a * a, 'sin²(2θ)')} dθ from 0 to π/2 = (1/2)({a * a})(π/4) = {pi(v)}.")
     v = F(3 * a * a, 2)
-    return text(rng, f"What is the area enclosed by the cardioid r = {a}(1 + cos θ)?", pi(v),
+    return text(rng, f"What is the area enclosed by the cardioid r = {coef(a, '(1 + cos θ)')}?", pi(v),
                 [(pi(a * a), "The cross term integrates to 0, but cos² contributes π."), (pi(3 * a * a), "Keep the factor of 1/2 from the area formula."),
                  (pi(2 * a * a), "Expand (1 + cos θ)² and integrate each term."), (pi(F(a * a, 2)), "Integrate over the full interval 0 to 2π.")],
                 sub="polar_area", tags=["polar"],
-                why=f"(1/2)∫{a * a}(1 + 2cos θ + cos² θ) dθ from 0 to 2π = (1/2)({a * a})(2π + 0 + π) = {pi(v)}.")
+                why=f"(1/2)∫{coef(a * a, '(1 + 2cos θ + cos² θ)')} dθ from 0 to 2π = (1/2)({a * a})(2π + 0 + π) = {pi(v)}.")
 
 
 def pp_convert(rng, d):
@@ -301,25 +302,25 @@ def pp_convert(rng, d):
         return text(rng, f"What are the rectangular coordinates of the point with polar coordinates "
                          f"(r, θ) = ({r}, {th})?", right,
                     [(f"({m(x)}, {m(y)})", "Use x = r cos θ and y = r sin θ.") for x, y in allp if (x, y) != pt],
-                    sub="polar_coordinates", tags=["polar"], why=f"x = {r}cos({th}) = {m(pt[0])} and y = {r}sin({th}) = {m(pt[1])}.")
+                    sub="polar_coordinates", tags=["polar"], why=f"x = {coef(r, f'cos({th})')} = {m(pt[0])} and y = {coef(r, f'sin({th})')} = {m(pt[1])}.")
     if d == "medium":
         h = r // 2
         th, right, why = rng.choice([
-            ("π/6", f"({h}√3, {h})", "cos(π/6) = √3/2 and sin(π/6) = 1/2."),
-            ("π/3", f"({h}, {h}√3)", "cos(π/3) = 1/2 and sin(π/3) = √3/2."),
-            ("π/4", f"({h}√2, {h}√2)", "cos(π/4) = sin(π/4) = √2/2."),
-            ("2π/3", f"(−{h}, {h}√3)", "cos(2π/3) = −1/2 and sin(2π/3) = √3/2."),
-            ("5π/6", f"(−{h}√3, {h})", "cos(5π/6) = −√3/2 and sin(5π/6) = 1/2.")])
-        opts = [f"({h}√3, {h})", f"({h}, {h}√3)", f"({h}√2, {h}√2)", f"(−{h}, {h}√3)", f"(−{h}√3, {h})", f"({r}, {r})"]
+            ("π/6", f"({coef(h, '√3')}, {h})", "cos(π/6) = √3/2 and sin(π/6) = 1/2."),
+            ("π/3", f"({h}, {coef(h, '√3')})", "cos(π/3) = 1/2 and sin(π/3) = √3/2."),
+            ("π/4", f"({coef(h, '√2')}, {coef(h, '√2')})", "cos(π/4) = sin(π/4) = √2/2."),
+            ("2π/3", f"(−{h}, {coef(h, '√3')})", "cos(2π/3) = −1/2 and sin(2π/3) = √3/2."),
+            ("5π/6", f"(−{coef(h, '√3')}, {h})", "cos(5π/6) = −√3/2 and sin(5π/6) = 1/2.")])
+        opts = [f"({coef(h, '√3')}, {h})", f"({h}, {coef(h, '√3')})", f"({coef(h, '√2')}, {coef(h, '√2')})", f"(−{h}, {coef(h, '√3')})", f"(−{coef(h, '√3')}, {h})", f"({r}, {r})"]
         return text(rng, f"What are the rectangular coordinates of the point with polar coordinates "
                          f"(r, θ) = ({r}, {th})?", right,
                     [(o, "Use x = r cos θ and y = r sin θ with the exact values.") for o in opts if o != right],
                     sub="polar_coordinates", tags=["polar"], why=f"{why} Multiply each by r = {r}.")
     a = rng.randint(1, 6)
     eq, right = rng.choice([(f"x² + y² = {a * a}", f"r = {a}"), (f"x² + y² = {2 * a}y", f"r = {2 * a}sin θ"),
-                            (f"x² + y² = {2 * a}x", f"r = {2 * a}cos θ"), (f"x = {a}", f"r = {a}sec θ"),
-                            (f"y = {a}", f"r = {a}csc θ")])
-    opts = [f"r = {a}", f"r = {2 * a}sin θ", f"r = {2 * a}cos θ", f"r = {a}sec θ", f"r = {a}csc θ", f"r = {a * a}"]
+                            (f"x² + y² = {2 * a}x", f"r = {2 * a}cos θ"), (f"x = {a}", f"r = {coef(a, 'sec θ')}"),
+                            (f"y = {a}", f"r = {coef(a, 'csc θ')}")])
+    opts = [f"r = {a}", f"r = {2 * a}sin θ", f"r = {2 * a}cos θ", f"r = {coef(a, 'sec θ')}", f"r = {coef(a, 'csc θ')}", f"r = {a * a}"]
     return text(rng, f"Which polar equation is equivalent to the rectangular equation {eq}?", right,
                 [(o, "Substitute x = r cos θ, y = r sin θ and x² + y² = r², then simplify.") for o in opts if o != right],
                 sub="polar_coordinates", tags=["polar"],
@@ -404,7 +405,7 @@ def se_geometric(rng, d):
                    sub="geometric_series", tags=["series", "geometric"], why=f"S = a/(1 − r) = {a}/({m(1 - r)}) = {m(val)}.")
     if d == "medium":
         val = a * r / (1 - r)
-        return num(rng, f"What is the sum of the series ∑ {a}({m(r)})ⁿ, taken from n = 1 to ∞?", val,
+        return num(rng, f"What is the sum of the series ∑ {coef(a, f'({m(r)})ⁿ')}, taken from n = 1 to ∞?", val,
                    [(a / (1 - r), "The series starts at n = 1, so its first term is ar."), (a * r / (1 + r), "Use 1 − r in the denominator."),
                     (a * r, "That is only the first term.")],
                    sub="geometric_series", tags=["series", "geometric"],

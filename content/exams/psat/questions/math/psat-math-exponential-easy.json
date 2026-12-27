@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 2 views of a video doubles every day. How many will there be after 4 days?",
+    "prompt": "A population of 40 bacteria in a culture triples every hour. How many will there be after 4 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "64",
-        "rationale": "This is one period too late."
+        "text": "3240",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "This grows linearly (×r×time) instead of exponentially."
+        "text": "1080",
+        "rationale": "This is the count one period too early."
       },
       {
         "id": "C",
-        "text": "10",
+        "text": "52",
         "rationale": "This adds instead of repeatedly multiplying."
       },
       {
         "id": "D",
-        "text": "32",
-        "rationale": "Correct."
+        "text": "480",
+        "rationale": "This grows linearly (×r×time) instead of exponentially."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Multiply by 2 each day: 2 × 2^4 = 32.",
+    "correct_choice": "A",
+    "explanation": "Multiply by 3 each hour: 40 × 3^4 = 3240.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
       "family:ex_value"
     ],
-    "answer_verification": "val=32"
+    "answer_verification": "val=3240"
   },
   {
     "question_id": "psat-math-exponential-easy-q02",
@@ -56,31 +56,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 80 views of a video doubles every day. Which expression gives the population after t days?",
+    "prompt": "A population of 40 views of a video triples every day. Which expression gives the population after t days?",
     "choices": [
       {
         "id": "A",
-        "text": "80^t·2",
-        "rationale": "The repeating growth factor is the base raised to t, applied to the starting amount."
-      },
-      {
-        "id": "B",
-        "text": "80 + 2·t",
-        "rationale": "This adds a constant each period instead of multiplying."
-      },
-      {
-        "id": "C",
-        "text": "80·2^t",
+        "text": "40·3^t",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "80·2·t",
+        "id": "B",
+        "text": "40·3·t",
         "rationale": "This models linear change (a fixed amount each period), not repeated multiplication."
+      },
+      {
+        "id": "C",
+        "text": "40^t·3",
+        "rationale": "The repeating growth factor is the base raised to t, applied to the starting amount."
+      },
+      {
+        "id": "D",
+        "text": "40 + 3·t",
+        "rationale": "This adds a constant each period instead of multiplying."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each day multiplies the amount by 2, so after t days the population is 80·2^t.",
+    "correct_choice": "A",
+    "explanation": "Each day multiplies the amount by 3, so after t days the population is 40·3^t.",
     "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
@@ -88,7 +88,7 @@
       "model",
       "family:ex_model"
     ],
-    "answer_verification": "model 80·2^t"
+    "answer_verification": "model 40·3^t"
   },
   {
     "question_id": "psat-math-exponential-easy-q03",
@@ -100,41 +100,26 @@
     "lesson_id": "psat-math-exponential-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 250(1.3)^t models the mass, in grams, of a substance t hours after it was first measured. What was the initial value?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "70",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "250",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "30",
-        "rationale": "That is the percent rate, not the starting value."
-      },
-      {
-        "id": "D",
-        "text": "220",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "At t = 0, f(0) = 250·(1.3)⁰ = 250.",
-    "estimated_time_seconds": 65,
+    "prompt": "A population of 20 doubles every hour. What is the population after 3 hours?",
+    "answer": {
+      "type": "numeric",
+      "value": 160,
+      "accepted": [
+        "160"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "20 × 2^3 = 160.",
+    "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "grid-in",
+      "family:ex_gridin"
     ],
-    "answer_verification": "f(0)=250"
+    "answer_verification": "val=160"
   },
   {
     "question_id": "psat-math-exponential-easy-q04",
@@ -148,38 +133,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A count of 25 subscribers is multiplied by 4 every year. After how many years will the count first reach 400?",
+    "prompt": "The function f(t) = 150(1.15)^t models the number of members of a club t months after it was first measured. What was the initial value?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "That is the growth multiple, not the number of periods."
+        "text": "198",
+        "rationale": "That is the value after two periods."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "172",
+        "rationale": "That is the value after one month."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "That is one period too many."
+        "text": "150",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "That is one period too few."
+        "text": "15",
+        "rationale": "That is the percent rate, not the starting value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "25·4^t = 400 → 4^t = 16 = 4^2 → t = 2.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "At t = 0, f(0) = 150·(1.15)⁰ = 150.",
+    "estimated_time_seconds": 65,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_periods"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "25*4^2=400"
+    "answer_verification": "f(0)=150"
   },
   {
     "question_id": "psat-math-exponential-easy-q05",
@@ -191,26 +177,40 @@
     "lesson_id": "psat-math-exponential-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 15 triples every hour. What is the population after 2 hours?",
-    "answer": {
-      "type": "numeric",
-      "value": 135,
-      "accepted": [
-        "135"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "15 × 3^2 = 135.",
-    "estimated_time_seconds": 85,
+    "prompt": "A count of 2 bacteria is multiplied by 3 every hour. After how many hours will the count first reach 54?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "That is one period too many."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "That is one period too few."
+      },
+      {
+        "id": "D",
+        "text": "27",
+        "rationale": "That is the growth multiple, not the number of periods."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "2·3^t = 54 → 3^t = 27 = 3^3 → t = 3.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "grid-in",
-      "family:ex_gridin"
+      "family:ex_periods"
     ],
-    "answer_verification": "val=135"
+    "answer_verification": "2*3^3=54"
   },
   {
     "question_id": "psat-math-exponential-easy-q06",
@@ -224,31 +224,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "Zoe deposits $4000 in an account that earns 10% interest, compounded annually. What is the balance, in dollars, after 2 years?",
+    "prompt": "Maya deposits $800 in an account that earns 6% interest, compounded annually. What is the balance, in dollars, after 1 year?",
     "choices": [
       {
         "id": "A",
-        "text": "$4,840",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "$800",
+        "text": "$48",
         "rationale": "That is only the interest earned, not the balance."
       },
       {
+        "id": "B",
+        "text": "$848",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "$4,800",
-        "rationale": "Compound interest multiplies each year; it doesn't add the same amount."
+        "text": "$854",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "D",
-        "text": "$5,324",
+        "text": "$898.88",
         "rationale": "That is one year too many."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A = P(1 + r)^t = 4000(1.10)^2 = 4840.00.",
+    "correct_choice": "B",
+    "explanation": "A = P(1 + r)^t = 800(1.06)^1 = 848.00.",
     "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
@@ -256,7 +256,7 @@
       "compound",
       "family:ex_compound"
     ],
-    "answer_verification": "A=4840.00"
+    "answer_verification": "A=848.00"
   },
   {
     "question_id": "psat-math-exponential-easy-q07",
@@ -274,27 +274,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "f(t) = 250(0.98)^t",
-        "rationale": "Correct."
+        "text": "f(t) = 1500 + 30t",
+        "rationale": "Adding a fixed amount each period is linear growth."
       },
       {
         "id": "B",
-        "text": "f(t) = 250(1.5)^t",
+        "text": "f(t) = 1500(1.1)^t",
         "rationale": "A base greater than 1 gives exponential growth."
       },
       {
         "id": "C",
-        "text": "f(t) = 250 − 28t",
-        "rationale": "Subtracting a fixed amount each period is linear decay."
+        "text": "f(t) = 1500(0.5)^t",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f(t) = 250 + 28t",
-        "rationale": "Adding a fixed amount each period is linear growth."
+        "text": "f(t) = 1500 − 30t",
+        "rationale": "Subtracting a fixed amount each period is linear decay."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Exponential functions have t in the exponent; the base below 1 gives exponential decay: f(t) = 250(0.98)^t.",
+    "correct_choice": "C",
+    "explanation": "Exponential functions have t in the exponent; the base below 1 gives exponential decay: f(t) = 1500(0.5)^t.",
     "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
@@ -302,7 +302,7 @@
       "identify",
       "family:ex_identify_type"
     ],
-    "answer_verification": "f(t) = 250(0.98)^t"
+    "answer_verification": "f(t) = 1500(0.5)^t"
   },
   {
     "question_id": "psat-math-exponential-easy-q08",
@@ -314,40 +314,44 @@
     "lesson_id": "psat-math-exponential-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A population of 5 users of an app triples every month. How many will there be after 4 months?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "135",
-        "rationale": "This is the count one period too early."
-      },
-      {
-        "id": "B",
-        "text": "17",
-        "rationale": "This adds instead of repeatedly multiplying."
-      },
-      {
-        "id": "C",
-        "text": "60",
-        "rationale": "This grows linearly (×r×time) instead of exponentially."
-      },
-      {
-        "id": "D",
-        "text": "405",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Multiply by 3 each month: 5 × 3^4 = 405.",
+    "prompt": "A population of 50 fruit flies in a jar triples every week. How many will there be after 4 weeks?",
+    "answer": {
+      "type": "numeric",
+      "value": 4050,
+      "accepted": [
+        "4050"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 12150,
+          "note": "This is one period too late."
+        },
+        {
+          "value": 62,
+          "note": "This adds instead of repeatedly multiplying."
+        },
+        {
+          "value": 1350,
+          "note": "This is the count one period too early."
+        },
+        {
+          "value": 600,
+          "note": "This grows linearly (×r×time) instead of exponentially."
+        }
+      ]
+    },
+    "explanation": "Multiply by 3 each week: 50 × 3^4 = 4050.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_value"
+      "grid-in",
+      "family:ty_ex_value"
     ],
-    "answer_verification": "val=405"
+    "answer_verification": "val=4050"
   },
   {
     "question_id": "psat-math-exponential-easy-q09",
@@ -361,39 +365,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 300 cells in a sample doubles every hour. Which expression gives the population after t hours?",
+    "prompt": "A population of 4 views of a video doubles every day. How many will there be after 3 days?",
     "choices": [
       {
         "id": "A",
-        "text": "300^t·2",
-        "rationale": "The repeating growth factor is the base raised to t, applied to the starting amount."
+        "text": "32",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "300·2·t",
-        "rationale": "This models linear change (a fixed amount each period), not repeated multiplication."
+        "text": "16",
+        "rationale": "This is the count one period too early."
       },
       {
         "id": "C",
-        "text": "300 + 2·t",
-        "rationale": "This adds a constant each period instead of multiplying."
+        "text": "24",
+        "rationale": "This grows linearly (×r×time) instead of exponentially."
       },
       {
         "id": "D",
-        "text": "300·2^t",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "This adds instead of repeatedly multiplying."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Each hour multiplies the amount by 2, so after t hours the population is 300·2^t.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Multiply by 2 each day: 4 × 2^3 = 32.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "model",
-      "family:ex_model"
+      "family:ex_value"
     ],
-    "answer_verification": "model 300·2^t"
+    "answer_verification": "val=32"
   },
   {
     "question_id": "psat-math-exponential-easy-q10",
@@ -407,39 +410,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 120(1.04)^t models the number of fish in a lake t years after it was first measured. What was the initial value?",
+    "prompt": "A population of 50 users of an app triples every month. Which expression gives the population after t months?",
     "choices": [
       {
         "id": "A",
-        "text": "125",
-        "rationale": "That is the value after one year."
-      },
-      {
-        "id": "B",
-        "text": "120",
+        "text": "50·3^t",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "50 + 3·t",
+        "rationale": "This adds a constant each period instead of multiplying."
+      },
+      {
         "id": "C",
-        "text": "130",
-        "rationale": "That is the value after two periods."
+        "text": "50·3·t",
+        "rationale": "This models linear change (a fixed amount each period), not repeated multiplication."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "That is the percent rate, not the starting value."
+        "text": "50^t·3",
+        "rationale": "The repeating growth factor is the base raised to t, applied to the starting amount."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "At t = 0, f(0) = 120·(1.04)⁰ = 120.",
-    "estimated_time_seconds": 65,
+    "correct_choice": "A",
+    "explanation": "Each month multiplies the amount by 3, so after t months the population is 50·3^t.",
+    "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "model",
+      "family:ex_model"
     ],
-    "answer_verification": "f(0)=120"
+    "answer_verification": "model 50·3^t"
   },
   {
     "question_id": "psat-math-exponential-easy-q11",
@@ -451,40 +454,44 @@
     "lesson_id": "psat-math-exponential-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A count of 2 cells is multiplied by 10 every hour. After how many hours will the count first reach 2000?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "That is one period too many."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "That is one period too few."
-      },
-      {
-        "id": "D",
-        "text": "1000",
-        "rationale": "That is the growth multiple, not the number of periods."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "2·10^t = 2000 → 10^t = 1000 = 10^3 → t = 3.",
+    "prompt": "A count of 20 rabbits is multiplied by 4 every year. After how many years will the count first reach 320?",
+    "answer": {
+      "type": "numeric",
+      "value": 2,
+      "accepted": [
+        "2"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 4,
+          "note": "Count how many times 4 must be multiplied in."
+        },
+        {
+          "value": 1,
+          "note": "That is one period too few."
+        },
+        {
+          "value": 16,
+          "note": "That is the growth multiple, not the number of periods."
+        },
+        {
+          "value": 3,
+          "note": "That is one period too many."
+        }
+      ]
+    },
+    "explanation": "20·4^t = 320 → 4^t = 16 = 4^2 → t = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_periods"
+      "grid-in",
+      "family:ty_ex_periods"
     ],
-    "answer_verification": "2*10^3=2000"
+    "answer_verification": "20*4^2=320"
   },
   {
     "question_id": "psat-math-exponential-easy-q12",
@@ -496,26 +503,41 @@
     "lesson_id": "psat-math-exponential-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 10 doubles every hour. What is the population after 2 hours?",
-    "answer": {
-      "type": "numeric",
-      "value": 40,
-      "accepted": [
-        "40"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "10 × 2^2 = 40.",
-    "estimated_time_seconds": 85,
+    "prompt": "The function f(t) = 80(0.98)^t models the number of members of a club t months after it was first measured. What was the initial value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "That is the percent rate, not the starting value."
+      },
+      {
+        "id": "B",
+        "text": "80",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "77",
+        "rationale": "That is the value after two periods."
+      },
+      {
+        "id": "D",
+        "text": "78",
+        "rationale": "That is the value after one month."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "At t = 0, f(0) = 80·(0.98)⁰ = 80.",
+    "estimated_time_seconds": 65,
     "tags": [
       "advanced-math",
       "exponential",
-      "grid-in",
-      "family:ex_gridin"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "val=40"
+    "answer_verification": "f(0)=80"
   },
   {
     "question_id": "psat-math-exponential-easy-q13",
@@ -529,39 +551,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "Hana deposits $1000 in an account that earns 10% interest, compounded annually. What is the balance, in dollars, after 2 years?",
+    "prompt": "A count of 3 cells is multiplied by 10 every hour. After how many hours will the count first reach 3000?",
     "choices": [
       {
         "id": "A",
-        "text": "$200",
-        "rationale": "That is only the interest earned, not the balance."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "$1,200",
-        "rationale": "Compound interest multiplies each year; it doesn't add the same amount."
+        "text": "4",
+        "rationale": "That is one period too many."
       },
       {
         "id": "C",
-        "text": "$1,331",
-        "rationale": "That is one year too many."
+        "text": "1000",
+        "rationale": "That is the growth multiple, not the number of periods."
       },
       {
         "id": "D",
-        "text": "$1,210",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "That is one period too few."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A = P(1 + r)^t = 1000(1.10)^2 = 1210.00.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "3·10^t = 3000 → 10^t = 1000 = 10^3 → t = 3.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "family:ex_periods"
     ],
-    "answer_verification": "A=1210.00"
+    "answer_verification": "3*10^3=3000"
   },
   {
     "question_id": "psat-math-exponential-easy-q14",
@@ -575,39 +596,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "Which of the following functions models exponential growth?",
+    "prompt": "Lucas deposits $5000 in an account that earns 4% interest, compounded annually. What is the balance, in dollars, after 2 years?",
     "choices": [
       {
         "id": "A",
-        "text": "f(t) = 1000(1.25)^t",
-        "rationale": "Correct."
+        "text": "$400",
+        "rationale": "That is only the interest earned, not the balance."
       },
       {
         "id": "B",
-        "text": "f(t) = 1000(0.98)^t",
-        "rationale": "A base less than 1 gives exponential decay."
+        "text": "$5,408",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "f(t) = 1000 + 19t",
-        "rationale": "Adding a fixed amount each period is linear growth."
+        "text": "$5,400",
+        "rationale": "Compound interest multiplies each year; it doesn't add the same amount."
       },
       {
         "id": "D",
-        "text": "f(t) = 1000 − 19t",
-        "rationale": "Subtracting a fixed amount each period is linear decay."
+        "text": "$5,624.32",
+        "rationale": "That is one year too many."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Exponential functions have t in the exponent; the base above 1 gives exponential growth: f(t) = 1000(1.25)^t.",
+    "correct_choice": "B",
+    "explanation": "A = P(1 + r)^t = 5000(1.04)^2 = 5408.00.",
     "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "compound",
+      "family:ex_compound"
     ],
-    "answer_verification": "f(t) = 1000(1.25)^t"
+    "answer_verification": "A=5408.00"
   },
   {
     "question_id": "psat-math-exponential-easy-q15",
@@ -621,38 +642,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 12 cells in a sample triples every hour. How many will there be after 3 hours?",
+    "prompt": "Which of the following functions models exponential decay?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "This adds instead of repeatedly multiplying."
+        "text": "f(t) = 400 + 17t",
+        "rationale": "Adding a fixed amount each period is linear growth."
       },
       {
         "id": "B",
-        "text": "324",
+        "text": "f(t) = 400(0.98)^t",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "972",
-        "rationale": "This is one period too late."
+        "text": "f(t) = 400 − 17t",
+        "rationale": "Subtracting a fixed amount each period is linear decay."
       },
       {
         "id": "D",
-        "text": "108",
-        "rationale": "This grows linearly (×r×time) instead of exponentially."
+        "text": "f(t) = 400(1.05)^t",
+        "rationale": "A base greater than 1 gives exponential growth."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Multiply by 3 each hour: 12 × 3^3 = 324.",
-    "estimated_time_seconds": 80,
+    "explanation": "Exponential functions have t in the exponent; the base below 1 gives exponential decay: f(t) = 400(0.98)^t.",
+    "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_value"
+      "identify",
+      "family:ex_identify_type"
     ],
-    "answer_verification": "val=324"
+    "answer_verification": "f(t) = 400(0.98)^t"
   },
   {
     "question_id": "psat-math-exponential-easy-q16",
@@ -664,41 +686,40 @@
     "lesson_id": "psat-math-exponential-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A population of 75 subscribers to a newsletter doubles every month. Which expression gives the population after t months?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "75 + 2·t",
-        "rationale": "This adds a constant each period instead of multiplying."
-      },
-      {
-        "id": "B",
-        "text": "75·2·t",
-        "rationale": "This models linear change (a fixed amount each period), not repeated multiplication."
-      },
-      {
-        "id": "C",
-        "text": "75^t·2",
-        "rationale": "The repeating growth factor is the base raised to t, applied to the starting amount."
-      },
-      {
-        "id": "D",
-        "text": "75·2^t",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Each month multiplies the amount by 2, so after t months the population is 75·2^t.",
-    "estimated_time_seconds": 90,
+    "prompt": "The function f(t) = 750(0.58)^t gives the number of subscribers to a newsletter t months after it was first measured. By what percent does the number of subscribers to the newsletter decrease each month?",
+    "answer": {
+      "type": "numeric",
+      "value": 42,
+      "accepted": [
+        "42"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 58,
+          "note": "The factor 0.58 means 58% of the last value. The change is the difference from 100%."
+        },
+        {
+          "value": 750,
+          "note": "This is the value when t = 0."
+        },
+        {
+          "value": 0.42,
+          "note": "The question asks for a percent. Multiply by 100."
+        }
+      ]
+    },
+    "explanation": "Each month the value is multiplied by 0.58, which is 1 − 0.42. So it decreases by 42% each month. Type 42.",
+    "estimated_time_seconds": 70,
     "tags": [
-      "advanced-math",
       "exponential",
-      "model",
-      "family:ex_model"
+      "percent",
+      "grid-in",
+      "family:ty_growth_rate"
     ],
-    "answer_verification": "model 75·2^t"
+    "answer_verification": "answer=42"
   },
   {
     "question_id": "psat-math-exponential-easy-q17",
@@ -712,39 +733,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 500(1.25)^t models the mass, in grams, of a substance t hours after it was first measured. What was the initial value?",
+    "prompt": "A population of 10 fruit flies in a jar triples every week. How many will there be after 4 weeks?",
     "choices": [
       {
         "id": "A",
-        "text": "500",
-        "rationale": "Correct."
+        "text": "22",
+        "rationale": "This adds instead of repeatedly multiplying."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "That is the percent rate, not the starting value."
+        "text": "810",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "781",
-        "rationale": "That is the value after two periods."
+        "text": "270",
+        "rationale": "This is the count one period too early."
       },
       {
         "id": "D",
-        "text": "625",
-        "rationale": "That is the value after one hour."
+        "text": "120",
+        "rationale": "This grows linearly (×r×time) instead of exponentially."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "At t = 0, f(0) = 500·(1.25)⁰ = 500.",
-    "estimated_time_seconds": 65,
+    "correct_choice": "B",
+    "explanation": "Multiply by 3 each week: 10 × 3^4 = 810.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "family:ex_value"
     ],
-    "answer_verification": "f(0)=500"
+    "answer_verification": "val=810"
   },
   {
     "question_id": "psat-math-exponential-easy-q18",
@@ -758,38 +778,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A count of 2 rabbits is multiplied by 2 every day. After how many days will the count first reach 32?",
+    "prompt": "A population of 150 cells in a sample triples every hour. Which expression gives the population after t hours?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "150·3·t",
+        "rationale": "This models linear change (a fixed amount each period), not repeated multiplication."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "150 + 3·t",
+        "rationale": "This adds a constant each period instead of multiplying."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "That is one period too few."
+        "text": "150^t·3",
+        "rationale": "The repeating growth factor is the base raised to t, applied to the starting amount."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "150·3^t",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "2·2^t = 32 → 2^t = 16 = 2^4 → t = 4.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Each hour multiplies the amount by 3, so after t hours the population is 150·3^t.",
+    "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_periods"
+      "model",
+      "family:ex_model"
     ],
-    "answer_verification": "2*2^4=32"
+    "answer_verification": "model 150·3^t"
   },
   {
     "question_id": "psat-math-exponential-easy-q19",
@@ -803,16 +824,16 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A population of 3 triples every hour. What is the population after 5 hours?",
+    "prompt": "A population of 12 doubles every hour. What is the population after 4 hours?",
     "answer": {
       "type": "numeric",
-      "value": 729,
+      "value": 192,
       "accepted": [
-        "729"
+        "192"
       ],
       "tolerance": 0.0
     },
-    "explanation": "3 × 3^5 = 729.",
+    "explanation": "12 × 2^4 = 192.",
     "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
@@ -820,7 +841,7 @@
       "grid-in",
       "family:ex_gridin"
     ],
-    "answer_verification": "val=729"
+    "answer_verification": "val=192"
   },
   {
     "question_id": "psat-math-exponential-easy-q20",
@@ -834,38 +855,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "Hana deposits $2000 in an account that earns 4% interest, compounded annually. What is the balance, in dollars, after 2 years?",
+    "prompt": "The function f(t) = 500(0.88)^t models the value, in dollars, of a collectible t years after it was first measured. What was the initial value?",
     "choices": [
       {
         "id": "A",
-        "text": "$2,163.20",
-        "rationale": "Correct."
+        "text": "440",
+        "rationale": "That is the value after one year."
       },
       {
         "id": "B",
-        "text": "$3.20",
-        "rationale": "Multiply by (1 + r), not r."
+        "text": "387",
+        "rationale": "That is the value after two periods."
       },
       {
         "id": "C",
-        "text": "$160",
-        "rationale": "That is only the interest earned, not the balance."
+        "text": "500",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "$2,160",
-        "rationale": "Compound interest multiplies each year; it doesn't add the same amount."
+        "text": "12",
+        "rationale": "That is the percent rate, not the starting value."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A = P(1 + r)^t = 2000(1.04)^2 = 2163.20.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "At t = 0, f(0) = 500·(0.88)⁰ = 500.",
+    "estimated_time_seconds": 65,
     "tags": [
       "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "A=2163.20"
+    "answer_verification": "f(0)=500"
   }
 ]

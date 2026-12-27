@@ -11,39 +11,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Felix deposits $2400 in an account that earns 6% simple interest per year. How much interest, in dollars, is earned after 6 years?",
+    "prompt": "Hana buys x wraps at $6 each and y salads at $5 each. Which expression gives the total cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "3264",
-        "rationale": "That is the total balance, not the interest."
+        "text": "6x + 5y",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "144",
-        "rationale": "That is one year's interest; multiply by 6 years."
+        "text": "11(x + y)",
+        "rationale": "Each item has its own price; they aren't both charged for every item."
       },
       {
         "id": "C",
-        "text": "86400",
-        "rationale": "Divide by 100 when using a percent."
+        "text": "6x · 5y",
+        "rationale": "Costs add; they aren't multiplied."
       },
       {
         "id": "D",
-        "text": "864",
-        "rationale": "Correct."
+        "text": "5x + 6y",
+        "rationale": "The prices are attached to the wrong items."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "I = Prt = 2400 × 6/100 × 6 = 864.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Each wrap costs 6 and each salad costs 5: 6x + 5y.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "interest",
-      "family:wp_interest"
+      "model",
+      "family:wp_expression"
     ],
-    "answer_verification": "I=864"
+    "answer_verification": "model 6x + 5y"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0002",
@@ -55,40 +55,40 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Kwame buys 3 sandwiches at $9 each and pays with a $50 bill. How much change, in dollars, does Kwame receive?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "32",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "23",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "41",
-        "rationale": "Multiply the price by the number bought first."
-      },
-      {
-        "id": "D",
-        "text": "27",
-        "rationale": "That is the cost, not the change."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "3 × 9 = 27; 50 − 27 = 23.",
-    "estimated_time_seconds": 80,
+    "prompt": "The sum of two numbers is 82, and their difference is 18. What is the smaller number?",
+    "answer": {
+      "type": "numeric",
+      "value": 32,
+      "accepted": [
+        "32"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 64,
+          "note": "That is twice the smaller number."
+        },
+        {
+          "value": 50,
+          "note": "That is the larger number."
+        },
+        {
+          "value": 41,
+          "note": "Splitting the sum evenly ignores the difference."
+        }
+      ]
+    },
+    "explanation": "Larger = (82 + 18)/2 = 50; smaller = 50 − 18 = 32.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_age_money"
+      "grid-in",
+      "family:ty_wp_two_numbers"
     ],
-    "answer_verification": "val=23"
+    "answer_verification": "32"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0003",
@@ -100,26 +100,41 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "A plumber charges a $12 flat fee plus $27 per hour. If a job costs $363, how many hours were billed?",
-    "answer": {
-      "type": "numeric",
-      "value": 13,
-      "accepted": [
-        "13"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "(363 − 12) ÷ 27 = 13.",
+    "prompt": "The sum of three consecutive integers is 225. What is the largest of the three integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "75",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "B",
+        "text": "78",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "74",
+        "rationale": "That is the smallest of the three."
+      },
+      {
+        "id": "D",
+        "text": "76",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "n + (n + 1) + (n + 2) = 225 → 3n = 222 → n = 74; the largest is 76.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "grid-in",
-      "family:wp_gridin"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "val=13"
+    "answer_verification": "n=74"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0004",
@@ -133,39 +148,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Zoe buys x adult tickets at $16 each and y child tickets at $17 each. Which expression gives the total cost, in dollars?",
+    "prompt": "Three consecutive integers have a sum of 234. What is the greatest of them?",
     "choices": [
       {
         "id": "A",
-        "text": "17x + 16y",
-        "rationale": "The prices are attached to the wrong items."
+        "text": "78",
+        "rationale": "That is the middle integer."
       },
       {
         "id": "B",
-        "text": "16x + 17y",
+        "text": "79",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "33(x + y)",
-        "rationale": "Each item has its own price; they aren't both charged for every item."
+        "text": "77",
+        "rationale": "That is the smallest of the three."
       },
       {
         "id": "D",
-        "text": "16x · 17y",
-        "rationale": "Costs add; they aren't multiplied."
+        "text": "81",
+        "rationale": "Arithmetic slip."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Each adult ticket costs 16 and each child ticket costs 17: 16x + 17y.",
+    "explanation": "n + (n + 1) + (n + 2) = 234 → 3n = 231 → n = 77; the largest is 79.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "model",
-      "family:wp_expression"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "model 16x + 17y"
+    "answer_verification": "n=77"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0005",
@@ -177,26 +192,41 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "A plumber charges a $46 flat fee plus $4 per hour. If a job costs $94, how many hours were billed?",
-    "answer": {
-      "type": "numeric",
-      "value": 12,
-      "accepted": [
-        "12"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "(94 − 46) ÷ 4 = 12.",
-    "estimated_time_seconds": 85,
+    "prompt": "Mila deposits $6500 in an account that earns 3% simple interest per year. How much interest, in dollars, is earned after 6 years?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1170",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "7670",
+        "rationale": "That is the total balance, not the interest."
+      },
+      {
+        "id": "C",
+        "text": "195",
+        "rationale": "That is one year's interest; multiply by the number of years, 6."
+      },
+      {
+        "id": "D",
+        "text": "117000",
+        "rationale": "Divide by 100 when using a percent."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "I = Prt = 6500 × 3/100 × 6 = 1170.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "grid-in",
-      "family:wp_gridin"
+      "interest",
+      "family:wp_interest"
     ],
-    "answer_verification": "val=12"
+    "answer_verification": "I=1170"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0006",
@@ -210,31 +240,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "A cyclist covers 74 kilometers in 2 hours at a constant speed. What is the speed, in kilometers per hour?",
+    "prompt": "A train travels at a constant speed of 70 miles per hour. How many miles does it travel in 4 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "37",
-        "rationale": "Correct."
+        "text": "350",
+        "rationale": "Off by one hour."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "35/2",
+        "rationale": "Distance = rate × time, not rate ÷ time."
       },
       {
         "id": "C",
-        "text": "32",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "280",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "22",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "74",
+        "rationale": "Multiply rate by time; don't add."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Rate = distance ÷ time = 74 ÷ 2 = 37.",
+    "correct_choice": "C",
+    "explanation": "Distance = rate × time = 70 × 4 = 280.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
@@ -242,7 +272,7 @@
       "rate",
       "family:wp_rate_time"
     ],
-    "answer_verification": "val=37"
+    "answer_verification": "val=280"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0007",
@@ -254,41 +284,40 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Maya and Ravi start 224 miles apart and drive toward each other, at 47 and 65 miles per hour. After how many hours do they meet?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "112/9",
-        "rationale": "Toward each other: add the speeds."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "224/65",
-        "rationale": "Both drivers close the gap."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Closing speed = 47 + 65 = 112 mph; 224 ÷ 112 = 2 hours.",
-    "estimated_time_seconds": 100,
+    "prompt": "The sum of two numbers is 45, and their difference is 3. What is the smaller number?",
+    "answer": {
+      "type": "numeric",
+      "value": 21,
+      "accepted": [
+        "21"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 42,
+          "note": "That is twice the smaller number."
+        },
+        {
+          "value": 22,
+          "note": "Splitting the sum evenly ignores the difference."
+        },
+        {
+          "value": 24,
+          "note": "That is the larger number."
+        }
+      ]
+    },
+    "explanation": "Larger = (45 + 3)/2 = 24; smaller = 24 − 3 = 21.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
-      "rate",
-      "family:wp_meeting"
+      "grid-in",
+      "family:ty_wp_two_numbers"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "21"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0008",
@@ -300,41 +329,41 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Liam and Caleb start 188 miles apart and drive toward each other, at 45 and 49 miles per hour. After how many hours do they meet?",
+    "prompt": "The sum of three consecutive integers is 438. What is the largest of the three integers?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "146",
+        "rationale": "That is the middle integer."
       },
       {
         "id": "B",
-        "text": "47",
-        "rationale": "Toward each other: add the speeds."
+        "text": "147",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "3",
+        "text": "149",
         "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "188/49",
-        "rationale": "Both drivers close the gap."
+        "text": "145",
+        "rationale": "That is the smallest of the three."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Closing speed = 45 + 49 = 94 mph; 188 ÷ 94 = 2 hours.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "B",
+    "explanation": "n + (n + 1) + (n + 2) = 438 → 3n = 435 → n = 145; the largest is 147.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "rate",
-      "family:wp_meeting"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "n=145"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0009",
@@ -348,38 +377,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Oscar buys 3 sandwiches at $7 each and pays with a $50 bill. How much change, in dollars, does Oscar receive?",
+    "prompt": "A bus travels 102 miles at a constant speed of 51 miles per hour. How many hours does the trip take?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "That is the cost, not the change."
+        "text": "51",
+        "rationale": "Divide; don't subtract."
       },
       {
         "id": "B",
-        "text": "29",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "36",
-        "rationale": "Arithmetic slip."
+        "text": "5202",
+        "rationale": "Divide distance by rate; don't multiply."
       },
       {
         "id": "D",
-        "text": "43",
-        "rationale": "Multiply the price by the number bought first."
+        "text": "3",
+        "rationale": "Arithmetic slip."
       }
     ],
     "correct_choice": "B",
-    "explanation": "3 × 7 = 21; 50 − 21 = 29.",
+    "explanation": "Time = distance ÷ rate = 102 ÷ 51 = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_age_money"
+      "rate",
+      "family:wp_rate_time"
     ],
-    "answer_verification": "val=29"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0010",
@@ -391,41 +421,40 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Oscar buys x adult tickets at $20 each and y child tickets at $14 each. Which expression gives the total cost, in dollars?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20x · 14y",
-        "rationale": "Costs add; they aren't multiplied."
-      },
-      {
-        "id": "B",
-        "text": "14x + 20y",
-        "rationale": "The prices are attached to the wrong items."
-      },
-      {
-        "id": "C",
-        "text": "20x + 14y",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "34(x + y)",
-        "rationale": "Each item has its own price; they aren't both charged for every item."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Each adult ticket costs 20 and each child ticket costs 14: 20x + 14y.",
-    "estimated_time_seconds": 85,
+    "prompt": "Mateo buys 7 sandwiches at $3 each and pays with a $50 bill. How much change, in dollars, does Mateo receive?",
+    "answer": {
+      "type": "numeric",
+      "value": 29,
+      "accepted": [
+        "29"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 21,
+          "note": "That is the cost, not the change."
+        },
+        {
+          "value": 43,
+          "note": "Subtract the total cost, not the count."
+        },
+        {
+          "value": 47,
+          "note": "Multiply the price by the number bought first."
+        }
+      ]
+    },
+    "explanation": "7 × 3 = 21; 50 − 21 = 29.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "model",
-      "family:wp_expression"
+      "grid-in",
+      "family:ty_wp_age_money"
     ],
-    "answer_verification": "model 20x + 14y"
+    "answer_verification": "val=29"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0011",
@@ -439,39 +468,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Ravi buys x adult tickets at $4 each and y child tickets at $16 each. Which expression gives the total cost, in dollars?",
+    "prompt": "A print shop charges a flat fee of $15 plus $13 per poster. If a job costs $184 in total, how many posters were billed?",
     "choices": [
       {
         "id": "A",
-        "text": "4x · 16y",
-        "rationale": "Costs add; they aren't multiplied."
+        "text": "13",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "16x + 4y",
-        "rationale": "The prices are attached to the wrong items."
+        "text": "14",
+        "rationale": "This ignores the flat fee; subtract it before dividing."
       },
       {
         "id": "C",
-        "text": "20(x + y)",
-        "rationale": "Each item has its own price; they aren't both charged for every item."
+        "text": "169",
+        "rationale": "This is the cost after the fee, not the number of posters."
       },
       {
         "id": "D",
-        "text": "4x + 16y",
-        "rationale": "Correct."
+        "text": "15",
+        "rationale": "Subtract the fee; don't add it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Each adult ticket costs 4 and each child ticket costs 16: 4x + 16y.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Subtract the fee: 184 − 15 = 169. Divide by the rate: 169 ÷ 13 = 13.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "model",
-      "family:wp_expression"
+      "family:wp_fee_rate"
     ],
-    "answer_verification": "model 4x + 16y"
+    "answer_verification": "15+13*13=184"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0012",
@@ -483,41 +511,40 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Jonas and Keiko start 744 miles apart and drive toward each other, at 70 and 54 miles per hour. After how many hours do they meet?",
+    "prompt": "A print shop charges a flat fee of $20 plus $8 per poster. If a job costs $36 in total, how many posters were billed?",
     "choices": [
       {
         "id": "A",
-        "text": "93/2",
-        "rationale": "Toward each other: add the speeds."
+        "text": "16",
+        "rationale": "This is the cost after the fee, not the number of posters."
       },
       {
         "id": "B",
-        "text": "372/35",
-        "rationale": "Both drivers close the gap."
+        "text": "3",
+        "rationale": "Off by one; recheck the division."
       },
       {
         "id": "C",
-        "text": "6",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Arithmetic slip."
+        "text": "4",
+        "rationale": "This ignores the flat fee; subtract it before dividing."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Closing speed = 70 + 54 = 124 mph; 744 ÷ 124 = 6 hours.",
-    "estimated_time_seconds": 100,
+    "explanation": "Subtract the fee: 36 − 20 = 16. Divide by the rate: 16 ÷ 8 = 2.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "rate",
-      "family:wp_meeting"
+      "family:wp_fee_rate"
     ],
-    "answer_verification": "val=6"
+    "answer_verification": "20+8*2=36"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0013",
@@ -531,39 +558,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Three consecutive integers have a sum of 219. What is the greatest of them?",
+    "prompt": "Ravi buys 5 sandwiches at $6 each and pays with a $50 bill. How much change, in dollars, does Ravi receive?",
     "choices": [
       {
         "id": "A",
-        "text": "76",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "74",
+        "text": "20",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "30",
+        "rationale": "That is the cost, not the change."
+      },
+      {
         "id": "C",
-        "text": "72",
-        "rationale": "That is the smallest of the three."
+        "text": "44",
+        "rationale": "Multiply the price by the number bought first."
       },
       {
         "id": "D",
-        "text": "73",
-        "rationale": "That is the middle integer."
+        "text": "26",
+        "rationale": "Arithmetic slip."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "n + (n + 1) + (n + 2) = 219 → 3n = 216 → n = 72; the largest is 74.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "5 × 6 = 30; 50 − 30 = 20.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "consecutive",
-      "family:wp_consecutive"
+      "family:wp_age_money"
     ],
-    "answer_verification": "n=72"
+    "answer_verification": "val=20"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0014",
@@ -577,38 +603,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of two numbers is 33, and their difference is 7. What is the smaller number?",
+    "prompt": "Ivy deposits $3100 in an account that earns 3% simple interest per year. How much interest, in dollars, is earned after 1 year?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "Splitting the sum evenly ignores the difference."
+        "text": "3193",
+        "rationale": "That is the total balance, not the interest."
       },
       {
         "id": "B",
-        "text": "13",
+        "text": "93",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "20",
-        "rationale": "That is the larger number."
+        "text": "9300",
+        "rationale": "Divide by 100 when using a percent."
       },
       {
         "id": "D",
-        "text": "26",
-        "rationale": "That is twice the smaller number."
+        "text": "186",
+        "rationale": "Arithmetic slip."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Larger = (33 + 7)/2 = 20; smaller = 20 − 7 = 13.",
-    "estimated_time_seconds": 90,
+    "explanation": "I = Prt = 3100 × 3/100 × 1 = 93.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "interest",
+      "family:wp_interest"
     ],
-    "answer_verification": "13"
+    "answer_verification": "I=93"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0015",
@@ -620,41 +647,45 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "A train travels at a constant speed of 69 miles per hour. How many miles does it travel in 7 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "76",
-        "rationale": "Multiply rate by time; don't add."
-      },
-      {
-        "id": "B",
-        "text": "69/7",
-        "rationale": "Distance = rate × time, not rate ÷ time."
-      },
-      {
-        "id": "C",
-        "text": "483",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "552",
-        "rationale": "Off by one hour."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Distance = rate × time = 69 × 7 = 483.",
+    "prompt": "A train travels at a constant speed of 35 miles per hour. How many miles does it travel in 9 hours?",
+    "answer": {
+      "type": "numeric",
+      "value": 315,
+      "accepted": [
+        "315"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 44,
+          "note": "Multiply rate by time; don't add."
+        },
+        {
+          "value": 350,
+          "note": "Off by one hour."
+        },
+        {
+          "value": 3.888888888888889,
+          "note": "Distance = rate × time, not rate ÷ time."
+        },
+        {
+          "value": 280,
+          "note": "Count all 9 hours."
+        }
+      ]
+    },
+    "explanation": "Distance = rate × time = 35 × 9 = 315.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
       "rate",
-      "family:wp_rate_time"
+      "grid-in",
+      "family:ty_wp_rate_time"
     ],
-    "answer_verification": "val=483"
+    "answer_verification": "val=315"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0016",
@@ -666,41 +697,41 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Hana and Lena start 261 miles apart and drive toward each other, at 40 and 47 miles per hour. After how many hours do they meet?",
+    "prompt": "Theo buys x wraps at $6 each and y salads at $12 each. Which expression gives the total cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Arithmetic slip."
+        "text": "18(x + y)",
+        "rationale": "Each item has its own price; they aren't both charged for every item."
       },
       {
         "id": "B",
-        "text": "261/7",
-        "rationale": "Toward each other: add the speeds."
+        "text": "6x · 12y",
+        "rationale": "Costs add; they aren't multiplied."
       },
       {
         "id": "C",
-        "text": "261/47",
-        "rationale": "Both drivers close the gap."
+        "text": "6x + 12y",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "12x + 6y",
+        "rationale": "The prices are attached to the wrong items."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Closing speed = 40 + 47 = 87 mph; 261 ÷ 87 = 3 hours.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "C",
+    "explanation": "Each wrap costs 6 and each salad costs 12: 6x + 12y.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "rate",
-      "family:wp_meeting"
+      "model",
+      "family:wp_expression"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "model 6x + 12y"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0017",
@@ -714,38 +745,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of two numbers is 61, and their difference is 11. What is the smaller number?",
+    "prompt": "Felix buys x pens at $2 each and y notebooks at $7 each. Which expression gives the total cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "15",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "9(x + y)",
+        "rationale": "Each item has its own price; they aren't both charged for every item."
       },
       {
         "id": "B",
-        "text": "25",
+        "text": "2x + 7y",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "20",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "2x · 7y",
+        "rationale": "Costs add; they aren't multiplied."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "7x + 2y",
+        "rationale": "The prices are attached to the wrong items."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Larger = (61 + 11)/2 = 36; smaller = 36 − 11 = 25.",
-    "estimated_time_seconds": 90,
+    "explanation": "Each pen costs 2 and each notebook costs 7: 2x + 7y.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "model",
+      "family:wp_expression"
     ],
-    "answer_verification": "25"
+    "answer_verification": "model 2x + 7y"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0018",
@@ -757,40 +789,40 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Ivy buys 8 sandwiches at $3 each and pays with a $100 bill. How much change, in dollars, does Ivy receive?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "97",
-        "rationale": "Multiply the price by the number bought first."
-      },
-      {
-        "id": "B",
-        "text": "24",
-        "rationale": "That is the cost, not the change."
-      },
-      {
-        "id": "C",
-        "text": "79",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "D",
-        "text": "76",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "8 × 3 = 24; 100 − 24 = 76.",
-    "estimated_time_seconds": 80,
+    "prompt": "The sum of two numbers is 31, and their difference is 15. What is the smaller number?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 16,
+          "note": "That is twice the smaller number."
+        },
+        {
+          "value": 23,
+          "note": "That is the larger number."
+        },
+        {
+          "value": 15,
+          "note": "Splitting the sum evenly ignores the difference."
+        }
+      ]
+    },
+    "explanation": "Larger = (31 + 15)/2 = 23; smaller = 23 − 15 = 8.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_age_money"
+      "grid-in",
+      "family:ty_wp_two_numbers"
     ],
-    "answer_verification": "val=76"
+    "answer_verification": "8"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0019",
@@ -802,26 +834,41 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "A plumber charges a $35 flat fee plus $27 per hour. If a job costs $143, how many hours were billed?",
-    "answer": {
-      "type": "numeric",
-      "value": 4,
-      "accepted": [
-        "4"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "(143 − 35) ÷ 27 = 4.",
+    "prompt": "Keiko buys x wraps at $8 each and y salads at $14 each. Which expression gives the total cost, in dollars?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8x · 14y",
+        "rationale": "Costs add; they aren't multiplied."
+      },
+      {
+        "id": "B",
+        "text": "14x + 8y",
+        "rationale": "The prices are attached to the wrong items."
+      },
+      {
+        "id": "C",
+        "text": "8x + 14y",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "22(x + y)",
+        "rationale": "Each item has its own price; they aren't both charged for every item."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Each wrap costs 8 and each salad costs 14: 8x + 14y.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "grid-in",
-      "family:wp_gridin"
+      "model",
+      "family:wp_expression"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "model 8x + 14y"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0020",
@@ -835,38 +882,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of two numbers is 28, and their difference is 14. What is the smaller number?",
+    "prompt": "The sum of two numbers is 42, and their difference is 8. What is the smaller number?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "34",
+        "rationale": "That is twice the smaller number."
       },
       {
         "id": "B",
-        "text": "7",
+        "text": "17",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "14",
+        "text": "21",
         "rationale": "Splitting the sum evenly ignores the difference."
       },
       {
         "id": "D",
-        "text": "21",
+        "text": "25",
         "rationale": "That is the larger number."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Larger = (28 + 14)/2 = 21; smaller = 21 − 14 = 7.",
+    "explanation": "Larger = (42 + 8)/2 = 25; smaller = 25 − 8 = 17.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
       "family:wp_two_numbers"
     ],
-    "answer_verification": "7"
+    "answer_verification": "17"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0021",
@@ -880,39 +927,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Amara deposits $2300 in an account that earns 4% simple interest per year. How much interest, in dollars, is earned after 3 years?",
+    "prompt": "The sum of two numbers is 41, and their difference is 9. What is the smaller number?",
     "choices": [
       {
         "id": "A",
-        "text": "27600",
-        "rationale": "Divide by 100 when using a percent."
-      },
-      {
-        "id": "B",
-        "text": "276",
+        "text": "16",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "20",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      },
+      {
         "id": "C",
-        "text": "92",
-        "rationale": "That is one year's interest; multiply by 3 years."
+        "text": "32",
+        "rationale": "That is twice the smaller number."
       },
       {
         "id": "D",
-        "text": "2576",
-        "rationale": "That is the total balance, not the interest."
+        "text": "25",
+        "rationale": "That is the larger number."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "I = Prt = 2300 × 4/100 × 3 = 276.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Larger = (41 + 9)/2 = 25; smaller = 25 − 9 = 16.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
-      "interest",
-      "family:wp_interest"
+      "family:wp_two_numbers"
     ],
-    "answer_verification": "I=276"
+    "answer_verification": "16"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0022",
@@ -924,41 +970,41 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Priya and Keiko start 456 miles apart and drive toward each other, at 48 and 66 miles per hour. After how many hours do they meet?",
+    "prompt": "A train travels at a constant speed of 30 miles per hour. How many miles does it travel in 9 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "10/3",
+        "rationale": "Distance = rate × time, not rate ÷ time."
       },
       {
         "id": "B",
-        "text": "76/3",
-        "rationale": "Toward each other: add the speeds."
+        "text": "300",
+        "rationale": "Off by one hour."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Arithmetic slip."
+        "text": "39",
+        "rationale": "Multiply rate by time; don't add."
       },
       {
         "id": "D",
-        "text": "76/11",
-        "rationale": "Both drivers close the gap."
+        "text": "270",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Closing speed = 48 + 66 = 114 mph; 456 ÷ 114 = 4 hours.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "Distance = rate × time = 30 × 9 = 270.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
       "rate",
-      "family:wp_meeting"
+      "family:wp_rate_time"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=270"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0023",
@@ -972,24 +1018,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "A plumber charges a $49 flat fee plus $14 per hour. If a job costs $105, how many hours were billed?",
+    "prompt": "Felix buys 5 sandwiches at $6 each and pays with a $100 bill. How much change, in dollars, does Felix receive?",
     "answer": {
       "type": "numeric",
-      "value": 4,
+      "value": 70,
       "accepted": [
-        "4"
+        "70"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 94,
+          "note": "Multiply the price by the number bought first."
+        },
+        {
+          "value": 30,
+          "note": "That is the cost, not the change."
+        },
+        {
+          "value": 95,
+          "note": "Subtract the total cost, not the count."
+        }
+      ]
     },
-    "explanation": "(105 − 49) ÷ 14 = 4.",
-    "estimated_time_seconds": 85,
+    "explanation": "5 × 6 = 30; 100 − 30 = 70.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
       "grid-in",
-      "family:wp_gridin"
+      "family:ty_wp_age_money"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "val=70"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0024",
@@ -1003,38 +1063,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of two numbers is 61, and their difference is 5. What is the smaller number?",
+    "prompt": "The sum of two numbers is 41, and their difference is 17. What is the smaller number?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "Splitting the sum evenly ignores the difference."
-      },
-      {
-        "id": "B",
-        "text": "33",
-        "rationale": "That is the larger number."
-      },
-      {
-        "id": "C",
-        "text": "28",
+        "text": "12",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "56",
+        "id": "B",
+        "text": "20",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      },
+      {
+        "id": "C",
+        "text": "24",
         "rationale": "That is twice the smaller number."
+      },
+      {
+        "id": "D",
+        "text": "29",
+        "rationale": "That is the larger number."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Larger = (61 + 5)/2 = 33; smaller = 33 − 5 = 28.",
+    "correct_choice": "A",
+    "explanation": "Larger = (41 + 17)/2 = 29; smaller = 29 − 17 = 12.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
       "family:wp_two_numbers"
     ],
-    "answer_verification": "28"
+    "answer_verification": "12"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0025",
@@ -1048,39 +1108,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of three consecutive integers is 405. What is the largest of the three integers?",
+    "prompt": "A train travels at a constant speed of 47 miles per hour. How many miles does it travel in 6 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "136",
-        "rationale": "Correct."
+        "text": "329",
+        "rationale": "Off by one hour."
       },
       {
         "id": "B",
-        "text": "134",
-        "rationale": "That is the smallest of the three."
+        "text": "282",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "135",
-        "rationale": "That is the middle integer."
+        "text": "47/6",
+        "rationale": "Distance = rate × time, not rate ÷ time."
       },
       {
         "id": "D",
-        "text": "138",
-        "rationale": "Arithmetic slip."
+        "text": "53",
+        "rationale": "Multiply rate by time; don't add."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "n + (n + 1) + (n + 2) = 405 → 3n = 402 → n = 134; the largest is 136.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Distance = rate × time = 47 × 6 = 282.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "consecutive",
-      "family:wp_consecutive"
+      "rate",
+      "family:wp_rate_time"
     ],
-    "answer_verification": "n=134"
+    "answer_verification": "val=282"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0026",
@@ -1094,16 +1154,16 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "A plumber charges a $61 flat fee plus $9 per hour. If a job costs $205, how many hours were billed?",
+    "prompt": "A plumber charges a $59 flat fee plus $26 per hour. If a job costs $345, how many hours were billed?",
     "answer": {
       "type": "numeric",
-      "value": 16,
+      "value": 11,
       "accepted": [
-        "16"
+        "11"
       ],
       "tolerance": 0.0
     },
-    "explanation": "(205 − 61) ÷ 9 = 16.",
+    "explanation": "(345 − 59) ÷ 26 = 11.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -1111,7 +1171,7 @@
       "grid-in",
       "family:wp_gridin"
     ],
-    "answer_verification": "val=16"
+    "answer_verification": "val=11"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0027",
@@ -1123,41 +1183,41 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Ivy and Jonas start 428 miles apart and drive toward each other, at 66 and 41 miles per hour. After how many hours do they meet?",
+    "prompt": "Three consecutive integers have a sum of 150. What is the greatest of them?",
     "choices": [
       {
         "id": "A",
-        "text": "428/25",
-        "rationale": "Toward each other: add the speeds."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5",
+        "text": "53",
         "rationale": "Arithmetic slip."
       },
       {
+        "id": "B",
+        "text": "49",
+        "rationale": "That is the smallest of the three."
+      },
+      {
+        "id": "C",
+        "text": "50",
+        "rationale": "That is the middle integer."
+      },
+      {
         "id": "D",
-        "text": "214/33",
-        "rationale": "Both drivers close the gap."
+        "text": "51",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Closing speed = 66 + 41 = 107 mph; 428 ÷ 107 = 4 hours.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "n + (n + 1) + (n + 2) = 150 → 3n = 147 → n = 49; the largest is 51.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "rate",
-      "family:wp_meeting"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "n=49"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0028",
@@ -1169,26 +1229,41 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "A plumber charges a $37 flat fee plus $11 per hour. If a job costs $301, how many hours were billed?",
-    "answer": {
-      "type": "numeric",
-      "value": 24,
-      "accepted": [
-        "24"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "(301 − 37) ÷ 11 = 24.",
+    "prompt": "Three consecutive integers have a sum of 228. What is the greatest of them?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "75",
+        "rationale": "That is the smallest of the three."
+      },
+      {
+        "id": "B",
+        "text": "77",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "79",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "76",
+        "rationale": "That is the middle integer."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "n + (n + 1) + (n + 2) = 228 → 3n = 225 → n = 75; the largest is 77.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "grid-in",
-      "family:wp_gridin"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "val=24"
+    "answer_verification": "n=75"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0029",
@@ -1202,39 +1277,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Three consecutive integers have a sum of 318. What is the greatest of them?",
+    "prompt": "A dog walker charges a flat fee of $10 plus $17 per walk. If a job costs $282 in total, how many walks were billed?",
     "choices": [
       {
         "id": "A",
-        "text": "109",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "107",
+        "text": "16",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "11",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
         "id": "C",
-        "text": "105",
-        "rationale": "That is the smallest of the three."
+        "text": "17",
+        "rationale": "Off by one; recheck the division."
       },
       {
         "id": "D",
-        "text": "106",
-        "rationale": "That is the middle integer."
+        "text": "272",
+        "rationale": "This is the cost after the fee, not the number of walks."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "n + (n + 1) + (n + 2) = 318 → 3n = 315 → n = 105; the largest is 107.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Subtract the fee: 282 − 10 = 272. Divide by the rate: 272 ÷ 17 = 16.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "consecutive",
-      "family:wp_consecutive"
+      "family:wp_fee_rate"
     ],
-    "answer_verification": "n=105"
+    "answer_verification": "10+17*16=282"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0030",
@@ -1248,38 +1322,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "A plumber charges a $17 flat fee plus $27 per hour. If a job costs $206 in total, how many hours were billed?",
+    "prompt": "The sum of three consecutive integers is 285. What is the largest of the three integers?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "95",
+        "rationale": "That is the middle integer."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "Correct."
+        "text": "98",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "94",
+        "rationale": "That is the smallest of the three."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "96",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Subtract the fee: 206 − 17 = 189. Divide by the rate: 189 ÷ 27 = 7.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "n + (n + 1) + (n + 2) = 285 → 3n = 282 → n = 94; the largest is 96.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_fee_rate"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "17+27*7=206"
+    "answer_verification": "n=94"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0031",
@@ -1293,16 +1368,16 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "A plumber charges a $75 flat fee plus $27 per hour. If a job costs $615, how many hours were billed?",
+    "prompt": "A plumber charges a $21 flat fee plus $6 per hour. If a job costs $135, how many hours were billed?",
     "answer": {
       "type": "numeric",
-      "value": 20,
+      "value": 19,
       "accepted": [
-        "20"
+        "19"
       ],
       "tolerance": 0.0
     },
-    "explanation": "(615 − 75) ÷ 27 = 20.",
+    "explanation": "(135 − 21) ÷ 6 = 19.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -1310,7 +1385,7 @@
       "grid-in",
       "family:wp_gridin"
     ],
-    "answer_verification": "val=20"
+    "answer_verification": "val=19"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0032",
@@ -1324,38 +1399,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "The sum of two numbers is 48, and their difference is 20. What is the smaller number?",
+    "prompt": "Nina deposits $5700 in an account that earns 5% simple interest per year. How much interest, in dollars, is earned after 2 years?",
     "choices": [
       {
         "id": "A",
-        "text": "24",
-        "rationale": "Splitting the sum evenly ignores the difference."
+        "text": "6270",
+        "rationale": "That is the total balance, not the interest."
       },
       {
         "id": "B",
-        "text": "14",
-        "rationale": "Correct."
+        "text": "57000",
+        "rationale": "Divide by 100 when using a percent."
       },
       {
         "id": "C",
-        "text": "34",
-        "rationale": "That is the larger number."
+        "text": "570",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "28",
-        "rationale": "That is twice the smaller number."
+        "text": "285",
+        "rationale": "That is one year's interest; multiply by the number of years, 2."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Larger = (48 + 20)/2 = 34; smaller = 34 − 20 = 14.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "I = Prt = 5700 × 5/100 × 2 = 570.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "interest",
+      "family:wp_interest"
     ],
-    "answer_verification": "14"
+    "answer_verification": "I=570"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0033",
@@ -1369,39 +1445,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Three consecutive integers have a sum of 321. What is the greatest of them?",
+    "prompt": "Noah buys 5 sandwiches at $8 each and pays with a $100 bill. How much change, in dollars, does Noah receive?",
     "choices": [
       {
         "id": "A",
-        "text": "107",
-        "rationale": "That is the middle integer."
+        "text": "40",
+        "rationale": "That is the cost, not the change."
       },
       {
         "id": "B",
-        "text": "106",
-        "rationale": "That is the smallest of the three."
+        "text": "92",
+        "rationale": "Multiply the price by the number bought first."
       },
       {
         "id": "C",
-        "text": "108",
-        "rationale": "Correct."
+        "text": "68",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "110",
-        "rationale": "Arithmetic slip."
+        "text": "60",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "n + (n + 1) + (n + 2) = 321 → 3n = 318 → n = 106; the largest is 108.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "5 × 8 = 40; 100 − 40 = 60.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "consecutive",
-      "family:wp_consecutive"
+      "family:wp_age_money"
     ],
-    "answer_verification": "n=106"
+    "answer_verification": "val=60"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0034",
@@ -1413,41 +1488,40 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "Imani deposits $6000 in an account that earns 6% simple interest per year. How much interest, in dollars, is earned after 4 years?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7440",
-        "rationale": "That is the total balance, not the interest."
-      },
-      {
-        "id": "B",
-        "text": "144000",
-        "rationale": "Divide by 100 when using a percent."
-      },
-      {
-        "id": "C",
-        "text": "1440",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "360",
-        "rationale": "That is one year's interest; multiply by 4 years."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "I = Prt = 6000 × 6/100 × 4 = 1440.",
-    "estimated_time_seconds": 80,
+    "prompt": "The sum of two numbers is 61, and their difference is 15. What is the smaller number?",
+    "answer": {
+      "type": "numeric",
+      "value": 23,
+      "accepted": [
+        "23"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 30,
+          "note": "Splitting the sum evenly ignores the difference."
+        },
+        {
+          "value": 46,
+          "note": "That is twice the smaller number."
+        },
+        {
+          "value": 38,
+          "note": "That is the larger number."
+        }
+      ]
+    },
+    "explanation": "Larger = (61 + 15)/2 = 38; smaller = 38 − 15 = 23.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "word-problem",
-      "interest",
-      "family:wp_interest"
+      "grid-in",
+      "family:ty_wp_two_numbers"
     ],
-    "answer_verification": "I=1440"
+    "answer_verification": "23"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0035",
@@ -1461,38 +1535,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Priya buys 7 sandwiches at $3 each and pays with a $100 bill. How much change, in dollars, does Priya receive?",
+    "prompt": "Three consecutive integers have a sum of 24. What is the greatest of them?",
     "choices": [
       {
         "id": "A",
-        "text": "79",
+        "text": "9",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "21",
-        "rationale": "That is the cost, not the change."
+        "text": "11",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "55",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "8",
+        "rationale": "That is the middle integer."
       },
       {
         "id": "D",
-        "text": "61",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "7",
+        "rationale": "That is the smallest of the three."
       }
     ],
     "correct_choice": "A",
-    "explanation": "7 × 3 = 21; 100 − 21 = 79.",
-    "estimated_time_seconds": 80,
+    "explanation": "n + (n + 1) + (n + 2) = 24 → 3n = 21 → n = 7; the largest is 9.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_age_money"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "val=79"
+    "answer_verification": "n=7"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0036",
@@ -1506,38 +1581,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Keiko buys 5 sandwiches at $5 each and pays with a $100 bill. How much change, in dollars, does Keiko receive?",
+    "prompt": "A bus travels 196 miles at a constant speed of 49 miles per hour. How many hours does the trip take?",
     "choices": [
       {
         "id": "A",
-        "text": "25",
-        "rationale": "That is the cost, not the change."
-      },
-      {
-        "id": "B",
-        "text": "95",
-        "rationale": "Multiply the price by the number bought first."
-      },
-      {
-        "id": "C",
-        "text": "75",
+        "text": "4",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "80",
+        "id": "B",
+        "text": "5",
         "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "9604",
+        "rationale": "Divide distance by rate; don't multiply."
+      },
+      {
+        "id": "D",
+        "text": "147",
+        "rationale": "Divide; don't subtract."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "5 × 5 = 25; 100 − 25 = 75.",
+    "correct_choice": "A",
+    "explanation": "Time = distance ÷ rate = 196 ÷ 49 = 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_age_money"
+      "rate",
+      "family:wp_rate_time"
     ],
-    "answer_verification": "val=75"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0037",
@@ -1551,38 +1627,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "Priya buys 2 sandwiches at $8 each and pays with a $20 bill. How much change, in dollars, does Priya receive?",
+    "prompt": "Three consecutive integers have a sum of 375. What is the greatest of them?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "124",
+        "rationale": "That is the smallest of the three."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "That is the cost, not the change."
+        "text": "128",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "18",
-        "rationale": "Subtract the total cost, not the count."
+        "text": "126",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Multiply the price by the number bought first."
+        "text": "125",
+        "rationale": "That is the middle integer."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "2 × 8 = 16; 20 − 16 = 4.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "n + (n + 1) + (n + 2) = 375 → 3n = 372 → n = 124; the largest is 126.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_age_money"
+      "consecutive",
+      "family:wp_consecutive"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "n=124"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0038",
@@ -1594,24 +1671,39 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multi_step_math",
     "subskill": "model_and_solve",
-    "prompt": "A plumber charges a $28 flat fee plus $8 per hour. If a job costs $60, how many hours were billed?",
-    "answer": {
-      "type": "numeric",
-      "value": 4,
-      "accepted": [
-        "4"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "(60 − 28) ÷ 8 = 4.",
-    "estimated_time_seconds": 85,
+    "prompt": "Caleb and Lucas start 428 miles apart and drive toward each other, at 50 and 57 miles per hour. After how many hours do they meet?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "428/57",
+        "rationale": "Both drivers close the gap."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "428/7",
+        "rationale": "Toward each other: add the speeds."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Closing speed = 50 + 57 = 107 mph; 428 ÷ 107 = 4 hours.",
+    "estimated_time_seconds": 100,
     "tags": [
       "algebra",
       "word-problem",
-      "grid-in",
-      "family:wp_gridin"
+      "rate",
+      "family:wp_meeting"
     ],
     "answer_verification": "val=4"
   },
@@ -1625,40 +1717,37 @@
     "lesson_id": "psat89-math-word-problems-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "model_and_solve",
-    "prompt": "The sum of two numbers is 44, and their difference is 12. What is the smaller number?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "22",
-        "rationale": "Splitting the sum evenly ignores the difference."
-      },
-      {
-        "id": "B",
-        "text": "32",
-        "rationale": "That is twice the smaller number."
-      },
-      {
-        "id": "C",
-        "text": "28",
-        "rationale": "That is the larger number."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Larger = (44 + 12)/2 = 28; smaller = 28 − 12 = 16.",
-    "estimated_time_seconds": 90,
+    "prompt": "A bus travels 414 miles at a constant speed of 69 miles per hour. How many hours does the trip take?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "accepted": [
+        "6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 345,
+          "note": "Divide; don't subtract."
+        },
+        {
+          "value": 28566,
+          "note": "Divide distance by rate; don't multiply."
+        }
+      ]
+    },
+    "explanation": "Time = distance ÷ rate = 414 ÷ 69 = 6.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "word-problem",
-      "family:wp_two_numbers"
+      "rate",
+      "grid-in",
+      "family:ty_wp_rate_time"
     ],
-    "answer_verification": "16"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "psat89-math-word-problems-easy-b0040",
@@ -1672,31 +1761,744 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "model_and_solve",
-    "prompt": "A cyclist covers 504 kilometers in 8 hours at a constant speed. What is the speed, in kilometers per hour?",
+    "prompt": "The sum of three consecutive integers is 240. What is the largest of the three integers?",
     "choices": [
       {
         "id": "A",
-        "text": "68",
-        "rationale": "Arithmetic slip."
+        "text": "79",
+        "rationale": "That is the smallest of the three."
       },
       {
         "id": "B",
-        "text": "4032",
-        "rationale": "Divide distance by time; don't multiply."
+        "text": "80",
+        "rationale": "That is the middle integer."
       },
       {
         "id": "C",
-        "text": "63",
+        "text": "81",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "496",
-        "rationale": "Divide; don't subtract."
+        "text": "83",
+        "rationale": "Arithmetic slip."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Rate = distance ÷ time = 504 ÷ 8 = 63.",
+    "explanation": "n + (n + 1) + (n + 2) = 240 → 3n = 237 → n = 79; the largest is 81.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=79"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0041",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 60, and their difference is 18. What is the smaller number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      },
+      {
+        "id": "B",
+        "text": "39",
+        "rationale": "That is the larger number."
+      },
+      {
+        "id": "C",
+        "text": "42",
+        "rationale": "That is twice the smaller number."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Larger = (60 + 18)/2 = 39; smaller = 39 − 18 = 21.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "21"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0042",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Lucas and Tariq start 360 miles apart and drive toward each other, at 42 and 48 miles per hour. After how many hours do they meet?",
+    "answer": {
+      "type": "numeric",
+      "value": 4,
+      "accepted": [
+        "4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 8,
+          "note": "Divide by the combined speed once."
+        },
+        {
+          "value": 7.5,
+          "note": "Both drivers close the gap."
+        },
+        {
+          "value": 60,
+          "note": "Toward each other: add the speeds."
+        }
+      ]
+    },
+    "explanation": "Closing speed = 42 + 48 = 90 mph; 360 ÷ 90 = 4 hours.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "grid-in",
+      "family:ty_wp_meeting"
+    ],
+    "answer_verification": "val=4"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0043",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "model_and_solve",
+    "prompt": "Lucas and Lena start 200 miles apart and drive toward each other, at 43 and 57 miles per hour. After how many hours do they meet?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "100/7",
+        "rationale": "Toward each other: add the speeds."
+      },
+      {
+        "id": "C",
+        "text": "200/57",
+        "rationale": "Both drivers close the gap."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Arithmetic slip."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Closing speed = 43 + 57 = 100 mph; 200 ÷ 100 = 2 hours.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_meeting"
+    ],
+    "answer_verification": "val=2"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0044",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Dmitri buys x pens at $5 each and y notebooks at $6 each. Which expression gives the total cost, in dollars?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5x · 6y",
+        "rationale": "Costs add; they aren't multiplied."
+      },
+      {
+        "id": "B",
+        "text": "6x + 5y",
+        "rationale": "The prices are attached to the wrong items."
+      },
+      {
+        "id": "C",
+        "text": "11(x + y)",
+        "rationale": "Each item has its own price; they aren't both charged for every item."
+      },
+      {
+        "id": "D",
+        "text": "5x + 6y",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Each pen costs 5 and each notebook costs 6: 5x + 6y.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model 5x + 6y"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0045",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A print shop charges a flat fee of $37 plus $6 per poster. If a job costs $187 in total, how many posters were billed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "19",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "22",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "24",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "25",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Subtract the fee: 187 − 37 = 150. Divide by the rate: 150 ÷ 6 = 25.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "37+6*25=187"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0046",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 96, and their difference is 18. What is the smaller number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "78",
+        "rationale": "That is twice the smaller number."
+      },
+      {
+        "id": "B",
+        "text": "48",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      },
+      {
+        "id": "C",
+        "text": "39",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "57",
+        "rationale": "That is the larger number."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Larger = (96 + 18)/2 = 57; smaller = 57 − 18 = 39.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "39"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0047",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 62, and their difference is 20. What is the smaller number?",
+    "answer": {
+      "type": "numeric",
+      "value": 21,
+      "accepted": [
+        "21"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 31,
+          "note": "Splitting the sum evenly ignores the difference."
+        },
+        {
+          "value": 42,
+          "note": "That is twice the smaller number."
+        },
+        {
+          "value": 41,
+          "note": "That is the larger number."
+        }
+      ]
+    },
+    "explanation": "Larger = (62 + 20)/2 = 41; smaller = 41 − 20 = 21.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:ty_wp_two_numbers"
+    ],
+    "answer_verification": "21"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0048",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Dmitri buys 3 sandwiches at $4 each and pays with a $50 bill. How much change, in dollars, does Dmitri receive?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "12",
+        "rationale": "That is the cost, not the change."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "38",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "3 × 4 = 12; 50 − 12 = 38.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "val=38"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0049",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Yara buys x adult tickets at $13 each and y child tickets at $3 each. Which expression gives the total cost, in dollars?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13x + 3y",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3x + 13y",
+        "rationale": "The prices are attached to the wrong items."
+      },
+      {
+        "id": "C",
+        "text": "16(x + y)",
+        "rationale": "Each item has its own price; they aren't both charged for every item."
+      },
+      {
+        "id": "D",
+        "text": "13x · 3y",
+        "rationale": "Costs add; they aren't multiplied."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Each adult ticket costs 13 and each child ticket costs 3: 13x + 3y.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model 13x + 3y"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0050",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Lucas buys 6 sandwiches at $9 each and pays with a $100 bill. How much change, in dollars, does Lucas receive?",
+    "answer": {
+      "type": "numeric",
+      "value": 46,
+      "accepted": [
+        "46"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 94,
+          "note": "Subtract the total cost, not the count."
+        },
+        {
+          "value": 91,
+          "note": "Multiply the price by the number bought first."
+        },
+        {
+          "value": 54,
+          "note": "That is the cost, not the change."
+        }
+      ]
+    },
+    "explanation": "6 × 9 = 54; 100 − 54 = 46.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:ty_wp_age_money"
+    ],
+    "answer_verification": "val=46"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0051",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A plumber charges a flat fee of $90 plus $91 per hour. If a job costs $454 in total, how many hours were billed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Off by one; recheck the division."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "364",
+        "rationale": "This is the cost after the fee, not the number of hours."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Subtract the fee: 454 − 90 = 364. Divide by the rate: 364 ÷ 91 = 4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "90+91*4=454"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0052",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Elena buys x adult tickets at $17 each and y child tickets at $4 each. Which expression gives the total cost, in dollars?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17x · 4y",
+        "rationale": "Costs add; they aren't multiplied."
+      },
+      {
+        "id": "B",
+        "text": "4x + 17y",
+        "rationale": "The prices are attached to the wrong items."
+      },
+      {
+        "id": "C",
+        "text": "21(x + y)",
+        "rationale": "Each item has its own price; they aren't both charged for every item."
+      },
+      {
+        "id": "D",
+        "text": "17x + 4y",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Each adult ticket costs 17 and each child ticket costs 4: 17x + 4y.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model 17x + 4y"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0053",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive integers is 129. What is the largest of the three integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "43",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "B",
+        "text": "46",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "44",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "42",
+        "rationale": "That is the smallest of the three."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "n + (n + 1) + (n + 2) = 129 → 3n = 126 → n = 42; the largest is 44.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=42"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0054",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A caterer charges a flat fee of $83 plus $35 per guest. If a job costs $2183 in total, how many guests were billed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "61",
+        "rationale": "Off by one; recheck the division."
+      },
+      {
+        "id": "B",
+        "text": "2100",
+        "rationale": "This is the cost after the fee, not the number of guests."
+      },
+      {
+        "id": "C",
+        "text": "60",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "62",
+        "rationale": "This ignores the flat fee; subtract it before dividing."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Subtract the fee: 2183 − 83 = 2100. Divide by the rate: 2100 ÷ 35 = 60.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "83+35*60=2183"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0055",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A plumber charges a $26 flat fee plus $15 per hour. If a job costs $131, how many hours were billed?",
+    "answer": {
+      "type": "numeric",
+      "value": 7,
+      "accepted": [
+        "7"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "(131 − 26) ÷ 15 = 7.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:wp_gridin"
+    ],
+    "answer_verification": "val=7"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0056",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A bus travels 240 miles at a constant speed of 40 miles per hour. How many hours does the trip take?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "200",
+        "rationale": "Divide; don't subtract."
+      },
+      {
+        "id": "D",
+        "text": "9600",
+        "rationale": "Divide distance by rate; don't multiply."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Time = distance ÷ rate = 240 ÷ 40 = 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
@@ -1704,6 +2506,1969 @@
       "rate",
       "family:wp_rate_time"
     ],
-    "answer_verification": "val=63"
+    "answer_verification": "val=6"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0057",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "An electrician charges a flat fee of $25 plus $59 per hour. If a job costs $497 in total, how many hours were billed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "Off by one; recheck the division."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "C",
+        "text": "472",
+        "rationale": "This is the cost after the fee, not the number of hours."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Subtract the fee: 497 − 25 = 472. Divide by the rate: 472 ÷ 59 = 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "25+59*8=497"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0058",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive integers is 375. What is the largest of the three integers?",
+    "answer": {
+      "type": "numeric",
+      "value": 126,
+      "accepted": [
+        "126"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 125,
+          "note": "That is the middle integer."
+        },
+        {
+          "value": 124,
+          "note": "That is the smallest of the three."
+        }
+      ]
+    },
+    "explanation": "n + (n + 1) + (n + 2) = 375 → 3n = 372 → n = 124; the largest is 126.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
+    ],
+    "answer_verification": "n=124"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0059",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "An electrician charges a flat fee of $59 plus $63 per hour. If a job costs $311 in total, how many hours were billed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "252",
+        "rationale": "This is the cost after the fee, not the number of hours."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−1",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Off by one; recheck the division."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Subtract the fee: 311 − 59 = 252. Divide by the rate: 252 ÷ 63 = 4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "59+63*4=311"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0060",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A rental company charges a flat fee of $23 plus $29 per day. If a job costs $226 in total, how many days were billed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "Off by one; recheck the division."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "203",
+        "rationale": "This is the cost after the fee, not the number of days."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Subtract the fee: 226 − 23 = 203. Divide by the rate: 203 ÷ 29 = 7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "23+29*7=226"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0061",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Ravi buys x adult tickets at $20 each and y child tickets at $3 each. Which expression gives the total cost, in dollars?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "23(x + y)",
+        "rationale": "Each item has its own price; they aren't both charged for every item."
+      },
+      {
+        "id": "B",
+        "text": "3x + 20y",
+        "rationale": "The prices are attached to the wrong items."
+      },
+      {
+        "id": "C",
+        "text": "20x + 3y",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "20x · 3y",
+        "rationale": "Costs add; they aren't multiplied."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Each adult ticket costs 20 and each child ticket costs 3: 20x + 3y.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model 20x + 3y"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0062",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 84, and their difference is 20. What is the smaller number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "52",
+        "rationale": "That is the larger number."
+      },
+      {
+        "id": "B",
+        "text": "32",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "42",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      },
+      {
+        "id": "D",
+        "text": "64",
+        "rationale": "That is twice the smaller number."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Larger = (84 + 20)/2 = 52; smaller = 52 − 20 = 32.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "32"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0063",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A bus travels 472 miles at a constant speed of 59 miles per hour. How many hours does the trip take?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 27848,
+          "note": "Divide distance by rate; don't multiply."
+        },
+        {
+          "value": 413,
+          "note": "Divide; don't subtract."
+        }
+      ]
+    },
+    "explanation": "Time = distance ÷ rate = 472 ÷ 59 = 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "grid-in",
+      "family:ty_wp_rate_time"
+    ],
+    "answer_verification": "val=8"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0064",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A dog walker charges a flat fee of $12 plus $20 per walk. If a job costs $412 in total, how many walks were billed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "24",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "B",
+        "text": "20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "400",
+        "rationale": "This is the cost after the fee, not the number of walks."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Off by one; recheck the division."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Subtract the fee: 412 − 12 = 400. Divide by the rate: 400 ÷ 20 = 20.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "12+20*20=412"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0065",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 64, and their difference is 8. What is the smaller number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "36",
+        "rationale": "That is the larger number."
+      },
+      {
+        "id": "B",
+        "text": "28",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "56",
+        "rationale": "That is twice the smaller number."
+      },
+      {
+        "id": "D",
+        "text": "32",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Larger = (64 + 8)/2 = 36; smaller = 36 − 8 = 28.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "28"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0066",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 60, and their difference is 12. What is the smaller number?",
+    "answer": {
+      "type": "numeric",
+      "value": 24,
+      "accepted": [
+        "24"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 48,
+          "note": "That is twice the smaller number."
+        },
+        {
+          "value": 36,
+          "note": "That is the larger number."
+        },
+        {
+          "value": 30,
+          "note": "Splitting the sum evenly ignores the difference."
+        }
+      ]
+    },
+    "explanation": "Larger = (60 + 12)/2 = 36; smaller = 36 − 12 = 24.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:ty_wp_two_numbers"
+    ],
+    "answer_verification": "24"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0067",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A plumber charges a flat fee of $37 plus $91 per hour. If a job costs $765 in total, how many hours were billed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "728",
+        "rationale": "This is the cost after the fee, not the number of hours."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "Off by one; recheck the division."
+      },
+      {
+        "id": "D",
+        "text": "14",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Subtract the fee: 765 − 37 = 728. Divide by the rate: 728 ÷ 91 = 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "37+91*8=765"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0068",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 59, and their difference is 15. What is the smaller number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "44",
+        "rationale": "That is twice the smaller number."
+      },
+      {
+        "id": "C",
+        "text": "37",
+        "rationale": "That is the larger number."
+      },
+      {
+        "id": "D",
+        "text": "29",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Larger = (59 + 15)/2 = 37; smaller = 37 − 15 = 22.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "22"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0069",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A train travels at a constant speed of 56 miles per hour. How many miles does it travel in 8 hours?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Distance = rate × time, not rate ÷ time."
+      },
+      {
+        "id": "B",
+        "text": "64",
+        "rationale": "Multiply rate by time; don't add."
+      },
+      {
+        "id": "C",
+        "text": "448",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "504",
+        "rationale": "Off by one hour."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Distance = rate × time = 56 × 8 = 448.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "val=448"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0070",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A painter charges a flat fee of $64 plus $25 per hour. If a job costs $239 in total, how many hours were billed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "Off by one; recheck the division."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "This ignores the flat fee; subtract it before dividing."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "175",
+        "rationale": "This is the cost after the fee, not the number of hours."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Subtract the fee: 239 − 64 = 175. Divide by the rate: 175 ÷ 25 = 7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "64+25*7=239"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0071",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A bus travels 336 miles at a constant speed of 42 miles per hour. How many hours does the trip take?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 294,
+          "note": "Divide; don't subtract."
+        },
+        {
+          "value": 14112,
+          "note": "Divide distance by rate; don't multiply."
+        }
+      ]
+    },
+    "explanation": "Time = distance ÷ rate = 336 ÷ 42 = 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "grid-in",
+      "family:ty_wp_rate_time"
+    ],
+    "answer_verification": "val=8"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0072",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Keiko buys x pens at $4 each and y notebooks at $9 each. Which expression gives the total cost, in dollars?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4x · 9y",
+        "rationale": "Costs add; they aren't multiplied."
+      },
+      {
+        "id": "B",
+        "text": "13(x + y)",
+        "rationale": "Each item has its own price; they aren't both charged for every item."
+      },
+      {
+        "id": "C",
+        "text": "9x + 4y",
+        "rationale": "The prices are attached to the wrong items."
+      },
+      {
+        "id": "D",
+        "text": "4x + 9y",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Each pen costs 4 and each notebook costs 9: 4x + 9y.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model 4x + 9y"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0073",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive integers is 237. What is the largest of the three integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "80",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "79",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "C",
+        "text": "82",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "78",
+        "rationale": "That is the smallest of the three."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "n + (n + 1) + (n + 2) = 237 → 3n = 234 → n = 78; the largest is 80.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=78"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0074",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Three consecutive integers have a sum of 78. What is the greatest of them?",
+    "answer": {
+      "type": "numeric",
+      "value": 27,
+      "accepted": [
+        "27"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 25,
+          "note": "That is the smallest of the three."
+        },
+        {
+          "value": 26,
+          "note": "That is the middle integer."
+        }
+      ]
+    },
+    "explanation": "n + (n + 1) + (n + 2) = 78 → 3n = 75 → n = 25; the largest is 27.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
+    ],
+    "answer_verification": "n=25"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0075",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive integers is 60. What is the largest of the three integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "20",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "B",
+        "text": "23",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "21",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "19",
+        "rationale": "That is the smallest of the three."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "n + (n + 1) + (n + 2) = 60 → 3n = 57 → n = 19; the largest is 21.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=19"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0076",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Arjun buys 2 sandwiches at $5 each and pays with a $20 bill. How much change, in dollars, does Arjun receive?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "Multiply the price by the number bought first."
+      },
+      {
+        "id": "B",
+        "text": "18",
+        "rationale": "Subtract the total cost, not the count."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "2 × 5 = 10; 20 − 10 = 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "val=10"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0077",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 12, and their difference is 4. What is the smaller number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8",
+        "rationale": "That is the larger number."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "14",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Larger = (12 + 4)/2 = 8; smaller = 8 − 4 = 4.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "4"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0078",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 40, and their difference is 12. What is the smaller number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "20",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      },
+      {
+        "id": "C",
+        "text": "26",
+        "rationale": "That is the larger number."
+      },
+      {
+        "id": "D",
+        "text": "28",
+        "rationale": "That is twice the smaller number."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Larger = (40 + 12)/2 = 26; smaller = 26 − 12 = 14.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "14"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0079",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 48, and their difference is 4. What is the smaller number?",
+    "answer": {
+      "type": "numeric",
+      "value": 22,
+      "accepted": [
+        "22"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 44,
+          "note": "That is twice the smaller number."
+        },
+        {
+          "value": 26,
+          "note": "That is the larger number."
+        },
+        {
+          "value": 24,
+          "note": "Splitting the sum evenly ignores the difference."
+        }
+      ]
+    },
+    "explanation": "Larger = (48 + 4)/2 = 26; smaller = 26 − 4 = 22.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:ty_wp_two_numbers"
+    ],
+    "answer_verification": "22"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0080",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 39, and their difference is 17. What is the smaller number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "28",
+        "rationale": "That is the larger number."
+      },
+      {
+        "id": "B",
+        "text": "11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "22",
+        "rationale": "That is twice the smaller number."
+      },
+      {
+        "id": "D",
+        "text": "19",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Larger = (39 + 17)/2 = 28; smaller = 28 − 17 = 11.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "11"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0081",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 46, and their difference is 20. What is the smaller number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "26",
+        "rationale": "That is twice the smaller number."
+      },
+      {
+        "id": "C",
+        "text": "23",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      },
+      {
+        "id": "D",
+        "text": "33",
+        "rationale": "That is the larger number."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Larger = (46 + 20)/2 = 33; smaller = 33 − 20 = 13.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "13"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0082",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive integers is 219. What is the largest of the three integers?",
+    "answer": {
+      "type": "numeric",
+      "value": 74,
+      "accepted": [
+        "74"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 73,
+          "note": "That is the middle integer."
+        },
+        {
+          "value": 72,
+          "note": "That is the smallest of the three."
+        }
+      ]
+    },
+    "explanation": "n + (n + 1) + (n + 2) = 219 → 3n = 216 → n = 72; the largest is 74.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
+    ],
+    "answer_verification": "n=72"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0083",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A caterer charges a flat fee of $137 plus $33 per guest. If a job costs $962 in total, how many guests were billed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "26",
+        "rationale": "Off by one; recheck the division."
+      },
+      {
+        "id": "C",
+        "text": "29",
+        "rationale": "This ignores the flat fee; subtract it before dividing."
+      },
+      {
+        "id": "D",
+        "text": "825",
+        "rationale": "This is the cost after the fee, not the number of guests."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Subtract the fee: 962 − 137 = 825. Divide by the rate: 825 ÷ 33 = 25.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "137+33*25=962"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0084",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 51, and their difference is 5. What is the smaller number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "28",
+        "rationale": "That is the larger number."
+      },
+      {
+        "id": "B",
+        "text": "25",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      },
+      {
+        "id": "C",
+        "text": "46",
+        "rationale": "That is twice the smaller number."
+      },
+      {
+        "id": "D",
+        "text": "23",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Larger = (51 + 5)/2 = 28; smaller = 28 − 5 = 23.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "23"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0085",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive integers is 243. What is the largest of the three integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "84",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "B",
+        "text": "80",
+        "rationale": "That is the smallest of the three."
+      },
+      {
+        "id": "C",
+        "text": "81",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "D",
+        "text": "82",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "n + (n + 1) + (n + 2) = 243 → 3n = 240 → n = 80; the largest is 82.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=80"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0086",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A bus travels 432 miles at a constant speed of 72 miles per hour. How many hours does the trip take?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "31104",
+        "rationale": "Divide distance by rate; don't multiply."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "C",
+        "text": "360",
+        "rationale": "Divide; don't subtract."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Time = distance ÷ rate = 432 ÷ 72 = 6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "val=6"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0087",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "A plumber charges a $35 flat fee plus $7 per hour. If a job costs $119, how many hours were billed?",
+    "answer": {
+      "type": "numeric",
+      "value": 12,
+      "accepted": [
+        "12"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "(119 − 35) ÷ 7 = 12.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:wp_gridin"
+    ],
+    "answer_verification": "val=12"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0088",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A cyclist covers 114 kilometers in 6 hours at a constant speed. What is the speed, in kilometers per hour?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "19",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "108",
+        "rationale": "Divide; don't subtract."
+      },
+      {
+        "id": "C",
+        "text": "24",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "684",
+        "rationale": "Divide distance by time; don't multiply."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Rate = distance ÷ time = 114 ÷ 6 = 19.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "val=19"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0089",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of two numbers is 49, and their difference is 5. What is the smaller number?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "24",
+        "rationale": "Splitting the sum evenly ignores the difference."
+      },
+      {
+        "id": "B",
+        "text": "22",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "27",
+        "rationale": "That is the larger number."
+      },
+      {
+        "id": "D",
+        "text": "44",
+        "rationale": "That is twice the smaller number."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Larger = (49 + 5)/2 = 27; smaller = 27 − 5 = 22.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_two_numbers"
+    ],
+    "answer_verification": "22"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0090",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Priya and Aria start 432 miles apart and drive toward each other, at 61 and 47 miles per hour. After how many hours do they meet?",
+    "answer": {
+      "type": "numeric",
+      "value": 4,
+      "accepted": [
+        "4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 7.081967213114754,
+          "note": "Both drivers close the gap."
+        },
+        {
+          "value": 8,
+          "note": "Divide by the combined speed once."
+        },
+        {
+          "value": 30.857142857142858,
+          "note": "Toward each other: add the speeds."
+        }
+      ]
+    },
+    "explanation": "Closing speed = 61 + 47 = 108 mph; 432 ÷ 108 = 4 hours.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "grid-in",
+      "family:ty_wp_meeting"
+    ],
+    "answer_verification": "val=4"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0091",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Amara deposits $7000 in an account that earns 4% simple interest per year. How much interest, in dollars, is earned after 2 years?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "560",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "7560",
+        "rationale": "That is the total balance, not the interest."
+      },
+      {
+        "id": "C",
+        "text": "280",
+        "rationale": "That is one year's interest; multiply by the number of years, 2."
+      },
+      {
+        "id": "D",
+        "text": "56000",
+        "rationale": "Divide by 100 when using a percent."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "I = Prt = 7000 × 4/100 × 2 = 560.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "interest",
+      "family:wp_interest"
+    ],
+    "answer_verification": "I=560"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0092",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A train travels at a constant speed of 51 miles per hour. How many miles does it travel in 9 hours?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17/3",
+        "rationale": "Distance = rate × time, not rate ÷ time."
+      },
+      {
+        "id": "B",
+        "text": "60",
+        "rationale": "Multiply rate by time; don't add."
+      },
+      {
+        "id": "C",
+        "text": "459",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "510",
+        "rationale": "Off by one hour."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Distance = rate × time = 51 × 9 = 459.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "val=459"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0093",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Tariq buys x pens at $3 each and y notebooks at $4 each. Which expression gives the total cost, in dollars?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4x + 3y",
+        "rationale": "The prices are attached to the wrong items."
+      },
+      {
+        "id": "B",
+        "text": "3x + 4y",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "7(x + y)",
+        "rationale": "Each item has its own price; they aren't both charged for every item."
+      },
+      {
+        "id": "D",
+        "text": "3x · 4y",
+        "rationale": "Costs add; they aren't multiplied."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each pen costs 3 and each notebook costs 4: 3x + 4y.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model 3x + 4y"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0094",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "The sum of three consecutive integers is 177. What is the largest of the three integers?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "59",
+        "rationale": "That is the middle integer."
+      },
+      {
+        "id": "B",
+        "text": "58",
+        "rationale": "That is the smallest of the three."
+      },
+      {
+        "id": "C",
+        "text": "62",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "D",
+        "text": "60",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "n + (n + 1) + (n + 2) = 177 → 3n = 174 → n = 58; the largest is 60.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "family:wp_consecutive"
+    ],
+    "answer_verification": "n=58"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0095",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Jonas buys 9 sandwiches at $3 each and pays with a $100 bill. How much change, in dollars, does Jonas receive?",
+    "answer": {
+      "type": "numeric",
+      "value": 73,
+      "accepted": [
+        "73"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 27,
+          "note": "That is the cost, not the change."
+        },
+        {
+          "value": 97,
+          "note": "Multiply the price by the number bought first."
+        },
+        {
+          "value": 91,
+          "note": "Subtract the total cost, not the count."
+        }
+      ]
+    },
+    "explanation": "9 × 3 = 27; 100 − 27 = 73.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "grid-in",
+      "family:ty_wp_age_money"
+    ],
+    "answer_verification": "val=73"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0096",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A train travels at a constant speed of 73 miles per hour. How many miles does it travel in 6 hours?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "73/6",
+        "rationale": "Distance = rate × time, not rate ÷ time."
+      },
+      {
+        "id": "B",
+        "text": "511",
+        "rationale": "Off by one hour."
+      },
+      {
+        "id": "C",
+        "text": "438",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "79",
+        "rationale": "Multiply rate by time; don't add."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Distance = rate × time = 73 × 6 = 438.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "rate",
+      "family:wp_rate_time"
+    ],
+    "answer_verification": "val=438"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0097",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Kwame buys x wraps at $9 each and y salads at $14 each. Which expression gives the total cost, in dollars?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9x · 14y",
+        "rationale": "Costs add; they aren't multiplied."
+      },
+      {
+        "id": "B",
+        "text": "23(x + y)",
+        "rationale": "Each item has its own price; they aren't both charged for every item."
+      },
+      {
+        "id": "C",
+        "text": "14x + 9y",
+        "rationale": "The prices are attached to the wrong items."
+      },
+      {
+        "id": "D",
+        "text": "9x + 14y",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Each wrap costs 9 and each salad costs 14: 9x + 14y.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "model",
+      "family:wp_expression"
+    ],
+    "answer_verification": "model 9x + 14y"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0098",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "model_and_solve",
+    "prompt": "Three consecutive integers have a sum of 417. What is the greatest of them?",
+    "answer": {
+      "type": "numeric",
+      "value": 140,
+      "accepted": [
+        "140"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 139,
+          "note": "That is the middle integer."
+        },
+        {
+          "value": 138,
+          "note": "That is the smallest of the three."
+        }
+      ]
+    },
+    "explanation": "n + (n + 1) + (n + 2) = 417 → 3n = 414 → n = 138; the largest is 140.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "consecutive",
+      "grid-in",
+      "family:ty_wp_consecutive"
+    ],
+    "answer_verification": "n=138"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0099",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "Zoe buys 5 sandwiches at $7 each and pays with a $100 bill. How much change, in dollars, does Zoe receive?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "35",
+        "rationale": "That is the cost, not the change."
+      },
+      {
+        "id": "C",
+        "text": "65",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "44",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "5 × 7 = 35; 100 − 35 = 65.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_age_money"
+    ],
+    "answer_verification": "val=65"
+  },
+  {
+    "question_id": "psat89-math-word-problems-easy-b0100",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "word_problems",
+    "lesson_id": "psat89-math-word-problems-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_and_solve",
+    "prompt": "A painter charges a flat fee of $30 plus $25 per hour. If a job costs $580 in total, how many hours were billed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "550",
+        "rationale": "This is the cost after the fee, not the number of hours."
+      },
+      {
+        "id": "B",
+        "text": "22",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "23",
+        "rationale": "This ignores the flat fee; subtract it before dividing."
+      },
+      {
+        "id": "D",
+        "text": "24",
+        "rationale": "Subtract the fee; don't add it."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Subtract the fee: 580 − 30 = 550. Divide by the rate: 550 ÷ 25 = 22.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "word-problem",
+      "family:wp_fee_rate"
+    ],
+    "answer_verification": "30+25*22=580"
   }
 ]

@@ -12,6 +12,9 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Facts (dates, laws, definitions, formulas, exam formats) are checked against a source,
   not recalled. Exam formats and unit lists are looked up on the official course page at
   the time of writing, because they change.
+- An AP course description marks what the exam leaves out ("Exclusion statement", "Boundary statement", the topic
+  notes at the end). Read those before writing for a course, lessons included: we had taught the new pH of a buffer after
+  acid is added, "oxidizing agent" and the law of sines in Precalculus. `tools/tests/test_course_scope.py` keeps a list.
 - A script cannot judge meaning. Hand-written questions are all read once more after the
   last edit; generated questions are read in samples from every family and tier.
 - Every question has an explanation of the right answer and a reason for each wrong one.
@@ -27,12 +30,25 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   the right answer for one function (y = eˣ is its own derivative).
 - A number that decides the answer is compared as it is printed. An interval end that
   rounds to 0 cannot be called above or below zero: draw again.
+- A number put into a sentence or a formula reads as a person would write it: x, not 1x;
+  3 − 4, not 3 + −4; x, not x + 0; 1 year; the 23rd term. The helpers are in `util.py`
+  (`term`, `joined`, `factor`, `count`, `ordinal`), and `tools/audit/text_faults.py` counts the slips.
+- A multiple of π has the π on top: 25π/2 (`util.term()`). "25/2π" reads as 25 over 2π.
+- What an explanation says is equal must be equal, or correctly rounded at the precision
+  printed. 446.4 is not "= 446" (write ≈), a half rounds up (212.5 to 213), a fall has its
+  minus sign or the word "decrease", and an equation is printed with the signs it has.
 - "Which exceeds the other by the most" needs something that exceeds: draw again when no
   difference is positive.
 - When the answer is a probability, every option lies between 0 and 1 (`prob=True` in
   the statistics helper).
 - Each of these has a test in `tools/tests/test_report_fixes.py` that works the answer
   out again from what the question shows.
+- **Numbers in a word problem are possible and fit their setting.** Draw the counts first and
+  compute the total from them, so that whole numbers reach it. Give every setting its own
+  range: one range shared by a truck and a kayak burns 60 gallons a mile, and nobody is 160
+  years old, jogs for 8 hours, or pays 25% sales tax. `tools/tests/test_believable_numbers.py`
+  draws every older math family and checks speeds, ages, slopes, prices and growth; add a
+  rule there for a new kind of setting.
 
 ## 2. Wrong answers are written for their own question
 
@@ -76,6 +92,18 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Length: across an exam the right answer is the longest choice, and the shortest, no
   more often than chance plus 0.08. Write wrong choices about as long as the right one,
   some longer. Check after every edit; the first draft is usually too short.
+- Length again, per family: the averages of an exam and of a skill hide a family. "Its"
+  beside "it's / their / they're" was the shortest option in 73% of one family's
+  questions while the SAT as a whole stood at 27%. Run `python3
+  tools/audit/quality_report.py --families`; `tools/tests/test_length_tells.py` holds
+  every Reading and Writing family to a third (0.40 in one tier) and the families of
+  other modules to 0.40, and names the three that are still above it. Write a pool of wrong answers that
+  has some shorter and some longer than the right one, and let `rw_gen.by_length` choose
+  among them. A shorter wrong answer breaks the grammar or loses the meaning.
+- Length again, per tier: `ex_interpret` read .45 for the family and was the shortest option in
+  every hard question. A family with its own text at each tier is measured at each tier.
+- Shape: the right answer is not the only noun phrase among clauses, or the only option
+  with a different opening. Offer the same noun phrase in a form that fails.
 - Wording: the right answer does not share a first word, a hedge ("often", "may"), a
   grammatical fit with the stem, or a level of detail that the others lack. Extreme words
   ("always", "never") are not reserved for wrong answers.
@@ -127,6 +155,18 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   Hand-written skills state their size honestly in `docs/roadmap.md`.
 - Prompts for the same idea vary in wording. Names, settings and numbers vary.
 
+- No question is on two tests of the SAT suite (SAT, PSAT/NMSQT, PSAT 8/9), and no text is
+  read on two of them: until v3.20.0 a third of the PSAT's questions were also in the SAT
+  course. Two questions are the same if they ask the same thing of the same text or data,
+  whatever the wrong options are (`tools/content_gen/suite_split.py` shares the questions
+  out; the validator compares the three tests).
+- A test holds only what its own framework lists. A topic that the SAT has and a PSAT leaves
+  out is kept out of that PSAT's questions, lessons and practice tests.
+  Scope is read in Appendix B of the framework, in the test's own column: the summary
+  tables and the "What's on the test" web pages name topics that the column leaves out
+  (docs/fact-checks/v320-psat.md). A topic no column has (pronoun case, parallel structure,
+  Concision) may have lessons on the SAT but is not dealt in a practice test.
+
 ## 6. Passages
 
 - Written for the app, or public domain in the United States (in 2026: first published in 1930 or earlier; the line moves a year every January, so check it, and record each text's first publication year and where you read it) and credited by
@@ -143,6 +183,20 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   time phrase must begin with "since". With "for several years" the simple past is also
   correct English ("it seemed fragile for several years"), so the item has two answers
   (ACT report G8; 19 questions across four exams were rewritten).
+- AP English Language sets of the exam's length (`lang_reading2.py`, `lang_writing2.py`, built
+  whole by `lang_sets.py`): a passage of 550 to 850 words with twelve questions in the order of
+  the text, or a draft of 250 to 350 words with eight, two for each writing category. The
+  passage starts with a line of background in square brackets. The app numbers the paragraphs
+  itself and gives no number to one that is wholly in square brackets (`passage_panel.dart`),
+  so never type paragraph numbers, and look at a rendered question: the first draft of these
+  sets showed two sets of numbers that disagreed. The title line holds about 60 characters.
+- A wrong option in a draft question is a sentence a careful student might really write: on the
+  topic, true, and failing for one reason that its note can state. An insult to the reader or a
+  fact about something else is thrown out at sight (blind reading of December 2026).
+- Drafts by different students sound different. Nine drafts with the same plan (a relative, one
+  poll, a fair concession, a short last line) read as one practised columnist.
+- A sentence offered to replace or join another in a draft is read with the sentence after it:
+  in the first draft "It lost the only reporter" had lost its "It" once sentence 1 was replaced.
 - Single-question short texts for the SAT suite (`short_texts.py`): 25 to 150 words; the
   item states its own tier; the right answer is written first and shuffled by the
   builder; every wrong answer has its own note. In a notes question the wrong answers
@@ -191,6 +245,19 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   needs an anchor that leaves one tense: a past time named in the sentence ("the day
   before", "in 1210"), or a present reporting verb for a general truth
   (`rw_extra._REPORTED`; 319 questions were rewritten).
+- Stay off usage that careful writers dispute; an option that a dictionary accepts is not a
+  wrong answer. Not asked, or not offered as an error: a verb after "neither of the",
+  "either of the", "none of the", "more than one of the" or "one of the people who";
+  "only" before the verb; "different than"; "between" with three; "anxious" for "eager";
+  "if I was"; a singular "they"; commas around a list that has commas of its own; the
+  simple present for a planned future ("Tomorrow the pilot travels"); "will" for a habit
+  ("Most afternoons, students will skate"). The searches behind
+  the list are in `docs/fact-checks/v320-grammar.md`.
+- A wrong opening for a sentence must not be a good subordinate clause. "After volunteers
+  had restored it, the old carousel reopened" was offered as a dangling modifier.
+- A noun placed as bait between a pronoun and its antecedent must not be able to do what the
+  sentence says: "the startup of the two founders ... they moved" let "they" mean the
+  founders. The same goes for bait in the sentence before.
 - A concession item ("Although A, B") is wrong if "Because A, B" also makes sense:
   "the museum is free / it relies entirely on donations" did, and so did the glacier and
   the greener valley. Read each pair with "Because" before keeping it.
@@ -225,6 +292,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Public-domain texts are extracted by script from a Project Gutenberg edition
   (`lit_texts.py`), never typed from memory, and the title line carries the year. A test
   checks that every quotation in a question occurs in its text.
+- A text written for the app says so in its title line ("Written for this app, 2026") and
+  imitates no named writer. In a hard AP Literature set, one wrong option of each question
+  is a reading that is partly true, and its note says which part; a line number is checked
+  against the line (`tools/tests/test_lit3.py`).
 
 ## 8. Teaching
 
@@ -362,6 +433,16 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   what has moved can be undone by joining outlines (West Virginia into Virginia, the
   later states into one area of territories with no lines inside it). A border that
   would have to be invented is a reason not to draw the map.
+- Maps of 1300 to 1955 come from `history_maps.py`, whose outlines were checked for their date
+  (`docs/fact-checks/v320-images.md`). Read that map's part of the file before writing a
+  question: it lists what is drawn together (vassals with their overlord), what is left out
+  and which borders are approximate. No question turns on those.
+- Areas on these maps are "striped", "solid" or "unshaded", in the prompt, the key and the
+  notes. The sea is gray, so an unshaded state is not taken for water.
+- A picture used as a source is one its holder marks as free to use, published before 1931 or
+  made by the U.S. government, with its ledger entry (`docs/content.md`, Picture sources).
+  It is readable at 360 points; its `alt` gives every detail a question asks about and every
+  word that can be read, and does not say what the picture means.
 - A map family used in a second course carries that course's tags, not the first's, and
   shares its place in the topic with an existing family when the topic has one map's
   worth of facts: one question in nine, not one in four.
@@ -406,6 +487,23 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - **A folded list of sources** shows only titles, so every part of a set of four or more has
   one, and it does not clash with the numbers the task uses ("Source 2").
 
+## Typed questions (SAT, PSAT/NMSQT, PSAT 8/9)
+
+- A quarter of the math in every skill and tier has no options (`typed_gen.py`). The ACT has
+  none. A new math skill needs typed families at every tier, at least two.
+- The stem is written for typing. It never says "which of the following", "approximately" or
+  "closest", and it names the unit: "in dollars", "in degrees", "by what percent". An answer
+  with π is asked for as the k in kπ.
+- The key fits the field: five characters, or six with a minus sign. It is exact. An option can
+  be an amount rounded to the cent; a typed key cannot, because a student who cuts off instead
+  of rounding would be marked wrong. Draw again when a price does not come out in whole cents.
+- "How many miles at most" has no whole-number answer, because a mile can be driven in part.
+  Options hide that; a typed question does not. Count things that come whole.
+- "What is one solution ...?" is fair when several answers are right. All of them go in
+  `accepted`, the explanation names them all, and it says to type only one.
+- A family's wrong answers become `mistakes`, each with its note. "Check your arithmetic" is
+  not worth a note.
+
 ## Checklist before a content change is done
 
 ```bash
@@ -413,10 +511,10 @@ python3 tools/generate_content.py --exam <id>       # after: rm -rf content/exam
 python3 tools/generate_content.py                   # before release: every exam; nothing else may change
 python3 tools/validate_content.py --exam <id>       # must print "all content checks passed"
 python3 tools/build_bundle.py --bump                # once per release; see below
-python3 tools/audit/automated_checks.py --exam <id> # answer keys recomputed
+python3 tools/audit/automated_checks.py --strict    # answer keys and explanations recomputed, every exam (CI gate)
 python3 tools/audit/quality_report.py --exam <id> --tells   # position, length, rank, tier forms
 python3 tools/audit/borrowed.py <id> ...            # wrong choices that are another question's answer
-python3 -m unittest discover -s tools/tests -t .    # thresholds for all of the above
+python3 tools/dev/run_tests.py                      # thresholds for all of the above
 dart format --output=none --set-exit-if-changed . && dart analyze lib test integration_test
 ```
 

@@ -11,7 +11,7 @@ means fixing its generator(s) + teaching, then regenerating:
 source scripts/activate.sh
 python tools/generate_content.py        # regenerate content/exams/sat/**
 python tools/validate_content.py        # must pass (no errors); minimize warnings
-python tools/build_bundle.py            # rebuild assets/content/sat.bundle.json
+python tools/build_bundle.py            # rebuild assets/content/sat.*.json
 flutter test                            # keep green
 ```
 

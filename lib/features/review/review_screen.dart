@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/app_controller.dart';
+import '../../domain/models/content_bundle.dart';
 import '../../domain/models/question.dart';
 import '../../domain/services/review_engine.dart';
 import '../lessons/lesson_player.dart';
+import '../practice/all_questions.dart';
 
 /// Plays the spaced-review queue: the most-needed missed questions first.
 ///
@@ -13,6 +15,8 @@ import '../lessons/lesson_player.dart';
 /// review queue (answered items are rescheduled), and a rebuild that swapped
 /// the player for the "nothing to review" state would unmount the player
 /// before its summary could show.
+///
+/// The practice bank is waited for only when one of the questions is in it.
 class ReviewScreen extends ConsumerStatefulWidget {
   const ReviewScreen({super.key});
 
@@ -21,42 +25,40 @@ class ReviewScreen extends ConsumerStatefulWidget {
 }
 
 class _ReviewScreenState extends ConsumerState<ReviewScreen> {
+  late final bool _waits;
   List<Question>? _questions;
 
   @override
   void initState() {
     super.initState();
-    final data = ref.read(appControllerProvider).valueOrNull;
-    if (data != null) _questions = _pick(data);
+    final data = ref.read(appControllerProvider).requireValue;
+    final due = _dueIn(data.bundle);
+    _waits = due.any(data.bundle.isInBank);
+    if (!_waits) _questions = _pick(data.bundle, due);
   }
 
-  static List<Question> _pick(AppData data) {
-    const review = ReviewEngine();
-    final ids = review.dueQuestionIds(
-      data.progress,
-      limit: 12,
-      bundle: data.bundle,
-    );
-    return [
-      for (final id in ids)
-        if (data.bundle.question(id) != null) data.bundle.question(id)!,
-    ];
-  }
+  List<String> _dueIn(ContentBundle bundle) =>
+      const ReviewEngine().dueQuestionIds(
+        ref.read(appControllerProvider).requireValue.progress,
+        limit: 12,
+        bundle: bundle,
+      );
+
+  static List<Question> _pick(ContentBundle bundle, List<String> ids) => [
+    for (final id in ids)
+      if (bundle.question(id) != null) bundle.question(id)!,
+  ];
 
   @override
-  Widget build(BuildContext context) {
-    final questions = _questions;
-    if (questions == null) {
-      final data = ref.watch(appControllerProvider).valueOrNull;
-      if (data == null) {
-        return const Scaffold(body: Center(child: CircularProgressIndicator()));
-      }
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) setState(() => _questions = _pick(data));
-      });
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
+  Widget build(BuildContext context) => _waits
+      ? AllQuestions(
+          title: 'Review',
+          builder: (bundle) =>
+              _session(_questions ??= _pick(bundle, _dueIn(bundle))),
+        )
+      : _session(_questions!);
 
+  Widget _session(List<Question> questions) {
     if (questions.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: const Text('Review')),

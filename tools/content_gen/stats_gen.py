@@ -10,6 +10,7 @@ import math
 
 from .ap_core import dec, table, table_of, text
 from .concept_gen import topic
+from .util import units
 
 T = ["statistics"]
 
@@ -441,7 +442,7 @@ def rv_expected(rng, d):
     if d == "medium":
         return nq(rng, f"X is the prize, in dollars, in a game that costs ${cost} to play. What is the expected net gain per play?",
                   ev - cost, [(ev, "Subtract the cost of playing."), (cost - ev, "Net gain is winnings minus cost."), (ev + cost, "Subtract the cost.")],
-                  pre="$", sub="expected_value", tags=["random_variable"], stim=stim, why=f"E(X) = {dec(ev)}, so the net gain is {dec(ev)} − {cost} = {dec(ev - cost)} dollars.")
+                  pre="$", sub="expected_value", tags=["random_variable"], stim=stim, why=f"E(X) = {dec(ev)}, so the net gain is {dec(ev)} − {cost} = {dec(ev - cost)} {units(round(ev - cost, 2), 'dollars')}.")
     var = sum((v - ev) ** 2 * p for v, p in zip(vals, probs))
     return nq(rng, "What is the standard deviation of X?", math.sqrt(var),
               [(var, "Take the square root of the variance."), (ev, "That is the mean."), ((vals[-1] - vals[0]) / 2, "Weight the squared deviations by the probabilities.")],
@@ -988,9 +989,10 @@ _CS_MARGINS = [((80, 120), (50, 60, 90)), ((100, 100), (40, 60, 100)), ((60, 140
                ((120, 80), (60, 60, 80)), ((100, 100), (50, 70, 80)), ((80, 120), (40, 70, 90))]
 # Tables of 60: (row totals, column totals, observed counts). The first three have an
 # expected count below 5 although every observed count is 5 or more; the last three have
-# every expected count at 5 or more although one observed count is 4.
+# every expected count above 5 although one observed count is 4. No expected count is exactly 5: the course description
+# says "greater than 5" in 3.14.D.1.iii and "at least 5" in its advice for the exam.
 _CS_SMALL = [((20, 40), (10, 20, 30), ((5, 6, 9), (5, 14, 21))), ((15, 45), (12, 18, 30), ((5, 5, 5), (7, 13, 25))),
-             ((24, 36), (10, 20, 30), ((5, 8, 11), (5, 12, 19))), ((30, 30), (10, 20, 30), ((6, 9, 15), (4, 11, 15))),
+             ((24, 36), (10, 20, 30), ((5, 8, 11), (5, 12, 19))), ((30, 30), (14, 18, 28), ((10, 8, 12), (4, 10, 16))),
              ((30, 30), (12, 18, 30), ((8, 7, 15), (4, 11, 15))), ((24, 36), (15, 20, 25), ((4, 9, 11), (11, 11, 14)))]
 # (chi-square statistic, P-value) with 2 degrees of freedom
 _CS_PVALUES = [(1.2, 0.549), (2.9, 0.235), (4.1, 0.129), (5.2, 0.074), (6.4, 0.041), (7.8, 0.020), (9.6, 0.008), (11.3, 0.004)]
@@ -1562,11 +1564,20 @@ def rg_line(rng, d):
                   yb - b * xb, [(yb + b * xb, "Subtract: a = ȳ − b·x̄."), (yb, "The line passes through (x̄, ȳ); solve for the intercept."), (yb / xb, "Use a = ȳ − b·x̄.")],
                   sub="regression", tags=["intercept"], why=f"The line passes through (x̄, ȳ): a = {yb} − {b}({xb}) = {dec(yb - b * xb)}.")
     if d == "medium":
-        r, sx, sy = rng.choice([(0.8, 2, 5), (0.5, 4, 6), (-0.6, 3, 9), (0.9, 5, 10), (-0.75, 2, 8)])
-        return nq(rng, f"For a set of data, r = {r}, the standard deviation of x is {sx} and the standard deviation of y is {sy}. "
-                       f"What is the slope of the least-squares line?", r * sy / sx,
-                  [(r * sx / sy, "Slope = r·(s_y/s_x)."), (sy / sx, "Multiply by r."), (r, "Rescale r by the ratio of standard deviations.")],
-                  sub="regression", tags=["slope"], why=f"b = r·s_y/s_x = ({r})({sy})/{sx} = {dec(r * sy / sx)}.")
+        # The course finds slopes and r with technology (5.5.A.2 to 5.5.A.4), so none is worked out from r, s_x and s_y.
+        xb, yb = rng.randint(8, 30), rng.randint(50, 120)
+        b, k = rng.choice([-4, -3, -2, -1.5, 1.5, 2, 2.5, 3, 4]), rng.choice([2, 4, 6, 8]) * rng.choice([-1, 1])
+        x = xb + k
+        if x <= 0:
+            x, k = xb - k, -k
+        neg = dec(b).replace("-", "−")
+        return nq(rng, f"A least-squares line has slope {neg}. The mean of x is {xb} and the mean of y is {yb}. "
+                       f"What does the line predict for y when x = {x}?", yb + b * k,
+                  [(yb - b * k, f"Check the direction: the slope is {neg}, and x is {abs(k)} {'above' if k > 0 else 'below'} its mean."),
+                   (yb + b * x, "Multiply the slope by the distance of x from its mean, not by x."), (yb + k, "Multiply the distance from the mean by the slope."),
+                   (yb, "That is the prediction at the mean of x.")],
+                  sub="regression", tags=["prediction", "point_of_means"], why=f"The line passes through ({xb}, {yb}). x = {x} is {abs(k)} {'above' if k > 0 else 'below'} the mean, "
+                  f"so the prediction is {yb} {'+' if b * k > 0 else '−'} {dec(abs(b))}({abs(k)}) = {dec(yb + b * k)}.")
     q, a, why, wrong = rng.choice([
         ("A residual plot shows a clear curved (U-shaped) pattern. What does this indicate?", "A linear model is not appropriate for the data",
          "Residuals from a good linear fit show no pattern.", ["The linear model fits well", "The correlation is exactly 0", "The slope is negative"]),

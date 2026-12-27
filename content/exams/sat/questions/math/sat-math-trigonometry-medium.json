@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, cos θ = 9/15. If the hypotenuse has length 30, what is the length of the side adjacent to θ?",
+    "prompt": "In a right triangle, cos θ = 24/30. If the hypotenuse has length 60, what is the length of the side adjacent to θ?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "That is the hypotenuse."
+        "text": "24",
+        "rationale": "Scale by the actual hypotenuse."
       },
       {
         "id": "B",
-        "text": "24",
-        "rationale": "That is the opposite side (from sin θ)."
-      },
-      {
-        "id": "C",
-        "text": "18",
+        "text": "48",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "40",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
         "id": "D",
-        "text": "9",
-        "rationale": "Scale by the actual hypotenuse."
+        "text": "36",
+        "rationale": "That is the opposite side (from sin θ)."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "cos θ = adjacent/hypotenuse → adjacent = (9/15)·30 = 18.",
+    "correct_choice": "B",
+    "explanation": "cos θ = adjacent/hypotenuse → adjacent = (24/30)·60 = 48.",
     "estimated_time_seconds": 90,
     "tags": [
       "trigonometry",
       "family:tr_find_side"
     ],
-    "answer_verification": "side=18"
+    "answer_verification": "side=48"
   },
   {
     "question_id": "sat-math-trigonometry-medium-q02",
@@ -55,38 +55,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "If sin(2x + 12)° = cos(x + 63)°, where both angles are acute, what is the value of x?",
+    "prompt": "If sin(3x + 1)° = cos(x + 65)°, where both angles are acute, what is the value of x?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "−32",
+        "rationale": "Setting the angles equal is wrong; they are complementary."
       },
       {
         "id": "B",
-        "text": "35",
-        "rationale": "Complementary angles sum to 90°, not 180°."
+        "text": "7",
+        "rationale": "Collect both x terms: 3x + x."
       },
       {
         "id": "C",
-        "text": "15/2",
-        "rationale": "Collect both x terms: 2x + x."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-51",
-        "rationale": "Setting the angles equal is wrong; they are complementary."
+        "text": "57/2",
+        "rationale": "Complementary angles sum to 90°, not 180°."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The angles are complementary: (2x + 12) + (x + 63) = 90 → 3x = 15 → x = 5.",
+    "correct_choice": "C",
+    "explanation": "The angles are complementary: (3x + 1) + (x + 65) = 90 → 4x = 24 → x = 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "trigonometry",
       "complementary",
       "family:tr_complementary"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "sat-math-trigonometry-medium-q03",
@@ -98,40 +98,39 @@
     "lesson_id": "sat-math-trigonometry-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "What is 240° expressed in radians?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4π/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "180π/240",
-        "rationale": "This inverts the conversion factor."
-      },
-      {
-        "id": "C",
-        "text": "2π/3",
-        "rationale": "Recompute: degrees × π/180."
-      },
-      {
-        "id": "D",
-        "text": "240π",
-        "rationale": "Divide by 180."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Multiply by π/180: 240·π/180 = 4π/3.",
-    "estimated_time_seconds": 70,
+    "prompt": "In a right triangle, cos θ = 9/15. If the hypotenuse has length 30, what is the length of the side adjacent to θ?",
+    "answer": {
+      "type": "numeric",
+      "value": 18,
+      "accepted": [
+        "18"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 24,
+          "note": "That is the opposite side (from sin θ)."
+        },
+        {
+          "value": 30,
+          "note": "That is the hypotenuse."
+        },
+        {
+          "value": 9,
+          "note": "Scale by the actual hypotenuse."
+        }
+      ]
+    },
+    "explanation": "cos θ = adjacent/hypotenuse → adjacent = (9/15)·30 = 18.",
+    "estimated_time_seconds": 90,
     "tags": [
       "trigonometry",
-      "radians",
-      "family:tr_radians"
+      "grid-in",
+      "family:ty_tr_find_side"
     ],
-    "answer_verification": "240°=4π/3"
+    "answer_verification": "side=18"
   },
   {
     "question_id": "sat-math-trigonometry-medium-q04",
@@ -145,51 +144,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "A ramp rises 15 feet over a horizontal distance of 8 feet, so its length is 17 feet. If θ is the angle the ramp makes with the ground, what is tan θ?",
+    "prompt": "What is 3π/2 radians expressed in degrees?",
     "choices": [
       {
         "id": "A",
-        "text": "15/8",
+        "text": "270",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "8/17",
-        "rationale": "That is cos θ."
+        "text": "540",
+        "rationale": "Check the fraction of π."
       },
       {
         "id": "C",
-        "text": "15/17",
-        "rationale": "That is sin θ."
+        "text": "90",
+        "rationale": "Recompute: radians × 180/π."
       },
       {
         "id": "D",
-        "text": "8/15",
-        "rationale": "This inverts tan θ."
+        "text": "135",
+        "rationale": "Check the fraction of π."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Relative to θ: opposite = 15, adjacent = 8, hypotenuse = 17. tan θ = 15/8.",
-    "estimated_time_seconds": 85,
+    "explanation": "Multiply by 180/π: 3π/2·180/π = 270°.",
+    "estimated_time_seconds": 70,
     "tags": [
       "trigonometry",
-      "word-problem",
-      "family:tr_word"
+      "radians",
+      "family:tr_radians"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "8",
-          "b": "15",
-          "c": "17"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "tan=15/8"
+    "answer_verification": "3π/2=270°"
   },
   {
     "question_id": "sat-math-trigonometry-medium-q05",
@@ -203,11 +189,69 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 1/2 and 0° < θ < 90°, what is the value of sin θ?",
+    "prompt": "A 30-foot cable runs from the top of an 18-foot pole to the ground, 24 feet from the pole. If θ is the angle the cable makes with the ground, what is tan θ?",
     "choices": [
       {
         "id": "A",
-        "text": "√3/2",
+        "text": "18/30",
+        "rationale": "That is sin θ."
+      },
+      {
+        "id": "B",
+        "text": "24/30",
+        "rationale": "That is cos θ."
+      },
+      {
+        "id": "C",
+        "text": "24/18",
+        "rationale": "This inverts tan θ."
+      },
+      {
+        "id": "D",
+        "text": "18/24",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Relative to θ: opposite = 18, adjacent = 24, hypotenuse = 30. tan θ = 18/24.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "trigonometry",
+      "word-problem",
+      "family:tr_word"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "24",
+          "b": "18",
+          "c": "30"
+        },
+        "angle": "θ"
+      }
+    },
+    "answer_verification": "tan=18/24"
+  },
+  {
+    "question_id": "sat-math-trigonometry-medium-q06",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "If cos θ = √3/2 and 0° < θ < 90°, what is the value of sin θ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/2",
         "rationale": "Correct."
       },
       {
@@ -222,77 +266,19 @@
       },
       {
         "id": "D",
-        "text": "1/2",
+        "text": "√3/2",
         "rationale": "Identify θ from the given value, then read the other ratio."
       }
     ],
     "correct_choice": "A",
-    "explanation": "cos θ = 1/2 means θ = 60°, so sin θ = √3/2.",
+    "explanation": "cos θ = √3/2 means θ = 30°, so sin θ = 1/2.",
     "estimated_time_seconds": 70,
     "tags": [
       "trigonometry",
       "special-angles",
       "family:tr_special_values"
     ],
-    "answer_verification": "√3/2"
-  },
-  {
-    "question_id": "sat-math-trigonometry-medium-q06",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "If sin θ = 24/40 and θ is acute, what is the value of cos²θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1024/1600",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "32/40",
-        "rationale": "That is cos θ, not cos²θ."
-      },
-      {
-        "id": "C",
-        "text": "1576/1600",
-        "rationale": "Subtract sin²θ = 576/1600, not sin θ."
-      },
-      {
-        "id": "D",
-        "text": "576/1600",
-        "rationale": "That is sin²θ."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "cos²θ = 1 − sin²θ = 1 − 576/1600 = 1024/1600 = 1024/1600.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "trigonometry",
-      "identity",
-      "family:tr_identity"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "32",
-          "b": "24",
-          "c": "40"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "1024/1600"
+    "answer_verification": "1/2"
   },
   {
     "question_id": "sat-math-trigonometry-medium-q07",
@@ -306,37 +292,51 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, tan θ = 12/16. If the side adjacent to θ has length 80, what is the length of the side opposite θ?",
+    "prompt": "If sin θ = 8/10 and θ is acute, what is the value of cos²θ?",
     "choices": [
       {
         "id": "A",
-        "text": "80",
-        "rationale": "That is the adjacent side."
+        "text": "6/10",
+        "rationale": "That is cos θ, not cos²θ."
       },
       {
         "id": "B",
-        "text": "60",
+        "text": "36/100",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "100",
-        "rationale": "That is the hypotenuse."
+        "text": "92/100",
+        "rationale": "Subtract sin²θ = 64/100, not sin θ."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Scale by the actual adjacent side."
+        "text": "64/100",
+        "rationale": "That is sin²θ."
       }
     ],
     "correct_choice": "B",
-    "explanation": "tan θ = opposite/adjacent → opposite = (12/16)·80 = 60.",
-    "estimated_time_seconds": 90,
+    "explanation": "cos²θ = 1 − sin²θ = 1 − 64/100 = 36/100 = 36/100.",
+    "estimated_time_seconds": 80,
     "tags": [
       "trigonometry",
-      "family:tr_find_side"
+      "identity",
+      "family:tr_identity"
     ],
-    "answer_verification": "side=60"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "6",
+          "b": "8",
+          "c": "10"
+        },
+        "angle": "θ"
+      }
+    },
+    "answer_verification": "36/100"
   },
   {
     "question_id": "sat-math-trigonometry-medium-q08",
@@ -348,39 +348,39 @@
     "lesson_id": "sat-math-trigonometry-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "If sin(4x + 18)° = cos(x + 47)°, where both angles are acute, what is the value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-5",
-        "rationale": "Setting the angles equal is wrong; they are complementary."
-      },
-      {
-        "id": "C",
-        "text": "25/4",
-        "rationale": "Collect both x terms: 4x + x."
-      },
-      {
-        "id": "D",
-        "text": "23",
-        "rationale": "Complementary angles sum to 90°, not 180°."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The angles are complementary: (4x + 18) + (x + 47) = 90 → 5x = 25 → x = 5.",
+    "prompt": "If sin(6x + 2)° = cos(x + 67)°, where both angles are acute, what is the value of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 3,
+      "accepted": [
+        "3"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 15.857142857142858,
+          "note": "Complementary angles sum to 90°, not 180°."
+        },
+        {
+          "value": 3.5,
+          "note": "Collect both x terms: 6x + x."
+        },
+        {
+          "value": -13,
+          "note": "Setting the angles equal is wrong; they are complementary."
+        }
+      ]
+    },
+    "explanation": "The angles are complementary: (6x + 2) + (x + 67) = 90 → 7x = 21 → x = 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "trigonometry",
       "complementary",
-      "family:tr_complementary"
+      "grid-in",
+      "family:ty_tr_complementary"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "val=3"
   }
 ]

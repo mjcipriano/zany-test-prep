@@ -28,19 +28,39 @@
         ]
       },
       {
+        "title": "Plan: the first line for each type",
+        "body": "This topic holds three kinds of question, and each has its own first step.\nEuler's method: make rows of x, y and slope.\nLogistic growth: factor dP/dt.\nArc length: find the derivatives, square and add them, and look for a perfect square under the root.",
+        "key_points": [
+          "Euler, too large or too small: find d²y/dx² from the equation. Concave down means too large.",
+          "Arc length given as ∫ √(1 + 9x⁴) dx: read (y′)² = 9x⁴, so y′ could be 3x².",
+          "The step size is (end − start) ÷ the number of steps."
+        ]
+      },
+      {
+        "title": "Example: Euler's method backward",
+        "body": "The final estimate is given and a constant is missing. Do the steps with the letter k in them. The last line is an equation for k.",
+        "key_points": [
+          "New y = old y + slope × step. The second slope uses the new x and the new y.",
+          "Slip: using the first slope twice. That is one long step, not two."
+        ],
+        "worked_example": "y = f(x) solves dy/dx = 2x + ky with f(0) = 4 and k > 0. Two Euler steps of size 1/2 give f(1) ≈ 9.5. Find k.\n1. First slope: 4k. So y₁ = 4 + (1/2)(4k) = 4 + 2k.\n2. Second slope, at x = 1/2: 1 + k(4 + 2k).\n3. y₂ = 4 + 2k + (1/2)(1 + 4k + 2k²) = k² + 4k + 4.5.\n4. This equals 9.5, so k² + 4k − 5 = 0 and k = 1 (k = −5 is not positive).\nCheck with k = 1: 4, then 6, then 6 + (1/2)(7) = 9.5."
+      },
+      {
+        "title": "Logistic: read it, do not solve it",
+        "body": "Write dP/dt as kP(L − P). L is the carrying capacity, and every solution with P(0) > 0 approaches it. The population grows fastest at P = L/2. To get the greatest rate, put L/2 into dP/dt.",
+        "key_points": [
+          "Above L the population falls toward L. Below L it rises toward L.",
+          "Starting below L/2, the graph bends up until P reaches L/2 and bends down after that.",
+          "Slip: giving L/2 as the greatest rate. It is the size at which the rate is greatest."
+        ],
+        "worked_example": "dP/dt = 0.4P − P²/800 and P(0) = 100. What does P approach, and what is the greatest growth rate?\n1. Factor: dP/dt = (P/800)(320 − P).\n2. The carrying capacity is 320, so P rises from 100 toward 320.\n3. Growth is fastest at P = 160, which P passes on the way.\n4. The rate there is (160/800)(160) = 32.\nCheck: at P = 320, 0.4(320) = 128 and 320²/800 = 128, so the rate is 0."
+      },
+      {
         "title": "Worked example",
         "body": "dy/dx = x + y, y(0) = 1, step 0.5: y(0.5) ≈ 1 + (1)(0.5) = 1.5; y(1) ≈ 1.5 + (2)(0.5) = 2.5.",
         "key_points": [
           "As t → ∞, a logistic solution with P > 0 approaches L.",
           "Arc length: ∫ √(1 + (y′)²) dx, or ∫ √((dx/dt)² + (dy/dt)²) dt for a parametric curve."
-        ]
-      },
-      {
-        "title": "Euler's method",
-        "body": "Start at the initial point. At each step compute the slope from the differential equation, move right by the step size h, and change y by h times that slope. Recompute the slope at every step.",
-        "key_points": [
-          "New y = old y + h·slope.",
-          "Recompute the slope each step."
         ]
       }
     ]

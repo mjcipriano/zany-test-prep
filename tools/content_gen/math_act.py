@@ -15,7 +15,7 @@ from fractions import Fraction
 
 from .math_gen import (_numeric_mc, _text_mc, _lin, _m, _pm, _ordinal, _dispatch,
                        _pyth_triple, _table, _poly_str, NAMES)
-from .util import num_str
+from .util import bracket as _br, count as _count, joined as _joined, num_str, plugged as _plugged, shifted as _sh, term as _t
 
 SUBSKILLS = {
     "number_properties": ["factors_multiples", "primes", "integer_reasoning",
@@ -290,22 +290,24 @@ def np_scientific(rng, d):
               (f"{raw_m:g} × 10^{e1 + e2 if op == '×' else e1 - e2}" if raw_m != m else f"{m:g} × 10^{e + 2}", "The coefficient must be between 1 and 10; adjust the exponent."),
               (f"{m:g} × 10^{e - 1 if raw_m != m else e + 1}", "Recheck the exponent adjustment."),
               (f"{m:g} × 10^{-e}" if e != 0 else f"{m:g} × 10^1", "Check the sign of the exponent.")]
-        expl = f"Coefficients: {m1:g} {op} {m2:g} = {raw_m:g}; exponents: {e1} {'+' if op == '×' else '−'} {e2} = {e1 + e2 if op == '×' else e1 - e2}. Normalize: {correct}."
+        expl = f"Coefficients: {m1:g} {op} {m2:g} = {raw_m:g}; exponents: {_m(e1)} {'+' if op == '×' else '−'} {_br(e2)} = {_m(e1 + e2 if op == '×' else e1 - e2)}. Normalize: {correct}."
         if e == 0 or not _distinct(correct, ds):
             return np_scientific(rng, d)
         return _text_mc(rng, prompt, correct, ds, subskill="scientific_notation", explanation=expl,
                         tags=["number", "scientific-notation"], est=85, verify=correct)
     m1 = rng.choice([1.2, 2.4, 3.6, 4.8, 6, 7.2, 8.4, 9.6, 1.5, 3, 4.5, 2.1])
-    e1 = rng.randint(6, 12)
+    # a country's grain, a data center, a star: each with the powers of ten that it can have
+    kind = rng.randrange(3)
+    e1 = rng.randint(*((6, 10), (12, 14), (14, 16))[kind])
     n = rng.choice([2, 3, 4, 5, 6, 8, 12])
     val_m = m1 / n
     e = e1
     while val_m < 1:
         val_m, e = val_m * 10, e - 1
     val_m = round(val_m, 4)
-    ctx = rng.choice([("A country produces {m1} × 10^{e1} kilograms of grain per year. If this is shared equally among {n} regions, how many kilograms does each region get?", "kilograms"),
+    ctx = ([("A country produces {m1} × 10^{e1} kilograms of grain per year. If this is shared equally among {n} regions, how many kilograms does each region get?", "kilograms"),
                       ("A data center stores {m1} × 10^{e1} bytes. If the storage is split evenly across {n} servers, how many bytes does each server hold?", "bytes"),
-                      ("A star is {m1} × 10^{e1} kilometers away. A probe travels this distance in {n} equal stages. How long, in kilometers, is each stage?", "kilometers")])
+                      ("A star is {m1} × 10^{e1} kilometers away. A probe travels this distance in {n} equal stages. How long, in kilometers, is each stage?", "kilometers")])[kind]
     prompt = ctx[0].format(m1=f"{m1:g}", e1=e1, n=n) + " (Express the answer in scientific notation.)"
     correct = f"{val_m:g} × 10^{e}"
     ds = [(f"{m1 / n:g} × 10^{e1}" if m1 / n < 1 else f"{val_m:g} × 10^{e + 1}", "Normalize so the coefficient is at least 1."),
@@ -472,7 +474,7 @@ def cg_midpoint(rng, d):
         correct = _pt(mx, my)
         ds = [(_pt(x2 - x1, y2 - y1), "That is the difference of the coordinates, not their average."), (_pt((x2 - x1) // 2, (y2 - y1) // 2), "Average the coordinates: add, then halve."),
               (_pt(my, mx) if mx != my else _pt(mx + 1, my), "The x-coordinate comes from the x-values."), (_pt(x1 + x2, y1 + y2), "Divide the sums by 2.")]
-        expl = f"Midpoint = (({_m(x1)} + {_m(x2)})/2, ({_m(y1)} + {_m(y2)})/2) = {correct}."
+        expl = f"Midpoint = (({_m(x1)} + {_br(x2)})/2, ({_m(y1)} + {_br(y2)})/2) = {correct}."
         if not _distinct(correct, ds):
             return cg_midpoint(rng, d)
     elif d == "medium":
@@ -483,7 +485,7 @@ def cg_midpoint(rng, d):
         correct = _pt(x2, y2)
         ds = [(_pt((x1 + mx) // 2 if (x1 + mx) % 2 == 0 else mx - x1, (y1 + my) // 2 if (y1 + my) % 2 == 0 else my - y1), "That is between A and the midpoint; B is on the other side."), (_pt(mx - x1, my - y1), "B = 2M − A, not M − A."),
               (_pt(x1 + mx, y1 + my), "Subtract A from twice the midpoint."), (_pt(-x2, -y2) if (x2, y2) != (0, 0) else _pt(x2 + 1, y2), "Sign slip.")]
-        expl = f"B = (2·{_m(mx)} − ({_m(x1)}), 2·{_m(my)} − ({_m(y1)})) = {correct}."
+        expl = f"B = (2({_m(mx)}) − {_br(x1)}, 2({_m(my)}) − {_br(y1)}) = {correct}."
     else:
         x1, y1 = rng.randint(-9, 9), rng.randint(-9, 9)
         x2 = x1 + rng.choice([v for v in range(-9, 10) if v % 2])
@@ -493,7 +495,7 @@ def cg_midpoint(rng, d):
         correct = f"({num_str(mx)}, {num_str(my)})"
         ds = [(f"({num_str(Fraction(x2 - x1, 2))}, {num_str(Fraction(y2 - y1, 2))})", "Average the coordinates: add, then halve."), (f"({num_str(mx * 2)}, {num_str(my * 2)})", "Divide the sums by 2."),
               (f"({num_str(my)}, {num_str(mx)})" if mx != my else f"({num_str(mx + 1)}, {num_str(my)})", "The x-coordinate comes from the x-values."), (f"({num_str(-mx)}, {num_str(-my)})" if mx != 0 or my != 0 else f"({num_str(mx + 1)}, {num_str(my)})", "Sign slip.")]
-        expl = f"Midpoint = (({_m(x1)} + {_m(x2)})/2, ({_m(y1)} + {_m(y2)})/2) = {correct}."
+        expl = f"Midpoint = (({_m(x1)} + {_br(x2)})/2, ({_m(y1)} + {_br(y2)})/2) = {correct}."
     if not _distinct(correct, ds):
         return cg_midpoint(rng, d)
     return _text_mc(rng, prompt, correct, ds, subskill="distance_midpoint", explanation=expl, tags=["coordinate", "midpoint"], est=75, verify=correct)
@@ -547,7 +549,7 @@ def cg_lines(rng, d):
     if d == "easy":
         prompt = f"In the standard (x, y) coordinate plane, what is the slope of any line {rel} to the line y = {_lin(m, b)}?"
         val = Fraction(m) if rel == "parallel" else Fraction(-1, m)
-        expl = (f"Parallel lines have equal slopes: {m}." if rel == "parallel" else f"Perpendicular slopes are negative reciprocals: −1/{_m(m)} = {num_str(val)}.")
+        expl = (f"Parallel lines have equal slopes: {m}." if rel == "parallel" else f"Perpendicular slopes are negative reciprocals. That of {_m(m)} is {num_str(val)}.")
         ds = [(Fraction(-1, m) if rel == "parallel" else Fraction(m), f"That is the {'perpendicular' if rel == 'parallel' else 'parallel'} slope."), (Fraction(-m), "Parallel keeps the slope; perpendicular needs the reciprocal too." if rel == "parallel" else "Take the reciprocal as well as changing the sign."), (Fraction(1, m), "Don't invert for parallel." if rel == "parallel" else "Change the sign too."), (Fraction(b), "The y-intercept is not the slope.")]
         return _numeric_mc(rng, prompt, val, ds, subskill="parallel_perpendicular", explanation=expl, tags=["coordinate", "slope", rel], est=70, verify=f"{rel} slope {num_str(val)}")
     if d == "medium":
@@ -578,10 +580,10 @@ def cg_lines(rng, d):
         x1 = m2 * rng.choice([v for v in range(-3, 4) if v])
         bb = y1 - ms * x1
         correct = f"y = {_lin(ms, bb)}".replace(f"{num_str(ms)}x", f"({num_str(ms)})x")
-        correct = f"y = ({num_str(ms)})x {_pm(bb)}" if bb else f"y = ({num_str(ms)})x"
+        correct = f"y = {_sh(bb, f'({num_str(ms)})x')}"
         m = m2
-        ds = [(f"y = {_lin(m2, y1 - m2 * x1)}", "A perpendicular line has slope −1/{0}, not {0}.".format(_m(m2))), (f"y = ({num_str(Fraction(1, m2))})x {_pm(y1 - Fraction(x1, m2))}", "The perpendicular slope is the NEGATIVE reciprocal."), (f"y = ({num_str(ms)})x {_pm(y1)}" if y1 != bb else f"y = ({num_str(ms)})x {_pm(y1 + 2)}", f"{_m(y1)} is y at x = {_m(x1)}, not the intercept."), (f"y = ({num_str(-m2)})x {_pm(y1 + m2 * x1)}", "Take the reciprocal as well as changing the sign.")]
-        expl = f"Perpendicular slope −1/{_m(m2)} = {num_str(ms)}. {_m(y1)} = ({num_str(ms)})({_m(x1)}) + b gives b = {num_str(bb)}: {correct}."
+        ds = [(f"y = {_lin(m2, y1 - m2 * x1)}", "A perpendicular line has slope −1/{0}, not {0}.".format(_m(m2))), (f"y = {_sh(y1 - Fraction(x1, m2), f'({num_str(Fraction(1, m2))})x')}", "The perpendicular slope is the NEGATIVE reciprocal."), (f"y = {_sh(y1 if y1 != bb else y1 + 2, f'({num_str(ms)})x')}", f"{_m(y1)} is y at x = {_m(x1)}, not the intercept."), (f"y = {_sh(y1 + m2 * x1, f'({num_str(-m2)})x')}", "Take the reciprocal as well as changing the sign.")]
+        expl = f"The perpendicular slope is the negative reciprocal of {_m(m2)}: {num_str(ms)}. {_m(y1)} = ({num_str(ms)})({_m(x1)}) + b gives b = {num_str(bb)}: {correct}."
         b = rng.randint(-10, 10)
         if not _distinct(correct, ds):
             return cg_lines(rng, d)
@@ -604,7 +606,7 @@ def cg_point_on_line(rng, d):
                 offs.append((x, y))
         prompt = f"Which of the following points lies on the line y = {_lin(m, b)} in the standard (x, y) coordinate plane?"
         ds = [(_pt(x, y), f"At x = {_m(x)} the line gives y = {_m(m * x + b)}, not {_m(y)}.") for x, y in offs]
-        expl = f"Substitute x = {_m(on[0])}: y = {_m(m)}({_m(on[0])}) {_pm(b)} = {_m(on[1])}, so {_pt(*on)} is on the line."
+        expl = f"Substitute x = {_m(on[0])}: y = {_plugged([m, b], on[0])} = {_m(on[1])}, so {_pt(*on)} is on the line."
         return _text_mc(rng, prompt, _pt(*on), ds, subskill="points_on_lines", explanation=expl, tags=["coordinate", "line"], est=70, verify=_pt(*on))
     if d == "medium":
         x = rng.choice([v for v in range(-8, 9) if v])
@@ -612,12 +614,12 @@ def cg_point_on_line(rng, d):
         if rng.random() < 0.5:
             prompt = f"The point ({_m(x)}, k) lies on the line y = {_lin(m, b)}. What is the value of k?"
             val = y
-            expl = f"k = {_m(m)}({_m(x)}) {_pm(b)} = {_m(y)}."
+            expl = f"k = {_plugged([m, b], x)} = {_m(y)}."
             ds = [(m * x - b, "Check the sign of the constant."), (m + x + b, "Multiply m by x; don't add."), (-y if y else y + 1, "Sign slip."), (m * x, "Include the y-intercept.")]
         else:
             prompt = f"The point (k, {_m(y)}) lies on the line y = {_lin(m, b)}. What is the value of k?"
             val = x
-            expl = f"{_m(y)} = {_m(m)}k {_pm(b)} → {_m(m)}k = {_m(y - b)} → k = {_m(x)}."
+            expl = f"{_m(y)} = {_lin(m, b, 'k')} → {_t(m, 'k')} = {_m(y - b)} → k = {_m(x)}."
             ds = [(y - b, "Divide by the slope."), (Fraction(y + b, m), "Subtract the intercept; don't add."), (-x, "Sign slip."), (m * y + b, "Solve for x, don't evaluate at x = {0}.".format(_m(y)))]
         return _numeric_mc(rng, prompt, val, ds, subskill="points_on_lines", explanation=expl, tags=["coordinate", "line"], est=75, verify=f"({x},{y})")
     x1 = rng.randint(-6, 6)
@@ -627,7 +629,7 @@ def cg_point_on_line(rng, d):
     y3 = m * x3 + b
     prompt = f"Points {_pt(x1, y1)}, {_pt(x2, y2)}, and ({_m(x3)}, k) lie on the same line in the standard (x, y) coordinate plane. What is the value of k?"
     val = y3
-    expl = f"Slope from the first two points: ({_m(y2)} − ({_m(y1)}))/({_m(x2)} − ({_m(x1)})) = {_m(m)}. Then k = {_m(y1)} + {_m(m)}({_m(x3)} − ({_m(x1)})) = {_m(y3)}."
+    expl = f"Slope from the first two points: ({_m(y2)} − {_br(y1)})/({_m(x2)} − {_br(x1)}) = {_m(m)}. Then k = {_joined(_m(y1), _t(m, f'({_m(x3)} − {_br(x1)})'))} = {_m(y3)}."
     ds = [(-m * x3 + b, "Check the sign of the slope."), (m * x3, "Include the intercept."), (y2 + (x3 - x2), "Multiply the x-change by the slope, not by 1."), (y3 + m, "Arithmetic slip.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="points_on_lines", explanation=expl, tags=["coordinate", "collinear"], est=95, qtype="multi_step_math", verify=f"k={y3}")
 
@@ -719,7 +721,7 @@ def ap_triangle(rng, d):
                 return ap_triangle(rng, d)
             prompt = f"The measures of the angles of a triangle are in the ratio {p}:{q}:{r}. What is the measure of the largest angle?"
             val = r * k
-            expl = f"Let the angles be {p}x, {q}x, {r}x: {p + q + r}x = 180 → x = {k}; largest = {r}·{k} = {val}°."
+            expl = f"Let the angles be {_t(p, 'x')}, {_t(q, 'x')}, {_t(r, 'x')}: {p + q + r}x = 180 → x = {k}; largest = {r}·{k} = {val}°."
             ds = [(k, "That is x, the common factor."), (p * k, "That is the smallest angle."), (q * k, "That is the middle angle."), (r * 360 // (p + q + r), "The angle sum is 180°, not 360°.")]
         else:
             x = rng.randint(10, 40)
@@ -728,7 +730,7 @@ def ap_triangle(rng, d):
             third = 180 - (k1 * x + c1) - (k2 * x + c2)
             if third < 15:
                 return ap_triangle(rng, d)
-            prompt = f"The angles of a triangle measure ({k1}x + {c1})°, ({k2}x + {c2})°, and {third}°. What is the measure of the largest angle?"
+            prompt = f"The angles of a triangle measure ({_t(k1, 'x')} + {c1})°, ({_t(k2, 'x')} + {c2})°, and {third}°. What is the measure of the largest angle?"
             angles = [k1 * x + c1, k2 * x + c2, third]
             val = max(angles)
             expl = f"{k1 + k2}x + {c1 + c2} + {third} = 180 → x = {x}. The angles are {angles[0]}°, {angles[1]}°, {angles[2]}°; the largest is {val}°."
@@ -796,15 +798,15 @@ def ap_pairs(rng, d):
             c2 = (k1 - k2) * x + c1
             if c2 <= 0 or k1 == k2:
                 return ap_pairs(rng, d)
-            prompt = f"Two vertical angles measure ({k1}x + {c1})° and ({k2}x + {c2})°. What is the value of x?"
-            expl = f"Vertical angles are congruent: {k1}x + {c1} = {k2}x + {c2} → x = {x}."
+            prompt = f"Two vertical angles measure ({_t(k1, 'x')} + {c1})° and ({_t(k2, 'x')} + {c2})°. What is the value of x?"
+            expl = f"Vertical angles are congruent: {_t(k1, 'x')} + {c1} = {_t(k2, 'x')} + {c2} → x = {x}."
             ds = [(Fraction(180 - c1 - c2, k1 + k2), "Vertical angles are equal, not supplementary."), (k1 * x + c1, "That is the angle measure, not x."), (Fraction(c2 - c1, k1 + k2), "Subtract the x-coefficients; don't add."), (x + 3, "Arithmetic slip.")]
         else:
             total = 180 if kind == "supplementary" else 90
             c2 = total - (k1 + k2) * x - c1
             if c2 <= 0:
                 return ap_pairs(rng, d)
-            prompt = f"Two {kind} angles measure ({k1}x + {c1})° and ({k2}x + {c2})°. What is the value of x?"
+            prompt = f"Two {kind} angles measure ({_t(k1, 'x')} + {c1})° and ({_t(k2, 'x')} + {c2})°. What is the value of x?"
             expl = f"{kind.capitalize()} angles sum to {total}°: {k1 + k2}x + {c1 + c2} = {total} → x = {x}."
             ds = [(Fraction(c2 - c1, k1 - k2) if k1 != k2 and (c2 - c1) % (k1 - k2) == 0 else x + 7, "The angles are not equal; they sum to {0}°.".format(total)), (k1 * x + c1, "That is one angle's measure, not x."), (Fraction((360 if total == 180 else 180) - c1 - c2, k1 + k2), "The pair sums to {0}°.".format(total)), (x - 2, "Arithmetic slip.")]
         val = x
@@ -848,7 +850,7 @@ def sq_arithmetic_term(rng, d):
         val = a1 + (n - 1) * dd
         prompt = f"In an arithmetic sequence, the {_ordinal(p)} term is {_m(ap_)} and the {_ordinal(q)} term is {_m(aq)}. What is the {_ordinal(n)} term?"
         expl = f"d = ({_m(aq)} − ({_m(ap_)}))/({q} − {p}) = {_m(dd)}; a₁ = {_m(ap_)} − {p - 1}·({_m(dd)}) = {_m(a1)}; a_{n} = {_m(a1)} + {n - 1}·({_m(dd)}) = {_m(val)}."
-        ds = [(ap_ + (n - p) * dd + dd, "From the {0} term there are n − {1} = {2} steps.".format(_ordinal(p), p, n - p)), (a1 + n * dd, "Use n − 1 steps from the first term."), (ap_ + (n - p) * (aq - ap_), "Divide the difference of terms by the number of steps between them to get d."), (val + dd, "Arithmetic slip.")]
+        ds = [(ap_ + (n - p) * dd + dd, f"From the {_ordinal(p)} term the number of steps is n − {p} = {_m(n - p)}."), (a1 + n * dd, "Use n − 1 steps from the first term."), (ap_ + (n - p) * (aq - ap_), "Divide the difference of terms by the number of steps between them to get d."), (val + dd, "Arithmetic slip.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="arithmetic", explanation=expl, tags=["sequences", "arithmetic"], est=75 if d == "easy" else 95, verify=f"a1={a1},d={dd},val={val}")
 
 
@@ -859,7 +861,7 @@ def sq_geometric_term(rng, d):
     if d == "easy":
         r = rng.choice([2, 3, 4, 5, 10, -2])
         a1 = rng.randint(1, 12)
-        n = rng.randint(5, 8) if abs(r) <= 3 else rng.randint(4, 6)
+        n = rng.randint(5, 8) if abs(r) <= 3 else 5 + rng.randint(0, 1)
         terms = ", ".join(num_str(a1 * r ** k) for k in range(4))
         val = a1 * r ** (n - 1)
         prompt = f"The first four terms of a geometric sequence are {terms}, … What is the {_ordinal(n)} term?"
@@ -879,7 +881,7 @@ def sq_geometric_term(rng, d):
         else:
             prompt = f"A geometric sequence begins {shown}, … What is the next term?"
             val = terms[3]
-            expl = f"The common ratio is {num_str(r)}; {num_str(terms[2])} × {num_str(r)} = {num_str(val)}."
+            expl = f"The common ratio is {_m(r)}; {_m(terms[2])} × {_br(r)} = {_m(val)}."
             ds = [(terms[2] + (terms[2] - terms[1]), "Multiply by the ratio; don't add the last difference."), (terms[2] * r * r, "That is two terms ahead."), (terms[2] + r, "Multiply by r; don't add it."), (-terms[3] if val else terms[3] + 1, "Check the sign.")]
         sub = "geometric"
     else:
@@ -928,6 +930,11 @@ def sq_sum(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="series", explanation=expl, tags=["sequences", "series", "geometric"], est=105, qtype="multi_step_math", verify=f"S={num_str(val)}")
 
 
+def _mult(k):
+    """The multiplier of a recursive rule: '3·', '' for 1, '−' for −1."""
+    return "" if k == 1 else "−" if k == -1 else _m(k) + "·"
+
+
 def sq_recursive(rng, d):
     """Recursive definitions: evaluate terms / identify the rule."""
     if d == "easy":
@@ -969,15 +976,15 @@ def sq_recursive(rng, d):
         if kind == "arith":
             seq = [a1 + k * dd for k in range(4)]
             correct = f"a₁ = {_m(a1)}, a_n = a_(n−1) {_pm(dd)}"
-            ds = [(f"a₁ = {_m(a1)}, a_n = {_m(dd)}·a_(n−1)", "Multiplying by {0} would make the sequence geometric.".format(_m(dd))), (f"a₁ = {_m(a1)}, a_n = a_(n−1) {_pm(-dd)}", "The terms change by {0} each step, so the sign is wrong.".format(_m(dd))), (f"a₁ = {_m(a1 + dd)}, a_n = a_(n−1) {_pm(dd)}", "The first term is {0}, not {1}.".format(_m(a1), _m(a1 + dd))), (f"a₁ = {_m(a1)}, a_n = a_(n−1) + n·{_m(dd)}" if dd > 0 else f"a₁ = {_m(a1)}, a_n = a_(n−1) + n·({_m(dd)})", "The difference is constant, not growing with n.")]
+            ds = [(f"a₁ = {_m(a1)}, a_n = {_mult(dd)}a_(n−1)", "Multiplying by {0} would make the sequence geometric.".format(_m(dd))), (f"a₁ = {_m(a1)}, a_n = a_(n−1) {_pm(-dd)}", "The terms change by {0} each step, so the sign is wrong.".format(_m(dd))), (f"a₁ = {_m(a1 + dd)}, a_n = a_(n−1) {_pm(dd)}", "The first term is {0}, not {1}.".format(_m(a1), _m(a1 + dd))), (f"a₁ = {_m(a1)}, a_n = a_(n−1) + n·{_m(dd)}" if dd > 0 else f"a₁ = {_m(a1)}, a_n = a_(n−1) + n·({_m(dd)})", "The difference is constant, not growing with n.")]
             expl = f"Each term is the previous term plus {_m(dd)}: {correct}."
         else:
             a1 = rng.choice([1, 2, 3, 4, 8, 16, 32, 64, 5, 10])
             seq = [a1 * rr ** k for k in range(4)]
-            correct = f"a₁ = {num_str(a1)}, a_n = {num_str(rr)}·a_(n−1)"
-            ds = [(f"a₁ = {num_str(a1)}, a_n = a_(n−1) + {num_str(seq[1] - seq[0])}", "The differences are not constant; the ratio is."), (f"a₁ = {num_str(a1)}, a_n = {num_str(1 / rr)}·a_(n−1)", "The ratio is later ÷ earlier = {0}.".format(num_str(rr))), (f"a₁ = {num_str(seq[1])}, a_n = {num_str(rr)}·a_(n−1)", "The first term is {0}.".format(num_str(a1))), (f"a₁ = {num_str(a1)}, a_n = a_(n−1)^{num_str(rr)}" if rr in (2, 3) else f"a₁ = {num_str(a1)}, a_n = {num_str(-rr)}·a_(n−1)", "Check the rule against the given terms.")]
-            expl = f"Each term is {num_str(rr)} times the previous: {correct}."
-        prompt = f"Which of the following recursive definitions produces the sequence {', '.join(num_str(t) for t in seq)}, …?"
+            correct = f"a₁ = {num_str(a1)}, a_n = {_mult(rr)}a_(n−1)"
+            ds = [(f"a₁ = {num_str(a1)}, a_n = a_(n−1) {_pm(seq[1] - seq[0])}", "The differences are not constant; the ratio is."), (f"a₁ = {num_str(a1)}, a_n = {_mult(1 / rr)}a_(n−1)", "The ratio is later ÷ earlier = {0}.".format(_m(rr))), (f"a₁ = {num_str(seq[1])}, a_n = {_mult(rr)}a_(n−1)", "The first term is {0}.".format(num_str(a1))), (f"a₁ = {num_str(a1)}, a_n = a_(n−1)^{num_str(rr)}" if rr in (2, 3) else f"a₁ = {num_str(a1)}, a_n = {_mult(-rr)}a_(n−1)", "Check the rule against the given terms.")]
+            expl = f"Each term is {_m(rr)} times the previous: {correct}."
+        prompt = f"Which of the following recursive definitions produces the sequence {', '.join(_m(t) for t in seq)}, …?"
         return _text_mc(rng, prompt, correct, ds, subskill="recursive", explanation=expl, tags=["sequences", "recursive"], est=90, verify=correct)
     return _numeric_mc(rng, prompt, val, ds, subskill="recursive", explanation=expl, tags=["sequences", "recursive"], est=80 if d == "easy" else 90, verify=f"val={val}")
 
@@ -1000,7 +1007,7 @@ def sq_which_term(rng, d):
         prompt = f"In an arithmetic sequence, the {_ordinal(p)} term is {_m(ap_)} and the {_ordinal(q)} term is {_m(aq)}. What is the common difference?"
         val = dd
         expl = f"d = ({_m(aq)} − ({_m(ap_)}))/({q} − {p}) = {aq - ap_}/{q - p} = {dd}."
-        ds = [(aq - ap_, "Divide the difference by the number of steps, {0}.".format(q - p)), (Fraction(aq - ap_, q), "There are {0} − {1} = {2} steps between the terms.".format(q, p, q - p)), (Fraction(aq - ap_, q - p + 1), "Steps between the {0} and {1} terms: {2}.".format(_ordinal(p), _ordinal(q), q - p)), (dd + 1, "Arithmetic slip.")]
+        ds = [(aq - ap_, "Divide the difference by the number of steps, {0}.".format(q - p)), (Fraction(aq - ap_, q), "There {0} {1} − {2} = {3} between the terms.".format("is" if q - p == 1 else "are", q, p, _count(q - p, "steps"))), (Fraction(aq - ap_, q - p + 1), "Steps between the {0} and {1} terms: {2}.".format(_ordinal(p), _ordinal(q), q - p)), (dd + 1, "Arithmetic slip.")]
         sub = "arithmetic"
     else:
         n = rng.randint(8, 30)
@@ -1173,8 +1180,8 @@ def lg_properties(rng, d):
     else:
         prompt = f"Which of the following is equivalent to {k}·{L}({p}) + {L}({q}) − {L}({p}) for positive {p} and {q}?"
         correct = f"{L}({p}^{k - 1}·{q})" if k - 1 != 1 else f"{L}({p}{q})"
-        ds = [(f"{L}({p}^{k}·{q}/{p})" if False else f"{L}({p}^{k}{q}) − {L}({p})" if False else f"{L}({p}^{k} + {q} − {p})", "Sums of logs become products, not sums of arguments."), (f"{L}({p}^{k}·{q})", "The −log({0}) term divides by {0}, lowering the exponent.".format(p)), (f"{L}({p}^{k - 1} + {q})", "Adding logs multiplies the arguments."), (f"{k - 1}·{L}({p}{q})", "Only {0} carries the exponent {1}.".format(p, k - 1))]
-        expl = f"Combine: {k}·log p − log p = {k - 1}·log p = log(p^{k - 1}); adding log q gives {correct}."
+        ds = [(f"{L}({p}^{k}·{q}/{p})" if False else f"{L}({p}^{k}{q}) − {L}({p})" if False else f"{L}({p}^{k} + {q} − {p})", "Sums of logs become products, not sums of arguments."), (f"{L}({p}^{k}·{q})", "The −log({0}) term divides by {0}, lowering the exponent.".format(p)), (f"{L}({p}^{k - 1} + {q})", "Adding logs multiplies the arguments."), (f"{k - 1}·{L}({p}{q})" if k > 2 else f"2·{L}({p}{q})", "Only {0} carries the exponent {1}.".format(p, k - 1))]
+        expl = f"Combine: {k}·log p − log p = {f'{k - 1}·log p = log(p^{k - 1})' if k > 2 else 'log p'}; adding log q gives {correct}."
     return _text_mc(rng, prompt, correct, ds, subskill="properties", explanation=expl, tags=["logarithms", "properties"], est=90, verify=correct)
 
 
@@ -1305,13 +1312,13 @@ def cx_add_sub(rng, d):
         re, im = a + c, b + e
         correct = _cx(re, im) if (re, im) != (0, 0) else "0"
         ds = [(_cx(a + c, b * e) if (a + c, b * e) != (re, im) else _cx(re + 1, im), "Add the imaginary coefficients; don't multiply them."), (_cx(a - c, b - e) if (a - c, b - e) != (re, im) else _cx(re, im + 2), "This subtracts."), (_cx(a + c + b + e, 0) if a + c + b + e != re or im != 0 else _cx(re, im + 3), "Real and imaginary parts stay separate."), (_cx(re, -im) if im else _cx(re + 2, im), "Check the sign of the imaginary part.")]
-        expl = f"Add real parts: {_m(a)} + {_m(c)} = {_m(re)}; add imaginary parts: {_m(b)} + {_m(e)} = {_m(im)}. Result: {correct}."
+        expl = f"Add real parts: {_m(a)} + {_br(c)} = {_m(re)}; add imaginary parts: {_m(b)} + {_br(e)} = {_m(im)}. Result: {correct}."
     elif d == "medium":
         prompt = f"What is ({_cx(a, b)}) − ({_cx(c, e)})?"
         re, im = a - c, b - e
         correct = _cx(re, im) if (re, im) != (0, 0) else "0"
         ds = [(_cx(a - c, b + e) if (a - c, b + e) != (re, im) else _cx(re + 1, im), "Distribute the minus sign to the imaginary part too."), (_cx(a + c, b + e) if (a + c, b + e) != (re, im) else _cx(re, im + 2), "This adds."), (_cx(c - a, e - b) if (c - a, e - b) != (re, im) else _cx(re + 3, im), "The order of subtraction is reversed."), (_cx(a - c, -(b - e)) if im else _cx(re + 2, im), "Check the sign of the imaginary part.")]
-        expl = f"({_m(a)} − {_m(c)}) + ({_m(b)} − {_m(e)})i = {correct}."
+        expl = f"({_m(a)} − {_br(c)}) + ({_m(b)} − {_br(e)})i = {correct}."
     else:
         k = rng.randint(2, 12)
         r = rng.choice([2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19, 21, 22, 23])
@@ -1335,19 +1342,19 @@ def cx_multiply(rng, d):
         re, im = -k * b, k * a
         correct = _cx(re, im)
         ds = [(_cx(k * b, k * a), "i·i = −1, so the real part gets a minus sign."), (_cx(k * a, k * b), "Multiply through by i: the imaginary term becomes real (with i² = −1)."), (_cx(-k * b, -k * a) if (-k * b, -k * a) != (re, im) else _cx(re + 1, im), "Check the sign of the imaginary part."), (_cx(k * a, -k * b) if (k * a, -k * b) != (re, im) else _cx(re, im + 1), "Distribute carefully: ki·a = kai and ki·bi = −kb.")]
-        expl = f"{_m(k)}i·{_m(a)} = {_m(k * a)}i and {_m(k)}i·{_m(b)}i = {_m(k * b)}i² = {_m(-k * b)}; total {correct}."
+        expl = f"{_m(k)}i·{_br(a)} = {_t(k * a, 'i')} and {_m(k)}i·{_t(b, 'i') if b > 0 else f'({_t(b, chr(105))})'} = {_t(k * b, 'i²')} = {_m(-k * b)}; total {correct}."
     elif d == "medium":
         re, im = a * c - b * e, a * e + b * c
         prompt = f"What is the product ({_cx(a, b)})({_cx(c, e)})?"
         correct = _cx(re, im) if (re, im) != (0, 0) else "0"
         ds = [(_cx(a * c + b * e, a * e + b * c) if (a * c + b * e, im) != (re, im) else _cx(re + 1, im), "i² = −1, so the bi·ei term is subtracted."), (_cx(a * c, b * e), "Use FOIL; the outer and inner terms give the imaginary part."), (_cx(a * c - b * e, a * e - b * c) if (re, a * e - b * c) != (re, im) else _cx(re, im + 2), "Add the outer and inner products."), (_cx(a * c, a * e + b * c) if (a * c, im) != (re, im) else _cx(re + 2, im), "Don't drop the bi·ei = −be term.")]
-        expl = f"FOIL: {_m(a * c)} + {_m(a * e)}i + {_m(b * c)}i + {_m(b * e)}i² = {_m(a * c)} − ({_m(b * e)}) + {_m(a * e + b * c)}i = {correct}."
+        expl = f"FOIL: {_joined(_m(a * c), _t(a * e, 'i'), _t(b * c, 'i'), _t(b * e, 'i²'))} = {_joined(_m(a * c), _m(-b * e), _t(a * e + b * c, 'i'))} = {correct}."
     else:
         re, im = a * a - b * b, 2 * a * b
         prompt = f"What is ({_cx(a, b)})² written in the form x + yi?"
         correct = _cx(re, im)
         ds = [(_cx(a * a + b * b, 2 * a * b), "i² = −1, so b² is subtracted."), (_cx(a * a, b * b), "(a + bi)² = a² + 2abi + b²i², not a² + b²."), (_cx(a * a - b * b, a * b) if a * b != im else _cx(re + 1, im), "The middle term is 2abi."), (_cx(a * a + b * b, 0) if a * a + b * b != re or im else _cx(re, -im), "Squaring is not multiplying by the conjugate.")]
-        expl = f"({_m(a)} + {_m(b)}i)² = {_m(a * a)} + {_m(2 * a * b)}i + {_m(b * b)}i² = {correct}."
+        expl = f"({_cx(a, b)})² = {_joined(_m(a * a), _t(2 * a * b, 'i'), _t(b * b, 'i²'))} = {correct}."
     return _text_mc(rng, prompt, correct, ds, subskill="arithmetic", explanation=expl, tags=["complex", "multiply"], est=75 if d == "easy" else 90, verify=correct)
 
 
@@ -1527,7 +1534,7 @@ def cg_parallel_distance(rng, d):
         b1 = rng.randint(-10, 10)
         b2 = b1 + rng.choice([-1, 1]) * gap
         val = k * q
-        prompt = f"In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = ({num_str(m)})x {_pm(b1)} and y = ({num_str(m)})x {_pm(b2)}?"
+        prompt = f"In the standard (x, y) coordinate plane, what is the distance between the parallel lines y = {_sh(b1, f'({num_str(m)})x')} and y = {_sh(b2, f'({num_str(m)})x')}?"
         expl = f"Distance = |b₁ − b₂|/√(1 + m²) = {gap}/√(1 + ({num_str(m)})²) = {gap}/({c}/{q}) = {val}."
         ds = [(gap, "That is the vertical gap; divide by √(1 + m²)."), (Fraction(gap, c), "√(1 + m²) = {0}/{1}, not {0}.".format(c, q)), (k * p, "Use the denominator of the slope, not the numerator, after simplifying."), (val + k, "Arithmetic slip.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="parallel_perpendicular", explanation=expl, tags=["coordinate", "distance", "parallel"], est=70 if d == "easy" else 100, verify=f"val={val}")
@@ -1828,10 +1835,20 @@ def cx_conj_product(rng, d):
         expl = f"({_cx(a, b)})({_cx(c, e)}) = ({_m(a * c)} − ({_m(b * e)})) + ({_m(a * e)} + ({_m(b * c)}))i = {_cx(re, im)}; the {which} part is {_m(val)}."
         ds = [(im if which == "real" else re, f"That is the {'imaginary' if which == 'real' else 'real'} part."), (a * c + b * e if which == "real" else a * e - b * c, "Watch the sign from i² = −1." if which == "real" else "Add the outer and inner products."), (a * c if which == "real" else a * e, "Include both contributing terms."), (-val if val else val + 1, "Sign slip.")]
     else:
-        prompt = f"If z = {_cx(a, b)}, what is the value of z·z̄ − |z|², where z̄ is the conjugate of z?"
-        val = 0
-        expl = f"z·z̄ = a² + b² = {a * a + b * b} and |z|² = a² + b² = {a * a + b * b}; the difference is 0."
-        ds = [(a * a + b * b, "z·z̄ and |z|² are equal, so they cancel."), (2 * (a * a + b * b), "z·z̄ equals |z|², not −|z|²."), (2 * a * b, "No cross term survives."), (a * a - b * b, "|z|² = a² + b², and z·z̄ is the same.")]
+        n = a * a + b * b
+        squares = f"z·z̄ = {a * a} + {b * b} = {n}"
+        form = rng.choice(["+", "−", "||"])
+        if form == "||":
+            asked, val = "z·z̄ + |z|²", 2 * n
+            expl = f"{squares}, and |z|² is the same number, {n}. The sum is {val}."
+            ds = [(n, "Both terms equal this number. Add them."), (0, "The two terms are added, not subtracted."), (2 * (a * a - b * b), "Because i² = −1, the term with b² is added."), (n * n, "Add the two terms; do not multiply them.")]
+        else:
+            sign, twice = 1 if form == "+" else -1, _m(2 * a) if a > 0 else f"({_m(2 * a)})"
+            asked, val = f"z·z̄ {form} (z + z̄)", n + sign * 2 * a
+            expl = f"{squares}. In z + z̄ the imaginary parts cancel, which leaves {_m(a)} + {_m(a) if a > 0 else f'({_m(a)})'} = {_m(2 * a)}. So the value is {n} {form} {twice} = {_m(val)}."
+            ds = [(n, f"This is z·z̄ alone. Include z + z̄, which is {_m(2 * a)}."), (n - sign * 2 * a, "Check the sign of z + z̄."), (n + sign * a, "z + z̄ is twice the real part."),
+                  (a * a - b * b + sign * 2 * a, "Because i² = −1, the term with b² in z·z̄ is added."), (n + sign * 2 * b, "The imaginary parts of z and z̄ cancel; the real parts add.")]
+        prompt = f"If z = {_cx(a, b)}, what is the value of {asked}, where z̄ is the conjugate of z?"
     return _numeric_mc(rng, prompt, val, ds, subskill="conjugate_modulus", explanation=expl, tags=["complex", "conjugate"], est=75 if d != "hard" else 90, verify=f"a={a},b={b},val={val}")
 
 
@@ -1843,7 +1860,7 @@ def cx_quadratic(rng, d):
         prompt = rng.choice([f"What are the solutions to the equation x² + {k} = 0?", f"In the complex numbers, what are the solutions to x² = −{k}?", f"Which of the following gives all solutions to x² + {k} = 0?"])
         correct = f"x = ±{s}i" if s != 1 else "x = ±i"
         ds = [(f"x = ±{s}", f"x² = −{k} has no real solutions; the square root of −1 is i."), (f"x = ±{k}i" if s != 1 else "x = ±3i", "Take the square root of {0}.".format(k)), (f"x = {s}i" if s != 1 else "x = i", "There are two solutions, ±."), (f"x = ±{s + 1}i", f"Check: ({s + 1}i)² = −{(s + 1) ** 2}, not −{k}.")]  # not ±√{k}i: equal in value
-        expl = f"x² = −{k}, so x = ±√(−{k}) = ±{s}i."
+        expl = f"x² = −{k}, so x = ±√(−{k}) = ±{_t(s, 'i')}."
     elif d == "medium":
         k = rng.randint(2, 9)
         r = rng.choice([2, 3, 5, 6, 7, 10, 11, 13])
@@ -1861,7 +1878,7 @@ def cx_quadratic(rng, d):
         b, c = -2 * p, p * p + q * q
         prompt = f"What are the solutions to the equation {_poly_str([1, b, c])} = 0?"
         correct = f"x = {_m(p)} ± {q}i" if q != 1 else f"x = {_m(p)} ± i"
-        ds = [(f"x = {_m(-p)} ± {q}i" if q != 1 else f"x = {_m(-p)} ± i", "x = −b/(2a) ± …: the real part is {0}.".format(_m(p))), (f"x = {_m(p)} ± {q}", "The discriminant is negative, so the solutions are complex."), (f"x = {_m(p)} ± {2 * q}i", "Divide the √ of the discriminant by 2a = 2."), (f"x = {_m(2 * p)} ± {q}i", "Divide −b by 2a = 2.")]
+        ds = [(f"x = {_m(-p)} ± {q}i" if q != 1 else f"x = {_m(-p)} ± i", "x = −b/(2a) ± …: the real part is {0}.".format(_m(p))), (f"x = {_m(p)} ± {q}", "The discriminant is negative, so the solutions are complex."), (f"x = {_m(p)} ± {2 * q}i", "Divide the √ of the discriminant by 2a = 2."), (f"x = {_m(2 * p)} ± {_t(q, chr(105))}", "Divide −b by 2a = 2.")]
         expl = f"Discriminant b² − 4ac = {b * b} − {4 * c} = {b * b - 4 * c} = −{4 * q * q}; x = ({_m(-b)} ± {2 * q}i)/2 = {correct[4:]}."
     return _text_mc(rng, prompt, correct, ds, subskill="arithmetic", explanation=expl, tags=["complex", "quadratic"], est=80 if d != "hard" else 100, verify=correct)
 

@@ -25,6 +25,11 @@ on:
 permissions:
   contents: read
 
+# bash with pipefail: a failure before a pipe fails the step (see ci.yml).
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build-proof:
     name: Build signed ownership-proof APK

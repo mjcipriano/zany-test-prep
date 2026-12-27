@@ -34,7 +34,7 @@ import math
 import re
 import random
 
-from .util import mc, shuffle_with_correct
+from .util import count as _count, mc, shuffle_with_correct
 
 SUBSKILLS = {
     "data_representation": [
@@ -305,7 +305,7 @@ SCENARIOS = [
     _S(id="battery", title="Battery Voltage Over Time",
        summary="Voltage of a battery after several hours of powering a lamp.",
        x=("Time", "h"), xs=[0, 2, 4, 6, 8, 10],
-       x_desc="the time the lamp had been on", x_short="time",
+       x_desc="the time the lamp had been lit", x_short="time",
        y=("Voltage", "V"), y_desc="the voltage of the battery", y_short="voltage",
        shape="dec", dec=2,
        params=lambda r: {"V0": r.uniform(1.50, 1.62), "a": r.uniform(0.015, 0.03),
@@ -826,6 +826,11 @@ SCENARIO_BY_ID = {s["id"]: s for s in SCENARIOS}
 # --------------------------------------------------------------------------- #
 def _fmt(v, dec):
     return f"{v:.{dec}f}"
+
+
+def _half_up(v, dec):
+    """Rounded the way students round: 212.5 to 213 (Python's round gives 212)."""
+    return math.floor(v * 10 ** dec + 0.5 + 1e-9) / 10 ** dec
 
 
 def _vu(text, unit):
@@ -1632,7 +1637,7 @@ def dr_count_above(rng, difficulty):
     ])
     if count == 0:
         return None
-    correct = (str(count), f"Correct. Exactly {count} entries in the {col['header']} column are "
+    correct = (str(count), f"Correct. Exactly {_count(count, 'entries')} in the {col['header']} column {'is' if count == 1 else 'are'} "
                            f"{word} than {thr_s}.")
     distractors = []
     for c in (count + 1, count - 1, n - count, count + 2, n):
@@ -1641,7 +1646,7 @@ def dr_count_above(rng, difficulty):
                    if c == n - count else "Recount the column carefully; this is off by one or more.")
             distractors.append((str(c), why))
     expl = (f"Compare each entry in the {col['header']} column with {thr_s}; {count} of the "
-            f"{n} entries are {word} than it.")
+            f"{n} entries {'is' if count == 1 else 'are'} {word} than it.")
     return _emit(rng, prompt, correct, distractors, subskill="consistent_statement",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=DR_TAGS + ["count"],
                  stimulus=table_stimulus(ds),
@@ -1759,7 +1764,7 @@ def dr_percent_change(rng, difficulty):
     def ps(v):
         return f"{sign}{abs(v)}%" if sign else f"{abs(v)}%"
     correct = (ps(pct), f"Correct. ({col['strs'][j]} − {col['strs'][i]}) ÷ {col['strs'][i]} × 100 "
-                        f"≈ {abs(pct)}%.")
+                        f"≈ {abs(pct)}% {word}.")
     distractors = [
         (ps(wrong_base), f"This divides by the final value ({col['strs'][j]}) instead of the "
                          f"starting value ({col['strs'][i]})." if abs(round((vj - vi) / vj * 100)) <= 250
@@ -3237,14 +3242,14 @@ def dr_two_condition_count(rng, difficulty):
         f"In how many rows of Table 1 is the {a['label']} value {w[op_a]} {ta_s} while the "
         f"{b['label']} value is {w[op_b]} {tb_s}?",
     ])
-    correct = (str(count), f"Correct. Exactly {count} rows satisfy both conditions at once.")
+    correct = (str(count), f"Correct. Exactly {_count(count, 'rows')} {'satisfies' if count == 1 else 'satisfy'} both conditions at once.")
     distractors = [(str(only_a), f"This counts rows meeting only the {a['label']} condition "
                                  f"({w[op_a]} {ta_s}), ignoring the second condition.")]
     for c in (count + 1, count - 1, n - count, n):
         if 1 <= c <= n and str(c) not in [d[0] for d in distractors] + [str(count)]:
             distractors.append((str(c), "Check each row against both conditions; this count is wrong."))
     expl = (f"Go row by row: a row counts only if its {a['label']} value is {w[op_a]} {ta_s} and its "
-            f"{b['label']} value is {w[op_b]} {tb_s}. {count} rows pass both tests.")
+            f"{b['label']} value is {w[op_b]} {tb_s}. {_count(count, 'rows')} {'passes' if count == 1 else 'pass'} both tests.")
     return _emit(rng, prompt, correct, distractors, subskill="consistent_statement",
                  explanation=expl, qtype=QT_TABLE, est=75, tags=DR_TAGS + ["conditions", "count"],
                  stimulus=table_stimulus(ds),
@@ -3261,7 +3266,11 @@ def dr_condition_average(rng, difficulty):
     n = len(ds["xs"])
     i = rng.randrange(n)
     dec, xu, yu = ds["dec"], ds["xunit"], a["unit"]
-    avg = round((a["vals"][i] + b["vals"][i]) / 2, dec)
+    exact = (a["vals"][i] + b["vals"][i]) / 2
+    avg = _half_up(exact, dec)
+    worked = _fmt(avg, dec)
+    if abs(exact - avg) > 1e-9:
+        worked = f"{exact:.{dec + 1}f}, or about {worked}"
     x = ds["xstrs"][i]
     prompt = rng.choice([
         f"According to Table 1, the average of the two conditions' values of {a['desc']} "
@@ -3270,7 +3279,7 @@ def dr_condition_average(rng, difficulty):
         f"{b['label']} is approximately:",
     ])
     correct = (_vu(_fmt(avg, dec), yu),
-               f"Correct. ({a['strs'][i]} + {b['strs'][i]}) ÷ 2 = {_fmt(avg, dec)}.")
+               f"Correct. ({a['strs'][i]} + {b['strs'][i]}) ÷ 2 = {worked}.")
     tot = round(a["vals"][i] + b["vals"][i], dec)
     j = i + 1 if i + 1 < n else i - 1
     avg2 = (a["vals"][j] + b["vals"][j]) / 2
@@ -3280,7 +3289,7 @@ def dr_condition_average(rng, difficulty):
                    (_vu(a["strs"][i], yu), f"This is the {a['label']} value alone."),
                    (_vu(b["strs"][i], yu), f"This is the {b['label']} value alone.")]
     expl = (f"Add the two values in the {x} row ({a['strs'][i]} and {b['strs'][i]}) and divide by 2: "
-            f"{_fmt(avg, dec)} {yu}.".strip())
+            f"{worked} {yu}.".strip())
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=65, tags=DR_TAGS + ["conditions", "average"],
                  stimulus=table_stimulus(ds), verify=_spec("condavg", x=x))
@@ -3413,7 +3422,8 @@ def tr_rate_of_change(rng, difficulty):
         distractors.append((opt(_sig(dx / abs(dy))), "This divides the change in x by the change in y, "
                                                      "the inverse of a rate."))
     expl = (f"Rate = Δ{col['short']} ÷ Δ{scen['x_short']} = ({col['strs'][j]} − {col['strs'][i]}) ÷ "
-            f"({ds['xstrs'][j]} − {ds['xstrs'][i]}) ≈ {rs} {yu} {per}.".replace("  ", " "))
+            f"({ds['xstrs'][j]} − {ds['xstrs'][i]}) ≈ {'−' if dy < 0 else ''}{rs} {yu} {per}."
+            .replace("  ", " ") + (" The minus sign means a decrease." if dy < 0 else ""))
     return _emit(rng, prompt, correct, distractors, subskill="trend_shape",
                  explanation=expl, qtype=QT_TABLE, est=70, tags=TR_TAGS + ["rate"],
                  stimulus=table_stimulus(ds),
@@ -3793,17 +3803,21 @@ def ed_procedure_flaw(rng, difficulty):
         "Which of the following is the most serious flaw in the procedure of Experiment 1?",
         "The design of Experiment 1 has a weakness. Which statement best describes it?",
     ])
-    correct = (f"{_cap_first(ctrl)} changed between trials, confounding the effect of {scen['x_desc']}",
+    correct = (f"{_cap_first(ctrl)} " + rng.choice([
+                   "was not kept the same in every trial",
+                   f"changed between trials, confounding the effect of {scen['x_desc']}"]),
                "Correct. A second factor that changes along with the independent variable "
                "confounds the results.")
     distractors = [
-        (f"{_cap_first(scen['x_desc'])} was deliberately changed from trial to trial instead of being "
-         f"held constant throughout",
+        (f"{_cap_first(scen['x_desc'])} was " + rng.choice([
+            "changed from trial to trial",
+            "deliberately changed from trial to trial instead of being held constant throughout"]),
          "Changing the independent variable is the point of the experiment, not a flaw."),
-        (f"{_cap_first(ser['desc'])} was measured in every trial rather than only in the final trial "
-         f"of the series",
+        (f"{_cap_first(ser['desc'])} was measured in every trial" + rng.choice([
+            "", " rather than only in the final trial of the series"]),
          "The dependent variable must be measured in every trial."),
-        (f"Only a single value of {scen['x_desc']} was tested, so no trend could possibly be identified",
+        (f"Only one value of {scen['x_desc']} was tested" + rng.choice([
+            "", ", so no trend could possibly be identified"]),
          f"The results list {len(ds['xs'])} different values of {scen['x_short']}."),
     ]
     expl = (f"Good design changes only {scen['x_short']}. Because {ctrl} also changed, any difference in "

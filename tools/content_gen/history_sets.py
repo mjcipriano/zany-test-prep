@@ -1,11 +1,12 @@
 """Source sets for the AP histories: a source and three questions on it.
 
-On the exam every multiple-choice question belongs to a set of three or four on a source
+On the exam multiple-choice questions typically come in sets of three or four on a source
 (docs/gap-report.md, C). The sets are in ``history_sets_apush.py``, ``history_sets_world.py``
 and ``history_sets_euro.py``, each with a list ``SETS`` of
 
     {"id": "jefferson-embargo", "difficulty": "medium",
-     "source": text(title, body, credit) | table(caption, headers, rows) | figure(spec) | several([...]),
+     "source": text(title, body, credit) | table(caption, headers, rows) | figure(spec)
+               | image(id, title, alt, credit) | several(title, [...]),
      "questions": [(skill, subskill, prompt, right, [(wrong, note), x3], explanation), x3]}
 
 The right answer comes first; the options are shuffled by the set's own random stream, so
@@ -40,15 +41,24 @@ def figure(spec):
     return {"type": "figure", "figure": spec}
 
 
+def image(id, title, alt, credit):
+    """A picture: a cartoon, a poster, a photograph, an old map.
+
+    ``id`` is "<exam>-<slug>"; the file is assets/images/sources/<id>.webp and its record is in
+    content/images/<exam>.json (tools/dev/add_image.py makes both). ``alt`` says everything that is
+    seen and every word that can be read, and nothing about what it means; ``credit`` is the line
+    under the picture: maker, title, place, date."""
+    return {"type": "image", "title": title, "image": {"id": id, "alt": alt, "credit": credit}}
+
+
 def several(title, parts):
     return {"type": "set", "title": title, "parts": list(parts)}
 
 
 def load(exam_id):
-    name = MODULES[exam_id]
-    if not (Path(__file__).parent / f"{name}.py").exists():
-        return []
-    return importlib.import_module(f"{__package__}.{name}").SETS
+    """The exam's sets: its module, then the second module of the same name with a 2, if there is one."""
+    names = [n for n in (MODULES[exam_id], f"{MODULES[exam_id]}2") if (Path(__file__).parent / f"{n}.py").exists()]
+    return [s for n in names for s in importlib.import_module(f"{__package__}.{n}").SETS]
 
 
 def build_sets(exam_id):

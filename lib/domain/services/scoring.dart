@@ -70,7 +70,7 @@ class ExamScoring {
   ];
 
   /// SAT section routed to the EASIER module 2: a perfect section tops out at
-  /// [satEasierCap] (the real test caps this route in the low-to-mid 600s).
+  /// [satEasierCap] (the app's own estimate).
   static const satEasierCurve = <(double, int)>[
     (0.00, 200),
     (0.10, 210),
@@ -252,6 +252,16 @@ class ExamScoring {
       case ScoreScale.percent:
         return sectionMax;
     }
+  }
+
+  /// The National Merit Selection Index (48-228) for the section scores of a
+  /// PSAT/NMSQT: twice the Reading and Writing score plus the Math score,
+  /// divided by 10. Null on every other scale, and without both sections.
+  int? selectionIndex(Map<String, int> sectionScores) {
+    if (spec.scale != ScoreScale.psat1520) return null;
+    final rw = sectionScores['reading_writing'];
+    final math = sectionScores['math'];
+    return rw == null || math == null ? null : (2 * rw + math) ~/ 10;
   }
 
   /// Short caption under the headline number ("Out of 1600", "1–36 composite").

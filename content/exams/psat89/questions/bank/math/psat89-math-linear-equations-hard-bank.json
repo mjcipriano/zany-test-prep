@@ -11,38 +11,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "If x/3 + 3 = 4, what is the value of x?",
+    "prompt": "In the equation (5x − 9)/3 = (4x − 8)/4, what is the value of x?",
     "choices": [
       {
         "id": "A",
-        "text": "1/3",
-        "rationale": "Multiply by 3; don't divide again."
+        "text": "3/2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "This is x/3; multiply by 3 to get x."
+        "text": "−15/2",
+        "rationale": "The constant moves with the opposite sign."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "Correct: substituting back makes both sides equal."
+        "text": "3/8",
+        "rationale": "Subtract the x-terms; don't add them."
       },
       {
         "id": "D",
-        "text": "21",
-        "rationale": "Subtract the constant before multiplying."
+        "text": "−3/2",
+        "rationale": "Sign slip."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Subtract 3: x/3 = 1. Multiply both sides by 3: x = 3.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "A",
+    "explanation": "Cross-multiply: 4(5x − 9) = 3(4x − 8) → 20x − 36 = 12x − 24 → 8x = 12 → x = 3/2.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "linear",
-      "family:le_two_step"
+      "fractions",
+      "family:le_fraction_eq"
     ],
-    "answer_verification": "x/3 + 3 = 4 at x=3"
+    "answer_verification": "x=3/2 in (5x - 9)/3 = (4x - 8)/4"
   },
   {
     "question_id": "psat89-math-linear-equations-hard-b0002",
@@ -54,41 +55,41 @@
     "lesson_id": "psat89-math-linear-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_variable",
-    "prompt": "A water tank holds 480 gallons and drains at a constant 6 gallons per minute. Which equation gives the remaining amount A after t minutes?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A = 6t − 480",
-        "rationale": "This starts at −480 and increases; the signs are reversed."
-      },
-      {
-        "id": "B",
-        "text": "A = 480 + 6t",
-        "rationale": "The amount decreases, so the rate term is subtracted."
-      },
-      {
-        "id": "C",
-        "text": "A = 480 − 6t",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "A = (480 − 6)t",
-        "rationale": "Only 6 is lost per minute; the start value isn't multiplied by t."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Start at 480 and subtract 6 for each minute: A = 480 − 6t.",
-    "estimated_time_seconds": 85,
+    "question_type": "student_produced",
+    "subskill": "slope_intercept",
+    "prompt": "What is the slope of the line that passes through the points (2, −11) and (3, −15) in the xy-plane?",
+    "answer": {
+      "type": "numeric",
+      "value": -4,
+      "accepted": [
+        "-4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -0.25,
+          "note": "This is run over rise; slope is rise over run."
+        },
+        {
+          "value": -5.2,
+          "note": "Subtract the coordinates; don't add them."
+        },
+        {
+          "value": 4,
+          "note": "Sign slip; subtract the coordinates in the same order."
+        }
+      ]
+    },
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (−15 − (−11))/(3 − (2)) = −4/1 = −4.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "linear",
-      "model",
-      "family:le_model_equation"
+      "slope",
+      "grid-in",
+      "family:ty_le_slope_points"
     ],
-    "answer_verification": "model A = 480 − 6t"
+    "answer_verification": "(-15--11)/(3-2)=-4"
   },
   {
     "question_id": "psat89-math-linear-equations-hard-b0003",
@@ -101,40 +102,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "If x/3 + x/4 = 7, what is the value of x?",
+    "subskill": "two_variable",
+    "prompt": "A gift card has a balance of $480, and $11 is spent from it each week. Which equation gives the remaining amount A after t weeks?",
     "choices": [
       {
         "id": "A",
-        "text": "-12",
-        "rationale": "Sign slip."
+        "text": "A = 480 + 11t",
+        "rationale": "The amount decreases, so the rate term is subtracted."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "After clearing denominators, divide by 7, not 12."
+        "text": "A = 480 − 11t",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "49",
-        "rationale": "Multiply by the common denominator, then divide by 7."
+        "text": "A = (480 − 11)t",
+        "rationale": "Only 11 is lost per week; the start value isn't multiplied by t."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "A = 11t − 480",
+        "rationale": "This starts at −480 and increases; the signs are reversed."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Multiply by 12: 4x + 3x = 84, so 7x = 84 and x = 12.",
+    "correct_choice": "B",
+    "explanation": "Start at 480 and subtract 11 for each week: A = 480 − 11t.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "linear",
-      "fractions",
-      "family:le_fraction_eq"
+      "model",
+      "family:le_model_equation"
     ],
-    "answer_verification": "x=12 in x/3 + x/4 = 7"
+    "answer_verification": "model A = 480 − 11t"
   },
   {
     "question_id": "psat89-math-linear-equations-hard-b0004",
@@ -147,40 +148,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_variable",
-    "prompt": "The number of members m in a club grows at a constant rate. After 4 months it is 58 members, and after 9 months it is 83 members. Which equation gives m in terms of the number of months t?",
+    "subskill": "multistep",
+    "prompt": "In the formula w = (6a + b)/7, the letters stand for positive numbers. Which equation gives a in terms of b and w?",
     "choices": [
       {
         "id": "A",
-        "text": "m = 38t + 5",
-        "rationale": "This swaps the rate and the starting value."
+        "text": "a = (w − b)/6",
+        "rationale": "Multiply both sides by 7 first."
       },
       {
         "id": "B",
-        "text": "m = 5t + 38",
+        "text": "a = (7w − b)/6",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "m = 25t + 38",
-        "rationale": "Divide the change 25 by the 5 months it took."
+        "text": "a = 7(w − b)/6",
+        "rationale": "Only w is multiplied by 7."
       },
       {
         "id": "D",
-        "text": "m = 5t + 58",
-        "rationale": "58 is the value at t = 4, not at t = 0."
+        "text": "a = 6(7w − b)",
+        "rationale": "Divide by 6; do not multiply."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Rate = (83 − 58)/(9 − 4) = 5 per month. Then 58 = 5·4 + b gives b = 38, so m = 5t + 38.",
-    "estimated_time_seconds": 85,
+    "explanation": "Multiply by 7: 7w = 6a + b. Subtract b and divide by 6: a = (7w − b)/6.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "algebra",
       "linear",
-      "model",
-      "family:le_model_equation"
+      "formula",
+      "family:pl_formula"
     ],
-    "answer_verification": "model m = 5t + 38"
+    "answer_verification": "a = (7w − b)/6"
   },
   {
     "question_id": "psat89-math-linear-equations-hard-b0005",
@@ -193,40 +193,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "slope_intercept",
-    "prompt": "The total weight W, in pounds, of a crate holding n identical jars is W = 19n + 8. Which of the following is the best interpretation of the number 19 in this context?",
+    "subskill": "two_variable",
+    "prompt": "A phone battery starts at 820 units of charge and loses 26 units per hour of use. Which equation gives the remaining amount A after t hours?",
     "choices": [
       {
         "id": "A",
-        "text": "the weight of one jar",
-        "rationale": "The coefficient of the variable is the rate of change."
+        "text": "A = 820 + 26t",
+        "rationale": "The amount decreases, so the rate term is subtracted."
       },
       {
         "id": "B",
-        "text": "the weight of the empty crate",
-        "rationale": "That describes the constant term (the value when the variable is 0)."
+        "text": "A = 820 − 26t",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "the number of jars",
-        "rationale": "The variable itself is not a fixed number in the equation."
+        "text": "A = (820 − 26)t",
+        "rationale": "Only 26 is lost per hour; the start value isn't multiplied by t."
       },
       {
         "id": "D",
-        "text": "the total weight of the crate",
-        "rationale": "The total is the output of the equation, not a single constant."
+        "text": "A = 26t − 820",
+        "rationale": "This starts at −820 and increases; the signs are reversed."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "In a linear model the coefficient of n is the rate of change: the weight of one jar.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Start at 820 and subtract 26 for each hour: A = 820 − 26t.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "linear",
-      "interpret",
-      "family:le_interpret"
+      "model",
+      "family:le_model_equation"
     ],
-    "answer_verification": "slope=19"
+    "answer_verification": "model A = 820 − 26t"
   },
   {
     "question_id": "psat89-math-linear-equations-hard-b0006",
@@ -238,1483 +238,33 @@
     "lesson_id": "psat89-math-linear-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "one_variable",
-    "prompt": "4x + 19 = 2x + 29\nWhat value of x makes the equation true?",
-    "answer": {
-      "type": "numeric",
-      "value": 5,
-      "accepted": [
-        "5"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Collect terms: 2x = 10, so x = 5.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "algebra",
-      "linear",
-      "grid-in",
-      "family:le_gridin"
-    ],
-    "answer_verification": "x=5 satisfies 4x + 19 = 2x + 29"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0007",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_variable",
-    "prompt": "A plant's height h, in centimeters, grows at a constant rate. After 3 weeks it is 43 cm, and after 8 weeks it is 63 cm. Which equation gives h in terms of the number of weeks t?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "h = 20t + 31",
-        "rationale": "Divide the change 20 by the 5 weeks it took."
-      },
-      {
-        "id": "B",
-        "text": "h = 4t + 31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "h = 4t + 43",
-        "rationale": "43 is the value at t = 3, not at t = 0."
-      },
-      {
-        "id": "D",
-        "text": "h = 31t + 4",
-        "rationale": "This swaps the rate and the starting value."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Rate = (63 − 43)/(8 − 3) = 4 per week. Then 43 = 4·3 + b gives b = 31, so h = 4t + 31.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "linear",
-      "model",
-      "family:le_model_equation"
-    ],
-    "answer_verification": "model h = 4t + 31"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0008",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "If 6x + 8 = 14, what is the value of 18x + 24?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18",
-        "rationale": "The constant term is multiplied too."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "That is x itself, not the requested expression."
-      },
-      {
-        "id": "C",
-        "text": "42",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "14",
-        "rationale": "That is the value of 6x + 8; multiply by 3."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "18x + 24 is 3 times (6x + 8), so it equals 3·14 = 42. (You could also solve to get x = 1 and substitute.)",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "family:le_expression_value"
-    ],
-    "answer_verification": "x=1; 18x + 24=42"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0009",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "two_variable",
-    "prompt": "A car travels at a constant speed. After 3 hours it has gone 115 miles, and after 10 hours it has gone 206 miles. What is the rate, in miles per hour?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "91",
-        "rationale": "Divide the change by the time elapsed."
-      },
-      {
-        "id": "C",
-        "text": "115/3",
-        "rationale": "That ignores the starting amount; use the change between the readings."
-      },
-      {
-        "id": "D",
-        "text": "103/5",
-        "rationale": "That divides the total by the total time, ignoring the starting amount."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Rate = (206 − 115)/(10 − 3) = 91/7 = 13 (the starting amount 76 cancels).",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "algebra",
-      "linear",
-      "rate",
-      "word-problem",
-      "family:le_rate_word"
-    ],
-    "answer_verification": "v=13t+76"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0010",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "one_variable",
-    "prompt": "If 5(7x − 1) = 80, what is the value of x?",
-    "answer": {
-      "type": "numeric",
-      "value": 2.4285714285714284,
-      "accepted": [
-        "17/7"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Divide both sides by 5: 7x − 1 = 16. Then 7x = 17 and x = 17/7.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "algebra",
-      "linear",
-      "grid-in",
-      "family:le_gridin"
-    ],
-    "answer_verification": "x=17/7 satisfies 5(7x - 1) = 80"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0011",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_intercept",
-    "prompt": "The line 7x − 7y = 7 is graphed in the xy-plane. What is the x-coordinate of its x-intercept?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "-1",
-        "rationale": "That is the y-intercept."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "Divide 7 by the coefficient of x."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Set y = 0: 7x = 7, so x = 7/7 = 1.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "algebra",
-      "linear",
-      "intercept",
-      "family:le_intercepts"
-    ],
-    "answer_verification": "x-int=1"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0012",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_intercept",
-    "prompt": "What is the slope of a line that is perpendicular to the graph of y = −9x + 5 in the xy-plane?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-9",
-        "rationale": "That is the parallel slope; perpendicular needs the negative reciprocal."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Take the reciprocal as well as changing the sign."
-      },
-      {
-        "id": "D",
-        "text": "-8/9",
-        "rationale": "Recheck the negative reciprocal; don't shift it."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The given line has slope -9; a perpendicular line has the negative reciprocal slope, 1/9.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "perpendicular",
-      "family:le_parallel_perp"
-    ],
-    "answer_verification": "given slope -9; perpendicular -> 1/9"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0013",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "two_variable",
-    "prompt": "A tank is being filled at a constant rate. After 1 minutes it holds 84 liters, and after 5 minutes it holds 100 liters. How many liters were there at time 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "84",
-        "rationale": "That is the amount at time 1, not time 0."
-      },
-      {
-        "id": "B",
-        "text": "80",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "That is the rate, not the starting amount."
-      },
-      {
-        "id": "D",
-        "text": "83",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Rate = (100 − 84)/(5 − 1) = 4; starting amount = 84 − 4·1 = 80.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "algebra",
-      "linear",
-      "rate",
-      "word-problem",
-      "family:le_rate_word"
-    ],
-    "answer_verification": "v=4t+80"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0014",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "If 7x + 9 = −47, what is the value of 14x + 18?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-94",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-148",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "-130",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "-112",
-        "rationale": "The constant term is multiplied too."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "14x + 18 is 2 times (7x + 9), so it equals 2·−47 = −94. (You could also solve to get x = −8 and substitute.)",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "family:le_expression_value"
-    ],
-    "answer_verification": "x=-8; 14x + 18=-94"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0015",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_intercept",
-    "prompt": "In the xy-plane, line ℓ is parallel to the line y = 7x + 9. What is the slope of line ℓ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-8/7",
-        "rationale": "Recheck: parallel lines share the given slope exactly."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-1/7",
-        "rationale": "That is the perpendicular slope (negative reciprocal)."
-      },
-      {
-        "id": "D",
-        "text": "-7",
-        "rationale": "Parallel lines have the same slope, not the opposite sign."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The given line has slope 7; parallel lines share the same slope, so the answer is 7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "parallel",
-      "family:le_parallel_perp"
-    ],
-    "answer_verification": "given slope 7; parallel -> 7"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0016",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "If 2x − 9 = 11, what is the value of 4x + 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "That is x itself; substitute it into the expression."
-      },
-      {
-        "id": "B",
-        "text": "46",
-        "rationale": "Substitute x, not the whole equation's right side."
-      },
-      {
-        "id": "C",
-        "text": "38",
-        "rationale": "Check the sign of the constant term."
-      },
-      {
-        "id": "D",
-        "text": "42",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Solve: 2x = 20, so x = 10. Then 4x + 2 = 4·(10) + 2 = 42.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "family:le_expression_value"
-    ],
-    "answer_verification": "x=10; 4x + 2=42"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0017",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_variable",
-    "prompt": "A hiker starts 380 meters from base camp and walks toward it at 33 meters per minute. Which equation gives the remaining amount A after t minutes?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A = 380 − 33t",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "A = 33t − 380",
-        "rationale": "This starts at −380 and increases; the signs are reversed."
-      },
-      {
-        "id": "C",
-        "text": "A = 380 + 33t",
-        "rationale": "The amount decreases, so the rate term is subtracted."
-      },
-      {
-        "id": "D",
-        "text": "A = (380 − 33)t",
-        "rationale": "Only 33 is lost per minute; the start value isn't multiplied by t."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Start at 380 and subtract 33 for each minute: A = 380 − 33t.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "linear",
-      "model",
-      "family:le_model_equation"
-    ],
-    "answer_verification": "model A = 380 − 33t"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0018",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "If 9x + 2 = −34, what is the value of 18x + 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-34",
-        "rationale": "That is the value of 9x + 2; multiply by 2."
-      },
-      {
-        "id": "B",
-        "text": "-68",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-4",
-        "rationale": "That is x itself, not the requested expression."
-      },
-      {
-        "id": "D",
-        "text": "-72",
-        "rationale": "The constant term is multiplied too."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "18x + 4 is 2 times (9x + 2), so it equals 2·−34 = −68. (You could also solve to get x = −4 and substitute.)",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "family:le_expression_value"
-    ],
-    "answer_verification": "x=-4; 18x + 4=-68"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0019",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "x/4 − 7 = −6\nWhat is the solution to the given equation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-52",
-        "rationale": "Subtract the constant before multiplying."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Correct: substituting back makes both sides equal."
-      },
-      {
-        "id": "C",
-        "text": "1/4",
-        "rationale": "Multiply by 4; don't divide again."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "This is x/4; multiply by 4 to get x."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Subtract −7: x/4 = 1. Multiply both sides by 4: x = 4.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "algebra",
-      "linear",
-      "family:le_two_step"
-    ],
-    "answer_verification": "x/4 - 7 = -6 at x=4"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0020",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_variable",
-    "prompt": "Which of the following ordered pairs (x, y) is NOT a solution to the equation −4x − 5y = −14?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−1, −8)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(6, −2)",
-        "rationale": "This pair satisfies the equation: −4(6) − 5(−2) = −14."
-      },
-      {
-        "id": "C",
-        "text": "(1, 2)",
-        "rationale": "This pair satisfies the equation: −4(1) − 5(2) = −14."
-      },
-      {
-        "id": "D",
-        "text": "(−4, 6)",
-        "rationale": "This pair satisfies the equation: −4(−4) − 5(6) = −14."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "For (−1, −8): −4(−1) − 5(−8) = 44 ≠ −14, so it is not a solution.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "point",
-      "family:le_point_on_line"
-    ],
-    "answer_verification": "line -4x+(-5)y=-14"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0021",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "two_variable",
-    "prompt": "The table shows four pairs of values of x and y that satisfy a linear equation (x = 2 gives y = −7). Which equation is it?",
+    "prompt": "The table gives values of y for four values of x; when x = 6, y = 32. Which equation relates x and y?",
     "choices": [
       {
         "id": "A",
-        "text": "y = −4x − 7",
-        "rationale": "−7 is y when x = 2, not when x = 0."
-      },
-      {
-        "id": "B",
-        "text": "y = −4x + 1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "y = x − 4",
-        "rationale": "The slope and the constant are swapped."
-      },
-      {
-        "id": "D",
-        "text": "y = −3x + 1",
+        "text": "y = 5x + 8",
         "rationale": "Recheck the rate of change."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Between rows, y changes by −4 when x changes by 1: slope −4. Then −7 = −4·2 + b gives b = 1: y = −4x + 1.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "linear",
-      "table",
-      "family:le_table_equation"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of x and y",
-        "headers": [
-          "x",
-          "y"
-        ],
-        "rows": [
-          [
-            "2",
-            "-7"
-          ],
-          [
-            "3",
-            "-11"
-          ],
-          [
-            "4",
-            "-15"
-          ],
-          [
-            "6",
-            "-23"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "y=-4x+(1)"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0022",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "If 8x + 13 = 93, what is the value of x + 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Check the sign of the constant term."
       },
       {
         "id": "B",
-        "text": "15",
-        "rationale": "Correct."
+        "text": "y = 4x + 10",
+        "rationale": "8 is y when x = 0, not when x = 0."
       },
       {
         "id": "C",
-        "text": "-5",
-        "rationale": "Sign slip when solving for x."
-      },
-      {
-        "id": "D",
-        "text": "10",
-        "rationale": "That is x itself; substitute it into the expression."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Solve: 8x = 80, so x = 10. Then x + 5 = 1·(10) + 5 = 15.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "family:le_expression_value"
-    ],
-    "answer_verification": "x=10; x + 5=15"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0023",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Which of the following is the solution to the equation −7(x − 4) + 2 = 44?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-46/7",
-        "rationale": "Multiply −4 by −7 when distributing."
-      },
-      {
-        "id": "B",
-        "text": "-2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-6",
-        "rationale": "This forgets to subtract −7·(−4)."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Sign slip while distributing a negative."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Distribute: −7x + 28 + 2 = 44, so −7x = 14 and x = −2.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "linear",
-      "distribute",
-      "family:le_distribute"
-    ],
-    "answer_verification": "x=-2 in -7(x - 4) + 2 = 44"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0024",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_variable",
-    "prompt": "A water tank holds 660 gallons and drains at a constant 18 gallons per minute. Which equation gives the remaining amount A after t minutes?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A = 660 − 18t",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "A = 660 + 18t",
-        "rationale": "The amount decreases, so the rate term is subtracted."
-      },
-      {
-        "id": "C",
-        "text": "A = (660 − 18)t",
-        "rationale": "Only 18 is lost per minute; the start value isn't multiplied by t."
-      },
-      {
-        "id": "D",
-        "text": "A = 18t − 660",
-        "rationale": "This starts at −660 and increases; the signs are reversed."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Start at 660 and subtract 18 for each minute: A = 660 − 18t.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "linear",
-      "model",
-      "family:le_model_equation"
-    ],
-    "answer_verification": "model A = 660 − 18t"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0025",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Which of the following is the solution to the equation 7(x − 3) = 3(x + 1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12/5",
-        "rationale": "Subtract the x-coefficients; don't add them."
-      },
-      {
-        "id": "B",
-        "text": "-9/2",
-        "rationale": "The constant moves with the opposite sign."
-      },
-      {
-        "id": "C",
-        "text": "-6",
-        "rationale": "Sign slip when collecting like terms."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Distribute both sides: 7x − 21 = 3x + 3. Collect: 4x = 24, so x = 6.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "linear",
-      "distribute",
-      "family:le_distribute"
-    ],
-    "answer_verification": "x=6 in 7(x - 3) = 3(x + 1)"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0026",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_intercept",
-    "prompt": "What is the slope of a line that is parallel to the graph of y = −4x + 4 in the xy-plane?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Parallel lines have the same slope, not the opposite sign."
-      },
-      {
-        "id": "B",
-        "text": "1/4",
-        "rationale": "That is the perpendicular slope (negative reciprocal)."
-      },
-      {
-        "id": "C",
-        "text": "-3/4",
-        "rationale": "Recheck: parallel lines share the given slope exactly."
-      },
-      {
-        "id": "D",
-        "text": "-4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The given line has slope -4; parallel lines share the same slope, so the answer is -4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "parallel",
-      "family:le_parallel_perp"
-    ],
-    "answer_verification": "given slope -4; parallel -> -4"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0027",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "one_variable",
-    "prompt": "If 6x + 19 = 4x + 35, what is the value of x?",
-    "answer": {
-      "type": "numeric",
-      "value": 8,
-      "accepted": [
-        "8"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Collect terms: 2x = 16, so x = 8.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "algebra",
-      "linear",
-      "grid-in",
-      "family:le_gridin"
-    ],
-    "answer_verification": "x=8 satisfies 6x + 19 = 4x + 35"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0028",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_intercept",
-    "prompt": "Line k contains the points (−2, −11) and (−5, −6). What is the slope of line k?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/3",
-        "rationale": "Sign slip; subtract the coordinates in the same order."
-      },
-      {
-        "id": "B",
-        "text": "-5/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "That is only the change in y; divide by the change in x."
-      },
-      {
-        "id": "D",
-        "text": "-3/5",
-        "rationale": "This is run over rise; slope is rise over run."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (−6 − (−11))/(−5 − (−2)) = 5/−3 = -5/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "slope",
-      "family:le_slope_points"
-    ],
-    "answer_verification": "(-6--11)/(-5--2)=-5/3"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0029",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "What value of x satisfies the equation 3x − 35 = −62?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-9",
-        "rationale": "Correct: substituting back makes both sides equal."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "Sign error when dividing by the coefficient."
-      },
-      {
-        "id": "C",
-        "text": "-27",
-        "rationale": "This is 3x; divide by 3."
-      },
-      {
-        "id": "D",
-        "text": "-97/3",
-        "rationale": "Subtract the constant; don't add it."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Isolate the x-term: 3x = −62 − (−35) = −27. Divide by 3: x = −9.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "algebra",
-      "linear",
-      "family:le_two_step"
-    ],
-    "answer_verification": "3x - 35 = -62 at x=-9"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0030",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "If x/5 + x/7 = 72, what is the value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "210",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-210",
-        "rationale": "Sign slip."
-      },
-      {
-        "id": "C",
-        "text": "72",
-        "rationale": "After clearing denominators, divide by 12, not 35."
-      },
-      {
-        "id": "D",
-        "text": "864",
-        "rationale": "Multiply by the common denominator, then divide by 12."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Multiply by 35: 7x + 5x = 2520, so 12x = 2520 and x = 210.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "linear",
-      "fractions",
-      "family:le_fraction_eq"
-    ],
-    "answer_verification": "x=210 in x/5 + x/7 = 72"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0031",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_variable",
-    "prompt": "Which of the following is an equation of the line that passes through the points (−1, −4) and (−2, −3) in the xy-plane?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = x − 5",
-        "rationale": "The slope's sign is wrong; subtract in the same order."
-      },
-      {
-        "id": "B",
-        "text": "y = −x − 4",
-        "rationale": "−4 is y at x = −1, not the intercept."
-      },
-      {
-        "id": "C",
-        "text": "y = −x + 5",
-        "rationale": "Sign slip when solving for the intercept."
-      },
-      {
-        "id": "D",
-        "text": "y = −x − 5",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Slope = (−3 − (−4))/(−2 − (−1)) = −1. Then −4 = −1(−1) + b gives b = −5, so y = −x − 5.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "algebra",
-      "linear",
-      "equation",
-      "family:le_line_equation"
-    ],
-    "answer_verification": "y=-1x+(-5) through (-1,-4)"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0032",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "If x/2 + x/3 = −20, what is the value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24",
-        "rationale": "Sign slip."
-      },
-      {
-        "id": "B",
-        "text": "-100",
-        "rationale": "Multiply by the common denominator, then divide by 5."
-      },
-      {
-        "id": "C",
-        "text": "-20",
-        "rationale": "After clearing denominators, divide by 5, not 6."
-      },
-      {
-        "id": "D",
-        "text": "-24",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Multiply by 6: 3x + 2x = −120, so 5x = −120 and x = −24.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "linear",
-      "fractions",
-      "family:le_fraction_eq"
-    ],
-    "answer_verification": "x=-24 in x/2 + x/3 = -20"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0033",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "4x − 9 = 9x + 1\nWhat is the solution to the given equation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "This is −5x, not x; divide by −5."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Sign slip when moving terms across the equals sign."
-      },
-      {
-        "id": "D",
-        "text": "10/13",
-        "rationale": "This divides by a + c instead of a − c."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Collect the x-terms: 4x − (9x) = 1 − (−9), so −5x = 10. Divide by −5: x = -2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "linear",
-      "family:le_both_sides"
-    ],
-    "answer_verification": "x=-2 satisfies 4x - 9 = 9x + 1"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0034",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "slope_intercept",
-    "prompt": "A line in the xy-plane passes through the points (−3, 7) and (−8, 12). What is the x-coordinate of the x-intercept of the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-3",
-        "rationale": "That is a coordinate of a given point, not the intercept."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-1",
-        "rationale": "That is the slope, not an intercept."
-      },
-      {
-        "id": "D",
-        "text": "-4",
-        "rationale": "Sign slip when solving for the intercept."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Slope = −1, so y = −x + 4. Set y = 0: x = −4/−1 = 4.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "algebra",
-      "linear",
-      "intercept",
-      "family:le_intercepts"
-    ],
-    "answer_verification": "x-int=4"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0035",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_variable",
-    "prompt": "A line with slope −5 passes through the point (6, −23) in the xy-plane. Which equation defines the line?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = −5x + 7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "y = 6x + 7",
-        "rationale": "The slope is the given m, not the x-coordinate."
-      },
-      {
-        "id": "C",
-        "text": "y = −5x − 7",
-        "rationale": "Sign slip when solving for b."
-      },
-      {
-        "id": "D",
-        "text": "y = −5x − 23",
-        "rationale": "−23 is the y-value at x = 6, not the y-intercept."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Use y = mx + b with m = −5: −23 = −5·(6) + b, so b = 7 and y = −5x + 7.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "algebra",
-      "linear",
-      "equation",
-      "family:le_line_equation"
-    ],
-    "answer_verification": "y=-5x+(7) through (6,-23)"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0036",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "2(x + 2) − 10 = −26\nWhat is the solution to the given equation?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "-9",
-        "rationale": "Multiply 2 by 2 when distributing."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Sign slip while distributing a negative."
-      },
-      {
-        "id": "C",
-        "text": "-8",
-        "rationale": "This forgets to subtract 2·(2)."
-      },
-      {
-        "id": "D",
-        "text": "-10",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Distribute: 2x + 4 − 10 = −26, so 2x = −20 and x = −10.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "linear",
-      "distribute",
-      "family:le_distribute"
-    ],
-    "answer_verification": "x=-10 in 2(x + 2) - 10 = -26"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0037",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "two_variable",
-    "prompt": "A printer works at a constant rate. After 6 minutes it has printed 171 pages, and after 9 minutes it has printed 240 pages. How many pages were there at time 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "23",
-        "rationale": "That is the rate, not the starting amount."
-      },
-      {
-        "id": "B",
-        "text": "171",
-        "rationale": "That is the amount at time 6, not time 0."
-      },
-      {
-        "id": "C",
-        "text": "33",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "148",
-        "rationale": "Subtract the rate times 6, not the rate once."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Rate = (240 − 171)/(9 − 6) = 23; starting amount = 171 − 23·6 = 33.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "algebra",
-      "linear",
-      "rate",
-      "word-problem",
-      "family:le_rate_word"
-    ],
-    "answer_verification": "v=23t+33"
-  },
-  {
-    "question_id": "psat89-math-linear-equations-hard-b0038",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_equations",
-    "lesson_id": "psat89-math-linear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_variable",
-    "prompt": "The table shows four pairs of values of x and y that satisfy a linear equation (x = 0 gives y = −10). Which equation is it?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = −3x − 10",
-        "rationale": "Divide the change in y by the change in x; the x-values are not 1 apart."
-      },
-      {
-        "id": "B",
-        "text": "y = −x − 8",
-        "rationale": "−10 is y when x = 0, not when x = 0."
-      },
-      {
-        "id": "C",
-        "text": "y = −x − 10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "y = −10x − 1",
+        "text": "y = 8x + 4",
         "rationale": "The slope and the constant are swapped."
+      },
+      {
+        "id": "D",
+        "text": "y = 4x + 8",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Between rows, y changes by −3 when x changes by 3: slope −1. Then −10 = −1·0 + b gives b = −10: y = −x − 10.",
+    "correct_choice": "D",
+    "explanation": "Between rows, y changes by 4 when x changes by 1: slope 4. Then 8 = 4(0) + b gives b = 8: y = 4x + 8.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -1733,24 +283,1533 @@
         "rows": [
           [
             "0",
-            "-10"
+            "8"
           ],
           [
-            "3",
-            "-13"
+            "1",
+            "12"
           ],
           [
-            "4",
-            "-14"
+            "2",
+            "16"
           ],
           [
             "6",
-            "-16"
+            "32"
           ]
         ]
       }
     },
-    "answer_verification": "y=-1x+(-10)"
+    "answer_verification": "y=4x+(8)"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0007",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "two_variable",
+    "prompt": "The point (k, −9) lies on the graph of 3x + 5y = −42 in the xy-plane. What is the value of k?",
+    "answer": {
+      "type": "numeric",
+      "value": 1,
+      "accepted": [
+        "1"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -29,
+          "note": "Subtract −45; don't add it."
+        },
+        {
+          "value": -9,
+          "note": "That is the y-coordinate."
+        },
+        {
+          "value": -1,
+          "note": "Sign slip when isolating k."
+        },
+        {
+          "value": 3,
+          "note": "Divide by the coefficient of x."
+        }
+      ]
+    },
+    "explanation": "Substitute y = −9: 3k − 45 = −42, so k = 1.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "point",
+      "grid-in",
+      "family:ty_le_point_on_line"
+    ],
+    "answer_verification": "(1,-9) on 3x+(5)y=-42"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0008",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "A hiker starts 320 meters from base camp and walks toward it at 65 meters per minute. Which equation gives the remaining amount A after t minutes?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A = 320 + 65t",
+        "rationale": "The amount decreases, so the rate term is subtracted."
+      },
+      {
+        "id": "B",
+        "text": "A = (320 − 65)t",
+        "rationale": "Only 65 is lost per minute; the start value isn't multiplied by t."
+      },
+      {
+        "id": "C",
+        "text": "A = 320 − 65t",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "A = 65t − 320",
+        "rationale": "This starts at −320 and increases; the signs are reversed."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Start at 320 and subtract 65 for each minute: A = 320 − 65t.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "model",
+      "family:le_model_equation"
+    ],
+    "answer_verification": "model A = 320 − 65t"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0009",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "−x + 13 = x + 19\nWhat is the solution to the given equation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "This divides by a + c instead of a − c."
+      },
+      {
+        "id": "B",
+        "text": "−16",
+        "rationale": "The constant moves with the opposite sign."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "This is −2x, not x; divide by −2."
+      },
+      {
+        "id": "D",
+        "text": "−3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Collect the x-terms: −x − x = 19 − 13, so −2x = 6. Divide by −2: x = −3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_both_sides"
+    ],
+    "answer_verification": "x=-3 satisfies -x + 13 = x + 19"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0010",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "slope_intercept",
+    "prompt": "A line in the xy-plane passes through the points (−6, −22) and (−10, −34). What is the x-coordinate of the x-intercept of the line?",
+    "answer": {
+      "type": "numeric",
+      "value": 1.3333333333333333,
+      "accepted": [
+        "4/3"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -4,
+          "note": "That is the y-intercept."
+        },
+        {
+          "value": 3,
+          "note": "That is the slope, not an intercept."
+        },
+        {
+          "value": -1.3333333333333333,
+          "note": "Sign slip when solving for the intercept."
+        },
+        {
+          "value": -6,
+          "note": "That is a coordinate of a given point, not the intercept."
+        }
+      ]
+    },
+    "explanation": "Slope = 3, so y = 3x − 4. Set y = 0: x = 4/3.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "intercept",
+      "grid-in",
+      "family:ty_le_intercepts"
+    ],
+    "answer_verification": "x-int=4/3"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0011",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_variable",
+    "prompt": "The table gives values of y for four values of x; when x = 7, y = 44. Which equation relates x and y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = 6x + 9",
+        "rationale": "Recheck the rate of change."
+      },
+      {
+        "id": "B",
+        "text": "y = 9x + 5",
+        "rationale": "The slope and the constant are swapped."
+      },
+      {
+        "id": "C",
+        "text": "y = 5x − 1",
+        "rationale": "−1 is y when x = −2, not when x = 0."
+      },
+      {
+        "id": "D",
+        "text": "y = 5x + 9",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Between rows, y changes by 5 when x changes by 1: slope 5. Then −1 = 5(−2) + b gives b = 9: y = 5x + 9.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "table",
+      "family:le_table_equation"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "−2",
+            "−1"
+          ],
+          [
+            "−1",
+            "4"
+          ],
+          [
+            "1",
+            "14"
+          ],
+          [
+            "7",
+            "44"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "y=5x+(9)"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0012",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "The line −3x − 8y = −64 is graphed in the xy-plane. What is the y-coordinate of its y-intercept?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−8",
+        "rationale": "Sign slip in the division."
+      },
+      {
+        "id": "B",
+        "text": "64/3",
+        "rationale": "That is the x-intercept."
+      },
+      {
+        "id": "C",
+        "text": "−64",
+        "rationale": "Divide −64 by the coefficient of y."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Set x = 0: −8y = −64, so y = −64/−8 = 8.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "intercept",
+      "family:le_intercepts"
+    ],
+    "answer_verification": "y-int=8"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0013",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "multistep",
+    "prompt": "In the formula 8n + 7k = h, the letters stand for positive numbers. Which equation gives k in terms of h and n?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "k = (h − 8n)/7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "k = h − 8n/7",
+        "rationale": "Divide the whole right side by 7."
+      },
+      {
+        "id": "C",
+        "text": "k = (h + 8n)/7",
+        "rationale": "Subtract 8n; do not add it."
+      },
+      {
+        "id": "D",
+        "text": "k = 7(h − 8n)",
+        "rationale": "Divide by 7; do not multiply."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Subtract 8n: 7k = h − 8n. Divide by 7: k = (h − 8n)/7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linear",
+      "formula",
+      "family:pl_formula"
+    ],
+    "answer_verification": "k = (h − 8n)/7"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0014",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "Which of the following ordered pairs (x, y) is a solution to the equation 4x + 4y = 32?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−4, −4)",
+        "rationale": "4(−4) + 4(−4) = −32, not 32."
+      },
+      {
+        "id": "B",
+        "text": "(−3, 8)",
+        "rationale": "4(−3) + 4(8) = 20, not 32."
+      },
+      {
+        "id": "C",
+        "text": "(−6, 3)",
+        "rationale": "4(−6) + 4(3) = −12, not 32."
+      },
+      {
+        "id": "D",
+        "text": "(0, 8)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Check (0, 8): 4(0) + 4(8) = 32.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "point",
+      "family:le_point_on_line"
+    ],
+    "answer_verification": "line 4x+(4)y=32"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0015",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "If 6x − 4 = 2, what is the value of 24x − 16?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 4,
+          "note": "Multiply the whole expression's value, not just x."
+        },
+        {
+          "value": 1,
+          "note": "That is x itself, not the requested expression."
+        },
+        {
+          "value": 2,
+          "note": "That is the value of 6x − 4; multiply by 4."
+        },
+        {
+          "value": 24,
+          "note": "The constant term is multiplied too."
+        }
+      ]
+    },
+    "explanation": "24x − 16 is 4 times (6x − 4), so it equals 4(2) = 8. (You could also solve to get x = 1 and substitute.)",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:ty_le_expression_value"
+    ],
+    "answer_verification": "x=1; 24x - 16=8"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0016",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "What value of x satisfies the equation (6x − 1)/4 = (x + 9)/3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "33/14",
+        "rationale": "The constant moves with the opposite sign."
+      },
+      {
+        "id": "B",
+        "text": "39/22",
+        "rationale": "Subtract the x-terms; don't add them."
+      },
+      {
+        "id": "C",
+        "text": "39/14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−39/14",
+        "rationale": "Sign slip."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Cross-multiply: 3(6x − 1) = 4(x + 9) → 18x − 3 = 4x + 36 → 14x = 39 → x = 39/14.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "fractions",
+      "family:le_fraction_eq"
+    ],
+    "answer_verification": "x=39/14 in (6x - 1)/4 = (x + 9)/3"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0017",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "A line with slope −7 passes through the point (−3, 14) in the xy-plane. Which equation defines the line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = −7x − 7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "y = −7x + 7",
+        "rationale": "Sign slip when solving for b."
+      },
+      {
+        "id": "C",
+        "text": "y = −3x − 7",
+        "rationale": "The slope is the given m, not the x-coordinate."
+      },
+      {
+        "id": "D",
+        "text": "y = −7x + 14",
+        "rationale": "14 is the y-value at x = −3, not the y-intercept."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Use y = mx + b with m = −7: 14 = −7·(−3) + b, so b = −7 and y = −7x − 7.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "equation",
+      "family:le_line_equation"
+    ],
+    "answer_verification": "y=-7x+(-7) through (-3,14)"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0018",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "What value of x satisfies the equation 8x + 6 = 4x + 50?",
+    "answer": {
+      "type": "numeric",
+      "value": 11,
+      "accepted": [
+        "11"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Collect terms: 4x = 44, so x = 11.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:le_gridin"
+    ],
+    "answer_verification": "x=11 satisfies 8x + 6 = 4x + 50"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0019",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "The cost c, in dollars, of a custom order depends linearly on the number of items. After 6 items it is 58 dollars, and after 10 items it is 78 dollars. Which equation gives c in terms of the number of items n?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "c = 5n + 58",
+        "rationale": "58 is the value at n = 6, not at n = 0."
+      },
+      {
+        "id": "B",
+        "text": "c = 20n + 28",
+        "rationale": "Divide the change 20 by the 4 items it took."
+      },
+      {
+        "id": "C",
+        "text": "c = 28n + 5",
+        "rationale": "This swaps the rate and the starting value."
+      },
+      {
+        "id": "D",
+        "text": "c = 5n + 28",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Rate = (78 − 58)/(10 − 6) = 5 per item. Then 58 = 5·6 + b gives b = 28, so c = 5n + 28.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "model",
+      "family:le_model_equation"
+    ],
+    "answer_verification": "model c = 5n + 28"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0020",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the formula q = 7(s + r), the letters stand for positive numbers. Which equation gives r in terms of q and s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "r = q/7 − s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "r = q − 7s",
+        "rationale": "This is 7r. Divide by 7 as well."
+      },
+      {
+        "id": "C",
+        "text": "r = q/7 + s",
+        "rationale": "Subtract s; do not add it."
+      },
+      {
+        "id": "D",
+        "text": "r = (q − s)/7",
+        "rationale": "Divide by 7 first; s is inside the parentheses."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Divide by 7: q/7 = s + r. Subtract s: r = q/7 − s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linear",
+      "formula",
+      "family:pl_formula"
+    ],
+    "answer_verification": "r = q/7 − s"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0021",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "If −129 = 10x + 11, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "Sign error when dividing by the coefficient."
+      },
+      {
+        "id": "B",
+        "text": "−14",
+        "rationale": "Correct: substituting back makes both sides equal."
+      },
+      {
+        "id": "C",
+        "text": "−140",
+        "rationale": "This is 10x; divide by 10."
+      },
+      {
+        "id": "D",
+        "text": "−59/5",
+        "rationale": "Subtract the constant; don't add it."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Isolate the x-term: 10x = −129 − (11) = −140. Divide by 10: x = −14.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_two_step"
+    ],
+    "answer_verification": "-129 = 10x + 11 at x=-14"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0022",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "If 7x + 21 = 48, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "27/7",
+        "rationale": "Correct: substituting back makes both sides equal."
+      },
+      {
+        "id": "B",
+        "text": "27",
+        "rationale": "This is 7x; divide by 7."
+      },
+      {
+        "id": "C",
+        "text": "69/7",
+        "rationale": "Subtract the constant; don't add it."
+      },
+      {
+        "id": "D",
+        "text": "7/27",
+        "rationale": "This inverts the final division."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Subtract 21: 7x = 27. Divide by 7: x = 27/7.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_two_step"
+    ],
+    "answer_verification": "7x + 21 = 48 at x=27/7"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0023",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "slope_intercept",
+    "prompt": "What is the slope of the line that passes through the points (0, −6) and (5, −26) in the xy-plane?",
+    "answer": {
+      "type": "numeric",
+      "value": -4,
+      "accepted": [
+        "-4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -0.25,
+          "note": "This is run over rise; slope is rise over run."
+        },
+        {
+          "value": -20,
+          "note": "That is only the change in y; divide by the change in x."
+        },
+        {
+          "value": -6.4,
+          "note": "Subtract the coordinates; don't add them."
+        },
+        {
+          "value": 4,
+          "note": "Sign slip; subtract the coordinates in the same order."
+        }
+      ]
+    },
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (−26 − (−6))/(5 − (0)) = −20/5 = −4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "grid-in",
+      "family:ty_le_slope_points"
+    ],
+    "answer_verification": "(-26--6)/(5-0)=-4"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0024",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "What is the slope of the line that passes through the points (9, −55) and (16, −90) in the xy-plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Sign slip; subtract the coordinates in the same order."
+      },
+      {
+        "id": "B",
+        "text": "−35",
+        "rationale": "That is only the change in y; divide by the change in x."
+      },
+      {
+        "id": "C",
+        "text": "−1/5",
+        "rationale": "This is run over rise; slope is rise over run."
+      },
+      {
+        "id": "D",
+        "text": "−5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (−90 − (−55))/(16 − (9)) = −35/7 = −5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "family:le_slope_points"
+    ],
+    "answer_verification": "(-90--55)/(16-9)=-5"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0025",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "If 5(x − 6) = −2(x − 7), what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−44/7",
+        "rationale": "Sign slip when collecting like terms."
+      },
+      {
+        "id": "B",
+        "text": "−16/7",
+        "rationale": "The constant moves with the opposite sign."
+      },
+      {
+        "id": "C",
+        "text": "44/3",
+        "rationale": "Subtract the x-coefficients; don't add them."
+      },
+      {
+        "id": "D",
+        "text": "44/7",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Distribute both sides: 5x − 30 = −2x + 14. Collect: 7x = 44, so x = 44/7.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "distribute",
+      "family:le_distribute"
+    ],
+    "answer_verification": "x=44/7 in 5(x - 6) = -2(x - 7)"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0026",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "slope_intercept",
+    "prompt": "Line k contains the points (0, −10) and (3, −25). What is the slope of line k?",
+    "answer": {
+      "type": "numeric",
+      "value": -5,
+      "accepted": [
+        "-5"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 5,
+          "note": "Sign slip; subtract the coordinates in the same order."
+        },
+        {
+          "value": -11.666666666666666,
+          "note": "Subtract the coordinates; don't add them."
+        },
+        {
+          "value": -0.2,
+          "note": "This is run over rise; slope is rise over run."
+        },
+        {
+          "value": -15,
+          "note": "That is only the change in y; divide by the change in x."
+        }
+      ]
+    },
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (−25 − (−10))/(3 − (0)) = −15/3 = −5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "grid-in",
+      "family:ty_le_slope_points"
+    ],
+    "answer_verification": "(-25--10)/(3-0)=-5"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0027",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "The line −5x − 8y = −30 is graphed in the xy-plane. What is the x-coordinate of its x-intercept?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−30",
+        "rationale": "Divide −30 by the coefficient of x."
+      },
+      {
+        "id": "B",
+        "text": "−6",
+        "rationale": "Sign slip in the division."
+      },
+      {
+        "id": "C",
+        "text": "15/4",
+        "rationale": "That is the y-intercept."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Set y = 0: −5x = −30, so x = −30/−5 = 6.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "intercept",
+      "family:le_intercepts"
+    ],
+    "answer_verification": "x-int=6"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0028",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_variable",
+    "prompt": "The table gives values of y for four values of x; when x = 6, y = −15. Which equation relates x and y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = −18x + 3",
+        "rationale": "Divide the change in y by the change in x; the x-values are not 1 apart."
+      },
+      {
+        "id": "B",
+        "text": "y = −3x + 21",
+        "rationale": "21 is y when x = −6, not when x = 0."
+      },
+      {
+        "id": "C",
+        "text": "y = 3x − 3",
+        "rationale": "The slope and the constant are swapped."
+      },
+      {
+        "id": "D",
+        "text": "y = −3x + 3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Between rows, y changes by −18 when x changes by 6: slope −3. Then 21 = −3(−6) + b gives b = 3: y = −3x + 3.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "table",
+      "family:le_table_equation"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "−6",
+            "21"
+          ],
+          [
+            "0",
+            "3"
+          ],
+          [
+            "4",
+            "−9"
+          ],
+          [
+            "6",
+            "−15"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "y=-3x+(3)"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0029",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "−9x + 6 = 87\nWhat is the solution to the given equation?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "Sign error when dividing by the coefficient."
+      },
+      {
+        "id": "B",
+        "text": "−9",
+        "rationale": "Correct: substituting back makes both sides equal."
+      },
+      {
+        "id": "C",
+        "text": "−31/3",
+        "rationale": "Subtract the constant; don't add it."
+      },
+      {
+        "id": "D",
+        "text": "81",
+        "rationale": "This is −9x; divide by −9."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Isolate the x-term: −9x = 87 − (6) = 81. Divide by −9: x = −9.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_two_step"
+    ],
+    "answer_verification": "-9x + 6 = 87 at x=-9"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0030",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "A caterer's charge P, in dollars, for a party with g guests is P = 20g + 56. Which of the following is the best interpretation of the number 20 in this context?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "the number of guests",
+        "rationale": "The variable itself is not a fixed number in the equation."
+      },
+      {
+        "id": "B",
+        "text": "the base charge regardless of the number of guests",
+        "rationale": "That describes the constant term (the value when the variable is 0)."
+      },
+      {
+        "id": "C",
+        "text": "the total charge for the party",
+        "rationale": "The total is the output of the equation, not a single constant."
+      },
+      {
+        "id": "D",
+        "text": "the charge per guest",
+        "rationale": "The coefficient of the variable is the rate of change."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "In a linear model the coefficient of g is the rate of change: the charge per guest.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "interpret",
+      "family:le_interpret"
+    ],
+    "answer_verification": "slope=20"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0031",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "If 9x − 9 = −36, what is the value of 7x − 14?",
+    "answer": {
+      "type": "numeric",
+      "value": -35,
+      "accepted": [
+        "-35"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -3,
+          "note": "That is x itself; substitute it into the expression."
+        },
+        {
+          "value": -266,
+          "note": "Substitute x, not the whole equation's right side."
+        },
+        {
+          "value": 7,
+          "note": "Sign slip when solving for x."
+        },
+        {
+          "value": -7,
+          "note": "Check the sign of the constant term."
+        }
+      ]
+    },
+    "explanation": "Solve: 9x = −27, so x = −3. Then 7x − 14 = 7·(−3) − 14 = −35.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:ty_le_expression_value"
+    ],
+    "answer_verification": "x=-3; 7x - 14=-35"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0032",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "A line with slope 2 passes through the point (5, 19) in the xy-plane. Which equation defines the line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = 5x + 9",
+        "rationale": "The slope is the given m, not the x-coordinate."
+      },
+      {
+        "id": "B",
+        "text": "y = 2x + 9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "y = 2x − 9",
+        "rationale": "Sign slip when solving for b."
+      },
+      {
+        "id": "D",
+        "text": "y = 2x + 19",
+        "rationale": "19 is the y-value at x = 5, not the y-intercept."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Use y = mx + b with m = 2: 19 = 2·(5) + b, so b = 9 and y = 2x + 9.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "equation",
+      "family:le_line_equation"
+    ],
+    "answer_verification": "y=2x+(9) through (5,19)"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0033",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the equation 73 = 5x + 8, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "Correct: substituting back makes both sides equal."
+      },
+      {
+        "id": "B",
+        "text": "81/5",
+        "rationale": "Subtract the constant; don't add it."
+      },
+      {
+        "id": "C",
+        "text": "−13",
+        "rationale": "Sign error when dividing by the coefficient."
+      },
+      {
+        "id": "D",
+        "text": "65",
+        "rationale": "This is 5x; divide by 5."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Isolate the x-term: 5x = 73 − (8) = 65. Divide by 5: x = 13.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_two_step"
+    ],
+    "answer_verification": "73 = 5x + 8 at x=13"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0034",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "What value of x satisfies the equation 3(6x + 12) = 105?",
+    "answer": {
+      "type": "numeric",
+      "value": 3.8333333333333335,
+      "accepted": [
+        "23/6"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Divide both sides by 3: 6x + 12 = 35. Then 6x = 23 and x = 23/6.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:le_gridin"
+    ],
+    "answer_verification": "x=23/6 satisfies 3(6x + 12) = 105"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0035",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "If 6x + 2 = −8x − 82, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "42",
+        "rationale": "This divides by a + c instead of a − c."
+      },
+      {
+        "id": "B",
+        "text": "−6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−84",
+        "rationale": "This is 14x, not x; divide by 14."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Sign slip when moving terms across the equals sign."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Collect the x-terms: 6x + 8x = −82 − 2, so 14x = −84. Divide by 14: x = −6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_both_sides"
+    ],
+    "answer_verification": "x=-6 satisfies 6x + 2 = -8x - 82"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0036",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "If 7x − 6 = 1, what is the value of 28x − 24?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "That is the value of 7x − 6; multiply by 4."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      },
+      {
+        "id": "D",
+        "text": "28",
+        "rationale": "The constant term is multiplied too."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "28x − 24 is 4 times (7x − 6), so it equals 4(1) = 4. (You could also solve to get x = 1 and substitute.)",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_expression_value"
+    ],
+    "answer_verification": "x=1; 28x - 24=4"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0037",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "multistep",
+    "prompt": "In the formula d = (5m + g)/2, the letters stand for positive numbers. Which equation gives m in terms of d and g?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "m = (2d − g)/5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "m = (2d + g)/5",
+        "rationale": "Subtract g; do not add it."
+      },
+      {
+        "id": "C",
+        "text": "m = (d − g)/5",
+        "rationale": "Multiply both sides by 2 first."
+      },
+      {
+        "id": "D",
+        "text": "m = 2(d − g)/5",
+        "rationale": "Only d is multiplied by 2."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Multiply by 2: 2d = 5m + g. Subtract g and divide by 5: m = (2d − g)/5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linear",
+      "formula",
+      "family:pl_formula"
+    ],
+    "answer_verification": "m = (2d − g)/5"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0038",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "What value of x satisfies the equation 5x + 14 = 8x + 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−9",
+        "rationale": "This is −3x, not x; divide by −3."
+      },
+      {
+        "id": "B",
+        "text": "−9/13",
+        "rationale": "This divides by a + c instead of a − c."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−3",
+        "rationale": "Sign slip when moving terms across the equals sign."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Collect the x-terms: 5x − 8x = 5 − 14, so −3x = −9. Divide by −3: x = 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_both_sides"
+    ],
+    "answer_verification": "x=3 satisfies 5x + 14 = 8x + 5"
   },
   {
     "question_id": "psat89-math-linear-equations-hard-b0039",
@@ -1762,41 +1821,41 @@
     "lesson_id": "psat89-math-linear-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_variable",
-    "prompt": "Which of the following ordered pairs (x, y) is NOT a solution to the equation x + 4y = 22?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−2, −6)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(−2, 6)",
-        "rationale": "This pair satisfies the equation: 1(−2) + 4(6) = 22."
-      },
-      {
-        "id": "C",
-        "text": "(2, 5)",
-        "rationale": "This pair satisfies the equation: 1(2) + 4(5) = 22."
-      },
-      {
-        "id": "D",
-        "text": "(6, 4)",
-        "rationale": "This pair satisfies the equation: 1(6) + 4(4) = 22."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "For (−2, −6): 1(−2) + 4(−6) = −26 ≠ 22, so it is not a solution.",
-    "estimated_time_seconds": 80,
+    "question_type": "student_produced",
+    "subskill": "slope_intercept",
+    "prompt": "The line −x + 9y = 9 is graphed in the xy-plane. What is the y-coordinate of its y-intercept?",
+    "answer": {
+      "type": "numeric",
+      "value": 1,
+      "accepted": [
+        "1"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -1,
+          "note": "Sign slip in the division."
+        },
+        {
+          "value": -9,
+          "note": "That is the x-intercept."
+        },
+        {
+          "value": 9,
+          "note": "Divide 9 by the coefficient of y."
+        }
+      ]
+    },
+    "explanation": "Set x = 0: 9y = 9, so y = 9/9 = 1.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "linear",
-      "point",
-      "family:le_point_on_line"
+      "intercept",
+      "grid-in",
+      "family:ty_le_intercepts"
     ],
-    "answer_verification": "line 1x+(4)y=22"
+    "answer_verification": "y-int=1"
   },
   {
     "question_id": "psat89-math-linear-equations-hard-b0040",
@@ -1808,39 +1867,2879 @@
     "lesson_id": "psat89-math-linear-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "In the equation 0.2x − 2.5 = 0.5, what is the value of x?",
+    "question_type": "data_interpretation",
+    "subskill": "two_variable",
+    "prompt": "The table shows four pairs of values of x and y that satisfy a linear equation (x = −6 gives y = −9). Which equation is it?",
     "choices": [
       {
         "id": "A",
-        "text": "-15",
-        "rationale": "Sign slip when dividing."
+        "text": "y = x − 9",
+        "rationale": "−9 is y when x = −6, not when x = 0."
       },
       {
         "id": "B",
-        "text": "-10",
-        "rationale": "Subtract the constant; don't add it."
+        "text": "y = 2x − 3",
+        "rationale": "Divide the change in y by the change in x; the x-values are not 1 apart."
       },
       {
         "id": "C",
-        "text": "15",
-        "rationale": "Correct: substituting back makes both sides equal."
+        "text": "y = x − 3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "This is 0.2x; divide by 0.2."
+        "text": "y = −3x + 1",
+        "rationale": "The slope and the constant are swapped."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Subtract −2.5: 0.2x = 3. Divide by 0.2: x = 15.",
+    "explanation": "Between rows, y changes by 2 when x changes by 2: slope 1. Then −9 = (−6) + b gives b = −3: y = x − 3.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "table",
+      "family:le_table_equation"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "−6",
+            "−9"
+          ],
+          [
+            "−4",
+            "−7"
+          ],
+          [
+            "4",
+            "1"
+          ],
+          [
+            "8",
+            "5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "y=1x+(-3)"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0041",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_variable",
+    "prompt": "The table shows four pairs of values of x and y that satisfy a linear equation (x = −2 gives y = −23). Which equation is it?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = −11x + 6",
+        "rationale": "The slope and the constant are swapped."
+      },
+      {
+        "id": "B",
+        "text": "y = 6x − 23",
+        "rationale": "−23 is y when x = −2, not when x = 0."
+      },
+      {
+        "id": "C",
+        "text": "y = 6x − 11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "y = 7x − 11",
+        "rationale": "Recheck the rate of change."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Between rows, y changes by 6 when x changes by 1: slope 6. Then −23 = 6(−2) + b gives b = −11: y = 6x − 11.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "table",
+      "family:le_table_equation"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "−2",
+            "−23"
+          ],
+          [
+            "−1",
+            "−17"
+          ],
+          [
+            "1",
+            "−5"
+          ],
+          [
+            "4",
+            "13"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "y=6x+(-11)"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0042",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "If 7x + 10 = 24, what is the value of 28x + 40?",
+    "answer": {
+      "type": "numeric",
+      "value": 96,
+      "accepted": [
+        "96"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 8,
+          "note": "Multiply the whole expression's value, not just x."
+        },
+        {
+          "value": 56,
+          "note": "The constant term is multiplied too."
+        },
+        {
+          "value": 2,
+          "note": "That is x itself, not the requested expression."
+        },
+        {
+          "value": 24,
+          "note": "That is the value of 7x + 10; multiply by 4."
+        }
+      ]
+    },
+    "explanation": "28x + 40 is 4 times (7x + 10), so it equals 4(24) = 96. (You could also solve to get x = 2 and substitute.)",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:ty_le_expression_value"
+    ],
+    "answer_verification": "x=2; 28x + 40=96"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0043",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "Line k contains the points (8, 0) and (12, −1). What is the slope of line k?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−1",
+        "rationale": "That is only the change in y; divide by the change in x."
+      },
+      {
+        "id": "B",
+        "text": "1/4",
+        "rationale": "Sign slip; subtract the coordinates in the same order."
+      },
+      {
+        "id": "C",
+        "text": "−4",
+        "rationale": "This is run over rise; slope is rise over run."
+      },
+      {
+        "id": "D",
+        "text": "−1/4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (−1 − (0))/(12 − (8)) = −1/4 = −1/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "family:le_slope_points"
+    ],
+    "answer_verification": "(-1-0)/(12-8)=-1/4"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0044",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "Line k contains the points (3, 21) and (9, 63). What is the slope of line k?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−7",
+        "rationale": "Sign slip; subtract the coordinates in the same order."
+      },
+      {
+        "id": "B",
+        "text": "42",
+        "rationale": "That is only the change in y; divide by the change in x."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1/7",
+        "rationale": "This is run over rise; slope is rise over run."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (63 − (21))/(9 − (3)) = 42/6 = 7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "family:le_slope_points"
+    ],
+    "answer_verification": "(63-21)/(9-3)=7"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0045",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the equation 7x − 4 = 94, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "90/7",
+        "rationale": "Subtract the constant; don't add it."
+      },
+      {
+        "id": "B",
+        "text": "98",
+        "rationale": "This is 7x; divide by 7."
+      },
+      {
+        "id": "C",
+        "text": "−14",
+        "rationale": "Sign error when dividing by the coefficient."
+      },
+      {
+        "id": "D",
+        "text": "14",
+        "rationale": "Correct: substituting back makes both sides equal."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Isolate the x-term: 7x = 94 − (−4) = 98. Divide by 7: x = 14.",
     "estimated_time_seconds": 70,
     "tags": [
       "algebra",
       "linear",
       "family:le_two_step"
     ],
-    "answer_verification": "0.2x - 2.5 = 0.5 at x=15"
+    "answer_verification": "7x - 4 = 94 at x=14"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0046",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "7x + 22 = −8\nWhat value of x makes the equation true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−30",
+        "rationale": "This is 7x; divide by 7."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "Subtract the constant; don't add it."
+      },
+      {
+        "id": "C",
+        "text": "−30/7",
+        "rationale": "Correct: substituting back makes both sides equal."
+      },
+      {
+        "id": "D",
+        "text": "−7/30",
+        "rationale": "This inverts the final division."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Subtract 22: 7x = −30. Divide by 7: x = −30/7.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_two_step"
+    ],
+    "answer_verification": "7x + 22 = -8 at x=-30/7"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0047",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "What is the solution to the equation −9x − 13 = 4x − 39?",
+    "answer": {
+      "type": "numeric",
+      "value": 2,
+      "accepted": [
+        "2"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 4,
+          "note": "The constant moves with the opposite sign."
+        },
+        {
+          "value": 5.2,
+          "note": "This divides by a + c instead of a − c."
+        },
+        {
+          "value": -2,
+          "note": "Sign slip when moving terms across the equals sign."
+        },
+        {
+          "value": -26,
+          "note": "This is −13x, not x; divide by −13."
+        }
+      ]
+    },
+    "explanation": "Collect the x-terms: −9x − 4x = −39 + 13, so −13x = −26. Divide by −13: x = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:ty_le_both_sides"
+    ],
+    "answer_verification": "x=2 satisfies -9x - 13 = 4x - 39"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0048",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "The line −4x + 9y = −45 is graphed in the xy-plane. What is the y-coordinate of its y-intercept?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "45/4",
+        "rationale": "That is the x-intercept."
+      },
+      {
+        "id": "B",
+        "text": "−45",
+        "rationale": "Divide −45 by the coefficient of y."
+      },
+      {
+        "id": "C",
+        "text": "−5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Sign slip in the division."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set x = 0: 9y = −45, so y = −45/9 = −5.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "intercept",
+      "family:le_intercepts"
+    ],
+    "answer_verification": "y-int=-5"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0049",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_variable",
+    "prompt": "The table gives values of y for four values of x; when x = 4, y = −3. Which equation relates x and y?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = −3x + 9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "y = −3x + 27",
+        "rationale": "27 is y when x = −6, not when x = 0."
+      },
+      {
+        "id": "C",
+        "text": "y = 9x − 3",
+        "rationale": "The slope and the constant are swapped."
+      },
+      {
+        "id": "D",
+        "text": "y = −12x + 9",
+        "rationale": "Divide the change in y by the change in x; the x-values are not 1 apart."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Between rows, y changes by −12 when x changes by 4: slope −3. Then 27 = −3(−6) + b gives b = 9: y = −3x + 9.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "table",
+      "family:le_table_equation"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "−6",
+            "27"
+          ],
+          [
+            "−2",
+            "15"
+          ],
+          [
+            "0",
+            "9"
+          ],
+          [
+            "4",
+            "−3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "y=-3x+(9)"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0050",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "What is the solution to the equation 9x + 3 = 3x + 99?",
+    "answer": {
+      "type": "numeric",
+      "value": 16,
+      "accepted": [
+        "16"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Collect terms: 6x = 96, so x = 16.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:le_gridin"
+    ],
+    "answer_verification": "x=16 satisfies 9x + 3 = 3x + 99"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0051",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "The line −9x − 7y = 54 is graphed in the xy-plane. What is the x-coordinate of its x-intercept?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Sign slip in the division."
+      },
+      {
+        "id": "C",
+        "text": "54",
+        "rationale": "Divide 54 by the coefficient of x."
+      },
+      {
+        "id": "D",
+        "text": "−54/7",
+        "rationale": "That is the y-intercept."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Set y = 0: −9x = 54, so x = 54/−9 = −6.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "intercept",
+      "family:le_intercepts"
+    ],
+    "answer_verification": "x-int=-6"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0052",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "(2x + 2)/5 = (2x + 3)/3\nWhat value of x makes the equation true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9/4",
+        "rationale": "Sign slip."
+      },
+      {
+        "id": "B",
+        "text": "9/16",
+        "rationale": "Subtract the x-terms; don't add them."
+      },
+      {
+        "id": "C",
+        "text": "−21/4",
+        "rationale": "The constant moves with the opposite sign."
+      },
+      {
+        "id": "D",
+        "text": "−9/4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Cross-multiply: 3(2x + 2) = 5(2x + 3) → 6x + 6 = 10x + 15 → −4x = 9 → x = −9/4.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "fractions",
+      "family:le_fraction_eq"
+    ],
+    "answer_verification": "x=-9/4 in (2x + 2)/5 = (2x + 3)/3"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0053",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "The line 5x + 2y = −40 is graphed in the xy-plane. What is the x-coordinate of its x-intercept?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−40",
+        "rationale": "Divide −40 by the coefficient of x."
+      },
+      {
+        "id": "B",
+        "text": "−8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Sign slip in the division."
+      },
+      {
+        "id": "D",
+        "text": "−20",
+        "rationale": "That is the y-intercept."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Set y = 0: 5x = −40, so x = −40/5 = −8.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "intercept",
+      "family:le_intercepts"
+    ],
+    "answer_verification": "x-int=-8"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0054",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "two_variable",
+    "prompt": "A tank that already holds some water is filled at a constant rate. After 5 minutes it holds 169 liters, and after 11 minutes it holds 277 liters. What is the rate, in liters per minute?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "277/11",
+        "rationale": "That divides the total by the total time, ignoring the starting amount."
+      },
+      {
+        "id": "C",
+        "text": "169/5",
+        "rationale": "That ignores the starting amount; use the change between the readings."
+      },
+      {
+        "id": "D",
+        "text": "108",
+        "rationale": "Divide the change by the time elapsed."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Rate = (277 − 169)/(11 − 5) = 108/6 = 18 (the starting amount 79 cancels).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "rate",
+      "word-problem",
+      "family:le_rate_word"
+    ],
+    "answer_verification": "v=18t+79"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0055",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "4(5x − 19) = 12\nWhat value of x makes the equation true?",
+    "answer": {
+      "type": "numeric",
+      "value": 4.4,
+      "accepted": [
+        "22/5",
+        "4.4"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Divide both sides by 4: 5x − 19 = 3. Then 5x = 22 and x = 22/5.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:le_gridin"
+    ],
+    "answer_verification": "x=22/5 satisfies 4(5x - 19) = 12"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0056",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the equation x/4 + x/5 = −54, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−54",
+        "rationale": "After clearing denominators, divide by 9, not 20."
+      },
+      {
+        "id": "B",
+        "text": "−486",
+        "rationale": "Multiply by the common denominator, then divide by 9."
+      },
+      {
+        "id": "C",
+        "text": "−120",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "120",
+        "rationale": "Sign slip."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Multiply by 20: 5x + 4x = −1080, so 9x = −1080 and x = −120.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "fractions",
+      "family:le_fraction_eq"
+    ],
+    "answer_verification": "x=-120 in x/4 + x/5 = -54"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0057",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "Which of the following ordered pairs (x, y) is NOT a solution to the equation 3x − y = 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−1, −4)",
+        "rationale": "This pair satisfies the equation: 3(−1) − (−4) = 1."
+      },
+      {
+        "id": "B",
+        "text": "(1, 2)",
+        "rationale": "This pair satisfies the equation: 3(1) − (2) = 1."
+      },
+      {
+        "id": "C",
+        "text": "(8, −8)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(3, 8)",
+        "rationale": "This pair satisfies the equation: 3(3) − (8) = 1."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "For (8, −8): 3(8) − (−8) = 32 ≠ 1, so it is not a solution.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "point",
+      "family:le_point_on_line"
+    ],
+    "answer_verification": "line 3x+(-1)y=1"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0058",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "If 5x − 7 = 48, what is the value of −8x − 3?",
+    "answer": {
+      "type": "numeric",
+      "value": -91,
+      "accepted": [
+        "-91"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 11,
+          "note": "That is x itself; substitute it into the expression."
+        },
+        {
+          "value": -85,
+          "note": "Check the sign of the constant term."
+        },
+        {
+          "value": -387,
+          "note": "Substitute x, not the whole equation's right side."
+        },
+        {
+          "value": 85,
+          "note": "Sign slip when solving for x."
+        }
+      ]
+    },
+    "explanation": "Solve: 5x = 55, so x = 11. Then −8x − 3 = −8·(11) − 3 = −91.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:ty_le_expression_value"
+    ],
+    "answer_verification": "x=11; -8x - 3=-91"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0059",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "A phone battery starts at 640 units of charge and loses 10 units per hour of use. Which equation gives the remaining amount A after t hours?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A = 640 − 10t",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "A = 10t − 640",
+        "rationale": "This starts at −640 and increases; the signs are reversed."
+      },
+      {
+        "id": "C",
+        "text": "A = 640 + 10t",
+        "rationale": "The amount decreases, so the rate term is subtracted."
+      },
+      {
+        "id": "D",
+        "text": "A = (640 − 10)t",
+        "rationale": "Only 10 is lost per hour; the start value isn't multiplied by t."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Start at 640 and subtract 10 for each hour: A = 640 − 10t.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "model",
+      "family:le_model_equation"
+    ],
+    "answer_verification": "model A = 640 − 10t"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0060",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "What is the slope of a line that is perpendicular to the graph of y = −3x + 7 in the xy-plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−3",
+        "rationale": "That is the parallel slope; perpendicular needs the negative reciprocal."
+      },
+      {
+        "id": "C",
+        "text": "−2/3",
+        "rationale": "Recheck the negative reciprocal; don't shift it."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Take the reciprocal as well as changing the sign."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The given line has slope −3; a perpendicular line has the negative reciprocal slope, 1/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "perpendicular",
+      "family:le_parallel_perp"
+    ],
+    "answer_verification": "given slope -3; perpendicular -> 1/3"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0061",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "The temperature T, in degrees, of a tank rises at a constant rate. After 1 minute it is 40 degrees, and after 6 minutes it is 55 degrees. Which equation gives T in terms of the number of minutes t?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "T = 37t + 3",
+        "rationale": "This swaps the rate and the starting value."
+      },
+      {
+        "id": "B",
+        "text": "T = 15t + 37",
+        "rationale": "Divide the change 15 by the 5 minutes it took."
+      },
+      {
+        "id": "C",
+        "text": "T = 3t + 37",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "T = 3t + 40",
+        "rationale": "40 is the value at t = 1, not at t = 0."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Rate = (55 − 40)/(6 − 1) = 3 per minute. Then 40 = 3·1 + b gives b = 37, so T = 3t + 37.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "model",
+      "family:le_model_equation"
+    ],
+    "answer_verification": "model T = 3t + 37"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0062",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "The cost C, in dollars, of renting a kayak for h hours is given by C = 30h + 14. Which of the following is the best interpretation of the number 14 in this context?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "the number of hours rented",
+        "rationale": "The variable itself is not a fixed number in the equation."
+      },
+      {
+        "id": "B",
+        "text": "the total cost of the rental",
+        "rationale": "The total is the output, not the constant term."
+      },
+      {
+        "id": "C",
+        "text": "the cost per hour of rental",
+        "rationale": "That describes the coefficient of the variable (the rate)."
+      },
+      {
+        "id": "D",
+        "text": "the fixed fee charged for any rental",
+        "rationale": "The constant term is the value when the variable is 0."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "When h = 0 the model equals the constant term, so it represents the fixed fee charged for any rental.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "interpret",
+      "family:le_interpret"
+    ],
+    "answer_verification": "intercept=14"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0063",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "slope_intercept",
+    "prompt": "Line k contains the points (0, −11) and (1, −17). What is the slope of line k?",
+    "answer": {
+      "type": "numeric",
+      "value": -6,
+      "accepted": [
+        "-6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -0.16666666666666666,
+          "note": "This is run over rise; slope is rise over run."
+        },
+        {
+          "value": -28,
+          "note": "Subtract the coordinates; don't add them."
+        },
+        {
+          "value": 6,
+          "note": "Sign slip; subtract the coordinates in the same order."
+        }
+      ]
+    },
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (−17 − (−11))/(1 − (0)) = −6/1 = −6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "grid-in",
+      "family:ty_le_slope_points"
+    ],
+    "answer_verification": "(-17--11)/(1-0)=-6"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0064",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "The depth D, in centimeters, of water in a leaking tank t hours after it was filled is D = 240 − 12t. Which of the following is the best interpretation of the number 240 in this context?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "the decrease in depth, in centimeters, each hour",
+        "rationale": "That describes the coefficient of the variable (the rate)."
+      },
+      {
+        "id": "B",
+        "text": "the depth of the water in the tank after t hours",
+        "rationale": "The total is the output, not the constant term."
+      },
+      {
+        "id": "C",
+        "text": "the depth of the water when the tank was full",
+        "rationale": "The constant term is the value when the variable is 0."
+      },
+      {
+        "id": "D",
+        "text": "the number of hours that have passed since the tank was filled",
+        "rationale": "The variable itself is not a fixed number in the equation."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "When t = 0 the model equals the constant term, so it represents the depth of the water when the tank was full.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "interpret",
+      "family:le_interpret"
+    ],
+    "answer_verification": "intercept=240"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0065",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "Which of the following ordered pairs (x, y) is a solution to the equation −3x − 6y = 30?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−7, −7)",
+        "rationale": "−3(−7) − 6(−7) = 63, not 30."
+      },
+      {
+        "id": "B",
+        "text": "(5, −7)",
+        "rationale": "−3(5) − 6(−7) = 27, not 30."
+      },
+      {
+        "id": "C",
+        "text": "(−6, −2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(0, −4)",
+        "rationale": "−3(0) − 6(−4) = 24, not 30."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Check (−6, −2): −3(−6) − 6(−2) = 30.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "point",
+      "family:le_point_on_line"
+    ],
+    "answer_verification": "line -3x+(-6)y=30"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0066",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "What value of x satisfies the equation 6x + 21 = x + 16?",
+    "answer": {
+      "type": "numeric",
+      "value": -1,
+      "accepted": [
+        "-1"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 7.4,
+          "note": "The constant moves with the opposite sign."
+        },
+        {
+          "value": -0.7142857142857143,
+          "note": "This divides by a + c instead of a − c."
+        },
+        {
+          "value": 1,
+          "note": "Sign slip when moving terms across the equals sign."
+        },
+        {
+          "value": -5,
+          "note": "This is 5x, not x; divide by 5."
+        }
+      ]
+    },
+    "explanation": "Collect the x-terms: 6x − x = 16 − 21, so 5x = −5. Divide by 5: x = −1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:ty_le_both_sides"
+    ],
+    "answer_verification": "x=-1 satisfies 6x + 21 = x + 16"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0067",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "If 4x − 14 = −50, what is the value of 3x − 9?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−18",
+        "rationale": "Check the sign of the constant term."
+      },
+      {
+        "id": "B",
+        "text": "−36",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−159",
+        "rationale": "Substitute x, not the whole equation's right side."
+      },
+      {
+        "id": "D",
+        "text": "−9",
+        "rationale": "That is x itself; substitute it into the expression."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Solve: 4x = −36, so x = −9. Then 3x − 9 = 3·(−9) − 9 = −36.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_expression_value"
+    ],
+    "answer_verification": "x=-9; 3x - 9=-36"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0068",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the formula 6r + 9s = q, the letters stand for positive numbers. Which equation gives s in terms of q and r?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "s = 9(q − 6r)",
+        "rationale": "Divide by 9; do not multiply."
+      },
+      {
+        "id": "B",
+        "text": "s = (q − 6r)/9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "s = (q − 9r)/6",
+        "rationale": "s is multiplied by 9, not by 6."
+      },
+      {
+        "id": "D",
+        "text": "s = (q + 6r)/9",
+        "rationale": "Subtract 6r; do not add it."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Subtract 6r: 9s = q − 6r. Divide by 9: s = (q − 6r)/9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linear",
+      "formula",
+      "family:pl_formula"
+    ],
+    "answer_verification": "s = (q − 6r)/9"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0069",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the equation x/2 + x/3 = −30, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "36",
+        "rationale": "Sign slip."
+      },
+      {
+        "id": "B",
+        "text": "−36",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−150",
+        "rationale": "Multiply by the common denominator, then divide by 5."
+      },
+      {
+        "id": "D",
+        "text": "−30",
+        "rationale": "After clearing denominators, divide by 5, not 6."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Multiply by 6: 3x + 2x = −180, so 5x = −180 and x = −36.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "fractions",
+      "family:le_fraction_eq"
+    ],
+    "answer_verification": "x=-36 in x/2 + x/3 = -30"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0070",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "What value of x satisfies the equation x/7 + 4 = 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−21",
+        "rationale": "Correct: substituting back makes both sides equal."
+      },
+      {
+        "id": "B",
+        "text": "−3",
+        "rationale": "This is x/7; multiply by 7 to get x."
+      },
+      {
+        "id": "C",
+        "text": "−3/7",
+        "rationale": "Multiply by 7; don't divide again."
+      },
+      {
+        "id": "D",
+        "text": "35",
+        "rationale": "Subtract the constant before multiplying."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Subtract 4: x/7 = −3. Multiply both sides by 7: x = −21.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_two_step"
+    ],
+    "answer_verification": "x/7 + 4 = 1 at x=-21"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0071",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "If 2x − 1 = 11, what is the value of 8x − 4?",
+    "answer": {
+      "type": "numeric",
+      "value": 44,
+      "accepted": [
+        "44"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 6,
+          "note": "That is x itself, not the requested expression."
+        },
+        {
+          "value": 24,
+          "note": "Multiply the whole expression's value, not just x."
+        },
+        {
+          "value": 48,
+          "note": "The constant term is multiplied too."
+        },
+        {
+          "value": 11,
+          "note": "That is the value of 2x − 1; multiply by 4."
+        }
+      ]
+    },
+    "explanation": "8x − 4 is 4 times (2x − 1), so it equals 4(11) = 44. (You could also solve to get x = 6 and substitute.)",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:ty_le_expression_value"
+    ],
+    "answer_verification": "x=6; 8x - 4=44"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0072",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "Which of the following is the solution to the equation 6(x + 6) − 10 = 92?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17",
+        "rationale": "This forgets to subtract 6·(6)."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "Multiply 6 by 6 when distributing."
+      },
+      {
+        "id": "C",
+        "text": "−11",
+        "rationale": "Sign slip while distributing a negative."
+      },
+      {
+        "id": "D",
+        "text": "11",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Distribute: 6x + 36 − 10 = 92, so 6x = 66 and x = 11.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "distribute",
+      "family:le_distribute"
+    ],
+    "answer_verification": "x=11 in 6(x + 6) - 10 = 92"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0073",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the equation 7x + 1 = −12, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−7/13",
+        "rationale": "This inverts the final division."
+      },
+      {
+        "id": "B",
+        "text": "−11/7",
+        "rationale": "Subtract the constant; don't add it."
+      },
+      {
+        "id": "C",
+        "text": "−13/7",
+        "rationale": "Correct: substituting back makes both sides equal."
+      },
+      {
+        "id": "D",
+        "text": "−13",
+        "rationale": "This is 7x; divide by 7."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Subtract 1: 7x = −13. Divide by 7: x = −13/7.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_two_step"
+    ],
+    "answer_verification": "7x + 1 = -12 at x=-13/7"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0074",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "slope_intercept",
+    "prompt": "The line 6x + y = 30 is graphed in the xy-plane. What is the x-coordinate of its x-intercept?",
+    "answer": {
+      "type": "numeric",
+      "value": 5,
+      "accepted": [
+        "5"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.2,
+          "note": "This inverts the division."
+        },
+        {
+          "value": 30,
+          "note": "That is the y-intercept."
+        },
+        {
+          "value": -5,
+          "note": "Sign slip in the division."
+        }
+      ]
+    },
+    "explanation": "Set y = 0: 6x = 30, so x = 30/6 = 5.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "intercept",
+      "grid-in",
+      "family:ty_le_intercepts"
+    ],
+    "answer_verification": "x-int=5"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0075",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "A hiker starts 700 meters from base camp and walks toward it at 66 meters per minute. Which equation gives the remaining amount A after t minutes?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A = 66t − 700",
+        "rationale": "This starts at −700 and increases; the signs are reversed."
+      },
+      {
+        "id": "B",
+        "text": "A = 700 − 66t",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "A = (700 − 66)t",
+        "rationale": "Only 66 is lost per minute; the start value isn't multiplied by t."
+      },
+      {
+        "id": "D",
+        "text": "A = 700 + 66t",
+        "rationale": "The amount decreases, so the rate term is subtracted."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Start at 700 and subtract 66 for each minute: A = 700 − 66t.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "model",
+      "family:le_model_equation"
+    ],
+    "answer_verification": "model A = 700 − 66t"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0076",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "What is the slope of the line that passes through the points (−7, 1) and (−9, 4) in the xy-plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "That is only the change in y; divide by the change in x."
+      },
+      {
+        "id": "B",
+        "text": "−3/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "3/2",
+        "rationale": "Sign slip; subtract the coordinates in the same order."
+      },
+      {
+        "id": "D",
+        "text": "−2/3",
+        "rationale": "This is run over rise; slope is rise over run."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (4 − (1))/(−9 − (−7)) = 3/−2 = −3/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "family:le_slope_points"
+    ],
+    "answer_verification": "(4-1)/(-9--7)=-3/2"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0077",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "What is the slope of a line that is perpendicular to the graph of y = 8x − 4 in the xy-plane?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−1/8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−9/8",
+        "rationale": "Recheck the negative reciprocal; don't shift it."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "That is the parallel slope; perpendicular needs the negative reciprocal."
+      },
+      {
+        "id": "D",
+        "text": "−8",
+        "rationale": "Take the reciprocal as well as changing the sign."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The given line has slope 8; a perpendicular line has the negative reciprocal slope, −1/8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "perpendicular",
+      "family:le_parallel_perp"
+    ],
+    "answer_verification": "given slope 8; perpendicular -> -1/8"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0078",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "If 6x − 13 = −67, what is the value of 24x − 52?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−268",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−216",
+        "rationale": "The constant term is multiplied too."
+      },
+      {
+        "id": "C",
+        "text": "−9",
+        "rationale": "That is x itself, not the requested expression."
+      },
+      {
+        "id": "D",
+        "text": "−67",
+        "rationale": "That is the value of 6x − 13; multiply by 4."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "24x − 52 is 4 times (6x − 13), so it equals 4(−67) = −268. (You could also solve to get x = −9 and substitute.)",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_expression_value"
+    ],
+    "answer_verification": "x=-9; 24x - 52=-268"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0079",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "What value of x satisfies the equation 4(7x − 6) = 108?",
+    "answer": {
+      "type": "numeric",
+      "value": 4.714285714285714,
+      "accepted": [
+        "33/7"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Divide both sides by 4: 7x − 6 = 27. Then 7x = 33 and x = 33/7.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:le_gridin"
+    ],
+    "answer_verification": "x=33/7 satisfies 4(7x - 6) = 108"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0080",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "Which of the following ordered pairs (x, y) is a solution to the equation x − 5y = 25?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−4, −5)",
+        "rationale": "(−4) − 5(−5) = 21, not 25."
+      },
+      {
+        "id": "B",
+        "text": "(5, −4)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(7, 3)",
+        "rationale": "(7) − 5(3) = −8, not 25."
+      },
+      {
+        "id": "D",
+        "text": "(5, 1)",
+        "rationale": "(5) − 5(1) = 0, not 25."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Check (5, −4): (5) − 5(−4) = 25.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "point",
+      "family:le_point_on_line"
+    ],
+    "answer_verification": "line 1x+(-5)y=25"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0081",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_variable",
+    "prompt": "The table shows four pairs of values of x and y that satisfy a linear equation (x = −3 gives y = 4). Which equation is it?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = x + 4",
+        "rationale": "4 is y when x = −3, not when x = 0."
+      },
+      {
+        "id": "B",
+        "text": "y = 3x + 7",
+        "rationale": "Divide the change in y by the change in x; the x-values are not 1 apart."
+      },
+      {
+        "id": "C",
+        "text": "y = x + 7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "y = 7x + 1",
+        "rationale": "The slope and the constant are swapped."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Between rows, y changes by 3 when x changes by 3: slope 1. Then 4 = (−3) + b gives b = 7: y = x + 7.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "table",
+      "family:le_table_equation"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "−3",
+            "4"
+          ],
+          [
+            "0",
+            "7"
+          ],
+          [
+            "2",
+            "9"
+          ],
+          [
+            "4",
+            "11"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "y=1x+(7)"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0082",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "two_variable",
+    "prompt": "The point (k, −1) lies on the graph of 3x + 7y = −10 in the xy-plane. What is the value of k?",
+    "answer": {
+      "type": "numeric",
+      "value": -1,
+      "accepted": [
+        "-1"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1,
+          "note": "Sign slip when isolating k."
+        },
+        {
+          "value": -5.666666666666667,
+          "note": "Subtract −7; don't add it."
+        },
+        {
+          "value": -3,
+          "note": "Divide by the coefficient of x."
+        }
+      ]
+    },
+    "explanation": "Substitute y = −1: 3k − 7 = −10, so k = −1.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "point",
+      "grid-in",
+      "family:ty_le_point_on_line"
+    ],
+    "answer_verification": "(-1,-1) on 3x+(7)y=-10"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0083",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "What value of x satisfies the equation 3(x − 6) + 7 = −41?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Sign slip while distributing a negative."
+      },
+      {
+        "id": "C",
+        "text": "−14",
+        "rationale": "Multiply −6 by 3 when distributing."
+      },
+      {
+        "id": "D",
+        "text": "−16",
+        "rationale": "This forgets to subtract 3·(−6)."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Distribute: 3x − 18 + 7 = −41, so 3x = −30 and x = −10.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "distribute",
+      "family:le_distribute"
+    ],
+    "answer_verification": "x=-10 in 3(x - 6) + 7 = -41"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0084",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "In the xy-plane, line ℓ is perpendicular to the line y = −7x − 3. What is the slope of line ℓ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−6/7",
+        "rationale": "Recheck the negative reciprocal; don't shift it."
+      },
+      {
+        "id": "B",
+        "text": "−7",
+        "rationale": "That is the parallel slope; perpendicular needs the negative reciprocal."
+      },
+      {
+        "id": "C",
+        "text": "1/7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "Take the reciprocal as well as changing the sign."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The given line has slope −7; a perpendicular line has the negative reciprocal slope, 1/7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "perpendicular",
+      "family:le_parallel_perp"
+    ],
+    "answer_verification": "given slope -7; perpendicular -> 1/7"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0085",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the equation (7x + 4)/4 = (5x + 7)/4, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−3/2",
+        "rationale": "Sign slip."
+      },
+      {
+        "id": "C",
+        "text": "11/2",
+        "rationale": "The constant moves with the opposite sign."
+      },
+      {
+        "id": "D",
+        "text": "1/4",
+        "rationale": "Subtract the x-terms; don't add them."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Cross-multiply: 4(7x + 4) = 4(5x + 7) → 28x + 16 = 20x + 28 → 8x = 12 → x = 3/2.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "fractions",
+      "family:le_fraction_eq"
+    ],
+    "answer_verification": "x=3/2 in (7x + 4)/4 = (5x + 7)/4"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0086",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_variable",
+    "prompt": "A line with slope 2 passes through the point (−4, −20) in the xy-plane. Which equation defines the line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = 2x − 12",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "y = 2x − 20",
+        "rationale": "−20 is the y-value at x = −4, not the y-intercept."
+      },
+      {
+        "id": "C",
+        "text": "y = −4x − 12",
+        "rationale": "The slope is the given m, not the x-coordinate."
+      },
+      {
+        "id": "D",
+        "text": "y = 2x + 12",
+        "rationale": "Sign slip when solving for b."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Use y = mx + b with m = 2: −20 = 2·(−4) + b, so b = −12 and y = 2x − 12.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "equation",
+      "family:le_line_equation"
+    ],
+    "answer_verification": "y=2x+(-12) through (-4,-20)"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0087",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "slope_intercept",
+    "prompt": "Line k contains the points (−5, −37) and (−6, −46). What is the slope of line k?",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "accepted": [
+        "9"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 7.545454545454546,
+          "note": "Subtract the coordinates; don't add them."
+        },
+        {
+          "value": -9,
+          "note": "Sign slip; subtract the coordinates in the same order."
+        },
+        {
+          "value": 0.1111111111111111,
+          "note": "This is run over rise; slope is rise over run."
+        }
+      ]
+    },
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (−46 − (−37))/(−6 − (−5)) = −9/−1 = 9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "grid-in",
+      "family:ty_le_slope_points"
+    ],
+    "answer_verification": "(-46--37)/(-6--5)=9"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0088",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "In the xy-plane, a line passes through (3, −3) and (0, −4). What is the slope of the line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "This is run over rise; slope is rise over run."
+      },
+      {
+        "id": "B",
+        "text": "1/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−1",
+        "rationale": "That is only the change in y; divide by the change in x."
+      },
+      {
+        "id": "D",
+        "text": "−1/3",
+        "rationale": "Sign slip; subtract the coordinates in the same order."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (−4 − (−3))/(0 − (3)) = −1/−3 = 1/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "family:le_slope_points"
+    ],
+    "answer_verification": "(-4--3)/(0-3)=1/3"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0089",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the equation x/5 + x/7 = −36, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−105",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "105",
+        "rationale": "Sign slip."
+      },
+      {
+        "id": "C",
+        "text": "−36",
+        "rationale": "After clearing denominators, divide by 12, not 35."
+      },
+      {
+        "id": "D",
+        "text": "−432",
+        "rationale": "Multiply by the common denominator, then divide by 12."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Multiply by 35: 7x + 5x = −1260, so 12x = −1260 and x = −105.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "linear",
+      "fractions",
+      "family:le_fraction_eq"
+    ],
+    "answer_verification": "x=-105 in x/5 + x/7 = -36"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0090",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "8x + 1 = 7x − 4\nWhat is the solution to the given equation?",
+    "answer": {
+      "type": "numeric",
+      "value": -5,
+      "accepted": [
+        "-5"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 5,
+          "note": "Sign slip when moving terms across the equals sign."
+        },
+        {
+          "value": -3,
+          "note": "The constant moves with the opposite sign."
+        },
+        {
+          "value": -0.3333333333333333,
+          "note": "This divides by a + c instead of a − c."
+        }
+      ]
+    },
+    "explanation": "Collect the x-terms: 8x − 7x = −4 − 1, so x = −5. Divide by 1: x = −5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:ty_le_both_sides"
+    ],
+    "answer_verification": "x=-5 satisfies 8x + 1 = 7x - 4"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0091",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "multistep",
+    "prompt": "In the formula q = (7r + s)/4, the letters stand for positive numbers. Which equation gives r in terms of q and s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "r = 7(4q − s)",
+        "rationale": "Divide by 7; do not multiply."
+      },
+      {
+        "id": "B",
+        "text": "r = (q − s)/7",
+        "rationale": "Multiply both sides by 4 first."
+      },
+      {
+        "id": "C",
+        "text": "r = (4q + s)/7",
+        "rationale": "Subtract s; do not add it."
+      },
+      {
+        "id": "D",
+        "text": "r = (4q − s)/7",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Multiply by 4: 4q = 7r + s. Subtract s and divide by 7: r = (4q − s)/7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linear",
+      "formula",
+      "family:pl_formula"
+    ],
+    "answer_verification": "r = (4q − s)/7"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0092",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the equation 9x − 3 = −102, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11",
+        "rationale": "Sign error when dividing by the coefficient."
+      },
+      {
+        "id": "B",
+        "text": "−99",
+        "rationale": "This is 9x; divide by 9."
+      },
+      {
+        "id": "C",
+        "text": "−11",
+        "rationale": "Correct: substituting back makes both sides equal."
+      },
+      {
+        "id": "D",
+        "text": "−35/3",
+        "rationale": "Subtract the constant; don't add it."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Isolate the x-term: 9x = −102 − (−3) = −99. Divide by 9: x = −11.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_two_step"
+    ],
+    "answer_verification": "9x - 3 = -102 at x=-11"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0093",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "The line −6x − 4y = −20 is graphed in the xy-plane. What is the y-coordinate of its y-intercept?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10/3",
+        "rationale": "That is the x-intercept."
+      },
+      {
+        "id": "B",
+        "text": "−20",
+        "rationale": "Divide −20 by the coefficient of y."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−5",
+        "rationale": "Sign slip in the division."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set x = 0: −4y = −20, so y = −20/−4 = 5.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "intercept",
+      "family:le_intercepts"
+    ],
+    "answer_verification": "y-int=5"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0094",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "slope_intercept",
+    "prompt": "In the xy-plane, a line passes through (7, −12) and (−13, 4). What is the slope of the line?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16",
+        "rationale": "That is only the change in y; divide by the change in x."
+      },
+      {
+        "id": "B",
+        "text": "4/5",
+        "rationale": "Sign slip; subtract the coordinates in the same order."
+      },
+      {
+        "id": "C",
+        "text": "−5/4",
+        "rationale": "This is run over rise; slope is rise over run."
+      },
+      {
+        "id": "D",
+        "text": "−4/5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (4 − (−12))/(−13 − (7)) = 16/−20 = −4/5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "family:le_slope_points"
+    ],
+    "answer_verification": "(4--12)/(-13-7)=-4/5"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0095",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "slope_intercept",
+    "prompt": "Line k contains the points (0, 12) and (−5, 22). What is the slope of line k?",
+    "answer": {
+      "type": "numeric",
+      "value": -2,
+      "accepted": [
+        "-2"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -6.8,
+          "note": "Subtract the coordinates; don't add them."
+        },
+        {
+          "value": 2,
+          "note": "Sign slip; subtract the coordinates in the same order."
+        },
+        {
+          "value": -0.5,
+          "note": "This is run over rise; slope is rise over run."
+        },
+        {
+          "value": 10,
+          "note": "That is only the change in y; divide by the change in x."
+        }
+      ]
+    },
+    "explanation": "Slope = (y₂ − y₁)/(x₂ − x₁) = (22 − (12))/(−5 − (0)) = 10/−5 = −2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "slope",
+      "grid-in",
+      "family:ty_le_slope_points"
+    ],
+    "answer_verification": "(22-12)/(-5-0)=-2"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0096",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the formula 5u + 3v = t, the letters stand for positive numbers. Which equation gives v in terms of t and u?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "v = t − 5u/3",
+        "rationale": "Divide the whole right side by 3."
+      },
+      {
+        "id": "B",
+        "text": "v = (t − 5u)/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "v = (t − 3u)/5",
+        "rationale": "v is multiplied by 3, not by 5."
+      },
+      {
+        "id": "D",
+        "text": "v = (t + 5u)/3",
+        "rationale": "Subtract 5u; do not add it."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Subtract 5u: 3v = t − 5u. Divide by 3: v = (t − 5u)/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linear",
+      "formula",
+      "family:pl_formula"
+    ],
+    "answer_verification": "v = (t − 5u)/3"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0097",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "In the equation x/6 − 1 = 0, what is the value of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/6",
+        "rationale": "Multiply by 6; don't divide again."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "This is x/6; multiply by 6 to get x."
+      },
+      {
+        "id": "C",
+        "text": "−6",
+        "rationale": "Subtract the constant before multiplying."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Correct: substituting back makes both sides equal."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Subtract −1: x/6 = 1. Multiply both sides by 6: x = 6.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_two_step"
+    ],
+    "answer_verification": "x/6 - 1 = 0 at x=6"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0098",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "What is the solution to the equation 2x + 12 = −7x − 33?",
+    "answer": {
+      "type": "numeric",
+      "value": -5,
+      "accepted": [
+        "-5"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 9,
+          "note": "This divides by a + c instead of a − c."
+        },
+        {
+          "value": 5,
+          "note": "Sign slip when moving terms across the equals sign."
+        },
+        {
+          "value": -45,
+          "note": "This is 9x, not x; divide by 9."
+        },
+        {
+          "value": -2.3333333333333335,
+          "note": "The constant moves with the opposite sign."
+        }
+      ]
+    },
+    "explanation": "Collect the x-terms: 2x + 7x = −33 − 12, so 9x = −45. Divide by 9: x = −5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "grid-in",
+      "family:ty_le_both_sides"
+    ],
+    "answer_verification": "x=-5 satisfies 2x + 12 = -7x - 33"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0099",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "two_variable",
+    "prompt": "A tank that already holds some water is filled at a constant rate. After 6 minutes it holds 160 liters, and after 15 minutes it holds 385 liters. What is the rate, in liters per minute?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "80/3",
+        "rationale": "That ignores the starting amount; use the change between the readings."
+      },
+      {
+        "id": "B",
+        "text": "225",
+        "rationale": "Divide the change by the time elapsed."
+      },
+      {
+        "id": "C",
+        "text": "77/3",
+        "rationale": "That divides the total by the total time, ignoring the starting amount."
+      },
+      {
+        "id": "D",
+        "text": "25",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Rate = (385 − 160)/(15 − 6) = 225/9 = 25 (the starting amount 10 cancels).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "algebra",
+      "linear",
+      "rate",
+      "word-problem",
+      "family:le_rate_word"
+    ],
+    "answer_verification": "v=25t+10"
+  },
+  {
+    "question_id": "psat89-math-linear-equations-hard-b0100",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_equations",
+    "lesson_id": "psat89-math-linear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "What value of x satisfies the equation −3x + 25 = 3x + 29?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "This is −6x, not x; divide by −6."
+      },
+      {
+        "id": "B",
+        "text": "−2/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−9",
+        "rationale": "The constant moves with the opposite sign."
+      },
+      {
+        "id": "D",
+        "text": "2/3",
+        "rationale": "This divides by a + c instead of a − c."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Collect the x-terms: −3x − 3x = 29 − 25, so −6x = 4. Divide by −6: x = −2/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "linear",
+      "family:le_both_sides"
+    ],
+    "answer_verification": "x=-2/3 satisfies -3x + 25 = 3x + 29"
   }
 ]

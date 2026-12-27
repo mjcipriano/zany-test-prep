@@ -120,9 +120,13 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(layout["apbio"], [(60, 90)])
         self.assertEqual(layout["aplang"], [(45, 60)])
 
-    def test_the_psat_is_the_sat_plan_with_its_own_seed(self):
+    def test_the_psat_is_the_sat_plan_with_its_own_seed_and_scope(self):
         sat, psat = exam_plans.PLANS["sat"], exam_plans.PLANS["psat"]
-        self.assertEqual([s.skill for s in psat.skills], [s.skill for s in sat.skills])
+        # The same skills but circles and the evaluation of samples and studies, which only the SAT
+        # has, and concision, which is no skill of the suite (v3.20.0; until then the same list).
+        left_out = {"circles", "statistical_inference", "concision"}
+        self.assertEqual([s.skill for s in psat.skills], [s.skill for s in sat.skills if s.skill not in left_out])
+        self.assertTrue(left_out < {s.skill for s in sat.skills})
         self.assertNotEqual(psat.seed, sat.seed)
         self.assertEqual(psat.exam_id, "psat")
 

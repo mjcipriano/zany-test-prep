@@ -12,6 +12,8 @@ Text families bring four distractors so they work with the ACT's five choices.
 from __future__ import annotations
 
 from .ap_core import F, coef, m, nz, num, pick, poly, sg, table_of, text
+from .rw_gen import by_length
+from .util import count, factor, plugged, shifted
 
 
 # --------------------------------------------------------------------------- #
@@ -25,20 +27,20 @@ def ne_rational(rng, d):
         q = nz(rng, -6, 6)
         a = c * q
         val = b + q
-        return num(rng, f"What value of x satisfies {m(a)}/(x {sg(-b)}) = {m(c)}?", val,
+        return num(rng, f"What value of x satisfies {m(a)}/{factor(-b)} = {m(c)}?", val,
                    [(b - q, "Multiply both sides by the denominator, then solve; check the sign."), (q, "Add the shift back: x − b equals the quotient."),
                     (b, "That value makes the denominator zero."), (a * c + b, "Divide by c; do not multiply.")],
                    sub="rational_equations", tags=["rational-equation"],
-                   why=f"x {sg(-b)} = ({m(a)})/({m(c)}) = {m(q)}, so x = {m(val)}.")
+                   why=f"{shifted(-b)} = ({m(a)})/({m(c)}) = {m(q)}, so x = {m(val)}.")
     if d == "medium":
         c = rng.choice([2, 3, 4, -2, -3])
         x = rng.choice([v for v in range(-8, 9) if v != b])
         a = c * (x - b) - x
-        return num(rng, f"What value of x satisfies (x {sg(a)}) / (x {sg(-b)}) = {m(c)}?", x,
+        return num(rng, f"What value of x satisfies {factor(a)} / {factor(-b)} = {m(c)}?", x,
                    [(b, "That value makes the denominator zero."), (-x if x else 1, "Check the signs when collecting terms."),
                     (F(a + c * b, c + 1) if c != -1 else x + 2, "Subtract x from cx when collecting terms."), (a - c * b, "Divide by the coefficient of x.")],
                    sub="rational_equations", tags=["rational-equation"],
-                   why=f"x {sg(a)} = {m(c)}(x {sg(-b)}) gives {m(c - 1)}x = {m(a + c * b)}, so x = {m(x)}.")
+                   why=f"{shifted(a)} = {coef(c, f'({shifted(-b)})')} gives {coef(c - 1, 'x')} = {m(a + c * b)}{'' if c == 2 else f', so x = {m(x)}'}.")
     a = rng.choice([v for v in range(2, 8)])
     r = rng.choice([v for v in range(-6, 7) if v not in (a, 0)])
     # x²/(x − a) = (px + q)/(x − a) with roots a (extraneous) and r
@@ -47,7 +49,7 @@ def ne_rational(rng, d):
                [(a, "That value makes the denominators zero, so it is extraneous."), (p, "Solve x² = px + q by factoring."),
                 (-r if r else 1, "Check the signs of the factors."), (a + abs(r) + 1, "Factor x² − px − q.")],
                sub="rational_equations", tags=["rational-equation", "extraneous"],
-               why=f"Equating numerators: x² − {poly([p, q])} = 0 factors as (x − {a})(x {sg(-r)}) = 0. x = {a} is "
+               why=f"Equating numerators: {poly([1, -p, -q])} = 0 factors as (x − {a})(x {sg(-r)}) = 0. x = {a} is "
                    f"excluded, leaving x = {m(r)}.")
 
 
@@ -56,10 +58,10 @@ def ne_radical(rng, d):
     if d == "easy":
         b, a = rng.randint(2, 9), nz(rng, -9, 12)
         val = b * b - a
-        return num(rng, f"What value of x satisfies √(x {sg(a)}) = {b}?", val,
+        return num(rng, f"What value of x satisfies √{factor(a)} = {b}?", val,
                    [(b - a, "Square both sides first."), (b * b + a, "Subtract the constant after squaring."), (b * b, "Undo the constant inside the radical."),
                     (2 * b - a, "Squaring is not doubling.")],
-                   sub="radical_equations", tags=["radical-equation"], why=f"Squaring gives x {sg(a)} = {b * b}, so x = {m(val)}.")
+                   sub="radical_equations", tags=["radical-equation"], why=f"Squaring gives {shifted(a)} = {b * b}, so x = {m(val)}.")
     # √(x + k) = x − c with roots r (valid, r ≥ c) and s (extraneous, s < c)
     c = rng.randint(1, 5)
     # r is at least two above c. One above would make s = c, and x = c is a real
@@ -69,13 +71,13 @@ def ne_radical(rng, d):
     s = 2 * c + 1 - r
     k = (r - c) ** 2 - r
     if d == "medium":
-        return num(rng, f"What is the solution of √(x {sg(k)}) = x − {c}?", r,
+        return num(rng, f"What is the solution of √{factor(k)} = x − {c}?", r,
                    [(s, "Check this value in the original equation: the right side would be negative."), (c, "Square both sides and solve the quadratic."),
                     (r + s, "That is the sum of the candidates; only one checks."), (r * s if r * s not in (r, s) else r + 2, "Solve by factoring, then check each candidate.")],
                    sub="radical_equations", tags=["radical-equation", "extraneous"],
-                   why=f"Squaring gives x² − {2 * c + 1}x {sg(c * c - k)} = 0, with candidates {m(s)} and {r}. Only x = {r} "
+                   why=f"Squaring gives {poly([1, -(2 * c + 1), c * c - k])} = 0, with candidates {m(s)} and {r}. Only x = {r} "
                        f"makes the right side non-negative and satisfies the original equation.")
-    return text(rng, f"How many real solutions does √(x {sg(k)}) = x − {c} have?", "Exactly one",
+    return text(rng, f"How many real solutions does √{factor(k)} = x − {c} have?", "Exactly one",
                 [("None", "One of the candidates from squaring does check."), ("Exactly two", "One candidate is extraneous: it makes x − c negative."),
                  ("Exactly three", "Squaring produces a quadratic, which has at most two roots."), ("Infinitely many", "The equation reduces to a quadratic.")],
                 sub="radical_equations", tags=["radical-equation", "extraneous"],
@@ -95,14 +97,14 @@ def ne_system(rng, d):
                     [(f"{m(-r2)} and {m(-r1)}", "Solve each factor for x; mind the signs."), (f"{m(r1)} only", "The quadratic has two roots."),
                      (f"{m(r1 + r2)} and {m(r1 * r2)}", "Those are the sum and product of the roots."), (f"{m(r1 + 1)} and {m(r2 + 1)}", "Set the two expressions equal and factor.")],
                     sub="nonlinear_systems", tags=["systems", "quadratic"],
-                    why=f"Setting them equal gives x² {sg(-(r1 + r2))}x {sg(r1 * r2)} = 0, so x = {m(r1)} or x = {m(r2)}.")
+                    why=f"Setting them equal gives {poly([1, -(r1 + r2), r1 * r2])} = 0, so x = {m(r1)} or x = {m(r2)}.")
     if d == "medium":
         y = mm * r2 + k
         return num(rng, f"The system y = {quad} and y = {line} has two solutions (x, y). What is the value of y "
                         f"at the solution with the greater x-value?", y,
                    [(mm * r1 + k, "That is y at the solution with the smaller x-value."), (r2, "That is the x-coordinate."), (r1 * r2, "Substitute the x-value into either equation.")],
                    sub="nonlinear_systems", tags=["systems", "quadratic"],
-                   why=f"The x-values are {m(r1)} and {m(r2)}; at x = {m(r2)}, y = {m(mm)}({m(r2)}) {sg(k)} = {m(y)}.")
+                   why=f"The x-values are {m(r1)} and {m(r2)}; at x = {m(r2)}, y = {plugged([mm, k], r2)} = {m(y)}.")
     mm = nz(rng, -4, 4) * 2
     val = F(-mm * mm, 4)
     return num(rng, f"For what value of k does the line y = {coef(mm, 'x')} + k intersect the parabola y = x² at "
@@ -114,29 +116,47 @@ def ne_system(rng, d):
 
 
 def ne_expressions(rng, d):
-    """Equivalent rational expressions."""
+    """Equivalent rational expressions. The wrong answers come in shorter and longer forms
+    than the right one (rw_gen.by_length), so the right one is not picked by its size."""
     a, b = rng.sample([v for v in range(-7, 8) if v], 2)
+    sub, tags = "rational_expressions", ["rational-expression"]
     if d == "easy":
-        return text(rng, f"Which expression is equivalent to (x² − {a * a}) / (x {sg(-a)}) for x ≠ {m(a)}?", f"x {sg(a)}",
-                    [(f"x {sg(-a)}", "The difference of squares factors as (x − a)(x + a); the other factor remains."), (f"x − {a * a}", "Factor the numerator before canceling."),
-                     (f"x² {sg(a)}", "The numerator's degree drops by one after canceling."), (f"x {sg(a * a)}", "Use a, not a².")],
-                    sub="rational_expressions", tags=["rational-expression"],
+        right = f"x {sg(a)}"
+        wrong = [(f"x {sg(-a)}", "The difference of squares factors as (x − a)(x + a); the other factor remains."),
+                 (f"x − {a * a}", "Factor the numerator before canceling."),
+                 (f"x² {sg(a)}", "The numerator's degree drops by one after canceling."), (f"x {sg(a * a)}", "Use a, not a²."),
+                 ("x", "Only the common factor cancels; the constant in the other factor stays."),
+                 *([(f"{abs(a)}x", "The remaining factor is a sum or difference, not a product.")] if abs(a) > 1 else [])]
+        return text(rng, f"Which expression is equivalent to (x² − {a * a}) / (x {sg(-a)}) for x ≠ {m(a)}?", right,
+                    by_length(rng, right, [], wrong), sub=sub, tags=tags,
                     why=f"x² − {a * a} = (x {sg(-a)})(x {sg(a)}); canceling leaves x {sg(a)}.")
     if d == "medium":
-        return text(rng, f"Which expression is equivalent to 1/(x {sg(a)}) + 1/(x {sg(b)})?",
-                    f"({poly([2, a + b])}) / ((x {sg(a)})(x {sg(b)}))",
-                    [(f"2 / ({poly([2, a + b])})", "Fractions are not added by adding denominators."), (f"2 / ((x {sg(a)})(x {sg(b)}))", "Each numerator is multiplied by the other denominator."),
-                     (f"({poly([1, a + b])}) / ((x {sg(a)})(x {sg(b)}))", "Both fractions contribute an x to the numerator."), (f"1 / ({poly([2, a + b])})", "Use a common denominator.")],
-                    sub="rational_expressions", tags=["rational-expression"],
+        den = f"(x {sg(a)})(x {sg(b)})"
+        right = f"({poly([2, a + b])}) / ({den})"
+        wrong = [(f"2 / ({poly([2, a + b])})", "Fractions are not added by adding denominators."),
+                 (f"2 / ({den})", "Each numerator is multiplied by the other denominator."),
+                 (f"({poly([1, a + b])}) / ({den})", "Both fractions contribute an x to the numerator."),
+                 (f"1 / ({poly([2, a + b])})", "Use a common denominator."),
+                 (f"({poly([2, a + b])}) / ((x {sg(a)}) + (x {sg(b)}))", "The common denominator is the product of the "
+                                                                         "denominators, not their sum."),
+                 (f"({poly([1, a + b, a * b])}) / ({den})", "This multiplies the two denominators to make the numerator; "
+                                                            "add the two cross products instead."),
+                 (f"({poly([2, a + b])}) / (2{den})", "The two copies of the common denominator are not added.")]
+        return text(rng, f"Which expression is equivalent to 1/(x {sg(a)}) + 1/(x {sg(b)})?", right,
+                    by_length(rng, right, [], wrong), sub=sub, tags=tags,
                     why=f"With the common denominator, the numerator is (x {sg(b)}) + (x {sg(a)}) = {poly([2, a + b])}.")
     c = nz(rng, -6, 6)
     while c in (a, b, -a, -b):
         c = nz(rng, -9, 9)
+    right = f"(x {sg(b)}) / (x {sg(c)})"
+    wrong = [(f"(x {sg(a)}) / (x {sg(c)})", "The common factor is (x + a); it cancels."),
+             (f"(x {sg(b)}) / (x {sg(a)})", "Factor the denominator fully."),
+             (f"{m(F(b, c))}", "Only common factors cancel, not terms."),
+             (f"(x {sg(-b)}) / (x {sg(-c)})", "Check the signs in each factor."),
+             (f"({poly([1, a + b])}) / ({poly([1, a + c])})", "The numerator and denominator must be factored; "
+                                                              "x² does not cancel against part of a sum.")]
     return text(rng, f"Which expression is equivalent to ({poly([1, a + b, a * b])}) / ({poly([1, a + c, a * c])})?",
-                f"(x {sg(b)}) / (x {sg(c)})",
-                [(f"(x {sg(a)}) / (x {sg(c)})", "The common factor is (x + a); it cancels."), (f"(x {sg(b)}) / (x {sg(a)})", "Factor the denominator fully."),
-                 (f"{m(F(b, c))}", "Only common factors cancel, not terms."), (f"(x {sg(-b)}) / (x {sg(-c)})", "Check the signs in each factor.")],
-                sub="rational_expressions", tags=["rational-expression", "factoring"],
+                right, by_length(rng, right, [], wrong), sub=sub, tags=[*tags, "factoring"],
                 why=f"Numerator = (x {sg(a)})(x {sg(b)}); denominator = (x {sg(a)})(x {sg(c)}). Cancel (x {sg(a)}).")
 
 
@@ -217,7 +237,8 @@ def si_margin(rng, d):
 
 def si_estimate(rng, d):
     """Estimate a population count from a sample."""
-    pop, poss, one = rng.choice(_POP)
+    # 600 to 20,000 members: too few for all the adults of a county or the drivers of a state
+    pop, poss, one = rng.choice([p for p in _POP if "county" not in p[0] and "state" not in p[0]])
     topic = rng.choice(_TOPIC)
     n = rng.choice([50, 80, 100, 120, 150, 200, 250])
     k = rng.choice([v for v in range(10, n - 9) if (v * 100) % n == 0 or d != "easy"])
@@ -323,38 +344,52 @@ def si_compare(rng, d):
     me = rng.randint(2, 5)
     topic = rng.choice(_TOPIC)
     if d == "easy":
-        n1, n2 = sorted(rng.sample([100, 200, 400, 800, 1600, 2500], 2))
+        n1, n2 = rng.sample([100, 200, 400, 800, 1600, 2500], 2)
+        big, small = ("A", "B") if n1 > n2 else ("B", "A")
+        right = f"Sample {big}'s, because it is larger"
+        same, none, less = "Sample size affects how close an estimate is likely to be.", "Random samples can estimate a population.", "Estimates from smaller samples vary more."
+        wrong = by_length(rng, right, [], [
+            ("Both are equally close", same, "both"), ("Both are equally close, because both samples are random", same, "both"),
+            ("Neither can be close", none, "neither"), ("Neither, because samples cannot estimate a population", none, "neither"),
+            (f"Sample {small}'s, as it is smaller", less, "small"), (f"Sample {small}'s, because a smaller sample is easier to check", less, "small"),
+            (f"Sample {small}'s, because it has fewer unusual people", less, "few")])
         return text(rng, f"Two random samples are taken from the same population to estimate the percentage who "
                          f"{topic}: Sample A has {n1} people and Sample B has {n2}. Which estimate is likely to be "
-                         f"closer to the true percentage?", "Sample B's, because it is larger",
-                    [("Sample A's, because it is smaller", "Smaller samples vary more."), ("Both are equally reliable", "Sample size affects reliability."),
-                     ("Neither, because samples cannot estimate a population", "Random samples can estimate a population."),
-                     ("Sample A's, because it was taken first", "The order of the samples does not matter.")],
+                         f"closer to the true percentage?", right, wrong,
                     sub="sample_estimates", tags=["inference", "sample-size"],
                     why="Larger random samples give estimates that vary less from the true value.")
     if d == "medium":
-        b = a + rng.choice([-1, 1]) * rng.randint(0, 2 * me - 1) if rng.random() < 0.5 else a + rng.choice([-1, 1]) * rng.randint(2 * me + 1, 2 * me + 8)
+        b = a + rng.choice([-1, 1]) * (rng.randint(1, 2 * me - 1) if rng.random() < 0.5 else rng.randint(2 * me + 1, 2 * me + 8))
         overlap = abs(a - b) <= 2 * me
-        right = ("The data do not show a clear difference between the two groups." if overlap else
-                 f"The percentage is likely higher in the group with {max(a, b)}%.")
+        top, low = (1, 2) if a > b else (2, 1)
+        unclear = "The data do not show a clear difference between the two groups."
+        right = unclear if overlap else f"The percentage is likely higher in the group with {max(a, b)}%."
+        ranges = "Compare the two plausible ranges: do they overlap?"
+        sure = "The ranges overlap, so the data do not settle which is higher." if overlap else "An estimate from a sample is never certain."
+        equal, lower, normal = "Estimates from samples are not exact.", "Check which estimate is larger.", "A margin of error is a normal feature of sampling."
+        gap = f"{abs(a - b)} point{'s' if abs(a - b) > 1 else ''}"
+        pool = [(f"Group {top} is certainly higher.", sure, "certain"), (f"The percentage is certainly higher in the group with {max(a, b)}%, by exactly {gap}.", sure, "certain"),
+                ("The two percentages are equal.", equal, "equal"), ("The two population percentages are exactly equal, because both samples were random.", equal, "equal"),
+                (f"Group {low} is likely higher.", lower, "lower"), (f"The percentage is likely higher in the group with {min(a, b)}%, once the margin of error is counted.", lower, "lower"),
+                ("The surveys were flawed.", normal, "flawed"), ("The margin of error shows that something was wrong with both of the surveys.", normal, "flawed")]
+        if not overlap:
+            pool += [("The data show no clear difference.", ranges, "unclear"), (unclear, ranges, "unclear")]
         return text(rng, f"In two random samples, {a}% of Group 1 and {b}% of Group 2 {topic}. Each estimate has a "
-                         f"margin of error of {me} percentage points. Which conclusion is best supported?", right,
-                    [("The data do not show a clear difference between the two groups." if not overlap else f"The percentage is certainly higher in the group with {max(a, b)}%.",
-                      "Compare the two plausible ranges: do they overlap?"),
-                     ("The two population percentages are exactly equal.", "Estimates from samples are not exact."),
-                     (f"The percentage is likely higher in the group with {min(a, b)}%.", "Check which estimate is larger."),
-                     ("The margin of error shows that the surveys were flawed.", "A margin of error is a normal feature of sampling.")],
+                         f"margin of error of {me} percentage points. Which conclusion is best supported?", right, by_length(rng, right, [], pool),
                     sub="margin_of_error", tags=["inference", "comparison"],
                     why=f"The plausible ranges are {a - me}%–{a + me}% and {b - me}%–{b + me}%, which "
                         f"{'overlap' if overlap else 'do not overlap'}.")
-    mean, sd = rng.randint(40, 90), rng.randint(3, 12)
+    mean = rng.randint(40, 90)
+    right = f"It is probably close to {mean} grams, but need not equal it."
+    exact, above, use, each = ("A sample mean estimates the population mean; it rarely equals it exactly.", "Nothing indicates that the sample mean is too low.",
+                               "A random sample does support an estimate.", "A mean does not describe each individual item.")
+    wrong = by_length(rng, right, [], [
+        (f"It is exactly {mean} grams.", exact, "exact"), (f"It is exactly {mean} grams, because the sample was chosen at random.", exact, "exact"),
+        (f"It must be greater than {mean} grams.", above, "above"), (f"It must be greater than {mean} grams, because the run has more items than the sample.", above, "above"),
+        ("Nothing can be said about it.", use, "nothing"), ("Nothing can be said about it unless every item in the run is weighed.", use, "nothing"),
+        (f"Every item has a mass of {mean} grams.", each, "every"), (f"Every item in the run has a mass of {mean} grams, the same as the sample mean.", each, "every")])
     return text(rng, f"A random sample of 400 items from a production run has a mean mass of {mean} grams. Which "
-                     f"statement about the mean mass of all items in the run is most appropriate?",
-                f"It is probably close to {mean} grams, but need not equal it.",
-                [(f"It is exactly {mean} grams.", "A sample mean estimates the population mean; it rarely equals it exactly."),
-                 (f"It must be greater than {mean} grams.", "Nothing indicates the sample mean is too low."),
-                 ("Nothing can be said about it.", "A random sample does support an estimate."),
-                 (f"Every item has a mass of {mean} grams.", "A mean does not describe each individual item.")],
+                     f"statement about the mean mass of all items in the run is most appropriate?", right, wrong,
                 sub="sample_estimates", tags=["inference", "mean"],
                 why="A statistic from a random sample is a reasonable estimate of the population value, with some uncertainty.")
 
@@ -399,13 +434,13 @@ def mv_product(rng, d):
     """Matrix products and dimensions."""
     if d == "easy":
         r, c, c2 = rng.randint(1, 4), rng.randint(1, 4), rng.randint(1, 4)
-        return text(rng, f"Matrix A has {r} rows and {c} columns, and matrix B has {c} rows and {c2} columns. What "
+        return text(rng, f"Matrix A has {count(r, 'rows')} and {count(c, 'columns')}, and matrix B has {count(c, 'rows')} and {count(c2, 'columns')}. What "
                          f"are the dimensions of the product AB?", f"{r} × {c2}",
                     [(f"{c} × {c}", "The inner dimensions match and disappear."), (f"{c2} × {r}", "Rows come from A and columns from B."),
                      (f"{r * c} × {c * c2}", "Dimensions are not multiplied."), ("The product is not defined", "A's columns equal B's rows, so the product exists."),
                      (f"{r + c} × {c + c2}", "Dimensions are not added.")],
                     sub="matrix_products", tags=["matrices", "dimensions"],
-                    why=f"An {r} × {c} matrix times a {c} × {c2} matrix is {r} × {c2}.")
+                    why=f"A {r} × {c} matrix times a {c} × {c2} matrix is {r} × {c2}.")
     A = [[rng.randint(-4, 6) for _ in range(2)] for _ in range(2)]
     B = [[rng.randint(-4, 6) for _ in range(2)] for _ in range(2)]
     i, j = rng.randrange(2), rng.randrange(2)

@@ -28,6 +28,25 @@
         ]
       },
       {
+        "title": "Plan: values first, then true or false",
+        "body": "Keep the table of variables beside the code. At a condition, put in the values, turn each comparison into true or false, and only then use AND, OR and NOT, from the inner parentheses out. A second IF tests the values that the first one left behind.",
+        "key_points": [
+          "REPEAT UNTIL tests before each pass. If the condition is true at the start, the body never runs.",
+          "Count the changes, not the values: 40, 20, 10, 5 is four values but three halvings.",
+          "NOT in front of parentheses turns AND into OR, OR into AND, and reverses each part.",
+          "Trap: an ELSE belongs to the IF just above it. Two IFs in a row can both run."
+        ]
+      },
+      {
+        "title": "Worked example: a loop with a choice inside",
+        "body": "What does the program display?\n\nx ← 27\ncount ← 0\nREPEAT UNTIL(x < 5)\n{\n   IF(x MOD 2 = 1)\n   {\n      x ← x − 3\n   }\n   ELSE\n   {\n      x ← x / 2\n   }\n   count ← count + 1\n}\nDISPLAY(count + x)",
+        "key_points": [
+          "Two columns: x and count. Each pass makes one row.",
+          "Test x < 5 before every pass, with the newest x."
+        ],
+        "worked_example": "1. x = 27, not below 5. 27 is odd: x becomes 24, count 1.\n2. 24 is even: x becomes 12, count 2.\n3. 12 is even: x becomes 6, count 3.\n4. 6 is not below 5. It is even: x becomes 3, count 4.\n5. 3 < 5 is true, so the loop ends. 4 + 3 = 7 is displayed.\nCheck: x went 27, 24, 12, 6, 3. That is four changes, and count is 4."
+      },
+      {
         "title": "Worked example",
         "body": "x ← 7, y ← 7, p ← (x > y), q ← NOT p. Seven is not greater than seven, so p is false and q is true. The program displays false, then true.",
         "key_points": [

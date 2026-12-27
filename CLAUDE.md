@@ -21,11 +21,15 @@ start here when picking the work up), `PROGRESS.md` (history).
 
 ## Working rules
 
-- Work on a branch. Ask the owner before merging to `master`: a merge publishes a
-  release. Never push tags by hand; the Release workflow creates them.
+- Work on a branch. Ask the owner before merging to `master`, every time, and show
+  rendered screenshots first: a merge publishes a release. Never push tags by hand; the
+  Release workflow creates them, after the CI checks pass.
 - Bump the app version in `pubspec.yaml` and `lib/core/app_info.dart` together.
-- Flutter tests run in GitHub CI. Locally: the Python tooling tests, `dart format` and
-  `dart analyze` (baseline: 8 issues, none new).
+- Python tooling tests: `python3 tools/dev/run_tests.py` (in parallel, about four minutes;
+  name modules to run only some). A green CI run counts only if its log ends in "OK".
+- The Flutter SDK can be downloaded in a cloud session
+  (`storage.googleapis.com/flutter_infra_release/...3.35.5-stable.tar.xz`), so run
+  `dart format`, `flutter analyze` (no issues) and `flutter test` before pushing.
 - Do not copy questions or passages from real exams or copyrighted sources.
 - Look facts up; do not write them from memory (owner's rule, December 2026). Anything
   hand-written that states a fact about the real world is checked against a source and

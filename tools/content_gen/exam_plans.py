@@ -9,11 +9,12 @@ English "NO CHANGE" format). ``tools/generate_content.py`` just walks a plan.
 from __future__ import annotations
 
 import random
+import re
 from dataclasses import replace, dataclass, field
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import registry
-from .util import LETTERS
+from .util import LETTERS, typed_key_fits
 
 Tier = Tuple[str, int]
 
@@ -37,6 +38,8 @@ class SkillSpec:
       "rw_pool"    -> authored pool key ("concision", "synthesis") drawn in order
       "reading"    -> passages.build_reading(<source>) items
       "cross_text" -> passages.build_cross_text() items
+      "authored"   -> the test's own hand-written questions, lessons and bank
+                      alike (suite_split.authored; the two PSATs)
     """
     skill: str
     kind: str = "family"
@@ -97,6 +100,30 @@ class ExamPlan:
     # De-duplicate on the question stem (prompt + right answer + data), so a
     # table-driven family cannot repeat a question with new distractors.
     stem_signatures: bool = False
+    # Domains with typed (student-produced) questions: which places of every eight, in each
+    # lesson and bank, hold one. Two in eight is the official quarter of SAT Math; one
+    # place is even and one odd, so both meet every level of ``tier_levels``.
+    typed_slots: Dict[str, Tuple[int, ...]] = field(default_factory=dict)
+
+    def typed_at(self, domain: str, index: int) -> Optional[bool]:
+        """Whether question ``index`` is typed; None where typed questions are not dealt by place."""
+        slots = self.typed_slots.get(domain)
+        return None if slots is None else index % 8 in slots
+    # ---- the SAT suite (suite_split.py, and the PSAT block below) ----
+    # Draw generated questions only from this test's share of all possible ones, and
+    # hand-written texts only from its own, so that no question is on two tests of the suite.
+    suite: bool = False
+    # Families a test's own framework leaves out: name -> the levels left out ("emh").
+    out_of_scope: Dict[str, str] = field(default_factory=dict)
+    # Multi-step questions (hard_sat.py) of a skill the test does not have go to another of its skills.
+    refile: Dict[str, str] = field(default_factory=dict)
+    # Words that no math question or hard-tier lesson screen of this test may use: a second
+    # guard, for families and screens that are not in ``out_of_scope`` by name.
+    left_out: Optional[re.Pattern] = None
+
+    def in_scope(self, family: str, level: str) -> bool:
+        """Whether the test has this family at this level ("ty_" marks the typed form of another)."""
+        return all(level[0] not in self.out_of_scope.get(name, "") for name in (family, family.removeprefix("ty_")))
 
     def level(self, tier: str, index: int) -> str:
         """The level at which question ``index`` of a ``tier`` lesson is generated."""
@@ -213,10 +240,12 @@ SAT_PLAN = ExamPlan(
     skill_titles=SKILL_TITLES,
     bank_per_kind={"math": 260, "reading_writing": 500},
     short_texts=True,
+    typed_slots={"math": (2, 7)},
+    accept_body=typed_key_fits,
+    suite=True,
     # Circles, right triangles and trigonometry have a practice bank of 60 a tier from
     # their own stream (SkillSpec.own_bank): half of the test's Geometry and Trigonometry
-    # questions come from them. PSAT 8/9 does not test circles or trigonometry and keeps
-    # them, and right triangles, as lessons only.
+    # questions come from them.
 )
 
 # --------------------------------------------------------------------------- #
@@ -357,20 +386,108 @@ ACT_PLAN = ExamPlan(
     science_sets=True,
 )
 
-# The PSAT/NMSQT and PSAT 10 use the SAT's question types and layout on a
-# 320-1520 scale, so the plan is the SAT's with its own seed and a smaller bank.
-PSAT_PLAN = replace(SAT_PLAN, exam_id="psat", exam_name="PSAT", seed=20261213,
-                    skills=[replace(s, bank_per_tier=None) for s in SAT_PLAN.skills],
-                    bank_per_kind={"math": 40, "reading_writing": 70})
+# --------------------------------------------------------------------------- #
+# PSAT/NMSQT (and PSAT 10), PSAT 8/9
+# --------------------------------------------------------------------------- #
+# The two younger tests have the SAT's sections, timing and question types, and what their own
+# column of the assessment framework holds (docs/fact-checks/v320-psat.md). Their questions are
+# their own (suite_split.py): none is also on the SAT or on the other PSAT. Math banks are sized
+# so that each content domain has about its official share of the test's math questions.
+READ_PSAT: Tuple[Tier, ...] = (("easy", 10), ("medium", 10), ("hard", 10))  # from the test's own hand-written texts
+_AUTHORED = ("main_idea", "inferences", "command_of_evidence", "text_structure_purpose", "words_in_context",
+             "cross_text_connections", "rhetorical_synthesis")
 
-# The PSAT 8/9 has the same sections, question types and skill list, pitched
-# at grades 8 and 9 and reported on a 240-1440 scale. Its tiers sit a step
-# below the PSAT's: medium is half easy material, hard is two thirds medium,
-# and the densest third of the reading passages is left out.
-PSAT89_PLAN = replace(PSAT_PLAN, exam_id="psat89", exam_name="PSAT 8/9", seed=20261216,
-                      tier_levels={"medium": ("easy", "medium"), "hard": ("medium", "hard", "medium")},
-                      reading_ceiling=2 / 3,
-                      no_bank_skills=frozenset({"circles", "right_triangles", "trigonometry"}))
+
+def _suite_skills(leave_out, bank):
+    """The SAT's skills without some, each math skill with its own bank size."""
+    out = []
+    for s in SAT_PLAN.skills:
+        if s.skill in leave_out:
+            continue
+        if s.skill in _AUTHORED:
+            out.append(SkillSpec(s.skill, "authored", None, READ_PSAT))
+        else:
+            out.append(replace(s, bank_per_tier=bank.get(s.skill)))
+    return out
+
+
+def _sizes(**by_size):
+    return {skill: int(n[1:]) for n, skills in by_size.items() for skill in skills.split()}
+
+
+# Official domain shares, PSAT/NMSQT and PSAT 10: Algebra 35, Advanced Math 32.5, Problem-Solving
+# and Data Analysis 20, Geometry and Trigonometry 12.5.
+# Left out, by the test's own column in Appendix B of the framework: circles and radians, the evaluation
+# of statistical claims, the sine and cosine of complementary angles, rational expressions, rational
+# exponents and polynomials beyond the quadratic (all SAT only); and what no column has: Concision,
+# quartiles, counting without a probability. Estimates from a sample and the reading of a margin of error are among the
+# Statistics questions (psat_math.py). Absolute value belongs to Advanced Math on every test of the suite.
+PSAT_PLAN = replace(
+    SAT_PLAN, exam_id="psat", exam_name="PSAT", seed=20261213,
+    skills=_suite_skills({"circles", "statistical_inference", "concision"}, _sizes(
+        n95="linear_equations linear_inequalities systems_of_equations word_problems",
+        n54="functions quadratics polynomials nonlinear_equations exponential",
+        n30="absolute_value", n28="exponents_radicals",
+        n18="ratios_percentages_units proportions data_analysis statistics probability two_way_tables scatterplots",
+        n27="area_volume angles_polygons right_triangles trigonometry")),
+    bank_per_kind={"math": 40, "reading_writing": 70},
+    refile={"statistical_inference": "statistics"},
+    out_of_scope={
+        "tr_radians": "emh", "tr_complementary": "emh", "ap_diagonals": "emh", "pb_counting": "e",
+        "st_quartiles": "emh", "ne_expressions": "emh", "ne_quartic": "mh", "poly_divide": "emh", "poly_evaluate": "h",
+        "ex_rewrite_radical": "h", "ex_evaluate": "h", "ex_gridin": "h", "ty_power_rule": "h",   # rational exponents
+        # one step, or the medium question again: not a hard question on this test
+        "le_two_step": "h", "sys_substitution": "h", "fn_evaluate": "h", "fn_gridin": "h", "poly_expand": "h",
+        "av_gridin": "h", "rt_area_perimeter": "h", "pr_direct": "h", "wp_expression": "h", "ap_pairs": "h",
+        "pb_gridin": "h",
+    },
+    left_out=re.compile(r"randomly assign|random assignment|radian|four times as large|quartile|x⁴|\^\(1/|"
+                        r"(sin|cos)\([^)]*\)° = (sin|cos)", re.IGNORECASE),
+)
+
+# The PSAT 8/9 is pitched at grades 8 and 9. Its tiers sit a step below the PSAT's: medium is half
+# easy material, hard is two thirds medium, and the densest third of the reading passages is left
+# out. Official shares: Algebra 42.5, Advanced Math 20, Problem-Solving and Data Analysis 25,
+# Geometry 12.5. Left out besides the PSAT's own list: trigonometry, rational and radical equations,
+# absolute value, estimates from a sample, standard deviation, predictions from a line of best fit,
+# models that the student makes (an exponential function for a context, linear against exponential
+# growth), graphs that are moved, the discriminant, equations and systems without a single solution,
+# polynomials beyond the quadratic, similar triangles, special right triangles and angle theorems other
+# than the angle sum of a triangle.
+PSAT89_PLAN = replace(
+    PSAT_PLAN, exam_id="psat89", exam_name="PSAT 8/9", seed=20261216,
+    skills=_suite_skills({"circles", "statistical_inference", "concision", "trigonometry", "absolute_value",
+                          "nonlinear_equations"}, _sizes(
+        n100="linear_equations linear_inequalities systems_of_equations word_problems",
+        n27="functions quadratics polynomials exponential", n12="exponents_radicals",
+        n19="ratios_percentages_units proportions data_analysis statistics probability two_way_tables scatterplots",
+        n45="area_volume angles_polygons")),
+    skill_titles={**SKILL_TITLES, "exponents_radicals": "Exponents", "angles_polygons": "Angles & Triangles"},
+    tier_levels={"medium": ("easy", "medium"), "hard": ("medium", "hard", "medium")},
+    reading_ceiling=2 / 3,
+    no_bank_skills=frozenset({"right_triangles"}),
+    refile={"nonlinear_equations": "quadratics"},
+    out_of_scope={
+        "le_literal": "h",                          # some have a letter in a denominator; psat_math.pl_formula instead
+        "fn_undefined": "emh", "ex_radicals": "emh", "ex_radical_ops": "emh", "ex_rewrite_radical": "emh",
+        "ex_gridin": "mh", "ex_evaluate": "h", "ex_solve_exponential": "h", "ex_compound": "mh",
+        "ex_model": "emh", "ex_identify_type": "mh", "ty_growth_exponent": "h", "ty_power_rule": "h",
+        "poly_divide": "emh", "poly_evaluate": "h", "poly_zeros": "mh", "fn_compose_transform": "emh",
+        "q_discriminant": "emh", "sys_dependent": "emh", "sys_solution_count": "emh",
+        "st_spread": "mh", "st_compare_tables": "emh", "st_quartiles": "emh",
+        "pb_compound": "mh", "pb_counting": "emh", "pb_expected": "h", "pb_geometric": "h",
+        "tw_fraction_percent": "h", "sp_predict": "emh", "sp_residual": "emh", "sp_gridin": "emh",
+        "sp_association": "h", "sp_outlier_point": "mh", "sp_line_from_points": "h",
+        "pr_similar": "mh", "pr_shadow": "emh",
+        "ap_transversal": "emh", "ap_polygon": "emh", "ap_diagonals": "emh", "ap_pairs": "h",
+        "rt_special": "emh", "rt_similar": "emh", "rt_diagonal": "m",
+        "ty_fit_context": "emh",                    # typed_gen.py: a prediction from a line of best fit
+    },
+    left_out=re.compile(r"margin of error|randomly assign|random assignment|radian|random sample|quartile|standard deviation|"
+                        r"(?<!± )√|"
+                        r"no solution|infinitely many|real solution|discriminant|similar|parallel lines|translated|"
+                        r"\b(sin|cos|tan)\b|\bpredict", re.IGNORECASE),
+)
 
 PLANS = {"sat": SAT_PLAN, "psat": PSAT_PLAN, "psat89": PSAT89_PLAN, "act": ACT_PLAN}
 

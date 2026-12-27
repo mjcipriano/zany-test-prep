@@ -346,7 +346,7 @@ class _MistakeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final q = result.question;
     final answer = q.type.isStudentProduced
-        ? (q.answer?.accepted.firstOrNull ?? '')
+        ? (q.answer?.display ?? '')
         : (q.correct?.text ?? '');
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),

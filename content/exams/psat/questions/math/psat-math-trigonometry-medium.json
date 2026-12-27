@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, tan θ = 12/9. If the side adjacent to θ has length 36, what is the length of the side opposite θ?",
+    "prompt": "In a right triangle, cos θ = 24/30. If the hypotenuse has length 150, what is the length of the side adjacent to θ?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Scale by the actual adjacent side."
+        "text": "120",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "36",
-        "rationale": "That is the adjacent side."
-      },
-      {
-        "id": "C",
-        "text": "60",
+        "text": "150",
         "rationale": "That is the hypotenuse."
       },
       {
+        "id": "C",
+        "text": "24",
+        "rationale": "Scale by the actual hypotenuse."
+      },
+      {
         "id": "D",
-        "text": "48",
-        "rationale": "Correct."
+        "text": "90",
+        "rationale": "That is the opposite side (from sin θ)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "tan θ = opposite/adjacent → opposite = (12/9)·36 = 48.",
+    "correct_choice": "A",
+    "explanation": "cos θ = adjacent/hypotenuse → adjacent = (24/30)·150 = 120.",
     "estimated_time_seconds": 90,
     "tags": [
       "trigonometry",
       "family:tr_find_side"
     ],
-    "answer_verification": "side=48"
+    "answer_verification": "side=120"
   },
   {
     "question_id": "psat-math-trigonometry-medium-q02",
@@ -55,38 +55,51 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "If sin(6x + 10)° = cos(x + 59)°, where both angles are acute, what is the value of x?",
+    "prompt": "A 10-foot wire is stretched from a wall to a point on the ground 8 feet from the wall, making an angle θ with the ground. What is cos θ?",
     "choices": [
       {
         "id": "A",
-        "text": "7/2",
-        "rationale": "Collect both x terms: 6x + x."
+        "text": "10/8",
+        "rationale": "This inverts cos θ."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "6/10",
+        "rationale": "That is sin θ."
       },
       {
         "id": "C",
-        "text": "111/7",
-        "rationale": "Complementary angles sum to 90°, not 180°."
+        "text": "8/10",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-3",
-        "rationale": "Setting the angles equal is wrong; they are complementary."
+        "text": "6/8",
+        "rationale": "That is tan θ."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The angles are complementary: (6x + 10) + (x + 59) = 90 → 7x = 21 → x = 3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Relative to θ: opposite = 6, adjacent = 8, hypotenuse = 10. cos θ = 8/10.",
+    "estimated_time_seconds": 85,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "word-problem",
+      "family:tr_word"
     ],
-    "answer_verification": "val=3"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "8",
+          "b": "6",
+          "c": "10"
+        },
+        "angle": "θ"
+      }
+    },
+    "answer_verification": "cos=8/10"
   },
   {
     "question_id": "psat-math-trigonometry-medium-q03",
@@ -98,40 +111,39 @@
     "lesson_id": "psat-math-trigonometry-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "What is π/3 radians expressed in degrees?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "30",
-        "rationale": "Check the fraction of π."
-      },
-      {
-        "id": "B",
-        "text": "60",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "120",
-        "rationale": "Check the fraction of π."
-      },
-      {
-        "id": "D",
-        "text": "300",
-        "rationale": "Recompute: radians × 180/π."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Multiply by 180/π: π/3·180/π = 60°.",
-    "estimated_time_seconds": 70,
+    "prompt": "In a right triangle, tan θ = 28/21. If the side adjacent to θ has length 84, what is the length of the side opposite θ?",
+    "answer": {
+      "type": "numeric",
+      "value": 112,
+      "accepted": [
+        "112"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 84,
+          "note": "That is the adjacent side."
+        },
+        {
+          "value": 28,
+          "note": "Scale by the actual adjacent side."
+        },
+        {
+          "value": 140,
+          "note": "That is the hypotenuse."
+        }
+      ]
+    },
+    "explanation": "tan θ = opposite/adjacent → opposite = (28/21)·84 = 112.",
+    "estimated_time_seconds": 90,
     "tags": [
       "trigonometry",
-      "radians",
-      "family:tr_radians"
+      "grid-in",
+      "family:ty_tr_find_side"
     ],
-    "answer_verification": "π/3=60°"
+    "answer_verification": "side=112"
   },
   {
     "question_id": "psat-math-trigonometry-medium-q04",
@@ -145,31 +157,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "A 35-foot ladder leans against a wall with its base 28 feet from the wall, making an angle θ with the ground. What is cos θ?",
+    "prompt": "A 41-foot wire is stretched from a wall to a point on the ground 40 feet from the wall, making an angle θ with the ground. What is cos θ?",
     "choices": [
       {
         "id": "A",
-        "text": "28/35",
-        "rationale": "Correct."
+        "text": "41/40",
+        "rationale": "This inverts cos θ."
       },
       {
         "id": "B",
-        "text": "21/28",
-        "rationale": "That is tan θ."
-      },
-      {
-        "id": "C",
-        "text": "21/35",
+        "text": "9/41",
         "rationale": "That is sin θ."
       },
       {
+        "id": "C",
+        "text": "9/40",
+        "rationale": "That is tan θ."
+      },
+      {
         "id": "D",
-        "text": "35/28",
-        "rationale": "This inverts cos θ."
+        "text": "40/41",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Relative to θ: opposite = 21, adjacent = 28, hypotenuse = 35. cos θ = 28/35.",
+    "correct_choice": "D",
+    "explanation": "Relative to θ: opposite = 9, adjacent = 40, hypotenuse = 41. cos θ = 40/41.",
     "estimated_time_seconds": 85,
     "tags": [
       "trigonometry",
@@ -182,14 +194,14 @@
         "kind": "right_triangle",
         "caption": "Right triangle",
         "labels": {
-          "a": "28",
-          "b": "21",
-          "c": "35"
+          "a": "40",
+          "b": "9",
+          "c": "41"
         },
         "angle": "θ"
       }
     },
-    "answer_verification": "cos=28/35"
+    "answer_verification": "cos=40/41"
   },
   {
     "question_id": "psat-math-trigonometry-medium-q05",
@@ -203,38 +215,51 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "If cos θ = √2/2 and 0° < θ < 90°, what is the value of sin θ?",
+    "prompt": "If sin θ = 40/41 and θ is acute, what is the value of cos²θ?",
     "choices": [
       {
         "id": "A",
-        "text": "√3/2",
-        "rationale": "Identify θ from the given value, then read the other ratio."
+        "text": "1600/1681",
+        "rationale": "That is sin²θ."
       },
       {
         "id": "B",
-        "text": "√2/2",
-        "rationale": "Correct."
+        "text": "1641/1681",
+        "rationale": "Subtract sin²θ = 1600/1681, not sin θ."
       },
       {
         "id": "C",
-        "text": "√3",
-        "rationale": "Identify θ from the given value, then read the other ratio."
+        "text": "9/41",
+        "rationale": "That is cos θ, not cos²θ."
       },
       {
         "id": "D",
-        "text": "√3/3",
-        "rationale": "Identify θ from the given value, then read the other ratio."
+        "text": "81/1681",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "cos θ = √2/2 means θ = 45°, so sin θ = √2/2.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "D",
+    "explanation": "cos²θ = 1 − sin²θ = 1 − 1600/1681 = 81/1681 = 81/1681.",
+    "estimated_time_seconds": 80,
     "tags": [
       "trigonometry",
-      "special-angles",
-      "family:tr_special_values"
+      "identity",
+      "family:tr_identity"
     ],
-    "answer_verification": "√2/2"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "9",
+          "b": "40",
+          "c": "41"
+        },
+        "angle": "θ"
+      }
+    },
+    "answer_verification": "81/1681"
   },
   {
     "question_id": "psat-math-trigonometry-medium-q06",
@@ -248,51 +273,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "If sin θ = 15/25 and θ is acute, what is the value of cos²θ?",
+    "prompt": "In a right triangle, sin θ = 12/15. If the hypotenuse has length 75, what is the length of the side opposite θ?",
     "choices": [
       {
         "id": "A",
-        "text": "20/25",
-        "rationale": "That is cos θ, not cos²θ."
-      },
-      {
-        "id": "B",
-        "text": "400/625",
+        "text": "60",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "75",
+        "rationale": "That is the hypotenuse."
+      },
+      {
         "id": "C",
-        "text": "610/625",
-        "rationale": "Subtract sin²θ = 225/625, not sin θ."
+        "text": "45",
+        "rationale": "That is the adjacent side (from cos θ)."
       },
       {
         "id": "D",
-        "text": "225/625",
-        "rationale": "That is sin²θ."
+        "text": "12",
+        "rationale": "Scale by the actual hypotenuse."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "cos²θ = 1 − sin²θ = 1 − 225/625 = 400/625 = 400/625.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "sin θ = opposite/hypotenuse → opposite = (12/15)·75 = 60.",
+    "estimated_time_seconds": 90,
     "tags": [
       "trigonometry",
-      "identity",
-      "family:tr_identity"
+      "family:tr_find_side"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "20",
-          "b": "15",
-          "c": "25"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "400/625"
+    "answer_verification": "side=60"
   },
   {
     "question_id": "psat-math-trigonometry-medium-q07",
@@ -306,37 +317,51 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, cos θ = 7/25. If the hypotenuse has length 75, what is the length of the side adjacent to θ?",
+    "prompt": "A 29-foot wire is stretched from a wall to a point on the ground 20 feet from the wall, making an angle θ with the ground. What is cos θ?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "29/20",
+        "rationale": "This inverts cos θ."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "Scale by the actual hypotenuse."
-      },
-      {
-        "id": "C",
-        "text": "21",
+        "text": "20/29",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "21/20",
+        "rationale": "That is tan θ."
+      },
+      {
         "id": "D",
-        "text": "18",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "21/29",
+        "rationale": "That is sin θ."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "cos θ = adjacent/hypotenuse → adjacent = (7/25)·75 = 21.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Relative to θ: opposite = 21, adjacent = 20, hypotenuse = 29. cos θ = 20/29.",
+    "estimated_time_seconds": 85,
     "tags": [
       "trigonometry",
-      "family:tr_find_side"
+      "word-problem",
+      "family:tr_word"
     ],
-    "answer_verification": "side=21"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "20",
+          "b": "21",
+          "c": "29"
+        },
+        "angle": "θ"
+      }
+    },
+    "answer_verification": "cos=20/29"
   },
   {
     "question_id": "psat-math-trigonometry-medium-q08",
@@ -348,39 +373,56 @@
     "lesson_id": "psat-math-trigonometry-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "If sin(4x + 17)° = cos(x + 28)°, where both angles are acute, what is the value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "27",
-        "rationale": "Complementary angles sum to 90°, not 180°."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "-9",
-        "rationale": "Setting the angles equal is wrong; they are complementary."
-      },
-      {
-        "id": "D",
-        "text": "45/4",
-        "rationale": "Collect both x terms: 4x + x."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The angles are complementary: (4x + 17) + (x + 28) = 90 → 5x = 45 → x = 9.",
-    "estimated_time_seconds": 80,
+    "prompt": "A 29-foot wire is stretched from a wall to a point on the ground 21 feet from the wall, making an angle θ with the ground. What is cos θ?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.7241379310344828,
+      "accepted": [
+        "21/29"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1.380952380952381,
+          "note": "This inverts cos θ."
+        },
+        {
+          "value": 0.6896551724137931,
+          "note": "That is sin θ."
+        },
+        {
+          "value": 0.9523809523809523,
+          "note": "That is tan θ."
+        },
+        {
+          "value": 1.05,
+          "note": "That is the reciprocal of tan θ."
+        }
+      ]
+    },
+    "explanation": "Relative to θ: opposite = 20, adjacent = 21, hypotenuse = 29. cos θ = 21/29.",
+    "estimated_time_seconds": 85,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "word-problem",
+      "grid-in",
+      "family:ty_tr_word"
     ],
-    "answer_verification": "val=9"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "21",
+          "b": "20",
+          "c": "29"
+        },
+        "angle": "θ"
+      }
+    },
+    "answer_verification": "cos=21/29"
   }
 ]

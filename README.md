@@ -15,58 +15,65 @@ no network.
   at onboarding and
   switch any time by tapping the exam name in the Home title, or in Settings
   (XP, streaks and rewards carry across; each exam
-  keeps its own path). AP practice is multiple choice only, laid out by course
+  keeps its own path). AP practice is laid out by course
   unit and, within each unit, by the topics a class works through in order (Calculus
   AB Unit 1 is estimating limits, limit algebra, continuity, then limits at
   infinity), with a 1–5 estimate from the multiple-choice section.
 - **Content:** every question is original and generated from a library of
   **question families** — many distinct forms per skill, mixed within each lesson
   so nothing feels like one template with new numbers.
-  - SAT: 126 lessons, 33,888 questions
-    (18,432 Math, 15,456 Reading & Writing, 591 of them on a short text of their own).
+  - SAT: 126 lessons, 33,389 questions
+    (18,432 Math, a quarter of them typed answers, and 14,957 Reading & Writing).
   - ACT: 156 lessons, 24,328 questions
     (6,703 English, 15,438 Math, 615 Reading incl.
     15 ACT-length passage sets, 1,572 Science), with 4-choice Math and NO CHANGE-style English.
-  - PSAT: 126 lessons, 8,244 questions, with the SAT's question types and test
-    layout and a 320–1520 score estimate.
-  - PSAT 8/9: 126 lessons, 7,481 questions of its own, the same layout and a
-    240–1440 estimate, pitched a step below the PSAT/NMSQT (its medium and hard
-    tiers draw on easier forms, and the densest reading passages are left out).
+  - PSAT: 117 lessons, 7,316 questions, none of them in the SAT course, with the SAT's
+    question types and test layout, a 320–1520 score estimate and the National Merit
+    Selection Index.
+  - PSAT 8/9: 108 lessons, 6,497 questions, none of them in the other two courses, the
+    same layout and a 240–1440 estimate, pitched a step below the PSAT/NMSQT (its medium
+    and hard tiers draw on easier forms, the densest reading passages are left out, and
+    so are trigonometry and the other topics its framework does not list).
   - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,684; Calculus AB
     20 / 60 / 1,991; Calculus BC 26 / 78 / 2,577 (all three with graphs to
     read); Statistics 16 / 48 / 1,294
     (the five-unit course examined from May 2027, with histograms, box plots,
     normal curves, scatterplots and residual plots to read); Physics 1
     17 / 51 / 1,692 (with motion graphs, free-body diagrams and lab data);
-    Chemistry 19 / 57 / 1,822; Biology 12 / 36 / 1,129; U.S. History 16 / 48 / 1,128 (with a map of the states in 1861);
-    World History 15 / 45 / 1,120; U.S. Government 10 / 30 / 867; Psychology
+    Chemistry 19 / 57 / 1,822; Biology 12 / 36 / 1,129; U.S. History 16 / 48 / 1,218;
+    World History 15 / 45 / 1,210; U.S. Government 10 / 30 / 867; Psychology
     13 / 39 / 1,149; Human Geography 11 / 33 / 954 (with maps to read: an invented
     country in Unit 1, real states and the organizations they belong to in
-    Unit 4); English Language 10 / 30 / 396
-    (nine nonfiction passages and six student drafts, every question written by
-    hand); Environmental Science 12 / 36 / 914 (with data tables, graphs and
+    Unit 4); English Language 11 / 33 / 636
+    (21 nonfiction passages and 15 student drafts, twelve and nine of them of the exam's
+    length, every question written by hand); Environmental Science 12 / 36 / 914 (with data tables, graphs and
     diagrams to read: food webs, matter cycles, soil and atmosphere layers);
     Macroeconomics 11 / 33 / 907 and Microeconomics 11 / 33 / 904 (with
     graphs to read: supply and demand, monopoly, production possibilities,
     AD–AS, the money market, loanable funds, foreign exchange); Computer Science
     Principles 14 / 42 / 1,059 (programs in the exam's pseudocode, robot-grid
     programs, reading sets and two-answer questions); European History
-    10 / 30 / 792 (with a map of the European Union's growth); English Literature 10 / 30 / 792 (21 poems and 21 passages
-    of fiction and drama, from Shakespeare to Faulkner, all in the public domain,
-    every question written by hand).
-    The three histories have 24 source sets each (a document, a historian's passage, a
-    chart or a table with three questions). Eight math and science courses, the SAT suite and ACT Math have
+    10 / 30 / 882; English Literature 10 / 30 / 1,020 (29 poems and 32 passages
+    of fiction and drama, from Shakespeare to Faulkner; 56 are in the public domain and
+    five were written for the app; every question on them written by hand).
+    The three histories have 54 source sets each (a document, a historian's passage, a
+    picture, a map, a chart or a table with three questions), and a practice test is made of them.
+    In every AP course the hard lessons teach how to plan a problem of several steps. Eight math and science courses, the SAT suite and ACT Math have
     questions of several steps that practice tests set aside as their hardest.
   - **Free response:** 100 tasks across all nineteen AP courses (document-based questions,
     essays, long and short problems, investigations), each with the exam's point structure
     as a checklist and a model answer. The student marks the work; the app does not grade
     writing.
+  - **Reference sheets** for the exams that give one (SAT and PSAT Math, AP Statistics, Physics 1,
+    Chemistry with a periodic table, Biology, Computer Science Principles, Environmental Science),
+    compared with the official ones and open during lessons, tests and free response.
   - No copyrighted College Board or ACT, Inc. material.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"
   picks and Smart practice that adapts difficulty, per-question lesson resume, an
   adaptive SAT practice test (module 2 adapts to module 1), and opt-in reminders.
-- **Answer keys are audited** (`tools/audit/`): automated re-solving of every question
-  plus blind independent solving of stratified samples.
+- **Answer keys are audited** (`tools/audit/`): for every exam, CI works out again the
+  answer keys and the arithmetic in the explanations that it can read. Stratified samples
+  were also solved blind.
 - **Accessible:** screen-reader labels, large-text layouts, WCAG-AA colours, reduce motion.
 - **Look:** a violet brand on a tinted page, chunky "ledge" cards and buttons, and the
   rounded Fredoka face for titles and numbers (light and dark themes).
@@ -148,18 +155,18 @@ python tools/validate_content.py
 # Regenerate the canonical content JSON under content/exams/{sat,act}/
 python tools/generate_content.py            # or --exam act
 
-# Rebuild the app asset bundles (assets/content/*.bundle.json + exams.json);
+# Rebuild the app asset bundles (assets/content/*.bundle.json, *.bank.json, exams.json);
 # --bump raises content_version for any exam whose content changed
 python tools/build_bundle.py --bump
 
 # Python tooling + generator tests
-python -m unittest discover -s tools/tests -t .
+python tools/dev/run_tests.py
 
 # Run unit + widget tests
 flutter test
 
-# Run the integration test (launch → onboard → lesson → persist)
-flutter test integration_test
+# Run the device tests on a connected phone or emulator
+tools/dev/device_tests.sh
 
 # Build a release APK
 flutter build apk --release
@@ -219,7 +226,7 @@ developer verification plan.
 ├── tools/                   # Python content pipeline
 │   ├── generate_content.py  # regenerate every exam's bank (walks exam_plans.py)
 │   ├── validate_content.py  # schema + referential + answer + variety checks (CI)
-│   ├── build_bundle.py      # build assets/content/<exam>.bundle.json + exams.json
+│   ├── build_bundle.py      # build assets/content/<exam>.bundle.json, .bank.json + exams.json
 │   ├── content_gen/         # question families: math, writing, passages, science, teaching
 │   └── tests/               # unittest suite for the tooling + every generator family
 ├── assets/content/          # built bundles the app loads at runtime (generated)

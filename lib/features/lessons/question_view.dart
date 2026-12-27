@@ -6,7 +6,9 @@ import '../../design/ledge_border.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
 import '../../domain/models/question.dart';
+import '../../domain/services/answer_checker.dart';
 import 'figure_view.dart';
+import 'image_card.dart';
 import 'passage_panel.dart';
 
 /// Renders a single question and its input. Stateless: the player owns state.
@@ -263,30 +265,91 @@ class _ProducedInput extends StatelessWidget {
   final TextEditingController controller;
   final bool answered;
 
+  /// Puts [character] in place of the selection, or at the end. Number pads
+  /// often have no slash and some have no minus sign.
+  void _insert(String character) {
+    final value = controller.value;
+    final at = value.selection.isValid
+        ? value.selection
+        : TextSelection.collapsed(offset: value.text.length);
+    controller.value = TextEditingValue(
+      text: value.text.replaceRange(at.start, at.end, character),
+      selection: TextSelection.collapsed(offset: at.start + character.length),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Merged so the field is announced as "Enter your answer".
-    return MergeSemantics(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Enter your answer',
-            style: Theme.of(context).textTheme.labelLarge,
-          ),
-          Gap.s,
-          TextField(
-            controller: controller,
-            enabled: !answered,
-            keyboardType: const TextInputType.numberWithOptions(
-              decimal: true,
-              signed: true,
+    const label = 'Enter your answer';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            // The field itself is announced with this label.
+            Expanded(
+              child: ExcludeSemantics(
+                child: Text(
+                  label,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+              ),
             ),
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
-            decoration: const InputDecoration(hintText: 'e.g. 12 or 3/4'),
+            if (!answered)
+              for (final (sign, name) in const [
+                ('−', 'Minus sign'),
+                ('/', 'Fraction slash'),
+              ]) ...[
+                Gap.s,
+                Semantics(
+                  button: true,
+                  label: name,
+                  excludeSemantics: true,
+                  onTap: () => _insert(sign),
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(56, 48),
+                      padding: EdgeInsets.zero,
+                    ),
+                    onPressed: () => _insert(sign),
+                    child: Text(sign, style: const TextStyle(fontSize: 20)),
+                  ),
+                ),
+              ],
+          ],
+        ),
+        Gap.s,
+        MergeSemantics(
+          child: Semantics(
+            label: label,
+            child: TextField(
+              controller: controller,
+              enabled: !answered,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+                signed: true,
+              ),
+              // Room for the note under the field above the keyboard.
+              scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 110),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+              decoration: const InputDecoration(hintText: 'e.g. 12 or 3/4'),
+            ),
           ),
-        ],
-      ),
+        ),
+        // How to type this on the test, before the answer is checked.
+        if (!answered)
+          ValueListenableBuilder(
+            valueListenable: controller,
+            builder: (context, value, _) {
+              final note = TypedEntry.read(value.text).note;
+              if (note == null) return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Semantics(liveRegion: true, child: Text(note)),
+              );
+            },
+          ),
+      ],
     );
   }
 }
@@ -327,7 +390,7 @@ List<InlineSpan> markedSpans(String text, {int? focus, required Color tint}) {
 }
 
 /// A stimulus as an exam shows it: a passage, a pair of passages, a table, a
-/// figure, a program, or several of these one under another.
+/// figure, a picture, a program, or several of these one under another.
 class StimulusView extends StatelessWidget {
   const StimulusView({
     super.key,
@@ -360,6 +423,9 @@ class StimulusView extends StatelessWidget {
     }
     if (stimulus.isFigure && stimulus.figure != null) {
       return FigureView(figure: stimulus.figure!);
+    }
+    if (stimulus.isImage && stimulus.image != null) {
+      return ImageCard(title: stimulus.title, image: stimulus.image!);
     }
     if (stimulus.isCode) {
       return CodeCard(

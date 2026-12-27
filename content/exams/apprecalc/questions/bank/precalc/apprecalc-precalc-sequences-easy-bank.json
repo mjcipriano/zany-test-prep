@@ -10,39 +10,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "An arithmetic sequence begins 10, 5, 0, -5, … What is the value of the 14th term of the sequence?",
+    "subskill": "arithmetic_or_geometric",
+    "prompt": "The first four terms of a sequence are 24, 36, 54, 81. Which describes the sequence?",
     "choices": [
       {
         "id": "A",
-        "text": "-55",
+        "text": "Geometric, with common ratio 3/2",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-50",
-        "rationale": "That is the 13th term."
+        "text": "Arithmetic, with common difference 12",
+        "rationale": "The first change is 12, but the next one is 18."
       },
       {
         "id": "C",
-        "text": "-60",
-        "rationale": "Use (n − 1), not n, as the multiplier."
+        "text": "Neither arithmetic nor geometric",
+        "rationale": "Every term is 3/2 times the one before."
       },
       {
         "id": "D",
-        "text": "-70",
-        "rationale": "Start from the first term, 10."
+        "text": "Geometric, with common ratio 2/3",
+        "rationale": "Divide the later term by the earlier one, not the other way around."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The common difference is −5; a_n = a₁ + (n − 1)d = 10 + 13·(−5) = −55.",
-    "estimated_time_seconds": 75,
+    "explanation": "Each term is the one before times 3/2: 36/24 = 54/36 = 3/2.",
+    "estimated_time_seconds": 50,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
+      "kind-of-change",
+      "family:sn_kind"
     ],
-    "answer_verification": "a1=10,d=-5,val=-55"
+    "answer_verification": "Geometric, with common ratio 3/2"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0002",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "geometric",
-    "prompt": "The first four terms of a geometric sequence are 7, 70, 700, 7000, … What is the sixth term?",
+    "prompt": "The first four terms of a geometric sequence are 5, 15, 45, 135, … What is the fifth term?",
     "choices": [
       {
         "id": "A",
-        "text": "7000000",
+        "text": "1215",
         "rationale": "Use the exponent n − 1, not n."
       },
       {
         "id": "B",
-        "text": "57",
-        "rationale": "A geometric sequence multiplies; it doesn't add the ratio."
+        "text": "405",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "70000",
-        "rationale": "That is the fifth term."
+        "text": "135",
+        "rationale": "That is the fourth term."
       },
       {
         "id": "D",
-        "text": "700000",
-        "rationale": "Correct."
+        "text": "17",
+        "rationale": "A geometric sequence multiplies; it doesn't add the ratio."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The common ratio is 10; a_n = a₁·r^(n−1) = 7·(10)^5 = 700000.",
+    "correct_choice": "B",
+    "explanation": "The common ratio is 3; a_n = a₁·r^(n−1) = 5·(3)^4 = 405.",
     "estimated_time_seconds": 80,
     "tags": [
       "sequences",
       "geometric",
       "family:sq_geometric_term"
     ],
-    "answer_verification": "a1=7,r=10,val=700000"
+    "answer_verification": "a1=5,r=3,val=405"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0003",
@@ -100,39 +100,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "The first four terms of a geometric sequence are 7, 21, 63, 189, … What is the eighth term?",
+    "subskill": "arithmetic",
+    "prompt": "In the arithmetic sequence 26, 29, 32, …, which term has the value 56?",
     "choices": [
       {
         "id": "A",
-        "text": "28",
-        "rationale": "A geometric sequence multiplies; it doesn't add the ratio."
+        "text": "11",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "45927",
-        "rationale": "Use the exponent n − 1, not n."
+        "text": "12",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "C",
-        "text": "5103",
-        "rationale": "That is the seventh term."
+        "text": "13",
+        "rationale": "Subtract a₁ first."
       },
       {
         "id": "D",
-        "text": "15309",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "That is n − 1; add 1."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The common ratio is 3; a_n = a₁·r^(n−1) = 7·(3)^7 = 15309.",
+    "correct_choice": "A",
+    "explanation": "56 = 26 + (n − 1)·3 → n − 1 = 10 → n = 11; it is the 11th term.",
     "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "geometric",
-      "family:sq_geometric_term"
+      "arithmetic",
+      "family:sq_which_term"
     ],
-    "answer_verification": "a1=7,r=3,val=15309"
+    "answer_verification": "val=11"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0004",
@@ -145,40 +145,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "On day 1, a chain message is sent to 3 people. Each day after that, the number of people who receive it that day doubles. How many people receive it on day 5?",
+    "subskill": "arithmetic",
+    "prompt": "In a pattern, figure 1 uses 5 dots, figure 2 uses 7, figure 3 uses 9, and each figure uses 2 more than the one before. How many dots does figure 10 use?",
     "choices": [
       {
         "id": "A",
-        "text": "24",
-        "rationale": "The number multiplies each day; it doesn't add."
+        "text": "21",
+        "rationale": "That is figure 9."
       },
       {
         "id": "B",
-        "text": "96",
-        "rationale": "Use the exponent n − 1 = 4."
+        "text": "19",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "C",
-        "text": "48",
+        "text": "23",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "93",
-        "rationale": "That is the total over all days, not the amount on day 5."
+        "text": "20",
+        "rationale": "Start from 5 dots."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Geometric with a₁ = 3, r = 2: a_5 = 3·2^4 = 48.",
-    "estimated_time_seconds": 85,
+    "explanation": "Figure n uses 5 + (n − 1)·2; figure 10 uses 5 + 9·2 = 23.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
+      "pattern",
+      "family:sq_pattern"
     ],
-    "answer_verification": "val=48"
+    "answer_verification": "val=23"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0005",
@@ -192,38 +191,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arithmetic",
-    "prompt": "In the arithmetic sequence 27, 32, 37, …, which term has the value 82?",
+    "prompt": "In a pattern, figure 1 uses 3 toothpicks, figure 2 uses 5, figure 3 uses 7, and each figure uses 2 more than the one before. How many toothpicks does figure 11 use?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "That is n − 1; add 1."
+        "text": "21",
+        "rationale": "That is figure 10."
       },
       {
         "id": "B",
-        "text": "12",
+        "text": "23",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "13",
-        "rationale": "Arithmetic slip."
+        "text": "25",
+        "rationale": "Figure 1 already has 3, so there are n − 1 additions."
       },
       {
         "id": "D",
-        "text": "14",
-        "rationale": "Subtract a₁ first."
+        "text": "22",
+        "rationale": "Start from 3 toothpicks."
       }
     ],
     "correct_choice": "B",
-    "explanation": "82 = 27 + (n − 1)·5 → n − 1 = 11 → n = 12; it is the 12th term.",
+    "explanation": "Figure n uses 3 + (n − 1)·2; figure 11 uses 3 + 10·2 = 23.",
     "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_which_term"
+      "pattern",
+      "family:sq_pattern"
     ],
-    "answer_verification": "val=12"
+    "answer_verification": "val=23"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0006",
@@ -237,38 +236,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arithmetic",
-    "prompt": "An arithmetic sequence begins 30, 22, 14, 6, … What is the value of the 12th term of the sequence?",
+    "prompt": "An arithmetic sequence begins 27, 35, 43, 51, … What is the value of the 11th term of the sequence?",
     "choices": [
       {
         "id": "A",
-        "text": "-66",
-        "rationale": "Use (n − 1), not n, as the multiplier."
+        "text": "99",
+        "rationale": "That is the tenth term."
       },
       {
         "id": "B",
-        "text": "-50",
-        "rationale": "That is the 11th term."
-      },
-      {
-        "id": "C",
-        "text": "-58",
+        "text": "107",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "115",
+        "rationale": "Use (n − 1), not n, as the multiplier."
+      },
+      {
         "id": "D",
-        "text": "-96",
-        "rationale": "Start from the first term, 30."
+        "text": "88",
+        "rationale": "Start from the first term, 27."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The common difference is −8; a_n = a₁ + (n − 1)d = 30 + 11·(−8) = −58.",
+    "correct_choice": "B",
+    "explanation": "The common difference is 8; a_n = a₁ + (n − 1)d = 27 + 10·(8) = 107.",
     "estimated_time_seconds": 75,
     "tags": [
       "sequences",
       "arithmetic",
       "family:sq_arithmetic_term"
     ],
-    "answer_verification": "a1=30,d=-8,val=-58"
+    "answer_verification": "a1=27,d=8,val=107"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0007",
@@ -281,40 +280,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "A colony has 12 bacteria at the start of the first hour, and the number quadruples every hour. How many bacteria are there at the start of the fifth hour?",
+    "subskill": "arithmetic",
+    "prompt": "In the arithmetic sequence −3, 8, 19, …, which term has the value 107?",
     "choices": [
       {
         "id": "A",
-        "text": "3072",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "That is n − 1; add 1."
       },
       {
         "id": "B",
-        "text": "192",
-        "rationale": "The number multiplies each day; it doesn't add."
+        "text": "13",
+        "rationale": "Subtract a₁ first."
       },
       {
         "id": "C",
-        "text": "768",
-        "rationale": "That is one step too few."
+        "text": "12",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "1032",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "11",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Geometric with a₁ = 12, r = 4: a_5 = 12·4^4 = 3072.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "107 = −3 + (n − 1)·11 → n − 1 = 10 → n = 11; it is the 11th term.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
+      "arithmetic",
+      "family:sq_which_term"
     ],
-    "answer_verification": "val=3072"
+    "answer_verification": "val=11"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0008",
@@ -328,38 +326,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arithmetic",
-    "prompt": "In the arithmetic sequence 28, 35, 42, …, which term has the value 119?",
+    "prompt": "An arithmetic sequence begins 8, 9, 10, 11, … What is the value of the 15th term of the sequence?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "Correct."
+        "text": "23",
+        "rationale": "Use (n − 1), not n, as the multiplier."
       },
       {
         "id": "B",
-        "text": "15",
-        "rationale": "Arithmetic slip."
+        "text": "22",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "17",
-        "rationale": "Subtract a₁ first."
+        "text": "15",
+        "rationale": "Start from the first term, 8."
       },
       {
         "id": "D",
-        "text": "13",
-        "rationale": "That is n − 1; add 1."
+        "text": "21",
+        "rationale": "That is the 14th term."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "119 = 28 + (n − 1)·7 → n − 1 = 13 → n = 14; it is the 14th term.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The common difference is 1; a_n = a₁ + (n − 1)d = 8 + 14·(1) = 22.",
+    "estimated_time_seconds": 75,
     "tags": [
       "sequences",
       "arithmetic",
-      "family:sq_which_term"
+      "family:sq_arithmetic_term"
     ],
-    "answer_verification": "val=14"
+    "answer_verification": "a1=8,d=1,val=22"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0009",
@@ -372,39 +370,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "An arithmetic sequence begins 15, 7, -1, -9, … What is the value of the seventh term of the sequence?",
+    "subskill": "geometric",
+    "prompt": "The first four terms of a geometric sequence are 1, 10, 100, 1000, … What is the fifth term?",
     "choices": [
       {
         "id": "A",
-        "text": "-56",
-        "rationale": "Start from the first term, 15."
+        "text": "100000",
+        "rationale": "Use the exponent n − 1, not n."
       },
       {
         "id": "B",
-        "text": "-41",
-        "rationale": "Use (n − 1), not n, as the multiplier."
-      },
-      {
-        "id": "C",
-        "text": "-33",
+        "text": "10000",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "41",
+        "rationale": "A geometric sequence multiplies; it doesn't add the ratio."
+      },
+      {
         "id": "D",
-        "text": "-25",
-        "rationale": "That is the sixth term."
+        "text": "1000",
+        "rationale": "That is the fourth term."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The common difference is −8; a_n = a₁ + (n − 1)d = 15 + 6·(−8) = −33.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "The common ratio is 10; a_n = a₁·r^(n−1) = 1·(10)^4 = 10000.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
+      "geometric",
+      "family:sq_geometric_term"
     ],
-    "answer_verification": "a1=15,d=-8,val=-33"
+    "answer_verification": "a1=1,r=10,val=10000"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0010",
@@ -417,39 +415,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In the arithmetic sequence 29, 35, 41, …, which term has the value 77?",
+    "subskill": "change_per_step",
+    "prompt": "A sequence is given by aₙ = 42 + 10n for n = 0, 1, 2, …. How does it change from each term to the next?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "That is n − 1; add 1."
+        "text": "Each term is 42 more than the one before.",
+        "rationale": "42 is the term for n = 0. It does not change."
       },
       {
         "id": "B",
-        "text": "11",
-        "rationale": "Subtract a₁ first."
+        "text": "Each term is 10 more than the one before.",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "Arithmetic slip."
+        "text": "Each term is 52 more than the one before.",
+        "rationale": "52 is the term for n = 1, not a change."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "Each term is 10 less than the one before.",
+        "rationale": "n is multiplied by 10, so the terms go up."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "77 = 29 + (n − 1)·6 → n − 1 = 8 → n = 9; it is the ninth term.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "When n goes up by 1, 10n changes by 10 and 42 stays the same.",
+    "estimated_time_seconds": 50,
     "tags": [
       "sequences",
       "arithmetic",
-      "family:sq_which_term"
+      "family:sn_change"
     ],
-    "answer_verification": "val=9"
+    "answer_verification": "Each term is 10 more than the one before."
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0011",
@@ -462,39 +460,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "A sequence is defined by a₁ = 2 and a_n = 3a_(n−1) + 6 for n ≥ 2. What is the value of a_3?",
+    "subskill": "arithmetic",
+    "prompt": "In the arithmetic sequence 32, 42, 52, …, which term has the value 122?",
     "choices": [
       {
         "id": "A",
-        "text": "18",
-        "rationale": "Apply the rule to each previous term in turn."
+        "text": "9",
+        "rationale": "That is n − 1; add 1."
       },
       {
         "id": "B",
-        "text": "42",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "Subtract a₁ first."
       },
       {
         "id": "C",
-        "text": "132",
-        "rationale": "That is a_4; stop one term earlier."
+        "text": "11",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "That is a_2; apply the rule once more."
+        "text": "10",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Compute term by term: a_1 = 2, a_2 = 12, a_3 = 42.",
+    "correct_choice": "D",
+    "explanation": "122 = 32 + (n − 1)·10 → n − 1 = 9 → n = 10; it is the tenth term.",
     "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "recursive",
-      "family:sq_recursive"
+      "arithmetic",
+      "family:sq_which_term"
     ],
-    "answer_verification": "val=42"
+    "answer_verification": "val=10"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0012",
@@ -508,38 +506,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arithmetic",
-    "prompt": "The first four terms of an arithmetic sequence are -5, -2, 1, 4, … What is the 12th term?",
+    "prompt": "In a pattern, figure 1 uses 8 toothpicks, figure 2 uses 12, figure 3 uses 16, and each figure uses 4 more than the one before. How many toothpicks does figure 6 use?",
     "choices": [
       {
         "id": "A",
-        "text": "36",
-        "rationale": "Start from the first term, −5."
+        "text": "48",
+        "rationale": "Add 4 each time; don't multiply."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "That is the 11th term."
+        "text": "28",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "31",
-        "rationale": "Use (n − 1), not n, as the multiplier."
+        "text": "32",
+        "rationale": "Figure 1 already has 8, so there are n − 1 additions."
       },
       {
         "id": "D",
-        "text": "28",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "Start from 8 toothpicks."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The common difference is 3; a_n = a₁ + (n − 1)d = −5 + 11·(3) = 28.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "Figure n uses 8 + (n − 1)·4; figure 6 uses 8 + 5·4 = 28.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
+      "pattern",
+      "family:sq_pattern"
     ],
-    "answer_verification": "a1=-5,d=3,val=28"
+    "answer_verification": "val=28"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0013",
@@ -552,39 +550,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "A sequence is defined by a₁ = 15 and a_n = a_(n−1) + 5 for n ≥ 2. What is the value of a_5?",
+    "subskill": "arithmetic",
+    "prompt": "In the arithmetic sequence −3, 6, 15, …, which term has the value 150?",
     "choices": [
       {
         "id": "A",
         "text": "20",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "rationale": "Subtract a₁ first."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "35",
+        "text": "18",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "19",
+        "rationale": "Arithmetic slip."
+      },
+      {
         "id": "D",
-        "text": "30",
-        "rationale": "That is a_4; apply the rule once more."
+        "text": "17",
+        "rationale": "That is n − 1; add 1."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Compute term by term: a_1 = 15, a_2 = 20, a_3 = 25, a_4 = 30, a_5 = 35.",
+    "correct_choice": "B",
+    "explanation": "150 = −3 + (n − 1)·9 → n − 1 = 17 → n = 18; it is the 18th term.",
     "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "recursive",
-      "family:sq_recursive"
+      "arithmetic",
+      "family:sq_which_term"
     ],
-    "answer_verification": "val=35"
+    "answer_verification": "val=18"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0014",
@@ -597,39 +595,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "An arithmetic sequence begins -12, -5, 2, 9, … What is the value of the seventh term of the sequence?",
+    "subskill": "arithmetic_or_geometric",
+    "prompt": "The first four terms of a sequence are 3, 6, 12, 24. Which describes the sequence?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "Arithmetic, with common difference 3",
+        "rationale": "The first change is 3, but the next one is 6."
       },
       {
         "id": "B",
-        "text": "37",
-        "rationale": "Use (n − 1), not n, as the multiplier."
+        "text": "Geometric, with common ratio 1/2",
+        "rationale": "Divide the later term by the earlier one, not the other way around."
       },
       {
         "id": "C",
-        "text": "23",
-        "rationale": "That is the sixth term."
+        "text": "Geometric, with common ratio 2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "49",
-        "rationale": "Start from the first term, −12."
+        "text": "Neither arithmetic nor geometric",
+        "rationale": "Every term is 2 times the one before."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The common difference is 7; a_n = a₁ + (n − 1)d = −12 + 6·(7) = 30.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "Each term is the one before times 2: 6/3 = 12/6 = 2.",
+    "estimated_time_seconds": 50,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
+      "kind-of-change",
+      "family:sn_kind"
     ],
-    "answer_verification": "a1=-12,d=7,val=30"
+    "answer_verification": "Geometric, with common ratio 2"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0015",
@@ -642,39 +640,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "The first four terms of a geometric sequence are 6, 30, 150, 750, … What is the fifth term?",
+    "subskill": "arithmetic_or_geometric",
+    "prompt": "The first four terms of a sequence are 5, 14, 23, 32. Which describes the sequence?",
     "choices": [
       {
         "id": "A",
-        "text": "18750",
-        "rationale": "Use the exponent n − 1, not n."
+        "text": "Arithmetic, with common difference 9",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "26",
-        "rationale": "A geometric sequence multiplies; it doesn't add the ratio."
+        "text": "Geometric, with common ratio 9",
+        "rationale": "5 multiplied by 9 is 45, not 14."
       },
       {
         "id": "C",
-        "text": "750",
-        "rationale": "That is the fourth term."
+        "text": "Geometric, with common ratio 14/5",
+        "rationale": "14/5 and 23/14 are not equal."
       },
       {
         "id": "D",
-        "text": "3750",
-        "rationale": "Correct."
+        "text": "Neither arithmetic nor geometric",
+        "rationale": "Every change from one term to the next is 9."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The common ratio is 5; a_n = a₁·r^(n−1) = 6·(5)^4 = 3750.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Each term is the one before plus 9: 14 − 5 = 23 − 14 = 9.",
+    "estimated_time_seconds": 50,
     "tags": [
       "sequences",
-      "geometric",
-      "family:sq_geometric_term"
+      "kind-of-change",
+      "family:sn_kind"
     ],
-    "answer_verification": "a1=6,r=5,val=3750"
+    "answer_verification": "Arithmetic, with common difference 9"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0016",
@@ -687,40 +685,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "On day 1, a chain message is sent to 10 people. Each day after that, the number of people who receive it that day quadruples. How many people receive it on day 5?",
+    "subskill": "arithmetic",
+    "prompt": "An arithmetic sequence begins 26, 17, 8, −1, … What is the value of the 15th term of the sequence?",
     "choices": [
       {
         "id": "A",
-        "text": "640",
-        "rationale": "That is one step too few."
+        "text": "−109",
+        "rationale": "Use (n − 1), not n, as the multiplier."
       },
       {
         "id": "B",
-        "text": "160",
-        "rationale": "The number multiplies each day; it doesn't add."
+        "text": "−135",
+        "rationale": "Start from the first term, 26."
       },
       {
         "id": "C",
-        "text": "10240",
-        "rationale": "Use the exponent n − 1 = 4."
+        "text": "−91",
+        "rationale": "That is the 14th term."
       },
       {
         "id": "D",
-        "text": "2560",
+        "text": "−100",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Geometric with a₁ = 10, r = 4: a_5 = 10·4^4 = 2560.",
-    "estimated_time_seconds": 85,
+    "explanation": "The common difference is −9; a_n = a₁ + (n − 1)d = 26 + 14·(−9) = −100.",
+    "estimated_time_seconds": 75,
     "tags": [
       "sequences",
-      "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
+      "arithmetic",
+      "family:sq_arithmetic_term"
     ],
-    "answer_verification": "val=2560"
+    "answer_verification": "a1=26,d=-9,val=-100"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0017",
@@ -733,39 +730,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "What is the sum of the first 6 terms of the arithmetic sequence 4, 8, 12, …?",
+    "subskill": "arithmetic",
+    "prompt": "In the arithmetic sequence 16, 24, 32, …, which term has the value 176?",
     "choices": [
       {
         "id": "A",
-        "text": "24",
-        "rationale": "That is the last term, not the sum."
+        "text": "176",
+        "rationale": "That is the value, not the position."
       },
       {
         "id": "B",
-        "text": "84",
-        "rationale": "Correct."
+        "text": "20",
+        "rationale": "That is n − 1; add 1."
       },
       {
         "id": "C",
-        "text": "144",
-        "rationale": "Average the first and last terms before multiplying by n."
+        "text": "21",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "168",
-        "rationale": "Divide by 2."
+        "text": "22",
+        "rationale": "Arithmetic slip."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The sixth term is 24; S_n = n(a₁ + a_n)/2 = 6(4 + (24))/2 = 84.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "176 = 16 + (n − 1)·8 → n − 1 = 20 → n = 21; it is the 21st term.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "series",
-      "family:sq_sum"
+      "arithmetic",
+      "family:sq_which_term"
     ],
-    "answer_verification": "S=84"
+    "answer_verification": "val=21"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0018",
@@ -779,39 +776,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "geometric",
-    "prompt": "A colony has 16 bacteria at the start of the first hour, and the number triples every hour. How many bacteria are there at the start of the fifth hour?",
+    "prompt": "The first four terms of a geometric sequence are 11, 33, 99, 297, … What is the fifth term?",
     "choices": [
       {
         "id": "A",
-        "text": "3888",
-        "rationale": "Use the exponent n − 1 = 4."
+        "text": "23",
+        "rationale": "A geometric sequence multiplies; it doesn't add the ratio."
       },
       {
         "id": "B",
-        "text": "432",
-        "rationale": "That is one step too few."
+        "text": "891",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "192",
-        "rationale": "The number multiplies each day; it doesn't add."
+        "text": "2673",
+        "rationale": "Use the exponent n − 1, not n."
       },
       {
         "id": "D",
-        "text": "1296",
-        "rationale": "Correct."
+        "text": "297",
+        "rationale": "That is the fourth term."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Geometric with a₁ = 16, r = 3: a_5 = 16·3^4 = 1296.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "The common ratio is 3; a_n = a₁·r^(n−1) = 11·(3)^4 = 891.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
       "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
+      "family:sq_geometric_term"
     ],
-    "answer_verification": "val=1296"
+    "answer_verification": "a1=11,r=3,val=891"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0019",
@@ -825,38 +821,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arithmetic",
-    "prompt": "The first four terms of an arithmetic sequence are -11, -18, -25, -32, … What is the seventh term?",
+    "prompt": "In the arithmetic sequence 8, 18, 28, …, which term has the value 158?",
     "choices": [
       {
         "id": "A",
-        "text": "-60",
-        "rationale": "Use (n − 1), not n, as the multiplier."
+        "text": "15",
+        "rationale": "That is n − 1; add 1."
       },
       {
         "id": "B",
-        "text": "-53",
+        "text": "16",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "-77",
-        "rationale": "Add the common difference repeatedly; don't multiply the first term."
+        "text": "17",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "-65",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "18",
+        "rationale": "Subtract a₁ first."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The common difference is −7; a_n = a₁ + (n − 1)d = −11 + 6·(−7) = −53.",
-    "estimated_time_seconds": 75,
+    "explanation": "158 = 8 + (n − 1)·10 → n − 1 = 15 → n = 16; it is the 16th term.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
       "arithmetic",
-      "family:sq_arithmetic_term"
+      "family:sq_which_term"
     ],
-    "answer_verification": "a1=-11,d=-7,val=-53"
+    "answer_verification": "val=16"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0020",
@@ -870,38 +866,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arithmetic",
-    "prompt": "In a pattern, figure 1 uses 9 toothpicks, figure 2 uses 11, figure 3 uses 13, and each figure uses 2 more than the one before. How many toothpicks does figure 5 use?",
+    "prompt": "In a pattern, figure 1 uses 5 tiles, figure 2 uses 7, figure 3 uses 9, and each figure uses 2 more than the one before. How many tiles does figure 6 use?",
     "choices": [
       {
         "id": "A",
-        "text": "19",
-        "rationale": "Figure 1 already has 9, so there are n − 1 additions."
+        "text": "11",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "10",
-        "rationale": "Start from 9 toothpicks."
+        "text": "13",
+        "rationale": "That is figure 5."
       },
       {
         "id": "C",
         "text": "15",
-        "rationale": "That is figure 4."
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "17",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "Start from 5 tiles."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Figure n uses 9 + (n − 1)·2; figure 5 uses 9 + 4·2 = 17.",
+    "correct_choice": "C",
+    "explanation": "Figure n uses 5 + (n − 1)·2; figure 6 uses 5 + 5·2 = 15.",
     "estimated_time_seconds": 80,
     "tags": [
       "sequences",
       "pattern",
       "family:sq_pattern"
     ],
-    "answer_verification": "val=17"
+    "answer_verification": "val=15"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0021",
@@ -914,39 +910,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In the arithmetic sequence 18, 21, 24, …, which term has the value 51?",
+    "subskill": "geometric",
+    "prompt": "The first four terms of a geometric sequence are 7, 14, 28, 56, … What is the fifth term?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "224",
+        "rationale": "Use the exponent n − 1, not n."
       },
       {
         "id": "B",
-        "text": "17",
-        "rationale": "Subtract a₁ first."
+        "text": "56",
+        "rationale": "That is the fourth term."
       },
       {
         "id": "C",
-        "text": "13",
-        "rationale": "Arithmetic slip."
+        "text": "15",
+        "rationale": "A geometric sequence multiplies; it doesn't add the ratio."
       },
       {
         "id": "D",
-        "text": "11",
-        "rationale": "That is n − 1; add 1."
+        "text": "112",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "51 = 18 + (n − 1)·3 → n − 1 = 11 → n = 12; it is the 12th term.",
+    "correct_choice": "D",
+    "explanation": "The common ratio is 2; a_n = a₁·r^(n−1) = 7·(2)^4 = 112.",
     "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_which_term"
+      "geometric",
+      "family:sq_geometric_term"
     ],
-    "answer_verification": "val=12"
+    "answer_verification": "a1=7,r=2,val=112"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0022",
@@ -959,39 +955,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "The first four terms of a geometric sequence are 3, 6, 12, 24, … What is the sixth term?",
+    "subskill": "arithmetic",
+    "prompt": "In a pattern, figure 1 uses 4 toothpicks, figure 2 uses 7, figure 3 uses 10, and each figure uses 3 more than the one before. How many toothpicks does figure 12 use?",
     "choices": [
       {
         "id": "A",
-        "text": "96",
-        "rationale": "Correct."
+        "text": "36",
+        "rationale": "Start from 4 toothpicks."
       },
       {
         "id": "B",
-        "text": "48",
-        "rationale": "That is the fifth term."
+        "text": "40",
+        "rationale": "Figure 1 already has 4, so there are n − 1 additions."
       },
       {
         "id": "C",
-        "text": "13",
-        "rationale": "A geometric sequence multiplies; it doesn't add the ratio."
+        "text": "34",
+        "rationale": "That is figure 11."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Multiply by r repeatedly: r^(n−1)."
+        "text": "37",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The common ratio is 2; a_n = a₁·r^(n−1) = 3·(2)^5 = 96.",
+    "correct_choice": "D",
+    "explanation": "Figure n uses 4 + (n − 1)·3; figure 12 uses 4 + 11·3 = 37.",
     "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "geometric",
-      "family:sq_geometric_term"
+      "pattern",
+      "family:sq_pattern"
     ],
-    "answer_verification": "a1=3,r=2,val=96"
+    "answer_verification": "val=37"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0023",
@@ -1004,39 +1000,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "A sequence is defined by a₁ = 14 and a_n = 3a_(n−1) + 5 for n ≥ 2. What is the value of a_3?",
+    "subskill": "geometric",
+    "prompt": "The first four terms of a geometric sequence are 11, 110, 1100, 11000, … What is the sixth term?",
     "choices": [
       {
         "id": "A",
-        "text": "47",
-        "rationale": "That is a_2; apply the rule once more."
+        "text": "11000000",
+        "rationale": "Use the exponent n − 1, not n."
       },
       {
         "id": "B",
-        "text": "146",
-        "rationale": "Correct."
+        "text": "110000",
+        "rationale": "That is the fifth term."
       },
       {
         "id": "C",
-        "text": "443",
-        "rationale": "That is a_4; stop one term earlier."
+        "text": "61",
+        "rationale": "A geometric sequence multiplies; it doesn't add the ratio."
       },
       {
         "id": "D",
-        "text": "89",
-        "rationale": "Apply the rule to each previous term in turn."
+        "text": "1100000",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Compute term by term: a_1 = 14, a_2 = 47, a_3 = 146.",
+    "correct_choice": "D",
+    "explanation": "The common ratio is 10; a_n = a₁·r^(n−1) = 11·(10)^5 = 1100000.",
     "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "recursive",
-      "family:sq_recursive"
+      "geometric",
+      "family:sq_geometric_term"
     ],
-    "answer_verification": "val=146"
+    "answer_verification": "a1=11,r=10,val=1100000"
   },
   {
     "question_id": "apprecalc-precalc-sequences-easy-b0024",
@@ -1049,38 +1045,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "A sequence is defined by a₁ = 15 and a_n = a_(n−1) + 4 for n ≥ 2. What is the value of a_4?",
+    "subskill": "arithmetic_or_geometric",
+    "prompt": "The first four terms of a sequence are 20, 26, 32, 38. Which describes the sequence?",
     "choices": [
       {
         "id": "A",
-        "text": "27",
-        "rationale": "Correct."
+        "text": "Geometric, with common ratio 6",
+        "rationale": "20 multiplied by 6 is 120, not 26."
       },
       {
         "id": "B",
-        "text": "31",
-        "rationale": "That is a_5; stop one term earlier."
+        "text": "Arithmetic, with common difference 6",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "49",
-        "rationale": "Apply the rule to each previous term in turn."
+        "text": "Arithmetic, with common difference −6",
+        "rationale": "Subtract the earlier term from the later one: 26 − 20 = 6."
       },
       {
         "id": "D",
-        "text": "23",
-        "rationale": "That is a_3; apply the rule once more."
+        "text": "Neither arithmetic nor geometric",
+        "rationale": "Every change from one term to the next is 6."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Compute term by term: a_1 = 15, a_2 = 19, a_3 = 23, a_4 = 27.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Each term is the one before plus 6: 26 − 20 = 32 − 26 = 6.",
+    "estimated_time_seconds": 50,
     "tags": [
       "sequences",
-      "recursive",
-      "family:sq_recursive"
+      "kind-of-change",
+      "family:sn_kind"
     ],
-    "answer_verification": "val=27"
+    "answer_verification": "Arithmetic, with common difference 6"
   }
 ]

@@ -13,16 +13,16 @@ from jsonschema import Draft7Validator
 
 from tools.tests import helpers
 from content_gen import (ap_core, apush_gen, calc_bc, calc_gen, calc_topics, chem_gen, exam_plans, gaps_gen,
-                         physics_gen, precalc_gen, precalc_topics, registry, util)
+                         physics_gen, precalc_gen, precalc_sequences, precalc_topics, registry, util)
 from content_gen.ap_exams import AP_TITLES, COURSES
 from content_gen.teaching_ap import TEACHING_AP
 from generate_content import load_families, load_teaching
 
-NUMERIC = [calc_topics, precalc_topics, precalc_gen, gaps_gen]
+NUMERIC = [calc_topics, precalc_topics, precalc_sequences, precalc_gen, gaps_gen]
 STEMMED = [physics_gen, chem_gen, apush_gen]
 MODULES = NUMERIC + STEMMED
 # Modules whose skills belong to AP courses only.
-AP_ONLY = [calc_topics, precalc_topics, physics_gen, chem_gen, apush_gen]
+AP_ONLY = [calc_topics, precalc_topics, precalc_sequences, physics_gen, chem_gen, apush_gen]
 _LESSON_SCHEMA = json.loads((helpers.ROOT / "content" / "schemas" / "lesson.schema.json").read_text())
 _CARD_SCHEMA = _LESSON_SCHEMA["properties"]["teaching_card"]
 

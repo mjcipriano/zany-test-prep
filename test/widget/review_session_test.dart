@@ -1,24 +1,18 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/data/local/key_value_store.dart';
-import 'package:zany_test_prep/domain/models/content_bundle.dart';
 import 'package:zany_test_prep/domain/models/difficulty.dart';
 import 'package:zany_test_prep/domain/models/progress.dart';
 import 'package:zany_test_prep/domain/models/question.dart';
 import 'package:zany_test_prep/domain/services/game_service.dart';
 import 'package:zany_test_prep/features/lessons/lesson_player.dart';
 
+import '../helpers/adaptive_fixtures.dart';
 import '../helpers/pump_app.dart';
-
-ContentBundle _sat() => ContentBundle.fromJson(
-  jsonDecode(File('assets/content/sat.bundle.json').readAsStringSync())
-      as Map<String, dynamic>,
-);
 
 /// Seeds a persisted profile + progress so the app opens straight on Home.
 MemoryStore _seededStore(AppProgress progress) {
@@ -43,7 +37,7 @@ void main() {
       // Regression: the review screen used to recompute the due list on every
       // rebuild, so once all items were rescheduled the player was unmounted
       // before the summary could appear (and `ref` was used after dispose).
-      final bundle = _sat();
+      final bundle = realBundle('sat');
       final picks = bundle.questions
           .where(
             (q) =>
@@ -88,7 +82,7 @@ void main() {
   testWidgets('a double-tap on Finish applies the result only once', (
     tester,
   ) async {
-    final bundle = _sat();
+    final bundle = realBundle('sat');
     final q = bundle.questions.firstWhere(
       (q) => q.type == QuestionType.multipleChoice && q.stimulus == null,
     );

@@ -204,13 +204,25 @@ class _Heading extends StatelessWidget {
   }
 }
 
+/// Numbered paragraphs. One that is wholly in square brackets is an editor's
+/// note or a stage direction, not the writer's: it has no number, so
+/// "paragraph 2" still means the second paragraph of the text.
 class _Paragraphs extends StatelessWidget {
   const _Paragraphs({required this.paragraphs});
   final List<String> paragraphs;
 
+  static bool _isNote(String p) => p.startsWith('[') && p.endsWith(']');
+
+  /// The number shown beside each paragraph; null for a note.
+  List<int?> get _numbers {
+    var n = 0;
+    return [for (final p in paragraphs) _isNote(p) ? null : ++n];
+  }
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final numbers = _numbers;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -222,22 +234,30 @@ class _Paragraphs extends StatelessWidget {
               children: [
                 SizedBox(
                   width: 22,
-                  child: Text(
-                    '${i + 1}',
-                    semanticsLabel: 'Paragraph ${i + 1}',
-                    style: TextStyle(
-                      fontSize: 12,
-                      height: 2,
-                      fontFamily: AppTheme.displayFont,
-                      fontWeight: FontWeight.w700,
-                      color: scheme.primary,
-                    ),
-                  ),
+                  child: numbers[i] == null
+                      ? null
+                      : Text(
+                          '${numbers[i]}',
+                          semanticsLabel: 'Paragraph ${numbers[i]}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            height: 2,
+                            fontFamily: AppTheme.displayFont,
+                            fontWeight: FontWeight.w700,
+                            color: scheme.primary,
+                          ),
+                        ),
                 ),
                 Expanded(
                   child: Text(
                     p,
-                    style: const TextStyle(fontSize: 15.5, height: 1.5),
+                    style: numbers[i] == null
+                        ? TextStyle(
+                            fontSize: 14,
+                            height: 1.5,
+                            color: scheme.onSurfaceVariant,
+                          )
+                        : const TextStyle(fontSize: 15.5, height: 1.5),
                   ),
                 ),
               ],

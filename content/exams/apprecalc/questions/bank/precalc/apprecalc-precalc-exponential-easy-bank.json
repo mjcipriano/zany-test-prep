@@ -11,39 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 50 cells in a sample quadruples every hour. Which expression gives the population after t hours?",
+    "prompt": "A count of 2 bacteria is multiplied by 4 every hour. After how many hours will the count first reach 32?",
     "choices": [
       {
         "id": "A",
-        "text": "50^t·4",
-        "rationale": "The repeating growth factor is the base raised to t, applied to the starting amount."
+        "text": "16",
+        "rationale": "That is the growth multiple, not the number of periods."
       },
       {
         "id": "B",
-        "text": "50·4·t",
-        "rationale": "This models linear change (a fixed amount each period), not repeated multiplication."
-      },
-      {
-        "id": "C",
-        "text": "50·4^t",
+        "text": "2",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "3",
+        "rationale": "That is one period too many."
+      },
+      {
         "id": "D",
-        "text": "50 + 4·t",
-        "rationale": "This adds a constant each period instead of multiplying."
+        "text": "1",
+        "rationale": "That is one period too few."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each hour multiplies the amount by 4, so after t hours the population is 50·4^t.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "2·4^t = 32 → 4^t = 16 = 4^2 → t = 2.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "model",
-      "family:ex_model"
+      "family:ex_periods"
     ],
-    "answer_verification": "model 50·4^t"
+    "answer_verification": "2*4^2=32"
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-b0002",
@@ -57,38 +56,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 15 fruit flies in a jar doubles every week. How many will there be after 3 weeks?",
+    "prompt": "Which of the following functions models exponential growth?",
     "choices": [
       {
         "id": "A",
-        "text": "120",
-        "rationale": "Correct."
+        "text": "f(t) = 250 − 22t",
+        "rationale": "Subtracting a fixed amount each period is linear decay."
       },
       {
         "id": "B",
-        "text": "90",
-        "rationale": "This grows linearly (×r×time) instead of exponentially."
+        "text": "f(t) = 250 + 22t",
+        "rationale": "Adding a fixed amount each period is linear growth."
       },
       {
         "id": "C",
-        "text": "60",
-        "rationale": "This is the count one period too early."
+        "text": "f(t) = 250(1.05)^t",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "21",
-        "rationale": "This adds instead of repeatedly multiplying."
+        "text": "f(t) = 250(0.98)^t",
+        "rationale": "A base less than 1 gives exponential decay."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Multiply by 2 each week: 15 × 2^3 = 120.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Exponential functions have t in the exponent; the base above 1 gives exponential growth: f(t) = 250(1.05)^t.",
+    "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_value"
+      "identify",
+      "family:ex_identify_type"
     ],
-    "answer_verification": "val=120"
+    "answer_verification": "f(t) = 250(1.05)^t"
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-b0003",
@@ -102,189 +102,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A count of 25 dollars in an account is multiplied by 10 every week. After how many weeks will the count first reach 25000?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1000",
-        "rationale": "That is the growth multiple, not the number of periods."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "That is one period too few."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "That is one period too many."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "25·10^t = 25000 → 10^t = 1000 = 10^3 → t = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "family:ex_periods"
-    ],
-    "answer_verification": "25*10^3=25000"
-  },
-  {
-    "question_id": "apprecalc-precalc-exponential-easy-b0004",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exponential",
-    "lesson_id": "apprecalc-precalc-exponential-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 50 views of a video doubles every day. Which expression gives the population after t days?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50·2·t",
-        "rationale": "This models linear change (a fixed amount each period), not repeated multiplication."
-      },
-      {
-        "id": "B",
-        "text": "50 + 2·t",
-        "rationale": "This adds a constant each period instead of multiplying."
-      },
-      {
-        "id": "C",
-        "text": "50·2^t",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "50^t·2",
-        "rationale": "The repeating growth factor is the base raised to t, applied to the starting amount."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Each day multiplies the amount by 2, so after t days the population is 50·2^t.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "model",
-      "family:ex_model"
-    ],
-    "answer_verification": "model 50·2^t"
-  },
-  {
-    "question_id": "apprecalc-precalc-exponential-easy-b0005",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exponential",
-    "lesson_id": "apprecalc-precalc-exponential-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "There are 20 cells in a sample, and the number doubles each hour. How many cells in a sample are there after 4 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "640",
-        "rationale": "This is one period too late."
-      },
-      {
-        "id": "B",
-        "text": "320",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "28",
-        "rationale": "This adds instead of repeatedly multiplying."
-      },
-      {
-        "id": "D",
-        "text": "160",
-        "rationale": "This grows linearly (×r×time) instead of exponentially."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Multiply by 2 each hour: 20 × 2^4 = 320.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "family:ex_value"
-    ],
-    "answer_verification": "val=320"
-  },
-  {
-    "question_id": "apprecalc-precalc-exponential-easy-b0006",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exponential",
-    "lesson_id": "apprecalc-precalc-exponential-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 500 subscribers to a newsletter quadruples every month. Which expression gives the population after t months?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "500^t·4",
-        "rationale": "The repeating growth factor is the base raised to t, applied to the starting amount."
-      },
-      {
-        "id": "B",
-        "text": "500 + 4·t",
-        "rationale": "This adds a constant each period instead of multiplying."
-      },
-      {
-        "id": "C",
-        "text": "500·4^t",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "500·4·t",
-        "rationale": "This models linear change (a fixed amount each period), not repeated multiplication."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Each month multiplies the amount by 4, so after t months the population is 500·4^t.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "model",
-      "family:ex_model"
-    ],
-    "answer_verification": "model 500·4^t"
-  },
-  {
-    "question_id": "apprecalc-precalc-exponential-easy-b0007",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exponential",
-    "lesson_id": "apprecalc-precalc-exponential-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "There are 40 bacteria in a culture, and the number doubles each hour. How many bacteria in a culture are there after 4 hours?",
+    "prompt": "There are 40 bacteria in a culture, and the number doubles each hour. How many bacteria are there after 4 hours?",
     "choices": [
       {
         "id": "A",
@@ -318,7 +136,7 @@
     "answer_verification": "val=640"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0008",
+    "question_id": "apprecalc-precalc-exponential-easy-b0004",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -363,7 +181,7 @@
     "answer_verification": "val=1600"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0009",
+    "question_id": "apprecalc-precalc-exponential-easy-b0005",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -409,7 +227,7 @@
     "answer_verification": "A=1545.00"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0010",
+    "question_id": "apprecalc-precalc-exponential-easy-b0006",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -455,7 +273,7 @@
     "answer_verification": "f(t) = 50(1.05)^t"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0011",
+    "question_id": "apprecalc-precalc-exponential-easy-b0007",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -501,7 +319,7 @@
     "answer_verification": "A=10400.00"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0012",
+    "question_id": "apprecalc-precalc-exponential-easy-b0008",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -547,7 +365,7 @@
     "answer_verification": "A=1620.00"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0013",
+    "question_id": "apprecalc-precalc-exponential-easy-b0009",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -593,7 +411,7 @@
     "answer_verification": "f(t) = 800(3)^t"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0014",
+    "question_id": "apprecalc-precalc-exponential-easy-b0010",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -639,7 +457,7 @@
     "answer_verification": "model 80·3^t"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0015",
+    "question_id": "apprecalc-precalc-exponential-easy-b0011",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -685,7 +503,7 @@
     "answer_verification": "f(0)=50"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0016",
+    "question_id": "apprecalc-precalc-exponential-easy-b0012",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -696,7 +514,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 200(1.12)^t models the mass, in grams, of a substance t hours after it was first measured. What was the initial value?",
+    "prompt": "The function f(t) = 200(1.12)^t models the mass, in grams, of a yeast culture t hours after it was first measured. What was the initial value?",
     "choices": [
       {
         "id": "A",
@@ -731,7 +549,7 @@
     "answer_verification": "f(0)=200"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0017",
+    "question_id": "apprecalc-precalc-exponential-easy-b0013",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -777,7 +595,7 @@
     "answer_verification": "model 8·4^t"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0018",
+    "question_id": "apprecalc-precalc-exponential-easy-b0014",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -823,7 +641,7 @@
     "answer_verification": "A=2160.00"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0019",
+    "question_id": "apprecalc-precalc-exponential-easy-b0015",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -869,7 +687,7 @@
     "answer_verification": "A=1166.40"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0020",
+    "question_id": "apprecalc-precalc-exponential-easy-b0016",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -915,7 +733,7 @@
     "answer_verification": "A=1560.00"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0021",
+    "question_id": "apprecalc-precalc-exponential-easy-b0017",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -961,7 +779,7 @@
     "answer_verification": "A=10404.00"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0022",
+    "question_id": "apprecalc-precalc-exponential-easy-b0018",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1007,7 +825,7 @@
     "answer_verification": "A=2650.00"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0023",
+    "question_id": "apprecalc-precalc-exponential-easy-b0019",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1053,7 +871,7 @@
     "answer_verification": "model 200·4^t"
   },
   {
-    "question_id": "apprecalc-precalc-exponential-easy-b0024",
+    "question_id": "apprecalc-precalc-exponential-easy-b0020",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1097,5 +915,189 @@
       "family:ex_compound"
     ],
     "answer_verification": "A=3060.00"
+  },
+  {
+    "question_id": "apprecalc-precalc-exponential-easy-b0021",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exponential",
+    "lesson_id": "apprecalc-precalc-exponential-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "Zoe deposits $8000 in an account that earns 5% interest, compounded annually. What is the balance, in dollars, after 2 years?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$8,800",
+        "rationale": "Compound interest multiplies each year; it doesn't add the same amount."
+      },
+      {
+        "id": "B",
+        "text": "$20",
+        "rationale": "Multiply by (1 + r), not r."
+      },
+      {
+        "id": "C",
+        "text": "$8,820",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "$800",
+        "rationale": "That is only the interest earned, not the balance."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A = P(1 + r)^t = 8000(1.05)^2 = 8820.00.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "compound",
+      "family:ex_compound"
+    ],
+    "answer_verification": "A=8820.00"
+  },
+  {
+    "question_id": "apprecalc-precalc-exponential-easy-b0022",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exponential",
+    "lesson_id": "apprecalc-precalc-exponential-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "Theo deposits $1200 in an account that earns 5% interest, compounded annually. What is the balance, in dollars, after 2 years?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$1,389.15",
+        "rationale": "That is one year too many."
+      },
+      {
+        "id": "B",
+        "text": "$120",
+        "rationale": "That is only the interest earned, not the balance."
+      },
+      {
+        "id": "C",
+        "text": "$1,323",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "$1,320",
+        "rationale": "Compound interest multiplies each year; it doesn't add the same amount."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A = P(1 + r)^t = 1200(1.05)^2 = 1323.00.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "compound",
+      "family:ex_compound"
+    ],
+    "answer_verification": "A=1323.00"
+  },
+  {
+    "question_id": "apprecalc-precalc-exponential-easy-b0023",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exponential",
+    "lesson_id": "apprecalc-precalc-exponential-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "The function f(t) = 1000(1.05)^t models the mass, in grams, of a yeast culture t hours after it was first measured. What was the initial value?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1102",
+        "rationale": "That is the value after two periods."
+      },
+      {
+        "id": "B",
+        "text": "1050",
+        "rationale": "That is the value after one hour."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "That is the percent rate, not the starting value."
+      },
+      {
+        "id": "D",
+        "text": "1000",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "At t = 0, f(0) = 1000·(1.05)⁰ = 1000.",
+    "estimated_time_seconds": 65,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "interpret",
+      "family:ex_interpret"
+    ],
+    "answer_verification": "f(0)=1000"
+  },
+  {
+    "question_id": "apprecalc-precalc-exponential-easy-b0024",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exponential",
+    "lesson_id": "apprecalc-precalc-exponential-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "Lucas deposits $10000 in an account that earns 4% interest, compounded annually. What is the balance, in dollars, after 2 years?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$800",
+        "rationale": "That is only the interest earned, not the balance."
+      },
+      {
+        "id": "B",
+        "text": "$10,800",
+        "rationale": "Compound interest multiplies each year; it doesn't add the same amount."
+      },
+      {
+        "id": "C",
+        "text": "$11,248.64",
+        "rationale": "That is one year too many."
+      },
+      {
+        "id": "D",
+        "text": "$10,816",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A = P(1 + r)^t = 10000(1.04)^2 = 10816.00.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "compound",
+      "family:ex_compound"
+    ],
+    "answer_verification": "A=10816.00"
   }
 ]

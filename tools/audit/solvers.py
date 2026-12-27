@@ -21,8 +21,10 @@ import math
 import re
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Callable, Dict, List, Optional, Sequence
+from functools import lru_cache
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
+from . import claims
 from .expr import (ExprError, Num, Poly, evaluate, holds, normalize, num_equal, parse,
                    parse_equation, parse_number, solve_linear_system, solve_univariate)
 
@@ -150,6 +152,11 @@ def _math_mask(text: str) -> List[bool]:
 
 def math_runs(text: str) -> List[str]:
     """Maximal math-looking substrings of ``text`` (trimmed)."""
+    return list(_math_runs(text))
+
+
+@lru_cache(maxsize=256)                       # every solver asks for the same prompt
+def _math_runs(text: str) -> Tuple[str, ...]:
     mask = _math_mask(text)
     out, i = [], 0
     while i < len(text):
@@ -165,7 +172,7 @@ def math_runs(text: str) -> List[str]:
         if run:
             out.append(run)
         i = j
-    return out
+    return tuple(out)
 
 
 def relations(text: str) -> List[str]:
@@ -485,6 +492,8 @@ def solve_function(q) -> Optional[Expect]:
         except _ERRORS:
             return None
         a2, a1, a0 = c.get(2, 0), c.get(1, 0), c.get(0, 0)
+        if max(c, default=0) > 2 or re.search(r"\binterval\b", p):
+            return None                       # a cubic, or endpoints to compare: solve_calculus
         if a2 == 0 or (a2 < 0) != (m.group(1) == "maximum"):
             return None
         return Expect.number(a0 - Fraction(a1) ** 2 / (4 * a2) if isinstance(a2, Fraction) else
@@ -940,7 +949,7 @@ def solve_word(q) -> Optional[Expect]:
          lambda a, b: a * b),
         (r"It takes (" + N + r") \w+ (" + N + r") hours to [\w ]+\. Working at the same rate, how many hours would it take (" + N + r") ",
          lambda n, h, m: n * h / m),
-        (r"recipe that serves (" + N + r") people calls for (" + N + r") cups of \w+\. How many cups of \w+ are needed to serve (" + N + r") people",
+        (r"recipe that serves (" + N + r") people calls for (" + N + r") cups? of \w+\. How many cups of \w+ are needed to serve (" + N + r") (?:people|person)",
          lambda a, c, b: c * b / a),
         (r"1 centimeter represents (" + N + r") kilometers\. Two towns are (" + N + r") centimeters apart",
          lambda k, d: k * d),
@@ -1088,7 +1097,168 @@ def solve_sequences_logs(q) -> Optional[Expect]:
     return None
 
 
+# --------------------------------------------------------------------------
+# calculus: the stem's own function, worked out with the claim engine
+
+_AT = r"([−–-]?[\d./]+)"
+_INTERVAL = r"\[\s*(" + _NUM + r")\s*,\s*(" + _NUM + r")\s*\]"
+
+
+def _figure(v, desc: str) -> Expect:
+    """An answer worked out numerically: a choice is right when it states the same
+    number, or its correct rounding."""
+    def pred(text: str) -> Optional[bool]:
+        t = re.split(r"\s+(?=[A-Za-zµ°%])", text.strip().rstrip("."))[0]
+        x = claims.value(t)
+        if x is None:
+            return None
+        if abs(float(x) - float(v)) <= min(1e-6 * max(1.0, abs(float(v))), 0.05):  # e²⁷ − 1 is not e²⁷
+            return True
+        m = re.fullmatch(r"[−-]?\d+\.(\d{2,})", t)
+        return bool(m) and abs(float(x) - float(v)) <= 0.5 * 10 ** -len(m.group(1)) * (1 + 1e-9)
+    e = Expect.predicate(pred, f"{desc} = {_fmt(v)}")
+    e.value = v
+    return e
+
+
+def _neville(f, points: Sequence[float]) -> Optional[float]:
+    """The value at 0 of the polynomial through (h, f(h)); None if it does not settle."""
+    hs, row, last = list(points), [], None
+    for i, h in enumerate(hs):
+        row.append(f(h))
+        for j in range(i - 1, -1, -1):
+            row[j] = row[j + 1] + (row[j + 1] - row[j]) * h / (hs[j] - h)
+        if last is not None and i > 3 and abs(row[0] - last) <= 1e-7 * max(1.0, abs(last)):
+            return row[0]
+        last = row[0]
+    return None
+
+
+def _limit(f, at: str, side: Optional[str]) -> Optional[float]:
+    """The limit of ``f`` as its variable approaches ``at`` ("−∞", "3", ...)."""
+    if "∞" in at:
+        sign = -1 if at[0] in "−-" else 1
+        return _neville(lambda h: f(sign / h), [0.05 / 2 ** k for k in range(9)])
+    c = float(_n(at))
+    ends = {"left": [-1], "right": [1]}.get(side or "", [-1, 1])
+    got = [_neville(lambda h, s=s: f(c + s * h), [0.08 / 2 ** k for k in range(9)]) for s in ends]
+    if None in got or abs(got[0] - got[-1]) > 1e-6 * max(1.0, abs(got[0])):
+        return None
+    return got[0]
+
+
+def _extreme(f: Callable, a: Fraction, b: Fraction, largest: bool, body: Optional[Poly], var: str):
+    """The greatest or least value of f on [a, b]: compare the endpoints with the
+    critical points inside. Without a polynomial of degree 3 or less, by search."""
+    xs: List[Num] = [a, b]
+    if body is not None and body.degree(var) <= 3:
+        slope = Poly({((var, k - 1),) if k > 1 else (): c * k
+                      for k, c in body.coeffs(var).items() if k > 0})
+        if slope.degree(var) > 0:
+            xs += [x for x in solve_univariate(slope, var) if a < x < b]
+    else:
+        lo, step, sign = float(a), float(b - a) / 400, 1 if largest else -1
+        k = max(range(401), key=lambda i: sign * float(f(lo + i * step)))
+        u, v = lo + max(0, k - 1) * step, lo + min(400, k + 1) * step
+        for _ in range(80):
+            m1, m2 = u + (v - u) / 3, v - (v - u) / 3
+            if sign * float(f(m1)) < sign * float(f(m2)):
+                u = m1
+            else:
+                v = m2
+        xs.append((u + v) / 2)
+    return (max if largest else min)((f(x) for x in xs), key=float)
+
+
+def solve_calculus(q) -> Optional[Expect]:
+    p = q.get("prompt") or ""
+    if q.get("stimulus") or not re.search(r"′|″|integral|∫|limit|interval|velocity|dy/dx|region|area", p):
+        return None
+    ctx = claims.context(p)
+
+    def number(text: str, **env):
+        return claims.evaluate(claims.tree(text), ctx, env)
+
+    def fn(name: str):
+        return lambda x: claims.apply(name, x, ctx)
+
+    def integral(f, a, b):
+        return claims.integrate(lambda x: float(f(x)), float(a), float(b))
+
+    m = re.search(r"absolute (maximum|minimum) value of ([a-z])\(([a-z])\) = .+ on the (?:closed )?interval "
+                  + _INTERVAL, p)
+    if m and ctx.known(m.group(2)):
+        a, b = _n(m.group(4)), _n(m.group(5))
+        body = _safe(parse, re.search(r"= (.+?) on the", p).group(1))
+        return _figure(_extreme(fn(m.group(2)), a, b, m.group(1) == "maximum", body, m.group(3)),
+                       f"absolute {m.group(1)} on [{a}, {b}]")
+    m = re.search(r"Let ([a-z])\(x\) be the integral of (.+?) with respect to t from t = " + _AT +
+                  r" to t = x\. What is \1′\(" + _AT + r"\)\?", p)
+    if m:
+        return _figure(number(m.group(2), t=_n(m.group(4))), "integrand at the upper limit")
+    m = re.search(r"(?:what is|value of) ([a-z][′″]*)\(" + _AT + r"\)\?", p, re.I)
+    if m and (ctx.known(m.group(1)) or ctx.points.get(m.group(1)) and ctx.known(m.group(1) + "′")):
+        return _figure(fn(m.group(1))(_n(m.group(2))), f"{m.group(1)}({m.group(2)})")
+    m = re.search(r"value of the integral of (.+?) from x = " + _AT + r" to x = " + _AT + r"\?", p)
+    if m:
+        v = integral(lambda x: number(m.group(1), x=x), _n(m.group(2)), _n(m.group(3)))
+        return None if abs(v) > 1e12 else _figure(v, "integral")    # e⁶⁴ − 1 or e⁶⁴: too close to tell
+    m = re.search(r"(average value|average rate of change) of ([a-z])\([a-z]\) = .+ on the (?:closed )?interval "
+                  + _INTERVAL, p)
+    if m and ctx.known(m.group(2)):
+        f, a, b = fn(m.group(2)), _n(m.group(3)), _n(m.group(4))
+        total = integral(f, a, b) if m.group(1) == "average value" else f(b) - f(a)
+        return _figure(total / (b - a), m.group(1))
+    m = re.search(r"What is the limit of (.+?) as ([a-z]) approaches ([−-]?(?:∞|[\d./]+))"
+                  r"(?: from the (left|right))?\?", p)
+    if m and "f(" not in m.group(1):
+        v = _limit(lambda x: float(number(m.group(1), **{m.group(2): x})), m.group(3), m.group(4))
+        return None if v is None else _figure(round(v, 7), "limit")
+    m = re.search(r"differential equation dy/dx = (.+?)\. What is the slope of the segment at the point "
+                  r"\((" + _NUM + r"), (" + _NUM + r")\)", p)
+    if m:
+        return _figure(number(m.group(1), x=_n(m.group(2)), y=_n(m.group(3))), "slope at the point")
+    if re.search(r"with velocity v\(t\)", p) and ctx.known("v"):
+        m = re.search(r"displacement from t = " + _AT + r" to t = " + _AT + r"\?", p)
+        if m:
+            return _figure(integral(fn("v"), _n(m.group(1)), _n(m.group(2))), "displacement")
+        m = re.search(r"acceleration at (?:time )?t = " + _AT + r"\?", p)
+        if m:
+            return _figure(fn("v′")(_n(m.group(1))), "acceleration")
+    if re.search(r"with position x\(t\)", p) and ctx.known("x"):
+        m = re.search(r"(velocity|acceleration) at (?:time )?t = " + _AT + r"\?", p)
+        if m:
+            return _figure(fn("x′" if m.group(1) == "velocity" else "x″")(_n(m.group(2))), m.group(1))
+    m = re.search(r"area of the region (?:enclosed|bounded) by y = ([^,]+?) and y = ([^,]+?)\?", p)
+    if m:
+        gap = parse(m.group(1)) - parse(m.group(2))
+        roots = solve_univariate(gap, "x")
+        if len(roots) == 2:
+            return _figure(abs(integral(lambda x: gap.subs({"x": Poly.const(x)}).value(), *roots)), "area")
+    m = re.search(r"area of the region (?:enclosed|bounded) by y = ([^,]+?), the x-axis, x = " + _AT +
+                  r" and x = " + _AT + r"\?", p)
+    if m:
+        area = integral(lambda x: abs(number(m.group(1), x=x)), _n(m.group(2)), _n(m.group(3)))
+        return _figure(round(area, 7), "area")
+    return None
+
+
+def all_answers(q) -> Optional[List[Num]]:
+    """Every right answer to a stem that asks for one of several, or None."""
+    p = q.get("prompt") or ""
+    m = re.search(r"one solution to the equation (.+?)\?", p)
+    if m:
+        poly = _safe(parse_equation, m.group(1))
+        return None if poly is None else _safe(solve_univariate, poly)
+    m = re.search(r"one integer value of ([a-z]) that satisfies both (.+?) and (.+?)\?", p)
+    if m:
+        return _safe(lambda: [Fraction(n) for n in range(-500, 501)
+                              if all(holds(m.group(k), {m.group(1): Fraction(n)}) for k in (2, 3))])
+    return None
+
+
 SOLVERS = [
+    solve_calculus,
     solve_function,
     solve_system,
     solve_lines,

@@ -1,32 +1,46 @@
 #!/usr/bin/env python3
-"""Deterministic answer-key checks over every question in the shipped bundles.
+"""Deterministic answer-key checks over every question in the shipped bundles, and
+over the arithmetic in the teaching screens and the free-response tasks.
 
 Usage (from the repo root)::
 
-    python tools/audit/automated_checks.py                 # both exams, summary
+    python tools/audit/automated_checks.py                 # every enabled exam, summary
     python tools/audit/automated_checks.py --exam sat --examples 5
-    python tools/audit/automated_checks.py --exam apchem   # any other bundle by id
     python tools/audit/automated_checks.py --json out.json # full machine report
-    python tools/audit/automated_checks.py --strict        # exit 1 on any failure
+    python tools/audit/automated_checks.py --strict        # exit 1 on any failure (CI)
 
 Checks (each question gets every check that applies to it):
 
 ``structure``       exactly one correct choice; its id is among the choices;
-                    ids unique. Grid-ins: answer value numeric, every accepted
-                    form parses and equals the value.
+                    ids unique. Typed answers: the value is numeric, every
+                    accepted form parses and equals it, no listed mistake does.
 ``choices``         choice texts unique after normalisation, and no two
                     numeric choices with the same value (two right answers).
 ``rationale``       a wrong choice's rationale must not start "Correct"; the
                     keyed choice's must not start "Incorrect"/"Wrong".
-``arithmetic``      every pure-arithmetic "a = b" claim in the explanation
-                    and answer_verification is true (display rounding allowed).
+``arithmetic``      every "a = b" or "a ≈ b" in the explanation, the
+                    rationales and answer_verification that can be worked out is true
+                    (tools/audit/claims.py): plain arithmetic, units, ratios,
+                    values of a function the prompt defines, definite integrals.
+                    A printed figure must be the correct rounding of the true one.
+``solutions``       an equation the prompt or the explanation writes down is
+                    solved by a value the explanation gives its unknown.
 ``final_value``     the explanation's final stated value equals the keyed
-                    answer when both are numbers.
+                    answer when both are numbers; a key with a unit ("25 m/s")
+                    is a figure that the explanation states or works out.
 ``verification``    answer_verification agrees with the key ("val=13",
-                    "3x + 26 = 50 at x=8", ...).
+                    "3x + 26 = 50 at x=8", "9π/8", the text of a choice).
 ``resolve``         an independent re-solve of the stem (tools/audit/solvers.py)
-                    agrees with the key and no other choice is also right.
+                    agrees with the key and no other choice is also right; a
+                    question with several right answers accepts all of them.
 ``dup_distractors`` (warning only) two wrong choices with the same value.
+
+Teaching screens and free-response tasks (their prompts, model answers, rubric rows and
+tips) are read by tools/audit/prose.py, reported under their own heading, and count in
+``--strict`` like a question.
+
+The report counts, for each exam, the signs of equality the texts hold and the
+claims that could be worked out, so that a check that goes blind shows.
 
 Results are grouped by exam and generator family (the ``family:<name>`` tag;
 authored items without one are grouped as ``(authored)``).
@@ -35,24 +49,27 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
+from functools import lru_cache
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from audit import solvers  # type: ignore  # noqa: E402
-    from audit.expr import ExprError, evaluate, holds, num_equal, parse_number  # type: ignore  # noqa: E402
+    from audit import claims, prose, solvers  # type: ignore  # noqa: E402
+    from audit.expr import ExprError, holds, num_equal, parse_number  # type: ignore  # noqa: E402
 else:
-    from . import solvers
-    from .expr import ExprError, evaluate, holds, num_equal, parse_number
+    from . import claims, prose, solvers
+    from .expr import ExprError, holds, num_equal, parse_number
+import exam_files  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLE_DIR = ROOT / "assets" / "content"
-EXAMS = ("sat", "act")
-CHECKS = ("structure", "choices", "rationale", "arithmetic", "final_value",
+CHECKS = ("structure", "choices", "rationale", "arithmetic", "solutions", "final_value",
           "verification", "resolve", "dup_distractors")
 # Item-quality findings that don't make the key wrong: reported, but they don't
 # count a question as failed.
@@ -116,12 +133,20 @@ def check_structure(q: dict):
         if not acc:
             return "no accepted answer forms"
         tol = max(float(ans.get("tolerance") or 0), 1e-6)
-        for a in acc:
+        # "What is one solution ...": every right value is accepted, and the first is `value`
+        several = "several-answers" in (q.get("tags") or [])
+        for i, a in enumerate(acc):
             av = parse_number(a)
             if av is None:
                 return f"accepted form {a!r} does not parse"
+            if several and i:
+                continue
             if abs(float(av) - float(v)) > tol * max(1.0, abs(float(v))):
                 return f"accepted form {a!r} != value {v}"
+        right = [parse_number(a) for a in acc]
+        for slip in ans.get("mistakes") or []:
+            if any(num_equal(a, slip["value"]) for a in right):
+                return f"{slip['value']} is listed as a mistake and accepted as an answer"
         return PASS
     choices = q.get("choices") or []
     ids = [c.get("id") for c in choices]
@@ -212,105 +237,74 @@ def check_rationale(q: dict):
 
 # ---- arithmetic claims ----------------------------------------------------
 
-_ARITH = set("0123456789 +-−–×·÷/*^()|.%²³√π⅓½")
-_LEAD_OK = set("0123456789(|√π−-⅓½.")
+
+class Work(NamedTuple):
+    """The claims of one question, worked out once for the checks that use them."""
+    judged: Tuple[Tuple[str, claims.Claim, Optional[bool]], ...]   # (where, claim, verdict)
+    solved: Tuple[Tuple[claims.Claim, bool], ...]                  # (equation, solved?)
+    signs: int                                                     # = and ≈ seen
 
 
-# Words that may directly precede a complete arithmetic left-hand side
-# ("from 61 − 9 = 52", "total 12 × 4 = 48"). Any other word might be an
-# operator the scan can't see ("log 10", "mod 8", "least 11").
-_PROSE_BEFORE = {"from", "to", "is", "are", "so", "then", "gives", "giving", "equals", "total",
-                 "totals", "area", "perimeter", "volume", "sum", "product", "difference",
-                 "and", "compute", "computes", "becomes", "makes", "yields", "get", "gets"}
+@lru_cache(maxsize=4)
+def _work(prompt: str, explanation: str, verification: str, rationales: Tuple[Tuple[str, str], ...],
+          given: str) -> Work:
+    ctx = claims.context(prompt, given)
+    judged, signs = [], 0
+    for where, text in (("explanation", explanation), ("answer_verification", verification)):
+        found, n = claims.judge_text(text, ctx)
+        judged += [(where, c, ok) for c, ok in found]
+        signs += n
+    asked = claims.read_claims(prompt)[0]
+    solved = []
+    for part in ("explanation", "answer_verification"):      # each with the values it gives itself
+        for c, ok in claims.solutions([c for where, c, _ in judged if where == part], asked, ctx):
+            if not any(c is seen and ok == was for seen, was in solved):
+                solved.append((c, ok))
+    for choice, text in rationales:           # what a wrong answer does is told in true arithmetic
+        found, n = claims.judge_text(text, claims.context(prompt, given))
+        judged += [(f"rationale {choice}", c, ok) for c, ok in found]
+        signs += n
+    return Work(tuple(judged), tuple(solved), signs)
 
 
-def _prep(text: str) -> str:
-    s = text.replace("$", "")
-    s = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", s)
-    s = re.sub(r"\.(?!\d)|(?<!\d)\.", ";", s)  # sentence periods are not decimals
-    s = re.sub(r"(\d%|\d/\d+|\))\s+of\s+(?=[\d(−-])", r"\1 × ", s)  # "5% of 405", not "47 of 137"
-    return s
+def work(q: dict) -> Work:
+    table = (q.get("stimulus") or {}).get("table") if isinstance(q.get("stimulus"), dict) else None
+    cells = " ".join(str(c) for row in (table or {}).get("rows") or [] for c in row)
+    notes = [(str(c.get("id")), str(c.get("rationale") or "")) for c in q.get("choices") or []]
+    if isinstance(q.get("answer"), dict):     # what a typed wrong answer is told
+        notes += [(str(s.get("value")), str(s.get("note") or "")) for s in q["answer"].get("mistakes") or []]
+    rationales = tuple(n for n in notes if re.search("[=≈]", n[1]))
+    return _work(str(q.get("prompt") or ""), str(q.get("explanation") or ""),
+                 str(q.get("answer_verification") or ""), rationales, cells)
 
 
 def arith_claims(text: str) -> List[Tuple[str, str]]:
-    """Pure-arithmetic ``lhs = rhs`` pairs stated in prose (no variables)."""
-    s = _prep(text)
-    out = []
-    for m in re.finditer(r"(?<![<>!=≠≤≥])=(?!=)", s):
-        i = m.start()
-        j = i
-        while j > 0 and s[j - 1] in _ARITH:
-            j -= 1
-        k = i + 1
-        while k < len(s) and s[k] in _ARITH:
-            k += 1
-        left, right = s[j:i], s[i + 1:k]
-        ls, rs = left.strip(), right.strip()
-        if not ls or not rs or not re.search(r"\d", ls) or not re.search(r"\d", rs):
-            continue
-        stop_l = s[j - 1] if j > 0 else ""
-        stop_r = s[k] if k < len(s) else ""
-        if stop_l and (stop_l.isalnum() or stop_l in "_′'"):
-            if not left.startswith(" ") or ls[0] in "+-−–×·÷/*^%)":
-                continue  # glued to, or continuing, a variable ("f(3) = ", "2x − 5 = ")
-            word = re.search(r"([A-Za-z]+)$", s[:j].rstrip())
-            if not word or word.group(1).lower() not in _PROSE_BEFORE:
-                continue  # "log 10 = …", "least 11 = …", "mod 8 = …": the word is math
-        if (stop_l == ":" and j > 1 and s[j - 2].isdigit()) or \
-                (stop_r == ":" and k + 1 < len(s) and s[k + 1].isdigit()):
-            continue  # ratios "42:22 = 21:11"
-        if stop_r == "°" and "π" in ls:
-            continue  # "7π/6 = 210°" is a unit conversion
-        if ls[0] not in _LEAD_OK:
-            continue
-        if stop_r and (stop_r.isalnum() or stop_r in "_′'") and not right.endswith(" "):
-            continue  # "= 6x", "= 15i"
-        if rs[-1] in "+-−–×·÷/*^(":
-            continue
-        out.append((ls, rs))
-    return out
-
-
-def _decimals(s: str) -> Optional[int]:
-    m = re.fullmatch(r"−?-?\d+\.(\d+)%?", s.strip())
-    return len(m.group(1)) if m else None
-
-
-def claim_holds(lhs: str, rhs: str) -> Optional[bool]:
-    try:
-        a, b = evaluate(lhs), evaluate(rhs)
-    except _ERRORS:
-        return None
-    if num_equal(a, b):
-        return True
-    # "450/900 × 100 = 50%": the % is a label on a number already scaled by 100
-    if rhs.endswith("%") and num_equal(a, b * 100) or lhs.endswith("%") and num_equal(a * 100, b):
-        return True
-    for side, other in ((rhs, a), (lhs, b)):
-        d = _decimals(side)
-        if d is not None:
-            shown = float(evaluate(side))
-            if abs(float(other) - shown) <= 10 ** (-d) * 1.0000001:
-                return True  # display rounding / truncation
-    if re.search(r"[√π]", lhs + rhs) and abs(float(a) - float(b)) < 0.05 * max(1, abs(float(a))):
-        return True if re.search(r"\.\d", lhs + rhs) else None
-    return False
+    """Pure-arithmetic ``lhs = rhs`` pairs stated in prose (no variables), written so
+    that :func:`expr.evaluate` reads them: no thousands commas, no unit at the end,
+    "of" as ×. A sum with units inside it is left out."""
+    def bare(side: str) -> str:
+        side = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", side)
+        side = re.sub(r"(?<=[%)\d])\s+of\s+", " × ", side)
+        return re.sub(r"(?<=[\d)%²³]) *[A-Za-zµ°][^=]*$", "", side)
+    pairs = [(bare(c.lhs), bare(c.rhs)) for c in claims.read_claims(text)[0] if claims.plain(c)]
+    return [p for p in pairs if not re.search(r"[A-Za-zµ°±]", p[0] + p[1])]
 
 
 def check_arithmetic(q: dict):
-    texts = [("explanation", q.get("explanation") or "")]
-    if q.get("answer_verification"):
-        texts.append(("answer_verification", q["answer_verification"]))
-    any_claim = False
-    for where, text in texts:
-        for lhs, rhs in arith_claims(text):
-            ok = claim_holds(lhs, rhs)
-            if ok is None:
-                continue
-            any_claim = True
-            if not ok:
-                return f"{where} claims {lhs} = {rhs}"
-    return PASS if any_claim else SKIP
+    judged = [(where, c, ok) for where, c, ok in work(q).judged if ok is not None]
+    for where, c, ok in judged:
+        if not ok:
+            return f"{where} claims {c.lhs} {c.rel} {c.rhs}"
+    return PASS if judged else SKIP
+
+
+def check_solutions(q: dict):
+    solved = work(q).solved
+    for c, ok in solved:
+        if not ok:
+            return f"{c.lhs} = {c.rhs} solves none of the equations" if claims.is_value(c) else \
+                f"no value the explanation gives solves {c.lhs} {c.rel} {c.rhs}"
+    return PASS if solved else SKIP
 
 
 # ---- final stated value ---------------------------------------------------
@@ -358,13 +352,52 @@ def stated_values(expl: str) -> list:
     return out
 
 
+_FIGURE = re.compile(r"[−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?")
+
+
+def check_quantity_stated(q: dict):
+    """A key that is one quantity with a unit ("25 m/s", "35.6 kJ absorbed"): the
+    figure must be in the explanation, or be what one of its claims comes to. A
+    rounding of it will do, and so will its size alone ("a decrease of 5 m")."""
+    key = str(keyed_text(q) or "").replace("$", "").strip()
+    found = _FIGURE.findall(key)
+    if q.get("question_type") == "student_produced" or len(found) != 1 or not key.startswith(found[0]) \
+            or not any(ok for where, _, ok in work(q).judged if where == "explanation"):
+        return SKIP
+    kv = claims.value(re.split(r"\s+(?=[A-Za-zµ°(%])", key)[0])
+    if kv is None:
+        return SKIP
+    kv = abs(float(kv))
+
+    def places(fig: str) -> int:
+        return len(fig.split(".")[1]) if "." in fig else 0
+
+    def same(v: float, fig: Optional[str]) -> bool:
+        if abs(v - kv) <= 1e-6 * max(1.0, kv):
+            return True
+        unit = max(10.0 ** -places(found[0]), 10.0 ** -places(fig) if fig else 0.0)
+        return "." in found[0] + (fig or "") and abs(v - kv) <= 0.5 * unit * (1 + 1e-9)
+
+    text = (q.get("explanation") or "").replace("$", "")
+    if any(same(abs(float(fig.replace(",", "").replace("−", "-"))), fig) for fig in _FIGURE.findall(text)):
+        return PASS
+    for where, c, _ in work(q).judged:
+        if where != "explanation":
+            continue
+        for side in (c.left, c.right):
+            v = claims.number(side)
+            if v is not None and same(abs(float(v)), None):
+                return PASS
+    return f"the key is {key!r}, a figure the explanation never comes to"
+
+
 def check_final_value(q: dict):
     """The explanation must land on the key. When its last stated value is a
     different number, the key must at least be stated as a result somewhere
     (explanations often go on to the other coordinate, the other root, ...)."""
     kv = keyed_value(q)
     if kv is None:
-        return SKIP
+        return check_quantity_stated(q)
     expl = q.get("explanation") or ""
     fv = final_value(expl)
     if fv is None:
@@ -410,11 +443,33 @@ def matches_key(q, value, kv) -> bool:
 _VAL_KEYS = ("val",)
 
 
+def _named_choice(q: dict, text: str) -> Optional[str]:
+    """The one choice whose text is ``text``."""
+    hits = [c.get("id") for c in q.get("choices") or [] if _norm_choice(c.get("text", "")) == _norm_choice(text)]
+    return hits[0] if len(hits) == 1 else None
+
+
 def check_verification(q: dict):
     v = (q.get("answer_verification") or "").strip()
     if not v:
         return SKIP
+    named = _named_choice(q, v)
+    if named is not None:
+        return PASS if named == q.get("correct_choice") else \
+            f"verification {v!r} is choice {named} but key is {q.get('correct_choice')}"
     kv = keyed_value(q)
+    if kv is not None and "=" not in v:
+        x = parse_number(v)
+        if x is not None:
+            key = str(keyed_text(q))
+            if matches_key(q, x, kv) or claims.judge_text(f"{v} ≈ {key}")[0][:1] and \
+                    claims.judge_text(f"{v} ≈ {key}")[0][0][1]:      # "6/61" for a key of 10%
+                return PASS
+            if v == f"{key}π" and re.search(r"\b[a-z]π", str(q.get("prompt"))):
+                return PASS                   # "can be written as kπ. What is k?"
+            if v.startswith(key + "/"):
+                return SKIP                   # "174/6": the key, shown to be divisible
+            return f"verification {v!r} but key is {key!r}"
     m = re.fullmatch(r"(.+?=.+?) at ([a-z])=(" + _VAL + r")", v) or \
         re.fullmatch(r"([a-z])=(" + _VAL + r") (?:satisfies|in) (.+)", v)
     if m:
@@ -447,7 +502,22 @@ def check_verification(q: dict):
 # ---- independent re-solve -------------------------------------------------
 
 
+def check_several(q: dict):
+    """"What is one solution ...?": the accepted answers are all the right ones."""
+    want = solvers.all_answers(q)
+    if want is None:
+        return SKIP
+    have = [parse_number(a) for a in (q.get("answer") or {}).get("accepted") or []]
+    extra = [a for a in have if not any(num_equal(a, w) for w in want)]
+    missing = [w for w in want if not any(num_equal(a, w) for a in have)]
+    if extra or missing:
+        return f"accepted {[solvers._fmt(a) for a in have]}, right are {[solvers._fmt(w) for w in want]}"
+    return PASS
+
+
 def check_resolve(q: dict):
+    if "several-answers" in (q.get("tags") or []):
+        return check_several(q)
     exp = solvers.expectation(q)
     if exp is None:
         return SKIP
@@ -464,6 +534,7 @@ CHECK_FNS = {
     "choices": check_choices,
     "rationale": check_rationale,
     "arithmetic": check_arithmetic,
+    "solutions": check_solutions,
     "final_value": check_final_value,
     "verification": check_verification,
     "resolve": check_resolve,
@@ -487,68 +558,162 @@ def run_checks(q: dict) -> Dict[str, object]:
 # report
 
 
+def enabled_exams(bundle_dir: Path = BUNDLE_DIR) -> Tuple[str, ...]:
+    """The exams the app offers (``exams.json``)."""
+    return tuple(json.loads((bundle_dir / "exams.json").read_text(encoding="utf-8"))["enabled"])
+
+
+def load_bundle(exam: str, bundle_dir: Path = BUNDLE_DIR) -> dict:
+    """Everything the app ships for an exam."""
+    return exam_files.load(exam, bundle_dir)
+
+
 def load_questions(exam: str, bundle_dir: Path = BUNDLE_DIR) -> List[dict]:
-    data = json.loads((bundle_dir / f"{exam}.bundle.json").read_text())
-    return data["questions"]
+    return load_bundle(exam, bundle_dir)["questions"]
 
 
-def audit(exams=EXAMS, bundle_dir: Path = BUNDLE_DIR, examples: int = 3,
-          questions_by_exam: Optional[Dict[str, List[dict]]] = None) -> dict:
+COUNTS = ("questions", "failed", "signs", "claims", "equations", "resolved")
+
+
+def _audit_exam(exam: str, questions: Sequence[dict], examples: int) -> Tuple[Dict[str, dict], Dict[str, int]]:
+    """({family: tallies}, {count: number}) for some questions of one exam."""
+    fams: Dict[str, dict] = {}
+    counts = dict.fromkeys(COUNTS, 0)
+    for q in questions:
+        name = family(q)
+        f = fams.setdefault(name, {"exam": exam, "family": name, "domain": q.get("domain"),
+                                   "checked": 0, "failed": 0,
+                                   "by_check": {c: {"applied": 0, "failed": 0} for c in CHECKS},
+                                   "warnings": 0, "examples": [], "warning_examples": []})
+        f["checked"] += 1
+        res = run_checks(q)
+        w = work(q)
+        counts["questions"] += 1
+        counts["signs"] += w.signs
+        counts["claims"] += sum(ok is not None for _, _, ok in w.judged)
+        counts["equations"] += len(w.solved)
+        counts["resolved"] += res.get("resolve", SKIP) != SKIP
+        failed = False
+        for c in CHECKS:
+            r = res.get(c, SKIP)
+            if r == SKIP:
+                continue
+            f["by_check"][c]["applied"] += 1
+            if r == PASS:
+                continue
+            f["by_check"][c]["failed"] += 1
+            found = {"question_id": q.get("question_id"), "check": c, "message": r}
+            if c in WARN_CHECKS:
+                f["warnings"] += 1
+                if len(f["warning_examples"]) < examples:
+                    f["warning_examples"].append(found)
+                continue
+            failed = True
+            if len(f["examples"]) < examples:
+                f["examples"].append(found)
+        f["failed"] += failed
+        counts["failed"] += failed
+    return fams, counts
+
+
+def _audit_part(exam: str, bundle_dir: Path, examples: int, part: int, parts: int):
+    """One process's share: every ``parts``-th question of an exam. The first share has
+    the teaching screens and the tasks as well."""
+    bundle = load_bundle(exam, bundle_dir)
+    return (exam, *_audit_exam(exam, bundle["questions"][part::parts], examples),
+            None if part else prose.audit(bundle))
+
+
+# Bundles are split into shares of about this size, so that the SAT does not keep
+# one core busy after the others have finished.
+_SHARE_BYTES = 6_000_000
+
+
+def audit(exams: Optional[Sequence[str]] = None, bundle_dir: Path = BUNDLE_DIR, examples: int = 3,
+          questions_by_exam: Optional[Dict[str, List[dict]]] = None, jobs: int = 1) -> dict:
+    """The report on ``exams`` (default: every enabled one), on ``jobs`` processes."""
+    exams = tuple(exams) if exams else enabled_exams(bundle_dir)
+    given = questions_by_exam or {}
+    results = [(e, *_audit_exam(e, given[e], examples), None) for e in exams if e in given]
+    shares = []
+    for e in exams:
+        if e not in given:
+            size = sum(p.stat().st_size for p in bundle_dir.glob(f"{e}.*.json"))
+            parts = 1 if jobs <= 1 else max(1, min(2 * jobs, round(size / _SHARE_BYTES)))
+            shares += [(size / parts, (e, bundle_dir, examples, k, parts)) for k in range(parts)]
+    shares.sort(key=lambda s: -s[0])          # the largest first
+    if jobs <= 1:
+        results += [_audit_part(*args) for _, args in shares]
+    else:
+        with ProcessPoolExecutor(jobs) as pool:
+            results += [f.result() for f in [pool.submit(_audit_part, *args) for _, args in shares]]
+
     fams: Dict[Tuple[str, str], dict] = {}
+    by_exam = {e: dict.fromkeys(COUNTS, 0) for e in exams}
     totals = {c: {"applied": 0, "failed": 0} for c in CHECKS}
-    for exam in exams:
-        qs = (questions_by_exam or {}).get(exam) or load_questions(exam, bundle_dir)
-        for q in qs:
-            key = (exam, family(q))
-            f = fams.setdefault(key, {"exam": exam, "family": key[1], "domain": q.get("domain"),
-                                      "checked": 0, "failed": 0,
-                                      "by_check": {c: {"applied": 0, "failed": 0} for c in CHECKS},
-                                      "warnings": 0, "examples": [], "warning_examples": []})
-            f["checked"] += 1
-            res = run_checks(q)
-            failed = False
-            for c in CHECKS:
-                r = res.get(c, SKIP)
-                if r == SKIP:
-                    continue
-                f["by_check"][c]["applied"] += 1
-                totals[c]["applied"] += 1
-                if r != PASS:
-                    if c in WARN_CHECKS:
-                        f["warnings"] += 1
-                        totals[c]["failed"] += 1
-                        if len(f["warning_examples"]) < examples:
-                            f["warning_examples"].append({"question_id": q.get("question_id"),
-                                                          "check": c, "message": r})
-                        continue
-                    failed = True
-                    f["by_check"][c]["failed"] += 1
-                    totals[c]["failed"] += 1
-                    if len(f["examples"]) < examples:
-                        f["examples"].append({"question_id": q.get("question_id"), "check": c,
-                                              "message": r})
-            if failed:
-                f["failed"] += 1
+    texts: Dict[str, dict] = {}
+    for exam, part_fams, counts, part_texts in results:
+        if part_texts is not None:
+            texts[exam] = part_texts
+        for k, n in counts.items():
+            by_exam[exam][k] += n
+        for name, f in part_fams.items():
+            for c, t in f["by_check"].items():
+                totals[c]["applied"] += t["applied"]
+                totals[c]["failed"] += t["failed"]
+            into = fams.setdefault((exam, name), f)
+            if into is f:
+                continue
+            for k in ("checked", "failed", "warnings"):
+                into[k] += f[k]
+            for c, t in f["by_check"].items():
+                into["by_check"][c]["applied"] += t["applied"]
+                into["by_check"][c]["failed"] += t["failed"]
+            for k in ("examples", "warning_examples"):
+                into[k] = sorted(into[k] + f[k], key=lambda x: str(x["question_id"]))[:examples]
     fam_list = sorted(fams.values(), key=lambda f: (-f["failed"], f["exam"], f["family"]))
     return {
         "questions": sum(f["checked"] for f in fam_list),
         "failed_questions": sum(f["failed"] for f in fam_list),
+        "exams": by_exam,
         "checks": totals,
         "families": fam_list,
+        "texts": {e: texts[e] for e in exams if e in texts},
+        "failed_texts": sum(t["failed"] for kinds in texts.values() for t in kinds.values()),
     }
+
+
+def _format_texts(rep: dict) -> List[str]:
+    """Teaching screens and free-response tasks."""
+    lines = ["", f"Teaching screens and free-response tasks: {rep['failed_texts']} claims fail.",
+             f"  {'exam':<11}{'':<8}" + "".join(f"{c:>10}" for c in prose.COUNTS)]
+    for e, kinds in rep["texts"].items():
+        for kind, t in kinds.items():
+            if t["texts"]:
+                lines.append(f"  {e:<11}{kind:<8}" + "".join(f"{t[c]:>10}" for c in prose.COUNTS))
+    for kinds in rep["texts"].values():
+        for t in kinds.values():
+            lines += [f"      [text] {f['where']}: {f['message']}" for f in t["failures"]]
+    return lines
 
 
 def format_report(rep: dict, show_all: bool = False) -> str:
     lines = [f"Audited {rep['questions']} questions; {rep['failed_questions']} failed at least one check.",
-             "", "Per check (applied / failed):"]
+             "", "Per exam ('claims': = and ≈ signs whose two sides could be worked out):",
+             f"  {'exam':<11}" + "".join(f"{c:>10}" for c in COUNTS)]
+    for e, counts in rep["exams"].items():
+        lines.append(f"  {e:<11}" + "".join(f"{counts[c]:>10}" for c in COUNTS))
+    lines += ["", "Per check (applied / failed):"]
     for c, t in rep["checks"].items():
-        lines.append(f"  {c:<13} {t['applied']:>6} / {t['failed']}")
+        lines.append(f"  {c:<15} {t['applied']:>6} / {t['failed']}")
     failing = [f for f in rep["families"] if f["failed"]]
     lines += ["", f"Families with failures: {len(failing)} of {len(rep['families'])}"]
     for f in failing:
         lines.append(f"  {f['exam']}:{f['family']}  checked {f['checked']}, failed {f['failed']}")
         for ex in f["examples"]:
             lines.append(f"      [{ex['check']}] {ex['question_id']}: {ex['message']}")
+    if rep["texts"]:
+        lines += _format_texts(rep)
     warned = [f for f in rep["families"] if f["warnings"]]
     lines += ["", f"Families with warnings: {len(warned)}"]
     for f in sorted(warned, key=lambda f: -f["warnings"]):
@@ -565,23 +730,21 @@ def format_report(rep: dict, show_all: bool = False) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    # The default run covers the SAT and ACT, which the stem solvers were
-    # written for. Any other bundle (the AP courses) can be named explicitly;
-    # there the structural, rationale and arithmetic checks are the useful
-    # ones, and calculus notation such as "f(3) = ..." trips the claim parser.
     ap.add_argument("--exam", action="append",
-                    help="bundle id; repeatable (default: sat and act)")
+                    help="bundle id; repeatable (default: every exam enabled in exams.json)")
     ap.add_argument("--bundle-dir", type=Path, default=BUNDLE_DIR)
     ap.add_argument("--examples", type=int, default=3, help="examples kept per family")
     ap.add_argument("--json", type=Path, help="write the full report as JSON here")
     ap.add_argument("--all", action="store_true", help="also list every family")
     ap.add_argument("--strict", action="store_true", help="exit 1 if anything fails")
+    ap.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 1, help="processes (default: one per core)")
     args = ap.parse_args(argv)
-    rep = audit(tuple(args.exam or EXAMS), args.bundle_dir, args.examples)
+    rep = audit(args.exam, args.bundle_dir, args.examples, jobs=args.jobs)
     print(format_report(rep, args.all))
     if args.json:
-        args.json.write_text(json.dumps(rep, indent=1))
-    return 1 if args.strict and rep["failed_questions"] else 0
+        args.json.write_text(json.dumps(rep, indent=1), encoding="utf-8")
+    failed = rep["failed_questions"] or rep["failed_texts"] or not rep["questions"]
+    return 1 if args.strict and failed else 0
 
 
 if __name__ == "__main__":

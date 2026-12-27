@@ -1,9 +1,10 @@
 """Further AP Precalculus families and the course's topic-level skills."""
 from __future__ import annotations
 
-from .ap_core import F, m, nz, num, pi, poly, sg, sup, table, table_of, text
+from .ap_core import F, coef, m, nz, num, pi, poly, sg, sup, table, table_of, text
 from . import precalc_gen as _p, precalc_graphs as _pg
 from .calc_topics import lim_vertical
+from .util import joined
 
 
 # --------------------------------------------------------------------------- Unit 1
@@ -43,7 +44,7 @@ def pm_end_behavior(rng, d):
     """End behavior, multiplicity and complex zeros of polynomials."""
     lead, n = nz(rng, -6, 6), rng.randint(2, 7)
     rest = [nz(rng, -9, 9) for _ in range(2)]
-    f = f"{m(lead) if abs(lead) != 1 else ('−' if lead < 0 else '')}x{sup(n)} {sg(rest[0])}x {sg(rest[1])}"
+    f = joined(coef(lead, 'x' + sup(n)), coef(rest[0], 'x'), m(rest[1]))
     up_right = lead > 0
     up_left = up_right if n % 2 == 0 else not up_right
     if d == "easy":
@@ -54,7 +55,7 @@ def pm_end_behavior(rng, d):
                      ("0", "A polynomial of degree 1 or more is unbounded at both ends."),
                      (m(lead), "The leading coefficient is not a limit of the function.")],
                     sub="end_behavior", tags=["polynomials", "end-behavior"],
-                    why=f"For large |x| the term {m(lead) if abs(lead) != 1 else ('−' if lead < 0 else '')}x{sup(n)} dominates. "
+                    why=f"For large |x| the term {coef(lead, 'x' + sup(n))} dominates. "
                         f"Its degree is {'even' if n % 2 == 0 else 'odd'} and its coefficient is "
                         f"{'positive' if lead > 0 else 'negative'}, so f(x) approaches {ans}.")
     if d == "medium":
@@ -83,12 +84,12 @@ def pm_end_behavior(rng, d):
     re, im, k = nz(rng, -5, 5), rng.randint(1, 6), rng.randint(1, 3)
     reals = rng.sample(range(-6, 7), k)
     deg = 2 + k
-    return num(rng, f"A polynomial with real coefficients has zeros {m(re)} + {im}i and "
+    return num(rng, f"A polynomial with real coefficients has zeros {m(re)} + {coef(im, 'i')} and "
                     f"{', '.join(m(r) for r in reals)}. What is the least possible degree of the polynomial?", deg,
                [(deg - 1, "Non-real zeros of a real polynomial come in conjugate pairs."), (deg + 1, "Only the non-real zero brings a partner."),
                 (2 * (k + 1), "Real zeros do not need partners.")],
                sub="complex_zeros", tags=["polynomials", "zeros", "complex"], fmt=lambda v: str(int(v)),
-               why=f"The conjugate {m(re)} − {im}i must also be a zero. With {k} real zero{'s' if k > 1 else ''}, the "
+               why=f"The conjugate {m(re)} − {coef(im, 'i')} must also be a zero. With {k} real zero{'s' if k > 1 else ''}, the "
                    f"degree is at least {deg}.")
 
 
@@ -120,7 +121,7 @@ def xm_equations(rng, d):
                 (F(base ** k + a, 2), "The logs combine into a product, x(x − " + str(a) + "), not a sum."),
                 (base ** k, "Combine the logarithms before converting.")],
                sub="logarithmic_equations", tags=["logarithms", "equations"],
-               why=f"{lg}(x(x − {a})) = {k} gives x² − {a}x − {base ** k} = 0, so x = {x0} or x = {m(a - x0)}. Only "
+               why=f"{lg}(x(x − {a})) = {k} gives x² − {coef(a, 'x')} − {base ** k} = 0, so x = {x0} or x = {m(a - x0)}. Only "
                    f"x = {x0} makes both logarithms defined.")
 
 
@@ -188,7 +189,7 @@ def xm_semilog(rng, d):
                         "linear on a semi-log plot.")
     c, slope, k = rng.choice([(1, 0.5, 2), (2, 0.5, 2), (1, 1, 1), (2, 1, 2), (3, 0.5, 4), (1, 0.25, 4), (2, 2, 1), (0, 1, 2),
                               (1, 0.5, 4), (3, 1, 1), (2, 0.25, 8), (0, 0.5, 6)])
-    line = f"log₁₀ y = {c} + {slope:g}x"
+    line = f"log₁₀ y = {joined(c, coef(slope, 'x'))}"
     if d == "medium":
         return num(rng, f"Data on a semi-log plot follow the line {line}. What is the value of y when x = 0?", 10 ** c,
                    [(c if c > 1 else 5, "That is log₁₀ y; convert back to y." if c > 1 else "y = 10 raised to the power " + str(c) + "."),
@@ -277,6 +278,57 @@ def te_count(rng, d):
                why=f"Set each factor to zero: {w1}, and {w2}. Together that is {total}.")
 
 
+# --------------------------------------------------------------------------- Unit 3: a point on a circle (topics 3.2 and 3.3)
+
+_TRIPLES = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (9, 40, 41)]
+_HALVES = {"1/6": ("√3", ""), "1/4": ("√2", "√2"), "1/3": ("", "√3")}          # 2·cos and 2·sin of π/6, π/4, π/3
+_CIRCLE = [(F(1, 6), "1/6", 1, 1, "I"), (F(1, 4), "1/4", 1, 1, "I"), (F(1, 3), "1/3", 1, 1, "I"),
+           (F(2, 3), "1/3", -1, 1, "II"), (F(3, 4), "1/4", -1, 1, "II"), (F(5, 6), "1/6", -1, 1, "II"),
+           (F(7, 6), "1/6", -1, -1, "III"), (F(5, 4), "1/4", -1, -1, "III"), (F(4, 3), "1/3", -1, -1, "III"),
+           (F(5, 3), "1/3", 1, -1, "IV"), (F(7, 4), "1/4", 1, -1, "IV"), (F(11, 6), "1/6", 1, -1, "IV")]
+
+
+def uc_circle_point(rng, d):
+    """The point where a terminal ray meets a circle: from the point to sine, cosine and tangent, and from the angle
+    to the point."""
+    if d == "hard":
+        a, ref, sx, sy, quad = rng.choice(_CIRCLE)
+        half = rng.randint(2, 9)
+        c, s = _HALVES[ref]
+        size = lambda k, root: f"{k if k > 1 or not root else ''}{root}"
+        pt = lambda x, y, p, q: f"({'−' if p < 0 else ''}{x}, {'−' if q < 0 else ''}{y})"
+        X, Y = size(half, c), size(half, s)
+        bigger = pt(size(2 * half, c), size(2 * half, s), sx, sy)
+        wrong = [(pt(Y, X, sx, sy), "The first coordinate is r cos θ and the second is r sin θ.") if X != Y else
+                 (bigger, "The cosine and the sine of this angle each have a 2 underneath."),
+                 (pt(X, Y, -sx, sy), f"The angle is in Quadrant {quad}. Check the sign of x there."),
+                 (pt(X, Y, sx, -sy), f"The angle is in Quadrant {quad}. Check the sign of y there."), (bigger, "The cosine and the sine of this angle each have a 2 underneath.")]
+        return text(rng, f"An angle of {pi(a)} radians is in standard position. Where does its terminal ray meet the circle of radius {2 * half} "
+                         f"centered at the origin?", pt(X, Y, sx, sy), wrong, sub="unit_circle", tags=["trig", "unit-circle", "coordinates"],
+                    why=f"The point is (r cos θ, r sin θ) with r = {2 * half}. The reference angle is {pi(F(ref))} and the angle is in Quadrant {quad}, "
+                        f"which gives {pt(X, Y, sx, sy)}.")
+    x, y, r = rng.choice(_TRIPLES)
+    if rng.random() < 0.5:
+        x, y = y, x
+    if r <= 17:
+        k = rng.choice([1, 2])
+        x, y, r = x * k, y * k, r * k
+    sx, sy = (1, 1) if d == "easy" else rng.choice([(-1, 1), (-1, -1), (1, -1)])
+    x, y = sx * x, sy * y
+    n = lambda v: f"{v}".replace("-", "−")
+    fr = lambda p, q: ("−" if (p < 0) != (q < 0) else "") + f"{F(abs(p), abs(q))}"
+    vals = {"sin": (y, r, "y/r"), "cos": (x, r, "x/r"), "tan": (y, x, "y/x")}
+    fn = rng.choice(["sin", "cos", "tan"] if d == "medium" else ["sin", "cos"])
+    p, q, rule = vals[fn]
+    others = [g for g in vals if g != fn]
+    wrong = [(fr(vals[g][0], vals[g][1]), f"That is {g} θ, which is {vals[g][2]}.") for g in others]
+    wrong += [(fr(-p, q), "Keep the signs of the coordinates. The radius is positive.") if d == "medium" else
+              (fr(q, p), f"The ratio is upside down: {fn} θ = {rule}."), (fr(q, p), f"The ratio is upside down: {fn} θ = {rule}.")]
+    return text(rng, f"The terminal ray of an angle θ in standard position meets the circle of radius {r} centered at the origin at the point "
+                     f"({n(x)}, {n(y)}). What is {fn} θ?", fr(p, q), wrong, sub="unit_circle", tags=["trig", "unit-circle", "coordinates"],
+                why=f"{fn} θ = {rule} = {fr(p, q)}, with x = {n(x)}, y = {n(y)} and r = {r}.")
+
+
 # The pg_ families (precalc_graphs) show a graph to read; they come last in
 # each list, so a lesson deals them after the families that were there before.
 FAMILIES = table_of(
@@ -285,7 +337,8 @@ FAMILIES = table_of(
     ("rational_zeros", [_p.rf_zeros, _p.rf_inequality, lim_vertical, _pg.pg_rational_holes]),
     ("function_composition_inverses", [_p.fc_compose, _p.fc_inverse, _p.fc_inverse_table, _pg.pg_exp_log]),
     ("exp_log_models", [_p.fc_exp_log, xm_equations, xm_growth, xm_semilog, _pg.pg_model_fit, _pg.pg_semilog]),
-    ("unit_circle_trig", [_p.tf_unit_circle, _p.tf_radians, _p.tf_triangle_laws]),
+    # The laws of sines and cosines are in Unit 4 (4.8.D.2), which the exam does not assess.
+    ("unit_circle_trig", [_p.tf_unit_circle, _p.tf_radians, uc_circle_point]),
     ("sinusoidal_functions", [_p.tf_sinusoid, _p.tf_model, ts_tangent, _pg.pg_sinusoid, _pg.pg_tangent]),
     ("inverse_trig_equations", [_p.te_solve, _p.te_inverse, te_count]),
     ("trig_identities", [_p.te_pythagorean, _p.te_identities, _p.te_sum]),

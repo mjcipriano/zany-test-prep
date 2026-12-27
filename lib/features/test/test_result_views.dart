@@ -159,6 +159,11 @@ class TestResultsView extends StatelessWidget {
   final Color Function(String domain) domainColor;
   final VoidCallback onDone;
 
+  /// On the PSAT/NMSQT, the number National Merit goes by.
+  int? get selectionIndex => scoring.selectionIndex({
+    for (final s in report.sections) s.domain: s.score,
+  });
+
   /// The caveat under the scores, worded for the exam's scale.
   String get estimateNote => switch (scoring.spec.scale) {
     ScoreScale.sat1600 || ScoreScale.psat1520 || ScoreScale.psat1440 =>
@@ -168,7 +173,10 @@ class TestResultsView extends StatelessWidget {
                     '(the easier one tops out at '
                     '${scoring.sectionCeiling(SectionRoute.easier)} '
                     'per section)' : ''}. Real scores are equated for each '
-          'test form, so yours could land a bit higher or lower.',
+          'test form, so yours could land a bit higher or lower.'
+          '${selectionIndex == null ? '' : ' The index a National Merit '
+                    'Semifinalist needs varies from state to state and from '
+                    'year to year.'}',
     ScoreScale.act36 =>
       'Estimate only, not an official score. We convert your raw correct '
           'answers with our own curve, shaped like published practice-test '
@@ -214,6 +222,15 @@ class TestResultsView extends StatelessWidget {
                   ),
                 ),
                 Text(scoring.compositeCaption(domains)),
+                if (selectionIndex case final index?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      'National Merit Selection Index: about $index '
+                      '(48 to 228)',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
                 if (compositeDomains.length < domains.length)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),

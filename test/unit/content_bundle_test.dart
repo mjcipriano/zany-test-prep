@@ -10,7 +10,7 @@ import 'package:zany_test_prep/domain/models/question.dart';
 void main() {
   test('the SAT bundle parses and meets content requirements', () async {
     final repo = ContentRepository(reader: (path) => File(path).readAsString());
-    final bundle = await repo.loadBundle('sat');
+    final bundle = await repo.loadAll('sat');
 
     expect(bundle.exam.id, 'sat');
     // Content is versioned: the bundle's version and fingerprint must match
@@ -67,7 +67,7 @@ void main() {
 
   test('a large practice bank exists beyond the curated lessons', () async {
     final repo = ContentRepository(reader: (path) => File(path).readAsString());
-    final bundle = await repo.loadBundle('sat');
+    final bundle = await repo.loadAll('sat');
 
     // The bank makes the question base large enough for long-term practice.
     expect(bundle.questions.length, greaterThanOrEqualTo(5000));
@@ -96,7 +96,7 @@ void main() {
       final repo = ContentRepository(
         reader: (path) => File(path).readAsString(),
       );
-      final bundle = await repo.loadBundle('sat');
+      final bundle = await repo.loadAll('sat');
       final byId = {for (final l in bundle.lessons) l.id: l};
 
       // Many skills each have a first lesson with no prerequisites, so the learner

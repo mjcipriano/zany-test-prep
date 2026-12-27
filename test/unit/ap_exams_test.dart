@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zany_test_prep/domain/models/content_bundle.dart';
 import 'package:zany_test_prep/domain/models/exam.dart';
 import 'package:zany_test_prep/domain/models/question.dart';
 import 'package:zany_test_prep/domain/services/scoring.dart';
@@ -152,7 +153,15 @@ void main() {
       [for (final m in sat.exam.timedTest.modules) (m.count, m.minutes)],
     );
     expect(psat.domainIds, sat.domainIds);
-    expect(psat.lessons.length, sat.lessons.length);
+    // Three lessons for each of the SAT's skills but circles, inference from
+    // data and concision, which this test leaves out.
+    Set<String> skills(ContentBundle b) => {for (final l in b.lessons) l.skill};
+    expect(skills(sat).difference(skills(psat)), {
+      'circles',
+      'statistical_inference',
+      'concision',
+    });
+    expect(psat.lessons, hasLength(3 * skills(psat).length));
     final scoring = ExamScoring(psat.exam.scoring);
     expect(scoring.compositeMax(psat.domainIds), 1520);
     // its own questions, not the SAT's
@@ -209,6 +218,37 @@ void main() {
     final scoring = ExamScoring(younger.exam.scoring);
     expect(scoring.compositeMax(younger.domainIds), 1440);
     expect(younger.questions.first.id, startsWith('psat89-'));
+    // What its framework leaves out besides (docs/fact-checks/v320-psat.md).
+    Set<String> skills(ContentBundle b) => {for (final l in b.lessons) l.skill};
+    expect(skills(psat).difference(skills(younger)), {
+      'trigonometry',
+      'absolute_value',
+      'nonlinear_equations',
+    });
+    expect(skills(younger).difference(skills(psat)), isEmpty);
+  });
+
+  test('no question is on two tests of the SAT suite', () {
+    // tools/content_gen/suite_split.py; tools/tests/test_suite_split.py also
+    // compares the texts.
+    String key(Question q) => [
+      q.prompt,
+      q.stimulus?.text ?? '',
+      '${q.stimulus?.table?.rows}',
+      '${q.stimulus?.figure}',
+      for (final part in q.stimulus?.parts ?? const <Stimulus>[])
+        part.text ?? '',
+      for (final c in [...q.choices]..sort((a, b) => a.text.compareTo(b.text)))
+        c.text,
+      '${q.answer?.value}',
+    ].join('|');
+    final on = <String, String>{};
+    for (final id in ['sat', 'psat', 'psat89']) {
+      for (final q in realBundle(id).questions) {
+        final first = on.putIfAbsent(key(q), () => q.id);
+        expect(first.split('-').first, id, reason: '${q.id} is also $first');
+      }
+    }
   });
 
   test('the AP Lit practice test is five texts, two or more of each kind', () {
@@ -371,7 +411,7 @@ void main() {
     expect(math.sublist(37).every(several), isTrue);
   });
 
-  test('the AP history practice tests open with twelve sets of three', () {
+  test('the AP history practice tests open with eighteen sets of three', () {
     for (final exam in ['apush', 'apworld', 'apeuro']) {
       final bundle = realBundle(exam);
       for (final seed in [1, 2, 3]) {
@@ -381,14 +421,14 @@ void main() {
           Random(seed),
         ).buildModule(0);
         expect(module, hasLength(55), reason: exam);
-        final sets = module.sublist(0, 36);
+        final sets = module.sublist(0, 54);
         expect(sets.every((q) => q.tags.contains('source-set')), isTrue);
-        for (var i = 0; i < 36; i += 3) {
+        for (var i = 0; i < 54; i += 3) {
           final one = sets.sublist(i, i + 3);
           expect(one.map((q) => q.passageSetId).toSet(), hasLength(1));
         }
-        expect(sets.map((q) => q.passageSetId).toSet(), hasLength(12));
-        final rest = module.sublist(36);
+        expect(sets.map((q) => q.passageSetId).toSet(), hasLength(18));
+        final rest = module.sublist(54);
         expect(rest.any((q) => q.tags.contains('source-set')), isFalse);
       }
     }
@@ -463,7 +503,7 @@ void main() {
     }
   });
 
-  test('the AP Lang practice test is two passages, then three drafts', () {
+  test('the AP Lang practice test is two long passages, then three drafts', () {
     final bundle = realBundle('aplang');
     for (final seed in [1, 2, 3]) {
       final module = TestAssembler(
@@ -476,13 +516,22 @@ void main() {
       final reading = module.sublist(0, 24);
       final writing = module.sublist(24);
       expect(reading.every((q) => q.tags.contains('reading')), isTrue);
-      expect(writing.every((q) => q.tags.contains('writing')), isTrue);
+      expect(writing.every((q) => q.tags.contains('writing-draft')), isTrue);
+      // One text printed before 1900 and one since, each of the exam's length.
+      expect(reading.first.tags, contains('reading-earlier'));
+      expect(reading.last.tags, contains('reading-later'));
+      for (final q in reading) {
+        expect(
+          q.stimulus!.text!.split(RegExp(r'\s+')).length,
+          greaterThan(550),
+        );
+      }
       for (var i = 0; i < 24; i += 12) {
         final run = reading.sublist(i, i + 12);
         expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
       }
-      for (var i = 0; i < 21; i += 7) {
-        final run = writing.sublist(i, i + 7);
+      for (final (start, size) in [(0, 8), (8, 8), (16, 5)]) {
+        final run = writing.sublist(start, start + size);
         expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
       }
       expect(module.map((q) => q.passageSetId).toSet(), hasLength(5));

@@ -9,41 +9,69 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "data_interpretation",
     "subskill": "growth_decay",
-    "prompt": "The number of cells in a sample is 800 and increases by 5% each hour. How many cells in a sample will there be after 3 hours? (Round to the nearest whole number if necessary.)",
+    "prompt": "The table gives values of a function f with f(0) = 4 and f(3) = 32. Which statement about f is supported by the table?",
     "choices": [
       {
         "id": "A",
-        "text": "920",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
+        "text": "f is exponential, because each output is 4 more than the previous output.",
+        "rationale": "Exponential growth is a constant ratio, not a constant difference."
       },
       {
         "id": "B",
-        "text": "840",
-        "rationale": "That is after only one hour."
+        "text": "f is linear, because the outputs increase as x increases.",
+        "rationale": "Increasing outputs alone don't make a function linear; check the differences."
       },
       {
         "id": "C",
-        "text": "972",
-        "rationale": "That is one hour too many."
+        "text": "f is linear, because each output increases by 4.",
+        "rationale": "The differences 4, 8, 16 are not constant."
       },
       {
         "id": "D",
-        "text": "926",
+        "text": "f is exponential, because each output is 2 times the previous output.",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Each hour multiplies by 21/20: 800 × (21/20)^3 ≈ 926.",
+    "explanation": "Ratios of consecutive outputs: 8/4 = 16/8 = 32/16 = 2, a constant ratio, so f is exponential.",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
       "exponential",
-      "percent",
-      "family:ex_value"
+      "table",
+      "family:ex_periods"
     ],
-    "answer_verification": "800*(21/20)^3=926.10"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "4"
+          ],
+          [
+            "1",
+            "8"
+          ],
+          [
+            "2",
+            "16"
+          ],
+          [
+            "3",
+            "32"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "exp [4, 8, 16, 32]"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0002",
@@ -55,40 +83,40 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A population of 2816 subscribers to a newsletter is cut to one-quarter every month. How many will there be after 4 months?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "44",
-        "rationale": "This stops one period too early."
-      },
-      {
-        "id": "B",
-        "text": "2800",
-        "rationale": "This subtracts instead of repeatedly dividing."
-      },
-      {
-        "id": "C",
-        "text": "176",
-        "rationale": "This divides once by r×time instead of repeatedly."
-      },
-      {
-        "id": "D",
-        "text": "11",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Divide by 4 each month: 2816 ÷ 4^4 = 11.",
-    "estimated_time_seconds": 80,
+    "prompt": "The number of bacteria in a dish triples every 7 hours. There are 4 at the start. How many are there after 28 hours?",
+    "answer": {
+      "type": "numeric",
+      "value": 324,
+      "accepted": [
+        "324"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 48,
+          "note": "The number is multiplied by 3 each time, so use 3^4, not 3 · 4."
+        },
+        {
+          "value": 108,
+          "note": "There are 4 periods, not 3."
+        },
+        {
+          "value": 972,
+          "note": "There are 4 periods, not 5."
+        }
+      ]
+    },
+    "explanation": "In 28 hours there are 28/7 = 4 periods of 7 hours. The number is 4 · 3^4 = 324.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
-      "family:ex_value"
+      "model",
+      "grid-in",
+      "family:ty_growth_periods"
     ],
-    "answer_verification": "val=11"
+    "answer_verification": "answer=324"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0003",
@@ -102,39 +130,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "An investment of $2000 grows by 12% per year, compounded annually. Which expression gives the value, in dollars, of the investment after 4 years?",
+    "prompt": "A radioactive sample has a half-life of 3 minutes: every 3 minutes, half of it decays. If the sample starts at 160 grams, how many grams remain after 12 minutes?",
     "choices": [
       {
         "id": "A",
-        "text": "2000(1 + 4·0.12)",
-        "rationale": "Compound growth is repeated multiplication, not repeated addition."
+        "text": "80",
+        "rationale": "That is after one half-life only."
       },
       {
         "id": "B",
-        "text": "2000(1.12)^4",
+        "text": "10",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2000(0.12)^4",
-        "rationale": "The growth factor is 1 + r, not r."
+        "text": "20",
+        "rationale": "Divide by 2 repeatedly (4 times), not by 2·4."
       },
       {
         "id": "D",
-        "text": "2000·4·1.12",
-        "rationale": "The number of years is an exponent."
+        "text": "5",
+        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Each year multiplies the value by 1 + 12/100 = 1.12; after 4 years: 2000(1.12)^4.",
-    "estimated_time_seconds": 80,
+    "explanation": "12 minutes is 4 half-lives; 160 ÷ 2^4 = 10 grams.",
+    "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "half-life",
+      "family:ex_periods"
     ],
-    "answer_verification": "2000(1.12)^4"
+    "answer_verification": "160/2^4"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0004",
@@ -148,31 +176,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 20 and f(3) = 95. Which statement about f is supported by the table?",
+    "prompt": "The table gives values of a function f with f(0) = 12 and f(3) = 768. Which statement about f is supported by the table?",
     "choices": [
       {
         "id": "A",
-        "text": "f is exponential, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
+        "text": "f is linear, because each output increases by 36.",
+        "rationale": "The differences 36, 144, 576 are not constant."
       },
       {
         "id": "B",
-        "text": "f is linear, because each output is 25 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
+        "text": "f is exponential, because each output is 36 more than the previous output.",
+        "rationale": "Exponential growth is a constant ratio, not a constant difference."
       },
       {
         "id": "C",
-        "text": "f is linear, because each output is 25 more than the previous output.",
-        "rationale": "Correct."
+        "text": "f is linear, because the outputs increase as x increases.",
+        "rationale": "Increasing outputs alone don't make a function linear; check the differences."
       },
       {
         "id": "D",
-        "text": "f is exponential, because each output is 9/4 times the previous output.",
-        "rationale": "The ratios 9/4 and 14/9 differ, so the ratio isn't constant."
+        "text": "f is exponential, because each output is 4 times the previous output.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Differences of consecutive outputs: 25, 25, 25, a constant 25, so f is linear.",
+    "correct_choice": "D",
+    "explanation": "Ratios of consecutive outputs: 48/12 = 192/48 = 768/192 = 4, a constant ratio, so f is exponential.",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
@@ -191,24 +219,24 @@
         "rows": [
           [
             "0",
-            "20"
+            "12"
           ],
           [
             "1",
-            "45"
+            "48"
           ],
           [
             "2",
-            "70"
+            "192"
           ],
           [
             "3",
-            "95"
+            "768"
           ]
         ]
       }
     },
-    "answer_verification": "lin [20, 45, 70, 95]"
+    "answer_verification": "exp [12, 48, 192, 768]"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0005",
@@ -220,26 +248,40 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A quantity of 32 is divided by 2 every day. What is the quantity after 2 days?",
-    "answer": {
-      "type": "numeric",
-      "value": 8,
-      "accepted": [
-        "8"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "32 ÷ 2^2 = 8.",
-    "estimated_time_seconds": 85,
+    "prompt": "A population of 324 subscribers to a newsletter is cut to one-third every month. How many will there be after 4 months?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "27",
+        "rationale": "This divides once by r×time instead of repeatedly."
+      },
+      {
+        "id": "B",
+        "text": "312",
+        "rationale": "This subtracts instead of repeatedly dividing."
+      },
+      {
+        "id": "C",
+        "text": "12",
+        "rationale": "This stops one period too early."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Divide by 3 each month: 324 ÷ 3^4 = 4.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "grid-in",
-      "family:ex_gridin"
+      "family:ex_value"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0006",
@@ -253,39 +295,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A machine worth $50 gains 15% of its value each year. Which statement best describes the quantity over time?",
+    "prompt": "A radioactive sample has a half-life of 10 hours: every 10 hours, half of it decays. If the sample starts at 400 grams, how many grams remain after 30 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "It changes linearly: it changes by exactly 7 every year.",
-        "rationale": "A percent change is proportional to the current amount, so the yearly change is not constant."
+        "text": "200/3",
+        "rationale": "Divide by 2 repeatedly (3 times), not by 2·3."
       },
       {
         "id": "B",
-        "text": "It changes exponentially: it changes by exactly 7 every year.",
-        "rationale": "Exponential change is a constant factor, not a constant amount."
-      },
-      {
-        "id": "C",
-        "text": "It changes exponentially: it is multiplied by 1.15 each year.",
+        "text": "50",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "200",
+        "rationale": "That is after one half-life only."
+      },
+      {
         "id": "D",
-        "text": "It changes linearly: the same percent is applied every year.",
-        "rationale": "A constant percent is a constant multiplier, which is exponential."
+        "text": "25",
+        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A 15% increase multiplies by 1.15 every year, so the model is exponential.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "30 hours is 3 half-lives; 400 ÷ 2^3 = 50 grams.",
+    "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "half-life",
+      "family:ex_periods"
     ],
-    "answer_verification": "It changes exponentially: it is multiplied by 1.15 each year."
+    "answer_verification": "400/2^3"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0007",
@@ -297,41 +339,40 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 800(1.25)^t models the mass, in grams, of a substance t hours after it was first measured. Which statement best interprets the number 1.25 in this model?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The quantity was 1.25 grams at the moment it was first measured, when t = 0.",
-        "rationale": "The initial value is 800, the coefficient."
-      },
-      {
-        "id": "B",
-        "text": "After 1.25 hours have passed, the quantity is twice what it was at the start.",
-        "rationale": "The base says nothing about doubling time directly."
-      },
-      {
-        "id": "C",
-        "text": "Each hour, the quantity increases by 1.25 grams compared with the previous hour.",
-        "rationale": "The base is a multiplier, not an amount added or removed."
-      },
-      {
-        "id": "D",
-        "text": "Each hour, the quantity is 1.25 times what it was the previous hour.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "In f(t) = a·b^t, the base b = 1.25 is the factor applied each hour: a 25% increase.",
-    "estimated_time_seconds": 85,
+    "prompt": "For the function f(x) = a·b^x, where a and b are positive constants, f(2) = 288 and f(4) = 10368. What is the value of a?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 6,
+          "note": "This is the value of b."
+        },
+        {
+          "value": 288,
+          "note": "This is f(2). The value of a is f(0)."
+        },
+        {
+          "value": 0.2222222222222222,
+          "note": "The value is multiplied by b each time x grows by 1, and b is 6, not 36."
+        }
+      ]
+    },
+    "explanation": "From x = 2 to x = 4 the value is multiplied by b², and 10368/288 = 36, so b = 6. Then a·6² = 288, and a = 288/36 = 8.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "function",
+      "grid-in",
+      "family:ty_growth_constant"
     ],
-    "answer_verification": "base=1.25"
+    "answer_verification": "answer=8"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0008",
@@ -345,38 +386,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 112 fruit flies in a jar halves every week. How many will there be after 4 weeks?",
+    "prompt": "A population of 135 bacteria in a culture is cut to one-third every hour. How many will there be after 2 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
+        "text": "15",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "14",
-        "rationale": "This divides once by r×time instead of repeatedly."
+        "text": "45",
+        "rationale": "This stops one period too early."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "This goes one period too far."
+        "text": "129",
+        "rationale": "This subtracts instead of repeatedly dividing."
       },
       {
         "id": "D",
-        "text": "104",
-        "rationale": "This subtracts instead of repeatedly dividing."
+        "text": "22",
+        "rationale": "This divides once by r×time instead of repeatedly."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Divide by 2 each week: 112 ÷ 2^4 = 7.",
+    "explanation": "Divide by 3 each hour: 135 ÷ 3^2 = 15.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
       "family:ex_value"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "val=15"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0009",
@@ -388,26 +429,41 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A quantity of 304 is divided by 4 every day. What is the quantity after 2 days?",
-    "answer": {
-      "type": "numeric",
-      "value": 19,
-      "accepted": [
-        "19"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "304 ÷ 4^2 = 19.",
-    "estimated_time_seconds": 85,
+    "prompt": "A radioactive sample has a half-life of 2 years: every 2 years, half of it decays. If the sample starts at 320 grams, how many grams remain after 8 years?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "160",
+        "rationale": "That is after one half-life only."
+      },
+      {
+        "id": "B",
+        "text": "40",
+        "rationale": "Divide by 2 repeatedly (4 times), not by 2·4."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "8 years is 4 half-lives; 320 ÷ 2^4 = 20 grams.",
+    "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
       "exponential",
-      "grid-in",
-      "family:ex_gridin"
+      "half-life",
+      "family:ex_periods"
     ],
-    "answer_verification": "val=19"
+    "answer_verification": "320/2^4"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0010",
@@ -419,69 +475,40 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 10 and f(3) = 79. Which statement about f is supported by the table?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "f is linear, because each output is 23 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
-      },
-      {
-        "id": "B",
-        "text": "f is exponential, because each output is 33/10 times the previous output.",
-        "rationale": "The ratios 33/10 and 56/33 differ, so the ratio isn't constant."
-      },
-      {
-        "id": "C",
-        "text": "f is exponential, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
-      },
-      {
-        "id": "D",
-        "text": "f is linear, because each output is 23 more than the previous output.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Differences of consecutive outputs: 23, 23, 23, a constant 23, so f is linear.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "table",
-      "family:ex_periods"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "10"
-          ],
-          [
-            "1",
-            "33"
-          ],
-          [
-            "2",
-            "56"
-          ],
-          [
-            "3",
-            "79"
-          ]
-        ]
-      }
+    "prompt": "For the function f(x) = a·b^x, where a and b are positive constants, f(1) = 120 and f(3) = 1080. What is the value of a?",
+    "answer": {
+      "type": "numeric",
+      "value": 40,
+      "accepted": [
+        "40"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 3,
+          "note": "This is the value of b."
+        },
+        {
+          "value": 120,
+          "note": "This is f(1). The value of a is f(0)."
+        },
+        {
+          "value": 13.333333333333334,
+          "note": "The value is multiplied by b each time x grows by 1, and b is 3, not 9."
+        }
+      ]
     },
-    "answer_verification": "lin [10, 33, 56, 79]"
+    "explanation": "From x = 1 to x = 3 the value is multiplied by b², and 1080/120 = 9, so b = 3. Then a·3 = 120, and a = 120/3 = 40.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "exponential",
+      "function",
+      "grid-in",
+      "family:ty_growth_constant"
+    ],
+    "answer_verification": "answer=40"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0011",
@@ -495,39 +522,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The number of trees in a forest is 1500 and decreases by 5% each year. Which statement best describes the quantity over time?",
+    "prompt": "The function f(t) = 300(1.08)^t models the mass, in grams, of a yeast culture t hours after it was first measured. By what percent does the quantity increase each hour?",
     "choices": [
       {
         "id": "A",
-        "text": "It changes exponentially: it changes by exactly 75 every year.",
-        "rationale": "Exponential change is a constant factor, not a constant amount."
+        "text": "92%",
+        "rationale": "Compare the factor to 1 (100%)."
       },
       {
         "id": "B",
-        "text": "It changes linearly: it changes by exactly 75 every year.",
-        "rationale": "A percent change is proportional to the current amount, so the yearly change is not constant."
-      },
-      {
-        "id": "C",
-        "text": "It changes exponentially: it is multiplied by 0.95 each year.",
+        "text": "8%",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "108%",
+        "rationale": "108% is the factor as a percent; the change is the part above or below 100%."
+      },
+      {
         "id": "D",
-        "text": "It changes linearly: the same percent is applied every year.",
-        "rationale": "A constant percent is a constant multiplier, which is exponential."
+        "text": "16%",
+        "rationale": "Arithmetic slip; 1.08 − 1 = ±0.08."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A 5% decrease multiplies by 0.95 every year, so the model is exponential.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "The factor 1.08 = 1 + 0.08, so the quantity grows by 8% per hour.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "It changes exponentially: it is multiplied by 0.95 each year."
+    "answer_verification": "rate=8%"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0012",
@@ -541,39 +568,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 600(1.05)^t models the number of members of a club t months after it was first measured. By what percent does the quantity increase each month?",
+    "prompt": "A population of 99 bacteria in a culture is cut to one-third every hour. How many will there be after 2 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "5%",
-        "rationale": "Correct."
+        "text": "33",
+        "rationale": "This stops one period too early."
       },
       {
         "id": "B",
-        "text": "10%",
-        "rationale": "Arithmetic slip; 1.05 − 1 = ±0.05."
+        "text": "16",
+        "rationale": "This divides once by r×time instead of repeatedly."
       },
       {
         "id": "C",
-        "text": "105%",
-        "rationale": "105% is the factor as a percent; the change is the part above or below 100%."
+        "text": "11",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "95%",
-        "rationale": "Compare the factor to 1 (100%)."
+        "text": "93",
+        "rationale": "This subtracts instead of repeatedly dividing."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The factor 1.05 = 1 + 0.05, so the quantity grows by 5% per month.",
+    "correct_choice": "C",
+    "explanation": "Divide by 3 each hour: 99 ÷ 3^2 = 11.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "family:ex_value"
     ],
-    "answer_verification": "rate=5%"
+    "answer_verification": "val=11"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0013",
@@ -585,69 +611,41 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 1 and f(3) = 64. Which statement about f is supported by the table?",
+    "prompt": "The number of bacteria in a culture is 2000 and decreases by 50% each hour. How many bacteria will there be after 2 hours? (Round to the nearest whole number if necessary.)",
     "choices": [
       {
         "id": "A",
-        "text": "f is exponential, because each output is 4 times the previous output.",
-        "rationale": "Correct."
+        "text": "250",
+        "rationale": "That is one hour too many."
       },
       {
         "id": "B",
-        "text": "f is linear, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function linear; check the differences."
+        "text": "500",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "f is exponential, because each output is 3 more than the previous output.",
-        "rationale": "Exponential growth is a constant ratio, not a constant difference."
+        "text": "1000",
+        "rationale": "That is after only one hour."
       },
       {
         "id": "D",
-        "text": "f is linear, because each output increases by 3.",
-        "rationale": "The differences 3, 12, 48 are not constant."
+        "text": "0",
+        "rationale": "Percent change compounds; it doesn't add up linearly."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Ratios of consecutive outputs: 4/1 = 16/4 = 64/16 = 4, a constant ratio, so f is exponential.",
+    "correct_choice": "B",
+    "explanation": "Each hour multiplies by 1/2: 2000 × (1/2)^2 ≈ 500.",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
       "exponential",
-      "table",
-      "family:ex_periods"
+      "percent",
+      "family:ex_value"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "1"
-          ],
-          [
-            "1",
-            "4"
-          ],
-          [
-            "2",
-            "16"
-          ],
-          [
-            "3",
-            "64"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "exp [1, 4, 16, 64]"
+    "answer_verification": "2000*(1/2)^2=500.00"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0014",
@@ -661,39 +659,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 300(0.98)^t models the value, in dollars, of a collectible t years after it was first measured. By what percent does the quantity decrease each year?",
+    "prompt": "A radioactive sample has a half-life of 3 years: every 3 years, half of it decays. If the sample starts at 40 grams, how many grams remain after 12 years?",
     "choices": [
       {
         "id": "A",
-        "text": "102%",
-        "rationale": "Compare the factor to 1 (100%)."
+        "text": "20",
+        "rationale": "That is after one half-life only."
       },
       {
         "id": "B",
-        "text": "2%",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "Divide by 2 repeatedly (4 times), not by 2·4."
       },
       {
         "id": "C",
-        "text": "98%",
-        "rationale": "98% is the factor as a percent; the change is the part above or below 100%."
+        "text": "5/2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4%",
-        "rationale": "Arithmetic slip; 0.98 − 1 = ±0.02."
+        "text": "5/4",
+        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The factor 0.98 = 1 − 0.02, so the quantity shrinks by 2% per year.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "12 years is 4 half-lives; 40 ÷ 2^4 = 5/2 grams.",
+    "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "half-life",
+      "family:ex_periods"
     ],
-    "answer_verification": "rate=2%"
+    "answer_verification": "40/2^4"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0015",
@@ -707,24 +705,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A quantity of 168 is divided by 2 every day. What is the quantity after 3 days?",
+    "prompt": "The number of yeast cells in a jar doubles every 6 days. There are 25 at the start. How many are there after 18 days?",
     "answer": {
       "type": "numeric",
-      "value": 21,
+      "value": 200,
       "accepted": [
-        "21"
+        "200"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 150,
+          "note": "The number is multiplied by 2 each time, so use 2^3, not 2 · 3."
+        },
+        {
+          "value": 100,
+          "note": "There are 3 periods, not 2."
+        },
+        {
+          "value": 400,
+          "note": "There are 3 periods, not 4."
+        }
+      ]
     },
-    "explanation": "168 ÷ 2^3 = 21.",
-    "estimated_time_seconds": 85,
+    "explanation": "In 18 days there are 18/6 = 3 periods of 6 days. The number is 25 · 2^3 = 200.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
+      "model",
       "grid-in",
-      "family:ex_gridin"
+      "family:ty_growth_periods"
     ],
-    "answer_verification": "val=21"
+    "answer_verification": "answer=200"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0016",
@@ -736,26 +748,41 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "An account balance of $300 grows by 20% each year. What is the balance, in dollars, after 2 years?",
-    "answer": {
-      "type": "numeric",
-      "value": 432,
-      "accepted": [
-        "432"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "300 × (6/5)² = 432.",
-    "estimated_time_seconds": 85,
+    "prompt": "The number of bacteria in a culture is 2500 and increases by 20% each hour. How many bacteria will there be after 3 hours? (Round to the nearest whole number if necessary.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3000",
+        "rationale": "That is after only one hour."
+      },
+      {
+        "id": "B",
+        "text": "4320",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4000",
+        "rationale": "Percent change compounds; it doesn't add up linearly."
+      },
+      {
+        "id": "D",
+        "text": "5184",
+        "rationale": "That is one hour too many."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each hour multiplies by 6/5: 2500 × (6/5)^3 ≈ 4320.",
+    "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
       "exponential",
-      "grid-in",
-      "family:ex_gridin"
+      "percent",
+      "family:ex_value"
     ],
-    "answer_verification": "val=432"
+    "answer_verification": "2500*(6/5)^3=4320.00"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0017",
@@ -769,39 +796,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "An investment of $5000 grows by 3% per year, compounded annually. Which expression gives the value, in dollars, of the investment after 2 years?",
+    "prompt": "The function f(t) = 1000(1.08)^t models the mass, in grams, of a yeast culture t hours after it was first measured. By what percent does the quantity increase each hour?",
     "choices": [
       {
         "id": "A",
-        "text": "5000(1 + 2·0.03)",
-        "rationale": "Compound growth is repeated multiplication, not repeated addition."
+        "text": "16%",
+        "rationale": "Arithmetic slip; 1.08 − 1 = ±0.08."
       },
       {
         "id": "B",
-        "text": "5000(0.03)^2",
-        "rationale": "The growth factor is 1 + r, not r."
-      },
-      {
-        "id": "C",
-        "text": "5000(1.03)^2",
+        "text": "8%",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "92%",
+        "rationale": "Compare the factor to 1 (100%)."
+      },
+      {
         "id": "D",
-        "text": "5000·2·1.03",
-        "rationale": "The number of years is an exponent."
+        "text": "108%",
+        "rationale": "108% is the factor as a percent; the change is the part above or below 100%."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each year multiplies the value by 1 + 3/100 = 1.03; after 2 years: 5000(1.03)^2.",
+    "correct_choice": "B",
+    "explanation": "The factor 1.08 = 1 + 0.08, so the quantity grows by 8% per hour.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "5000(1.03)^2"
+    "answer_verification": "rate=8%"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0018",
@@ -813,41 +840,44 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 400(1.03)^t models the mass, in grams, of a substance t hours after it was first measured. By what percent does the quantity increase each hour?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "97%",
-        "rationale": "Compare the factor to 1 (100%)."
-      },
-      {
-        "id": "B",
-        "text": "6%",
-        "rationale": "Arithmetic slip; 1.03 − 1 = ±0.03."
-      },
-      {
-        "id": "C",
-        "text": "103%",
-        "rationale": "103% is the factor as a percent; the change is the part above or below 100%."
-      },
-      {
-        "id": "D",
-        "text": "3%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The factor 1.03 = 1 + 0.03, so the quantity grows by 3% per hour.",
+    "prompt": "A population of 448 cells in a sample is cut to one-quarter every hour. How many will there be after 3 hours?",
+    "answer": {
+      "type": "numeric",
+      "value": 7,
+      "accepted": [
+        "7"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 37,
+          "note": "This divides once by r×time instead of repeatedly."
+        },
+        {
+          "value": 8,
+          "note": "This goes one period too far."
+        },
+        {
+          "value": 28,
+          "note": "This stops one period too early."
+        },
+        {
+          "value": 436,
+          "note": "This subtracts instead of repeatedly dividing."
+        }
+      ]
+    },
+    "explanation": "Divide by 4 each hour: 448 ÷ 4^3 = 7.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "grid-in",
+      "family:ty_ex_value"
     ],
-    "answer_verification": "rate=3%"
+    "answer_verification": "val=7"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0019",
@@ -859,309 +889,33 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The function f(t) = 300(0.95)^t models the mass, in grams, of a substance t hours after it was first measured. Which statement best interprets the number 0.95 in this model?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Each hour, the quantity decreases by 0.95 grams compared with the previous hour.",
-        "rationale": "The base is a multiplier, not an amount added or removed."
-      },
-      {
-        "id": "B",
-        "text": "After 0.95 hours have passed, the quantity is twice what it was at the start.",
-        "rationale": "The base says nothing about doubling time directly."
-      },
-      {
-        "id": "C",
-        "text": "The quantity was 0.95 grams at the moment it was first measured, when t = 0.",
-        "rationale": "The initial value is 300, the coefficient."
-      },
-      {
-        "id": "D",
-        "text": "Each hour, the quantity is 0.95 times what it was the previous hour.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "In f(t) = a·b^t, the base b = 0.95 is the factor applied each hour: a 5% decrease.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "interpret",
-      "family:ex_interpret"
-    ],
-    "answer_verification": "base=0.95"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0020",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The function f(t) = 400(1.1)^t models the mass, in grams, of a substance t hours after it was first measured. By what percent does the quantity increase each hour?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "90%",
-        "rationale": "Compare the factor to 1 (100%)."
-      },
-      {
-        "id": "B",
-        "text": "110%",
-        "rationale": "110% is the factor as a percent; the change is the part above or below 100%."
-      },
-      {
-        "id": "C",
-        "text": "10%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "20%",
-        "rationale": "Arithmetic slip; 1.1 − 1 = ±0.1."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The factor 1.1 = 1 + 0.1, so the quantity grows by 10% per hour.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "interpret",
-      "family:ex_interpret"
-    ],
-    "answer_verification": "rate=10%"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0021",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The function f(t) = 2000(0.96)^t models the value, in dollars, of a collectible t years after it was first measured. By what percent does the quantity decrease each year?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "104%",
-        "rationale": "Compare the factor to 1 (100%)."
-      },
-      {
-        "id": "B",
-        "text": "8%",
-        "rationale": "Arithmetic slip; 0.96 − 1 = ±0.04."
-      },
-      {
-        "id": "C",
-        "text": "96%",
-        "rationale": "96% is the factor as a percent; the change is the part above or below 100%."
-      },
-      {
-        "id": "D",
-        "text": "4%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The factor 0.96 = 1 − 0.04, so the quantity shrinks by 4% per year.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "interpret",
-      "family:ex_interpret"
-    ],
-    "answer_verification": "rate=4%"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0022",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 4, 16, 64, 256. Which function best models the quantity Q(t)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Q(t) = 4 + 12t",
-        "rationale": "The differences are not constant, so the model is not linear."
-      },
-      {
-        "id": "B",
-        "text": "Q(t) = 4(4)^t",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Q(t) = 16(4)^t",
-        "rationale": "Q(0) = 4, so the coefficient is 4."
-      },
-      {
-        "id": "D",
-        "text": "Q(t) = 4(4)t",
-        "rationale": "t belongs in the exponent."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Consecutive values have constant ratio 4, so Q(t) = 4·(4)^t.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "identify",
-      "family:ex_identify_type"
-    ],
-    "answer_verification": "Q(t) = 4(4)^t"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0023",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 100 minutes: every 100 minutes, half of it decays. If the sample starts at 48 grams, how many grams remain after 400 minutes?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Divide by 2 repeatedly (4 times), not by 2·4."
-      },
-      {
-        "id": "C",
-        "text": "24",
-        "rationale": "That is after one half-life only."
-      },
-      {
-        "id": "D",
-        "text": "3/2",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "400 minutes is 4 half-lives; 48 ÷ 2^4 = 3 grams.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "half-life",
-      "family:ex_periods"
-    ],
-    "answer_verification": "48/2^4"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0024",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A town's population is 200 and shrinks by 3% per year. Which statement best describes the quantity over time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It changes linearly: it changes by exactly 6 every year.",
-        "rationale": "A percent change is proportional to the current amount, so the yearly change is not constant."
-      },
-      {
-        "id": "B",
-        "text": "It changes exponentially: it changes by exactly 6 every year.",
-        "rationale": "Exponential change is a constant factor, not a constant amount."
-      },
-      {
-        "id": "C",
-        "text": "It changes linearly: the same percent is applied every year.",
-        "rationale": "A constant percent is a constant multiplier, which is exponential."
-      },
-      {
-        "id": "D",
-        "text": "It changes exponentially: it is multiplied by 0.97 each year.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A 3% decrease multiplies by 0.97 every year, so the model is exponential.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "identify",
-      "family:ex_identify_type"
-    ],
-    "answer_verification": "It changes exponentially: it is multiplied by 0.97 each year."
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0025",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 6 and f(3) = 63. Which statement about f is supported by the table?",
+    "prompt": "The table gives values of a function f with f(0) = 6 and f(3) = 36. Which statement about f is supported by the table?",
     "choices": [
       {
         "id": "A",
-        "text": "f is linear, because each output is 19 times the previous output.",
+        "text": "f is linear, because each output is 10 more than the previous output.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "f is exponential, because each output is 8/3 times the previous output.",
+        "rationale": "The ratios 8/3 and 13/8 differ, so the ratio isn't constant."
+      },
+      {
+        "id": "C",
+        "text": "f is linear, because each output is 10 times the previous output.",
         "rationale": "Linear growth is a constant difference, not a constant ratio."
       },
       {
-        "id": "B",
-        "text": "f is exponential, because each output is 25/6 times the previous output.",
-        "rationale": "The ratios 25/6 and 44/25 differ, so the ratio isn't constant."
-      },
-      {
-        "id": "C",
+        "id": "D",
         "text": "f is exponential, because the outputs increase as x increases.",
         "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
-      },
-      {
-        "id": "D",
-        "text": "f is linear, because each output is 19 more than the previous output.",
-        "rationale": "Correct."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Differences of consecutive outputs: 19, 19, 19, a constant 19, so f is linear.",
+    "correct_choice": "A",
+    "explanation": "Differences of consecutive outputs: 10, 10, 10, a constant 10, so f is linear.",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
@@ -1184,20 +938,292 @@
           ],
           [
             "1",
-            "25"
+            "16"
           ],
           [
             "2",
-            "44"
+            "26"
           ],
           [
             "3",
-            "63"
+            "36"
           ]
         ]
       }
     },
-    "answer_verification": "lin [6, 25, 44, 63]"
+    "answer_verification": "lin [6, 16, 26, 36]"
+  },
+  {
+    "question_id": "psat89-math-exponential-hard-b0020",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat89-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "A radioactive sample has a half-life of 50 years: every 50 years, half of it decays. If the sample starts at 96 grams, how many grams remain after 150 years?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+      },
+      {
+        "id": "C",
+        "text": "16",
+        "rationale": "Divide by 2 repeatedly (3 times), not by 2·3."
+      },
+      {
+        "id": "D",
+        "text": "48",
+        "rationale": "That is after one half-life only."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "150 years is 3 half-lives; 96 ÷ 2^3 = 12 grams.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "half-life",
+      "family:ex_periods"
+    ],
+    "answer_verification": "96/2^3"
+  },
+  {
+    "question_id": "psat89-math-exponential-hard-b0021",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat89-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "A radioactive sample has a half-life of 20 minutes: every 20 minutes, half of it decays. If the sample starts at 320 grams, how many grams remain after 40 minutes?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "80",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "40",
+        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+      },
+      {
+        "id": "C",
+        "text": "160",
+        "rationale": "That is after one half-life only."
+      },
+      {
+        "id": "D",
+        "text": "81",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "40 minutes is 2 half-lives; 320 ÷ 2^2 = 80 grams.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "half-life",
+      "family:ex_periods"
+    ],
+    "answer_verification": "320/2^2"
+  },
+  {
+    "question_id": "psat89-math-exponential-hard-b0022",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat89-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "The function f(t) = 500(1.12)^t models the number of fish in a lake t years after it was first measured. Which statement best interprets the number 1.12 in this model?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "After 1.12 years have passed, the quantity is twice what it was at the start.",
+        "rationale": "The base 1.12 is a factor. It is not a number of years."
+      },
+      {
+        "id": "B",
+        "text": "Each year, the quantity is 1.12 times what it was the previous year.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Each year, the quantity rises by 1.12.",
+        "rationale": "The base is a multiplier, not an amount added or removed."
+      },
+      {
+        "id": "D",
+        "text": "The quantity was 1.12 fish at the moment it was first measured, when t = 0.",
+        "rationale": "The initial value is 500, the coefficient."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "In f(t) = a·b^t, the base b = 1.12 is the factor applied each year: a 12% increase.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "interpret",
+      "family:ex_interpret"
+    ],
+    "answer_verification": "base=1.12"
+  },
+  {
+    "question_id": "psat89-math-exponential-hard-b0023",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat89-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "growth_decay",
+    "prompt": "A radioactive sample has a half-life of 10 days: every 10 days, half of it decays. If the sample starts at 8 grams, how many grams remain after 20 days?",
+    "answer": {
+      "type": "numeric",
+      "value": 2,
+      "accepted": [
+        "2"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1,
+          "note": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        },
+        {
+          "value": 4,
+          "note": "That is after one half-life only."
+        }
+      ]
+    },
+    "explanation": "20 days is 2 half-lives; 8 ÷ 2^2 = 2 grams.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "half-life",
+      "grid-in",
+      "family:ty_ex_periods"
+    ],
+    "answer_verification": "8/2^2"
+  },
+  {
+    "question_id": "psat89-math-exponential-hard-b0024",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat89-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "A radioactive sample has a half-life of 8 days: every 8 days, half of it decays. If the sample starts at 160 grams, how many grams remain after 32 days?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "20",
+        "rationale": "Divide by 2 repeatedly (4 times), not by 2·4."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+      },
+      {
+        "id": "D",
+        "text": "80",
+        "rationale": "That is after one half-life only."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "32 days is 4 half-lives; 160 ÷ 2^4 = 10 grams.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "half-life",
+      "family:ex_periods"
+    ],
+    "answer_verification": "160/2^4"
+  },
+  {
+    "question_id": "psat89-math-exponential-hard-b0025",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat89-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "The function f(t) = 80(1.04)^t models the value, in dollars, of a collectible t years after it was first measured. Which statement best interprets the number 1.04 in this model?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Each year, the quantity is 1.04 times what it was the previous year.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Each year, the quantity increases by 1.04 dollars compared with the previous year.",
+        "rationale": "The base is a multiplier, not an amount added or removed."
+      },
+      {
+        "id": "C",
+        "text": "Each year, the quantity increases by 104% of what it was the previous year.",
+        "rationale": "The change is 4%, the difference between 1.04 and 1."
+      },
+      {
+        "id": "D",
+        "text": "After 1.04 years have passed, the quantity is twice what it was at the start.",
+        "rationale": "The base 1.04 is a factor. It is not a number of years."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "In f(t) = a·b^t, the base b = 1.04 is the factor applied each year: a 4% increase.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "interpret",
+      "family:ex_interpret"
+    ],
+    "answer_verification": "base=1.04"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0026",
@@ -1209,41 +1235,41 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A machine worth $500 gains 10% of its value each year. Which statement best describes the quantity over time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It changes linearly: the same percent is applied every year.",
-        "rationale": "A constant percent is a constant multiplier, which is exponential."
-      },
-      {
-        "id": "B",
-        "text": "It changes exponentially: it is multiplied by 1.1 each year.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "It changes exponentially: it changes by exactly 50 every year.",
-        "rationale": "Exponential change is a constant factor, not a constant amount."
-      },
-      {
-        "id": "D",
-        "text": "It changes linearly: it changes by exactly 50 every year.",
-        "rationale": "A percent change is proportional to the current amount, so the yearly change is not constant."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A 10% increase multiplies by 1.1 every year, so the model is exponential.",
-    "estimated_time_seconds": 85,
+    "prompt": "A radioactive sample has a half-life of 8 minutes: every 8 minutes, half of it decays. If the sample starts at 320 grams, how many grams remain after 32 minutes?",
+    "answer": {
+      "type": "numeric",
+      "value": 20,
+      "accepted": [
+        "20"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 160,
+          "note": "That is after one half-life only."
+        },
+        {
+          "value": 10,
+          "note": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        },
+        {
+          "value": 40,
+          "note": "Divide by 2 repeatedly (4 times), not by 2·4."
+        }
+      ]
+    },
+    "explanation": "32 minutes is 4 half-lives; 320 ÷ 2^4 = 20 grams.",
+    "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "half-life",
+      "grid-in",
+      "family:ty_ex_periods"
     ],
-    "answer_verification": "It changes exponentially: it is multiplied by 1.1 each year."
+    "answer_verification": "320/2^4"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0027",
@@ -1257,499 +1283,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 1000(1.03)^t models the value, in dollars, of a collectible t years after it was first measured. By what percent does the quantity increase each year?",
+    "prompt": "A radioactive sample has a half-life of 100 hours: every 100 hours, half of it decays. If the sample starts at 80 grams, how many grams remain after 400 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "6%",
-        "rationale": "Arithmetic slip; 1.03 − 1 = ±0.03."
-      },
-      {
-        "id": "B",
-        "text": "3%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "103%",
-        "rationale": "103% is the factor as a percent; the change is the part above or below 100%."
-      },
-      {
-        "id": "D",
-        "text": "97%",
-        "rationale": "Compare the factor to 1 (100%)."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The factor 1.03 = 1 + 0.03, so the quantity grows by 3% per year.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "interpret",
-      "family:ex_interpret"
-    ],
-    "answer_verification": "rate=3%"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0028",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The number of bacteria in a culture is 800 and increases by 20% each hour. How many bacteria in a culture will there be after 2 hours? (Round to the nearest whole number if necessary.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1382",
-        "rationale": "That is one hour too many."
-      },
-      {
-        "id": "B",
-        "text": "1120",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
-      },
-      {
-        "id": "C",
-        "text": "960",
-        "rationale": "That is after only one hour."
-      },
-      {
-        "id": "D",
-        "text": "1152",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Each hour multiplies by 6/5: 800 × (6/5)^2 ≈ 1152.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "percent",
-      "family:ex_value"
-    ],
-    "answer_verification": "800*(6/5)^2=1152.00"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0029",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The function f(t) = 1000(0.94)^t models the value, in dollars, of a collectible t years after it was first measured. By what percent does the quantity decrease each year?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12%",
-        "rationale": "Arithmetic slip; 0.94 − 1 = ±0.06."
-      },
-      {
-        "id": "B",
-        "text": "94%",
-        "rationale": "94% is the factor as a percent; the change is the part above or below 100%."
-      },
-      {
-        "id": "C",
-        "text": "106%",
-        "rationale": "Compare the factor to 1 (100%)."
-      },
-      {
-        "id": "D",
-        "text": "6%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The factor 0.94 = 1 − 0.06, so the quantity shrinks by 6% per year.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "interpret",
-      "family:ex_interpret"
-    ],
-    "answer_verification": "rate=6%"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0030",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "An investment of $2000 grows by 10% per year, compounded annually. Which expression gives the value, in dollars, of the investment after 2 years?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2000(1.10)^2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2000(0.10)^2",
-        "rationale": "The growth factor is 1 + r, not r."
-      },
-      {
-        "id": "C",
-        "text": "2000(1 + 2·0.10)",
-        "rationale": "Compound growth is repeated multiplication, not repeated addition."
-      },
-      {
-        "id": "D",
-        "text": "2000·2·1.10",
-        "rationale": "The number of years is an exponent."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Each year multiplies the value by 1 + 10/100 = 1.10; after 2 years: 2000(1.10)^2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "compound",
-      "family:ex_compound"
-    ],
-    "answer_verification": "2000(1.10)^2"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0031",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 3 and f(3) = 78. Which statement about f is supported by the table?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "f is linear, because each output is 25 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
-      },
-      {
-        "id": "B",
-        "text": "f is exponential, because each output is 28/3 times the previous output.",
-        "rationale": "The ratios 28/3 and 53/28 differ, so the ratio isn't constant."
-      },
-      {
-        "id": "C",
-        "text": "f is linear, because each output is 25 more than the previous output.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "f is exponential, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Differences of consecutive outputs: 25, 25, 25, a constant 25, so f is linear.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "table",
-      "family:ex_periods"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "3"
-          ],
-          [
-            "1",
-            "28"
-          ],
-          [
-            "2",
-            "53"
-          ],
-          [
-            "3",
-            "78"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "lin [3, 28, 53, 78]"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0032",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A town's population is 250 and decreases by 5% per year. Which function gives the value V after t years?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "V(t) = 250(0.05)^t",
-        "rationale": "The factor is 1 ± the rate, not the rate alone."
-      },
-      {
-        "id": "B",
-        "text": "V(t) = 250(0.95)^t",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "V(t) = 250(1.05)^t",
-        "rationale": "A 5% decrease means a factor of 0.95, not 1.05."
-      },
-      {
-        "id": "D",
-        "text": "V(t) = 250 − 12.5t",
-        "rationale": "Percent change compounds (exponential), it doesn't add a fixed amount each year."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A 5% decrease per year multiplies by 0.95 each year: V(t) = 250(0.95)^t.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "model",
-      "family:ex_model"
-    ],
-    "answer_verification": "model V(t) = 250(0.95)^t"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0033",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 288 bacteria in a culture is cut to one-quarter every hour. How many will there be after 2 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "36",
-        "rationale": "This divides once by r×time instead of repeatedly."
-      },
-      {
-        "id": "B",
-        "text": "72",
-        "rationale": "This stops one period too early."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "280",
-        "rationale": "This subtracts instead of repeatedly dividing."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Divide by 4 each hour: 288 ÷ 4^2 = 18.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "family:ex_value"
-    ],
-    "answer_verification": "val=18"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0034",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 20 and f(3) = 83. Which statement about f is supported by the table?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "f is exponential, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
-      },
-      {
-        "id": "B",
-        "text": "f is linear, because each output is 21 more than the previous output.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "f is linear, because each output is 21 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
-      },
-      {
-        "id": "D",
-        "text": "f is exponential, because each output is 41/20 times the previous output.",
-        "rationale": "The ratios 41/20 and 62/41 differ, so the ratio isn't constant."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Differences of consecutive outputs: 21, 21, 21, a constant 21, so f is linear.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "table",
-      "family:ex_periods"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "20"
-          ],
-          [
-            "1",
-            "41"
-          ],
-          [
-            "2",
-            "62"
-          ],
-          [
-            "3",
-            "83"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "lin [20, 41, 62, 83]"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0035",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 459 bacteria in a culture is cut to one-third every hour. How many will there be after 3 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "51",
-        "rationale": "This divides once by r×time instead of repeatedly."
-      },
-      {
-        "id": "B",
-        "text": "17",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "This goes one period too far."
-      },
-      {
-        "id": "D",
-        "text": "450",
-        "rationale": "This subtracts instead of repeatedly dividing."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Divide by 3 each hour: 459 ÷ 3^3 = 17.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "family:ex_value"
-    ],
-    "answer_verification": "val=17"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0036",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 3 minutes: every 3 minutes, half of it decays. If the sample starts at 80 grams, how many grams remain after 9 minutes?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40/3",
-        "rationale": "Divide by 2 repeatedly (3 times), not by 2·3."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5",
+        "text": "5/2",
         "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "40",
         "rationale": "That is after one half-life only."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Divide by 2 repeatedly (4 times), not by 2·4."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "9 minutes is 3 half-lives; 80 ÷ 2^3 = 10 grams.",
+    "correct_choice": "D",
+    "explanation": "400 hours is 4 half-lives; 80 ÷ 2^4 = 5 grams.",
     "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
@@ -1757,175 +1315,6 @@
       "half-life",
       "family:ex_periods"
     ],
-    "answer_verification": "80/2^3"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0037",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The function f(t) = 800(1.1)^t models the number of fish in a lake t years after it was first measured. Which statement best interprets the number 1.1 in this model?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Each year, the quantity increases by 1.1 fish compared with the previous year.",
-        "rationale": "The base is a multiplier, not an amount added or removed."
-      },
-      {
-        "id": "B",
-        "text": "The quantity was 1.1 fish at the moment it was first measured, when t = 0.",
-        "rationale": "The initial value is 800, the coefficient."
-      },
-      {
-        "id": "C",
-        "text": "Each year, the quantity is 1.1 times what it was the previous year.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "After 1.1 years have passed, the quantity is twice what it was at the start.",
-        "rationale": "The base says nothing about doubling time directly."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "In f(t) = a·b^t, the base b = 1.1 is the factor applied each year: a 10% increase.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "interpret",
-      "family:ex_interpret"
-    ],
-    "answer_verification": "base=1.1"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0038",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "growth_decay",
-    "prompt": "A quantity of 150 is divided by 5 every day. What is the quantity after 2 days?",
-    "answer": {
-      "type": "numeric",
-      "value": 6,
-      "accepted": [
-        "6"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "150 ÷ 5^2 = 6.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "grid-in",
-      "family:ex_gridin"
-    ],
-    "answer_verification": "val=6"
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0039",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The number of trees in a forest is 400 and increases by 12% each year. Which statement best describes the quantity over time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It changes linearly: it changes by exactly 48 every year.",
-        "rationale": "A percent change is proportional to the current amount, so the yearly change is not constant."
-      },
-      {
-        "id": "B",
-        "text": "It changes exponentially: it is multiplied by 1.12 each year.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "It changes exponentially: it changes by exactly 48 every year.",
-        "rationale": "Exponential change is a constant factor, not a constant amount."
-      },
-      {
-        "id": "D",
-        "text": "It changes linearly: the same percent is applied every year.",
-        "rationale": "A constant percent is a constant multiplier, which is exponential."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A 12% increase multiplies by 1.12 every year, so the model is exponential.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "identify",
-      "family:ex_identify_type"
-    ],
-    "answer_verification": "It changes exponentially: it is multiplied by 1.12 each year."
-  },
-  {
-    "question_id": "psat89-math-exponential-hard-b0040",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat89-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The number of bacteria in a culture is 500 and decreases by 25% each hour. How many bacteria in a culture will there be after 2 hours? (Round to the nearest whole number if necessary.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "281",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "375",
-        "rationale": "That is after only one hour."
-      },
-      {
-        "id": "C",
-        "text": "250",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
-      },
-      {
-        "id": "D",
-        "text": "211",
-        "rationale": "That is one hour too many."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Each hour multiplies by 3/4: 500 × (3/4)^2 ≈ 281.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "percent",
-      "family:ex_value"
-    ],
-    "answer_verification": "500*(3/4)^2=281.25"
+    "answer_verification": "80/2^4"
   }
 ]

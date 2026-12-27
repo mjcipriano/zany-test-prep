@@ -5,12 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/app/app.dart';
 import 'package:zany_test_prep/app/app_controller.dart';
+import 'package:zany_test_prep/app/credits_providers.dart';
+import 'package:zany_test_prep/app/reference_providers.dart';
 import 'package:zany_test_prep/core/notifications/notification_gateway.dart';
 import 'package:zany_test_prep/core/notifications/reminder_scheduler.dart';
 import 'package:zany_test_prep/core/sound_service.dart';
 import 'package:zany_test_prep/data/local/key_value_store.dart';
 import 'package:zany_test_prep/data/repositories/avatar_repository.dart';
 import 'package:zany_test_prep/data/repositories/content_repository.dart';
+import 'package:zany_test_prep/data/repositories/credits_repository.dart';
+import 'package:zany_test_prep/data/repositories/reference_repository.dart';
 
 import 'fake_notification_gateway.dart';
 
@@ -18,12 +22,7 @@ import 'fake_notification_gateway.dart';
 // via completed futures so bootstrap resolves through microtasks under the
 // test's controlled async — no real event loop / runAsync needed.
 final String _examsJson = File('assets/content/exams.json').readAsStringSync();
-final Map<String, String> _bundleJson = {};
-
-String _bundleFor(String examId) => _bundleJson.putIfAbsent(
-  examId,
-  () => File('assets/content/$examId.bundle.json').readAsStringSync(),
-);
+final Map<String, String> _files = {};
 
 /// Serves the real committed exam index and bundles. [examsJson] overrides
 /// assets/content/exams.json (e.g. to pretend only one exam ships).
@@ -31,8 +30,7 @@ ContentRepository testContentRepository({String? examsJson}) =>
     ContentRepository(
       reader: (path) async {
         if (path.endsWith('exams.json')) return examsJson ?? _examsJson;
-        final name = path.split('/').last; // <exam>.bundle.json
-        return _bundleFor(name.split('.').first);
+        return _files.putIfAbsent(path, () => File(path).readAsStringSync());
       },
     );
 
@@ -42,6 +40,14 @@ final String _avatarCatalogJson = File(
 
 AvatarRepository _testAvatarRepository() =>
     AvatarRepository(reader: (path) async => _avatarCatalogJson);
+
+/// Reads the committed reference sheets from disk.
+ReferenceRepository testReferenceRepository() =>
+    ReferenceRepository(reader: (path) async => File(path).readAsStringSync());
+
+/// Reads the committed credit files from disk.
+CreditsRepository testCreditsRepository() =>
+    CreditsRepository(reader: (path) async => File(path).readAsStringSync());
 
 /// The provider overrides [pumpApp] uses (real content, in-memory store,
 /// silent audio, fake notifications). [content] replaces the real bundles.
@@ -57,6 +63,8 @@ List<Override> testOverrides(
     content ?? testContentRepository(examsJson: examsJson),
   ),
   avatarRepositoryProvider.overrideWithValue(_testAvatarRepository()),
+  referenceRepositoryProvider.overrideWithValue(testReferenceRepository()),
+  creditsRepositoryProvider.overrideWithValue(testCreditsRepository()),
   keyValueStoreProvider.overrideWith((ref) async => memory),
   soundServiceProvider.overrideWithValue(NoopSoundService()),
   notificationGatewayProvider.overrideWithValue(

@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "margin_of_error",
-    "prompt": "In a random sample of adults in a county, 42% read at least one book a month. The margin of error for the estimate is 3 percentage points. Which is the most plausible range for the percentage of all the county's adults who read at least one book a month?",
+    "prompt": "In a random sample of registered voters in a city, 55% read at least one book a month. The margin of error for the estimate is 3 percentage points. Which is the most plausible range for the percentage of all the city's registered voters who read at least one book a month?",
     "choices": [
       {
         "id": "A",
-        "text": "Between 36% and 42%",
-        "rationale": "The interval is centered on the estimate."
-      },
-      {
-        "id": "B",
-        "text": "Between 42% and 45%",
-        "rationale": "The margin of error extends on both sides of the estimate."
-      },
-      {
-        "id": "C",
-        "text": "Between 39% and 45%",
+        "text": "Between 52% and 58%",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "Exactly 42%",
+        "id": "B",
+        "text": "Exactly 55%",
         "rationale": "A sample gives an estimate, not the exact population value."
+      },
+      {
+        "id": "C",
+        "text": "Between 49% and 55%",
+        "rationale": "The interval is centered on the estimate."
+      },
+      {
+        "id": "D",
+        "text": "Between 55% and 58%",
+        "rationale": "The margin of error extends on both sides of the estimate."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Estimate ± margin of error: 42% − 3 to 42% + 3.",
+    "correct_choice": "A",
+    "explanation": "Estimate ± margin of error: 55% − 3 to 55% + 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "inference",
       "margin-of-error",
       "family:si_margin"
     ],
-    "answer_verification": "Between 39% and 45%"
+    "answer_verification": "Between 52% and 58%"
   },
   {
     "question_id": "sat-math-statistical-inference-easy-q02",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sample_estimates",
-    "prompt": "In a random sample of 150 registered voters in a city, 57 read at least one book a month. The population has 3,600 members. Based on the sample, about how many members of the population read at least one book a month?",
+    "prompt": "In a random sample of 150 members of a gym chain, 129 favor a later start time. The population has 3,000 members. Based on the sample, about how many members of the population favor a later start time?",
     "choices": [
       {
         "id": "A",
-        "text": "9,473",
-        "rationale": "Multiply by k/n, not n/k."
+        "text": "129",
+        "rationale": "That is the count in the sample; scale it up."
       },
       {
         "id": "B",
-        "text": "1,368",
-        "rationale": "Correct."
+        "text": "3,488",
+        "rationale": "Multiply by k/n, not n/k."
       },
       {
         "id": "C",
-        "text": "2,232",
-        "rationale": "That estimates those who do not."
+        "text": "2,580",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "57",
-        "rationale": "That is the count in the sample; scale it up."
+        "text": "420",
+        "rationale": "That estimates those who do not."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "57/150 of 3,600 is 1,368.",
+    "correct_choice": "C",
+    "explanation": "129/150 of 3,000 is 2,580.",
     "estimated_time_seconds": 80,
     "tags": [
       "inference",
       "estimate",
       "family:si_estimate"
     ],
-    "answer_verification": "val=1,368"
+    "answer_verification": "val=2,580"
   },
   {
     "question_id": "sat-math-statistical-inference-easy-q03",
@@ -99,40 +99,40 @@
     "lesson_id": "sat-math-statistical-inference-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "generalization",
-    "prompt": "A researcher surveys a random sample of employees of a hospital system and finds that most of them read at least one book a month. To which group can the result most reasonably be generalized?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "All people who read at least one book a month",
-        "rationale": "The population was defined before the survey, not by its answers."
-      },
-      {
-        "id": "B",
-        "text": "All people in the country",
-        "rationale": "The sample represents only the population it was drawn from."
-      },
-      {
-        "id": "C",
-        "text": "All employees of a hospital system",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Only the people who were surveyed",
-        "rationale": "Random sampling lets the result extend to the population sampled."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Results from a random sample generalize to the population from which the sample was drawn.",
+    "question_type": "student_produced",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of 40 employees of a hospital system, 4 drive to work. There are 1,000 employees in all. Based on the sample, what is the best estimate of the total number of employees who drive to work?",
+    "answer": {
+      "type": "numeric",
+      "value": 100,
+      "accepted": [
+        "100"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 900,
+          "note": "This is the estimate for the employees who do not."
+        },
+        {
+          "value": 4,
+          "note": "This is the number in the sample. Scale it up to everyone."
+        },
+        {
+          "value": 25,
+          "note": "This is how many times larger the whole group is. Multiply it by 4."
+        }
+      ]
+    },
+    "explanation": "The part of the sample is 4/40 = 0.1. Apply it to all 1,000: 4/40 · 1,000 = 100.",
     "estimated_time_seconds": 80,
     "tags": [
+      "data",
       "inference",
-      "sampling",
-      "family:si_generalize"
+      "grid-in",
+      "family:ty_sample"
     ],
-    "answer_verification": "All employees of a hospital system"
+    "answer_verification": "answer=100"
   },
   {
     "question_id": "sat-math-statistical-inference-easy-q04",
@@ -145,418 +145,13 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "study_design",
-    "prompt": "Researchers randomly assign 200 volunteers to use a later school start time or not, then compare the groups' attendance. What does random assignment make possible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Generalizing the result about a later school start time to every person in the country",
-        "rationale": "That would need a random sample of the country."
-      },
-      {
-        "id": "B",
-        "text": "Removing the need for a comparison group that does not use a later school start time",
-        "rationale": "The comparison group is what the treatment is judged against."
-      },
-      {
-        "id": "C",
-        "text": "Concluding that a later school start time caused any difference in attendance for these volunteers",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Guaranteeing that the two groups end up with identical attendance",
-        "rationale": "Random assignment balances groups; it does not fix the outcome."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Random assignment balances other factors across the groups, so a difference can be attributed to the treatment.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "experiment",
-      "family:si_design"
-    ],
-    "answer_verification": "Concluding that a later school start time caused any difference in attendance for these volunteers"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-easy-q05",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "Two random samples are taken from the same population to estimate the percentage who read at least one book a month: Sample A has 100 people and Sample B has 2500. Which estimate is likely to be closer to the true percentage?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Sample B's, because it is larger",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Neither, because samples cannot estimate a population",
-        "rationale": "Random samples can estimate a population."
-      },
-      {
-        "id": "C",
-        "text": "Sample A's, because it is smaller",
-        "rationale": "Smaller samples vary more."
-      },
-      {
-        "id": "D",
-        "text": "Both are equally reliable",
-        "rationale": "Sample size affects reliability."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Larger random samples give estimates that vary less from the true value.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "sample-size",
-      "family:si_compare"
-    ],
-    "answer_verification": "Sample B's, because it is larger"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-easy-q06",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "margin_of_error",
-    "prompt": "In a random sample of customers of a streaming service, 29% are satisfied with the service. The margin of error for the estimate is 5 percentage points. Which is the most plausible range for the percentage of all the service's customers who are satisfied with the service?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Between 29% and 34%",
-        "rationale": "The margin of error extends on both sides of the estimate."
-      },
-      {
-        "id": "B",
-        "text": "Between 19% and 29%",
-        "rationale": "The interval is centered on the estimate."
-      },
-      {
-        "id": "C",
-        "text": "Exactly 29%",
-        "rationale": "A sample gives an estimate, not the exact population value."
-      },
-      {
-        "id": "D",
-        "text": "Between 24% and 34%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Estimate ± margin of error: 29% − 5 to 29% + 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "margin-of-error",
-      "family:si_margin"
-    ],
-    "answer_verification": "Between 24% and 34%"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-easy-q07",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "In a random sample of 120 members of a gym chain, 12 are satisfied with the service. The population has 4,800 members. Based on the sample, about how many members of the population are satisfied with the service?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "That is the count in the sample; scale it up."
-      },
-      {
-        "id": "B",
-        "text": "4,320",
-        "rationale": "That estimates those who do not."
-      },
-      {
-        "id": "C",
-        "text": "480",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "48,000",
-        "rationale": "Multiply by k/n, not n/k."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "12/120 of 4,800 is 480.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "estimate",
-      "family:si_estimate"
-    ],
-    "answer_verification": "val=480"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-easy-q08",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "generalization",
-    "prompt": "A researcher surveys a random sample of adults in a county and finds that most of them exercise at least three times a week. To which group can the result most reasonably be generalized?",
+    "prompt": "A researcher surveys a random sample of households in a town and finds that most of them support extending library hours. To which group can the result most reasonably be generalized?",
     "choices": [
       {
         "id": "A",
-        "text": "All adults in a county",
+        "text": "All households in a town",
         "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "All people in the country",
-        "rationale": "The sample represents only the population it was drawn from."
-      },
-      {
-        "id": "C",
-        "text": "All people who exercise at least three times a week",
-        "rationale": "The population was defined before the survey, not by its answers."
-      },
-      {
-        "id": "D",
-        "text": "Only the people who were surveyed",
-        "rationale": "Random sampling lets the result extend to the population sampled."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Results from a random sample generalize to the population from which the sample was drawn.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "sampling",
-      "family:si_generalize"
-    ],
-    "answer_verification": "All adults in a county"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-easy-q09",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "study_design",
-    "prompt": "Researchers randomly assign 200 volunteers to use a daily walking program or not, then compare the groups' resting heart rate. What does random assignment make possible?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Concluding that a daily walking program caused any difference in resting heart rate for these volunteers",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Removing the need for a comparison group that does not use a daily walking program",
-        "rationale": "The comparison group is what the treatment is judged against."
-      },
-      {
-        "id": "C",
-        "text": "Guaranteeing that the two groups end up with identical resting heart rate",
-        "rationale": "Random assignment balances groups; it does not fix the outcome."
-      },
-      {
-        "id": "D",
-        "text": "Generalizing the result about a daily walking program to every person in the country",
-        "rationale": "That would need a random sample of the country."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Random assignment balances other factors across the groups, so a difference can be attributed to the treatment.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "experiment",
-      "family:si_design"
-    ],
-    "answer_verification": "Concluding that a daily walking program caused any difference in resting heart rate for these volunteers"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-easy-q10",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "Two random samples are taken from the same population to estimate the percentage who favor a later start time: Sample A has 100 people and Sample B has 800. Which estimate is likely to be closer to the true percentage?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Both are equally reliable",
-        "rationale": "Sample size affects reliability."
-      },
-      {
-        "id": "B",
-        "text": "Sample A's, because it is smaller",
-        "rationale": "Smaller samples vary more."
-      },
-      {
-        "id": "C",
-        "text": "Neither, because samples cannot estimate a population",
-        "rationale": "Random samples can estimate a population."
-      },
-      {
-        "id": "D",
-        "text": "Sample B's, because it is larger",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Larger random samples give estimates that vary less from the true value.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "sample-size",
-      "family:si_compare"
-    ],
-    "answer_verification": "Sample B's, because it is larger"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-easy-q11",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "margin_of_error",
-    "prompt": "In a random sample of drivers licensed in a state, 29% are satisfied with the service. The margin of error for the estimate is 6 percentage points. Which is the most plausible range for the percentage of all the state's licensed drivers who are satisfied with the service?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Between 17% and 29%",
-        "rationale": "The interval is centered on the estimate."
-      },
-      {
-        "id": "B",
-        "text": "Between 23% and 35%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Exactly 29%",
-        "rationale": "A sample gives an estimate, not the exact population value."
-      },
-      {
-        "id": "D",
-        "text": "Between 29% and 35%",
-        "rationale": "The margin of error extends on both sides of the estimate."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Estimate ± margin of error: 29% − 6 to 29% + 6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "margin-of-error",
-      "family:si_margin"
-    ],
-    "answer_verification": "Between 23% and 35%"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-easy-q12",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "In a random sample of 80 households in a town, 48 are satisfied with the service. The population has 4,000 members. Based on the sample, about how many members of the population are satisfied with the service?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "48",
-        "rationale": "That is the count in the sample; scale it up."
-      },
-      {
-        "id": "B",
-        "text": "2,400",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1,600",
-        "rationale": "That estimates those who do not."
-      },
-      {
-        "id": "D",
-        "text": "6,666",
-        "rationale": "Multiply by k/n, not n/k."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "48/80 of 4,000 is 2,400.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "estimate",
-      "family:si_estimate"
-    ],
-    "answer_verification": "val=2,400"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-easy-q13",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "generalization",
-    "prompt": "A researcher surveys a random sample of members of a gym chain and finds that most of them support extending library hours. To which group can the result most reasonably be generalized?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "All people in the country",
-        "rationale": "The sample represents only the population it was drawn from."
       },
       {
         "id": "B",
@@ -570,11 +165,11 @@
       },
       {
         "id": "D",
-        "text": "All members of a gym chain",
-        "rationale": "Correct."
+        "text": "All people in the country",
+        "rationale": "The sample represents only the population it was drawn from."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "A",
     "explanation": "Results from a random sample generalize to the population from which the sample was drawn.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -582,10 +177,10 @@
       "sampling",
       "family:si_generalize"
     ],
-    "answer_verification": "All members of a gym chain"
+    "answer_verification": "All households in a town"
   },
   {
-    "question_id": "sat-math-statistical-inference-easy-q14",
+    "question_id": "sat-math-statistical-inference-easy-q05",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -596,30 +191,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "study_design",
-    "prompt": "Researchers randomly assign 200 volunteers to use a new study app or not, then compare the groups' quiz scores. What does random assignment make possible?",
+    "prompt": "Researchers randomly assign 200 volunteers to use a tutoring program or not, then compare the groups' test scores. What does random assignment make possible?",
     "choices": [
       {
         "id": "A",
-        "text": "Removing the need for a comparison group that does not use a new study app",
-        "rationale": "The comparison group is what the treatment is judged against."
+        "text": "Guaranteeing that the two groups end up with identical test scores",
+        "rationale": "Random assignment balances groups; it does not fix the outcome."
       },
       {
         "id": "B",
-        "text": "Concluding that a new study app caused any difference in quiz scores for these volunteers",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Generalizing the result about a new study app to every person in the country",
+        "text": "Generalizing the result about a tutoring program to every person in the country",
         "rationale": "That would need a random sample of the country."
       },
       {
+        "id": "C",
+        "text": "Concluding that a tutoring program caused any difference in test scores for these volunteers",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "Guaranteeing that the two groups end up with identical quiz scores",
-        "rationale": "Random assignment balances groups; it does not fix the outcome."
+        "text": "Removing the need for a comparison group that does not use a tutoring program",
+        "rationale": "The comparison group is what the treatment is judged against."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "Random assignment balances other factors across the groups, so a difference can be attributed to the treatment.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -627,10 +222,10 @@
       "experiment",
       "family:si_design"
     ],
-    "answer_verification": "Concluding that a new study app caused any difference in quiz scores for these volunteers"
+    "answer_verification": "Concluding that a tutoring program caused any difference in test scores for these volunteers"
   },
   {
-    "question_id": "sat-math-statistical-inference-easy-q15",
+    "question_id": "sat-math-statistical-inference-easy-q06",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -641,7 +236,323 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sample_estimates",
-    "prompt": "Two random samples are taken from the same population to estimate the percentage who use public transit weekly: Sample A has 800 people and Sample B has 1600. Which estimate is likely to be closer to the true percentage?",
+    "prompt": "Two random samples are taken from the same population to estimate the percentage who use public transit weekly: Sample A has 800 people and Sample B has 2500. Which estimate is likely to be closer to the true percentage?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Both are equally close, because both samples are random",
+        "rationale": "Sample size affects how close an estimate is likely to be."
+      },
+      {
+        "id": "B",
+        "text": "Sample A's, because a smaller sample is easier to check",
+        "rationale": "Estimates from smaller samples vary more."
+      },
+      {
+        "id": "C",
+        "text": "Sample B's, because it is larger",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Sample A's, because it has fewer unusual people",
+        "rationale": "Estimates from smaller samples vary more."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Larger random samples give estimates that vary less from the true value.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "sample-size",
+      "family:si_compare"
+    ],
+    "answer_verification": "Sample B's, because it is larger"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-easy-q07",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "margin_of_error",
+    "prompt": "In a random sample of households in a town, 61% read at least one book a month. The margin of error for the estimate is 5 percentage points. Which is the most plausible range for the percentage of all the town's households who read at least one book a month?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Between 51% and 61%",
+        "rationale": "The interval is centered on the estimate."
+      },
+      {
+        "id": "B",
+        "text": "Between 56% and 66%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Exactly 61%",
+        "rationale": "A sample gives an estimate, not the exact population value."
+      },
+      {
+        "id": "D",
+        "text": "Between 61% and 66%",
+        "rationale": "The margin of error extends on both sides of the estimate."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Estimate ± margin of error: 61% − 5 to 61% + 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "margin-of-error",
+      "family:si_margin"
+    ],
+    "answer_verification": "Between 56% and 66%"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-easy-q08",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of members of a gym chain, 75% exercise in the morning and the others exercise in the evening. There are 1,400 members in all. Based on the sample, what is the best estimate of the number of members who exercise in the morning?",
+    "answer": {
+      "type": "numeric",
+      "value": 1050,
+      "accepted": [
+        "1050"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 350,
+          "note": "This is the estimate for those who exercise in the evening."
+        },
+        {
+          "value": 18.666666666666668,
+          "note": "To take 75% of 1,400, multiply by 0.75; do not divide by 75."
+        },
+        {
+          "value": 105000,
+          "note": "75% is 0.75, not 75."
+        }
+      ]
+    },
+    "explanation": "The estimate is 75% of all 1,400: 0.75 · 1,400 = 1,050.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "inference",
+      "percent",
+      "grid-in",
+      "family:ty_sample_percent"
+    ],
+    "answer_verification": "answer=1050"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-easy-q09",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of 250 students at a large university, 195 use public transit weekly. The population has 20,000 members. Based on the sample, about how many members of the population use public transit weekly?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "195",
+        "rationale": "That is the count in the sample; scale it up."
+      },
+      {
+        "id": "B",
+        "text": "4,400",
+        "rationale": "That estimates those who do not."
+      },
+      {
+        "id": "C",
+        "text": "15,600",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "25,641",
+        "rationale": "Multiply by k/n, not n/k."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "195/250 of 20,000 is 15,600.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "estimate",
+      "family:si_estimate"
+    ],
+    "answer_verification": "val=15,600"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-easy-q10",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "generalization",
+    "prompt": "A researcher surveys a random sample of households in a town and finds that most of them prefer the new logo. To which group can the result most reasonably be generalized?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "All households in a town",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "All people who prefer the new logo",
+        "rationale": "The population was defined before the survey, not by its answers."
+      },
+      {
+        "id": "C",
+        "text": "All people in the country",
+        "rationale": "The sample represents only the population it was drawn from."
+      },
+      {
+        "id": "D",
+        "text": "Only the people who were surveyed",
+        "rationale": "Random sampling lets the result extend to the population sampled."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Results from a random sample generalize to the population from which the sample was drawn.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "sampling",
+      "family:si_generalize"
+    ],
+    "answer_verification": "All households in a town"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-easy-q11",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of 50 members of a gym chain, 38 exercise in the morning. There are 8,600 members in all. Based on the sample, what is the best estimate of the total number of members who exercise in the morning?",
+    "answer": {
+      "type": "numeric",
+      "value": 6536,
+      "accepted": [
+        "6536"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2064,
+          "note": "This is the estimate for the members who do not."
+        },
+        {
+          "value": 38,
+          "note": "This is the number in the sample. Scale it up to everyone."
+        },
+        {
+          "value": 172,
+          "note": "This is how many times larger the whole group is. Multiply it by 38."
+        }
+      ]
+    },
+    "explanation": "The part of the sample is 38/50 = 0.76. Apply it to all 8,600: 38/50 · 8,600 = 6,536.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "data",
+      "inference",
+      "grid-in",
+      "family:ty_sample"
+    ],
+    "answer_verification": "answer=6536"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-easy-q12",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "study_design",
+    "prompt": "Researchers randomly assign 200 volunteers to use a sleep-tracking device or not, then compare the groups' hours of sleep. What does random assignment make possible?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Guaranteeing that the two groups end up with identical hours of sleep",
+        "rationale": "Random assignment balances groups; it does not fix the outcome."
+      },
+      {
+        "id": "B",
+        "text": "Generalizing the result about a sleep-tracking device to every person in the country",
+        "rationale": "That would need a random sample of the country."
+      },
+      {
+        "id": "C",
+        "text": "Removing the need for a comparison group that does not use a sleep-tracking device",
+        "rationale": "The comparison group is what the treatment is judged against."
+      },
+      {
+        "id": "D",
+        "text": "Concluding that a sleep-tracking device caused any difference in hours of sleep for these volunteers",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Random assignment balances other factors across the groups, so a difference can be attributed to the treatment.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "experiment",
+      "family:si_design"
+    ],
+    "answer_verification": "Concluding that a sleep-tracking device caused any difference in hours of sleep for these volunteers"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-easy-q13",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sample_estimates",
+    "prompt": "Two random samples are taken from the same population to estimate the percentage who favor a later start time: Sample A has 200 people and Sample B has 1600. Which estimate is likely to be closer to the true percentage?",
     "choices": [
       {
         "id": "A",
@@ -655,13 +566,13 @@
       },
       {
         "id": "C",
-        "text": "Both are equally reliable",
-        "rationale": "Sample size affects reliability."
+        "text": "Sample A's, because a smaller sample is easier to check",
+        "rationale": "Estimates from smaller samples vary more."
       },
       {
         "id": "D",
-        "text": "Sample A's, because it is smaller",
-        "rationale": "Smaller samples vary more."
+        "text": "Both are equally close, because both samples are random",
+        "rationale": "Sample size affects how close an estimate is likely to be."
       }
     ],
     "correct_choice": "B",
@@ -675,7 +586,7 @@
     "answer_verification": "Sample B's, because it is larger"
   },
   {
-    "question_id": "sat-math-statistical-inference-easy-q16",
+    "question_id": "sat-math-statistical-inference-easy-q14",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -686,37 +597,128 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "margin_of_error",
-    "prompt": "In a random sample of customers of a streaming service, 60% favor a later start time. The margin of error for the estimate is 3 percentage points. Which is the most plausible range for the percentage of all the service's customers who favor a later start time?",
+    "prompt": "In a random sample of registered voters in a city, 25% read at least one book a month. The margin of error for the estimate is 6 percentage points. Which is the most plausible range for the percentage of all the city's registered voters who read at least one book a month?",
     "choices": [
       {
         "id": "A",
-        "text": "Between 60% and 63%",
-        "rationale": "The margin of error extends on both sides of the estimate."
-      },
-      {
-        "id": "B",
-        "text": "Between 57% and 63%",
+        "text": "Between 19% and 31%",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Between 25% and 31%",
+        "rationale": "The margin of error extends on both sides of the estimate."
+      },
+      {
         "id": "C",
-        "text": "Exactly 60%",
+        "text": "Exactly 25%",
         "rationale": "A sample gives an estimate, not the exact population value."
       },
       {
         "id": "D",
-        "text": "Between 54% and 60%",
+        "text": "Between 13% and 25%",
         "rationale": "The interval is centered on the estimate."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Estimate ± margin of error: 60% − 3 to 60% + 3.",
+    "correct_choice": "A",
+    "explanation": "Estimate ± margin of error: 25% − 6 to 25% + 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "inference",
       "margin-of-error",
       "family:si_margin"
     ],
-    "answer_verification": "Between 57% and 63%"
+    "answer_verification": "Between 19% and 31%"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-easy-q15",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of 120 employees of a hospital system, 108 exercise at least three times a week. The population has 1,440 members. Based on the sample, about how many members of the population exercise at least three times a week?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1,600",
+        "rationale": "Multiply by k/n, not n/k."
+      },
+      {
+        "id": "B",
+        "text": "144",
+        "rationale": "That estimates those who do not."
+      },
+      {
+        "id": "C",
+        "text": "1,296",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "108",
+        "rationale": "That is the count in the sample; scale it up."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "108/120 of 1,440 is 1,296.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "estimate",
+      "family:si_estimate"
+    ],
+    "answer_verification": "val=1,296"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-easy-q16",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of subscribers to a streaming service, 24% watch on a phone and the others watch on a television. There are 8,800 subscribers in all. Based on the sample, what is the best estimate of the number of subscribers who watch on a phone?",
+    "answer": {
+      "type": "numeric",
+      "value": 2112,
+      "accepted": [
+        "2112"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 6688,
+          "note": "This is the estimate for those who watch on a television."
+        },
+        {
+          "value": 366.6666666666667,
+          "note": "To take 24% of 8,800, multiply by 0.24; do not divide by 24."
+        },
+        {
+          "value": 211200,
+          "note": "24% is 0.24, not 24."
+        }
+      ]
+    },
+    "explanation": "The estimate is 24% of all 8,800: 0.24 · 8,800 = 2,112.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "inference",
+      "percent",
+      "grid-in",
+      "family:ty_sample_percent"
+    ],
+    "answer_verification": "answer=2112"
   }
 ]

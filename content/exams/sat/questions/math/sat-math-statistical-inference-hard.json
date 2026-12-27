@@ -11,7 +11,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "margin_of_error",
-    "prompt": "In a random sample of customers of a streaming service, 32% prefer the new logo. The margin of error for the estimate is 6 percentage points. A second random sample from the same population will be four times as large. Compared with the first, the second sample's margin of error will most likely be",
+    "prompt": "In a random sample of students at a large university, 45% plan to buy an electric car. The margin of error for the estimate is 4 percentage points. A second random sample from the same population will be four times as large. Compared with the first, the second sample's margin of error will most likely be",
     "choices": [
       {
         "id": "A",
@@ -20,21 +20,21 @@
       },
       {
         "id": "B",
-        "text": "larger, because more people are included.",
-        "rationale": "More data makes an estimate more precise, not less."
-      },
-      {
-        "id": "C",
         "text": "smaller, because larger samples vary less.",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "the same, because the population has not changed.",
         "rationale": "The margin of error depends on the sample size."
+      },
+      {
+        "id": "D",
+        "text": "larger, because more people are included.",
+        "rationale": "More data makes an estimate more precise, not less."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "B",
     "explanation": "The margin of error shrinks as the sample size grows (roughly with the square root of the size).",
     "estimated_time_seconds": 80,
     "tags": [
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sample_estimates",
-    "prompt": "In a random sample of 150 members of a gym chain, 101 prefer the new logo. The margin of error is 4 percentage points, and the population has 3,000 members. Which is the most plausible range for the number in the population who prefer the new logo?",
+    "prompt": "In a random sample of 200 customers of a streaming service, 166 read at least one book a month. The margin of error is 5 percentage points, and the population has 4,800 members. Which is the most plausible range for the number in the population who read at least one book a month?",
     "choices": [
       {
         "id": "A",
-        "text": "About 97 to 105",
-        "rationale": "Scale the sample result up to the population."
-      },
-      {
-        "id": "B",
-        "text": "About 1,900 to 2,140",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Exactly 2,020",
+        "text": "Exactly 3,984",
         "rationale": "An estimate from a sample comes with a margin of error."
       },
       {
-        "id": "D",
-        "text": "About 2,016 to 2,024",
+        "id": "B",
+        "text": "About 3,979 to 3,989",
         "rationale": "The margin of error is in percentage points of the population, not single members."
+      },
+      {
+        "id": "C",
+        "text": "About 161 to 171",
+        "rationale": "Scale the sample result up to the population."
+      },
+      {
+        "id": "D",
+        "text": "About 3,744 to 4,224",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The sample proportion is 67.3333%; 63.3333% to 71.3333% of 3,000 is the range shown.",
+    "correct_choice": "D",
+    "explanation": "The sample proportion is 83%; 78% to 88% of 4,800 is the range shown.",
     "estimated_time_seconds": 80,
     "tags": [
       "inference",
       "estimate",
       "family:si_estimate"
     ],
-    "answer_verification": "About 1,900 to 2,140"
+    "answer_verification": "About 3,744 to 4,224"
   },
   {
     "question_id": "sat-math-statistical-inference-hard-q03",
@@ -99,40 +99,40 @@
     "lesson_id": "sat-math-statistical-inference-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "generalization",
-    "prompt": "A researcher wants to estimate the proportion of employees of a hospital system who read at least one book a month. Which sampling method is most likely to give a representative sample?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Surveying the first 100 employees the researcher happens to meet",
-        "rationale": "A convenience sample may miss parts of the population."
-      },
-      {
-        "id": "B",
-        "text": "Selecting employees at random from a complete list of the population",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Surveying employees who volunteer after seeing an advertisement",
-        "rationale": "Volunteers select themselves and may differ from others."
-      },
-      {
-        "id": "D",
-        "text": "Surveying only employees who are known to have strong opinions",
-        "rationale": "That deliberately skews the sample."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Random selection from the whole population gives every member the same chance of being chosen.",
-    "estimated_time_seconds": 80,
+    "question_type": "student_produced",
+    "subskill": "sample_estimates",
+    "prompt": "A random sample of 50 residents of a county was asked a question. Based on the sample, 192 of all 1,200 residents are estimated to support building a new park. How many residents in the sample support building a new park?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 42,
+          "note": "This is the number in the sample who do not."
+        },
+        {
+          "value": 24,
+          "note": "This is how many times larger the whole group is than the sample."
+        },
+        {
+          "value": 16,
+          "note": "This is the percent. Take that percent of the sample."
+        }
+      ]
+    },
+    "explanation": "The estimate is 192/1,200 = 0.16 of everyone, and the sample has the same part: 50 · 0.16 = 8.",
+    "estimated_time_seconds": 110,
     "tags": [
+      "data",
       "inference",
-      "sampling",
-      "family:si_generalize"
+      "grid-in",
+      "family:ty_sample"
     ],
-    "answer_verification": "Selecting employees at random from a complete list of the population"
+    "answer_verification": "answer=8"
   },
   {
     "question_id": "sat-math-statistical-inference-hard-q04",
@@ -145,447 +145,42 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "study_design",
-    "prompt": "Researchers want to conclude that a new training schedule causes a change in race times among all students at a school. Which design supports that conclusion?",
+    "subskill": "generalization",
+    "prompt": "A researcher wants to estimate the proportion of registered voters in a city who read at least one book a month. Which sampling method is most likely to give a representative sample?",
     "choices": [
       {
         "id": "A",
-        "text": "Ask every student whether they already use it, then compare the users with the non-users",
-        "rationale": "Self-chosen groups can differ in other ways."
+        "text": "Surveying only voters who are known to have strong opinions",
+        "rationale": "That deliberately skews the sample."
       },
       {
         "id": "B",
-        "text": "Ask for volunteers from the school, then let each one choose a group to join",
-        "rationale": "Neither the sample nor the assignment is random."
+        "text": "Surveying the first 100 voters the researcher happens to meet",
+        "rationale": "A convenience sample may miss parts of the population."
       },
       {
         "id": "C",
-        "text": "Randomly select students from the school, then randomly assign them to use it or not",
+        "text": "Selecting voters at random from a complete list of the population",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Randomly select students from the school, then record which of them already use it",
-        "rationale": "That supports generalizing, but not a causal claim."
+        "text": "Surveying voters who volunteer after seeing an advertisement",
+        "rationale": "Volunteers select themselves and may differ from others."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Random selection supports generalizing to the school; random assignment supports a causal conclusion.",
+    "explanation": "Random selection from the whole population gives every member the same chance of being chosen.",
     "estimated_time_seconds": 80,
     "tags": [
       "inference",
-      "experiment",
-      "family:si_design"
+      "sampling",
+      "family:si_generalize"
     ],
-    "answer_verification": "Randomly select students from the school, then randomly assign them to use it or not"
+    "answer_verification": "Selecting voters at random from a complete list of the population"
   },
   {
     "question_id": "sat-math-statistical-inference-hard-q05",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "A random sample of 400 items from a production run has a mean mass of 70 grams. Which statement about the mean mass of all items in the run is most appropriate?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It must be greater than 70 grams.",
-        "rationale": "Nothing indicates the sample mean is too low."
-      },
-      {
-        "id": "B",
-        "text": "It is probably close to 70 grams, but need not equal it.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Nothing can be said about it.",
-        "rationale": "A random sample does support an estimate."
-      },
-      {
-        "id": "D",
-        "text": "It is exactly 70 grams.",
-        "rationale": "A sample mean estimates the population mean; it rarely equals it exactly."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A statistic from a random sample is a reasonable estimate of the population value, with some uncertainty.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "mean",
-      "family:si_compare"
-    ],
-    "answer_verification": "It is probably close to 70 grams, but need not equal it."
-  },
-  {
-    "question_id": "sat-math-statistical-inference-hard-q06",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "margin_of_error",
-    "prompt": "In a random sample of households in a town, 41% are satisfied with the service. The margin of error for the estimate is 5 percentage points. A second random sample from the same population will be four times as large. Compared with the first, the second sample's margin of error will most likely be",
-    "choices": [
-      {
-        "id": "A",
-        "text": "larger, because more people are included.",
-        "rationale": "More data makes an estimate more precise, not less."
-      },
-      {
-        "id": "B",
-        "text": "the same, because the population has not changed.",
-        "rationale": "The margin of error depends on the sample size."
-      },
-      {
-        "id": "C",
-        "text": "smaller, because larger samples vary less.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "four times as large.",
-        "rationale": "A larger sample reduces the margin of error."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The margin of error shrinks as the sample size grows (roughly with the square root of the size).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "sample-size",
-      "family:si_margin"
-    ],
-    "answer_verification": "smaller, because larger samples vary less."
-  },
-  {
-    "question_id": "sat-math-statistical-inference-hard-q07",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "In a random sample of 200 drivers licensed in a state, 109 favor a later start time. The margin of error is 4 percentage points, and the population has 16,000 members. Which is the most plausible range for the number in the population who favor a later start time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "About 105 to 113",
-        "rationale": "Scale the sample result up to the population."
-      },
-      {
-        "id": "B",
-        "text": "About 8,080 to 9,360",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "About 8,716 to 8,724",
-        "rationale": "The margin of error is in percentage points of the population, not single members."
-      },
-      {
-        "id": "D",
-        "text": "Exactly 8,720",
-        "rationale": "An estimate from a sample comes with a margin of error."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The sample proportion is 54.5%; 50.5% to 58.5% of 16,000 is the range shown.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "estimate",
-      "family:si_estimate"
-    ],
-    "answer_verification": "About 8,080 to 9,360"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-hard-q08",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "generalization",
-    "prompt": "A researcher wants to estimate the proportion of employees of a hospital system who use public transit weekly. Which sampling method is most likely to give a representative sample?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Surveying the first 100 employees the researcher happens to meet",
-        "rationale": "A convenience sample may miss parts of the population."
-      },
-      {
-        "id": "B",
-        "text": "Selecting employees at random from a complete list of the population",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Surveying employees who volunteer after seeing an advertisement",
-        "rationale": "Volunteers select themselves and may differ from others."
-      },
-      {
-        "id": "D",
-        "text": "Surveying only employees who are known to have strong opinions",
-        "rationale": "That deliberately skews the sample."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Random selection from the whole population gives every member the same chance of being chosen.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "sampling",
-      "family:si_generalize"
-    ],
-    "answer_verification": "Selecting employees at random from a complete list of the population"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-hard-q09",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "study_design",
-    "prompt": "Researchers want to conclude that a daily walking program causes a change in resting heart rate among all students at a school. Which design supports that conclusion?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Randomly select students from the school, then record which of them already use it",
-        "rationale": "That supports generalizing, but not a causal claim."
-      },
-      {
-        "id": "B",
-        "text": "Randomly select students from the school, then randomly assign them to use it or not",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Ask for volunteers from the school, then let each one choose a group to join",
-        "rationale": "Neither the sample nor the assignment is random."
-      },
-      {
-        "id": "D",
-        "text": "Ask every student whether they already use it, then compare the users with the non-users",
-        "rationale": "Self-chosen groups can differ in other ways."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Random selection supports generalizing to the school; random assignment supports a causal conclusion.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "experiment",
-      "family:si_design"
-    ],
-    "answer_verification": "Randomly select students from the school, then randomly assign them to use it or not"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-hard-q10",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "A random sample of 400 items from a production run has a mean mass of 83 grams. Which statement about the mean mass of all items in the run is most appropriate?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It is exactly 83 grams.",
-        "rationale": "A sample mean estimates the population mean; it rarely equals it exactly."
-      },
-      {
-        "id": "B",
-        "text": "It is probably close to 83 grams, but need not equal it.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "It must be greater than 83 grams.",
-        "rationale": "Nothing indicates the sample mean is too low."
-      },
-      {
-        "id": "D",
-        "text": "Nothing can be said about it.",
-        "rationale": "A random sample does support an estimate."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A statistic from a random sample is a reasonable estimate of the population value, with some uncertainty.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "mean",
-      "family:si_compare"
-    ],
-    "answer_verification": "It is probably close to 83 grams, but need not equal it."
-  },
-  {
-    "question_id": "sat-math-statistical-inference-hard-q11",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "margin_of_error",
-    "prompt": "In a random sample of households in a town, 52% exercise at least three times a week. The margin of error for the estimate is 6 percentage points. A second random sample from the same population will be four times as large. Compared with the first, the second sample's margin of error will most likely be",
-    "choices": [
-      {
-        "id": "A",
-        "text": "larger, because more people are included.",
-        "rationale": "More data makes an estimate more precise, not less."
-      },
-      {
-        "id": "B",
-        "text": "smaller, because larger samples vary less.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "four times as large.",
-        "rationale": "A larger sample reduces the margin of error."
-      },
-      {
-        "id": "D",
-        "text": "the same, because the population has not changed.",
-        "rationale": "The margin of error depends on the sample size."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The margin of error shrinks as the sample size grows (roughly with the square root of the size).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "sample-size",
-      "family:si_margin"
-    ],
-    "answer_verification": "smaller, because larger samples vary less."
-  },
-  {
-    "question_id": "sat-math-statistical-inference-hard-q12",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "In a random sample of 80 students at a large university, 57 favor a later start time. The margin of error is 5 percentage points, and the population has 3,200 members. Which is the most plausible range for the number in the population who favor a later start time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "About 52 to 62",
-        "rationale": "Scale the sample result up to the population."
-      },
-      {
-        "id": "B",
-        "text": "About 2,275 to 2,285",
-        "rationale": "The margin of error is in percentage points of the population, not single members."
-      },
-      {
-        "id": "C",
-        "text": "About 2,120 to 2,440",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Exactly 2,280",
-        "rationale": "An estimate from a sample comes with a margin of error."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The sample proportion is 71.25%; 66.25% to 76.25% of 3,200 is the range shown.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "estimate",
-      "family:si_estimate"
-    ],
-    "answer_verification": "About 2,120 to 2,440"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-hard-q13",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistical_inference",
-    "lesson_id": "sat-math-statistical-inference-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "generalization",
-    "prompt": "A researcher wants to estimate the proportion of households in a town who read at least one book a month. Which sampling method is most likely to give a representative sample?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Surveying only households who are known to have strong opinions",
-        "rationale": "That deliberately skews the sample."
-      },
-      {
-        "id": "B",
-        "text": "Selecting households at random from a complete list of the population",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Surveying the first 100 households the researcher happens to meet",
-        "rationale": "A convenience sample may miss parts of the population."
-      },
-      {
-        "id": "D",
-        "text": "Surveying households who volunteer after seeing an advertisement",
-        "rationale": "Volunteers select themselves and may differ from others."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Random selection from the whole population gives every member the same chance of being chosen.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "sampling",
-      "family:si_generalize"
-    ],
-    "answer_verification": "Selecting households at random from a complete list of the population"
-  },
-  {
-    "question_id": "sat-math-statistical-inference-hard-q14",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -600,8 +195,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "Ask every student whether they already use it, then compare the users with the non-users",
-        "rationale": "Self-chosen groups can differ in other ways."
+        "text": "Ask for volunteers from the school, then let each one choose a group to join",
+        "rationale": "Neither the sample nor the assignment is random."
       },
       {
         "id": "B",
@@ -610,13 +205,13 @@
       },
       {
         "id": "C",
-        "text": "Ask for volunteers from the school, then let each one choose a group to join",
-        "rationale": "Neither the sample nor the assignment is random."
+        "text": "Randomly select students from the school, then record which of them already use it",
+        "rationale": "That supports generalizing, but not a causal claim."
       },
       {
         "id": "D",
-        "text": "Randomly select students from the school, then record which of them already use it",
-        "rationale": "That supports generalizing, but not a causal claim."
+        "text": "Ask every student whether they already use it, then compare the users with the non-users",
+        "rationale": "Self-chosen groups can differ in other ways."
       }
     ],
     "correct_choice": "B",
@@ -630,7 +225,7 @@
     "answer_verification": "Randomly select students from the school, then randomly assign them to use it or not"
   },
   {
-    "question_id": "sat-math-statistical-inference-hard-q15",
+    "question_id": "sat-math-statistical-inference-hard-q06",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -641,30 +236,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sample_estimates",
-    "prompt": "A random sample of 400 items from a production run has a mean mass of 50 grams. Which statement about the mean mass of all items in the run is most appropriate?",
+    "prompt": "A random sample of 400 items from a production run has a mean mass of 68 grams. Which statement about the mean mass of all items in the run is most appropriate?",
     "choices": [
       {
         "id": "A",
-        "text": "It must be greater than 50 grams.",
-        "rationale": "Nothing indicates the sample mean is too low."
+        "text": "It is probably close to 68 grams, but need not equal it.",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "It is exactly 50 grams.",
-        "rationale": "A sample mean estimates the population mean; it rarely equals it exactly."
+        "text": "Every item has a mass of 68 grams.",
+        "rationale": "A mean does not describe each individual item."
       },
       {
         "id": "C",
-        "text": "Nothing can be said about it.",
+        "text": "Nothing can be said about it unless every item in the run is weighed.",
         "rationale": "A random sample does support an estimate."
       },
       {
         "id": "D",
-        "text": "It is probably close to 50 grams, but need not equal it.",
-        "rationale": "Correct."
+        "text": "It must be greater than 68 grams.",
+        "rationale": "Nothing indicates that the sample mean is too low."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "A",
     "explanation": "A statistic from a random sample is a reasonable estimate of the population value, with some uncertainty.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -672,10 +267,10 @@
       "mean",
       "family:si_compare"
     ],
-    "answer_verification": "It is probably close to 50 grams, but need not equal it."
+    "answer_verification": "It is probably close to 68 grams, but need not equal it."
   },
   {
-    "question_id": "sat-math-statistical-inference-hard-q16",
+    "question_id": "sat-math-statistical-inference-hard-q07",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -686,12 +281,331 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "margin_of_error",
-    "prompt": "In a random sample of students at a large university, 69% are satisfied with the service. The margin of error for the estimate is 5 percentage points. A second random sample from the same population will be four times as large. Compared with the first, the second sample's margin of error will most likely be",
+    "prompt": "In a random sample of adults in a county, 23% plan to buy an electric car. The margin of error for the estimate is 4 percentage points. A second random sample from the same population will be four times as large. Compared with the first, the second sample's margin of error will most likely be",
     "choices": [
       {
         "id": "A",
+        "text": "larger, because more people are included.",
+        "rationale": "More data makes an estimate more precise, not less."
+      },
+      {
+        "id": "B",
+        "text": "smaller, because larger samples vary less.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
         "text": "the same, because the population has not changed.",
         "rationale": "The margin of error depends on the sample size."
+      },
+      {
+        "id": "D",
+        "text": "four times as large.",
+        "rationale": "A larger sample reduces the margin of error."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The margin of error shrinks as the sample size grows (roughly with the square root of the size).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "sample-size",
+      "family:si_margin"
+    ],
+    "answer_verification": "smaller, because larger samples vary less."
+  },
+  {
+    "question_id": "sat-math-statistical-inference-hard-q08",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of subscribers to a streaming service, 59 watch on a phone and 41 watch on a television. Based on the sample, 4,779 of all the subscribers are estimated to watch on a phone. What is the best estimate of the total number of subscribers?",
+    "answer": {
+      "type": "numeric",
+      "value": 8100,
+      "accepted": [
+        "8100"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 3321,
+          "note": "This is the estimate for those who watch on a television."
+        },
+        {
+          "value": 11656.09756097561,
+          "note": "Use the part who watch on a phone, 59/100."
+        },
+        {
+          "value": 2819.61,
+          "note": "This takes 59/100 of the estimate. The estimate is 59/100 of the total."
+        },
+        {
+          "value": 4879,
+          "note": "The sample is scaled up by a factor, not by adding."
+        }
+      ]
+    },
+    "explanation": "The sample has 59 + 41 = 100 subscribers, and 59/100 of them watch on a phone. If 59/100 of the total is 4,779, the total is 4,779 · 100/59 = 8,100.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "data",
+      "inference",
+      "grid-in",
+      "family:ty_sample_total"
+    ],
+    "answer_verification": "answer=8100"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-hard-q09",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of 80 customers of a streaming service, 54 are satisfied with the service. The margin of error is 3 percentage points, and the population has 4,000 members. Which is the most plausible range for the number in the population who are satisfied with the service?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "About 51 to 57",
+        "rationale": "Scale the sample result up to the population."
+      },
+      {
+        "id": "B",
+        "text": "Exactly 2,700",
+        "rationale": "An estimate from a sample comes with a margin of error."
+      },
+      {
+        "id": "C",
+        "text": "About 2,580 to 2,820",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "About 2,697 to 2,703",
+        "rationale": "The margin of error is in percentage points of the population, not single members."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The sample proportion is 67.5%; 64.5% to 70.5% of 4,000 is the range shown.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "estimate",
+      "family:si_estimate"
+    ],
+    "answer_verification": "About 2,580 to 2,820"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-hard-q10",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "generalization",
+    "prompt": "A researcher wants to estimate the proportion of registered voters in a city who are satisfied with the service. Which sampling method is most likely to give a representative sample?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Surveying voters who volunteer after seeing an advertisement",
+        "rationale": "Volunteers select themselves and may differ from others."
+      },
+      {
+        "id": "B",
+        "text": "Selecting voters at random from a complete list of the population",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Surveying only voters who are known to have strong opinions",
+        "rationale": "That deliberately skews the sample."
+      },
+      {
+        "id": "D",
+        "text": "Surveying the first 100 voters the researcher happens to meet",
+        "rationale": "A convenience sample may miss parts of the population."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Random selection from the whole population gives every member the same chance of being chosen.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "sampling",
+      "family:si_generalize"
+    ],
+    "answer_verification": "Selecting voters at random from a complete list of the population"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-hard-q11",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sample_estimates",
+    "prompt": "A random sample of 200 members of a gym chain was asked a question. Based on the sample, 1,394 of all 4,100 members are estimated to exercise in the morning. How many members in the sample exercise in the morning?",
+    "answer": {
+      "type": "numeric",
+      "value": 68,
+      "accepted": [
+        "68"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 132,
+          "note": "This is the number in the sample who do not."
+        },
+        {
+          "value": 20.5,
+          "note": "This is how many times larger the whole group is than the sample."
+        },
+        {
+          "value": 34,
+          "note": "This is the percent. Take that percent of the sample."
+        }
+      ]
+    },
+    "explanation": "The estimate is 1,394/4,100 = 0.34 of everyone, and the sample has the same part: 200 · 0.34 = 68.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "data",
+      "inference",
+      "grid-in",
+      "family:ty_sample"
+    ],
+    "answer_verification": "answer=68"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-hard-q12",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "study_design",
+    "prompt": "Researchers want to conclude that a new fertilizer causes a change in plant height among all students at a school. Which design supports that conclusion?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Randomly select students from the school, then record which of them already use it",
+        "rationale": "That supports generalizing, but not a causal claim."
+      },
+      {
+        "id": "B",
+        "text": "Ask for volunteers from the school, then let each one choose a group to join",
+        "rationale": "Neither the sample nor the assignment is random."
+      },
+      {
+        "id": "C",
+        "text": "Ask every student whether they already use it, then compare the users with the non-users",
+        "rationale": "Self-chosen groups can differ in other ways."
+      },
+      {
+        "id": "D",
+        "text": "Randomly select students from the school, then randomly assign them to use it or not",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Random selection supports generalizing to the school; random assignment supports a causal conclusion.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "experiment",
+      "family:si_design"
+    ],
+    "answer_verification": "Randomly select students from the school, then randomly assign them to use it or not"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-hard-q13",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sample_estimates",
+    "prompt": "A random sample of 400 items from a production run has a mean mass of 53 grams. Which statement about the mean mass of all items in the run is most appropriate?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Every item in the run has a mass of 53 grams, the same as the sample mean.",
+        "rationale": "A mean does not describe each individual item."
+      },
+      {
+        "id": "B",
+        "text": "It is exactly 53 grams, because the sample was chosen at random.",
+        "rationale": "A sample mean estimates the population mean; it rarely equals it exactly."
+      },
+      {
+        "id": "C",
+        "text": "It is probably close to 53 grams, but need not equal it.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Nothing can be said about it unless every item in the run is weighed.",
+        "rationale": "A random sample does support an estimate."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A statistic from a random sample is a reasonable estimate of the population value, with some uncertainty.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "mean",
+      "family:si_compare"
+    ],
+    "answer_verification": "It is probably close to 53 grams, but need not equal it."
+  },
+  {
+    "question_id": "sat-math-statistical-inference-hard-q14",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "margin_of_error",
+    "prompt": "In a random sample of members of a gym chain, 72% use public transit weekly. The margin of error for the estimate is 4 percentage points. A second random sample from the same population will be four times as large. Compared with the first, the second sample's margin of error will most likely be",
+    "choices": [
+      {
+        "id": "A",
+        "text": "larger, because more people are included.",
+        "rationale": "More data makes an estimate more precise, not less."
       },
       {
         "id": "B",
@@ -700,8 +614,8 @@
       },
       {
         "id": "C",
-        "text": "larger, because more people are included.",
-        "rationale": "More data makes an estimate more precise, not less."
+        "text": "the same, because the population has not changed.",
+        "rationale": "The margin of error depends on the sample size."
       },
       {
         "id": "D",
@@ -718,5 +632,99 @@
       "family:si_margin"
     ],
     "answer_verification": "smaller, because larger samples vary less."
+  },
+  {
+    "question_id": "sat-math-statistical-inference-hard-q15",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of 200 employees of a hospital system, 104 support extending library hours. The margin of error is 5 percentage points, and the population has 6,000 members. Which is the most plausible range for the number in the population who support extending library hours?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "About 99 to 109",
+        "rationale": "Scale the sample result up to the population."
+      },
+      {
+        "id": "B",
+        "text": "About 3,115 to 3,125",
+        "rationale": "The margin of error is in percentage points of the population, not single members."
+      },
+      {
+        "id": "C",
+        "text": "Exactly 3,120",
+        "rationale": "An estimate from a sample comes with a margin of error."
+      },
+      {
+        "id": "D",
+        "text": "About 2,820 to 3,420",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The sample proportion is 52%; 47% to 57% of 6,000 is the range shown.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "inference",
+      "estimate",
+      "family:si_estimate"
+    ],
+    "answer_verification": "About 2,820 to 3,420"
+  },
+  {
+    "question_id": "sat-math-statistical-inference-hard-q16",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistical_inference",
+    "lesson_id": "sat-math-statistical-inference-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of residents of a county, 54 support building a new park and 96 oppose building a new park. Based on the sample, 828 of all the residents are estimated to support building a new park. What is the best estimate of the total number of residents?",
+    "answer": {
+      "type": "numeric",
+      "value": 2300,
+      "accepted": [
+        "2300"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1472,
+          "note": "This is the estimate for those who oppose building a new park."
+        },
+        {
+          "value": 1293.75,
+          "note": "Use the part who support building a new park, 54/150."
+        },
+        {
+          "value": 298.08,
+          "note": "This takes 54/150 of the estimate. The estimate is 54/150 of the total."
+        },
+        {
+          "value": 978,
+          "note": "The sample is scaled up by a factor, not by adding."
+        }
+      ]
+    },
+    "explanation": "The sample has 54 + 96 = 150 residents, and 54/150 of them support building a new park. If 54/150 of the total is 828, the total is 828 · 150/54 = 2,300.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "data",
+      "inference",
+      "grid-in",
+      "family:ty_sample_total"
+    ],
+    "answer_verification": "answer=2300"
   }
 ]

@@ -9,40 +9,69 @@
     "lesson_id": "apprecalc-precalc-sequences-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "An arithmetic sequence has first term 1 and common difference 9. What is the 23th term?",
+    "question_type": "data_interpretation",
+    "subskill": "arithmetic_or_geometric",
+    "prompt": "The table gives some terms of a sequence that is either arithmetic or geometric. Which is it, and what is the common difference or the common ratio?",
     "choices": [
       {
         "id": "A",
-        "text": "159",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "Arithmetic, with common difference 320",
+        "rationale": "The first change is 640 and the next one is 1,440, over the same number of steps."
       },
       {
         "id": "B",
-        "text": "199",
-        "rationale": "Correct."
+        "text": "Geometric, with common ratio 9/8",
+        "rationale": "The factor for one step, used 2 times, must give 9/4. Take a root; do not divide."
       },
       {
         "id": "C",
-        "text": "190",
-        "rationale": "There are n − 1 = 22 steps, not 21."
+        "text": "Geometric, with common ratio 3/2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "191",
-        "rationale": "Arithmetic slip."
+        "text": "Geometric, with common ratio 9/4",
+        "rationale": "The terms are multiplied by 9/4 over 2 steps. For one step take the square root."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "a_n = a₁ + (n − 1)d = 1 + (23 − 1)(9) = 199.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "Over 2 steps the terms are multiplied by 9/4 each time, so r² = 9/4 and r = 3/2. The changes are not equal, so the sequence is not arithmetic.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
+      "table",
+      "kind-of-change",
+      "family:sn_table"
     ],
-    "answer_verification": "a1=1,d=9,val=199"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Terms of a sequence",
+        "headers": [
+          "n",
+          "Term n"
+        ],
+        "rows": [
+          [
+            "0",
+            "512"
+          ],
+          [
+            "2",
+            "1,152"
+          ],
+          [
+            "4",
+            "2,592"
+          ],
+          [
+            "6",
+            "5,832"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Geometric, with common ratio 3/2"
   },
   {
     "question_id": "apprecalc-precalc-sequences-medium-q02",
@@ -55,39 +84,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "A geometric sequence begins 64, 128/3, 256/9, … What is the common ratio of the sequence?",
+    "subskill": "arithmetic",
+    "prompt": "An arithmetic sequence has first term 24 and common difference −9. What is the 34th term?",
     "choices": [
       {
         "id": "A",
-        "text": "-64/3",
-        "rationale": "The ratio is a quotient, not a difference."
+        "text": "−282",
+        "rationale": "Use n − 1 = 33 steps from the first term."
       },
       {
         "id": "B",
-        "text": "2/3",
+        "text": "−273",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5/3",
-        "rationale": "Arithmetic slip."
+        "text": "−264",
+        "rationale": "There are n − 1 = 33 steps, not 32."
       },
       {
         "id": "D",
-        "text": "3/2",
-        "rationale": "Divide the later term by the earlier one, not the reverse."
+        "text": "495",
+        "rationale": "Add (n − 1)d to a₁; don't multiply."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Divide any term by the previous term: 128/3 ÷ 64 = 2/3.",
-    "estimated_time_seconds": 100,
+    "explanation": "a_n = a₁ + (n − 1)d = 24 + (34 − 1)(−9) = −273.",
+    "estimated_time_seconds": 95,
     "tags": [
       "sequences",
-      "geometric",
-      "family:sq_geometric_term"
+      "arithmetic",
+      "family:sq_arithmetic_term"
     ],
-    "answer_verification": "a1=64,r=2/3,val=2/3"
+    "answer_verification": "a1=24,d=-9,val=-273"
   },
   {
     "question_id": "apprecalc-precalc-sequences-medium-q03",
@@ -100,39 +129,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "An arithmetic sequence has first term 17 and common difference 11. What is the sum of its first 33 terms?",
+    "subskill": "formula_from_a_term",
+    "prompt": "In a geometric sequence, term 6 is 15 and the common ratio is 2. Which formula gives term n?",
     "choices": [
       {
         "id": "A",
-        "text": "12177",
-        "rationale": "Average the first and last terms before multiplying by n."
+        "text": "gₙ = 15·2^(n − 1)",
+        "rationale": "This gives 15 for n = 1, not for n = 6."
       },
       {
         "id": "B",
-        "text": "6369",
-        "rationale": "Correct."
+        "text": "gₙ = 15·(1/2)^(n − 6)",
+        "rationale": "This divides by the common ratio in each step."
       },
       {
         "id": "C",
-        "text": "12738",
-        "rationale": "Divide by 2."
+        "text": "gₙ = 2·15^(n − 6)",
+        "rationale": "The common ratio is the base of the power."
       },
       {
         "id": "D",
-        "text": "369",
-        "rationale": "That is the last term, not the sum."
+        "text": "gₙ = 15·2^(n − 6)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The 33th term is 369; S_n = n(a₁ + a_n)/2 = 33(17 + (369))/2 = 6369.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "From term 6 to term n there are n − 6 steps, and each one multiplies by 2. For n = 6 the exponent is 0 and the formula gives 15.",
+    "estimated_time_seconds": 70,
     "tags": [
       "sequences",
-      "series",
-      "family:sq_sum"
+      "geometric",
+      "family:sn_formula"
     ],
-    "answer_verification": "S=6369"
+    "answer_verification": "gₙ = 15·2^(n − 6)"
   },
   {
     "question_id": "apprecalc-precalc-sequences-medium-q04",
@@ -145,39 +174,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "A sequence is defined by a₁ = 3, a₂ = 2, and a_n = 2a_(n−1) − a_(n−2) for n ≥ 3. What is a_6?",
+    "subskill": "geometric",
+    "prompt": "A geometric sequence begins 32, 48, 72, … What is the common ratio of the sequence?",
     "choices": [
       {
         "id": "A",
-        "text": "-3",
-        "rationale": "That is a_7."
+        "text": "3/2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "-1",
-        "rationale": "That is a_5."
+        "text": "16",
+        "rationale": "The ratio is a quotient, not a difference."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "Arithmetic slip; recompute each term from the two before it."
+        "text": "2/3",
+        "rationale": "Divide the later term by the earlier one, not the reverse."
       },
       {
         "id": "D",
-        "text": "-2",
-        "rationale": "Correct."
+        "text": "5/2",
+        "rationale": "Arithmetic slip."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Term by term: a_1 = 3, a_2 = 2, a_3 = 1, a_4 = 0, a_5 = −1, a_6 = −2.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Divide any term by the previous term: 48 ÷ 32 = 3/2.",
+    "estimated_time_seconds": 100,
     "tags": [
       "sequences",
-      "recursive",
-      "family:sq_recursive"
+      "geometric",
+      "family:sq_geometric_term"
     ],
-    "answer_verification": "val=-2"
+    "answer_verification": "a1=32,r=3/2,val=3/2"
   },
   {
     "question_id": "apprecalc-precalc-sequences-medium-q05",
@@ -190,39 +219,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the ninth term is 77 and the 14th term is 117. What is the common difference?",
+    "subskill": "sequence_as_function",
+    "prompt": "A sequence is given by gₙ = 7·3ⁿ for whole numbers n. Which of these numbers is a term of the sequence?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "648",
+        "rationale": "648 is not 7 times a whole number."
       },
       {
         "id": "B",
-        "text": "40",
-        "rationale": "Divide the difference by the number of steps, 5."
+        "text": "1,722",
+        "rationale": "1,722/7 = 246, which is not a power of 3."
       },
       {
         "id": "C",
-        "text": "20/7",
-        "rationale": "There are 14 − 9 = 5 steps between the terms."
+        "text": "486",
+        "rationale": "486 is not 7 times a whole number."
       },
       {
         "id": "D",
-        "text": "20/3",
-        "rationale": "Steps between the ninth and 14th terms: 5."
+        "text": "1,701",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "d = (117 − (77))/(14 − 9) = 40/5 = 8.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "1,701/7 = 243 = 3⁵, so n = 5 gives 1,701.",
+    "estimated_time_seconds": 75,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_which_term"
+      "geometric",
+      "domain",
+      "family:sn_is_a_term"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "1,701"
   },
   {
     "question_id": "apprecalc-precalc-sequences-medium-q06",
@@ -235,40 +265,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "Lena saves $4 in the first week and triples the amount saved each week. How much, in dollars, has Lena saved in total after 4 weeks?",
+    "subskill": "arithmetic",
+    "prompt": "In a pattern, figure 1 uses 8 toothpicks and each figure after the first uses 6 more toothpicks than the previous figure. Which expression gives the number of toothpicks in figure n?",
     "choices": [
       {
         "id": "A",
-        "text": "108",
-        "rationale": "That is the amount in week 4 alone."
+        "text": "8n + 6",
+        "rationale": "The rate of change is 6, so 6 multiplies n."
       },
       {
         "id": "B",
-        "text": "52",
-        "rationale": "That sums only 3 terms."
+        "text": "6n + 8",
+        "rationale": "Check n = 1: this gives 14, not 8."
       },
       {
         "id": "C",
-        "text": "160",
-        "rationale": "Correct."
+        "text": "8 + 6n",
+        "rationale": "Check n = 1: this gives 14, not 8."
       },
       {
         "id": "D",
-        "text": "132",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "6n + 2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "S_n = a₁(rⁿ − 1)/(r − 1) = 4(3^4 − 1)/2 = 160.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "Arithmetic pattern: 8 + (n − 1)·6 = 6n + 2.",
+    "estimated_time_seconds": 85,
     "tags": [
       "sequences",
-      "geometric",
-      "word-problem",
-      "family:sq_geometric_word"
+      "pattern",
+      "family:sq_pattern"
     ],
-    "answer_verification": "val=160"
+    "answer_verification": "6n + 2"
   },
   {
     "question_id": "apprecalc-precalc-sequences-medium-q07",
@@ -281,39 +310,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In a pattern, figure 1 uses 4 tiles and each figure after the first uses 5 more tiles than the previous figure. Which expression gives the number of tiles in figure n?",
+    "subskill": "percent_change",
+    "prompt": "The value of a painting rises by 10% every year. It is $4,000 at the start. The values at the start and after each year form a geometric sequence. What is it after 2 years?",
     "choices": [
       {
         "id": "A",
-        "text": "4n + 5",
-        "rationale": "The rate of change is 5, so 5 multiplies n."
+        "text": "$4,840",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "5n + 4",
-        "rationale": "Check n = 1: this gives 9, not 4."
+        "text": "$3,240",
+        "rationale": "That is a fall of 10% every year."
       },
       {
         "id": "C",
-        "text": "4 + 5n",
-        "rationale": "Check n = 1: this gives 9, not 4."
+        "text": "$4,400",
+        "rationale": "That is the value after 1 year."
       },
       {
         "id": "D",
-        "text": "5n − 1",
-        "rationale": "Correct."
+        "text": "$40",
+        "rationale": "That multiplies by 0.1, the part that is added. The factor is 1.1."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Arithmetic pattern: 4 + (n − 1)·5 = 5n − 1.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "A rise of 10% multiplies by 1.1. After 2 years: 4,000(1.1)² = 4,840.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "pattern",
-      "family:sq_pattern"
+      "geometric",
+      "percent",
+      "family:sn_percent"
     ],
-    "answer_verification": "5n − 1"
+    "answer_verification": "$4,840"
   },
   {
     "question_id": "apprecalc-precalc-sequences-medium-q08",
@@ -326,39 +356,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "An arithmetic sequence has first term 21 and common difference 1. What is the 26th term?",
+    "subskill": "term_from_others",
+    "prompt": "The numbers 4, x, y, 32, in that order, are four terms in a row of a geometric sequence. What is the value of y?",
     "choices": [
       {
         "id": "A",
-        "text": "47",
-        "rationale": "Use n − 1 = 25 steps from the first term."
+        "text": "64",
+        "rationale": "That is the number after the last one."
       },
       {
         "id": "B",
-        "text": "45",
-        "rationale": "There are n − 1 = 25 steps, not 24."
+        "text": "18",
+        "rationale": "Two numbers between the ends make three steps, not four."
       },
       {
         "id": "C",
-        "text": "46",
+        "text": "16",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "550",
-        "rationale": "Add (n − 1)d to a₁; don't multiply."
+        "text": "8",
+        "rationale": "That is x. The question asks for y."
       }
     ],
     "correct_choice": "C",
-    "explanation": "a_n = a₁ + (n − 1)d = 21 + (26 − 1)(1) = 46.",
-    "estimated_time_seconds": 95,
+    "explanation": "Three steps multiply 4 by 8 = r³, so r = 2. The terms are 4, 8, 16, 32.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "arithmetic",
-      "family:sq_arithmetic_term"
+      "geometric",
+      "family:sn_between"
     ],
-    "answer_verification": "a1=21,d=1,val=46"
+    "answer_verification": "16"
   },
   {
     "question_id": "apprecalc-precalc-sequences-medium-q09",
@@ -371,39 +401,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "geometric",
-    "prompt": "A geometric sequence begins 25, 25/2, 25/4, … What is the common ratio of the sequence?",
+    "subskill": "arithmetic",
+    "prompt": "In an arithmetic sequence, the third term is 32 and the 18th term is 92. What is the common difference?",
     "choices": [
       {
         "id": "A",
-        "text": "3/2",
-        "rationale": "Arithmetic slip."
+        "text": "10/3",
+        "rationale": "There are 18 − 3 = 15 steps between the terms."
       },
       {
         "id": "B",
-        "text": "-25/2",
-        "rationale": "The ratio is a quotient, not a difference."
+        "text": "60",
+        "rationale": "Divide the difference by the number of steps, 15."
       },
       {
         "id": "C",
-        "text": "1/2",
+        "text": "4",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Divide the later term by the earlier one, not the reverse."
+        "text": "15/4",
+        "rationale": "Steps between the third and 18th terms: 15."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Divide any term by the previous term: 25/2 ÷ 25 = 1/2.",
-    "estimated_time_seconds": 100,
+    "explanation": "d = (92 − (32))/(18 − 3) = 60/15 = 4.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "geometric",
-      "family:sq_geometric_term"
+      "arithmetic",
+      "family:sq_which_term"
     ],
-    "answer_verification": "a1=25,r=1/2,val=1/2"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "apprecalc-precalc-sequences-medium-q10",
@@ -415,40 +445,65 @@
     "lesson_id": "apprecalc-precalc-sequences-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "series",
-    "prompt": "What is the sum of the first 11 terms of an arithmetic sequence whose first term is 24 and whose 11th term is −16?",
+    "question_type": "data_interpretation",
+    "subskill": "arithmetic_or_geometric",
+    "prompt": "The table gives some terms of a sequence that is either arithmetic or geometric. Which is it, and what is the common difference or the common ratio?",
     "choices": [
       {
         "id": "A",
-        "text": "88",
-        "rationale": "Divide by 2."
+        "text": "Geometric, with common ratio 13/22",
+        "rationale": "26/44 and 8/26 are not equal."
       },
       {
         "id": "B",
-        "text": "44",
-        "rationale": "Correct."
+        "text": "Arithmetic, with common difference −18",
+        "rationale": "The terms change by −18 over 3 steps. Divide by 3."
       },
       {
         "id": "C",
-        "text": "-16",
-        "rationale": "That is the last term, not the sum."
+        "text": "Arithmetic, with common difference −6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "-176",
-        "rationale": "Average the first and last terms before multiplying by n."
+        "text": "Arithmetic, with common difference 6",
+        "rationale": "Subtract the earlier term from the later one."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The 11th term is −16; S_n = n(a₁ + a_n)/2 = 11(24 + (−16))/2 = 44.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "Over 3 steps the terms change by −18 each time, so one step adds −18/3 = −6. The quotients are not equal, so it is not geometric.",
+    "estimated_time_seconds": 80,
     "tags": [
       "sequences",
-      "series",
-      "family:sq_sum"
+      "table",
+      "kind-of-change",
+      "family:sn_table"
     ],
-    "answer_verification": "S=44"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Terms of a sequence",
+        "headers": [
+          "n",
+          "Term n"
+        ],
+        "rows": [
+          [
+            "0",
+            "44"
+          ],
+          [
+            "3",
+            "26"
+          ],
+          [
+            "6",
+            "8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Arithmetic, with common difference −6"
   },
   {
     "question_id": "apprecalc-precalc-sequences-medium-q11",
@@ -461,39 +516,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "recursive",
-    "prompt": "A sequence is defined by a₁ = 2, a₂ = 2, and a_n = 2a_(n−1) − a_(n−2) for n ≥ 3. What is a_4?",
+    "subskill": "arithmetic",
+    "prompt": "An arithmetic sequence has first term −19 and common difference 8. What is the 29th term?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Arithmetic slip; recompute each term from the two before it."
+        "text": "198",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "197",
+        "rationale": "There are n − 1 = 28 steps, not 27."
       },
       {
         "id": "C",
-        "text": "-1",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "−308",
+        "rationale": "Add (n − 1)d to a₁; don't multiply."
       },
       {
         "id": "D",
-        "text": "2",
+        "text": "205",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Term by term: a_1 = 2, a_2 = 2, a_3 = 2, a_4 = 2.",
-    "estimated_time_seconds": 90,
+    "explanation": "a_n = a₁ + (n − 1)d = −19 + (29 − 1)(8) = 205.",
+    "estimated_time_seconds": 95,
     "tags": [
       "sequences",
-      "recursive",
-      "family:sq_recursive"
+      "arithmetic",
+      "family:sq_arithmetic_term"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "a1=-19,d=8,val=205"
   },
   {
     "question_id": "apprecalc-precalc-sequences-medium-q12",
@@ -506,38 +561,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arithmetic",
-    "prompt": "In an arithmetic sequence, the 11th term is 62 and the 22th term is 95. What is the common difference?",
+    "subskill": "formula_from_a_term",
+    "prompt": "In an arithmetic sequence, term 5 is 16 and the common difference is 9. Which formula gives term n?",
     "choices": [
       {
         "id": "A",
-        "text": "33",
-        "rationale": "Divide the difference by the number of steps, 11."
+        "text": "aₙ = 16 − 9(n − 5)",
+        "rationale": "The terms go up as n grows."
       },
       {
         "id": "B",
-        "text": "3/2",
-        "rationale": "There are 22 − 11 = 11 steps between the terms."
+        "text": "aₙ = 16 + 9(n − 1)",
+        "rationale": "This gives 16 for n = 1, not for n = 5."
       },
       {
         "id": "C",
-        "text": "3",
+        "text": "aₙ = 16 + 9(n − 5)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "11/4",
-        "rationale": "Steps between the 11th and 22th terms: 11."
+        "text": "aₙ = 9 + 16(n − 5)",
+        "rationale": "The common difference multiplies the number of steps."
       }
     ],
     "correct_choice": "C",
-    "explanation": "d = (95 − (62))/(22 − 11) = 33/11 = 3.",
-    "estimated_time_seconds": 80,
+    "explanation": "From term 5 to term n there are n − 5 steps, and each one adds 9. For n = 5 the formula gives 16.",
+    "estimated_time_seconds": 70,
     "tags": [
       "sequences",
       "arithmetic",
-      "family:sq_which_term"
+      "family:sn_formula"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "aₙ = 16 + 9(n − 5)"
   }
 ]

@@ -198,6 +198,8 @@ class TestModule {
     this.sets = const [],
     this.quotas = const [],
     this.shares = const {},
+    this.typed = const {},
+    this.order = const [],
   });
 
   final String name;
@@ -219,6 +221,15 @@ class TestModule {
   /// pool falls.
   final Map<String, double> shares;
 
+  /// How many of the questions each share gets are typed (student-produced),
+  /// by the keys of [shares]; the rest have options. Empty: as they fall.
+  final Map<String, int> typed;
+
+  /// The order an adaptive module shows its questions in, as ids of sections
+  /// or skills: all of the first, then all of the second, each from easy to
+  /// hard. Empty: the whole module runs from easy to hard.
+  final List<String> order;
+
   factory TestModule.fromJson(Map<String, dynamic> json) => TestModule(
     name: json['name'] as String? ?? json['domain'].toString(),
     domain: json['domain'].toString(),
@@ -236,6 +247,11 @@ class TestModule {
       for (final e in ((json['shares'] as Map?) ?? const {}).entries)
         e.key.toString(): (e.value as num).toDouble(),
     },
+    typed: {
+      for (final e in ((json['typed'] as Map?) ?? const {}).entries)
+        e.key.toString(): (e.value as num).toInt(),
+    },
+    order: [for (final k in (json['order'] as List?) ?? const []) k.toString()],
   );
 }
 

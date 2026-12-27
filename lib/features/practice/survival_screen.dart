@@ -10,22 +10,36 @@ import '../../app/feedback_effects.dart';
 import '../../core/sound_service.dart';
 import '../../design/theme.dart';
 import '../../design/widgets.dart';
+import '../../domain/models/content_bundle.dart';
 import '../../domain/models/question.dart';
 import '../../domain/services/answer_checker.dart';
 import '../../domain/services/game_service.dart';
 import '../lessons/question_view.dart';
+import 'all_questions.dart';
 import 'sampling.dart';
 
 /// Survival mode: answer questions one after another from any section. The run
 /// ends the moment you miss one. Your longest correct streak is recorded.
-class SurvivalScreen extends ConsumerStatefulWidget {
+class SurvivalScreen extends StatelessWidget {
   const SurvivalScreen({super.key});
 
   @override
-  ConsumerState<SurvivalScreen> createState() => _SurvivalScreenState();
+  Widget build(BuildContext context) => AllQuestions(
+    title: 'Survival',
+    builder: (bundle) => _SurvivalRun(bundle: bundle),
+  );
 }
 
-class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
+class _SurvivalRun extends ConsumerStatefulWidget {
+  const _SurvivalRun({required this.bundle});
+
+  final ContentBundle bundle;
+
+  @override
+  ConsumerState<_SurvivalRun> createState() => _SurvivalRunState();
+}
+
+class _SurvivalRunState extends ConsumerState<_SurvivalRun> {
   static const _checker = AnswerChecker();
 
   late List<Question> _pool;
@@ -49,17 +63,14 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
     _pool = _buildPool();
   }
 
-  List<Question> _buildPool() {
-    final bundle = ref.read(appControllerProvider).valueOrNull?.bundle;
-    if (bundle == null) return [];
-    // A large, domain-balanced pool so a long run rarely repeats.
-    return balancedSample([...bundle.questions], 300, Random());
-  }
+  // A large, domain-balanced pool so a long run rarely repeats.
+  List<Question> _buildPool() =>
+      balancedSample(widget.bundle.questions, 300, Random());
 
   Question get _question => _pool[_index];
 
   bool get _canCheck => _question.type.isStudentProduced
-      ? _text.text.trim().isNotEmpty
+      ? _checker.canCheck(_question, _text.text)
       : _selected != null;
 
   @override
@@ -191,7 +202,7 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
     final fill = _lastCorrect ? colors.correctFill : colors.incorrectFill;
     final q = _question;
     final answer = q.type.isStudentProduced
-        ? (q.answer?.accepted.first ?? '')
+        ? (q.answer?.display ?? '')
         : (q.correct?.text ?? '');
     return Container(
       width: double.infinity,

@@ -27,19 +27,39 @@
         "worked_example": "The degree-2 Taylor polynomial for eˣ at x = 0 is 1 + x + x²/2, so e^0.1 ≈ 1 + 0.1 + 0.005 = 1.105."
       },
       {
+        "title": "Plan: the inside, then each end",
+        "body": "An interval of convergence is three jobs. The ratio test gives |x − a| < R. Then put each endpoint into the series and simplify. You get two series of numbers, and each needs its own test. The ratio test never decides an endpoint.",
+        "key_points": [
+          "On the free response, test both endpoints and name the test you use at each.",
+          "At the ends, (x − a)ⁿ is Rⁿ or (−R)ⁿ and cancels the Rⁿ on the bottom.",
+          "A limit such as (sin x − x)/x³: write the first terms of the series. The lowest power left decides."
+        ]
+      },
+      {
+        "title": "Example: an interval with one closed end",
+        "body": "Both ends give a series with √n on the bottom. At one end the signs alternate, and that makes the difference.",
+        "key_points": [
+          "Write the endpoint series out before you name a test.",
+          "Slip: a closed or an open interval by habit. The two ends often behave differently."
+        ],
+        "worked_example": "Find the interval of convergence of ∑ (x − 2)ⁿ/(√n·3ⁿ), n ≥ 1.\n1. The ratio test gives |x − 2|/3 < 1, so −1 < x < 5.\n2. x = 5: the terms are 1/√n. This p-series, p = 1/2, diverges.\n3. x = −1: the terms are (−1)ⁿ/√n. They alternate and their sizes decrease to 0, so the series converges.\n4. The interval is −1 ≤ x < 5.\nCheck: the center 2 is halfway between −1 and 5."
+      },
+      {
+        "title": "Taylor polynomials: values and error",
+        "body": "A Taylor polynomial about a stores the derivatives of f at a: the coefficient of (x − a)ⁿ is f⁽ⁿ⁾(a)/n!. To read a derivative, multiply by n!. The Lagrange error bound uses the next derivative: M·|x − a|ⁿ⁺¹/(n + 1)!, where M is a bound on its size.",
+        "key_points": [
+          "The bound is for the size of the error. The true value lies that far above or below, at most.",
+          "Slip: using the degree n where the bound needs n + 1, in the power and in the factorial.",
+          "A known series with kx inside: put kx into every term. The term with xⁿ is multiplied by kⁿ."
+        ],
+        "worked_example": "P(x) = 4 − 3(x − 1) + 5(x − 1)² is the second-degree Taylor polynomial for f about x = 1, and |f‴(x)| ≤ 12 on [1, 2]. Find f″(1) and bound the error of P(1.5).\n1. f″(1)/2! = 5, so f″(1) = 10.\n2. P(1.5) = 4 − 3(0.5) + 5(0.5)² = 3.75.\n3. The error is at most 12(0.5)³/3! = 0.25.\nCheck: so f(1.5) lies between 3.5 and 4."
+      },
+      {
         "title": "Radius of convergence",
         "body": "Apply the ratio test to a power series and solve for |x − a| < R. Then test each endpoint separately: one may converge while the other diverges.",
         "key_points": [
           "Ratio test gives the radius.",
           "Check endpoints by substituting them."
-        ]
-      },
-      {
-        "title": "Building new series",
-        "body": "Substitute into a known series: replacing x with 2x in eˣ gives ∑ (2x)ⁿ/n!. Multiply or divide by powers of x to shift every exponent.",
-        "key_points": [
-          "Substitute, then simplify each term.",
-          "Conditional convergence: converges, but not absolutely."
         ]
       }
     ]

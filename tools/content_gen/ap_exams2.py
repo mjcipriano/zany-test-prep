@@ -26,7 +26,8 @@ CONCEPT_COURSES = [
      ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60, {"quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. The first 42 ask you to define "
      "concepts, apply them to places and situations and read maps; the last 18 use tables and graphs. The real exam "
-     "also uses photographs and satellite images. Free-response tasks are practiced separately, from the home screen.\n", {}),
+     "also uses photographs and satellite images, and the College Board's sample questions have five choices, where these "
+     "have four. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
      ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first 37 ask you to define "
@@ -34,17 +35,17 @@ CONCEPT_COURSES = [
      "charts. The real exam also uses text excerpts and political cartoons. Free-response tasks are practiced "
      "separately, from the home screen.\n", {}),
     ("world_gen", "apworld", "AP World", "AP World History: Modern", "1200 to the present", 20261218,
-     ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 12, "size": 3}]})],
-     "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Thirty-six of "
-     "them come in twelve sets of three, each on a source: a document, a passage by a historian, a chart or a table. "
-     "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
-     "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n", {}),
+     ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 18, "size": 3}]})],
+     "This mirrors the multiple-choice part of the exam: 55 questions in 55 minutes. Fifty-four of them come "
+     "in eighteen sets of three, each on a source: a document, a passage by a historian, a picture, a map, a "
+     "chart or a table. One question stands alone. On the real exam the sets have three or four questions. The "
+     "short-answer and essay parts are practiced separately, from the home screen.\n", {}),
     ("euro_gen", "apeuro", "AP Euro", "AP European History", "1450 to the present", 20261225,
-     ("european_history", "European History"), "eu", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 12, "size": 3}]})],
-     "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Thirty-six of "
-     "them come in twelve sets of three, each on a source: a document, a passage by a historian, a chart or a table. "
-     "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
-     "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n", {}),
+     ("european_history", "European History"), "eu", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 18, "size": 3}]})],
+     "This mirrors the multiple-choice part of the exam: 55 questions in 55 minutes. Fifty-four of them come "
+     "in eighteen sets of three, each on a source: a document, a passage by a historian, a picture, a map, a "
+     "chart or a table. One question stands alone. On the real exam the sets have three or four questions. The "
+     "short-answer and essay parts are practiced separately, from the home screen.\n", {}),
     ("bio_gen", "apbio", "AP Bio", "AP Biology", "Cells, genes, evolution & ecology", 20261219,
      ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 27}, {"tag": "multistep", "count": 6}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. The first 27 ask you to define "
@@ -62,14 +63,16 @@ CONCEPT_COURSES = [
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: "
      "production possibilities, aggregate demand and supply, the money market, the market for reserves, loanable "
      "funds, the Phillips curve and foreign exchange. The last 18 follow a change through one market or several, "
-     "or work from a table. Free-response tasks are practiced separately, from the home screen.\n", {}),
+     "or work from a table. The College Board's sample questions have five choices, where these have four. "
+     "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
      ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: supply "
      "and demand, price controls, a tax, a competitive firm's cost curves, monopoly, monopolistic competition, "
      "a labor market with one employer, externalities and Lorenz curves. Payoff matrices and long-run cost "
-     "curves are not drawn. The last 18 follow a change to its results, or work from a table. Free-response tasks are practiced "
+     "curves are not drawn. The last 18 follow a change to its results, or work from a table. The College Board's sample "
+     "questions have five choices, where these have four. Free-response tasks are practiced "
      "separately, from the home screen.\n", {}),
     ("csp_gen", "apcsp", "AP CSP", "AP Computer Science Principles", "Programs, data & the Internet", 20261224,
      ("computer_science", "Computer Science"), "csp",
@@ -120,8 +123,8 @@ def courses(Course):
 
 
 def _lit(Course):
-    # AP English Literature: four concept topics plus reading questions on
-    # public-domain poems and prose, written by hand in fixed numbers per tier.
+    # AP English Literature: four concept topics plus reading questions on poems
+    # and prose (public domain, and five texts of our own), written by hand.
     from . import concept_gen, lit_gen
     return Course(
         "aplit", "AP Lit", "AP English Literature & Composition", "Poetry, fiction & drama", 20261228,
@@ -132,27 +135,33 @@ def _lit(Course):
             {"count": 1, "size": 11}]})],
         "This mirrors the multiple-choice section: 55 questions in 60 minutes, in five sets of eleven, each on one "
         "poem or one passage of fiction or drama. At least two sets are poetry and two are prose, as on the exam, "
-        "whose sets run from 8 to 13 questions. The reading questions cover 42 public-domain texts, 21 poems and "
-        "21 passages of fiction or drama, from Shakespeare and Herbert to Hughes, Woolf, Hemingway and Faulkner. "
-        "Every one was first published in 1930 or earlier, because later writing is still in copyright in the "
-        "United States; the exam also draws on recent work. The three essays are "
+        "whose sets run from 8 to 13 questions. The reading questions cover 61 texts, 29 poems and 32 passages of "
+        "fiction or drama, from Shakespeare and Bradstreet to Hurston, Toomer, Woolf and Faulkner. Of these, 56 were "
+        "first published in 1930 or earlier, because later writing is still in copyright in the United States. The "
+        "exam draws more on recent work, so three poems and two stories were written for this app; their title lines "
+        "say so. The three essays are "
         "practiced separately, from the home screen.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lit_gen.TITLES}, tiers=dict(lit_gen.TIERS), bank=dict(lit_gen.BANK))
 
 
 def _lang(Course):
-    # AP English Language: three concept topics plus reading and revision
-    # questions written by hand, which come in fixed numbers per tier.
+    # AP English Language: reading and revision questions written by hand, which come
+    # in fixed numbers per tier, and three concept topics as a warm-up. The practice
+    # test deals only the exam-length sets (lang_sets.py): one text printed before 1900
+    # and one since, then three drafts.
     from . import concept_gen, lang_gen
     return Course(
         "aplang", "AP Lang", "AP English Language & Composition", "Rhetoric, argument & revision", 20261220,
         ("english_language", "English Language"), "lang", list(lang_gen.UNITS),
         [("Section I · Multiple choice", 45, 60, {"sets": [
-            {"tag": "reading", "count": 2, "size": 12}, {"tag": "writing", "count": 3, "size": 7}]})],
-        "This mirrors the multiple-choice section: 45 questions in 60 minutes. Two nonfiction passages come first, "
-        "with twelve reading questions each, then three student drafts with seven writing questions each. The exam "
-        "has the same split: 23 to 25 reading questions and 20 to 22 writing questions. The three essays are "
-        "practiced separately, from the home screen.\n",
+            {"tag": "reading-earlier", "count": 1, "size": 12}, {"tag": "reading-later", "count": 1, "size": 12},
+            {"tag": "writing-draft", "count": 2, "size": 8}, {"tag": "writing-draft", "count": 1, "size": 5}]})],
+        "This mirrors the multiple-choice section: 45 questions in 60 minutes. Two nonfiction passages of 600 to 850 "
+        "words come first, one printed before 1900 and one since, with twelve reading questions each. Then come three "
+        "student drafts of about 300 words, with eight, eight and five writing questions. The exam has the same "
+        "split: 23 to 25 reading questions and 20 to 22 writing questions. With twelve "
+        "passages and nine drafts, you can take three tests before a draft comes back. The three essays are practiced "
+        "separately, from the home screen.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lang_gen.TITLES}, tiers=dict(lang_gen.TIERS), bank=dict(lang_gen.BANK))

@@ -35,6 +35,13 @@ text in NEW records its first publication and the page on which that date was
 read; where a detail could not be confirmed the entry says so. The rule is for
 the United States only: several of these authors died after 1955, so their work
 is still protected in countries that count 70 years from the author's death.
+
+Third batch (lit_texts3.py, 14 texts, December 2026). FILES3 names each file at the
+commit it was read at; `python3 extract_lit_texts.py --third` downloads what is missing
+into the folder it runs in and writes lit_texts3.py alone. The rule is the same (first
+published in 1930 or earlier) and so are the changes made to a text, with two additions:
+Tagore's single quotation marks are curled as single marks, and the indented lines of
+Marianne Moore's "The Fish" keep their indentation, which is part of the poem's shape.
 """
 import re
 def lines(f): return open(f, encoding='utf-8').read().split('\n')
@@ -199,7 +206,7 @@ NEW = {}
 def new(key, author, title, year, published, checked, file, text):
     assert year <= 1930, key
     NEW[key] = dict(author=author, title=title, year=year, published=published, checked=checked,
-                    source=FILES2.get(file, 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)'), text=text)
+                    source={**FILES2, **FILES3}.get(file, 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)'), text=text)
 
 def second_batch():
     # ---- poems
@@ -309,15 +316,18 @@ def second_batch():
         'https://en.wikipedia.org/wiki/Quicksand_(Larsen_novel)', 'quicksand.xhtml',
         prose('quicksand.xhtml', 'Helga Crane tried not to think of her work', '“No, forever!” she said aloud.'))
 
-    out = os.environ.get('LIT_TEXTS2_OUT', 'lit_texts2.py')
+    write_new('LIT_TEXTS2_OUT', 'lit_texts2.py', '"""More public-domain texts for AP English Literature (second batch).\n\n'
+              'Written by tools/audit/extract_lit_texts.py from Project Gutenberg editions (GITenberg mirrors)\n'
+              'and Standard Ebooks transcriptions, so the wording is the source\'s; only line wrapping,\n'
+              'quotation marks, dashes and italic markers were normalised. Do not retype these by hand.\n\n'
+              'CREDITS records, for each text, its author, the year shown to students, where and when it\n'
+              'was first published, the page where that date was checked, and the file it was taken from.\n'
+              'United States public domain as of 2026: first published in 1930 or earlier.\n"""\n\nTEXTS = {\n')
+
+def write_new(variable, name, heading):
+    out = os.environ.get(variable, name)
     with open(out, 'w', encoding='utf-8') as fh:
-        fh.write('"""More public-domain texts for AP English Literature (second batch).\n\n'
-                 'Written by tools/audit/extract_lit_texts.py from Project Gutenberg editions (GITenberg mirrors)\n'
-                 'and Standard Ebooks transcriptions, so the wording is the source\'s; only line wrapping,\n'
-                 'quotation marks, dashes and italic markers were normalised. Do not retype these by hand.\n\n'
-                 'CREDITS records, for each text, its author, the year shown to students, where and when it\n'
-                 'was first published, the page where that date was checked, and the file it was taken from.\n'
-                 'United States public domain as of 2026: first published in 1930 or earlier.\n"""\n\nTEXTS = {\n')
+        fh.write(heading)
         for k, v in NEW.items():
             fh.write(f'    {k!r}: (\n')
             for para in v['text'].split('\n'):
@@ -332,13 +342,123 @@ def second_batch():
         fh.write('}\n')
     for k, v in NEW.items(): print(k, len(v['text'].split()), 'words')
 
-def fetch():
+# ------------------------------------------------------------------- third batch
+def _at(repo, sha, path): return _RAW + f'{repo}/{sha}/{path}'
+FILES3 = {
+    'bradstreet.txt': _at('GITenberg/Anne-Bradstreet-and-Her-Time_6854', 'f832dbcc334daee0b8fee3c268ee8145fc7ac630', '6854.txt'),
+    'newpoetry.txt': _at('GITenberg/The-New-Poetry-An-Anthology_65807', 'a62342c554262fe509682118d65a8806fb0cc9fc', '65807-0.txt'),
+    'moore.txt': _at('GITenberg/Poems_62833', '38673be50b04e006803f0a773b89331ce604f63b', '62833-0.txt'),
+    'hungry.txt': _at('GITenberg/Hungry-Hearts_41232', '529cb8b982e1fc788b7dab8c1f3b00469fd4b503', '41232-0.txt'),
+    'fire.txt': _at('GITenberg/Fire-b-A-quarterly-devoted-to-the-younger-Negro-artists-Volume-1-Number-1_71448',
+                    'b7dd76238b087553626c65c7ac273173d5c94afa', '71448-0.txt'),
+    'mashi.txt': _at('GITenberg/Mashi-and-Other-Stories_34757', 'dbfc8d452a169f1549001ef37f7436fa05cdf61a', '34757-0.txt'),
+    'williams.xhtml': _at('standardebooks/william-carlos-williams_poetry', 'a96340e105d1833adf81d9b7a82caf4a22f2e70c', 'src/epub/text/poetry.xhtml'),
+    'johnson.xhtml': _at('standardebooks/georgia-douglas-johnson_poetry', '7f20880111859b3b677b7d67454dccd8a1ddec7f', 'src/epub/text/poetry.xhtml'),
+    'sioux.xhtml': _at('standardebooks/zitkala-sa_american-indian-stories', '96057ee90972840963425fece5ce06a0ebe9597b',
+                       'src/epub/text/the-softhearted-sioux.xhtml'),
+    'fern.xhtml': _at('standardebooks/jean-toomer_cane', '2a728872d5f9b4b813ef13b92c9b1a874295e5e4', 'src/epub/text/fern.xhtml'),
+    'lighthouse.xhtml': _at('standardebooks/virginia-woolf_to-the-lighthouse', 'cdd07910623bed8db6ae399ad8694cedf3b74b31',
+                            'src/epub/text/chapter-1-17.xhtml'),
+    'joan.xhtml': _at('standardebooks/george-bernard-shaw_saint-joan', 'd0bcf9cff55bd709b780cecdfb35179575b1b52e', 'src/epub/text/scene-5.xhtml'),
+    'gulliver.xhtml': _at('standardebooks/jonathan-swift_gullivers-travels', 'be4a1b631da29fda52c10348361f8916cf623d32',
+                          'src/epub/text/chapter-2-7.xhtml'),
+    'squatter.txt': _at('GITenberg/The-Squatter-and-the-Don_35538', '399aa6b9f1dc5d0c3cfe829eb6a864d0eb598f91', '35538-0.txt'),
+}
+
+def single_quoted(t):
+    """Dialogue in single quotation marks: an opening mark follows a space, a dash or nothing."""
+    return re.sub(r"(^|[\s—(])’(?=\w)", '\\1‘', t, flags=re.M)
+def no_notes(t):
+    """Footnote marks ([40]) and the footnotes themselves, which stand as paragraphs of their own."""
+    return re.sub(r'\[\d+\]', '', '\n\n'.join(p for p in t.split('\n\n') if not re.match(r'\[\d+\] ', p)))
+def shaped(f, first, last):
+    """A poem with its indentation: two spaces for each step in from the left margin."""
+    ls = lines(f); a = find(ls, first); b = find(ls, last, a)
+    chunk = [x.rstrip() for x in ls[a:b + 1]]
+    margin = min(len(x) - len(x.lstrip()) for x in chunk if x)
+    return quotes('\n'.join(x[margin:] for x in chunk))
+
+def third_batch():
+    NEW.clear()
+    # ---- poems
+    new('herbook', 'Anne Bradstreet', 'The Author to Her Book', 1678,
+        'Several Poems (John Foster, Boston, 1678), the second edition of her book, printed after her death; text from '
+        'Helen Campbell, Anne Bradstreet and Her Time (1891), which keeps the old spelling',
+        'https://rpo.library.utoronto.ca/content/author-her-book', 'bradstreet.txt',
+        poem('bradstreet.txt', "Thou ill-form'd offspring of my feeble brain,", 'Which caused her thus to turn thee out of door.'))
+    new('blackwoman', 'Georgia Douglas Johnson', 'Black Woman', 1922,
+        'The Crisis, October 1922, in an earlier version called “Motherhood”; Bronze (1922), the text used',
+        'https://scalar.lehigh.edu/african-american-poetry-a-digital-anthology/editors-note-on-georgia-douglas-johnson-black-woman--motherhood',
+        'johnson.xhtml', poem('johnson.xhtml', 'Don’t knock at my door, little child,', 'I must not give you birth!'))
+    new('widow', 'William Carlos Williams', 'The Widow’s Lament in Springtime', 1921,
+        'Sour Grapes (Four Seas Company, Boston, 1921)',
+        'https://en.wikipedia.org/wiki/Sour_Grapes_(poetry_collection)',
+        'williams.xhtml', poem('williams.xhtml', 'Sorrow is my own yard', 'and sink into the marsh near them.'))
+    new('sunday', 'Wallace Stevens', 'Sunday Morning, parts I and II', 1915,
+        'Poetry, November 1915, in five parts; text from The New Poetry: An Anthology, ed. Harriet Monroe and Alice Corbin '
+        'Henderson (Macmillan, 1917), which reprints the five-part version. In Harmonium (1923), with eight parts, these are I and VIII',
+        'https://en.wikipedia.org/wiki/Sunday_Morning_(poem)', 'newpoetry.txt',
+        re.sub(r'\n+II\n+', '\n\n', poem('newpoetry.txt', 'Complacencies of the peignoir, and late', 'Downward to darkness, on extended wings.')))
+    new('fish', 'Marianne Moore', 'The Fish', 1918,
+        'The Egoist, London, August 1918; Poems (The Egoist Press, London, 1921), the text used. Printings differ '
+        'in how the stanzas are divided; this one has eight of six lines',
+        'https://en.wikipedia.org/wiki/The_Fish_(poem)', 'moore.txt',
+        shaped('moore.txt', '    wade', 'its youth. The sea grows old in it.'))
+    # ---- prose fiction and drama
+    new('sioux', 'Zitkala-Ša', '“The Soft-Hearted Sioux”', 1901,
+        'Harper’s Monthly Magazine, March 1901; American Indian Stories (Hayworth, Washington, 1921), the text used',
+        'https://en.wikipedia.org/wiki/Zitkala-Sa', 'sioux.xhtml',
+        prose('sioux.xhtml', 'Nine winters’ snows had buried deep that night', 'when the sacred man was gone.'))
+    new('kitchen', 'Anzia Yezierska', '“The Lost ‘Beautifulness’”', 1920,
+        'Hungry Hearts (Houghton Mifflin, Boston and New York, 1920); an earlier magazine printing was not found',
+        'https://en.wikipedia.org/wiki/Hungry_Hearts_(short_story_collection)', 'hungry.txt',
+        prose('hungry.txt', 'Mrs. Preston followed with keen delight Hanneh Hayyeh', 'young girl’s face.'))
+    new('postmaster', 'Rabindranath Tagore, translated from the Bengali', '“The Postmaster”', 1918,
+        'Bengali 1891, reported; this English text: Mashi and Other Stories (Macmillan, New York and London, 1918), whose title '
+        'page says only that the stories are “Translated from the original Bengali by various writers”',
+        'https://www.gutenberg.org/files/34757/34757-h/34757-h.htm', 'mashi.txt',
+        single_quoted(no_notes(prose('mashi.txt', "The postmaster said: 'I am going away to-morrow, Ratan.'", 'Alas for the foolish human heart!'))))
+    new('sweat', 'Zora Neale Hurston', '“Sweat”', 1926,
+        'Fire!!, November 1926, its only number, the text used',
+        'https://www.gutenberg.org/ebooks/71448', 'fire.txt',
+        prose('fire.txt', 'for no fuss t’night Sykes', 'indifference to all that he was or did.'))
+    new('joan', 'Bernard Shaw', 'Saint Joan', 1924,
+        'First acted at the Garrick Theatre, New York, 28 December 1923; printed in 1924 (Constable, London; Brentano’s, New York)',
+        'https://en.wikipedia.org/wiki/Saint_Joan_(play)', 'joan.xhtml',
+        prose('joan.xhtml', 'You stand alone: absolutely alone,', 'If only she would keep quiet, or go home!'))
+    new('gunpowder', 'Jonathan Swift', 'Gulliver’s Travels', 1726,
+        'Travels into Several Remote Nations of the World (Benjamin Motte, London, 28 October 1726), part II, chapter VII',
+        'https://en.wikipedia.org/wiki/Gulliver%27s_Travels', 'gulliver.xhtml',
+        prose('gulliver.xhtml', 'To confirm what I have now said', 'which are not worth considering.', end_at='which are not worth considering.'))
+    new('fern', 'Jean Toomer', '“Fern,” Cane', 1922,
+        'The Little Review, Autumn 1922; Cane (Boni & Liveright, New York, 1923), the text used',
+        'https://scalar.lehigh.edu/jean-toomers-cane-1923/fern', 'fern.xhtml',
+        prose('fern.xhtml', 'One evening I walked up the Pike on purpose', 'is Fernie May Rosen.'))
+    new('dinner', 'Virginia Woolf', 'To the Lighthouse', 1927,
+        'Hogarth Press, London, 5 May 1927, and Harcourt, Brace, New York, 1927',
+        'https://en.wikipedia.org/wiki/To_the_Lighthouse', 'lighthouse.xhtml',
+        prose('lighthouse.xhtml', 'But what have I done with my life?', 'remind herself to move the tree.'))
+    new('snow', 'María Amparo Ruiz de Burton', 'The Squatter and the Don', 1885,
+        'San Francisco, 1885, as by “C. Loyal”; chapter XXXI, “A Snow Storm”',
+        'https://en.wikipedia.org/wiki/The_Squatter_and_the_Don', 'squatter.txt',
+        prose('squatter.txt', 'About midnight Don Mariano awoke, startled', 'hand-to-hand fight was raging.', end_at='hand-to-hand fight was raging.'))
+    write_new('LIT_TEXTS3_OUT', 'lit_texts3.py', '"""More public-domain texts for AP English Literature (third batch).\n\n'
+              'Written by tools/audit/extract_lit_texts.py --third from Project Gutenberg editions (GITenberg mirrors)\n'
+              'and Standard Ebooks transcriptions, so the wording is the source\'s; only line wrapping,\n'
+              'quotation marks, dashes, italic markers and footnote marks were changed. Do not retype these by hand.\n\n'
+              'CREDITS records, for each text, its author, the year shown to students, where and when it\n'
+              'was first published, the page where that date was checked, and the file it was taken from.\n'
+              'United States public domain as of 2026: first published in 1930 or earlier.\n"""\n\nTEXTS = {\n')
+
+def fetch(files):
     import urllib.request
-    for name, url in FILES2.items():
+    for name, url in files.items():
         if not os.path.exists(name):
             print('fetching', name); urllib.request.urlretrieve(url, name)
 
 if __name__ == '__main__':
-    if '--fetch' in sys.argv: fetch()
+    if '--third' in sys.argv:
+        fetch(FILES3); third_batch(); sys.exit()
+    if '--fetch' in sys.argv: fetch(FILES2)
     if '--new' not in sys.argv: first_eighteen()
     second_batch()

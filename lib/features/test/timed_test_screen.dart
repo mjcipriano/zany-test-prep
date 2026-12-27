@@ -16,6 +16,8 @@ import '../../domain/services/game_service.dart';
 import '../../domain/services/scoring.dart';
 import '../../domain/services/timed_test.dart';
 import '../lessons/question_view.dart';
+import '../practice/all_questions.dart';
+import '../reference/reference_sheet_screen.dart';
 import 'test_result_views.dart';
 
 enum _Phase { intro, module, breakScreen, results }
@@ -28,7 +30,7 @@ enum _Phase { intro, module, breakScreen, results }
 /// routing module and the second module is assembled only after the first is
 /// submitted — harder or easier depending on the routing accuracy; see
 /// [TestAssembler]. Linear plans (the ACT) are dealt at random per domain.
-class TimedTestScreen extends ConsumerStatefulWidget {
+class TimedTestScreen extends StatelessWidget {
   const TimedTestScreen({super.key, this.random, this.plan});
 
   /// Source of all question-selection randomness (inject a seeded one in
@@ -39,10 +41,28 @@ class TimedTestScreen extends ConsumerStatefulWidget {
   final TimedTestPlan? plan;
 
   @override
-  ConsumerState<TimedTestScreen> createState() => _TimedTestScreenState();
+  Widget build(BuildContext context) => AllQuestions(
+    title: 'Practice Test',
+    builder: (bundle) => _TimedTest(bundle: bundle, random: random, plan: plan),
+  );
 }
 
-class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
+class _TimedTest extends ConsumerStatefulWidget {
+  const _TimedTest({
+    required this.bundle,
+    required this.random,
+    required this.plan,
+  });
+
+  final ContentBundle bundle;
+  final Random? random;
+  final TimedTestPlan? plan;
+
+  @override
+  ConsumerState<_TimedTest> createState() => _TimedTestState();
+}
+
+class _TimedTestState extends ConsumerState<_TimedTest> {
   _Phase _phase = _Phase.intro;
   late TestAssembler _assembler;
   // Questions per module; null until the module is assembled (routed modules
@@ -67,8 +87,7 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
     super.dispose();
   }
 
-  ContentBundle get _bundle =>
-      ref.read(appControllerProvider).valueOrNull!.bundle;
+  ContentBundle get _bundle => widget.bundle;
 
   Exam get _exam => _bundle.exam;
 
@@ -157,11 +176,16 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
 
   void _record(String value) => _answers[_question.id] = value;
 
+  /// Keeps what is in the answer field; an emptied field takes the answer back.
+  void _saveTyped() {
+    if (!_question.type.isStudentProduced) return;
+    final text = _text.text.trim();
+    text.isEmpty ? _answers.remove(_question.id) : _record(text);
+  }
+
   void _go(int delta) {
     final next = (_q + delta).clamp(0, _qs.length - 1);
-    if (_question.type.isStudentProduced && _text.text.trim().isNotEmpty) {
-      _record(_text.text.trim());
-    }
+    _saveTyped();
     setState(() {
       _q = next;
       _syncText();
@@ -174,9 +198,11 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
     if (_ending || _phase != _Phase.module) return;
     _ending = true;
     _timer?.cancel();
-    if (_question.type.isStudentProduced && _text.text.trim().isNotEmpty) {
-      _record(_text.text.trim());
-    }
+    // Time is up behind whatever is open over the page: the reference sheet,
+    // the list of questions, or a question about submitting or leaving.
+    final page = ModalRoute.of(context);
+    Navigator.of(context).popUntil((route) => route == page);
+    _saveTyped();
     // Routing happens here: the next module is assembled from this one's
     // answers before the student sees the transition screen.
     final next = _nextPlayable(_moduleIndex);
@@ -218,18 +244,56 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
     setState(() => _phase = _Phase.results);
   }
 
+  /// Whether there are answers that leaving the screen would throw away.
+  bool get _inProgress =>
+      _phase == _Phase.module || _phase == _Phase.breakScreen;
+
+  /// The system's back button or gesture during a test. The clock runs on
+  /// behind the question, and [_endModule] closes it when time is up.
+  Future<void> _confirmLeave() async {
+    if (_phase == _Phase.module && _ending) return; // the score is on its way
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Leave this test?'),
+        content: Text(
+          'A practice test cannot be saved. If you leave, your answers are '
+          'lost and nothing is scored.'
+          '${_phase == _Phase.module ? ' The clock is still running.' : ''}',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Leave and lose it'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Keep going'),
+          ),
+        ],
+      ),
+    );
+    if (leave != true || !mounted) return;
+    // The page is still here while it slides away; its time must not end then.
+    _ending = true;
+    _timer?.cancel();
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
-    switch (_phase) {
-      case _Phase.intro:
-        return _intro();
-      case _Phase.module:
-        return _moduleView();
-      case _Phase.breakScreen:
-        return _break();
-      case _Phase.results:
-        return _results();
-    }
+    return PopScope(
+      canPop: !_inProgress,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeave();
+      },
+      child: switch (_phase) {
+        _Phase.intro => _intro(),
+        _Phase.module => _moduleView(),
+        _Phase.breakScreen => _break(),
+        _Phase.results => _results(),
+      },
+    );
   }
 
   Widget _intro() {
@@ -281,6 +345,7 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
+          const ReferenceNote(),
           Gap.l,
           FilledButton(
             onPressed: plan.isEmpty
@@ -313,6 +378,7 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
         automaticallyImplyLeading: false,
         title: Text(m.name, style: const TextStyle(fontSize: 15)),
         actions: [
+          ReferenceButton(domain: _question.domain),
           _TimerChip(remaining: _remaining, low: low, mm: mm, ss: ss),
           const SizedBox(width: 4),
         ],
@@ -453,10 +519,7 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
                         current: i == _q,
                         onTap: () {
                           Navigator.pop(ctx);
-                          if (_question.type.isStudentProduced &&
-                              _text.text.trim().isNotEmpty) {
-                            _record(_text.text.trim());
-                          }
+                          _saveTyped();
                           setState(() {
                             _q = i;
                             _syncText();

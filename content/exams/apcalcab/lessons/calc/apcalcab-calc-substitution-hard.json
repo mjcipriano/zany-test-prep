@@ -28,20 +28,38 @@
         ]
       },
       {
+        "title": "Plan: change all three parts",
+        "body": "Substitution changes the function, dx and the limits. Write u, then du, then the new limits, all before you rewrite the integral. If you are given ∫ f(u) du for an unknown f, aim to make your integral look exactly like it, limits included.",
+        "key_points": [
+          "A missing constant: solve du for dx. The constant goes into a fraction in front.",
+          "Split a sum first. A constant term needs no substitution.",
+          "The derivative of the inside must be there, up to a constant. If x is left over, try another u or rewrite."
+        ]
+      },
+      {
+        "title": "Example: the function is unknown",
+        "body": "You cannot integrate f, because you do not know it. But you know one integral of f. Change yours into that one.",
+        "key_points": [
+          "New limits come from u = x², one at a time.",
+          "Slip: keeping the old limits 1 and 3 for u. The given integral runs from 1 to 9."
+        ],
+        "worked_example": "∫ f(u) du from 1 to 9 is 12. Find ∫ [x·f(x²) + 5] dx from 1 to 3.\n1. Split: ∫ x·f(x²) dx and ∫ 5 dx.\n2. u = x², du = 2x dx, so x dx = (1/2) du.\n3. x = 1 gives u = 1, and x = 3 gives u = 9. The first part is (1/2)(12) = 6.\n4. The second part is 5(3 − 1) = 10. The total is 16.\nCheck with f = 3/2, whose integral from 1 to 9 is 12: ∫ (1.5x + 5) dx from 1 to 3 is 6 + 10 = 16."
+      },
+      {
+        "title": "Nothing fits? Rewrite the fraction",
+        "body": "Some fractions have to change their form first. If the degree on top is at least the degree on the bottom, divide. If the bottom is a quadratic that does not factor, complete the square and aim for arctan. If −x² sits under a square root, complete the square and aim for arcsin.",
+        "key_points": [
+          "∫ du/(u² + a²) = (1/a) arctan(u/a) + C. Do not forget 1/a.",
+          "After division, a number over x + c integrates to a logarithm."
+        ],
+        "worked_example": "Find ∫ 6/(x² − 4x + 13) dx.\n1. Complete the square: x² − 4x + 13 = (x − 2)² + 9.\n2. u = x − 2, du = dx: ∫ 6/(u² + 3²) du.\n3. This is 6·(1/3) arctan(u/3) + C.\n4. Answer: 2 arctan((x − 2)/3) + C.\nCheck at x = 2: the derivative of the answer is 2/3, and 6/(4 − 8 + 13) = 6/9 = 2/3."
+      },
+      {
         "title": "Worked example",
         "body": "∫ from 0 to 2 of 2x(x² + 1)³ dx: u = x² + 1 runs from 1 to 5, giving (5⁴ − 1)/4 = 156.",
         "key_points": [
           "∫ dx/x = ln|x| + C; ∫ dx/(1 + x²) = arctan x + C; ∫ dx/√(1 − x²) = arcsin x + C.",
           "Check by differentiating your answer."
-        ]
-      },
-      {
-        "title": "Substitution",
-        "body": "Look for an inside function whose derivative also appears. With u = x² + 1, the integral of 2x(x² + 1)³ dx becomes the integral of u³ du. For a definite integral, change the limits to u-values.",
-        "key_points": [
-          "Choose u = the inside function.",
-          "Replace dx using du.",
-          "Change the limits, or substitute back."
         ]
       }
     ]

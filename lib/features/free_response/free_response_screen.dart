@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +12,7 @@ import '../../design/theme.dart';
 import '../../design/widgets.dart';
 import '../../domain/models/free_response.dart';
 import '../../domain/models/free_response_draft.dart';
+import '../reference/reference_sheet_screen.dart';
 import 'free_response_list_screen.dart';
 import 'practice_clock.dart';
 import 'task_bars.dart';
@@ -93,10 +95,10 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
       _responses[part.label] = controller;
     }
     _lastTexts = _texts;
-    _clock = PracticeClock(
-      now: ref.read(wallClockProvider),
-      seconds: draft?.seconds ?? 0,
-    );
+    final now = ref.read(wallClockProvider);
+    final runningOn = draft?.secondsRunningOn(now());
+    _clock = PracticeClock(now: now, seconds: runningOn ?? draft?.seconds ?? 0);
+    if (runningOn != null) _clock.start();
     if (draft != null) {
       _scoring = draft.scoring;
       // Marks made against another version of the guide do not carry over.
@@ -132,27 +134,32 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
     _storeSoon();
   }
 
+  /// A save already due is left alone: put off at every key, it would never
+  /// come for someone who types without a pause.
   void _storeSoon() {
-    _saveSoon?.cancel();
+    if (_saveSoon?.isActive ?? false) return;
     _saveSoon = Timer(const Duration(milliseconds: 600), _store);
   }
 
-  /// Writes the draft now: a moment after typing stops, on leaving the
+  /// Writes the draft now: at most a moment behind the typing, on leaving the
   /// screen, and when the app goes to the background.
   void _store() {
     _saveSoon?.cancel();
-    final draft = FreeResponseDraft(
-      examId: widget.examId,
-      taskId: _task.id,
-      responses: _texts,
-      seconds: _clock.seconds,
-      scoring: _scoring,
-      guide: _task.guideFingerprint,
-      marks: {..._marks},
-      saved: _saved,
-    );
-    unawaited(ref.read(freeResponseDraftsProvider.notifier).save(draft));
+    final drafts = ref.read(freeResponseDraftsProvider.notifier);
+    unawaited(drafts.save(_draft(saved: _saved)));
   }
+
+  FreeResponseDraft _draft({required bool saved}) => FreeResponseDraft(
+    examId: widget.examId,
+    taskId: _task.id,
+    responses: _texts,
+    seconds: _clock.seconds,
+    runningAt: _clock.running ? ref.read(wallClockProvider)() : null,
+    scoring: _scoring,
+    guide: _task.guideFingerprint,
+    marks: {..._marks},
+    saved: saved,
+  );
 
   void _show({required bool scoring}) {
     FocusScope.of(context).unfocus();
@@ -171,15 +178,25 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
   }
 
   Future<void> _saveScore() async {
+    // A second tap can come before the button has been redrawn.
+    if (_saving || _saved) return;
     setState(() => _saving = true);
     final earned = _task.earned(_marks);
+    final scored = _draft(saved: true);
+    final drafts = ref.read(freeResponseDraftsProvider.notifier);
     final outcome = await ref
         .read(appControllerProvider.notifier)
         .saveFreeResponseScore(task: _task, earned: earned);
-    if (!mounted) return;
+    if (!mounted) {
+      // Left during the save. The draft stored on leaving says "Not scored
+      // yet", which is no longer true.
+      unawaited(drafts.save(scored));
+      return;
+    }
     setState(() {
       _saving = false;
-      _saved = true;
+      // A row ticked during the save is not part of the saved score.
+      _saved = setEquals(scored.marks, _marks);
     });
     _store();
     final levelUp = outcome?.leveledUp ?? false;
@@ -238,11 +255,14 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
     final score = data?.progress.freeResponseScore(widget.examId, _task.id);
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
-        if (didPop) _store();
+        if (!didPop) return;
+        _clock.pause(); // leaving stops the clock; a killed app does not
+        _store();
       },
       child: Scaffold(
         appBar: AppBar(
           title: Text(_scoring ? 'Scoring guide' : 'Free response'),
+          actions: const [ReferenceButton()],
         ),
         bottomNavigationBar: _scoring
             ? ScoreBar(

@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "In a right triangle, the hypotenuse has length 13 and one leg has length 12. What is the length of the other leg?",
+    "prompt": "In a right triangle, the hypotenuse has length 40 and one leg has length 32. What is the length of the other leg?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Subtracting the lengths is not the Pythagorean theorem."
-      },
-      {
-        "id": "B",
-        "text": "25",
+        "text": "72",
         "rationale": "Add/subtract under the square root, not outside it."
       },
       {
+        "id": "B",
+        "text": "24",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "6",
-        "rationale": "Off by one; recompute c² − a²."
+        "text": "8",
+        "rationale": "Subtracting the lengths is not the Pythagorean theorem."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "25",
+        "rationale": "Off by one; recompute c² − a²."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "leg = √(c² − a²) = √(169 − 144) = √25 = 5.",
+    "correct_choice": "B",
+    "explanation": "leg = √(c² − a²) = √(1600 − 1024) = √576 = 24.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
@@ -48,13 +48,13 @@
         "kind": "right_triangle",
         "caption": "Right triangle",
         "labels": {
-          "a": "12",
+          "a": "32",
           "b": "?",
-          "c": "13"
+          "c": "40"
         }
       }
     },
-    "answer_verification": "sides 12,5,13"
+    "answer_verification": "sides 32,24,40"
   },
   {
     "question_id": "psat-math-right-triangles-medium-b0002",
@@ -66,41 +66,52 @@
     "lesson_id": "psat-math-right-triangles-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "The diagonal of a square is 5√2 units long. What is the perimeter of the square?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "That is one side."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "A square has four sides."
-      },
-      {
-        "id": "D",
-        "text": "25",
-        "rationale": "That is the area."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Side = 5√2/√2 = 5; perimeter = 4·5 = 20.",
-    "estimated_time_seconds": 80,
+    "prompt": "The right triangle shown has a hypotenuse of length 5 and one leg of length 3. What is its area?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "accepted": [
+        "6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 12,
+          "note": "You forgot the ½."
+        },
+        {
+          "value": 3,
+          "note": "The missing leg is √(c² − a²), not c − a."
+        },
+        {
+          "value": 7,
+          "note": "Use the two legs, not the hypotenuse, for base and height."
+        }
+      ]
+    },
+    "explanation": "Other leg = √(5² − 3²) = 4; area = ½ × 3 × 4 = 6.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
+      "grid-in",
+      "family:ty_rt_area_perimeter"
     ],
-    "answer_verification": "val=20"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "3",
+          "b": "?",
+          "c": "5"
+        }
+      }
+    },
+    "answer_verification": "sides 3,4,5"
   },
   {
     "question_id": "psat-math-right-triangles-medium-b0003",
@@ -114,77 +125,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A square has a diagonal of length 13√2. What is the area of the square?",
+    "prompt": "The right triangle shown has a hypotenuse of length 37 and one leg of length 12. What is its area?",
     "choices": [
       {
         "id": "A",
-        "text": "169",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "52",
+        "text": "84",
         "rationale": "That is the perimeter."
       },
       {
-        "id": "C",
-        "text": "13",
-        "rationale": "That is the side length."
+        "id": "B",
+        "text": "420",
+        "rationale": "You forgot the ½."
       },
       {
-        "id": "D",
-        "text": "338",
-        "rationale": "That is the square of the diagonal; the area is d²/2."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Side = diagonal/√2 = 13; area = 13² = 169.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "val=169"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0004",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has a hypotenuse of length 29 and one leg of length 20. What is its area?",
-    "choices": [
-      {
-        "id": "A",
+        "id": "C",
         "text": "210",
         "rationale": "Correct."
       },
       {
-        "id": "B",
-        "text": "130",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "90",
-        "rationale": "The missing leg is √(c² − a²), not c − a."
-      },
-      {
         "id": "D",
-        "text": "70",
-        "rationale": "That is the perimeter."
+        "text": "222",
+        "rationale": "Use the two legs, not the hypotenuse, for base and height."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Other leg = √(29² − 20²) = 21; area = ½ × 20 × 21 = 210.",
+    "correct_choice": "C",
+    "explanation": "Other leg = √(37² − 12²) = 35; area = ½ × 12 × 35 = 210.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -197,13 +162,72 @@
         "kind": "right_triangle",
         "caption": "Right triangle",
         "labels": {
-          "a": "20",
+          "a": "12",
           "b": "?",
-          "c": "29"
+          "c": "37"
         }
       }
     },
-    "answer_verification": "sides 20,21,29"
+    "answer_verification": "sides 12,35,37"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0004",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "special_triangles",
+    "prompt": "In the 30°−60°−90° triangle shown, the shorter leg (opposite the 30° angle) has length 3. What is the length of the hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "Arithmetic slip."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "Multiply by 2; don't add."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "The hypotenuse is 2·(short leg), not 3·(short leg)."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "In a 30-60-90 triangle the hypotenuse is twice the shorter leg: 2·3 = 6.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "special",
+      "family:rt_special"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "30°−60°−90° triangle",
+        "labels": {
+          "a": "?",
+          "b": "3",
+          "c": "?"
+        },
+        "angle": "30°"
+      }
+    },
+    "answer_verification": "hyp=6"
   },
   {
     "question_id": "psat-math-right-triangles-medium-b0005",
@@ -216,53 +240,51 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "The right triangle shown is a 45°-45°-90° triangle with legs of length 8. What is the length of the hypotenuse?",
+    "subskill": "pythagorean",
+    "prompt": "The right triangle shown has one leg of length 8 and a hypotenuse of length 10. What is the length of the other leg?",
     "choices": [
       {
         "id": "A",
-        "text": "8√2",
-        "rationale": "Correct."
+        "text": "18",
+        "rationale": "Add/subtract under the square root, not outside it."
       },
       {
         "id": "B",
-        "text": "64",
-        "rationale": "Don't square the leg; multiply by √2."
+        "text": "7",
+        "rationale": "Off by one; recompute c² − a²."
       },
       {
         "id": "C",
-        "text": "8√3",
-        "rationale": "√3 is for a 30-60-90 triangle, not 45-45-90."
+        "text": "2",
+        "rationale": "Subtracting the lengths is not the Pythagorean theorem."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "That would be 2·leg; a 45-45-90 hypotenuse is leg·√2."
+        "text": "6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "In a 45-45-90 triangle the hypotenuse is leg·√2, so it is 8√2.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "leg = √(c² − a²) = √(100 − 64) = √36 = 6.",
+    "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "special",
-      "family:rt_special"
+      "family:rt_pythagorean"
     ],
     "stimulus": {
       "type": "figure",
       "figure": {
         "kind": "right_triangle",
-        "caption": "45°-45°-90° triangle",
+        "caption": "Right triangle",
         "labels": {
           "a": "8",
-          "b": "8",
-          "c": "?"
-        },
-        "angle": "45°"
+          "b": "?",
+          "c": "10"
+        }
       }
     },
-    "answer_verification": "8√2"
+    "answer_verification": "sides 8,6,10"
   },
   {
     "question_id": "psat-math-right-triangles-medium-b0006",
@@ -275,53 +297,51 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "In the 30°-60°-90° triangle shown, the shorter leg (opposite the 30° angle) has length 15. What is the length of the hypotenuse?",
+    "subskill": "pythagorean",
+    "prompt": "The right triangle shown has a hypotenuse of length 17 and one leg of length 8. What is its area?",
     "choices": [
       {
         "id": "A",
-        "text": "225",
-        "rationale": "Don't square the leg."
+        "text": "60",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "45",
-        "rationale": "The hypotenuse is 2·(short leg), not 3·(short leg)."
+        "text": "40",
+        "rationale": "That is the perimeter."
       },
       {
         "id": "C",
-        "text": "17",
-        "rationale": "Multiply by 2; don't add."
+        "text": "68",
+        "rationale": "Use the two legs, not the hypotenuse, for base and height."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "120",
+        "rationale": "You forgot the ½."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "In a 30-60-90 triangle the hypotenuse is twice the shorter leg: 2·15 = 30.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Other leg = √(17² − 8²) = 15; area = ½ × 8 × 15 = 60.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "right-triangle",
-      "special",
-      "family:rt_special"
+      "family:rt_area_perimeter"
     ],
     "stimulus": {
       "type": "figure",
       "figure": {
         "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
+        "caption": "Right triangle",
         "labels": {
-          "a": "?",
-          "b": "15",
-          "c": "?"
-        },
-        "angle": "30°"
+          "a": "8",
+          "b": "?",
+          "c": "17"
+        }
       }
     },
-    "answer_verification": "hyp=30"
+    "answer_verification": "sides 8,15,17"
   },
   {
     "question_id": "psat-math-right-triangles-medium-b0007",
@@ -333,41 +353,56 @@
     "lesson_id": "psat-math-right-triangles-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "The diagonal of a square is 18√2 units long. What is the perimeter of the square?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "72",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "324",
-        "rationale": "That is the area."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "That is one side."
-      },
-      {
-        "id": "D",
-        "text": "36",
-        "rationale": "A square has four sides."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Side = 18√2/√2 = 18; perimeter = 4·18 = 72.",
+    "prompt": "The right triangle shown has one leg of length 30 and a hypotenuse of length 34. What is the length of the other leg?",
+    "answer": {
+      "type": "numeric",
+      "value": 16,
+      "accepted": [
+        "16"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 4,
+          "note": "Subtracting the lengths is not the Pythagorean theorem."
+        },
+        {
+          "value": 64,
+          "note": "Add/subtract under the square root, not outside it."
+        },
+        {
+          "value": 17,
+          "note": "Off by one; recompute c² − a²."
+        },
+        {
+          "value": 45,
+          "note": "The hypotenuse is the longest side; subtract, don't add."
+        }
+      ]
+    },
+    "explanation": "leg = √(c² − a²) = √(1156 − 900) = √256 = 16.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
+      "grid-in",
+      "family:ty_rt_pythagorean"
     ],
-    "answer_verification": "val=72"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "30",
+          "b": "?",
+          "c": "34"
+        }
+      }
+    },
+    "answer_verification": "sides 30,16,34"
   },
   {
     "question_id": "psat-math-right-triangles-medium-b0008",
@@ -380,13 +415,864 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "In a right triangle, the hypotenuse has length 26 and one leg has length 24. What is the length of the other leg?",
+    "subskill": "special_triangles",
+    "prompt": "The right triangle shown is a 45°−45°−90° triangle with legs of length 7. What is the length of the hypotenuse?",
     "choices": [
       {
         "id": "A",
-        "text": "50",
+        "text": "7√3",
+        "rationale": "√3 is for a 30-60-90 triangle, not 45-45-90."
+      },
+      {
+        "id": "B",
+        "text": "14",
+        "rationale": "That would be 2·leg; a 45-45-90 hypotenuse is leg·√2."
+      },
+      {
+        "id": "C",
+        "text": "7√2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "49",
+        "rationale": "Don't square the leg; multiply by √2."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "In a 45-45-90 triangle the hypotenuse is leg·√2, so it is 7√2.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "special",
+      "family:rt_special"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "45°−45°−90° triangle",
+        "labels": {
+          "a": "7",
+          "b": "7",
+          "c": "?"
+        },
+        "angle": "45°"
+      }
+    },
+    "answer_verification": "7√2"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0009",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "In a right triangle, the hypotenuse has length 41 and one leg has length 40. What is the length of the other leg?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "Subtracting the lengths is not the Pythagorean theorem."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "leg = √(c² − a²) = √(1681 − 1600) = √81 = 9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "40",
+          "b": "?",
+          "c": "41"
+        }
+      }
+    },
+    "answer_verification": "sides 40,9,41"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0010",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "In a right triangle, the hypotenuse has length 25 and one leg has length 24. What is the length of the other leg?",
+    "answer": {
+      "type": "numeric",
+      "value": 7,
+      "accepted": [
+        "7"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 8,
+          "note": "Off by one; recompute c² − a²."
+        },
+        {
+          "value": 1,
+          "note": "Subtracting the lengths is not the Pythagorean theorem."
+        },
+        {
+          "value": 49,
+          "note": "Add/subtract under the square root, not outside it."
+        },
+        {
+          "value": 34,
+          "note": "The hypotenuse is the longest side; subtract, don't add."
+        }
+      ]
+    },
+    "explanation": "leg = √(c² − a²) = √(625 − 576) = √49 = 7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "grid-in",
+      "family:ty_rt_pythagorean"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "24",
+          "b": "?",
+          "c": "25"
+        }
+      }
+    },
+    "answer_verification": "sides 24,7,25"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0011",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "special_triangles",
+    "prompt": "In the 30°−60°−90° triangle shown, the shorter leg (opposite the 30° angle) has length 5. What is the length of the hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25",
+        "rationale": "Don't square the leg."
+      },
+      {
+        "id": "B",
+        "text": "15",
+        "rationale": "The hypotenuse is 2·(short leg), not 3·(short leg)."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "Multiply by 2; don't add."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "In a 30-60-90 triangle the hypotenuse is twice the shorter leg: 2·5 = 10.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "special",
+      "family:rt_special"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "30°−60°−90° triangle",
+        "labels": {
+          "a": "?",
+          "b": "5",
+          "c": "?"
+        },
+        "angle": "30°"
+      }
+    },
+    "answer_verification": "hyp=10"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0012",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "The diagonal of a square is 30√2 units long. What is the perimeter of the square?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "60",
+        "rationale": "A square has four sides."
+      },
+      {
+        "id": "B",
+        "text": "120",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "30",
+        "rationale": "That is one side."
+      },
+      {
+        "id": "D",
+        "text": "112",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Side = 30√2/√2 = 30; perimeter = 4·30 = 120.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "family:rt_diagonal"
+    ],
+    "answer_verification": "val=120"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0013",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A square has a diagonal of length 15√2. What is the area of the square?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "450",
+        "rationale": "That is the square of the diagonal; the area is d²/2."
+      },
+      {
+        "id": "B",
+        "text": "60",
+        "rationale": "That is the perimeter."
+      },
+      {
+        "id": "C",
+        "text": "225",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "That is the side length."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Side = diagonal/√2 = 15; area = 15² = 225.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "family:rt_diagonal"
+    ],
+    "answer_verification": "val=225"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0014",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "special_triangles",
+    "prompt": "The right triangle shown is a 45°−45°−90° triangle with legs of length 2. What is the length of the hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2√3",
+        "rationale": "√3 is for a 30-60-90 triangle, not 45-45-90."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "That would be 2·leg; a 45-45-90 hypotenuse is leg·√2."
+      },
+      {
+        "id": "C",
+        "text": "4√2",
+        "rationale": "The factor is √2, not 2√2."
+      },
+      {
+        "id": "D",
+        "text": "2√2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "In a 45-45-90 triangle the hypotenuse is leg·√2, so it is 2√2.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "special",
+      "family:rt_special"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "45°−45°−90° triangle",
+        "labels": {
+          "a": "2",
+          "b": "2",
+          "c": "?"
+        },
+        "angle": "45°"
+      }
+    },
+    "answer_verification": "2√2"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0015",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "A square tile has a diagonal of 12√2 centimeters. What is the area of the tile, in square centimeters?",
+    "answer": {
+      "type": "numeric",
+      "value": 144,
+      "accepted": [
+        "144"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 48,
+          "note": "That is the perimeter."
+        },
+        {
+          "value": 12,
+          "note": "That is the side length."
+        },
+        {
+          "value": 288,
+          "note": "That is the square of the diagonal; the area is d²/2."
+        }
+      ]
+    },
+    "explanation": "Side = diagonal/√2 = 12; area = 12² = 144.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "grid-in",
+      "family:ty_rt_diagonal"
+    ],
+    "answer_verification": "val=144"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0016",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Right triangle PQR is similar to a right triangle with sides 8, 6, and 10. If the hypotenuse of PQR is 15, what is the perimeter of PQR?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "54",
+        "rationale": "That is roughly the area, not the perimeter."
+      },
+      {
+        "id": "B",
+        "text": "24",
+        "rationale": "Scale the perimeter by 3/2."
+      },
+      {
+        "id": "C",
+        "text": "31",
+        "rationale": "Scale the hypotenuse too (it's 15)."
+      },
+      {
+        "id": "D",
+        "text": "36",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Scale factor 15/10 = 3/2; perimeter = (8 + 6 + 10)·3/2 = 36.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "similar",
+      "family:rt_similar"
+    ],
+    "answer_verification": "val=36"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0017",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "The right triangle shown has one leg of length 8 and a hypotenuse of length 17. What is the length of the other leg?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "Subtracting the lengths is not the Pythagorean theorem."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "Off by one; recompute c² − a²."
+      },
+      {
+        "id": "C",
+        "text": "25",
         "rationale": "Add/subtract under the square root, not outside it."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "leg = √(c² − a²) = √(289 − 64) = √225 = 15.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "8",
+          "b": "?",
+          "c": "17"
+        }
+      }
+    },
+    "answer_verification": "sides 8,15,17"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0018",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "In a right triangle, the hypotenuse has length 39 and one leg has length 36. What is the length of the other leg?",
+    "answer": {
+      "type": "numeric",
+      "value": 15,
+      "accepted": [
+        "15"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 53,
+          "note": "The hypotenuse is the longest side; subtract, don't add."
+        },
+        {
+          "value": 16,
+          "note": "Off by one; recompute c² − a²."
+        },
+        {
+          "value": 75,
+          "note": "Add/subtract under the square root, not outside it."
+        },
+        {
+          "value": 3,
+          "note": "Subtracting the lengths is not the Pythagorean theorem."
+        }
+      ]
+    },
+    "explanation": "leg = √(c² − a²) = √(1521 − 1296) = √225 = 15.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "grid-in",
+      "family:ty_rt_pythagorean"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "36",
+          "b": "?",
+          "c": "39"
+        }
+      }
+    },
+    "answer_verification": "sides 36,15,39"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0019",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "special_triangles",
+    "prompt": "In the 30°−60°−90° triangle shown, the shorter leg (opposite the 30° angle) has length 5. What is the length of the hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "Multiply by 2; don't add."
+      },
+      {
+        "id": "D",
+        "text": "10",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "In a 30-60-90 triangle the hypotenuse is twice the shorter leg: 2·5 = 10.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "special",
+      "family:rt_special"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "30°−60°−90° triangle",
+        "labels": {
+          "a": "?",
+          "b": "5",
+          "c": "?"
+        },
+        "angle": "30°"
+      }
+    },
+    "answer_verification": "hyp=10"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0020",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Right triangle PQR is similar to a right triangle with sides 48, 14, and 50. If the hypotenuse of PQR is 25, what is the perimeter of PQR?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "56",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "112",
+        "rationale": "Scale the perimeter by 1/2."
+      },
+      {
+        "id": "C",
+        "text": "84",
+        "rationale": "That is roughly the area, not the perimeter."
+      },
+      {
+        "id": "D",
+        "text": "81",
+        "rationale": "Scale the hypotenuse too (it's 25)."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Scale factor 25/50 = 1/2; perimeter = (48 + 14 + 50)·1/2 = 56.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "similar",
+      "family:rt_similar"
+    ],
+    "answer_verification": "val=56"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0021",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A square has a diagonal of length 38√2. What is the area of the square?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "38",
+        "rationale": "That is the side length."
+      },
+      {
+        "id": "B",
+        "text": "1444",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "152",
+        "rationale": "That is the perimeter."
+      },
+      {
+        "id": "D",
+        "text": "2888",
+        "rationale": "That is the square of the diagonal; the area is d²/2."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Side = diagonal/√2 = 38; area = 38² = 1444.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "family:rt_diagonal"
+    ],
+    "answer_verification": "val=1444"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0022",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Right triangle PQR is similar to a right triangle with sides 24, 45, and 51. If the hypotenuse of PQR is 68, what is the perimeter of PQR?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "143",
+        "rationale": "Scale the hypotenuse too (it's 68)."
+      },
+      {
+        "id": "B",
+        "text": "160",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "120",
+        "rationale": "Scale the perimeter by 4/3."
+      },
+      {
+        "id": "D",
+        "text": "960",
+        "rationale": "That is roughly the area, not the perimeter."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Scale factor 68/51 = 4/3; perimeter = (24 + 45 + 51)·4/3 = 160.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "similar",
+      "family:rt_similar"
+    ],
+    "answer_verification": "val=160"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0023",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "The right triangle shown has legs of length 21 and 28. What is its perimeter?",
+    "answer": {
+      "type": "numeric",
+      "value": 84,
+      "accepted": [
+        "84"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 98,
+          "note": "The hypotenuse is √(a² + b²), not a + b."
+        },
+        {
+          "value": 49,
+          "note": "Find and include the hypotenuse."
+        },
+        {
+          "value": 294,
+          "note": "That is the area."
+        }
+      ]
+    },
+    "explanation": "Hypotenuse = √(21² + 28²) = 35; perimeter = 21 + 28 + 35 = 84.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "grid-in",
+      "family:ty_rt_area_perimeter"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "21",
+          "b": "28",
+          "c": "?"
+        }
+      }
+    },
+    "answer_verification": "sides 21,28,35"
+  },
+  {
+    "question_id": "psat-math-right-triangles-medium-b0024",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "The right triangle shown has one leg of length 24 and a hypotenuse of length 26. What is the length of the other leg?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Subtracting the lengths is not the Pythagorean theorem."
       },
       {
         "id": "B",
@@ -395,8 +1281,8 @@
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Subtracting the lengths is not the Pythagorean theorem."
+        "text": "50",
+        "rationale": "Add/subtract under the square root, not outside it."
       },
       {
         "id": "D",
@@ -427,886 +1313,6 @@
     "answer_verification": "sides 24,10,26"
   },
   {
-    "question_id": "psat-math-right-triangles-medium-b0009",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has a hypotenuse of length 25 and one leg of length 7. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "63",
-        "rationale": "The missing leg is √(c² − a²), not c − a."
-      },
-      {
-        "id": "B",
-        "text": "72",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "84",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "56",
-        "rationale": "That is the perimeter."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Other leg = √(25² − 7²) = 24; area = ½ × 7 × 24 = 84.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "7",
-          "b": "?",
-          "c": "25"
-        }
-      }
-    },
-    "answer_verification": "sides 7,24,25"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0010",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "In the 30°-60°-90° triangle shown, the shorter leg (opposite the 30° angle) has length 10. What is the length of the hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "Multiply by 2; don't add."
-      },
-      {
-        "id": "B",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "100",
-        "rationale": "Don't square the leg."
-      },
-      {
-        "id": "D",
-        "text": "30",
-        "rationale": "The hypotenuse is 2·(short leg), not 3·(short leg)."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "In a 30-60-90 triangle the hypotenuse is twice the shorter leg: 2·10 = 20.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "special",
-      "family:rt_special"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
-        "labels": {
-          "a": "?",
-          "b": "10",
-          "c": "?"
-        },
-        "angle": "30°"
-      }
-    },
-    "answer_verification": "hyp=20"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0011",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "The right triangle shown is a 45°-45°-90° triangle with legs of length 13. What is the length of the hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "13√2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "13√3",
-        "rationale": "√3 is for a 30-60-90 triangle, not 45-45-90."
-      },
-      {
-        "id": "C",
-        "text": "26",
-        "rationale": "That would be 2·leg; a 45-45-90 hypotenuse is leg·√2."
-      },
-      {
-        "id": "D",
-        "text": "169",
-        "rationale": "Don't square the leg; multiply by √2."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "In a 45-45-90 triangle the hypotenuse is leg·√2, so it is 13√2.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "special",
-      "family:rt_special"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "45°-45°-90° triangle",
-        "labels": {
-          "a": "13",
-          "b": "13",
-          "c": "?"
-        },
-        "angle": "45°"
-      }
-    },
-    "answer_verification": "13√2"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0012",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "In the 30°-60°-90° triangle shown, the shorter leg (opposite the 30° angle) has length 8. What is the length of the hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "10",
-        "rationale": "Multiply by 2; don't add."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "In a 30-60-90 triangle the hypotenuse is twice the shorter leg: 2·8 = 16.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "special",
-      "family:rt_special"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
-        "labels": {
-          "a": "?",
-          "b": "8",
-          "c": "?"
-        },
-        "angle": "30°"
-      }
-    },
-    "answer_verification": "hyp=16"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0013",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A square has a diagonal of length 8√2. What is the area of the square?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "32",
-        "rationale": "That is the perimeter."
-      },
-      {
-        "id": "B",
-        "text": "128",
-        "rationale": "That is the square of the diagonal; the area is d²/2."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "That is the side length."
-      },
-      {
-        "id": "D",
-        "text": "64",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Side = diagonal/√2 = 8; area = 8² = 64.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "val=64"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "Right triangle PQR is similar to a right triangle with sides 16, 30, and 34. If the hypotenuse of PQR is 85, what is the perimeter of PQR?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "200",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "149",
-        "rationale": "Scale the hypotenuse too (it's 85)."
-      },
-      {
-        "id": "C",
-        "text": "1500",
-        "rationale": "That is roughly the area, not the perimeter."
-      },
-      {
-        "id": "D",
-        "text": "80",
-        "rationale": "Scale the perimeter by 5/2."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Scale factor 85/34 = 5/2; perimeter = (16 + 30 + 34)·5/2 = 200.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "similar",
-      "family:rt_similar"
-    ],
-    "answer_verification": "val=200"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The diagonal of a square is 39√2 units long. What is the perimeter of the square?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "78",
-        "rationale": "A square has four sides."
-      },
-      {
-        "id": "B",
-        "text": "156",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "39",
-        "rationale": "That is one side."
-      },
-      {
-        "id": "D",
-        "text": "1521",
-        "rationale": "That is the area."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Side = 39√2/√2 = 39; perimeter = 4·39 = 156.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "val=156"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0016",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 7 and 24. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "55",
-        "rationale": "Recheck the hypotenuse."
-      },
-      {
-        "id": "B",
-        "text": "31",
-        "rationale": "Find and include the hypotenuse."
-      },
-      {
-        "id": "C",
-        "text": "56",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "54",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Hypotenuse = √(7² + 24²) = 25; perimeter = 7 + 24 + 25 = 56.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "7",
-          "b": "24",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 7,24,25"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0017",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 10 and 24. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "60",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "34",
-        "rationale": "Find and include the hypotenuse."
-      },
-      {
-        "id": "C",
-        "text": "120",
-        "rationale": "That is the area."
-      },
-      {
-        "id": "D",
-        "text": "68",
-        "rationale": "The hypotenuse is √(a² + b²), not a + b."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Hypotenuse = √(10² + 24²) = 26; perimeter = 10 + 24 + 26 = 60.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "10",
-          "b": "24",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 10,24,26"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0018",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 10 and 24. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "55",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "34",
-        "rationale": "Find and include the hypotenuse."
-      },
-      {
-        "id": "C",
-        "text": "59",
-        "rationale": "Recheck the hypotenuse."
-      },
-      {
-        "id": "D",
-        "text": "60",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Hypotenuse = √(10² + 24²) = 26; perimeter = 10 + 24 + 26 = 60.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "10",
-          "b": "24",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 10,24,26"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0019",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "The right triangle shown is a 45°-45°-90° triangle with legs of length 9. What is the length of the hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9√3",
-        "rationale": "√3 is for a 30-60-90 triangle, not 45-45-90."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "That would be 2·leg; a 45-45-90 hypotenuse is leg·√2."
-      },
-      {
-        "id": "C",
-        "text": "81",
-        "rationale": "Don't square the leg; multiply by √2."
-      },
-      {
-        "id": "D",
-        "text": "9√2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "In a 45-45-90 triangle the hypotenuse is leg·√2, so it is 9√2.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "special",
-      "family:rt_special"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "45°-45°-90° triangle",
-        "labels": {
-          "a": "9",
-          "b": "9",
-          "c": "?"
-        },
-        "angle": "45°"
-      }
-    },
-    "answer_verification": "9√2"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0020",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "In the 30°-60°-90° triangle shown, the shorter leg (opposite the 30° angle) has length 2. What is the length of the hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "-1",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "The hypotenuse is 2·(short leg), not 3·(short leg)."
-      },
-      {
-        "id": "D",
-        "text": "5",
-        "rationale": "Arithmetic slip."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "In a 30-60-90 triangle the hypotenuse is twice the shorter leg: 2·2 = 4.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "special",
-      "family:rt_special"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
-        "labels": {
-          "a": "?",
-          "b": "2",
-          "c": "?"
-        },
-        "angle": "30°"
-      }
-    },
-    "answer_verification": "hyp=4"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0021",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A square tile has a diagonal of 8√2 centimeters. What is the area of the tile, in square centimeters?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "32",
-        "rationale": "That is the perimeter."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "That is the side length."
-      },
-      {
-        "id": "C",
-        "text": "64",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "128",
-        "rationale": "That is the square of the diagonal; the area is d²/2."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Side = diagonal/√2 = 8; area = 8² = 64.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "val=64"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0022",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has one leg of length 28 and a hypotenuse of length 35. What is the length of the other leg?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "63",
-        "rationale": "Add/subtract under the square root, not outside it."
-      },
-      {
-        "id": "C",
-        "text": "22",
-        "rationale": "Off by one; recompute c² − a²."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "Subtracting the lengths is not the Pythagorean theorem."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "leg = √(c² − a²) = √(1225 − 784) = √441 = 21.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "28",
-          "b": "?",
-          "c": "35"
-        }
-      }
-    },
-    "answer_verification": "sides 28,21,35"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0023",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 9 and 40. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "90",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "49",
-        "rationale": "Find and include the hypotenuse."
-      },
-      {
-        "id": "C",
-        "text": "180",
-        "rationale": "That is the area."
-      },
-      {
-        "id": "D",
-        "text": "98",
-        "rationale": "The hypotenuse is √(a² + b²), not a + b."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Hypotenuse = √(9² + 40²) = 41; perimeter = 9 + 40 + 41 = 90.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "9",
-          "b": "40",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 9,40,41"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0024",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "In the 30°-60°-90° triangle shown, the shorter leg (opposite the 30° angle) has length 5. What is the length of the hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7",
-        "rationale": "Multiply by 2; don't add."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "The hypotenuse is 2·(short leg), not 3·(short leg)."
-      },
-      {
-        "id": "D",
-        "text": "25",
-        "rationale": "Don't square the leg."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "In a 30-60-90 triangle the hypotenuse is twice the shorter leg: 2·5 = 10.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "special",
-      "family:rt_special"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
-        "labels": {
-          "a": "?",
-          "b": "5",
-          "c": "?"
-        },
-        "angle": "30°"
-      }
-    },
-    "answer_verification": "hyp=10"
-  },
-  {
     "question_id": "psat-math-right-triangles-medium-b0025",
     "exam_id": "psat",
     "exam_name": "PSAT",
@@ -1318,22 +1324,22 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "The right triangle shown has one leg of length 12 and a hypotenuse of length 15. What is the length of the other leg?",
+    "prompt": "In a right triangle, the hypotenuse has length 41 and one leg has length 40. What is the length of the other leg?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "10",
+        "rationale": "Off by one; recompute c² − a²."
       },
       {
         "id": "B",
-        "text": "3",
+        "text": "1",
         "rationale": "Subtracting the lengths is not the Pythagorean theorem."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "81",
+        "rationale": "Add/subtract under the square root, not outside it."
       },
       {
         "id": "D",
@@ -1342,7 +1348,7 @@
       }
     ],
     "correct_choice": "D",
-    "explanation": "leg = √(c² − a²) = √(225 − 144) = √81 = 9.",
+    "explanation": "leg = √(c² − a²) = √(1681 − 1600) = √81 = 9.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
@@ -1355,13 +1361,13 @@
         "kind": "right_triangle",
         "caption": "Right triangle",
         "labels": {
-          "a": "12",
+          "a": "40",
           "b": "?",
-          "c": "15"
+          "c": "41"
         }
       }
     },
-    "answer_verification": "sides 12,9,15"
+    "answer_verification": "sides 40,9,41"
   },
   {
     "question_id": "psat-math-right-triangles-medium-b0026",
@@ -1373,52 +1379,37 @@
     "lesson_id": "psat-math-right-triangles-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "In a right triangle, the hypotenuse has length 29 and one leg has length 20. What is the length of the other leg?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "Subtracting the lengths is not the Pythagorean theorem."
-      },
-      {
-        "id": "C",
-        "text": "22",
-        "rationale": "Off by one; recompute c² − a²."
-      },
-      {
-        "id": "D",
-        "text": "49",
-        "rationale": "Add/subtract under the square root, not outside it."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "leg = √(c² − a²) = √(841 − 400) = √441 = 21.",
+    "prompt": "A square has a diagonal of length 4√2. What is the area of the square?",
+    "answer": {
+      "type": "numeric",
+      "value": 16,
+      "accepted": [
+        "16"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 32,
+          "note": "That is the square of the diagonal; the area is d²/2."
+        },
+        {
+          "value": 4,
+          "note": "That is the side length."
+        }
+      ]
+    },
+    "explanation": "Side = diagonal/√2 = 4; area = 4² = 16.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "family:rt_pythagorean"
+      "diagonal",
+      "grid-in",
+      "family:ty_rt_diagonal"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "20",
-          "b": "?",
-          "c": "29"
-        }
-      }
-    },
-    "answer_verification": "sides 20,21,29"
+    "answer_verification": "val=16"
   },
   {
     "question_id": "psat-math-right-triangles-medium-b0027",
@@ -1432,145 +1423,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "The right triangle shown has a hypotenuse of length 40 and one leg of length 24. What is its area?",
+    "prompt": "Right triangle PQR is similar to a right triangle with sides 16, 30, and 34. If the hypotenuse of PQR is 17, what is the perimeter of PQR?",
     "choices": [
       {
         "id": "A",
-        "text": "384",
+        "text": "40",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "96",
-        "rationale": "That is the perimeter."
+        "text": "60",
+        "rationale": "That is roughly the area, not the perimeter."
       },
       {
         "id": "C",
-        "text": "480",
-        "rationale": "Use the two legs, not the hypotenuse, for base and height."
+        "text": "57",
+        "rationale": "Scale the hypotenuse too (it's 17)."
       },
       {
         "id": "D",
-        "text": "768",
-        "rationale": "You forgot the ½."
+        "text": "80",
+        "rationale": "Scale the perimeter by 1/2."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Other leg = √(40² − 24²) = 32; area = ½ × 24 × 32 = 384.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "24",
-          "b": "?",
-          "c": "40"
-        }
-      }
-    },
-    "answer_verification": "sides 24,32,40"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0028",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 9 and 12. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21",
-        "rationale": "Find and include the hypotenuse."
-      },
-      {
-        "id": "B",
-        "text": "42",
-        "rationale": "The hypotenuse is √(a² + b²), not a + b."
-      },
-      {
-        "id": "C",
-        "text": "54",
-        "rationale": "That is the area."
-      },
-      {
-        "id": "D",
-        "text": "36",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Hypotenuse = √(9² + 12²) = 15; perimeter = 9 + 12 + 15 = 36.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "9",
-          "b": "12",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 9,12,15"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0029",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "Right triangle PQR is similar to a right triangle with sides 48, 20, and 52. If the hypotenuse of PQR is 26, what is the perimeter of PQR?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "120",
-        "rationale": "Scale the perimeter by 1/2."
-      },
-      {
-        "id": "B",
-        "text": "185/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "60",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "86",
-        "rationale": "Scale the hypotenuse too (it's 26)."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Scale factor 26/52 = 1/2; perimeter = (48 + 20 + 52)·1/2 = 60.",
+    "explanation": "Scale factor 17/34 = 1/2; perimeter = (16 + 30 + 34)·1/2 = 40.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -1578,604 +1455,6 @@
       "similar",
       "family:rt_similar"
     ],
-    "answer_verification": "val=60"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0030",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 21 and 28. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "98",
-        "rationale": "The hypotenuse is √(a² + b²), not a + b."
-      },
-      {
-        "id": "B",
-        "text": "84",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "49",
-        "rationale": "Find and include the hypotenuse."
-      },
-      {
-        "id": "D",
-        "text": "294",
-        "rationale": "That is the area."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Hypotenuse = √(21² + 28²) = 35; perimeter = 21 + 28 + 35 = 84.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "21",
-          "b": "28",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 21,28,35"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0031",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has one leg of length 18 and a hypotenuse of length 30. What is the length of the other leg?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "25",
-        "rationale": "Off by one; recompute c² − a²."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "Subtracting the lengths is not the Pythagorean theorem."
-      },
-      {
-        "id": "D",
-        "text": "48",
-        "rationale": "Add/subtract under the square root, not outside it."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "leg = √(c² − a²) = √(900 − 324) = √576 = 24.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "18",
-          "b": "?",
-          "c": "30"
-        }
-      }
-    },
-    "answer_verification": "sides 18,24,30"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0032",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The diagonal of a square is 24√2 units long. What is the perimeter of the square?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "76",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "48",
-        "rationale": "A square has four sides."
-      },
-      {
-        "id": "C",
-        "text": "24",
-        "rationale": "That is one side."
-      },
-      {
-        "id": "D",
-        "text": "96",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Side = 24√2/√2 = 24; perimeter = 4·24 = 96.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "val=96"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0033",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 20 and 21. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "70",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "82",
-        "rationale": "The hypotenuse is √(a² + b²), not a + b."
-      },
-      {
-        "id": "C",
-        "text": "210",
-        "rationale": "That is the area."
-      },
-      {
-        "id": "D",
-        "text": "41",
-        "rationale": "Find and include the hypotenuse."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Hypotenuse = √(20² + 21²) = 29; perimeter = 20 + 21 + 29 = 70.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "20",
-          "b": "21",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 20,21,29"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0034",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "The right triangle shown is a 45°-45°-90° triangle with legs of length 3. What is the length of the hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "That would be 2·leg; a 45-45-90 hypotenuse is leg·√2."
-      },
-      {
-        "id": "B",
-        "text": "3√2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3√3",
-        "rationale": "√3 is for a 30-60-90 triangle, not 45-45-90."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "Don't square the leg; multiply by √2."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "In a 45-45-90 triangle the hypotenuse is leg·√2, so it is 3√2.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "special",
-      "family:rt_special"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "45°-45°-90° triangle",
-        "labels": {
-          "a": "3",
-          "b": "3",
-          "c": "?"
-        },
-        "angle": "45°"
-      }
-    },
-    "answer_verification": "3√2"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0035",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "special_triangles",
-    "prompt": "In the 30°-60°-90° triangle shown, the shorter leg (opposite the 30° angle) has length 6. What is the length of the hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18",
-        "rationale": "The hypotenuse is 2·(short leg), not 3·(short leg)."
-      },
-      {
-        "id": "B",
-        "text": "36",
-        "rationale": "Don't square the leg."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "Multiply by 2; don't add."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "In a 30-60-90 triangle the hypotenuse is twice the shorter leg: 2·6 = 12.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "special",
-      "family:rt_special"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "30°-60°-90° triangle",
-        "labels": {
-          "a": "?",
-          "b": "6",
-          "c": "?"
-        },
-        "angle": "30°"
-      }
-    },
-    "answer_verification": "hyp=12"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0036",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has one leg of length 15 and a hypotenuse of length 17. What is the length of the other leg?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Subtracting the lengths is not the Pythagorean theorem."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "leg = √(c² − a²) = √(289 − 225) = √64 = 8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "15",
-          "b": "?",
-          "c": "17"
-        }
-      }
-    },
-    "answer_verification": "sides 15,8,17"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0037",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has a hypotenuse of length 35 and one leg of length 21. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "84",
-        "rationale": "That is the perimeter."
-      },
-      {
-        "id": "B",
-        "text": "367",
-        "rationale": "Use the two legs, not the hypotenuse, for base and height."
-      },
-      {
-        "id": "C",
-        "text": "588",
-        "rationale": "You forgot the ½."
-      },
-      {
-        "id": "D",
-        "text": "294",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Other leg = √(35² − 21²) = 28; area = ½ × 21 × 28 = 294.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "21",
-          "b": "?",
-          "c": "35"
-        }
-      }
-    },
-    "answer_verification": "sides 21,28,35"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0038",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The right triangle shown has a hypotenuse of length 30 and one leg of length 18. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "270",
-        "rationale": "Use the two legs, not the hypotenuse, for base and height."
-      },
-      {
-        "id": "B",
-        "text": "216",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "432",
-        "rationale": "You forgot the ½."
-      },
-      {
-        "id": "D",
-        "text": "72",
-        "rationale": "That is the perimeter."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Other leg = √(30² − 18²) = 24; area = ½ × 18 × 24 = 216.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "18",
-          "b": "?",
-          "c": "30"
-        }
-      }
-    },
-    "answer_verification": "sides 18,24,30"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0039",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "The diagonal of a square is 2√2 units long. What is the perimeter of the square?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "That is the area."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "That is one side."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Side = 2√2/√2 = 2; perimeter = 4·2 = 8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "val=8"
-  },
-  {
-    "question_id": "psat-math-right-triangles-medium-b0040",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A square has a diagonal of length 16√2. What is the area of the square?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "512",
-        "rationale": "That is the square of the diagonal; the area is d²/2."
-      },
-      {
-        "id": "B",
-        "text": "64",
-        "rationale": "That is the perimeter."
-      },
-      {
-        "id": "C",
-        "text": "256",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "That is the side length."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Side = diagonal/√2 = 16; area = 16² = 256.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "val=256"
+    "answer_verification": "val=40"
   }
 ]
