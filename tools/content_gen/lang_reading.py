@@ -220,11 +220,11 @@ I drive to school, and I circle the lot most mornings like everyone else. I woul
       "the new lot will be unsafe for drivers"],
      "The first paragraph ends: “most of us have not been told what that trade costs.”"),
     ("cla", "Which of the following best states the writer's main claim?",
-     "The garden teaches patience and consequences as no other class does",
-     ["The garden should be kept because it supplies the cafeteria with fresh food",
-      "The school does not need any more parking than it already has on its grounds",
-      "Students who are quick with answers do badly in the garden and should avoid it"],
-     "The third paragraph says what the garden teaches; the fourth weighs it against a parking space."),
+     "The board should weigh what the garden teaches before it trades the garden for parking",
+     ["The board should keep the garden because it supplies the cafeteria with fresh food",
+      "The board should vote against new parking because the school already has all the parking it needs",
+      "The board should ask Ms. Okafor's class to decide what happens to the garden"],
+     "The third paragraph says what the garden teaches. The last one asks the board to look at it and “then decide what this school is for.”"),
     ("cla", "The story of the beans planted too deep is evidence for the claim that",
      "the garden makes students live with a mistake and reason out its cause",
      ["ninth graders are too inexperienced to be trusted with a garden of their own",
@@ -607,7 +607,7 @@ This room is their answer. We have given it four walls and three hundred volumes
      "The opponents have made the case for the worker's friends without meaning to."),
 ])
 
-_p("hard", "On the Confidence of Maps", "an essay from a collection of travel writing", """
+_p("hard", "On the Confidence of Maps", "a travel essay written for this practice set", """
 There is no liar so courteous as a map. It tells you, in a clear hand and four colors, that the road runs from the village to the pass, and it tells you nothing of the washout at the third bend, the dog at the second farm, or the fact that the pass has been closed since October. It does not hesitate. A man who gave directions with such assurance would be asked how lately he had been there.
 
 I do not complain of this. A map that confessed its doubts would be of no use to anyone; we should stand at the crossroads reading footnotes until dark. The map's confidence is not a vice in the map. It is a bargain: we are given the whole country at a glance, and in exchange we agree to forget that a glance is all it is.

@@ -160,6 +160,11 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   itself and gives no number to one that is wholly in square brackets (`passage_panel.dart`),
   so never type paragraph numbers, and look at a rendered question: the first draft of these
   sets showed two sets of numbers that disagreed. The title line holds about 60 characters.
+- A wrong option in a draft question is a sentence a careful student might really write: on the
+  topic, true, and failing for one reason that its note can state. An insult to the reader or a
+  fact about something else is thrown out at sight (blind reading of December 2026).
+- Drafts by different students sound different. Nine drafts with the same plan (a relative, one
+  poll, a fair concession, a short last line) read as one practised columnist.
 - A sentence offered to replace or join another in a draft is read with the sentence after it:
   in the first draft "It lost the only reporter" had lost its "It" once sentence 1 was replaced.
 - Single-question short texts for the SAT suite (`short_texts.py`): 25 to 150 words; the
