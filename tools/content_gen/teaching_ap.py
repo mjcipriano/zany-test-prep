@@ -99,7 +99,7 @@ TEACHING_AP = {
          "Absolute extrema on [a, b]: compare critical points and both endpoints.",
          "MVT: if f is continuous on [a, b] and differentiable inside, some c has f′(c) = (f(b) − f(a))/(b − a)."],
         "f(x) = x³ − 3x: f′ = 3(x − 1)(x + 1). f′ changes + to − at x = −1 (relative max) and − to + at x = 1 (relative min).",
-        ("Optimisation", "Write the quantity to optimise as a function of one variable, find where its derivative is zero, "
+        ("Optimization", "Write the quantity to optimize as a function of one variable, find where its derivative is zero, "
          "and confirm it is a maximum or minimum (sign change, second derivative, or endpoints).",
          ["Use the constraint to eliminate a variable.", "Check endpoints of the feasible interval.",
           "Answer the question asked: the value, or where it occurs."]),
