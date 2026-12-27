@@ -73,7 +73,7 @@ def load_families() -> dict:
     ):
         table = getattr(mod, "FAMILIES", None)
         tables.append(table if table else _legacy_table(mod, legacy))
-    for name in ("math_act", "rw_act", "science_gen", "gaps_gen", "calc_gen", "calc_bc", "calc_topics", "precalc_topics",
+    for name in ("math_act", "rw_act", "science_gen", "gaps_gen", "typed_gen", "calc_gen", "calc_bc", "calc_topics", "precalc_topics",
                  "precalc_gen", "physics_gen", "chem_gen", "apush_gen", "stats_gen", "psych_gen", "hug_gen", "gov_gen", "world_gen", "bio_gen", "lang_gen", "env_gen", "macro_gen", "micro_gen", "csp_gen", "euro_gen", "lit_gen"):
         try:
             mod = __import__(f"content_gen.{name}", fromlist=["FAMILIES"])
@@ -119,10 +119,11 @@ class Builder:
         self.plan = plan
         self.families = families
         self.teaching = {**teaching, **teaching_psat.CARDS.get(plan.exam_id, {})}
-        self.hard_screens = self.in_scope(hard_lessons.load())
+        self.hard_screens = self.in_scope(hard_lessons.load(plan.exam_id))
         self.rng = random.Random(plan.seed)
         self.skill_index = load_skill_index(plan.exam_id)
         self.seen = set()
+        self.asked = {}            # prompt and data -> typed? (plans with ``typed_slots``)
         self.pools = {
             "concision": rw_gen.pool_concision(self.rng),
             "synthesis": rw_gen.pool_synthesis(self.rng),
@@ -181,11 +182,15 @@ class Builder:
         pairs = {p["text_a"] for p in passages.PAIRED if suite_split.paired_owner(p["id"]) == "sat"}
         self.cross_text = [b for b in self.cross_text if b["stimulus"]["text"] in pairs]
 
-    def family_fns(self, spec: SkillSpec, diff: str, domain: str):
+    def family_fns(self, spec: SkillSpec, diff: str, domain: str, typed: bool | None = None):
+        """The families of a skill at a level; with ``typed``, only those whose questions are
+        typed (True) or have options (False), if there are any."""
         fns = registry.families_for(self.families, spec.family_key, diff)
         fns = fns + psat_math.EXTRA.get(self.plan.exam_id, {}).get(spec.skill, {}).get(diff, [])
         kept = [fn for fn in fns if not self.plan.exclude_family(fn, domain)
                 and self.plan.in_scope(registry.family_name(fn), diff)]
+        if typed is not None:
+            kept = [fn for fn in kept if bool(getattr(fn, "sat_only", False)) == typed] or kept
         if not kept:
             raise RuntimeError(f"{self.plan.exam_id}: no usable families for "
                                f"{spec.skill}/{diff}")
@@ -249,6 +254,12 @@ class Builder:
             k = self.signature(body, spec)
             if k in self.seen:
                 continue
+            if self.plan.typed_at(domain, 0) is not None:
+                # the same question is not asked once with options and once without
+                form = body.get("question_type") == "student_produced"
+                asks = item_signature_stem({"prompt": body["prompt"], "stimulus": body.get("stimulus")})
+                if self.asked.setdefault(asks, form) != form:
+                    continue
             if spec is not None and spec.own_bank and self._in_bank:
                 # the skill's lessons were recorded under the coarser signature
                 coarse = item_signature(body)
@@ -267,8 +278,14 @@ class Builder:
         return None
 
     def level_for(self, spec: SkillSpec, diff: str, domain: str, index: int) -> str:
-        """The plan's level, or an easier one where the test's scope leaves too few families for variety."""
+        """The plan's level, or an easier one where the test's scope leaves too few families for
+        variety, or no family with a typed answer for a place that wants one."""
         level = self.plan.level(diff, index)
+        if self.plan.typed_at(domain, index) and self.plan.out_of_scope:
+            for level in dict.fromkeys((level, "medium", "easy", "hard")):
+                if any(getattr(fn, "sat_only", False) for fn in self.family_fns(spec, level, domain)):
+                    return level
+            return self.plan.level(diff, index)
         for easier in ("medium", "easy"):
             if level == "easy" or not self.plan.out_of_scope or self.count_in_scope(spec, level) >= 3:
                 break
@@ -282,8 +299,10 @@ class Builder:
 
     def body_for(self, spec: SkillSpec, diff: str, domain: str, index: int):
         if spec.kind == "family":
-            level = self.level_for(spec, diff, domain, index)
-            body = self._draw(self.family_fns(spec, level, domain), level, domain, index, tries=600,
+            level, typed = self.level_for(spec, diff, domain, index), self.plan.typed_at(domain, index)
+            # typed questions and questions with options each go round their own families
+            turn = index if typed is None else sum(self.plan.typed_at(domain, i) == typed for i in range(index))
+            body = self._draw(self.family_fns(spec, level, domain, typed), level, domain, turn, tries=600,
                               spec=spec)
             if body is None:
                 raise RuntimeError(f"could not produce a unique {spec.skill}/{diff} item")
@@ -395,7 +414,8 @@ class Builder:
                 fails = 0
                 while len(qs) < target and fails < 40:
                     level = self.level_for(spec, diff, domain, idx)
-                    fns = self.family_fns(spec, level, domain)
+                    # a skill that runs out of typed questions goes on with options
+                    fns = self.family_fns(spec, level, domain, self.plan.typed_at(domain, idx) if fails < 20 else None)
                     start = self.rng_for(spec).randrange(len(fns))
                     body = self._draw(fns, level, domain, start, tries=12, spec=spec)
                     if body is None:
@@ -414,6 +434,10 @@ class Builder:
             self.build_short_texts()
         if self.plan.exam_id in ("apush", "apworld", "apeuro"):
             self.build_history_sets()
+        if self.plan.exam_id == "aplit":
+            self.build_reading_sets()
+        if self.plan.exam_id == "aplang":
+            self.build_lang_sets()
         if self.plan.english_essays:
             self.build_essay_sets()
         if self.plan.science_sets:
@@ -483,6 +507,17 @@ class Builder:
         """AP history source sets (history_sets.py): one bank file per set of three questions."""
         from content_gen import history_sets
         self._authored_sets(history_sets.build_sets(self.plan.exam_id), next(iter(self.plan.domain_slug)), "source set")
+
+    def build_reading_sets(self):
+        """AP Literature's third list of texts (lit_reading3, lit_reading4): one bank file per
+        text, its twelve questions in authored order."""
+        from content_gen import lit_gen
+        self._authored_sets(lit_gen.authored_sets(self.plan.seed), "english_literature", "reading set")
+
+    def build_lang_sets(self):
+        """AP English Language passages and drafts of the exam's length (lang_sets.py): one bank file per set."""
+        from content_gen import lang_sets
+        self._authored_sets(lang_sets.build_sets(), next(iter(self.plan.domain_slug)), "English Language set")
 
     def build_essay_sets(self):
         """ACT English essays (act_essays.py): one bank file per essay, its ten questions in

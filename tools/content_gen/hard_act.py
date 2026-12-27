@@ -648,7 +648,7 @@ def wp_shared_cost(rng, d):
     val = F(first + k) if later else F(first)
     return nums(rng, f"A group of {who} agreed to {what} for ${cost} and to share the cost equally. Then {k} more {'person' if k == 1 else 'people'} joined, and each share fell by ${less}. How many people " + ("were in the group after that?" if later else "were in the group at first?"), val,
                 [(F(first) if later else F(first + k), f"That is the number {'at first' if later else 'after the others joined'}."), (cost / first, "That is the share, in dollars, at first."), (cost / (first + k), "That is the share, in dollars, after the others joined."), (cost / less / k if (cost / less / k).denominator == 1 else None, "The drop in the share is a difference of two quotients, not the cost divided by the drop."), (F(k * less), "That multiplies the number of new people by the drop in each share."), (val + k if later else F(first + 2 * k), "Check the solution: the share must fall by exactly the amount given.")],
-                f"With x people at first, {cost}/x − {cost}/(x + {k}) = {less}. Multiplying by x(x + {k}) gives {cost * k:,} = {less}x(x + {k}), so x(x + {k}) = {n(cost * k / less)} and x = {first}." + (f" After {k} more joined there were {first + k}." if later else ""), whole=True)
+                f"With x people at first, {cost}/x − {cost}/(x + {k}) = {less}. Multiplying by x(x + {k}) gives {n(cost * k)} = {less}x(x + {k}), so x(x + {k}) = {n(cost * k / less)} and x = {first}." + (f" After {k} more joined there were {first + k}." if later else ""), whole=True)
 
 
 def _abs(a, b):

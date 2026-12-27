@@ -14,7 +14,7 @@ from dataclasses import replace, dataclass, field
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import registry
-from .util import LETTERS
+from .util import LETTERS, typed_key_fits
 
 Tier = Tuple[str, int]
 
@@ -100,6 +100,15 @@ class ExamPlan:
     # De-duplicate on the question stem (prompt + right answer + data), so a
     # table-driven family cannot repeat a question with new distractors.
     stem_signatures: bool = False
+    # Domains with typed (student-produced) questions: which places of every eight, in each
+    # lesson and bank, hold one. Two in eight is the official quarter of SAT Math; one
+    # place is even and one odd, so both meet every level of ``tier_levels``.
+    typed_slots: Dict[str, Tuple[int, ...]] = field(default_factory=dict)
+
+    def typed_at(self, domain: str, index: int) -> Optional[bool]:
+        """Whether question ``index`` is typed; None where typed questions are not dealt by place."""
+        slots = self.typed_slots.get(domain)
+        return None if slots is None else index % 8 in slots
     # ---- the SAT suite (suite_split.py, and the PSAT block below) ----
     # Draw generated questions only from this test's share of all possible ones, and
     # hand-written texts only from its own, so that no question is on two tests of the suite.
@@ -114,7 +123,7 @@ class ExamPlan:
 
     def in_scope(self, family: str, level: str) -> bool:
         """Whether the test has this family at this level ("ty_" marks the typed form of another)."""
-        return level[0] not in self.out_of_scope.get(family.removeprefix("ty_"), "")
+        return all(level[0] not in self.out_of_scope.get(name, "") for name in (family, family.removeprefix("ty_")))
 
     def level(self, tier: str, index: int) -> str:
         """The level at which question ``index`` of a ``tier`` lesson is generated."""
@@ -231,6 +240,8 @@ SAT_PLAN = ExamPlan(
     skill_titles=SKILL_TITLES,
     bank_per_kind={"math": 260, "reading_writing": 500},
     short_texts=True,
+    typed_slots={"math": (2, 7)},
+    accept_body=typed_key_fits,
     suite=True,
     # Circles, right triangles and trigonometry have a practice bank of 60 a tier from
     # their own stream (SkillSpec.own_bank): half of the test's Geometry and Trigonometry
@@ -460,6 +471,7 @@ PSAT89_PLAN = replace(
         "pr_similar": "mh", "pr_shadow": "emh",
         "ap_transversal": "emh", "ap_polygon": "emh", "ap_diagonals": "emh", "ap_pairs": "h",
         "rt_special": "emh", "rt_similar": "emh", "rt_diagonal": "m",
+        "ty_fit_context": "emh",                    # typed_gen.py: a prediction from a line of best fit
     },
     left_out=re.compile(r"margin of error|randomly assign|random assignment|radian|random sample|standard deviation|√|"
                         r"no solution|infinitely many|real solution|discriminant|similar|parallel lines|translated|"

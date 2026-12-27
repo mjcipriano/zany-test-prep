@@ -33,7 +33,7 @@ TEACHING_ACT = {
                       "capable OF, interested IN, consistent WITH, prefer X TO Y, based ON. "
                       "There is no rule to derive these; when a choice swaps the preposition, "
                       "say the phrase aloud and trust the standard pairing."),
-             "key_points": ["different from (not 'than'); prefer ... to (not 'than').",
+             "key_points": ["different from is always safe; prefer ... to (not 'than').",
                             "based on, not 'based off of'."]},
             {"title": "Comparing two vs. three or more",
              "body": ("Use the comparative (-er or 'more') when exactly two things are "

@@ -4,19 +4,27 @@ Two kinds of topic:
 
 * concept tables (poetic form and sound, figurative language, narration and
   structure, drama), built by concept_gen like the other concept courses;
-* reading questions on poems and passages of prose fiction or drama, all in the
-  public domain: the first eighteen texts (lit_texts, lit_reading) and a second
-  list appended after them (lit_texts2, lit_reading2).
+* reading questions on poems and passages of prose fiction or drama: the first
+  eighteen texts (lit_texts, lit_reading), a second list appended after them
+  (lit_texts2, lit_reading2), and a third (lit_texts3, lit_original, lit_reading3,
+  lit_reading4). All are in the public domain but the five texts of lit_original,
+  which were written for the app and say so. The third list is built as whole sets,
+  each in a file of its own (authored_sets), so it changes no earlier question; add
+  later sets at its end.
 
 Reading questions are written by hand, one function per question, so a lesson
 serves them in order, grouped by text, and never repeats one.
 """
 from __future__ import annotations
 
+import random
+
+from . import lit_reading4  # noqa: F401  (adds its passages to lit_reading3.SETS)
 from .ap_core import table_of, text
 from .concept_gen import topic
 from .lit_reading import SETS as _FIRST
 from .lit_reading2 import SETS as _SECOND
+from .lit_reading3 import SETS as THIRD
 from .teaching_ap import card
 
 # The first list keeps its place, so its sets stay lit-1 to lit-18 and its questions keep their ids.
@@ -135,6 +143,25 @@ def _question(name, key, kind, stim, prompt, right, wrong, why, set_id):
     fn.__name__ = name
     fn.__doc__ = prompt
     return fn
+
+
+def authored_sets(seed):
+    """The third list as [{"id", "difficulty", "questions": [(skill, body), ...]}, ...]. Each set
+    shuffles its options with a generator of its own, so adding a set changes no other question.
+    The tag category:N is the skill category of the course description (see lit_reading3)."""
+    out = []
+    for n, (tier, kind, stim, questions) in enumerate(THIRD, len(SETS) + 1):
+        rng = random.Random(f"{seed}:lit-{n}")
+        bodies = []
+        for k, (code, prompt, right, wrong, why) in enumerate(questions, 1):
+            key, category = code[:2], code[2:]
+            bodies.append((READING[key], text(
+                rng, prompt, right, wrong, sub=_SUB[key], why=why, est=85,
+                tags=["english_literature", "poetry" if kind == "poem" else "prose", f"category:{category}",
+                      f"{SET_TAG}lit-{n}", f"family:lt_{kind[:2]}{n}_{key}{k}"],
+                stim=stim, qtype="passage_reading")))
+        out.append({"id": f"text-{n}", "difficulty": tier, "questions": bodies})
+    return out
 
 
 def _authored():
