@@ -75,11 +75,13 @@ Future<void> _pump(
 /// The first question on each picture, in the exam's own questions.
 Map<String, Question> _pictured() {
   final out = <String, Question>{};
-  for (final exam in ['apush', 'apworld', 'apeuro']) {
-    final bundle = jsonDecode(
-      File('assets/content/$exam.bundle.json').readAsStringSync(),
-    );
-    for (final q in bundle['questions'] as List) {
+  for (final file in [
+    for (final exam in ['apush', 'apworld', 'apeuro'])
+      for (final part in ['bundle', 'bank'])
+        File('assets/content/$exam.$part.json'),
+  ]) {
+    final questions = jsonDecode(file.readAsStringSync())['questions'] as List;
+    for (final q in questions) {
       final question = Question.fromJson(q as Map<String, dynamic>);
       final s = question.stimulus;
       for (final part in [?s, ...?s?.parts]) {

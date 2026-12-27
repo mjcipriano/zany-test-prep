@@ -102,7 +102,8 @@ class AboutScreen extends ConsumerWidget {
                   'College Board or ACT, Inc. material. "SAT" and "AP" are '
                   'trademarks of the College Board and "ACT" is a trademark of '
                   'ACT, Inc.; neither is affiliated with nor endorses this app. '
-                  'AP practice covers the multiple-choice section only.',
+                  'AP courses have multiple-choice questions and '
+                  'free-response tasks that you score yourself.',
                   style: TextStyle(height: 1.5),
                 ),
               ],
