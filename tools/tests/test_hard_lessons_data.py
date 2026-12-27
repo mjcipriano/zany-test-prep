@@ -134,7 +134,7 @@ def translate(lines):
         elif m := re.fullmatch(r"(\w+)\[(\w+)\] ← (.*)", s):
             s = f"{m[1]}.put({m[2]}, {python(m[3])})"
         elif m := re.fullmatch(r"(\w+) ← (.*)", s):
-            s = f"{m[1]} = note({m[1]!r}, {lists(m[2]) if m[2].startswith('[') else python(m[2])})"
+            s = f"{m[1]} = note({m[1]!r}, {lists(m[2] if m[2].startswith('[') else python(m[2]))})"
         else:
             s = lists(python(s))
         out.append("    " * depth + s)
@@ -644,7 +644,7 @@ def csp_procedures(n, body):
     (shown,), _ = run(code(body))
     first = lambda xs, k: next((x for x in xs if x % k == 0), 0)
     assert shown == first([14, 9, 20, 15], 5) + first([8, 11], 3)
-    return {1: [(14, 9, 20, 15, 5)], 2: [14 % 5, 9 % 5, 20 % 5, 20, 15], 3: [(8, 11, 3), (8, 3, 8 % 3), (11, 3, 11 % 3), 0], 4: [(20, 0, shown)], "check": [15, 5, 20]}
+    return {1: [(14, 9, 20, 15, 5)], 2: [14 % 5, 9 % 5, 20 % 5, 20, 15], 3: [(8, 11, 3), (8, 3, 8 % 3), (11, 3, 11 % 3), 0], 4: [(20, 0, 20, 0, shown)], "check": [15, 5, 20]}
 
 
 def csp_algorithms(n, _):

@@ -228,14 +228,14 @@ HARD = {
                program("What does the program display?",
                        "PROCEDURE first(list, k)", "{", "   FOR EACH n IN list", "   {", "      IF(n MOD k = 0)", "      {",
                        "         RETURN(n)", "      }", "   }", "   RETURN(0)", "}",
-                       "DISPLAY(first([14, 9, 20, 15], 5) + first([8, 11], 3))"),
+                       "a ← first([14, 9, 20, 15], 5)", "b ← first([8, 11], 3)", "DISPLAY(a + b)"),
                ["In words: the procedure returns the first number in the list that k divides, or 0.",
-                "Do the calls one at a time, and add at the end."],
+                "Do the calls one at a time. The second knows nothing of the first."],
                steps("1. First call: list is [14, 9, 20, 15] and k is 5.",
                      "2. 14 MOD 5 = 4, 9 MOD 5 = 4, 20 MOD 5 = 0. RETURN(20) ends the call, and 15 is never tested.",
                      "3. Second call: list is [8, 11] and k is 3. 8 MOD 3 = 2 and 11 MOD 3 = 2, so the loop ends and "
                      "RETURN(0) runs.",
-                     "4. 20 + 0 = 20 is displayed.",
+                     "4. a is 20 and b is 0, so 20 + 0 = 20 is displayed.",
                      "Check: 15 is divisible by 5 too, but it comes after 20.")),
     ],
     "csp_algorithms": [
