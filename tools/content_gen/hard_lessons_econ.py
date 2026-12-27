@@ -153,9 +153,9 @@ MACRO = {
                 "Real rate = nominal rate − inflation. Surprise inflation helps borrowers and hurts lenders.",
                 "Trap: one bank lends its excess reserves once. The multiplier is for the whole banking system."]),
         screen("Worked example: a cash deposit",
-               "A customer puts $8,000 in cash into a checking account. Banks must hold 25% of deposits as reserves, "
-               "hold nothing extra, and all loans come back as deposits. What is the largest possible increase in the "
-               "money supply?",
+               "A customer puts $8,000 in cash into a checking account. Banks keep the required 25% of deposits as "
+               "reserves and lend the rest, and every loan comes back as a deposit. What is the largest possible "
+               "increase in the money supply?",
                ["The cash was already money. Moving it into a bank adds nothing by itself.",
                 "Only new loans add to the money supply."],
                steps("1. Required reserves: 25% of $8,000 = $2,000.",
@@ -262,7 +262,7 @@ MACRO = {
                 "Trap: getting out of a recession is a return to LRAS. Growth is LRAS itself shifting right."]),
         screen("Worked example: below the natural rate",
                "A country is at its natural rate of unemployment, 5%, with inflation of 2%, just as people expect. "
-               "Along its short-run Phillips curve, each point less of unemployment brings 1 point more of inflation. "
+               "Along its short-run Phillips curve, 1 point less unemployment comes with 1 point more inflation. "
                "Rising AD pushes unemployment down to 3%, and the higher inflation lasts. What happens next?",
                ["Short run: stay on the same curve.",
                 "Long run: expected inflation becomes the inflation people have been living with."],
@@ -311,7 +311,7 @@ MICRO = {
                ["Output per day given: cost of 1 A = units of B ÷ units of A. Hours per unit given: hours for A ÷ hours for B.",
                 "Point inside the curve: resources are idle. Point outside: out of reach without growth or trade.",
                 "Curve bowed outward: each unit costs more than the last. Straight line: each costs the same.",
-                "Trap: compare extra benefit with extra cost. Totals and past costs do not decide the next unit."]),
+                "Trap: judging the next unit by totals or past costs. Compare its extra benefit with its extra cost."]),
         screen("Worked example: one more step along the curve",
                "A valley can make these pairs: A, 0 cloth and 100 corn; B, 10 and 90; C, 20 and 70; D, 30 and 40; "
                "E, 40 and 0. It is at B. Each unit of cloth is worth 2.5 units of corn to its people. Which "
@@ -550,18 +550,18 @@ MICRO = {
                 "Benefit: the market makes too little, and a subsidy for each unit corrects it.",
                 "Tax revenue or subsidy cost = gap × the best quantity, since that is what is traded afterward.",
                 "Trap: the best amount of a harmful good is rarely zero. Stop where MSB = MSC."]),
-        screen("Worked example: smoke at $3 a ton",
-               "Demand for a plant's output runs from $14 at 0 tons to $4 at 200 tons. Its supply runs from $2 at 0 tons "
-               "to $12 at 200. Smoke does $3 of harm for each ton. Find the market quantity, the best quantity, the tax "
-               "that reaches it, and the deadweight loss without the tax.",
+        screen("Worked example: smoke at $3 a sack",
+               "Demand for charcoal runs from $14 at 0 sacks to $4 at 200 sacks. Supply runs from $2 at 0 sacks to $12 at "
+               "200. The smoke from making a sack does $3 of harm to the neighbors. Find the market quantity, the best "
+               "quantity, the tax that reaches it, and the deadweight loss without the tax.",
                ["MSC is supply + $3 at every quantity.",
-                "Each line changes by $1 for every 20 tons."],
-               steps("1. Market: demand and supply cross at 120 tons and $8.",
-                     "2. Best: MSC starts at $5 and meets demand at 90 tons and $9.50.",
-                     "3. Tax: $3 a ton. It raises 3 × 90 = $270.",
-                     "4. Without it, 120 − 90 = 30 tons too many are made. On the last one, MSC is $3 above the "
+                "Each line changes by $1 for every 20 sacks."],
+               steps("1. Market: demand and supply cross at 120 sacks and $8.",
+                     "2. Best: MSC starts at $5 and meets demand at 90 sacks and $9.50.",
+                     "3. Tax: $3 a sack. It raises 3 × 90 = $270.",
+                     "4. Without it, 120 − 90 = 30 sacks too many are made. On the last one, MSC is $3 above the "
                      "benefit: ½ × 30 × 3 = $45.",
-                     "Check: at 90 tons sellers keep 9.50 − 3 = $6.50, which is supply's price at 90.")),
+                     "Check: at 90 sacks sellers keep 9.50 − 3 = $6.50, which is supply's price at 90.")),
         screen("Sorting goods, and reading a Lorenz curve",
                "To sort a good, ask two questions. Does one person's use leave less for others? Can people who do not pay "
                "be kept out? For a Lorenz curve, pick one point on the horizontal axis and read both curves there.",
@@ -584,7 +584,7 @@ MICRO = {
                "offer 40. A tariff of $2 is added. At $6, buyers want 140 bags and growers offer 60. The curves are "
                "straight lines. Who gains, who loses, and how much?",
                ["Imports = quantity wanted − home output, at each price.",
-                "The price rises by $2 for every bag that is still bought."],
+                "Change in surplus = change in price × the average of the two quantities."],
                steps("1. Imports fall from 160 − 40 = 120 to 140 − 60 = 80 bags.",
                      "2. Tariff revenue: 2 × 80 = $160.",
                      "3. Growers gain 2 × (40 + 60) ÷ 2 = $100.",

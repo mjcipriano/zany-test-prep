@@ -287,7 +287,7 @@ def test_proportion(n, _):
     sd = math.sqrt(p0 * (1 - p0) / size)
     z = (p - p0) / sd
     assert abs(z + z_given) < 1e-9 and abs(NORMAL.cdf(z) - p_given) < 0.0005 and p_given < alpha
-    return {1: [p0, size * p0, size * (1 - p0), 1 - p0, 10], 2: [p], 3: [sd, z], 4: [p_given]}
+    return {1: [p0, size * p0, size * (1 - p0), 1 - p0, 10], 2: [p], 3: [sd, z], 4: [p_given], 5: [claim], "check": [count, size * p0]}
 
 
 def two_proportions(n, _):
@@ -296,7 +296,7 @@ def two_proportions(n, _):
     pa, pb, pool = a / na, b / nb, (a + b) / (na + nb)
     se = math.sqrt(pool * (1 - pool) * (1 / na + 1 / nb))
     assert pb < pool < pa and pool - pb < pa - pool and nb > na and (pa - pb) / se > crit
-    return {1: [pa, pb], 2: [a + b, na + nb, pool], 3: [se, 1], 4: [(pa - pb) / se], "check": [pool]}
+    return {1: [pa, pb], 2: [a + b, na + nb, pool, na * pool, nb * pool, 10], 3: [se, 1], 4: [(pa - pb) / se], "check": [pool]}
 
 
 def chi_square(n, _):
@@ -332,13 +332,13 @@ def t_tests(n, _):
 def correlation(n, _):
     slope, r2 = n
     r = -math.sqrt(r2)
-    # changing the unit of x leaves r alone and multiplies the slope
-    xs, ys = [3, 8, 14, 20, 31, 36], [310, 300, 210, 190, 160, 70]
-    years = [x / 12 for x in xs]
+    # changing the unit of x leaves r alone and divides the slope
+    xs, ys = [1, 2, 4, 5, 8, 11], [1310, 1300, 1010, 1190, 960, 870]
+    meters = [1000 * x for x in xs]
     fit = lambda u, v: statistics.linear_regression(u, v).slope
-    assert abs(statistics.correlation(xs, ys) - statistics.correlation(years, ys)) < 1e-9
-    assert abs(fit(years, ys) - 12 * fit(xs, ys)) < 1e-6
-    return {1: [r], 2: [r], 3: [slope, 12, 12 * slope], 4: [r2, 100 * r2], "check": [r, r2]}
+    assert abs(statistics.correlation(xs, ys) - statistics.correlation(meters, ys)) < 1e-9
+    assert abs(1000 * fit(meters, ys) - fit(xs, ys)) < 1e-6
+    return {1: [r], 2: [r], 3: [slope, 1000, slope / 1000], 4: [r2, 100 * r2], "check": [r, r2]}
 
 
 def regression(n, _):
@@ -427,7 +427,8 @@ def mac_graphs(n, _):
 
 
 def mac_longrun(n, _):
-    natural, inflation, per, pushed = n
+    natural, inflation, less, more, pushed = n
+    per = more / less
     srpc = lambda u, expected: expected + per * (natural - u)
     now = srpc(pushed, inflation)
     return {1: [natural - pushed], 2: [now - inflation, now], 3: [now, now - inflation], 4: [natural, now],

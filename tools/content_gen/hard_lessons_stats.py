@@ -45,9 +45,9 @@ HARD = {
                "A z-score turns a distance from the mean into a number of standard deviations. Hard questions give you "
                "two of these three and ask for the third: distance = z × SD. Write that line first and fill in what "
                "you know. The mean comes after the SD.",
-               ["Two values with their z-scores: the gap between the values = the gap between the z-scores × SD.",
+               ["Two values with their z-scores: gap between the values = SD × gap between the z-scores.",
                 "Comparing people: find every z, then ask whether high or low is good. In a race the lowest z wins.",
-                "New unit, new = a × old + b: the mean gets both steps, and the SD is only multiplied by a.",
+                "New unit, new = a × old + b: the mean gets both steps. The SD is only multiplied, by the size of a.",
                 "Trap: a percentile is the percent of people at or below you, not the percent of answers you got right."]),
         screen("Worked example: from two scores to a new unit",
                "On a strength test, a lift of 96 kg has a z-score of 2, and a lift of 60 kg has a z-score of −1. "
@@ -70,7 +70,7 @@ HARD = {
                 "A value in the lower tail has a negative z. Write the sign before you solve.",
                 "“Of the days above ...”: divide by the share above, not by 100%.",
                 "Trap: a table gives the area to the left. For “more than,” subtract it from 1."]),
-        screen("Worked example: setting a machine",
+        screen("Worked example: where to set the mean",
                "The weights of a bakery's loaves are approximately normal with a standard deviation of 6 grams. "
                "The mean is to be set so that about 16% of loaves weigh less than 800 grams. What mean is needed? "
                "Of the loaves above 800 grams, about what percent are above 812? Use the empirical rule.",
@@ -257,15 +257,16 @@ HARD = {
                 "Trap: a large P-value means the evidence is weak. It does not show that H₀ is true."]),
         screen("Worked example: test, then possible error",
                "A café says that 40% of its customers bring their own cup. A student suspects that fewer do. In a "
-               "random sample of 150 customers, 48 bring a cup. Test at α = 0.05, and say which error could have "
-               "been made. P(Z < −2) is about 0.023.",
+               "random sample of 150 customers, 45 bring a cup. Test at α = 0.05, and say which error could have "
+               "been made. P(Z < −2.5) is about 0.006.",
                ["p is the proportion of all the café's customers who bring a cup.",
                 "Hₐ points down, so a small P-value needs a negative z."],
                steps("1. H₀: p = 0.40. Hₐ: p < 0.40. Counts: 150 × 0.40 = 60 and 150 × 0.60 = 90, both at least 10.",
-                     "2. p̂ = 48 ÷ 150 = 0.32.",
-                     "3. SD = √(0.40 × 0.60 ÷ 150) = 0.04, so z = (0.32 − 0.40) ÷ 0.04 = −2.",
-                     "4. 0.023 < 0.05: reject H₀. There is convincing evidence that fewer than 40% bring a cup.",
-                     "Check: H₀ was rejected, so the only possible error is Type I, and 40% may be right after all.")),
+                     "2. p̂ = 45 ÷ 150 = 0.30.",
+                     "3. SD = √(0.40 × 0.60 ÷ 150) = 0.04, so z = (0.30 − 0.40) ÷ 0.04 = −2.5.",
+                     "4. 0.006 < 0.05: reject H₀. There is convincing evidence that fewer than 40% bring a cup.",
+                     "5. H₀ was rejected, so the only possible error is Type I: 40% could be right after all.",
+                     "Check: 45 is below the 60 expected under H₀, so z should be negative.")),
     ],
     "stat_two_proportions": [
         screen("Plan: the procedure, then the SE",
@@ -273,9 +274,9 @@ HARD = {
                "number means means. Then count the samples: two separate groups give a difference, p₁ − p₂. Last, "
                "ask whether you are estimating or testing, because the standard errors differ.",
                ["Interval for p₁ − p₂: each p̂ stays in its own part of the standard error.",
-                "Test of H₀: p₁ = p₂: pool, using all the successes ÷ all the trials in both parts.",
+                "Test of equal proportions: pool. Use all the successes ÷ all the trials in both parts.",
                 "Interval all above 0: group 1 is higher. All below 0: group 2 is higher. Contains 0: not clear.",
-                "Trap: pooling is not the plain average of the two p̂ values unless the samples are equal in size."]),
+                "Trap: the pooled value is not halfway between p̂₁ and p̂₂ unless the samples are equal in size."]),
         screen("Worked example: a pooled test",
                "In independent random samples, 90 of 150 students who ride the bus and 135 of 300 who walk say that "
                "they ate breakfast. Is there convincing evidence of a difference between the two populations at "
@@ -283,7 +284,7 @@ HARD = {
                ["Yes-or-no answers from two groups: a two-sample z test for p₁ − p₂.",
                 "H₀ says that the proportions are equal, so pool them."],
                steps("1. p̂₁ = 90 ÷ 150 = 0.60 and p̂₂ = 135 ÷ 300 = 0.45.",
-                     "2. Pooled: (90 + 135) ÷ (150 + 300) = 225 ÷ 450 = 0.50.",
+                     "2. Pooled: (90 + 135) ÷ (150 + 300) = 225 ÷ 450 = 0.50. Expected counts are 75 and 150, all at least 10.",
                      "3. SE = √(0.50 × 0.50 × (1/150 + 1/300)) = 0.05.",
                      "4. z = (0.60 − 0.45) ÷ 0.05 = 3. It is past 1.96, so there is convincing evidence of a difference.",
                      "Check: 0.50 lies between 0.60 and 0.45, nearer the larger sample's 0.45.")),
@@ -292,7 +293,7 @@ HARD = {
         screen("Plan: samples, then df, then cells",
                "Start with how the data were collected. One sample sorted by two variables: a test for independence. "
                "Separate random samples, or treatments assigned at random: a test for homogeneity. Write H₀ in words, "
-               "find df without counting the totals, and only then work on the cells.",
+               "find df (leave the totals out), and only then work on the cells.",
                ["Independence, H₀: no association in the population. Homogeneity, H₀: the same distribution in each group.",
                 "Smallest expected count: smallest row total × smallest column total ÷ table total. Check it first.",
                 "A cell's part of χ² depends on its size: a gap of 6 matters more where 10 were expected than where 60 were.",
@@ -343,7 +344,7 @@ HARD = {
                 "Trap: with pairs, the SDs of the two separate lists are no use. You need the SD of the differences."]),
         screen("Worked example: the same people twice",
                "25 volunteers type a page on an old and on a new keyboard, in random order. The differences in time, "
-               "old − new, have a mean of 3.2 seconds and a standard deviation of 8.0 seconds, with no strong skew. "
+               "old − new, have a mean of 3.2 seconds and a standard deviation of 8.0 seconds, with no strong skew or outliers. "
                "Is the new one faster? For α = 0.05 the critical value is t = 1.711.",
                ["Same people, two times each: one sample of 25 differences.",
                 "Faster on the new keyboard means old − new above 0, so Hₐ points up."],
@@ -364,17 +365,18 @@ HARD = {
                 "Odd point: judge its distance from the pattern, not from the middle of the plot.",
                 "Another explanation needs one variable that affects both. Say which way it pushes each.",
                 "Trap: r near 0 means no linear pattern. Points on a clear curve can have r near 0."]),
-        screen("Worked example: three claims about r",
-               "For a sample of used phones, the least-squares line for price in dollars has a slope of −6 for each "
-               "month of age, and r² = 0.64. The ages are then changed from months to years. Find the correlation "
-               "before and after, and the new slope.",
+        screen("Worked example: kilometers become meters",
+               "For a sample of apartments, the least-squares line for monthly rent in dollars has a slope of −40 for each "
+               "kilometer from the city center, and r² = 0.49. The distances are then changed from kilometers to meters. "
+               "Find the correlation before and after, and the new slope.",
                ["r² has lost its sign. The slope still has it.",
                 "Ask of each number: does it have units? Only those with units change."],
-               steps("1. √0.64 = 0.8, and the slope is negative, so r = −0.8.",
-                     "2. Months to years is a change of unit, so r is still −0.8.",
-                     "3. The slope has units. A fall of 6 dollars a month is 12 × 6 = 72 dollars a year: slope −72.",
-                     "4. r² is still 0.64: age accounts for about 64% of the variation in price.",
-                     "Check: r has the same sign as both slopes, and (−0.8)² = 0.64.")),
+               steps("1. √0.49 = 0.7, and the slope is negative, so r = −0.7.",
+                     "2. Kilometers to meters is a change of unit, so r is still −0.7.",
+                     "3. The slope has units. A fall of 40 dollars a kilometer is 40 ÷ 1,000 = 0.04 dollars a meter: "
+                     "slope −0.04.",
+                     "4. r² is still 0.49: distance accounts for about 49% of the variation in rent.",
+                     "Check: r has the same sign as both slopes, and (−0.7)² = 0.49.")),
     ],
     "stat_regression": [
         screen("Plan: start at the point of means",

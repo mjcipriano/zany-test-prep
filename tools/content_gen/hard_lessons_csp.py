@@ -43,7 +43,7 @@ HARD = {
                      "Check: with h ≥ 48 the program displays “ride” for 48, and the other three do not change.")),
         screen("Which kind of error is it?",
                "Ask when the trouble shows: before the program can run, in the middle of a run, or only in the answer. "
-               "That one question separates the four kinds of error that the exam names.",
+               "Then look for one special case: a number too large to be stored.",
                ["It breaks the rules of the language and cannot run: syntax error.",
                 "It starts, then stops, for example by asking for item 6 of a list of 5: run-time error.",
                 "It runs to the end and gives a wrong result: logic error.",
@@ -194,7 +194,7 @@ HARD = {
                ["INSERT(aList, i, value): the new value is at i, and the old one at i and all after it move right.",
                 "REMOVE(aList, i): the values after i move left, and the list is one shorter.",
                 "aList[i] ← value replaces one value. The length stays the same.",
-                "Trap: an index read off the first version of the list is wrong after an INSERT before it."]),
+                "Trap: an index read off the old list is wrong once something is inserted or removed before it."]),
         screen("Worked example: four changes to a list",
                program("What does the program display?",
                        "nums ← [6, 2, 9]", "APPEND(nums, 4)", "INSERT(nums, 2, 7)", "REMOVE(nums, 4)",
