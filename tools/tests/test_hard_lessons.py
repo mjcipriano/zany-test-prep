@@ -50,5 +50,28 @@ class LoadTests(unittest.TestCase):
             hard_lessons.load(exam)
 
 
+class TierTests(unittest.TestCase):
+    CARD = {"title": "Topic", "body": "b", "key_points": ["k"],
+            "screens": [{"title": t, "body": "b"} for t in ("Summary", "Formulas", "More", "Extra")]}
+
+    def titles(self, tier, hard, added=()):
+        out = hard_lessons.for_tier(self.CARD, "s", tier, {"s": hard} if hard else {}, added)
+        return [s["title"] for s in out["screens"]]
+
+    def test_the_easier_tiers_keep_the_whole_card(self):
+        for tier in ("easy", "medium"):
+            self.assertEqual(self.titles(tier, _screens("Plan")), ["Summary", "Formulas", "More", "Extra"])
+        self.assertEqual(self.titles("hard", None), ["Summary", "Formulas", "More", "Extra"])
+
+    def test_a_hard_lesson_fills_up_with_the_cards_other_screens(self):
+        plan = _screens("Plan") + _screens("Example")
+        self.assertEqual(self.titles("hard", plan), ["Summary", "Plan", "Example", "Formulas", "More"])
+        self.assertEqual(self.titles("hard", plan, _screens("Data")), ["Summary", "Plan", "Example", "Formulas", "Data"])
+        self.assertEqual(self.titles("hard", plan + _screens("Third"), _screens("Data")),
+                         ["Summary", "Plan", "Example", "Third", "Data"])
+        with self.assertRaises(ValueError):
+            self.titles("hard", plan + plan, _screens("Data"))
+
+
 if __name__ == "__main__":
     unittest.main()
