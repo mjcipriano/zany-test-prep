@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zany_test_prep/app/app.dart';
 import 'package:zany_test_prep/core/sound_service.dart';
+import 'package:zany_test_prep/data/repositories/content_repository.dart';
 import 'package:zany_test_prep/design/theme.dart';
 import 'package:zany_test_prep/domain/models/content_bundle.dart';
 import 'package:zany_test_prep/domain/models/question.dart';
@@ -29,10 +29,7 @@ void main() {
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  Future<ContentBundle> load(String exam) async => ContentBundle.fromJson(
-    jsonDecode(await rootBundle.loadString('assets/content/$exam.bundle.json'))
-        as Map<String, dynamic>,
-  );
+  Future<ContentBundle> load(String exam) => ContentRepository().loadAll(exam);
 
   Future<void> show(WidgetTester tester, Question question) async {
     await tester.pumpWidget(

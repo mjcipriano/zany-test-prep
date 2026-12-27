@@ -65,6 +65,7 @@ if __package__ in (None, ""):
 else:
     from . import claims, prose, solvers
     from .expr import ExprError, holds, num_equal, parse_number
+import exam_files  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLE_DIR = ROOT / "assets" / "content"
@@ -563,8 +564,8 @@ def enabled_exams(bundle_dir: Path = BUNDLE_DIR) -> Tuple[str, ...]:
 
 
 def load_bundle(exam: str, bundle_dir: Path = BUNDLE_DIR) -> dict:
-    """Everything the app ships for an exam. The only place that knows the files."""
-    return json.loads((bundle_dir / f"{exam}.bundle.json").read_text(encoding="utf-8"))
+    """Everything the app ships for an exam."""
+    return exam_files.load(exam, bundle_dir)
 
 
 def load_questions(exam: str, bundle_dir: Path = BUNDLE_DIR) -> List[dict]:

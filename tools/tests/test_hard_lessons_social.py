@@ -32,7 +32,7 @@ def words(text: str) -> list[str]:
 
 
 def bank(exam: str) -> list[dict]:
-    data = json.loads((helpers.ROOT / "assets" / "content" / f"{exam}.bundle.json").read_text(encoding="utf-8"))
+    data = helpers.load_exam(exam)
     qs = data["questions"]
     return qs if isinstance(qs, list) else [q for v in qs.values() for q in v]
 

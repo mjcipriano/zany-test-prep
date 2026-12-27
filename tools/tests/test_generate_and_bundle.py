@@ -24,6 +24,7 @@ def _load(name):
 
 gen = _load("generate_content")
 bundle_tool = _load("build_bundle")
+exam_files = bundle_tool.exam_files
 
 
 def _fam(label):
@@ -174,6 +175,62 @@ class BundleToolTests(unittest.TestCase):
             self.assertEqual(bundle["schema_version"], 1)
             self.assertIn("timed_test", bundle["exam"])
             self.assertIn("scoring", bundle["exam"])
+
+
+class ExamFilesTests(unittest.TestCase):
+    """An exam is shipped in two files; the readers get it back whole."""
+
+    WHOLE = {"schema_version": 1, "exam": {"exam_id": "toy", "content_fingerprint": "abc"}, "skills": {},
+             "lessons": [{"lesson_id": "toy-l", "question_ids": ["toy-l-q1", "toy-l-q2"]}],
+             "questions": [{"question_id": q, "prompt": "é"} for q in ("toy-l-q1", "toy-l-q2", "toy-l-b1")],
+             "free_response": [{"id": "t"}]}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+
+    def _read(self, name):
+        return json.loads((self.dir / name).read_text(encoding="utf-8"))
+
+    def test_a_round_trip_gives_the_same_exam(self):
+        written = exam_files.write(self.WHOLE, self.dir)
+        self.assertEqual([p.name for p in written], ["toy.bundle.json", "toy.bank.json"])
+        self.assertEqual(exam_files.load("toy", self.dir), self.WHOLE)
+        self.assertEqual(exam_files.names(self.dir), ["toy"])
+        self.assertEqual(bundle_tool.content_fingerprint(exam_files.load("toy", self.dir)),
+                         bundle_tool.content_fingerprint(self.WHOLE))
+
+    def test_the_first_file_has_what_a_lesson_needs_and_the_size_of_the_rest(self):
+        exam_files.write(self.WHOLE, self.dir)
+        first, bank = self._read("toy.bundle.json"), self._read("toy.bank.json")
+        self.assertEqual([q["question_id"] for q in first["questions"]], ["toy-l-q1", "toy-l-q2"])
+        self.assertEqual((first["bank"], first["free_response"]), (1, [{"id": "t"}]))
+        self.assertEqual([q["question_id"] for q in bank["questions"]], ["toy-l-b1"])
+
+    def test_files_from_two_builds_are_refused(self):
+        exam_files.write(self.WHOLE, self.dir)
+        bank = self._read("toy.bank.json")
+        for wrong in ({**bank, "content_fingerprint": "xyz"}, {**bank, "questions": []}):
+            (self.dir / "toy.bank.json").write_text(json.dumps(wrong))
+            with self.assertRaises(ValueError):
+                exam_files.load("toy", self.dir)
+        (self.dir / "toy.bank.json").unlink()
+        with self.assertRaises(ValueError):
+            exam_files.load("toy", self.dir)
+
+    def test_an_exam_in_one_file_is_read_as_it_is(self):
+        (self.dir / "toy.bundle.json").write_text(json.dumps(self.WHOLE))
+        self.assertEqual(exam_files.load("toy", self.dir), self.WHOLE)
+
+    def test_every_shipped_exam_is_whole(self):
+        for exam in bundle_tool.exams_index()["enabled"]:
+            data = exam_files.load(exam)
+            asked = {q for lesson in data["lessons"] for q in lesson["question_ids"]}
+            ids = [q["question_id"] for q in data["questions"]]
+            self.assertEqual(asked - set(ids), set(), exam)
+            # the app tells an exam's questions by this before its bank is loaded
+            self.assertEqual([i for i in ids if not i.startswith(f"{exam}-")], [], exam)
 
 
 if __name__ == "__main__":

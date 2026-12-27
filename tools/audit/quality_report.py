@@ -29,13 +29,16 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import exam_files  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLES = ROOT / "assets" / "content"
 ABSOLUTE = re.compile(r"\b(always|never|only|all|none|every|must|cannot|impossible|no one)\b", re.I)
 
 
 def load(exam):
-    return json.loads((BUNDLES / f"{exam}.bundle.json").read_text(encoding="utf-8"))["questions"]
+    return exam_files.load(exam, BUNDLES)["questions"]
 
 
 def exams():

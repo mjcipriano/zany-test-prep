@@ -79,8 +79,6 @@ class ReferenceButton extends ConsumerWidget {
   }
 }
 
-const _routeName = 'reference-sheet';
-
 /// Shows [sheet] over the page, which stays as it is underneath: a running
 /// clock goes on, and the answer and the scroll position are kept.
 Future<void> showReferenceSheet(BuildContext context, ReferenceSheet sheet) =>
@@ -91,7 +89,6 @@ Future<void> showReferenceSheet(BuildContext context, ReferenceSheet sheet) =>
       showDragHandle: true,
       // Light enough to read the clock through.
       barrierColor: Colors.black38,
-      routeSettings: const RouteSettings(name: _routeName),
       builder: (context) => DraggableScrollableSheet(
         expand: false,
         // Never the whole screen: the app bar stays in view, with the time
@@ -133,10 +130,6 @@ Future<void> showReferenceSheet(BuildContext context, ReferenceSheet sheet) =>
         ),
       ),
     );
-
-/// Closes the sheet if it is open, for a page whose time has run out.
-void closeReferenceSheet(BuildContext context) =>
-    Navigator.of(context).popUntil((r) => r.settings.name != _routeName);
 
 /// A line for the start of a practice test: whether the real exam gives a
 /// sheet, for the exams where a student would wonder.

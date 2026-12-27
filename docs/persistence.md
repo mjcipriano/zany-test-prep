@@ -83,12 +83,17 @@ Drafts are in `freeResponseDrafts.v1`, held by `freeResponseDraftsProvider`
   "exam": "apush", "task": "dbq-railroads",
   "responses": { "A": "The student's text" },   // by part label
   "seconds": 1312, "scoring": true,              // clock; scoring guide opened
+  "runningAt": 1798387200000,                    // only if the clock was running: when stored
   "guide": "1a2b3c4d", "marks": ["A.0", "A.2"],  // ticked rows, "<label>.<row>"
   "saved": false } ] }                           // these marks are already a saved score
 ```
 
 - Written every 0.6 s while the student types or marks, when the scoring guide opens, on
   leaving the screen, and when the app goes to the background.
+- Leaving the task stops the clock. If `runningAt` is still there when the task is opened,
+  Android closed the app while the clock ran (a student writing on paper lets the phone
+  sleep), so the time since then is added and the clock goes on. After more than three
+  hours it is not: the student had stopped.
 - `guide` is a hash of the rubric. If the shipped guide changes, the marks are dropped
   (they might sit beside other rows) and the writing is kept.
 - There is no cap on the number of drafts, and backups include them (optional key

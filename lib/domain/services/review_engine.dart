@@ -81,8 +81,7 @@ class ReviewEngine {
     ContentBundle? bundle,
   }) => progress.reviewQueue.where(
     (r) =>
-        isDue(r, now: now) &&
-        (bundle == null || bundle.question(r.questionId) != null),
+        isDue(r, now: now) && (bundle == null || bundle.mayHave(r.questionId)),
   );
 
   /// Number of items due right now (for the active [bundle], if given).

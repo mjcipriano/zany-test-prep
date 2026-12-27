@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import exam_files  # noqa: E402
 from content_gen import figures as F  # noqa: E402
 from tests.test_validator import ToyExam  # noqa: E402
 
@@ -528,8 +529,8 @@ class ValidateTests(unittest.TestCase):
         """Figures already in the bank must keep passing (graphs written
         before this module existed use the original keys only)."""
         checked = 0
-        for path in sorted((ROOT / "assets" / "content").glob("*.bundle.json")):
-            for q in json.loads(path.read_text(encoding="utf-8")).get("questions", []):
+        for exam in exam_files.names():
+            for q in exam_files.load(exam)["questions"]:
                 fig = (q.get("stimulus") or {}).get("figure")
                 if fig is not None:
                     checked += 1

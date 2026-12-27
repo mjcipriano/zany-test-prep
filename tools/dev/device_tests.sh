@@ -10,6 +10,7 @@ set -uo pipefail
 cd "$(dirname "$0")/../.."
 
 package=ai.zanybot.zany_test_prep
+startup=integration_test/startup_test.dart
 tests=("$@")
 [ ${#tests[@]} -gt 0 ] || tests=(integration_test/*_test.dart)
 
@@ -27,6 +28,12 @@ failed=()
 for test in "${tests[@]}"; do
   echo "== $test"
   flutter test "$test" --timeout 15m --reporter expanded || failed+=("$test")
+  if [ "$test" = "$startup" ]; then
+    # Again, compiled as a release is: the times of a debug build mislead.
+    echo "== $test, in profile mode"
+    flutter drive --profile --driver=test_driver/integration_test.dart --target="$test" ||
+      failed+=("$test (profile)")
+  fi
 done
 
 if [ ${#failed[@]} -gt 0 ]; then

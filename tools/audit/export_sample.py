@@ -36,6 +36,9 @@ import zlib
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import exam_files  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLE_DIR = ROOT / "assets" / "content"
 DEFAULT_OUT = ROOT / "build" / "audit"  # git-ignored; pass --out-dir for elsewhere
@@ -162,7 +165,7 @@ def export(questions_by_exam: Dict[str, List[dict]], out_dir: Path, *, per_strat
 
 
 def load_bundles(bundle_dir: Path = BUNDLE_DIR, exams=EXAMS) -> Dict[str, List[dict]]:
-    return {e: json.loads((bundle_dir / f"{e}.bundle.json").read_text())["questions"] for e in exams}
+    return {e: exam_files.load(e, bundle_dir)["questions"] for e in exams}
 
 
 def main(argv=None) -> int:

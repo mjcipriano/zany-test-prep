@@ -12,6 +12,7 @@ class FreeResponseDraft {
     required this.taskId,
     this.responses = const {},
     this.seconds = 0,
+    this.runningAt,
     this.scoring = false,
     this.guide = '',
     this.marks = const {},
@@ -24,8 +25,26 @@ class FreeResponseDraft {
   /// The text typed for each part, by the part's label.
   final Map<String, String> responses;
 
-  /// Time on the clock.
+  /// Time on the clock when this draft was stored.
   final int seconds;
+
+  /// When this draft was stored, if the clock was running then; null if not.
+  /// Leaving the task stops the clock, so it is only still set on opening the
+  /// task when Android has closed the app in between.
+  final DateTime? runningAt;
+
+  /// Longer than any task takes. If more time than this has gone by since
+  /// [runningAt], the student has stopped work and not only put the phone down.
+  static const maxAway = Duration(hours: 3);
+
+  /// The time on the clock at [now]: a clock that was running has gone on
+  /// while the app was closed. Null for a clock that stands still.
+  int? secondsRunningOn(DateTime now) {
+    final since = runningAt;
+    if (since == null) return null;
+    final away = now.difference(since);
+    return away.isNegative || away > maxAway ? null : seconds + away.inSeconds;
+  }
 
   /// Whether the scoring guide has been opened.
   final bool scoring;
@@ -47,6 +66,7 @@ class FreeResponseDraft {
   bool get isBlank =>
       !scoring &&
       seconds == 0 &&
+      runningAt == null &&
       marks.isEmpty &&
       responses.values.every((r) => r.trim().isEmpty);
 
@@ -58,6 +78,7 @@ class FreeResponseDraft {
         if (e.value.isNotEmpty) e.key: e.value,
     },
     'seconds': seconds,
+    if (runningAt != null) 'runningAt': runningAt!.millisecondsSinceEpoch,
     'scoring': scoring,
     'guide': guide,
     'marks': marks.toList(),
@@ -70,6 +91,7 @@ class FreeResponseDraft {
     final exam = asString(json['exam']);
     final task = asString(json['task']);
     if (exam.isEmpty || task.isEmpty) return null;
+    final runningAt = asInt(json['runningAt']);
     return FreeResponseDraft(
       examId: exam,
       taskId: task,
@@ -78,6 +100,9 @@ class FreeResponseDraft {
           e.key: asString(e.value),
       },
       seconds: asInt(json['seconds']),
+      runningAt: runningAt <= 0
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(runningAt),
       scoring: asBool(json['scoring']),
       guide: asString(json['guide']),
       marks: asStringList(json['marks']).toSet(),

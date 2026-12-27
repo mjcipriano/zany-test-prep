@@ -1701,7 +1701,7 @@ class ScreenTests(unittest.TestCase):
         def numbers(ws):
             return sorted(w for w in ws if w.isdigit())          # ² and ³ are among them
         for exam in EXAMS:
-            bundle = json.loads((helpers.ROOT / "assets" / "content" / f"{exam}.bundle.json").read_text())
+            bundle = helpers.load_exam(exam)
             asked = {}
             for q in bundle["questions"]:
                 asked.setdefault(q["skill"], set()).add(q["prompt"])

@@ -13,6 +13,7 @@ import '../../domain/services/answer_checker.dart';
 import '../../domain/services/diagnostic_engine.dart';
 import '../../domain/services/game_service.dart';
 import '../lessons/question_view.dart';
+import '../practice/all_questions.dart';
 
 /// The placement check: a short quiz (one question per skill, spread across
 /// the exam's domains and sections) with no feedback, no XP and no penalties.
@@ -21,21 +22,34 @@ import '../lessons/question_view.dart';
 ///
 /// Offered at the end of onboarding, by the Home card until taken, and any
 /// time from Home ("Placement check") or Settings.
-class DiagnosticScreen extends ConsumerStatefulWidget {
+class DiagnosticScreen extends StatelessWidget {
   const DiagnosticScreen({super.key, this.rng});
 
   /// Question picker randomness (tests and previews pass a seeded one).
   final Random? rng;
 
   @override
-  ConsumerState<DiagnosticScreen> createState() => _DiagnosticScreenState();
+  Widget build(BuildContext context) => AllQuestions(
+    title: 'Placement check',
+    builder: (bundle) => _PlacementCheck(bundle: bundle, rng: rng),
+  );
 }
 
-class _DiagnosticScreenState extends ConsumerState<DiagnosticScreen> {
+class _PlacementCheck extends ConsumerStatefulWidget {
+  const _PlacementCheck({required this.bundle, required this.rng});
+
+  final ContentBundle bundle;
+  final Random? rng;
+
+  @override
+  ConsumerState<_PlacementCheck> createState() => _PlacementCheckState();
+}
+
+class _PlacementCheckState extends ConsumerState<_PlacementCheck> {
   static const _checker = AnswerChecker();
   static const _engine = DiagnosticEngine();
 
-  late List<Question> _questions;
+  late final List<Question> _questions;
   int _index = 0;
   String? _selected;
   final _text = TextEditingController();
@@ -51,10 +65,7 @@ class _DiagnosticScreenState extends ConsumerState<DiagnosticScreen> {
         setState(() {});
       }
     });
-    final bundle = ref.read(appControllerProvider).valueOrNull?.bundle;
-    _questions = bundle == null
-        ? []
-        : _engine.pick(bundle, widget.rng ?? Random());
+    _questions = _engine.pick(widget.bundle, widget.rng ?? Random());
   }
 
   Question get _question => _questions[_index];
@@ -92,9 +103,8 @@ class _DiagnosticScreenState extends ConsumerState<DiagnosticScreen> {
     final notifier = ref.read(appControllerProvider.notifier);
     await notifier.applyDiagnostic(results: _results);
     if (!mounted) return;
-    final bundle = ref.read(appControllerProvider).requireValue.bundle;
     setState(() {
-      _summary = _engine.summarize(bundle, _results);
+      _summary = _engine.summarize(widget.bundle, _results);
       _submitting = false;
     });
   }
@@ -111,7 +121,7 @@ class _DiagnosticScreenState extends ConsumerState<DiagnosticScreen> {
             ? _quiz()
             : DiagnosticSummaryView(
                 summary: summary,
-                bundle: ref.watch(appControllerProvider).requireValue.bundle,
+                bundle: widget.bundle,
                 onDone: () => context.go('/home'),
               ),
       ),

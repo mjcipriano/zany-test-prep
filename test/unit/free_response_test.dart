@@ -246,6 +246,34 @@ void main() {
       expect(ProgressRepository(store).loadDrafts().isEmpty, isTrue);
     });
 
+    test('a running clock is stored with the moment it was read', () {
+      final at = DateTime(2026, 12, 27, 16);
+      FreeResponseDraft at75(DateTime? runningAt) => FreeResponseDraft.fromJson(
+        FreeResponseDraft(
+          examId: 'apush',
+          taskId: 'saq',
+          seconds: 75,
+          runningAt: runningAt,
+        ).toJson(),
+      )!;
+      final running = at75(at);
+      expect(running.secondsRunningOn(at.add(const Duration(minutes: 5))), 375);
+      expect(running.secondsRunningOn(at.add(const Duration(hours: 4))), null);
+      // The phone's clock was set back.
+      expect(
+        running.secondsRunningOn(at.subtract(const Duration(hours: 1))),
+        null,
+      );
+      expect(at75(null).secondsRunningOn(at), null);
+      // Started and put down within the first second: worth keeping.
+      final fresh = FreeResponseDraft(
+        examId: 'apush',
+        taskId: 'saq',
+        runningAt: at,
+      );
+      expect(const FreeResponseDrafts().put(fresh).isEmpty, isFalse);
+    });
+
     test('a blank draft is not kept', () {
       const blank = FreeResponseDraft(
         examId: 'apush',

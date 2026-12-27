@@ -95,10 +95,10 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
       _responses[part.label] = controller;
     }
     _lastTexts = _texts;
-    _clock = PracticeClock(
-      now: ref.read(wallClockProvider),
-      seconds: draft?.seconds ?? 0,
-    );
+    final now = ref.read(wallClockProvider);
+    final runningOn = draft?.secondsRunningOn(now());
+    _clock = PracticeClock(now: now, seconds: runningOn ?? draft?.seconds ?? 0);
+    if (runningOn != null) _clock.start();
     if (draft != null) {
       _scoring = draft.scoring;
       // Marks made against another version of the guide do not carry over.
@@ -154,6 +154,7 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
     taskId: _task.id,
     responses: _texts,
     seconds: _clock.seconds,
+    runningAt: _clock.running ? ref.read(wallClockProvider)() : null,
     scoring: _scoring,
     guide: _task.guideFingerprint,
     marks: {..._marks},
@@ -254,7 +255,9 @@ class _TaskPlayerState extends ConsumerState<_TaskPlayer> {
     final score = data?.progress.freeResponseScore(widget.examId, _task.id);
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
-        if (didPop) _store();
+        if (!didPop) return;
+        _clock.pause(); // leaving stops the clock; a killed app does not
+        _store();
       },
       child: Scaffold(
         appBar: AppBar(

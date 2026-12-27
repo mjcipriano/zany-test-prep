@@ -14,7 +14,7 @@ void main() {
       final repo = ContentRepository(
         reader: (path) => File(path).readAsString(),
       );
-      final bundle = await repo.loadBundle('act');
+      final bundle = await repo.loadAll('act');
 
       expect(bundle.exam.id, 'act');
       // Content is versioned: the bundle's version and fingerprint must match

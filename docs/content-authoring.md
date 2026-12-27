@@ -16,6 +16,7 @@ content/exams/<exam>/  ──generate──▶  (lessons + questions JSON + mani
         │                                      │
         │                                      ├─ validate ─▶  python tools/validate_content.py
         └────────────────── build ────────────┴─ bundle ───▶  assets/content/<exam>.bundle.json
+                                                              assets/content/<exam>.bank.json
                                                               assets/content/exams.json
 ```
 

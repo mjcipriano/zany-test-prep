@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zany_test_prep/core/notifications/notification_gateway.dart';
 import 'package:zany_test_prep/data/local/key_value_store.dart';
 import 'package:zany_test_prep/data/repositories/progress_repository.dart';
 import 'package:zany_test_prep/domain/models/reminder_settings.dart';
@@ -9,7 +10,19 @@ import '../helpers/device_flows.dart';
 import '../helpers/fake_notification_gateway.dart';
 
 // The steps of the emulator tests (integration_test/), run headlessly on the
-// shipped content, so that the emulator is not the first to try them.
+// shipped content, so that the emulator is not the first to try them. As
+// there, animations are off (Android's "Remove animations").
+
+Future<void> _start(
+  WidgetTester tester, {
+  required MemoryStore store,
+  NotificationGateway? notifications,
+}) async {
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  await pumpPhone(tester, store: store, notifications: notifications);
+}
 
 void main() {
   setUpAll(() async {
@@ -17,7 +30,7 @@ void main() {
   });
 
   testWidgets('onboarding and the first lesson of the SAT', (tester) async {
-    await pumpPhone(tester, store: MemoryStore());
+    await _start(tester, store: MemoryStore());
     await onboardOnPhone(tester);
     await lessonFlow(tester);
   });
@@ -26,14 +39,14 @@ void main() {
     tester,
   ) async {
     final store = MemoryStore();
-    await pumpPhone(tester, store: store);
+    await _start(tester, store: store);
     await onboardOnPhone(tester);
     await switchExamOnHome(tester, 'apush');
     await freeResponseFlow(
       tester,
       restart: () async {
         await tester.pumpWidget(const SizedBox());
-        await pumpPhone(tester, store: store);
+        await _start(tester, store: store);
       },
     );
     expect(homeTitle, findsOneWidget);
@@ -43,7 +56,7 @@ void main() {
     testWidgets('a practice test in $exam reaches a source set', (
       tester,
     ) async {
-      await pumpPhone(tester, store: a11yStore(examId: exam));
+      await _start(tester, store: a11yStore(examId: exam));
       await historyTestFlow(tester);
     });
   }
@@ -60,7 +73,7 @@ void main() {
           reminders: const ReminderSettings(enabled: true),
         ),
       );
-      await pumpPhone(tester, store: store, notifications: gateway);
+      await _start(tester, store: store, notifications: gateway);
       await reminderFlow(
         tester,
         pending: () async => gateway.pending.length,

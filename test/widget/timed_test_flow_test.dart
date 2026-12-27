@@ -1,9 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zany_test_prep/app/app_controller.dart';
 import 'package:zany_test_prep/domain/models/difficulty.dart';
 import 'package:zany_test_prep/domain/models/exam.dart';
 import 'package:zany_test_prep/domain/models/question.dart';
@@ -12,6 +10,7 @@ import 'package:zany_test_prep/domain/services/timed_test.dart';
 import 'package:zany_test_prep/features/home/home_screen.dart';
 import 'package:zany_test_prep/features/test/timed_test_screen.dart';
 
+import '../helpers/adaptive_fixtures.dart';
 import '../helpers/pump_app.dart';
 
 /// Starts a full practice test and moves through a module. Regression: the
@@ -89,11 +88,8 @@ void main() {
       adaptive: AdaptiveSpec(enabled: true),
     );
     final home = tester.element(find.byType(HomeScreen));
-    final bundle = ProviderScope.containerOf(
-      home,
-    ).read(appControllerProvider).value!.bundle;
     // The same seed assembles the same test, so we know the right answers.
-    final mirror = TestAssembler(bundle.questions, plan, Random(42));
+    final mirror = TestAssembler(realBundle('sat').questions, plan, Random(42));
     final rw1 = mirror.buildModule(0);
     final rw2 = mirror.buildModule(1, route: SectionRoute.harder);
     expect(rw2.where((q) => q.difficulty == Difficulty.hard).length, 2);
