@@ -127,6 +127,14 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   Hand-written skills state their size honestly in `docs/roadmap.md`.
 - Prompts for the same idea vary in wording. Names, settings and numbers vary.
 
+- No question is on two tests of the SAT suite (SAT, PSAT/NMSQT, PSAT 8/9), and no text is
+  read on two of them: until v3.20.0 a third of the PSAT's questions were also in the SAT
+  course. Two questions are the same if they ask the same thing of the same text or data,
+  whatever the wrong options are (`tools/content_gen/suite_split.py` shares the questions
+  out; the validator compares the three tests).
+- A test holds only what its own framework lists. A topic that the SAT has and a PSAT leaves
+  out is kept out of that PSAT's questions, lessons and practice tests.
+
 ## 6. Passages
 
 - Written for the app, or public domain in the United States (in 2026: first published in 1930 or earlier; the line moves a year every January, so check it, and record each text's first publication year and where you read it) and credited by

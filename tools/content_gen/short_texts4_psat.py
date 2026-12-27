@@ -115,16 +115,16 @@ IDEAS = [
       ("The first crossword was harder than later ones because of its shape.", "Its shape is described, but not how hard it was."),
       ("Newspapers of the time seldom noticed the mistakes that they had printed.", "One mistake in one newspaper is described.")],
      "The puzzle was a 'Word-Cross' until its name was switched by accident, and nobody switched it back."),
-    ("main_idea", "medium", "Golden Seams",
-     "In the Japanese craft called kintsugi, a broken bowl is mended with lacquer, and the seams are dusted with powdered gold. The repair could have been hidden. "
-     "Instead it is the first thing one sees. The bowl does not pretend to be new. Its owner drinks from something that was broken, was thought worth mending, "
-     "and looks it.",
+    ("main_idea", "medium", "Ninety Keys",
+     "Mr. Lavoie cut keys in the same shop for forty years. On the wall behind him hung ninety or so that no one had ever come back for. He could have sold them for the "
+     "brass. 'Somebody is standing in front of a door right now,' he would say, 'trying to remember where he left that.' When the shop closed for good, he put an "
+     "advertisement in the paper, and eleven people came.",
      MAIN,
-     "Kintsugi makes the repair of an object a visible part of its story.",
-     [("Kintsugi is kept for bowls that are too valuable to throw away.", "The text says that a bowl was worth mending, not that it cost a great deal."),
-      ("Kintsugi makes a broken bowl stronger than it was when it was new.", "Strength is not mentioned; the text is about how the bowl looks."),
-      ("Kintsugi came about because gold holds the pieces of a bowl together better than lacquer does.", "Lacquer does the mending. The gold is dusted on top.")],
-     "Each sentence after the first is about showing the break: seen at once, not hidden, not made to look new."),
+     "Mr. Lavoie kept the keys because he thought of the people who might still need them.",
+     [("Mr. Lavoie lost a good deal of money because customers did not come back for their keys.", "He passes up the brass without regret; the text says nothing of losses."),
+      ("Mr. Lavoie was disappointed that so few people answered his advertisement.", "The number is given without a word about how he took it."),
+      ("Mr. Lavoie had forgotten which customer each of the keys on the wall belonged to.", "It is the customers who forgot. He imagines them trying to remember.")],
+     "He keeps what he could sell, pictures the owner at a locked door, and pays for an advertisement. All of it is for the people who left the keys."),
     ("main_idea", "hard", "The Interpreter",
      "Between the two ministers sat a small woman in gray whom no one introduced. When the first minister called the offer an insult, she told the second that it had "
      "come as a surprise. When the second called this the usual theater, she told the first that he understood his position. By four o'clock they had an "
@@ -187,7 +187,7 @@ IDEAS = [
      PURPOSE,
      "To return something that was borrowed and account for a change in it",
      [("To complain that a borrowed ladder was not safe to use", "Mr. Pruitt had warned them. The writer blames no one but them."),
-      ("To ask a neighbor for help with finishing the work on a roof", "The roof is finished."),
+      ("To ask a neighbor for help with finishing the work on a roof", "The roof is finished, so no more help is needed."),
       ("To tell a neighbor that someone was hurt because of his advice", "The brother was hurt because he did not follow the advice.")],
      "The letter goes with the ladder, says thank you, and explains the new rung."),
     ("structure", "easy", "What Did You Do Yesterday?",

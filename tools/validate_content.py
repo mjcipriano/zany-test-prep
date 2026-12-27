@@ -13,13 +13,14 @@ import argparse
 import json
 import re
 import sys
+from functools import partial
 from pathlib import Path
 
 import yaml
 from jsonschema import Draft7Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content_gen import figures, free_response  # noqa: E402
+from content_gen import figures, free_response, suite_split  # noqa: E402
 from content_gen.registry import family_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -442,6 +443,17 @@ def _parse_numeric(s):
     return False
 
 
+def validate_suite(rep):
+    """The SAT, the PSAT and the PSAT 8/9 share no question and no text (content_gen/suite_split.py)."""
+    exams = {}
+    for exam_id in suite_split.SUITE:
+        folder = CONTENT / "exams" / exam_id / "questions"
+        exams[exam_id] = [q for path in sorted(folder.glob("**/*.json")) for q in load_json(path)]
+    rep.stats.update({f"{exam_id}_questions": len(qs) for exam_id, qs in exams.items()})
+    for problem in suite_split.check(exams):
+        rep.err(f"{problem} (regenerate all three if one of them is out of date)")
+
+
 def available_exams():
     return sorted(d.name for d in (CONTENT / "exams").iterdir()
                   if d.is_dir() and (d / "exam.yaml").exists())
@@ -454,9 +466,12 @@ def main():
     args = ap.parse_args()
     exams = available_exams() if args.exam == "all" else [args.exam]
     failed = 0
-    for exam_id in exams:
+    checks = [(exam_id, partial(validate_exam, exam_id)) for exam_id in exams]
+    if set(exams) & set(suite_split.SUITE):
+        checks.append(("SAT suite", validate_suite))
+    for exam_id, check in checks:
         rep = Report()
-        validate_exam(exam_id, rep)
+        check(rep)
         print(f"Content validation report — {exam_id}")
         print("=" * 40)
         for k, v in rep.stats.items():

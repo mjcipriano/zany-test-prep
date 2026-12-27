@@ -9,7 +9,7 @@
 """
 from __future__ import annotations
 
-from .ap_core import F, Degenerate, num, retrying
+from .ap_core import F, Degenerate, by_rank, retrying, text
 from .gaps_gen import ne_system
 from .util import spr
 
@@ -27,6 +27,25 @@ _THINGS = [("crates of oranges", "crate", "kilograms", (12, 24)), ("bags of sand
 commas = lambda v: f"{int(v):,}"
 
 
+def _ask(rng, prompt, right, wrong, *, fmt, why, apart=0.15, most=None):
+    """Options as text, with the right one as often the smallest as the largest (``by_rank``). An
+    "about how many" question has no wrong option close enough to be about right (``apart``),
+    and no count is above the number there is to count (``most``). With ``apart=0`` only the
+    family's own wrong answers are used."""
+    options = {}
+    for value, note in wrong:
+        if value > 0 and fmt(value) != fmt(right) and abs(value / F(right) - 1) >= apart:
+            options.setdefault(fmt(value), note)
+    if len(options) < 3:
+        raise Degenerate("two wrong options are equal, or one is about right")
+    chosen = by_rank(rng, fmt(right), list(options.items())) if apart else rng.sample(list(options.items()), 3)
+    if any(abs(F(option.replace(",", "")) / F(right) - 1) < apart for option, _ in chosen):
+        raise Degenerate("a filler is about right")
+    if most and any(F(option.replace(",", "")) > most for option, _ in chosen):
+        raise Degenerate("a count above the whole")
+    return text(rng, prompt, fmt(right), chosen, sub="sample_estimates", tags=["statistics", "sample"], why=why)
+
+
 @retrying
 def ps_count(rng, d):
     """From a count in a random sample to a count in the population."""
@@ -40,10 +59,10 @@ def ps_count(rng, d):
             raise Degenerate("two answers equally common")
         prompt = (f"In a random sample of {n} of the {n * k:,} {who} of {place}, {a} {does[0]}, {b} {does[1]}, and the rest "
                   f"{does[2]}. Based on the sample, about how many of all the {who} {does[2]}?")
-        return num(rng, prompt, val,
+        return _ask(rng, prompt, val,
                    [(c, "That is the count in the sample; scale it up to the population."), (a * k, f"That is the estimate for those who {does[0]}."),
                     (b * k, f"That is the estimate for those who {does[1]}."), ((a + b) * k, "That is the estimate for the first two groups together.")],
-                   sub="sample_estimates", tags=["statistics", "sample"], fmt=commas,
+                   fmt=commas, most=n * k,
                    why=f"In the sample, {n} − {a} − {b} = {c} {does[2]}. The population is {k} times the sample, so about {c} × {k} = {val:,}.")
     place, who, does = rng.choice(_GROUPS)
     n = rng.choice([40, 50, 80, 120, 150, 200])
@@ -51,21 +70,22 @@ def ps_count(rng, d):
     times = rng.choice([6, 8, 12, 15, 20, 24, 30])
     N, val = n * times, k * times
     if d == "easy":
-        return num(rng, f"In a random sample of {n} {who} of {place}, {k} {does}. The {place.split()[-1]} has {N:,} {who} in all. "
+        return _ask(rng, f"In a random sample of {n} {who} of {place}, {k} {does}. The {place.split()[-1]} has {N:,} {who} in all. "
                         f"Based on the sample, about how many of them {does}?", val,
                    [(k, "That is the count in the sample; scale it up to the population."), (N - val, "That is the estimate for those who do not."),
-                    (N - n, "That is how many were not in the sample."), (val + k, f"The population is {times} times the sample, not {times + 1} times.")],
-                   sub="sample_estimates", tags=["statistics", "sample"], fmt=commas,
+                    (N - n, "That is how many were not in the sample."), (N // k, "Multiply the population by the share of the sample; do not divide by the count."),
+                    (val // 2, "Check the share: the count over the size of the sample.")],
+                   fmt=commas, most=N,
                    why=f"{k}/{n} of {N:,} is {val:,}.")
     prompt = (f"A random sample of {n} {who} was used to estimate that about {val:,} of the {N:,} {who} of {place} {does}. "
               f"How many of the {who} in the sample {does}?")
     why = f"The population is {N:,} ÷ {n} = {times} times the sample, so {val:,} ÷ {times} = {k} in the sample."
     if rng.random() < 0.4:
         return spr(prompt, k, subskill="sample_estimates", explanation=why, tags=["statistics", "sample"])
-    return num(rng, prompt, k,
+    return _ask(rng, prompt, k,
                [(n - k, "That is how many in the sample do not."), (F(val, n), "Divide the estimate by how many times larger the population is, not by the size of the sample."),
                 (times, "That is how many times larger the population is than the sample."), (k + times, "Divide; do not add the two results.")],
-               sub="sample_estimates", tags=["statistics", "sample"], fmt=lambda v: f"{float(v):g}", why=why)
+                   fmt=lambda v: f"{float(v):g}", why=why, most=n)
 
 
 @retrying
@@ -84,25 +104,25 @@ def ps_mean(rng, d):
         why = f"The samples hold {n1} × {m1} + {n2} × {m2} = {n1 * m1 + n2 * m2} {unit} in {n1 + n2}, a mean of {float(mean):g}."
         if rng.random() < 0.4:
             return spr(prompt, float(mean), subskill="sample_estimates", explanation=why, tags=["statistics", "sample"])
-        return num(rng, prompt, mean,
+        return _ask(rng, prompt, mean,
                    [(F(m1 + m2, 2), "The samples differ in size, so the larger one counts for more."),
                     (F(n1 * m2 + n2 * m1, n1 + n2), "Each mean goes with the size of its own sample."),
                     (m1, "That leaves out the second sample."), (m2, "That leaves out the first sample.")],
-                   sub="sample_estimates", tags=["statistics", "sample"], fmt=lambda v: f"{float(v):g}", why=why)
+                   fmt=lambda v: f"{float(v):g}", why=why, apart=0)
     n, times, mean = rng.choice([20, 25, 40, 50]), rng.choice([10, 12, 15, 20, 30]), rng.randint(lo, hi)
     N, val = n * times, n * times * mean
     if d == "easy":
-        return num(rng, f"A random sample of {things} from a shipment has a mean of {mean} {unit} per {one}. The shipment holds "
+        return _ask(rng, f"A random sample of {things} from a shipment has a mean of {mean} {unit} per {one}. The shipment holds "
                         f"{N:,} in all. Based on the sample, about how many {unit} is that in total?", val,
                    [(N + mean, "Multiply the mean by the number in the shipment."), (F(N, mean), "Multiply by the mean; do not divide by it."),
                     (N, f"That is the number in the shipment, not the {unit}."), (val // 2, "Use the whole mean.")],
-                   sub="sample_estimates", tags=["statistics", "sample"], fmt=lambda v: f"{float(v):,.0f}",
+                   fmt=lambda v: f"{float(v):,.0f}",
                    why=f"{N:,} × {mean} = {val:,}.")
-    return num(rng, f"In a random sample of {n} {things}, the total was {n * mean:,} {unit}. The shipment holds {N:,} in all. Based on "
+    return _ask(rng, f"In a random sample of {n} {things}, the total was {n * mean:,} {unit}. The shipment holds {N:,} in all. Based on "
                     f"the sample, about how many {unit} is the whole shipment?", val,
                [(n * mean * n, "Divide by the size of the sample first, to find the mean of one."), (n * mean + N, "Scale the sample up; do not add."),
-                (N * mean // 2, "Check the mean: the total of the sample divided by its size."), (n * mean * (times - 1), "That leaves out the part that was sampled.")],
-               sub="sample_estimates", tags=["statistics", "sample"], fmt=commas,
+                (N * mean // 2, "Check the mean: the total of the sample divided by its size."), (n * mean * 2, "The shipment is more than twice the size of the sample.")],
+                   fmt=commas,
                why=f"The mean is {n * mean:,} ÷ {n} = {mean} {unit}, and {N:,} × {mean} = {val:,}.")
 
 

@@ -35,12 +35,16 @@ OWNER = {4: "psat", 5: "psat89"}
 
 def question_key(body) -> str:
     """What makes a question the same question to a student: what is asked, and of which text or
-    data. Its wrong options do not count, nor whether the answer is typed. Where the prompt is a
-    form of words with no number of its own ("Which sentence is punctuated correctly?"), the
-    right answer is part of the question."""
-    asked = {"prompt": body.get("prompt", ""), "stimulus": body.get("stimulus")}
-    stem = item_signature_stem(asked)
-    return stem if re.search(r"\d", stem) else item_signature_stem(body)
+    data. Its wrong options do not count, nor whether the answer is typed, nor which stock
+    sentence asks for the word in a blank. Where the prompt is a form of words that says nothing
+    of its own ("Which sentence is punctuated correctly?"), the right answer is part of the question."""
+    prompt, stim = body.get("prompt", ""), body.get("stimulus") or {}
+    text, gap, _stem = prompt.rpartition("\n\n")
+    if gap and "___" in text:
+        prompt = text
+    if gap or "___" in prompt or re.search(r"\d", prompt) or any(stim.get(k) for k in ("text", "table", "figure")):
+        return item_signature_stem({"prompt": prompt, "stimulus": stim})
+    return item_signature_stem(body)
 
 
 def owner(body) -> str:

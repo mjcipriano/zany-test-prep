@@ -421,7 +421,8 @@ PSAT_PLAN = replace(
         "tr_radians": "emh", "ap_diagonals": "emh",
         # one step, or the medium question again: not a hard question on this test
         "le_two_step": "h", "sys_substitution": "h", "fn_evaluate": "h", "fn_gridin": "h", "poly_expand": "h",
-        "av_gridin": "h", "rt_area_perimeter": "h", "pr_direct": "h", "wp_expression": "h",
+        "av_gridin": "h", "rt_area_perimeter": "h", "pr_direct": "h", "wp_expression": "h", "ap_pairs": "h",
+        "pb_gridin": "h",
     },
     left_out=re.compile(r"margin of error|randomly assign|random assignment|radian", re.IGNORECASE),
 )
@@ -447,7 +448,7 @@ PSAT89_PLAN = replace(
     no_bank_skills=frozenset({"right_triangles"}),
     refile={"nonlinear_equations": "quadratics"},
     out_of_scope={
-        "fn_undefined": "emh", "ex_radicals": "emh", "ex_radical_ops": "emh", "ex_rewrite_radical": "emh",
+        "le_literal": "h", "fn_undefined": "emh", "ex_radicals": "emh", "ex_radical_ops": "emh", "ex_rewrite_radical": "emh",
         "ex_gridin": "mh", "ex_evaluate": "h", "ex_solve_exponential": "h", "ex_compound": "h",
         "poly_divide": "emh", "poly_evaluate": "h", "poly_zeros": "h", "fn_compose_transform": "emh",
         "q_discriminant": "emh", "sys_dependent": "emh", "sys_solution_count": "emh",

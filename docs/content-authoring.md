@@ -120,6 +120,30 @@ conventions produce thousands of unique items, while small-space skills
 (circles/trig/right-triangles, conflicting viewpoints) and authored reading/pools are
 not banked (`no_bank_skills`).
 
+### The SAT suite: no question on two tests
+
+The SAT, the PSAT/NMSQT and the PSAT 8/9 share their families and one stock of hand-written
+texts, and `tools/content_gen/suite_split.py` shares both out:
+
+- A **generated question** belongs to one test by a checksum of its prompt and data (four
+  sixths SAT, one sixth each PSAT). Each test is built without looking at the others, so
+  `--exam psat` alone is always right and a change to one test changes no question of another.
+  A PSAT therefore needs about six times as many draws for a question, and a family with few
+  possible questions gives it very few: look at the bank sizes after changing one.
+- A **hand-written text** belongs to one test with all its questions, by the table in that
+  module. What the table does not name is the SAT's. New short texts for a PSAT go into
+  `short_texts4_psat.py` or `short_texts4_psat89.py`, and appear on that test only.
+- The two PSATs draw all their reading questions, in lessons and bank, from their own texts
+  (`SkillSpec` kind `authored`).
+
+What a PSAT leaves out is in its plan (`exam_plans.py`): skills not listed, `out_of_scope`
+(families by name and tier), `left_out` (words no math prompt or hard-tier screen may use) and
+`refile` (where the multi-step questions of a missing skill go). `teaching_psat.py` replaces
+the lesson cards that taught something left out. A new math family for the SAT that goes
+beyond a PSAT's scope has to be added to `out_of_scope`. `tools/validate_content.py` compares
+the three tests, and `tools/tests/test_suite_split.py` checks the split, the scope, the shares of the math
+domains and how many practice tests each reading skill can deal without a repeat.
+
 ### Questions on data (AP courses)
 
 `tools/content_gen/ap_data.py` holds the shared parts and `ap_data_bio.py`,

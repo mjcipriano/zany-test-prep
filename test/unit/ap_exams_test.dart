@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zany_test_prep/domain/models/content_bundle.dart';
 import 'package:zany_test_prep/domain/models/exam.dart';
 import 'package:zany_test_prep/domain/models/question.dart';
 import 'package:zany_test_prep/domain/services/scoring.dart';
@@ -152,7 +153,15 @@ void main() {
       [for (final m in sat.exam.timedTest.modules) (m.count, m.minutes)],
     );
     expect(psat.domainIds, sat.domainIds);
-    expect(psat.lessons.length, sat.lessons.length);
+    // Three lessons for each of the SAT's skills but circles, inference from
+    // data and concision, which this test leaves out.
+    Set<String> skills(ContentBundle b) => {for (final l in b.lessons) l.skill};
+    expect(skills(sat).difference(skills(psat)), {
+      'circles',
+      'statistical_inference',
+      'concision',
+    });
+    expect(psat.lessons, hasLength(3 * skills(psat).length));
     final scoring = ExamScoring(psat.exam.scoring);
     expect(scoring.compositeMax(psat.domainIds), 1520);
     // its own questions, not the SAT's
@@ -209,6 +218,37 @@ void main() {
     final scoring = ExamScoring(younger.exam.scoring);
     expect(scoring.compositeMax(younger.domainIds), 1440);
     expect(younger.questions.first.id, startsWith('psat89-'));
+    // What its framework leaves out besides (docs/fact-checks/v320-psat.md).
+    Set<String> skills(ContentBundle b) => {for (final l in b.lessons) l.skill};
+    expect(skills(psat).difference(skills(younger)), {
+      'trigonometry',
+      'absolute_value',
+      'nonlinear_equations',
+    });
+    expect(skills(younger).difference(skills(psat)), isEmpty);
+  });
+
+  test('no question is on two tests of the SAT suite', () {
+    // tools/content_gen/suite_split.py; tools/tests/test_suite_split.py also
+    // compares the texts.
+    String key(Question q) => [
+      q.prompt,
+      q.stimulus?.text ?? '',
+      '${q.stimulus?.table?.rows}',
+      '${q.stimulus?.figure}',
+      for (final part in q.stimulus?.parts ?? const <Stimulus>[])
+        part.text ?? '',
+      for (final c in [...q.choices]..sort((a, b) => a.text.compareTo(b.text)))
+        c.text,
+      '${q.answer?.value}',
+    ].join('|');
+    final on = <String, String>{};
+    for (final id in ['sat', 'psat', 'psat89']) {
+      for (final q in realBundle(id).questions) {
+        final first = on.putIfAbsent(key(q), () => q.id);
+        expect(first.split('-').first, id, reason: '${q.id} is also $first');
+      }
+    }
   });
 
   test('the AP Lit practice test is five texts, two or more of each kind', () {
