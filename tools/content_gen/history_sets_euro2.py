@@ -8,7 +8,8 @@ docs/fact-checks/v320-hist-eu.md. A cut is marked "..."; words added by us stand
 """
 from __future__ import annotations
 
-from .history_sets import image, several, table, text
+from . import history_maps as M
+from .history_sets import figure, image, several, table, text
 
 OURS = "Written for this app in the style of a modern historian"
 
@@ -1001,6 +1002,491 @@ SETS = [
                "Most French people still lived in villages. The towns grew more slowly than Britain's.")],
              "France industrialized more gradually than Britain, and well into the century most of its people lived in the "
              "country. The right to glean was centuries old and lasted beside railroads and factories."),
+        ],
+    },
+    {
+        "id": "zola-dreyfus", "difficulty": "medium",
+        "source": text(
+            "It Is a Crime",
+            "It is a crime to mislead opinion, to utilize for a task of death this opinion that they have perverted to the point "
+            "of delirium. It is a crime to poison the minds of the little and the humble, to exasperate the passions of reaction "
+            "and intolerance, while seeking shelter behind odious anti-Semitism, of which the great liberal France of the rights "
+            "of man will die, if she is not cured. It is a crime to exploit patriotism for works of hatred, and, finally, it is a "
+            "crime to make the sword the modern god, when all human science is at work on the coming temple of truth and justice.",
+            "Émile Zola, novelist, open letter to the president of France, printed on the front page of a Paris newspaper, "
+            "January 13, 1898, in an English translation of the same year"),
+        "questions": [
+            ("eu_nationalism", "causation",
+             "What had just happened to provoke this letter?",
+             "An army court had cleared an officer of the treason for which an innocent Jewish captain was in prison",
+             [("The government had taken French citizenship away from the Jews of Paris",
+               "French Jews had been citizens since 1791 and lost that right only under the Vichy regime in 1940."),
+              ("The Church had been cut off from the state and had blamed Jewish politicians for the loss",
+               "Church and state were separated in 1905, partly as a result of this affair."),
+              ("A Jewish captain had been found to have sold secrets to Germany and had confessed",
+               "Alfred Dreyfus never confessed. The papers used against him were forged or beside the point.")],
+             "Dreyfus had been sentenced in 1894. When evidence pointed to another officer, the army tried that man and "
+             "acquitted him in two days. Zola accused the generals by name, so that he would be put on trial himself."),
+            ("eu_nationalism", "source_analysis",
+             "By speaking of \"the great liberal France of the rights of man,\" Zola appeals most directly to",
+             "the ideals of 1789, which the Third Republic claimed as its own",
+             [("the glory that French armies had won under Napoleon",
+               "He warns against making \"the sword the modern god.\" Army glory is what his opponents invoked."),
+              ("the charity that the Catholic faith asks of all Christians",
+               "He puts his hope in \"human science\" and does not appeal to the Church."),
+              ("the claim of socialists that workers of all nations share one cause",
+               "He speaks of France and of rights that belong to every person, not of one class.")],
+             "The Declaration of the Rights of Man promised equality before the law. Zola makes the case a test of whether the "
+             "republic meant it. The affair split the country for years over that question."),
+            ("eu_nationalism", "causation",
+             "Theodor Herzl, a Vienna newspaper's reporter in Paris, wrote about the first trial. Which conclusion did he set out "
+             "in a book of 1896?",
+             "Jews would be secure only in a state of their own",
+             [("Jews would be accepted if they gave up the customs that set them apart",
+               "Many Jews in western Europe had hoped so. Herzl had come to think that it would never be enough."),
+              ("Jews should put their hopes in the workers' parties, which would end all prejudice",
+               "Some Jews in Russia and elsewhere did so. Herzl looked to a nation and not to a class."),
+              ("Jews should leave the cities of Europe for farms in the United States",
+               "Millions did leave eastern Europe for America, mostly for its cities. This was not Herzl's plan.")],
+             "If such crowds could shout against Jews in the country that had first made them citizens, Herzl doubted that they "
+             "were safe anywhere. Zionism, the movement he led, answered the nationalism of others with one for Jews."),
+        ],
+    },
+    {
+        "id": "congo-report", "difficulty": "hard",
+        "source": several("Who Emptied the Villages?", [
+            text("Source 1",
+                 "Communities I had formerly known as large and flourishing centres of population are to-day entirely gone, or now "
+                 "exist in such diminished numbers as to be no longer recognizable. ... The population of the lake-side towns would "
+                 "seem to have diminished within the last ten years by 60 or 70 per cent. It was in 1893 that the effort to levy an "
+                 "india-rubber imposition [a tax paid in rubber] in this district was begun, and for some four or five years this "
+                 "imposition could only be collected at the cost of continual fighting.",
+                 "Roger Casement, British consul, report on a journey in the Congo Free State, printed for the British "
+                 "Parliament, 1904. The Free State was the private possession of King Leopold II of Belgium."),
+            text("Source 2",
+                 "It is, no doubt, unfortunately only too true that the population has diminished; but the diminution is due to "
+                 "other causes than to the exercise on the native population of a too exacting or oppressive Administration. It is "
+                 "owing chiefly to the sleeping-sickness, which is decimating the population throughout Equatorial Africa.",
+                 "Government of the Congo Free State, reply to Casement's report, 1904, translated from the French"),
+        ]),
+        "questions": [
+            ("eu_nationalism", "source_analysis",
+             "What does Source 2 do in answer to the charge in Source 1?",
+             "It accepts the loss of people but puts the blame on a disease",
+             [("It denies that the population has fallen and calls the count a lie",
+               "It says that the fall is \"only too true.\" The quarrel is about the cause."),
+              ("It accepts that the rubber tax did harm but says that the tax has been ended",
+               "It denies that the administration was \"too exacting\" and does not mention the tax here."),
+              ("It blames African chiefs, who are said to have made war on one another",
+               "It names sleeping sickness and says nothing in this passage about chiefs.")],
+             "Granting a fact that cannot be hidden and offering another cause is an old way to defend a government. Sleeping "
+             "sickness was real, and Casement listed it too, but he put forced labor and violence beside it."),
+            ("eu_nationalism", "source_analysis",
+             "Which question should a historian ask first about the reliability of Source 2?",
+             "What did its authors stand to lose if other governments believed Casement?",
+             [("Did its authors wish to win the Congo for the British Empire?",
+               "They were defending Leopold's rule. They accused the British of having designs on the Congo."),
+              ("Did its authors write so long after the events that they had forgotten them?",
+               "It was written within weeks of the report that it answers."),
+              ("Did its authors know that Africans in the region had died of any illness?",
+               "They did, and they build their case on it. The doubt is about what they leave out.")],
+             "The authors spoke for the king whose profits and whose right to rule were under attack. That does not prove them "
+             "wrong, but their account needs checking against witnesses with less at stake."),
+            ("eu_nationalism", "causation",
+             "What was the most important result of the campaign to which Source 1 belonged?",
+             "Belgium's parliament took the colony out of the king's hands in 1908",
+             [("Britain and France divided the colony between them in 1908",
+               "They kept to their own colonies. Rivalry was one reason why neither could have it."),
+              ("The Congo became independent under the care of the great powers",
+               "Independence came only in 1960."),
+              ("The powers met at Berlin in 1884 and laid down rules for claiming land in Africa",
+               "That meeting came twenty years earlier. It was where Leopold won recognition for his claim.")],
+             "Reports, photographs and public meetings in Britain, America and Belgium itself made Leopold's rule a scandal. The "
+             "Belgian state took over. The worst abuses lessened, but the Congo remained a colony."),
+        ],
+    },
+    # ------------------------------------------------------------------ Unit 8
+    {
+        "id": "alliances-1914", "difficulty": "easy",
+        "source": figure(M.europe_1914(**M.ALLIANCES_1914)),
+        "questions": [
+            ("eu_nationalism", "causation",
+             "Which aim of Bismarck's foreign policy after 1871 had failed by the time shown on the map?",
+             "Keeping France without allies",
+             [("Joining Austria's Germans to the German Empire",
+               "Bismarck had fought to keep Austria out of Germany. He did not try to add its Germans."),
+              ("Building a navy as large as Britain's",
+               "That was the ambition of William II, after he had dismissed Bismarck in 1890."),
+              ("Winning back Alsace and Lorraine",
+               "Germany had taken these lands in 1871. It was France that wanted them back.")],
+             "Bismarck knew that France would want revenge for 1871 and used treaties to keep it alone. After he fell, Russia's "
+             "treaty with Germany lapsed, and by 1894 France and Russia were allies."),
+            ("eu_wwi", "causation",
+             "In July 1914 Austria-Hungary attacked Serbia. How did the ties shown on the map help to turn this into a general "
+             "war?",
+             "Russia backed Serbia, and each power's partners were then drawn in",
+             [("Serbia belonged to the Entente, whose members had promised to defend it",
+               "Serbia is unshaded on the map. Russia supported it without a treaty of alliance."),
+              ("The Ottoman Empire controlled Serbia and called on Germany for help",
+               "Serbia had long been independent, and the Ottomans joined the war only in the autumn."),
+              ("Italy entered the war at once on the side of Germany, as its treaty required",
+               "Italy stayed out in 1914, saying that its allies were the attackers. It joined the other side in 1915.")],
+             "Russia mobilized to support Serbia, Germany declared war on Russia and France, and the attack through Belgium "
+             "brought in Britain. In about a week a Balkan quarrel had become a European war."),
+            ("eu_wwi", "source_analysis",
+             "Germany's generals had made their war plans with the position of the shaded states in mind. What did they plan to "
+             "do first?",
+             "Strike at France with most of the army before Russia was ready",
+             [("Hold the line in the west and march on St. Petersburg",
+               "The plan was the reverse. A small force was to hold the east while the west was decided."),
+              ("Land an army in Britain before its navy could gather",
+               "Germany had no plan to invade Britain. Its fleet was too weak for that."),
+              ("Send troops through the Balkans to seize the Suez Canal",
+               "Suez lay far from the main fronts. The first blow was aimed at Paris, through Belgium.")],
+             "With France on one side and Russia on the other, Germany faced war on two fronts. Russia was large and slow to "
+             "gather its army, so speed in the west seemed the way out. The plan failed at the Marne in September 1914."),
+        ],
+    },
+    {
+        "id": "red-wedge", "difficulty": "easy",
+        "source": image(
+            "apeuro-red-wedge", "A Poster in Shapes",
+            "A poster made of flat shapes in red, black, white and gray. The left part of the background is white and the right "
+            "part is black. A large red triangle comes from the left, and its sharp point cuts into a big white circle that lies "
+            "on the black. Small red, gray and white splinters are scattered around the point. Four large Russian words are "
+            "spread over the picture: KLINOM and KRASNYM beside the triangle, BEI on the circle and BELYKH on the black.",
+            "El Lissitzky, poster made in Russia, 1919–1920. The words mean \"Beat the Whites with the Red Wedge.\""),
+        "questions": [
+            ("eu_wwi", "source_analysis",
+             "The poster was made for which struggle?",
+             "The civil war between the Bolsheviks and the armies that opposed them",
+             [("The war between Russia and Japan for control of Korea and Manchuria",
+               "That war was fought in 1904 and 1905, under the tsar."),
+              ("The hunt for enemies inside the Communist Party under Stalin",
+               "The great purges came in the 1930s. The Whites were armed opponents of the revolution."),
+              ("The attack on Finland by the Soviet Union in the winter of 1939",
+               "The poster is twenty years older. \"Whites\" here means the anti-Bolshevik side in Russia.")],
+             "The Reds were the Bolsheviks. The Whites were an uneasy mix of monarchists, liberals and officers, helped by "
+             "foreign powers. The civil war lasted from 1917 or 1918 until the Reds had won, about 1921."),
+            ("eu_wwi", "source_analysis",
+             "Why did plain shapes and a few short words suit the makers of this poster?",
+             "Many of the soldiers and workers whom it had to reach could hardly read",
+             [("The academies of art, whose approval was needed, taught painters to work in this way",
+               "The academies taught drawing from life. This style was a revolt against them."),
+              ("The message had to be hidden from spies on the other side",
+               "It was meant to be seen and understood at a glance. The words say what the shapes mean."),
+              ("Western buyers of modern art were expected to pay for the printing",
+               "It was printed for the Red Army's political department, not for buyers abroad.")],
+             "In 1920 well over half the people of Russia could not read. A red point splitting a white circle needs no "
+             "schooling. To artists like Lissitzky, new shapes also seemed right for a new society."),
+            ("eu_wwii", "causation",
+             "By the late 1930s art of this kind had vanished from Soviet posters. Why?",
+             "The state now demanded lifelike pictures of heroic workers and leaders",
+             [("The end of the civil war had closed the offices that ordered posters",
+               "The state went on printing posters in great numbers through the 1930s and after."),
+              ("Italian fascists had taken the style over and made it their own",
+               "Some modern artists did work for Mussolini, but this isn't why Soviet policy changed."),
+              ("Soviet artists were free to follow public taste, and it had turned to landscapes",
+               "They were not free. Work had to pass the party and the official unions of artists.")],
+             "From the early 1930s Socialist Realism was the only approved style. Stalin's officials called abstract art empty "
+             "and wanted pictures that glorified the plan, the farm and the leader."),
+        ],
+    },
+    {
+        "id": "keynes-treaty", "difficulty": "medium",
+        "source": text(
+            "What the Treaty Left Out",
+            "The Treaty includes no provisions for the economic rehabilitation of Europe,—nothing to make the defeated Central "
+            "Empires into good neighbors, nothing to stabilize the new States of Europe, nothing to reclaim Russia; nor does it "
+            "promote in any way a compact of economic solidarity amongst the Allies themselves ... . The Council of Four paid no "
+            "attention to these issues, being preoccupied with others,—Clemenceau to crush the economic life of his enemy, Lloyd "
+            "George to do a deal and bring home something which would pass muster for a week, the President to do nothing that was "
+            "not just and right.",
+            "John Maynard Keynes, economist, The Economic Consequences of the Peace, London, December 1919. Keynes had been at the "
+            "Paris conference for the British Treasury and had resigned in June."),
+        "questions": [
+            ("eu_wwi", "source_analysis",
+             "How should what the credit line says about Keynes affect the way a historian uses this passage?",
+             "He knew the talks from inside, but he was still arguing a case that he had lost there",
+             [("He left before the talks opened, so he can only be repeating what others had told him",
+               "He was in Paris from January to June 1919 and took part in the work on reparations."),
+              ("He had signed the treaty for Britain, so he would try to hide its faults",
+               "He did not sign it, and the passage is an attack on it."),
+              ("He was an economist, so his remarks about the leaders can be left out of account",
+               "He sat in meetings with these men. The judgments are sharp, but they come from a witness.")],
+             "An insider's account is valuable, and one written in anger months after a defeat is not neutral. The neat, mocking "
+             "portraits of the three leaders are part of his argument."),
+            ("eu_wwi", "source_analysis",
+             "A defender of Clemenceau would most likely answer by pointing out that",
+             "northern France lay in ruins and the French feared another invasion",
+             [("France had made peace without asking Germany for money or land",
+               "France demanded both, and it got Alsace-Lorraine back and a share of reparations."),
+              ("the United States had promised to cancel the war debts of its allies",
+               "It refused to do so, which made France all the more anxious to be paid by Germany."),
+              ("Germany's factories had been destroyed, so it could never be a danger again",
+               "The war was fought mostly outside Germany. Its industry was whole, and that was what worried the French.")],
+             "Germany had invaded France twice in fifty years, and in 1914–1918 much of the fighting was on French soil. To "
+             "Clemenceau, limits on German strength were a matter of safety and not of spite."),
+            ("eu_wwii", "causation",
+             "How did arguments like this one most affect British policy in the 1930s?",
+             "They made many people feel that Germany's complaints about the treaty were fair",
+             [("They led Britain to send troops into the Ruhr to collect what Germany owed",
+               "French and Belgian troops occupied the Ruhr in 1923. Britain took no part."),
+              ("They persuaded Britain to raise the sum that Germany had to pay",
+               "Reparations were cut in 1924 and 1929 and ended in 1932."),
+              ("They convinced Parliament to leave the League of Nations in protest",
+               "Britain remained a member. It was Germany that walked out, in 1933.")],
+             "The book sold widely and was believed. When Hitler broke the treaty's terms, many in Britain thought that he was "
+             "only undoing an injustice, and that made appeasement easier to defend."),
+        ],
+    },
+    {
+        "id": "pact-and-protocol", "difficulty": "hard",
+        "source": several("Two Papers Signed in One Night", [
+            text("Source 1",
+                 "[The parties agree] to desist from any act of violence, any aggressive action, and "
+                 "any attack on each other, either individually or jointly with other powers. ... Should one of the High "
+                 "Contracting Parties become the object of belligerent action by a third power, the other High Contracting Party "
+                 "shall in no manner lend its support to this third power.",
+                 "Treaty between Germany and the Soviet Union, Moscow, August 23, 1939, translated by the U.S. Department of "
+                 "State, 1948"),
+            text("Source 2",
+                 "In the event of a territorial and political rearrangement of the areas belonging to the Polish state the spheres "
+                 "of influence of Germany and the U.S.S.R. shall be bounded approximately by the line of the rivers Narew, Vistula, "
+                 "and San. The question of whether the interests of both parties make desirable the maintenance of an independent "
+                 "Polish state ... can only be definitely determined in the course of further political developments. ... This "
+                 "protocol shall be treated by both parties as strictly secret.",
+                 "Protocol signed with the treaty, from the same collection"),
+        ]),
+        "questions": [
+            ("eu_wwii", "source_analysis",
+             "What does Source 2 show that a reader of Source 1 alone in August 1939 could not have known?",
+             "The treaty was also an agreement to divide the lands between the two states",
+             [("The two states had promised to fight side by side against Britain and France",
+               "Neither paper says so. The Soviet Union stayed out of the war in the west."),
+              ("The two states expected to go to war with each other within ten years",
+               "Many people guessed at this, but nothing in the protocol says it."),
+              ("Germany had offered to guarantee Poland's borders if the Poles gave up Danzig",
+               "The protocol leaves open whether there should be any Polish state at all.")],
+             "Source 1 looks like a promise to keep the peace. Source 2 draws a line through Poland and gives the Baltic states "
+             "to one side or the other. \"Rearrangement\" was a quiet word for invasion."),
+            ("eu_wwii", "causation",
+             "Which consideration best explains why Stalin agreed to these papers?",
+             "He doubted that Britain and France would fight beside him and wanted time and land",
+             [("He hoped that Hitler would give up anti-communism in return for Soviet grain",
+               "Stalin was not so trusting. Trade was part of the bargain, but he wanted safety and territory."),
+              ("He had been beaten by Germany in a short war and had to accept its terms",
+               "The two had not fought. Germany attacked the Soviet Union only in June 1941."),
+              ("He needed German help against a Polish army that had crossed his border",
+               "Poland had not attacked. It was Soviet troops who crossed the border, on September 17, 1939.")],
+             "Britain and France had left the Soviet Union out at Munich in 1938, and talks with them in 1939 went slowly. Hitler "
+             "offered at once what they could not: half of Poland and a free hand in the Baltic."),
+            ("eu_coldwar", "causation",
+             "The Soviet government denied that Source 2 existed until 1989. Why did its admission in that year matter so much?",
+             "It strengthened the claim of Estonians, Latvians and Lithuanians that they had been annexed by force",
+             [("It proved to the world that the Soviet Union had started the war in 1939",
+               "Germany invaded first. The protocol shows a share in the guilt, and it does not move the start of the war."),
+              ("It forced Poland to hand back the lands in the west that it had taken from Germany",
+               "Poland kept that border, and a united Germany confirmed it by treaty in 1990."),
+              ("It gave East Germany a reason to leave the alliance with Moscow",
+               "East Germany's crisis came from its own people. The protocol was not the issue there.")],
+             "On August 23, 1989, fifty years after the signing, about two million people joined hands across the three Baltic "
+             "republics. If their union with Moscow rested on a secret bargain with Hitler, it had no right to last."),
+        ],
+    },
+    # ------------------------------------------------------------------ Unit 9
+    {
+        "id": "wall-1961", "difficulty": "easy",
+        "source": image(
+            "apeuro-wall-1961", "Building Work in Berlin",
+            "A black-and-white photograph taken from above in cold, misty weather. A high, smooth wall curves across the picture. "
+            "Behind it about fifteen men in dark coats and caps work on a second, wide row of concrete slabs, with three cranes "
+            "and two trucks. The space in front of the wall is empty except for posts, a line of barbed wire and a road sign, and "
+            "a row of bare trees stands in the distance.",
+            "East German workers in Berlin, November 20, 1961. United States government photograph."),
+        "questions": [
+            ("eu_coldwar", "causation",
+             "Which problem was the East German government trying to solve with this work?",
+             "Many of its citizens, often young and skilled, were leaving through Berlin",
+             [("Workers from West Berlin were taking the best-paid jobs in the eastern half of the city",
+               "The pull was the other way. Tens of thousands of easterners had jobs in West Berlin."),
+              ("American tanks had tried to push into the Soviet sector in the spring of that year",
+               "No such attack was made. Tanks faced each other in October, after the border had been closed."),
+              ("The Western powers had cut off food and fuel to the Soviet sector",
+               "It was Stalin who had cut off West Berlin, in 1948, and the West answered with an airlift.")],
+             "About 3.5 million people, some 20 percent of the population, had left East Germany by 1961. Elsewhere the border "
+             "was fenced, but in Berlin one could take a train across, until August 13 of that year."),
+            ("eu_coldwar", "source_analysis",
+             "American, British and French troops stood in West Berlin and did not stop the work. Why not?",
+             "Their own sectors were left alone, and nobody wished to risk a nuclear war",
+             [("They had agreed in 1945 that the Soviet Union might close the city if it wished",
+               "The agreements of 1945 set up four sectors with movement between them. The West protested."),
+              ("They welcomed the wall, since West Germany could not find work for the newcomers",
+               "West Germany was short of workers. It began to recruit in Turkey that very autumn."),
+              ("Their troops had gone home after the airlift ended in 1949",
+               "The troops stayed in West Berlin until the 1990s.")],
+             "The wall was cruel to Berliners, but it did not touch the West's rights in the city. President Kennedy judged that a "
+             "wall was better than a war. Both sides came to live with a divided Europe."),
+            ("eu_coldwar", "causation",
+             "Which event of 1989 first made it possible for East Germans to get around the wall?",
+             "Hungary opened its border with Austria",
+             [("Poland's Solidarity movement won the elections of June",
+               "This showed that communist rule could be voted out, but it opened no road to the West."),
+              ("West Germany left NATO and became a neutral state",
+               "It did not. A united Germany stayed in NATO in 1990."),
+              ("Soviet troops in Leipzig took the side of the marchers",
+               "Soviet troops stayed in their barracks, and the marches there were in October.")],
+             "Hungary began to take down its fence in May and let East Germans leave for Austria in September. Thousands went. "
+             "The government in East Berlin had lost control of its people before the wall opened on November 9."),
+        ],
+    },
+    {
+        "id": "two-blocs-1955", "difficulty": "medium",
+        "source": several("Two Alliances", [
+            figure(M.europe_1955(**M.BLOCS_1955)),
+            text("From the Warsaw Pact",
+                 "The Contracting Parties, ... mindful ... of the situation created in Europe by the ratification of the Paris "
+                 "agreements, which envisage the formation of a new military alignment ... with the participation of a remilitarized "
+                 "Western Germany and the integration of the latter in the North-Atlantic bloc, which increased the danger of "
+                 "another war ...; being desirous of further promoting and developing friendship, cooperation and mutual assistance "
+                 "in accordance with the principles of respect for the independence and sovereignty of states and of noninterference "
+                 "in their internal affairs, have decided to conclude the present Treaty.",
+                 "Treaty signed by the Soviet Union and seven allies, Warsaw, May 14, 1955, English text published by the U.S. "
+                 "Department of State, 1957"),
+        ]),
+        "questions": [
+            ("eu_coldwar", "source_analysis",
+             "Which action most clearly broke the principles named at the end of the text?",
+             "Soviet tanks put down a government in Hungary that wanted to leave the pact in 1956",
+             [("Soviet troops left Austria in 1955 in return for its promise to stay neutral",
+               "This fits the principles. Austria is unshaded on the map and became fully independent."),
+              ("Soviet missiles were placed in Cuba in 1962 with the consent of its government",
+               "This brought the world near to war, but the Cuban government had agreed to it."),
+              ("The United States and Britain flew food into West Berlin in 1948 and 1949",
+               "This came before the treaty, and it was not the work of a state that signed it.")],
+             "The treaty promised respect for \"independence and sovereignty\" and no meddling in home affairs. In Hungary, and "
+             "again in Czechoslovakia in 1968, Moscow used force against allied governments that went their own way."),
+            ("eu_coldwar", "causation",
+             "Yugoslavia had a communist government. Why is it unshaded on the map?",
+             "Its leader, Tito, had broken with Stalin in 1948 and joined neither side",
+             [("Allied troops still occupied it, and it was waiting for a peace treaty",
+               "Tito's own army had freed most of the country in 1944 and 1945. No Allied zones were set up there."),
+              ("Its communists had lost a free election and a pro-Western party ruled",
+               "Tito's party allowed no rivals and held power until long after his death."),
+              ("The other members had refused to admit a state with so many different peoples",
+               "The Soviet Union itself held more peoples than Yugoslavia. That was no bar.")],
+             "Tito had come to power without the Red Army and would not take orders. Stalin expelled his party from the communist "
+             "movement, and Yugoslavia then accepted aid from the West while it stayed communist."),
+            ("eu_wwii", "causation",
+             "The change in West Germany that the text describes caused special alarm in Poland and Czechoslovakia mainly because",
+             "German armies had occupied both countries only ten years before",
+             [("West Germany had already sent soldiers across East Germany to their borders",
+               "It had no army at all until 1955, and no such march took place."),
+              ("both countries had fought on Germany's side and feared to be punished for it",
+               "Both were victims of Germany. Hungary and Romania had been its allies."),
+              ("their own governments had hoped to join the North Atlantic alliance first",
+               "Communist governments that looked to Moscow had no such hope.")],
+             "Poland had lost about a fifth of its people in the war. Moscow used the memory for its own ends, but the fear of a "
+             "new German army was real, and it was felt in France as well."),
+        ],
+    },
+    {
+        "id": "wives-and-wages", "difficulty": "medium",
+        "source": text(
+            "Wives and Wages",
+            "Frenchwomen voted for the first time in 1945, and for twenty years little seemed to follow. A married woman in France "
+            "needed her husband's consent to take a job or open a bank account until a law of 1965. In West Germany the civil code "
+            "put a wife's housework before her right to work until 1977. What changed these laws was less the ballot than the "
+            "payroll. Offices, schools and hospitals were short of staff in the boom years, and they hired wives. A woman with "
+            "wages of her own, and from the later 1960s with a legal contraceptive pill, was a different person to argue with at "
+            "the kitchen table. When marchers filled the streets of Paris and Rome after 1970, the newspapers wrote of a sudden "
+            "revolt. Their readers' accountants could have told them that it was coming.",
+            OURS),
+        "questions": [
+            ("eu_coldwar", "source_analysis",
+             "Which finding would most weaken the author's argument?",
+             "The share of wives with paid jobs in France and West Germany did not rise between 1950 and 1970",
+             [("Most women who marched in Paris and Rome were under thirty-five years old",
+               "Their age says nothing about whether wages or votes had made the change possible."),
+              ("Few women sat in the parliaments of France and West Germany in 1960",
+               "This would help the author, who thinks that the vote did little by itself."),
+              ("Some employers of the 1960s paid women less than men for the same work",
+               "They did. Unequal pay gave working women one more reason to protest and fits the argument.")],
+             "The author's chain runs from jobs, to money of one's own, to demands for new laws. If wives had not gone out to work "
+             "in growing numbers, the first link would be missing."),
+            ("eu_coldwar", "source_analysis",
+             "How did the position of women in the Soviet bloc in the same years compare with the one described here?",
+             "Far more of them had full-time jobs, but they still did nearly all of the housework",
+             [("They had won equal rights in law, and men had taken over half of the housework",
+               "The laws did proclaim equality. The shopping, cooking and cleaning stayed with women."),
+              ("They were kept out of paid work by law, so that they would raise more children",
+               "Communist states wanted women as workers, as well as mothers, and built nurseries."),
+              ("They could vote in free elections but could not train as doctors or engineers",
+               "It was closer to the reverse. Many became doctors and engineers, and no elections were free.")],
+             "Communist governments counted on women's labor and paid for child care. Women there spoke of a double burden, a "
+             "job followed by a second shift at home."),
+            ("eu_nationalism", "source_analysis",
+             "Which earlier book had already argued that women's dependence was made by society and not by nature?",
+             "Simone de Beauvoir's The Second Sex, published in Paris in 1949",
+             [("Jean-Jacques Rousseau's Émile, published in 1762",
+               "Rousseau argued the opposite: that nature meant women to please and depend on men."),
+              ("Sigmund Freud's The Interpretation of Dreams, published in Vienna in 1899",
+               "Freud wrote about the unconscious mind. Feminists of the 1970s often argued with his ideas about women."),
+              ("Friedrich Nietzsche's Thus Spoke Zarathustra, published in the 1880s",
+               "Nietzsche attacked ideas of equality and had little good to say of the women's movement.")],
+             "De Beauvoir wrote that one is not born a woman but becomes one. Her book gave the movement of the 1970s many of "
+             "its ideas, as the jobs and wages in the passage gave it many of its members."),
+        ],
+    },
+    # ------------------------------------------------------------------ Unit 3, with a map
+    {
+        "id": "westphalia-map", "difficulty": "hard",
+        "source": several("After the Thirty Years' War", [
+            figure(M.europe_1648(letters={"A": "Dutch Republic", "B": "Brandenburg-Prussia"})),
+            text("From the peace treaty",
+                 "[A]ll and every one of the Electors, Princes and States of the Roman Empire, are so establish'd and confirm'd in "
+                 "their antient Rights, Prerogatives, Libertys, Privileges, free exercise of Territorial Right, as well "
+                 "Ecclesiastick, as Politick ...: that they never can or ought to be molested therein by any whomsoever upon any "
+                 "manner of pretence. ... Above all, it shall be free perpetually to each of the States of the Empire, to make "
+                 "Alliances with Strangers [foreigners] for their Preservation and Safety; provided, nevertheless, such Alliances be "
+                 "not against the Emperor, and the Empire.",
+                 "Peace of Westphalia, treaty signed at Münster, October 24, 1648, in an old English translation (original "
+                 "spelling). The Roman Empire here is the Holy Roman Empire."),
+        ]),
+        "questions": [
+            ("eu_absolutism", "causation",
+             "The words quoted from the treaty help most to explain which fact about the German lands for the next 150 years?",
+             "They stayed divided among hundreds of rulers, whom the emperor could not command",
+             [("They became the core of a strong monarchy governed from Vienna",
+               "The Habsburgs built such a monarchy in their own lands. The treaty blocked it in the rest of Germany."),
+              ("They returned to one church, since rulers had to share the emperor's faith",
+               "The rulers' rights are \"Ecclesiastick, as Politick.\" Catholic, Lutheran and Calvinist lands remained."),
+              ("They were governed by France and Sweden, which had won the war",
+               "Both gained land and influence in Germany, but the princes went on ruling.")],
+             "Each prince could now settle religion in his land within limits, keep an army and sign treaties abroad. The empire "
+             "lived on as a loose body until 1806, and the old hope of a united Christendom faded."),
+            ("eu_reformation", "source_analysis",
+             "State A on the map was recognized as independent in 1648. From whom had it won its independence?",
+             "The king of Spain, against whom it had been fighting since the 1560s",
+             [("The king of France, whose Protestant subjects had founded it as a refuge",
+               "Huguenots found refuge there, mostly later. France had been its ally against Spain."),
+              ("The king of Sweden, who had conquered it early in the Thirty Years' War",
+               "Swedish armies fought in Germany and never ruled the Low Countries."),
+              ("The king of England, who had held it since the time of Elizabeth I",
+               "Elizabeth sent troops to help the rebels, but she turned down the offer of their crown.")],
+             "A is the Dutch Republic. Its revolt against Philip II began as a fight over taxes, old rights and the "
+             "persecution of Calvinists, and it lasted, with one truce, for eighty years."),
+            ("eu_absolutism", "causation",
+             "How did the rulers of the scattered lands marked B turn them into a great power over the next hundred years?",
+             "They built a large standing army and a civil service to collect the taxes for it",
+             [("They won colonies overseas and lived on the profits of the sugar trade",
+               "Its one small attempt at trade with Africa and the Caribbean was soon given up."),
+              ("They gave an elected parliament control of the army in return for money",
+               "They did the reverse and pushed the noble assemblies aside to raise taxes on their own."),
+              ("They joined their lands to Poland under one crown and one set of laws",
+               "The duchy of Prussia had owed homage to Poland and broke free of it in 1657 and 1660.")],
+             "B is Brandenburg-Prussia. Its nobles accepted taxes and served as officers, and in return they kept their power "
+             "over the peasants. By 1740 it had one of the largest armies in Europe for its size."),
         ],
     },
 ]
