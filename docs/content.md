@@ -19,8 +19,10 @@ content/
 │   │   ├── questions/bank/{rw,math}/   # practice-bank items (not bound to a lesson)
 │   │   └── manifest.json      # lists every lesson + question file for the builder
 │   └── act/                   # same layout; domains english/math/reading/science
+├── reference/                 # reference sheets, read by the app as they are (see below)
 ├── schemas/
 │   ├── question.schema.json   # JSON Schema (draft-07) for a question
+│   ├── reference.schema.json  # JSON Schema (draft-07) for a reference sheet
 │   └── lesson.schema.json     # JSON Schema (draft-07) for a lesson
 ├── prompts/                   # reusable AI content-generation prompts
 └── validators/README.md       # what the validator checks
@@ -397,6 +399,36 @@ such entry. The tasks are written in `tools/content_gen/frq_<group>.py`; the doc
 
 The student marks their own work; the app adds up the ticked rows and never judges the
 writing. Text is plain: line breaks are kept, Markdown is not interpreted.
+
+## Reference sheets
+
+`content/reference/` holds what the real exams give students on test day, in our own layout:
+`index.json` says for every exam whether it gives a sheet and which file the app shows for it, and
+each other file is one sheet (the SAT and both PSATs share one). They are written by
+`tools/make_reference.py` from `tools/content_gen/reference_sheets.py`; edit that, not the JSON.
+`pubspec.yaml` lists the folder, so there is no copy in `assets/`.
+
+A sheet has `title`, `about` (one paragraph on where it comes from) and `sections`; a section has
+`id`, `title`, optional `intro`, `sources` (URLs), `verified`, and `items`:
+
+| `type` | Holds |
+| --- | --- |
+| `formula` | `label`, `lines` (each `math`, with an optional `name` and an optional `say` for screen readers), `note` |
+| `shape` | the same with a drawing: `shape` is a key of `ShapeDrawing.descriptions` |
+| `fact` | `text` |
+| `symbols` | `rows` of `[symbol, meaning]` |
+| `table` | `headers` (up to four), `rows`, `caption`, `note` |
+| `grid` | a large table with headings that stay in view: `corner`, `columns`, `rows` (`h`, `v`), optional `second` line of headings. Alone in its section |
+| `code` | `label`, `code`, `text` |
+| `elements` | the 118 elements |
+
+`math`, labels and cells may use a small markup: `x_1`, `x^{ab}`, `\frac{a}{b}`, `\sqrt{a}`,
+`\paren{a}`, `\bar{x}`, `\hat{p}`, `\vec{F}`, `\choose{n}{x}`, `\propto`.
+
+`verified` is true only when every row was read against the exam owner's own page.
+`tools/tests/test_reference_sheets.py` fails on anything unverified once its switch
+`ALLOW_UNVERIFIED` is `False`, which it must be for a release. In `index.json`, `gives` with no
+`sheet` means the exam hands one out that the app does not have; `note` is what the student reads.
 
 ## The pipeline: generate → validate → bundle
 

@@ -187,3 +187,5 @@ any other exam by hand:
    bundler lists every enabled exam in `assets/content/exams.json`, which is all the
    app needs: onboarding offers it, Settings can switch to it, the home path shows one
    track per domain, and the practice test / dashboard use its layout and scale.
+4. Say in `EXAMS` (`tools/content_gen/reference_sheets.py`) whether the exam gives a
+   reference sheet, then run `python tools/make_reference.py`.

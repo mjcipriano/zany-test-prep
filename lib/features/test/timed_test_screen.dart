@@ -16,6 +16,7 @@ import '../../domain/services/game_service.dart';
 import '../../domain/services/scoring.dart';
 import '../../domain/services/timed_test.dart';
 import '../lessons/question_view.dart';
+import '../reference/reference_sheet_screen.dart';
 import 'test_result_views.dart';
 
 enum _Phase { intro, module, breakScreen, results }
@@ -174,6 +175,7 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
     if (_ending || _phase != _Phase.module) return;
     _ending = true;
     _timer?.cancel();
+    closeReferenceSheet(context);
     if (_question.type.isStudentProduced && _text.text.trim().isNotEmpty) {
       _record(_text.text.trim());
     }
@@ -281,6 +283,7 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
+          const ReferenceNote(),
           Gap.l,
           FilledButton(
             onPressed: plan.isEmpty
@@ -313,6 +316,7 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
         automaticallyImplyLeading: false,
         title: Text(m.name, style: const TextStyle(fontSize: 15)),
         actions: [
+          ReferenceButton(domain: _question.domain),
           _TimerChip(remaining: _remaining, low: low, mm: mm, ss: ss),
           const SizedBox(width: 4),
         ],

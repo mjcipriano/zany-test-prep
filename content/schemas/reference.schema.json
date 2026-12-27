@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://zanybot.ai/schemas/reference.schema.json",
+  "title": "Reference sheet",
+  "description": "A sheet of formulas and tables like the one an exam hands out (content/reference/<id>.json). Written by tools/make_reference.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "about", "sections"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 28 },
+    "about": { "type": "string", "minLength": 1 },
+    "sections": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/section" } }
+  },
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https://" },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "verified", "sources", "items"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z]+$" },
+        "title": { "$ref": "#/definitions/text" },
+        "intro": { "$ref": "#/definitions/text" },
+        "verified": { "type": "boolean" },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/url" } },
+        "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/item" } }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["math"],
+        "properties": {
+          "math": { "$ref": "#/definitions/text" },
+          "name": { "$ref": "#/definitions/text" },
+          "say": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
+    "row": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/text" } },
+    "item": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "label", "lines"],
+          "properties": {
+            "type": { "const": "formula" },
+            "label": { "$ref": "#/definitions/text" },
+            "lines": { "$ref": "#/definitions/lines" },
+            "note": { "$ref": "#/definitions/text" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "label", "lines", "shape"],
+          "properties": {
+            "type": { "const": "shape" },
+            "shape": { "$ref": "#/definitions/text" },
+            "label": { "$ref": "#/definitions/text" },
+            "lines": { "$ref": "#/definitions/lines" },
+            "note": { "$ref": "#/definitions/text" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "text"],
+          "properties": { "type": { "const": "fact" }, "text": { "$ref": "#/definitions/text" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "rows"],
+          "properties": {
+            "type": { "const": "symbols" },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "allOf": [{ "$ref": "#/definitions/row" }, { "maxItems": 2 }] }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "headers", "rows"],
+          "properties": {
+            "type": { "const": "table" },
+            "caption": { "$ref": "#/definitions/text" },
+            "headers": { "allOf": [{ "$ref": "#/definitions/row" }, { "maxItems": 4 }] },
+            "rows": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/row" } },
+            "note": { "$ref": "#/definitions/text" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "corner", "columns", "rows"],
+          "properties": {
+            "type": { "const": "grid" },
+            "corner": { "$ref": "#/definitions/text" },
+            "columns": { "$ref": "#/definitions/row" },
+            "second": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["title", "columns"],
+              "properties": {
+                "title": { "$ref": "#/definitions/text" },
+                "columns": { "$ref": "#/definitions/row" }
+              }
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["h", "v"],
+                "properties": {
+                  "h": { "$ref": "#/definitions/text" },
+                  "v": { "$ref": "#/definitions/row" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "label", "code", "text"],
+          "properties": {
+            "type": { "const": "code" },
+            "label": { "$ref": "#/definitions/text" },
+            "code": { "$ref": "#/definitions/text" },
+            "text": { "$ref": "#/definitions/text" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "elements"],
+          "properties": {
+            "type": { "const": "elements" },
+            "elements": {
+              "type": "array",
+              "minItems": 118,
+              "maxItems": 118,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["z", "symbol", "name", "period"],
+                "properties": {
+                  "z": { "type": "integer", "minimum": 1, "maximum": 118 },
+                  "symbol": { "type": "string", "pattern": "^[A-Z][a-z]?$" },
+                  "name": { "type": "string", "pattern": "^[A-Z][a-z]+$" },
+                  "period": { "type": "integer", "minimum": 1, "maximum": 7 },
+                  "group": { "type": "integer", "minimum": 1, "maximum": 18 },
+                  "mass": { "type": "string", "pattern": "^[0-9]+\\.[0-9]{1,3}$" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
