@@ -1,6 +1,7 @@
 # CI workflow for the zany_test_prep Flutter app.
-# Runs format/analyze/test plus Python tooling tests + content validation on
-# every push and PR.
+# Runs on every push and PR, in three jobs side by side: the Python tooling tests, the
+# content checks (validator, answer-key audit, bundle freshness) and the Flutter app
+# (format, analyze, tests).
 name: CI
 
 on:
@@ -10,65 +11,57 @@ on:
   pull_request:
     branches:
       - "**"
+  # The Release workflow runs these same jobs and publishes only if they pass.
+  workflow_call:
+
+permissions:
+  contents: read
+
+# Naming bash makes GitHub run it with "-eo pipefail". Without this line a step such as
+# "tests | tail" reports the exit status of tail: from v3.6.0 to v3.19.0 failing content
+# tests showed as green. tools/tests/test_ci.py checks that every workflow has it.
+defaults:
+  run:
+    shell: bash
 
 jobs:
-  build-and-test:
-    name: Format, Analyze, Validate & Test
+  content-tests:
+    name: Content tooling tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Flutter Android tooling needs a JDK. Temurin 17 matches the project's JDK.
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      # Pin Flutter to a known-good stable version and enable the action's cache.
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: "3.35.5"
-          channel: stable
-          cache: true
-
-      - name: Install Dart/Flutter dependencies
-        run: flutter pub get
-
-      # Code generation: only meaningful if build_runner is a dependency.
-      # This repo does not currently depend on build_runner, so the step is
-      # guarded: it runs codegen if available and never fails the build (|| true).
-      # If you add build_runner later, this will start generating sources
-      # automatically; remove the "|| true" if you want codegen failures to block.
-      - name: Run code generation (if build_runner present)
-        run: |
-          if grep -qE '^\s*build_runner\s*:' pubspec.yaml; then
-            echo "build_runner found; running code generation"
-            dart run build_runner build --delete-conflicting-outputs
-          else
-            echo "build_runner not a dependency; skipping code generation"
-          fi || true
-
-      - name: Check Dart formatting
-        run: dart format --output=none --set-exit-if-changed .
-
-      - name: Analyze project source
-        run: flutter analyze
-
-      # Python is used to validate offline content (questions/answers, etc.).
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
 
-      - name: Install content validation dependencies
-        run: pip install pyyaml jsonschema
+      - name: Install Python packages
+        run: pip install -r tools/requirements.txt
 
-      # Unit tests for the Python content tooling (generators, plans, validator).
+      # One process per core; a test module that cannot be imported is a failure.
       - name: Run content tooling tests
-        run: python -m unittest discover -s tools/tests -t . -v 2>&1 | tail -40
+        run: python tools/dev/run_tests.py --slow 10
+
+  content:
+    name: Validate content
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - name: Install Python packages
+        run: pip install -r tools/requirements.txt
 
       # Validates every exam under content/exams/ (SAT, ACT, ...).
       - name: Validate content
@@ -81,6 +74,30 @@ jobs:
           python tools/build_bundle.py
           git diff --exit-code assets/content/ \
             || (echo "::error::assets/content bundle is stale; run python tools/build_bundle.py and commit" && exit 1)
+
+  app:
+    name: Format, analyze & test the app
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Pin Flutter to a known-good stable version and enable the action's cache.
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.35.5"
+          channel: stable
+          cache: true
+
+      - name: Install Dart/Flutter dependencies
+        run: flutter pub get
+
+      - name: Check Dart formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze project source
+        run: flutter analyze
 
       - name: Run Flutter tests
         run: flutter test --exclude-tags screenshots

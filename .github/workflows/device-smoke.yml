@@ -11,6 +11,11 @@ on:
       - "integration_test/**"
       - ".github/workflows/device-smoke.yml"
 
+# bash with pipefail: a failure before a pipe fails the step (see ci.yml).
+defaults:
+  run:
+    shell: bash
+
 jobs:
   emulator:
     name: Integration tests on an Android emulator

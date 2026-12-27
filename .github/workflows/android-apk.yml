@@ -9,6 +9,11 @@ on:
       - main
   workflow_dispatch:
 
+# bash with pipefail: a failure before a pipe fails the step (see ci.yml).
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build-debug-apk:
     name: Build Debug APK

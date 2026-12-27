@@ -142,11 +142,14 @@ Everything new that states a fact is looked up first (rule in `CLAUDE.md`).
 
 **Checks before a push**
 
-- `python3 -m unittest discover -s tools/tests -t .` (826 tests, about ten minutes)
+- `python3 tools/dev/run_tests.py` (every Python test, in parallel, about four minutes).
+  From v3.6.0 to v3.19.0 CI showed green while five test modules failed to load: the step
+  ended in `| tail -40`, and GitHub's default shell returns the status of `tail`. Read the
+  last line of the log, not only the tick.
 - `python3 tools/validate_content.py` (must report all 23 exams passing)
 - `python3 tools/audit/automated_checks.py --exam sat` and `--exam act`
-- There is no Dart SDK in the cloud workspace. Dart is checked only in CI (about nine
-  minutes a cycle), so write it to pass `dart format` the first time: anything that
+- The Flutter SDK is not preinstalled in the cloud workspace but can be downloaded from
+  `storage.googleapis.com` (see `CLAUDE.md`). Without it, write Dart to pass `dart format` the first time: anything that
   fits in 80 columns is joined onto one line; a collection literal that contains
   another always splits; one argument per line when a call does not fit.
 
@@ -154,8 +157,9 @@ Everything new that states a fact is looked up first (rule in `CLAUDE.md`).
 
 - A push to `master` with a version that has no tag publishes a release. Bump
   `pubspec.yaml` and `lib/core/app_info.dart` together. Never push tags by hand.
-- The owner's standing instruction in December 2026 was to release each finished round
-  without asking. Ask again before assuming it still holds.
+- Ask the owner before every merge to `master`, with screenshots. The instruction of
+  December 2026 to release each finished round without asking no longer holds.
+- Since v3.20.0 the Release workflow runs all of CI first and publishes only if it passes.
 
 **Looking at a screen**
 

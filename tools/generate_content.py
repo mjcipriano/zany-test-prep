@@ -25,7 +25,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_gen import registry, util, passages, rw_gen, short_texts, short_texts2  # noqa: E402
-from content_gen import act_essays, act_science_sets, ap_data, free_response  # noqa: E402
+from content_gen import act_essays, act_science_sets, ap_data, free_response, hard_lessons  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
 from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
 
@@ -118,6 +118,7 @@ class Builder:
         self.plan = plan
         self.families = families
         self.teaching = teaching
+        self.hard_screens = hard_lessons.load()
         self.rng = random.Random(plan.seed)
         self.skill_index = load_skill_index(plan.exam_id)
         self.seen = set()
@@ -259,18 +260,19 @@ class Builder:
             prev = None
             for diff, n in spec.tiers:
                 lid = self.lesson_id(spec, diff)
-                tcard = dict(self.teaching[spec.skill])
+                added = []
                 if self.plan.short_texts and spec.skill in short_texts2.SCREENS:
                     # the SAT suite's own question forms, taught by name (the ACT shares the card)
-                    tcard["screens"] = list(tcard.get("screens", [])) + [short_texts2.SCREENS[spec.skill]]
+                    added.append(short_texts2.SCREENS[spec.skill])
                 for wanted, screens in ((self.plan.english_essays, act_essays.SCREENS),
                                         (self.plan.science_sets, act_science_sets.SCREENS)):
                     if wanted and spec.skill in screens:
                         # how the ACT asks its questions beside an essay or a passage set
-                        tcard["screens"] = list(tcard.get("screens", [])) + [screens[spec.skill]]
+                        added.append(screens[spec.skill])
                 if self.plan.exam_id in ap_data.load() and spec.skill in ap_data.SCREENS:
                     title, body, points = ap_data.SCREENS[spec.skill]
-                    tcard["screens"] = list(tcard.get("screens", [])) + [{"title": title, "body": body, "key_points": list(points)}]
+                    added.append({"title": title, "body": body, "key_points": list(points)})
+                tcard = hard_lessons.for_tier(self.teaching[spec.skill], spec.skill, diff, self.hard_screens, added)
                 tcard["title"] = f"{tcard['title']} ({DIFF_LABEL[diff]})"
                 lesson = {
                     "lesson_id": lid, "exam_id": self.plan.exam_id,

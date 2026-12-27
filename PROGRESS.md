@@ -1,4 +1,4 @@
-# PROGRESS — Zany Test Prep (offline SAT + ACT app)
+# PROGRESS — Zany Test Prep (offline SAT, PSAT, ACT and AP app)
 
 > Living handoff doc. Any agent can read this and continue. Update it as you go.
 > Original spec lives in [PROMPT.md](PROMPT.md). Repo: https://github.com/mjcipriano/zany-test-prep
@@ -18,11 +18,14 @@ Everything project-specific is isolated:
 
 ## Branch / merge workflow
 
-Work on short-lived feature branches off `master`, then merge into `master` yourself
-(no PR gate required for this internal project). Keep `master` green. Push to save.
-**Releases are cut by CI:** bump `version:` in pubspec.yaml and `kAppVersion`, merge
-to `master`, and the Release workflow builds the APK, creates the `vX.Y.Z` tag and
-publishes the GitHub Release (see docs/release.md). Never push tags by hand — sandboxed
+Work on short-lived feature branches off `master` and push them to save. **Ask the owner
+before merging to `master`**, and show rendered screenshots of what changed first: a merge
+that carries a new version publishes a release. (An instruction of December 2026 to
+release without asking no longer holds.)
+**Releases are cut by CI:** bump `version:` in pubspec.yaml and `kAppVersion`; when the
+owner has agreed and it is merged to `master`, the Release workflow runs every CI check,
+builds the APK, creates the `vX.Y.Z` tag and publishes the GitHub Release (see
+docs/release.md). If a check fails, nothing is published. Never push tags by hand — sandboxed
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 

@@ -30,6 +30,11 @@ on:
 permissions:
   contents: write
 
+# bash with pipefail: a failure before a pipe fails the step (see ci.yml).
+defaults:
+  run:
+    shell: bash
+
 jobs:
   # Decide which tag (if any) this run releases.
   resolve:
@@ -70,11 +75,22 @@ jobs:
           echo "release=$([[ -n "$tag" ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           echo "Release tag: '${tag:-<none>}'"
 
+  # Nothing is published unless every CI job passes on this commit. (Until v3.19.0 a
+  # release was built beside CI, not after it, and went out whatever CI said.)
+  checks:
+    name: Checks
+    needs: resolve
+    if: needs.resolve.outputs.release == 'true'
+    uses: ./.github/workflows/ci.yml
+
   build-release:
     name: Build & Publish Release
-    needs: resolve
-    # A master push without a version bump has nothing to do.
-    if: needs.resolve.outputs.release == 'true' || github.event_name == 'workflow_dispatch'
+    needs: [resolve, checks]
+    # A master push without a version bump has nothing to do. A manual run without a
+    # version only builds artifacts, so its checks are skipped, not failed.
+    if: >-
+      !cancelled() && !failure() &&
+      (needs.resolve.outputs.release == 'true' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     env:
       RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
