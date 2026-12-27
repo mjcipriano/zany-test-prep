@@ -81,7 +81,7 @@ Federalist No. 39 | the essay arguing that the Constitution sets up a republic t
        "Congress makes law through two chambers with different rules. The House is run by its majority; the Senate "
        "gives individual members far more power to delay.", """
 filibuster | a tactic in the Senate of extended debate used to delay or block a vote | A senator speaks for hours to prevent a bill from coming to a vote. | A minority of senators refuses to end debate on an immigration bill. | senate
-cloture | a vote, requiring 60 senators, to end debate | Supporters of a bill gather three-fifths of the Senate to cut off a filibuster. | A motion to end debate on a bill fails with 57 votes. | senate
+cloture | a vote, requiring 60 senators, to end debate on a bill | Supporters of a bill gather three-fifths of the Senate to cut off a filibuster. | A motion to end debate on a bill fails with 57 votes. | senate
 standing committee | a permanent committee that considers bills in a particular policy area | The House Agriculture Committee holds hearings on a farm bill. | A bill on banking is sent first to the panel that always handles financial matters. | organization
 conference committee | a temporary committee of members of both chambers that resolves differences between their versions of a bill | Senators and representatives meet to merge two versions of a budget bill. | A compromise text is written after the House and Senate pass different bills. | organization
 House Rules Committee | the committee that sets the terms of debate for bills on the House floor | A panel decides that a bill may be debated for one hour with no amendments. | Leaders use a committee to control which amendments members may offer. | organization

@@ -184,7 +184,7 @@ class Quotations(unittest.TestCase):
 GOV = {
     1803: "Marbury", 1819: "McCulloch", 1919: "Schenck", 1954: "Brown", 1962: "Baker|Engel", 1963: "Gideon",
     1964: "Civil Rights Act", 1965: "Voting Rights Act", 1969: "Tinker", 1971: "New York Times", 1972: "Yoder|Title IX",
-    1993: "Shaw", 1995: "Lopez", 2010: "McDonald|Citizens United",
+    1993: "Shaw", 1995: "Lopez", 2010: "McDonald|Citizens United", 2013: "narrowed", 2026: "again|Callais",
 }
 US = {
     1492: "contact", 1494: "Tordesillas", 1521: "Aztec|Conquest is finished", 1542: "New Laws", 1550: "Valladolid",
