@@ -65,8 +65,9 @@ no network.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"
   picks and Smart practice that adapts difficulty, per-question lesson resume, an
   adaptive SAT practice test (module 2 adapts to module 1), and opt-in reminders.
-- **Answer keys are audited** (`tools/audit/`): automated re-solving of every question
-  plus blind independent solving of stratified samples.
+- **Answer keys are audited** (`tools/audit/`): for every exam, CI works out again the
+  answer keys and the arithmetic in the explanations that it can read. Stratified samples
+  were also solved blind.
 - **Accessible:** screen-reader labels, large-text layouts, WCAG-AA colours, reduce motion.
 - **Look:** a violet brand on a tinted page, chunky "ledge" cards and buttons, and the
   rounded Fredoka face for titles and numbers (light and dark themes).
@@ -153,7 +154,7 @@ python tools/generate_content.py            # or --exam act
 python tools/build_bundle.py --bump
 
 # Python tooling + generator tests
-python -m unittest discover -s tools/tests -t .
+python tools/dev/run_tests.py
 
 # Run unit + widget tests
 flutter test

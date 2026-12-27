@@ -144,6 +144,16 @@ def num_str(x):
     return str(x)
 
 
+def pi_str(coef):
+    """A multiple of π with the π in the numerator: "25π/2". Written "25/2π" it
+    reads as 25 divided by 2π."""
+    coef = Fraction(coef)
+    n = {1: "", -1: "−"}.get(coef.numerator, str(coef.numerator).replace("-", "−"))
+    if coef == 0:
+        return "0"
+    return f"{n}π" if coef.denominator == 1 else f"{n}π/{coef.denominator}"
+
+
 def shuffle_with_correct(rng: random.Random, correct_text, distractor_pairs):
     """Given the correct option text and a list of (distractor_text, rationale),
     plus a correct rationale supplied separately, return (options, correct_index,

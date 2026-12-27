@@ -47,7 +47,7 @@ def ne_rational(rng, d):
                [(a, "That value makes the denominators zero, so it is extraneous."), (p, "Solve x² = px + q by factoring."),
                 (-r if r else 1, "Check the signs of the factors."), (a + abs(r) + 1, "Factor x² − px − q.")],
                sub="rational_equations", tags=["rational-equation", "extraneous"],
-               why=f"Equating numerators: x² − {poly([p, q])} = 0 factors as (x − {a})(x {sg(-r)}) = 0. x = {a} is "
+               why=f"Equating numerators: {poly([1, -p, -q])} = 0 factors as (x − {a})(x {sg(-r)}) = 0. x = {a} is "
                    f"excluded, leaving x = {m(r)}.")
 
 

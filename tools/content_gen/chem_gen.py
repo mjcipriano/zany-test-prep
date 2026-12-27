@@ -2070,13 +2070,14 @@ def te_gibbs(rng, d):
                  why=f"ΔG° = ΔH° − TΔS° = {f(dh)} − ({t})({f(ds / 1000)}) = {f(round(dg, 2))} kJ/mol.")
     t, ds = rng.choice([250, 300, 400, 500, 800]), rng.choice([50, 100, 200])
     sign = rng.choice([-1, 1])
-    dh = sign * t * ds // 1000
+    dh = sign * t * ds / 1000             # 250 K and 50 J/K need 12.5 kJ, not 12 or 13
+    dh = int(dh) if dh == int(dh) else dh
     f = lambda v: str(v).replace("-", "−")
     return q(rng, f"For a reaction, ΔH° = {f(dh)} kJ/mol and ΔS° = {f(sign * ds)} J/(mol·K). At what temperature "
                   f"does ΔG° equal zero, so that the reaction switches between favorable and unfavorable?", t, "K",
              [(t / 1000, "Convert kJ to J so the units match."), (t * 2, "Set ΔH° = TΔS°."), (abs(dh) * ds, "T = ΔH°/ΔS°.")],
              sub="gibbs", tags=["thermodynamics", "gibbs"],
-             why=f"ΔG° = 0 when T = ΔH°/ΔS° = {abs(dh) * 1000} J ÷ {ds} J/K = {t} K.")
+             why=f"ΔG° = 0 when T = ΔH°/ΔS° = {t * ds} J ÷ {ds} J/K = {t} K.")
 
 
 # (half-reaction, metal, E° in volts, electrons)

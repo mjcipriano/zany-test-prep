@@ -27,6 +27,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   the right answer for one function (y = eˣ is its own derivative).
 - A number that decides the answer is compared as it is printed. An interval end that
   rounds to 0 cannot be called above or below zero: draw again.
+- A multiple of π has the π on top: 25π/2 (`pi_str()`). "25/2π" reads as 25 over 2π.
+- What an explanation says is equal must be equal, or correctly rounded at the precision
+  printed. 446.4 is not "= 446" (write ≈), a half rounds up (212.5 to 213), a fall has its
+  minus sign or the word "decrease", and an equation is printed with the signs it has.
 - "Which exceeds the other by the most" needs something that exceeds: draw again when no
   difference is positive.
 - When the answer is a probability, every option lies between 0 and 1 (`prob=True` in
@@ -413,10 +417,10 @@ python3 tools/generate_content.py --exam <id>       # after: rm -rf content/exam
 python3 tools/generate_content.py                   # before release: every exam; nothing else may change
 python3 tools/validate_content.py --exam <id>       # must print "all content checks passed"
 python3 tools/build_bundle.py --bump                # once per release; see below
-python3 tools/audit/automated_checks.py --exam <id> # answer keys recomputed
+python3 tools/audit/automated_checks.py --strict    # answer keys and explanations recomputed, every exam (CI gate)
 python3 tools/audit/quality_report.py --exam <id> --tells   # position, length, rank, tier forms
 python3 tools/audit/borrowed.py <id> ...            # wrong choices that are another question's answer
-python3 -m unittest discover -s tools/tests -t .    # thresholds for all of the above
+python3 tools/dev/run_tests.py                      # thresholds for all of the above
 dart format --output=none --set-exit-if-changed . && dart analyze lib test integration_test
 ```
 

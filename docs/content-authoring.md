@@ -22,9 +22,10 @@ content/exams/<exam>/  ──generate──▶  (lessons + questions JSON + mani
 ```bash
 python tools/generate_content.py              # (re)generate every exam (sat + act)
 python tools/generate_content.py --exam act   # one exam
-python -m unittest discover -s tools/tests -t .   # tooling + generator unit tests
+python tools/dev/run_tests.py                 # tooling + generator unit tests, one process per core
 python tools/validate_content.py              # schema + referential + duplicate + variety checks
 python tools/build_bundle.py --bump           # write the bundles + exams.json, bumping content_version
+python tools/audit/automated_checks.py --strict   # answer keys and explanations worked out again
 ```
 
 **Content versions.** Each exam's `content_version` (exam.yaml) must change
@@ -36,8 +37,8 @@ CI runs it without `--bump`, so a forgotten bump fails CI. The version and a sho
 fingerprint show in the app under **Settings → Content version** and on **About**.
 Commit the lock files with the content.
 
-CI runs the tooling tests, the validator for every exam, and fails if a committed
-bundle is stale (see `.github/workflows/ci.yml`). Always run **validate →
+CI runs the tooling tests, the validator and the answer-key audit for every exam, and
+fails if a committed bundle is stale (see `.github/workflows/ci.yml`). Always run **validate →
 build_bundle** before committing content changes, and re-run `flutter test` (it
 parses the real bundles).
 
@@ -95,6 +96,14 @@ track), then regenerate. New families need a unit test in `tools/tests/` — the
 ### Checking quality
 
 The full list of rules and the checklist to run is in [question-rules.md](question-rules.md).
+
+`python tools/audit/automated_checks.py --strict` reads the built bundles of every enabled
+exam and works out again what can be worked out: the key from the stem, each equality an
+explanation or a rationale states, and each equation it solves (`tools/audit/claims.py` lists
+the notation it reads). It is a CI gate. An alarm is an error in the question until shown
+otherwise; if the text is right and the notation is new, teach the reader that notation and
+add the form, with a wrong figure in it, to `tools/tests/test_audit_claims.py`. The table it
+prints counts the equality signs and the claims it could check: a fall means it has gone blind.
 
 `python tools/audit/quality_report.py` reads the built bundles and prints, per exam, the
 share of right answers in each position, how often the right answer is the longest or

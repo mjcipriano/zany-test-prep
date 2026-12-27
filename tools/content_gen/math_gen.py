@@ -28,7 +28,7 @@ import statistics as _stats
 from fractions import Fraction
 
 from . import util
-from .util import mc, spr, num_str, shuffle_with_correct, pad_numeric_distractors
+from .util import mc, spr, num_str, pi_str, shuffle_with_correct, pad_numeric_distractors
 
 
 # --------------------------------------------------------------------------- #
@@ -282,13 +282,13 @@ def _pi_distractors(correct_coef, specs, n=None):
     for coef, rat in specs:
         if coef not in seen and coef > 0:
             seen.add(coef)
-            out.append((f"{num_str(coef)}π", rat))
+            out.append((pi_str(coef), rat))
     k = 1
     while len(out) < n:
         for c in (correct_coef + k, correct_coef - k):
             if c > 0 and c not in seen:
                 seen.add(c)
-                out.append((f"{num_str(c)}π", "Recheck the formula and recompute."))
+                out.append((pi_str(c), "Recheck the formula and recompute."))
                 if len(out) == n:
                     break
         k += 1
@@ -6141,7 +6141,7 @@ def pb_geometric(rng, d):
             prompt = f"A semicircle of radius {r} is drawn inside a rectangle that is {2 * r} by {r}, with its diameter along the longer side. If a point is chosen at random in the rectangle, what is the probability that it lies inside the semicircle, in terms of π?"
             correct = "π/4"
             ds = [("π/2", "The semicircle's area is ½πr² and the rectangle's is 2r², giving π/4."), ("1/2", "The semicircle's area involves π."), ("π/8", "The rectangle's area is 2r², not 4r²."), ("2/π", "That is the inverse-type ratio for a square in a circle.")]
-            expl = f"Semicircle area ½π·{r}² = {num_str(Fraction(r * r, 2))}π; rectangle area {2 * r}·{r} = {2 * r * r}; ratio = π/4."
+            expl = f"Semicircle area ½π·{r}² = {pi_str(Fraction(r * r, 2))}; rectangle area {2 * r}·{r} = {2 * r * r}; ratio = π/4."
         return _text_mc(rng, prompt, correct, ds, subskill="simple_probability", explanation=expl, tags=["probability", "geometric"], est=90, verify=f"{kind} {correct}")
     return _numeric_mc(rng, prompt, val, ds, subskill="simple_probability", explanation=expl, tags=["probability", "geometric"], est=75 if d == "easy" else 90, verify=f"P={num_str(val)}")
 
@@ -6208,10 +6208,10 @@ def av_inscribed(rng, d):
         w, h = rng.choice([4, 6, 8, 10, 12, 14, 16, 20]), rng.randint(3, 15)
         r = w // 2
         prompt = f"A figure consists of a rectangle {w} by {h} with a semicircle attached along one of its sides of length {w}. What is the total area of the figure, in terms of π?"
-        correct = f"{w * h} + {Fraction(r * r, 2)}π" if (r * r) % 2 else f"{w * h} + {r * r // 2}π"
         half = Fraction(r * r, 2)
-        ds = [(f"{w * h} + {r * r}π", "A semicircle has half the area of a full circle."), (f"{w * h} + {num_str(Fraction(w * w, 2))}π", "The radius is half of {0}, i.e. {1}.".format(w, r)), (f"{w * h} + {num_str(Fraction(r, 2))}π", "The semicircle's area is ½πr², not ½πr."), (f"{2 * (w + h)} + {num_str(half)}π", "Add areas, not perimeters.")]
-        expl = f"Rectangle area {w}·{h} = {w * h}; semicircle radius {r}, area ½π·{r}² = {num_str(half)}π; total {correct}."
+        correct = f"{w * h} + {pi_str(half)}"
+        ds = [(f"{w * h} + {r * r}π", "A semicircle has half the area of a full circle."), (f"{w * h} + {pi_str(Fraction(w * w, 2))}", "The radius is half of {0}, i.e. {1}.".format(w, r)), (f"{w * h} + {pi_str(Fraction(r, 2))}", "The semicircle's area is ½πr², not ½πr."), (f"{2 * (w + h)} + {pi_str(half)}", "Add areas, not perimeters.")]
+        expl = f"Rectangle area {w}·{h} = {w * h}; semicircle radius {r}, area ½π·{r}² = {pi_str(half)}; total {correct}."
     return _text_mc(rng, prompt, correct, ds, subskill="area", explanation=expl, tags=["geometry", "area", "inscribed"], est=90 if d != "easy" else 80, verify=correct)
 
 
@@ -6369,7 +6369,7 @@ def ci_ring(rng, d):
         theta = 360 // k
         coef = Fraction(R * R - r * r, k)
         prompt = f"Two concentric circles have radii {r} and {R}. A {theta}° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?"
-        correct = f"{num_str(coef)}π"
+        correct = pi_str(coef)
         ds = _pi_distractors(coef, [(R * R - r * r, "Take the fraction {0}/360 = 1/{1} of the ring.".format(theta, k)), (Fraction(R * R, k), "Subtract the inner circle's part."), (Fraction((R - r) ** 2, k), "Square each radius before subtracting."), (Fraction(R * R - r * r, 2 * k), "The fraction is 1/{0}, not 1/{1}.".format(k, 2 * k))])
         expl = f"Ring area ({R * R} − {r * r})π = {R * R - r * r}π; a {theta}° sector is 1/{k} of it: {correct}."
     else:
@@ -6377,9 +6377,9 @@ def ci_ring(rng, d):
                              f"In a circle of radius {R}, a 90° sector is drawn and the triangle formed by the two radii and the chord is shaded. What is the area of the part of the sector that is NOT shaded, in terms of π?"])
         coef = Fraction(R * R, 4)
         tri = Fraction(R * R, 2)
-        correct = f"{num_str(coef)}π − {num_str(tri)}"
-        ds = [(f"{num_str(coef)}π − {R * R}", "The triangle's area is ½·R·R, not R²."), (f"{R * R}π − {num_str(tri)}", "A quarter circle has area ¼πR²."), (f"{num_str(tri)} − {num_str(coef)}π", "Subtract the triangle from the sector, not the reverse."), (f"{num_str(Fraction(R, 2))}π − {num_str(tri)}", "The sector's area uses R², not R.")]
-        expl = f"Quarter circle ¼π·{R}² = {num_str(coef)}π; triangle ½·{R}·{R} = {num_str(tri)}; region = {correct}."
+        correct = f"{pi_str(coef)} − {num_str(tri)}"
+        ds = [(f"{pi_str(coef)} − {R * R}", "The triangle's area is ½·R·R, not R²."), (f"{R * R}π − {num_str(tri)}", "A quarter circle has area ¼πR²."), (f"{num_str(tri)} − {pi_str(coef)}", "Subtract the triangle from the sector, not the reverse."), (f"{pi_str(Fraction(R, 2))} − {num_str(tri)}", "The sector's area uses R², not R.")]
+        expl = f"Quarter circle ¼π·{R}² = {pi_str(coef)}; triangle ½·{R}·{R} = {num_str(tri)}; region = {correct}."
         return _text_mc(rng, prompt, correct, ds, subskill="arc_sector", explanation=expl, tags=["geometry", "circle", "segment"], est=100, verify=correct)
     return _text_mc(rng, prompt, correct, ds, subskill="circumference_area", explanation=expl, tags=["geometry", "circle", "ring"], est=85, verify=correct)
 
