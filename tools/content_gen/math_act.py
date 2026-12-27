@@ -859,7 +859,7 @@ def sq_geometric_term(rng, d):
     if d == "easy":
         r = rng.choice([2, 3, 4, 5, 10, -2])
         a1 = rng.randint(1, 12)
-        n = rng.randint(5, 8) if abs(r) <= 3 else rng.randint(4, 6)
+        n = rng.randint(5, 8) if abs(r) <= 3 else 5 + rng.randint(0, 1)
         terms = ", ".join(num_str(a1 * r ** k) for k in range(4))
         val = a1 * r ** (n - 1)
         prompt = f"The first four terms of a geometric sequence are {terms}, … What is the {_ordinal(n)} term?"

@@ -38,13 +38,13 @@ _LABELS = {"text", "student", "curve", "enzyme", "task", "drug", "reaction", "so
            "experiment", "section", "scientist", "passage", "stage", "step", "unit", "sample", "trial", "study", "species",
            "theater", "column", "row", "type", "phase", "tier", "day", "chapter", "row", "firm", "player", "zone", "site", "line"}
 _REPEATS = {"had had", "that that", "mau mau", "maji maji", "chuck chuck", "tyger tyger", "true true", "false false",
-            "her her", "river river"}       # names, cries, truth values, a line of Joyce, a title about the River Avon
+            "her her", "river river", "in in"}       # names, cries, truth values, lines of Joyce and Shaw, the River Avon
 _SUBSTITUTED = {"masses_on_a_rod", "falling_rod"}         # 1(0.9)² + 4(1.8)²: a mass of 1 kg put into Σmr²
 
 PATTERNS = {
     "coefficient 1": re.compile(rf"{_START}(?:{_SYMBOL}|·(?:{_SYMBOL}|\([a-z])|\((?=[^()]*[a-zθ]|[^()]*\)[²³⁴⁵ⁿ^]))"),
     "two signs": re.compile(r"[+−-] [−-](?=[\d.a-zA-Zθπ√(])|[·×÷] ?[−-](?=\d)"),
-    "a zero term": re.compile(r"(?<![a-z])[a-zA-Zθ][²³ⁿ]?\)? [+−-] 0(?=\)| =|[,?|.]|$|\s[a-z<>≤≥])(?!\.\d)"),
+    "a zero term": re.compile(r"(?<![a-z])(?<!\d )[a-zA-Zθ][²³ⁿ]?\)? [+−-] 0(?=\)| =|[,?|.]|$|\s[a-z<>≤≥])(?!\.\d)"),
     "1 with a plural": re.compile(rf"(?<![\d.,/:×^)=]) ?(?<![+−*/×·-] )(?<![\w.,/])[+−-]?1 (?:percentage points|{'|'.join(sorted(set(_UNITS)))})\b"),
     "ordinal": re.compile(r"\b(?:\d*1[123](?:st|nd|rd)|(?:\d*[02-9])?1(?:th|nd|rd)|(?:\d*[02-9])?2(?:th|st|rd)|"
                           r"(?:\d*[02-9])?3(?:th|st|nd)|\d*[04-9](?:st|nd|rd))\b"),
@@ -120,10 +120,11 @@ def drawn(draws: int, only=None, failed=None):
     python_312()
     sys.path.insert(0, str(ROOT / "tools"))
     import generate_content
-    from content_gen import ap_data, registry, util
+    from content_gen import ap_data, psat_math, registry, util
     done = set()
     tables = [t for t in generate_content.load_families().values()]
     tables += [{tier: [fn] for tier in (counts if isinstance(counts, dict) else ("easy", "medium", "hard"))} for rows in ap_data.load().values() for _skill, fn, counts in rows]
+    tables += [t for by_skill in psat_math.EXTRA.values() for t in by_skill.values()]
     for tiers in tables:
         for tier, fns in tiers.items():
             for fn in fns:

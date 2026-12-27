@@ -27,6 +27,9 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   the right answer for one function (y = eˣ is its own derivative).
 - A number that decides the answer is compared as it is printed. An interval end that
   rounds to 0 cannot be called above or below zero: draw again.
+- A number put into a sentence or a formula reads as a person would write it: x, not 1x;
+  3 − 4, not 3 + −4; x, not x + 0; 1 year; the 23rd term. The helpers are in `util.py`
+  (`term`, `joined`, `factor`, `count`, `ordinal`), and `tools/audit/text_faults.py` counts the slips.
 - A multiple of π has the π on top: 25π/2 (`util.term()`). "25/2π" reads as 25 over 2π.
 - What an explanation says is equal must be equal, or correctly rounded at the precision
   printed. 446.4 is not "= 446" (write ≈), a half rounds up (212.5 to 213), a fall has its

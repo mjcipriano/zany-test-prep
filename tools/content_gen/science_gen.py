@@ -305,7 +305,7 @@ SCENARIOS = [
     _S(id="battery", title="Battery Voltage Over Time",
        summary="Voltage of a battery after several hours of powering a lamp.",
        x=("Time", "h"), xs=[0, 2, 4, 6, 8, 10],
-       x_desc="the time the lamp had been on", x_short="time",
+       x_desc="the time the lamp had been lit", x_short="time",
        y=("Voltage", "V"), y_desc="the voltage of the battery", y_short="voltage",
        shape="dec", dec=2,
        params=lambda r: {"V0": r.uniform(1.50, 1.62), "a": r.uniform(0.015, 0.03),

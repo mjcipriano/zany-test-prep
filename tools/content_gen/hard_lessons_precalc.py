@@ -203,8 +203,8 @@ HARD = {
                      "4. Two steps on: 48 + 2(14) = 76, and 48·2² = 192.",
                      "5. The difference is 192 − 76 = 116.",
                      "Check: 6, 12, 24, 48 and 6, 20, 34, 48 both work.")),
-        screen("Same change or same factor per step?",
-               "When a table skips values of n, work with one step, not with one row. Divide each change by its number of steps. "
+        screen("A table that skips values of n",
+               "Work with one step, not with one row. Divide each change by its number of steps. "
                "If the results are equal, the sequence is arithmetic. If not, divide the terms and take the root for the number of "
                "steps. If those are equal, it is geometric.",
                ["In a geometric sequence the changes are multiplied by r too: 6, 18, 54 gives changes of 12 and 36.",

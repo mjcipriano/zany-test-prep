@@ -2463,7 +2463,7 @@ def rational_parameters(rng, d):
         N = c * o
         return val(rng, f"For what value of k does the graph of f(x) = (x² + kx {sg(N)})/({xm(c)}) have a hole, and no vertical asymptote?", k,
                    [(c + o, "Check the sign: put the zero of the denominator into the numerator."), (o, "That is the other zero of the numerator."), (-o, "Set the whole numerator equal to 0 at the zero of the denominator."), (-c, "The constant term also counts."), (N, "That is the constant term."), (c - o, "The coefficient of x is the opposite of the sum of the zeros, not their difference."), (F(N, c * c) if N % (c * c) == 0 and F(N, c * c) != k else o - c, "The coefficient of x is the opposite of the sum of the zeros, not their difference.")],
-                   f"The denominator is 0 at x = {n_(c)}, so the numerator must be 0 there too: {c * c} + {par(c)}k {sg(N)} = 0. This gives k = {n_(k)}, and f(x) = {xm(o)} for x ≠ {n_(c)}.")
+                   f"The denominator is 0 at x = {n_(c)}, so the numerator must be 0 there too: {joined(c * c, coef(c, 'k'), m(N))} = 0. This gives k = {n_(k)}, and f(x) = {xm(o)} for x ≠ {n_(c)}.")
     a, c = nz(rng, -5, 6), nz(rng, -5, 6)
     b = nz(rng, -9, 9)
     if kind == "nosol":

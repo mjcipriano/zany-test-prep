@@ -226,16 +226,16 @@ def sn_is_a_term(rng, d):
             q = F(val + o - a, s)
             wrong.append((val + o, f"{val + o} = {a} + {s}n gives n = {_n(q)}, which is not a whole number."))
         return text(rng, f"A sequence is given by aₙ = {a} + {s}n for whole numbers n. Which of these numbers is a term of the sequence?", _n(val), [(_n(v), note) for v, note in wrong],
-                    sub="sequence_as_function", tags=["sequences", "arithmetic", "domain"], est=75, why=f"{val} = {a} + {s}n gives {s}n = {val - a} and n = {at}, a whole number.")
+                    sub="sequence_as_function", tags=["sequences", "arithmetic", "domain"], est=75, why=f"{val} − {a} = {val - a} is {at} times {s}, so n = {at} gives {val}.")
     r, a = rng.choice([2, 2, 3]), rng.choice([3, 5, 7, 9, 11, 13] if rng.random() < 0.6 else [4, 5, 7, 8, 10])
     at = rng.randint(4, 8) if r == 2 else rng.randint(3, 5)
     val = a * r ** at
     power = lambda v: any(a * r ** k == v for k in range(20))
     pool = [a * (r ** at + o) for o in (-r, r, 2 * r, -1, 1)] + [r ** (at + j) * b for j in (0, 1, -1) for b in (a - 1, a + 1)] + [val + a * r * 2]
     pool = [v for v in dict.fromkeys(pool) if v > 0 and v != val and not power(v)]
-    wrong = [(v, f"{_n(v)}/{a} = {_n(F(v, a))}, which is not a power of {r}.") for v in rng.sample(pool, 3)]
+    wrong = [(v, f"{_n(v)} is not {a} times a whole number." if v % a else f"{_n(v)}/{a} = {_n(F(v, a))}, which is not a power of {r}.") for v in rng.sample(pool, 3)]
     return text(rng, f"A sequence is given by gₙ = {a}·{r}ⁿ for whole numbers n. Which of these numbers is a term of the sequence?", _n(val), [(_n(v), note) for v, note in wrong],
-                sub="sequence_as_function", tags=["sequences", "geometric", "domain"], est=75, why=f"{_n(val)}/{a} = {_n(F(val, a))} = {r}{sup(at)}, so {_n(val)} is the term for n = {at}.")
+                sub="sequence_as_function", tags=["sequences", "geometric", "domain"], est=75, why=f"{_n(val)}/{a} = {_n(F(val, a))} = {r}{sup(at)}, so n = {at} gives {_n(val)}.")
 
 
 _PERCENT = [  # what, unit in front, unit behind, its time steps, whether it grows, percents, smallest and largest start
@@ -310,9 +310,9 @@ def sn_between(rng, d):
     keys = [v for v in notes if F(v).denominator == 1 and v > 0]
     rng.shuffle(keys)
     wrong = _around(rng, val, {v: notes[v] for v in keys})
-    return text(rng, f"Three positive numbers are placed between {a} and {b} so that all five form an arithmetic sequence. Then three other positive numbers are placed between {a} and {b} so that all five form a geometric sequence. "
+    return text(rng, f"Three positive numbers are placed between {a} and {_n(b)} so that all five form an arithmetic sequence. Then three other positive numbers are placed between {a} and {_n(b)} so that all five form a geometric sequence. "
                      f"How much greater is the {name} of the three new numbers in the arithmetic sequence than in the geometric one?", _n(val), [(_n(v), note) for v, note in wrong], sub="arithmetic_and_geometric", tags=["sequences", "arithmetic", "geometric"], est=130,
-               why=f"There are four steps. Arithmetic: ({b} − {a})/4 = {_n(s)} per step, which gives {_n(a + s * ask)}. Geometric: r⁴ = {b}/{a} = {r ** 4}, so r = {r}, which gives {a * r ** ask}. The difference is {_n(val)}.")
+               why=f"There are four steps. Arithmetic: ({_n(b)} − {a})/4 = {_n(s)} per step, which gives {_n(a + s * ask)}. Geometric: r⁴ = {_n(b)}/{a} = {r ** 4}, so r = {r}, which gives {a * r ** ask}. The difference is {_n(val)}.")
 
 
 # ------------------------------------------------------------------ hard
