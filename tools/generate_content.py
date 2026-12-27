@@ -276,8 +276,9 @@ class Builder:
         return level
 
     def count_in_scope(self, spec: SkillSpec, level: str) -> int:
+        """Families with options that the test has at a level."""
         fns = registry.families_for(self.families, spec.family_key, level)
-        return sum(self.plan.in_scope(registry.family_name(fn), level) for fn in fns)
+        return sum(self.plan.in_scope(registry.family_name(fn), level) and not getattr(fn, "sat_only", False) for fn in fns)
 
     def body_for(self, spec: SkillSpec, diff: str, domain: str, index: int):
         if spec.kind == "family":

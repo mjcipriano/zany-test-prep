@@ -113,7 +113,8 @@ class ExamPlan:
     left_out: Optional[re.Pattern] = None
 
     def in_scope(self, family: str, level: str) -> bool:
-        return level[0] not in self.out_of_scope.get(family, "")
+        """Whether the test has this family at this level ("ty_" marks the typed form of another)."""
+        return level[0] not in self.out_of_scope.get(family.removeprefix("ty_"), "")
 
     def level(self, tier: str, index: int) -> str:
         """The level at which question ``index`` of a ``tier`` lesson is generated."""

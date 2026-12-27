@@ -232,12 +232,14 @@ class SampleFamilyTests(unittest.TestCase):
         util.set_option_count(4)
         rng, seen = random.Random(11), collections.Counter()
         for tier in ("easy", "medium", "hard"):
-            for fn in (psat_math.ps_count, psat_math.ps_mean):
+            for fn in (psat_math.ps_count, psat_math.ps_mean, psat_math.ps_gridin):
+                if fn is psat_math.ps_gridin and tier == "easy":
+                    continue
                 rank = collections.Counter()
                 for _ in range(300):
                     body = fn(rng, tier)
                     n = [number(v) for v in re.findall(r"\d[\d,]*(?:\.\d+)?", body["prompt"])]
-                    if fn is psat_math.ps_count:
+                    if "mean" not in body["prompt"] and "total" not in body["prompt"]:
                         want = {"easy": lambda: n[2] * n[1] / n[0], "medium": lambda: (n[0] - n[2] - n[3]) * n[1] / n[0],
                                 "hard": lambda: n[1] * n[0] / n[2]}[tier]()
                     else:
@@ -248,16 +250,19 @@ class SampleFamilyTests(unittest.TestCase):
                     if body.get("choices"):
                         values = [number(c["text"]) for c in body["choices"]]
                         self.assertTrue(all(v > 0 for v in values), body["prompt"])
-                        if fn is psat_math.ps_count:
+                        if fn is psat_math.ps_count:           # no more than there are
                             whole = {"easy": 2, "medium": 1, "hard": 0}[tier]
                             self.assertLessEqual(max(values), n[whole], body["prompt"])
                         if tier != "hard":            # "about how many": nothing else is about right
                             self.assertTrue(all(v == want or abs(v / want - 1) > 0.14 for v in values), (body["prompt"], values))
                         rank[sum(v < want for v in values)] += 1
                     seen[tier, body["question_type"]] += 1
+                    self.assertEqual("choices" in body, fn is not psat_math.ps_gridin)
+                if fn is psat_math.ps_gridin:
+                    continue
                 self.assertGreaterEqual(len(rank), 3, (tier, fn.__name__, rank))
                 self.assertLess(max(rank.values()) / sum(rank.values()), 0.6, (tier, fn.__name__, rank))
-        self.assertGreater(seen["hard", "student_produced"], 100)
+        self.assertEqual((seen["medium", "student_produced"], seen["hard", "student_produced"]), (300, 300))
 
 
 class CardTests(unittest.TestCase):

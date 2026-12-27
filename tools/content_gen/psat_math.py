@@ -47,7 +47,7 @@ def _ask(rng, prompt, right, wrong, *, fmt, why, apart=0.15, most=None):
 
 
 @retrying
-def ps_count(rng, d):
+def ps_count(rng, d, typed=False):
     """From a count in a random sample to a count in the population."""
     if d == "medium":
         place, who, what, does = rng.choice(_CHOICES)
@@ -57,13 +57,15 @@ def ps_count(rng, d):
         val = c * k
         if len({a, b, c}) < 3:
             raise Degenerate("two answers equally common")
+        why = f"In the sample, {n} − {a} − {b} = {c} {does[2]}. The population is {k} times the sample, so about {c} × {k} = {val:,}."
         prompt = (f"In a random sample of {n} of the {n * k:,} {who} of {place}, {a} {does[0]}, {b} {does[1]}, and the rest "
                   f"{does[2]}. Based on the sample, about how many of all the {who} {does[2]}?")
+        if typed:
+            return spr(prompt, val, subskill="sample_estimates", explanation=why, tags=["statistics", "sample"])
         return _ask(rng, prompt, val,
                    [(c, "That is the count in the sample; scale it up to the population."), (a * k, f"That is the estimate for those who {does[0]}."),
                     (b * k, f"That is the estimate for those who {does[1]}."), ((a + b) * k, "That is the estimate for the first two groups together.")],
-                   fmt=commas, most=n * k,
-                   why=f"In the sample, {n} − {a} − {b} = {c} {does[2]}. The population is {k} times the sample, so about {c} × {k} = {val:,}.")
+                   fmt=commas, most=n * k, why=why)
     place, who, does = rng.choice(_GROUPS)
     n = rng.choice([40, 50, 80, 120, 150, 200])
     k = rng.choice([v for v in range(8, n - 7) if (d == "hard" or v * 20 % n == 0) and v * 2 != n])
@@ -80,7 +82,7 @@ def ps_count(rng, d):
     prompt = (f"A random sample of {n} {who} was used to estimate that about {val:,} of the {N:,} {who} of {place} {does}. "
               f"How many of the {who} in the sample {does}?")
     why = f"The population is {N:,} ÷ {n} = {times} times the sample, so {val:,} ÷ {times} = {k} in the sample."
-    if rng.random() < 0.4:
+    if typed:
         return spr(prompt, k, subskill="sample_estimates", explanation=why, tags=["statistics", "sample"])
     return _ask(rng, prompt, k,
                [(n - k, "That is how many in the sample do not."), (F(val, n), "Divide the estimate by how many times larger the population is, not by the size of the sample."),
@@ -89,7 +91,7 @@ def ps_count(rng, d):
 
 
 @retrying
-def ps_mean(rng, d):
+def ps_mean(rng, d, typed=False):
     """From the mean of a random sample to a total or a mean of the population."""
     things, one, unit, (lo, hi) = rng.choice(_THINGS)
     if d == "hard":
@@ -102,7 +104,7 @@ def ps_mean(rng, d):
                   f"the other {n2} had a mean of {m2} {unit}. Based on both samples together, what is the best estimate of the mean "
                   f"for the shipment, in {unit}?")
         why = f"The samples hold {n1} × {m1} + {n2} × {m2} = {n1 * m1 + n2 * m2} {unit} in {n1 + n2}, a mean of {float(mean):g}."
-        if rng.random() < 0.4:
+        if typed:
             return spr(prompt, float(mean), subskill="sample_estimates", explanation=why, tags=["statistics", "sample"])
         return _ask(rng, prompt, mean,
                    [(F(m1 + m2, 2), "The samples differ in size, so the larger one counts for more."),
@@ -126,8 +128,19 @@ def ps_mean(rng, d):
                why=f"The mean is {n * mean:,} ÷ {n} = {mean} {unit}, and {N:,} × {mean} = {val:,}.")
 
 
+def ps_gridin(rng, d):
+    """The same questions with the answer typed in, from medium up: a count, or a mean."""
+    if d == "hard" and rng.random() < 0.5:
+        return ps_mean(rng, d, typed=True)
+    return ps_count(rng, d, typed=True)
+
+
+ps_gridin.sat_only = True          # a typed answer, as the mark is used in math_gen
+
+
 # exam -> skill -> level -> families added to those of the skill
 EXTRA = {
-    "psat": {"statistics": {level: [ps_count, ps_mean] for level in ("easy", "medium", "hard")}},
+    "psat": {"statistics": {"easy": [ps_count, ps_mean], "medium": [ps_count, ps_mean, ps_gridin],
+                            "hard": [ps_count, ps_mean, ps_gridin]}},
     "psat89": {"quadratics": {"easy": [ne_system], "medium": [ne_system]}},
 }
