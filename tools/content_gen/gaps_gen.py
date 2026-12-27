@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from .ap_core import F, coef, m, nz, num, pick, poly, sg, table_of, text
 from .rw_gen import by_length
+from .util import count, factor, plugged, shifted
 
 
 # --------------------------------------------------------------------------- #
@@ -26,20 +27,20 @@ def ne_rational(rng, d):
         q = nz(rng, -6, 6)
         a = c * q
         val = b + q
-        return num(rng, f"What value of x satisfies {m(a)}/(x {sg(-b)}) = {m(c)}?", val,
+        return num(rng, f"What value of x satisfies {m(a)}/{factor(-b)} = {m(c)}?", val,
                    [(b - q, "Multiply both sides by the denominator, then solve; check the sign."), (q, "Add the shift back: x − b equals the quotient."),
                     (b, "That value makes the denominator zero."), (a * c + b, "Divide by c; do not multiply.")],
                    sub="rational_equations", tags=["rational-equation"],
-                   why=f"x {sg(-b)} = ({m(a)})/({m(c)}) = {m(q)}, so x = {m(val)}.")
+                   why=f"{shifted(-b)} = ({m(a)})/({m(c)}) = {m(q)}, so x = {m(val)}.")
     if d == "medium":
         c = rng.choice([2, 3, 4, -2, -3])
         x = rng.choice([v for v in range(-8, 9) if v != b])
         a = c * (x - b) - x
-        return num(rng, f"What value of x satisfies (x {sg(a)}) / (x {sg(-b)}) = {m(c)}?", x,
+        return num(rng, f"What value of x satisfies {factor(a)} / {factor(-b)} = {m(c)}?", x,
                    [(b, "That value makes the denominator zero."), (-x if x else 1, "Check the signs when collecting terms."),
                     (F(a + c * b, c + 1) if c != -1 else x + 2, "Subtract x from cx when collecting terms."), (a - c * b, "Divide by the coefficient of x.")],
                    sub="rational_equations", tags=["rational-equation"],
-                   why=f"x {sg(a)} = {m(c)}(x {sg(-b)}) gives {m(c - 1)}x = {m(a + c * b)}, so x = {m(x)}.")
+                   why=f"{shifted(a)} = {coef(c, f'({shifted(-b)})')} gives {coef(c - 1, 'x')} = {m(a + c * b)}{'' if c == 2 else f', so x = {m(x)}'}.")
     a = rng.choice([v for v in range(2, 8)])
     r = rng.choice([v for v in range(-6, 7) if v not in (a, 0)])
     # x²/(x − a) = (px + q)/(x − a) with roots a (extraneous) and r
@@ -57,10 +58,10 @@ def ne_radical(rng, d):
     if d == "easy":
         b, a = rng.randint(2, 9), nz(rng, -9, 12)
         val = b * b - a
-        return num(rng, f"What value of x satisfies √(x {sg(a)}) = {b}?", val,
+        return num(rng, f"What value of x satisfies √{factor(a)} = {b}?", val,
                    [(b - a, "Square both sides first."), (b * b + a, "Subtract the constant after squaring."), (b * b, "Undo the constant inside the radical."),
                     (2 * b - a, "Squaring is not doubling.")],
-                   sub="radical_equations", tags=["radical-equation"], why=f"Squaring gives x {sg(a)} = {b * b}, so x = {m(val)}.")
+                   sub="radical_equations", tags=["radical-equation"], why=f"Squaring gives {shifted(a)} = {b * b}, so x = {m(val)}.")
     # √(x + k) = x − c with roots r (valid, r ≥ c) and s (extraneous, s < c)
     c = rng.randint(1, 5)
     # r is at least two above c. One above would make s = c, and x = c is a real
@@ -70,13 +71,13 @@ def ne_radical(rng, d):
     s = 2 * c + 1 - r
     k = (r - c) ** 2 - r
     if d == "medium":
-        return num(rng, f"What is the solution of √(x {sg(k)}) = x − {c}?", r,
+        return num(rng, f"What is the solution of √{factor(k)} = x − {c}?", r,
                    [(s, "Check this value in the original equation: the right side would be negative."), (c, "Square both sides and solve the quadratic."),
                     (r + s, "That is the sum of the candidates; only one checks."), (r * s if r * s not in (r, s) else r + 2, "Solve by factoring, then check each candidate.")],
                    sub="radical_equations", tags=["radical-equation", "extraneous"],
-                   why=f"Squaring gives x² − {2 * c + 1}x {sg(c * c - k)} = 0, with candidates {m(s)} and {r}. Only x = {r} "
+                   why=f"Squaring gives {poly([1, -(2 * c + 1), c * c - k])} = 0, with candidates {m(s)} and {r}. Only x = {r} "
                        f"makes the right side non-negative and satisfies the original equation.")
-    return text(rng, f"How many real solutions does √(x {sg(k)}) = x − {c} have?", "Exactly one",
+    return text(rng, f"How many real solutions does √{factor(k)} = x − {c} have?", "Exactly one",
                 [("None", "One of the candidates from squaring does check."), ("Exactly two", "One candidate is extraneous: it makes x − c negative."),
                  ("Exactly three", "Squaring produces a quadratic, which has at most two roots."), ("Infinitely many", "The equation reduces to a quadratic.")],
                 sub="radical_equations", tags=["radical-equation", "extraneous"],
@@ -96,14 +97,14 @@ def ne_system(rng, d):
                     [(f"{m(-r2)} and {m(-r1)}", "Solve each factor for x; mind the signs."), (f"{m(r1)} only", "The quadratic has two roots."),
                      (f"{m(r1 + r2)} and {m(r1 * r2)}", "Those are the sum and product of the roots."), (f"{m(r1 + 1)} and {m(r2 + 1)}", "Set the two expressions equal and factor.")],
                     sub="nonlinear_systems", tags=["systems", "quadratic"],
-                    why=f"Setting them equal gives x² {sg(-(r1 + r2))}x {sg(r1 * r2)} = 0, so x = {m(r1)} or x = {m(r2)}.")
+                    why=f"Setting them equal gives {poly([1, -(r1 + r2), r1 * r2])} = 0, so x = {m(r1)} or x = {m(r2)}.")
     if d == "medium":
         y = mm * r2 + k
         return num(rng, f"The system y = {quad} and y = {line} has two solutions (x, y). What is the value of y "
                         f"at the solution with the greater x-value?", y,
                    [(mm * r1 + k, "That is y at the solution with the smaller x-value."), (r2, "That is the x-coordinate."), (r1 * r2, "Substitute the x-value into either equation.")],
                    sub="nonlinear_systems", tags=["systems", "quadratic"],
-                   why=f"The x-values are {m(r1)} and {m(r2)}; at x = {m(r2)}, y = {m(mm)}({m(r2)}) {sg(k)} = {m(y)}.")
+                   why=f"The x-values are {m(r1)} and {m(r2)}; at x = {m(r2)}, y = {plugged([mm, k], r2)} = {m(y)}.")
     mm = nz(rng, -4, 4) * 2
     val = F(-mm * mm, 4)
     return num(rng, f"For what value of k does the line y = {coef(mm, 'x')} + k intersect the parabola y = x² at "
@@ -125,7 +126,7 @@ def ne_expressions(rng, d):
                  (f"x − {a * a}", "Factor the numerator before canceling."),
                  (f"x² {sg(a)}", "The numerator's degree drops by one after canceling."), (f"x {sg(a * a)}", "Use a, not a²."),
                  ("x", "Only the common factor cancels; the constant in the other factor stays."),
-                 (f"{abs(a)}x", "The remaining factor is a sum or difference, not a product.")]
+                 *([(f"{abs(a)}x", "The remaining factor is a sum or difference, not a product.")] if abs(a) > 1 else [])]
         return text(rng, f"Which expression is equivalent to (x² − {a * a}) / (x {sg(-a)}) for x ≠ {m(a)}?", right,
                     by_length(rng, right, [], wrong), sub=sub, tags=tags,
                     why=f"x² − {a * a} = (x {sg(-a)})(x {sg(a)}); canceling leaves x {sg(a)}.")
@@ -418,13 +419,13 @@ def mv_product(rng, d):
     """Matrix products and dimensions."""
     if d == "easy":
         r, c, c2 = rng.randint(1, 4), rng.randint(1, 4), rng.randint(1, 4)
-        return text(rng, f"Matrix A has {r} rows and {c} columns, and matrix B has {c} rows and {c2} columns. What "
+        return text(rng, f"Matrix A has {count(r, 'rows')} and {count(c, 'columns')}, and matrix B has {count(c, 'rows')} and {count(c2, 'columns')}. What "
                          f"are the dimensions of the product AB?", f"{r} × {c2}",
                     [(f"{c} × {c}", "The inner dimensions match and disappear."), (f"{c2} × {r}", "Rows come from A and columns from B."),
                      (f"{r * c} × {c * c2}", "Dimensions are not multiplied."), ("The product is not defined", "A's columns equal B's rows, so the product exists."),
                      (f"{r + c} × {c + c2}", "Dimensions are not added.")],
                     sub="matrix_products", tags=["matrices", "dimensions"],
-                    why=f"An {r} × {c} matrix times a {c} × {c2} matrix is {r} × {c2}.")
+                    why=f"A {r} × {c} matrix times a {c} × {c2} matrix is {r} × {c2}.")
     A = [[rng.randint(-4, 6) for _ in range(2)] for _ in range(2)]
     B = [[rng.randint(-4, 6) for _ in range(2)] for _ in range(2)]
     i, j = rng.randrange(2), rng.randrange(2)

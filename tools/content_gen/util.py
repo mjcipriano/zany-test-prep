@@ -59,13 +59,102 @@ def pad_numeric_distractors(rng, correct, distractors, n, fmt=None):
     return out
 
 
-_A_BEFORE_VOWEL_NUMBER = re.compile(r"\b([Aa]) (?=(?:8\d{0,2}|8,\d{3}|11|18)(?:\.\d+)?(?:[-%\s]|$))")
+_A_BEFORE_VOWEL_NUMBER = re.compile(r"\b([Aa]) (?=(?:8\d{0,2}|8,\d{3}|11|18)(?:\.\d+)?(?:[-–%°\s]|$))")
 
 
 def a_an(text):
     """"a 8% tax" -> "an 8% tax": numbers read aloud with a vowel sound (8, 80-89,
     800-899, 8,000-8,999, 11, 18) take "an". Filled-in templates cannot know."""
     return _A_BEFORE_VOWEL_NUMBER.sub(r"\1n ", text) if isinstance(text, str) else text
+
+
+# --------------------------------------------------------------------------- #
+# Numbers in running text. A template that writes f"{a}x + {b}" prints "1x + −3" for
+# some draw; these write "x − 3". tools/audit/text_faults.py finds what slips through.
+# --------------------------------------------------------------------------- #
+def minus(x) -> str:
+    """A number with a typographic minus: minus(-3) -> '−3'."""
+    return num_str(x).replace("-", "−")
+
+
+def bracket(x) -> str:
+    """A number that follows an operator: '5', but '(−5)'."""
+    return f"({minus(x)})" if x < 0 else minus(x)
+
+
+def term(c, symbol) -> str:
+    """A coefficient and its symbol: '3x', 'x', '−x', '−2x', and '0' for none. A fraction
+    of π keeps the π on top, '25π/2': '25/2π' reads as 25 divided by 2π."""
+    if symbol == "π" and isinstance(c, Fraction) and c.denominator != 1:
+        return f"{term(c.numerator, symbol)}/{c.denominator}"
+    return "0" if c == 0 else {1: "", -1: "−"}.get(c, minus(c)) + symbol
+
+
+def joined(*terms) -> str:
+    """Signed terms put together, zeros left out: joined('28', '−24i', '0', 'x') -> '28 − 24i + x'."""
+    out = ""
+    for t in map(str, terms):
+        t = t.replace("-", "−", 1) if t.startswith("-") else t
+        if t == "0":
+            continue
+        out = t if not out else f"{out} − {t[1:]}" if t.startswith("−") else f"{out} + {t}"
+    return out or "0"
+
+
+def shifted(c, var="x") -> str:
+    """'x + 3', 'x − 3', and 'x' when nothing is added."""
+    return joined(var, minus(c))
+
+
+def factor(c, var="x") -> str:
+    """The factor 'x + 3' of a product: '(x + 3)', but 'x' when nothing is added."""
+    return f"({shifted(c, var)})" if c else var
+
+
+def factors(*cs, var="x") -> str:
+    """Several of them, a bare x in front: factors(3, 0, −2) -> 'x(x + 3)(x − 2)'."""
+    return "".join(factor(c, var) for c in sorted(cs, key=lambda c: c != 0))
+
+
+def plugged(coeffs, x) -> str:
+    """A polynomial with a number put in for its letter, coefficients from the highest power down:
+    plugged([1, -4, 7], -2) -> '(−2)² − 4(−2) + 7'. Zero terms are left out."""
+    top = len(coeffs) - 1
+    power = {0: "", 1: "", 2: "²", 3: "³", 4: "⁴", 5: "⁵"}
+    return joined(*(minus(c) if i == top else term(c, f"({minus(x)}){power[top - i]}") for i, c in enumerate(coeffs)))
+
+
+_SINGULAR = {"people": "person", "feet": "foot", "children": "child", "bacteria": "bacterium", "mice": "mouse", "men": "man",
+             "women": "woman", "loaves": "loaf", "halves": "half", "inches": "inch", "boxes": "box", "bunches": "bunch",
+             "sandwiches": "sandwich", "classes": "class", "passes": "pass", "matches": "match", "tomatoes": "tomato",
+             "potatoes": "potato", "species": "species", "heads": "head"}
+
+
+def one(unit) -> str:
+    """The singular of a unit, first word only: 'liters per hour' -> 'liter per hour'."""
+    word, space, rest = unit.partition(" ")
+    if word in _SINGULAR:
+        word = _SINGULAR[word]
+    elif word.endswith("ies"):
+        word = word[:-3] + "y"
+    elif word.endswith("s") and not word.endswith("ss"):
+        word = word[:-1]
+    return word + space + rest
+
+
+def units(n, unit) -> str:
+    """The unit that goes with a number: 'liters', but 'liter' for 1, for −1 and for a fraction such as 1/2."""
+    return one(unit) if n in (1, -1) or isinstance(n, Fraction) and abs(n) < 1 and n else unit
+
+
+def count(n, unit) -> str:
+    """A number and its unit: '3 liters', '1 liter', '1 person'."""
+    return f"{minus(n)} {units(n, unit)}"
+
+
+def ordinal(n) -> str:
+    """'1st', '2nd', '11th', '23rd', '112th'."""
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
 def mc(prompt, options, correct_index, rationales, *, subskill, explanation,
@@ -89,7 +178,7 @@ def mc(prompt, options, correct_index, rationales, *, subskill, explanation,
         correct_index = keep.index(correct_index)
     choices = []
     for i, (text, rat) in enumerate(zip(options, rationales)):
-        choices.append({"id": LETTERS[i], "text": str(text), "rationale": a_an(rat)})
+        choices.append({"id": LETTERS[i], "text": a_an(str(text)), "rationale": a_an(rat)})
     body = {
         "question_type": qtype,
         "subskill": subskill,
@@ -160,16 +249,6 @@ def num_str(x):
     if isinstance(x, float) and x.is_integer():
         return str(int(x))
     return str(x)
-
-
-def pi_str(coef):
-    """A multiple of π with the π in the numerator: "25π/2". Written "25/2π" it
-    reads as 25 divided by 2π."""
-    coef = Fraction(coef)
-    n = {1: "", -1: "−"}.get(coef.numerator, str(coef.numerator).replace("-", "−"))
-    if coef == 0:
-        return "0"
-    return f"{n}π" if coef.denominator == 1 else f"{n}π/{coef.denominator}"
 
 
 def shuffle_with_correct(rng: random.Random, correct_text, distractor_pairs):

@@ -27,7 +27,7 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   the right answer for one function (y = eˣ is its own derivative).
 - A number that decides the answer is compared as it is printed. An interval end that
   rounds to 0 cannot be called above or below zero: draw again.
-- A multiple of π has the π on top: 25π/2 (`pi_str()`). "25/2π" reads as 25 over 2π.
+- A multiple of π has the π on top: 25π/2 (`util.term()`). "25/2π" reads as 25 over 2π.
 - What an explanation says is equal must be equal, or correctly rounded at the precision
   printed. 446.4 is not "= 446" (write ≈), a half rounds up (212.5 to 213), a fall has its
   minus sign or the word "decrease", and an equation is printed with the signs it has.
