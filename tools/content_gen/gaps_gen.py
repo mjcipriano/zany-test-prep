@@ -12,6 +12,7 @@ Text families bring four distractors so they work with the ACT's five choices.
 from __future__ import annotations
 
 from .ap_core import F, coef, m, nz, num, pick, poly, sg, table_of, text
+from .rw_gen import by_length
 
 
 # --------------------------------------------------------------------------- #
@@ -114,29 +115,47 @@ def ne_system(rng, d):
 
 
 def ne_expressions(rng, d):
-    """Equivalent rational expressions."""
+    """Equivalent rational expressions. The wrong answers come in shorter and longer forms
+    than the right one (rw_gen.by_length), so the right one is not picked by its size."""
     a, b = rng.sample([v for v in range(-7, 8) if v], 2)
+    sub, tags = "rational_expressions", ["rational-expression"]
     if d == "easy":
-        return text(rng, f"Which expression is equivalent to (x² − {a * a}) / (x {sg(-a)}) for x ≠ {m(a)}?", f"x {sg(a)}",
-                    [(f"x {sg(-a)}", "The difference of squares factors as (x − a)(x + a); the other factor remains."), (f"x − {a * a}", "Factor the numerator before canceling."),
-                     (f"x² {sg(a)}", "The numerator's degree drops by one after canceling."), (f"x {sg(a * a)}", "Use a, not a².")],
-                    sub="rational_expressions", tags=["rational-expression"],
+        right = f"x {sg(a)}"
+        wrong = [(f"x {sg(-a)}", "The difference of squares factors as (x − a)(x + a); the other factor remains."),
+                 (f"x − {a * a}", "Factor the numerator before canceling."),
+                 (f"x² {sg(a)}", "The numerator's degree drops by one after canceling."), (f"x {sg(a * a)}", "Use a, not a²."),
+                 ("x", "Only the common factor cancels; the constant in the other factor stays."),
+                 (f"{abs(a)}x", "The remaining factor is a sum or difference, not a product.")]
+        return text(rng, f"Which expression is equivalent to (x² − {a * a}) / (x {sg(-a)}) for x ≠ {m(a)}?", right,
+                    by_length(rng, right, [], wrong), sub=sub, tags=tags,
                     why=f"x² − {a * a} = (x {sg(-a)})(x {sg(a)}); canceling leaves x {sg(a)}.")
     if d == "medium":
-        return text(rng, f"Which expression is equivalent to 1/(x {sg(a)}) + 1/(x {sg(b)})?",
-                    f"({poly([2, a + b])}) / ((x {sg(a)})(x {sg(b)}))",
-                    [(f"2 / ({poly([2, a + b])})", "Fractions are not added by adding denominators."), (f"2 / ((x {sg(a)})(x {sg(b)}))", "Each numerator is multiplied by the other denominator."),
-                     (f"({poly([1, a + b])}) / ((x {sg(a)})(x {sg(b)}))", "Both fractions contribute an x to the numerator."), (f"1 / ({poly([2, a + b])})", "Use a common denominator.")],
-                    sub="rational_expressions", tags=["rational-expression"],
+        den = f"(x {sg(a)})(x {sg(b)})"
+        right = f"({poly([2, a + b])}) / ({den})"
+        wrong = [(f"2 / ({poly([2, a + b])})", "Fractions are not added by adding denominators."),
+                 (f"2 / ({den})", "Each numerator is multiplied by the other denominator."),
+                 (f"({poly([1, a + b])}) / ({den})", "Both fractions contribute an x to the numerator."),
+                 (f"1 / ({poly([2, a + b])})", "Use a common denominator."),
+                 (f"({poly([2, a + b])}) / ((x {sg(a)}) + (x {sg(b)}))", "The common denominator is the product of the "
+                                                                         "denominators, not their sum."),
+                 (f"({poly([1, a + b, a * b])}) / ({den})", "This multiplies the two denominators to make the numerator; "
+                                                            "add the two cross products instead."),
+                 (f"({poly([2, a + b])}) / (2{den})", "The two copies of the common denominator are not added.")]
+        return text(rng, f"Which expression is equivalent to 1/(x {sg(a)}) + 1/(x {sg(b)})?", right,
+                    by_length(rng, right, [], wrong), sub=sub, tags=tags,
                     why=f"With the common denominator, the numerator is (x {sg(b)}) + (x {sg(a)}) = {poly([2, a + b])}.")
     c = nz(rng, -6, 6)
     while c in (a, b, -a, -b):
         c = nz(rng, -9, 9)
+    right = f"(x {sg(b)}) / (x {sg(c)})"
+    wrong = [(f"(x {sg(a)}) / (x {sg(c)})", "The common factor is (x + a); it cancels."),
+             (f"(x {sg(b)}) / (x {sg(a)})", "Factor the denominator fully."),
+             (f"{m(F(b, c))}", "Only common factors cancel, not terms."),
+             (f"(x {sg(-b)}) / (x {sg(-c)})", "Check the signs in each factor."),
+             (f"({poly([1, a + b])}) / ({poly([1, a + c])})", "The numerator and denominator must be factored; "
+                                                              "x² does not cancel against part of a sum.")]
     return text(rng, f"Which expression is equivalent to ({poly([1, a + b, a * b])}) / ({poly([1, a + c, a * c])})?",
-                f"(x {sg(b)}) / (x {sg(c)})",
-                [(f"(x {sg(a)}) / (x {sg(c)})", "The common factor is (x + a); it cancels."), (f"(x {sg(b)}) / (x {sg(a)})", "Factor the denominator fully."),
-                 (f"{m(F(b, c))}", "Only common factors cancel, not terms."), (f"(x {sg(-b)}) / (x {sg(-c)})", "Check the signs in each factor.")],
-                sub="rational_expressions", tags=["rational-expression", "factoring"],
+                right, by_length(rng, right, [], wrong), sub=sub, tags=[*tags, "factoring"],
                 why=f"Numerator = (x {sg(a)})(x {sg(b)}); denominator = (x {sg(a)})(x {sg(c)}). Cancel (x {sg(a)}).")
 
 
