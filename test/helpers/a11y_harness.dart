@@ -8,6 +8,7 @@ import 'package:zany_test_prep/app/app.dart';
 import 'package:zany_test_prep/app/app_controller.dart';
 import 'package:zany_test_prep/app/free_response_controller.dart';
 import 'package:zany_test_prep/app/router.dart';
+import 'package:zany_test_prep/core/notifications/notification_gateway.dart';
 import 'package:zany_test_prep/data/local/key_value_store.dart';
 import 'package:zany_test_prep/data/repositories/content_repository.dart';
 import 'package:zany_test_prep/domain/models/profile.dart';
@@ -84,6 +85,7 @@ Future<void> pumpPhone(
   double textScale = 1.0,
   Key? boundaryKey,
   ContentRepository? content,
+  NotificationGateway? notifications,
 }) async {
   tester.view.physicalSize = const Size(360, 780);
   tester.view.devicePixelRatio = 1.0;
@@ -94,7 +96,11 @@ Future<void> pumpPhone(
   });
   Widget app = ProviderScope(
     overrides: [
-      ...testOverrides(store ?? a11yStore(), content: content),
+      ...testOverrides(
+        store ?? a11yStore(),
+        content: content,
+        notifications: notifications,
+      ),
       wallClockProvider.overrideWithValue(tester.binding.clock.now),
     ],
     child: const ZanyTestPrepApp(),

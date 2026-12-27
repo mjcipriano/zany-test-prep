@@ -40,11 +40,11 @@ _d("penny", "easy", "Goodbye to the Penny", """
 (18) The penny had a good run, and it will be in drawers and fountains for a long time. (19) For these reasons, the penny is something that we can live without.
 """, [
     ("aud", "The writer wants to revise sentence 2 to show understanding of readers who miss the penny. Which version does so most effectively?",
-     "To anyone who grew up picking up lucky pennies, it was a small loss.",
+     "To anyone who grew up picking up lucky pennies, it was a real loss, if a small one.",
      [("Some people were sad about it, but people get used to every change in the end.", "It names the feeling and in the same breath tells these readers to get over it."),
       ("The event was widely reported, and a number of people reacted to it strongly.", "It says that there was a reaction but shows no understanding of what people felt."),
       ("People who collect coins predicted that the last ones would be valuable.", "Collectors hoping for a profit are not people who miss the penny.")],
-     "The lucky penny gives the feeling a cause that the reader can recognize, and “a small loss” respects it without giving up the argument."),
+     "The lucky penny gives the feeling a cause that the reader can recognize, and “a real loss, if a small one” respects it without giving up the argument."),
     ("evi", "Which choice would best replace sentence 4 as a thesis for the whole draft?",
      "The penny cost too much to make and too much time to use, and we will do well without it.",
      [("The penny, which had been made since the 1790s, deserved a better farewell than the one it got.", "The draft never argues about how the penny was sent off."),
@@ -258,13 +258,13 @@ _d("captions", "medium", "With the Captions On", """
       ("Now many actors would rather speak the way that people speak in ordinary life.", "It is about what actors prefer and leaves the comparison of microphones unfinished."),
       ("Now they are allowed to mumble in a way that actors in the older movies never were allowed to.", "It repeats the draft’s own words at greater length and explains nothing.")],
      "Sentence 12 is about a microphone over the set, so the sentence that answers it should say where the microphone is now."),
-    ("aud", "The draft is to be reprinted in a magazine for retired people. Which addition to paragraph 2 would help those readers most?",
+    ("aud", "The draft is to be reprinted in a magazine for retired people. Which addition to paragraph 2 would best explain the noise through an experience that those readers are likely to have had?",
      "Imagine following a ball game on the radio while someone runs a vacuum cleaner in the room.",
      [("On a full bus, the engine and the other passengers cover most of what a phone can play.", "This is clear and true, but it explains the noise by the very experience these readers may lack."),
       ("As everybody knows, a school bus is at its loudest by the middle of the afternoon.", "These readers may not know it, and it leaves out what it is like to listen there."),
       ("The speaker in a phone is so small that it cannot fill a room the way a television can.", "A fact about phones does not tell these readers what it is like to miss half of the words.")],
      "It explains the problem through an experience that the new readers are likely to have had."),
-    ("org", "The writer is thinking of moving sentence 20 to the very end of the draft and beginning it “My father turned them on himself.” The best reason for the change is that it would",
+    ("org", "The writer is thinking of moving sentence 20 to the very end of the draft and rewording it as “My father turned them on last month for a show set in Scotland.” The best reason for the change is that it would",
      "close the essay by returning to the father introduced in paragraph 1",
      [("give the draft its strongest evidence that most adults prefer captions", "One father and one show prove nothing about most adults."),
       ("introduce a further reason for young people to turn captions on", "The father’s show is not a reason for anyone young."),
@@ -281,7 +281,7 @@ _d("siren", "medium", "Who Answers the Siren", """
 
 (16) The town could do three things. (17) It could pay for gas and a babysitter on training nights. (18) It could ask the county to hold the course here one year in three. (19) It could take a few hundred dollars off a volunteer’s property tax, as some towns in Connecticut and New York do. (20) Some people will say that we cannot afford any of this. (21) A paid department would cost much more.
 
-(22) Ms. Duarte has answered eleven hundred calls. (23) She told me that she will do it for five more years, and then she is done.
+(22) Ms. Duarte has answered eleven hundred calls, and she told me that she wants to stop in five years. (23) I am going to sign up when I turn eighteen, but fourteen people is not enough, and one more will not fix it.
 """, [
     ("evi", "Which choice would best replace sentence 5 as the thesis of the draft?",
      "If the town wants the siren answered in ten years, it must make volunteering easier to do.",
@@ -304,11 +304,11 @@ _d("siren", "medium", "Who Answers the Siren", """
     ("org", "Sentence 15 would be more effective if it were moved to follow",
      "sentence 13, where it would explain why so long a course is a burden",
      [("sentence 3, where it would add to the list of the volunteers’ occupations", "Sentence 2 gives each volunteer’s job; two jobs apiece is another matter."),
-      ("sentence 9, where it would show why the town has gained so many new people", "Working two jobs does not explain why people moved to the town."),
+      ("sentence 19, where it would show why a smaller tax bill would be welcome", "A smaller bill is welcome with one job or two; what a second job takes away is time."),
       ("sentence 21, where it would prove that a paid department is too expensive", "How many jobs people hold says nothing about what a department costs.")],
      "The 160 hours and forty miles matter because people’s time is already full. After sentence 14, the point is stranded."),
     ("org", "Which sentence should replace sentence 16 to make the best transition from paragraph 3 to paragraph 4?",
-     "Since the training cannot get much shorter, the town should make volunteering easier in other ways.",
+     "Since the training cannot get much shorter, the town should help people get through it and stay.",
      [("Since people no longer care about their neighbors, the town will have to act alone.", "This is the explanation that paragraph 3 has just rejected."),
       ("There are several other reasons for the decline, and the town should look at them too.", "What follows is a list of remedies, not of reasons."),
       ("The town has solved much harder problems than this one in the years since it was founded.", "It is encouraging but connects neither with the training nor with the proposals.")],
@@ -326,11 +326,11 @@ _d("siren", "medium", "Who Answers the Siren", """
       ("Property taxes in Easton Falls have not gone up for the last three years.", "It tells us about the town’s taxes, not about what a department would cost.")],
      "It gives a figure for a comparable town, so readers can set it beside gas money and a small cut in taxes."),
     ("aud", "What is the main effect of ending the draft with sentences 22 and 23?",
-     "They leave readers to work out for themselves why the matter is urgent.",
-     [("They give readers a new reason to lower the taxes that volunteers pay.", "Taxes are not mentioned here; the two facts are about how long this can go on."),
-      ("They assure readers that experienced volunteers will always be available.", "She plans to stop, and the roster is short already."),
-      ("They remind readers to thank the volunteers who have served the longest.", "Thanks are deserved, but the last sentence is about what happens when she stops.")],
-     "In five years the most experienced of the fourteen will be gone. The writer gives the number and lets readers do the rest."),
+     "They show that good will, the writer’s included, is not enough by itself.",
+     [("They give readers a new reason to lower the taxes that volunteers pay.", "Taxes are not mentioned here; the sentences are about how few people there are."),
+      ("They assure readers that younger volunteers will soon fill the empty places.", "The writer offers to fill one place and says that it is too little."),
+      ("They remind readers to thank the volunteers who have served the longest.", "Thanks are deserved, but the last sentence is about what one more volunteer cannot do.")],
+     "The writer will join and still says that “one more will not fix it.” That leaves the town to act, which is what the draft asks for."),
 ])
 
 _d("returns", "medium", "The Real Price of a Free Return", """
@@ -406,7 +406,7 @@ _d("keyboard", "hard", "The Pen and the Keyboard", """
 (20) In conclusion, there are good arguments on both sides of the issue.
 """, [
     ("aud", "The writer hopes that Ms. Abara will take the draft seriously. Which sentence, added after sentence 1, would best serve that aim without weakening the argument?",
-     "I have learned more in her class than in any other, and I take my own notes there by hand.",
+     "I have learned more in her class than in any other, and I took my notes there by hand even before the rule.",
      [("She is always willing to listen to us, so I expect that she will agree with me in the end.", "The praise turns into pressure, because it announces her answer for her."),
       ("The rule is probably a good one, and I may well be mistaken about everything that follows.", "It is polite but gives away the case."),
       ("The study is a serious one, and it would take a great deal to show that it was wrong.", "It is generous to her evidence, but it makes the work of paragraph 2 harder.")],
@@ -462,13 +462,13 @@ _d("jury", "hard", "Fifteen Dollars a Day", """
 
 (12) In 2022 San Francisco tried something. (13) Its “Be the Jury” program paid a hundred dollars a day to jurors with low or moderate incomes who served in criminal trials. (14) After a year, 84 percent of the people in the program said that the money was what had made it possible for them to serve. (15) The program was a success.
 
-(16) A hundred dollars a day costs money, and counties are short of it. (17) But a jury that leaves out a lot of the county is a problem too, even if it does not show up in a budget. (18) A state could begin where San Francisco did, with the jurors who need the money most. (19) The rest of us would go on getting our fifteen dollars and a place to park.
+(16) A hundred dollars a day costs money, and counties are short of it. (17) But a jury that leaves out a lot of the county is a problem too, even if it does not show up in a budget. (18) I think California should start where San Francisco did, with the jurors who need the money most. (19) I turn eighteen next year, so I could get a jury letter too, and my job would not pay me for those days either.
 """, [
     ("aud", "What is the main effect of opening the draft with sentences 1 and 2?",
      "They set a familiar ideal beside a practical matter that it leaves out.",
      [("They tell readers that the draft will deal with the history of the Constitution.", "The amendment is quoted once, and the subject is what jurors are paid today."),
       ("They blame the authors of the amendment for having written it carelessly.", "The tone is dry, but no fault is laid on the authors."),
-      ("They suggest that people accused of crimes should help to pay for their juries.", "The rent is the jurors’, and the draft asks the state to pay.")],
+      ("They suggest that people without money are treated unfairly when they are accused.", "The rent is the jurors’: the draft is about who can afford to serve, not about who is on trial.")],
      "“An impartial jury” is a promise that readers know; “the jurors’ rent” is the problem that the rest of the draft takes up."),
     ("org", "Sentence 11 weakens paragraph 2 mainly because it",
      "turns from who can afford to serve to how it feels to serve",
@@ -532,11 +532,11 @@ _d("stars", "hard", "Five Stars", """
       ("proving to them that the writer’s mother is careless with money", "The rating cost her nothing, and nothing is said about her spending.")],
      "Most readers would have given him a five too. That is why the argument that a five “tells the next customer nothing” catches them."),
     ("evi", "Which choice would best replace sentence 5 as the thesis of the draft?",
-     "When a rating can cost a worker his job, it stops telling us anything about his work.",
+     "When a low rating can hurt a worker, ratings stop telling us much about his work.",
      [("Ratings are everywhere now, and most of us no longer notice how often we are asked for one.", "How common they are is not what the draft argues about."),
       ("Ratings should be done away with, because no worker ought to be judged by a stranger.", "Paragraph 3 proposes better questions, not an end to judging."),
       ("Ratings would be fair if customers were only brave enough to say what they really think.", "Paragraph 3 rejects this view: the mother “was being honest.”")],
-     "It names the cause (the threat) and the effect (no information) that paragraphs 2 and 3 explain."),
+     "It names the cause (the threat) and the effect (little information) that paragraphs 2 and 3 explain."),
     ("rev", "A reader finds the comparison in sentence 8 hard to follow. Which revision makes its point clearest?",
      "It is like a thermometer that reads seventy-two degrees whatever the weather is.",
      [("It is like a thermometer painted at seventy-two degrees, which is a pleasant temperature.", "The number was chosen only as an example; its comfort is beside the point."),
@@ -658,8 +658,8 @@ SHORT_AUD = {
     ],
     "Shade on Mercer Avenue": [
         ("aud", "Which addition after sentence 2 would best help members of the city council who have never walked down Mercer Avenue in July?",
-         "At the bus stop, people line up in the shadow of a signpost.",
-         [("At that temperature, asphalt behaves in ways engineers understand.", "It hints at knowledge that it does not share."),
+         "At the Mercer Avenue bus stop, people line up in the shadow of a signpost.",
+         [("At the other end of the city, the pavement was just as hot on the day that I measured it.", "It widens the problem but takes these readers away from the street they are asked to picture."),
           ("At that time of year, the sun does not set until after eight.", "It says that the day is long, not what the heat is like to stand in."),
           ("At night, both of the streets are a good deal cooler than that.", "The argument is about the afternoon.")],
          "People standing in a strip of shadow as narrow as a pole make the heat visible to someone who has not felt it."),
@@ -670,8 +670,8 @@ SHORT_AUD = {
           ("They want the money, and so do the people who are in favor of planting trees along the street.", "Both sides wanting the money is the quarrel, not a common goal.")],
          "Once the shared purpose is clear, the question is only which plan serves it better."),
         ("aud", "Council members will read the paragraph just before they vote. Which revision of sentence 9 suits that occasion best?",
-         "I ask the council to approve the trees tonight and start the ten years.",
-         [("I ask the council to remember that trees are living things and deserve respect.", "It is a sentiment, not a request on which they can vote."),
+         "I ask the council to approve the trees tonight and let the ten years begin.",
+         [("I ask the council to plant trees on every street in the city that has no shade.", "It asks for far more than the plan that is up for a vote, and gives them a reason to refuse."),
           ("I ask the council to think about the question again at some time in the future.", "Delay works against the point about ten years."),
           ("I ask the council to explain why Linden Street has trees and Mercer Avenue does not.", "It is a fair question, but an explanation is not what the council is about to vote on.")],
          "It asks for the act that they are about to perform and uses the ten years as a reason for haste."),

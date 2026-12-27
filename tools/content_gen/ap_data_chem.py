@@ -365,9 +365,10 @@ def reaction_heat(rng, d):
         n = rng.choice([0.10, 0.20, 0.50, 2.0, 3.0])
         q = abs(h) * n
         verb = "released" if h < 0 else "absorbed"
-        k = lambda x: f"{x:,.0f} kJ {verb}"
+        kj = lambda x: f"{x:,.1f}".removesuffix(".0")  # 0.2 × 178 is 35.6, not 36
+        k = lambda x: f"{kj(x)} kJ {verb}"
         opp = "absorbed" if h < 0 else "released"
-        return _ask(rng, f"How much heat is released or absorbed when {dec(n)} mol of {f} reacts?", k(q), [(f"{q:,.0f} kJ {opp}", f"A {'negative' if h < 0 else 'positive'} ΔH means that heat is {verb}."), (k(abs(h)), "That is for one mole."), (k(abs(h) / n) , "Multiply by the number of moles."), (f"{abs(h):,.0f} kJ {opp}", "That is for one mole, and the direction is wrong.")], f"{dec(n)} mol × {abs(h):,} kJ/mol = {q:,.0f} kJ, {verb} because ΔH is {'negative' if h < 0 else 'positive'}.", stim)
+        return _ask(rng, f"How much heat is released or absorbed when {dec(n)} mol of {f} reacts?", k(q), [(f"{kj(q)} kJ {opp}", f"A {'negative' if h < 0 else 'positive'} ΔH means that heat is {verb}."), (k(abs(h)), "That is for one mole."), (k(abs(h) / n) , "Multiply by the number of moles."), (f"{abs(h):,.0f} kJ {opp}", "That is for one mole, and the direction is wrong.")], f"{dec(n)} mol × {abs(h):,} kJ/mol = {kj(q)} kJ, {verb} because ΔH is {'negative' if h < 0 else 'positive'}.", stim)
     if d == "medium":
         g = rng.choice([5.0, 10.0, 20.0, 25.0, 50.0])
         q = g / M * abs(h)

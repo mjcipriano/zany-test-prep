@@ -28,6 +28,7 @@ import statistics as _stats
 from fractions import Fraction
 
 from . import util
+from .rw_gen import by_length
 from .util import (mc, spr, num_str, shuffle_with_correct, pad_numeric_distractors, bracket as _br, count as _count, factor as _factor, factors as _factors,
                    joined as _joined, plugged as _plugged, shifted as _sh, term as _t)
 
@@ -1693,47 +1694,64 @@ def fn_compose_transform(rng, d):
                        est=95, qtype="multi_step_math", verify=f"val={val}")
 
 
+# Settings of fn_interpret: the model, f(0), its meaning and wrong meanings, the meaning of the
+# slope and wrong meanings. A wrong meaning is (idea, words, note); an idea has a short and a
+# long wording, so that by_length can make the right answer the shortest option, the longest or
+# neither. {n} is the number the question asks about.
+_OUT, _IN = "In {expr} the input is 0, not {n}.", "This makes {n} an input. It is an output."
+_RATE, _FIRST = "That is the coefficient of the variable, the rate of change.", "That is the constant term, the value when the input is 0."
+_AT, _WHEN = "{n} multiplies the variable; it is not a value of the variable.", "{n} multiplies the variable; it is not a value of the function."
+_FN_MODELS = [
+    ("The function p(t) = {b} − {m}t gives the amount of water, in gallons, remaining in a tank t minutes after a valve opens.", "p(0)",
+     "the amount of water in the tank when the valve opens",
+     [("rate", "the number of gallons drained each minute", _RATE), ("rate", "the amount of water, in gallons, that leaves the tank every minute", _RATE),
+      ("output", "the water left after {n} minutes", _OUT), ("output", "the amount of water that remains in the tank after {n} minutes", _OUT),
+      ("input", "the minutes until the tank is empty", _IN), ("input", "the number of minutes that the water takes to run out of the tank", _IN),
+      ("change", "the total change in the amount of water over the first {n} minutes", "This is a starting value, not a change over time.")],
+     "the number of gallons drained each minute",
+     [("start", "the water in the tank at first", _FIRST), ("start", "the amount of water in the tank when the valve opens", _FIRST),
+      ("output", "the water left after {n} minutes", _AT), ("output", "the amount of water that remains in the tank after {n} minutes", _AT),
+      ("input", "the minutes until {n} gallons are left", _WHEN), ("input", "the number of minutes until {n} gallons remain in the tank", _WHEN),
+      ("change", "the total number of gallons drained in the first {n} minutes", "The coefficient is the change in one minute.")]),
+    ("The function C(n) = {m}n + {b} gives the cost, in dollars, of printing n posters.", "C(0)",
+     "the cost before any posters are printed",
+     [("rate", "the cost per poster", _RATE), ("rate", "the cost, in dollars, of printing each additional poster", _RATE),
+      ("output", "the cost of {n} posters", _OUT), ("output", "the cost, in dollars, of printing {n} posters", _OUT),
+      ("input", "the posters printed for ${n}", _IN), ("input", "the number of posters that can be printed for ${n}", _IN),
+      ("change", "the total change in cost over the first {n} posters", "This is a starting value, not a change.")],
+     "the cost per poster",
+     [("start", "the starting cost", _FIRST), ("start", "the cost before any posters are printed", _FIRST),
+      ("total", "the total cost", "The total cost is C(n), not the coefficient."), ("output", "the cost of printing {n} posters", _AT),
+      ("made", "the posters made", "That is n, the input."), ("input", "the number of posters that cost ${n}", _WHEN),
+      ("change", "the total change in cost over the first {n} posters", "The coefficient is the change for one poster.")]),
+    ("The function h(t) = {b} + {m}t gives the height, in centimeters, of a plant t weeks after it was planted.", "h(0)",
+     "the height of the plant when it was planted",
+     [("rate", "the growth, in centimeters, each week", _RATE), ("rate", "the number of centimeters that the plant grows in each week", _RATE),
+      ("output", "the height after {n} weeks", _OUT), ("output", "the height, in centimeters, that the plant reaches after {n} weeks", _OUT),
+      ("input", "the weeks until it is {n} cm tall", _IN), ("input", "the number of weeks that the plant takes to grow {n} centimeters", _IN),
+      ("change", "the total change in the height of the plant over the first {n} weeks", "This is a starting value, not a change over time.")],
+     "the growth, in centimeters, each week",
+     [("start", "the height at the start", _FIRST), ("start", "the height of the plant when it was planted", _FIRST),
+      ("output", "the height after {n} weeks", _AT), ("output", "the height, in centimeters, that the plant reaches after {n} weeks", _AT),
+      ("input", "the weeks until it is {n} cm tall", _WHEN), ("input", "the number of weeks until the plant is {n} centimeters tall", _WHEN),
+      ("change", "the total growth, in centimeters, over the first {n} weeks", "The coefficient is the change in one week.")]),
+]
+
+
 def fn_interpret(rng, d):
     """Interpret a function model in context (text options)."""
-    ctx = rng.choice([
-        ("The function p(t) = {b} − {m}t gives the amount of water, in gallons, remaining in a tank t minutes after a valve opens.",
-         "p(0)", "the amount of water in the tank when the valve opens", "the number of minutes until the tank is empty",
-         "the number of gallons drained each minute", "the amount of water remaining after {b} minutes"),
-        ("The function C(n) = {m}n + {b} gives the cost, in dollars, of printing n posters.",
-         # (w1 input-for-output, w2 the rate, w3 output at input {b}) like the other two
-         # contexts; the slots were shuffled, so the hard item keyed "posters that cost $b"
-         # and never offered "the cost per poster".
-         "C(0)", "the cost before any posters are printed", "the number of posters that cost ${b}",
-         "the cost per poster", "the cost of printing {b} posters"),
-        ("The function h(t) = {b} + {m}t gives the height, in centimeters, of a plant t weeks after it was planted.",
-         "h(0)", "the height of the plant when it was planted", "the number of weeks until it reaches {b} cm",
-         "the growth, in centimeters, each week", "the height after {b} weeks"),
-    ])
     m, b = rng.randint(2, 25), rng.randint(30, 500)
-    setup, expr, correct, w1, w2, w3 = [s.format(m=m, b=b) if isinstance(s, str) else s for s in ctx]
+    setup, expr, start, starts, rate, rates = rng.choice(_FN_MODELS)
+    setup = setup.format(m=m, b=b)
     if d == "medium":
+        n, correct, pool = b, start, starts
         prompt = f"{setup} Which of the following is the best interpretation of {expr} = {b}?"
-        ds = [(f"the total change in the output of the function over the first {b} units of input",
-               "The constant term is a starting value, not a change over an interval."),
-              (w1, "That would be an input (a time or count) set equal to the output, which reverses the roles."),
-              (w2, "That describes the coefficient of the variable, the rate of change."),
-              (w3, "In {0} the input is 0, not {1}.".format(expr, b))]
         expl = f"{expr} is the output when the input is 0, so {b} is {correct}."
     else:
-        k = rng.randint(2, 12)
-        var = expr[2]
-        prompt = (f"{setup} Which of the following is the best interpretation of the "
-                  f"statement {expr[0]}({k}) {'−' if '−' in setup else '+'} … Which statement best "
-                  f"describes the meaning of the number {m} in this model?")
-        prompt = (f"{setup} Which statement best describes the meaning of the number {m} "
-                  f"in this model?")
-        correct = w2
-        ds = [(ctx[2].format(m=m, b=b), "That describes the constant term, the value at input 0."),
-              (f"the value of the function when the input {var} is equal to {m}", f"{m} is a coefficient, not an input."),
-              (f"the input {var} at which the output of the function is equal to {m}", "The number multiplies the variable; it is a rate, not an input."),
-              (f"the total change in the output over {m} {'minutes' if var == 't' and 'tank' in setup else ('weeks' if var == 't' else 'posters')}",
-               "The coefficient is the change per single unit of input.")]
-        expl = f"In a linear model the coefficient of {var} is the rate of change: {correct}."
+        n, correct, pool = m, rate, rates
+        prompt = f"{setup} Which statement best describes the meaning of the number {m} in this model?"
+        expl = f"In a linear model the coefficient of {'n' if expr == 'C(0)' else 't'} is the rate of change: {correct}."
+    ds = by_length(rng, correct, [], [(text.format(n=n), why.format(n=n, expr=expr), idea) for idea, text, why in pool])
     return _text_mc(rng, prompt, correct, ds, subskill="interpret", explanation=expl,
                     tags=["functions", "interpret"], est=85, verify=f"interpret {expr}")
 
@@ -4817,7 +4835,8 @@ def tr_radians(rng, d):
         prompt = f"What is {deg}° expressed in radians?"
         val = rad
         expl = f"Multiply by π/180: {deg}·π/180 = {rad}."
-        others = [r for dg, r in pairs if r != rad]
+        # not the angle that "180π/deg" comes to: 180π/120 is 3π/2
+        others = [r for dg, r in pairs if r != rad and dg * deg != 180 * 180]
         picks = rng.sample(others, 3)
         ds = [(picks[0], "Recompute: degrees × π/180."), (f"{deg}π", "Divide by 180."),
               (_t(180 // deg, "π") if Fraction(180, deg).denominator == 1 else f"180π/{deg}", "This inverts the conversion factor."),
@@ -5275,7 +5294,13 @@ def li_interpret(rng, d):
     if d == "easy":
         prompt = f"{setup} The inequality {ineq} models the situation. What does the variable {var} represent?"
         correct = meaning
-        ds = [(f"the total cost, in dollars", "The total cost is the left side of the inequality, not the variable."), (f"the cost per {unit[:-1]}, in dollars", f"That is the coefficient {p}."), (f"the fixed fee, in dollars", f"That is the constant {f}."), (f"the budget, in dollars", f"That is the right side, {B}.")]
+        whole, each, once, most = ("The total cost is the left side of the inequality, not the variable.", f"That is the coefficient {p}.",
+                                   f"That is the constant {f}.", f"That is the right side, {B}.")
+        ds = by_length(rng, correct, [], [
+            ("the total cost", whole, "whole"), ("the total cost, in dollars, of the plan", whole, "whole"),
+            (f"the cost per {unit[:-1]}", each, "each"), (f"the cost, in dollars, of one more {unit[:-1]}", each, "each"),
+            ("the fixed fee", once, "once"), ("the fixed fee, in dollars, paid once", once, "once"),
+            ("the budget", most, "most"), ("the most that can be spent, in dollars", most, "most")])
         expl = f"{p}{var} is the variable cost, so {var} counts the {unit}: {correct}."
     elif d == "medium":
         prompt = f"{setup} The inequality {ineq} models the situation. Which of the following is the best interpretation of the number {f}?"
@@ -5283,7 +5308,8 @@ def li_interpret(rng, d):
         ds = [(f"the additional cost, in dollars, for each {unit[:-1]} beyond the first", f"That describes the coefficient {p}."), (f"the greatest number of {unit} that can be afforded within the budget", f"That would be found by solving; it is {nmax}."), (f"the total amount, in dollars, that can be spent on the whole event", f"That is the right side, {B}."), (f"the number of {unit} whose combined cost is exactly ${f}", "The constant is a dollar amount, not a count.")]
         expl = f"The constant term is paid once no matter how many {unit}: {correct}."
     else:
-        prompt = f"{setup} Based on the inequality {ineq}, what is the greatest number of {unit} possible?"
+        # part of a mile can be driven, so the question says that it wants a whole number
+        prompt = f"{setup} Based on the inequality {ineq}, what is the greatest {'whole ' if unit == 'miles' else ''}number of {unit} possible?"
         val = nmax
         expl = f"{p}{var} ≤ {B} − {f} = {B - f}, so {var} ≤ {(B - f) / p:.2f}; the greatest whole number is {nmax}."
         ds = [(nmax + 1, "That many would exceed the budget."), (B // p, "Subtract the fixed fee before dividing."), (nmax - 1, "One more still fits the budget."), ((B + f) // p, "Subtract the fee; don't add it.")]
@@ -5367,7 +5393,8 @@ def sys_rate_word(rng, d):
     """System word problems with rates/mixtures that ask for a derived quantity."""
     name = rng.choice(NAMES)
     if d == "easy":
-        h, w = rng.randint(3, 12), rng.randint(2, 8)
+        w = rng.randint(2, 9)
+        h = w + rng.randint(2, 8)                # "more hours at the first job": two more at least
         prompt = f"{name} works two jobs. One week, {name} worked {h + w} hours in all, working {h - w} more hours at the first job than at the second. How many hours did {name} work at the first job?"
         val = h
         expl = f"a + b = {h + w} and a − b = {h - w}; adding gives 2a = {2 * h}, so a = {h}."
@@ -5918,20 +5945,31 @@ def da_interval_table(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="tables", explanation=expl, qtype="data_interpretation", tags=["data", "table", "histogram"], est=80, stimulus=stim, verify=f"val={val}")
 
 
+# What each table of _DA_CTX is about when it has two columns, and the pairs that can divide it.
+_DA_SPLIT = {"tickets": ("the number of tickets sold on each of {n} days", (("Online", "At the door"), ("Matinee", "Evening"), ("Adult", "Student"))),
+             "millimeters of rain": ("the rainfall, in millimeters, in each of {n} months", (("By day", "By night"), ("Days 1–15", "Days 16 on"))),
+             "bikes": ("the number of bikes that each of {n} stores sold", (("New", "Used"), ("Online", "In store"), ("Adult", "Child"))),
+             "points": ("the number of points that each of {n} teams scored", (("At home", "Away"), ("First half", "Second half"))),
+             "centimeters": ("the growth, in centimeters, of each of {n} plants", (("June", "July"), ("Week 1", "Week 2"), ("Month 1", "Month 2")))}
+
+
 def da_two_series(rng, d):
     """Tables with two numeric columns: differences, totals, averages, ratios."""
     n = 4 if d == "easy" else 5
     cat, qty, labs, vals, cap, unit = _da_table(rng, n, 10, 80)
     vals2 = [rng.randint(10, 80) for _ in labs]
-    col1, col2 = rng.choice([("Online", "In store"), ("Morning", "Afternoon"), ("Girls", "Boys"), ("Year 1", "Year 2"), ("Home", "Away")])
-    stim = _table(f"{cap} by {col1.lower()} and {col2.lower()}", [cat, col1, col2], [[l, a, b] for l, a, b in zip(labs, vals, vals2)])
+    what, splits = _DA_SPLIT[unit]
+    col1, col2 = rng.choice(splits)
+    cap = "Growth (cm)" if unit == "centimeters" else cap
+    stim = _table(cap, [cat, col1, col2], [[l, a, b] for l, a, b in zip(labs, vals, vals2)])
+    shows = f"The table shows {what.format(n=n)}, in two parts. The values add up to {sum(vals) + sum(vals2)}."
     totals = [a + b for a, b in zip(vals, vals2)]
     if d == "easy":
         i = rng.randrange(n)
         val = totals[i]
-        prompt = f"The table shows {unit} for {n} {cat.lower()}s split into {col1.lower()} and {col2.lower()} ({sum(totals)} in all). What is the combined total for {labs[i]}?"
+        prompt = f"{shows} What is the total of the two parts for {'Plant ' if cat == 'Plant' else ''}{labs[i]}?"
         expl = f"{vals[i]} + {vals2[i]} = {val}."
-        ds = [(abs(vals[i] - vals2[i]), "Add the two columns; don't subtract."), (vals[i], f"That is only the {col1.lower()} value."), (vals2[i], f"That is only the {col2.lower()} value."), (val + 10, "Arithmetic slip.")]
+        ds = [(abs(vals[i] - vals2[i]), "Add the two columns; don't subtract."), (vals[i], f"That is only the “{col1}” value."), (vals2[i], f"That is only the “{col2}” value."), (val + 10, "Arithmetic slip.")]
     elif d == "medium":
         diffs = [a - b for a, b in zip(vals, vals2)]
         i = max(range(n), key=lambda k: diffs[k])
@@ -5939,26 +5977,26 @@ def da_two_series(rng, d):
         # the greatest amount" has no answer if nothing exceeds.
         if sorted(diffs)[-1] == sorted(diffs)[-2] or max(diffs) <= 0:
             return da_two_series(rng, d)
-        prompt = f"The table shows {unit} for {n} {cat.lower()}s split into {col1.lower()} and {col2.lower()} ({sum(totals)} in all). For which {cat.lower()} does {col1.lower()} exceed {col2.lower()} by the greatest amount?"
+        prompt = f"{shows} For which {cat.lower()} does the “{col1}” value exceed the “{col2}” value by the greatest amount?"
         correct = labs[i]
-        ds = [(labs[j], f"{labs[j]}: {col1.lower()} − {col2.lower()} = {_m(diffs[j])}, not the greatest.") for j in range(n) if j != i]
-        expl = f"Compute {col1.lower()} − {col2.lower()} for each row; {labs[i]} gives {diffs[i]}, the greatest."
+        ds = [(labs[j], f"For {labs[j]} the difference is {vals[j]} − {vals2[j]} = {_m(diffs[j])}, which is not the greatest.") for j in range(n) if j != i]
+        expl = f"Subtract the “{col2}” value from the “{col1}” value in each row. The greatest difference is {vals[i]} − {vals2[i]} = {diffs[i]}, for {labs[i]}."
         return _text_mc(rng, prompt, correct, ds, subskill="tables", explanation=expl, qtype="data_interpretation", tags=["data", "table", "two-series"], est=85, stimulus=stim, verify=f"{correct}")
     else:
         s1, s2 = sum(vals), sum(vals2)
         kind = rng.choice(["mean_diff", "pct"])
         if kind == "mean_diff":
             val = Fraction(s1 - s2, n)
-            prompt = f"The table shows {unit} for {n} {cat.lower()}s split into {col1.lower()} and {col2.lower()} ({s1 + s2} in all). How much greater is the mean {col1.lower()} value than the mean {col2.lower()} value? (A negative answer means it is smaller.)"
-            expl = f"Mean {col1.lower()} = {s1}/{n}, mean {col2.lower()} = {s2}/{n}; difference = ({s1} − {s2})/{n} = {num_str(val)}."
+            prompt = f"{shows} What is the mean of the “{col1}” values minus the mean of the “{col2}” values?"
+            expl = f"The two means are {s1}/{n} and {s2}/{n}. Their difference is ({s1} − {s2})/{n} = {_dec(val).replace('-', '−')}."
             ds = [(s1 - s2, "Divide the difference in totals by {0}.".format(n)), (Fraction(s2 - s1, n), "The order of subtraction is reversed."), (Fraction(s1, n), "That is the mean of one column, not the difference."), (Fraction(s1 - s2, 2 * n), "Divide by n = {0}, not 2n.".format(n))]
             fmt = lambda v: num_str(round(float(v), 2))
         else:
             pct = round(100 * s1 / (s1 + s2))
             val = pct
-            prompt = f"The table shows {unit} for {n} {cat.lower()}s split into {col1.lower()} and {col2.lower()} ({s1 + s2} in all). Approximately what percent of all the {unit} were {col1.lower()}?"
+            prompt = f"{shows} Approximately what percent of the sum of all the values in the table is in the “{col1}” column?"
             expl = f"{s1}/({s1} + {s2}) × 100 ≈ {pct}%."
-            ds = [(round(100 * s1 / s2), "Divide by the grand total, not the other column."), (100 - pct, f"That is the {col2.lower()} share."), (s1, "That is a count, not a percent."), (pct + 8, "Arithmetic slip.")]
+            ds = [(round(100 * s1 / s2), "Divide by the grand total, not the other column."), (100 - pct, f"That is the share of the “{col2}” column."), (s1, "That is a count, not a percent."), (pct + 8, "Arithmetic slip.")]
             fmt = lambda v: f"{num_str(v)}%"
         return _numeric_mc(rng, prompt, val, ds, subskill="tables", explanation=expl, qtype="data_interpretation", tags=["data", "table", "two-series"], est=100, fmt=fmt, stimulus=stim, verify=f"s1={s1},s2={s2}")
     return _numeric_mc(rng, prompt, val, ds, subskill="tables", explanation=expl, qtype="data_interpretation", tags=["data", "table", "two-series"], est=70, stimulus=stim, verify=f"val={val}")
@@ -6141,7 +6179,7 @@ def pb_geometric(rng, d):
             prompt = f"A semicircle of radius {r} is drawn inside a rectangle that is {2 * r} by {r}, with its diameter along the longer side. If a point is chosen at random in the rectangle, what is the probability that it lies inside the semicircle, in terms of π?"
             correct = "π/4"
             ds = [("π/2", "The semicircle's area is ½πr² and the rectangle's is 2r², giving π/4."), ("1/2", "The semicircle's area involves π."), ("π/8", "The rectangle's area is 2r², not 4r²."), ("2/π", "That is the inverse-type ratio for a square in a circle.")]
-            expl = f"Semicircle area ½π·{r}² = {num_str(Fraction(r * r, 2))}π; rectangle area {2 * r}·{r} = {2 * r * r}; ratio = π/4."
+            expl = f"Semicircle area ½π·{r}² = {_t(Fraction(r * r, 2), 'π')}; rectangle area {2 * r}·{r} = {2 * r * r}; ratio = π/4."
         return _text_mc(rng, prompt, correct, ds, subskill="simple_probability", explanation=expl, tags=["probability", "geometric"], est=90, verify=f"{kind} {correct}")
     return _numeric_mc(rng, prompt, val, ds, subskill="simple_probability", explanation=expl, tags=["probability", "geometric"], est=75 if d == "easy" else 90, verify=f"P={num_str(val)}")
 
@@ -6208,8 +6246,8 @@ def av_inscribed(rng, d):
         w, h = rng.choice([4, 6, 8, 10, 12, 14, 16, 20]), rng.randint(3, 15)
         r = w // 2
         prompt = f"A figure consists of a rectangle {w} by {h} with a semicircle attached along one of its sides of length {w}. What is the total area of the figure, in terms of π?"
-        correct = f"{w * h} + {Fraction(r * r, 2)}π" if (r * r) % 2 else f"{w * h} + {r * r // 2}π"
         half = Fraction(r * r, 2)
+        correct = f"{w * h} + {_t(half, 'π')}"
         ds = [(f"{w * h} + {r * r}π", "A semicircle has half the area of a full circle."), (f"{w * h} + {_t(Fraction(w * w, 2), 'π')}", "The radius is half of {0}, i.e. {1}.".format(w, r)), (f"{w * h} + {_t(Fraction(r, 2), 'π')}", "The semicircle's area is ½πr², not ½πr."), (f"{2 * (w + h)} + {_t(half, 'π')}", "Add areas, not perimeters.")]
         expl = f"Rectangle area {w}·{h} = {w * h}; semicircle radius {r}, area ½π·{r}² = {_t(half, 'π')}; total {correct}."
     return _text_mc(rng, prompt, correct, ds, subskill="area", explanation=expl, tags=["geometry", "area", "inscribed"], est=90 if d != "easy" else 80, verify=correct)

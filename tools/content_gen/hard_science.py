@@ -235,7 +235,7 @@ def two_salt_mixture(rng, d):
                      (100 * shown / tot, f"That is the percent of the mixture that is {part}."), (100 * shown / ma * Mx / tot if shown / ma * Mx < tot else None, f"That treats all of the {part} as coming from {ask_for}."),
                      (molar if ask_for == A else 100 - molar, "That is the percent by moles."), (ans / 2, None),
                      (ans + 15 if ans < 80 else None, None), (ans - 15 if ans > 20 else None, None)],
-               f"Let m be the grams of {A}. Then m({ma}/{MA}) + ({tot:.2f} − m)({ma}/{MB}) = {shown:.2f}, which gives m ≈ {a:.2f} g, or about {p}% {A} and {100 - p}% {B}.", None, f, gap=0.08, check=lambda v: f"A mixture with {f(v)} {ask_for} would {'give off' if kind == 'carbonate' else 'contain'} {tot * (v / 100 * ma / Mx + (1 - v / 100) * ma / (MA + MB - Mx)):.2f} g of {part}, not {shown:.2f} g.", **CHEM)
+               f"Let m be the grams of {A}. Then m({ma}/{MA}) + ({tot:.2f} − m)({ma}/{MB}) = {shown:.2f}, which gives m ≈ {a2:.2f} g, or about {p}% {A} and {100 - p}% {B}.", None, f, gap=0.08, check=lambda v: f"A mixture with {f(v)} {ask_for} would {'give off' if kind == 'carbonate' else 'contain'} {tot * (v / 100 * ma / Mx + (1 - v / 100) * ma / (MA + MB - Mx)):.2f} g of {part}, not {shown:.2f} g.", **CHEM)
 
 
 # Molar ionization energies, kJ/mol, rounded to the nearest 10 (docs/fact-checks.md).
@@ -774,7 +774,7 @@ def two_changes(rng, d):
     rng.shuffle(wrong)
     ordn = {0: "zero", 1: "first", 2: "second"}
     return num(rng, f"The table gives the initial rate of the reaction A + B → C in three trials. What is the initial rate when [A] = {p:.2f} M and [B] = {q:.2f} M?", ans, wrong,
-               f"From trials 1 and 2 the reaction is {ordn[m]} order in A. From trial 1 to trial 3, [A] is multiplied by {y}, which alone multiplies the rate by {y ** m}; the rate rises {y ** m * z ** n} times, so B, multiplied by {z}, accounts for {z ** n}: {ordn[n]} order. From trial 1 the rate is multiplied by {pa:g}{sup(m)} × {qb:g}{sup(n)} = {pa ** m * qb ** n:g}.",
+               f"From trials 1 and 2 the reaction is {ordn[m]} order in A. From trial 1 to trial 3, [A] is multiplied by {y}, which alone multiplies the rate by {y ** m}; the rate rises {y ** m * z ** n} times, so B, multiplied by {z}, accounts for {z ** n}: {ordn[n]} order. From trial 1 the rate is multiplied by {pa:g}{sup(m)} × {qb:g}{sup(n)} = {pa ** m * qb ** n:g}: {sf(base, 2)} × {pa ** m * qb ** n:g} = {sf(ans, 2)} M/s.",
                table("Initial rates", ["Trial", "[A] (M)", "[B] (M)", "Rate (M/s)"], rows), f, gap=0.02, **CHEM)
 
 

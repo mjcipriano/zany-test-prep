@@ -758,10 +758,10 @@ def ca_related_rates(rng, d):
     return text(rng, f"A spherical balloon is inflated so that its radius increases at {k} centimeters per "
                      f"second. How fast is its volume increasing when the radius is {r} centimeters?",
                 f"{4 * r * r * k}π cm³/s",
-                [(f"{F(4 * r ** 3, 3)}π cm³/s", "That is the volume, not its rate of change."),
+                [(f"{pi(F(4 * r ** 3, 3))} cm³/s", "That is the volume, not its rate of change."),
                  (f"{4 * r * r}π cm³/s", "Multiply by dr/dt."),
                  (f"{4 * r * k}π cm³/s", "dV/dt = 4πr²·(dr/dt): the radius is squared."),
-                 (f"{F(4 * r * r * k, 3)}π cm³/s", "Differentiating (4/3)πr³ gives 4πr²; the 3 cancels.")],
+                 (f"{pi(F(4 * r * r * k, 3))} cm³/s", "Differentiating (4/3)πr³ gives 4πr²; the 3 cancels.")],
                 sub="related_rates", tags=["related-rates"],
                 why=f"V = (4/3)πr³, so dV/dt = 4πr²·(dr/dt) = 4π({r * r})({k}) = {4 * r * r * k}π.")
 

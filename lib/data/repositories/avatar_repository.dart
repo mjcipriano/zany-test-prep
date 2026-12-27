@@ -1,20 +1,12 @@
-import 'dart:convert';
-
-import 'package:flutter/services.dart' show rootBundle;
-
 import '../../domain/models/avatar_catalog.dart';
+import 'json_asset.dart';
 
-/// Reads a raw asset string. Injectable so tests can supply a catalog directly.
-typedef AssetReader = Future<String> Function(String path);
-
-Future<String> _rootBundleReader(String path) => rootBundle.loadString(path);
-
-/// Loads the vendored avatar customization catalog from assets/avatar/.
+/// Loads the vendored avatar customization catalog from assets/avatar/. It is
+/// 3 MB, so it is parsed in a background isolate too; see [loadJsonAsset].
 class AvatarRepository {
-  AvatarRepository({AssetReader? reader})
-    : _reader = reader ?? _rootBundleReader;
+  AvatarRepository({this.reader});
 
-  final AssetReader _reader;
+  final AssetReader? reader;
   AvatarCatalog? _cache;
 
   static const String catalogPath =
@@ -26,9 +18,11 @@ class AvatarRepository {
     final cached = _cache;
     if (cached != null) return cached;
     try {
-      final raw = await _reader(catalogPath);
-      final json = jsonDecode(raw) as Map<String, dynamic>;
-      return _cache = AvatarCatalog.fromJson(json);
+      return _cache = await loadJsonAsset<AvatarCatalog>(
+        catalogPath,
+        AvatarCatalog.fromJson,
+        reader: reader,
+      );
     } catch (_) {
       return _cache = AvatarCatalog.empty();
     }

@@ -27,11 +27,13 @@ no network.
   - ACT: 156 lessons, 24,328 questions
     (6,703 English, 15,438 Math, 615 Reading incl.
     15 ACT-length passage sets, 1,572 Science), with 4-choice Math and NO CHANGE-style English.
-  - PSAT: 126 lessons, 8,244 questions, with the SAT's question types and test
-    layout and a 320–1520 score estimate.
-  - PSAT 8/9: 126 lessons, 7,481 questions of its own, the same layout and a
-    240–1440 estimate, pitched a step below the PSAT/NMSQT (its medium and hard
-    tiers draw on easier forms, and the densest reading passages are left out).
+  - PSAT: 117 lessons, 7,316 questions, none of them in the SAT course, with the SAT's
+    question types and test layout, a 320–1520 score estimate and the National Merit
+    Selection Index.
+  - PSAT 8/9: 108 lessons, 6,497 questions, none of them in the other two courses, the
+    same layout and a 240–1440 estimate, pitched a step below the PSAT/NMSQT (its medium
+    and hard tiers draw on easier forms, the densest reading passages are left out, and
+    so are trigonometry and the other topics its framework does not list).
   - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,684; Calculus AB
     20 / 60 / 1,991; Calculus BC 26 / 78 / 2,577 (all three with graphs to
     read); Statistics 16 / 48 / 1,294
@@ -65,8 +67,9 @@ no network.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"
   picks and Smart practice that adapts difficulty, per-question lesson resume, an
   adaptive SAT practice test (module 2 adapts to module 1), and opt-in reminders.
-- **Answer keys are audited** (`tools/audit/`): automated re-solving of every question
-  plus blind independent solving of stratified samples.
+- **Answer keys are audited** (`tools/audit/`): for every exam, CI works out again the
+  answer keys and the arithmetic in the explanations that it can read. Stratified samples
+  were also solved blind.
 - **Accessible:** screen-reader labels, large-text layouts, WCAG-AA colours, reduce motion.
 - **Look:** a violet brand on a tinted page, chunky "ledge" cards and buttons, and the
   rounded Fredoka face for titles and numbers (light and dark themes).
@@ -153,13 +156,13 @@ python tools/generate_content.py            # or --exam act
 python tools/build_bundle.py --bump
 
 # Python tooling + generator tests
-python -m unittest discover -s tools/tests -t .
+python tools/dev/run_tests.py
 
 # Run unit + widget tests
 flutter test
 
-# Run the integration test (launch → onboard → lesson → persist)
-flutter test integration_test
+# Run the device tests on a connected phone or emulator
+tools/dev/device_tests.sh
 
 # Build a release APK
 flutter build apk --release

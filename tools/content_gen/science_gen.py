@@ -828,6 +828,11 @@ def _fmt(v, dec):
     return f"{v:.{dec}f}"
 
 
+def _half_up(v, dec):
+    """Rounded the way students round: 212.5 to 213 (Python's round gives 212)."""
+    return math.floor(v * 10 ** dec + 0.5 + 1e-9) / 10 ** dec
+
+
 def _vu(text, unit):
     """Value with its unit, e.g. '1.27 s', '35%', '20°', 'pH 7', '2017'."""
     if not unit:
@@ -1759,7 +1764,7 @@ def dr_percent_change(rng, difficulty):
     def ps(v):
         return f"{sign}{abs(v)}%" if sign else f"{abs(v)}%"
     correct = (ps(pct), f"Correct. ({col['strs'][j]} − {col['strs'][i]}) ÷ {col['strs'][i]} × 100 "
-                        f"≈ {abs(pct)}%.")
+                        f"≈ {abs(pct)}% {word}.")
     distractors = [
         (ps(wrong_base), f"This divides by the final value ({col['strs'][j]}) instead of the "
                          f"starting value ({col['strs'][i]})." if abs(round((vj - vi) / vj * 100)) <= 250
@@ -3261,7 +3266,11 @@ def dr_condition_average(rng, difficulty):
     n = len(ds["xs"])
     i = rng.randrange(n)
     dec, xu, yu = ds["dec"], ds["xunit"], a["unit"]
-    avg = round((a["vals"][i] + b["vals"][i]) / 2, dec)
+    exact = (a["vals"][i] + b["vals"][i]) / 2
+    avg = _half_up(exact, dec)
+    worked = _fmt(avg, dec)
+    if abs(exact - avg) > 1e-9:
+        worked = f"{exact:.{dec + 1}f}, or about {worked}"
     x = ds["xstrs"][i]
     prompt = rng.choice([
         f"According to Table 1, the average of the two conditions' values of {a['desc']} "
@@ -3270,7 +3279,7 @@ def dr_condition_average(rng, difficulty):
         f"{b['label']} is approximately:",
     ])
     correct = (_vu(_fmt(avg, dec), yu),
-               f"Correct. ({a['strs'][i]} + {b['strs'][i]}) ÷ 2 = {_fmt(avg, dec)}.")
+               f"Correct. ({a['strs'][i]} + {b['strs'][i]}) ÷ 2 = {worked}.")
     tot = round(a["vals"][i] + b["vals"][i], dec)
     j = i + 1 if i + 1 < n else i - 1
     avg2 = (a["vals"][j] + b["vals"][j]) / 2
@@ -3280,7 +3289,7 @@ def dr_condition_average(rng, difficulty):
                    (_vu(a["strs"][i], yu), f"This is the {a['label']} value alone."),
                    (_vu(b["strs"][i], yu), f"This is the {b['label']} value alone.")]
     expl = (f"Add the two values in the {x} row ({a['strs'][i]} and {b['strs'][i]}) and divide by 2: "
-            f"{_fmt(avg, dec)} {yu}.".strip())
+            f"{worked} {yu}.".strip())
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=65, tags=DR_TAGS + ["conditions", "average"],
                  stimulus=table_stimulus(ds), verify=_spec("condavg", x=x))
@@ -3413,7 +3422,8 @@ def tr_rate_of_change(rng, difficulty):
         distractors.append((opt(_sig(dx / abs(dy))), "This divides the change in x by the change in y, "
                                                      "the inverse of a rate."))
     expl = (f"Rate = Δ{col['short']} ÷ Δ{scen['x_short']} = ({col['strs'][j]} − {col['strs'][i]}) ÷ "
-            f"({ds['xstrs'][j]} − {ds['xstrs'][i]}) ≈ {rs} {yu} {per}.".replace("  ", " "))
+            f"({ds['xstrs'][j]} − {ds['xstrs'][i]}) ≈ {'−' if dy < 0 else ''}{rs} {yu} {per}."
+            .replace("  ", " ") + (" The minus sign means a decrease." if dy < 0 else ""))
     return _emit(rng, prompt, correct, distractors, subskill="trend_shape",
                  explanation=expl, qtype=QT_TABLE, est=70, tags=TR_TAGS + ["rate"],
                  stimulus=table_stimulus(ds),
