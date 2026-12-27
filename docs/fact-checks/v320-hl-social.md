@@ -58,7 +58,10 @@ https://apcentral.collegeboard.org/courses/ (course) `/exam`.
   factor used in creating the district", so the screen now says "a district that only race can explain".
 - Required documents: 13. The clarifications "to be implemented for Fall 2026" (file of 19 May 2026,
   https://apcentral.collegeboard.org/media/pdf/ap-us-government-and-politics-course-and-exam-description-clarifications-effective-fall-2026.pdf) add the Emancipation
-  Proclamation, *Federalist* No. 39, the Gettysburg Address and *The Wealth of Nations*. All 13 are in `gov_gen.py`.
+  Proclamation, *Federalist* No. 39, the Gettysburg Address and *The Wealth of Nations*. Twelve
+  have a row in `gov_gen.py`; the thirteenth, the Constitution, runs through the whole course.
+- Words that the course's questions and essays quote were found on https://avalon.law.yale.edu (*Federalist* Nos. 39, 51 and 78; the Maryland act of 1649,
+  with its line on the Trinity) and https://www.archives.gov/milestone-documents/emancipation-proclamation ("are, and henceforward shall be free").
 - Neither text mentions *Louisiana v. Callais* or a change to the Voting Rights Act. The description still says that the act "prohibits
   racial discrimination in voting" and speaks of "cases that limit and prohibit majority-minority districting" (3.12).
 - *Louisiana v. Callais*, 29 April 2026, 6 to 3 (https://en.wikipedia.org/wiki/Louisiana_v._Callais, read): Louisiana's map with a second majority-Black
@@ -114,7 +117,7 @@ another event fails the test.
 | psy_health | Alarm, resistance, exhaustion; learned helplessness; two kinds of coping | OpenStax 14.1, 14.4 |
 | psy_disorders | Panic disorder: repeated unexpected attacks plus at least a month of worry | OpenStax 15.4 |
 | psy_treatment | Desensitization: ranked fears paired with relaxation. Aversive conditioning: unpleasant stimulus | OpenStax 16.2 |
-| gov_foundations | Federalist No. 10 and size; Brutus No. 1: people will not know or trust distant rulers | OpenStax 3.4, 22.7; Brutus: `frq-social.md` (confirmed at teachingamericanhistory.org and constitutioncenter.org); size of the republic: read (Brutus (Antifederalist)) |
+| gov_foundations | Federalist No. 10 and size; Brutus No. 1: people will not know or trust distant rulers | OpenStax 3.4, 22.7; Brutus: `frq-social.md` (confirmed at teachingamericanhistory.org and constitutioncenter.org); and read in the Wikipedia article on Brutus, which quotes it: citizens "will have very little acquaintance with those who may be chosen to represent them" |
 | gov_federalism | Lopez: having a gun near a school is not commercial activity | read (United States v. Lopez: "not an economic activity") |
 | gov_presidency | Ten days, Sundays excepted; a pocket veto cannot be overridden | `hard-ap.md`/`frq-social.md` (Constitution Annotated); read (Pocket veto) |
 | gov_liberties | Schenck: people urging men to dodge the draft could be jailed. Tinker: substantial disruption | OpenStax 6.2 |
