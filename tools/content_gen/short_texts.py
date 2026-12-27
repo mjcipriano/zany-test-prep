@@ -961,6 +961,8 @@ def bodies(rng, ceiling=1.0):
 
 # Modules of the third batch, in order. Append new ones at the end.
 THIRD = ["short_texts3_craft", "short_texts3_ideas", "short_texts3_evidence", "short_texts3_notes"]
+# Written for one of the two PSATs, and on that test only (suite_split.short_owner).
+THIRD += ["short_texts4_psat89", "short_texts4_psat"]
 
 
 def _third_batch():
