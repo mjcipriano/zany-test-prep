@@ -49,16 +49,17 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
   questions, all written by hand; the real section has five passages and 45 questions,
   so a practice test repeats material after a few sittings. A practice test deals two
   reading passages and three drafts, 45 questions, as the real section does.
-- **AP English Literature stops at 1930.** Forty-two texts, 21 poems and 21 passages of
-  fiction or drama, from Shakespeare, Herbert and Donne to Hughes, McKay, Cullen, Eliot,
-  Woolf, Hemingway, Fitzgerald, Larsen and Faulkner, give 504 reading questions; another
-  288 are on terms. Every text was first published in 1930 or earlier, the present limit
-  of the public domain in the United States (the limit moves a year each January). The
-  real exam also sets later and contemporary writing, which is in copyright and is not
-  reprinted here. A practice test deals five texts of eleven questions, at least two
-  poems and two prose passages. The lessons use the first eighteen texts; the other
-  twenty-four appear in practice tests and the practice bank, because a lesson holds at
-  most 25 questions.
+- **AP English Literature has no published text after 1930.** Sixty-one texts, 29 poems and
+  32 passages of fiction or drama, from Shakespeare, Bradstreet and Swift to Hughes, Eliot,
+  Woolf, Hurston, Toomer, Hemingway and Faulkner, give 732 reading questions; another 288
+  are on terms. Fifty-six were first published in 1930 or earlier, the present limit of the
+  public domain in the United States (the limit moves a year each January;
+  `docs/aplit-1931.md` lists what to take next). The real exam draws more on later writing,
+  which is in copyright and is not reprinted here; three poems and two stories written for
+  the app, and labeled so, stand in for it. A practice test deals five texts of eleven
+  questions, at least two poems and two prose passages. The lessons use the first eighteen
+  texts; the other forty-three appear in practice tests and the practice bank, because a
+  lesson holds at most 25 questions.
 - **What the newer AP courses draw, and what they do not.** Macroeconomics and
   Microeconomics include graphs to read: supply and demand with shifts, price controls and
   a tax, a competitive firm's cost curves, monopoly, monopolistic competition, a labor

@@ -133,8 +133,8 @@ def _lit(Course):
             {"count": 1, "size": 11}]})],
         "This mirrors the multiple-choice section: 55 questions in 60 minutes, in five sets of eleven, each on one "
         "poem or one passage of fiction or drama. At least two sets are poetry and two are prose, as on the exam, "
-        "whose sets run from 8 to 13 questions. The reading questions cover 60 texts, 29 poems and 31 passages of "
-        "fiction or drama, from Shakespeare and Bradstreet to Hurston, Toomer, Woolf and Faulkner. Of these, 55 were "
+        "whose sets run from 8 to 13 questions. The reading questions cover 61 texts, 29 poems and 32 passages of "
+        "fiction or drama, from Shakespeare and Bradstreet to Hurston, Toomer, Woolf and Faulkner. Of these, 56 were "
         "first published in 1930 or earlier, because later writing is still in copyright in the United States. The "
         "exam draws more on recent work, so three poems and two stories were written for this app; their title lines "
         "say so. The three essays are "
