@@ -3803,17 +3803,21 @@ def ed_procedure_flaw(rng, difficulty):
         "Which of the following is the most serious flaw in the procedure of Experiment 1?",
         "The design of Experiment 1 has a weakness. Which statement best describes it?",
     ])
-    correct = (f"{_cap_first(ctrl)} changed between trials, confounding the effect of {scen['x_desc']}",
+    correct = (f"{_cap_first(ctrl)} " + rng.choice([
+                   "was not kept the same in every trial",
+                   f"changed between trials, confounding the effect of {scen['x_desc']}"]),
                "Correct. A second factor that changes along with the independent variable "
                "confounds the results.")
     distractors = [
-        (f"{_cap_first(scen['x_desc'])} was deliberately changed from trial to trial instead of being "
-         f"held constant throughout",
+        (f"{_cap_first(scen['x_desc'])} was " + rng.choice([
+            "changed from trial to trial",
+            "deliberately changed from trial to trial instead of being held constant throughout"]),
          "Changing the independent variable is the point of the experiment, not a flaw."),
-        (f"{_cap_first(ser['desc'])} was measured in every trial rather than only in the final trial "
-         f"of the series",
+        (f"{_cap_first(ser['desc'])} was measured in every trial" + rng.choice([
+            "", " rather than only in the final trial of the series"]),
          "The dependent variable must be measured in every trial."),
-        (f"Only a single value of {scen['x_desc']} was tested, so no trend could possibly be identified",
+        (f"Only one value of {scen['x_desc']} was tested" + rng.choice([
+            "", ", so no trend could possibly be identified"]),
          f"The results list {len(ds['xs'])} different values of {scen['x_short']}."),
     ]
     expl = (f"Good design changes only {scen['x_short']}. Because {ctrl} also changed, any difference in "

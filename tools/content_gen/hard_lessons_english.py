@@ -57,6 +57,29 @@ LANG = {
             "5. Check the words: “do not tell me that I am soft on management.” He names the suspicion himself.\n"
             "6. Answer: option two."),
     ],
+    "lang_audience": [
+        screen(
+            "Which one moves this reader?",
+            "Two openings or two endings can both be well written. The purpose decides between them. Name the reader, the "
+            "one thing that this reader doubts, and what the writer wants done. Then ask of each choice: after this "
+            "sentence, is that reader any closer to doing it?",
+            ["Opening: gives this reader a reason to go on, and points toward the claim.",
+             "Ending: an echo of the opening works when the draft has changed what that opening means.",
+             "Read the goal in the question: to reassure, to win over, to call for action. Each needs a different ending.",
+             "A choice can be true, kind or clever and still do nothing for the purpose."]),
+        screen(
+            "Worked example: the pool in September",
+            "Written for this lesson. A student asks the manager of the town pool to stay open in September. Lifeguards are hard to find then. The draft opens: “The pool closed on the hottest day of the year.” Which ending "
+            "is better? (a) “The sun does not own a calendar.” (b) “Open on Saturdays, when the guards are out of school.”",
+            ["One reader decides this, and that reader has one worry.",
+             "Both endings fit the subject. Only one of them could be acted on."],
+            "1. Reader: the manager. Worry: lifeguards. Purpose: more days open.\n"
+            "2. (a) tempts. It is neat, and it returns to the heat of the opening.\n"
+            "3. What could the manager do after reading it? Smile, and lock the gate. The worry remains.\n"
+            "4. (b) asks for something definite, and it answers the worry: on Saturdays the guards are free.\n"
+            "5. Reject “Anyone who cares about children would stay open.” It accuses the one person who can say yes.\n"
+            "6. Answer: (b). An echo of the opening is good only if it also does the draft's work."),
+    ],
     "lang_claims": [
         screen(
             "Match the size of the claim",

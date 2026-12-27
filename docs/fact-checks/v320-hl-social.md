@@ -1,6 +1,6 @@
 # Hard-tier teaching screens: Psychology, Government, Human Geography, the three histories, the two English courses (27 December 2026)
 
-Scope: 190 screens for 95 skills in `tools/content_gen/hard_lessons_psych.py`, `_gov.py`, `_hug.py`,
+Scope: 192 screens for 96 skills in `tools/content_gen/hard_lessons_psych.py`, `_gov.py`, `_hug.py`,
 `_history.py` and `_english.py`.
 
 ## How sources were read
