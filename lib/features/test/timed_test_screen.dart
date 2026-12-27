@@ -180,7 +180,10 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
     if (_ending || _phase != _Phase.module) return;
     _ending = true;
     _timer?.cancel();
-    closeReferenceSheet(context);
+    // Time is up behind whatever is open over the page: the reference sheet,
+    // the list of questions, or a question about submitting or leaving.
+    final page = ModalRoute.of(context);
+    Navigator.of(context).popUntil((route) => route == page);
     _saveTyped();
     // Routing happens here: the next module is assembled from this one's
     // answers before the student sees the transition screen.
@@ -223,18 +226,56 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
     setState(() => _phase = _Phase.results);
   }
 
+  /// Whether there are answers that leaving the screen would throw away.
+  bool get _inProgress =>
+      _phase == _Phase.module || _phase == _Phase.breakScreen;
+
+  /// The system's back button or gesture during a test. The clock runs on
+  /// behind the question, and [_endModule] closes it when time is up.
+  Future<void> _confirmLeave() async {
+    if (_phase == _Phase.module && _ending) return; // the score is on its way
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Leave this test?'),
+        content: Text(
+          'A practice test cannot be saved. If you leave, your answers are '
+          'lost and nothing is scored.'
+          '${_phase == _Phase.module ? ' The clock is still running.' : ''}',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Leave and lose it'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Keep going'),
+          ),
+        ],
+      ),
+    );
+    if (leave != true || !mounted) return;
+    // The page is still here while it slides away; its time must not end then.
+    _ending = true;
+    _timer?.cancel();
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
-    switch (_phase) {
-      case _Phase.intro:
-        return _intro();
-      case _Phase.module:
-        return _moduleView();
-      case _Phase.breakScreen:
-        return _break();
-      case _Phase.results:
-        return _results();
-    }
+    return PopScope(
+      canPop: !_inProgress,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeave();
+      },
+      child: switch (_phase) {
+        _Phase.intro => _intro(),
+        _Phase.module => _moduleView(),
+        _Phase.breakScreen => _break(),
+        _Phase.results => _results(),
+      },
+    );
   }
 
   Widget _intro() {

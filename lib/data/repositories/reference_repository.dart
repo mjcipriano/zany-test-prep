@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../../domain/models/reference_sheet.dart';
-import 'content_repository.dart' show AssetReader;
+import 'json_asset.dart' show AssetReader;
 
 /// Loads the reference sheets from content/reference/ (written by
 /// tools/make_reference.py). They are shipped as they are, not through the
