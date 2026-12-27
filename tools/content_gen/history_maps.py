@@ -105,7 +105,7 @@ class _Map:
 
         def say(u):
             marks = [l for l, p in letters.items() if self.state(p) == u]
-            return u if u in printed else f"the state marked {F._join(marks)}" if marks and u not in self.owner.values() else self.where.get(u, u)
+            return u if u in printed or (names is True and u not in lettered) else f"the state marked {F._join(marks)}" if marks and u not in self.owner.values() else self.where.get(u, u)
         for level in sorted(key, reverse=True):
             group = [say(u) for u in self.states if shade.get(u, 0) == level]
             if level or 0 in key:
@@ -113,7 +113,7 @@ class _Map:
         if printed:
             said.append(f"{'Names' if letters or key else 'States named'} on the map: {', '.join(self.labels[u][0].replace(chr(10), ' ').replace('- ', '-') for u in printed)}.")
         title = d["title"]
-        said.append(f"The map shows {title[0].lower() + title[1:] if title.startswith('The ') else title}, each state in outline.")
+        said.append(f"Map: {title}. Each state is drawn in outline.")
         said += [s for s in (self.about, note) if s]
         return F.diagram(els, alt=" ".join(said), height=round(y, 1), caption=caption or title)
 
@@ -184,6 +184,142 @@ def africa_1914(**options):
     """Africa on the eve of the First World War, by the power that ruled each part. States for ``shade`` and
     ``names`` are the powers, Ethiopia and Liberia; places for ``letters`` are territories."""
     return _A1914.draw(**options)
+
+
+# --------------------------------------------------------------------------- empires about 1700
+
+_X1700 = _Map("empires_1700", quiet=["Other lands"], where={
+    "Ottoman Empire": "the westernmost of the southern empires, around the eastern Mediterranean from the Balkans to Mesopotamia, Egypt and the Red Sea coast of Arabia",
+    "Safavid Empire": "the empire between the Caspian Sea and the Persian Gulf, between two larger empires to its west and east",
+    "Mughal Empire": "the empire that covers nearly the whole Indian subcontinent",
+    "Qing Empire": "the easternmost empire, from the Mongolian steppe south across China to the South China Sea",
+    "Russia": "the northern empire, across the forests from Eastern Europe through Siberia to the Pacific",
+})
+
+
+def empires_1700(**options):
+    """The Ottoman, Safavid, Mughal and Qing empires and Russia, about 1700."""
+    return _X1700.draw(**options)
+
+
+# --------------------------------------------------------------------------- Europe about 1550 and after 1648
+
+_NORTH = {
+    "Portugal": "the state on the Atlantic edge of the southwestern peninsula",
+    "Switzerland": "the small landlocked state in the Alps, east of France",
+    "Denmark-Norway": "the state that holds both the peninsula between the North Sea and the Baltic and the western side of Scandinavia",
+    "Papal States": "the state across the middle of the Italian peninsula",
+    "Venice": "the state at the head of the Adriatic Sea, with strips of the opposite coast",
+    "Ottoman Empire": "the state in the southeast, on both sides of the straits, reaching north across Hungary and around the Black Sea",
+}
+_E1550 = _Map("europe_1550", where={
+    **_NORTH,
+    "England": "the southern and larger part of the island west of the North Sea",
+    "Ireland": "the smaller island, farthest west",
+    "Scotland": "the northern part of the island west of the North Sea",
+    "France": "the large state between the Atlantic, the Pyrenees and the western Alps",
+    "Spain and its lands": "a state in several parts: most of the southwestern peninsula, the North Sea coast east of France, and the south of Italy with two large islands",
+    "Austrian Habsburg lands": "the lands in the eastern Alps, Bohemia and the western edge of Hungary",
+    "Other states of the Holy Roman Empire": "the many states, drawn as one area, between the North Sea coast lands, the Baltic and the Alps",
+    "Italian states": "the small states in the north and center of the Italian peninsula, on its western side, with one island",
+    "Sweden": "the state on the eastern side of Scandinavia, with the far shore of the Gulf of Finland's northern side",
+    "Livonia": "the land on the eastern Baltic coast, south of the Gulf of Finland",
+    "Poland-Lithuania": "the very large state of plains between the Baltic and the lands north of the Black Sea",
+    "Russia": "the state at the eastern edge of the map, inland, without a port on the Baltic south coast",
+})
+
+
+def europe_1550(**options):
+    """Europe in the last years of Charles V."""
+    return _E1550.draw(**options)
+
+
+_E1648 = _Map("europe_1648", where={
+    **_NORTH,
+    "British kingdoms": "the two large islands west of the North Sea",
+    "France": "the large state between the Atlantic, the Pyrenees and the western Alps, reaching the Rhine in the east",
+    "Spain and its lands": "a state in several parts: most of the southwestern peninsula, the land between France and the North Sea, and the south of Italy with two large islands",
+    "Dutch Republic": "the small state on the North Sea coast, north of the land between France and the sea",
+    "Austrian Habsburg lands": "the lands in the eastern Alps, Bohemia, Silesia and the western edge of Hungary",
+    "Brandenburg-Prussia": "a state in scattered parts across the north German plain, from the lower Rhine to the southeastern Baltic coast",
+    "Smaller German states": "the many states, drawn as one area, between the North Sea and the Alps",
+    "Italian states": "the small states in the northwest and center of the Italian peninsula, with one island",
+    "Sweden": "the state on both sides of the Baltic: the east of Scandinavia, the lands around the Gulf of Finland and footholds on the German coast",
+    "Poland-Lithuania": "the very large state of plains between the eastern Baltic and the lands north of the Black Sea",
+    "Russia": "the state at the eastern edge of the map, inland and cut off from the Baltic",
+})
+
+
+def europe_1648(**options):
+    """Europe after the Peace of Westphalia (borders of about 1650)."""
+    return _E1648.draw(**options)
+
+
+# --------------------------------------------------------------------------- Europe in 1914 and 1955
+
+_ISLES = {
+    "France": "the large state between the Atlantic, the Pyrenees, the Alps and the upper Rhine",
+    "Spain": "the state that fills most of the peninsula south of the Pyrenees",
+    "Portugal": _NORTH["Portugal"], "Switzerland": _NORTH["Switzerland"],
+    "Netherlands": "the small state on the North Sea coast, west of the German lands",
+    "Belgium": "the small state on the North Sea coast, just northeast of France",
+    "Denmark": "the small state on the peninsula and islands between the North Sea and the Baltic",
+    "Norway": "the western side of the Scandinavian peninsula",
+    "Sweden": "the eastern side of the Scandinavian peninsula",
+    "Italy": "the long peninsula in the central Mediterranean, with two large islands",
+    "Albania": "the small state on the Adriatic coast, northwest of Greece",
+    "Greece": "the southern tip of the Balkan peninsula and the islands around it",
+    "Bulgaria": "the Balkan state on the western shore of the Black Sea, south of the Danube",
+}
+_E1914 = _Map("europe_1914", where={
+    **_ISLES,
+    "United Kingdom": "the two large islands west of the North Sea",
+    "Germany": "the large state in the middle of the continent, on the Baltic and the North Sea, reaching east along the Baltic coast",
+    "Austria-Hungary": "the large state of the middle Danube, from the Alps across the Hungarian plain to the Carpathians",
+    "Russia": "the very large state in the east, reaching west into central Poland",
+    "Ottoman Empire": "the state in Anatolia, with a foothold on the European side of the straits",
+    "Serbia": "the landlocked Balkan state just south of the large state of the middle Danube",
+    "Montenegro": "the tiny mountain state near the Adriatic, west of a larger landlocked one",
+    "Romania": "the state north of the lower Danube, on the Black Sea",
+})
+#: The alliances on the eve of the war, for ``shade`` and ``key``. Italy belonged to the Triple Alliance and stayed out in August 1914.
+ALLIANCES_1914 = dict(shade={"Germany": 2, "Austria-Hungary": 2, "Italy": 2, "France": 1, "Russia": 1, "United Kingdom": 1},
+                      key={2: "Triple Alliance", 1: "Triple Entente", 0: "Neither"})
+
+
+def europe_1914(**options):
+    """Europe on the eve of the First World War. ``europe_1914(**ALLIANCES_1914)`` shades the two alliances."""
+    return _E1914.draw(**options)
+
+
+_E1955 = _Map("europe_1955", where={
+    **_ISLES,
+    "United Kingdom": "the large island west of the North Sea and the northeast corner of the island beside it",
+    "Ireland": "the smaller island, farthest west, without its northeast corner",
+    "West Germany": "the western and larger part of a divided country in the middle of the continent, from the North Sea to the Alps",
+    "East Germany": "the eastern and smaller part of a divided country in the middle of the continent, on the Baltic coast",
+    "Luxembourg": "the tiny state between France and the western part of a divided country",
+    "Finland": "the state at the top of the map on the northern Baltic, next to the largest state",
+    "Austria": "the landlocked state in the eastern Alps",
+    "Yugoslavia": "the largest state of the Balkans, along the eastern shore of the Adriatic",
+    "Turkey": "the state in Anatolia, with a foothold on the European side of the straits",
+    "Romania": "the state north of the lower Danube, on the Black Sea",
+    "Hungary": "the landlocked state on the plain of the middle Danube",
+    "Czechoslovakia": "the long landlocked state that runs east from the border of a divided country, south of Poland",
+    "Poland": "the large state on the south coast of the Baltic, east of a divided country",
+    "Soviet Union": "the very large state that fills the east of the map",
+})
+#: The two military alliances at the end of 1955, for ``shade`` and ``key``: the members on the map. (The United States, Canada and
+#: Iceland, members of NATO, lie outside the frame.)
+BLOCS_1955 = dict(shade={**dict.fromkeys(("Belgium", "Denmark", "France", "Greece", "Italy", "Luxembourg", "Netherlands", "Norway", "Portugal",
+                                          "Turkey", "United Kingdom", "West Germany"), 1),
+                         **dict.fromkeys(("Albania", "Bulgaria", "Czechoslovakia", "East Germany", "Hungary", "Poland", "Romania", "Soviet Union"), 2)},
+                  key={1: "NATO", 2: "Warsaw Pact", 0: "Neither"})
+
+
+def europe_1955(**options):
+    """Cold War Europe. ``europe_1955(**BLOCS_1955)`` shades NATO and the Warsaw Pact."""
+    return _E1955.draw(**options)
 
 
 # --------------------------------------------------------------------------- the khanates
