@@ -1,6 +1,7 @@
 """AP U.S. History source sets, second module: 30 more sources, three questions each (see history_sets.py).
 
-Primary texts, pictures, passages written for the app, and figures.
+Sixteen sets on primary texts (one of them a pair), eight pictures, three sets on passages by historians that were written for the app
+(two of them pairs of opposing views) and three charts. By period: 2, 2, 4, 4, 3, 4, 5, 4 and 2.
 Every primary text was cut by script from a digital copy, never typed from memory; the pieces are kept in
 tools/tests/data/us2/ with the address of the page, and docs/fact-checks/v320-hist-us.md records what was
 looked up. Cuts are marked "...", double hyphens are printed as dashes, and italics are dropped. The records of the
@@ -843,7 +844,7 @@ SETS = [
           [("A program that brought workers from Mexico gave them American citizenship", "The bracero program brought men for farm work on short contracts. It did not make them citizens."),
            ("Congress passed a civil rights act that opened juries to people of every group", "Congress passed no civil rights act between 1875 and 1957."),
            ("Texas lawmakers repealed the state's laws on separate schools and restaurants", "They did not. Segregation by custom and law was still in force, as the excerpt shows.")],
-          "Men who had fought in the Second World War refused to go back to second-class treatment. Groups such as the American GI Forum, founded in Texas in 1948, helped to pay for and argue cases in court."),
+          "Men who had fought in the Second World War refused to go back to second-class treatment. Groups such as the American GI Forum, founded in Texas in 1948, supplied lawyers who took cases to court."),
          ("apush_p8_rights_reform", "source_analysis",
           "How did the approach taken in this case differ from that of many Chicano activists in the late 1960s?",
           "It worked through the courts, while they turned to strikes, boycotts and walkouts",
@@ -905,7 +906,7 @@ SETS = [
           "Which change followed most directly from this shortage?",
           "A national speed limit and rules that made new cars use less gas",
           [("A federal takeover of the largest American oil companies", "The companies stayed in private hands, though Congress did control some prices."),
-           ("The end of American military and economic aid to Israel", "The United States went on helping Israel and tried to make peace in the region."),
+           ("A ban on the sale of large cars until the end of the decade", "Buyers could still choose a large car. Companies had to improve the average for all the cars that they sold."),
            ("A lasting fall in the number of cars that Americans owned", "Americans went on buying cars. Many of the new ones were smaller and came from Japan.")],
           "Congress set a limit of 55 miles an hour in 1974 and passed the first fuel economy standards in 1975. The shortage also gave a push to the debate over energy and the environment."),
          ("apush_p8_rights_reform", "source_analysis",
@@ -931,7 +932,7 @@ SETS = [
          ("apush_period_9", "causation",
           "Which development did most to bring about the change after 1970?",
           "A law of 1965 that ended quotas based on national origin",
-          [("A law of 1882 that ended the entry of workers from China", "This law came long before 1970, and it kept people out."),
+          [("A law of 1980 that removed yearly limits on newcomers", "The Refugee Act of 1980 set rules for admitting refugees. Yearly limits for other immigrants stayed in place."),
            ("A trade agreement of 1994 that let workers cross borders freely", "The North American Free Trade Agreement freed trade in goods. It did not open the borders to workers."),
            ("A law of 1996 that offered citizenship to all who asked for it", "The law of 1996 made it easier to deport people. There was no such offer.")],
           "The Immigration and Nationality Act gave first place to relatives of people already here and to workers with needed skills. Arrivals grew in every decade from the 1970s to the 1990s."),
@@ -941,7 +942,7 @@ SETS = [
           [("Most of them settled on farms in the Middle West", "Most immigrants of 2010 lived in and around large cities, in California, Texas, New York and Florida above all."),
            ("Most of them came from southern and eastern Europe", "This describes the largest group of newcomers in 1910, not those of a century later."),
            ("Most of them had come to escape a war in Europe", "Some refugees came from the Balkans in the 1990s, but they were a small part of the total.")],
-          "In 1910 almost nine in ten immigrants had been born in Europe. By 2010 more than half had been born in Latin America and more than a quarter in Asia, so a similar share hides a great change."),
+          "In 1910 the great majority of immigrants had been born in Europe. By 2010 more than half had been born in Latin America and more than a quarter in Asia, so a similar share hides a great change."),
      ]},
     {"id": "bush-ada", "difficulty": "medium",
      "source": text("A signing on the White House lawn",
@@ -963,7 +964,7 @@ SETS = [
           "The movement that won federal bans on racial discrimination in jobs and public places",
           [("The movement that won the first federal pensions for older people during the Depression", "Social Security paid benefits. This law was about being shut out of jobs and buildings."),
            ("The movement that set up state hospitals for people with mental illness before the Civil War", "Reformers such as Dorothea Dix wanted better care. They did not ask for equal rights in daily life."),
-           ("The movement that kept immigrants with disabilities from landing at Ellis Island", "This movement treated people with disabilities as a burden, which is what the new law rejected.")],
+           ("The movement that won laws on safety in mines and factories in the early 1900s", "Those laws were meant to prevent injuries at work. They did not help people who were turned away because of a disability.")],
           "The Civil Rights Act of 1964 was the model for banning discrimination by employers and businesses. Activists with disabilities also used sit-ins and marches, among them a climb up the steps of the Capitol in March 1990."),
          ("apush_period_9", "source_analysis",
           "In which way did the law run against a leading trend in national politics in the 1980s?",
