@@ -28,7 +28,7 @@ from . import figures as G
 from .ap_core import Degenerate, coef, m, nz, pi, poly, sg, sub, sup, table
 from .calc_graphs import n_
 from .hard_tasks import ask, hard
-from .util import joined, shifted, units
+from .util import factors, joined, shifted, units
 
 DNE = "The limit does not exist"
 
@@ -1111,7 +1111,7 @@ def ftc_backward(rng, d):
         ans = base + slope * step
         return val(rng, f"Let g(x) = {base} + the integral from {c * c} to x² of √(t {sg(e)}) dt.".replace("(t + 0)", "t").replace("√t ", "√t ") + f" The line tangent to the graph of g at x = {c} passes through the point ({c + step}, y). What is the value of y?", ans,
                    [(base + q * step, "Multiply by the derivative of the upper limit, 2x."), (slope * step, f"At x = {c} the integral is 0, and g({c}) = {base}."), (base + slope * (c + step), "Multiply the slope by the change in x."), (base + slope, f"The change in x is {step}." if step > 1 else "Check the slope."), (base + 2 * q * step, "The derivative of x² is 2x, evaluated at the point."), (base, "That is g at the point of tangency.")],
-                   f"At x = {c} both limits are {c * c}, so g({c}) = {base}. g′(x) = √(x² {sg(e)})·2x, so g′({c}) = {q}·{2 * c} = {slope}. The line reaches {base} + {slope}·{step} = {ans} at x = {c + step}.")
+                   f"At x = {c} both limits are {c * c}, so g({c}) = {base}. g′(x) = √({joined('x²', m(e))})·2x, so g′({c}) = {q}·{2 * c} = {slope}. The line reaches {base} + {slope}·{step} = {ans} at x = {c + step}.")
     if kind == "limit":
         a, k = rng.randint(1, 4), rng.randint(2, 9)
         s = rng.randint(0, 3)
@@ -1121,7 +1121,7 @@ def ftc_backward(rng, d):
         if k <= s or V == 0 or other >= s:     # the second root must lie outside the condition
             raise Degenerate
         return val(rng, f"If k > {s} and the integral from {s} to k of (2x − {a}) dx equals {n_(V)}, what is the value of k?", k,
-                   [(w, note) for w, note in [(abs(other), f"The quadratic has the root {n_(other)}, which is not greater than {s}. Its opposite is not a root."), (surd(1, V + s * s) if V + s * s > 0 else V, f"The term {coef(-a, 'x')} of the antiderivative has been left out."), (V, "That is the value of the integral."), (F(V + a, 2), "Integrate first: the antiderivative of 2x is x²."), (k + a, f"The quadratic factors as (k − {k})(k {sg(-other)}), and this is a root of neither factor."), (V + a, "Integrate before you solve for k."), (2 * k - a, "That is the value of the integrand at x = k.")] if (w[0] if isinstance(w, tuple) else w) > s],
+                   [(w, note) for w, note in [(abs(other), f"The quadratic has the root {n_(other)}, which is not greater than {s}. Its opposite is not a root."), (surd(1, V + s * s) if V + s * s > 0 else V, f"The term {coef(-a, 'x')} of the antiderivative has been left out."), (V, "That is the value of the integral."), (F(V + a, 2), "Integrate first: the antiderivative of 2x is x²."), (k + a, f"The quadratic factors as {factors(-k, -other, var='k')}, and this is a root of neither factor."), (V + a, "Integrate before you solve for k."), (2 * k - a, "That is the value of the integrand at x = k.")] if (w[0] if isinstance(w, tuple) else w) > s],
                    f"The integral is [x² − {'' if a == 1 else a}x] from {s} to k: {joined('k²', coef(-a, 'k'), m(a * s - s * s))} = {n_(V)}. This factors as (k − {k})(k {sg(-other)}) = 0, and only k = {k} is greater than {s}.".replace("(k + 0)", "k").replace("(k − 0)", "k"))
     if kind == "find":
         c, p = rng.randint(2, 4), rng.choice([2, 3])
@@ -1285,7 +1285,7 @@ def de_from_words(rng, d):
         raise Degenerate
     K = "" if k == 1 else (f"{n_(k)}")
     return say(rng, f"Water drains from a barrel so that the depth h, in inches, falls at a rate proportional to the square root of the depth. When the water is {h} inches deep, the depth is falling at {n_(r)} {units(r, 'inches')} per minute. Which equation models the depth?", f"dh/dt = −{K}√h",
-               [(f"dh/dt = {K}√h", "The depth is falling, so its derivative is negative."), (f"dh/dt = {coef(-r if r != k else -2 * k, '√h')}", f"Use the known rate to find the constant: {n_(r)} = k√{h}."), (f"dh/dt = −{K}h²", "The rate is proportional to the square root of h, not to its square."), (f"dh/dt = −{n_(F(r, h))}√h" if F(r, h).denominator in (1, 2, 4, 5, 10, 20) else f"dh/dt = −{n_(2 * k)}√h" if k != F(1, 2) else "dh/dt = −√h", f"Divide the rate by √{h}, not by {h}.")],
+               [(f"dh/dt = {K}√h", "The depth is falling, so its derivative is negative."), (f"dh/dt = {coef(-r if r != k else -2 * k, '√h')}", f"Use the known rate to find the constant: {n_(r)} = k√{h}."), (f"dh/dt = −{K}h²", "The rate is proportional to the square root of h, not to its square."), (f"dh/dt = −{'' if r == h else n_(F(r, h))}√h" if F(r, h).denominator in (1, 2, 4, 5, 10, 20) else f"dh/dt = −{n_(2 * k)}√h" if k != F(1, 2) else "dh/dt = −√h", f"Divide the rate by √{h}, not by {h}.")],
                f"dh/dt = −k√h. At h = {h}, {n_(r)} = k·{s}, so k = {n_(k)}.")
 
 
@@ -1317,7 +1317,7 @@ def separable_value(rng, d):
         E = lambda q, n: (float(q) * math.exp(float(n)), ("" if q == 1 else "−" if q == -1 else n_(q)) + ("e" if n == 1 else f"e{sup(n)}"))
         return val(rng, f"If dy/dx = {'' if k == 1 else k}xy and y = {n_(A)} when x = 0, what is y when x = {x1}?", E(A, int(e)),
                    [(E(A, int(e) * 2), "The antiderivative of x is x²/2."), (E(1, int(e)), "Use the starting value."), ((A + math.exp(float(e)), f"{n_(A)} + " + E(1, int(e))[1]), "The constant of integration becomes a factor, not a term, when you undo the logarithm."), (E(A, k * x1) if k * x1 != e and k * x1 != 2 * e else E(A, k * x1 + 1), "Integrate the side with x."), (E(-A, int(e)), "Check the sign of the starting value."), (A + k * x1 * x1, "Separate the variables: dy/y gives a logarithm."), (E(A * k, int(e)), "The coefficient goes in the exponent only.")],
-                   f"Separating gives dy/y = {'' if k == 1 else k}x dx, so ln|y| = {frac(F(k, 2)) if k != 2 else ''}x² + C and y = {n_(A)}e^({frac(F(k, 2)) if k != 2 else ''}x²). At x = {x1} that is {E(A, int(e))[1]}.")
+                   f"Separating gives dy/y = {'' if k == 1 else k}x dx, so ln|y| = {frac(F(k, 2)) if k != 2 else ''}x² + C and y = {coef(A, 'e')}^({frac(F(k, 2)) if k != 2 else ''}x²). At x = {x1} that is {E(A, int(e))[1]}.")
     r, s, k = rng.randint(1, 9), nz(rng, -5, 8), rng.randint(1, 4)
     A = r + s
     if A == 0:

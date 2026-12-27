@@ -850,7 +850,7 @@ def sq_arithmetic_term(rng, d):
         val = a1 + (n - 1) * dd
         prompt = f"In an arithmetic sequence, the {_ordinal(p)} term is {_m(ap_)} and the {_ordinal(q)} term is {_m(aq)}. What is the {_ordinal(n)} term?"
         expl = f"d = ({_m(aq)} − ({_m(ap_)}))/({q} − {p}) = {_m(dd)}; a₁ = {_m(ap_)} − {p - 1}·({_m(dd)}) = {_m(a1)}; a_{n} = {_m(a1)} + {n - 1}·({_m(dd)}) = {_m(val)}."
-        ds = [(ap_ + (n - p) * dd + dd, "From the {0} term there are n − {1} = {2} steps.".format(_ordinal(p), p, n - p)), (a1 + n * dd, "Use n − 1 steps from the first term."), (ap_ + (n - p) * (aq - ap_), "Divide the difference of terms by the number of steps between them to get d."), (val + dd, "Arithmetic slip.")]
+        ds = [(ap_ + (n - p) * dd + dd, f"From the {_ordinal(p)} term the number of steps is n − {p} = {_m(n - p)}."), (a1 + n * dd, "Use n − 1 steps from the first term."), (ap_ + (n - p) * (aq - ap_), "Divide the difference of terms by the number of steps between them to get d."), (val + dd, "Arithmetic slip.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="arithmetic", explanation=expl, tags=["sequences", "arithmetic"], est=75 if d == "easy" else 95, verify=f"a1={a1},d={dd},val={val}")
 
 

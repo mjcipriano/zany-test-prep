@@ -312,8 +312,8 @@ def mitotic_index(rng, d):
         mins = pct[k] * hours * 60 / 100
         return _ask(rng, f"The cells take {hours} hours to complete one cycle. If the share of cells in a phase matches the share of time spent in it, "
                          f"about how long does {phases[k].lower()} last?", f"{dec(mins, 0)} minutes",
-                    [(f"{dec(count[k], 0)} minutes", "That is the number of cells, not a time."), (f"{dec(mins * 2, 0)} minutes", "Check the total number of cells."),
-                     (f"{dec(mins / 6, 0)} minutes", "An hour has 60 minutes."), (f"{dec(100 * count[k] / (n - count[0]) * hours * 0.6, 0)} minutes", "Divide by all of the cells, interphase included.")],
+                    [w for w in [(f"{dec(count[k], 0)} minutes", "That is the number of cells, not a time."), (f"{dec(mins * 2, 0)} minutes", "Check the total number of cells."),
+                     (f"{dec(mins / 6, 0)} minutes", "An hour has 60 minutes."), (f"{dec(100 * count[k] / (n - count[0]) * hours * 0.6, 0)} minutes", "Divide by all of the cells, interphase included.")] if not w[0].startswith("1 ")],
                     f"{count[k]} of {n} cells is {pct[k]}%, and {pct[k]}% of {hours} hours is {dec(mins, 0)} minutes.", stim)
     block = rng.choice([0, 2, 4])
     treated = list(pct)

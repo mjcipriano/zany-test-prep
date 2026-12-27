@@ -1,5 +1,8 @@
 """Generated text without the slips of a template: "1x", "3 + −4", "x + 0", "1 years", "the 23th term",
-"a 8% tax", a word twice, two spaces. The patterns and the draws are in tools/audit/text_faults.py."""
+"a 8% tax", a word twice, two spaces. The patterns and the draws are in tools/audit/text_faults.py.
+
+The test draws 12 questions per family and tier. After writing or changing a family, look for rare
+ones with ``python3 tools/audit/text_faults.py --draw 400 <module>``."""
 import sys
 import unittest
 from fractions import Fraction as F

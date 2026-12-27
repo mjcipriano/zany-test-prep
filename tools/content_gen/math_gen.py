@@ -864,13 +864,14 @@ def le_literal(rng, d):
         k, c = rng.randint(2, 9), rng.randint(1, 20)
         prompt = (f"If y = {k}x/(x + {c}), and the quantities are positive, which of the following "
                   f"expresses x in terms of y?")
-        correct = f"x = {c}y/({k} − y)"
-        ds = [(f"x = {c}y/(y − {k})", "Sign slip when factoring out x."),
-              (f"x = ({k} − y)/({c}y)", "This is the reciprocal of the correct expression."),
-              (f"x = {c}y/{k}", "The y-term on the x side must be moved before dividing."),
+        cy = _t(c, "y")
+        correct = f"x = {cy}/({k} − y)"
+        ds = [(f"x = {cy}/(y − {k})", "Sign slip when factoring out x."),
+              (f"x = ({k} − y)/{f'({cy})' if c > 1 else cy}", "This is the reciprocal of the correct expression."),
+              (f"x = {cy}/{k}", "The y-term on the x side must be moved before dividing."),
               (f"x = y(x + {c})/{k}", "x must not appear on the right side.")]
-        expl = (f"Multiply out: y(x + {c}) = {k}x → yx + {c}y = {k}x → {c}y = {k}x − yx "
-                f"= x({k} − y) → x = {c}y/({k} − y).")
+        expl = (f"Multiply out: y(x + {c}) = {k}x → yx + {cy} = {k}x → {cy} = {k}x − yx "
+                f"= x({k} − y) → x = {cy}/({k} − y).")
     else:
         a, bb = rng.randint(2, 9), rng.randint(2, 9)
         prompt = (f"The formula P = {a}L + {bb}W relates the perimeter P of a figure to "
@@ -1892,7 +1893,7 @@ def q_vertex(rng, d):
     if d == "easy":
         h, k = rng.randint(-9, 9), rng.randint(-15, 15)
         s = rng.choice([1, -1])
-        rule = f"{'' if s > 0 else '−'}{_factor(-h)}² {_pm(k)}"
+        rule = _joined(f"{'' if s > 0 else '−'}{_factor(-h)}²", k)
         which = "minimum" if s > 0 else "maximum"
         if rng.random() < 0.5:
             prompt = f"The function f is defined by f(x) = {rule}. What is the {which} value of f?"
@@ -5445,7 +5446,7 @@ def sys_rate_word(rng, d):
         prompt = (f"{name} jogged at {r1} miles per hour and then cycled at {r2} miles per hour, covering {r1 * t1 + r2 * t2} miles in {t1 + t2} hours. "
                   f"How many miles did {name} cycle?")
         val = r2 * t2
-        expl = f"j + c = {t1 + t2} and {r1}j + {r2}c = {r1 * t1 + r2 * t2} → c = {t2} hours; cycling distance = {r2}·{t2} = {val} miles."
+        expl = f"j + c = {t1 + t2} and {r1}j + {r2}c = {r1 * t1 + r2 * t2} → c = {_count(t2, 'hours')}; cycling distance = {r2}·{t2} = {val} miles."
         ds = [(t2, "That is the cycling time in hours, not the distance."), (r1 * t1, "That is the jogging distance."), (r2 * t1, "That uses the jogging time."), (val - r2, "Arithmetic slip.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="substitution", explanation=expl, qtype="multi_step_math",
                        tags=["algebra", "systems", "word-problem"], est=100, verify=f"val={val}")

@@ -19,7 +19,7 @@ from fractions import Fraction as F
 from . import figures as fig
 from .ap_core import Degenerate, m, pi, poly, root, sg, sup, table
 from .hard_tasks import ask, hard
-from .util import count as counted, factor, joined, ordinal, term as cterm, units
+from .util import bracket, count as counted, factor, joined, ordinal, term as cterm, units
 
 EACH = 2
 NAMES = ["Amara", "Ben", "Carla", "Deshawn", "Elena", "Farid", "Grace", "Hugo", "Imani", "Jonah", "Keiko", "Luis"]
@@ -357,7 +357,7 @@ def mv_commute(rng, d):
     k, low = u * a + v, u * e + v
     return nums(rng, f"Let A = {_mat([[a, b], [c, e]])} and B = {_mat([['k', u * b], [u * c, low]])}. {ROWS} For what value of k does AB = BA?", k,
                 [(u * a, f"The off-diagonal entries of B are {u} times those of A, but the diagonal entries need not be."), (low, "That makes B's two diagonal entries equal, and then AB = BA would need equal diagonal entries in A as well."), (low + a - e, f"The difference of B's diagonal entries must be {u} times the difference of A's."), (low - u * (a - e), "The difference is taken in the wrong order."), (a, "B need not share an entry with A.")],
-                f"Compare the entries in row 1, column 2. In AB it is {a} · {u * b} + {b} · {m(low)} = {n(a * u * b + b * low)}; in BA it is {'' if b == 1 else b}k + {u * b} · {e} = {'' if b == 1 else b}k + {u * b * e}. These are equal when k = {n(k)}, and the other entries then agree too.", pos=False)
+                f"Compare the entries in row 1, column 2. In AB it is {a} · {u * b} + {b} · {bracket(low)} = {n(a * u * b + b * low)}; in BA it is {'' if b == 1 else b}k + {u * b} · {e} = {'' if b == 1 else b}k + {u * b * e}. These are equal when k = {n(k)}, and the other entries then agree too.", pos=False)
 
 
 def mv_determinant(rng, d):
