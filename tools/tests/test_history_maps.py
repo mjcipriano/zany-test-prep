@@ -81,7 +81,7 @@ CITIES = {
         "Austria-Hungary": [("Vienna", 16.4, 48.2), ("Budapest", 19.0, 47.5), ("Prague", 14.4, 50.1), ("Sarajevo", 18.4, 43.9), ("Trento", 11.1, 46.1), ("Lemberg", 24.0, 49.8), ("Kraków", 19.9, 49.9), ("Trieste, east of", 14.0, 45.8)],
         "Russia": [("Warsaw", 21.0, 52.2), ("Helsinki, inland", 25.0, 60.6), ("Riga, east of", 24.8, 57.0), ("Kiev", 30.5, 50.4), ("Kishinev", 28.8, 47.0)], "Italy": [("Rome, inland", 12.6, 42.0), ("Venice, inland", 12.0, 45.6), ("Milan", 9.2, 45.4)],
         "Ottoman Empire": [("Edirne", 26.8, 41.6), ("Ankara", 32.9, 39.9)], "Spain": [("Madrid", -3.7, 40.4)], "Portugal": [("Lisbon, inland", -8.6, 39.0)], "Belgium": [("Brussels", 4.4, 50.8), ("Liège", 5.6, 50.5)],
-        "Netherlands": [("Utrecht", 5.1, 52.1)], "Switzerland": [("Bern", 7.5, 46.95)], "Denmark": [("Aarhus, inland", 9.6, 56.2)], "Norway": [("Oslo", 10.5, 60.1)], "Sweden": [("Uppsala", 17.6, 59.9)],
+        "Luxembourg": [("Luxembourg", 6.1, 49.75)], "Netherlands": [("Utrecht", 5.1, 52.1)], "Switzerland": [("Bern", 7.5, 46.95)], "Denmark": [("Aarhus, inland", 9.6, 56.2)], "Norway": [("Oslo", 10.5, 60.1)], "Sweden": [("Uppsala", 17.6, 59.9)],
         "Serbia": [("Belgrade, south of", 20.5, 44.4), ("Skopje", 21.4, 42.0), ("Bitola, north of", 21.4, 41.3)], "Montenegro": [("Podgorica", 19.3, 42.6)], "Albania": [("Tirana", 19.9, 41.3)],
         "Greece": [("Athens, inland", 23.4, 38.3), ("Salonika, inland", 22.6, 40.8), ("Ioannina", 20.9, 39.6)], "Bulgaria": [("Sofia", 23.3, 42.7), ("Varna, inland", 27.4, 43.2), ("Alexandroupoli, inland", 25.9, 41.2)],
         "Romania": [("Bucharest", 26.1, 44.4), ("Iași", 27.4, 47.1), ("Constanța, inland", 28.2, 44.2), ("Silistra, south of", 27.4, 43.9)]},

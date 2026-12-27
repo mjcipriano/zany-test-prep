@@ -241,7 +241,7 @@ MAPS = {
         "units": {
             "United Kingdom": [R("United Kingdom")], "France": [R("French Third Republic")], "Germany": [R("German Empire")], "Austria-Hungary": [R("Austria-Hungary")],
             "Russia": [R("Russian Empire")], "Italy": [R("Kingdom of Italy")], "Ottoman Empire": [R("Ottoman Empire")], "Spain": [R("Kingdom of Spain")],
-            "Portugal": [R("Portuguese Republic")], "Belgium": [R("Kingdom of Belgium", "Luxembourg")], "Netherlands": [R("Netherlands")],
+            "Portugal": [R("Portuguese Republic")], "Belgium": [R("Kingdom of Belgium")], "Luxembourg": [R("Luxembourg")], "Netherlands": [R("Netherlands")],
             "Switzerland": [R("Swiss Confederation")], "Denmark": [R("Denmark")], "Norway": [R("Kingdom of Norway")], "Sweden": [R("Kingdom of Sweden")],
             "Serbia": [R("Kingdom of Serbia")], "Montenegro": [R("Kingdom of Montenegro")], "Albania": [R("Albania")], "Greece": [R("Kingdom of Greece")],
             "Bulgaria": [R("Kingdom of Bulgaria")], "Romania": [R("Kingdom of Romania")],

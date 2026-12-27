@@ -67,9 +67,9 @@ the middle one of its three panels, and the credit line says so.
 
 | Set | Figures | Page | Result |
 |---|---|---|---|
-| five-cities | London 200, 575, 865; Amsterdam 59.6, 235.2, 203.5; Berlin 25, 55, 172.1; St. Petersburg 220.2; Seville 121 (1597), 96, 96 thousand | W: Historical urban community sizes, table for 1600 to 1875 | rounded; Berlin's 55 is given for 1709 in W: Demographics of Berlin (29 for 1700) |
+| five-cities | London, Amsterdam, Berlin, Vienna, Seville, 1600, 1700, 1800, all from Jan de Vries, European Urbanization, 1500–1800 (1984), Appendix I | github.com/mdlincoln/europop (CC0), data-raw/europop.csv, a transcription of the appendix | read in the file; the book itself did not open. The first draft used a mixed list on Wikipedia |
 | chadwick-ages | as above | gutenberg.org 65090 | read in the report |
-| alliances-1914, two-blocs-1955, westphalia-map | `history_maps.py` | docs/fact-checks/v320-images.md | not checked again here |
+| alliances-1914, two-blocs-1955, westphalia-map | `history_maps.py` | docs/fact-checks/v320-images.md | rendered with the app's code and looked at, light and dark. The states of 1648 are now shaded, since a letter on the edge of Brandenburg did not show its scattered lands. Luxembourg was missing in 1914 and has been added |
 
 ## Claims
 
@@ -110,7 +110,9 @@ the middle one of its three panels, and the credit line says so.
 | 3.5 million, 20 percent, left East Germany by 1961; Kennedy's remark; Hungary's fence from May 1989 | W: Berlin Wall; W: Berlin Crisis of 1961; W: Removal of Hungary's border fence | confirmed |
 | Hungary's withdrawal from the pact, November 1, 1956; the pact as an answer to West German rearmament; Bundeswehr November 1955 | W: Hungarian Revolution of 1956; W: Warsaw Pact; W: Bundeswehr | confirmed |
 | French law of 1965, pill 1967; West German law of 1977; vote in 1944 | W: Women in France; W: Women in Germany; W: Women's suffrage by country | confirmed |
-| Rise of married women's paid work, 1950 to the 1970s | S: textbook and journal results | search result only |
+| Married women's paid work rose in western Europe, 1950 to the 1970s. In France women's overall activity hardly rose before 1968; what grew from the early 1960s was wage work, as farm and family helpers left | S: McKay, A History of Western Society; S: INSEE (Marchand and Minni) and OFCE | search results only; passage and key were cut down to wage work |
+| The wall at the Brandenburg Gate was made thicker, November 19 to 21, 1961 | S: chronik-der-mauer.de | search result only. That the photograph shows this place is likely and is not stated |
+| Provincial tribunals closed and trials moved to Paris, 1794 | W: Reign of Terror | confirmed |
 | 80 percent of Soviet women of working age employed in 1970; women did most housework | S: Seventeen Moments in Soviet History; W: Double burden | search result only for the figures, which are not quoted |
 | Brandenburg's African forts sold to the Dutch in 1721 | W: Brandenburger Gold Coast | confirmed |
 
@@ -123,4 +125,15 @@ heaviest of the Terror (Greer's regional figures did not open); Tito's break wit
 ## Second reading
 
 All 90 questions were read again by their writer as a student sees them. One question that the passage answered by itself was replaced
-(congo-report, the first). They have not yet had a blind reading by someone else.
+(congo-report, the first).
+
+## Blind reading
+
+A reader who had not seen the keys agreed on 90 of 90 and wrote down the doubts. Changed after it: the passage, picture text, table or map of
+eleven sets, and about thirty stems, keys, wrong options or notes. The main ones: wall-1961 asked what the work of November was for, and
+the answer was the reason of August; wives-and-wages rested on a rise in the number of working wives that France hardly shows; the secret protocol now
+quotes its Baltic clause; an option in red-wedge named the civil war, the answer to another question.
+
+Left as they are: questions that rest on context more than on the source (matsys, the third; zola, the third; wives-and-wages, the third), since the sample sets
+of the course description hold such questions too; Yugoslavia's pact with Greece and Turkey of 1953, which does not make it a member of either side; the edition in which
+La Bruyère added the paragraph, which could not be confirmed.

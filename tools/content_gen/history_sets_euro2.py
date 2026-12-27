@@ -13,6 +13,10 @@ from .history_sets import figure, image, several, table, text
 
 OURS = "Written for this app in the style of a modern historian"
 
+# The names printed on the map of 1648: all but those of the two states asked about.
+NAMED_1648 = ("British kingdoms", "France", "Portugal", "Spain and its lands", "Austrian Habsburg lands", "Sweden", "Denmark-Norway",
+              "Poland-Lithuania", "Russia", "Smaller German states", "Venice", "Ottoman Empire")
+
 # Phrases in quotation marks that are not in the set's own source.
 OUTSIDE_QUOTES = ()
 
@@ -46,7 +50,7 @@ SETS = [
             ("eu_renaissance", "source_analysis",
              "Machiavelli had raised a militia of Florence's own subjects. It was routed in 1512, and he lost his post. How "
              "does this most likely bear on the passage?",
-             "He had a personal reason to insist that hired troops were the real cause of defeat",
+             "He had a personal reason to insist that hired troops were the real cause of Italy's ruin",
              [("He had learned from it that hired troops were the safer choice",
                "The passage says the reverse. It blames hired troops for the \"ruin of Italy.\""),
               ("He knew of hired captains only from his reading in Roman history, since Florence had never paid any",
@@ -75,8 +79,9 @@ SETS = [
             "apeuro-perugino-keys", "A Fresco in the Sistine Chapel",
             "A wide painting of a large paved square. In front stands a row of about twenty men in long robes and short "
             "tunics of blue, gold, red and green. Near the middle a bearded man in a blue robe hands a gold key to an older "
-            "man who kneels before him; a second, dark key hangs from it. The lines of the pavement run back from the men "
-            "and draw together toward an eight-sided building with a golden dome. On each side of it stands a stone arch with "
+            "man who kneels before him; a second, dark key hangs from it. The pavement is a grid of large squares that look "
+            "smaller the farther away they are. Far behind the men, in the middle, stands an eight-sided building with a golden "
+            "dome. On each side of it stands a stone arch with "
             "three openings and columns, of the kind built in ancient Rome. Small figures stand and run in the square, and "
             "there are thin trees and blue hills in the distance.",
             "Pietro Perugino, Christ Giving the Keys to Saint Peter, 1481–1482. The chapel in Rome was built for Pope Sixtus "
@@ -106,7 +111,7 @@ SETS = [
              "worthy of ancient Rome, put that claim before the cardinals who met there."),
             ("eu_reformation", "causation",
              "About forty years later, how did Martin Luther answer the claim that the fresco makes?",
-             "He held that the keys were given to all Christians and not to Peter alone",
+             "He held that the keys belonged to the whole community of believers",
              [("He held that the keys had passed from Peter to the kings who protected the church",
                "Luther did ask princes to reform the church, but he gave them no inherited keys."),
               ("He held that the keys could be used only by a council of bishops that met without the pope",
@@ -241,14 +246,14 @@ SETS = [
              "hundred Protestants burned, and hundreds more, Knox among them, went abroad."),
             ("eu_reformation", "causation",
              "Within a year the book had become an embarrassment to the Protestants themselves. What had happened?",
-             "A Protestant woman had come to the throne of England, and she took offense at it",
+             "Elizabeth I had become queen of England, and she took offense at it",
              [("The city of Geneva had elected women to its ruling council",
                "No woman sat in the councils of Geneva. Its pastors and magistrates were all men."),
               ("The English Parliament had passed a law that kept women from the throne",
                "No such law was passed, and it would have pleased Knox."),
               ("Most of Knox's followers in Scotland had gone back to the Catholic Church",
                "The movement in Scotland was growing. Its parliament rejected the pope's authority in 1560.")],
-             "Elizabeth I became queen in November 1558. She was the best hope of the Protestant cause, but Knox had just "
+             "Elizabeth, a Protestant, came to the throne in November 1558. She was the best hope of the cause, but Knox had just "
              "declared her rule an insult to God, and she would not let him cross England."),
             ("eu_reformation", "source_analysis",
              "Knox went on to urge that such rulers be removed. In this he stood closest to",
@@ -275,8 +280,9 @@ SETS = [
                   "Peter Paul Rubens, The Raising of the Cross, middle panel, painted for the high altar of a church in "
                   "Antwerp, 1610–1611. The panel is about 15 feet tall."),
             image("apeuro-dutch-church", "Source 2",
-                  "A painting of the inside of a large old church, seen from low down. The walls, round columns and pointed "
-                  "arches are plain white, with no pictures or statues, and daylight fills the space under a wooden roof. A "
+                  "A painting of the inside of a large old church, seen from low down. The walls, round columns and arches are "
+                  "white and bare, except for two small, dark, diamond-shaped shields on the right, and daylight fills the space under "
+                  "a wooden roof. A "
                   "preacher stands in a wooden pulpit fixed to a column. Men and women in black sit on benches and on the "
                   "floor and face him. The rest of the gray stone floor is empty except for a large tomb and a box of plain "
                   "wooden seats.",
@@ -375,12 +381,12 @@ SETS = [
         "source": image(
             "apeuro-beard-print", "The Barber and the Old Believer",
             "A brightly colored woodcut of two men. On the right a man in a black three-cornered hat, a short red coat with "
-            "buttons, blue breeches, stockings and an apron holds up a large pair of scissors and grips the beard of the other "
-            "man. On the left a bearded man in a long purple robe, a green cloak and boots raises one hand. He carries a "
+            "buttons, blue breeches, stockings and an apron holds up a large pair of scissors and grips the long, pale blue "
+            "beard of the other man, who stands on the left in a long purple robe, a green cloak and boots, raising one hand. He carries a "
             "walking stick. Two blocks of Russian words stand above the men, and a flowering plant grows beside them.",
-            "Russian popular print, 1700s. The words say: \"The barber wants to cut the Old Believer's beard. 'Listen, barber, "
-            "I do not want my beard cut. Watch out, I will soon call the guard on you.'\" Old Believers had rejected changes "
-            "made in the Russian church in the 1600s."),
+            "Russian popular print, 1700s. The words say: \"The barber wants to cut the schismatic's beard. 'Listen, barber, "
+            "I do not want my beard cut. Watch out, I will soon call the guard on you.'\" Schismatic was the hostile "
+            "name for an Old Believer, one who rejected the changes made in the Russian church in the 1600s."),
         "questions": [
             ("eu_absolutism", "source_analysis",
              "The scene in the print is best understood in the context of which policy?",
@@ -407,8 +413,8 @@ SETS = [
             ("eu_absolutism", "source_analysis",
              "Which other step served the same purpose as the policy behind this print?",
              "Building a new capital on the Baltic Sea in the style of western cities",
-             [("Binding peasants to the land in the law code of 1649",
-               "That made Russian society less like that of western Europe, where serfdom had mostly ended."),
+             [("Taking part in the division of Poland in 1772",
+               "This won land for Catherine the Great. It did not set out to change how Russians lived."),
               ("Freeing nobles from the duty of serving the state in 1762",
                "This undid a rule that the tsar had enforced. He made nobles serve for life."),
               ("Restoring the office of patriarch, so that the church could govern itself",
@@ -444,7 +450,7 @@ SETS = [
              "were only restoring it, made a risky act look respectable."),
             ("eu_absolutism", "causation",
              "The first complaint, about \"suspending the laws,\" was aimed most directly at which action?",
-             "James II had set aside the laws against Catholics on his own authority",
+             "James II had set aside laws against Catholics and dissenters by himself",
              [("Charles I had governed for eleven years without calling a Parliament",
                "He did, from 1629 to 1640, but the complaint is about laws set aside in the reign just ended."),
               ("Oliver Cromwell had sent soldiers to turn the members of Parliament out",
@@ -522,7 +528,7 @@ SETS = [
             "apeuro-air-pump", "An Experiment by Candlelight",
             "A dark room lit by one bright light on a table. Behind the table a man with long gray hair and a red robe looks "
             "straight out of the picture. He holds up his hand to a valve on top of a large glass globe, in which a white bird "
-            "lies with one wing spread. Around the table are men, women and children in good clothes. A girl hides her eyes "
+            "lies with one wing spread. Around the table are men, a young couple and several children, all in good clothes. A girl hides her eyes "
             "with her hand while a man puts an arm round her and points up at the bird; a smaller girl looks up with a "
             "worried face. One man watches closely with a watch in his hand, another sits deep in thought, and a young couple "
             "look at each other. At the window a boy handles a birdcage, and the moon shows through the clouds.",
@@ -557,8 +563,8 @@ SETS = [
              "Romanticism, which trusted emotion as a guide to truth beside reason",
              [("Neoclassicism, which took its calm and its clear outlines from ancient art",
                "Neoclassical painters were rising in these years, but they prized control of the feelings."),
-              ("Mercantilism, which held that a state grows rich by selling more than it buys",
-               "This is a theory of trade. It was older than the picture and under attack by 1776."),
+              ("Liberalism, which asked for free trade and for government by consent",
+               "Liberals argued about rights and markets. The girls raise a question about feeling and not about government."),
               ("Positivism, which held that only science gives sure knowledge",
                "Positivism came later, in the 1800s, and it would side with the lecturer, not with the girls.")],
              "The man with the watch measures, and the girls grieve for the bird. Romantic writers would ask what is lost when "
@@ -568,15 +574,14 @@ SETS = [
     {
         "id": "five-cities", "difficulty": "medium",
         "source": table(
-            "Estimated number of people in five cities, in thousands. A dash means that the city did not yet exist. Source: "
-            "historians' estimates, as listed in Wikipedia, \"Historical urban community sizes,\" rounded.",
+            "Estimated number of people in five cities, in thousands. Source: Jan de Vries, European Urbanization, 1500–1800, 1984.",
             ["City", "1600", "1700", "1800"],
-            [["London", 200, 575, 865], ["Amsterdam", 60, 235, 203], ["Berlin", 25, 55, 172], ["St. Petersburg", "–", "–", 220],
-             ["Seville", 121, 96, 96]]),
+            [["London", 200, 575, 865], ["Amsterdam", 65, 200, 217], ["Berlin", 25, 55, 150], ["Vienna", 50, 114, 231],
+             ["Seville", 90, 96, 96]]),
         "questions": [
             ("eu_enlightenment", "causation",
-             "Until the 1790s the records of London show more burials than baptisms in nearly every year. Which development "
-             "best explains the growth in the table?",
+             "From the 1670s to the 1790s the records of London show more burials than baptisms in nearly every year. Which "
+             "development best explains the growth in the table?",
              "Young people left villages that needed fewer hands and came to look for work",
              [("Sewers and clean water made the city healthier than the countryside around it",
                "Those came in the later 1800s. If the city had been healthy, baptisms would have outrun burials."),
@@ -587,16 +592,16 @@ SETS = [
              "Crowded cities killed more people than were born in them, so they grew only by drawing in newcomers. Better "
              "farming fed more people with fewer hands, and wages and hopes were higher in town."),
             ("eu_absolutism", "causation",
-             "Which explanation best fits the growth of both Berlin and St. Petersburg?",
+             "Which explanation best fits the growth of both Berlin and Vienna?",
              "Rulers built up capitals for their courts and troops as their states gained power",
-             [("Ships from both ports brought in the sugar and tobacco of large overseas colonies",
-               "Berlin is not a seaport, and neither state had a sugar colony. That fits London or Nantes."),
+             [("Ships from overseas colonies brought sugar and tobacco to the docks of both cities",
+               "Neither is a seaport, and neither state had a sugar colony. That fits London or Nantes."),
               ("Both were free cities that ruled themselves, which drew merchants from abroad",
-               "Both were royal capitals under strong rulers. Free cities such as Frankfurt grew more slowly."),
+               "Both were capitals of strong rulers. Free cities such as Frankfurt grew more slowly."),
               ("Steam engines drew cotton mills and thousands of mill workers to both before 1750",
-               "Steam power did not drive cotton mills anywhere until the 1780s, and Prussia and Russia took it up later.")],
-             "Prussia and Russia became great powers in this period. Berlin held a large garrison and a growing civil service, "
-             "and Peter the Great ordered nobles to build houses in the capital that he had founded in 1703."),
+               "Steam power did not drive cotton mills anywhere until the 1780s, and Prussia and Austria took it up later.")],
+             "Prussia became a great power in this period, and Berlin held a large garrison and a growing civil service. Vienna "
+             "was the seat of the Habsburg court, and its lands and its share of nobles and officials grew after 1683."),
             ("eu_revolution", "causation",
              "The difference between Amsterdam and London after 1700 best reflects which change?",
              "Britain took over from the Dutch Republic as the leader of world trade",
@@ -606,7 +611,7 @@ SETS = [
                "They went on trading, and they lent heavily abroad. They were outgrown by a larger rival."),
               ("The opening of a new sea route to Asia left the Dutch without a share of the spice trade",
                "Both nations had used the route around Africa since about 1600, and the Dutch held the spice islands.")],
-             "Britain had more people, a stronger navy and a wider empire. Wars and tariffs cost the Dutch dearly, and by 1800 "
+             "Britain had more people, a stronger navy and a wider empire. Amsterdam stayed rich but hardly grew, and by 1800 "
              "London was the center of trade and finance that Amsterdam had been in 1650."),
         ],
     },
@@ -647,7 +652,7 @@ SETS = [
              "1789 ask to be allowed to kill the rabbits and pigeons that ate the harvest."),
             ("eu_revolution", "causation",
              "Which step by the National Assembly did most to end the \"game\" that the print attacks?",
-             "The decrees of August 1789, which ended feudal rights, the tithe and tax privileges",
+             "The decrees of August 1789, which ended feudal rights and the tithe",
              [("The Civil Constitution of 1790, which made priests officials paid by the state",
                "This changed the church. The tithe had already been ended the year before."),
               ("The division of France into departments of roughly equal size",
@@ -699,7 +704,7 @@ SETS = [
               ("The law of June 1794 that sped up trials was passed when the republic's armies were advancing",
                "This is trouble for Source 1. If danger caused the Terror, success should have eased it.")],
              "If the Terror was an answer to danger, it should have been worst where the danger was greatest. Rebel regions "
-             "suffered most, which fits. Of about 16,600 official death sentences, some 2,600 were passed in Paris."),
+             "suffered most, which fits. In 1794 trials were moved from the provinces to Paris, which swells the figure in Source 2."),
             ("eu_revolution", "source_analysis",
              "Which writer of the time came closest to the argument of Source 2?",
              "Edmund Burke, who warned that rule by abstract ideas would end in force",
@@ -788,22 +793,23 @@ SETS = [
              "dangerous, but for tens of thousands of workers they were the only thing between them and hunger."),
             ("eu_industry", "source_analysis",
              "In the last sentence Tocqueville has in mind the teaching of writers such as",
-             "Pierre-Joseph Proudhon, who had declared that property was theft",
+             "Pierre-Joseph Proudhon, who had attacked private property itself",
              [("Thomas Malthus, who had held that the numbers of the poor would outrun their food",
                "Malthus blamed the growth of population and not the rich."),
               ("François Guizot, the minister who had praised those who grew rich by work and saving",
                "Guizot defended the propertied. His government had just been overthrown."),
               ("Joseph de Maistre, who had taught that order rests on the throne and the church",
                "De Maistre was a conservative who had no sympathy with attacks on property.")],
-             "French socialists of the 1840s argued that workers were robbed of what they made. Tocqueville, a landowner, "
+             "Proudhon had written in 1840 that property is theft, and other socialists argued that workers were robbed of what "
+             "they made. Tocqueville, a landowner, "
              "thought this a false idea that had misled \"poor people,\" and his words show it."),
             ("eu_nationalism", "causation",
              "How did the June Days most affect French politics over the next few years?",
              "They frightened owners of property, large and small, into backing a strong ruler",
              [("They persuaded the Assembly to give workers a share in running the factories",
                "The Assembly turned against such plans. The workshops stayed closed."),
-              ("They brought back the monarchy, since the republic had lost control of the capital",
-               "The republic lasted until 1852, and it had won the battle in Paris."),
+              ("They brought the Bourbon kings back to the throne that they had lost in 1830",
+               "The Bourbons never returned. The republic had won the battle in Paris, and it lasted until 1852."),
               ("They led France into a war with Austria to turn attention away from trouble at home",
                "France stayed out of war in these years. It fought Austria only in 1859.")],
              "In December 1848 millions of voters, most of them peasants, made Louis-Napoleon Bonaparte president. He "
@@ -823,7 +829,7 @@ SETS = [
                  "[W]hen children of seven years of age, or, by probability, younger, [had] to work fourteen hours every day in "
                  "the week, Sundays excepted, any addition was severely felt, and they had to stop at the mill during dinner "
                  "time, to clean the frames every other day. Once in ten days, or a fortnight, the whole of the finer machinery "
-                 "used to be taken to pieces and cleaned, and then they had to remain at the mill from morning till night.",
+                 "used to be taken to pieces and cleaned, and then they had to remain at the mill from morning till night ... .",
                  "John Brown, a journalist, A Memoir of Robert Blincoe, 1828, from talks with a man who had been sent to a "
                  "cotton mill as an orphan about 1799. A radical publisher, Richard Carlile, printed it."),
         ]),
@@ -833,10 +839,10 @@ SETS = [
              "Source 1 sees the machine as a way to control workers, and Source 2 shows it ruling their lives",
              [("Source 1 predicts that machines will make strikes succeed, and Source 2 calls on workers to strike",
                "Source 1 says that strikes hurt the strikers, since owners answer with new machines."),
-              ("Source 1 wants children kept out of the mills, and Source 2 thinks that the work does them good",
-               "Source 1 does not mention children, and Source 2 stresses how long and hard their days were."),
-              ("Source 1 fears that machines will ruin factory owners, and Source 2 says that owners are kind",
-               "Source 1 lists machines as an \"advantage\" to owners. Nothing in Source 2 is kind.")],
+              ("Source 1 wants machines to take the place of children, and Source 2 wants children to learn to mend them",
+               "Source 1 does not mention children, and Source 2 describes the cleaning as a burden, not as training."),
+              ("Source 1 says that machines have made workers rich, and Source 2 says that they have left them idle",
+               "Source 1 does not speak of wages. Source 2 shows too much work and not too little.")],
              "Babbage looks at the factory from the office, where the worker's \"idleness\" is a cost. Blincoe's memoir looks "
              "from the floor, where cleaning the machine took the children's dinner hour."),
             ("eu_industry", "source_analysis",
@@ -971,7 +977,7 @@ SETS = [
         "questions": [
             ("eu_nationalism", "source_analysis",
              "The painting is best described as an example of",
-             "Realism, which showed the lives of ordinary people without making them heroes",
+             "Realism, which treated the daily life of ordinary people as a serious subject",
              [("Romanticism, which set lonely figures against storms and mountains",
                "The field is flat and calm, and the women are absorbed in dull work."),
               ("Impressionism, which caught passing light with quick strokes of bright color",
@@ -987,8 +993,8 @@ SETS = [
                "The Commune came in 1871, fourteen years after the picture was shown."),
               ("The defeat of France by Prussia, for which peasant soldiers were blamed",
                "The war with Prussia began in 1870."),
-              ("The freeing of the serfs in Russia, which had led to demands for land in France",
-               "Russia freed its serfs in 1861, and French peasants had no lords to be freed from.")],
+              ("The coup of Napoleon III in 1851, which had handed power to the villages",
+               "Most peasants voted for him, but power went to him and his ministers. He promised to protect property.")],
              "Critics saw more than a farm scene. With 1848 fresh in mind, and with socialists speaking for the poor, three large "
              "figures bent over scraps behind a rich harvest looked to some like an accusation."),
             ("eu_industry", "source_analysis",
@@ -1024,7 +1030,7 @@ SETS = [
               ("The Church had been cut off from the state and had blamed Jewish politicians for the loss",
                "Church and state were separated in 1905, partly as a result of this affair."),
               ("A Jewish captain had been found to have sold secrets to Germany and had confessed",
-               "Alfred Dreyfus never confessed. The papers used against him were forged or beside the point.")],
+               "This was the false charge. Alfred Dreyfus was innocent and never confessed.")],
              "Dreyfus had been sentenced in 1894. When evidence pointed to another officer, the army tried that man and "
              "acquitted him behind closed doors. Zola accused the generals by name, so that he would be put on trial himself."),
             ("eu_nationalism", "source_analysis",
@@ -1080,7 +1086,8 @@ SETS = [
               ("Exports of rubber from the Free State had risen many times over since 1893",
                "They had. That shows how hard rubber was sought, not what became of the villagers.")],
              "The two agree that the villages had emptied and differ about the cause. To test them, look for places where only "
-             "one of the two causes was at work. Casement himself put disease beside forced labor and violence."),
+             "one of the two causes was at work. Casement's own report calls sleeping sickness probably one of "
+             "the chief causes, beside forced labor and violence."),
             ("eu_nationalism", "source_analysis",
              "Which question should a historian ask first about the reliability of Source 2?",
              "What did its authors stand to lose if other governments believed Casement?",
@@ -1134,8 +1141,8 @@ SETS = [
              "Russia mobilized to support Serbia, Germany declared war on Russia and France, and the attack through Belgium "
              "brought in Britain. In about a week a Balkan quarrel had become a European war."),
             ("eu_wwi", "source_analysis",
-             "Germany's generals had made their war plans with the position of the shaded states in mind. What did they plan to "
-             "do first?",
+             "Germany's generals had made their war plans with the position of its neighbors in mind. What did they plan to do "
+             "first?",
              "Strike at France with most of the army before Russia was ready",
              [("Hold the line in the west and march on St. Petersburg",
                "The plan was the reverse. A small force was to hold the east while the west was decided."),
@@ -1169,7 +1176,7 @@ SETS = [
              "The Reds were the Bolsheviks. The Whites were an uneasy mix of monarchists, liberals and officers, helped by "
              "foreign powers. The civil war lasted from 1917 or 1918 until the Reds had won, about 1921."),
             ("eu_wwi", "source_analysis",
-             "Why did plain shapes and a few short words suit the makers of this poster?",
+             "Why did a large picture with only four words suit the makers of this poster?",
              "Many of the soldiers and workers whom it had to reach could hardly read",
              [("The academies of art, whose approval was needed, taught painters to work in this way",
                "The academies taught drawing from life. This style was a revolt against them."),
@@ -1183,7 +1190,7 @@ SETS = [
             ("eu_wwii", "causation",
              "By the late 1930s art of this kind had vanished from Soviet posters. Why?",
              "The state now demanded lifelike pictures of heroic workers and leaders",
-             [("The end of the civil war had closed the offices that ordered posters",
+             [("Peace had closed the offices that ordered posters and paid the artists",
                "The state went on printing posters in great numbers through the 1930s and after."),
               ("Italian fascists had taken the style over and made it their own",
                "Some modern artists did work for Mussolini, but that is not why Soviet policy changed."),
@@ -1230,7 +1237,7 @@ SETS = [
              "Clemenceau, limits on German strength were a matter of safety and not of spite."),
             ("eu_wwii", "causation",
              "How did arguments like this one most affect British policy in the 1930s?",
-             "They made many people feel that Germany had been treated unfairly",
+             "They helped to make giving way to Germany look like simple fairness",
              [("They led Britain to send troops into the Ruhr to collect what Germany owed",
                "French and Belgian troops occupied the Ruhr in 1923. Britain took no part."),
               ("They persuaded Britain to raise the sum that Germany had to pay",
@@ -1252,11 +1259,12 @@ SETS = [
                  "Treaty between Germany and the Soviet Union, Moscow, August 23, 1939, translated by the U.S. Department of "
                  "State, 1948"),
             text("Source 2",
-                 "In the event of a territorial and political rearrangement of the areas belonging to the Polish state the spheres "
-                 "of influence of Germany and the U.S.S.R. shall be bounded approximately by the line of the rivers Narew, Vistula, "
-                 "and San. The question of whether the interests of both parties make desirable the maintenance of an independent "
-                 "Polish state ... can only be definitely determined in the course of further political developments. ... This "
-                 "protocol shall be treated by both parties as strictly secret.",
+                 "In the event of a territorial and political rearrangement in the areas belonging to the Baltic States (Finland, "
+                 "Estonia, Latvia, Lithuania), the northern boundary of Lithuania shall represent the boundary of the spheres of "
+                 "influence of Germany and the U.S.S.R. ... In the event of a territorial and political rearrangement of the areas "
+                 "belonging to the Polish state the spheres of influence of Germany and the U.S.S.R. shall be bounded approximately "
+                 "by the line of the rivers Narew, Vistula, and San. ... This protocol shall be treated by both parties as strictly "
+                 "secret.",
                  "Protocol signed with the treaty, from the same collection"),
         ]),
         "questions": [
@@ -1268,7 +1276,7 @@ SETS = [
               ("The two states expected to go to war with each other within ten years",
                "Many people guessed at this, but nothing in the protocol says it."),
               ("Germany had offered to guarantee Poland's borders if the Poles gave up Danzig",
-               "The protocol leaves open whether there should be any Polish state at all.")],
+               "The protocol guarantees nothing to Poland. It draws a line through the middle of the country.")],
              "Source 1 looks like a promise to keep the peace. Source 2 draws a line through Poland and gives the Baltic states "
              "to one side or the other. \"Rearrangement\" was a quiet word for invasion."),
             ("eu_wwii", "causation",
@@ -1304,19 +1312,21 @@ SETS = [
             "Behind it about fifteen men in dark coats and caps work on a second, wide row of concrete slabs, with three cranes "
             "and two trucks. The space in front of the wall is empty except for posts, a line of barbed wire and a road sign, and "
             "a row of bare trees stands in the distance.",
-            "East German workers in Berlin, November 20, 1961. United States government photograph."),
+            "East German workers strengthening the Berlin Wall, November 20, 1961. United States government photograph."),
         "questions": [
             ("eu_coldwar", "causation",
-             "Which problem was the East German government trying to solve with this work?",
+             "Which problem had led the East German government to close the border in Berlin three months before this picture was "
+             "taken?",
              "Many of its citizens, often young and skilled, were leaving through Berlin",
              [("Workers from West Berlin were taking the best-paid jobs in the eastern half of the city",
                "The pull was the other way. Tens of thousands of easterners had jobs in West Berlin."),
-              ("American tanks had tried to push into the Soviet sector in the spring of that year",
-               "No such attack was made. Tanks faced each other in October, after the border had been closed."),
+              ("Soviet troops were being called home, so that the city could no longer be guarded",
+               "Soviet troops stayed in East Germany until 1994. They stood behind the East German police that August."),
               ("The Western powers had cut off food and fuel to the Soviet sector",
                "It was Stalin who had cut off West Berlin, in 1948, and the West answered with an airlift.")],
              "About 3.5 million people, some 20 percent of the population, had left East Germany by 1961. Elsewhere the border "
-             "was fenced, but in Berlin one could take a train across, until August 13 of that year."),
+             "was fenced, but in Berlin one could take a train across, until August 13. By November the first wall was being made "
+             "thicker."),
             ("eu_coldwar", "source_analysis",
              "American, British and French troops stood in West Berlin and did not stop the work. Why not?",
              "Their own sectors were left alone, and nobody wished to risk a nuclear war",
@@ -1324,8 +1334,8 @@ SETS = [
                "The agreements of 1945 set up four sectors with movement between them. The West protested."),
               ("They welcomed the wall, since West Germany could not find work for the newcomers",
                "West Germany was short of workers. It began to recruit in Turkey that very autumn."),
-              ("Their troops had gone home after the airlift ended in 1949",
-               "The troops stayed in West Berlin until the 1990s.")],
+              ("Their governments heard of the closing of the border only after several weeks",
+               "The news went round the world on the same day, August 13. The West protested and moved no troops.")],
              "The wall was cruel to Berliners, but it did not touch the West's rights in the city. President Kennedy judged that a "
              "wall was better than a war. Both sides came to live with a divided Europe."),
             ("eu_coldwar", "causation",
@@ -1372,8 +1382,8 @@ SETS = [
              "Its leader, Tito, had broken with Stalin in 1948 and joined neither side",
              [("Allied troops still occupied it, and it was waiting for a peace treaty",
                "Tito's own army had done much to free the country by 1945. No Allied zones were set up there."),
-              ("Its communists had lost a free election and a pro-Western party ruled",
-               "Tito's party allowed no rivals and held power until long after his death."),
+              ("Its communists had agreed to stay neutral if Soviet troops went home",
+               "That is closer to the case of Austria. The Red Army had passed through Yugoslavia in 1944 and moved on."),
               ("The other members had refused to admit a state with so many different peoples",
                "The Soviet Union itself held more peoples than Yugoslavia. That was no bar.")],
              "Tito had come to power without the Red Army and would not take orders. Stalin expelled his party from the communist "
@@ -1398,23 +1408,23 @@ SETS = [
             "Frenchwomen voted for the first time in 1945, and for twenty years little seemed to follow. A married woman in France "
             "needed her husband's consent to take a job or open a bank account until a law of 1965. In West Germany the civil code "
             "put a wife's housework before her right to work until 1977. What changed these laws was less the ballot than the "
-            "payroll. Offices, schools and hospitals were short of staff in the boom years, and they hired wives. A woman with "
-            "wages of her own, and from the later 1960s with a legal contraceptive pill, was a different person to argue with at "
+            "payroll. Offices, schools and hospitals were short of staff in the boom years, and they hired wives, many of whom "
+            "had worked until then without pay on a farm or in a family shop. A woman with wages of her own, and from the later 1960s with a legal contraceptive pill, was a different person to argue with at "
             "the kitchen table. When marchers filled the streets of Paris and Rome after 1970, the newspapers called it a "
             "sudden revolt.",
             OURS),
         "questions": [
             ("eu_coldwar", "source_analysis",
              "Which finding would most weaken the author's argument?",
-             "The share of wives with paid jobs in France and West Germany did not rise between 1950 and 1970",
+             "Hardly more wives earned wages away from home in 1970 than in 1950",
              [("Most women who marched in Paris and Rome were under thirty-five years old",
                "Their age says nothing about whether wages or votes had made the change possible."),
               ("Few women sat in the parliaments of France and West Germany in 1960",
                "This would help the author, who thinks that the vote did little by itself."),
               ("Some employers of the 1960s paid women less than men for the same work",
                "They did. Unequal pay gave working women one more reason to protest and fits the argument.")],
-             "The author's chain runs from jobs, to money of one's own, to demands for new laws. If wives had not gone out to work "
-             "in growing numbers, the first link would be missing."),
+             "The author's chain runs from wages of one's own to demands for new laws. If wives had stayed as they were, unpaid at "
+             "home, on the farm or in the shop, the first link would be missing."),
             ("eu_coldwar", "source_analysis",
              "How did the position of women in the Soviet bloc in the same years compare with the one described here?",
              "Far more of them had full-time jobs, but they still did nearly all of the housework",
@@ -1443,14 +1453,15 @@ SETS = [
     {
         "id": "westphalia-map", "difficulty": "hard",
         "source": several("After the Thirty Years' War", [
-            figure(M.europe_1648(letters={"A": "Dutch Republic", "B": "Brandenburg-Prussia"})),
+            figure(M.europe_1648(shade={"Dutch Republic": 1, "Brandenburg-Prussia": 2}, key={1: "State A", 2: "State B"},
+                                 names=NAMED_1648)),
             text("From the peace treaty",
                  "[A]ll and every one of the Electors, Princes and States of the Roman Empire, are so establish'd and confirm'd in "
                  "their antient Rights, Prerogatives, Libertys, Privileges, free exercise of Territorial Right, as well "
                  "Ecclesiastick, as Politick ...: that they never can or ought to be molested therein by any whomsoever upon any "
                  "manner of pretence. ... Above all, it shall be free perpetually to each of the States of the Empire, to make "
                  "Alliances with Strangers [foreigners] for their Preservation and Safety; provided, nevertheless, such Alliances be "
-                 "not against the Emperor, and the Empire.",
+                 "not against the Emperor, and the Empire ... .",
                  "Peace of Westphalia, treaty signed at Münster, October 24, 1648, in an old English translation (original "
                  "spelling). The Roman Empire here is the Holy Roman Empire."),
         ]),
@@ -1475,7 +1486,7 @@ SETS = [
                "Swedish armies fought in Germany and never ruled the Low Countries."),
               ("The king of England, who had held it since the time of Elizabeth I",
                "Elizabeth sent troops to help the rebels, but she turned down the offer of their crown.")],
-             "A is the Dutch Republic. Its revolt against Philip II began as a fight over taxes, old rights and the "
+             "A is the Dutch Republic, which Spain recognized in a treaty of its own in January 1648. The revolt against Philip II began as a fight over taxes, old rights and the "
              "persecution of Calvinists, and it lasted, with one truce, for eighty years."),
             ("eu_absolutism", "causation",
              "The lands of state B lay scattered from the Rhine to the Baltic. How did its rulers make it a great power over the next hundred years?",
