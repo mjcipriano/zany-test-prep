@@ -56,10 +56,9 @@ def several(title, parts):
 
 
 def load(exam_id):
-    name = MODULES[exam_id]
-    if not (Path(__file__).parent / f"{name}.py").exists():
-        return []
-    return importlib.import_module(f"{__package__}.{name}").SETS
+    """The exam's sets: its module, then the second module of the same name with a 2, if there is one."""
+    names = [n for n in (MODULES[exam_id], f"{MODULES[exam_id]}2") if (Path(__file__).parent / f"{n}.py").exists()]
+    return [s for n in names for s in importlib.import_module(f"{__package__}.{n}").SETS]
 
 
 def build_sets(exam_id):
