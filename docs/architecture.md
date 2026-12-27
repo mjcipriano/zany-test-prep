@@ -129,6 +129,17 @@ right after the phone has slept beside a student writing on paper. Drafts live i
 (fixed, because the student sets the score) through `GameService.applyFreeResponse`. The
 Home card appears only when `ContentBundle.freeResponse` is not empty.
 
+#### Reference sheets (`lib/features/reference/`)
+
+`ReferenceButton` opens the active exam's sheet over a lesson question, a practice test or a
+free-response task; it shows nothing when the exam gives none, or not in that part (the SAT has
+its sheet in Math only). The bottom sheet covers nine tenths of the screen, so the clock of a
+practice test stays in view and keeps running; when the time is up the test closes it.
+`/reference` shows the same `ReferenceSheetView` as a page, from Home. `FormulaText` lays out the
+sheet markup itself (`formula_layout.dart`): real fractions and roots, line breaks before signs,
+and the words for a screen reader from `domain/models/formula.dart`. `ReferenceRepository` reads
+`content/reference/`; see [content.md](content.md).
+
 ## State management — Riverpod
 
 State flows through a single root controller plus a few small providers, defined
@@ -201,6 +212,7 @@ Routes:
 | `/review` | review queue session |
 | `/free-response` | the exam's free-response tasks, grouped by kind |
 | `/free-response/:id` | one task: work, then the scoring guide |
+| `/reference` | the exam's reference sheet |
 | `/skills` | per-skill mastery / progress |
 | `/achievements` | badges |
 | `/settings` | settings |

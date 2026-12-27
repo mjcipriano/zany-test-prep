@@ -46,6 +46,11 @@ class QuickActions extends StatelessWidget {
     final rows = <Widget>[];
     for (var i = 0; i < actions.length; i += perRow) {
       if (i > 0) rows.add(Gap.s);
+      if (i > 0 && i == actions.length - 1) {
+        // One left over gets the whole row, not a corner of it.
+        rows.add(_QuickActionTile(action: actions[i], stacked: false));
+        break;
+      }
       final cells = <Widget>[
         for (var j = i; j < i + perRow; j++) ...[
           if (j > i) Gap.s,
