@@ -28,13 +28,21 @@ https://apcentral.collegeboard.org/courses/ (course) `/exam`.
 
 | Course | Multiple choice, May 2027 | Free response | App |
 |---|---|---|---|
-| Psychology (14 May) | 75 in 90 minutes; units 15-25% each; Concept Application 65%, Research Methods 25%, Data 10% | Article Analysis 7 points, 25 minutes, six parts; Evidence-Based 7 points, 45 minutes | agrees |
+| Psychology (14 May) | 75 in 90 minutes; units 15-25% each; Concept Application 65%, Research Methods 25%, Data 10% | Article Analysis 7 points, 25 minutes, six parts; Evidence-Based 7 points, 45 minutes | **part D corrected**, see below |
 | Government (4 May) | 55 in 80 minutes; five data sets of 2-3, two text sets of 3-4, three visual sets of 2, about 30 alone | 3, 4, 4 and 6 points; 20, 20, 20 and 40 minutes | agrees |
-| Human Geography (3 May) | 60 in 60 minutes; unit 1 8-10%, others 12-17%; 30-40% with a stimulus; five skill categories, scale analysis 13-20% | three of 7 points, 75 minutes: no stimulus, one, two | agrees |
+| Human Geography (3 May) | 60 in 60 minutes; unit 1 8-10%, others 12-17%; 30-40% with a stimulus; five skill categories, scale analysis 13-20% | three of 7 points, 75 minutes: no stimulus, one, two | **said now**: the sample questions have five choices, ours four |
 | U.S. (7 May), World (6 May), European History (4 May) | 55 in 55 minutes, "typically appearing in sets of three to four" | three required short answers in 40 minutes; one document-based question (7 points, 60 minutes); one required long essay (6 points, 40 minutes) | **corrected**: the introduction to the three practice tests said that every question belongs to a set |
 | Language (12 May) | 45 in 60 minutes, sets of 11-14, 11-14, 7-9, 7-9 and 4-6 | three essays, 1 + 4 + 1 points | agrees |
 | Literature (5 May) | 55 in 60 minutes, five sets of 8-13, at least two of prose and two of poetry; more texts from the 20th century on than before it | three essays, 1 + 4 + 1 points | agrees |
 
+- The clarifications to each description were read too (`...-course-and-exam-description-clarifications.pdf`). The histories: three required
+  short answers and one required long essay from May 2027, as in the app. Psychology (October 2025): part D of the Article Analysis
+  Question now asks for a guideline **and** how it was applied. Both of our tasks asked only for the second; the prompt now asks for both.
+  Geography, Language and Literature: nothing that touches the app.
+- Number of choices. https://apcentral.collegeboard.org/courses/how-ap-develops-courses-and-exams/course-changes-overview lists the change from
+  five to four for the two English courses only. The Human Geography description has (A) to (E) in its samples; the other seven have
+  (A) to (D). No page says how many the Geography exam of May 2027 will have. (Microeconomics and Macroeconomics: the same question, not
+  looked at here.)
 - The document-based rubric: thesis 1, context 1, evidence 3 (three documents; four in an argument; one fact from outside), sourcing of two
   documents 1, complexity 1. The long essay: thesis 1, context 1, evidence 2, reasoning 1, complexity 1. The essay for Government: claim
   1, evidence 3, reasoning 1, reply to another view 1. The app's guides have these rows.

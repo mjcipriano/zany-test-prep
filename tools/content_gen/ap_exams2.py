@@ -26,7 +26,8 @@ CONCEPT_COURSES = [
      ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60, {"quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. The first 42 ask you to define "
      "concepts, apply them to places and situations and read maps; the last 18 use tables and graphs. The real exam "
-     "also uses photographs and satellite images. Free-response tasks are practiced separately, from the home screen.\n", {}),
+     "also uses photographs and satellite images, and the College Board's sample questions have five choices, where these "
+     "have four. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
      ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first 37 ask you to define "

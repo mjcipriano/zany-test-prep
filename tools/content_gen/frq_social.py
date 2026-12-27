@@ -662,7 +662,7 @@ PSYCH = [
               "away from that mean, so scores of 15 or 27 would not be unusual, and participants in this group differed a good deal from one another.",
               "Explains that scores in this group typically varied by about 6 words from the mean of 21.4. Do not accept a statement "
               "about the difference between the groups, or “the average was 6.0.”"),
-        _part("D", "Describe one way the researchers applied an ethical guideline.",
+        _part("D", "Identify one ethical guideline that the study describes. Then describe one way the researchers applied it.",
               "They obtained informed consent. Before the study began, each participant read and signed a form that said what the study "
               "involved, how long it would take and that they could stop at any time.",
               "Names a guideline AND the detail that shows it. Accept informed consent (the signed form), the right to withdraw (stopping "
@@ -789,7 +789,7 @@ PSYCH = [
               "means the relationship is moderate. The tendency is clear, but many teachers do not fit it.",
               "Explains the direction in terms of the two variables: as support from colleagues goes up, stress tends to go down. “A negative "
               "correlation” alone, or “support lowers stress,” does not earn the point."),
-        _part("D", "Describe one way the researchers applied an ethical guideline.",
+        _part("D", "Identify one ethical guideline that the study describes. Then describe one way the researchers applied it.",
               "They protected confidentiality. No names were collected, and teachers were told that no principal or district would see their "
               "answers, so an honest answer about stress could not be used against anyone at work.",
               "Names a guideline AND the detail that shows it. Accept confidentiality or anonymity (no names; principals would not see answers), "
