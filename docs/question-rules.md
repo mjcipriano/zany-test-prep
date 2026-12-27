@@ -406,6 +406,23 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - **A folded list of sources** shows only titles, so every part of a set of four or more has
   one, and it does not clash with the numbers the task uses ("Source 2").
 
+## Typed questions (SAT, PSAT/NMSQT, PSAT 8/9)
+
+- A quarter of the math in every skill and tier has no options (`typed_gen.py`). The ACT has
+  none. A new math skill needs typed families at every tier, at least two.
+- The stem is written for typing. It never says "which of the following", "approximately" or
+  "closest", and it names the unit: "in dollars", "in degrees", "by what percent". An answer
+  with π is asked for as the k in kπ.
+- The key fits the field: five characters, or six with a minus sign. It is exact. An option can
+  be an amount rounded to the cent; a typed key cannot, because a student who cuts off instead
+  of rounding would be marked wrong. Draw again when a price does not come out in whole cents.
+- "How many miles at most" has no whole-number answer, because a mile can be driven in part.
+  Options hide that; a typed question does not. Count things that come whole.
+- "What is one solution ...?" is fair when several answers are right. All of them go in
+  `accepted`, the explanation names them all, and it says to type only one.
+- A family's wrong answers become `mistakes`, each with its note. "Check your arithmetic" is
+  not worth a note.
+
 ## Checklist before a content change is done
 
 ```bash

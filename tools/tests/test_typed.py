@@ -271,7 +271,7 @@ def two_way(q):
         assert other + F(cells[1][1 - col]) + have + F(cells[1][col]) == F(cells[2][2])
         return F(have)
     asked = p.split("what is the probability that")[1]
-    names = {0: ("walks", "soup", "borrowed a book", "finished the race", "a cat"), 1: ("rides", "salad", "borrowed nothing", "did not finish", "a dog")}
+    names = {0: ("walks", "soup", "took a book", "finished the race", "a cat"), 1: ("rides", "salad", "took no book", "did not finish", "a dog")}
     row = next(i for i, words in names.items() if any(w in asked for w in words))
     return F(int(cells[row][col]), int(cells[0][col]) + int(cells[1][col]))
 
@@ -434,6 +434,16 @@ class FormTests(unittest.TestCase):
                     self.assertTrue(all(abs(x["value"] - float(k)) > 1e-9 for k in keys(q)), q["prompt"])
                     self.assertNotRegex(x["note"], r"(?i)option|choice|arithmetic slip")
         self.assertGreater(told / total, 0.97)
+
+    def test_the_new_tables_fit_a_phone(self):
+        for skill, d, fn in rows():
+            if hasattr(fn, "base"):
+                continue
+            for q in draws(fn, d):
+                shown = (q.get("stimulus") or {}).get("table")
+                if shown:                             # the estimate of tools/tests/test_ap_data.py
+                    width = sum(max(8.2 * len(h), *(7.4 * len(c) for c in cells)) + 18 for h, *cells in zip(shown["headers"], *shown["rows"]))
+                    self.assertLessEqual(width, 320, shown)
 
     def test_fits_field(self):
         for text in ("12345", "-12345", "31.25", "0.875", "0.4375", "-3/125", "22/15"):

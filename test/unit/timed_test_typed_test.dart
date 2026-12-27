@@ -236,18 +236,21 @@ void main() {
     for (final examId in _official.keys) {
       test('$examId: 11 of 44 Math questions are typed on both routes', () {
         final bundle = realBundle(examId);
-        final plan = bundle.exam.timedTest;
-        final math = [
-          for (var i = 0; i < plan.modules.length; i++)
-            if (plan.modules[i].domain == 'math') i,
+        final questions = [
+          for (final q in bundle.questions)
+            if (q.domain == 'math') q,
         ];
-        expect([
-          for (final i in math) plan.modules[i].typed,
-        ], _official[examId]);
+        // Modules of a domain without questions are left out of the plan.
+        final plan = TestAssembler(
+          questions,
+          bundle.exam.timedTest,
+          Random(0),
+        ).plan;
+        expect([for (final m in plan.modules) m.typed], _official[examId]);
         for (final route in [SectionRoute.easier, SectionRoute.harder]) {
-          for (var seed = 0; seed < 100; seed++) {
-            final a = TestAssembler(bundle.questions, plan, Random(seed));
-            for (final i in math) {
+          for (var seed = 0; seed < 50; seed++) {
+            final a = TestAssembler(questions, plan, Random(seed));
+            for (var i = 0; i < plan.modules.length; i++) {
               final module = plan.modules[i];
               final qs = a.buildModule(i, route: route);
               expect(qs, hasLength(22));

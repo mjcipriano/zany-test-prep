@@ -684,10 +684,10 @@ def ty_mean_table(rng, d):
                   sub="mean_median_mode", tags=["data", "mean"], est=120)
 
 
-_WAYS = (("Commute", "Walks to school", "Rides to school", ("Grade 9", "Grade 10"), "student", "walks to school", "rides to school"),
+_WAYS = (("Way to school", "Walks", "Rides", ("Grade 9", "Grade 10"), "student", "walks to school", "rides to school"),
          ("Lunch orders", "Soup", "Salad", ("Members", "Guests"), "customer", "ordered soup", "ordered salad"),
-         ("Library visits", "Borrowed a book", "Borrowed nothing", ("Adults", "Children"), "visitor", "borrowed a book", "borrowed nothing"),
-         ("Race results", "Finished", "Did not finish", ("Under 30", "30 and over"), "runner", "finished the race", "did not finish the race"),
+         ("Library visits", "Took a book", "Took none", ("Adults", "Children"), "visitor", "took a book", "took no book"),
+         ("Race results", "Finished", "Did not finish", ("Teens", "Adults"), "runner", "finished the race", "did not finish the race"),
          ("Pet adoption", "Cat", "Dog", ("Weekday", "Weekend"), "adoption", "was of a cat", "was of a dog"))
 
 

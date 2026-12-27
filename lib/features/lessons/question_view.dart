@@ -279,61 +279,64 @@ class _ProducedInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const label = 'Enter your answer';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Merged so the field is announced as "Enter your answer".
-        MergeSemantics(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Enter your answer',
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-              Gap.s,
-              TextField(
-                controller: controller,
-                enabled: !answered,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                  signed: true,
+        Row(
+          children: [
+            // The field itself is announced with this label.
+            Expanded(
+              child: ExcludeSemantics(
+                child: Text(
+                  label,
+                  style: Theme.of(context).textTheme.labelLarge,
                 ),
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                ),
-                decoration: const InputDecoration(hintText: 'e.g. 12 or 3/4'),
               ),
-            ],
-          ),
-        ),
-        if (!answered) ...[
-          Gap.s,
-          Row(
-            children: [
-              for (final (sign, label) in const [
+            ),
+            if (!answered)
+              for (final (sign, name) in const [
                 ('−', 'Minus sign'),
                 ('/', 'Fraction slash'),
               ]) ...[
+                Gap.s,
                 Semantics(
                   button: true,
-                  label: label,
+                  label: name,
                   excludeSemantics: true,
                   onTap: () => _insert(sign),
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(56, 48),
+                      padding: EdgeInsets.zero,
                     ),
                     onPressed: () => _insert(sign),
                     child: Text(sign, style: const TextStyle(fontSize: 20)),
                   ),
                 ),
-                Gap.s,
               ],
-            ],
+          ],
+        ),
+        Gap.s,
+        MergeSemantics(
+          child: Semantics(
+            label: label,
+            child: TextField(
+              controller: controller,
+              enabled: !answered,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+                signed: true,
+              ),
+              // Room for the note under the field above the keyboard.
+              scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 110),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+              decoration: const InputDecoration(hintText: 'e.g. 12 or 3/4'),
+            ),
           ),
-          // How to type this on the test, before the answer is checked.
+        ),
+        // How to type this on the test, before the answer is checked.
+        if (!answered)
           ValueListenableBuilder(
             valueListenable: controller,
             builder: (context, value, _) {
@@ -345,7 +348,6 @@ class _ProducedInput extends StatelessWidget {
               );
             },
           ),
-        ],
       ],
     );
   }
