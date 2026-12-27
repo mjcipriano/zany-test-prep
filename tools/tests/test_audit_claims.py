@@ -232,6 +232,34 @@ class CalculusSolverTest(unittest.TestCase):
         self.assertIsNone(solvers.solve_function(q))
 
 
+class TypedAnswerTest(unittest.TestCase):
+    def item(self, prompt, accepted, mistakes=()):
+        return {"question_id": "t", "question_type": "student_produced", "prompt": prompt,
+                "tags": ["several-answers"], "explanation": "Either one is a correct answer.",
+                "answer": {"type": "numeric", "value": int(accepted[0]), "accepted": accepted,
+                           "mistakes": [{"value": v, "note": n} for v, n in mistakes]}}
+
+    def test_all_of_several_answers_are_accepted_and_no_other(self):
+        roots = "What is one solution to the equation (x + 2)(x − 9) = 0?"
+        whole = "What is one integer value of x that satisfies both x > −7 and x < −4?"
+        for prompt, right, wrong in ((roots, ["-2", "9"], (["-2"], ["-2", "8"], ["9", "-2", "2"])),
+                                     (whole, ["-6", "-5"], (["-6"], ["-6", "-5", "-4"]))):
+            self.assertEqual(ac.check_resolve(self.item(prompt, right)), ac.PASS)
+            for accepted in wrong:
+                self.assertIn("right are", ac.check_resolve(self.item(prompt, accepted)))
+
+    def test_a_multiple_of_pi_asked_for_by_its_factor(self):
+        q = {**self.item("Its area can be written as kπ. What is the value of k?", ["64"]), "tags": []}
+        self.assertEqual(ac.check_verification({**q, "answer_verification": "64π"}), ac.PASS)
+        self.assertIn("but key", ac.check_verification({**q, "answer_verification": "32π"}))
+
+    def test_a_mistake_is_not_an_answer_and_its_note_is_read(self):
+        q = self.item("What is one solution to the equation (x + 2)(x − 9) = 0?", ["-2", "9"], [(9, "Try again.")])
+        self.assertIn("mistake", ac.check_structure(q))
+        q = self.item("What is one solution to the equation (x + 2)(x − 9) = 0?", ["-2", "9"], [(18, "2 · 9 = 19.")])
+        self.assertEqual(failures(q), ["arithmetic"])
+
+
 # The families that raised false alarms before the reader was rewritten, by the bundle
 # they are in. Their real items must pass, and must fail with a wrong figure.
 ALARM_FAMILIES = {

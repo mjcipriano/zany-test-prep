@@ -1243,6 +1243,20 @@ def solve_calculus(q) -> Optional[Expect]:
     return None
 
 
+def all_answers(q) -> Optional[List[Num]]:
+    """Every right answer to a stem that asks for one of several, or None."""
+    p = q.get("prompt") or ""
+    m = re.search(r"one solution to the equation (.+?)\?", p)
+    if m:
+        poly = _safe(parse_equation, m.group(1))
+        return None if poly is None else _safe(solve_univariate, poly)
+    m = re.search(r"one integer value of ([a-z]) that satisfies both (.+?) and (.+?)\?", p)
+    if m:
+        return _safe(lambda: [Fraction(n) for n in range(-500, 501)
+                              if all(holds(m.group(k), {m.group(1): Fraction(n)}) for k in (2, 3))])
+    return None
+
+
 SOLVERS = [
     solve_calculus,
     solve_function,

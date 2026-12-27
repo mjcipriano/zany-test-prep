@@ -678,6 +678,7 @@ def ty_mean_table(rng, d):
         return answer(prompt, both, why, [(F(m1 + m2, 2), "The two groups are not the same size, so the two means do not count equally."), (F(n2 * m1 + n1 * m2, n1 + n2), "Each mean goes with its own group: the sizes are switched here.")],
                       sub="mean_median_mode", tags=["data", "mean"], est=115, written=decimal(both))
     need(both.denominator == 1)
+    both = int(both)                          # Python 3.12 cannot format a Fraction with ","
     prompt = f"The mean score of the {n1} {who} is {m1}. When the scores of {n2} {second} are included, the mean of all {n1 + n2} scores is {both}. What is the mean score of the {n2} {second}?"
     why = f"All {n1 + n2} scores add up to {n1 + n2} · {both} = {(n1 + n2) * both:,}. The first group's scores add up to {n1} · {m1} = {n1 * m1:,}. The rest add up to {(n1 + n2) * both - n1 * m1:,}, and {(n1 + n2) * both - n1 * m1:,}/{n2} = {m2}."
     return answer(prompt, m2, why, [(2 * both - m1, "This would be right only if the two groups were the same size."), (both, "This is the mean of all the scores."), ((n1 + n2) * both - n1 * m1, f"This is the sum of the second group's scores. Divide it by {n2}.")],
@@ -870,7 +871,6 @@ _MORE = lambda prompt, key: re.search(r"working ([2-9]|1\d) more", prompt) is no
 _COUNTED = lambda prompt, key: not re.search(r"count of 1 |dollars|population of \d+ (users|views|subscribers)", prompt)    # noqa: E731
 _JAR = swap((r"How many (bacteria|cells|fruit flies) in a \w+ are there", r"How many \1 are there"))
 _TOGETHER = swap((r" pool per hour; time = (\S+) = (\S+) hours", r" of the job in one unit of time; time = \1 = \2"), (r"time = (\S+) = \1$", r"time = \1"))
-_BACK = swap((r"x² − (.+?) = 0 factors", r"x² − (\1) = 0 factors"))
 _AS_DECIMALS = lambda why: re.sub(r"\b\d+/\d+\b", lambda h: decimal(F(h.group())) or h.group(), why)    # noqa: E731
 
 
@@ -930,7 +930,7 @@ FAMILIES = {
     "nonlinear_equations": {
         "easy": [T(g.ne_rational), T(g.ne_radical), ty_square_isolated],
         "medium": [T(g.ne_rational, keep=lambda prompt, key: "+ 0" not in prompt), T(g.ne_system), ty_square_isolated],
-        "hard": [T(g.ne_rational, tell=_BACK), T(g.ne_quartic), ty_one_meeting, ty_extraneous],
+        "hard": [T(g.ne_rational), T(g.ne_quartic), ty_one_meeting, ty_extraneous],
     },
     "exponential": {
         "easy": [T(x.ex_value, _JAR, keep=_COUNTED), T(x.ex_periods, keep=_COUNTED), ty_growth_rate],

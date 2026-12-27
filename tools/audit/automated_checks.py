@@ -11,8 +11,8 @@ Usage (from the repo root)::
 Checks (each question gets every check that applies to it):
 
 ``structure``       exactly one correct choice; its id is among the choices;
-                    ids unique. Grid-ins: answer value numeric, every accepted
-                    form parses and equals the value.
+                    ids unique. Typed answers: the value is numeric, every
+                    accepted form parses and equals it, no listed mistake does.
 ``choices``         choice texts unique after normalisation, and no two
                     numeric choices with the same value (two right answers).
 ``rationale``       a wrong choice's rationale must not start "Correct"; the
@@ -30,7 +30,8 @@ Checks (each question gets every check that applies to it):
 ``verification``    answer_verification agrees with the key ("val=13",
                     "3x + 26 = 50 at x=8", "9π/8", the text of a choice).
 ``resolve``         an independent re-solve of the stem (tools/audit/solvers.py)
-                    agrees with the key and no other choice is also right.
+                    agrees with the key and no other choice is also right; a
+                    question with several right answers accepts all of them.
 ``dup_distractors`` (warning only) two wrong choices with the same value.
 
 The report counts, for each exam, the signs of equality the texts hold and the
@@ -136,6 +137,10 @@ def check_structure(q: dict):
                 continue
             if abs(float(av) - float(v)) > tol * max(1.0, abs(float(v))):
                 return f"accepted form {a!r} != value {v}"
+        right = [parse_number(a) for a in acc]
+        for slip in ans.get("mistakes") or []:
+            if any(num_equal(a, slip["value"]) for a in right):
+                return f"{slip['value']} is listed as a mistake and accepted as an answer"
         return PASS
     choices = q.get("choices") or []
     ids = [c.get("id") for c in choices]
@@ -259,8 +264,10 @@ def _work(prompt: str, explanation: str, verification: str, rationales: Tuple[Tu
 def work(q: dict) -> Work:
     table = (q.get("stimulus") or {}).get("table") if isinstance(q.get("stimulus"), dict) else None
     cells = " ".join(str(c) for row in (table or {}).get("rows") or [] for c in row)
-    rationales = tuple((str(c.get("id")), c["rationale"]) for c in q.get("choices") or []
-                       if re.search("[=≈]", str(c.get("rationale") or "")))
+    notes = [(str(c.get("id")), str(c.get("rationale") or "")) for c in q.get("choices") or []]
+    if isinstance(q.get("answer"), dict):     # what a typed wrong answer is told
+        notes += [(str(s.get("value")), str(s.get("note") or "")) for s in q["answer"].get("mistakes") or []]
+    rationales = tuple(n for n in notes if re.search("[=≈]", n[1]))
     return _work(str(q.get("prompt") or ""), str(q.get("explanation") or ""),
                  str(q.get("answer_verification") or ""), rationales, cells)
 
@@ -445,6 +452,8 @@ def check_verification(q: dict):
             if matches_key(q, x, kv) or claims.judge_text(f"{v} ≈ {key}")[0][:1] and \
                     claims.judge_text(f"{v} ≈ {key}")[0][0][1]:      # "6/61" for a key of 10%
                 return PASS
+            if v == f"{key}π" and re.search(r"\b[a-z]π", str(q.get("prompt"))):
+                return PASS                   # "can be written as kπ. What is k?"
             if v.startswith(key + "/"):
                 return SKIP                   # "174/6": the key, shown to be divisible
             return f"verification {v!r} but key is {key!r}"
@@ -480,7 +489,22 @@ def check_verification(q: dict):
 # ---- independent re-solve -------------------------------------------------
 
 
+def check_several(q: dict):
+    """"What is one solution ...?": the accepted answers are all the right ones."""
+    want = solvers.all_answers(q)
+    if want is None:
+        return SKIP
+    have = [parse_number(a) for a in (q.get("answer") or {}).get("accepted") or []]
+    extra = [a for a in have if not any(num_equal(a, w) for w in want)]
+    missing = [w for w in want if not any(num_equal(a, w) for a in have)]
+    if extra or missing:
+        return f"accepted {[solvers._fmt(a) for a in have]}, right are {[solvers._fmt(w) for w in want]}"
+    return PASS
+
+
 def check_resolve(q: dict):
+    if "several-answers" in (q.get("tags") or []):
+        return check_several(q)
     exp = solvers.expectation(q)
     if exp is None:
         return SKIP
