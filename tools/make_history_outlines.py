@@ -69,6 +69,7 @@ NORTH_AFRICA = [(-12.0, 30.0, -1.0, 35.97), (-1.0, 30.0, 12.0, 37.45)]      # no
 AFRICA = [(-26, -37), (52, -37), (52, 12.4), (43.4, 12.3), (42.4, 13.6), (39.8, 17.5), (37.5, 21), (34.9, 27.6), (34.62, 28.2), (34.95, 29.5),
           (34.25, 31.4), (32, 33.4), (12, 34.5), (11.35, 37.6), (8, 38), (-1.5, 36.1), (-5.3, 35.98), (-7, 35.95), (-26, 36)]
 EUROPE = (-10.8, 36.0, 35.4, 62.0)
+TRENT = (10.3, 45.75, 11.95, 46.6)     # a prince-bishopric of the Empire inside Habsburg Tyrol, drawn with it
 GERMANY = 1840                         # the German states kept their borders of 1815 until 1866; the file has them best in 1840
 MAPS = {
     "europe_1815": {
@@ -149,9 +150,138 @@ MAPS = {
         "again": {"Britain": [("British", 23.8, -29.6), ("Brit.", 7.9, 9.4)], "France": [("Fr.", 46.4, -20.2)], "Portugal": [("Port.", 36.6, -14.9)],
                   "Germany": [("Ger.", 17.0, -22.8), ("Ger.", 12.9, 5.7)]},
     },
+    "empires_1700": {
+        "title": "Empires of Eurasia, about 1700", "year": 1700, "frame": (-5.0, 178.0, 3.0, 78.0), "tol": 1.2, "least": 12.0,
+        "proj": (22, 58, 40, 78), "rest": "Other lands", "edges": ((17.5, 38.0), (80.0, 70.0), (146.0, 43.0), (78.0, 8.5)),
+        "units": {
+            # with the sultan's vassals: the Crimean khan and the princes of Moldavia and Wallachia
+            "Ottoman Empire": [R("Ottoman Empire", "Crimean Khanate", "Principality of Moldavia", "Principality of Wallachia")],
+            "Safavid Empire": [R("Safavid Dynasty")],
+            "Mughal Empire": [R("Mughal Empire")],
+            "Qing Empire": [R("Qing Dynasty")],
+            "Russia": [R("Tsardom of Russia")],
+        },
+        "spots": {"Ottoman Empire": (32.5, 39.2), "Safavid Empire": (55.0, 33.5), "Mughal Empire": (77.5, 24.5), "Qing Empire": (110.0, 36.0), "Russia": (85.0, 60.5)},
+        "labels": {"Ottoman Empire": ("Ottoman", 34.0, 39.3), "Safavid Empire": ("Safavid", 55.5, 32.8), "Mughal Empire": ("Mughal", 77.5, 24.0),
+                   "Qing Empire": ("Qing", 110.0, 35.5), "Russia": ("Russia", 85.0, 60.5)},
+    },
+    "europe_1550": {
+        "title": "Europe about 1550", "year": 1550, "frame": EUROPE, "tol": 1.0, "least": 5.0, "without": NORTH_AFRICA, "reach": 1.5,
+        "units": {
+            "England": [R("Kingdom of England", but=[(-11.0, 51.0, -5.6, 56.0)])],
+            "Ireland": [R("Kingdom of England", only=(-11.0, 51.0, -5.6, 55.6)), box(-10.0, 51.8, -6.6, 54.9)],
+            "Scotland": [R("Kingdom of Scotland")],
+            "France": [R("Kingdom of France", "House of Bourbon", "County of Foix", "Comtat Venaissin", "Principality of Orange")],
+            "Portugal": [R("Kingdom of Portugal")],
+            # In these years the file joins Austria, Bohemia and Hungary to Spain, and calls the Netherlands and Franche-Comté "Habsburg Monarchy".
+            "Austrian Habsburg lands": [R("Holy Roman Empire Minor States", only=TRENT), R("Kingdom of Spain", only=(9.4, 46.35, 30.0, 52.5)), R("Kingdom of Spain", only=(12.8, 44.3, 30.0, 46.4))],
+            "Spain and its lands": [R("Kingdom of Spain", but=[(9.4, 46.35, 30.0, 52.5), (12.8, 44.3, 30.0, 46.4)]), R("Habsburg Monarchy", but=[(7.6, 46.6, 30.0, 49.5)])],
+            "Other states of the Holy Roman Empire": [R("Holy Roman Empire Minor States", but=[(7.0, 42.0, 14.0, 46.3)]),
+                                                      R("Habsburg Monarchy", only=(7.6, 46.6, 14.0, 49.5)),
+                                                      R("Electorate of Brandenburg", "Electorate of Saxony", "Duchy of Bavaria", "Electorate of Trier", "Duchy of Lorraine")],
+            "Italian states": [R("Holy Roman Empire Minor States", only=(7.0, 42.0, 14.0, 46.3)), R("Republic of Florence", "Republic of Genoa")],
+            "Papal States": [R("Papal States")],
+            "Venice": [R("Republic of Venice")],
+            "Switzerland": [R("Swiss Confederation")],
+            "Denmark-Norway": [R("Denmark-Norway")],
+            "Sweden": [R("Kingdom of Sweden")],
+            "Livonia": [R("Livonian Conference")],
+            "Poland-Lithuania": [R("House of Jagiellon", "Duchy of Prussia")],                        # Prussia: a fief of the Polish crown
+            "Russia": [R("Tsardom of Russia")],
+            "Ottoman Empire": [R("Ottoman Empire", "Principality of Wallachia", "Principality of Moldavia", "Eastern Hungarian Kingdom", "Crimean Khanate")],
+        },
+        "give": [("Other states of the Holy Roman Empire", "Spain and its lands", [(4.5, 51.9), (5.95, 51.9), (5.95, 53.0), (4.5, 53.0)]),       # Utrecht, Habsburg since 1528
+                 ("Spain and its lands", "Italian states", [(7.45, 43.6), (10.0, 43.9), (9.75, 44.45), (8.4, 44.6), (7.6, 44.15)])],     # Genoa, an ally of Spain, not its land
+        "spots": {"England": (-1.4, 52.6), "Ireland": (-8.0, 53.1), "Scotland": (-3.9, 56.8), "France": (2.4, 46.9), "Portugal": (-8.0, 39.6), "Spain and its lands": (-3.7, 40.1),
+                  "Austrian Habsburg lands": (15.2, 49.4), "Other states of the Holy Roman Empire": (9.6, 51.4), "Papal States": (12.8, 42.8), "Venice": (11.6, 45.6),
+                  "Switzerland": (8.2, 46.8), "Denmark-Norway": (9.2, 60.6), "Sweden": (15.6, 59.9), "Livonia": (25.2, 57.6), "Poland-Lithuania": (24.5, 53.0), "Russia": (33.6, 56.5),
+                  "Ottoman Empire": (30.8, 39.2), "Italian states": (11.1, 43.6)},
+        "labels": {"England": ("England", -1.5, 52.4), "Scotland": ("Scotland", -7.6, 58.9, "sea"), "France": ("France", 2.2, 46.9), "Portugal": ("Portugal", -7.7, 35.95, "sea"),
+                   "Spain and its lands": ("Spain", -3.6, 40.2), "Austrian Habsburg lands": ("Austria", 16.2, 48.3), "Other states of the Holy Roman Empire": ("German\nstates", 10.4, 51.0),
+                   "Denmark-Norway": ("Denmark-\nNorway", 8.6, 60.5), "Sweden": ("Sweden", 15.6, 60.2), "Poland-Lithuania": ("Poland-\nLithuania", 24.6, 52.8), "Russia": ("Russia", 33.0, 57.0),
+                   "Ottoman Empire": ("Ottoman\nEmpire", 30.8, 39.2), "Venice": ("Venice", 15.8, 42.9, "sea"), "Livonia": ("Livonia", 25.4, 57.7)},
+        "again": {"Spain and its lands": [("Sp.", 5.4, 51.4), ("Sp.", 15.4, 41.0)], "Ottoman Empire": [("Ott.", 22.5, 43.6)]},
+    },
+    "europe_1648": {
+        "title": "Europe after the Peace of Westphalia, 1648", "year": 1650, "frame": EUROPE, "tol": 1.0, "least": 5.0, "without": NORTH_AFRICA, "reach": 1.5,
+        "units": {
+            "British kingdoms": [R("Commonwealth of England", "Kingdom of England", "Irish Catholic Confederation"), box(-8.6, 54.6, -0.5, 61.0)],
+            "France": [R("Kingdom of France", "Comtat Venaissin")],
+            "Portugal": [R("Kingdom of Portugal")],
+            "Spain and its lands": [R("Kingdom of Spain", "Spanish Empire")],
+            "Dutch Republic": [R("Dutch Republic")],
+            "Switzerland": [R("Swiss Confederation")],
+            "Austrian Habsburg lands": [R("Holy Roman Empire Minor States", only=TRENT), R("Habsburg Monarchy")],
+            "Brandenburg-Prussia": [R("Brandenburg-Prussia")],
+            "Sweden": [R("Swedish Empire")],
+            "Denmark-Norway": [R("Denmark-Norway")],
+            "Poland-Lithuania": [R("Polish-Lithuanian Commonwealth")],
+            "Russia": [R("Tsardom of Russia")],
+            "Smaller German states": [R("Holy Roman Empire Minor States", but=[(7.0, 42.0, 14.0, 46.3)]), R("Duchy of Bavaria", "Electorate of Saxony", "Duchy of Lorraine")],
+            "Italian states": [R("Holy Roman Empire Minor States", only=(7.0, 42.0, 14.0, 46.3)), R("Grand Duchy of Tuscany", "Republic of Genoa", "House of Savoy", "Principality of Monaco")],
+            "Papal States": [R("Papal States")],
+            "Venice": [R("Republic of Venice")],
+            "Ottoman Empire": [R("Ottoman Empire", "Principality of Wallachia", "Principality of Moldavia", "Principality of Transylvania", "Crimean Khanate")],
+        },
+        # Catalonia was in French hands from 1641 to 1652, and Roussillon became French in 1659; both are drawn as Spanish.
+        "give": [("France", "Spain and its lands", [(0.4, 40.4), (3.5, 40.9), (3.5, 42.95), (2.2, 42.75), (1.7, 42.45), (0.7, 42.75)]),
+                 ("Spain and its lands", "France", [(3.6, 45.9), (5.0, 45.9), (5.0, 46.9), (3.6, 46.9)])],                          # Charolais, an enclave
+        "spots": {"British kingdoms": (-1.4, 52.6), "France": (2.4, 46.9), "Portugal": (-8.0, 39.6), "Spain and its lands": (-3.7, 40.1), "Dutch Republic": (5.6, 52.2),
+                  "Switzerland": (8.2, 46.8), "Austrian Habsburg lands": (15.2, 49.0), "Brandenburg-Prussia": (14.6, 53.0), "Sweden": (15.2, 59.0), "Denmark-Norway": (9.2, 60.6),
+                  "Poland-Lithuania": (24.5, 53.0), "Russia": (33.6, 56.5), "Smaller German states": (9.8, 50.7), "Italian states": (7.4, 44.7), "Papal States": (12.8, 42.8),
+                  "Venice": (11.6, 45.6), "Ottoman Empire": (30.8, 39.2)},
+        "labels": {"British kingdoms": ("British\nkingdoms", -1.5, 52.4), "France": ("France", 2.2, 46.9), "Portugal": ("Portugal", -7.7, 35.95, "sea"), "Spain and its lands": ("Spain", -3.6, 40.2),
+                   "Dutch Republic": ("Dutch\nRepublic", 3.2, 54.7, "sea"), "Austrian Habsburg lands": ("Austria", 15.8, 48.2), "Brandenburg-Prussia": ("Branden-\nburg", 13.9, 53.0),
+                   "Sweden": ("Sweden", 15.2, 59.4), "Denmark-Norway": ("Denmark-\nNorway", 8.6, 60.5), "Poland-Lithuania": ("Poland-\nLithuania", 24.6, 52.8), "Russia": ("Russia", 33.0, 57.0),
+                   "Smaller German states": ("German\nstates", 10.2, 50.2), "Venice": ("Venice", 15.8, 42.9, "sea"), "Ottoman Empire": ("Ottoman\nEmpire", 30.8, 39.2)},
+        "again": {"Spain and its lands": [("Sp.", 4.2, 50.8), ("Sp.", 15.4, 41.0)], "Ottoman Empire": [("Ott.", 22.5, 43.6)], "Sweden": [("Sw.", 26.0, 58.4)], "Brandenburg-Prussia": [("Br.", 21.0, 54.3)]},
+    },
+    "europe_1914": {
+        "title": "Europe in the summer of 1914", "year": 1914, "frame": EUROPE, "tol": 1.0, "least": 5.0, "without": NORTH_AFRICA,
+        "units": {
+            "United Kingdom": [R("United Kingdom")], "France": [R("French Third Republic")], "Germany": [R("German Empire")], "Austria-Hungary": [R("Austria-Hungary")],
+            "Russia": [R("Russian Empire")], "Italy": [R("Kingdom of Italy")], "Ottoman Empire": [R("Ottoman Empire")], "Spain": [R("Kingdom of Spain")],
+            "Portugal": [R("Portuguese Republic")], "Belgium": [R("Kingdom of Belgium", "Luxembourg")], "Netherlands": [R("Netherlands")],
+            "Switzerland": [R("Swiss Confederation")], "Denmark": [R("Denmark")], "Norway": [R("Kingdom of Norway")], "Sweden": [R("Kingdom of Sweden")],
+            "Serbia": [R("Kingdom of Serbia")], "Montenegro": [R("Kingdom of Montenegro")], "Albania": [R("Albania")], "Greece": [R("Kingdom of Greece")],
+            "Bulgaria": [R("Kingdom of Bulgaria")], "Romania": [R("Kingdom of Romania")],
+        },
+        "spots": {"United Kingdom": (-1.4, 52.6), "France": (2.4, 46.9), "Germany": (11.0, 51.5), "Austria-Hungary": (18.5, 47.5), "Russia": (30.0, 54.5), "Italy": (11.6, 44.0),
+                  "Ottoman Empire": (30.8, 39.2), "Spain": (-3.7, 40.1), "Portugal": (-8.0, 39.6), "Belgium": (4.6, 50.6), "Netherlands": (5.6, 52.2), "Switzerland": (8.2, 46.8),
+                  "Denmark": (9.2, 56.0), "Norway": (8.8, 60.6), "Sweden": (15.2, 59.8), "Serbia": (21.0, 43.4), "Montenegro": (19.3, 42.9), "Albania": (20.0, 41.0),
+                  "Greece": (22.0, 39.4), "Bulgaria": (25.2, 42.7), "Romania": (25.6, 44.7)},
+        "labels": {"United Kingdom": ("United\nKingdom", -1.5, 52.4), "France": ("France", 2.2, 46.9), "Germany": ("Germany", 11.0, 51.6), "Austria-Hungary": ("Austria-\nHungary", 18.6, 47.4),
+                   "Russia": ("Russia", 30.0, 54.5), "Italy": ("Italy", 11.6, 43.9), "Ottoman Empire": ("Ottoman\nEmpire", 30.8, 39.2), "Spain": ("Spain", -3.6, 40.2),
+                   "Portugal": ("Portugal", -7.7, 35.95, "sea"), "Netherlands": ("Netherlands", 3.8, 54.7, "sea"), "Denmark": ("Denmark", 4.5, 56.8, "sea"),
+                   "Norway": ("Norway", 8.8, 60.6), "Sweden": ("Sweden", 15.4, 60.0), "Serbia": ("Serbia", 21.0, 43.6), "Greece": ("Greece", 22.4, 39.3), "Bulgaria": ("Bulgaria", 25.4, 42.6),
+                   "Romania": ("Romania", 25.6, 44.6)},
+    },
+    "europe_1955": {
+        "title": "Europe in 1955", "year": 1955, "frame": EUROPE, "tol": 1.0, "least": 5.0, "without": NORTH_AFRICA,
+        "units": {
+            "United Kingdom": [R("United Kingdom")], "Ireland": [R("Éire")], "France": [R("French Fourth Republic")], "West Germany": [R("Federal Republic of Germany")],
+            "East Germany": [R("German Democratic Republic", "United States of America")],              # the file's own West Berlin, too small to draw
+            "Belgium": [R("Kingdom of Belgium")], "Netherlands": [R("Netherlands")], "Luxembourg": [R("Luxembourg")], "Denmark": [R("Denmark")],
+            "Norway": [R("Kingdom of Norway")], "Sweden": [R("Kingdom of Sweden")], "Finland": [R("Republic of Finland")], "Spain": [R("Francoist Spain")],
+            "Portugal": [R("Estado Novo")], "Italy": [R("Republic of Italy")], "Switzerland": [R("Swiss Confederation")], "Austria": [R("Second Republic of Austria")],
+            "Yugoslavia": [R("Socialist Federal Republic of Yugoslavia")], "Albania": [R("People's Socialist Republic of Albania")], "Greece": [R("Kingdom of Greece")],
+            "Turkey": [R("Republic of Turkey")], "Bulgaria": [R("People's Republic of Bulgaria")], "Romania": [R("Socialist Republic of Romania")],
+            "Hungary": [R("Hungarian People's Republic")], "Czechoslovakia": [R("Czechoslovakia")], "Poland": [R("Republic of Poland")],
+            "Soviet Union": [R("Union of Soviet Socialist Republics")],
+        },
+        "spots": {"United Kingdom": (-1.4, 52.6), "Ireland": (-8.0, 53.2), "France": (2.4, 46.9), "West Germany": (8.9, 51.0), "East Germany": (12.9, 52.0), "Norway": (8.8, 60.6),
+                  "Sweden": (15.2, 59.8), "Finland": (25.5, 61.2), "Spain": (-3.7, 40.1), "Portugal": (-8.0, 39.6), "Italy": (11.6, 44.0), "Switzerland": (8.2, 46.8), "Austria": (14.4, 47.5),
+                  "Yugoslavia": (18.5, 44.2), "Albania": (20.0, 41.0), "Greece": (22.0, 39.4), "Turkey": (31.0, 39.2), "Bulgaria": (25.2, 42.7), "Romania": (25.0, 45.8), "Hungary": (19.4, 47.1),
+                  "Czechoslovakia": (16.6, 49.4), "Poland": (19.3, 52.1), "Soviet Union": (30.0, 54.5), "Denmark": (9.2, 56.0), "Netherlands": (5.6, 52.2), "Belgium": (4.6, 50.6)},
+        "labels": {"United Kingdom": ("United\nKingdom", -1.5, 52.4), "Ireland": ("Ireland", -8.0, 53.1), "France": ("France", 2.2, 46.9), "West Germany": ("West\nGer.", 9.2, 50.7),
+                   "East Germany": ("East\nGer.", 12.7, 52.2), "Norway": ("Norway", 8.8, 60.6), "Sweden": ("Sweden", 15.4, 60.0), "Finland": ("Finland", 25.3, 61.3),
+                   "Spain": ("Spain", -3.6, 40.2), "Portugal": ("Portugal", -7.7, 35.95, "sea"), "Italy": ("Italy", 11.6, 43.9), "Austria": ("Austria", 14.3, 47.4), "Yugoslavia": ("Yugoslavia", 19.0, 44.1),
+                   "Greece": ("Greece", 22.4, 39.3), "Turkey": ("Turkey", 31.0, 39.2), "Bulgaria": ("Bulgaria", 25.4, 42.6), "Romania": ("Romania", 25.0, 45.8), "Hungary": ("Hungary", 19.4, 47.1),
+                   "Czechoslovakia": ("Czechoslovakia", 17.0, 49.4), "Poland": ("Poland", 19.3, 52.2), "Soviet Union": ("Soviet\nUnion", 30.0, 54.5), "Denmark": ("Denmark", 4.5, 56.8, "sea")},
+    },
     "khanates_1300": {
-        "title": "The Mongol khanates, about 1300", "year": 1300, "frame": (22.0, 142.0, 10.0, 72.0), "tol": 1.2, "least": 14.0,
-        "proj": (22, 58, 40, 82), "rest": "Other lands", "crop": (0.13, 0.155, 0.05, 0.125),
+        "title": "The Mongol khanates, about 1300", "year": 1300, "frame": (5.0, 165.0, 5.0, 76.0), "tol": 1.2, "least": 14.0,
+        "proj": (22, 58, 40, 82), "rest": "Other lands", "edges": ((20.0, 47.0), (100.0, 64.5), (146.0, 43.0), (78.0, 17.0)),
         "units": {
             "Yuan dynasty": [R("Yuan Dynasty")],
             "Golden Horde": [R("Golden Horde")],
@@ -209,6 +339,25 @@ def share_out(units, land, reach=1.0, step=0.1):
     return out, left
 
 
+def absorb(parts, least):
+    """Give a piece too small to draw to the neighbor it shares most of its edge with, so that it leaves no hole."""
+    for name in list(parts):
+        stay = []
+        for piece in polygons(parts[name]):
+            edge = {other: g.buffer(0.02).intersection(piece.exterior).length for other, g in parts.items()
+                    if other != name and g.distance(piece) < 0.02} if piece.area < least and len(polygons(parts[name])) > 1 else {}
+            if sum(edge.values()) > 0.6 * piece.exterior.length:      # inland, not an island off the coast
+                to = max(edge, key=edge.get)
+                parts[to] = only_polygons(unary_union([parts[to], piece.buffer(0.02)]).difference(unary_union([g for k, g in parts.items() if k not in (to, name)])))
+            else:
+                stay.append(piece)
+        parts[name] = MultiPolygon(stay)
+    names = list(parts)
+    for i, name in enumerate(names):                                  # the hair's breadth added above belongs to one state only
+        parts[name] = only_polygons(parts[name].difference(unary_union([parts[k] for k in names[:i]])))
+    return parts
+
+
 def rounded(points):
     pts = [(round(x, 1), round(y, 1)) for x, y in points]
     return [p for i, p in enumerate(pts) if p != pts[i - 1]]
@@ -216,8 +365,7 @@ def rounded(points):
 
 def make(spec, clio, land_features):
     w, e, s, n = spec["frame"]
-    pad = 3.0 if "proj" in spec else 0.0
-    frame = box(w - pad, s - pad, e + pad, n + pad)
+    frame = box(w, s, e, n)
     if "within" in spec:
         frame = frame.intersection(shapely.Polygon(spec["within"]))
     for b in spec.get("without", ()):
@@ -227,6 +375,9 @@ def make(spec, clio, land_features):
     for name, recs in spec["units"].items():
         parts = []
         for r in recs:
+            if not isinstance(r, R):                                  # an area drawn by hand; states above it in the list go first
+                parts.append(r)
+                continue
             g = records(clio, r.names, r.year or spec["year"])
             if r.only:
                 g = g.intersection(box(*r.only))
@@ -242,18 +393,14 @@ def make(spec, clio, land_features):
     if spec.get("rest"):                                              # land of states the map does not name, in one outline or more
         parts[spec["rest"]] = left
         left = MultiPolygon()
+    parts = absorb(parts, spec["least"] / ((W / ((e - w) * math.cos(math.radians((s + n) / 2)))) ** 2 * math.cos(math.radians((s + n) / 2))))
     names = [k for k, g in parts.items() if not g.is_empty]
     dense = lambda g: g.segmentize(1.0) if "proj" in spec else g      # a long edge is a curve on a conic map
     flat = [shapely.transform(dense(parts[k]), lambda pts: [proj(a, b) for a, b in pts]) for k in names]
-    if "proj" in spec:
-        corners = [proj(*p) for p in box(w, s, e, n).segmentize(2.0).exterior.coords]
+    if "edges" in spec:                                               # places on the left, top, right and bottom edge of a conic map
+        (x0, _), (_, y0), (x1, _), (_, y1) = [proj(*p) for p in spec["edges"]]
     else:
-        corners = [proj(w, s), proj(e, n)]
-    x0, x1 = min(p[0] for p in corners), max(p[0] for p in corners)
-    y0, y1 = min(p[1] for p in corners), max(p[1] for p in corners)
-    if "crop" in spec:                                                # canvas shares to cut off a conic frame: left, top, right, bottom
-        l, t, r, b = spec["crop"]
-        x0, x1, y0, y1 = x0 + l * (x1 - x0), x1 - r * (x1 - x0), y0 + t * (y1 - y0), y1 - b * (y1 - y0)
+        (x0, y1), (x1, y0) = proj(w, s), proj(e, n)
     k = W / (x1 - x0)
     height = round((y1 - y0) * k, 1)
     canvas = box(0, 0, W, height)
