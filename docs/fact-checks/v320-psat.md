@@ -1,54 +1,80 @@
 # PSAT/NMSQT and PSAT 8/9: questions of their own (`v320-psat`)
 
-Read 27 December 2026. The College Board and National Merit pages could not be opened in this
-session, so nothing below was read on the page itself. Each line of the specification is marked:
+Written 27 December 2026 from search results; every line on the specification was then checked on the
+official pages, opened the same day. What was read:
 
-- **S**: from the text of a web search limited to collegeboard.org or nationalmerit.org (the search
-  quotes the page; the page was not opened);
-- **G**: from the gap reports `docs/gaps/psat.md` and `docs/gaps/psat89.md` (their authors read the
-  *Assessment Framework for the Digital SAT Suite*, version 4.0, September 2026, as extracted text) or
-  from `hard-sat.md` (which read its tables A35 to A38).
+| Short name | Page | Edition |
+|---|---|---|
+| **AF** | [Assessment Framework for the Digital SAT Suite](https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf), 245 pages; Appendix B (pp. 181 to 194) read column by column, pp. 187 and 191 as page images | version 4, September 2026 |
+| **SI** | [Skills Insight for the SAT Suite](https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf) | July 2026 |
+| **AL** | [Math alignment page](https://satsuite.collegeboard.org/k12-educators/about/alignment/math), three tables, one for each test | read 27 December 2026 |
+| **WT** | "What's on the test", Math, of the [PSAT/NMSQT](https://satsuite.collegeboard.org/in-school-assessments/whats-on-the-test/psat-nmsqt/math) and the [PSAT 8/9](https://satsuite.collegeboard.org/in-school-assessments/whats-on-the-test/psat-8-9/math) | read 27 December 2026 |
+| **PT** | the official paper practice tests, [list](https://satsuite.collegeboard.org/practice/practice-tests/paper): PSAT/NMSQT 1 (2023), 2 (2024), 3 (May 2026), PSAT 8/9 1 (2023), 2 (2024), 3 (April 2026). Read only to see which topics occur; no question was used | |
+| **US** | Understanding Scores, [PSAT/NMSQT](https://satsuite.collegeboard.org/media/pdf/psat-nmsqt-understanding-scores.pdf) and [PSAT 8/9](https://satsuite.collegeboard.org/media/pdf/psat-8-9-understanding-scores.pdf) | Fall 2026 |
+| **HC** | [How is the PSAT/NMSQT different from the PSAT 10 and PSAT 8/9?](https://satsuite.collegeboard.org/help-center/how-psat-nmsqt-different-psat-10-and-psat-8-9) | read 27 December 2026 |
+| **KY**, **TX** | alignment to the [Kentucky](https://satsuite.collegeboard.org/media/pdf/ky-sat-suite-alignment-kentucky-standards.pdf) and [Texas](https://satsuite.collegeboard.org/media/pdf/tx-sat-suite-alignment-texas-standards.pdf) standards | August 2025, July 2024 |
 
-To confirm when the pages can be opened: the lines marked **?**.
+nationalmerit.org could not be opened (it redirects to a host this session does not allow).
 
 ## The two tests
 
-| Point | Source | Mark |
-|---|---|---|
-| Both have the SAT's layout: 27 Reading and Writing questions in 32 minutes, twice; 22 Math questions in 35 minutes, twice; 2 hours 14 minutes in all | https://satsuite.collegeboard.org/help-center/how-psat-nmsqt-different-psat-10-and-psat-8-9, framework | S, G |
-| Section scores: PSAT/NMSQT 160 to 760 (total 320 to 1520); PSAT 8/9 120 to 720 (total 240 to 1440), all on the SAT's scale | https://satsuite.collegeboard.org/media/pdf/psat-nmsqt-understanding-scores.pdf, https://satsuite.collegeboard.org/media/pdf/psat-8-9-understanding-scores.pdf | S, G |
-| Reading and Writing shares, the same for the SAT and both PSATs: 26, 28, 20 and 26 percent | https://satsuite.collegeboard.org/k12-educators/about/alignment/reading, framework Table 10 | S, G |
-| The PSAT 8/9 has no text from the highest of three bands of complexity (grades 12 to 14); the other tests may use all three | framework, Reading and Writing | S |
-| Math shares, PSAT/NMSQT: Algebra 35, Advanced Math 32.5, Problem-Solving and Data Analysis 20, Geometry and Trigonometry 12.5 | https://satsuite.collegeboard.org/k12-educators/about/alignment/math/psat-10-psat-nmsqt-sat, framework | S, G |
-| Math shares, PSAT 8/9: 42.5, 20, 25 and 12.5 (Geometry) | https://satsuite.collegeboard.org/in-school-assessments/whats-on-the-test/psat-8-9/math, framework | S, G |
-| PSAT/NMSQT: taken in grades 10 and 11, in the fall. PSAT 10: the same test for grade 10, in the spring. PSAT 8/9: grades 8 and 9 | help-center page above | S |
-| National Merit uses the PSAT/NMSQT only, not the PSAT 10 or the PSAT 8/9 | help-center page above | S |
-| Selection Index: double the Reading and Writing score, add the Math score, divide by 10; 48 to 228 | https://satsuite.collegeboard.org/media/pdf/understanding-scores-educators-psat-nmsqt-psat-8-9.pdf; National Merit student guide | S, G |
-| "Semifinalist qualifying scores vary from state to state and from year to year" | https://www.nationalmerit.org/s/1758/interior.aspx?sid=1758&gid=2&pgid=434 | S |
-| PSAT 8/9 benchmarks (Reading and Writing / Math): grade 8 390 / 430, grade 9 410 / 450. Used only for "whether you are on track for your grade" | PSAT 8/9 Understanding Scores, Fall 2026 | S |
+| Point | Source |
+|---|---|
+| Both have the SAT's layout: 27 Reading and Writing questions in 32 minutes, twice; 22 Math questions in 35 minutes, twice; 2 hours 14 minutes in all. Two questions of each module are pretest and do not count | AF Table 7, 2.3.2 to 2.3.5 |
+| Scores, in steps of 10: PSAT/NMSQT and PSAT 10, sections 160 to 760, total 320 to 1520; PSAT 8/9, 120 to 720 and 240 to 1440; SAT 200 to 800 and 400 to 1600. All on one scale: a 500 means the same on each | AF Table 2, 2.2.8.2; US |
+| Reading and Writing shares, the same for the SAT and both PSATs: Information and Ideas 26, Craft and Structure 28, Expression of Ideas 20, Standard English Conventions 26 percent | AF Table 10, 3.4.1 |
+| The PSAT 8/9 has no text from the highest of three bands of complexity (grades 12 to 14); the other tests may use all three. That is the only difference in Reading and Writing | AF 2.3.12, 3.4.1 |
+| Math shares, PSAT/NMSQT: Algebra 35, Advanced Math 32.5, Problem-Solving and Data Analysis 20, Geometry and Trigonometry 12.5 | AF Tables 17, 19 |
+| Math shares, PSAT 8/9: 42.5, 20, 25 and 12.5 (Geometry) | AF Tables 18, 19 |
+| PSAT/NMSQT: "11th graders (and some 10th graders)", in October. PSAT 10: the same test for grade 10, in the spring. PSAT 8/9: grades 8 and 9 | HC |
+| National Merit "will not consider scores from the PSAT 10 or PSAT 8/9" | HC |
+| Selection Index: "double the Reading and Writing section score and add it to the Math section score. The Selection Index score is the sum divided by 10"; 48 to 228 | US (PSAT/NMSQT), pp. 5, 6, 8; [Student Guide](https://satsuite.collegeboard.org/media/pdf/psat-nmsqt-student-guide.pdf), 2026, p. 28 |
+| "Semifinalist qualifying scores vary from state to state and from year to year"; the score for Commended Students is national and "may vary from year to year" | Student Guide, p. 28 |
+| To enter, a student takes the test in the third year of high school (grade 11) | Student Guide, p. 26 |
+| PSAT 8/9 benchmarks (Reading and Writing / Math): grade 8 390 / 430, grade 9 410 / 450; reaching them is being "on track to be college ready". Used only for "whether you are on track for your grade" | AF Table 3; US (PSAT 8/9) |
 
-The practice tests of the PSAT had the SAT's Math shares (35, 35, 15, 15); they now have its own.
+The practice tests of the PSAT had the SAT's Math shares (35, 35, 15, 15) before v3.20.0; they now have its own.
+**Changed after reading:** the results screen said that the index National Merit asks for "changes every year"; it
+now says that Semifinalist cut-offs vary from state to state and from year to year. The PSAT's introduction now names
+the third year of high school.
 
 ## What each test leaves out, and what was done
 
-| Topic | PSAT/NMSQT | PSAT 8/9 | Mark | In the app now |
-|---|---|---|---|---|
-| Circles (theorems, equations, arcs) | out | out | S, G | skill removed from both |
-| Margin of error, evaluating statistical claims | out | out | S, G | skill `statistical_inference` removed from both |
-| Estimates from a sample | in | out | S, G | on the PSAT, among the Statistics questions (`psat_math.py`) |
-| Trigonometry | in | out | S, G | skill removed from the PSAT 8/9 |
-| Radians | out | out | G | family removed |
-| Rational and radical equations | in | out | S, G | skill removed from the PSAT 8/9; a line and a parabola moved to its Quadratics |
-| Absolute value | in | out **?** | G; one search result says it is in the text for the PSAT 8/9, another (Skills Insight) that it is not | skill removed from the PSAT 8/9 |
-| Standard deviation | in | out: "mean, median, and range" | S | families removed, with quartiles |
-| Predictions from a line of best fit | in | out: "but not make predictions" | S, G | families removed |
-| Angle theorems other than the angle sum of a triangle; similarity | in | out | S (Technical Manual, Skills Insight) | families removed; complements and angles on a line kept as definitions |
-| Special right triangles | in **?** | out **?** | G (unconfirmed) | removed from the PSAT 8/9 |
-| Radicals, rational exponents, discriminant, moved graphs, systems without one solution | in | out **?** | G (tables read as run-together text) | removed from the PSAT 8/9 |
-| Concision, diagonals of a polygon | no skill of the suite | the same | G | removed from both |
+"Changed" marks what the first version of this file, or the app, had wrong.
 
-The College Board's Math web pages list circles, trigonometry and margin of error where the framework
-leaves them out (gap reports). The framework was followed.
+| Topic | PSAT/NMSQT | PSAT 8/9 | Where it says so | In the app now |
+|---|---|---|---|---|
+| Circles (theorems, equations, arcs), radians, unit circle | out | out | AF 4.4.1 and A38: "assessed only on the SAT" | skill removed from both |
+| Evaluating statistical claims (study design, to whom a result extends) | out | out | AF Tables 17, 18, A37; SI: "SAT only" | removed from both |
+| Margin of error | **the papers disagree** | out | Out: AF Tables 17, 23, A32, A37 and AL. In: SI band 5, "(SAT, PSAT/NMSQT, and PSAT 10 only)"; WT; one question in PT 1 and one in PT 3 (May 2026) | **Changed:** its plain reading (the plausible range, a plausible value) is back on the PSAT, among the Statistics questions. "A larger sample has a smaller margin" stays with the SAT |
+| Estimates from a sample | in | out | AF A37 | among the PSAT's Statistics questions |
+| Trigonometry | in | out | AF 4.4.1 | removed from the PSAT 8/9 |
+| Sine and cosine of complementary angles | out | out | AF A38, SI band 7: SAT only | **Changed:** removed from the PSAT |
+| Special right triangles | in | out | AF A38 (confirmed; Table 17's summary leaves them out) | as before |
+| Rational and radical equations | in | out | AF 4.4.1, A36; SI band 2 | removed from the PSAT 8/9; a line and a parabola are among its Quadratics |
+| Rational expressions, rational exponents, factors of polynomials beyond the quadratic | out | out | AF A36, Equivalent expressions: SAT column only. (SI band 5 has "Identify equivalent radical or rational expressions" with no limit) | **Changed:** removed from the PSAT, with division of polynomials and x⁴ equations |
+| Exponent rules, simplifying a square root | not in AF's columns | rules for whole-number exponents: KY (Table 26) ties them to the PSAT 8/9, TX does not | none in PT 1 to 3 of either test | kept, with half the questions; PSAT 8/9: exponents only |
+| Absolute value | in | out | AF A36 has "linear absolute value equations" for the SAT and PSAT/NMSQT only; SI band 2 the same; none in the three PT. AF Table 18 and AL name it in the PSAT 8/9's summary | removed from the PSAT 8/9, as before |
+| ... its domain | Advanced Math | | AF Tables 16 to 18, A36 | **Changed:** it was filed under Algebra on the SAT and the PSAT |
+| A quadratic that needs the formula or completing the square | in | in | AF A36, all three columns; PT 8/9 2 and 3 | **Changed:** neither had one; new family `qs_solve` |
+| A formula solved for one of its letters | in | in | AF A36, all three columns; one in each PT 8/9 | **Changed:** it had been removed from the PSAT 8/9; new family `pl_formula` |
+| Discriminant; systems and equations with no solution or infinitely many | in | out | AF A35, A36; SI band 6. (PT 8/9 1, of 2023, has one such system) | removed from the PSAT 8/9 |
+| Graphs that are moved | in | out | AF A36: "does not involve a transformation" | removed from the PSAT 8/9 |
+| An exponential or quadratic model the student makes; linear against exponential growth | in | out | AF A36, A37; SI band 4 | **Changed:** removed from the PSAT 8/9 (reading a given model stays) |
+| Standard deviation | in | nearly out | AF Table 18: "mean, median, and range"; SI band 4: not on the PSAT 8/9; A37 has one line, "different means and the same standard deviations" | left out of the PSAT 8/9 |
+| Quartiles, interquartile range | on no list | on no list | AF A37 has "box plots" and "mean, median, and range" | removed from both |
+| Predictions from a line of best fit | in | out | AF A37: "but do not make predictions". (PT 8/9 1 and 2, of 2023 and 2024, read a value off a line) | removed from the PSAT 8/9 |
+| Vertical angles, parallel lines, congruence, similarity | in | out | AF A38: "Know and directly apply the triangle angle sum theorem"; SI bands 1, 2, 4. Linear pairs are in (SI band 3) | removed from the PSAT 8/9; angles on a line kept |
+| Scale factor k on lengths, areas, volumes | in | in | AF A38 | in both |
+| Diagonals of a polygon, counting without a probability, Concision | on no list | on no list | AF A34 to A38 | removed from both |
+
+Where the papers disagree, the framework's own table for the test was followed, except where both Skills
+Insight and an official practice test of 2026 have the topic (margin of error on the PSAT).
+
+Not on any list of the suite, and still in the app: absolute value inequalities (SAT, PSAT); quartiles,
+diagonals of polygons and counting (SAT); pronoun case and parallel structure (all three; see
+`v320-grammar.md`). Linear functions belong to Algebra; the app files the skill Functions, which has both
+linear and other functions, under Advanced Math.
 
 ## Facts in the new texts
 

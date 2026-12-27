@@ -80,7 +80,8 @@ class TypedEntry {
     return TypedEntry._(value: value, text: text, note: note);
   }
 
-  /// "3 1/2": the test has no mixed numbers and reads this as 31/2.
+  /// "3 1/2": the directions of the test ask for 7/2 or 3.5, and say that
+  /// neither "3 1/2" nor "31/2" gets credit.
   static TypedEntry _readMixed(RegExpMatch m) {
     final sign = m.group(1)!;
     final whole = m.group(2)!, top = m.group(3)!, bottom = m.group(4)!;
@@ -92,8 +93,8 @@ class TypedEntry {
     final decimal = _ending(above / below);
     return TypedEntry._(
       note:
-          'The test does not take mixed numbers: it reads $whole $top/$bottom '
-          'as $whole$top/$bottom. Type ${shown('$sign$above/$below')}'
+          'The test does not take mixed numbers: $whole $top/$bottom gets no '
+          'credit there. Type ${shown('$sign$above/$below')}'
           '${decimal == null ? '' : ' or ${shown('$sign$decimal')}'}.',
     );
   }

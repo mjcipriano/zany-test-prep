@@ -174,8 +174,9 @@ class TestResultsView extends StatelessWidget {
                     '${scoring.sectionCeiling(SectionRoute.easier)} '
                     'per section)' : ''}. Real scores are equated for each '
           'test form, so yours could land a bit higher or lower.'
-          '${selectionIndex == null ? '' : ' The index that National Merit '
-                    'asks for differs by state and changes every year.'}',
+          '${selectionIndex == null ? '' : ' The index a National Merit '
+                    'Semifinalist needs varies from state to state and from '
+                    'year to year.'}',
     ScoreScale.act36 =>
       'Estimate only, not an official score. We convert your raw correct '
           'answers with our own curve, shaped like published practice-test '

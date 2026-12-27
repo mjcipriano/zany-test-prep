@@ -135,6 +135,37 @@ const _official = {
 };
 
 void main() {
+  test('a module shows its parts in the order it names, easy to hard', () {
+    const module = TestModule(
+      name: 'M',
+      domain: 'd',
+      count: 12,
+      minutes: 20,
+      shares: {'a': 2, 'kb': 1},
+      order: ['kb', 'a'],
+    );
+    const plan = TimedTestPlan(
+      modules: [module, module],
+      adaptive: AdaptiveSpec(enabled: true),
+    );
+    final a = TestAssembler(_pool(), plan, Random(2));
+    for (final qs in [
+      a.buildModule(0),
+      a.buildModule(1, route: SectionRoute.harder),
+    ]) {
+      final ranks = [
+        for (final q in qs) (q.section == 'b' ? 0 : 10) + q.difficulty.index,
+      ];
+      expect(ranks, [...ranks]..sort());
+      expect(qs.where((q) => q.section == 'b'), hasLength(4));
+    }
+    final read = TestModule.fromJson(const {
+      'domain': 'd',
+      'order': ['kb', 'a'],
+    });
+    expect(read.order, ['kb', 'a']);
+  });
+
   group('typed questions in an adaptive module', () {
     test('each section gets its number, on every route', () {
       for (final route in [SectionRoute.easier, SectionRoute.harder]) {

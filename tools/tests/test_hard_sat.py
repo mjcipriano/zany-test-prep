@@ -1213,11 +1213,13 @@ class HardSat(unittest.TestCase):
     def test_scope(self):
         """What each test leaves out (docs/gaps/psat89.md, docs/gaps/psat.md)."""
         young = " ".join(q["prompt"] for q in generated("psat89"))
-        for word in ("radian", "standard deviation", "margin of error", "circle", "sin ", "cos ", "tan ", "no solution", "infinitely", "√", "translated", "parallel", "similar", "sample", "real solution"):
+        for word in ("radian", "standard deviation", "margin of error", "circle", "sin ", "cos ", "tan ", "no solution", "infinitely", "translated", "parallel", "similar", "sample", "real solution"):
             self.assertNotIn(word, young)
+        self.assertNotRegex(young, r"(?<!± )√")          # a root only as a quadratic leaves it: "3 ± √k"
         psat = " ".join(q["prompt"] for q in generated("psat"))
         for word in ("radian", "margin of error", "study"):
             self.assertNotIn(word, psat)
+        self.assertNotRegex(psat, r"(sin|cos)\([^)]*\)° = (sin|cos)|\^\(\d+/\d+\)|factors? of")   # the SAT's alone
 
 
 if __name__ == "__main__":

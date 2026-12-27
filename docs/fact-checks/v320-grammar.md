@@ -1,18 +1,60 @@
 # Usage checks for the grammar families (v3.20.0, 27 December 2026)
 
 What the changed Conventions families treat as an error, and what they stay off because
-careful writers disagree. **Every line below is "search result only":** the pages named were
-found with a web search on 27 December 2026 and read through the search summary, not opened.
-The College Board and ACT pages could not be opened at all in this session. The list of pages
-to open, with the points to confirm, is at the end.
+careful writers disagree. **What the two exams test was read on their own pages** on
+27 December 2026 (next section). The points of usage further down rest on a web search of the
+same day, read through the search summary and not opened (**search result only**): Merriam-Webster,
+Chicago, Purdue and the university writing centers were not among the hosts this session may open.
+
+## What the exams say they test
+
+Read 27 December 2026:
+
+- **AF**: College Board, [Assessment Framework](https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf),
+  version 4, September 2026, sections 3.5.4 and Table A34 (p. 182). The same for the SAT and both PSATs (3.4.1).
+- **SI**: [Skills Insight](https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf), July 2026, Table 9.
+- **PT**: the answer explanations of the official paper practice tests, SAT 4 to 11, PSAT/NMSQT and PSAT 10 1 to 3,
+  PSAT 8/9 1 to 3 ([list](https://satsuite.collegeboard.org/practice/practice-tests/paper)). Each names "the convention being
+  tested". They were counted by convention; no question was used.
+- **ACT-S**: ACT College and Career Readiness Standards,
+  [English](https://www.act.org/content/act/en/college-and-career-readiness/standards/english-standards.html).
+- **ACT-D**: ACT, descriptions of the [English](https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/description-of-english-test.html)
+  and [Math](https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/description-of-math-test.html) tests.
+- **R2519**: ACT Research, [Design Framework for the ACT Enhancements](https://www.act.org/content/dam/act/unsecured/documents/R2519-Design-Framework-for-the-ACT-Enhancements-2026-02.pdf), February 2026.
+
+| Point | SAT, PSAT/NMSQT, PSAT 8/9 | ACT | In the app |
+|---|---|---|---|
+| Paired punctuation around a supplement | Tested: "incorporate supplementary information (e.g., appositives, parentheticals) using appropriate punctuation" (AF). The marks must match: "a dash can't be paired with a comma" (PT). One explanation (SAT 11) does call a comma and a dash a pair | Tested: "use commas to set off simple parenthetical elements", "use punctuation to set off complex parenthetical elements" (ACT-S, PUN 404, 503) | the same: every wrong option has an unmatched or missing mark |
+| Whether dashes are better than commas when the supplement has commas of its own | not said | not said | the comma pair is not offered as wrong |
+| Items in a series; semicolons in a complex series | tested (AF; PT) | tested (PUN 302, 601) | the same |
+| No punctuation between subject and verb, verb and object, preposition and object | tested (AF; SI; PT) | tested (PUN 201, 401, 501) | the same |
+| Pronoun and antecedent | "agreement in number between a pronoun and its antecedent" (AF); 10 questions in PT, all on number, some with a wrong option that is "ambiguous" | agreement (USG 303, 502), "vague and ambiguous pronouns" (USG 503), shifts in person (SST 502, 602) | the same |
+| Pronoun case, who and whom, reflexives | **on no list, and in no question of PT** (some 250 Conventions questions, a few of them in two tests) | tested: "reflexive pronouns, the possessive pronouns its and your, and the relative pronouns who and whom" (USG 602) | **Changed:** the skill Pronouns stays in the lessons of the three tests but is no longer dealt in their practice tests. On the ACT nothing changes |
+| Parallel structure | **on no list, and in no question of PT** | tested (SST 401, 501, 701) | **Changed** in the same way |
+| Its, their, there; possessive and plural nouns | tested, "Genitives and Plurals" (AF) | tested (USG 305, PUN 402, 504, 603) | the same |
+| Verb tense, finite and nonfinite verbs, placement of modifiers | tested (AF); with subject-verb agreement the largest groups in PT | tested (USG 501, SST 401) | the same |
+| Collective nouns (committee, team) | **the pages do not name them**; none in PT | not named | asked only where the sentence settles the number |
+| Subject-verb agreement | "agreement in number between a subject and a verb" (AF); hard ones put nouns of another number between (SI) | also inverted order and indefinite pronouns (USG 601) | the same |
+| Wordiness, redundancy | on no list | tested: Knowledge of Language (ACT-D; KLA 301 to 701) | Concision: ACT; on the SAT in lessons only |
+
+### The ACT's layout and descriptions, against `content/exams/act/exam.yaml`
+
+| Point | Source | In the app |
+|---|---|---|
+| English 50 questions, 35 minutes; Math 45, 50 minutes; Reading 36, 40 minutes; Science 40, 40 minutes | [The ACT](https://www.act.org/content/act/en/products-and-services/the-act.html) | right |
+| Of these 10, 4, 9 and 6 are field test questions that do not count | [Understanding Your Scores](https://www.act.org/content/act/en/products-and-services/the-act/scores/understanding-your-scores.html) | not said in the app |
+| English: Production of Writing 38-43%, Knowledge of Language 18-23%, Conventions 38-43% | ACT-D | right (midpoints) |
+| Math: Number & Quantity 10-12, Algebra 17-20, Functions 17-20, Geometry 17-20, Statistics & Probability 12-15 (Preparing for Higher Math, 80%); Integrating Essential Skills 20 | ACT-D | right (midpoints); Essential Skills are not dealt apart |
+| Science: Interpretation of Data 38-50, Scientific Investigation 18-32, Evaluating Scientific Arguments and Models with Evidence 24-38 | [Science description](https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/description-of-science-test.html) | right |
+| Composite: the average of English, Math and Reading, rounded; Science is optional | Understanding Your Scores; R2519 | right; **changed:** the introduction now says that Science is optional |
+| Math questions have four options, not five | R2519 | right |
+| Quadratic equations are under Algebra; trigonometric functions under Functions | R2519, Table 1.9 | the app files the skill Quadratics (equations and functions) under Functions and Trig Functions & Triangle Laws under Geometry: each has some of both; left as it is |
+| "The ACT doesn't provide a formula sheet" | [ACT Math Formulas](https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/act-math-formulas.html) | see `v320-refsheets.md` |
+| Calculators only in Math; none with a computer algebra system; Desmos built in online | [Calculator Policy](https://www.act.org/content/act/en/products-and-services/the-act/test-day/calculator-policy.html) | nothing in the app says otherwise |
 
 ## Paired punctuation (`punct_dash_paren`)
 
-- What the exams test. Test-prep summaries of both exams (Fiveable, Albert, UWorld) say an
-  interruption inside a sentence needs two matching marks (two commas, two dashes or two
-  parentheses) and that mixing marks, or opening without closing, is an error. The College
-  Board's framework names the skill (Boundaries) but its table of testing points was not
-  read. Not confirmed on collegeboard.org or act.org.
+- An interruption inside a sentence needs two matching marks: confirmed above for both exams.
 - Commas around a list that has commas of its own ("The oldest trees, two oaks, an elm, and a
   beech, predate the village"). A Macmillan handbook, the Canadian government's writing guide
   ("a dash can make a sentence clearer when the apposition contains a comma"), the Naval
@@ -64,10 +106,8 @@ to open, with the points to confirm, is at the end.
 - **Comma after an opening dependent clause**: Cottey College and the NPS writing center
   state the rule, after Purdue. `punct_no_comma` now asks it as its contrast case.
 
-## Sources (search results of 27 December 2026)
+## Sources for the points of usage (search results of 27 December 2026, not opened)
 
-- https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf (cover and contents only)
-- https://act.org/content/act/en/products-and-services/the-act/test-preparation/description-of-english-test.html (summary only)
 - https://fiveable.me/digital-sat/unit-8/boundaries-within-sentences/study-guide/t4DAyfieTftwkhnq
 - https://www.albert.io/blog/dashes-and-parenthetical-elements-act-english-review/
 - https://nos-langues.canada.ca/en/writing-tips-plus/em-dash
@@ -85,14 +125,7 @@ to open, with the points to confirm, is at the end.
 - https://owl.purdue.edu/owl/multilingual/multilingual_students/pronouns/pronouns_clarity.html
 - https://www.dictionary.com/browse/only
 
-## Pages to open and points to confirm
+## Still to confirm
 
-1. The College Board framework, Reading and Writing chapter (from p. 46): which testing points
-   cover paired marks around a supplement; whether dashes are ever preferred to commas; whether
-   pronoun case (who/whom, I/me) and vague reference are tested at all.
-2. https://satsuite.collegeboard.org/media/pdf/skills-insight-digital-sat-suite.pdf: the wording
-   of the two Conventions skills by score band.
-3. The ACT English description and the ACT College and Career Readiness Standards for English:
-   the lines on parenthetical elements, vague pronouns and wordiness.
-4. Chicago, "Em dashes instead of commas": does it call dashes required, or only clearer,
-   around an element with commas inside?
+- Chicago, "Em dashes instead of commas": does it call dashes required, or only clearer, around an element with
+  commas inside? The page could not be opened. Neither exam says it, so the app asks nothing that depends on it.

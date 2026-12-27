@@ -135,13 +135,39 @@ class BuiltTests(unittest.TestCase):
 
     def test_no_math_question_goes_outside_its_test(self):
         young = ("standard deviation", "random sample", "margin of error", "radian", "no solution", "infinitely many", "discriminant",
-                 "similar", "parallel lines", "translated", "sin ", "cos ", "tan ", "√", "|x", "f(g(", "undefined", "interquartile")
-        older = ("margin of error", "randomly assign", "radian", "diagonals does")
+                 "similar", "parallel lines", "translated", "sin ", "cos ", "tan ", "|x", "f(g(", "undefined", "quartile")
+        older = ("randomly assign", "radian", "diagonals does", "quartile", "x⁴", "√(x^", "^(1/", "remainder", "four times as large")
         for exam, words in (("psat89", young), ("psat", older)):
             for q in questions(exam):
                 if q["domain"] == "math":
                     for word in words:
                         self.assertNotIn(word, q["prompt"], q["question_id"])
+                    if exam == "psat89":            # a root only where a quadratic leaves one: "x = 3 ± √k"
+                        self.assertNotRegex(q["prompt"], r"(?<!± )√", q["question_id"])
+                    self.assertNotRegex(q["prompt"], r"(sin|cos)\([^)]*\)° = (sin|cos)", q["question_id"])
+
+    def test_no_family_that_is_left_out_comes_back(self):
+        """Families left out at every level, whatever path a question took into the exam."""
+        for exam in ("psat", "psat89"):
+            gone = {name for name, levels in PLANS[exam].out_of_scope.items() if levels == "emh"}
+            for q in questions(exam):
+                for tag in q["tags"]:
+                    if tag.startswith("family:"):
+                        name = tag.removeprefix("family:")
+                        self.assertFalse({name, name.removeprefix("ty_")} & gone, q["question_id"])
+
+    def test_what_was_left_out_by_mistake_is_back(self):
+        """Read on the framework's own pages, December 2026: a formula solved for one of its letters is on
+        the PSAT 8/9, and a quadratic that needs the formula is on both; a margin of error is read on the PSAT."""
+        for exam, family, least in (("psat89", "pl_formula", 10), ("psat89", "qs_solve", 5), ("psat", "qs_solve", 5),
+                                    ("psat", "ps_margin", 5), ("psat", "si_margin", 3)):
+            have = sum(f"family:{family}" in q["tags"] for q in questions(exam))
+            self.assertGreaterEqual(have, least, (exam, family))
+
+    def test_absolute_value_is_advanced_math(self):
+        """Framework, tables 16 to 18 and A36: a nonlinear equation, on the SAT and the PSAT/NMSQT."""
+        for exam in ("sat", "psat"):
+            self.assertEqual({q["section"] for q in questions(exam) if q["skill"] == "absolute_value"}, {"advanced_math"})
 
     def test_no_lesson_teaches_outside_its_test(self):
         words = {"psat89": PLANS["psat89"].left_out, "psat": PLANS["psat"].left_out}
@@ -264,6 +290,71 @@ class SampleFamilyTests(unittest.TestCase):
                 self.assertLess(max(rank.values()) / sum(rank.values()), 0.6, (tier, fn.__name__, rank))
         self.assertEqual((seen["medium", "student_produced"], seen["hard", "student_produced"]), (300, 300))
 
+    def test_margins(self):
+        util.set_option_count(4)
+        rng = random.Random(4)
+        for tier in ("easy", "medium", "hard"):
+            rank = collections.Counter()
+            for _ in range(300):
+                body = psat_math.ps_margin(rng, tier)
+                nums = [F(v) for v in re.findall(r"\d+(?:\.\d+)?", body["prompt"])]
+                low, high = nums[1] - nums[2], nums[1] + nums[2]
+                texts = {c["id"]: c["text"] for c in body["choices"]}
+                right = texts.pop(body["correct_choice"])
+                found = [F(v) for v in re.findall(r"\d+(?:\.\d+)?", right)]
+                if tier == "medium":
+                    self.assertTrue(low < found[0] < high, body["prompt"])
+                    wrong = [F(v) for v in texts.values()]
+                    self.assertTrue(all(v < low or v > high for v in wrong), (body["prompt"], texts))
+                    rank[sum(v < found[0] for v in wrong)] += 1
+                else:
+                    self.assertEqual(found, [low, high], body["prompt"])
+                    self.assertNotIn(right, texts.values())
+            if rank:
+                self.assertGreater(min(rank[k] for k in range(4)), 40, rank)
+
+    def test_solutions_of_a_quadratic(self):
+        """The right option solves the equation and no other does; roots cannot be simplified."""
+        util.set_option_count(4)
+        rng = random.Random(5)
+        coefficient = lambda s: {"": 1, "+ ": 1, "− ": -1}.get(s) or int(s.replace("−", "-").replace("+", "").replace(" ", ""))
+        for tier in ("medium", "hard"):
+            for _ in range(400):
+                body = psat_math.qs_solve(rng, tier)
+                m = re.search(r"to (\d*)x² ((?:[+−] )?\d*)x ([+−] \d+) = 0", body["prompt"])
+                a, b, c = (coefficient(g) for g in m.groups())
+                for choice in body["choices"]:
+                    top, root, under = re.fullmatch(r"x = \(?(−?\d+) ± √(\d+)(?:\)/(\d+))?", choice["text"]).groups()
+                    top, root, under = int(top.replace("−", "-")), int(root), int(under or 1)
+                    values = [(top + s * root ** 0.5) / under for s in (1, -1)]
+                    self.assertEqual(all(abs(a * x * x + b * x + c) < 1e-6 for x in values), choice["id"] == body["correct_choice"], body)
+                    if choice["id"] == body["correct_choice"]:
+                        self.assertTrue(all(root % (k * k) for k in range(2, 12)), body["prompt"])
+
+    def test_formulas(self):
+        """The right option holds for numbers put in for the letters; no other option does."""
+        util.set_option_count(4)
+        rng = random.Random(6)
+
+        def value(expression, letters):
+            e = re.sub(r"(?<=[\da-z)])(?=[a-z(])", "*", expression.replace("−", "-"))
+            return eval(e.replace("/", "*One/"), {"__builtins__": {}}, {**letters, "One": F(1)})
+
+        for tier in ("easy", "medium", "hard"):
+            for _ in range(300):
+                body = psat_math.pl_formula(rng, tier)
+                left, right = re.search(r"formula (.+?) = (.+?), the letters", body["prompt"]).groups()
+                wanted = re.search(r"gives (\w)", body["prompt"]).group(1)
+                names = sorted(set(re.findall(r"[a-z]", left + right)))
+                # Values that satisfy the formula: the lone side is worked out from the other two.
+                alone, other = (left, right) if len(left) == 1 else (right, left)
+                letters = {n: F(v) for n, v in zip([n for n in names if n != alone], (F(173, 10), F(291, 10)))}
+                letters[alone] = F(value(other, letters))
+                for choice in body["choices"]:
+                    found, expression = choice["text"].split(" = ")
+                    self.assertEqual(found, wanted)
+                    self.assertEqual(value(expression, letters) == letters[wanted], choice["id"] == body["correct_choice"], body)
+
 
 class CardTests(unittest.TestCase):
     """The worked examples of teaching_psat.py, worked out again."""
@@ -271,6 +362,13 @@ class CardTests(unittest.TestCase):
     def test_arithmetic(self):
         self.assertEqual((sum((4, 6, 8, 10, 12)) / 5, 5 * 10 - (8 + 9 + 11 + 12), F(18, 120) * 1000), (8, 10, 150))
         self.assertEqual((sum((9, 10, 11)), sum((0, 10, 20))), (30, 30))
+        self.assertEqual((246 - 4, 246 + 4), (242, 250))
+        for x in (3 + 5 ** 0.5, 3 - 5 ** 0.5):
+            self.assertAlmostEqual(x * x - 6 * x + 4, 0)
+        self.assertEqual([2 * x * x - 10 * x + 8 for x in (1, 4)], [0, 0])
+        self.assertEqual((F(12, 5 - 1), 1 - 4 * 4, F(2 ** 6, 2 ** 8), 4 ** 2.5), (3, -15, F(1, 4), 32))
+        self.assertEqual([(x * x - 7 * x + 6, (x + 3) ** 0.5 == x - 3) for x in (1, 6)], [(0, False), (0, True)])
+        self.assertAlmostEqual(75 ** 0.5 + 2 * 3 ** 0.5, 7 * 3 ** 0.5)
         self.assertEqual((3 ** 4 * 3 ** 2, 3 ** 6 // 3 ** 2, (3 ** 2) ** 3), (3 ** 6, 3 ** 4, 3 ** 6))
         self.assertEqual((F(2 ** 3, 2 ** 5), 2 ** (4 + 1)), (F(1, 4), 32))
         for x in (-7, 1, 4):
@@ -301,6 +399,34 @@ class PurposeTests(unittest.TestCase):
             self.assertIn(phrase, " ".join(psat["timed_test"]["intro"].split()))
         self.assertIn("grades 8 and 9", " ".join(young["timed_test"]["intro"].split()))
         self.assertIn("Grades 8 and 9", young["tagline"])
+
+
+    def test_reading_and_writing_goes_in_the_order_of_the_test(self):
+        """Framework v4.0, table 9 (order of the domains) and table A34 (what Conventions asks)."""
+        domains = ["craft_and_structure", "information_and_ideas", "standard_english_conventions", "expression_of_ideas"]
+        for exam in SUITE:
+            index = generate_content.load_skill_index(exam)
+            section = lambda key: index[key][1] if key in index else key
+            for module in exam_yaml(exam)["timed_test"]["modules"]:
+                if module["domain"] != "reading_writing":
+                    self.assertNotIn("order", module)
+                    continue
+                order = [section(key) for key in module["order"]]
+                self.assertEqual(list(dict.fromkeys(order)), domains, exam)
+                self.assertEqual(order, sorted(order, key=domains.index), exam)
+                shares = collections.Counter()
+                for key, share in module["shares"].items():
+                    self.assertNotIn(key, ("concision", "pronouns", "parallel_structure"), exam)
+                    shares[section(key)] += share
+                for domain, official in zip(domains, (28, 26, 26, 20)):
+                    self.assertAlmostEqual(shares[domain], official, delta=0.2, msg=(exam, domain))
+            got = dealt(exam, "reading_writing")
+            by_domain = collections.Counter()
+            for key, n in got.items():
+                by_domain[section(key)] += n
+            # Table 10: 13-15, 12-14, 11-15 and 8-12 of the 50 scored questions, here of 54.
+            for domain, low, high in zip(domains, (13, 12, 11, 8), (17, 15, 16, 13)):
+                self.assertTrue(low <= by_domain[domain] <= high, (exam, by_domain))
 
 
 class StoredTests(unittest.TestCase):

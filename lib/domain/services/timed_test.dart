@@ -83,7 +83,9 @@ SectionRoute routeFor(int correct, int total, AdaptiveSpec spec) {
 /// domain, exactly as before. On an adaptive plan the routing module draws an
 /// even difficulty mix and each later module of that domain is assembled only
 /// once its route is known ([buildModule] with `route:`), from the harder or
-/// easier mix. Adaptive modules are ordered easy → hard, like the real test.
+/// easier mix. Adaptive modules are ordered easy → hard, as Math is on the
+/// real test; Reading and Writing goes by domain and skill first, which a
+/// module's `order` names.
 ///
 /// Long passage sets (questions sharing a `passage-set:` tag) are dealt whole
 /// and first, in their authored order, into linear modules, so the ACT Reading
@@ -375,9 +377,15 @@ class TestAssembler {
       }
     }
     if (targets.isNotEmpty || wanted.isNotEmpty) picked.shuffle(_rng);
+    int placeOf(Question q) {
+      final i = m.order.indexWhere((key) => _within(q, key));
+      return i < 0 ? m.order.length : i;
+    }
+
     return [
-      for (final d in Difficulty.values)
-        ...picked.where((q) => q.difficulty == d),
+      for (var place = 0; place <= m.order.length; place++)
+        for (final d in Difficulty.values)
+          ...picked.where((q) => q.difficulty == d && placeOf(q) == place),
     ];
   }
 

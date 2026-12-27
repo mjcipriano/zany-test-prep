@@ -69,6 +69,9 @@ timed_test:
     # typed (optional), e.g. { algebra: 2, advanced_math: 1 }: on an adaptive plan, how many
     # of each share's questions are typed (student_produced); the rest have options. The
     # keys are keys of shares. Which difficulty they fall on is left to chance.
+    # order (optional), a list of sections or skills: on an adaptive plan, the questions are
+    # shown in that order, each part from easy to hard. Without it the whole module runs
+    # from easy to hard.
 # Score scale: sat_1600 (200-800 per section, summed), act_36 (1-36 per
 # section, composite = rounded mean of composite_domains) or percent.
 scoring:
