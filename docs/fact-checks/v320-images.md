@@ -107,7 +107,7 @@ Checked against Wikipedia, "Triple Alliance (1882)", "Triple Entente", "Treaty o
 - Agrees: Alsace-Lorraine, Posen and northern Schleswig are German; Trent, Trieste, Galicia and Bosnia Austro-Hungarian; Finland, Poland and Bessarabia Russian; after the Balkan
   Wars Serbia has Skopje, Greece has Salonika, Bulgaria reaches the Aegean and the Ottomans keep Edirne.
 - `ALLIANCES_1914` shades the alliances as they stood before the war: Italy belonged to the Triple Alliance and did not join its war in 1914.
-- Luxembourg is drawn with Belgium (too small); Crete with Greece; Cyprus lies outside the frame.
+- Luxembourg, neutral and occupied by Germany on 2 August 1914, has its own small outline (drawn with Belgium until the blind reading missed it); Crete with Greece; Cyprus lies outside the frame.
 
 ## Europe in 1955
 

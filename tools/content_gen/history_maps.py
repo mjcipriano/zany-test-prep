@@ -281,6 +281,7 @@ _E1914 = _Map("europe_1914", where={
     "Serbia": "the landlocked Balkan state just south of the large state of the middle Danube",
     "Montenegro": "the tiny mountain state near the Adriatic, west of a larger landlocked one",
     "Romania": "the state north of the lower Danube, on the Black Sea",
+    "Luxembourg": "the tiny state between France, Belgium and Germany",
 })
 #: The alliances on the eve of the war, for ``shade`` and ``key``. Italy belonged to the Triple Alliance and stayed out in August 1914.
 ALLIANCES_1914 = dict(shade={"Germany": 2, "Austria-Hungary": 2, "Italy": 2, "France": 1, "Russia": 1, "United Kingdom": 1},
