@@ -157,6 +157,10 @@ class SecondModuleTests(unittest.TestCase):
         for share in (longest / 90, shortest / 90):
             self.assertTrue(0.18 <= share <= 0.33, f"{share:.2f}")
 
+    def test_no_stem_is_used_twice(self):
+        stems = [q[2] for s in H.load("apush") for q in s["questions"]]
+        self.assertEqual([k for k, n in collections.Counter(stems).items() if n > 1], [])
+
     def test_one_question_does_not_answer_another(self):
         for s in NEW.SETS:
             for i, q in enumerate(s["questions"]):
@@ -201,7 +205,8 @@ class ChartTests(unittest.TestCase):
     def test_people_born_abroad(self):
         d = self.bars("foreign-born-share")
         self.assertTrue(d[1910] > d[1930] > d[1950] > d[1970] < d[1990] < d[2010])
-        self.assertLess(abs(d[1910] - d[2010]), 2)
+        self.assertEqual(max(d.values()), d[1910], "the claim about 2010 is wrong")
+        self.assertGreater(d[2010] / d[1970], 2)
 
 
 if __name__ == "__main__":

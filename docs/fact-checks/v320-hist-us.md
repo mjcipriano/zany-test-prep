@@ -76,7 +76,7 @@ against its `alt`.
 | Dances banned, masks and prayer sticks burned; 1675 arrests; revolt of 1680; twelve years | Wikipedia, Pueblo Revolt | confirmed |
 | Roanoke and Jamestown short of food, demands and fighting; 60 of 214 alive after the winter of 1609 to 1610 | Wikipedia, Roanoke Colony; Jamestown, Virginia | confirmed |
 | Canassatego's part in 1742; Kittochtinny Hills are Blue Mountain | Wikipedia, Canassatego; Blue Mountain (Pennsylvania); the text itself | confirmed |
-| Stuyvesant's order against harboring Quakers; signers not Quakers; Holland's freedom | Wikipedia, Peter Stuyvesant; Flushing Remonstrance | confirmed |
+| Stuyvesant's order against sheltering Quakers; signers not Quakers; Holland's freedom | Wikipedia, Peter Stuyvesant; Flushing Remonstrance; history.nycourts.gov (second reader) | a fine of 50 pounds is confirmed by both; prison as the set penalty only by Wikipedia, so the credit says "a heavy fine" |
 | Reed's broadside, June 1780; husband president of Pennsylvania's council | Wikipedia, Esther de Berdt | confirmed |
 | Married women's property laws from 1839; New Jersey's women voters until 1807 | Wikipedia, two pages | confirmed |
 | French alliance, February 1778 | Wikipedia, France in the American Revolutionary War | confirmed |
@@ -86,6 +86,10 @@ against its `alt`.
 | Camp meetings, free will against predestination, reform after the revivals; Massachusetts, 1833 | Wikipedia, Camp meeting; Second Great Awakening; Separation of church and state | confirmed |
 | Lowell strikes; Robinson's age and suffrage work | Wikipedia, Harriet Hanson Robinson; her book | confirmed. The page says the strike of 1836 was over the price of board; she also names a wage cut. The questions name neither |
 | California land law of 1851; New Mexico a territory until 1912 | Wikipedia, three pages | confirmed |
+| The name Town Destroyer given to Washington in 1753 | Wikipedia, Town Destroyer | confirmed; the question now asks what Cornplanter makes of it |
+| Arrivals of 805,228 in the year before the first quota law, 309,556 in the next; literacy test of 1917; bracero program 1942 to 1964 | Wikipedia, Emergency Quota Act; Immigration Act of 1917; Bracero program | confirmed |
+| Texas gave up its claim in New Mexico in 1850 for payment of its debts; Arizona a territory of its own in 1863 | Wikipedia, Compromise of 1850; Arizona Territory | confirmed |
+| Church taxes in Connecticut to 1818, New Hampshire to 1819, Massachusetts to 1833 | second reader (three pages); Massachusetts also Wikipedia | confirmed; the passage says "in most states" |
 | Sims arrested April 3 and sent off April 13, 1851 | Wikipedia, Thomas Sims | confirmed |
 | Civil Rights Act of 1875, weak enforcement, 1883 decision | Wikipedia, Civil Rights Act of 1875 | confirmed |
 | Yick Wo: 1886, Matthews, non-citizens protected | Wikipedia, Yick Wo v. Hopkins; the opinion | confirmed |
@@ -95,13 +99,13 @@ against its `alt`.
 | 47 percent of southern farms worked by tenants in 1900 | search, article on archive.org | confirmed (search result); the passage says "nearly half" |
 | Food Administration: voluntary pledges, no ration books | search, National Archives at Fort Worth and Boston | confirmed (search result) |
 | Hughes's poem first printed March 1925; Harlem about 10 percent Black in 1910 | Wikipedia, I, Too; Harlem | confirmed. His year of birth is disputed, so his age was cut |
-| Ford: 300 men hired a year for 100 places in many departments; five dollars from January 1914 | Wikipedia, Henry Ford | confirmed |
+| Ford: about 53,000 men hired a year to keep 14,000; "a kind of profit-sharing plan" with a five-dollar minimum "under certain conditions", January 1914 | his own book, Gutenberg 7213 | confirmed |
 | Neutrality Acts, Nye Committee, act of November 4, 1939; fleet moved to Hawaii in 1940; Lend-Lease, March 1941 | Wikipedia, four pages | confirmed |
 | Wilson, August 19, 1914: "impartial in thought as well as in action" | search, American Presidency Project and Miller Center | confirmed |
 | Lange worked for the Resettlement Administration, later the Farm Security Administration | Wikipedia, Dorothea Lange | confirmed |
 | War Powers Resolution passed over a veto, November 7, 1973 | Wikipedia, War Powers Resolution | confirmed |
 | GI Forum, 1948; its lawyers and those of LULAC in Hernandez; school walkouts of 1968; grape boycott | Wikipedia, four pages | confirmed |
-| Three homes in four with a television in 1955; "under God", 1954; "Howl" read October 1955; bus boycott from December 5, 1955 | Wikipedia, four pages | confirmed |
+| Two homes in three with a television in 1955 (Census survey of June 1955, 67.2 percent, found by the second reader in Broadcasting-Telecasting, 1958; Wikipedia's 75 percent was dropped); "under God", 1954; "Howl" read October 1955; bus boycott from December 5, 1955 | Wikipedia, four pages | confirmed |
 | Women married "just over 20" in the 1950s | search, Miller Center | confirmed (search result) |
 | Oil embargo of October 1973, price up nearly 300 percent by March 1974; fuel economy law of 1975 | Wikipedia, two pages | confirmed |
 | Immigrants of 2010: 53 percent from Latin America, 28 percent from Asia | search, Census Bureau, ACS-19 | confirmed (search result). The European share for 1910 was not found, so the note says "the great majority" |
@@ -114,4 +118,29 @@ against its `alt`.
   them away" (1936), and the views of Marcus Garvey and Madison Grant.
 - Wikipedia pages were read as downloaded text and searched for the claim; they were not read from end to end.
 - The three charts and the picture questions have not been looked at in the running app.
-- No blind reading yet: the sheet without keys was written for a second reader.
+
+## Blind reading (December 27, 2026)
+
+A second reader answered all 90 questions without the keys: 90 agree. The doubts led to these changes; no key letter changed its meaning.
+
+| Set | Change |
+|---|---|
+| how-revolutionary | Church taxes "in most states"; "many" loyalists; stem of the second question reworded, since fifties-conformity asked it in the same words |
+| horse-america | Fleurs-de-lis named under the picture; three wrong options are now real complaints of the colonists |
+| fifties-conformity | "Two homes in three"; the keys of the second and third questions no longer repeat the passage; a clearer option on novels |
+| ford-wages | Credit line describes the plan of 1914; the second question asks about "this excerpt" and uses Ford's own figures |
+| foreign-born-share | First question now reads the chart against a claim; the other two no longer name quotas in both keys, and use real causes of other dates. The question on where people came from went into an explanation |
+| gas-shortage | A question on why the photographer framed the sign and the cyclist replaces the one on the speed limit |
+| cornplanter-washington, hughes-epilogue, caution-boston, flushing-remonstrance, guadalupe-hidalgo, forten-resolutions, new-south-mills, protectors-industries | Wording of a stem, title, credit, gloss, description or option |
+| urban-regions, road-los-angeles, women-office-work, hernandez-texas, bush-ada | Weak options replaced |
+
+Kept: the first question on the food poster. The credit line has to give the English words, and the student must still turn them into an appeal.
+
+The reader could not open some full texts. They were read here, on the pages named under "Where the texts were read": Cornplanter, Elliott,
+the Bethel resolutions (Gutenberg), Reed (Library of Congress transcription), Yick Wo and Hernandez (Library of Congress, scanned reports), each
+checked around the cuts and not from end to end. The Puck date, February 7, 1883, is in the Library's record 94507245, read directly. The shares of
+people born abroad are in a table on Wikipedia, read directly, and in two Census Bureau papers seen as search results. **Still search results only:** the
+47 percent of southern farms worked by tenants, southern income at 51 percent of the average, the quarter of mill workers under sixteen, and
+the women in office work.
+
+The changed questions have not had a second blind reading.
