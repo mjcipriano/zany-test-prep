@@ -348,6 +348,8 @@ class Builder:
             self.build_short_texts()
         if self.plan.exam_id in ("apush", "apworld", "apeuro"):
             self.build_history_sets()
+        if self.plan.exam_id == "aplang":
+            self.build_lang_sets()
         if self.plan.english_essays:
             self.build_essay_sets()
         if self.plan.science_sets:
@@ -410,6 +412,11 @@ class Builder:
         """AP history source sets (history_sets.py): one bank file per set of three questions."""
         from content_gen import history_sets
         self._authored_sets(history_sets.build_sets(self.plan.exam_id), next(iter(self.plan.domain_slug)), "source set")
+
+    def build_lang_sets(self):
+        """AP English Language passages and drafts of the exam's length (lang_sets.py): one bank file per set."""
+        from content_gen import lang_sets
+        self._authored_sets(lang_sets.build_sets(), next(iter(self.plan.domain_slug)), "English Language set")
 
     def build_essay_sets(self):
         """ACT English essays (act_essays.py): one bank file per essay, its ten questions in
