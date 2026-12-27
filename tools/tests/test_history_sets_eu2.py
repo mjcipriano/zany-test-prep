@@ -63,7 +63,7 @@ class SecondEuroSetsTests(unittest.TestCase):
     def test_new_and_at_the_end(self):
         ids = [s["id"] for s in H.load("apeuro")]
         self.assertEqual(ids, [s["id"] for s in OLD.SETS] + [s["id"] for s in M.SETS])
-        old = {p.get("title") for s in OLD.SETS for p in parts(s["source"]) if not re.match(r"Source \d", p.get("title", ""))}
+        old = {p["title"] for s in OLD.SETS for p in parts(s["source"]) if p.get("title") and not re.match(r"Source \d", p.get("title", ""))}
         self.assertFalse(old & {p.get("title") for s in M.SETS for p in parts(s["source"])})
 
     def test_pictures_have_a_file_and_an_entry(self):

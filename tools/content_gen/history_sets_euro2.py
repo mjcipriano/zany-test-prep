@@ -8,7 +8,7 @@ docs/fact-checks/v320-hist-eu.md. A cut is marked "..."; words added by us stand
 """
 from __future__ import annotations
 
-from .history_sets import image, several, text
+from .history_sets import image, several, table, text
 
 OURS = "Written for this app in the style of a modern historian"
 
@@ -513,6 +513,494 @@ SETS = [
                "This is closer to Descartes. Harvey cut open and watched the hearts of many living animals.")],
              "Galen taught that the liver kept making blood and that the body used it up. Harvey's sums showed that this was "
              "impossible, so the same blood must go round. Measurement had beaten authority."),
+        ],
+    },
+    {
+        "id": "wright-air-pump", "difficulty": "medium",
+        "source": image(
+            "apeuro-air-pump", "An Experiment by Candlelight",
+            "A dark room lit by one bright light on a table. Behind the table a man with long gray hair and a red robe looks "
+            "straight out of the picture. He holds up his hand to a valve on top of a large glass globe, in which a white bird "
+            "lies with one wing spread. Around the table are men, women and children in good clothes. A girl hides her eyes "
+            "with her hand while a man puts an arm round her and points up at the bird; a smaller girl looks up with a "
+            "worried face. One man watches closely with a watch in his hand, another sits deep in thought, and a young couple "
+            "look at each other. At the window a boy handles a birdcage, and the moon shows through the clouds.",
+            "Joseph Wright of Derby, An Experiment on a Bird in the Air Pump, England, 1768. The pump draws the air out of "
+            "the glass."),
+        "questions": [
+            ("eu_enlightenment", "source_analysis",
+             "The scene is best understood in the context of which development?",
+             "Lectures and shows that carried the new science to a public outside the universities",
+             [("Laws that closed private laboratories because rulers feared what they might discover",
+               "Most rulers of the time were proud to support science. Several paid for academies."),
+              ("The opening of the Royal Society to women and children as full members",
+               "The society admitted no women as fellows until 1945. They learned about science in rooms like this one."),
+              ("A turn away from experiment toward reasoning from ancient books",
+               "The picture shows an experiment being made in front of witnesses.")],
+             "By the 1760s lecturers traveled through Britain with air pumps and other instruments. Families paid to watch, "
+             "and knowledge became part of polite life. Coffeehouses, books and societies did the same work."),
+            ("eu_enlightenment", "source_analysis",
+             "Painters had long used a single hidden light for scenes from the life of Jesus. By using one here, Wright most "
+             "likely suggested that",
+             "an experiment could inspire the kind of wonder once kept for religious scenes",
+             [("no one could be a man of science and also a believing Christian",
+               "Many men of science were devout. The picture borrows from religious art and does not attack belief."),
+              ("the lecturer was a swindler who fooled people with tricks of light",
+               "The pump is a real instrument, shown with care, and the guests are watching a true effect."),
+              ("painters ought to give up modern subjects and go back to the stories of the Bible",
+               "He was painting a modern subject himself, on a canvas about six feet high.")],
+             "The light falls on faces gathered around a table, as it might around a manger. What they look at is a glass "
+             "globe. The picture treats finding out about nature as a serious, almost sacred, event."),
+            ("eu_revolution", "source_analysis",
+             "The feelings of the two girls point toward which movement that grew strong in the decades after 1768?",
+             "Romanticism, which trusted emotion as a guide to truth beside reason",
+             [("Neoclassicism, which took its calm and its clear outlines from ancient art",
+               "Neoclassical painters were rising in these years, but they prized control of the feelings."),
+              ("Mercantilism, which held that a state grows rich by selling more than it buys",
+               "This is a theory of trade. It was older than the picture and under attack by 1776."),
+              ("Positivism, which held that only science gives sure knowledge",
+               "Positivism came later, in the 1800s, and it would side with the lecturer, not with the girls.")],
+             "The man with the watch measures, and the girls grieve for the bird. Romantic writers would ask what is lost when "
+             "nature is only an object of study. Wright leaves the question open."),
+        ],
+    },
+    {
+        "id": "five-cities", "difficulty": "medium",
+        "source": table(
+            "Estimated number of people in five cities, in thousands. A dash means that the city did not yet exist. Source: "
+            "historians' estimates, as listed in Wikipedia, \"Historical urban community sizes,\" rounded.",
+            ["City", "1600", "1700", "1800"],
+            [["London", 200, 575, 865], ["Amsterdam", 60, 235, 203], ["Berlin", 25, 55, 172], ["St. Petersburg", "–", "–", 220],
+             ["Seville", 121, 96, 96]]),
+        "questions": [
+            ("eu_enlightenment", "causation",
+             "Until the 1790s the records of London show more burials than baptisms in nearly every year. Which development "
+             "best explains the growth in the table?",
+             "Young people left villages that needed fewer hands and came to look for work",
+             [("Sewers and clean water made the city healthier than the countryside around it",
+               "Those came in the later 1800s. If the city had been healthy, baptisms would have outrun burials."),
+              ("Laws moved families from crowded farming counties to the capital",
+               "No law did this. In fact the poor laws made it hard for poor families to settle in a new place."),
+              ("Londoners began to marry earlier and to have larger families than other English people",
+               "A baby boom would show up as more baptisms than burials, and the records show the reverse.")],
+             "Crowded cities killed more people than were born in them, so they grew only by drawing in newcomers. Better "
+             "farming fed more people with fewer hands, and wages and hopes were higher in town."),
+            ("eu_absolutism", "causation",
+             "Which explanation best fits the growth of both Berlin and St. Petersburg?",
+             "Rulers built up capitals for their courts and troops as their states gained power",
+             [("Ships from both ports brought in the sugar and tobacco of large overseas colonies",
+               "Berlin is not a seaport, and neither state had a sugar colony. That fits London or Nantes."),
+              ("Both were free cities that ruled themselves, which drew merchants from abroad",
+               "Both were royal capitals under strong rulers. Free cities such as Frankfurt grew more slowly."),
+              ("Steam engines drew cotton mills and thousands of mill workers to both before 1750",
+               "Steam power did not drive cotton mills anywhere until the 1780s, and Prussia and Russia took it up later.")],
+             "Prussia and Russia became great powers in this period. Berlin held a large garrison and a growing civil service, "
+             "and Peter the Great ordered nobles to build houses in the capital that he had founded in 1703."),
+            ("eu_revolution", "causation",
+             "The difference between Amsterdam and London after 1700 best reflects which change?",
+             "Britain took over from the Dutch Republic as the leader of world trade",
+             [("Spain reconquered the Dutch Republic and closed its harbors to foreign ships",
+               "Spain had recognized Dutch independence in 1648 and never took it back."),
+              ("Dutch merchants chose to leave the sea and put their money into farming",
+               "They went on trading, and they lent heavily abroad. They were outgrown by a larger rival."),
+              ("The opening of a new sea route to Asia left the Dutch without a share of the spice trade",
+               "Both nations had used the route around Africa since about 1600, and the Dutch held the spice islands.")],
+             "Britain had more people, a stronger navy and a wider empire. Wars and tariffs cost the Dutch dearly, and by 1800 "
+             "London was the center of trade and finance that Amsterdam had been in 1650."),
+        ],
+    },
+    # ------------------------------------------------------------------ Unit 5
+    {
+        "id": "three-orders-print", "difficulty": "easy",
+        "source": image(
+            "apeuro-three-orders", "A Game for Two Riders",
+            "A colored print. An old, bearded man in a torn shirt bends forward and leans on a hoe. Two smiling men ride on "
+            "his back. The first wears a purple coat, a white wig and a gold cross on a ribbon. The second has a hat with tall "
+            "white feathers, a lace collar, a red and blue suit and a long sword. Papers with writing hang from the pocket of "
+            "the man with the cross and from the pocket of the old man. At their feet birds peck at seed, and two rabbits eat "
+            "a cabbage. The French words under the picture read A FAUT ESPERER Q'EU'S JEU LA FINIRA BEN TOT.",
+            "French print, 1789. The words mean \"Let us hope that this game will soon be over.\" The old man's papers name "
+            "taxes, the tithe, forced labor and militia service."),
+        "questions": [
+            ("eu_revolution", "source_analysis",
+             "The print was most likely made to influence which debate?",
+             "Whether clergy and nobles should stay free of the main taxes",
+             [("Whether the king should be tried for betraying the nation",
+               "That debate came in 1792, after the fall of the monarchy. No king appears here."),
+              ("Whether France should end slavery in its Caribbean colonies",
+               "That was argued about in these years too, but the burden shown here is carried by a French peasant."),
+              ("Whether France should pay for a war to help the American colonists",
+               "France had joined that war in 1778. Its cost was one reason why the king was short of money by 1789.")],
+             "The Estates-General met in 1789 because the king needed money. The First and Second Estates paid little, "
+             "and the Third, here a peasant, carried the state, the church and the nobles."),
+            ("eu_revolution", "source_analysis",
+             "What do the rabbits and birds add to the message of the print?",
+             "They recall that only lords could hunt, so farmers had to watch game eat their crops",
+             [("They show that the countryside had become rich and full of food by 1789",
+               "The harvest of 1788 had failed, and bread was dear. The old man's shirt is torn."),
+              ("They stand for the foreign armies that had crossed into France",
+               "France was at peace with its neighbors in 1789. War began in 1792."),
+              ("They suggest that peasants had left their fields to argue about politics",
+               "The old man holds a hoe. The point is that he works and others eat.")],
+             "Hunting rights were among the privileges that peasants hated most. Many of the lists of complaints drawn up in "
+             "1789 ask to be allowed to kill the rabbits and pigeons that ate the harvest."),
+            ("eu_revolution", "causation",
+             "Which step by the National Assembly did most to end the \"game\" that the print attacks?",
+             "The decrees of August 1789, which ended feudal rights, the tithe and tax privileges",
+             [("The Civil Constitution of 1790, which made priests officials paid by the state",
+               "This changed the church. The tithe had already been ended the year before."),
+              ("The division of France into departments of roughly equal size",
+               "This made government more uniform. It did not lift dues or taxes from anyone's back."),
+              ("The Constitution of 1791, which gave the vote to men who paid a certain amount of tax",
+               "This shut poorer men out of voting. Their old dues had been dealt with before it.")],
+             "Peasants had been attacking castles since July. On the night of August 4 nobles and clergy stood up to renounce "
+             "their privileges, and the Assembly declared that it was abolishing the feudal system."),
+        ],
+    },
+    {
+        "id": "terror-debate", "difficulty": "hard",
+        "source": several("Why the Terror?", [
+            text("Source 1",
+                 "Nobody in 1789 planned the Terror. It came out of the spring of 1793. France was at war with most of its "
+                 "neighbors, one of its best generals had gone over to the Austrians, and peasants in the Vendée had risen "
+                 "against the draft. Bread was dear in Paris. The Convention met each danger with a new power: watch "
+                 "committees, a revolutionary court, a limit on prices. These were the acts of frightened men who thought they "
+                 "were losing. When the armies won, the same Convention overthrew Robespierre and began to take the machine "
+                 "apart.",
+                 OURS),
+            text("Source 2",
+                 "War explains the date of the Terror. It does not explain the language. From the summer of 1789 deputies had "
+                 "spoken of the nation as if it had one will, and they had no word for an opponent except \"enemy.\" If the "
+                 "people are one, whoever votes against them must be a traitor. That is why the killing did not slow as the "
+                 "danger passed. About half of those condemned to death in Paris were condemned in June and July of 1794, when "
+                 "the Vendée had been beaten and French troops were marching into Belgium.",
+                 OURS),
+        ]),
+        "questions": [
+            ("eu_revolution", "source_analysis",
+             "On which question do the two authors disagree?",
+             "Whether the Terror came from an emergency or from the Revolution's own ideas",
+             [("Whether the threat from foreign armies was real or was invented by the Convention",
+               "Both accept the war. Source 2 says that it explains when the Terror happened."),
+              ("Whether Robespierre alone or the whole Convention should be blamed for it",
+               "Neither puts it on one man. Source 1 has the Convention overthrow him, and Source 2 does not name him."),
+              ("Whether the Terror was worse in Paris or in the provinces",
+               "Source 2 gives a figure for Paris, but neither author compares the two.")],
+             "Source 1 says that fear and danger made the Terror and that it ended when they did. Source 2 finds its root in a "
+             "way of speaking about \"the people\" that was there from the start."),
+            ("eu_revolution", "source_analysis",
+             "Which fact would best support the argument of Source 1?",
+             "The harshest repression came in the west and at Lyon, where there had been armed revolts",
+             [("In 1789 deputies had sworn to speak for the whole nation and not for their own order",
+               "This helps Source 2, which finds the trouble in the idea of a nation with one will."),
+              ("Many who died on the scaffold in Paris had once been leaders of the Revolution",
+               "It shows how far the search for enemies went. It does not tie the killing to a danger from outside."),
+              ("The law of June 1794 that sped up trials was passed when the republic's armies were advancing",
+               "This is trouble for Source 1. If danger caused the Terror, success should have eased it.")],
+             "If the Terror was an answer to danger, it should have been worst where the danger was greatest. Rebel regions "
+             "suffered most, which fits. Of about 16,600 official death sentences, some 2,600 were passed in Paris."),
+            ("eu_revolution", "source_analysis",
+             "Which writer of the time came closest to the argument of Source 2?",
+             "Edmund Burke, who warned that rule by abstract ideas would end in force",
+             [("Thomas Paine, who said that crowds had learned cruelty from the punishments of kings",
+               "Paine blamed the old governments for violence. That defends the ideas of the Revolution."),
+              ("Olympe de Gouges, who protested that the rights of man had left out women",
+               "She wanted the ideas of 1789 carried further. She did not see them as the source of the killing."),
+              ("The Abbé Sieyès, who wrote that the Third Estate was itself a complete nation",
+               "His pamphlet is an example of the language that Source 2 criticizes, not a criticism of it.")],
+             "Burke wrote in 1790, before the war and the Terror, and he already looked to ideas for the danger. Source 2 does "
+             "the same with hindsight. Paine and Sieyès were on the other side of that argument."),
+        ],
+    },
+    {
+        "id": "fichte-addresses", "difficulty": "hard",
+        "source": text(
+            "What Freedom Meant",
+            "Freedom meant to them [the ancient Germans] that they remained Germans, that they continued to decide their "
+            "affairs independently, in conformity with their national genius, and, likewise in conformity with this spirit, "
+            "that they continued to go forward in their development and transmitted this independence to their posterity; "
+            "slavery meant to them all the blessings which the Romans offered them, because in that case they must be "
+            "something else than Germans—they might be half Romans. ... We, the immediate heirs of their land, their language, "
+            "and their thought, owe it to them that we be still Germans.",
+            "Johann Gottlieb Fichte, philosopher, Addresses to the German Nation, lectures given in Berlin in the winter of "
+            "1807–1808, translated by Louis H. Gray, 1914"),
+        "questions": [
+            ("eu_revolution", "source_analysis",
+             "Why did Fichte most likely choose to speak in Berlin about ancient Germans and Romans?",
+             "French troops held the city, and an old empire could stand in for the new one",
+             [("Napoleon admired ancient Rome, and Fichte hoped to win a post at his court",
+               "Fichte praises those who turned Rome's gifts down. That would not please an emperor."),
+              ("Prussia's schools had just dropped Latin, and he wished to defend the change",
+               "Latin stayed at the heart of Prussian schools. His subject is freedom, not the timetable."),
+              ("Italian soldiers were fighting beside the Prussians, and he wanted their help",
+               "Prussia had been beaten the year before and was not at war. He says nothing of allies.")],
+             "Napoleon had crushed Prussia at Jena in 1806. Open calls to resist could be punished, but a lecture on "
+             "tribes who would not be ruled from abroad was understood by everyone in the hall."),
+            ("eu_nationalism", "source_analysis",
+             "How does Fichte's idea of a nation differ from the one that French revolutionaries set out in 1789?",
+             "It rests on inherited language and spirit more than on citizenship under shared laws",
+             [("It treats the nation as the property of the ruling family, to be passed on by marriage",
+               "That is the older view of a dynasty. Fichte does not mention a king."),
+              ("It takes in all who live in a land, whatever language they speak",
+               "This is nearer to the French idea. He speaks of heirs of a language and a way of thinking."),
+              ("It is based on membership in one church, which should unite the north and the south",
+               "German speakers were divided between churches, and he gives religion no part in the passage.")],
+             "In France the nation was a body of citizens with equal rights and one law. Germany had no common state, so "
+             "Fichte looked to what Germans had in common before any state: language, descent and thought."),
+            ("eu_nationalism", "causation",
+             "In the ten years after Napoleon's fall, ideas like these were taken up most eagerly by",
+             "student societies that called for a free and united Germany",
+             [("the rulers who set up the German Confederation at Vienna",
+               "They kept thirty-nine separate states and wanted no single nation."),
+              ("Metternich, who had writers and universities placed under watch",
+               "The Carlsbad Decrees of 1819 were aimed against such ideas."),
+              ("Prussian officials who planned to join states together by abolishing tolls",
+               "Lower tolls did bring German states closer, but the officials' aims were trade and revenue.")],
+             "The first of these societies was founded at Jena in 1815, by students who had fought against Napoleon. The "
+             "princes' settlement at Vienna had disappointed them, and governments soon tried to silence them."),
+        ],
+    },
+    # ------------------------------------------------------------------ Unit 6
+    {
+        "id": "tocqueville-june-days", "difficulty": "hard",
+        "source": text(
+            "A New Kind of Rising",
+            "What distinguished it also, among all the events of this kind which have succeeded one another in France for sixty "
+            "years, is that it did not aim at changing the form of government, but at altering the order of society. It was not, "
+            "strictly speaking, a political struggle, in the sense which until then we had given to the word, but a combat of "
+            "class against class, a sort of Servile War. ... These poor people had been told that the wealth of the rich was in "
+            "some way the produce of a theft practised upon themselves.",
+            "Alexis de Tocqueville, a nobleman and a deputy in 1848, on the workers' rising of June 1848 in Paris, in his "
+            "Recollections, translated by Alexander Teixeira de Mattos, 1896. The Servile Wars were slave revolts in ancient "
+            "Rome."),
+        "questions": [
+            ("eu_industry", "causation",
+             "Which event set off the rising?",
+             "The republic moved to close the workshops that gave jobs to the unemployed",
+             [("The king's ministers banned a banquet at which reformers were going to speak",
+               "This set off the revolution of February, which had already brought the monarchy down."),
+              ("The Assembly voted to send an army to help the tsar put down the Hungarians",
+               "It was Russia that crushed the Hungarians, in 1849, and France took no part."),
+              ("Louis-Napoleon Bonaparte seized power and sent the deputies home",
+               "His coup came in December 1851. In June 1848 the elected Assembly was in charge.")],
+             "The National Workshops had been set up after February. Conservatives in the Assembly thought them costly and "
+             "dangerous, but for tens of thousands of workers they were the only thing between them and hunger."),
+            ("eu_industry", "source_analysis",
+             "In the last sentence Tocqueville has in mind the teaching of writers such as",
+             "Pierre-Joseph Proudhon, who had declared that property was theft",
+             [("Thomas Malthus, who had held that the numbers of the poor would outrun their food",
+               "Malthus blamed the growth of population and not the rich."),
+              ("François Guizot, the minister who had praised those who grew rich by work and saving",
+               "Guizot defended the propertied. His government had just been overthrown."),
+              ("Joseph de Maistre, who had taught that order rests on the throne and the church",
+               "De Maistre was a conservative who had no sympathy with attacks on property.")],
+             "French socialists of the 1840s argued that workers were robbed of what they made. Tocqueville, a landowner, "
+             "thought this a false idea that had misled \"poor people,\" and his words show it."),
+            ("eu_nationalism", "causation",
+             "How did the June Days most affect French politics over the next few years?",
+             "They frightened owners of property, large and small, into backing a strong ruler",
+             [("They persuaded the Assembly to give workers a share in running the factories",
+               "The Assembly turned against such plans. The workshops stayed closed."),
+              ("They brought back the monarchy, since the republic had lost control of the capital",
+               "The republic lasted until 1852, and it had won the battle in Paris."),
+              ("They led France into a war with Austria to turn attention away from trouble at home",
+               "France stayed out of war in these years. It fought Austria only in 1859.")],
+             "In December 1848 millions of voters, most of them peasants, made Louis-Napoleon Bonaparte president. He "
+             "promised order, and within four years he had made himself Emperor Napoleon III."),
+        ],
+    },
+    {
+        "id": "factory-two-views", "difficulty": "easy",
+        "source": several("Machines and Mill Hands", [
+            text("Source 1",
+                 "One great advantage which we may derive from machinery is from the check which it affords against the "
+                 "inattention, the idleness, or the dishonesty of human agents. ... [T]he improvements which are often made in "
+                 "machinery in consequence of 'a strike' amongst the workmen, most frequently do injury, of greater or less "
+                 "duration, to that particular class which gave rise to them.",
+                 "Charles Babbage, British mathematician and inventor, On the Economy of Machinery and Manufactures, 1832"),
+            text("Source 2",
+                 "[W]hen children of seven years of age, or, by probability, younger, [had] to work fourteen hours every day in "
+                 "the week, Sundays excepted, any addition was severely felt, and they had to stop at the mill during dinner "
+                 "time, to clean the frames every other day. Once in ten days, or a fortnight, the whole of the finer machinery "
+                 "used to be taken to pieces and cleaned, and then they had to remain at the mill from morning till night.",
+                 "John Brown, a journalist, A Memoir of Robert Blincoe, 1828, from talks with a man who had been sent to a "
+                 "cotton mill as an orphan about 1799. A radical publisher, Richard Carlile, printed it."),
+        ]),
+        "questions": [
+            ("eu_industry", "source_analysis",
+             "Which statement best describes a difference between the two sources?",
+             "Source 1 sees the machine as a way to control workers, and Source 2 shows it ruling their lives",
+             [("Source 1 predicts that machines will make strikes succeed, and Source 2 calls on workers to strike",
+               "Source 1 says that strikes hurt the strikers, since owners answer with new machines."),
+              ("Source 1 wants children kept out of the mills, and Source 2 thinks that the work does them good",
+               "Source 1 does not mention children, and Source 2 stresses how long and hard their days were."),
+              ("Source 1 fears that machines will ruin factory owners, and Source 2 says that owners are kind",
+               "Source 1 lists machines as an \"advantage\" to owners. Nothing in Source 2 is kind.")],
+             "Babbage looks at the factory from the office, where the worker's \"idleness\" is a cost. Blincoe's memoir looks "
+             "from the floor, where cleaning the machine took the children's dinner hour."),
+            ("eu_industry", "source_analysis",
+             "Why should a historian check the details in Source 2 against other evidence before relying on them?",
+             "It was written and printed by people who were campaigning against the factory owners",
+             [("It was written by a mill owner who wanted to make his rivals look bad",
+               "Its author was a journalist, and its publisher a radical, not an owner."),
+              ("It was written so long afterward that no one who had worked in such mills was still alive",
+               "Blincoe himself was alive and told the story. Others from the same mills were alive too."),
+              ("It was meant as a novel, and its hero had never lived",
+               "Blincoe was a real person, and the book presents his life as fact.")],
+             "The book was used in the campaign for laws on factory hours. That does not make it false, but such writers chose "
+             "the worst cases. Reports by inspectors and doctors can show how common they were."),
+            ("eu_industry", "causation",
+             "Books like the one in Source 2 helped to bring about which measure?",
+             "An act of 1833 that limited children's hours in textile mills and sent out inspectors",
+             [("An act of 1834 that gave poor families weekly payments so that children need not work",
+               "The Poor Law of that year did the opposite and cut help outside the workhouse."),
+              ("A law of 1846 that repealed the tariffs on imported grain",
+               "The Corn Laws were repealed after a campaign led by manufacturers who wanted cheaper bread."),
+              ("A law of 1799 that made it a crime for workers to join together for higher wages",
+               "This came earlier, and it was aimed against workers.")],
+             "In 1832 a committee of Parliament heard people who had worked in mills as children. The next year's act barred children under nine from most "
+             "textile mills, limited the hours of older ones and, for the first time, sent inspectors to enforce the rules."),
+        ],
+    },
+    {
+        "id": "chadwick-ages", "difficulty": "easy",
+        "source": table(
+            "Average age at death, in years, in three places in England. Rutland was a farming county; Manchester and Liverpool "
+            "were fast-growing cities. Source: Edwin Chadwick, Report on the Sanitary Condition of the Labouring Population of "
+            "Great Britain, 1842.",
+            ["Class", "Rutland", "Manchester", "Liverpool"],
+            [["Gentry, professions", 52, 38, 35], ["Tradesmen", 41, 20, 22], ["Laborers", 38, 17, 15]]),
+        "questions": [
+            ("eu_industry", "causation",
+             "Wages in Manchester were almost twice as high as in Rutland. Which conclusion did Chadwick draw from figures like "
+             "these?",
+             "Filth, bad drains and crowding shortened lives whatever people earned",
+             [("Work at the machines was the main reason why children died young in the cities",
+               "He argued that children who stayed at home in such towns were no healthier than those in the factories."),
+              ("Germs in the water had spread cholera from house to house",
+               "Hardly anyone knew of germs in 1842. Chadwick blamed the foul air that rose from dirt."),
+              ("Families would live longer if they were sent back to the farms they had left",
+               "His remedy was to mend the towns with drains, water and street cleaning.")],
+             "The average was 38 for a laborer's family in Rutland and 38 for a gentleman's family in Manchester. Chadwick concluded "
+             "that the place was killing people, and that a place can be cleaned."),
+            ("eu_industry", "source_analysis",
+             "Why would it be wrong to conclude that most laborers in Liverpool died at about the age of 15?",
+             "So many died as small children that the average falls far below the age that others reached",
+             [("The averages were worked out for all classes together",
+               "The table gives each class a row of its own."),
+              ("The figures leave out everyone who died before the age of five",
+               "They are included, and that is what makes the averages so low."),
+              ("Few of the city's laborers were ill, since most had only just arrived from the country",
+               "Newcomers lived in the most crowded streets and suffered badly from disease.")],
+             "Chadwick's report says that 62 of every 100 deaths among Liverpool's working people were of children under "
+             "five. Those who lived through childhood often reached forty, fifty or more."),
+            ("eu_industry", "causation",
+             "The report helped to bring about which response by the British state?",
+             "A law of 1848 that let towns set up boards to provide drains and clean water",
+             [("A law of 1832 that gave seats in Parliament to the new industrial cities",
+               "That reform came ten years before the report and dealt with elections."),
+              ("A law of 1834 that made poor people enter a workhouse to get help",
+               "Chadwick had worked on that law too, but it came before the report."),
+              ("A law of 1911 that insured workers against sickness and unemployment",
+               "That was the work of a later generation, whose idea of the state went much further.")],
+             "Cholera was spreading across Europe again when Parliament passed the Public Health Act of 1848. It was a first step "
+             "from leaving towns alone toward the state's care for health."),
+        ],
+    },
+    {
+        "id": "pankhurst-windows", "difficulty": "medium",
+        "source": text(
+            "Broken Windows",
+            "The smashing of windows is a time-honoured method of showing displeasure in a political situation. ... In "
+            "Winchester a few years ago, to give but one instance, a great riot took place as a protest against the removal of a "
+            "historic gun from one part of the town to another. In the course of this riot windows were broken and other "
+            "property of various kinds was destroyed, very serious damage being done. No punishment was administered in respect "
+            "of this riot ... . Window-breaking, when Englishmen do it, is regarded as honest expression of political opinion. "
+            "Window-breaking, when Englishwomen do it, is treated as a crime.",
+            "Emmeline Pankhurst, founder of the Women's Social and Political Union, My Own Story, 1914"),
+        "questions": [
+            ("eu_industry", "source_analysis",
+             "The story of the Winchester riot was most useful to Pankhurst as an answer to people who said that",
+             "women who broke the law had shown themselves unfit to be voters",
+             [("women already had enough influence through their husbands' votes",
+               "This was a common argument, but the riot story does not touch it."),
+              ("working women needed higher wages more than they needed the vote",
+               "The passage is about how the law treats protest. It says nothing of wages."),
+              ("the police had been too harsh with the men who rioted at Winchester",
+               "Her complaint is that those men were not punished at all.")],
+             "Nobody proposed to take the vote from the men of Winchester. If a riot over a gun did not make them unfit, she "
+             "implies, a few broken windows could not be the real reason for refusing women."),
+            ("eu_industry", "causation",
+             "Which fact best explains why Pankhurst's group turned to acts like these after 1905?",
+             "Forty years of petitions and bills had not won women the vote for Parliament",
+             [("Parliament had taken from women the right to vote for town councils",
+               "Many women who paid local taxes did have that vote, and they kept it."),
+              ("The Labour Party had offered women the vote in return for a campaign of damage",
+               "No party made such an offer. Leading politicians condemned the damage."),
+              ("The government had made it illegal to belong to a society for women's suffrage",
+               "Such societies were legal. The largest of them kept to peaceful methods.")],
+             "Women had petitioned Parliament since the 1860s, and bill after bill had failed. Pankhurst concluded that ministers "
+             "would act only when it cost them something not to."),
+            ("eu_industry", "source_analysis",
+             "Millicent Fawcett led a much larger suffrage society that kept within the law. Her main objection to acts like these "
+             "was that they",
+             "turned the public and members of Parliament against the cause",
+             [("asked for the vote too soon, before girls had proper schooling",
+               "Fawcett had been asking for the vote since the 1860s and wanted it at once."),
+              ("drew attention away from the need to keep women out of men's trades",
+               "She supported wider work for women. She had no wish to shut them out."),
+              ("copied the methods of trade unions, which she held to be illegal",
+               "Unions were legal, and her quarrel was with damage to property.")],
+             "Both wanted the same law and disagreed about how to get it. Historians still argue about which helped more, and about "
+             "how far women's work in the First World War changed minds before the act of 1918."),
+        ],
+    },
+    # ------------------------------------------------------------------ Unit 7
+    {
+        "id": "millet-gleaners", "difficulty": "medium",
+        "source": image(
+            "apeuro-gleaners", "Three Women in a Field",
+            "A painting of three women in a wide field that has been harvested. Two bend down to the ground to pick up single "
+            "stalks of grain, and the third, half bent, holds a small bundle. They wear rough, heavy clothes, and scarves "
+            "cover their heads and hide most of their faces. They fill the front of the picture and are in shadow. Far behind "
+            "them, in bright light, a crowd of workers loads a wagon beside tall stacks of grain, and a man on a horse "
+            "watches.",
+            "Jean-François Millet, The Gleaners, shown in Paris in 1857. Gleaners were poor villagers who were allowed to "
+            "gather what the harvesters had left."),
+        "questions": [
+            ("eu_nationalism", "source_analysis",
+             "The painting is best described as an example of",
+             "Realism, which showed the lives of ordinary people without making them heroes",
+             [("Romanticism, which set lonely figures against storms and mountains",
+               "The field is flat and calm, and the women are absorbed in dull work."),
+              ("Impressionism, which caught passing light with quick strokes of bright color",
+               "That style appeared in the 1870s. These figures are solid and the colors are dark."),
+              ("Neoclassicism, which took its stories and its poses from Greece and Rome",
+               "No ancient story is told here. The subject is a job that any villager would have known.")],
+             "After 1848 many artists and writers turned to the world as it was. Millet, who came from a farming family, gave "
+             "three of the poorest people in a village the size and weight once kept for saints and generals."),
+            ("eu_nationalism", "causation",
+             "Many well-off viewers disliked the painting in 1857. Which event most likely explains their unease?",
+             "The rising of workers in 1848, which had made the poor seem a threat to property",
+             [("The rule of the Paris Commune, when radicals governed the capital",
+               "The Commune came in 1871, fourteen years after the picture was shown."),
+              ("The defeat of France by Prussia, for which peasant soldiers were blamed",
+               "The war with Prussia began in 1870."),
+              ("The freeing of the serfs in Russia, which had led to demands for land in France",
+               "Russia freed its serfs in 1861, and French peasants had no lords to be freed from.")],
+             "Critics saw more than a farm scene. With 1848 fresh in mind, and with socialists speaking for the poor, three large "
+             "figures bent over scraps behind a rich harvest looked to some like an accusation."),
+            ("eu_industry", "source_analysis",
+             "The painting would be most useful as evidence for which statement about France in the 1850s?",
+             "Farm work and old village customs still shaped many people's lives",
+             [("Steam-powered machines had taken over most of the work of the harvest",
+               "The harvest in the background is being done by hand. Farm machines were still rare in France."),
+              ("Serfs still owed their lords several days of unpaid labor each week",
+               "The last serfs in France were freed in 1789. Gleaning was a right of the poor, not a duty."),
+              ("Most families had left the land for factory towns in the north",
+               "Most French people still lived in villages. The towns grew more slowly than Britain's.")],
+             "France industrialized more gradually than Britain, and well into the century most of its people lived in the "
+             "country. The right to glean was centuries old and lasted beside railroads and factories."),
         ],
     },
 ]
