@@ -451,7 +451,8 @@ class LiteratureTests(unittest.TestCase):
         import yaml
         for exam, want in (("aplit", [("poetry", 1, 11), ("prose", 1, 11), ("poetry", 1, 11), ("prose", 1, 11),
                                       (None, 1, 11)]),
-                           ("aplang", [("reading", 2, 12), ("writing", 3, 7)])):
+                           ("aplang", [("reading-earlier", 1, 12), ("reading-later", 1, 12), ("writing-draft", 2, 8),
+                                       ("writing-draft", 1, 5)])):
             spec = yaml.safe_load((ROOT / "content" / "exams" / exam / "exam.yaml").read_text())
             (module,) = spec["timed_test"]["modules"]
             rules = [(r.get("tag"), r["count"], r["size"]) for r in module["sets"]]

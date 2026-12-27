@@ -114,7 +114,8 @@ _SUB = {"sit": "rhetorical_situation", "cla": "claims_evidence", "rea": "reasoni
 def _question(name, key, stim, prompt, right, wrong, why, est, set_id):
     def fn(rng, d):
         return text(rng, prompt, right, [w if isinstance(w, tuple) else (w, _NOT[key]) for w in wrong], sub=_SUB[key], why=why, est=est,
-                    tags=["english_language", "reading" if key in READING else "writing", SET_TAG + set_id],
+                    tags=["english_language", "reading" if key in READING else "writing",
+                          *(["audience"] if key == "aud" else []), SET_TAG + set_id],
                     stim=stim, qtype="passage_reading")
     fn.__name__ = name
     fn.__doc__ = prompt
