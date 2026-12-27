@@ -18,21 +18,25 @@ nationalmerit.org could not be opened (it redirects to a host this session does 
 
 ## The two tests
 
-| Point | Source | Mark |
-|---|---|---|
-| Both have the SAT's layout: 27 Reading and Writing questions in 32 minutes, twice; 22 Math questions in 35 minutes, twice; 2 hours 14 minutes in all | https://satsuite.collegeboard.org/help-center/how-psat-nmsqt-different-psat-10-and-psat-8-9, framework | S, G |
-| Section scores: PSAT/NMSQT 160 to 760 (total 320 to 1520); PSAT 8/9 120 to 720 (total 240 to 1440), all on the SAT's scale | https://satsuite.collegeboard.org/media/pdf/psat-nmsqt-understanding-scores.pdf, https://satsuite.collegeboard.org/media/pdf/psat-8-9-understanding-scores.pdf | S, G |
-| Reading and Writing shares, the same for the SAT and both PSATs: 26, 28, 20 and 26 percent | https://satsuite.collegeboard.org/k12-educators/about/alignment/reading, framework Table 10 | S, G |
-| The PSAT 8/9 has no text from the highest of three bands of complexity (grades 12 to 14); the other tests may use all three | framework, Reading and Writing | S |
-| Math shares, PSAT/NMSQT: Algebra 35, Advanced Math 32.5, Problem-Solving and Data Analysis 20, Geometry and Trigonometry 12.5 | https://satsuite.collegeboard.org/k12-educators/about/alignment/math/psat-10-psat-nmsqt-sat, framework | S, G |
-| Math shares, PSAT 8/9: 42.5, 20, 25 and 12.5 (Geometry) | https://satsuite.collegeboard.org/in-school-assessments/whats-on-the-test/psat-8-9/math, framework | S, G |
-| PSAT/NMSQT: taken in grades 10 and 11, in the fall. PSAT 10: the same test for grade 10, in the spring. PSAT 8/9: grades 8 and 9 | help-center page above | S |
-| National Merit uses the PSAT/NMSQT only, not the PSAT 10 or the PSAT 8/9 | help-center page above | S |
-| Selection Index: double the Reading and Writing score, add the Math score, divide by 10; 48 to 228 | https://satsuite.collegeboard.org/media/pdf/understanding-scores-educators-psat-nmsqt-psat-8-9.pdf; National Merit student guide | S, G |
-| "Semifinalist qualifying scores vary from state to state and from year to year" | https://www.nationalmerit.org/s/1758/interior.aspx?sid=1758&gid=2&pgid=434 | S |
-| PSAT 8/9 benchmarks (Reading and Writing / Math): grade 8 390 / 430, grade 9 410 / 450. Used only for "whether you are on track for your grade" | PSAT 8/9 Understanding Scores, Fall 2026 | S |
+| Point | Source |
+|---|---|
+| Both have the SAT's layout: 27 Reading and Writing questions in 32 minutes, twice; 22 Math questions in 35 minutes, twice; 2 hours 14 minutes in all. Two questions of each module are pretest and do not count | AF Table 7, 2.3.2 to 2.3.5 |
+| Scores, in steps of 10: PSAT/NMSQT and PSAT 10, sections 160 to 760, total 320 to 1520; PSAT 8/9, 120 to 720 and 240 to 1440; SAT 200 to 800 and 400 to 1600. All on one scale: a 500 means the same on each | AF Table 2, 2.2.8.2; US |
+| Reading and Writing shares, the same for the SAT and both PSATs: Information and Ideas 26, Craft and Structure 28, Expression of Ideas 20, Standard English Conventions 26 percent | AF Table 10, 3.4.1 |
+| The PSAT 8/9 has no text from the highest of three bands of complexity (grades 12 to 14); the other tests may use all three. That is the only difference in Reading and Writing | AF 2.3.12, 3.4.1 |
+| Math shares, PSAT/NMSQT: Algebra 35, Advanced Math 32.5, Problem-Solving and Data Analysis 20, Geometry and Trigonometry 12.5 | AF Tables 17, 19 |
+| Math shares, PSAT 8/9: 42.5, 20, 25 and 12.5 (Geometry) | AF Tables 18, 19 |
+| PSAT/NMSQT: "11th graders (and some 10th graders)", in October. PSAT 10: the same test for grade 10, in the spring. PSAT 8/9: grades 8 and 9 | HC |
+| National Merit "will not consider scores from the PSAT 10 or PSAT 8/9" | HC |
+| Selection Index: "double the Reading and Writing section score and add it to the Math section score. The Selection Index score is the sum divided by 10"; 48 to 228 | US (PSAT/NMSQT), pp. 5, 6, 8; [Student Guide](https://satsuite.collegeboard.org/media/pdf/psat-nmsqt-student-guide.pdf), 2026, p. 28 |
+| "Semifinalist qualifying scores vary from state to state and from year to year"; the score for Commended Students is national and "may vary from year to year" | Student Guide, p. 28 |
+| To enter, a student takes the test in the third year of high school (grade 11) | Student Guide, p. 26 |
+| PSAT 8/9 benchmarks (Reading and Writing / Math): grade 8 390 / 430, grade 9 410 / 450; reaching them is being "on track to be college ready". Used only for "whether you are on track for your grade" | AF Table 3; US (PSAT 8/9) |
 
-The practice tests of the PSAT had the SAT's Math shares (35, 35, 15, 15); they now have its own.
+The practice tests of the PSAT had the SAT's Math shares (35, 35, 15, 15) before v3.20.0; they now have its own.
+**Changed after reading:** the results screen said that the index National Merit asks for "changes every year"; it
+now says that Semifinalist cut-offs vary from state to state and from year to year. The PSAT's introduction now names
+the third year of high school.
 
 ## What each test leaves out, and what was done
 

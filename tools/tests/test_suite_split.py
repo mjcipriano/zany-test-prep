@@ -401,6 +401,34 @@ class PurposeTests(unittest.TestCase):
         self.assertIn("Grades 8 and 9", young["tagline"])
 
 
+    def test_reading_and_writing_goes_in_the_order_of_the_test(self):
+        """Framework v4.0, table 9 (order of the domains) and table A34 (what Conventions asks)."""
+        domains = ["craft_and_structure", "information_and_ideas", "standard_english_conventions", "expression_of_ideas"]
+        for exam in SUITE:
+            index = generate_content.load_skill_index(exam)
+            section = lambda key: index[key][1] if key in index else key
+            for module in exam_yaml(exam)["timed_test"]["modules"]:
+                if module["domain"] != "reading_writing":
+                    self.assertNotIn("order", module)
+                    continue
+                order = [section(key) for key in module["order"]]
+                self.assertEqual(list(dict.fromkeys(order)), domains, exam)
+                self.assertEqual(order, sorted(order, key=domains.index), exam)
+                shares = collections.Counter()
+                for key, share in module["shares"].items():
+                    self.assertNotIn(key, ("concision", "pronouns", "parallel_structure"), exam)
+                    shares[section(key)] += share
+                for domain, official in zip(domains, (28, 26, 26, 20)):
+                    self.assertAlmostEqual(shares[domain], official, delta=0.2, msg=(exam, domain))
+            got = dealt(exam, "reading_writing")
+            by_domain = collections.Counter()
+            for key, n in got.items():
+                by_domain[section(key)] += n
+            # Table 10: 13-15, 12-14, 11-15 and 8-12 of the 50 scored questions, here of 54.
+            for domain, low, high in zip(domains, (13, 12, 11, 8), (17, 15, 16, 13)):
+                self.assertTrue(low <= by_domain[domain] <= high, (exam, by_domain))
+
+
 class StoredTests(unittest.TestCase):
     def test_the_stored_exams_share_nothing(self):
         exams = {}

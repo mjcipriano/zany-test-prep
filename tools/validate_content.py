@@ -120,6 +120,10 @@ def validate_exam(exam_id, rep: Report):
                 rep.err(f"timed_test module {m.get('name')!r}: typed {key!r} must be a whole number, got {n!r}")
         if sum((m.get("typed") or {}).values()) > m.get("count", 0):
             rep.err(f"timed_test module {m.get('name')!r} has more typed questions than questions")
+        for field in ("shares", "order"):
+            for key in m.get(field) or ():
+                if key not in section_ids | skill_ids:
+                    rep.err(f"timed_test module {m.get('name')!r}: {field} names {key!r}, no section or skill of the exam")
     adaptive = (exam.get("timed_test") or {}).get("adaptive")
     if isinstance(adaptive, dict) and "route_threshold" in adaptive:
         t = adaptive["route_threshold"]
