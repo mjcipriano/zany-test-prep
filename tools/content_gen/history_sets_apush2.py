@@ -645,4 +645,332 @@ SETS = [
            ("Concern for refugees led to a law that set aside places for eastern Europeans", "The quotas of the 1920s were drawn up to let in few eastern Europeans, Jews among them.")],
           "Strikes, bombings and the Russian Revolution fed a Red Scare in 1919 and 1920. Quota laws in 1921 and 1924 then cut the number of people who could come from southern and eastern Europe."),
      ]},
+    {"id": "hughes-epilogue", "difficulty": "medium",
+     "source": text("A poem from Harlem",
+                    "I, too, sing America.\n"
+                    "\n"
+                    "I am the darker brother.\n"
+                    "They send me to eat in the kitchen\n"
+                    "When company comes,\n"
+                    "But I laugh,\n"
+                    "And eat well,\n"
+                    "And grow strong.\n"
+                    "\n"
+                    "Tomorrow,\n"
+                    "I'll sit at the table\n"
+                    "When company comes.\n"
+                    "Nobody'll dare\n"
+                    "Say to me,\n"
+                    "\"Eat in the kitchen,\"\n"
+                    "Then.\n"
+                    "\n"
+                    "Besides,\n"
+                    "They'll see how beautiful I am\n"
+                    "And be ashamed,—\n"
+                    "\n"
+                    "I, too, am America.\n",
+                    "Langston Hughes, 'Epilogue', the last poem in The Weary Blues, New York, 1926. The poem is also known as 'I, Too'."),
+     "questions": [
+         ("apush_p7_progressive_era", "source_analysis",
+          "What does Hughes claim by calling himself 'the darker brother' in a poem that begins 'I, too, sing America'?",
+          "That Black Americans belong to the same family as those who shut them out",
+          [("That Black Americans should leave to build a nation where they would rule", "This was closer to Marcus Garvey's hope. Hughes's speaker stays in the house and expects a place at the table."),
+           ("That white Americans had by then come to treat Black Americans as equals", "He is still sent 'to eat in the kitchen'. The change lies in 'Tomorrow'."),
+           ("That Black Americans should win respect by working with their hands first", "This was the advice of Booker T. Washington. The poem says nothing about trades.")],
+          "A brother is a member of the household, whatever the others say. The last line, 'I, too, am America', repeats the claim that the country is his as much as theirs."),
+         ("apush_p7_progressive_era", "causation",
+          "Which development did most to turn Harlem into the center of the movement to which Hughes belonged?",
+          "Many Black southerners had moved to northern cities since the war years",
+          [("A New York law had put an end to separate housing and hotels in the city", "Discrimination in housing was one reason that so many Black newcomers were crowded into Harlem."),
+           ("A federal arts program had begun to pay Black writers and painters", "Federal programs for artists came with the New Deal in the 1930s."),
+           ("Many freed families had settled in Harlem as soon as slavery ended", "Most freed people stayed in the South for decades. In 1910 only about one person in ten in central Harlem was Black.")],
+          "Hundreds of thousands left the South from about 1910 for jobs in the North. Harlem brought together workers, students, musicians and publishers, with readers for what they wrote. The movement is called the Harlem Renaissance."),
+         ("apush_p6_politics_reform", "source_analysis",
+          "The attitude of the speaker in the lines that begin with 'Tomorrow' has most in common with the views of which person?",
+          "W. E. B. Du Bois, who said that Black Americans should insist on their full rights",
+          [("Booker T. Washington, who said that the struggle for social equality should wait", "In 1895 Washington told whites that agitation over social equality was folly. The speaker means to sit at the table."),
+           ("Henry Grady, who said that the South should be left to settle questions of race", "Grady spoke for white southerners who wanted no interference. The speaker expects the rules to change."),
+           ("Madison Grant, who said that the nation belonged to people from northern Europe", "Grant's book helped to win support for the quota laws. The poem answers that kind of claim.")],
+          "Du Bois criticized Washington for accepting less than equality and helped to found the NAACP in 1909. The speaker has the same confidence: 'Nobody'll dare' to send him away."),
+     ]},
+    {"id": "ford-wages", "difficulty": "medium",
+     "source": text("Henry Ford on wages",
+                    "... our own sales depend in a measure upon the wages we pay. If we can distribute high wages, then that money is going to be spent and it will "
+                    "serve to make storekeepers and distributors and manufacturers and workers in other lines more prosperous and their prosperity will be reflected "
+                    "in our sales. ... The payment of high wages fortunately contributes to the low costs because the men become steadily more efficient on account "
+                    "of being relieved of outside worries. The payment of five dollars a day for an eight-hour day was one of the finest cost-cutting moves we ever "
+                    "made, ...",
+                    "Henry Ford, with Samuel Crowther, My Life and Work, New York, 1922. Ford's company had raised its basic pay to five dollars a day in 1914."),
+     "questions": [
+         ("apush_p7_progressive_era", "causation",
+          "Which development of the 1920s best fits Ford's idea that well-paid workers would keep businesses prosperous?",
+          "Many working families bought cars, radios and appliances, often on credit",
+          [("Many car workers joined strong unions that bargained over pay with the companies", "Union membership fell in the 1920s, and Ford's plants had no union until 1941."),
+           ("Many skilled workers left the car plants to open small workshops of their own", "The assembly line had replaced much skilled work. The growth was in large plants."),
+           ("Many European countries bought American cars after tariffs on both sides fell", "The United States raised its tariffs in 1922. Ford is speaking of buyers at home.")],
+          "Ford says that money paid in wages 'is going to be spent'. Mass production needed mass buying, and in the 1920s advertising and payment by installments brought costly goods within the reach of more families."),
+         ("apush_p7_progressive_era", "source_analysis",
+          "Which fact would lead a historian to question whether Ford's account gives his main reason for the raise of 1914?",
+          "Before the raise, so many workers quit that some departments hired three a year for every job",
+          [("After the raise, the company sold more cars and lowered the price of the Model T", "This is what Ford says would happen, so it supports his account."),
+           ("After the raise, thousands of men lined up outside the plant in Detroit to ask for work", "The crowds show that the pay was attractive. They do not show why Ford had offered it."),
+           ("Before the raise, workers in most other factories in Detroit earned less than Ford's", "Whether others paid more or less does not test the reasons that Ford gives.")],
+          "Writing eight years later, Ford presents the raise as wise economics. A company that could not keep its workers on a dull and tiring assembly line had a more pressing reason to pay them more."),
+         ("apush_p7_depression_war", "causation",
+          "Which group shared least in the kind of prosperity that Ford describes, in the ten years after he wrote?",
+          "Farmers, who faced low prices for their crops after the First World War",
+          [("Builders, who put up houses and roads for the people who had bought cars", "Construction did well for most of the decade, and the car was one reason."),
+           ("Office workers, who took jobs in banks, sales and advertising in the cities", "White-collar work grew quickly, and these families were among the buyers of new goods."),
+           ("Investors, who put their money into companies that made electrical goods", "Share prices rose steeply until the crash of 1929.")],
+          "Farmers had borrowed to grow more during the war and were left with debts when prices fell in 1920 and 1921. Weak buying power on farms was one of the problems beneath the boom."),
+     ]},
+    {"id": "fdr-neutral", "difficulty": "hard",
+     "source": text("A radio talk on the war in Europe",
+                    "Let no man or woman thoughtlessly or falsely talk of America sending its armies to European fields. ... We seek to keep war from our own "
+                    "firesides by keeping war from coming to the Americas. ... This nation will remain a neutral nation, but I cannot ask that every American remain "
+                    "neutral in thought as well. Even a neutral has a right to take account of facts. Even a neutral cannot be asked to close his mind or his "
+                    "conscience.",
+                    "President Franklin D. Roosevelt, radio address to the nation, September 3, 1939, the day on which Britain and France declared war on Germany"),
+     "questions": [
+         ("apush_p7_depression_war", "causation",
+          "The promise in the first sentence is best explained by which view, widely held in the 1930s?",
+          "That it had been a mistake for the United States to enter the First World War",
+          [("That the League of Nations could settle the quarrels of Europe without American help", "The League had already failed to stop Japan, Italy and Germany, and few Americans relied on it."),
+           ("That Germany had been the victim of an attack by its neighbors and deserved support", "Most Americans disliked Hitler and blamed Germany. They did not want to fight, which is a different matter."),
+           ("That the country should send its army only after Britain and France had won a battle", "The common view was against sending an army at all, whatever happened in Europe.")],
+          "Books and a Senate committee under Gerald Nye had spread the idea that bankers and arms makers had drawn the country into war in 1917. Congress passed several Neutrality Acts in answer to this feeling."),
+         ("apush_p7_depression_war", "source_analysis",
+          "In August 1914 President Wilson had asked Americans to be impartial in thought as well as in action. What was Roosevelt's most likely purpose in saying something different?",
+          "To prepare the public to help the countries that were fighting Germany",
+          [("To let the public know that he would soon ask Congress to declare war", "He says that he will keep war from 'our own firesides'. He did not ask for a declaration until December 1941."),
+           ("To protect German Americans from the kind of attacks they had met in 1917", "Nothing in the excerpt mentions German Americans. Telling people to judge the war could have had the opposite effect."),
+           ("To win over the isolationists, who believed that Wilson had been too strict", "Isolationists wanted strict neutrality. A hint that people might take sides worried them.")],
+          "Roosevelt keeps the nation neutral in law and frees people to judge who was in the wrong. Later that month he asked Congress to end the ban on selling arms to countries at war."),
+         ("apush_p7_depression_war", "causation",
+          "Which policy of the next two years best shows where the excerpt was leading?",
+          "Britain was allowed to buy arms for cash and was later lent them",
+          [("The navy left Hawaii in order to avoid any clash with Japan", "The Pacific fleet was moved to Hawaii in 1940 as a warning to Japan."),
+           ("Loans and arms sales to all countries at war were banned by law", "This was the policy of the Neutrality Acts of 1935 to 1937, which were now being loosened."),
+           ("American troops were sent to help France hold its northern border", "France fell in June 1940 without American troops. None fought there until 1944.")],
+          "Congress allowed cash-and-carry sales in November 1939. In 1940 Roosevelt traded old destroyers for the use of British bases, and in March 1941 the Lend-Lease Act supplied Britain without payment."),
+     ]},
+    {"id": "road-los-angeles", "difficulty": "easy",
+     "source": image("apush-road-los-angeles", "On the road in California",
+                     "A black-and-white photograph. Two men in hats, seen from behind, walk along the dirt edge of a long, straight, empty road. One carries a suitcase and the other has a "
+                     "bundle over his shoulder. The land around them is flat and bare, with telephone poles along the road. Ahead of them, on the right, is a large billboard. It "
+                     "shows a man lying back in a soft seat, and it reads: Next Time, Try the Train. Relax. Southern Pacific.",
+                     "Dorothea Lange, Toward Los Angeles, California, March 1937, photograph made for the Resettlement Administration, a New Deal agency that helped poor farm families"),
+     "questions": [
+         ("apush_p7_depression_war", "source_analysis",
+          "How does the photograph make its point about the time in which it was taken?",
+          "It sets the comfort in the advertisement against the men who have to walk",
+          [("It sets a crowded railroad station against a road with no traffic on it", "No station can be seen. The railroad appears only in the advertisement."),
+           ("It sets rich green fields on one side against dry land on the other", "The land is flat and bare on both sides. Nothing in the picture contrasts two kinds of farm."),
+           ("It sets the new clothes of one man against the rags worn by the other", "The two men are dressed much alike, in plain working clothes and hats.")],
+          "The billboard tells people to 'Relax' in a soft seat. The two men carry what they own along a dirt shoulder, and train tickets are plainly not for them."),
+         ("apush_p7_depression_war", "causation",
+          "Why were many people on the roads of California in the middle of the 1930s?",
+          "Hard times and drought had cost them their jobs or their farms",
+          [("War factories on the coast were hiring workers from every state", "This movement came in the 1940s, once the country was arming for war."),
+           ("The railroads had closed because so few people could buy tickets", "The railroads were still running, as the advertisement shows."),
+           ("A federal order had moved farm families away from the Great Plains", "Families left because of debt, drought and dust. No order made them go.")],
+          "Unemployment was still high, and dust storms and low prices drove families from Oklahoma, Texas and Arkansas. Hundreds of thousands of people went to California, where most found only poorly paid farm work."),
+         ("apush_p7_depression_war", "source_analysis",
+          "A federal agency paid Lange and others to take thousands of pictures like this one. What was the main purpose of the program?",
+          "To win public support for the government's help to the rural poor",
+          [("To find workers who had left relief projects without permission", "The faces of these men cannot be seen. The pictures were meant for newspapers and magazines."),
+           ("To persuade families on the Plains that they should move to the West", "The picture of men on foot would hardly attract newcomers. California tried to turn some of them away."),
+           ("To show that private companies were bringing the hard times to an end", "The agency was part of the New Deal, which rested on the idea that companies alone could not do so.")],
+          "New Deal farm programs had many critics in Congress and the press. Officials believed that people who saw how the poor lived would be more willing to pay for programs to help them."),
+     ]},
+    # ---------------------------------------------------------------- Period 8
+    {"id": "tonkin-war-powers", "difficulty": "hard",
+     "source": several("Two acts of Congress on war", [
+         text("Source 1", "... the Congress approves and supports the determination of the President, as Commander in Chief, to take all necessary measures to repel any "
+                          "armed attack against the forces of the United States and to prevent further aggression. ... the United States is, therefore, prepared, as the "
+                          "President determines, to take all necessary steps, including the use of armed force, to assist any member or protocol state of the Southeast "
+                          "Asia Collective Defense Treaty requesting assistance in defense of its freedom.",
+              "Joint resolution of Congress on Southeast Asia (the Tonkin Gulf Resolution), August 7, 1964"),
+         text("Source 2", "It is the purpose of this joint resolution to fulfill the intent of the framers of the Constitution of the United States and insure that the "
+                          "collective judgement of both the Congress and the President will apply to the introduction of United States Armed Forces into hostilities, ... "
+                          "Within sixty calendar days after a report is submitted or is required to be submitted pursuant to section 4(a)(1), whichever is earlier, the "
+                          "President shall terminate any use of United States Armed Forces with respect to which such report was submitted ... unless the Congress (1) has "
+                          "declared war or has enacted a specific authorization for such use of United States Armed Forces, ...",
+              "War Powers Resolution, November 7, 1973, passed over the veto of President Richard Nixon"),
+     ]),
+     "questions": [
+         ("apush_p8_cold_war", "source_analysis",
+          "Which statement best describes the change from the first source to the second?",
+          "Congress went from leaving the use of force to the president to setting limits on it",
+          [("Congress went from declaring war on North Vietnam to calling for a treaty of peace with it", "The first source approves 'all necessary measures' but is not a declaration of war, and the second names no enemy."),
+           ("Congress went from paying for the war with loans to refusing any more money for the army", "Neither source deals with money. The second sets conditions on the use of troops."),
+           ("Congress went from relying on American troops to relying on the forces of its allies", "The first source speaks of helping allies. The second is about who in Washington may decide.")],
+          "In 1964 force could be used 'as the President determines'. In 1973 the president had to stop within sixty days unless Congress agreed, so that 'the collective judgement of both' would decide."),
+         ("apush_p8_cold_war", "causation",
+          "Which development did most to bring about the change?",
+          "Distrust of presidents who had widened the war in Vietnam and misled the public about it",
+          [("Fear that a weak president would not dare to answer an attack by the Soviet Union", "The second source leaves the president free to respond to an attack. It aims to restrain him, not to push him on."),
+           ("Agreement with the Soviet Union that neither side would again send troops to Asia", "The two powers signed arms agreements in 1972. They made no such promise about Asia."),
+           ("A ruling by the Supreme Court that the president could not send troops abroad in peacetime", "The Court avoided ruling on whether the war was lawful.")],
+          "The Pentagon Papers of 1971 showed that several administrations had hidden what they knew about the war. The secret bombing of Cambodia and the Watergate scandal added to the distrust."),
+         ("apush_period_9", "source_analysis",
+          "How have presidents since 1973 most often dealt with the second source?",
+          "They have sent reports to Congress and kept troops in action without accepting that the law binds them",
+          [("They have asked Congress for a formal declaration of war each time before they sent troops into action", "Congress has not declared war since 1942. It has sometimes voted to authorize force, as in 1991 and 2002."),
+           ("They have brought all American troops home within sixty days whenever Congress did not vote on the matter", "Some operations went on longer. Presidents argued that the time limit did not apply to them."),
+           ("They have asked the states to approve the use of the National Guard before they sent any troops abroad", "The law says nothing about the states, and presidents can call up the Guard for service abroad.")],
+          "Presidents of both parties have called the law an improper limit on the commander in chief. They usually inform Congress in words chosen to avoid admitting that the sixty days have begun."),
+     ]},
+    {"id": "hernandez-texas", "difficulty": "medium",
+     "source": text("The Supreme Court on juries in Texas",
+                    "... community prejudices are not static, and from time to time other differences from the community norm may define other groups which need the "
+                    "same protection. ... The participation of persons of Mexican descent in business and community groups was shown to be slight. Until very recent "
+                    "times, children of Mexican descent were required to attend a segregated school for the first four grades. ... At least one restaurant in town "
+                    "prominently displayed a sign announcing \"No Mexicans Served.\" ...",
+                    "Chief Justice Earl Warren, opinion of the Supreme Court in Hernandez v. Texas, May 3, 1954. In twenty-five years no person with a Mexican or Latin American "
+                    "name had served on a jury in Jackson County, Texas."),
+     "questions": [
+         ("apush_p8_rights_reform", "source_analysis",
+          "What did this decision add to the Court's earlier rulings on equal protection?",
+          "It held that the Fourteenth Amendment protects groups defined by national origin as well",
+          [("It held that every jury must include members of each group in the same share as the population", "The Court said that no one had asked for this. The wrong lay in leaving a whole group out."),
+           ("It held that school districts must put an end to separate schools within a fixed number of years", "Schools are mentioned as evidence of how people were treated. The ruling was about juries."),
+           ("It held that a state could not try a person who had not yet become an American citizen", "Citizenship was not the issue. The man on trial was a person of Mexican descent in Texas.")],
+          "Texas had argued that the amendment dealt only with Black and white. The Court answered that 'other groups' may need 'the same protection' and looked at how the community really behaved."),
+         ("apush_p8_rights_reform", "causation",
+          "Which development of the 1940s did most to encourage cases like this one?",
+          "Mexican American veterans came home and organized against unequal treatment",
+          [("A program that brought workers from Mexico gave them American citizenship", "The bracero program brought men for farm work on short contracts. It did not make them citizens."),
+           ("Congress passed a civil rights act that opened juries to people of every group", "Congress passed no civil rights act between 1875 and 1957."),
+           ("Texas lawmakers repealed the state's laws on separate schools and restaurants", "They did not. Segregation by custom and law was still in force, as the excerpt shows.")],
+          "Men who had fought in the Second World War refused to go back to second-class treatment. Groups such as the American GI Forum, founded in Texas in 1948, helped to pay for and argue cases in court."),
+         ("apush_p8_rights_reform", "source_analysis",
+          "How did the approach taken in this case differ from that of many Chicano activists in the late 1960s?",
+          "It worked through the courts, while they turned to strikes, boycotts and walkouts",
+          [("It asked for separate schools, while they wanted all children taught together", "The case treats the separate school as a sign of unfairness. It does not ask for one."),
+           ("It relied on help from Mexico, while they looked to the federal government", "Lawyers from Texas brought the case under the American Constitution."),
+           ("It was led by farm workers, while they were led by lawyers and businessmen", "This is the wrong way round. Lawyers argued the case, and farm workers led the grape strike.")],
+          "The United Farm Workers called a national boycott of grapes, and students in Los Angeles walked out of their schools in 1968. They still wanted equal rights, but they counted on public pressure to get them."),
+     ]},
+    {"id": "fifties-conformity", "difficulty": "hard",
+     "source": several("What kind of decade were the 1950s?", [
+         text("Historian 1", "Seldom have so many Americans tried so hard to be alike. Women married at just over twenty. Families watched the same three networks, and by 1955 three homes in four "
+                    "had a television on which to watch them. Churches filled. In 1954 Congress added the words 'under God' to the pledge that children said each morning. To "
+                    "be different was a risk when a teacher could lose a job over a meeting attended in 1938. People who had lived through a depression and a war wanted to be "
+                    "safe, and they paid for safety with silence.",
+              FOR_APP),
+         text("Historian 2", "The quiet of the fifties is something we remember from television. Turn off the set and there is a good deal of noise. Teenagers with money of their own bought "
+                    "records that their parents hated, by Black singers and by white singers who had learned from them. Allen Ginsberg read 'Howl' aloud in San Francisco in "
+                    "1955. That December the Black people of Montgomery stopped riding the buses. More wives took jobs every year, whatever the magazines said "
+                    "about kitchens. The sixties had no need to invent rebellion.",
+              FOR_APP),
+     ]),
+     "questions": [
+         ("apush_p8_cold_war", "source_analysis",
+          "What do the two historians disagree about most?",
+          "Whether most of what mattered in the decade was agreement or challenge to it",
+          [("Whether the television networks showed American families as they really were", "Neither says that television was accurate. Historian 2 says that its picture misleads us."),
+           ("Whether the government was right to look for communists among teachers", "Historian 1 mentions lost jobs as a reason for silence, and Historian 2 does not discuss them."),
+           ("Whether the depression and the war had made Americans wish for safety", "Only Historian 1 deals with this. Historian 2 does not deny it.")],
+          "Historian 1 describes people who 'tried so hard to be alike'. Historian 2 lists people who did not conform and says that the 'quiet' is a false memory."),
+         ("apush_p8_cold_war", "source_analysis",
+          "Which additional evidence would do most to support Historian 1?",
+          "Builders sold rows of nearly identical houses to young families who all wanted the same thing",
+          [("Civil rights lawyers brought case after case against separate schools in several southern states", "This is evidence of a challenge to the way things were, so it helps Historian 2."),
+           ("Publishers sold large numbers of novels about young people who could not fit into their towns", "Popular stories of misfits suggest unease with conformity, which is closer to Historian 2."),
+           ("Surveys found that many wives with children at home would have liked to go out and earn a wage", "This suggests that people did not simply accept the ideal, as Historian 2 argues.")],
+          "Historian 1 says that people wanted safety and sameness. Suburbs in which families chose the same house, and often lived by the same rules, are a clear sign of it."),
+         ("apush_p8_rights_reform", "causation",
+          "Which movement of the 1960s fits the claim in Historian 2's last sentence best?",
+          "The student protests, whose members had grown up with rock music and the bus boycott",
+          [("The campaign for Barry Goldwater, whose members wanted a smaller federal government", "Conservatives did organize in these years, but the examples in the passage point to a different kind of rebellion."),
+           ("The effort to land on the moon, whose members had trained as engineers after Sputnik", "This was a government program and no kind of rebellion."),
+           ("The War on Poverty, whose planners had studied the programs of the New Deal", "These were officials who looked back to the 1930s. They were not rebels of the fifties.")],
+          "The people who joined sit-ins and campus protests in the 1960s were children or teenagers in the 1950s. Historian 2 is saying that the music, the poetry and the boycott had prepared the way."),
+     ]},
+    {"id": "gas-shortage", "difficulty": "easy",
+     "source": image("apush-gas-shortage", "A gas station in Portland, Oregon",
+                     "A color photograph of a dark sign on a post, close to the camera. In large white capital letters it reads: Sorry, due to allocation we can serve no more gasoline "
+                     "today. Behind it, out of focus, a man rides past on a bicycle, and a car stands at the side of the street.",
+                     "Photograph for the United States Environmental Protection Agency, May 1974. 'Allocation' means that each station was given only a fixed amount of gasoline."),
+     "questions": [
+         ("apush_p8_cold_war", "causation",
+          "The shortage behind this sign had begun in the fall of 1973. What was its main cause?",
+          "Arab oil producers had cut off shipments because the United States backed Israel",
+          [("The government had closed the oil fields in Alaska to protect the land there", "Alaska's largest field was not yet sending oil south. Congress approved the pipeline in 1973, partly because of the shortage."),
+           ("A revolution in Iran had stopped that country from selling its oil abroad", "This caused the second shortage of the decade, in 1979."),
+           ("Iraq had invaded Kuwait and taken control of its oil wells and its ports", "The invasion came in 1990 and led to the Persian Gulf War.")],
+          "In October 1973 Egypt and Syria attacked Israel, and the United States sent Israel weapons. Arab members of the oil producers' group then stopped selling oil to the United States, and the price of oil rose about four times over."),
+         ("apush_p8_rights_reform", "causation",
+          "Which change followed most directly from this shortage?",
+          "A national speed limit and rules that made new cars use less gas",
+          [("A federal takeover of the largest American oil companies", "The companies stayed in private hands, though Congress did control some prices."),
+           ("The end of American military and economic aid to Israel", "The United States went on helping Israel and tried to make peace in the region."),
+           ("A lasting fall in the number of cars that Americans owned", "Americans went on buying cars. Many of the new ones were smaller and came from Japan.")],
+          "Congress set a limit of 55 miles an hour in 1974 and passed the first fuel economy standards in 1975. The shortage also gave a push to the debate over energy and the environment."),
+         ("apush_p8_rights_reform", "source_analysis",
+          "The shortage made worse which wider problem of the American economy in the 1970s?",
+          "Prices rose quickly while many people could not find work",
+          [("Prices fell so far that factories had to close", "Falling prices marked the early 1930s. In the 1970s prices went up faster than most people's pay."),
+           ("Wages rose so fast that few families were poor", "Pay lost value to inflation, and poverty stopped falling after 1973."),
+           ("Banks had failed, and people had lost their savings", "Bank failures of that kind belong to the Great Depression, before deposits were insured.")],
+          "Costly oil raised the price of almost everything and slowed business at the same time. Economists called the mixture stagflation, and it weakened people's trust in the government's power to manage the economy."),
+     ]},
+    # ---------------------------------------------------------------- Period 9
+    {"id": "foreign-born-share", "difficulty": "easy",
+     "source": figure(bar_chart("People born in other countries as a percent of the population of the United States, 1910 to 2010. Source: United States Census Bureau.",
+                                "Year", "Percent", ["1910", "1930", "1950", "1970", "1990", "2010"], [14.7, 11.6, 6.9, 4.7, 7.9, 12.9], y=(0, 16, 4), show_values=True)),
+     "questions": [
+         ("apush_p7_depression_war", "causation",
+          "Which development did most to bring about the change between 1910 and 1950?",
+          "Quota laws of the 1920s that kept new arrivals to a small number",
+          [("Laws of the 1930s that took citizenship from people born abroad", "There were no such laws. Older immigrants died, and few new ones came to take their place."),
+           ("Laws of the 1940s that moved refugees out of the country again", "Special laws of the late 1940s let some refugees in. They did not remove people."),
+           ("Laws of the 1910s that paid immigrants to go back to Europe", "Some did go home, but no law paid them to. The number of newcomers stayed high until 1914.")],
+          "Quotas set in 1921 and 1924 cut immigration from southern and eastern Europe and nearly ended it from Asia. The Depression and the Second World War then kept the numbers low."),
+         ("apush_period_9", "causation",
+          "Which development did most to bring about the change after 1970?",
+          "A law of 1965 that ended quotas based on national origin",
+          [("A law of 1882 that ended the entry of workers from China", "This law came long before 1970, and it kept people out."),
+           ("A trade agreement of 1994 that let workers cross borders freely", "The North American Free Trade Agreement freed trade in goods. It did not open the borders to workers."),
+           ("A law of 1996 that offered citizenship to all who asked for it", "The law of 1996 made it easier to deport people. There was no such offer.")],
+          "The Immigration and Nationality Act gave first place to relatives of people already here and to workers with needed skills. Arrivals grew in every decade from the 1970s to the 1990s."),
+         ("apush_period_9", "source_analysis",
+          "The shares for 1910 and 2010 are not far apart. In what way did the immigrants of 2010 differ most from those of 1910?",
+          "Most of them came from Latin America and Asia",
+          [("Most of them settled on farms in the Middle West", "Most immigrants of 2010 lived in and around large cities, in California, Texas, New York and Florida above all."),
+           ("Most of them came from southern and eastern Europe", "This describes the largest group of newcomers in 1910, not those of a century later."),
+           ("Most of them had come to escape a war in Europe", "Some refugees came from the Balkans in the 1990s, but they were a small part of the total.")],
+          "In 1910 almost nine in ten immigrants had been born in Europe. By 2010 more than half had been born in Latin America and more than a quarter in Asia, so a similar share hides a great change."),
+     ]},
+    {"id": "bush-ada", "difficulty": "medium",
+     "source": text("A signing on the White House lawn",
+                    "Last year, we celebrated a victory of international freedom. Even the strongest person couldn't scale the Berlin Wall to gain elusive promise of "
+                    "independence that lay just beyond. And so together we rejoiced when that barrier fell. ... And now I sign legislation which takes a sledgehammer "
+                    "to another wall, ... one which has, for too many generations, separated Americans with disabilities from the freedom they could glimpse, but not "
+                    "grasp.",
+                    "President George H. W. Bush, remarks at the signing of the Americans with Disabilities Act, July 26, 1990"),
+     "questions": [
+         ("apush_period_9", "source_analysis",
+          "What is the main purpose of the comparison with the Berlin Wall?",
+          "To connect equal rights at home with a freedom that Americans had just cheered abroad",
+          [("To argue that the law would cost much less than keeping an army in Germany", "The excerpt does not mention costs. The comparison is about people being held back."),
+           ("To suggest that communist countries had treated people with disabilities better", "Bush calls the fall of the wall a 'victory of international freedom'. He is not praising those governments."),
+           ("To warn that the end of the Cold War would leave many Americans without work", "Nothing here is a warning. Bush rejoices that a 'barrier fell' and says that another is about to.")],
+          "The wall had been opened in November 1989, less than a year before. By speaking of 'another wall' Bush asked listeners to feel about the new law as they had felt about Berlin."),
+         ("apush_p8_rights_reform", "source_analysis",
+          "In its aims and methods, the law owed most to which earlier movement?",
+          "The movement that won federal bans on racial discrimination in jobs and public places",
+          [("The movement that won the first federal pensions for older people during the Depression", "Social Security paid benefits. This law was about being shut out of jobs and buildings."),
+           ("The movement that set up state hospitals for people with mental illness before the Civil War", "Reformers such as Dorothea Dix wanted better care. They did not ask for equal rights in daily life."),
+           ("The movement that kept immigrants with disabilities from landing at Ellis Island", "This movement treated people with disabilities as a burden, which is what the new law rejected.")],
+          "The Civil Rights Act of 1964 was the model for banning discrimination by employers and businesses. Activists with disabilities also used sit-ins and marches, among them a climb up the steps of the Capitol in March 1990."),
+         ("apush_period_9", "source_analysis",
+          "In which way did the law run against a leading trend in national politics in the 1980s?",
+          "It put new federal rules on businesses at a time when leaders promised fewer",
+          [("It raised taxes on high incomes at a time when leaders promised to cut them", "The law did not deal with taxes. A tax increase came in a separate budget deal later in 1990."),
+           ("It passed with votes from one party at a time when leaders worked well together", "Large majorities of both parties voted for it, and the 1980s had plenty of party fights."),
+           ("It cut spending on the armed forces at a time when leaders wanted to raise it", "The law did not touch the armed forces.")],
+          "Ronald Reagan and other conservatives had won office on a promise to get government off the backs of business. This act told employers, shops and transport companies what they had to do, and a Republican president signed it."),
+     ]},
 ]
