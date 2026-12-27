@@ -37,7 +37,7 @@ Notes on single texts:
 - Kabir: the songs were passed on by singers, and many scholars doubt that all are his; the credit says "attributed to", and the third question is about it.
 - Gibbons prints "armistice in October, 1919" (it was 1918); those words are cut.
 - Bland and Backhouse: Backhouse is known to have forged a diary used in the book. The decree is a published edict of January 1901 (Wikipedia, "Late Qing reforms", dates the reform to 1901);
-  the diary is not used. The text of the edict was not compared with a second translation.
+  the diary is not used. The Cambridge History of China (Ichiko, "Political and institutional reform, 1901-11") dates it January 29, 1901, and cites it as genuine; the forgery is chapter 17 of the same book. A second English version (Alpha History) has the same sense. Both were read in search summaries only, so the credit says "a free translation of the published edict".
 - Tripartite Pact: the rule for texts after 1930 is a United States or United Nations document. This is the official English text of a treaty. The page states no terms and no source.
 - Universal Declaration: Wikimedia Commons, template PD-UN-doc, quotes the UN's instruction ST/AI/189/Add.9/Rev.2, which leaves official records and
   documents with a symbol in the public domain. Avalon prints "nonselfgoverning"; that word is cut.
@@ -79,7 +79,7 @@ Wikipedia, "Codex Osuna", names the viceroy, the Indigenous lords and the interp
 |---|---|---|
 | Kabir: weaver, Bhakti, oral transmission, disputed dates | W: Kabir; introduction to Songs of Kabir | confirmed |
 | Ibn Khaldun: born Tunis 1332; Fez, Granada; judge in Cairo 1384; book 1377 | W: Ibn Khaldun; W: Muqaddimah | confirmed |
-| Great Zimbabwe: walls without mortar, Chinese pottery, beads, cattle, gold through Sofala | W: Great Zimbabwe | confirmed; coins of Kilwa from W: Kilwa Kisiwani |
+| Great Zimbabwe: walls without mortar, Chinese pottery, beads, cattle, gold through Sofala | W: Great Zimbabwe | confirmed; a coin of Kilwa from W: Kilwa Kisiwani. One coin, according to S. Wynne-Jones citing Huffman (eprints.whiterose.ac.uk/id/eprint/142682, seen by the second reader in search), so the passage says "a coin" |
 | Decline when traders opened a route along the Zambezi | W: Great Zimbabwe | confirmed; the page puts the end of the city later than older books do, so the passage says it "shrank" |
 | Settlers' claim that others built it; pressure on archaeologists in Rhodesia | W: Great Zimbabwe | confirmed |
 | Quanzhou: Hindu temples, mosque, Arab and Indian merchants | W: Quanzhou; W: Qingjing Mosque | confirmed |
@@ -118,14 +118,39 @@ Wikipedia, "Codex Osuna", names the viceroy, the Indigenous lords and the interp
 | Accra boycott 1948; Nkrumah's election from prison 1951; railroad strike 1947 | W: 1948 Accra riots; W: 1951 Gold Coast general election; W: Dakar–Niger Railway | confirmed |
 | Britain owed India about £1.3 billion | search results (Economic History Society, Graduate Institute) | confirmed, search only |
 | American threat to stop aid to the Dutch; four years of war | W: Indonesian National Revolution | confirmed |
+| Indian naval mutiny, February 1946, over 10,000 sailors; Suez Canal nationalized July 1956 | W: Royal Indian Navy mutiny; W: Suez Crisis | confirmed |
+| Madiun rising of 1948 and the American view of the Indonesian republic | W: Indonesian National Revolution | confirmed |
 | Portugal's wars to 1974; Angola 1975 to 2002 with Cuban, Soviet, American help | W: Portuguese Colonial War; W: Angolan Civil War | confirmed |
 | Dien Bien Phu, Geneva, 300 days, 600,000 to one million, CIA campaign | W: Battle of Dien Bien Phu; W: Operation Passage to Freedom; W: 1954 Geneva Conference | confirmed |
 | Official Soviet growth overstated: overreporting and hidden inflation; Selyunin and Khanin 1987 | search results (cia.gov reading room) | confirmed, search only |
 | Eight abstentions in 1948, South Africa and apartheid | W: Universal Declaration of Human Rights | confirmed |
 | Kyoto limits only for developed countries | W: Kyoto Protocol | confirmed |
 
+## Second reading (December 27, 2026)
+
+A reader who had not seen the keys agreed with 90 of 90. The doubts led to these changes; no key turned out wrong.
+
+| Set | Change |
+|---|---|
+| carbon-dioxide-graph | "More than a third of the world's people" also supported the case of China and India; replaced by the growth of China's own emissions, 1970 to 1990. A weak option on "predictions" replaced |
+| guano-islands | The description now has the wheelbarrows and the man with a long gun and bayonet at the right, seen when the picture is enlarged. No question rests on it; who he was is not known |
+| leclerc-proclamation | "Ended slavery for good": slavery had first been abolished in 1793 and 1794 |
+| great-zimbabwe-argument | One coin, not coins |
+| internet-users-table | Five of six regions; the gap is in percentage points; 2017 taken out because the table was wider than a phone |
+| kabir-songs | "Between 1200 and 1500", since his dates are disputed |
+| smallpox-codex | Three of the sick lie side by side, so "no one tends the sick" |
+| soviet-growth-table | The explanation names the two measures: net material product and gross national product |
+| casement-rubber | "Bicycles and, soon, cars" |
+| why-empires-ended | The third question now starts from the passage (American aid to the Dutch); two options that gave away an answer of haiphong-1954 replaced |
+| osuna-staffs | The first and third questions rewritten, because the credit line and the stem nearly stated their answers |
+| tripartite-pact | The explanation names Article 5, which leaves the Soviet Union out |
+| mandates-national-pact | The explanation names Armenians, Greeks and Kurds |
+| ibn-khaldun-learning, africa-1914-map | One weak option each replaced |
+
+Left as it is: great-zimbabwe-argument, first question. The reader found the key "still clearly the best of the four"; a stem about one sentence of the passage could be answered by reading alone.
+
 ## Not checked against a page
 
 Familiar course facts used in single notes: the Safavids to 1722, Goa 1510 and Akbar's debates, Vijayanagara 1565, the Pueblo Revolt and Metacom's War, abolition in Suriname 1863 and
 British colonies 1833, slavery in Peru to 1854, the Amiens peace and the Concordat, the coastal evacuation of the 1660s, the Uganda Railway and British money in Argentina, Japan leaving
-the League in 1933, Mau Mau, the Algerian war, the Great Leap Forward, the Cambodian massacres, Nasser's radio, the withdrawal from Afghanistan in 1989.
+the League in 1933, Mau Mau, the Algerian war, the Great Leap Forward, the Cambodian massacres, Nasser's radio, the withdrawal from Afghanistan in 1989, the crown's powers over the church in Spanish America.
