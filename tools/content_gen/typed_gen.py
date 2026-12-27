@@ -85,7 +85,7 @@ def redraw(fn):
 # Stems that only make sense above a list of options, or that leave the student unsure
 # what to type. No typed question may contain one (tools/tests/test_typed.py).
 UNTYPED = re.compile(r"which (choice|of the following|statement|equation|expression)|the following|(?-i:\b(EXCEPT|NOT)\b)|"
-                     r"approximately|about how|closest|in terms of|exact value", re.I)
+                     r"approximately|about how|closest|\bround|in terms of|exact value", re.I)
 
 _REWORD = (
     (re.compile(r"Which of the following is the solution to"), "What is the solution to"),
@@ -165,7 +165,9 @@ def money(v):
     if v.denominator == 1:
         return None
     s = f"{float(v):.2f}"
-    return s if fits(s) else s.rstrip("0")
+    s = s if fits(s) else s.rstrip("0")
+    need(fits(s) and F(s) == v)
+    return s
 
 
 def typed_from(fn, say=None, keep=None, tell=None):
@@ -190,6 +192,8 @@ def typed_from(fn, say=None, keep=None, tell=None):
         why = tidy(tell(body["explanation"]) if tell else body["explanation"])
         if unit == "π":
             why = f"{why.rstrip()} So k = {m._m(value)}."
+        if unit == "%":
+            why = f"{why.rstrip()} Type {m._m(value)}."
         wrong = [(got[0], c["rationale"]) for c in body["choices"]
                  if c is not right and (got := number_in(c["text"])) and got[1] == unit]
         dollars = "$" in right["text"] or ("dollars" in prompt and "$" in prompt)
@@ -769,6 +773,24 @@ def ty_sample(rng, d):
 
 
 @redraw
+def ty_sample_percent(rng, d):
+    """The same from the percent of the sample, for those who do or, at medium, do not."""
+    who, short, yes, no = rng.choice(_ASKED)
+    pct, pop = rng.choice([v for v in range(4, 97) if v % 10 and v != 50]), rng.randrange(600, 9900, 50)
+    est = F(pct * pop, 100)
+    need(est.denominator == 1)
+    rest = pop - est
+    lead = f"In a random sample of {who}, {pct}% {yes} and the others {no}. There are {pop:,} {short} in all. Based on the sample, what is the best estimate of the number of {short} who"
+    part, other = decimal(F(pct, 100)), decimal(F(100 - pct, 100))
+    slips = [(F(pop, pct), f"To take {pct}% of {pop:,}, multiply by {part}; do not divide by {pct}."), (pct * pop, f"{pct}% is {part}, not {pct}.")]
+    if d == "easy":
+        return answer(f"{lead} {yes}?", est, f"The estimate is {pct}% of all {pop:,}: {part} · {pop:,} = {int(est):,}.",
+                      [(rest, f"This is the estimate for those who {no}."), *slips], sub="sample_estimates", tags=["data", "inference", "percent"], est=75)
+    return answer(f"{lead} {no}?", rest, f"In the sample {100 - pct}% {no}. The estimate is {100 - pct}% of all {pop:,}: {other} · {pop:,} = {int(rest):,}.",
+                  [(est, f"This is the estimate for those who {yes}."), (abs(rest - est), "This is the difference between the two estimates."), *slips], sub="sample_estimates", tags=["data", "inference", "percent"], est=90)
+
+
+@redraw
 def ty_sample_total(rng, d):
     """The size of the population from a sample and an estimate."""
     who, short, yes, no = rng.choice(_ASKED)
@@ -950,7 +972,7 @@ FAMILIES = {
         "medium": [T(x.sp_residual, _RESID), ty_fit_context],
         "hard": [T(x.sp_predict), T(x.sp_line_from_points), ty_fit_context],
     },
-    "statistical_inference": {"easy": [ty_sample], "medium": [ty_sample, ty_sample_total], "hard": [ty_sample, ty_sample_total]},
+    "statistical_inference": {"easy": [ty_sample, ty_sample_percent], "medium": [ty_sample, ty_sample_percent, ty_sample_total], "hard": [ty_sample, ty_sample_total]},
     "area_volume": {
         "easy": [T(m.av_perimeter), T(m.av_volume), T(m.av_composite), T(m.av_composite_shapes), T(m.av_solids)],
         "medium": [T(m.av_perimeter), T(m.av_volume), T(m.av_composite), T(m.av_composite_shapes), T(m.av_solids)],
