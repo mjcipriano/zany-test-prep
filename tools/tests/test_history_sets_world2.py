@@ -130,6 +130,8 @@ class World2Tests(unittest.TestCase):
         for name, tons in saved["thousand_tonnes_of_carbon"].items():      # a ton of carbon burns to 44.01 / 12.011 tons of carbon dioxide
             self.assertEqual([round(t * 44.01 / 12.011 / 1e6, 1) for t in tons], list(W2.CO2[name]), name)
         self.assertGreater(W2.CO2["China"][6], W2.CO2["U.S."][6])                          # 2010
+        self.assertAlmostEqual(W2.CO2["China"][4] / W2.CO2["China"][2], 3, delta=0.2)      # 1990 and 1970: "about three times"
+        self.assertTrue(W2.CO2["China"][5] < W2.CO2["U.S."][5])                            # 2000: the lines cross before 2010
         person = saved["tonnes_of_carbon_per_person_2010"]
         self.assertGreater(person["U.S."] / person["China"], 2.5)
         people = {k: saved["thousand_tonnes_of_carbon"][k][6] * 1000 / person[k] for k in person}
