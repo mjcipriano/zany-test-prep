@@ -257,7 +257,7 @@ def mean_table(q):
 
 def two_way(q):
     p, heads, cells = q["prompt"], q["stimulus"]["table"]["headers"], [r[1:] for r in q["stimulus"]["table"]["rows"]]
-    if "What is the missing value" in p:
+    if "One value in the table is missing" in p:
         (r, c), = [(r, c) for r in range(3) for c in range(3) if cells[r][c] == "?"]
         across = F(cells[r][2]) - F(cells[r][1 - c])
         down = F(cells[2][c]) - F(cells[1 - r][c])

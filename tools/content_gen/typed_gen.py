@@ -705,7 +705,7 @@ def ty_two_way(rng, d):
     full = [[*n[0], row[0]], [*n[1], row[1]], [*col, total]]
     if d == "easy":
         full[0][k] = "?"
-        prompt = "One value in the table is missing. What is the missing value?"
+        prompt = f"One value in the table is missing. How many {one}s in the “{group}” column {_plural(did1)}?"
         val = n[0][k]
         why = f"The {group} column adds up to {col[k]}, so the missing value is {col[k]} − {n[1][k]} = {val}."
         wrong = [(n[1][k], "This is the other value in the same column."), (col[k] + n[1][k], "Subtract the known value from the total; do not add it."), (col[k], "This is the total for the column.")]
