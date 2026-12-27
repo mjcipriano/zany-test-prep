@@ -29,7 +29,7 @@ def _d(sid, tier, title, body, questions):
 
 
 _d("penny", "easy", "Goodbye to the Penny", """
-(1) On November 12, 2025, the United States Mint in Philadelphia struck its last penny meant for circulation, ending a run of 232 years. (2) Many people were sad about it. (3) I have a jar of pennies on my dresser, and I was not one of them. (4) The penny is something that people have opinions about.
+(1) On November 12, 2025, the United States Mint in Philadelphia struck its last penny meant for circulation, ending a run of 232 years. (2) Many people were sad about it. (3) I have a jar of pennies on my dresser, and I did not mind at all. (4) The penny is something that people have opinions about.
 
 (5) The first problem with the penny was its cost. (6) In 2024 it cost the Mint 3.69 cents to make a coin worth one cent, and the government lost about 85 million dollars on pennies that year. (7) People drop them on the sidewalk and do not bend down for them. (8) A business that sold each thing it made for less than a third of what it cost to make would not stay open for long.
 
@@ -277,7 +277,7 @@ _d("siren", "medium", "Who Answers the Siren", """
 
 (6) According to the National Volunteer Fire Council, the number of volunteer firefighters in the United States fell from nearly 900,000 in 1984 to about 635,000 in 2023. (7) In Easton Falls there were thirty-one on the roster when my aunt joined in 2004. (8) Now there are fourteen. (9) The town has gained about six hundred people in the same years.
 
-(10) It is easy to say that people have become selfish. (11) My aunt does not think so. (12) When she joined, the training took a few weekends. (13) The course that new members take now is 160 hours long, and it is given in a town forty miles away. (14) She does not want it shortened, because a room full of synthetic furniture burns much faster than the rooms she grew up in. (15) Many people work two jobs.
+(10) It is easy to say that people have become selfish. (11) My aunt does not think so. (12) When she joined, the training took a few weekends. (13) The course that new members take now is 160 hours long, and it is given in a town forty miles away. (14) My aunt does not want the course shortened, because a room full of synthetic furniture burns much faster than the rooms she grew up in. (15) Many people work two jobs.
 
 (16) The town could do three things. (17) It could pay for gas and a babysitter on training nights. (18) It could ask the county to hold the course here one year in three. (19) It could take a few hundred dollars off a volunteer’s property tax, as some towns in Connecticut and New York do. (20) Some people will say that we cannot afford any of this. (21) A paid department would cost much more.
 
@@ -585,7 +585,7 @@ SHORT_AUD = {
           ("It is a good example of what economists have called the sharing economy.", "The term may impress, but it does not help someone who wants to borrow a saw."),
           ("It is much better run than the one that they have over in the next town.", "A boast about the neighbors does not tell readers how to use their own library.")],
          "Readers who live in the town can go there, so they need to know when it is open and who may join."),
-        ("aud", "Which opening would best replace sentence 1 for readers who already own plenty of tools?",
+        ("aud", "Which opening, placed before sentence 1, would best reach readers who already own plenty of tools?",
          "When did you last use the drill in your closet?",
          [("Tools have been important to people for thousands of years.", "It is true of everyone and asks nothing of this reader."),
           ("People who own a lot of tools are part of the problem.", "It accuses the readers whom the paragraph hopes to interest."),
@@ -631,9 +631,9 @@ SHORT_AUD = {
          "It names the arrangement and shows that it worked, which is what a worried parent needs to hear."),
     ],
     "When the Paper Closed": [
-        ("aud", "Which sentence would best replace sentence 1 for readers who never read the Courier and may not miss it?",
+        ("aud", "Which opening, placed before sentence 1, would best reach readers who never read the Courier and may not miss it?",
          "The first thing to go up after our newspaper closed was the price of water.",
-         [("The Harlow Courier, which I am sure that you remember, closed in 2019.", "These readers may not remember it, and nothing here tells them why it matters."),
+         [("The Harlow Courier was a newspaper that I am sure you all remember.", "These readers may not remember it, and nothing here tells them why it matters."),
           ("The newspaper business has gone through many changes in recent years.", "It is general and gives these readers no stake in the subject."),
           ("The people who never read our newspaper are the ones who let it close.", "Blame is a poor way to begin with the readers one hopes to win.")],
          "Everyone pays for water, so even people who never opened the paper have a reason to go on reading."),
