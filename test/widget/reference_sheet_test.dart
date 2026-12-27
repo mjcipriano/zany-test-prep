@@ -356,7 +356,7 @@ void main() {
     await openRoute(tester, '/reference');
     // The first is the subscript, drawn; the second is what to type.
     expect(find.text('NO_3'), findsOneWidget);
-    expect(find.bySemanticsLabel('NO sub 3: type NO_3'), findsOneWidget);
+    expect(find.bySemanticsLabel('N O sub 3: type NO_3'), findsOneWidget);
     expect(find.textContaining('only in Bluebook'), findsOneWidget);
     handle.dispose();
   });

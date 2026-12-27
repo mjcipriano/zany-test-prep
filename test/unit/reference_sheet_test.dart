@@ -190,7 +190,9 @@ void main() {
         r'\choose{n}{x}p^x': 'n choose x, p to the power x',
         r'\frac{a + b}{c}': 'the fraction a plus b, over c, end fraction',
         'pH = 7': 'pH equals 7',
-        'I′ = I_{cm} + Md^2': 'I prime equals I sub cm plus M d squared',
+        'I′ = I_{cm} + Md^2':
+            'I prime equals I sub center of mass plus M d squared',
+        r'\frac{τ_{net}}{I_{sys}}': 'tau sub net over I sub system',
       };
       for (final MapEntry(key: math, value: words) in spoken.entries) {
         expect(speakMath(math), words, reason: math);

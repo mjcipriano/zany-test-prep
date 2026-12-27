@@ -299,7 +299,7 @@ class _Speaker {
         return children.map(say).join(' ');
       case MathScript(:final base, :final sub, :final sup):
         final out = StringBuffer(say(base));
-        if (sub != null) out.write(' sub ${say(sub)} ');
+        if (sub != null) out.write(' sub ${_sub(sub)} ');
         if (sup != null) out.write(_power(say(sup).trim()));
         return out.toString();
       case MathFraction(:final top, :final bottom):
@@ -327,6 +327,22 @@ class _Speaker {
       case MathProportional():
         return ' is proportional to ';
     }
+  }
+
+  static const _subscripts = {
+    'avg': 'average',
+    'cm': 'center of mass',
+    'inst': 'instantaneous',
+    'max': 'maximum',
+    'sys': 'system',
+  };
+
+  /// A subscript of several letters is a word ("net"), not a product.
+  String _sub(MathNode node) {
+    if (node is MathText && RegExp(r'^[a-z]{2,}$').hasMatch(node.text)) {
+      return _subscripts[node.text] ?? node.text;
+    }
+    return say(node);
   }
 
   static String _power(String sup) => switch (sup) {
