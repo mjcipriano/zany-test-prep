@@ -106,7 +106,7 @@ HARD = {
                 "Losing 25% means dividing by 0.75, not adding 25%."],
                "1. Need at the roots: 30 × 6,000 = 180,000 m³.\n"
                "2. Spray: 180,000 ÷ 0.75 = 240,000 m³ at the pump. That is over 210,000, so it is not enough.\n"
-               "3. Drip: 180,000 ÷ 0.95 = 189,000 m³. That is under the limit.\n"
+               "3. Drip: 180,000 ÷ 0.95 = 189,474, or about 189,000 m³. That is under the limit.\n"
                "4. The change would save about 240,000 − 189,000 = 51,000 m³ a season.\n"
                "5. Check: 75% of 240,000 is 180,000, the amount that the crop needs."),
     ],

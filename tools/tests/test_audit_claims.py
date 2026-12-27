@@ -24,7 +24,7 @@ from pathlib import Path
 
 from tools.tests import helpers  # noqa: F401  (sets sys.path)
 from audit import automated_checks as ac
-from audit import claims, solvers
+from audit import claims, prose, solvers
 
 ROOT = Path(__file__).resolve().parents[2]
 MATH_EXAMS = ("psat89", "apprecalc", "apcalcab", "apcalcbc", "apstats", "apphysics1", "apchem",
@@ -115,6 +115,19 @@ FORMS = [
     ("scientific notation", "", "[M] = 2.0 × 10⁻¹¹ ÷ 2.5 × 10⁻⁶ = 8 × 10⁻⁶ M.",
      "[M] = 2.0 × 10⁻¹¹ ÷ 2.5 × 10⁻⁶ = 8 × 10⁻⁷ M."),
     ("choose", "", "C(5,4)(0.6)^4(0.4)^1 = 5 × 0.05184 = 0.2592.", "C(5,4)(0.6)^4(0.4)^1 = 4 × 0.05184 = 0.20736."),
+    ("derivative of an expression", "", "d/dx (3x + 1)⁴ = 4(3x + 1)³·3 = 12(3x + 1)³.",
+     "d/dx (3x + 1)⁴ = 4(3x + 1)³·3 = 9(3x + 1)³."),
+    ("antiderivative", "", "So ∫ 5/x dx = 5 ln x + C.", "So ∫ x² dx = x³/2 + C."),
+    ("sine of a multiple of π", "", "sin 5π/6 = 1/2 and cos(π/6) = √3/2.", "sin 5π/6 = √3/2 and cos(π/6) = √3/2."),
+    ("logarithms side by side", "", "x = log 20 / log 3 ≈ 2.73.", "x = log 20 / log 3 ≈ 2.74."),
+    ("a logarithm the question gives", "If log 7 ≈ 0.85, what is log 16807?", "log 16807 = 5·log 7 ≈ 4.25.",
+     "log 16807 = 5·log 7 ≈ 4.35."),
+    ("interval", "", "0.60 ± 1.96(0.0245) = 0.552 to 0.648.", "0.60 ± 1.96(0.0245) = 0.552 to 0.658."),
+    ("two intervals", "", "0.40 ± 1.96(0.040) = 0.40 ± 0.078.", "0.40 ± 1.96(0.040) = 0.40 ± 0.087."),
+    ("complex numbers", "", "Since i² = −1, (2 + 3i)(1 − i) = 2 − 2i + 3i − 3i² = 5 + i.",
+     "Since i² = −1, (2 + 3i)(1 − i) = 2 − 2i + 3i − 3i² = −1 + i."),
+    ("things counted", "", "40 buses × 30,000 miles = 1,200,000 miles.", "40 buses × 30,000 miles = 120,000 miles."),
+    ("rounded terms after ≈", "", "log 6 = log 2 + log 3 ≈ 0.30 + 0.48.", "log 6 = log 2 + log 3 ≈ 0.30 + 0.58."),
     ("remainder", "", "17 MOD 5 = 2.", "17 MOD 5 = 3."),
 ]
 
@@ -132,7 +145,8 @@ class FormsTest(unittest.TestCase):
         for text in ("f(3) = 5 at the filled dot.", "The limits from 3 to 15 = the ends of the arc.",
                      "The speed at t = 2 ≈ 2.27.", "log₂ 8 = 3 and half of 68% = 34%.",
                      "x − 2 = −18, so 2x + 16 = 48", "17 = 5·3 + 2 remainder", "1 yd = 3 paces",
-                     "6 is the least 11 = 5 + 6 allows", "W = Fd cos θ = 60 J", "f(t) = a·b^t"):
+                     "6 is the least 11 = 5 + 6 allows", "(V⁻¹)′(50) = 0.25", "The LCM of 6 and 8 = 24.",
+                     "Haul 1 ton 150 km = $375.", "The sum of 20 terms = 20(5 + 81)/2.", "x² + xy + 2y² = 28", "W = Fd cos θ = 60 J", "f(t) = a·b^t"):
             with self.subTest(text=text):
                 self.assertNotIn(False, verdicts(text))
         # a template for a kind of function is not a claim about the function in the prompt
@@ -193,6 +207,13 @@ class SolvedEquationsTest(unittest.TestCase):
     def test_a_rounded_solution(self):
         self.assertEqual(self.solved("47.5 = ½(5 + 6)v², so v = 2.9."), [True])
         self.assertEqual(self.solved("47.5 = ½(5 + 6)v², so v = 3.1.")[:1], [False])
+
+    def test_a_solution_after_gives(self):
+        self.assertEqual(self.solved("20 = 5v², so v = 2. With a light pulley, 20 = 4v² gives 2.2 m/s."), [True, True])
+        self.assertEqual(self.solved("20 = 5v², so v = 2. With a light pulley, 20 = 4v² gives 2.5 m/s."), [True, False])
+
+    def test_an_equation_said_to_have_no_solution(self):
+        self.assertEqual(self.solved("eˣ = 4 or eˣ = −3. But eˣ = −3 has no solution, so x = ln 4."), [True])
 
     def test_letters_without_a_value_are_left_alone(self):
         self.assertEqual(self.solved("y = 2x + 1 and x² = 9."), [])
@@ -374,6 +395,69 @@ class RealItemsTest(unittest.TestCase):
                 self.assertGreaterEqual(checked, floor * signs, f"{checked} of {signs}")
 
 
+class ProseTest(unittest.TestCase):
+    """Teaching screens and free-response tasks."""
+
+    LESSON = {"lesson_id": "x-easy", "teaching_card": {
+        "title": "Heat (Easy)", "body": "Warming takes q = mcΔT.",
+        "worked_example": "It takes (36)(4.2)(10) = 1,512 J.",
+        "screens": [
+            {"title": "Heat", "body": "Warming takes q = mcΔT.", "key_points": ["Slip: reading 2x = 6 as x = 6."]},
+            {"title": "Worked example", "body": "Solve 3x + 4 = 19.",
+             "worked_example": "1. 3x = 15.\n2. x = 5.\nCheck: 3(5) + 4 = 19."}]}}
+    TASK = {"id": "tank", "title": "A Tank", "tips": ["12 ÷ 4 = 3 minutes is enough."],
+            "stimulus": {"type": "passage", "text": "Water flows in at W(t) = 6t − 2 liters per minute."},
+            "parts": [{"label": "A", "prompt": "Find W(3).", "answer": "W(3) = 16.",
+                       "rubric": [{"points": 1, "text": "W(3) = 18 − 2 = 16."}]},
+                      {"label": "B", "prompt": "Find the total for 0 ≤ t ≤ 3.",
+                       "answer": "∫ (6t − 2) dt from 0 to 3 = 27 − 6 = 21."}]}
+
+    def failures(self, lesson=None, task=None):
+        out = prose.audit({"lessons": [lesson or self.LESSON], "free_response": [task or self.TASK]})
+        return [f["where"] + ": " + f["message"] for kind in out.values() for f in kind["failures"]]
+
+    def test_every_field_is_read(self):
+        self.assertEqual(self.failures(), [])
+
+        def broken(source, old, new):
+            text = json.dumps(source, ensure_ascii=False)
+            self.assertIn(old, text)
+            return json.loads(text.replace(old, new, 1))
+
+        for old, new, where in (("= 1,512 J", "= 1.5 kJ", "x-easy, card, worked_example"),
+                                ("x = 5.", "x = 6.", "x-easy, screen 2 (Worked example), worked_example"),
+                                ("3(5) + 4 = 19", "3(5) + 4 = 20", "x-easy, screen 2 (Worked example), worked_example")):
+            found = self.failures(lesson=broken(self.LESSON, old, new))
+            self.assertTrue(any(f.startswith(where) for f in found), (old, found))
+        for old, new, where in (("W(3) = 16.", "W(3) = 15.", "tank (A Tank), part A answer"),
+                                ("18 − 2 = 16", "18 − 2 = 15", "tank (A Tank), part A rubric 1 text"),
+                                ("27 − 6 = 21", "27 − 9 = 18", "tank (A Tank), part B answer"),
+                                ("12 ÷ 4 = 3", "12 ÷ 4 = 4", "tank (A Tank), tips")):
+            found = self.failures(task=broken(self.TASK, old, new))
+            self.assertTrue(any(f.startswith(where) for f in found), (old, found))
+
+    def test_a_wrong_figure_in_the_real_texts_is_caught(self):
+        for exam in ("psat89", "apcalcbc", "apchem", "apphysics1", "apstats"):
+            tried = missed = 0
+            whole = ac.load_bundle(exam)
+            for p in [*prose.cards(whole), *prose.tasks(whole)][::2]:
+                for field, text in p.texts:
+                    plain = text.replace("$", "")
+                    ctx = claims.context(p.setting, p.given)
+                    if prose.check(p._replace(texts=((field, plain),)))[1]:
+                        continue              # an error in the bundle is the gate's business
+                    for c, ok in claims.judge_text(plain, ctx)[0]:
+                        m = _FIG.match(c.rhs)
+                        if ok is not True or not m or c.rel == "≈" and claims.printed(c.right) is None:
+                            continue
+                        tried += 1
+                        bad = plain[:c.end - len(c.rhs)] + last_place(m.group(0)) + plain[c.end - len(c.rhs) + m.end():]
+                        missed += not prose.check(p._replace(texts=((field, bad),)))[1]
+            with self.subTest(exam=exam):
+                self.assertGreater(tried, 8)
+                self.assertLessEqual(missed, max(1, 0.05 * tried), f"{missed} of {tried}")
+
+
 class GateTest(unittest.TestCase):
     """The command CI runs."""
 
@@ -384,10 +468,11 @@ class GateTest(unittest.TestCase):
         self.clean = [q for q in bundle("apcalcab") if not failures(q)][:40]
         self.write(self.clean)
 
-    def write(self, calculus):
+    def write(self, calculus, lessons=()):
         (self.dir / "exams.json").write_text(json.dumps({"enabled": ["apcalcab", "apes"]}), encoding="utf-8")
         for exam, qs in (("apcalcab", calculus), ("apes", bundle("apes")[:20])):
-            (self.dir / f"{exam}.bundle.json").write_text(json.dumps({"questions": qs}), encoding="utf-8")
+            (self.dir / f"{exam}.bundle.json").write_text(json.dumps({"questions": qs, "lessons": list(lessons)}),
+                                                             encoding="utf-8")
 
     def run_main(self, *args):
         out = io.StringIO()
@@ -417,6 +502,13 @@ class GateTest(unittest.TestCase):
         two = self.run_process("--strict", "-j", "2")
         self.assertEqual((two.returncode, two.stdout), (1, one), two.stderr)
         self.assertEqual(self.run_main("-j", "1")[0], 0)      # a report, without --strict
+
+    def test_strict_fails_on_a_wrong_worked_example(self):
+        lesson = json.loads(json.dumps(ProseTest.LESSON).replace("1,512 J", "1,521 J"))
+        self.write(self.clean, [lesson])
+        code, out = self.run_main("--strict", "-j", "1")
+        self.assertEqual(code, 1)
+        self.assertIn("[text] x-easy, card, worked_example: claims (36)(4.2)(10) = 1,521 J", out)
 
     def test_an_exam_split_over_processes_adds_up(self):
         parts = [ac._audit_part("apcalcab", self.dir, 3, k, 3) for k in range(3)]

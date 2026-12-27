@@ -302,7 +302,7 @@ HARD = {
                "1. Buoyant force: 12 − 7.5 = 4.5 N.\n"
                "2. Volume: 4.5 = 1,000(V)(10), so V = 0.00045 m³.\n"
                "3. Mass: 12 ÷ 10 = 1.2 kg.\n"
-               "4. Density: 1.2 ÷ 0.00045 = 2,670 kg/m³.\n"
+               "4. Density: 1.2 ÷ 0.00045 = 2,667, or about 2,670 kg/m³.\n"
                "5. Check: the stone weighs 12 ÷ 4.5 = 2.67 times the water it pushes aside, so its density is 2.67 times that of water. It is denser than water, and it does sink."),
     ],
     "fluid_flow": [
