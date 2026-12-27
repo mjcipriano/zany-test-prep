@@ -170,7 +170,7 @@ def le_line(rng, d):
         need(n not in (slope, -slope) and b and abs(b) < 60 and k != a and abs(k) > 1)
         return number(rng, f"In the xy-plane, a line with slope {show(slope)} passes through the points ({show(a)}, {show(b)}) and (k, {n}k), where k is a constant. What is the value of k?", k,
                       [(n * k, "This is the y-coordinate of the second point."), (F(b + slope * a, n - slope), f"The product of {show(slope)} and {show(-a)} has the wrong sign."), (F(b - slope * a, n + slope), "The terms with k are combined with the wrong sign."), (-k, "Check the sign when dividing."), (b - slope * a, "This is the y-intercept of the line.")],
-                      f"The slope gives {n}k − {par(b)} = {show(slope)}(k − {par(a)}). Collecting terms, {coef(n - slope, 'k')} = {show(b - slope * a)}, so k = {show(k)}.")
+                      f"The slope gives {n}k − {par(b)} = {coef(slope, f'(k − {par(a)})')}. Collecting terms, {coef(n - slope, 'k')} = {show(b - slope * a)}, so k = {show(k)}.")
     a, b, h, way = rng.randint(2, 7), nz(rng, -7, 7), rng.randint(2, 8), rng.choice((1, -1))
     need(abs(b) > 1 and a != abs(b))
     inside = lambda v: f"({v} {'−' if way > 0 else '+'} {h})"

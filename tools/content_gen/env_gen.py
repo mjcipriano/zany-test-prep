@@ -7,6 +7,7 @@ from .concept_gen import CARDS as CONCEPT_CARDS, topic
 from .env_data import ed_age, ed_dose, ed_energy, ed_population, ed_trend, ed_water
 from . import env_figures as _ef
 from .teaching_ap import card
+from .util import units
 
 TAGS = ["environmental_science"]
 
@@ -255,6 +256,11 @@ def ev_energy_calc(rng, d):
 
 
 @retrying
+def _span(n, unit) -> str:
+    """A length of time: '1 day', '24,000 years'."""
+    return f"{n:,} {units(n, unit)}"
+
+
 def ev_halflife(rng, d):
     """Radioactive decay by half-lives."""
     iso, hl, unit = rng.choice([("cesium-137", 30, "years"), ("strontium-90", 29, "years"), ("iodine-131", 8, "days"),
@@ -264,32 +270,32 @@ def ev_halflife(rng, d):
     if d == "easy":
         n = rng.choice([1, 2, 3])
         left = start / 2 ** n
-        return _nq(rng, f"A sample contains {start} g of {iso}, which has a half-life of about {hl:,} {unit}. About how much "
-                        f"{iso} remains after {hl * n:,} {unit}?", f"{dec(left, 1)} g",
+        return _nq(rng, f"A sample contains {start} g of {iso}, which has a half-life of about {_span(hl, unit)}. About how much "
+                        f"{iso} remains after {_span(hl * n, unit)}?", f"{dec(left, 1)} g",
                    [(f"{dec(start / (n + 1), 1)} g" if n > 1 else f"{dec(start / 4, 1)} g", "Halve the amount once for each half-life."),
                     (f"{dec(start / (2 * n), 1)} g" if n > 2 else f"{dec(start / 8, 1)} g", "Halve the amount once for each half-life."),
                     (f"{dec(start - left, 1)} g", "That is the amount that has decayed, not the amount left.") if start - left != left
                     else (f"{dec(start * 0.75, 1)} g", "One half-life leaves half of the sample, not three quarters."),
                     ("0 g", "Half of what is left decays in each half-life, so some always remains.")],
                    sub="half_life", tags=["half_life"],
-                   why=f"{hl * n:,} {unit} is {n} half-li{'fe' if n == 1 else 'ves'}: {start} g ÷ {2 ** n} = {dec(left, 1)} g.")
+                   why=f"{_span(hl * n, unit)} is {n} half-li{'fe' if n == 1 else 'ves'}: {start} g ÷ {2 ** n} = {dec(left, 1)} g.")
     if d == "medium":
         n = rng.choice([2, 3, 4])
         frac = {2: "one quarter", 3: "one eighth", 4: "one sixteenth"}[n]
-        return _nq(rng, f"{iso.capitalize()} has a half-life of about {hl:,} {unit}. About how long does it take for a "
-                        f"sample to decay to {frac} of its original amount?", f"{hl * n:,} {unit}",
-                   [(f"{hl * 2 ** n:,} {unit}", "Count the halvings; do not multiply the half-life by the denominator."),
-                    (f"{hl * (n - 1):,} {unit}", "That is one half-life too few."),
-                    (f"{hl * (n + 1):,} {unit}", "That is one half-life too many."),
-                    (f"{_n(hl / 2 ** n, 2)} {unit}", "Multiply the half-life by the number of halvings.")],
+        return _nq(rng, f"{iso.capitalize()} has a half-life of about {_span(hl, unit)}. About how long does it take for a "
+                        f"sample to decay to {frac} of its original amount?", f"{_span(hl * n, unit)}",
+                   [(f"{_span(hl * 2 ** n, unit)}", "Count the halvings; do not multiply the half-life by the denominator."),
+                    (f"{_span(hl * (n - 1), unit)}", "That is one half-life too few."),
+                    (f"{_span(hl * (n + 1), unit)}", "That is one half-life too many."),
+                    (f"{_n(hl / 2 ** n, 2)} {units(hl / 2 ** n, unit)}", "Multiply the half-life by the number of halvings.")],
                    sub="half_life", tags=["half_life"],
-                   why=f"{frac.capitalize()} is (1/2)^{n}, so {n} half-lives: {n} × {hl:,} = {hl * n:,} {unit}.")
+                   why=f"{frac.capitalize()} is (1/2)^{n}, so {n} half-lives: {n} × {hl:,} = {_span(hl * n, unit)}.")
     n = rng.choice([3, 4, 5])
     pct = 100 / 2 ** n
     form = rng.randrange(3)
     if form == 0:
-        return _nq(rng, f"{iso.capitalize()} has a half-life of about {hl:,} {unit}. What percent of a sample has decayed "
-                        f"after {hl * n:,} {unit}?", f"{dec(100 - pct, 3)}%",
+        return _nq(rng, f"{iso.capitalize()} has a half-life of about {_span(hl, unit)}. What percent of a sample has decayed "
+                        f"after {_span(hl * n, unit)}?", f"{dec(100 - pct, 3)}%",
                    [(f"{dec(pct, 3)}%", "That is the percent remaining, not the percent decayed."),
                     (f"{dec(100 - 100 / 2 ** (n - 1), 3)}%", "That is one half-life too few."),
                     (f"{dec(100 - 100 / (2 * n), 3)}%", "Halve the remainder each time; do not divide by twice the count."),
@@ -297,8 +303,8 @@ def ev_halflife(rng, d):
                    sub="half_life", tags=["half_life"],
                    why=f"{n} half-lives leave (1/2)^{n} = {dec(pct, 3)}%, so {dec(100 - pct, 3)}% has decayed.")
     if form == 1:
-        return _nq(rng, f"{iso.capitalize()} has a half-life of about {hl:,} {unit}. What percent of a sample remains "
-                        f"after {hl * n:,} {unit}?", f"{dec(pct, 3)}%",
+        return _nq(rng, f"{iso.capitalize()} has a half-life of about {_span(hl, unit)}. What percent of a sample remains "
+                        f"after {_span(hl * n, unit)}?", f"{dec(pct, 3)}%",
                    [(f"{dec(100 - pct, 3)}%", "That is the percent that has decayed, not the percent remaining."),
                     (f"{dec(100 / 2 ** (n - 1), 3)}%", "That is one half-life too few."),
                     (f"{dec(100 / (2 * n), 3)}%", "Halve the remainder each time; do not divide by twice the count."),
@@ -306,14 +312,14 @@ def ev_halflife(rng, d):
                    sub="half_life", tags=["half_life"],
                    why=f"{n} half-lives leave (1/2)^{n} of the sample: 100% ÷ {2 ** n} = {dec(pct, 3)}%.")
     left = start / 2 ** n
-    return _nq(rng, f"After {hl * n:,} {unit} in storage, a sealed drum of waste will still hold {dec(left, 2)} g of {iso}, whose "
-                    f"half-life is about {hl:,} {unit}. About how much {iso} is in the drum when it is sealed?", f"{start} g",
+    return _nq(rng, f"After {_span(hl * n, unit)} in storage, a sealed drum of waste will still hold {dec(left, 2)} g of {iso}, whose "
+                    f"half-life is about {_span(hl, unit)}. About how much {iso} is in the drum when it is sealed?", f"{start} g",
                [(f"{dec(left * n * 2, 2)} g", "Double the amount once for each half-life."),
                 (f"{dec(start / 2, 1)} g", "That is one half-life short."),
                 (f"{start * 2} g", "That is one half-life too many."),
                 (f"{dec(left * n, 2)} g", "Double the amount once for each half-life.")],
                sub="half_life", tags=["half_life"],
-               why=f"{hl * n:,} {unit} is {n} half-lives. Working back, {dec(left, 2)} g × {2 ** n} = {start} g.")
+               why=f"{_span(hl * n, unit)} is {n} half-lives. Working back, {dec(left, 2)} g × {2 ** n} = {start} g.")
 
 
 @retrying

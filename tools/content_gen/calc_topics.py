@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from .ap_core import F, coef, m, nz, num, pi, poly, sg, sup, table, text
 from .calc_gen import _ev, ekx
+from .util import joined, term
 
 DNE = "The limit does not exist"
 
@@ -73,11 +74,11 @@ def lim_laws(rng, d):
     if d == "easy":
         a, b = nz(rng, 2, 5), nz(rng, -4, 4)
         val = a * p + b * q
-        return num(rng, given + f"What is the limit of {a}f(x) {sg(b)}g(x) as x approaches {m(c)}?", val,
+        return num(rng, given + f"What is the limit of {joined(term(a, 'f(x)'), term(b, 'g(x)'))} as x approaches {m(c)}?", val,
                    [(p + q, "Apply the constant multiples as well."), (a * p - b * q, "Keep the sign of the second term."),
                     (a * p, "Include the g(x) term.")],
                    sub="limit_laws", tags=["limits", "properties"],
-                   why=f"Limits of sums and constant multiples can be taken term by term: {a}({m(p)}) {sg(b)}({m(q)}) = {m(val)}.")
+                   why=f"Limits of sums and constant multiples can be taken term by term: {joined(term(a, f'({m(p)})'), term(b, f'({m(q)})'))} = {m(val)}.")
     if d == "medium":
         if rng.random() < 0.5:
             a = nz(rng, -5, 5)
@@ -95,12 +96,12 @@ def lim_laws(rng, d):
                    why=f"Because the limit of g is not 0, the limit of the quotient is {m(p)}/{m(q)} = {m(val)}.")
     k = q + nz(rng, 1, 4) * rng.choice([-1, 1])
     val = F(p * p, q - k)
-    return num(rng, given + f"What is the limit of [f(x)]² / (g(x) {sg(-k)}) as x approaches {m(c)}?", val,
+    return num(rng, given + f"What is the limit of [f(x)]² / {'(' * bool(k)}{joined('g(x)', m(-k))}{')' * bool(k)} as x approaches {m(c)}?", val,
                [(F(p, q - k), "Square the limit of f."), (F(p * p, q + k) if q + k else p * p, "Keep the sign in the denominator."),
                 (F(2 * p, q - k), "[f(x)]² tends to the square of the limit, not twice the limit.")],
                sub="limit_laws", tags=["limits", "properties"],
                why=f"Powers, differences and quotients of limits behave as expected when the denominator's limit is "
-                   f"not 0: ({m(p)})² / ({m(q)} {sg(-k)}) = {m(val)}.")
+                   f"not 0: ({m(p)})² / ({joined(m(q), m(-k))}) = {m(val)}.")
 
 
 def lim_squeeze(rng, d):
@@ -278,7 +279,7 @@ def dv_product_quotient(rng, d):
                     ((a * x0 + b) * (c * x0 + e), "That is f(" + m(x0) + "), not the derivative."),
                     (a * (c * x0 + e), "The product rule has two terms.")],
                    sub="product_rule", tags=["derivative", "product-rule"],
-                   why=f"f′(x) = {m(a)}({poly([c, e])}) + ({poly([a, b])})({m(c)}). At x = {m(x0)}: "
+                   why=f"f′(x) = {term(a, f'({poly([c, e])})')} + ({poly([a, b])})({m(c)}). At x = {m(x0)}: "
                        f"{m(a * (c * x0 + e))} + ({m(c * (a * x0 + b))}) = {m(val)}.")
     if d == "medium":
         while c * x0 + e == 0 or a * e - b * c == 0:
@@ -288,7 +289,7 @@ def dv_product_quotient(rng, d):
                    [(-val, "The quotient rule is (low·d(high) − high·d(low)) / low²."), (F(a, c), "That divides the two derivatives; use the quotient rule."),
                     (F(a * e - b * c, c * x0 + e), "Square the denominator.")],
                    sub="quotient_rule", tags=["derivative", "quotient-rule"],
-                   why=f"f′(x) = [{m(a)}({poly([c, e])}) − ({poly([a, b])})({m(c)})] / ({poly([c, e])})² = "
+                   why=f"f′(x) = [{term(a, f'({poly([c, e])})')} − ({poly([a, b])})({m(c)})] / ({poly([c, e])})² = "
                        f"{m(a * e - b * c)} / ({poly([c, e])})². At x = {m(x0)} this is {m(val)}.")
     n, k = rng.randint(2, 5), rng.randint(2, 6)
     g, dg, sign = rng.choice([("sin x", "cos x", "+"), ("eˣ", "eˣ", "+"), ("cos x", "sin x", "−"), ("ln x", None, "+")])
@@ -718,8 +719,8 @@ def ia_cross_section(rng, d):
                    [(F(k * a * a, 2), "That is the area of the base; integrate the area of each square."), (F(k * a ** 3, 3), "The square has side " + coef(k, 'x') + ", so its area is " + str(k * k) + "x².")
                     if k > 1 else (F(a ** 3, 2), "∫ x² dx = x³/3, not x³/2."), (k * k * a ** 3, "∫ x² dx = x³/3.")],
                    sub="volume_cross_sections", tags=["integration", "volume"],
-                   why=f"Each square has area ({coef(k, 'x')})² = {k * k}x². V = ∫ {k * k}x² dx from 0 to {a} = "
-                       f"{k * k}·{a}³/3 = {m(val)}.")
+                   why=f"Each square has area ({coef(k, 'x')})² = {coef(k * k, 'x²')}. V = ∫ {coef(k * k, 'x²')} dx from 0 to {a} = "
+                       f"{'' if k == 1 else f'{k * k}·'}{a}³/3 = {m(val)}.")
     if d == "medium":
         a = rng.choice([2, 4, 6, 8])
         shape = rng.choice(["squares", "semicircles"])
@@ -748,7 +749,7 @@ def ia_cross_section(rng, d):
                     [(pi(F(k * a * a, 2)), "Square the radius: the cross-sectional area is π(" + coef(k, 'x') + ")²."),
                      (pi(k * k * a ** 3), "∫ x² dx = x³/3."), (pi(F(2 * k * k * a ** 3, 3)), "Disks have area πr², with no extra factor of 2.")],
                     sub="volume_disks", tags=["integration", "volume", "disk"],
-                    why=f"Disks: V = π∫ ({coef(k, 'x')})² dx from 0 to {a} = π·{k * k}·{a}³/3 = {pi(val)}.")
+                    why=f"Disks: V = π∫ ({coef(k, 'x')})² dx from 0 to {a} = π·{'' if k == 1 else f'{k * k}·'}{a}³/3 = {pi(val)}.")
     if kind == "root":
         a = rng.randint(2, 9)
         return text(rng, f"The region between y = √x and the x-axis, from x = 0 to x = {a}, is revolved about the "
@@ -827,7 +828,7 @@ def se_nth_term(rng, d):
     if d == "easy":
         a, c = rng.randint(1, 7), rng.randint(2, 9)
         b, e = rng.randint(1, 9), rng.randint(1, 9)
-        return text(rng, f"Does the series whose nth term is ({a}n + {b}) / ({c}n + {e}), for n ≥ 1, converge or "
+        return text(rng, f"Does the series whose nth term is ({coef(a, 'n')} + {b}) / ({c}n + {e}), for n ≥ 1, converge or "
                          f"diverge?", "It diverges, because its terms do not approach 0",
                     [(f"It converges to {m(F(a, c))}", "That is the limit of the terms, not the sum of the series."),
                      ("It converges, because its terms are bounded", "Bounded terms are not enough; they must approach 0."),

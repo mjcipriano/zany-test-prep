@@ -29,6 +29,7 @@ from pathlib import Path
 from . import figures as F
 from .ap_core import Degenerate, retrying, text
 from .physics_figures import ask, mixed, n_  # noqa: F401  (mixed is used by hug_gen)
+from .util import count
 
 FIGURE_FAMILIES = []
 W = F.W
@@ -270,7 +271,7 @@ def mf_dot_map(rng, d):
                  ((counts[i] - 1) * each, "Count the dots in the province again."), (counts[(i + 1) % 6] * each, f"Those are the dots in {names[(i + 1) % 6]}."),
                  (v * 10, "Check the number of zeros."), (v // 10, "Check the number of zeros."), ((counts[i] + 2) * each, "Count the dots in the province again.")]
         return ask(rng, fig, f"{intro} About how many {what} are there in {names[i]}?", num(v), [(num(w), note) for w, note in wrong if w > 0 and w != v],
-                   sub="maps", tags=tags + ["reading"], why=f"{names[i]} has {counts[i]} dots: {counts[i]} × {each:,} = {num(v)}.")
+                   sub="maps", tags=tags + ["reading"], why=f"{names[i]} has {count(counts[i], 'dots')}: {counts[i]} × {each:,} = {num(v)}.")
     if d == "medium":
         i, j = rng.sample(range(6), 2)
         if counts[i] == counts[j]:
@@ -283,7 +284,7 @@ def mf_dot_map(rng, d):
                  (diff + each, "Count the dots in each province again."), (diff - each, "Count the dots in each province again."), (diff * 10, "Check the number of zeros.")]
         return ask(rng, fig, f"{intro} About how many more {what} are there in {names[i]} than in {names[j]}?", num(diff),
                    [(num(w), note) for w, note in wrong if w > 0 and w != diff], sub="maps", tags=tags + ["comparing"],
-                   why=f"{names[i]} has {counts[i]} dots and {names[j]} has {counts[j]}: a difference of {counts[i] - counts[j]} dots, or "
+                   why=f"{names[i]} has {count(counts[i], 'dots')} and {names[j]} has {counts[j]}: a difference of {count(counts[i] - counts[j], 'dots')}, or "
                        f"{counts[i] - counts[j]} × {each:,} = {num(diff)}.")
     total = sum(counts)
     i = rng.randrange(6)

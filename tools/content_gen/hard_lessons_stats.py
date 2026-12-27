@@ -270,8 +270,8 @@ HARD = {
     ],
     "stat_two_proportions": [
         screen("Plan: the procedure, then the SE",
-               "Choose the procedure before you compute. A yes or no from each person means proportions; a measured "
-               "number means means. Then count the samples: two separate groups give a difference, p₁ − p₂. Last, "
+               "Choose the procedure before you compute. A yes or no from each person calls for proportions; a "
+               "measured number calls for means. Then count the samples: two separate groups give a difference, p₁ − p₂. Last, "
                "ask whether you are estimating or testing, because the standard errors differ.",
                ["Interval for p₁ − p₂: each p̂ stays in its own part of the standard error.",
                 "Test of equal proportions: pool. Use all the successes ÷ all the trials in both parts.",

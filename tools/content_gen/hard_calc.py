@@ -28,6 +28,7 @@ from . import figures as G
 from .ap_core import Degenerate, coef, m, nz, pi, poly, sg, sub, sup, table
 from .calc_graphs import n_
 from .hard_tasks import ask, hard
+from .util import joined, shifted, units
 
 DNE = "The limit does not exist"
 
@@ -303,8 +304,8 @@ def cont_parameters(rng, d):
     return say(rng, f"Let f(x) = k²x for x ≤ {c} and f(x) = {coef(s, 'kx')} {sg(e)} for x > {c}. What are all values of the constant k for which f is continuous at x = {c}?", two(lo, hi),
                [(two(-lo, -hi), f"Both signs are reversed: the quadratic factors as (k {sg(-lo)})(k {sg(-hi)})."), (f"k = {n_(hi)} only", f"The equation is quadratic in k, and k = {n_(lo)} makes the two pieces meet too."), (f"k = {n_(lo)} only", f"The equation is quadratic in k, and k = {n_(hi)} makes the two pieces meet too."),
                 (two(-lo, hi) if lo + hi and rng.random() < 0.5 else two(lo, -hi), f"One of the two has the wrong sign: the quadratic factors as (k {sg(-lo)})(k {sg(-hi)}).")],
-               f"At x = {c} the pieces must agree: {c if c > 1 else ''}k² = {coef(c * s, 'k')} {sg(e)}. Dividing by {c} gives k² {sg(-s)}k {sg(r1 * r2)} = 0, so k = {n_(lo)} or k = {n_(hi)}." if c > 1 else
-               f"At x = 1 the pieces must agree: k² = {coef(s, 'k')} {sg(e)}, so k² {sg(-s)}k {sg(r1 * r2)} = 0 and k = {n_(lo)} or k = {n_(hi)}.")
+               f"At x = {c} the pieces must agree: {c if c > 1 else ''}k² = {coef(c * s, 'k')} {sg(e)}. Dividing by {c} gives {poly([1, -s, r1 * r2], 'k')} = 0, so k = {n_(lo)} or k = {n_(hi)}." if c > 1 else
+               f"At x = 1 the pieces must agree: k² = {coef(s, 'k')} {sg(e)}, so {poly([1, -s, r1 * r2], 'k')} = 0 and k = {n_(lo)} or k = {n_(hi)}.")
 
 
 def rational_features(rng, d):
@@ -1121,7 +1122,7 @@ def ftc_backward(rng, d):
             raise Degenerate
         return val(rng, f"If k > {s} and the integral from {s} to k of (2x − {a}) dx equals {n_(V)}, what is the value of k?", k,
                    [(w, note) for w, note in [(abs(other), f"The quadratic has the root {n_(other)}, which is not greater than {s}. Its opposite is not a root."), (surd(1, V + s * s) if V + s * s > 0 else V, f"The term {coef(-a, 'x')} of the antiderivative has been left out."), (V, "That is the value of the integral."), (F(V + a, 2), "Integrate first: the antiderivative of 2x is x²."), (k + a, f"The quadratic factors as (k − {k})(k {sg(-other)}), and this is a root of neither factor."), (V + a, "Integrate before you solve for k."), (2 * k - a, "That is the value of the integrand at x = k.")] if (w[0] if isinstance(w, tuple) else w) > s],
-                   f"The integral is [x² − {'' if a == 1 else a}x] from {s} to k: k² − {'' if a == 1 else a}k − {par(s * s - a * s)} = {n_(V)}. This factors as (k − {k})(k {sg(-other)}) = 0, and only k = {k} is greater than {s}.".replace("(k + 0)", "k").replace("(k − 0)", "k"))
+                   f"The integral is [x² − {'' if a == 1 else a}x] from {s} to k: {joined('k²', coef(-a, 'k'), m(a * s - s * s))} = {n_(V)}. This factors as (k − {k})(k {sg(-other)}) = 0, and only k = {k} is greater than {s}.".replace("(k + 0)", "k").replace("(k − 0)", "k"))
     if kind == "find":
         c, p = rng.randint(2, 4), rng.choice([2, 3])
         A = rng.randint(1, 4)
@@ -1283,8 +1284,8 @@ def de_from_words(rng, d):
     if r.denominator > 2 or k == 1:
         raise Degenerate
     K = "" if k == 1 else (f"{n_(k)}")
-    return say(rng, f"Water drains from a barrel so that the depth h, in inches, falls at a rate proportional to the square root of the depth. When the water is {h} inches deep, the depth is falling at {n_(r)} inches per minute. Which equation models the depth?".replace("at 1 inches", "at 1 inch"), f"dh/dt = −{K}√h",
-               [(f"dh/dt = {K}√h", "The depth is falling, so its derivative is negative."), (f"dh/dt = −{n_(r)}√h" if r != k else f"dh/dt = −{n_(2 * k)}√h", f"Use the known rate to find the constant: {n_(r)} = k√{h}."), (f"dh/dt = −{K}h²", "The rate is proportional to the square root of h, not to its square."), (f"dh/dt = −{n_(F(r, h))}√h" if F(r, h).denominator in (1, 2, 4, 5, 10, 20) else f"dh/dt = −{n_(2 * k)}√h" if k != F(1, 2) else "dh/dt = −√h", f"Divide the rate by √{h}, not by {h}.")],
+    return say(rng, f"Water drains from a barrel so that the depth h, in inches, falls at a rate proportional to the square root of the depth. When the water is {h} inches deep, the depth is falling at {n_(r)} {units(r, 'inches')} per minute. Which equation models the depth?", f"dh/dt = −{K}√h",
+               [(f"dh/dt = {K}√h", "The depth is falling, so its derivative is negative."), (f"dh/dt = {coef(-r if r != k else -2 * k, '√h')}", f"Use the known rate to find the constant: {n_(r)} = k√{h}."), (f"dh/dt = −{K}h²", "The rate is proportional to the square root of h, not to its square."), (f"dh/dt = −{n_(F(r, h))}√h" if F(r, h).denominator in (1, 2, 4, 5, 10, 20) else f"dh/dt = −{n_(2 * k)}√h" if k != F(1, 2) else "dh/dt = −√h", f"Divide the rate by √{h}, not by {h}.")],
                f"dh/dt = −k√h. At h = {h}, {n_(r)} = k·{s}, so k = {n_(k)}.")
 
 
@@ -1323,7 +1324,7 @@ def separable_value(rng, d):
         raise Degenerate
     return val(rng, f"The function y = f(t) satisfies dy/dt = {'−' if k == 1 else n_(-k)}(y − {r}) and f(0) = {n_(A)}. What is the value of t at which f(t) is halfway between f(0) and the limit of f(t) as t approaches ∞?", (math.log(2) / k, "ln 2" if k == 1 else f"(ln 2)/{k}"),
                [((k * math.log(2), f"{k} ln 2"), "Divide by the constant, do not multiply.") if k > 1 else ((2 * math.log(2), "2 ln 2"), "The difference from the limit has to be halved once."), ((math.log(abs(s) + 1) / k, f"ln {abs(s) + 1}" if k == 1 else f"(ln {abs(s) + 1})/{k}"), "The starting difference cancels when it is halved."), ((1 / k, frac(F(1, k))), f"After that time the difference has shrunk by a factor of e, not 2."), ((1 / (2 * k), frac(F(1, 2 * k))), "The difference shrinks exponentially, not at a constant rate."), ((math.log(3) / k, "ln 3" if k == 1 else f"(ln 3)/{k}"), "Halfway means that the factor is 1/2."), ((math.log(2) / (k + 1), f"(ln 2)/{k + 1}"), "Check the exponent in the solution.")],
-               f"y = {r} {'+' if s > 0 else '−'} {abs(s)}e^({'−' if k == 1 else n_(-k)}t), which approaches {r}. Halfway means e^({'−' if k == 1 else n_(-k)}t) = 1/2, so t = {'ln 2' if k == 1 else f'(ln 2)/{k}'}.")
+               f"y = {r} {'+' if s > 0 else '−'} {'' if abs(s) == 1 else abs(s)}e^({'−' if k == 1 else n_(-k)}t), which approaches {r}. Halfway means e^({'−' if k == 1 else n_(-k)}t) = 1/2, so t = {'ln 2' if k == 1 else f'(ln 2)/{k}'}.")
 
 
 def cooling_ratio(rng, d):
@@ -2037,7 +2038,7 @@ def lagrange_bound(rng, d):
         raise Degenerate
     return val(rng, f"Let P be the {pre}-degree Taylor polynomial for f about x = {c}. The {order} derivative of f satisfies |f{'‴' if n == 2 else '⁽' + sup(n + 1) + '⁾'}(x)| ≤ {M} for {c} ≤ x ≤ {c + 1}. What does the Lagrange error bound give for |f({n_(x)}) − P({n_(x)})|?", ans,
                [(M * h ** n / f0, f"The bound uses degree {n + 1}, one more than the degree of the polynomial."), (M * h ** (n + 1), f"Divide by {n + 1}!."), (M * h ** (n + 1) / f0, f"Divide by {n + 1}!, not by {n}!."), (M * h ** n / f1, f"The distance from the center is raised to the power {n + 1}."), (F(M, f1), f"Multiply by the distance from the center, {n_(float(h))}, raised to the power {n + 1}."), (h ** (n + 1) / f1, "Multiply by the bound on the derivative."), (M * h ** (n + 2) / (f1 * (n + 2)), "That uses one degree too many."), (M * h ** (n + 2) / f1, f"The distance from the center is raised to the power {n + 1}, the degree plus one.")],
-               f"The bound is M·|x − {c}|{sup(n + 1)}/{n + 1}! = {M}·({n_(float(h))}){sup(n + 1)}/{f1} = {text_(ans)}.", fmt=text_)
+               f"The bound is M·|{shifted(-c)}|{sup(n + 1)}/{n + 1}! = {M}·({n_(float(h))}){sup(n + 1)}/{f1} = {text_(ans)}.", fmt=text_)
 
 
 def primes(n):
@@ -2558,7 +2559,7 @@ def exponential_shifted(rng, d):
         raise Degenerate
     return val(rng, f"The function f(x) = a·bˣ + c, with b > 0, has the horizontal asymptote y = {n_(c)}. Its graph passes through (0, {n_(y0)}) and (1, {n_(y1)}). What is f({n})?", ans,
                [(ans - c, f"Add the constant {n_(c)}."), (F(y0) * F(y1, y0) ** n if F(y1, y0).denominator == 1 else y0 * b ** n, "Subtract the constant before you take the ratio of the outputs."), (y0 + n * (y1 - y0), "The outputs do not change by equal amounts."), (y0 * b ** n + c, f"f(0) = a + c, so a is {n_(y0)} − {par(c)}."), (a * b ** (n - 1) + c, f"That is f({n - 1})."), (a * b * n + c, "The base is raised to the power; it is not multiplied by it."), (a * b ** n - c, f"The constant is c = {n_(c)}. It is added, not subtracted."), (a * b ** (n + 1) + c, f"That is f({n + 1}).")],
-               f"c = {n_(c)}. f(0) = a + c gives a = {n_(a)}, and f(1) = ab + c gives {n_(a)}b = {n_(a * b)}, so b = {b}. Then f({n}) = {n_(a)}·{b}{sup(n)} {sg(c)} = {n_(ans)}.")
+               f"c = {n_(c)}. f(0) = a + c gives a = {n_(a)}, and f(1) = ab + c gives {coef(a, 'b')} = {n_(a * b)}, so b = {b}. Then f({n}) = {n_(a)}·{b}{sup(n)} {sg(c)} = {n_(ans)}.")
 
 
 def exponential_shift_scale(rng, d):

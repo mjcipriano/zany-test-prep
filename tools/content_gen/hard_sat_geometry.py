@@ -6,6 +6,7 @@ from fractions import Fraction as F
 
 from .hard_sat_algebra import dec, need, number, nz, par, percent, show, two, words
 from .math_gen import _lin as lin
+from .util import term
 
 _TRIPLES = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (9, 40, 41)]
 
@@ -147,7 +148,7 @@ def ci_radians(rng, d):
     L = t * r
     need(t < 2 and t != 1 and L.denominator == 1)
     stem = f"In a circle, a central angle of {pi_(t)} radians cuts off an arc with a length of {pi_(L)} centimeters. "
-    made = f"The length of an arc is the radius times the angle in radians, so the radius is {show(L)}π ÷ ({pi_(t)}), or {r} centimeters. "
+    made = f"The length of an arc is the radius times the angle in radians, so the radius is {term(L, 'π')} ÷ ({pi_(t)}), or {r} centimeters. "
     if rng.random() < 0.55:
         val = t * r * r / 2
         need(val.denominator == 1)

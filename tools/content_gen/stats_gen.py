@@ -10,6 +10,7 @@ import math
 
 from .ap_core import dec, table, table_of, text
 from .concept_gen import topic
+from .util import units
 
 T = ["statistics"]
 
@@ -441,7 +442,7 @@ def rv_expected(rng, d):
     if d == "medium":
         return nq(rng, f"X is the prize, in dollars, in a game that costs ${cost} to play. What is the expected net gain per play?",
                   ev - cost, [(ev, "Subtract the cost of playing."), (cost - ev, "Net gain is winnings minus cost."), (ev + cost, "Subtract the cost.")],
-                  pre="$", sub="expected_value", tags=["random_variable"], stim=stim, why=f"E(X) = {dec(ev)}, so the net gain is {dec(ev)} − {cost} = {dec(ev - cost)} dollars.")
+                  pre="$", sub="expected_value", tags=["random_variable"], stim=stim, why=f"E(X) = {dec(ev)}, so the net gain is {dec(ev)} − {cost} = {dec(ev - cost)} {units(round(ev - cost, 2), 'dollars')}.")
     var = sum((v - ev) ** 2 * p for v, p in zip(vals, probs))
     return nq(rng, "What is the standard deviation of X?", math.sqrt(var),
               [(var, "Take the square root of the variance."), (ev, "That is the mean."), ((vals[-1] - vals[0]) / 2, "Weight the squared deviations by the probabilities.")],

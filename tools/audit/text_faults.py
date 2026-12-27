@@ -45,7 +45,7 @@ PATTERNS = {
     "coefficient 1": re.compile(rf"{_START}(?:{_SYMBOL}|·(?:{_SYMBOL}|\([a-z])|\((?=[^()]*[a-zθ]|[^()]*\)[²³⁴⁵ⁿ^]))"),
     "two signs": re.compile(r"[+−-] [−-](?=[\d.a-zA-Zθπ√(])|[·×÷] ?[−-](?=\d)"),
     "a zero term": re.compile(r"(?<![a-z])[a-zA-Zθ][²³ⁿ]?\)? [+−-] 0(?=\)| =|[,?|.]|$|\s[a-z<>≤≥])(?!\.\d)"),
-    "1 with a plural": re.compile(rf"(?<![\d.,/:×^)=]) ?(?<![+−*/×·-] )(?<![\w.,/])[+−-]?1 (?:{'|'.join(sorted(set(_UNITS)))})\b"),
+    "1 with a plural": re.compile(rf"(?<![\d.,/:×^)=]) ?(?<![+−*/×·-] )(?<![\w.,/])[+−-]?1 (?:percentage points|{'|'.join(sorted(set(_UNITS)))})\b"),
     "ordinal": re.compile(r"\b(?:\d*1[123](?:st|nd|rd)|(?:\d*[02-9])?1(?:th|nd|rd)|(?:\d*[02-9])?2(?:th|st|rd)|"
                           r"(?:\d*[02-9])?3(?:th|st|nd)|\d*[04-9](?:st|nd|rd))\b"),
     "a word twice": re.compile(r"\b([A-Za-z]+) \1\b"),

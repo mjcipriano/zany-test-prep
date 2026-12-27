@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import functools
 import math
+import re
 from fractions import Fraction
 
 from . import figures as F
@@ -43,6 +44,11 @@ def n_(v) -> str:
 def u_(v, unit) -> str:
     """A number with its unit: 12 m/s, 0.5π cm/s."""
     return f"{n_(v)}{'' if unit.startswith('π') else ' '}{unit}".strip()
+
+
+def _one_pi(text) -> str:
+    """π cm/s, not 1π cm/s. Done last, because by_rank compares options by their numbers."""
+    return re.sub(r"(?<![\d.,])1(?=π)", "", str(text))
 
 
 def family(kind):
@@ -104,7 +110,7 @@ def ask(rng, fig, prompt, right, wrong, *, sub, why, tags=(), est=90, spare=()):
             short = [t for t in spare if t[0] not in taken and len(t[0]) <= len(right) and (value(t[0]) < value(right)) == side]
             if short:
                 chosen = [t for t in chosen if t is not longest] + [rng.choice(short[:4])]
-    return text(rng, prompt, right, chosen, sub=sub, why=why, est=est, tags=list(tags), stim=F.stimulus(fig))
+    return text(rng, prompt, _one_pi(right), [(_one_pi(o), note) for o, note in chosen], sub=sub, why=_one_pi(why), est=est, tags=list(tags), stim=F.stimulus(fig))
 
 
 _SLIP = "Recheck each factor in the calculation."
@@ -1844,7 +1850,7 @@ def pf_shm_position(rng, d):
                      (2 * amp / (2 * period), "Use the time for one cycle, not for the two cycles shown."),
                      (amp, "Multiply the amplitude by the angular frequency, 2π/T.")],
                     sub=sub, tags=tags + ["speed"],
-                    why=f"The maximum speed is Aω = A(2π/T) = ({amp})(2π)/{n_(period)} = {n_(vmax)}π cm/s.")
+                    why=f"The maximum speed is Aω = A(2π/T) = ({amp})(2π)/{n_(period)} = {u_(vmax, 'π cm/s')}.")
     right = rng.choice(lows)
     wrong = [(tt(t), "There the block is at its greatest positive position, so its acceleration is greatest in the −x direction.") for t in highs]
     wrong += [(tt(t), "There the block passes through equilibrium, where its acceleration is zero.") for t in zeros]
@@ -2398,13 +2404,13 @@ def pf_lab_period(rng, d):
         return askq(rng, fig, intro + "What is the slope of the best-fit line?", slope, "s²/m", _slope_wrong(slope, 0, Fraction(6, 5), ""),
                     sub=sub, tags=tags,
                     why=f"The line passes through (0, 0) and (1.2, {n_(top)}), so its slope is {n_(top)} s² ÷ 1.2 m = {n_(slope)} s²/m.")
-    gs = lambda v: f"g = {n_(v)}π² m/s²"
+    gs = lambda v: f"g = {u_(v, 'π² m/s²')}"
     return ask(rng, fig, intro + "What does the slope of the best-fit line equal, and what is the acceleration due to gravity g "
                                  "on this planet?", f"It equals 4π²/g, so {gs(g)}",
                [(f"It equals g/4π², so {gs(slope * 4)}", "T = 2π√(L/g) gives T² = (4π²/g)L, so the slope is 4π²/g."),
                 (f"It equals g/4π², so {gs(g)}", "T = 2π√(L/g) gives T² = (4π²/g)L, so the slope is 4π²/g."),
                 (f"It equals 4π²/g, so {gs(Fraction(slope, 4))}", "If the slope is 4π²/g, then g = 4π² ÷ slope."),
-                (f"It equals 2π/g, so g = {n_(Fraction(2, slope))}π m/s²", "Squaring T = 2π√(L/g) gives 4π²/g, not 2π/g."),
+                (f"It equals 2π/g, so g = {u_(Fraction(2, slope), 'π m/s²')}", "Squaring T = 2π√(L/g) gives 4π²/g, not 2π/g."),
                 (f"It equals 4π²/g, so {gs(g * 2)}", "If the slope is 4π²/g, then g = 4π² ÷ slope."),
                 (f"It equals 4π²/g, so {gs(g / 2)}", "If the slope is 4π²/g, then g = 4π² ÷ slope.")],
                sub=sub, tags=tags + ["slope"],

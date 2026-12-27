@@ -19,6 +19,7 @@ from fractions import Fraction
 
 from . import figures as G
 from .ap_core import Degenerate, by_rank, m, retrying, text
+from .util import factor
 
 TAGS = ["graph"]
 _PLAIN = re.compile(r"^[−-]?\d+(\.\d+)?$")
@@ -1597,7 +1598,7 @@ def gb_area_between(rng, d):
                    (val * Fraction(3, 2), "Evaluate the antiderivative at both crossing points."), (val / 4, "Recheck the arithmetic at the limits.")],
                   sub="area", tags=["integration", "area-between"], est=150,
                   why=f"The graphs cross at x = {n_(p)} and x = {n_(q)}, with {top} on top. The integral of {top}(x) − {bot}(x) = "
-                      f"{n_(abs(a)) if abs(a) != 1 else ''}(x − {par(p)})({n_(q)} − x) from {n_(p)} to {n_(q)} is {n_(abs(a))}·{n_(q - p)}³/6 = {n_(val)}.")
+                      f"{n_(abs(a)) if abs(a) != 1 else ''}{factor(-p)}({n_(q)} − x) from {n_(p)} to {n_(q)} is {f'{n_(abs(a))}·' if abs(a) != 1 else ''}{n_(q - p)}³/6 = {n_(val)}.")
 
 
 # --------------------------------------------------------------------------- slope fields
@@ -1928,7 +1929,7 @@ class PolarCurve:
         if self.kind == "circle":
             return f"r = {'−' if self.sign < 0 else ''}{self.a}{self.fn} θ"
         if self.kind == "rose":
-            return f"r = {self.a}{self.fn}({self.n}θ)"
+            return f"r = {self.a if self.a != 1 else ''}{self.fn}({self.n}θ)"
         return f"r = {self.a} {'+' if self.sign > 0 else '−'} {self.b if self.b != 1 else ''}{self.fn} θ"
 
     @property

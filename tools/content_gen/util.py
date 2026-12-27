@@ -124,11 +124,13 @@ def plugged(coeffs, x) -> str:
 _SINGULAR = {"people": "person", "feet": "foot", "children": "child", "bacteria": "bacterium", "mice": "mouse", "men": "man",
              "women": "woman", "loaves": "loaf", "halves": "half", "inches": "inch", "boxes": "box", "bunches": "bunch",
              "sandwiches": "sandwich", "classes": "class", "passes": "pass", "matches": "match", "tomatoes": "tomato",
-             "potatoes": "potato", "species": "species", "heads": "head"}
+             "potatoes": "potato", "species": "species", "heads": "head", "percentage points": "percentage point"}
 
 
 def one(unit) -> str:
     """The singular of a unit, first word only: 'liters per hour' -> 'liter per hour'."""
+    if unit in _SINGULAR:
+        return _SINGULAR[unit]
     word, space, rest = unit.partition(" ")
     if word in _SINGULAR:
         word = _SINGULAR[word]

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import random
 
-from .util import mc
+from .util import count, mc
 from .rw_gen import (NAMES, build, cap, conv_stem, dispatch, family, fill, low, pron, soft_low)
 
 _NAMES = NAMES
@@ -1287,7 +1287,7 @@ def qe_support_point(rng, difficulty):
     nxt = srt[1] if kind == "lowest" else srt[-2]
     correct_text = rng.choice([
         f"{tgt[0]} recorded {tgt[1]} {unit}, the {kind} value of any {label.lower()} in the table.",
-        f"At {tgt[1]} {unit}, {tgt[0]} was {abs(nxt[1] - tgt[1])} {_gap_unit(unit)} {'below' if kind == 'lowest' else 'above'} the next-{kind} {label.lower()}, {nxt[0]}.",
+        f"At {tgt[1]} {unit}, {tgt[0]} was {count(abs(nxt[1] - tgt[1]), _gap_unit(unit))} {'below' if kind == 'lowest' else 'above'} the next-{kind} {label.lower()}, {nxt[0]}.",
     ])
     correct = (correct_text, f"Correct. {tgt[0]}'s figure is the {kind} in the table, which is exactly what the claim needs.")
     ds = [(f"{mid[0]} recorded {mid[1]} {unit}, placing it near the middle of the {plural} shown.",
@@ -1853,18 +1853,18 @@ def qe_two_groups(rng, difficulty):
     claim = f"A researcher argues that {a} improved far more than {b} in {measure} between {y1} and {y2}."
     b_dir = "rose" if db > 0 else "fell"
     correct_text = rng.choice([
-        f"{a} rose by {da} {unit} while {b} {b_dir} by {abs(db)} {unit}.",
-        f"{_poss(a)} figure climbed {da} {unit}; {_poss(b)} {b_dir} {abs(db)} {unit}.",
-        f"From {y1} to {y2}, {a} gained {da} {unit} and {b} {b_dir} {abs(db)} {unit}.",
+        f"{a} rose by {da} {unit} while {b} {b_dir} by {count(abs(db), unit)}.",
+        f"{_poss(a)} figure climbed {da} {unit}; {_poss(b)} {b_dir} {count(abs(db), unit)}.",
+        f"From {y1} to {y2}, {a} gained {da} {unit} and {b} {b_dir} {count(abs(db), unit)}.",
     ])
     correct = (correct_text, "Correct. The changes are read directly from the two rows for each group.")
-    ds = [(f"{b} rose by {da} {unit} while {a} {b_dir} by {abs(db)} {unit}.", "This swaps the two groups."),
-          (f"{a} and {b} both rose by about {da} {unit}.", f"{b} changed by {db:+} {unit}, not {da}."),
+    ds = [(f"{b} rose by {da} {unit} while {a} {b_dir} by {count(abs(db), unit)}.", "This swaps the two groups."),
+          (f"{a} and {b} both rose by about {da} {unit}.", f"{b} changed by {'+' * (db > 0)}{count(db, unit)}, not {da}."),
           (f"In {y2}, {a} recorded {a2} {unit} and {b} recorded {b2} {unit}, so {b} improved more.",
            f"The {y2} values alone do not show change; {a} gained {da} and {b} {b_dir} by {abs(db)}.")]
     if difficulty == "hard":
         ds[1] = (f"{a} rose by {da} {unit} while {b} {b_dir} by {abs(db) + 3} {unit}.",
-                 f"{b} changed by {abs(db)} {unit}, not {abs(db) + 3}.")
+                 f"{b} changed by {count(abs(db), unit)}, not {abs(db) + 3}.")
     prompt = f"{claim}\n\n{rng.choice(_QE_STEMS)}"
     return _qe_mc(rng, prompt, correct, ds,
                   _qe_table(f"{cap(measure)} ({unit})", ["Year", a, b], rows),

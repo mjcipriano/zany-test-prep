@@ -321,9 +321,9 @@ class Check:
                 expect(abs(trend) < 0.2 and abs(bend) < 0.4 and min(n_pos, n_neg) >= 3, body, f"not clearly patternless: trend {trend:.2f}, bend {bend:.2f}")
             expect(right_of(body).startswith(want), body, f"residual plot: recomputed {want!r}")
             return
-        eq = re.search(rf"= ({NUM}) ([+−]) ({NUM})\(", prompt)
+        eq = re.search(rf"= ({NUM}) ([+−]) ({NUM})?\(", prompt)
         if eq:
-            b0, b1 = P._f(eq.group(1)), P._f(eq.group(3)) * (1 if eq.group(2) == "+" else -1)
+            b0, b1 = P._f(eq.group(1)), P._f(eq.group(3) or "1") * (1 if eq.group(2) == "+" else -1)
             at = grab(rf"equal to ({NUM})\?", prompt)
             e = float(y[list(x).index(at)])
             expect(abs(np.polyfit(x, y, 1)[0]) < 1e-9 and abs(y.mean()) < 1e-9, body, "these are not the residuals of a least-squares line")

@@ -7,6 +7,7 @@ import math
 from . import figures as F
 from .ap_core import Degenerate, dec, table
 from .ap_data import ask, both_ways, course
+from .util import count
 
 TAGS = ["biology"]
 
@@ -199,7 +200,7 @@ def enzyme_curves(rng, d):
     if (pa > pb) == (x == 1):                                   # then "has the higher peak" is true as well; make the peak a false lead
         raise Degenerate
     return _ask(rng, f"Equal amounts of the two enzymes are tested at {say(v)}. Which is more active?", right, wrong,
-                f"At {say(v)} the curves stand at about {dec(max(va, vb), 0)} and {dec(min(va, vb), 0)} units; Enzyme {x} is higher. The curves "
+                f"At {say(v)} the curves stand at about {dec(max(va, vb), 0)} and {count(round(min(va, vb)), 'units')}; Enzyme {x} is higher. The curves "
                 f"cross at about {say(round(cross, 1)) if what == 'pH' else say(cross)}.", stim)
 
 
