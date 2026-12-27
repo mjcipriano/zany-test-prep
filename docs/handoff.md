@@ -147,7 +147,7 @@ Everything new that states a fact is looked up first (rule in `CLAUDE.md`).
   ended in `| tail -40`, and GitHub's default shell returns the status of `tail`. Read the
   last line of the log, not only the tick.
 - `python3 tools/validate_content.py` (must report all 23 exams passing)
-- `python3 tools/audit/automated_checks.py --exam sat` and `--exam act`
+- `python3 tools/audit/automated_checks.py --strict` (every exam; also a CI step)
 - The Flutter SDK is not preinstalled in the cloud workspace but can be downloaded from
   `storage.googleapis.com` (see `CLAUDE.md`). Without it, write Dart to pass `dart format` the first time: anything that
   fits in 80 columns is joined onto one line; a collection literal that contains

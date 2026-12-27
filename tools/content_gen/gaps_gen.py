@@ -237,7 +237,8 @@ def si_margin(rng, d):
 
 def si_estimate(rng, d):
     """Estimate a population count from a sample."""
-    pop, poss, one = rng.choice(_POP)
+    # 600 to 20,000 members: too few for all the adults of a county or the drivers of a state
+    pop, poss, one = rng.choice([p for p in _POP if "county" not in p[0] and "state" not in p[0]])
     topic = rng.choice(_TOPIC)
     n = rng.choice([50, 80, 100, 120, 150, 200, 250])
     k = rng.choice([v for v in range(10, n - 9) if (v * 100) % n == 0 or d != "easy"])
@@ -343,38 +344,52 @@ def si_compare(rng, d):
     me = rng.randint(2, 5)
     topic = rng.choice(_TOPIC)
     if d == "easy":
-        n1, n2 = sorted(rng.sample([100, 200, 400, 800, 1600, 2500], 2))
+        n1, n2 = rng.sample([100, 200, 400, 800, 1600, 2500], 2)
+        big, small = ("A", "B") if n1 > n2 else ("B", "A")
+        right = f"Sample {big}'s, because it is larger"
+        same, none, less = "Sample size affects how close an estimate is likely to be.", "Random samples can estimate a population.", "Estimates from smaller samples vary more."
+        wrong = by_length(rng, right, [], [
+            ("Both are equally close", same, "both"), ("Both are equally close, because both samples are random", same, "both"),
+            ("Neither can be close", none, "neither"), ("Neither, because samples cannot estimate a population", none, "neither"),
+            (f"Sample {small}'s, as it is smaller", less, "small"), (f"Sample {small}'s, because a smaller sample is easier to check", less, "small"),
+            (f"Sample {small}'s, because it has fewer unusual people", less, "few")])
         return text(rng, f"Two random samples are taken from the same population to estimate the percentage who "
                          f"{topic}: Sample A has {n1} people and Sample B has {n2}. Which estimate is likely to be "
-                         f"closer to the true percentage?", "Sample B's, because it is larger",
-                    [("Sample A's, because it is smaller", "Smaller samples vary more."), ("Both are equally reliable", "Sample size affects reliability."),
-                     ("Neither, because samples cannot estimate a population", "Random samples can estimate a population."),
-                     ("Sample A's, because it was taken first", "The order of the samples does not matter.")],
+                         f"closer to the true percentage?", right, wrong,
                     sub="sample_estimates", tags=["inference", "sample-size"],
                     why="Larger random samples give estimates that vary less from the true value.")
     if d == "medium":
-        b = a + rng.choice([-1, 1]) * rng.randint(0, 2 * me - 1) if rng.random() < 0.5 else a + rng.choice([-1, 1]) * rng.randint(2 * me + 1, 2 * me + 8)
+        b = a + rng.choice([-1, 1]) * (rng.randint(1, 2 * me - 1) if rng.random() < 0.5 else rng.randint(2 * me + 1, 2 * me + 8))
         overlap = abs(a - b) <= 2 * me
-        right = ("The data do not show a clear difference between the two groups." if overlap else
-                 f"The percentage is likely higher in the group with {max(a, b)}%.")
+        top, low = (1, 2) if a > b else (2, 1)
+        unclear = "The data do not show a clear difference between the two groups."
+        right = unclear if overlap else f"The percentage is likely higher in the group with {max(a, b)}%."
+        ranges = "Compare the two plausible ranges: do they overlap?"
+        sure = "The ranges overlap, so the data do not settle which is higher." if overlap else "An estimate from a sample is never certain."
+        equal, lower, normal = "Estimates from samples are not exact.", "Check which estimate is larger.", "A margin of error is a normal feature of sampling."
+        gap = f"{abs(a - b)} point{'s' if abs(a - b) > 1 else ''}"
+        pool = [(f"Group {top} is certainly higher.", sure, "certain"), (f"The percentage is certainly higher in the group with {max(a, b)}%, by exactly {gap}.", sure, "certain"),
+                ("The two percentages are equal.", equal, "equal"), ("The two population percentages are exactly equal, because both samples were random.", equal, "equal"),
+                (f"Group {low} is likely higher.", lower, "lower"), (f"The percentage is likely higher in the group with {min(a, b)}%, once the margin of error is counted.", lower, "lower"),
+                ("The surveys were flawed.", normal, "flawed"), ("The margin of error shows that something was wrong with both of the surveys.", normal, "flawed")]
+        if not overlap:
+            pool += [("The data show no clear difference.", ranges, "unclear"), (unclear, ranges, "unclear")]
         return text(rng, f"In two random samples, {a}% of Group 1 and {b}% of Group 2 {topic}. Each estimate has a "
-                         f"margin of error of {me} percentage points. Which conclusion is best supported?", right,
-                    [("The data do not show a clear difference between the two groups." if not overlap else f"The percentage is certainly higher in the group with {max(a, b)}%.",
-                      "Compare the two plausible ranges: do they overlap?"),
-                     ("The two population percentages are exactly equal.", "Estimates from samples are not exact."),
-                     (f"The percentage is likely higher in the group with {min(a, b)}%.", "Check which estimate is larger."),
-                     ("The margin of error shows that the surveys were flawed.", "A margin of error is a normal feature of sampling.")],
+                         f"margin of error of {me} percentage points. Which conclusion is best supported?", right, by_length(rng, right, [], pool),
                     sub="margin_of_error", tags=["inference", "comparison"],
                     why=f"The plausible ranges are {a - me}%–{a + me}% and {b - me}%–{b + me}%, which "
                         f"{'overlap' if overlap else 'do not overlap'}.")
-    mean, sd = rng.randint(40, 90), rng.randint(3, 12)
+    mean = rng.randint(40, 90)
+    right = f"It is probably close to {mean} grams, but need not equal it."
+    exact, above, use, each = ("A sample mean estimates the population mean; it rarely equals it exactly.", "Nothing indicates that the sample mean is too low.",
+                               "A random sample does support an estimate.", "A mean does not describe each individual item.")
+    wrong = by_length(rng, right, [], [
+        (f"It is exactly {mean} grams.", exact, "exact"), (f"It is exactly {mean} grams, because the sample was chosen at random.", exact, "exact"),
+        (f"It must be greater than {mean} grams.", above, "above"), (f"It must be greater than {mean} grams, because the run has more items than the sample.", above, "above"),
+        ("Nothing can be said about it.", use, "nothing"), ("Nothing can be said about it unless every item in the run is weighed.", use, "nothing"),
+        (f"Every item has a mass of {mean} grams.", each, "every"), (f"Every item in the run has a mass of {mean} grams, the same as the sample mean.", each, "every")])
     return text(rng, f"A random sample of 400 items from a production run has a mean mass of {mean} grams. Which "
-                     f"statement about the mean mass of all items in the run is most appropriate?",
-                f"It is probably close to {mean} grams, but need not equal it.",
-                [(f"It is exactly {mean} grams.", "A sample mean estimates the population mean; it rarely equals it exactly."),
-                 (f"It must be greater than {mean} grams.", "Nothing indicates the sample mean is too low."),
-                 ("Nothing can be said about it.", "A random sample does support an estimate."),
-                 (f"Every item has a mass of {mean} grams.", "A mean does not describe each individual item.")],
+                     f"statement about the mean mass of all items in the run is most appropriate?", right, wrong,
                 sub="sample_estimates", tags=["inference", "mean"],
                 why="A statistic from a random sample is a reasonable estimate of the population value, with some uncertainty.")
 

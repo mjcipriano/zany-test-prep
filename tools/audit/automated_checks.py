@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Deterministic answer-key checks over every question in the shipped bundles.
+"""Deterministic answer-key checks over every question in the shipped bundles, and
+over the arithmetic in the teaching screens and the free-response tasks.
 
 Usage (from the repo root)::
 
@@ -34,6 +35,10 @@ Checks (each question gets every check that applies to it):
                     question with several right answers accepts all of them.
 ``dup_distractors`` (warning only) two wrong choices with the same value.
 
+Teaching screens and free-response tasks (their prompts, model answers, rubric rows and
+tips) are read by tools/audit/prose.py, reported under their own heading, and count in
+``--strict`` like a question.
+
 The report counts, for each exam, the signs of equality the texts hold and the
 claims that could be worked out, so that a check that goes blind shows.
 
@@ -55,10 +60,10 @@ from typing import Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from audit import claims, solvers  # type: ignore  # noqa: E402
+    from audit import claims, prose, solvers  # type: ignore  # noqa: E402
     from audit.expr import ExprError, holds, num_equal, parse_number  # type: ignore  # noqa: E402
 else:
-    from . import claims, solvers
+    from . import claims, prose, solvers
     from .expr import ExprError, holds, num_equal, parse_number
 import exam_files  # noqa: E402
 
@@ -274,8 +279,15 @@ def work(q: dict) -> Work:
 
 
 def arith_claims(text: str) -> List[Tuple[str, str]]:
-    """Pure-arithmetic ``lhs = rhs`` pairs stated in prose (no variables)."""
-    return [(c.lhs, c.rhs) for c in claims.read_claims(text)[0] if claims.plain(c)]
+    """Pure-arithmetic ``lhs = rhs`` pairs stated in prose (no variables), written so
+    that :func:`expr.evaluate` reads them: no thousands commas, no unit at the end,
+    "of" as ×. A sum with units inside it is left out."""
+    def bare(side: str) -> str:
+        side = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", side)
+        side = re.sub(r"(?<=[%)\d])\s+of\s+", " × ", side)
+        return re.sub(r"(?<=[\d)%²³]) *[A-Za-zµ°][^=]*$", "", side)
+    pairs = [(bare(c.lhs), bare(c.rhs)) for c in claims.read_claims(text)[0] if claims.plain(c)]
+    return [p for p in pairs if not re.search(r"[A-Za-zµ°±]", p[0] + p[1])]
 
 
 def check_arithmetic(q: dict):
@@ -551,8 +563,13 @@ def enabled_exams(bundle_dir: Path = BUNDLE_DIR) -> Tuple[str, ...]:
     return tuple(json.loads((bundle_dir / "exams.json").read_text(encoding="utf-8"))["enabled"])
 
 
+def load_bundle(exam: str, bundle_dir: Path = BUNDLE_DIR) -> dict:
+    """Everything the app ships for an exam."""
+    return exam_files.load(exam, bundle_dir)
+
+
 def load_questions(exam: str, bundle_dir: Path = BUNDLE_DIR) -> List[dict]:
-    return exam_files.load(exam, bundle_dir)["questions"]
+    return load_bundle(exam, bundle_dir)["questions"]
 
 
 COUNTS = ("questions", "failed", "signs", "claims", "equations", "resolved")
@@ -600,8 +617,11 @@ def _audit_exam(exam: str, questions: Sequence[dict], examples: int) -> Tuple[Di
 
 
 def _audit_part(exam: str, bundle_dir: Path, examples: int, part: int, parts: int):
-    """One process's share: every ``parts``-th question of an exam."""
-    return (exam, *_audit_exam(exam, load_questions(exam, bundle_dir)[part::parts], examples))
+    """One process's share: every ``parts``-th question of an exam. The first share has
+    the teaching screens and the tasks as well."""
+    bundle = load_bundle(exam, bundle_dir)
+    return (exam, *_audit_exam(exam, bundle["questions"][part::parts], examples),
+            None if part else prose.audit(bundle))
 
 
 # Bundles are split into shares of about this size, so that the SAT does not keep
@@ -614,11 +634,11 @@ def audit(exams: Optional[Sequence[str]] = None, bundle_dir: Path = BUNDLE_DIR, 
     """The report on ``exams`` (default: every enabled one), on ``jobs`` processes."""
     exams = tuple(exams) if exams else enabled_exams(bundle_dir)
     given = questions_by_exam or {}
-    results = [(e, *_audit_exam(e, given[e], examples)) for e in exams if e in given]
+    results = [(e, *_audit_exam(e, given[e], examples), None) for e in exams if e in given]
     shares = []
     for e in exams:
         if e not in given:
-            size = sum(p.stat().st_size for p in exam_files.paths(e, bundle_dir))
+            size = sum(p.stat().st_size for p in bundle_dir.glob(f"{e}.*.json"))
             parts = 1 if jobs <= 1 else max(1, min(2 * jobs, round(size / _SHARE_BYTES)))
             shares += [(size / parts, (e, bundle_dir, examples, k, parts)) for k in range(parts)]
     shares.sort(key=lambda s: -s[0])          # the largest first
@@ -631,7 +651,10 @@ def audit(exams: Optional[Sequence[str]] = None, bundle_dir: Path = BUNDLE_DIR, 
     fams: Dict[Tuple[str, str], dict] = {}
     by_exam = {e: dict.fromkeys(COUNTS, 0) for e in exams}
     totals = {c: {"applied": 0, "failed": 0} for c in CHECKS}
-    for exam, part_fams, counts in results:
+    texts: Dict[str, dict] = {}
+    for exam, part_fams, counts, part_texts in results:
+        if part_texts is not None:
+            texts[exam] = part_texts
         for k, n in counts.items():
             by_exam[exam][k] += n
         for name, f in part_fams.items():
@@ -655,7 +678,23 @@ def audit(exams: Optional[Sequence[str]] = None, bundle_dir: Path = BUNDLE_DIR, 
         "exams": by_exam,
         "checks": totals,
         "families": fam_list,
+        "texts": {e: texts[e] for e in exams if e in texts},
+        "failed_texts": sum(t["failed"] for kinds in texts.values() for t in kinds.values()),
     }
+
+
+def _format_texts(rep: dict) -> List[str]:
+    """Teaching screens and free-response tasks."""
+    lines = ["", f"Teaching screens and free-response tasks: {rep['failed_texts']} claims fail.",
+             f"  {'exam':<11}{'':<8}" + "".join(f"{c:>10}" for c in prose.COUNTS)]
+    for e, kinds in rep["texts"].items():
+        for kind, t in kinds.items():
+            if t["texts"]:
+                lines.append(f"  {e:<11}{kind:<8}" + "".join(f"{t[c]:>10}" for c in prose.COUNTS))
+    for kinds in rep["texts"].values():
+        for t in kinds.values():
+            lines += [f"      [text] {f['where']}: {f['message']}" for f in t["failures"]]
+    return lines
 
 
 def format_report(rep: dict, show_all: bool = False) -> str:
@@ -673,6 +712,8 @@ def format_report(rep: dict, show_all: bool = False) -> str:
         lines.append(f"  {f['exam']}:{f['family']}  checked {f['checked']}, failed {f['failed']}")
         for ex in f["examples"]:
             lines.append(f"      [{ex['check']}] {ex['question_id']}: {ex['message']}")
+    if rep["texts"]:
+        lines += _format_texts(rep)
     warned = [f for f in rep["families"] if f["warnings"]]
     lines += ["", f"Families with warnings: {len(warned)}"]
     for f in sorted(warned, key=lambda f: -f["warnings"]):
@@ -702,7 +743,8 @@ def main(argv=None) -> int:
     print(format_report(rep, args.all))
     if args.json:
         args.json.write_text(json.dumps(rep, indent=1), encoding="utf-8")
-    return 1 if args.strict and (rep["failed_questions"] or not rep["questions"]) else 0
+    failed = rep["failed_questions"] or rep["failed_texts"] or not rep["questions"]
+    return 1 if args.strict and failed else 0
 
 
 if __name__ == "__main__":

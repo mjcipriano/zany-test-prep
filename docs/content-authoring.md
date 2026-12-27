@@ -114,7 +114,8 @@ The full list of rules and the checklist to run is in [question-rules.md](questi
 `python tools/audit/automated_checks.py --strict` reads the built bundles of every enabled
 exam and works out again what can be worked out: the key from the stem, each equality an
 explanation or a rationale states, and each equation it solves (`tools/audit/claims.py` lists
-the notation it reads). It is a CI gate. An alarm is an error in the question until shown
+the notation it reads). The teaching screens and the free-response tasks are read the same way
+(`tools/audit/prose.py`). It is a CI gate. An alarm is an error in the question until shown
 otherwise; if the text is right and the notation is new, teach the reader that notation and
 add the form, with a wrong figure in it, to `tools/tests/test_audit_claims.py`. The table it
 prints counts the equality signs and the claims it could check: a fall means it has gone blind.

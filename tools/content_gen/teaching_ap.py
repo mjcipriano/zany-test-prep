@@ -299,7 +299,7 @@ TEACHING_AP = {
          "Radical: isolate the radical, square both sides, then check each candidate.",
          "Line and parabola: set the expressions equal and solve the quadratic.",
          "One intersection point means the discriminant is zero."],
-        "√(x + 3) = x − 3: squaring gives x² − 7x + 6 = 0, so x = 1 or 6. Only x = 6 checks (x = 1 gives 2 = −2).",
+        "√(x + 3) = x − 3: squaring gives x² − 7x + 6 = 0, so x = 1 or 6. Only x = 6 checks: at x = 1 the left side is 2 and the right side is −2.",
         ("Equivalent rational expressions", "Factor before canceling: (x² − 9)/(x − 3) = x + 3. To add fractions, use a "
          "common denominator: 1/(x + 1) + 1/(x + 2) = (2x + 3)/((x + 1)(x + 2)).",
          ["Cancel factors, never terms.", "Common denominator before adding."]),
@@ -1109,7 +1109,7 @@ TEACHING_AP = {
          "A temperature rise in the calorimeter means the reaction released heat (ΔH < 0).",
          "During melting or boiling the temperature stays constant.",
          "Keep units consistent: joules and kilojoules, grams and moles."],
-        "Melting 2.0 mol of ice takes (2.0)(6.0) = 12 kJ; warming the 36 g of water by 10°C takes (36)(4.2)(10) = 1.5 kJ more."),
+        "Melting 2.0 mol of ice takes (2.0)(6.0) = 12 kJ; warming the 36 g of water by 10°C takes (36)(4.2)(10) = 1,512 J, or about 1.5 kJ more."),
     "equilibrium_shifts": card(
         "Le Châtelier's Principle & Solubility",
         "A system at equilibrium shifts to partly undo a disturbance. For slightly soluble salts, the equilibrium "
