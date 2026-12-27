@@ -3,10 +3,11 @@
 ``SHEETS`` holds the sheets and ``EXAMS`` says which exam has which, and which exams give
 nothing. ``tools/make_reference.py`` writes both to ``content/reference/``.
 
-Every section carries ``verified``: True once its rows have been read against the exam
-owner's own page, False while they rest on search results. Nothing unverified may ship;
-``test_reference_sheets.py`` says how that is enforced. Sources and open questions are in
-``docs/fact-checks/v320-refsheets.md``.
+The sheets hold what the exam's own sheet holds and nothing more; the few additions say so.
+Every section carries ``verified``: True means that each row was read against the exam owner's
+own page (27 December 2026). Pass ``verified=False`` to ``section`` for anything new until that is
+done: ``test_reference_sheets.py`` lets nothing unverified through. Editions, dates and the
+differences found are in ``docs/fact-checks/v320-refsheets.md``.
 
 Formulas use a small markup, drawn by ``lib/features/reference/formula_text.dart``:
 ``x_1`` ``x_{12}`` ``x^2`` ``x^{ab}`` ``\\frac{a}{b}`` ``\\sqrt{a}`` ``\\paren{a}``
@@ -46,9 +47,12 @@ def code(label: str, listing: str, text: str) -> dict:
     return {"type": "code", "label": label, "code": listing, "text": text}
 
 
-def table(headers: list[str], rows: list[list[str]], caption: str = "", note: str = "") -> dict:
+def table(headers: list[str], rows: list[list[str]], caption: str = "", note: str = "",
+          typed: bool = False) -> dict:
+    """With `typed`, the last column is what to type on a keyboard: shown as it is, not as markup."""
     return {"type": "table", "headers": headers, "rows": rows,
-            **({"caption": caption} if caption else {}), **({"note": note} if note else {})}
+            **({"caption": caption} if caption else {}), **({"note": note} if note else {}),
+            **({"typed": True} if typed else {})}
 
 
 def symbols(*rows: tuple[str, str]) -> dict:
@@ -56,9 +60,16 @@ def symbols(*rows: tuple[str, str]) -> dict:
 
 
 def section(sid: str, title: str, *items: dict, intro: str = "", sources: list[str],
-            verified: bool = False) -> dict:
+            verified: bool = True) -> dict:
     return {"id": sid, "title": title, "verified": verified, "sources": sources,
             **({"intro": intro} if intro else {}), "items": list(items)}
+
+
+def units(which: str) -> dict:
+    """Unit symbols: 'hertz Hz, joule J'."""
+    return table(["Unit", "Symbol"],
+                 [[t.replace("_", " ") for t in u.strip().rsplit(" ", 1)] for u in which.split(",")],
+                 caption="Unit symbols")
 
 
 PREFIXES = {"T": ("tera", 12), "G": ("giga", 9), "M": ("mega", 6), "k": ("kilo", 3),
@@ -74,7 +85,9 @@ def prefixes(which: str) -> dict:
 
 # SAT Suite Math ---------------------------------------------------------------------
 
-_SAT = [SAT_DIRECTIONS, "https://satsuite.collegeboard.org/media/pdf/psat-8-9-practice-test-3.pdf"]
+PSAT_DIRECTIONS = "https://satsuite.collegeboard.org/media/pdf/english-pn-test-directions-bb.pdf"
+PSAT89_TEST = "https://satsuite.collegeboard.org/media/pdf/psat-8-9-practice-test-3.pdf"
+_SAT = [SAT_DIRECTIONS, PSAT_DIRECTIONS, PSAT89_TEST]
 
 MATH = {
     "id": "satmath",
@@ -114,25 +127,23 @@ MATH = {
 # AP Statistics ----------------------------------------------------------------------
 
 _STAT = [AP + "ap-statistics-formula-tables-sheet.pdf"]
-_STAT_24 = _STAT + [AP + "ap24-frq-statistics.pdf"]
 
 STATS = {
     "id": "apstats",
     "title": "Statistics reference",
-    "about": "The AP Statistics Exam gives formulas and tables for both sections. The order and "
+    "about": "The AP Statistics Exam gives these formulas and tables for both sections. The order and "
              "labels here are our own, and the table values were computed for this app.",
     "sections": [
         section(
             "data", "Describing data",
             f("Mean of a sample", "\\bar{x} = \\frac{1}{n}Σx_i = \\frac{Σx_i}{n}"),
-            f("Standard deviation of a sample", "s_x = \\sqrt{\\frac{1}{n − 1}Σ(x_i − \\bar{x})^2}"),
-            f("Regression line", "\\hat{y} = a + bx", ("through the means", "\\bar{y} = a + b\\bar{x}")),
-            f("Correlation", "r = \\frac{1}{n − 1}Σ\\paren{\\frac{x_i − \\bar{x}}{s_x}}"
-                             "\\paren{\\frac{y_i − \\bar{y}}{s_y}}"),
-            f("Slope from the correlation", "b = r\\frac{s_y}{s_x}"),
+            f("Standard deviation of a sample",
+              "s = \\sqrt{\\frac{1}{n − 1}Σ(x_i − \\bar{x})^2} = "
+              "\\sqrt{\\frac{Σ(x_i − \\bar{x})^2}{n − 1}}"),
+            f("Regression line", "\\hat{y} = a + bx"),
             symbols(("n", "how many values"), ("x_i", "each value in turn"),
                     ("\\hat{y}", "value the line predicts"), ("a", "intercept"), ("b", "slope")),
-            sources=_STAT_24),
+            sources=_STAT),
         section(
             "chance", "Probability",
             f("A or B", "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"),
@@ -141,43 +152,42 @@ STATS = {
               ("mean", "μ_X = E(X) = Σx_i·P(x_i)"),
               ("standard deviation", "σ_X = \\sqrt{Σ(x_i − μ_X)^2·P(x_i)}")),
             f("Binomial: n trials, chance p each",
-              ("exactly x successes", "P(X = x) = \\choose{n}{x}p^x(1 − p)^{n − x}"),
+              ("exactly x successes, for x from 0 to n", "P(X = x) = \\choose{n}{x}p^x(1 − p)^{n − x}"),
               ("mean", "μ_X = np"),
               ("standard deviation", "σ_X = \\sqrt{np(1 − p)}")),
-            sources=_STAT_24),
+            sources=_STAT),
         section(
             "inference", "Inference",
-            f("Test statistic", "\\frac{statistic − parameter}{standard error of the statistic}"),
+            f("Standardized test statistic",
+              "\\frac{statistic − parameter}{standard error of the statistic}"),
             f("Confidence interval",
               "statistic ± (critical value) × (standard error of the statistic)"),
             f("Chi-square statistic", "χ^2 = Σ\\frac{(observed − expected)^2}{expected}",
-              note="Add over every cell. Use counts, not percents."),
-            fact("If you know the standard deviation of the statistic, use it in place of the "
-                 "standard error."),
-            sources=_STAT_24),
+              note="Both are counts. Add over every cell."),
+            sources=_STAT),
         section(
             "sampling", "Sampling distributions",
             f("One proportion, \\hat{p}",
               ("mean", "μ_{\\hat{p}} = p"),
               ("standard deviation", "σ_{\\hat{p}} = \\sqrt{\\frac{p(1 − p)}{n}}"),
-              ("standard error", "s_{\\hat{p}} = \\sqrt{\\frac{\\hat{p}(1 − \\hat{p})}{n}}")),
+              ("standard error", "SE_{\\hat{p}} = \\sqrt{\\frac{\\hat{p}(1 − \\hat{p})}{n}}")),
             f("Two proportions, \\hat{p}_1 − \\hat{p}_2",
               ("mean", "p_1 − p_2"),
               ("standard deviation", "\\sqrt{\\frac{p_1(1 − p_1)}{n_1} + \\frac{p_2(1 − p_2)}{n_2}}"),
               ("standard error", "\\sqrt{\\frac{\\hat{p}_1(1 − \\hat{p}_1)}{n_1} + "
                                  "\\frac{\\hat{p}_2(1 − \\hat{p}_2)}{n_2}}"),
-              ("standard error if p_1 = p_2",
-               "\\sqrt{\\hat{p}_c(1 − \\hat{p}_c)\\paren{\\frac{1}{n_1} + \\frac{1}{n_2}}}"),
-              ("combined proportion", "\\hat{p}_c = \\frac{n_1\\hat{p}_1 + n_2\\hat{p}_2}{n_1 + n_2}")),
+              ("standard error if p_1 = p_2 is assumed",
+               "\\sqrt{\\hat{p}_c(1 − \\hat{p}_c)}\\sqrt{\\frac{1}{n_1} + \\frac{1}{n_2}}"),
+              ("where", "\\hat{p}_c = \\frac{n_1\\hat{p}_1 + n_2\\hat{p}_2}{n_1 + n_2}")),
             f("One mean, \\bar{x}",
               ("mean", "μ_{\\bar{x}} = μ"),
               ("standard deviation", "σ_{\\bar{x}} = \\frac{σ}{\\sqrt{n}}"),
-              ("standard error", "s_{\\bar{x}} = \\frac{s}{\\sqrt{n}}")),
+              ("standard error", "SE_{\\bar{x}} = \\frac{s}{\\sqrt{n}}")),
             f("Two means, \\bar{x}_1 − \\bar{x}_2",
               ("mean", "μ_1 − μ_2"),
               ("standard deviation", "\\sqrt{\\frac{σ_1^2}{n_1} + \\frac{σ_2^2}{n_2}}"),
               ("standard error", "\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}")),
-            sources=_STAT_24),
+            sources=_STAT),
         section("z", "z table", z_grid(), sources=_STAT,
                 intro="Area under the standard normal curve to the left of z. The row gives z to "
                       "one decimal place, the column the next digit."),
@@ -186,97 +196,143 @@ STATS = {
                       "confidence level between −t and t."),
         section("chi", "Chi-square table", chi_grid(), sources=_STAT,
                 intro="The value of χ^2 with the area at the top of the column to its right."),
+        section(
+            "typing", "Typing answers",
+            table(["To write", "Type"],
+                  [["μ", "mu"], ["σ", "sigma"], ["α, β", "alpha, beta"], ["\\bar{x}", "x-bar"],
+                   ["\\hat{p}", "p-hat"], ["\\hat{p}_1", "p-hat_1 or p-hat sub 1"],
+                   ["μ_A", "mu_A or mu sub A"], ["r^2", "r^2 or r-squared"],
+                   ["Q3", "Q3, Q_3 or Q sub 3"], ["H_0", "H_0 or null hypothesis"],
+                   ["H_a", "H_a or alternative hypothesis"]],
+                  caption="Letters and symbols", typed=True),
+            table(["To write", "Type"],
+                  [["±", "+/-"], ["≤", "<="], ["≥", ">="], ["≠", "!= or <> or =/= or not equal"],
+                   ["\\paren{\\frac{2}{3}}^4", "(2/3)^4"], ["\\frac{8}{\\sqrt{50}}", "8/sqrt(50)"],
+                   ["0.6^{5 − 1}(0.4)", "(0.6)^(5-1)*(0.4)"], ["°C", "degrees C"],
+                   ["(3.1, 4.7)", "(3.1, 4.7) or 3.1 to 4.7"],
+                   ["0.42 ± 1.96\\sqrt{\\frac{0.42(0.58)}{150}}", "0.42+/-1.96(sqrt((0.42)(0.58)/150))"]],
+                  caption="Math", typed=True),
+            intro="Free-response answers are typed in Bluebook. Its toolbar has raised and lowered "
+                  "text, Greek letters and math signs. Typing them out like this counts too.",
+            sources=_STAT),
     ],
 }
 
 # AP Physics 1 -----------------------------------------------------------------------
 
 _PHYS = [AP + "ap-physics-1-equations-sheet.pdf"]
-_PHYS_20 = _PHYS + [AP + "physics-1-equations-sheet-2020_1.pdf"]
-_PHYS_CED = _PHYS_20 + [AP + "ap-physics-1-course-and-exam-description.pdf"]
 
 PHYSICS = {
     "id": "apphysics1",
     "title": "Physics 1 reference",
-    "about": "The AP Physics 1 Exam gives a table of constants and equations for both sections. The "
-             "order and labels here are our own.",
+    "about": "The AP Physics 1 Exam gives these constants and equations for both sections. The order "
+             "and labels here are our own.",
     "sections": [
         section(
             "constants", "Constants and units",
             table(["Constant", "Value"],
-                  [["Gravity near Earth’s surface, g", "about 10 m/s^2"],
+                  [["Acceleration due to gravity at Earth’s surface, g", "9.8 m/s^2"],
+                   ["Gravitational field strength at Earth’s surface, g", "9.8 N/kg"],
                    ["Gravitational constant, G", "6.67 × 10^{−11} m^3/(kg·s^2)"],
-                   ["Pressure of 1 atmosphere", "1.0 × 10^5 N/m^2 = 1.0 × 10^5 Pa"]],
-                  note="Answers that use 9.8 or 9.81 m/s^2 for g are accepted too."),
-            prefixes("TGMkcmμ"),
-            sources=_PHYS_CED + [AP + "ap24-frq-physics-2.pdf"]),
+                   ["G in other units", "6.67 × 10^{−11} N·m^2/kg^2"],
+                   ["1 atmosphere of pressure, 1 atm", "1.0 × 10^5 N/m^2 = 1.0 × 10^5 Pa"]]),
+            fact("Unless a question says otherwise, the frame of reference is inertial, air resistance "
+                 "is too small to matter, springs, strings and fluids are ideal, and pipes are full."),
+            units("hertz Hz, joule J, kilogram kg, meter m, newton N, pascal Pa, second s, watt W"),
+            prefixes("TGMkcmμnp"),
+            sources=_PHYS),
         section(
             "motion", "Motion and force",
             f("Speed at a steady acceleration", "v_x = v_{x0} + a_xt"),
             f("Position at a steady acceleration", "x = x_0 + v_{x0}t + \\frac{1}{2}a_xt^2"),
             f("Speed from distance", "v_x^2 = v_{x0}^2 + 2a_x(x − x_0)"),
-            f("Newton’s second law", "\\vec{a} = \\frac{Σ\\vec{F}}{m} = \\frac{\\vec{F}_{net}}{m}"),
-            f("Friction", "|\\vec{F}_f| ≤ μ|\\vec{F}_n|"),
+            f("Center of mass", "\\vec{x}_{cm} = \\frac{Σm_i\\vec{x}_i}{Σm_i}"),
+            f("Newton’s second law",
+              "\\vec{a}_{sys} = \\frac{Σ\\vec{F}}{m_{sys}} = \\frac{\\vec{F}_{net}}{m_{sys}}"),
+            f("Pull between two masses",
+              ("", "|\\vec{F}_g| = G\\frac{m_1m_2}{r^2}",
+               "The size of F sub g equals G times m sub 1 m sub 2 over r squared")),
+            f("Friction",
+              ("", "|\\vec{F}_f| ≤ |μ\\vec{F}_N|",
+               "The size of F sub f is at most the size of mu times F sub N")),
+            f("Spring force", "\\vec{F}_s = −kΔ\\vec{x}"),
             f("Moving in a circle", "a_c = \\frac{v^2}{r}"),
-            f("Pull between two masses", "|\\vec{F}_g| = G\\frac{m_1m_2}{r^2}"),
-            f("Gravitational field", "\\vec{g} = \\frac{\\vec{F}_g}{m}"),
-            f("Spring force", "|\\vec{F}_s| = k|\\vec{x}|"),
-            symbols(("x", "position"), ("v", "speed or velocity"), ("a", "acceleration"),
-                    ("t", "time"), ("F", "force"), ("μ", "coefficient of friction"),
+            symbols(("x", "position"), ("v", "velocity or speed"), ("a", "acceleration"),
+                    ("t", "time"), ("m", "mass"), ("F", "force"), ("μ", "coefficient of friction"),
                     ("k", "spring constant"), ("r", "radius or distance")),
-            sources=_PHYS_20),
+            sources=_PHYS),
         section(
             "energy", "Energy and momentum",
             f("Kinetic energy", "K = \\frac{1}{2}mv^2"),
-            f("Work by a steady force", "ΔE = W = F_∥d = Fd cos θ"),
-            f("Average power", "P = \\frac{ΔE}{Δt}"),
+            f("Work by a steady force", "W = F_∥d = Fd cos θ"),
+            f("Work and kinetic energy", "ΔK = ΣW_i = ΣF_{∥,i}d_i"),
+            f("Energy in a spring", "U_s = \\frac{1}{2}k(Δx)^2"),
+            f("Gravitational energy of two masses", "U_G = −\\frac{Gm_1m_2}{r}"),
             f("Gravitational energy near Earth", "ΔU_g = mgΔy"),
-            f("Gravitational energy of two masses", "U_G = −G\\frac{m_1m_2}{r}"),
-            f("Energy in a spring", "U_s = \\frac{1}{2}kx^2"),
+            f("Power",
+              ("average", "P_{avg} = \\frac{W}{Δt} = \\frac{ΔE}{Δt}"),
+              ("at one moment", "P_{inst} = F_∥v = Fv cos θ")),
             f("Momentum", "\\vec{p} = m\\vec{v}"),
-            f("Impulse", "Δ\\vec{p} = \\vec{F}_{avg}Δt"),
-            sources=_PHYS_CED),
+            f("Net force and momentum",
+              "\\vec{F}_{net} = \\frac{Δ\\vec{p}}{Δt} = m\\frac{Δ\\vec{v}}{Δt} = m\\vec{a}"),
+            f("Impulse", "\\vec{J} = \\vec{F}_{avg}Δt = Δ\\vec{p}"),
+            f("Velocity of the center of mass",
+              "\\vec{v}_{cm} = \\frac{Σ\\vec{p}_i}{Σm_i} = \\frac{Σm_i\\vec{v}_i}{Σm_i}"),
+            symbols(("K", "kinetic energy"), ("U", "potential energy"), ("E", "energy"),
+                    ("W", "work"), ("P", "power"), ("d", "distance"), ("y", "vertical position"),
+                    ("p", "momentum"), ("J", "impulse")),
+            sources=_PHYS),
         section(
             "rotation", "Rotation",
             f("Angular speed at a steady acceleration", "ω = ω_0 + αt"),
             f("Angle at a steady acceleration", "θ = θ_0 + ω_0t + \\frac{1}{2}αt^2"),
+            f("Angular speed from angle", "ω^2 = ω_0^2 + 2α(θ − θ_0)"),
+            f("A point at distance r from the axis", ("speed", "v = rω"),
+              ("acceleration along the circle", "a_T = rα")),
             f("Torque", "τ = r_⊥F = rF sin θ"),
-            f("Torque and angular acceleration", "α = \\frac{Στ}{I}"),
-            f("Rotational inertia of a point mass", "I = mr^2"),
+            f("Rotational inertia", "I = Σm_ir_i^2",
+              ("about a parallel axis a distance d away", "I′ = I_{cm} + Md^2")),
+            f("Torque and angular acceleration",
+              "α_{sys} = \\frac{Στ}{I_{sys}} = \\frac{τ_{net}}{I_{sys}}"),
             f("Rotational kinetic energy", "K = \\frac{1}{2}Iω^2"),
-            f("Angular momentum", "L = Iω", "ΔL = τΔt"),
-            f("Arc length", "Δs = rΔθ"),
-            symbols(("θ", "angle"), ("ω", "angular speed"), ("α", "angular acceleration"),
-                    ("τ", "torque"), ("I", "rotational inertia"), ("L", "angular momentum")),
-            sources=_PHYS_CED),
+            f("Work by a torque", "W = τΔθ"),
+            f("Angular momentum", ("of a turning object", "L = Iω"),
+              ("of a moving point mass", "L = rmv sin θ"), ("change", "ΔL = τΔt")),
+            f("Rolling without slipping", "Δx_{cm} = rΔθ"),
+            symbols(("θ", "angle or angular position"), ("ω", "angular speed"),
+                    ("α", "angular acceleration"), ("τ", "torque"), ("I", "rotational inertia"),
+                    ("L", "angular momentum"), ("M", "mass")),
+            sources=_PHYS),
         section(
             "waves", "Oscillation",
-            f("Period and frequency", "T = \\frac{2π}{ω} = \\frac{1}{f}"),
+            f("Period and frequency", "T = \\frac{1}{f}"),
             f("Mass on a spring", "T_s = 2π\\sqrt{\\frac{m}{k}}"),
             f("Pendulum, small swings", "T_p = 2π\\sqrt{\\frac{ℓ}{g}}"),
-            f("Position over time", "x = A cos(2πft)"),
+            f("Position over time", ("starting at the far end", "x = A cos(2πft)"),
+              ("starting in the middle", "x = A sin(2πft)")),
             symbols(("T", "period"), ("f", "frequency"), ("A", "amplitude"), ("ℓ", "length")),
-            sources=_PHYS_20),
+            sources=_PHYS),
         section(
             "fluids", "Fluids",
             f("Density", "ρ = \\frac{m}{V}"),
-            f("Pressure at depth h", "P = P_0 + ρgh"),
+            f("Pressure", "P = \\frac{F_⊥}{A}"),
+            f("Pressure at depth h", "P = P_0 + ρgh", ("from the fluid alone", "P_{gauge} = ρgh")),
             f("Buoyant force", "F_b = ρVg"),
             f("Flow through a pipe", "A_1v_1 = A_2v_2"),
             f("Bernoulli’s equation",
               "P_1 + ρgy_1 + \\frac{1}{2}ρv_1^2 = P_2 + ρgy_2 + \\frac{1}{2}ρv_2^2"),
-            fact("Unless a question says otherwise, treat fluids as ideal and pipes as full."),
             symbols(("ρ", "density"), ("P", "pressure"), ("P_0", "pressure at the surface"),
-                    ("V", "volume"), ("A", "area"), ("y", "height")),
-            sources=_PHYS_CED),
+                    ("V", "volume"), ("A", "area"), ("h", "height"), ("y", "vertical position")),
+            sources=_PHYS),
         section(
             "geometry", "Geometry and trig",
-            shape("rectangle", "Rectangle", ("area", "A = ℓw")),
+            shape("rectangle_bh", "Rectangle", ("area", "A = bh")),
             shape("triangle", "Triangle", ("area", "A = \\frac{1}{2}bh")),
             shape("circle", "Circle", ("area", "A = πr^2"), ("distance around", "C = 2πr")),
+            shape("arc", "Arc of a circle", ("arc length", "s = rθ")),
             shape("box", "Rectangular box", ("volume", "V = ℓwh")),
-            shape("cylinder", "Cylinder", ("volume", "V = πr^2h"),
-                  ("surface area", "S = 2πrh + 2πr^2")),
+            shape("cylinder_long", "Cylinder", ("volume", "V = πr^2ℓ"),
+                  ("surface area", "S = 2πrℓ + 2πr^2")),
             shape("sphere", "Sphere", ("volume", "V = \\frac{4}{3}πr^3"), ("surface area", "S = 4πr^2")),
             shape("right_triangle_angle", "Right triangle", "c^2 = a^2 + b^2",
                   "sin θ = \\frac{a}{c}", "cos θ = \\frac{b}{c}", "tan θ = \\frac{a}{b}"),
@@ -288,15 +344,16 @@ PHYSICS = {
                    ["53°", "\\frac{4}{5}", "\\frac{3}{5}", "\\frac{4}{3}"],
                    ["60°", "\\frac{\\sqrt{3}}{2}", "\\frac{1}{2}", "\\sqrt{3}"],
                    ["90°", "1", "0", "undefined"]],
-                  caption="Common angles", note="The values for 37° and 53° are rounded."),
-            sources=_PHYS_20),
+                  caption="Common angles",
+                  note="The values for 37° and 53° are rounded. The exam’s sheet prints ∞ for tan 90°."),
+            sources=_PHYS),
     ],
 }
 
 # AP Chemistry -----------------------------------------------------------------------
 
 _CHEM = [AP + "ap-chemistry-equations-sheet.pdf"]
-_CHEM_24 = _CHEM + [AP + "ap24-frq-chemistry.pdf", AP + "chemistry-equations-sheet-2020.pdf"]
+_CHEM_CED = [AP + "ap-chemistry-course-and-exam-description.pdf"]  # Appendix 1: the periodic table
 
 
 def elements() -> dict:
@@ -313,92 +370,108 @@ def elements() -> dict:
 CHEM = {
     "id": "apchem",
     "title": "Chemistry reference",
-    "about": "The AP Chemistry Exam gives a periodic table and a list of equations and constants for "
-             "both sections. The order and labels here are our own. Atomic masses are the IUPAC "
-             "standard values.",
+    "about": "The AP Chemistry Exam gives a periodic table and these equations and constants for both "
+             "sections. The order and labels here are our own.",
     "sections": [
         section("elements", "Periodic table", elements(),
-                sources=_CHEM + ["https://www.ciaaw.org/abridged-atomic-weights.htm"]),
+                intro="The exam’s table shows numbers, symbols and masses, but no names.",
+                sources=_CHEM_CED + ["https://www.ciaaw.org/abridged-atomic-weights.htm"]),
         section(
             "atoms", "Atoms and light",
             f("Energy of a photon", "E = hν"),
             f("Speed of light", "c = λν"),
-            f("Force between two charges", "F \\propto \\frac{q_1q_2}{r^2}"),
+            f("Force between two charges", "F_{coulombic} \\propto \\frac{q_1q_2}{r^2}"),
             table(["Constant", "Value"],
                   [["Planck’s constant, h", "6.626 × 10^{−34} J·s"],
                    ["Speed of light, c", "2.998 × 10^8 m/s"],
-                   ["Avogadro’s number", "6.022 × 10^{23} mol^{−1}"],
-                   ["Charge of an electron, e", "−1.602 × 10^{−19} coulomb"]]),
-            prefixes("GMkcmμnp"),
-            symbols(("E", "energy"), ("ν", "frequency"), ("λ", "wavelength"), ("q", "charge"),
-                    ("r", "distance between charges")),
-            sources=_CHEM_24),
+                   ["Avogadro’s number", "6.022 × 10^{23} mol^{−1}"]]),
+            symbols(("E", "energy"), ("ν", "frequency"), ("λ", "wavelength"), ("F", "force"),
+                    ("q", "charge"), ("r", "separation")),
+            sources=_CHEM),
         section(
             "gases", "Gases and solutions",
+            f("The same gas before and after", "\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}"),
             f("Ideal gas law", "PV = nRT"),
-            f("Partial pressure", "P_A = P_{total} × X_A", ("X_A is", "\\frac{moles of A}{total moles}")),
+            f("Partial pressure", "P_A = P_{total} × X_A", ("where", "X_A = \\frac{moles A}{total moles}")),
             f("Total pressure", "P_{total} = P_A + P_B + P_C + ..."),
+            f("Moles from mass", "n = \\frac{m}{M}",
+              note="Here M is molar mass. The exam prints it in bold to tell it from molarity."),
             f("Density", "D = \\frac{m}{V}"),
             f("Kinetic energy of a particle", "KE = \\frac{1}{2}mv^2"),
-            f("Molarity", "M = \\frac{moles of solute}{liters of solution}"),
+            f("Molarity", "M = \\frac{n_{solute}}{L_{solution}}"),
             f("Beer-Lambert law", "A = εbc"),
             table(["Constant", "Value"],
                   [["Gas constant, R", "8.314 J/(mol·K)"],
                    ["R with liters and atm", "0.08206 L·atm/(mol·K)"],
                    ["Standard conditions (STP)", "273.15 K and 1.0 atm"],
-                   ["One mole of ideal gas at STP", "22.4 L"],
-                   ["1 atm", "760 torr"]]),
-            symbols(("P", "pressure"), ("V", "volume"), ("n", "number of moles"),
-                    ("T", "temperature in kelvins"), ("A", "absorbance"),
+                   ["Ideal gas at STP", "22.4 L/mol"]]),
+            symbols(("P", "pressure"), ("V", "volume"), ("T", "temperature"), ("n", "number of moles"),
+                    ("X", "mole fraction"), ("m", "mass"), ("v", "velocity"), ("A", "absorbance"),
                     ("ε", "molar absorptivity"), ("b", "path length"), ("c", "concentration")),
-            sources=_CHEM_24),
+            sources=_CHEM),
         section(
             "kinetics", "Reaction rates",
             f("Zero order", "[A]_t − [A]_0 = −kt"),
             f("First order", "ln[A]_t − ln[A]_0 = −kt"),
             f("Second order", "\\frac{1}{[A]_t} − \\frac{1}{[A]_0} = kt"),
             f("Half-life, first order", "t_{1/2} = \\frac{0.693}{k}"),
-            symbols(("k", "rate constant"), ("t", "time"), ("[A]_t", "concentration at time t"),
-                    ("[A]_0", "concentration at the start")),
-            sources=_CHEM_24),
+            symbols(("k", "rate constant"), ("t", "time"), ("t_{1/2}", "half-life"),
+                    ("[A]_t", "concentration at time t"), ("[A]_0", "concentration at the start")),
+            sources=_CHEM),
         section(
             "equilibrium", "Equilibrium",
             f("Concentrations: aA + bB forms cC + dD",
               "K_c = \\frac{[C]^c[D]^d}{[A]^a[B]^b}"),
             f("Gas pressures", "K_p = \\frac{(P_C)^c(P_D)^d}{(P_A)^a(P_B)^b}"),
-            f("Weak acid", "K_a = \\frac{[H_3O^+][A^−]}{[HA]}"),
-            f("Weak base", "K_b = \\frac{[OH^−][HB^+]}{[B]}"),
-            f("Water at 25°C", "K_w = [H_3O^+][OH^−] = 1.0 × 10^{−14}", "K_w = K_a × K_b"),
-            f("pH and pOH", "pH = −log[H_3O^+]", "pOH = −log[OH^−]", "14 = pH + pOH"),
-            f("Acid and base strength", "pK_a = −log K_a", "pK_b = −log K_b", "pK_w = pK_a + pK_b"),
+            f("Water at 25°C", "K_w = [H_3O^+][OH^−] = 1.0 × 10^{−14}", "pK_w = 14 = pH + pOH"),
+            f("pH and pOH", "pH = −log[H_3O^+]", "pOH = −log[OH^−]"),
+            f("Weak acid", "K_a = \\frac{[H_3O^+][A^−]}{[HA]}", "pK_a = −log K_a"),
+            f("Weak base", "K_b = \\frac{[OH^−][HB^+]}{[B]}", "pK_b = −log K_b"),
+            f("An acid and its conjugate base", "K_w = K_a × K_b", "pK_w = pK_a + pK_b"),
             f("Buffer", "pH = pK_a + log \\frac{[A^−]}{[HA]}"),
-            sources=_CHEM_24 + [AP + "ap-chemistry-course-and-exam-description.pdf"]),
+            sources=_CHEM),
         section(
             "thermo", "Heat and electricity",
             f("Heating or cooling", "q = mcΔT"),
-            f("Entropy change", "ΔS° = ΣS°_{products} − ΣS°_{reactants}"),
-            f("Enthalpy change", "ΔH° = ΣΔH_f°_{products} − ΣΔH_f°_{reactants}"),
-            f("Free energy change", "ΔG° = ΔH° − TΔS°", "ΔG° = −RT ln K", "ΔG° = −nFE°"),
+            f("Enthalpy of a reaction", "ΔH° = ΣΔH_f°_{products} − ΣΔH_f°_{reactants}"),
+            f("Entropy of a reaction", "ΔS° = ΣS°_{products} − ΣS°_{reactants}"),
+            f("Free energy of a reaction", "ΔG° = ΣΔG_f°_{products} − ΣΔG_f°_{reactants}"),
+            f("Free energy, three more ways", "ΔG° = ΔH° − TΔS°", "ΔG° = −RT ln K", "ΔG° = −nFE°"),
             f("Current", "I = \\frac{q}{t}"),
-            f("Nernst equation", "E_{cell} = E°_{cell} − \\frac{RT}{nF} ln Q"),
+            f("Cell potential away from standard conditions",
+              "E_{cell} = E°_{cell} − \\frac{RT}{nF} ln Q"),
             table(["Constant", "Value"],
                   [["Faraday’s constant, F", "96,485 coulombs per mole of electrons"]]),
-            symbols(("q", "heat; in I = q/t, charge"), ("m", "mass"), ("c", "specific heat capacity"),
-                    ("n", "moles of electrons"), ("Q", "reaction quotient"), ("E°", "standard potential")),
-            sources=_CHEM_24 + [AP + "ap-chemistry-course-and-exam-description.pdf"]),
+            symbols(("q", "heat; in I = q/t, charge in coulombs"), ("m", "mass"),
+                    ("c", "specific heat capacity"), ("T", "temperature"), ("H°", "standard enthalpy"),
+                    ("S°", "standard entropy"), ("G°", "standard Gibbs free energy"),
+                    ("R", "gas constant"), ("K", "equilibrium constant"), ("n", "moles of electrons"),
+                    ("E°", "standard potential"), ("I", "current in amperes"), ("t", "time in seconds"),
+                    ("Q", "reaction quotient")),
+            sources=_CHEM),
+        section(
+            "units", "Units",
+            table(["Conversion", "Equals"],
+                  [["1 hertz", "1 s^{−1}"], ["1 atm", "760 mm Hg = 760 torr"],
+                   ["Kelvins", "°C + 273.15"], ["1 volt", "1 joule per coulomb"],
+                   ["1 ampere", "1 coulomb per second"]]),
+            prefixes("GMkcmμnp"),
+            units("gram g, mole mol, liter L, meter m, second s, hertz Hz, atmosphere atm, "
+                  "millimeter of mercury mm_Hg, degree Celsius °C, kelvin K, joule J, volt V, "
+                  "coulomb C, ampere A"),
+            sources=_CHEM),
     ],
 }
 
 # AP Biology -------------------------------------------------------------------------
 
 _BIO = [AP + "ap-biology-equations-and-formulas-sheet.pdf"]
-_BIO_24 = _BIO + [AP + "ap24-frq-biology.pdf"]
 
 BIO = {
     "id": "apbio",
     "title": "Biology reference",
-    "about": "The AP Biology Exam gives a sheet of equations and formulas for both sections. The "
-             "order and labels here are our own.",
+    "about": "The AP Biology Exam gives these equations and formulas for both sections. The order and "
+             "labels here are our own.",
     "sections": [
         section(
             "stats", "Statistics",
@@ -410,40 +483,47 @@ BIO = {
                   [[r["h"], *r["v"]] for r in chi_grid(["0.05", "0.01"], list(range(1, 9)))["rows"]],
                   caption="Chi-square critical values",
                   note="Degrees of freedom: the number of possible outcomes minus one."),
-            symbols(("n", "sample size"), ("o", "observed count"), ("e", "expected count")),
+            symbols(("\\bar{x}", "sample mean"), ("n", "sample size"),
+                    ("s", "sample standard deviation"), ("o", "observed results"),
+                    ("e", "expected results"), ("Σ", "add them all up")),
             symbols(("Mode", "the value that shows up most often"),
-                    ("Median", "the middle value when the data are in order"),
+                    ("Median", "the middle value: half of the data lie above it and half below"),
+                    ("Mean", "all the values added up, divided by how many there are"),
                     ("Range", "the largest value minus the smallest")),
-            sources=_BIO_24),
+            sources=_BIO),
         section(
             "genes", "Chance and genetics",
             f("A or B, when they cannot both happen", "P(A or B) = P(A) + P(B)"),
             f("A and B, when neither affects the other", "P(A and B) = P(A) × P(B)"),
             f("Hardy-Weinberg", ("alleles", "p + q = 1"), ("genotypes", "p^2 + 2pq + q^2 = 1")),
-            symbols(("p", "frequency of one allele"), ("q", "frequency of the other allele")),
-            sources=_BIO_24),
+            symbols(("p", "frequency of allele 1 in a population"),
+                    ("q", "frequency of allele 2 in a population")),
+            sources=_BIO),
         section(
             "growth", "Rates and populations",
             f("Rate", "\\frac{dY}{dt}", note="How much Y changes, divided by the time it takes."),
             f("Population growth", "\\frac{dN}{dt} = B − D"),
             f("Exponential growth", "\\frac{dN}{dt} = r_{max}N"),
             f("Logistic growth", "\\frac{dN}{dt} = r_{max}N\\paren{\\frac{K − N}{K}}"),
-            f("Simpson’s diversity index", "1 − Σ\\paren{\\frac{n}{N}}^2",
-              note="Here n is the count of one species and N the count of all of them."),
-            symbols(("N", "population size"), ("B", "birth rate"), ("D", "death rate"),
+            symbols(("dN", "change in population size"), ("dt", "change in time"),
+                    ("N", "population size"), ("B", "birth rate"), ("D", "death rate"),
                     ("K", "carrying capacity"), ("r_{max}", "maximum growth rate per individual")),
-            sources=_BIO_24),
+            f("Simpson’s diversity index", "1 − Σ\\paren{\\frac{n}{N}}^2",
+              note="Here n is the number of organisms of one species and N the number of all species "
+                   "together."),
+            sources=_BIO),
         section(
-            "water", "Water and pH",
-            f("Water potential", "Ψ = Ψ_p + Ψ_s"),
-            f("Solute potential", "Ψ_s = −iCRT"),
-            f("pH", "pH = −log[H^+]"),
-            symbols(("Ψ_p", "pressure potential"), ("Ψ_s", "solute potential"),
-                    ("i", "ionization constant"), ("C", "molar concentration"),
-                    ("R", "0.0831 L·bar/(mol·K)"), ("T", "temperature in kelvins")),
+            "water", "Water potential",
+            f("Water potential", "Ψ = Ψ_P + Ψ_S"),
+            f("Solute potential", "Ψ_S = −iCRT"),
+            symbols(("Ψ_P", "pressure potential"), ("Ψ_S", "solute potential"),
+                    ("i", "ionization constant: 1.0 for sucrose, which does not ionize"),
+                    ("C", "molar concentration"),
+                    ("R", "pressure constant, 0.0831 L·bar/(mol·K)"),
+                    ("T", "temperature in kelvins, °C + 273")),
             fact("In an open container the pressure potential is 0, so the water potential equals the "
                  "solute potential."),
-            sources=_BIO_24),
+            sources=_BIO),
         section(
             "size", "Surface area and volume",
             shape("sphere", "Sphere", ("surface area", "SA = 4πr^2"), ("volume", "V = \\frac{4}{3}πr^3")),
@@ -452,7 +532,36 @@ BIO = {
             shape("cylinder", "Cylinder", ("surface area", "SA = 2πrh + 2πr^2"), ("volume", "V = πr^2h")),
             shape("cube", "Cube", ("surface area", "SA = 6s^2"), ("volume", "V = s^3")),
             prefixes("GMkdcmμnp"),
-            sources=_BIO_24),
+            sources=_BIO),
+    ],
+}
+
+# AP Environmental Science -----------------------------------------------------------
+
+APES_2025 = AP + "ap25-frq-environmental-science-set-1.pdf"
+APES_2026 = AP + "ap26-frq-environmental-science.pdf"
+
+APES = {
+    "id": "apes",
+    "title": "Typing answers",
+    "about": "The AP Environmental Science Exam shows its reference information only in Bluebook, and "
+             "College Board does not post a copy. The 2026 exam describes it as directions for typing "
+             "symbols and names no formulas. The table here follows the typing directions printed in "
+             "the 2025 exam. To see the current page, open the test preview in Bluebook.",
+    "sections": [
+        section(
+            "typing", "Typing answers",
+            table(["To write", "Type"],
+                  [["6 × 3", "6 x 3 or 6 * 3"], ["\\frac{21}{4}", "21 / 4"],
+                   ["\\frac{8 + 4}{9 − 6}", "(8+4) / (9-6)"], ["NO_3", "NO_3"], ["10^9", "10^9"],
+                   ["18°C", "18 degrees C"]],
+                  typed=True,
+                  note="Bluebook also has buttons for raised and lowered text."),
+            fact("Plan to know your formulas, such as percent change and the rule of 70. College "
+                 "Board’s description of the sheet mentions none."),
+            intro="Free-response answers on this exam are typed. The 2025 directions accept these ways to "
+                  "type math.",
+            sources=[APES_2025, APES_2026]),
     ],
 }
 
@@ -469,11 +578,16 @@ CSP = {
     "sections": [
         section(
             "values", "Values and output",
-            code("Assign", "a ← expression", "Works out the expression and stores the result in a."),
+            code("Assign", "a ← expression",
+                 "Works out the expression and stores a copy of the result in a."),
             code("Show", "DISPLAY(expression)", "Prints the value of the expression, then a space."),
             code("Read", "INPUT()", "Takes a value from the user and returns it."),
-            code("Arithmetic", "a + b   a − b   a * b   a / b", "Add, subtract, multiply, divide."),
-            code("Remainder", "a MOD b", "What is left over when a is divided by b: 17 MOD 5 is 2."),
+            code("Arithmetic", "a + b   a − b   a * b   a / b",
+                 "Add, subtract, multiply, divide, in the usual order of operations. Division keeps "
+                 "the decimals: 9 / 4 is 2.25."),
+            code("Remainder", "a MOD b",
+                 "What is left over when a is divided by b: 14 MOD 4 is 2. Here a is a whole number, "
+                 "0 or more, and b is 1 or more. MOD ranks with * and / in the order of operations."),
             code("Random", "RANDOM(a, b)",
                  "Returns a whole number from a to b, both ends included. Each is equally likely."),
             sources=_CSP),
@@ -498,10 +612,13 @@ CSP = {
             sources=_CSP),
         section(
             "lists", "Lists",
-            code("Make a list", "aList ← [value1, value2, value3]",
-                 "The first item has index 1, not 0."),
+            code("Make a list", "aList ← [value1, value2, ...]",
+                 "The items get indexes 1, 2, 3 and so on. The first is 1, not 0."),
+            code("Make an empty list", "aList ← []", "A list with nothing in it yet."),
+            code("Copy a list", "aList ← bList", "Stores a copy of bList in aList."),
             code("Get an item", "x ← aList[i]", "Copies the item at index i into x."),
-            code("Change an item", "aList[i] ← x", "Puts the value of x at index i."),
+            code("Change an item", "aList[i] ← x\naList[i] ← aList[j]",
+                 "Puts a new value at index i: the value of x, or a copy of the item at index j."),
             code("Insert", "INSERT(aList, i, value)",
                  "Puts the value at index i. The items from i on move one place right, and the list "
                  "grows by 1."),
@@ -518,13 +635,15 @@ CSP = {
             sources=_CSP),
         section(
             "procedures", "Procedures",
-            code("Write one", "PROCEDURE procName(p1, p2)\n{\n  <statements>\n}",
-                 "Names a set of statements. The parameters p1 and p2 take the values given in the call."),
-            code("Return a value",
-                 "PROCEDURE procName(p1, p2)\n{\n  <statements>\n"
-                 "  RETURN(expression)\n}",
-                 "Ends the procedure at once and hands the value back to the call."),
-            code("Call one", "result ← procName(arg1, arg2)",
+            code("Write one", "PROCEDURE procName(p1, p2, ...)\n{\n  <statements>\n}",
+                 "Names a set of statements. A procedure can have any number of parameters, or none."),
+            code("Call one", "procName(arg1, arg2, ...)",
+                 "Runs the procedure. The first argument goes into the first parameter, the second "
+                 "into the second, and so on."),
+            code("Return a value", "RETURN(expression)",
+                 "Ends the procedure at once, wherever it stands, and hands the value back to the "
+                 "call."),
+            code("Use the value", "result ← procName(arg1, ...)",
                  "Runs the procedure and stores what it returns."),
             sources=_CSP),
         section(
@@ -533,7 +652,8 @@ CSP = {
                  "Moves one square the way the robot faces. If that square is blocked or off the grid, "
                  "the robot stays put and the program stops."),
             code("Turn", "ROTATE_LEFT()\nROTATE_RIGHT()",
-                 "Turns 90 degrees in place. The robot does not change squares."),
+                 "Turns 90 degrees in place, to the robot’s left or right. The robot does not change "
+                 "squares."),
             code("Look", "CAN_MOVE(direction)",
                  "True when the next square in that direction is open. The direction is left, right, "
                  "forward or backward, seen from the robot."),
@@ -541,17 +661,19 @@ CSP = {
     ],
 }
 
-SHEETS = [MATH, STATS, PHYSICS, CHEM, BIO, CSP]
+SHEETS = [MATH, STATS, PHYSICS, CHEM, BIO, APES, CSP]
 
 # Which exam gives what --------------------------------------------------------------
 
-_SUITE = {"sheet": "satmath", "gives": True, "domains": ["math"], "source": SAT_DIRECTIONS}
+_SUITE = {"sheet": "satmath", "gives": True, "domains": ["math"]}
+# College Board's list of the AP Exams with reference information names ten exams. An exam that
+# is not on it gives none.
 _NOT_LISTED = {"gives": False, "source": AP_LIST}
 
 EXAMS = {
-    "sat": _SUITE,
-    "psat": {**_SUITE, "source": "https://satsuite.collegeboard.org/media/pdf/english-pn-test-directions-bb.pdf"},
-    "psat89": {**_SUITE, "source": "https://satsuite.collegeboard.org/media/pdf/psat-8-9-practice-test-3.pdf"},
+    "sat": {**_SUITE, "source": SAT_DIRECTIONS},
+    "psat": {**_SUITE, "source": PSAT_DIRECTIONS},
+    "psat89": {**_SUITE, "source": PSAT89_TEST},
     "act": {"gives": False,
             "note": "The ACT gives no formula sheet. Know your formulas before test day.",
             "source": "https://www.act.org/content/act/en/products-and-services/the-act/"
@@ -563,10 +685,7 @@ EXAMS = {
     "apphysics1": {"sheet": "apphysics1", "gives": True, "source": AP_LIST},
     "apchem": {"sheet": "apchem", "gives": True, "source": AP_LIST},
     "apbio": {"sheet": "apbio", "gives": True, "source": AP_LIST},
-    # Reference information in Bluebook; what is on it has not been read, so no sheet yet.
-    "apes": {"gives": True, "source": AP_LIST,
-             "note": "The real exam shows reference information in Bluebook. This app has no copy "
-                     "of it yet; you can see it in the Bluebook test preview."},
+    "apes": {"sheet": "apes", "gives": True, "source": AP_LIST},
     "apcsp": {"sheet": "apcsp", "gives": True, "source": AP_LIST},
     "apush": _NOT_LISTED, "apworld": _NOT_LISTED, "apeuro": _NOT_LISTED, "apgov": _NOT_LISTED,
     "apmacro": {**_NOT_LISTED, "note": "The AP Macroeconomics Exam gives no formula sheet."},
@@ -577,7 +696,7 @@ EXAMS = {
 
 def index() -> dict:
     return {"schema_version": 1,
-            "exams": {e: {"verified": False, **info} for e, info in EXAMS.items()}}
+            "exams": {e: {"verified": True, **info} for e, info in EXAMS.items()}}
 
 
 def documents() -> dict[str, dict]:

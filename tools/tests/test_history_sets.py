@@ -17,11 +17,11 @@ import unittest
 import yaml
 
 from tools.tests import helpers
-from content_gen import history_sets as H, registry
+from content_gen import history_sets as H, registry, source_images
 
 LETTERS = "ABCD"
 SUBSKILLS = {"source_analysis", "causation"}
-SOURCE_TYPES = {"passage", "table", "figure", "set"}
+SOURCE_TYPES = {"passage", "table", "figure", "image", "set"}
 QUOTED = re.compile(r"(?<![A-Za-z0-9])'(.+?)'(?![A-Za-z0-9])|\"(.+?)\"")
 
 
@@ -35,7 +35,7 @@ def parts(source):
 
 
 def words_of(source):
-    """All the text a student can see in a source, a figure's description included."""
+    """All the text a student can see in a source, the description of a figure or a picture included."""
     out = [source.get("title", "")]
     for p in parts(source):
         out += [p.get("title", ""), p.get("text", "")]
@@ -44,6 +44,8 @@ def words_of(source):
             out += [t["caption"], *t["headers"], *(c for row in t["rows"] for c in row)]
         if p["type"] == "figure":
             out += [p["figure"].get("caption", ""), p["figure"]["alt"]]
+        if p["type"] == "image":
+            out += [p["image"]["alt"], p["image"]["credit"]]
     return plain(" ".join(out)).lower()
 
 
@@ -81,6 +83,8 @@ class HistorySetTests(unittest.TestCase):
                 elif p["type"] == "table":
                     for row in p["table"]["rows"]:
                         self.assertEqual(len(row), len(p["table"]["headers"]), where)
+                elif p["type"] == "image":
+                    self.assertEqual(source_images.stimulus_problems(p), [], where)
 
     def test_questions(self):
         for exam, sets in self.exams.items():

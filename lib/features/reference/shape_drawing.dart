@@ -18,6 +18,7 @@ class ShapeDrawing extends StatelessWidget {
   static const descriptions = {
     'circle': 'Circle with radius r.',
     'rectangle': 'Rectangle with length l and width w.',
+    'rectangle_bh': 'Rectangle with base b and height h.',
     'triangle': 'Triangle with base b and height h.',
     'right_triangle':
         'Right triangle. The sides a and b meet at the right angle, and c is '
@@ -35,7 +36,11 @@ class ShapeDrawing extends StatelessWidget {
     'box': 'Box with length l, width w and height h.',
     'cube': 'Cube with side s.',
     'cylinder': 'Cylinder with radius r and height h.',
+    'cylinder_long': 'Cylinder with radius r and length l.',
     'sphere': 'Sphere with radius r.',
+    'arc':
+        'Part of a circle with radius r. The angle theta at the center cuts '
+        'off the arc s.',
     'cone': 'Cone with radius r and height h.',
     'pyramid':
         'Pyramid on a rectangle with length l and width w. Its height is h.',
@@ -152,12 +157,47 @@ class _ShapePainter extends CustomPainter {
         canvas.drawLine(at, at + const Offset(42, 0), _measure);
         _dot(at);
         _label('r', at + const Offset(21, -11));
-      case 'rectangle':
+      case 'arc':
+        const at = Offset(56, 74);
+        const radius = 58.0, sweep = 1.1;
+        final from = -math.pi / 2 - 0.3;
+        Offset point(double angle, [double r = radius]) =>
+            at + Offset(math.cos(angle), math.sin(angle)) * r;
+        final round = Rect.fromCircle(center: at, radius: radius);
+        canvas.drawPath(
+          Path()
+            ..moveTo(at.dx, at.dy)
+            ..arcTo(round, from, sweep, false)
+            ..close(),
+          _fill,
+        );
+        _line(at, point(from));
+        _line(at, point(from + sweep));
+        canvas.drawArc(round, from, sweep, false, _edge);
+        for (final (start, length) in [
+          (from - 0.75, 0.75),
+          (from + sweep, 0.75),
+        ]) {
+          _dashedArc(round, start, length);
+        }
+        canvas.drawArc(
+          Rect.fromCircle(center: at, radius: 18),
+          from,
+          sweep,
+          false,
+          _measure,
+        );
+        _dot(at);
+        _label('θ', point(from + sweep / 2, 28), size: 13);
+        _label('s', point(from + sweep / 2, radius + 10));
+        _label('r', point(from + sweep + 0.24, 34));
+      case 'rectangle' || 'rectangle_bh':
         const r = Rect.fromLTRB(10, 22, 100, 76);
         canvas.drawRect(r, _fill);
         canvas.drawRect(r, _edge);
-        _label('ℓ', const Offset(55, 88));
-        _label('w', const Offset(111, 49));
+        final base = shape == 'rectangle_bh';
+        _label(base ? 'b' : 'ℓ', const Offset(55, 88));
+        _label(base ? 'h' : 'w', const Offset(111, 49));
       case 'triangle':
         const a = Offset(8, 82), b = Offset(114, 82), top = Offset(74, 14);
         _poly([a, b, top]);
@@ -211,7 +251,7 @@ class _ShapePainter extends CustomPainter {
         _label('s', const Offset(47, 95), size: 14);
         _label('s', const Offset(94, 84));
         _label('s', const Offset(106, 42));
-      case 'cylinder':
+      case 'cylinder' || 'cylinder_long':
         const top = Rect.fromLTRB(26, 4, 90, 34);
         final base = top.translate(0, 60);
         canvas.drawPath(
@@ -232,7 +272,7 @@ class _ShapePainter extends CustomPainter {
         canvas.drawLine(top.center, top.centerRight, _measure);
         _dot(top.center);
         _label('r', top.center + const Offset(15, 7), size: 13);
-        _label('h', const Offset(101, 50));
+        _label(shape == 'cylinder' ? 'h' : 'ℓ', const Offset(101, 50));
       case 'sphere':
         const at = Offset(62, 50);
         canvas.drawCircle(at, 42, _fill);

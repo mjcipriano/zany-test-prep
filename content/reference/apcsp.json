@@ -7,14 +7,14 @@
   {
    "id": "values",
    "title": "Values and output",
-   "verified": false,
+   "verified": true,
    "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
    "items": [
     {
      "type": "code",
      "label": "Assign",
      "code": "a ← expression",
-     "text": "Works out the expression and stores the result in a."
+     "text": "Works out the expression and stores a copy of the result in a."
     },
     {
      "type": "code",
@@ -27,13 +27,13 @@
      "type": "code",
      "label": "Arithmetic",
      "code": "a + b   a − b   a * b   a / b",
-     "text": "Add, subtract, multiply, divide."
+     "text": "Add, subtract, multiply, divide, in the usual order of operations. Division keeps the decimals: 9 / 4 is 2.25."
     },
     {
      "type": "code",
      "label": "Remainder",
      "code": "a MOD b",
-     "text": "What is left over when a is divided by b: 17 MOD 5 is 2."
+     "text": "What is left over when a is divided by b: 14 MOD 4 is 2. Here a is a whole number, 0 or more, and b is 1 or more. MOD ranks with * and / in the order of operations."
     },
     {
      "type": "code",
@@ -46,7 +46,7 @@
   {
    "id": "logic",
    "title": "True or false",
-   "verified": false,
+   "verified": true,
    "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
    "items": [
     {
@@ -63,7 +63,7 @@
   {
    "id": "control",
    "title": "Choose and repeat",
-   "verified": false,
+   "verified": true,
    "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
    "items": [
     {
@@ -95,17 +95,24 @@
   {
    "id": "lists",
    "title": "Lists",
-   "verified": false,
+   "verified": true,
    "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
    "items": [
     {
      "type": "code",
      "label": "Make a list",
-     "code": "aList ← [value1, value2, value3]",
-     "text": "The first item has index 1, not 0."
+     "code": "aList ← [value1, value2, ...]",
+     "text": "The items get indexes 1, 2, 3 and so on. The first is 1, not 0."
     },
+    {"type": "code", "label": "Make an empty list", "code": "aList ← []", "text": "A list with nothing in it yet."},
+    {"type": "code", "label": "Copy a list", "code": "aList ← bList", "text": "Stores a copy of bList in aList."},
     {"type": "code", "label": "Get an item", "code": "x ← aList[i]", "text": "Copies the item at index i into x."},
-    {"type": "code", "label": "Change an item", "code": "aList[i] ← x", "text": "Puts the value of x at index i."},
+    {
+     "type": "code",
+     "label": "Change an item",
+     "code": "aList[i] ← x\naList[i] ← aList[j]",
+     "text": "Puts a new value at index i: the value of x, or a copy of the item at index j."
+    },
     {
      "type": "code",
      "label": "Insert",
@@ -140,25 +147,31 @@
   {
    "id": "procedures",
    "title": "Procedures",
-   "verified": false,
+   "verified": true,
    "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
    "items": [
     {
      "type": "code",
      "label": "Write one",
-     "code": "PROCEDURE procName(p1, p2)\n{\n  <statements>\n}",
-     "text": "Names a set of statements. The parameters p1 and p2 take the values given in the call."
-    },
-    {
-     "type": "code",
-     "label": "Return a value",
-     "code": "PROCEDURE procName(p1, p2)\n{\n  <statements>\n  RETURN(expression)\n}",
-     "text": "Ends the procedure at once and hands the value back to the call."
+     "code": "PROCEDURE procName(p1, p2, ...)\n{\n  <statements>\n}",
+     "text": "Names a set of statements. A procedure can have any number of parameters, or none."
     },
     {
      "type": "code",
      "label": "Call one",
-     "code": "result ← procName(arg1, arg2)",
+     "code": "procName(arg1, arg2, ...)",
+     "text": "Runs the procedure. The first argument goes into the first parameter, the second into the second, and so on."
+    },
+    {
+     "type": "code",
+     "label": "Return a value",
+     "code": "RETURN(expression)",
+     "text": "Ends the procedure at once, wherever it stands, and hands the value back to the call."
+    },
+    {
+     "type": "code",
+     "label": "Use the value",
+     "code": "result ← procName(arg1, ...)",
      "text": "Runs the procedure and stores what it returns."
     }
    ]
@@ -166,7 +179,7 @@
   {
    "id": "robot",
    "title": "Robot",
-   "verified": false,
+   "verified": true,
    "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf"],
    "items": [
     {
@@ -179,7 +192,7 @@
      "type": "code",
      "label": "Turn",
      "code": "ROTATE_LEFT()\nROTATE_RIGHT()",
-     "text": "Turns 90 degrees in place. The robot does not change squares."
+     "text": "Turns 90 degrees in place, to the robot’s left or right. The robot does not change squares."
     },
     {
      "type": "code",
