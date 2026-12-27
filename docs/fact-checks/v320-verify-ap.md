@@ -87,7 +87,7 @@ The unit weights in the CEDs also match the `shares`. The sample questions of bo
   - The table of information gives 9.8 m/s² and 9.8 N/kg, in the course description's appendix (p. 211) and on the sheet (© 2025, p. 1). The model answers for the
     experiment question use 9.8 (scoring guidelines 2025, p. 12, and 2026, p. 13), and the point for the number is given for a range (2025: 0.90 to 1.15 kg).
   - The fall 2026 clarifications say nothing about g.
-  - The card of `motion_1d` now says so. The note for the reference sheet is in the report to the coordinator, since that file is being changed on another branch.
+  - The card of `motion_1d` and a note under the constants of our reference sheet now say so.
 - **CS Principles reference sheet.** The pseudocode in `csp_*.py` and in the lessons is the sheet's: 1-based lists with an error that ends the program for a bad index;
   INSERT, APPEND, REMOVE and LENGTH as we use them; RANDOM(a, b) with both ends; MOD with the precedence of * and /; REPEAT UNTIL until the
   condition is true; RETURN leaves at once; a blocked robot stays where it is and the program ends. The sheet adds that DISPLAY prints a space after the value.
