@@ -23,7 +23,7 @@ SAVED = json.loads((Path(__file__).parent / "fixtures" / "hist_world2_sources.js
 
 def saved_text(s):
     """The saved copy without footnote numbers, marginal notes and the marks for italics; accents and quotation marks as in ``plain``."""
-    s = re.sub(r"\[\d+\]|\{\d+\}|\[Sidenote:[^\]]*\]", "", s).replace("_", "").replace("`", "'")
+    s = re.sub(r"\[\d+\]|\{\d+\}|\[Sidenote:[^\]]*\]", "", s).replace("_", "").replace("`", "'").replace("--", "—")
     return plain(s).lower()
 
 

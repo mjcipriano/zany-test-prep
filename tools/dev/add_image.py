@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from content_gen import source_images as S  # noqa: E402
 
 AGENT = "Mozilla/5.0 (compatible; research)"
-FREE = re.compile(r"no known (copyright )?restrictions|public domain|cc0|no known copyright", re.I)
+FREE = re.compile(r"no known (copyright )?restrictions|public domain|cc0|no known copyright|unaware of any copyright or other restrictions|free to use and reuse", re.I)
 LAST_YEAR = 1930                                             # published in 1930 or before: public domain in the United States in 2026
 
 
