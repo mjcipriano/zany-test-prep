@@ -23,6 +23,7 @@ from pathlib import Path
 from .util import mc
 
 MODULES = {"apush": "history_sets_apush", "apworld": "history_sets_world", "apeuro": "history_sets_euro"}
+MORE = {"apeuro": ("history_sets_euro2",)}
 TAG = "source-set"
 LETTERS = "ABCD"
 
@@ -59,7 +60,8 @@ def load(exam_id):
     name = MODULES[exam_id]
     if not (Path(__file__).parent / f"{name}.py").exists():
         return []
-    return importlib.import_module(f"{__package__}.{name}").SETS
+    more = MORE.get(exam_id, ())                             # later sets come after the old ones, which keep their ids
+    return [s for m in (name, *more) for s in importlib.import_module(f"{__package__}.{m}").SETS]
 
 
 def build_sets(exam_id):
