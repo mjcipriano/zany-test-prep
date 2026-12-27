@@ -866,13 +866,16 @@ _RESID = swap((r"How much greater or less is the actual y-value than the value p
 _TRIPS = swap((r"rental companys", "rental companies"))
 _ONE = lambda word: (lambda prompt, key: not re.search(rf"\b1 ({word})s\b", prompt))    # noqa: E731  "1 cups"
 _WHOLE = lambda prompt, key: key.denominator == 1    # noqa: E731
-_NO_MILES = lambda prompt, key: "miles" not in prompt    # noqa: E731  a mile can be driven in part, so the greatest number is not whole
-_MORE = lambda prompt, key: re.search(r"working ([2-9]|1\d) more", prompt) is not None    # noqa: E731
 _COUNTED = lambda prompt, key: not re.search(r"count of 1 |dollars|population of \d+ (users|views|subscribers)", prompt)    # noqa: E731
 _JAR = swap((r"How many (bacteria|cells|fruit flies) in a \w+ are there", r"How many \1 are there"))
-_TOGETHER = swap((r" pool per hour; time = (\S+) = (\S+) hours", r" of the job in one unit of time; time = \1 = \2"), (r"time = (\S+) = \1$", r"time = \1"))
-_BACK = swap((r"x² − (.+?) = 0 factors", r"x² − (\1) = 0 factors"))
 _AS_DECIMALS = lambda why: re.sub(r"\b\d+/\d+\b", lambda h: decimal(F(h.group())) or h.group(), why)    # noqa: E731
+
+
+def _multiplied_out(why):
+    """The quadratic of ne_rational written from its printed factors: (x − 4)(x + 5) is x² + x − 20."""
+    hit = re.search(r"Equating numerators: (.+?) = 0 factors as \(x − (\d+)\)\(x ([+−]) (\d+)\)", why)
+    r, s = int(hit[2]), int(hit[4]) * (-1 if hit[3] == "+" else 1)
+    return why.replace(hit[1], quad(1, -(r + s), r * s), 1)
 
 
 def _to_the_cent(prompt, key):
@@ -891,17 +894,17 @@ FAMILIES = {
     "linear_inequalities": {
         "easy": [T(m.li_extreme_integer), T(m.li_word_max), ty_one_integer],
         "medium": [T(m.li_extreme_integer), T(m.li_word_max), T(m.li_compound), ty_one_integer],
-        "hard": [T(m.li_extreme_integer), T(m.li_word_max), T(m.li_interpret, keep=_NO_MILES)],
+        "hard": [T(m.li_extreme_integer), T(m.li_word_max), T(m.li_interpret)],
     },
     "systems_of_equations": {
-        "easy": [T(m.sys_substitution), T(m.sys_word), T(m.sys_rate_word, keep=_MORE)],
+        "easy": [T(m.sys_substitution), T(m.sys_word), T(m.sys_rate_word)],
         "medium": [T(m.sys_solve), T(m.sys_word), T(m.sys_dependent), T(m.sys_rate_word)],
         "hard": [T(m.sys_solve), T(m.sys_word), T(m.sys_solution_count), T(m.sys_dependent), T(m.sys_rate_word)],
     },
     "word_problems": {
         "easy": [T(x.wp_two_numbers), T(x.wp_consecutive), T(x.wp_rate_time), T(x.wp_age_money), T(x.wp_meeting)],
         "medium": [T(x.wp_fee_rate), T(x.wp_consecutive), T(x.wp_rate_time), T(x.wp_age_money), T(x.wp_meeting)],
-        "hard": [T(x.wp_fee_rate, _TRIPS), T(x.wp_consecutive), T(x.wp_rate_time, tell=_TOGETHER), T(x.wp_age_money), T(x.wp_meeting)],
+        "hard": [T(x.wp_fee_rate, _TRIPS), T(x.wp_consecutive), T(x.wp_rate_time), T(x.wp_age_money), T(x.wp_meeting)],
     },
     "absolute_value": {
         "easy": [T(x.ab_solve), T(x.ab_vertex), T(x.ab_distance_form)],
@@ -931,7 +934,7 @@ FAMILIES = {
     "nonlinear_equations": {
         "easy": [T(g.ne_rational), T(g.ne_radical), ty_square_isolated],
         "medium": [T(g.ne_rational, keep=lambda prompt, key: "+ 0" not in prompt), T(g.ne_system), ty_square_isolated],
-        "hard": [T(g.ne_rational, tell=_BACK), T(g.ne_quartic), ty_one_meeting, ty_extraneous],
+        "hard": [T(g.ne_rational, tell=_multiplied_out), T(g.ne_quartic), ty_one_meeting, ty_extraneous],
     },
     "exponential": {
         "easy": [T(x.ex_value, _JAR, keep=_COUNTED), T(x.ex_periods, keep=_COUNTED), ty_growth_rate],

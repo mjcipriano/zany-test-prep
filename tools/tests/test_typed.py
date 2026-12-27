@@ -383,9 +383,17 @@ class KeyTests(unittest.TestCase):
                     want = n[0] * (100 - n[1]) * (100 + n[2]) / 10000
                 self.assertEqual(key(q), want, p)
 
-    def test_a_count_of_miles_is_not_asked_as_a_whole_number(self):
+    def test_a_count_of_miles_says_that_it_wants_a_whole_number(self):
         for q in draws(next(f for f in t.FAMILIES["linear_inequalities"]["hard"] if f.__name__ == "ty_li_interpret"), "hard", 200):
-            self.assertNotIn("miles", q["prompt"])
+            if "miles" in q["prompt"]:
+                self.assertIn("greatest whole number of miles", q["prompt"])
+
+    def test_the_quadratic_in_a_rational_equation_is_the_product_of_its_factors(self):
+        fn = next(f for f in t.FAMILIES["nonlinear_equations"]["hard"] if f.__name__ == "ty_ne_rational")
+        for q in draws(fn, "hard", 80):
+            left, one_, two = re.search(r"numerators: (.+?) = 0 factors as (\(.+?\))(\(.+?\)) = 0", q["explanation"]).groups()
+            for x in (-3, 0, 1, 7):
+                self.assertEqual(calc(left, x=x), calc(one_, x=x) * calc(two, x=x), q["explanation"])
 
 
 class FormTests(unittest.TestCase):

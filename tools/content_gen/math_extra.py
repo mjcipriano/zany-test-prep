@@ -12,6 +12,7 @@ from fractions import Fraction
 
 from .math_gen import (_numeric_mc, _text_mc, _spr_num, _lin, _m, _pm, _table,
                        _dispatch, _ordinal, _money, NAMES)
+from .rw_gen import by_length
 from .util import num_str
 
 
@@ -232,12 +233,13 @@ def wp_rate_time(rng, d):
         a = rng.randint(2, 12)
         b = rng.randint(a, 24)
         val = Fraction(a * b, a + b)
-        prompt = rng.choice([
-            f"One pump can fill a pool in {a} hours, and a second pump can fill the same pool in {b} hours. Working together at these rates, how many hours would the two pumps take to fill the pool?",
-            f"{name} can paint a fence in {a} hours, and {other} can paint the same fence in {b} hours. Working together at these rates, how many hours would it take them to paint the fence?",
-            f"A large printer finishes a job in {a} minutes and a smaller printer finishes the same job in {b} minutes. If both printers work on the job together, how many minutes does it take?"])
-        expl = f"Rates: 1/{a} + 1/{b} = {a + b}/{a * b} pool per hour; time = {a * b}/{a + b} = {num_str(val)} hours."
-        ds = [(Fraction(a + b, 2), "Averaging the times is wrong; add the rates."), (a + b, "Together they are faster than either alone."), (Fraction(a + b, a * b), "That is the combined rate (jobs per hour); the time is its reciprocal."), (Fraction(a * b, 2), "Divide ab by a + b, not by 2."), (Fraction(a * b, a + b) + 1, "Arithmetic slip; recompute ab/(a + b).")]
+        prompt, job, unit = rng.choice([
+            (f"One pump can fill a pool in {a} hours, and a second pump can fill the same pool in {b} hours. Working together at these rates, how many hours would the two pumps take to fill the pool?", "pool", "hour"),
+            (f"{name} can paint a fence in {a} hours, and {other} can paint the same fence in {b} hours. Working together at these rates, how many hours would it take them to paint the fence?", "fence", "hour"),
+            (f"A large printer finishes a job in {a} minutes and a smaller printer finishes the same job in {b} minutes. If both printers work on the job together, how many minutes does it take?", "job", "minute")])
+        expl = (f"In one {unit} they do 1/{a} + 1/{b} = {a + b}/{a * b} of the {job}. The time, in {unit}s, is the reciprocal, {a * b}/{a + b}"
+                + (f" = {num_str(val)}." if num_str(val) != f"{a * b}/{a + b}" else "."))
+        ds = [(Fraction(a + b, 2), "Averaging the times is wrong; add the rates."), (a + b, "Together they are faster than either alone."), (Fraction(a + b, a * b), f"That is the part of the {job} done in one {unit}; the time is its reciprocal."), (Fraction(a * b, 2), "Divide ab by a + b, not by 2."), (Fraction(a * b, a + b) + 1, "Arithmetic slip; recompute ab/(a + b).")]
         return _numeric_mc(rng, prompt, val, ds, subskill="model_and_solve", explanation=expl,
                            qtype="multi_step_math", tags=["algebra", "word-problem", "work-rate"], est=105,
                            verify=f"{a}*{b}/({a}+{b})={num_str(val)}")
@@ -645,10 +647,20 @@ def ex_interpret(rng, d):
                            tags=["advanced-math", "exponential", "interpret"], fmt=lambda v: f"{num_str(v)}%", est=80, verify=f"rate={pct}%")
     prompt = f"The function {rule} models {ctx[0]} t {ctx[1]} after it was first measured. Which statement best interprets the number {f:g} in this model?"
     correct = f"Each {ctx[1][:-1]}, the quantity is {f:g} times what it was the previous {ctx[1][:-1]}."
-    ds = [(f"Each {ctx[1][:-1]}, the quantity {'increases' if up else 'decreases'} by {f:g} {ctx[2]} compared with the previous {ctx[1][:-1]}.", "The base is a multiplier, not an amount added or removed."),
-          (f"The quantity was {f:g} {ctx[2]} at the moment it was first measured, when t = 0.", "The initial value is {0}, the coefficient.".format(n0)),
-          (f"After {f:g} {ctx[1]} have passed, the quantity is twice what it was at the start.", "The base says nothing about doubling time directly."),
-          (f"Each {ctx[1][:-1]}, the quantity {'increases' if up else 'decreases'} by {round(f * 100)}% of what it was the previous {ctx[1][:-1]}.", "The percent change is {0}%, the part of {1} beyond 1.".format(pct, f))]
+    one, moves, moved = ctx[1][:-1], "increases" if up else "decreases", ("rises", "twice", "doubles") if up else ("falls", "half", "halves")
+    added = "The base is a multiplier, not an amount added or removed."
+    first = f"The initial value is {n0}, the coefficient."
+    span = f"The base {f:g} is a factor. It is not a number of {ctx[1]}."
+    change = f"The change is {pct}%, the difference between {f:g} and 1."
+    ds = by_length(rng, correct, [], [
+        (f"Each {one}, the quantity {moved[0]} by {f:g}.", added, "added"),
+        (f"Each {one}, the quantity {moves} by {f:g} {ctx[2]} compared with the previous {one}.", added, "added"),
+        (f"When t = 0, the quantity is {f:g}.", first, "first"),
+        (f"The quantity was {f:g} {ctx[2]} at the moment it was first measured, when t = 0.", first, "first"),
+        (f"The quantity {moved[2]} every {f:g} {ctx[1]}.", span, "span"),
+        (f"After {f:g} {ctx[1]} have passed, the quantity is {moved[1]} what it was at the start.", span, "span"),
+        (f"Each {one}, the quantity {moved[0]} by {round(f * 100)}%.", change, "change"),
+        (f"Each {one}, the quantity {moves} by {round(f * 100)}% of what it was the previous {one}.", change, "change")])
     expl = f"In f(t) = a·b^t, the base b = {f:g} is the factor applied each {ctx[1][:-1]}: a {pct}% {'increase' if up else 'decrease'}."
     return _text_mc(rng, prompt, correct, ds, subskill="growth_decay", explanation=expl,
                     tags=["advanced-math", "exponential", "interpret"], est=85, verify=f"base={f:g}")
