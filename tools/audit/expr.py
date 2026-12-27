@@ -24,6 +24,7 @@ from __future__ import annotations
 import math
 import re
 from fractions import Fraction
+from functools import lru_cache
 from typing import Dict, Iterable, List, Optional, Tuple, Union
 
 Num = Union[Fraction, float]
@@ -555,6 +556,7 @@ def solve_linear_system(polys: Iterable[Poly], variables=("x", "y")) -> Optional
 _UNIT_WORDS = re.compile(r"\s*(?:°|degrees?|units?|square units|cubic units)\s*$")
 
 
+@lru_cache(maxsize=8192)
 def parse_number(text: str) -> Optional[Num]:
     """Numeric value of a choice/answer string, or None if it isn't one.
 

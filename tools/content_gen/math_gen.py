@@ -29,7 +29,8 @@ from fractions import Fraction
 
 from . import util
 from .rw_gen import by_length
-from .util import mc, spr, num_str, shuffle_with_correct, pad_numeric_distractors
+from .util import (mc, spr, num_str, shuffle_with_correct, pad_numeric_distractors, bracket as _br, count as _count, factor as _factor, factors as _factors,
+                   joined as _joined, plugged as _plugged, shifted as _sh, term as _t)
 
 
 # --------------------------------------------------------------------------- #
@@ -283,13 +284,13 @@ def _pi_distractors(correct_coef, specs, n=None):
     for coef, rat in specs:
         if coef not in seen and coef > 0:
             seen.add(coef)
-            out.append((f"{num_str(coef)}π", rat))
+            out.append((_t(coef, "π"), rat))
     k = 1
     while len(out) < n:
         for c in (correct_coef + k, correct_coef - k):
             if c > 0 and c not in seen:
                 seen.add(c)
-                out.append((f"{num_str(c)}π", "Recheck the formula and recompute."))
+                out.append((_t(c, "π"), "Recheck the formula and recompute."))
                 if len(out) == n:
                     break
         k += 1
@@ -341,7 +342,7 @@ def _money(v):
 def _ordinal(n):
     return {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth",
             6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth", 10: "tenth"}.get(
-        n, f"{n}th")
+        n, util.ordinal(n))
 
 
 def _dispatch(table, skill):
@@ -452,9 +453,9 @@ def le_both_sides(rng, d):
         e = p + b
     eq = f"{_lin(a, b)} = {_lin(c, e)}"
     k = a - c
-    expl = (f"Collect the x-terms: {_m(a)}x − ({_m(c)}x) = {_m(e)} − ({_m(b)}), so "
-            f"{_m(k)}x = {_m(e - b)}. Divide by {_m(k)}: x = {num_str(x)}.")
-    ds = [(e - b, f"This is {_m(k)}x, not x; divide by {_m(k)}."),
+    expl = (f"Collect the x-terms: {_joined(_t(a, 'x'), _t(-c, 'x'))} = {_joined(_m(e), _m(-b))}, so "
+            f"{_t(k, 'x')} = {_m(e - b)}. Divide by {_m(k)}: x = {num_str(x)}.")
+    ds = [(e - b, f"This is {_t(k, 'x')}, not x; divide by {_m(k)}."),
           (Fraction(e - b, a + c) if a + c != 0 else -x,
            "This divides by a + c instead of a − c."),
           (-x, "Sign slip when moving terms across the equals sign."),
@@ -483,9 +484,9 @@ def le_distribute(rng, d):
         c = rng.choice([v for v in range(-15, 16) if v != 0])
         x = rng.choice([v for v in range(-12, 13) if v != 0])
         e = a * (x + b) + c
-        eq = f"{_m(a)}(x {_pm(b)}) {_pm(c)} = {_m(e)}"
-        expl = (f"Distribute: {_m(a)}x {_pm(a * b)} {_pm(c)} = {_m(e)}, so "
-                f"{_m(a)}x = {_m(e - a * b - c)} and x = {_m(x)}.")
+        eq = f"{_t(a, f'(x {_pm(b)})')} {_pm(c)} = {_m(e)}"
+        expl = (f"Distribute: {_t(a, 'x')} {_pm(a * b)} {_pm(c)} = {_m(e)}, so "
+                f"{_t(a, 'x')} = {_m(e - a * b - c)} and x = {_m(x)}.")
         ds = [(Fraction(e - c, a) if a else x + 1, f"This forgets to subtract {_m(a)}·({_m(b)})."),
               (-x, "Sign slip while distributing a negative."),
               (Fraction(e - b - c, a), f"Multiply {_m(b)} by {_m(a)} when distributing."),
@@ -498,9 +499,9 @@ def le_distribute(rng, d):
         # a(x + b) = c(x + e)  ->  (a - c) x = c e - a b
         num, den = c * e - a * b, a - c
         x = Fraction(num, den)
-        eq = f"{a}(x {_pm(b)}) = {_m(c)}(x {_pm(e)})"
-        expl = (f"Distribute both sides: {a}x {_pm(a * b)} = {_m(c)}x {_pm(c * e)}. "
-                f"Collect: {_m(den)}x = {_m(num)}, so x = {num_str(x)}.")
+        eq = f"{a}(x {_pm(b)}) = {_t(c, f'(x {_pm(e)})')}"
+        expl = (f"Distribute both sides: {_t(a, 'x')} {_pm(a * b)} = {_t(c, 'x')} {_pm(c * e)}. "
+                f"Collect: {_t(den, 'x')} = {_m(num)}, so x = {num_str(x)}.")
         ds = [(-x, "Sign slip when collecting like terms."),
               (Fraction(num, a + c) if a + c else x + 1, "Subtract the x-coefficients; don't add them."),
               (Fraction(c * e + a * b, den), "The constant moves with the opposite sign."),
@@ -566,7 +567,7 @@ def le_model_equation(rng, d):
             ("The cost c, in dollars, of a custom order depends linearly on the number of items", "c", "dollars", "item"),
             ("The temperature T, in degrees, of a tank rises at a constant rate", "T", "degrees", "minute")])
         var = "n" if per == "item" else "t"
-        prompt = (f"{ctx}. After {t1} {per}s it is {h1} {unit}, and after {t2} {per}s "
+        prompt = (f"{ctx}. After {_count(t1, per + 's')} it is {h1} {unit}, and after {t2} {per}s "
                   f"it is {h2} {unit}. Which equation gives {y} in terms of the number "
                   f"of {per}s {var}?")
         correct = f"{y} = {m}{var} + {b}"
@@ -690,7 +691,7 @@ def le_intercepts(rng, d):
         prompt = prompt.replace(f"{_pm(bb)}y", f"{'+' if bb > 0 else '−'} {_coef(abs(bb), 'y')}")
         other = "y" if which == "x" else "x"
         coef = a if which == "x" else bb
-        expl = (f"Set {other} = 0: {_m(coef)}{which} = {_m(c)}, so {which} = "
+        expl = (f"Set {other} = 0: {_t(coef, which)} = {_m(c)}, so {which} = "
                 f"{_m(c)}/{_m(coef)} = {_m(val)}.")
         ds = [(Fraction(c, bb if which == "x" else a), f"That is the {other}-intercept."),
               (-val, "Sign slip in the division."),
@@ -706,7 +707,7 @@ def le_intercepts(rng, d):
         if which == "y":
             val = b
             expl = (f"Slope = ({_m(y2)} − ({_m(y1)}))/({_m(x2)} − ({_m(x1)})) = {_m(m)}. "
-                    f"Then {_m(y1)} = {_m(m)}·({_m(x1)}) + b gives b = {_m(b)}.")
+                    f"Then {_m(y1)} = {_t(m, f'({_m(x1)})')} + b gives b = {_m(b)}.")
         else:
             val = Fraction(-b, m)
             expl = (f"Slope = {_m(m)}, so y = {_lin(m, b)}. Set y = 0: x = "
@@ -891,7 +892,7 @@ def le_expression_value(rng, d):
         k = rng.randint(2, 4)
         target = f"{_lin(k * a, k * b)}"
         val = k * c
-        expl = (f"{target} is {k} times ({_lin(a, b)}), so it equals {k}·{_m(c)} = {_m(val)}. "
+        expl = (f"{target} is {k} times ({_lin(a, b)}), so it equals {k}({_m(c)}) = {_m(val)}. "
                 f"(You could also solve to get x = {_m(x)} and substitute.)")
         ds = [(c, f"That is the value of {_lin(a, b)}; multiply by {k}."),
               (x, "That is x itself, not the requested expression."),
@@ -928,7 +929,7 @@ def le_gridin(rng, d):
         b = rng.choice([v for v in range(-20, 21) if v != 0])
         e = (a - cc) * x + b
         eq = f"{_lin(a, b)} = {_lin(cc, e)}"
-        expl = (f"Collect terms: {a - cc}x = {_m(e - b)}, so x = {x}.")
+        expl = f"Collect terms: {_t(a - cc, 'x')} = {_m(e - b)}" + (f", so x = {x}." if a - cc > 1 else ".")
     else:
         a = rng.randint(2, 8)
         p = rng.choice([v for v in range(1, 40) if v % a != 0])
@@ -1037,7 +1038,7 @@ def li_solution_set(rng, d):
         e = (a - cc) * x + b
         ineq = f"{_lin(a, b)} {sym} {_lin(cc, e)}"
         res = flip[sym]
-        expl = (f"Collect: {_m(a - cc)}x {sym} {_m(e - b)}. Dividing by the negative "
+        expl = (f"Collect: {_t(a - cc, 'x')} {sym} {_m(e - b)}. Dividing by the negative "
                 f"{_m(a - cc)} flips the sign: x {res} {_m(x)}.")
     correct = f"x {res} {_m(x)}"
     ds = [(f"x {flip[res]} {_m(x)}", "The direction of the inequality is reversed."),
@@ -1312,8 +1313,8 @@ def sys_substitution(rng, d):
     prompt = rng.choice([
         f"y = {_lin(m1, b1)}\ny = {_lin(m2, b2)}\nThe graphs of the equations above intersect at the point (x, y). What is the value of {which}?",
         f"In the xy-plane, the lines y = {_lin(m1, b1)} and y = {_lin(m2, b2)} intersect at a single point. What is the {which}-coordinate of that point?"])
-    expl = (f"Set the right sides equal: {_lin(m1, b1)} = {_lin(m2, b2)} → {_m(m1 - m2)}x = "
-            f"{_m(b2 - b1)} → x = {_m(x)}. Then y = {_m(m1)}({_m(x)}) {_pm(b1)} = {_m(y)}.")
+    expl = (f"Set the right sides equal: {_lin(m1, b1)} = {_lin(m2, b2)} → {_t(m1 - m2, 'x')} = "
+            f"{_m(b2 - b1)} → x = {_m(x)}. Then y = {_plugged([m1, b1], x)} = {_m(y)}.")
     ds = [(y if which == "x" else x, "That is the other coordinate of the intersection."),
           (-val, "Sign slip when collecting terms."),
           (b2 - b1, "Divide by the difference of the slopes."),
@@ -1347,7 +1348,7 @@ def sys_word(rng, d):
                   f"adult tickets were sold?")
         val = na
         expl = (f"Let a + c = {n} and {pa}a + {pc}c = {T}. Substituting c = {n} − a: "
-                f"{pa}a + {pc}({n} − a) = {T} → {pa - pc}a = {T - pc * n} → a = {na}.")
+                f"{pa}a + {pc}({n} − a) = {T} → {_t(pa - pc, 'a')} = {T - pc * n} → a = {na}.")
         ds = [(nc, "This is the number of child tickets."),
               (T // pa, "Not all tickets were adult tickets."),
               (n - na + 1, "Recheck which variable you solved for."),
@@ -1363,7 +1364,7 @@ def sys_word(rng, d):
                   f"weighs {total_w} kg. How many large boxes are in the shipment?")
         val = n2
         expl = (f"s + l = {total_items} and {w1}s + {w2}l = {total_w}. Substituting s = "
-                f"{total_items} − l gives {w2 - w1}l = {total_w - w1 * total_items}, so "
+                f"{total_items} − l gives {_t(w2 - w1, 'l')} = {_m(total_w - w1 * total_items)}, so "
                 f"l = {n2}.")
         ds = [(n1, "This is the number of small boxes."),
               (total_w // w2, "Not every box is large; use the system."),
@@ -1679,7 +1680,7 @@ def fn_compose_transform(rng, d):
         # f(x) = a x^2 + b  ; g(x) = f(x - h) + v ; g(k)
         f_at = a * (k - h) ** 2 + b
         val = f_at + v
-        rule = f"{_m(a)}x² {_pm(b)}"
+        rule = _fx(a, 0, b)
         prompt = (f"The function f is defined by f(x) = {rule}, and the function g is "
                   f"defined by g(x) = f(x {_pm(-h)}) {_pm(v)}. What is the value of g({_m(k)})?")
         expl = (f"g({_m(k)}) = f({_m(k)} {_pm(-h)}) {_pm(v)} = f({_m(k - h)}) {_pm(v)} = "
@@ -1795,7 +1796,7 @@ def fn_gridin(rng, d):
             b, val = b + 2 * abs(val), abs(val)
             val = a * k + b
         prompt = f"The function f is defined by f(x) = {_fx(a, b)}. What is the value of f({_m(k)})?"
-        expl = f"f({_m(k)}) = {a}·({_m(k)}) {_pm(b)} = {_m(val)}."
+        expl = f"f({_m(k)}) = {_plugged([a, b], k)} = {_m(val)}."
     elif d == "medium":
         a, x, b = rng.randint(2, 9), rng.randint(1, 15), rng.randint(-12, 12)
         n = a * x + b
@@ -1810,7 +1811,7 @@ def fn_gridin(rng, d):
             c += -val + rng.randint(0, 5)
             val = a * k * k + b * k + c
         prompt = f"If f(x) = {_fx(a, b, c)}, what is the value of f({_m(k)})?"
-        expl = f"f({_m(k)}) = {_m(a)}·({_m(k)})² {_pm(b)}·({_m(k)}) {_pm(c)} = {_m(val)}."
+        expl = f"f({_m(k)}) = {_plugged([a, b, c], k)} = {_m(val)}."
     return _spr_num(prompt, val, subskill="evaluate", explanation=expl,
                     tags=["functions", "grid-in"], est=75, verify=f"val={val}")
 
@@ -1834,7 +1835,7 @@ def q_roots(rng, d):
         which = rng.choice(["greater", "lesser"])
         val = max(r1, r2) if which == "greater" else min(r1, r2)
         prompt = (f"What is the {which} of the two solutions to the equation "
-                  f"(x {_pm(-r1)})(x {_pm(-r2)}) = 0?")
+                  f"{_factors(-r1, -r2)} = 0?")
         expl = (f"A product is 0 when a factor is 0: x = {_m(r1)} or x = {_m(r2)}. "
                 f"The {which} is {_m(val)}.")
         ds = [(min(r1, r2) if which == "greater" else max(r1, r2), f"That is the {'lesser' if which == 'greater' else 'greater'} solution."),
@@ -1867,7 +1868,7 @@ def q_roots(rng, d):
         val = {"greater": max(root1, r2), "lesser": min(root1, r2), "sum": root1 + r2}[which]
         ask = f"the {which} of the two solutions" if which != "sum" else "the sum of the solutions"
         prompt = f"What is {ask} to the equation {_quad_str(b, c, a)}?"
-        expl = (f"Factor: ({_lin(a, -p)})(x {_pm(-r2)}) = 0, so x = {num_str(root1)} or "
+        expl = (f"Factor: {'x' if r2 == 0 else ''}({_lin(a, -p)}){_factor(-r2) if r2 else ''} = 0, so x = {num_str(root1)} or "
                 f"x = {_m(r2)}. Then {ask} is {num_str(val)}.")
         ds = [(Fraction(a, p), "The root of ax − p = 0 is p/a, not a/p."),
               (Fraction(-b, a) if which != "sum" else -Fraction(b, a) + 1, "Sum of roots is −b/a; make sure you answer what was asked."),
@@ -1882,7 +1883,7 @@ def q_vertex(rng, d):
     if d == "easy":
         h, k = rng.randint(-9, 9), rng.randint(-15, 15)
         s = rng.choice([1, -1])
-        rule = f"{'' if s > 0 else '−'}(x {_pm(-h)})² {_pm(k)}"
+        rule = f"{'' if s > 0 else '−'}{_factor(-h)}² {_pm(k)}"
         which = "minimum" if s > 0 else "maximum"
         if rng.random() < 0.5:
             prompt = f"The function f is defined by f(x) = {rule}. What is the {which} value of f?"
@@ -1919,8 +1920,7 @@ def q_vertex(rng, d):
         else:
             prompt = f"The function f is defined by f(x) = {rule}. What is the {which} value of f(x)?"
             val = k
-            expl = (f"The vertex is at x = −b/(2a) = {_m(h)}; f({_m(h)}) = {_m(a)}({_m(h)})² "
-                    f"{_pm(b)}({_m(h)}) {_pm(c)} = {_m(k)}.")
+            expl = (f"The vertex is at x = −b/(2a) = {_m(h)}; f({_m(h)}) = {_plugged([a, b, c], h)} = {_m(k)}.")
             ds = [(h, "That is the x-coordinate of the vertex, not the value of f there."),
                   (c, "That is f(0), not the extreme value."),
                   (-k, "Sign slip evaluating f at the vertex."),
@@ -2035,7 +2035,7 @@ def q_square_root(rng, d):
             expl = (f"x {_pm(-a)} = ±{n}, so x = {_m(a + n)} or x = {_m(a - n)}; the sum is "
                     f"{_m(2 * a)}.")
             ds = [(max(sols), "That is one solution, not the sum."),
-                  (2 * n, "The solutions are symmetric about {0}, so their sum is 2·{0}.".format(_m(a))),
+                  (2 * n, "The solutions are symmetric about {0}, so their sum is 2({0}).".format(_m(a))),
                   (a, "That is the average of the solutions, not their sum."),
                   (-2 * a, "Sign slip; the solutions are centered at {0}.".format(_m(a)))]
     return _numeric_mc(rng, prompt, val, ds, subskill="roots", explanation=expl,
@@ -2236,11 +2236,11 @@ def ex_radicals(rng, d):
             a, b = b + rng.randint(1, 4), b
         val = a + b if op == "+" else a - b
         prompt = f"Which of the following is equal to {a}√{r} {op} {b}√{r}?"
-        correct = f"{val}√{r}"
-        ds = [(f"{val}√{2 * r}", "The radicand doesn't change when adding like radicals."),
-              (f"{a * b if op == '+' else abs(a - b) + 1}√{r}", "Add (or subtract) the coefficients; don't multiply."),
+        correct = f"{_t(val, f'√{r}')}"
+        ds = [(f"{_t(val, f'√{2 * r}')}", "The radicand doesn't change when adding like radicals."),
+              (f"{_t(a * b if op == '+' else abs(a - b) + 1, f'√{r}')}", "Add (or subtract) the coefficients; don't multiply."),
               (f"{val}", "The √{0} stays; only the coefficients combine.".format(r)),
-              (f"{a + b if op == '−' else a - b}√{r}", "Check the sign of the operation.")]
+              (f"{_t(a + b if op == '−' else a - b, f'√{r}')}", "Check the sign of the operation.")]
         expl = f"Like radicals combine their coefficients: ({a} {op} {b})√{r} = {correct}."
     elif d == "medium":
         k = rng.randint(2, 12)
@@ -2458,7 +2458,7 @@ def poly_expand(rng, d):
     if target == "x2":
         val = x2
         prompt = f"In the expansion of {expr}, what is the coefficient of x²?"
-        expl = f"The x² term is {_m(a)}x·{_m(c)}x = {_m(x2)}x²."
+        expl = f"The x² term is {_t(a, 'x')}·{_t(c, 'x')} = {_t(x2, 'x²')}."
         ds = [(x1, "This is the coefficient of x, not x²."),
               (const, "This is the constant term, not the x² coefficient."),
               (a + c, "Multiply the leading coefficients; don't add them."),
@@ -2475,7 +2475,7 @@ def poly_expand(rng, d):
         val = x1
         prompt = rng.choice([f"In the expansion of {expr}, what is the coefficient of x?",
                              f"If {expr} is written in the form px² + qx + r, what is the value of q?"])
-        expl = (f"Using FOIL, the x-terms are {_m(a)}x·({_m(e)}) and ({_m(b)})·{_m(c)}x, giving "
+        expl = (f"Using FOIL, the x-terms are {_t(a, 'x')}·({_m(e)}) and ({_m(b)})·{_t(c, 'x')}, giving "
                 f"({_m(a * e)}) + ({_m(b * c)}) = {_m(x1)}.")
         ds = [(x2, "This is the coefficient of x², not x."),
               (const, "This is the constant term, not the x coefficient."),
@@ -2579,7 +2579,7 @@ def poly_evaluate(rng, d):
         val = a * k * k + b * k + c
         p = _poly_str([a, b, c])
         prompt = f"What is the value of {p} when x = {_m(k)}?"
-        expl = f"Substitute: {a}({_m(k)})² {_pm(b)}({_m(k)}) {_pm(c)} = {_m(a * k * k)} {_pm(b * k)} {_pm(c)} = {_m(val)}."
+        expl = f"Substitute: {_plugged([a, b, c], k)} = {_m(a * k * k)} {_pm(b * k)} {_pm(c)} = {_m(val)}."
         ds = [(a * k + b * k + c, "x² means square x before multiplying by {0}.".format(a)),
               (a * k * k - b * k + c, "Check the sign of the x-term."),
               (-a * k * k + b * k + c, "A squared negative is positive."),
@@ -2590,7 +2590,7 @@ def poly_evaluate(rng, d):
         val = (a * k + b) ** 2
         prompt = f"If x = {k}, what is the value of ({_lin(a, b)})²?"
         inner = a * k + b
-        expl = f"{a}·{k} {_pm(b)} = {_m(inner)}, and ({_m(inner)})² = {val}."
+        expl = f"{_t(a, f'({k})')} {_pm(b)} = {_m(inner)}, and ({_m(inner)})² = {val}."
         ds = [(a * a * k * k + b * b, "(p + q)² = p² + 2pq + q²; the middle term is missing."),
               (2 * inner, "Square the value; don't double it."),
               (-val, "A square is never negative."),
@@ -2642,7 +2642,7 @@ def poly_product_coeff(rng, d):
     val = coeffs[idx]
     prompt = (f"When ({_poly_str([a, b, c])})(x {_pm(e)}) is expanded and written in standard form, "
               f"what is the {'coefficient of ' + which if which != 'constant' else 'constant term'}?")
-    expl = (f"Multiply each term: x³ + ({_m(b)} + {_m(e)})x² + ({_m(c)} + ({_m(b)})({_m(e)}))x + "
+    expl = (f"Multiply each term: x³ + ({_joined(_m(b), _m(e))})x² + ({_m(c)} + ({_m(b)})({_m(e)}))x + "
             f"({_m(c)})({_m(e)}) = {_poly_str(coeffs)}; the requested value is {_m(val)}.")
     others = [coeffs[i] for i in (1, 2, 3) if i != idx]
     ds = [(others[0], "That is a different coefficient of the product."),
@@ -2843,7 +2843,7 @@ def rp_units(rng, d):
         if rng.random() < 0.5:
             val = n * f
             prompt = f"How many {small} are in {n} {big}?"
-            expl = f"1 {big[:-1] if big.endswith('s') else big} = {f} {small}, so {n} × {f} = {val} {small}."
+            expl = f"{_count(1, big)} = {f} {small}, so {n} × {f} = {val} {small}."
             ds = [(Fraction(n, f), "Multiply by the conversion factor when going to the smaller unit."),
                   (n + f, "Convert by multiplying, not adding."),
                   (val + f, "Arithmetic slip; recompute n × {0}.".format(f)),
@@ -2867,7 +2867,7 @@ def rp_units(rng, d):
         n = rng.choice([Fraction(1, 2), Fraction(1, 4), Fraction(3, 4), 2, 3, 5, Fraction(3, 2), Fraction(5, 2), 1, 4, 6,
                         7, 8, 9, 10, 12, Fraction(7, 2), Fraction(9, 2), Fraction(5, 4), Fraction(7, 4), Fraction(11, 4), 15, 20])
         val = n * f
-        prompt = f"How many {small} are in {num_str(n)} {big}? ({hint}.)"
+        prompt = f"How many {small} are in {_count(n, big)}? ({hint}.)"
         expl = f"{num_str(n)} × {f} = {num_str(val)} {small}."
         ds = [(n * (f // (12 if f == 36 else 60 if f in (3600, 1440) else 100 if f == 100000 else 4 if f == 16 else 1)), "Only one of the two conversion steps was applied."),
               (Fraction(n, f) if isinstance(n, int) or n.denominator == 1 else n * f // 2, "Multiply to convert to a smaller unit."),
@@ -2988,9 +2988,9 @@ def pr_solve(rng, d):
         c = b * k
         val = a * k
         prompt = f"If {a}/{b} = x/{c}, what is the value of x?"
-        expl = f"Cross-multiply: {b}x = {a}·{c} = {a * c}, so x = {val}."
+        expl = f"Cross-multiply: {_t(b, 'x')} = {a}·{c} = {a * c}, so x = {val}."
         ds = [(Fraction(b * c, a), "The proportion is inverted."),
-              (a * c, "That is {0}x; divide by {0}.".format(b)),
+              (a * c, "That is {0}x; divide by {0}.".format(b) if b != 1 else "Multiply the 1 by the other numerator, not by both."),
               (a + (c - b), "Scale by multiplying, not adding."),
               (val + k, "Arithmetic slip; recheck {0}·{1}/{2}.".format(a, c, b))]
     elif d == "medium":
@@ -2999,7 +2999,7 @@ def pr_solve(rng, d):
         val = b * k
         prompt = rng.choice([f"If {a}/{b} = {c}/x, what is the value of x?",
                              f"What value of x makes {a}/{b} and {c}/x equal?"])
-        expl = f"Cross-multiply: {a}x = {b}·{c} = {b * c}, so x = {val}."
+        expl = f"Cross-multiply: {_t(a, 'x')} = {b}·{c} = {b * c}, so x = {val}."
         ds = [(Fraction(a * c, b), "x is in the denominator here; cross-multiply carefully."),
               (b * c, "That is {0}x; divide by {0}.".format(a)),
               (c - a + b, "Scale multiplicatively."),
@@ -3017,7 +3017,7 @@ def pr_solve(rng, d):
         prompt = f"If (x {_pm(p)})/{q} = {r}/{s}, what is the value of x?"
         val = x
         expl = f"Cross-multiply: {s}(x {_pm(p)}) = {q}·{r} = {q * r}, so x {_pm(p)} = {q * r // s} and x = {x}."
-        ds = [(x + p, "That is x + {0}; subtract {0}.".format(_m(p))),
+        ds = [(x + p, f"That is x {_pm(p)}; {'subtract' if p > 0 else 'add'} {abs(p)}."),
               (x + 2 * p, "Move {0} to the other side with the opposite sign.".format(_m(p))),
               (Fraction(q * r, s) + p, "Subtract p after dividing, don't add."),
               (x - 1, "Arithmetic slip in the division.")]
@@ -3052,7 +3052,7 @@ def pr_inverse(rng, d):
         prompt = (f"A trip takes {t1} hours at an average speed of {s1} miles per hour. "
                   f"How many hours would the same trip take at an average speed of {s2} "
                   f"miles per hour?")
-        expl = f"Distance = {s1}×{t1} = {D} miles; at {s2} mph the time is {D}/{s2} = {val} hours."
+        expl = f"Distance = {s1}×{t1} = {D} miles; at {s2} mph the time is {D}/{s2} = {_count(val, 'hours')}."
         ds = [(Fraction(s2 * t1, s1), "Faster means less time; the proportion is inverted."),
               (D, "That is the distance, not the time."),
               (t1 + (s1 - s2), "Inverse proportion is multiplicative."),
@@ -3119,10 +3119,10 @@ def pr_recipe(rng, d):
         new_servings = base_servings * mult
         val = cups * mult
         ingredient = rng.choice(["flour", "sugar", "rice", "oats", "milk"])
-        prompt = (f"A recipe that serves {base_servings} people calls for {num_str(cups)} cups of "
+        prompt = (f"A recipe that serves {base_servings} people calls for {_count(cups, 'cups')} of "
                   f"{ingredient}. How many cups of {ingredient} are needed to serve "
-                  f"{num_str(new_servings)} people?")
-        expl = f"The recipe is scaled by {num_str(new_servings)}/{base_servings} = {num_str(mult)}; {num_str(cups)} × {num_str(mult)} = {num_str(val)} cups."
+                  f"{_count(new_servings, 'people')}?")
+        expl = f"The recipe is scaled by {num_str(new_servings)}/{base_servings} = {num_str(mult)}; {num_str(cups)} × {num_str(mult)} = {_count(val, 'cups')}."
         ds = [(cups + (new_servings - base_servings), "Scale multiplicatively, not by adding the extra servings."),
               (cups * new_servings, "Divide by the original number of servings first."),
               (Fraction(cups, mult), "The recipe is scaled up, not down.") if mult > 1 else (cups * 2, "Scale down when serving fewer people."),
@@ -4453,7 +4453,7 @@ def ci_arc_sector(rng, d):
                                      (m, "Use 2πr (not πr) before taking the fraction."),
                                      (2 * m * k, "Multiply by the fraction θ/360; don't ignore it.")])
     elif d == "hard":
-        val = f"{k * m * m}π"
+        val = _t(k * m * m, "π")
         prompt = rng.choice([f"In the circle shown, the radius is {r} and the shaded sector has a central angle of {theta}°. What is the area of the sector, in terms of π?",
                              f"A circle has radius {r}. What is the area of a sector with central angle {theta}°, in terms of π?"])
         expl = f"Sector area = (θ/360)·πr² = ({theta}/360)·π·{r}² = {k * m * m}π."
@@ -4835,10 +4835,11 @@ def tr_radians(rng, d):
         prompt = f"What is {deg}° expressed in radians?"
         val = rad
         expl = f"Multiply by π/180: {deg}·π/180 = {rad}."
-        others = [r for dg, r in pairs if r != rad]
+        # not the angle that "180π/deg" comes to: 180π/120 is 3π/2
+        others = [r for dg, r in pairs if r != rad and dg * deg != 180 * 180]
         picks = rng.sample(others, 3)
         ds = [(picks[0], "Recompute: degrees × π/180."), (f"{deg}π", "Divide by 180."),
-              (f"{Fraction(180, deg)}π" if Fraction(180, deg).denominator == 1 else f"180π/{deg}", "This inverts the conversion factor."),
+              (_t(180 // deg, "π") if Fraction(180, deg).denominator == 1 else f"180π/{deg}", "This inverts the conversion factor."),
               (picks[1], "Recompute the fraction."), (picks[2], "Check the fraction of π.")]
     else:
         prompt = f"What is {rad} radians expressed in degrees?"
@@ -5037,7 +5038,7 @@ def le_point_on_line(rng, d):
         prompt = f"Which of the following points lies on the graph of y = {_lin(m, b)} in the xy-plane?"
         correct = f"({_m(good[0])}, {_m(good[1])})"
         ds = [(f"({_m(x)}, {_m(y)})", f"At x = {_m(x)} the equation gives y = {_m(m * x + b)}, not {_m(y)}.") for x, y in bads]
-        expl = f"Substitute x = {_m(good[0])}: y = {_m(m)}({_m(good[0])}) {_pm(b)} = {_m(good[1])}. That matches {correct}."
+        expl = f"Substitute x = {_m(good[0])}: y = {_plugged([m, b], good[0])} = {_m(good[1])}. That matches {correct}."
         verify = f"({good[0]},{good[1]}) on y={m}x+({b})"
     elif d == "medium":
         a, bb = rng.choice([v for v in range(-6, 7) if v]), rng.choice([v for v in range(-6, 7) if v])
@@ -5058,8 +5059,8 @@ def le_point_on_line(rng, d):
             prompt = f"Which of the following ordered pairs (x, y) is a solution to the equation {line}?"
             good = rng.choice(goods)
             correct = f"({_m(good[0])}, {_m(good[1])})"
-            ds = [(f"({_m(x)}, {_m(y)})", f"{_m(a)}({_m(x)}) {'+' if bb > 0 else '−'} {abs(bb)}({_m(y)}) = {_m(a * x + bb * y)}, not {_m(c)}.") for x, y in offs]
-            expl = f"Check {correct}: {_m(a)}({_m(good[0])}) {'+' if bb > 0 else '−'} {abs(bb)}({_m(good[1])}) = {_m(c)}."
+            ds = [(f"({_m(x)}, {_m(y)})", f"{_joined(_t(a, f'({_m(x)})'), _t(bb, f'({_m(y)})'))} = {_m(a * x + bb * y)}, not {_m(c)}.") for x, y in offs]
+            expl = f"Check {correct}: {_joined(_t(a, f'({_m(good[0])})'), _t(bb, f'({_m(good[1])})'))} = {_m(c)}."
         else:
             prompt = f"Which of the following ordered pairs (x, y) is NOT a solution to the equation {line}?"
             bad = offs[0]
@@ -5067,8 +5068,8 @@ def le_point_on_line(rng, d):
             picks = rng.sample(goods, min(4, len(goods)))
             if len(picks) < 3:
                 return le_point_on_line(rng, d)
-            ds = [(f"({_m(x)}, {_m(y)})", f"This pair satisfies the equation: {_m(a)}({_m(x)}) {'+' if bb > 0 else '−'} {abs(bb)}({_m(y)}) = {_m(c)}.") for x, y in picks]
-            expl = f"For {correct}: {_m(a)}({_m(bad[0])}) {'+' if bb > 0 else '−'} {abs(bb)}({_m(bad[1])}) = {_m(a * bad[0] + bb * bad[1])} ≠ {_m(c)}, so it is not a solution."
+            ds = [(f"({_m(x)}, {_m(y)})", f"This pair satisfies the equation: {_joined(_t(a, f'({_m(x)})'), _t(bb, f'({_m(y)})'))} = {_m(c)}.") for x, y in picks]
+            expl = f"For {correct}: {_joined(_t(a, f'({_m(bad[0])})'), _t(bb, f'({_m(bad[1])})'))} = {_m(a * bad[0] + bb * bad[1])} ≠ {_m(c)}, so it is not a solution."
         verify = f"line {a}x+({bb})y={c}"
     else:
         a, bb = rng.choice([v for v in range(2, 10)]), rng.choice([v for v in range(-9, 10) if v])
@@ -5078,7 +5079,7 @@ def le_point_on_line(rng, d):
         if rng.random() < 0.5:
             prompt = f"The point ({_m(x0)}, k) lies on the graph of {line} in the xy-plane. What is the value of k?"
             val = y0
-            expl = f"Substitute x = {_m(x0)}: {_m(a * x0)} {'+' if bb > 0 else '−'} {abs(bb)}k = {_m(c)}, so k = {_m(y0)}."
+            expl = f"Substitute x = {_m(x0)}: {_m(a * x0)} {'+' if bb > 0 else '−'} {_t(abs(bb), 'k')} = {_m(c)}, so k = {_m(y0)}."
             ds = [(Fraction(c - a * x0, -bb), "Sign slip when isolating k."), (Fraction(c + a * x0, bb), "Subtract {0}; don't add it.".format(_m(a * x0))), (c - a * x0, "Divide by the coefficient of y."), (x0, "That is the x-coordinate.")]
         else:
             prompt = f"The point (k, {_m(y0)}) lies on the graph of {line} in the xy-plane. What is the value of k?"
@@ -5114,15 +5115,15 @@ def le_table_equation(rng, d):
           (f"y = {_lin(b, m)}" if b != m else f"y = {_lin(-m, b)}", "The slope and the constant are swapped." if b != m else "Check the sign of the slope."),
           (f"y = {_lin(-m, b)}" if b != m else f"y = {_lin(m, -b)}", "Check the sign of the slope." if b != m else "Check the sign of the constant.")]
     expl = (f"Between rows, y changes by {_m(ys[1] - ys[0])} when x changes by {xs[1] - xs[0]}: slope {_m(m)}. "
-            f"Then {_m(ys[0])} = {_m(m)}·{xs[0]} + b gives b = {_m(b)}: {correct}.")
+            f"Then {_m(ys[0])} = {_t(m, f'({_m(xs[0])})')} + b gives b = {_m(b)}: {correct}.")
     return _text_mc(rng, prompt, correct, ds, subskill="two_variable", explanation=expl,
                     qtype="data_interpretation", tags=["algebra", "linear", "table"], est=85,
                     stimulus=stim, verify=f"y={m}x+({b})")
 
 
-_RATE_CTX = [("A tank is being filled at a constant rate. After {t1} minutes it holds {v1} liters, and after {t2} minutes it holds {v2} liters.", "liters per minute", "liters"),
-             ("A car travels at a constant speed. After {t1} hours it has gone {v1} miles, and after {t2} hours it has gone {v2} miles.", "miles per hour", "miles"),
-             ("A printer works at a constant rate. After {t1} minutes it has printed {v1} pages, and after {t2} minutes it has printed {v2} pages.", "pages per minute", "pages"),
+_RATE_CTX = [("A tank is being filled at a constant rate. After {min1} it holds {v1} liters, and after {t2} minutes it holds {v2} liters.", "liters per minute", "liters"),
+             ("A car travels at a constant speed. After {hrs1} it has gone {v1} miles, and after {t2} hours it has gone {v2} miles.", "miles per hour", "miles"),
+             ("A printer works at a constant rate. After {min1} it has printed {v1} pages, and after {t2} minutes it has printed {v2} pages.", "pages per minute", "pages"),
              ("A plant grows at a constant rate. On day {t1} it was {v1} centimeters tall, and on day {t2} it was {v2} centimeters tall.", "centimeters per day", "centimeters")]
 
 
@@ -5134,7 +5135,7 @@ def le_rate_word(rng, d):
     t1 = rng.randint(1, 8)
     t2 = t1 + rng.randint(2, 10)
     v1, v2 = r * t1 + b, r * t2 + b
-    prompt = setup.format(t1=t1, v1=v1, t2=t2, v2=v2)
+    prompt = setup.format(t1=t1, min1=_count(t1, "minutes"), hrs1=_count(t1, "hours"), v1=v1, t2=t2, v2=v2)
     if d == "easy":
         prompt += f" What is the rate, in {unit}?"
         val = r
@@ -5182,7 +5183,7 @@ def le_fraction_eq(rng, d):
         num, den = c * e - f * b, f * a - c * dd
         x = Fraction(num, den)
         eq = f"({_lin(a, b)})/{c} = ({_lin(dd, e)})/{f}"
-        expl = f"Cross-multiply: {f}({_lin(a, b)}) = {c}({_lin(dd, e)}) → {_m(f * a)}x {_pm(f * b)} = {_m(c * dd)}x {_pm(c * e)} → {_m(den)}x = {_m(num)} → x = {num_str(x)}."
+        expl = f"Cross-multiply: {f}({_lin(a, b)}) = {c}({_lin(dd, e)}) → {_t(f * a, 'x')} {_pm(f * b)} = {_t(c * dd, 'x')} {_pm(c * e)} → {_t(den, 'x')} = {_m(num)} → x = {num_str(x)}."
         ds = [(Fraction(num, f * a + c * dd), "Subtract the x-terms; don't add them."), (Fraction(c * e + f * b, den), "The constant moves with the opposite sign."), (-x if x else x + 1, "Sign slip."), (Fraction(den, num) if num else x + 2, "This inverts the final division.")]
     return _numeric_mc(rng, _ask(rng, eq), x, ds, subskill="one_variable", explanation=expl,
                        tags=["algebra", "linear", "fractions"], est=85, verify=f"x={num_str(x)} in {eq.replace(chr(8722), '-')}")
@@ -5428,7 +5429,7 @@ def fn_rate_of_change(rng, d):
         rule = _fx(m, b)
         val = m
         prompt = f"The function f is defined by f(x) = {rule}. What is the average rate of change of f between x = {_m(x1)} and x = {_m(x2)}?"
-        expl = f"For a linear function the average rate of change is the slope, {_m(m)}: (f({_m(x2)}) − f({_m(x1)}))/({_m(x2)} − {_m(x1)}) = {_m(m)}."
+        expl = f"For a linear function the average rate of change is the slope, {_m(m)}: (f({_m(x2)}) − f({_m(x1)}))/({_m(x2)} − {_br(x1)}) = {_m(m)}."
         ds = [(b, "That is the y-intercept, not the rate of change."), (-m, "Sign slip."), (m * (x2 - x1), "Divide the change in f by the change in x."), (m + b, "That is f(1), not the rate.")]
     else:
         a = rng.choice([1, 2, 3, -1, -2]) if d == "hard" else 1
@@ -5492,15 +5493,15 @@ def q_complete_square(rng, d):
         a = rng.choice([2, 3, -1, -2])
         b, c = -2 * a * h, a * h * h + k
         prompt = f"Which of the following is equivalent to {_fx(a, b, c)}?"
-        correct = f"{_m(a)}(x {_pm(-h)})² {_pm(k)}"
-        ds = [(f"{_m(a)}(x {_pm(h)})² {_pm(k)}", "Sign inside the parentheses is wrong."), (f"{_m(a)}(x {_pm(-h)})² {_pm(c)}", "Subtract a·h² = {0} from the constant.".format(_m(a * h * h))), (f"{_m(a)}(x {_pm(-h)})² {_pm(c - h * h)}", "Subtract a·h², not h²."), (f"(x {_pm(-h)})² {_pm(k)}", "The leading coefficient {0} must stay.".format(_m(a)))]
-        expl = f"Factor {_m(a)} from the x-terms: {_m(a)}(x² {_pm(-2 * h)}x) {_pm(c)} = {_m(a)}(x {_pm(-h)})² − {_m(a * h * h)} {_pm(c)} = {correct}."
+        correct = f"{_t(a, f'(x {_pm(-h)})²')} {_pm(k)}"
+        ds = [(f"{_t(a, f'(x {_pm(h)})²')} {_pm(k)}", "Sign inside the parentheses is wrong."), (f"{_t(a, f'(x {_pm(-h)})²')} {_pm(c)}", "Subtract a·h² = {0} from the constant.".format(_m(a * h * h))), (f"{_t(a, f'(x {_pm(-h)})²')} {_pm(c - h * h)}", "Subtract a·h², not h²."), (f"(x {_pm(-h)})² {_pm(k)}", "The leading coefficient {0} must stay.".format(_m(a)))]
+        expl = f"Factor {_m(a)} from the x-terms: {_t(a, f'(x² {_pm(-2 * h)}x)')} {_pm(c)} = {_t(a, f'(x {_pm(-h)})²')} {_pm(-a * h * h)} {_pm(c)} = {correct}."
     else:
         a = rng.choice([1, 2, 3, -1, -2, 4])
         b, c = -2 * a * h, a * h * h + k
         prompt = f"The function f is defined by f(x) = {_fx(a, b, c)}. When f(x) is written in the form a(x − h)² + k, what is the value of k?"
         val = k
-        expl = f"h = −b/(2a) = {_m(h)}; k = f({_m(h)}) = {_m(a)}({_m(h)})² {_pm(b)}({_m(h)}) {_pm(c)} = {_m(k)}."
+        expl = f"h = −b/(2a) = {_m(h)}; k = f({_m(h)}) = {_plugged([a, b, c], h)} = {_m(k)}."
         ds = [(h, "That is h, not k."), (c, "k is f(h), not the constant c."), (-k if k else k + 1, "Sign slip."), (c - h * h, "Subtract a·h², not h², from c.")]
         return _numeric_mc(rng, prompt, val, ds, subskill="vertex", explanation=expl, tags=["quadratics", "vertex-form"], est=100, verify=f"h={h},k={k}")
     return _text_mc(rng, prompt, correct, ds, subskill="vertex", explanation=expl, tags=["quadratics", "vertex-form"], est=85, verify=correct)
@@ -5514,7 +5515,7 @@ def q_word(rng, d):
         A = w * (w + k)
         prompt = f"The length of a rectangle is {k} more than its width, and its area is {A}. What is the width of the rectangle?"
         val = w
-        expl = f"w(w + {k}) = {A} → w² + {k}w − {A} = 0 → (w − {w})(w + {w + k}) = 0 → w = {w}."
+        expl = f"w(w + {k}) = {A} → w² + {_t(k, 'w')} − {A} = 0 → (w − {w})(w + {w + k}) = 0 → w = {w}."
         ds = [(w + k, "That is the length."), (A // k if A % k == 0 and A // k != w else w + 2, "Set up w(w + k) = A; don't divide the area by {0}.".format(k)), (w + 1, "Check: {0}·{1} ≠ {2}.".format(w + 1, w + 1 + k, A)), (A // 2 - w if A // 2 - w not in (w, w + k) else w - 1, "Area, not perimeter, is given.")]
     elif d == "medium":
         n = rng.randint(3, 60)
@@ -5551,12 +5552,12 @@ def q_intercepts(rng, d):
     r1 = rng.randint(-9, 9)
     r2 = rng.choice([v for v in range(-9, 10) if v != r1])
     if d == "easy":
-        prompt = f"The graph of y = (x {_pm(-r1)})(x {_pm(-r2)}) in the xy-plane has x-intercepts at x = p and x = q. What is the value of p + q?"
+        prompt = f"The graph of y = {_factors(-r1, -r2)} in the xy-plane has x-intercepts at x = p and x = q. What is the value of p + q?"
         val = r1 + r2
         expl = f"The x-intercepts are where each factor is 0: x = {_m(r1)} and x = {_m(r2)}; their sum is {_m(val)}."
         ds = [(-(r1 + r2) if r1 + r2 else 1, "Each factor x − r is 0 at x = r, not −r."), (r1 * r2, "That is the product of the intercepts (the y-intercept)."), (r1 - r2, "Add the intercepts; don't subtract."), (abs(r1) + abs(r2) if abs(r1) + abs(r2) != val else val + 2, "Keep the signs of the intercepts.")]
     elif d == "medium":
-        prompt = f"The graph of y = (x {_pm(-r1)})(x {_pm(-r2)}) in the xy-plane crosses the y-axis at (0, c). What is the value of c?"
+        prompt = f"The graph of y = {_factors(-r1, -r2)} in the xy-plane crosses the y-axis at (0, c). What is the value of c?"
         val = r1 * r2
         expl = f"Set x = 0: y = ({_m(-r1)})({_m(-r2)}) = {_m(val)}."
         ds = [(r1 + r2, "That is the sum of the x-intercepts."), (-r1 * r2 if r1 * r2 else 3, "Check the signs: (−r₁)(−r₂) = r₁r₂."), (r1 if r1 != val else r2, "That is an x-intercept, not the y-intercept."), (-(r1 + r2) if -(r1 + r2) != val else val + 1, "Multiply the constants; don't add.")]
@@ -5573,7 +5574,7 @@ def q_intercepts(rng, d):
                   # keep enough distinct options even when the axis is x = 0.
                   (f"x = {_m(r1)}", "That is one x-intercept; the axis is midway between the two."),
                   (f"x = {_m(r2)}", "That is one x-intercept; the axis is midway between the two.")]
-            expl = f"The axis of symmetry passes midway between the x-intercepts: x = ({_m(r1)} + {_m(r2)})/2 = {num_str(mid)}."
+            expl = f"The axis of symmetry passes midway between the x-intercepts: x = ({_joined(_m(r1), _m(r2))})/2 = {num_str(mid)}."
             return _text_mc(rng, prompt, correct, ds, subskill="vertex", explanation=expl, tags=["quadratics", "intercepts", "symmetry"], est=85, verify=correct)
         if kind == "vertex_from_intercepts":
             a = rng.choice([1, 2, -1, -2])
@@ -5583,15 +5584,15 @@ def q_intercepts(rng, d):
                     r2 += 2
             h = (r1 + r2) // 2
             k = a * (h - r1) * (h - r2)
-            prompt = f"The graph of y = {_m(a)}(x {_pm(-r1)})(x {_pm(-r2)}) in the xy-plane has its vertex at (h, k). What is the value of k?"
+            prompt = f"The graph of y = {_t(a, _factors(-r1, -r2))} in the xy-plane has its vertex at (h, k). What is the value of k?"
             val = k
-            expl = f"h is midway between the intercepts: h = {_m(h)}; k = {_m(a)}({_m(h)} − ({_m(r1)}))({_m(h)} − ({_m(r2)})) = {_m(k)}."
+            expl = f"h is midway between the intercepts: h = {_m(h)}; k = {_t(a, f'({_m(h)} − {_br(r1)})')}({_m(h)} − {_br(r2)}) = {_m(k)}."
             ds = [(h, "That is h, not k."), (-k if k else k + 1, "Sign slip."), (a * r1 * r2, "That is the y-intercept, not the vertex's y-coordinate."), (k // a if a != 1 and k % a == 0 else k + 2, "Include the factor a = {0}.".format(_m(a)))]
             return _numeric_mc(rng, prompt, val, ds, subskill="vertex", explanation=expl, tags=["quadratics", "intercepts", "vertex"], est=100, verify=f"h={h},k={k}")
         a = rng.choice([1, 2, -1, -2])
         k = rng.choice([v for v in range(-8, 9) if v])
         h = rng.randint(-5, 5)
-        prompt = f"How many x-intercepts does the graph of y = {_m(a)}(x {_pm(-h)})² {_pm(k)} have in the xy-plane?"
+        prompt = f"How many x-intercepts does the graph of y = {_t(a, _factor(-h) + '²')} {_pm(k)} have in the xy-plane?"
         val = 2 if (a > 0) != (k > 0) else 0
         expl = (f"The vertex is at ({_m(h)}, {_m(k)}) and the parabola opens {'upward' if a > 0 else 'downward'}; "
                 + ("it crosses the x-axis twice." if val == 2 else "it never reaches the x-axis."))
@@ -5638,8 +5639,8 @@ def ex_radical_ops(rng, d):
     num, den = a // g, k // g
     prompt = f"Which of the following is equivalent to {a}/√{k}?"
     correct = (f"{num}√{k}/{den}" if den != 1 else f"{num}√{k}") if num != 1 else (f"√{k}/{den}" if den != 1 else f"√{k}")
-    ds = [(f"{a}√{k}/{k * k}" if num != a or den != k * k else f"{a}√{k}/{k + 1}", "The denominator becomes √{0}·√{0} = {0}, not {1}.".format(k, k * k)), (f"{a}√{k}", "Multiplying top and bottom by √{0} leaves {0} in the denominator.".format(k)), (f"{a}/{k}", "√{0} is not {0}.".format(k)), (f"√{k}/{a}", "This inverts the fraction.")]
-    expl = f"Multiply numerator and denominator by √{k}: {a}√{k}/{k} = {correct}."
+    ds = [(f"{_t(a, f'√{k}')}/{k * k if num != a or den != k * k else k + 1}", "The denominator becomes √{0}·√{0} = {0}, not {1}.".format(k, k * k)), (_t(a, f"√{k}"), "Multiplying top and bottom by √{0} leaves {0} in the denominator.".format(k)), (f"{a}/{k}", "√{0} is not {0}.".format(k)), (f"√{k}/{a}" if a > 1 else f"{k}√{k}", "This inverts the fraction." if a > 1 else "Divide by {0}; do not multiply by it.".format(k))]
+    expl = f"Multiply numerator and denominator by √{k}: {_t(a, f'√{k}')}/{k} = {correct}."
     return _text_mc(rng, prompt, correct, ds, subskill="radical_simplify", explanation=expl, tags=["radicals", "rationalize"], est=85, verify=correct)
 
 
@@ -5681,12 +5682,12 @@ def ex_exp_expressions(rng, d):
             prompt = f"Which of the following is equivalent to {b}^(x + {k}) − {b}^x?"
             correct = f"{b ** k - 1}·{b}^x"
             ds = [(f"{b}^{k}", "Factor {0}^x out of both terms first.".format(b)), (f"{b ** k}·{b}^x", "Subtract the {0}^x term after factoring: ({1} − 1){0}^x.".format(b, b ** k)), (f"{b}^x", "{0}^(x+{1}) is not {0}^x + something small.".format(b, k)), (f"{b ** k - 1}", "The factor {0}^x remains.".format(b))]
-            expl = f"{b}^(x + {k}) − {b}^x = {b ** k}·{b}^x − {b}^x = ({b ** k} − 1)·{b}^x = {correct}."
+            expl = f"{b}^(x + {k}) − {b}^x = {b ** k}·{b}^x − {b}^x = ({b ** k} − 1)·{b}^x{'' if b ** k == 2 else f' = {correct}'}."
         elif kind == "ratio":
             j = rng.randint(1, 3)
             prompt = f"Which of the following is equivalent to {b}^(x + {k})/{b}^(x − {j})?"
             correct = f"{b ** (k + j)}"
-            ds = [(f"{b}^(x + {k - j})" if k != j else f"{b}^({k - j + 1})", "Subtract the exponents: (x + {0}) − (x − {1}) = {2}.".format(k, j, k + j)), (f"{b}^({k - j})" if k != j else f"{b}^0 = 0", "Subtracting a negative adds: {0} + {1}.".format(k, j)), (f"{b}^(2x + {k - j})", "Dividing subtracts exponents; the x's cancel."), (f"{b ** k}/{b ** j}" if b ** k % b ** j else f"{b ** (k + j) + 1}", "Simplify fully: {0}^{1}.".format(b, k + j))]
+            ds = [(f"{b}^(x {_pm(k - j)})" if k != j else f"{b}^({k - j + 1})", "Subtract the exponents: (x + {0}) − (x − {1}) = {2}.".format(k, j, k + j)), (f"{b}^({k - j})" if k != j else f"{b}^0 = 0", "Subtracting a negative adds: {0} + {1}.".format(k, j)), (f"{b}^({_lin(2, k - j)})", "Dividing subtracts exponents; the x's cancel."), (f"{b ** k}/{b ** j}" if b ** k % b ** j else f"{b ** (k + j) + 1}", "Simplify fully: {0}^{1}.".format(b, k + j))]
             expl = f"Subtract exponents: (x + {k}) − (x − {j}) = {k + j}, so the quotient is {b}^{k + j} = {correct}."
         else:
             prompt = f"If {b}^x = y, which of the following is equivalent to {b}^(x + {k}) + {b}^x in terms of y?"
@@ -5708,22 +5709,22 @@ def poly_divide(rng, d):
         prompt = f"Which of the following is equivalent to ({expr}) ÷ {g}x?"
         correct = f"{_lin(a, b)}"
         ds = [(f"{_lin(g * a, b)}", "Divide every term by {0}x.".format(g)), (_poly_str([a, b, 0]), "Divide each term by x as well: the degree drops by 1."), (f"{_lin(a, g * b)}", "Divide the second term by {0} too.".format(g)), (f"{_lin(a, -b)}", "Check the sign of the constant.")]
-        expl = f"Divide term by term: {g * a}x²/{g}x = {a}x and {g * b}x/{g}x = {b}: {correct}."
+        expl = f"Divide term by term: {g * a}x²/{g}x = {_t(a, 'x')} and {g * b}x/{g}x = {b}: {correct}."
     elif d == "medium":
         r1 = rng.choice([v for v in range(-9, 10) if v])
         r2 = rng.choice([v for v in range(-9, 10) if v and v != r1])
         b, c = -(r1 + r2), r1 * r2
-        prompt = f"Which of the following is equivalent to ({_fx(1, b, c)}) ÷ (x {_pm(-r1)}) for x ≠ {_m(r1)}?"
-        correct = f"x {_pm(-r2)}"
-        ds = [(f"x {_pm(r2)}", "Check the sign: the other factor's root is {0}.".format(_m(r2))), (f"x {_pm(-r1)}", "That is the divisor itself."), (f"x {_pm(b)}" if b != -r2 else f"x {_pm(c)}", "Factor the trinomial; the quotient is the other factor."), (f"x² {_pm(-r2)}", "Dividing a quadratic by a linear factor gives a linear result.")]
-        expl = f"{_fx(1, b, c)} = (x {_pm(-r1)})(x {_pm(-r2)}), so dividing by (x {_pm(-r1)}) leaves {correct}."
+        prompt = f"Which of the following is equivalent to ({_fx(1, b, c)}) ÷ {_factor(-r1)} for x ≠ {_m(r1)}?"
+        correct = _sh(-r2)
+        ds = [(_sh(r2), "Check the sign: the other factor's root is {0}.".format(_m(r2))), (_sh(-r1), "That is the divisor itself."), (_sh(b) if b != -r2 else _sh(c), "Factor the trinomial; the quotient is the other factor."), (f"x² {_pm(-r2)}", "Dividing a quadratic by a linear factor gives a linear result.")]
+        expl = f"{_fx(1, b, c)} = {_factors(-r1, -r2)}, so dividing by {_factor(-r1)} leaves {correct}."
     else:
         a, b, c = rng.randint(1, 3), rng.choice([v for v in range(-8, 9) if v]), rng.choice([v for v in range(-9, 10) if v])
         r = rng.choice([v for v in range(-5, 6) if v])
         rem = a * r * r + b * r + c
-        prompt = f"What is the remainder when {_fx(a, b, c)} is divided by (x {_pm(-r)})?"
+        prompt = f"What is the remainder when {_fx(a, b, c)} is divided by {_factor(-r)}?"
         val = rem
-        expl = f"By the remainder theorem the remainder is p({_m(r)}) = {_m(a)}({_m(r)})² {_pm(b)}({_m(r)}) {_pm(c)} = {_m(rem)}."
+        expl = f"By the remainder theorem the remainder is p({_m(r)}) = {_plugged([a, b, c], r)} = {_m(rem)}."
         ds = [(a * r * r - b * r + c, "Evaluate at x = {0}, not {1}.".format(_m(r), _m(-r))), (c, "The remainder is p(r), not the constant term."), (-rem if rem else rem + 1, "Sign slip."), (rem - c, "Include the constant term.")]
         return _numeric_mc(rng, prompt, val, ds, subskill="factoring", explanation=expl, tags=["polynomials", "remainder"], est=95, verify=f"p({r})={rem}")
     return _text_mc(rng, prompt, correct, ds, subskill="operations", explanation=expl, tags=["polynomials", "division"], est=80, verify=correct)
@@ -5746,9 +5747,9 @@ def poly_zeros(rng, d):
             prompt = f"How many distinct real zeros does the function f(x) = x(x {_pm(-r1)})²(x {_pm(-r2)}) have?"
             val = 3
             expl = f"The zeros are 0, {_m(r1)} (repeated), and {_m(r2)}: 3 distinct zeros."
-            ds = [(4, "The repeated factor (x − {0})² gives one zero, not two.".format(_m(r1))), (2, "Don't forget the factor x, which gives the zero 0."), (1, "Each distinct factor gives a zero."), (5, "Count distinct factors, not the degree plus one.")]
+            ds = [(4, "The repeated factor (x {0})² gives one zero, not two.".format(_pm(-r1))), (2, "Don't forget the factor x, which gives the zero 0."), (1, "Each distinct factor gives a zero."), (5, "Count distinct factors, not the degree plus one.")]
         else:
-            prompt = f"What is the sum of the zeros of the function f(x) = (x {_pm(-r1)})(x {_pm(-r2)})(x {_pm(-r3)})?"
+            prompt = f"What is the sum of the zeros of the function f(x) = {_factors(-r1, -r2, -r3)}?"
             val = r1 + r2 + r3
             expl = f"The zeros are {_m(r1)}, {_m(r2)}, {_m(r3)}; their sum is {_m(val)}."
             ds = [(-val if val else 1, "The zeros are r, not −r, for factors x − r."), (r1 * r2 * r3, "That is the product of the zeros."), (r1 + r2, "Include all three zeros."), (val + 1, "Arithmetic slip.")]
@@ -5858,7 +5859,7 @@ def pr_shadow(rng, d):
         # person height h1 at distance d1 from lamp base casts shadow s: h1/(s) = H/(d1+s); choose H, s nicely: pick s, then H = h1 (d1+s)/s integer
         s = rng.choice([v for v in range(1, 7) if (h1 * (d1 + v)) % v == 0])
         H = h1 * (d1 + s) // s
-        prompt = (f"A person {h1} feet tall stands {d1} feet from the base of a streetlight and casts a shadow {s} feet long. "
+        prompt = (f"A person {h1} feet tall stands {d1} feet from the base of a streetlight and casts a shadow {_count(s, 'feet')} long. "
                   f"How tall is the streetlight, in feet?")
         val = H
         expl = f"Similar triangles: H/({d1} + {s}) = {h1}/{s}, so H = {h1}·{d1 + s}/{s} = {H}."
@@ -6178,7 +6179,7 @@ def pb_geometric(rng, d):
             prompt = f"A semicircle of radius {r} is drawn inside a rectangle that is {2 * r} by {r}, with its diameter along the longer side. If a point is chosen at random in the rectangle, what is the probability that it lies inside the semicircle, in terms of π?"
             correct = "π/4"
             ds = [("π/2", "The semicircle's area is ½πr² and the rectangle's is 2r², giving π/4."), ("1/2", "The semicircle's area involves π."), ("π/8", "The rectangle's area is 2r², not 4r²."), ("2/π", "That is the inverse-type ratio for a square in a circle.")]
-            expl = f"Semicircle area ½π·{r}² = {num_str(Fraction(r * r, 2))}π; rectangle area {2 * r}·{r} = {2 * r * r}; ratio = π/4."
+            expl = f"Semicircle area ½π·{r}² = {_t(Fraction(r * r, 2), 'π')}; rectangle area {2 * r}·{r} = {2 * r * r}; ratio = π/4."
         return _text_mc(rng, prompt, correct, ds, subskill="simple_probability", explanation=expl, tags=["probability", "geometric"], est=90, verify=f"{kind} {correct}")
     return _numeric_mc(rng, prompt, val, ds, subskill="simple_probability", explanation=expl, tags=["probability", "geometric"], est=75 if d == "easy" else 90, verify=f"P={num_str(val)}")
 
@@ -6209,7 +6210,7 @@ def pb_counting(rng, d):
             val = Fraction(cnt, 2 ** n)
             prompt = rng.choice([f"A fair coin is flipped {n} times. What is the probability that it lands heads up exactly {kk} time{'s' if kk > 1 else ''}?",
                                  f"If a fair coin is tossed {n} times, what is the probability of getting exactly {kk} head{'s' if kk > 1 else ''}?"])
-            expl = f"There are 2^{n} = {2 ** n} equally likely sequences; exactly {kk} heads can occur in C({n}, {kk}) = {cnt} ways: {cnt}/{2 ** n} = {num_str(val)}."
+            expl = f"There are 2^{n} = {2 ** n} equally likely sequences; exactly {_count(kk, 'heads')} can occur in C({n}, {kk}) = {cnt} ways: {cnt}/{2 ** n} = {num_str(val)}."
             ds = [(Fraction(1, 2 ** n), "Count the arrangements of the heads: C({0}, {1}) = {2}.".format(n, kk, cnt)), (Fraction(kk, n), "Count sequences out of 2^{0}.".format(n)), (Fraction(cnt, 2 * n), "The denominator is 2^{0} = {1}.".format(n, 2 ** n)), (Fraction(math.comb(n, kk + 1), 2 ** n), "That is the probability of exactly {0} heads.".format(kk + 1))]
         else:
             s = rng.randint(3, 11)
@@ -6245,10 +6246,10 @@ def av_inscribed(rng, d):
         w, h = rng.choice([4, 6, 8, 10, 12, 14, 16, 20]), rng.randint(3, 15)
         r = w // 2
         prompt = f"A figure consists of a rectangle {w} by {h} with a semicircle attached along one of its sides of length {w}. What is the total area of the figure, in terms of π?"
-        correct = f"{w * h} + {Fraction(r * r, 2)}π" if (r * r) % 2 else f"{w * h} + {r * r // 2}π"
         half = Fraction(r * r, 2)
-        ds = [(f"{w * h} + {r * r}π", "A semicircle has half the area of a full circle."), (f"{w * h} + {num_str(Fraction(w * w, 2))}π", "The radius is half of {0}, i.e. {1}.".format(w, r)), (f"{w * h} + {num_str(Fraction(r, 2))}π", "The semicircle's area is ½πr², not ½πr."), (f"{2 * (w + h)} + {num_str(half)}π", "Add areas, not perimeters.")]
-        expl = f"Rectangle area {w}·{h} = {w * h}; semicircle radius {r}, area ½π·{r}² = {num_str(half)}π; total {correct}."
+        correct = f"{w * h} + {_t(half, 'π')}"
+        ds = [(f"{w * h} + {r * r}π", "A semicircle has half the area of a full circle."), (f"{w * h} + {_t(Fraction(w * w, 2), 'π')}", "The radius is half of {0}, i.e. {1}.".format(w, r)), (f"{w * h} + {_t(Fraction(r, 2), 'π')}", "The semicircle's area is ½πr², not ½πr."), (f"{2 * (w + h)} + {_t(half, 'π')}", "Add areas, not perimeters.")]
+        expl = f"Rectangle area {w}·{h} = {w * h}; semicircle radius {r}, area ½π·{r}² = {_t(half, 'π')}; total {correct}."
     return _text_mc(rng, prompt, correct, ds, subskill="area", explanation=expl, tags=["geometry", "area", "inscribed"], est=90 if d != "easy" else 80, verify=correct)
 
 
@@ -6264,7 +6265,7 @@ def av_composite_shapes(rng, d):
     elif d == "medium":
         W, H = rng.randint(10, 30), rng.randint(8, 25)
         t = rng.randint(1, min(W, H) // 3)
-        prompt = f"A rectangular picture frame has outer dimensions {W} by {H} and a uniform border {t} units wide. What is the area of the border?"
+        prompt = f"A rectangular picture frame has outer dimensions {W} by {H} and a uniform border {_count(t, 'units')} wide. What is the area of the border?"
         val = W * H - (W - 2 * t) * (H - 2 * t)
         expl = f"Outer area {W * H}; inner opening ({W} − {2 * t})({H} − {2 * t}) = {(W - 2 * t) * (H - 2 * t)}; border = {val}."
         ds = [(W * H - (W - t) * (H - t), "The border is on both sides, so subtract 2t from each dimension."), ((W - 2 * t) * (H - 2 * t), "That is the inner opening, not the border."), (2 * t * (W + H), "This double-counts the corners."), (val + t, "Arithmetic slip.")]
@@ -6398,15 +6399,15 @@ def ci_ring(rng, d):
     if d == "easy":
         prompt = f"Two concentric circles have radii {r} and {R}. What is the area of the ring between them, in terms of π?"
         coef = R * R - r * r
-        correct = f"{coef}π"
+        correct = _t(coef, "π")
         ds = _pi_distractors(coef, [((R - r) ** 2, "Subtract the areas, not the radii before squaring."), (R * R, "Subtract the inner circle."), (2 * (R - r), "Use areas (πr²), not circumferences."), (R * R + r * r, "Subtract, don't add.")])
-        expl = f"π·{R}² − π·{r}² = {R * R}π − {r * r}π = {coef}π."
+        expl = f"π·{R}² − π·{r}² = {R * R}π − {r * r}π = {correct}."
     elif d == "medium":
         k = rng.choice([2, 4])
         theta = 360 // k
         coef = Fraction(R * R - r * r, k)
         prompt = f"Two concentric circles have radii {r} and {R}. A {theta}° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?"
-        correct = f"{num_str(coef)}π"
+        correct = _t(coef, "π")
         ds = _pi_distractors(coef, [(R * R - r * r, "Take the fraction {0}/360 = 1/{1} of the ring.".format(theta, k)), (Fraction(R * R, k), "Subtract the inner circle's part."), (Fraction((R - r) ** 2, k), "Square each radius before subtracting."), (Fraction(R * R - r * r, 2 * k), "The fraction is 1/{0}, not 1/{1}.".format(k, 2 * k))])
         expl = f"Ring area ({R * R} − {r * r})π = {R * R - r * r}π; a {theta}° sector is 1/{k} of it: {correct}."
     else:
@@ -6414,9 +6415,9 @@ def ci_ring(rng, d):
                              f"In a circle of radius {R}, a 90° sector is drawn and the triangle formed by the two radii and the chord is shaded. What is the area of the part of the sector that is NOT shaded, in terms of π?"])
         coef = Fraction(R * R, 4)
         tri = Fraction(R * R, 2)
-        correct = f"{num_str(coef)}π − {num_str(tri)}"
-        ds = [(f"{num_str(coef)}π − {R * R}", "The triangle's area is ½·R·R, not R²."), (f"{R * R}π − {num_str(tri)}", "A quarter circle has area ¼πR²."), (f"{num_str(tri)} − {num_str(coef)}π", "Subtract the triangle from the sector, not the reverse."), (f"{num_str(Fraction(R, 2))}π − {num_str(tri)}", "The sector's area uses R², not R.")]
-        expl = f"Quarter circle ¼π·{R}² = {num_str(coef)}π; triangle ½·{R}·{R} = {num_str(tri)}; region = {correct}."
+        correct = f"{_t(coef, 'π')} − {num_str(tri)}"
+        ds = [(f"{_t(coef, 'π')} − {R * R}", "The triangle's area is ½·R·R, not R²."), (f"{R * R}π − {num_str(tri)}", "A quarter circle has area ¼πR²."), (f"{num_str(tri)} − {_t(coef, 'π')}", "Subtract the triangle from the sector, not the reverse."), (f"{_t(Fraction(R, 2), 'π')} − {num_str(tri)}", "The sector's area uses R², not R.")]
+        expl = f"Quarter circle ¼π·{R}² = {_t(coef, 'π')}; triangle ½·{R}·{R} = {num_str(tri)}; region = {correct}."
         return _text_mc(rng, prompt, correct, ds, subskill="arc_sector", explanation=expl, tags=["geometry", "circle", "segment"], est=100, verify=correct)
     return _text_mc(rng, prompt, correct, ds, subskill="circumference_area", explanation=expl, tags=["geometry", "circle", "ring"], est=85, verify=correct)
 

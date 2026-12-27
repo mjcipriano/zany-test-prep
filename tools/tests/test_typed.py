@@ -485,7 +485,8 @@ class ShareTests(unittest.TestCase):
             for q in questions:
                 if q["domain"] == "math":
                     count[q["skill"], q["difficulty"]][q["question_type"] == "student_produced"] += 1
-            self.assertEqual(len(count), 72)
+            math = [spec for spec in PLANS[exam].skills if built(exam)[0].skill_index[spec.skill][0] == "math"]
+            self.assertEqual(len(count), 3 * len(math))          # 22 skills on the PSAT, 19 on the PSAT 8/9
             for where, (options, typed) in count.items():
                 self.assertTrue(0.2 <= typed / (options + typed) <= 0.31, f"{exam} {where}: {typed} of {options + typed}")
             typed = sum(n[1] for n in count.values())

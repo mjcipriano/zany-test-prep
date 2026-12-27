@@ -71,9 +71,13 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(layout["apeuro"], [(55, 55)])
         self.assertEqual(layout["aplit"], [(55, 60)])
 
-    def test_the_psat_8_9_is_the_psat_plan_with_its_own_seed(self):
+    def test_the_psat_8_9_is_the_psat_plan_with_its_own_seed_and_scope(self):
         psat, younger = exam_plans.PLANS["psat"], exam_plans.PLANS["psat89"]
-        self.assertEqual([s.skill for s in younger.skills], [s.skill for s in psat.skills])
+        # The same skills but three that the framework leaves out of the PSAT 8/9 (v3.20.0;
+        # until then this test asked for the same list).
+        left_out = {"trigonometry", "absolute_value", "nonlinear_equations"}
+        self.assertEqual([s.skill for s in younger.skills], [s.skill for s in psat.skills if s.skill not in left_out])
+        self.assertTrue(left_out < {s.skill for s in psat.skills})
         self.assertNotEqual(younger.seed, psat.seed)
         self.assertEqual(younger.exam_id, "psat89")
 

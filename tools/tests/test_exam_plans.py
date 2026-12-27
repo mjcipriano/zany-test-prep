@@ -24,7 +24,7 @@ class PlanShapeTests(unittest.TestCase):
             self.assertEqual(plan.exam_id, exam_id)
             seen = set()
             for spec in plan.skills:
-                self.assertIn(spec.kind, ("family", "rw_pool", "reading", "cross_text"), spec)
+                self.assertIn(spec.kind, ("family", "rw_pool", "reading", "cross_text", "authored"), spec)
                 self.assertIn(spec.skill, plan.skill_titles, f"{exam_id}: {spec.skill} has no title")
                 self.assertNotIn(spec.skill, seen, f"{exam_id}: duplicate skill {spec.skill}")
                 seen.add(spec.skill)

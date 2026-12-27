@@ -98,7 +98,6 @@ _REWORD = (
 )
 # Slips of the older templates that a typed question would show as well.
 _TIDY = (
-    (re.compile(r"\b([Aa]) (?=(electrician|octagon)\b)"), r"\1n "),
     (re.compile(r"(?<![\w)])-(?=\d)"), "−"),                    # a hyphen used as a minus sign
     (re.compile(r"− −(?=\d)"), "+ "),
     (re.compile(r"(?<![\d.,])1(?=x\b)"), ""),
@@ -863,19 +862,11 @@ _YINT = swap((r"What is the y-intercept of the graph of (.+) in the xy-plane\?",
 _PRICE = swap((r"What is the price per (\w+)\?", r"What is the price, in dollars, per \1?"))
 _RESID = swap((r"How much greater or less is the actual y-value than the value predicted by the line at x = (\S+)\?",
                r"What is the actual y-value minus the y-value that the line predicts at x = \1?"))
-_TRIPS = swap((r"rental companys", "rental companies"))
 _ONE = lambda word: (lambda prompt, key: not re.search(rf"\b1 ({word})s\b", prompt))    # noqa: E731  "1 cups"
 _WHOLE = lambda prompt, key: key.denominator == 1    # noqa: E731
 _COUNTED = lambda prompt, key: not re.search(r"count of 1 |dollars|population of \d+ (users|views|subscribers)", prompt)    # noqa: E731
 _JAR = swap((r"How many (bacteria|cells|fruit flies) in a \w+ are there", r"How many \1 are there"))
 _AS_DECIMALS = lambda why: re.sub(r"\b\d+/\d+\b", lambda h: decimal(F(h.group())) or h.group(), why)    # noqa: E731
-
-
-def _multiplied_out(why):
-    """The quadratic of ne_rational written from its printed factors: (x − 4)(x + 5) is x² + x − 20."""
-    hit = re.search(r"Equating numerators: (.+?) = 0 factors as \(x − (\d+)\)\(x ([+−]) (\d+)\)", why)
-    r, s = int(hit[2]), int(hit[4]) * (-1 if hit[3] == "+" else 1)
-    return why.replace(hit[1], quad(1, -(r + s), r * s), 1)
 
 
 def _to_the_cent(prompt, key):
@@ -904,7 +895,7 @@ FAMILIES = {
     "word_problems": {
         "easy": [T(x.wp_two_numbers), T(x.wp_consecutive), T(x.wp_rate_time), T(x.wp_age_money), T(x.wp_meeting)],
         "medium": [T(x.wp_fee_rate), T(x.wp_consecutive), T(x.wp_rate_time), T(x.wp_age_money), T(x.wp_meeting)],
-        "hard": [T(x.wp_fee_rate, _TRIPS), T(x.wp_consecutive), T(x.wp_rate_time), T(x.wp_age_money), T(x.wp_meeting)],
+        "hard": [T(x.wp_fee_rate), T(x.wp_consecutive), T(x.wp_rate_time), T(x.wp_age_money), T(x.wp_meeting)],
     },
     "absolute_value": {
         "easy": [T(x.ab_solve), T(x.ab_vertex), T(x.ab_distance_form)],
@@ -934,7 +925,7 @@ FAMILIES = {
     "nonlinear_equations": {
         "easy": [T(g.ne_rational), T(g.ne_radical), ty_square_isolated],
         "medium": [T(g.ne_rational, keep=lambda prompt, key: "+ 0" not in prompt), T(g.ne_system), ty_square_isolated],
-        "hard": [T(g.ne_rational, tell=_multiplied_out), T(g.ne_quartic), ty_one_meeting, ty_extraneous],
+        "hard": [T(g.ne_rational), T(g.ne_quartic), ty_one_meeting, ty_extraneous],
     },
     "exponential": {
         "easy": [T(x.ex_value, _JAR, keep=_COUNTED), T(x.ex_periods, keep=_COUNTED), ty_growth_rate],

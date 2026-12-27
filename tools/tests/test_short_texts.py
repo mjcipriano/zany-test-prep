@@ -203,15 +203,19 @@ class BuildTests(unittest.TestCase):
         self.assertLess(max(spots.values()), 0.4 * sum(spots.values()))
 
     def test_they_are_in_the_generated_exams(self):
-        for exam, hard in (("sat", True), ("psat", True), ("psat89", False)):
+        """In the SAT's practice bank; in the two PSATs, in the lessons as well (suite_split.py),
+        and in every tier. (The PSAT 8/9 had none in its hard tier until v3.20.0. It still takes no
+        text stated as hard here: see test_suite_split.py.)"""
+        for exam in ("sat", "psat", "psat89"):
             found = collections.Counter()
             for path in (helpers.ROOT / "content" / "exams" / exam / "questions").glob("**/*.json"):
                 for q in json.loads(path.read_text()):
                     if "short-text" in q.get("tags", []):
                         found[q["difficulty"]] += 1
-                        self.assertIn("-b", q["question_id"])
-            self.assertGreater(found["easy"], 15, exam)
-            self.assertEqual(found["hard"] > 0, hard, exam)
+                        if exam == "sat":
+                            self.assertIn("-b", q["question_id"])
+            for tier in ("easy", "medium", "hard"):
+                self.assertGreater(found[tier], 15, (exam, tier))
 
     def test_lessons_name_the_forms_on_the_sat_suite_only(self):
         """The extra lesson screens are added to SAT-suite lessons; the ACT, which shares the

@@ -13,7 +13,7 @@ from fractions import Fraction
 from .math_gen import (_numeric_mc, _text_mc, _spr_num, _lin, _m, _pm, _table,
                        _dispatch, _ordinal, _money, NAMES)
 from .rw_gen import by_length
-from .util import num_str
+from .util import shifted as _sh, bracket as _br, count as _count, joined as _joined, num_str, term as _t, units as _units
 
 
 # --------------------------------------------------------------------------- #
@@ -55,7 +55,7 @@ def wp_fee_rate(rng, d):
                   f"per {unit}; the second charges ${b2} plus ${a2} per {unit}. For how many {unit}s "
                   f"would the two quotes be equal?")
         val = n
-        expl = f"Set {b} + {a}h = {b2} + {a2}h: {_m(a - a2)}h = {_m(b2 - b)}, so h = {n}."
+        expl = f"Set {b} + {a}h = {b2} + {a2}h: {_t(a - a2, 'h')} = {_m(b2 - b)}, so h = {n}."
         ds = [(abs(b2 - b), "Divide the difference in fees by the difference in rates."),
               (abs(a - a2), "That is the difference in rates, not the number of {0}s.".format(unit)),
               (n + 1, "Arithmetic slip; substitute back to check."),
@@ -265,7 +265,7 @@ def wp_age_money(rng, d):
         diff = a * k - a
         prompt = f"{other} is {k} times as old as {name}. The difference between their ages is {diff} years. How old is {name}?"
         val = a
-        expl = f"If {name} is x, {other} is {k}x; {k}x − x = {diff} → {k - 1}x = {diff} → x = {a}."
+        expl = f"If {name} is x, {other} is {k}x; {k}x − x = {diff} → {_t(k - 1, 'x')} = {diff} → x = {a}."
         ds = [(a * k, f"That is {other}'s age."), (Fraction(diff, k), "The difference is (k − 1)x, so divide by {0}.".format(k - 1)), (a + k, "Arithmetic slip."), (diff, "That is the difference, not an age.")]
     else:
         q, dm = rng.randint(3, 20), rng.randint(3, 20)
@@ -377,9 +377,9 @@ def ab_evaluate(rng, d):
         a, b = rng.randint(-20, 20), rng.randint(-20, 20)
         if a == b:
             b += 3
-        prompt = f"What is the value of |{_m(a)} − {_m(b)}|?" if rng.random() < 0.5 else f"What is the value of |{_m(a - b)}| ?".replace(" ?", "?")
+        prompt = f"What is the value of |{_m(a)} − {_br(b)}|?" if rng.random() < 0.5 else f"What is the value of |{_m(a - b)}| ?".replace(" ?", "?")
         val = abs(a - b)
-        expl = f"|{_m(a)} − {_m(b)}| = |{_m(a - b)}| = {val}." if "−" in prompt and str(abs(a - b)) not in prompt.split("|")[1] else f"The absolute value of {_m(a - b)} is its distance from 0: {val}."
+        expl = f"|{_m(a)} − {_br(b)}| = |{_m(a - b)}| = {val}." if "−" in prompt and str(abs(a - b)) not in prompt.split("|")[1] else f"The absolute value of {_m(a - b)} is its distance from 0: {val}."
         ds = [(a - b if a - b != val else b - a, "Absolute value is never negative."), (abs(a) - abs(b) if abs(a) - abs(b) != val else abs(a) + abs(b), "|a − b| is not |a| − |b|."), (abs(a) + abs(b) if abs(a) + abs(b) != val else val + 2, "Subtract first, then take the absolute value."), (val + 1, "Arithmetic slip.")]
     elif d == "medium":
         x = rng.choice([v for v in range(-9, 10) if v != 0])
@@ -392,7 +392,7 @@ def ab_evaluate(rng, d):
         p, q = rng.choice([v for v in range(-9, 10) if v != 0]), rng.choice([v for v in range(-9, 10) if v != 0])
         prompt = f"If a = {_m(p)} and b = {_m(q)}, what is the value of |a − b| − |a| + |b|?"
         val = abs(p - q) - abs(p) + abs(q)
-        expl = f"|{_m(p)} − ({_m(q)})| − |{_m(p)}| + |{_m(q)}| = {abs(p - q)} − {abs(p)} + {abs(q)} = {_m(val)}."
+        expl = f"|{_m(p)} − {_br(q)}| − |{_m(p)}| + |{_m(q)}| = {abs(p - q)} − {abs(p)} + {abs(q)} = {_m(val)}."
         ds = [(abs(p - q) - abs(p) - abs(q), "The last term is added, not subtracted."), ((p - q) - p + q, "Each absolute value is non-negative."), (abs(p - q - p + q) if abs(p - q - p + q) != val else val + 3, "Evaluate each absolute value separately."), (abs(p - q) + abs(p) + abs(q), "Watch the sign on |a|.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="solve_equations", explanation=expl,
                        tags=["algebra", "absolute-value", "evaluate"], est=70 if d == "easy" else 85, verify=f"val={val}")
@@ -404,8 +404,7 @@ def ab_inequality(rng, d):
     c = rng.randint(1, 9)
     lo, hi = a - c, a + c
     if d == "easy":
-        prompt = f"Which of the following describes all values of x that satisfy |x − {_m(a)}| < {c}?".replace("− -", "+ ")
-        prompt = f"Which of the following describes all values of x that satisfy |x {_pm(-a)}| < {c}?"
+        prompt = f"Which of the following describes all values of x that satisfy |{_sh(-a)}| < {c}?"
         correct = f"{_m(lo)} < x < {_m(hi)}"
         ds = [(f"x < {_m(hi)}", "The inequality also bounds x from below."),
               (f"x < {_m(lo)} or x > {_m(hi)}", "That is the solution of |x − a| > c, not < c."),
@@ -415,7 +414,7 @@ def ab_inequality(rng, d):
         return _text_mc(rng, prompt, correct, ds, subskill="solve_equations", explanation=expl,
                         tags=["algebra", "absolute-value", "inequality"], est=80, verify=correct.replace("−", "-"))
     if d == "medium":
-        prompt = f"Which of the following describes all values of x that satisfy |x {_pm(-a)}| ≥ {c}?"
+        prompt = f"Which of the following describes all values of x that satisfy |{_sh(-a)}| ≥ {c}?"
         correct = f"x ≤ {_m(lo)} or x ≥ {_m(hi)}"
         ds = [(f"{_m(lo)} ≤ x ≤ {_m(hi)}", "That is the solution of |x − a| ≤ c; ≥ gives the outside."),
               (f"x ≥ {_m(hi)}", "The left branch x ≤ {0} is also part of the solution.".format(_m(lo))),
@@ -425,9 +424,9 @@ def ab_inequality(rng, d):
         return _text_mc(rng, prompt, correct, ds, subskill="solve_equations", explanation=expl,
                         tags=["algebra", "absolute-value", "inequality"], est=85, verify=correct.replace("−", "-"))
     val = 2 * c + 1
-    prompt = rng.choice([f"How many integer values of x satisfy |x {_pm(-a)}| ≤ {c}?",
-                         f"How many integers x satisfy the inequality |{_m(a)} − x| ≤ {c}?"])
-    expl = f"|x − {_m(a)}| ≤ {c} means {_m(lo)} ≤ x ≤ {_m(hi)}, which contains {hi} − ({_m(lo)}) + 1 = {val} integers."
+    prompt = rng.choice([f"How many integer values of x satisfy |{_sh(-a)}| ≤ {c}?",
+                         f"How many integers x satisfy the inequality |{_joined(_m(a) if a else '', '−x')}| ≤ {c}?"])
+    expl = f"|{_sh(-a)}| ≤ {c} means {_m(lo)} ≤ x ≤ {_m(hi)}, which contains {_m(hi)} − {_br(lo)} + 1 = {val} integers."
     ds = [(2 * c, "Count both endpoints: the range is inclusive, so add 1."),
           (c, "This counts only one side of the center, not the full range."),
           (2 * c + 2, "An inclusive range a − c to a + c has 2c + 1 integers."),
@@ -451,15 +450,15 @@ def ab_model(rng, d):
         return _numeric_mc(rng, prompt, val, ds, subskill="solve_equations", explanation=expl,
                            tags=["algebra", "absolute-value", "reasoning"], est=70, verify="0 solutions")
     ctx = rng.choice([
-        ("A machine part must have a length within {t} millimeters of {c} millimeters.", "L", "length L", "millimeters"),
-        ("A bakery's loaves are acceptable if their weight is within {t} grams of {c} grams.", "w", "weight w", "grams"),
-        ("A thermostat keeps the room temperature within {t} degrees of {c} degrees.", "T", "temperature T", "degrees"),
-        ("A bottling line fills bottles to within {t} milliliters of {c} milliliters.", "v", "volume v", "milliliters"),
+        ("A machine part must have a length within {tol} of {c} millimeters.", "L", "length L", "millimeters"),
+        ("A bakery's loaves are acceptable if their weight is within {tol} of {c} grams.", "w", "weight w", "grams"),
+        ("A thermostat keeps the room temperature within {tol} of {c} degrees.", "T", "temperature T", "degrees"),
+        ("A bottling line fills bottles to within {tol} of {c} milliliters.", "v", "volume v", "milliliters"),
     ])
     c = rng.randint(8, 60) * 5 if d != "easy" else rng.randint(10, 90)
     t = rng.choice([1, 2, 3, 5, 10]) if d != "easy" else rng.randint(1, 9)
     setup, var, vname, unit = ctx
-    setup = setup.format(t=t, c=c)
+    setup = setup.format(t=t, tol=_count(t, unit), c=c)
     if d == "hard":
         prompt = f"{setup} Which inequality represents all acceptable values of the {vname}?"
         correct = f"|{var} − {c}| ≤ {t}"
@@ -504,9 +503,9 @@ def ab_gridin(rng, d):
     else:
         c = rng.randint(1, 9)
         a = rng.randint(-5, 15)
-        prompt = f"How many integer values of x satisfy |x {_pm(-a)}| < {c}?"
+        prompt = f"How many integer values of x satisfy |{_sh(-a)}| < {c}?"
         val = 2 * c - 1
-        expl = f"{_m(a - c)} < x < {_m(a + c)} (strict) contains {2 * c - 1} integers."
+        expl = f"{_m(a - c)} < x < {_m(a + c)} (strict) contains {_count(2 * c - 1, 'integers')}."
     return _spr_num(prompt, val, subskill="solve_equations", explanation=expl,
                     tags=["algebra", "absolute-value", "grid-in"], est=80, verify=f"val={val}")
 
@@ -521,6 +520,13 @@ _EXP_CTX = [("bacteria in a culture", "hour"), ("users of an app", "month"), ("c
             ("views of a video", "day"), ("fruit flies in a jar", "week"), ("subscribers to a newsletter", "month")]
 
 
+def _short(thing):
+    """'subscribers to a newsletter' -> 'subscribers', for a question that has already named the rest."""
+    for word in (" in ", " of ", " to "):
+        thing = thing.split(word)[0]
+    return thing
+
+
 def ex_value(rng, d):
     """Growth value (easy), decay value (medium), percent growth value (hard)."""
     thing, per = rng.choice(_EXP_CTX)
@@ -531,7 +537,7 @@ def ex_value(rng, d):
         val = n0 * r ** h
         word = {2: "doubles", 3: "triples"}[r]
         prompt = rng.choice([f"A population of {n0} {thing} {word} every {per}. How many will there be after {h} {per}s?",
-                             f"There are {n0} {thing}, and the number {word} each {per}. How many {thing} are there after {h} {per}s?"])
+                             f"There are {n0} {thing}, and the number {word} each {per}. How many {_short(thing)} are there after {h} {per}s?"])
         expl = f"Multiply by {r} each {per}: {n0} × {r}^{h} = {val}."
         ds = [(n0 * r * h, "This grows linearly (×r×time) instead of exponentially."),
               (n0 * r ** (h - 1), "This is the count one period too early."),
@@ -558,7 +564,7 @@ def ex_value(rng, d):
         f = Fraction(100 + pct, 100) if up else Fraction(100 - pct, 100)
         val = n0 * f ** h
         word = "increases" if up else "decreases"
-        prompt = (f"The number of {thing} is {n0} and {word} by {pct}% each {per}. How many {thing} "
+        prompt = (f"The number of {thing} is {n0} and {word} by {pct}% each {per}. How many {_short(thing)} "
                   f"will there be after {h} {per}s? (Round to the nearest whole number if necessary.)")
         expl = f"Each {per} multiplies by {num_str(f)}: {n0} × ({num_str(f)})^{h} ≈ {round(float(val))}."
         valr = round(float(val))
@@ -675,7 +681,7 @@ def ex_periods(rng, d):
         target = n0 * r ** h
         per = rng.choice(["hour", "day", "week", "year"])
         thing = rng.choice(["bacteria", "rabbits", "subscribers", "cells", "dollars in an account"])
-        prompt = f"A count of {n0} {thing} is multiplied by {r} every {per}. After how many {per}s will the count first reach {target}?"
+        prompt = f"A count of {_count(n0, thing)} is multiplied by {r} every {per}. After how many {per}s will the count first reach {target}?"
         val = h
         expl = f"{n0}·{r}^t = {target} → {r}^t = {target // n0} = {r}^{h} → t = {h}."
         ds = [(h + 1, "That is one period too many."), (h - 1, "That is one period too few."), (target // n0, "That is the growth multiple, not the number of periods."), (Fraction(target, n0 * r), "Count how many times {0} must be multiplied in.".format(r))]
@@ -689,7 +695,7 @@ def ex_periods(rng, d):
         val = Fraction(n0, 2 ** n)
         prompt = (f"A radioactive sample has a half-life of {hl} {unit}: every {hl} {unit}, half of it decays. "
                   f"If the sample starts at {n0} grams, how many grams remain after {hl * n} {unit}?")
-        expl = f"{hl * n} {unit} is {n} half-lives; {n0} ÷ 2^{n} = {num_str(val)} grams."
+        expl = f"{hl * n} {unit} is {n} half-lives; {n0} ÷ 2^{n} = {_count(val, 'grams')}."
         ds = [(n0 - n0 // 2 * n if n0 - n0 // 2 * n > 0 else Fraction(n0, 2 ** (n + 1)), "Each half-life halves what remains; it doesn't subtract a fixed amount."),
               (Fraction(n0, 2), "That is after one half-life only."),
               (Fraction(n0, 2 * n), "Divide by 2 repeatedly ({0} times), not by 2·{0}.".format(n)),
@@ -988,11 +994,11 @@ def sp_interpret(rng, d):
         eq = f"y = {_lin(m, b)}"
         prompt = (f"The scatterplot shows {yl} (y) versus {xl} (x) for a sample, and the line of best fit is {eq}. "
                   f"Which statement is the best interpretation of the number {abs(m)} in this context?")
-        correct = f"For each additional {xunit}, the predicted {yl.split(' (')[0]} {'increases' if m > 0 else 'decreases'} by about {abs(m)} {unit}."
-        ds = [(f"When the {xl.split(' (')[0]} is 0, the predicted {yl.split(' (')[0]} is about {abs(m)} {unit}.", "That would describe the intercept, which is {0}.".format(b)),
-              (f"For each additional {xunit}, the predicted {yl.split(' (')[0]} {'decreases' if m > 0 else 'increases'} by about {abs(m)} {unit}.", "The sign of the slope is {0}.".format("positive" if m > 0 else "negative")),
-              (f"The {yl.split(' (')[0]} is exactly {abs(m)} {unit} for every data point.", "A line of best fit predicts; it doesn't fit every point exactly."),
-              (f"For each additional {unit.split()[0] if unit != 'thousand dollars' else 'thousand dollars'} of {yl.split(' (')[0]}, the {xl.split(' (')[0]} increases by about {abs(m)} {xunit}s.", "This reverses the roles of x and y.")]
+        correct = f"For each additional {xunit}, the predicted {yl.split(' (')[0]} {'increases' if m > 0 else 'decreases'} by about {_count(abs(m), unit)}."
+        ds = [(f"When the {xl.split(' (')[0]} is 0, the predicted {yl.split(' (')[0]} is about {_count(abs(m), unit)}.", "That would describe the intercept, which is {0}.".format(b)),
+              (f"For each additional {xunit}, the predicted {yl.split(' (')[0]} {'decreases' if m > 0 else 'increases'} by about {_count(abs(m), unit)}.", "The sign of the slope is {0}.".format("positive" if m > 0 else "negative")),
+              (f"The {yl.split(' (')[0]} is exactly {_count(abs(m), unit)} for every data point.", "A line of best fit predicts; it doesn't fit every point exactly."),
+              (f"For each additional {_units(1, unit)} of {yl.split(' (')[0]}, the {xl.split(' (')[0]} increases by about {_count(abs(m), xunit + 's')}.", "This reverses the roles of x and y.")]
         expl = f"The slope {_m(m)} is the predicted change in y ({yl}) per unit of x ({xl})."
         verify = f"slope={m}"
     return _text_mc(rng, prompt, correct, ds, subskill="model_interpret", explanation=expl,
@@ -1010,14 +1016,14 @@ def sp_predict(rng, d):
         y = m * k + b
         prompt = rng.choice([f"The line of best fit for the scatterplot is {eq}. Based on this model, what value of y is predicted when x = {k}?",
                              f"A line of best fit for the data shown is {eq}. According to the model, what is the predicted value of y for x = {k}?"])
-        expl = f"Substitute x = {k}: y = {_m(m)}·{k} {_pm(b)} = {_m(y)}."
+        expl = f"Substitute x = {k}: y = {_t(m, f'({k})')} {_pm(b)} = {_m(y)}."
         ds = [(m * k, "You left off the y-intercept term."), (m + k + b, "Multiply m by x; don't add."), (m * k - b, "Check the sign of the intercept term."), (k * b + m, "The slope multiplies x, not the intercept.")]
         val = y
     else:
         k = rng.randint(2, 14)
         y = m * k + b
         prompt = f"The line of best fit for the scatterplot is {eq}. According to the model, for what value of x is the predicted value of y equal to {_m(y)}?"
-        expl = f"Solve {_m(y)} = {_lin(m, b)}: {_m(m)}x = {_m(y - b)}, so x = {k}."
+        expl = f"Solve {_m(y)} = {_lin(m, b)}: {_t(m, 'x')} = {_m(y - b)}, so x = {k}."
         ds = [(y - b, "Divide by the slope after subtracting the intercept."), (Fraction(y + b, m), "Subtract the intercept; don't add it."), (m * y + b, "This evaluates the model at x = {0} instead of solving for x.".format(_m(y))), (-k, "Sign slip.")]
         val = k
     return _numeric_mc(rng, prompt, val, ds, subskill="model_interpret", explanation=expl,
@@ -1117,13 +1123,13 @@ def sp_gridin(rng, d):
         k = rng.randint(2, 14)
         prompt = f"The line of best fit for the scatterplot is y = {_lin(m, b)}. What value of y does the model predict when x = {k}?"
         val = m * k + b
-        expl = f"{m}·{k} + {b} = {val}."
+        expl = f"{_t(m, f'({k})')} + {b} = {val}."
     elif d == "medium":
         k = rng.randint(2, 14)
         y = m * k + b
         prompt = f"The line of best fit for the scatterplot is y = {_lin(m, b)}. For what value of x does the model predict y = {y}?"
         val = k
-        expl = f"{y} − {b} = {m}x → x = {k}."
+        expl = f"{y} − {b} = {_t(m, 'x')} → x = {k}."
     else:
         pt = rng.choice([p for p in pts if p[1] > m * p[0] + b] or pts)
         pred = m * pt[0] + b
@@ -1190,12 +1196,12 @@ def wp_interest(rng, d):
     I = P * r * t // 100
     name = rng.choice(NAMES)
     if d == "easy":
-        prompt = f"{name} deposits ${P} in an account that earns {r}% simple interest per year. How much interest, in dollars, is earned after {t} years?"
+        prompt = f"{name} deposits ${P} in an account that earns {r}% simple interest per year. How much interest, in dollars, is earned after {_count(t, 'years')}?"
         val = I
         expl = f"I = Prt = {P} × {r}/100 × {t} = {I}."
-        ds = [(P * r // 100, "That is one year's interest; multiply by {0} years.".format(t)), (P + I, "That is the total balance, not the interest."), (P * r * t, "Divide by 100 when using a percent."), (I + P * r // 100, "Arithmetic slip.")]
+        ds = [(P * r // 100, "That is one year's interest; multiply by the number of years, {0}.".format(t)), (P + I, "That is the total balance, not the interest."), (P * r * t, "Divide by 100 when using a percent."), (I + P * r // 100, "Arithmetic slip.")]
     elif d == "medium":
-        prompt = f"{name} invested ${P} at a simple annual interest rate and earned ${I} in interest over {t} years. What was the annual interest rate, as a percent?"
+        prompt = f"{name} invested ${P} at a simple annual interest rate and earned ${I} in interest over {_count(t, 'years')}. What was the annual interest rate, as a percent?"
         val = r
         expl = f"I = Prt → {I} = {P}·r·{t} → r = {I}/({P}·{t}) = {r / 100} = {r}%."
         ds = [(r * t, "Divide by the number of years as well."), (Fraction(I * 100, P) if Fraction(I * 100, P) != r else r + 1, "Divide by t = {0} too.".format(t)), (r + 1, "Arithmetic slip."), (Fraction(r, t), "Multiply, don't divide, by the years when isolating r.")]
@@ -1207,7 +1213,7 @@ def wp_interest(rng, d):
         P2 = P * r // r2
         I = Fraction(P * r * t, 100)  # may be fractional (e.g. 446.4): never truncate it
         I = int(I) if I.denominator == 1 else float(I)
-        prompt = (f"{name} earns the same amount of simple interest from two accounts over {t} years. The first holds ${P} at {r}% per year. "
+        prompt = (f"{name} earns the same amount of simple interest from two accounts over {_count(t, 'years')}. The first holds ${P} at {r}% per year. "
                   f"If the second account earns {r2}% per year, how much, in dollars, is in the second account?")
         val = P2
         expl = f"Interest from the first: {P}·{r / 100}·{t} = {I}. Then P₂·{r2 / 100}·{t} = {I} → P₂ = {P2}."
@@ -1238,7 +1244,7 @@ def wp_meeting(rng, d):
             return wp_meeting(rng, d)
         prompt = f"{a} starts walking at {r1} miles per hour. {head} hour{'s' if head > 1 else ''} later, {b} starts cycling along the same route at {r2} miles per hour. How many hours after {b} starts does {b} catch up to {a}?"
         val = t
-        expl = f"{a}'s lead is {r1}·{head} = {r1 * head} miles; the gap closes at {r2} − {r1} = {r2 - r1} mph: {r1 * head}/{r2 - r1} = {t} hours."
+        expl = f"{a}'s lead is {r1}·{head} = {r1 * head} miles; the gap closes at {r2} − {r1} = {r2 - r1} mph: {r1 * head}/{r2 - r1} = {_count(t, 'hours')}."
         ds = [(t + head, f"That counts from when {a} started, not {b}."), (Fraction(r1 * head, r2 + r1), "Same direction: subtract the speeds."), (head, "That is the head start, not the catch-up time."), (t + 1, "Arithmetic slip.")]
     else:
         r1, r2 = rng.randint(30, 60), rng.randint(30, 60)
@@ -1260,11 +1266,11 @@ def ab_vertex(rng, d):
     h = rng.choice([v for v in range(-12, 13) if v])
     k = rng.choice([v for v in range(-15, 16) if v])
     a = 1 if d == "easy" else rng.choice([-3, -2, -1, 2, 3])
-    rule = ("" if a == 1 else "−" if a == -1 else _m(a)) + f"|x {_pm(-h)}| {_pm(k)}"
+    rule = ("" if a == 1 else "−" if a == -1 else _m(a)) + f"|{_sh(-h)}| {_pm(k)}"
     if d == "easy":
         prompt = f"The function f is defined by f(x) = {rule}. What is the minimum value of f(x)?"
         val = k
-        expl = f"|x {_pm(-h)}| is at least 0, with equality at x = {_m(h)}; so the minimum is {_m(k)}."
+        expl = f"|{_sh(-h)}| is at least 0, with equality at x = {_m(h)}; so the minimum is {_m(k)}."
         ds = [(h, "That is the x-value where the minimum occurs."), (-k, "The constant keeps its sign."), (-h, "x − h = 0 when x = h."), (abs(k) if abs(k) != k else k + 1, "The minimum can be negative.")]
     elif d == "medium":
         which = rng.choice(["x", "value"])
@@ -1272,25 +1278,25 @@ def ab_vertex(rng, d):
         if which == "x":
             prompt = f"For what value of x does f(x) = {rule} reach its {word} value?"
             val = h
-            expl = f"The absolute value is 0 exactly when x {_pm(-h)} = 0, i.e. x = {_m(h)}."
+            expl = f"The absolute value is 0 exactly when {_sh(-h)} = 0, i.e. x = {_m(h)}."
             ds = [(-h, "Set x − h = 0; the sign flips from what is written."), (k, "That is the {0} value, not where it occurs.".format(word)), (-k, "That is the opposite of the {0} value.".format(word)), (h + k, "Don't add the two constants.")]
         else:
             prompt = f"What is the {word} value of f(x) = {rule}?"
             val = k
-            expl = f"{_m(a)}|x {_pm(-h)}| is {'at least' if a > 0 else 'at most'} 0, so f(x) is {'at least' if a > 0 else 'at most'} {_m(k)}."
+            expl = f"{_t(a, f'|{_sh(-h)}|')} is {'at least' if a > 0 else 'at most'} 0, so f(x) is {'at least' if a > 0 else 'at most'} {_m(k)}."
             ds = [(h, "That is where the {0} occurs.".format(word)), (-k, "The constant keeps its sign."), (a * h + k, "Don't multiply a by h."), (a + k, "The {0} is k alone.".format(word))]
     else:
         # f(x) = a|x - h| + k ; find x-intercept count or intercept values
         kk = -a * rng.randint(1, 6)   # k opposite sign to a -> two x-intercepts
-        rule = ("" if a == 1 else "−" if a == -1 else _m(a)) + f"|x {_pm(-h)}| {_pm(kk)}"
+        rule = ("" if a == 1 else "−" if a == -1 else _m(a)) + f"|{_sh(-h)}| {_pm(kk)}"
         w = -kk // a if (-kk) % a == 0 else None
         if w is None:
             return ab_vertex(rng, d)
         x1, x2 = h - w, h + w
         prompt = f"The graph of y = {rule} in the xy-plane crosses the x-axis at two points. What is the sum of the x-coordinates of these points?"
         val = x1 + x2
-        expl = f"Set y = 0: |x {_pm(-h)}| = {w}, so x = {_m(x1)} or x = {_m(x2)}; their sum is {_m(val)}."
-        ds = [(x2, "That is one intercept, not the sum."), (2 * w, "The intercepts are symmetric about x = {0}, so the sum is 2·{0}.".format(_m(h))), (x2 - x1, "That is the distance between the intercepts."), (-val if val else val + 1, "Sign slip.")]
+        expl = f"Set y = 0: |{_sh(-h)}| = {w}, so x = {_m(x1)} or x = {_m(x2)}; their sum is {_m(val)}."
+        ds = [(x2, "That is one intercept, not the sum."), (2 * w, "The intercepts are symmetric about x = {0}, so the sum is 2({0}).".format(_m(h))), (x2 - x1, "That is the distance between the intercepts."), (-val if val else val + 1, "Sign slip.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="solve_equations", explanation=expl,
                        tags=["algebra", "absolute-value", "graph"], est=80 if d != "hard" else 95, verify=f"h={h},k={k}")
 
@@ -1304,7 +1310,7 @@ def ab_distance_form(rng, d):
         prompt = rng.choice([f"On a number line, what is the distance between the points {_m(a)} and {_m(b)}?",
                              f"The temperature changed from {_m(a)}° to {_m(b)}°. By how many degrees did it change (as a positive number)?"])
         val = abs(a - b)
-        expl = f"Distance = |{_m(a)} − ({_m(b)})| = |{_m(a - b)}| = {val}."
+        expl = f"Distance = |{_m(a)} − {_br(b)}| = |{_m(a - b)}| = {val}."
         ds = [(a - b if a - b != val else b - a, "Distance is never negative; take the absolute value."), (abs(a + b) if abs(a + b) != val else val + 3, "Subtract the coordinates; don't add them."), (abs(a) + abs(b) if abs(a) + abs(b) != val else val + 5, "|a − b| is not |a| + |b| in general."), (val + 1, "Arithmetic slip.")]
         return _numeric_mc(rng, prompt, val, ds, subskill="solve_equations", explanation=expl, tags=["algebra", "absolute-value", "distance"], est=65, verify=f"|{a}-{b}|={val}")
     lo = rng.randint(-20, 20)
@@ -1314,12 +1320,12 @@ def ab_distance_form(rng, d):
     sym = rng.choice(["≤", "<"])
     prompt = rng.choice([f"Which absolute-value inequality has the solution set {_m(lo)} {sym} x {sym} {_m(hi)}?",
                          f"The acceptable values of x are those with {_m(lo)} {sym} x {sym} {_m(hi)}. Which inequality represents this?"])
-    correct = f"|x {_pm(-mid)}| {sym} {num_str(rad)}"
-    ds = [(f"|x {_pm(mid)}| {sym} {num_str(rad)}", "The center is {0}, so the expression is x − ({0}).".format(num_str(mid))),
-          (f"|x {_pm(-mid)}| {sym} {num_str(2 * rad)}", "The radius is half the width of the interval."),
-          (f"|x {_pm(-lo)}| {sym} {num_str(2 * rad)}", "Center the inequality at the midpoint, not the endpoint."),
-          (f"|x {_pm(-mid)}| {'≥' if sym == '≤' else '>'} {num_str(rad)}", "This describes values outside the interval.")]
-    expl = f"The interval is centered at ({_m(lo)} + {_m(hi)})/2 = {num_str(mid)} with half-width {num_str(rad)}: {correct}."
+    correct = f"|{_sh(-mid)}| {sym} {num_str(rad)}"
+    ds = [(f"|{_sh(mid)}| {sym} {num_str(rad)}", "The center is {0}, so the expression is x − ({0}).".format(num_str(mid))),
+          (f"|{_sh(-mid)}| {sym} {num_str(2 * rad)}", "The radius is half the width of the interval."),
+          (f"|{_sh(-lo)}| {sym} {num_str(2 * rad)}", "Center the inequality at the midpoint, not the endpoint."),
+          (f"|{_sh(-mid)}| {'≥' if sym == '≤' else '>'} {num_str(rad)}", "This describes values outside the interval.")]
+    expl = f"The interval is centered at ({_joined(_m(lo), _m(hi)) if lo and hi else f'{_m(lo)} + {_m(hi)}'})/2 = {num_str(mid)} with half-width {num_str(rad)}: {correct}."
     return _text_mc(rng, prompt, correct, ds, subskill="solve_equations", explanation=expl, tags=["algebra", "absolute-value", "interval"], est=85, verify=correct)
 
 
@@ -1349,7 +1355,7 @@ def ex_compound(rng, d):
         n = rng.choice([2, 4, 12])
         t = rng.randint(1, 3)
         prompt = (f"${P} is invested at an annual rate of {r}%, compounded {'semiannually' if n == 2 else 'quarterly' if n == 4 else 'monthly'}. "
-                  f"Which expression gives the value, in dollars, after {t} years?")
+                  f"Which expression gives the value, in dollars, after {_count(t, 'years')}?")
         correct = f"{P}(1 + 0.{r:02d}/{n})^({n}·{t})" if t > 1 else f"{P}(1 + 0.{r:02d}/{n})^{n}"
         ds = [(f"{P}(1 + 0.{r:02d})^{t}" if t > 1 else f"{P}(1 + 0.{r:02d})^1", "That compounds once a year; divide the rate by {0} and multiply the exponent by {0}.".format(n)),
               (f"{P}(1 + 0.{r:02d}/{n})^{t}", "The exponent counts compounding periods: {0}·{1}.".format(n, t)),
@@ -1400,7 +1406,7 @@ def ex_identify_type(rng, d):
         prompt = f"A quantity is measured at times t = 0, 1, 2, 3 and takes the values {shown}. Which function best models the quantity Q(t)?"
         if kind == "exp":
             correct = f"Q(t) = {a}({num_str(r)})^t"
-            ds = [(f"Q(t) = {a} + {num_str(ys[1] - ys[0])}t", "The differences are not constant, so the model is not linear."), (f"Q(t) = {a}({num_str(r)})t", "t belongs in the exponent."), (f"Q(t) = {num_str(ys[1])}({num_str(r)})^t", "Q(0) = {0}, so the coefficient is {0}.".format(a)), (f"Q(t) = {a}({num_str(1 / r)})^t", "The ratio of consecutive values is {0}.".format(num_str(r)))]
+            ds = [(f"Q(t) = {a} {_pm(ys[1] - ys[0])}t", "The differences are not constant, so the model is not linear."), (f"Q(t) = {a}({num_str(r)})t", "t belongs in the exponent."), (f"Q(t) = {num_str(ys[1])}({num_str(r)})^t", "Q(0) = {0}, so the coefficient is {0}.".format(a)), (f"Q(t) = {a}({num_str(1 / r)})^t", "The ratio of consecutive values is {0}.".format(num_str(r)))]
             expl = f"Consecutive values have constant ratio {num_str(r)}, so Q(t) = {a}·({num_str(r)})^t."
         else:
             correct = f"Q(t) = {a} + {m}t"

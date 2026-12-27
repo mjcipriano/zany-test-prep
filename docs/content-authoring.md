@@ -22,9 +22,10 @@ content/exams/<exam>/  ──generate──▶  (lessons + questions JSON + mani
 ```bash
 python tools/generate_content.py              # (re)generate every exam (sat + act)
 python tools/generate_content.py --exam act   # one exam
-python -m unittest discover -s tools/tests -t .   # tooling + generator unit tests
+python tools/dev/run_tests.py                 # tooling + generator unit tests, one process per core
 python tools/validate_content.py              # schema + referential + duplicate + variety checks
 python tools/build_bundle.py --bump           # write the bundles + exams.json, bumping content_version
+python tools/audit/automated_checks.py --strict   # answer keys and explanations worked out again
 ```
 
 **Content versions.** Each exam's `content_version` (exam.yaml) must change
@@ -36,8 +37,8 @@ CI runs it without `--bump`, so a forgotten bump fails CI. The version and a sho
 fingerprint show in the app under **Settings → Content version** and on **About**.
 Commit the lock files with the content.
 
-CI runs the tooling tests, the validator for every exam, and fails if a committed
-bundle is stale (see `.github/workflows/ci.yml`). Always run **validate →
+CI runs the tooling tests, the validator and the answer-key audit for every exam, and
+fails if a committed bundle is stale (see `.github/workflows/ci.yml`). Always run **validate →
 build_bundle** before committing content changes, and re-run `flutter test` (it
 parses the real bundles).
 
@@ -109,6 +110,14 @@ in the bank, so the share is a quarter however many families a skill has. In a p
 
 The full list of rules and the checklist to run is in [question-rules.md](question-rules.md).
 
+`python tools/audit/automated_checks.py --strict` reads the built bundles of every enabled
+exam and works out again what can be worked out: the key from the stem, each equality an
+explanation or a rationale states, and each equation it solves (`tools/audit/claims.py` lists
+the notation it reads). It is a CI gate. An alarm is an error in the question until shown
+otherwise; if the text is right and the notation is new, teach the reader that notation and
+add the form, with a wrong figure in it, to `tools/tests/test_audit_claims.py`. The table it
+prints counts the equality signs and the claims it could check: a fall means it has gone blind.
+
 `python tools/audit/quality_report.py` reads the built bundles and prints, per exam, the
 share of right answers in each position, how often the right answer is the longest or
 shortest choice, and how much of each tier uses question forms the other tiers do not.
@@ -132,6 +141,30 @@ per skill tier is controlled by each plan's `bank_per_kind` (per domain) or a
 conventions produce thousands of unique items, while small-space skills
 (circles/trig/right-triangles, conflicting viewpoints) and authored reading/pools are
 not banked (`no_bank_skills`).
+
+### The SAT suite: no question on two tests
+
+The SAT, the PSAT/NMSQT and the PSAT 8/9 share their families and one stock of hand-written
+texts, and `tools/content_gen/suite_split.py` shares both out:
+
+- A **generated question** belongs to one test by a checksum of its prompt and data (four
+  sixths SAT, one sixth each PSAT). Each test is built without looking at the others, so
+  `--exam psat` alone is always right and a change to one test changes no question of another.
+  A PSAT therefore needs about six times as many draws for a question, and a family with few
+  possible questions gives it very few: look at the bank sizes after changing one.
+- A **hand-written text** belongs to one test with all its questions, by the table in that
+  module. What the table does not name is the SAT's. New short texts for a PSAT go into
+  `short_texts4_psat.py` or `short_texts4_psat89.py`, and appear on that test only.
+- The two PSATs draw all their reading questions, in lessons and bank, from their own texts
+  (`SkillSpec` kind `authored`).
+
+What a PSAT leaves out is in its plan (`exam_plans.py`): skills not listed, `out_of_scope`
+(families by name and tier), `left_out` (words no math prompt or hard-tier screen may use) and
+`refile` (where the multi-step questions of a missing skill go). `teaching_psat.py` replaces
+the lesson cards that taught something left out. A new math family for the SAT that goes
+beyond a PSAT's scope has to be added to `out_of_scope`. `tools/validate_content.py` compares
+the three tests, and `tools/tests/test_suite_split.py` checks the split, the scope, the shares of the math
+domains and how many practice tests each reading skill can deal without a repeat.
 
 ### Questions on data (AP courses)
 
