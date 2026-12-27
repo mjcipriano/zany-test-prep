@@ -426,6 +426,16 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   what has moved can be undone by joining outlines (West Virginia into Virginia, the
   later states into one area of territories with no lines inside it). A border that
   would have to be invented is a reason not to draw the map.
+- Maps of 1300 to 1955 come from `history_maps.py`, whose outlines were checked for their date
+  (`docs/fact-checks/v320-images.md`). Read that map's part of the file before writing a
+  question: it lists what is drawn together (vassals with their overlord), what is left out
+  and which borders are approximate. No question turns on those.
+- Areas on these maps are "striped", "solid" or "unshaded", in the prompt, the key and the
+  notes. The sea is gray, so an unshaded state is not taken for water.
+- A picture used as a source is one its holder marks as free to use, published before 1931 or
+  made by the U.S. government, with its ledger entry (`docs/content.md`, Picture sources).
+  It is readable at 360 points; its `alt` gives every detail a question asks about and every
+  word that can be read, and does not say what the picture means.
 - A map family used in a second course carries that course's tags, not the first's, and
   shares its place in the topic with an existing family when the topic has one map's
   worth of facts: one question in nine, not one in four.

@@ -109,12 +109,43 @@ class SourceImageTests(unittest.TestCase):
         self.assertTrue(list(check.iter_errors({**good, "parts": [bad, bad]})))
 
 
+class CreditsTests(unittest.TestCase):
+    """content/credits.json: what the credits screen lists besides the pictures."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.items = [i for g in json.loads((helpers.ROOT / "content" / "credits.json").read_text()) for i in g["items"]]
+
+    def test_every_entry_is_complete(self):
+        for i in self.items:
+            self.assertLessEqual({"name", "use", "license", "license_url", "url"}, set(i), i["name"])
+            self.assertTrue(i["license_url"].startswith("https://") and i["url"].startswith("https://"), i["name"])
+
+    def test_the_maps(self):
+        item = next(i for i in self.items if "Cliopatria" in i["name"])
+        source = json.loads((helpers.ROOT / "tools/content_gen/data/history_outlines.json").read_text())["source"]
+        for words in ("CC BY 4.0", "247"):
+            self.assertIn(words, " ".join(item.values()))
+            self.assertIn(words, source)
+        self.assertIn("changed", item["use"])
+        self.assertTrue(any(i["name"] == "Natural Earth" for i in self.items))
+
+    def test_the_fonts(self):
+        import yaml
+        pubspec = yaml.safe_load((helpers.ROOT / "pubspec.yaml").read_text())
+        said = {i["name"]: i for i in self.items}
+        licenses = "".join(p.read_text() for p in (helpers.ROOT / "assets/fonts").glob("OFL*.txt"))
+        for font in pubspec["flutter"]["fonts"]:
+            self.assertIn(font["family"], said)
+            self.assertIn(said[font["family"]]["by"], licenses)
+
+
 class AddImageTests(unittest.TestCase):
     LOC = {"item": {"title": "The new road / A. Maker.", "contributor_names": ["Maker, A., 1840-1900, artist"], "date": "1880-01-01",
                     "item": {"date": "1880 January 1."}, "rights_information": "No known restrictions on publication."},
            "resources": [{"files": [[{"mimetype": "image/jpeg", "url": "small", "width": 150}, {"mimetype": "image/jpeg", "url": "big", "width": 1024},
                                      {"mimetype": "image/tiff", "url": "tif", "width": 0}]]}]}
-    PAGE = ('<div class="fullImageLink" id="file"><a href="https://upload.wikimedia.org/a/b/Road.jpg?utm=1"><img></a></div>'
+    PAGE = ('<div class="fullImageLink" id="file"><a href="https://upload.wikimedia.org/wikipedia/commons/a/b/Road.jpg?utm=1"><img></a></div>'
             '<tr><td id="fileinfotpl&#95;desc" class="x">Description</td><td><div>The New Road</div></td></tr>'
             '<tr><td id="fileinfotpl&#95;date">Date</td><td><time>1880</time> date QS:P571</td></tr>'
             '<tr><td id="fileinfotpl&#95;aut">Author</td>\n<td><a>A. Maker</a></td></tr>'
@@ -132,7 +163,10 @@ class AddImageTests(unittest.TestCase):
 
     def test_commons_page(self):
         found = add_image.from_commons("https://commons.wikimedia.org/wiki/File:Road.jpg", get=lambda url: self.PAGE.encode())
-        self.assertEqual(found["image"], "https://upload.wikimedia.org/a/b/Road.jpg")
+        self.assertEqual(found["image"], "https://upload.wikimedia.org/wikipedia/commons/a/b/Road.jpg")
+        listed = self.PAGE + '<img srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/b/Road.jpg/960px-Road.jpg?utm=1">'
+        self.assertEqual(add_image.from_commons("https://commons.wikimedia.org/wiki/File:Road.jpg", get=lambda url: listed.encode())["image"],
+                         "https://upload.wikimedia.org/wikipedia/commons/thumb/a/b/Road.jpg/960px-Road.jpg")
         self.assertEqual((found["title"], found["creator"], found["date"], found["rights"]), ("The New Road", "A. Maker", "1880", "Public domain"))
 
     def test_it_stops_when_the_record_does_not_say_it_is_free(self):
