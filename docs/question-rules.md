@@ -37,6 +37,12 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   the statistics helper).
 - Each of these has a test in `tools/tests/test_report_fixes.py` that works the answer
   out again from what the question shows.
+- **Numbers in a word problem are possible and fit their setting.** Draw the counts first and
+  compute the total from them, so that whole numbers reach it. Give every setting its own
+  range: one range shared by a truck and a kayak burns 60 gallons a mile, and nobody is 160
+  years old, jogs for 8 hours, or pays 25% sales tax. `tools/tests/test_believable_numbers.py`
+  draws every older math family and checks speeds, ages, slopes, prices and growth; add a
+  rule there for a new kind of setting.
 
 ## 2. Wrong answers are written for their own question
 
@@ -88,6 +94,8 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   other modules to 0.40, and names the three that are still above it. Write a pool of wrong answers that
   has some shorter and some longer than the right one, and let `rw_gen.by_length` choose
   among them. A shorter wrong answer breaks the grammar or loses the meaning.
+- Length again, per tier: `ex_interpret` read .45 for the family and was the shortest option in
+  every hard question. A family with its own text at each tier is measured at each tier.
 - Shape: the right answer is not the only noun phrase among clauses, or the only option
   with a different opening. Offer the same noun phrase in a form that fails.
 - Wording: the right answer does not share a first word, a hedge ("often", "may"), a

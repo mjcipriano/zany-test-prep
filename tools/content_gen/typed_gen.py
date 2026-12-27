@@ -864,7 +864,7 @@ _RESID = swap((r"How much greater or less is the actual y-value than the value p
                r"What is the actual y-value minus the y-value that the line predicts at x = \1?"))
 _ONE = lambda word: (lambda prompt, key: not re.search(rf"\b1 ({word})s\b", prompt))    # noqa: E731  "1 cups"
 _WHOLE = lambda prompt, key: key.denominator == 1    # noqa: E731
-_COUNTED = lambda prompt, key: not re.search(r"count of 1 |dollars|population of \d+ (users|views|subscribers)", prompt)    # noqa: E731
+_COUNTED = lambda prompt, key: not re.search(r"population of \d+ (users|views|subscribers)", prompt)    # noqa: E731
 _JAR = swap((r"How many (bacteria|cells|fruit flies) in a \w+ are there", r"How many \1 are there"))
 _AS_DECIMALS = lambda why: re.sub(r"\b\d+/\d+\b", lambda h: decimal(F(h.group())) or h.group(), why)    # noqa: E731
 

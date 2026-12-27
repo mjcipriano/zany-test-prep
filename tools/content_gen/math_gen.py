@@ -511,16 +511,17 @@ def le_distribute(rng, d):
                        est=85, verify=f"x={num_str(x)} in {eq.replace(chr(8722), '-')}")
 
 
+# Each setting with the fees and the rates that fit it.
 _MODEL_CTX = [
-    ("gym", "A gym charges a one-time sign-up fee of ${F} plus ${m} per month.",
+    ((20, 90), (15, 60), "A gym charges a one-time sign-up fee of ${F} plus ${m} per month.",
      "the total cost C, in dollars, after t months", "C", "t"),
-    ("plumber", "A plumber charges ${F} for a house call plus ${m} per hour of work.",
+    ((40, 90), (35, 90), "A plumber charges ${F} for a house call plus ${m} per hour of work.",
      "the total charge C, in dollars, for a job lasting t hours", "C", "t"),
-    ("taxi", "A taxi ride costs ${F} to start plus ${m} per mile.",
-     "the fare C, in dollars, for a ride of t miles", "C", "t"),
-    ("phone", "A phone plan costs ${F} per month plus ${m} for each gigabyte of data used.",
+    ((50, 95), (3, 9), "A towing company charges ${F} to pick up a car plus ${m} per mile.",
+     "the total charge C, in dollars, for a tow of t miles", "C", "t"),
+    ((15, 60), (3, 12), "A phone plan costs ${F} per month plus ${m} for each gigabyte of data used.",
      "the monthly bill C, in dollars, when t gigabytes are used", "C", "t"),
-    ("tutor", "A tutor charges a ${F} registration fee plus ${m} per session.",
+    ((25, 75), (20, 60), "A tutor charges a ${F} registration fee plus ${m} per session.",
      "the total cost C, in dollars, for t sessions", "C", "t"),
 ]
 
@@ -528,8 +529,10 @@ _MODEL_CTX = [
 def le_model_equation(rng, d):
     """'Which equation represents the situation?' (text options)."""
     if d == "easy":
-        _, setup, asks, y, t = rng.choice(_MODEL_CTX)
-        F, m = rng.randint(10, 90), rng.randint(2, 45)
+        fees, rates, setup, asks, y, t = rng.choice(_MODEL_CTX)
+        F, m = rng.randint(*fees), rng.randint(*rates)
+        if F == m:
+            F += 5
         setup = setup.format(F=F, m=m)
         correct = f"{y} = {m}{t} + {F}"
         ds = [(f"{y} = {F}{t} + {m}", "This swaps the fixed fee and the per-unit rate."),
@@ -541,11 +544,11 @@ def le_model_equation(rng, d):
         prompt = f"{setup} Which equation gives {asks}?"
     elif d == "medium":
         V = rng.randint(20, 90) * 10
-        r = rng.randint(3, 40)
         thing, per = rng.choice([("A water tank holds {V} gallons and drains at a constant {r} gallons per minute.", "minute"),
                                  ("A phone battery starts at {V} units of charge and loses {r} units per hour of use.", "hour"),
                                  ("A gift card has a balance of ${V}, and ${r} is spent from it each week.", "week"),
                                  ("A hiker starts {V} meters from base camp and walks toward it at {r} meters per minute.", "minute")])
+        r = rng.randint(40, 80) if "hiker" in thing else rng.randint(3, 40)
         setup = thing.format(V=V, r=r)
         correct = f"A = {V} − {r}t"
         ds = [(f"A = {V} + {r}t", "The amount decreases, so the rate term is subtracted."),
@@ -582,48 +585,49 @@ def le_model_equation(rng, d):
                     verify=f"model {correct}")
 
 
+# The last two entries are the slopes and the constants that fit the setting.
 _INTERP_CTX = [
     ("The cost C, in dollars, of renting a kayak for h hours is given by C = {m}h + {b}.",
      "h", "the cost per hour of rental", "the fixed fee charged for any rental",
-     "the number of hours rented", "the total cost of the rental"),
+     "the number of hours rented", "the total cost of the rental", range(8, 31), range(5, 26)),
     ("A caterer's charge P, in dollars, for a party with g guests is P = {m}g + {b}.",
      "g", "the charge per guest", "the base charge regardless of the number of guests",
-     "the number of guests", "the total charge for the party"),
+     "the number of guests", "the total charge for the party", range(12, 46), range(50, 201)),
     ("The total weight W, in pounds, of a crate holding n identical jars is W = {m}n + {b}.",
      "n", "the weight of one jar", "the weight of the empty crate",
-     "the number of jars", "the total weight of the crate"),
+     "the number of jars", "the total weight of the crate", range(2, 7), range(4, 26)),
     ("A technician's fee F, in dollars, for a repair taking t hours is F = {m}t + {b}.",
      "t", "the hourly labor rate", "the flat diagnostic fee",
-     "the number of hours of labor", "the total repair fee"),
+     "the number of hours of labor", "the total repair fee", range(40, 96), range(30, 91)),
     ("The length L, in inches, of a spring holding a mass of x grams is L = {m}x + {b}.",
      "x", "the stretch, in inches, per gram of mass", "the length of the spring with no mass attached",
-     "the mass hanging from the spring", "the total length of the spring"),
+     "the mass hanging from the spring", "the total length of the spring", [f"{k / 100:g}" for k in range(2, 31)], range(3, 21)),
 ]
 
 
 _INTERP_CTX_DOWN = [
     ("The amount of fuel F, in gallons, left in a truck's tank after it has driven m miles is F = {b} − {m}m.",
      "m", "the number of gallons of fuel used per mile driven", "the number of gallons in the tank before the trip began",
-     "the number of miles the truck has driven so far on the trip", "the amount of fuel left in the tank after driving m miles"),
+     "the number of miles the truck has driven so far on the trip", "the amount of fuel left in the tank after driving m miles",
+     [f"{k / 100:g}" for k in range(8, 26)], range(60, 201, 5)),
     ("The balance B, in dollars, of a gift card after it has been used to buy n coffees is B = {b} − {m}n.",
      "n", "the price, in dollars, of one coffee", "the balance of the card before any coffees were bought",
-     "the number of coffees that have been bought with the card", "the balance remaining on the card after n coffees"),
+     "the number of coffees that have been bought with the card", "the balance remaining on the card after n coffees", range(3, 8), range(20, 101, 5)),
     ("The depth D, in centimeters, of water in a leaking tank t hours after it was filled is D = {b} − {m}t.",
      "t", "the decrease in depth, in centimeters, each hour", "the depth of the water when the tank was full",
-     "the number of hours that have passed since the tank was filled", "the depth of the water in the tank after t hours"),
+     "the number of hours that have passed since the tank was filled", "the depth of the water in the tank after t hours", range(2, 13), range(100, 301, 10)),
     ("The distance R, in miles, remaining on a road trip after h hours of driving is R = {b} − {m}h.",
      "h", "the number of miles driven each hour", "the total length of the trip, in miles",
-     "the number of hours that have been spent driving so far", "the distance remaining on the trip after h hours of driving"),
+     "the number of hours that have been spent driving so far", "the distance remaining on the trip after h hours of driving", range(45, 66), range(200, 601, 10)),
 ]
 
 
 def le_interpret(rng, d):
     """Interpret the slope or intercept of a linear model in context."""
-    setup, var, slope_mean, int_mean, var_mean, total_mean = rng.choice(
+    setup, var, slope_mean, int_mean, var_mean, total_mean, slopes, constants = rng.choice(
         _INTERP_CTX_DOWN if d == "hard" else _INTERP_CTX)
-    m, b = rng.randint(2, 60), rng.randint(5, 120)
-    if d == "hard":
-        b = rng.randint(10, 60) * 10
+    m = rng.choice(slopes)
+    b = rng.choice([v for v in constants if v != m])       # "the number 15" must be one of the two
     setup = setup.format(m=m, b=b)
     which = rng.choice(["slope", "intercept"])
     num = m if which == "slope" else b
@@ -1057,9 +1061,12 @@ def li_model(rng, d):
     """Which inequality represents the situation (text options)."""
     name = rng.choice(NAMES)
     if d == "easy":
-        B, f, p = rng.randint(30, 200), rng.randint(5, 40), rng.randint(2, 15)
-        item = rng.choice(["ride tickets", "raffle tickets", "songs", "arcade tokens", "bus passes"])
-        prompt = (f"{name} has ${B} to spend at a fair that charges a ${f} entry fee plus "
+        f, p = rng.randint(5, 25), rng.randint(2, 8)
+        if f == p:
+            f += 4
+        B = f + p * rng.randint(4, 20) + rng.randint(0, p - 1)
+        item = rng.choice(["ride tickets", "raffle tickets", "food tickets", "game tokens"])
+        prompt = (f"{name} has ${B} to spend at a fair that charges ${f} for entry plus "
                   f"${p} for each of the {item}. Which inequality represents the number of "
                   f"{item} n that {name} can buy?")
         correct = f"{p}n + {f} ≤ {B}"
@@ -1069,11 +1076,11 @@ def li_model(rng, d):
               (f"({p} + {f})n ≤ {B}", "The entry fee is paid once, not per item.")]
         expl = f"Cost is {p}n + {f}, which must be at most {B}: {correct}."
     elif d == "medium":
-        T, r = rng.randint(100, 500), rng.randint(5, 30)
-        prompt = (f"A truck can carry at most {T} kilograms. It already holds a {rng.randint(20, 80)}-kilogram "
+        tb, r = rng.randint(31, 80), rng.randint(5, 30)
+        T = tb + r * rng.randint(4, 15) + rng.randint(0, r - 1)
+        prompt = (f"A truck can carry at most {T} kilograms. It already holds a {tb}-kilogram "
                   f"toolbox, and each crate loaded weighs {r} kilograms. Which inequality gives the "
                   f"number of crates c that can be added?")
-        tb = int(prompt.split("holds a ")[1].split("-")[0])
         correct = f"{r}c + {tb} ≤ {T}"
         ds = [(f"{r}c + {tb} ≥ {T}", "The load must stay at or below the limit."),
               (f"{r}c ≤ {T} + {tb}", "The toolbox uses up capacity; it doesn't add to it."),
@@ -1084,7 +1091,8 @@ def li_model(rng, d):
         a, b = rng.randint(2, 9), rng.randint(2, 9)
         if a == b:
             b += 1
-        T, M = rng.randint(10, 40), rng.randint(60, 300)
+        m0, s0 = rng.randint(5, 20), rng.randint(5, 20)      # a batch that meets both conditions
+        T, M = m0 + s0 - rng.randint(0, 3), a * m0 + b * s0 + rng.randint(0, 10)
         prompt = (f"A bakery makes muffins and scones. Each muffin takes {a} minutes of "
                   f"oven time and each scone takes {b} minutes, and the oven is available "
                   f"for at most {M} minutes. The bakery must make at least {T} items in all. "
@@ -1106,9 +1114,9 @@ def li_word_max(rng, d):
     """Maximum/minimum count from a budget constraint (numeric)."""
     name = rng.choice(NAMES)
     if d == "easy":
-        p, n = rng.randint(2, 15), rng.randint(3, 30)
+        item, low, high = rng.choice([("notebooks", 3, 9), ("snacks", 2, 6), ("posters", 5, 15), ("pens", 2, 5), ("paperbacks", 6, 15)])
+        p, n = rng.randint(low, high), rng.randint(3, 30)
         B = p * n + rng.randint(0, p - 1)
-        item = rng.choice(["notebooks", "snacks", "stickers", "pens", "postcards"])
         prompt = (f"{name} has ${B} and wants to buy as many {item} as possible at ${p} "
                   f"each. What is the greatest number of {item} {name} can buy?")
         val = n
@@ -1118,7 +1126,7 @@ def li_word_max(rng, d):
               (n - 1, "One more item still fits the budget."),
               (p, "That is the price, not the count.")]
     elif d == "medium":
-        f, p, n = rng.randint(5, 60), rng.randint(3, 25), rng.randint(3, 25)
+        f, p, n = rng.randint(15, 60), rng.randint(25, 70), rng.randint(3, 14)
         B = f + p * n + rng.randint(0, p - 1)
         prompt = (f"A car rental costs ${f} plus ${p} per day. {name} can spend at most "
                   f"${B}. What is the maximum number of whole days {name} can rent the car?")
@@ -1379,22 +1387,22 @@ def sys_word(rng, d):
 def sys_which_system(rng, d):
     """Choose the system that models the situation (text options)."""
     if d == "easy":
-        n, T = rng.randint(10, 60), rng.randint(100, 900)
-        p1, p2 = rng.randint(2, 9), rng.randint(10, 25)
-        prompt = (f"A shop sold {n} items, some pens at ${p1} each and some notebooks at "
-                  f"${p2} each, for a total of ${T}. If p pens and k notebooks were sold, "
+        p1, p2 = rng.randint(4, 9), rng.randint(10, 25)
+        sold = rng.sample(range(4, 36), 2)                   # the counts come first, so the total can be reached
+        n, T = sum(sold), p1 * sold[0] + p2 * sold[1]
+        prompt = (f"A shop sold {n} books, some paperbacks at ${p1} each and some hardcovers at "
+                  f"${p2} each, for a total of ${T}. If p paperbacks and h hardcovers were sold, "
                   f"which system of equations represents this situation?")
-        correct = f"p + k = {n}; {p1}p + {p2}k = {T}"
-        ds = [(f"p + k = {T}; {p1}p + {p2}k = {n}", "The item count and the dollar total are swapped."),
-              (f"p + k = {n}; {p2}p + {p1}k = {T}", "The prices are attached to the wrong items."),
-              (f"{p1}p + {p2}k = {n}; p + k = {T}", "Prices multiply the counts in the money equation."),
-              (f"p + k = {n}; {p1 + p2}(p + k) = {T}", "Each item type has its own price.")]
-        expl = f"Counts add to {n}; money is {p1} per pen and {p2} per notebook, totaling {T}."
+        correct = f"p + h = {n}; {p1}p + {p2}h = {T}"
+        ds = [(f"p + h = {T}; {p1}p + {p2}h = {n}", "The number of books and the dollar total are swapped."),
+              (f"p + h = {n}; {p2}p + {p1}h = {T}", "The prices are attached to the wrong kinds of book."),
+              (f"{p1}p + {p2}h = {n}; p + h = {T}", "Prices multiply the counts in the money equation."),
+              (f"p + h = {n}; {p1 + p2}(p + h) = {T}", "Each kind of book has its own price.")]
+        expl = f"Counts add to {n}; money is {p1} per paperback and {p2} per hardcover, totaling {T}."
     else:
-        r1, r2 = rng.randint(2, 9), rng.randint(2, 9)
-        if r1 == r2:
-            r2 += 1
-        h, D = rng.randint(2, 9), rng.randint(20, 90)
+        r1, r2 = rng.randint(12, 20), rng.randint(5, 9)      # flat ground, then the climb
+        flat, climb = rng.randint(1, 4), rng.randint(1, 3)
+        h, D = flat + climb, r1 * flat + r2 * climb
         prompt = (f"A cyclist rode for a total of {h} hours. For part of the time she rode "
                   f"on flat ground at {r1} miles per hour, and for the rest she climbed at "
                   f"{r2} miles per hour, covering {D} miles in all. If f and c are the hours "
@@ -1740,8 +1748,9 @@ _FN_MODELS = [
 
 def fn_interpret(rng, d):
     """Interpret a function model in context (text options)."""
-    m, b = rng.randint(2, 25), rng.randint(30, 500)
     setup, expr, start, starts, rate, rates = rng.choice(_FN_MODELS)
+    # a plant is planted at 5 to 60 cm and grows a few centimeters a week
+    m, b = (rng.randint(2, 12), rng.randint(13, 60)) if expr == "h(0)" else (rng.randint(2, 25), rng.randint(30, 500))
     setup = setup.format(m=m, b=b)
     if d == "medium":
         n, correct, pool = b, start, starts
@@ -2729,9 +2738,9 @@ def rp_percent_change(rng, d):
     up = rng.random() < 0.5
     word = "increase" if up else "decrease"
     if d == "easy":
-        old = rng.randint(4, 60) * 20
+        thing, least = rng.choice([("The price of a bike", 6), ("A town's population", 30), ("A monthly rent", 30), ("The number of club members", 4)])
+        old = rng.randint(least, 60) * 20
         new = old + old * pct // 100 if up else old - old * pct // 100
-        thing = rng.choice(["The price of a bike", "A town's population", "A monthly rent", "The number of club members"])
         prompt = f"{thing} was {old} and then {word}d by {pct}%. What is the new value?"
         val = new
         expl = f"{pct}% of {old} is {old * pct // 100}; {old} {'+' if up else '−'} {old * pct // 100} = {new}."
@@ -2740,11 +2749,12 @@ def rp_percent_change(rng, d):
               (old + pct if up else old - pct, "Percent means per hundred of the original, not a raw amount."),
               (new + 10, "Arithmetic slip; recompute the percent of the original.")]
     elif d == "medium":
-        old = rng.randint(2, 60) * 20 // 20 * 20
+        kind = rng.randrange(3)
+        old = rng.randint(20 if kind == 2 else 2, 60) * 20       # a laptop costs a few hundred dollars at least
         new = old + old * pct // 100 if up else old - old * pct // 100
-        prompt = rng.choice([f"A quantity changes from {old} to {new}. What is the percent {word}?",
+        prompt = ([f"A quantity changes from {old} to {new}. What is the percent {word}?",
                              f"Last year a shop sold {old} units; this year it sold {new}. By what percent did sales {word}?",
-                             f"A laptop's price dropped from ${old} to ${new}." if not up else f"A laptop's price rose from ${old} to ${new}."])
+                             f"A laptop's price dropped from ${old} to ${new}." if not up else f"A laptop's price rose from ${old} to ${new}."])[kind]
         if prompt.startswith("A laptop"):
             prompt += f" What was the percent {word} in price?"
         val = pct
@@ -2761,7 +2771,7 @@ def rp_percent_change(rng, d):
         new = original + original * pct // 100 if up else original - original * pct // 100
         prompt = rng.choice([f"After a {pct}% {word}, a quantity is {new}. What was the original value?",
                              f"A coat is on sale for ${new}, which is {pct}% {'more' if up else 'less'} than its original price. What was the original price, in dollars?" if not up else
-                             f"After a {pct}% raise, an employee earns ${new} per week. What was the weekly pay before the raise, in dollars?"])
+                             f"After a {pct}% increase, a farm stand's weekly sales are ${new}. What were the weekly sales before the increase, in dollars?"])
         val = original
         factor = f"(1 {'+' if up else '−'} {pct}/100)"
         expl = f"new = original × {factor}, so original = {new} ÷ {factor} = {original}."
@@ -2779,10 +2789,10 @@ def rp_ratio(rng, d):
     p, q = rng.choice([(1, 2), (2, 3), (3, 4), (2, 5), (3, 5), (1, 3), (1, 4), (3, 7), (4, 5), (5, 7), (2, 7), (5, 8)])
     if rng.random() < 0.5:
         p, q = q, p
-    ctx = rng.choice([("red marbles", "blue marbles", "marbles in a bag"), ("boys", "girls", "students in a class"),
+    ctx = rng.choice([("red marbles", "blue marbles", "marbles in a jar"), ("boys", "girls", "campers at a summer camp"),
                       ("cats", "dogs", "animals at a shelter"),
-                      ("fiction books", "nonfiction books", "books on a shelf"),
-                      ("apples", "pears", "pieces of fruit in a basket")])
+                      ("fiction books", "nonfiction books", "books in a library room"),
+                      ("apples", "pears", "pieces of fruit at a market stand")])
     k = rng.randint(3, 30)
     a, b = p * k, q * k
     if d == "easy":
@@ -2931,13 +2941,13 @@ rp_gridin.sat_only = True
 # --------------------------------------------------------------------------- #
 def pr_direct(rng, d):
     """Direct proportion: scale a rate."""
-    rate_n = rng.randint(2, 15)
-    rate_d = rng.randint(2, 9)
-    unit = rng.choice([("miles", "hours", "A cyclist rides"), ("pages", "minutes", "A printer prints"),
-                       ("liters", "minutes", "A pump moves"), ("loaves", "hours", "A bakery makes"),
-                       ("parts", "minutes", "A machine produces")])
     if d == "easy":
-        mult = rng.randint(3, 12)
+        # what is counted, the unit of time, the amounts, the times, the most repeats
+        unit = rng.choice([("miles", "minutes", "A cyclist rides", range(2, 7), (10, 12, 15, 20, 24, 30), 8), ("pages", "minutes", "A printer prints", range(8, 41), range(2, 6), 12),
+                           ("liters", "minutes", "A pump moves", range(10, 61), range(2, 10), 12), ("loaves", "hours", "A bakery makes", range(12, 61), range(2, 6), 4),
+                           ("parts", "minutes", "A machine produces", range(5, 41), range(2, 10), 12)])
+        rate_n, rate_d = rng.choice([(n, t) for n in unit[3] for t in unit[4] if unit[0] != "miles" or 9 <= Fraction(60 * n, t) <= 18])
+        mult = rng.randint(3, unit[5])
         given = rate_d * mult
         val = rate_n * mult
         prompt = (f"{unit[2]} {rate_n} {unit[0]} every {rate_d} {unit[1]}. At this rate, how "
@@ -2948,11 +2958,11 @@ def pr_direct(rng, d):
               (val + rate_n, "Off by one multiple; recheck the scale factor."),
               (Fraction(rate_d * given, rate_n), "The proportion is set up upside down.")]
     elif d == "medium":
-        per = rng.randint(2, 12)
+        thing, low, high = rng.choice([("notebooks", 2, 8), ("tickets", 5, 12), ("bags of rice", 3, 12), ("movie passes", 7, 14), ("plants", 3, 12)])
+        per = rng.randint(low, high)
         n1 = rng.randint(2, 6)
         n2 = rng.choice([k for k in range(7, 25) if k != n1])
         c1, val = per * n1, per * n2
-        thing = rng.choice(["notebooks", "tickets", "bags of rice", "movie passes", "plants"])
         prompt = rng.choice([f"{n1} {thing} cost ${c1}. At the same rate, how much do {n2} {thing} cost, in dollars?",
                              f"If {n1} {thing} cost ${c1}, what is the cost, in dollars, of {n2} {thing} at the same price each?"])
         expl = f"Unit price = {c1} ÷ {n1} = ${per}; {n2} × {per} = ${val}."
@@ -3041,10 +3051,10 @@ def pr_inverse(rng, d):
               (w1 * h1, "That is total painter-hours, not the time for {0} painters.".format(w2)),
               (h1 - (w2 - w1), "Inverse proportion is multiplicative, not additive.")]
     else:
-        s1 = rng.randint(30, 80)
+        s1 = rng.randint(30, 75)
         t1 = rng.randint(2, 9)
         D = s1 * t1
-        cands = [v for v in range(20, 100) if D % v == 0 and v != s1]
+        cands = [v for v in range(25, 76) if D % v == 0 and v != s1]
         if not cands:
             return pr_inverse(rng, d)
         s2 = rng.choice(cands)
@@ -3505,7 +3515,7 @@ def st_center_list(rng, d):
         val = data[n // 2] if n % 2 else Fraction(data[n // 2 - 1] + data[n // 2], 2)
         shown = ", ".join(map(str, rng.sample(data, len(data))))
         prompt = rng.choice([f"What is the median of the data set {shown}?",
-                             f"The ages of {n} volunteers are {shown}. What is the median age?",
+                             f"The ages, in years, of {n} trees in a park are {shown}. What is the median age?",
                              f"The daily high temperatures, in °F, over {n} days were {shown}. What was the median high temperature?"])
         expl = (f"Order the data: {', '.join(map(str, data))}. " +
                 (f"The middle value is {val}." if n % 2 else
@@ -4365,7 +4375,7 @@ def ci_basic(rng, d):
     if d == "medium":
         val = f"{r * r}π"
         prompt = rng.choice([f"The circle shown has radius {r}. What is its area, in terms of π?",
-                             f"A circular rug has a radius of {r} feet. What is its area, in square feet, in terms of π?"])
+                             f"A circular garden has a radius of {r} feet. What is its area, in square feet, in terms of π?"])
         expl = f"Area = πr² = π·{r}² = {r * r}π."
         ds = _pi_distractors(r * r, [(2 * r, "This is the circumference, not the area."),
                                      (r, "Area uses r², not r."),
@@ -4400,7 +4410,7 @@ def ci_reverse(rng, d):
     r = rng.randint(2, 50)
     if d == "easy":
         prompt = rng.choice([f"A circle has a circumference of {2 * r}π. What is its radius?",
-                             f"The circumference of a circular track is {2 * r}π meters. What is the radius of the track, in meters?",
+                             f"The circumference of a circular pond is {2 * r}π meters. What is the radius of the pond, in meters?",
                              f"If the circumference of a circle is {2 * r}π, what is the length of its radius?"])
         val = r
         expl = f"C = 2πr, so r = {2 * r}π/(2π) = {r}."
@@ -4563,7 +4573,8 @@ def rt_pythagorean(rng, d):
               (math.isqrt(c * c + a * a), "The hypotenuse is the longest side; subtract, don't add.")]
         fig = _tri_fig(a, "?", c)
     else:
-        ctx = rng.choice([("A {c}-foot ladder leans against a wall with its base {a} feet from the wall. How high up the wall, in feet, does the ladder reach?", b),
+        ctx = rng.choice([("A {c}-foot ladder leans against a wall with its base {a} feet from the wall. How high up the wall, in feet, does the ladder reach?" if 5 * a <= 3 * c else
+                           "A {c}-foot wire is stretched from a hook on a wall to a point on the ground {a} feet from the wall. How high up the wall, in feet, is the hook?", b),
                           ("A rectangular field is {a} meters by {b} meters. What is the length, in meters, of a diagonal path across the field?", c),
                           ("A boat travels {a} km due east and then {b} km due north. How far, in km, is the boat from its starting point?", c),
                           ("A wire runs from the top of a {b}-meter pole to a point on the ground {a} meters from the base. How long, in meters, is the wire?", c)])
@@ -4858,13 +4869,25 @@ def tr_radians(rng, d):
 tr_radians.small_space = True
 
 
+# A ramp rises at most half of its horizontal distance and a ladder stands close to its wall;
+# any other triangle is a cable or a wire.
+def _ramp(adj, opp):
+    return 2 * opp <= adj
+
+
+def _ladder(adj, hyp):
+    return 5 * adj <= 3 * hyp
+
+
 def tr_word(rng, d):
     """Trig ratio from a real-world right triangle (small_space)."""
     adj, opp, hyp, fig = _trig_setup(rng)
     ctx = rng.choice([
-        ("A ramp rises {opp} feet over a horizontal distance of {adj} feet, so its length is {hyp} feet. If θ is the angle the ramp makes with the ground, what is tan θ?", f"{opp}/{adj}", "tan"),
+        ("A ramp rises {opp} feet over a horizontal distance of {adj} feet, so its length is {hyp} feet. If θ is the angle the ramp makes with the ground, what is tan θ?" if _ramp(adj, opp) else
+         "A {hyp}-foot cable runs from the top of a {opp}-foot pole to the ground, {adj} feet from the pole. If θ is the angle the cable makes with the ground, what is tan θ?", f"{opp}/{adj}", "tan"),
         ("A kite string of length {hyp} meters makes an angle θ with the ground; the kite is {opp} meters above the ground. What is sin θ?", f"{opp}/{hyp}", "sin"),
-        ("A {hyp}-foot ladder leans against a wall with its base {adj} feet from the wall, making an angle θ with the ground. What is cos θ?", f"{adj}/{hyp}", "cos"),
+        ("A {hyp}-foot ladder leans against a wall with its base {adj} feet from the wall, making an angle θ with the ground. What is cos θ?" if _ladder(adj, hyp) else
+         "A {hyp}-foot wire is stretched from a wall to a point on the ground {adj} feet from the wall, making an angle θ with the ground. What is cos θ?", f"{adj}/{hyp}", "cos"),
     ])
     prompt = ctx[0].format(adj=adj, opp=opp, hyp=hyp)
     val = ctx[1]
@@ -4890,17 +4913,21 @@ def tr_inverse_word(rng, d):
     adj, opp, hyp, fig = _trig_setup(rng)
     kind = rng.choice(["other_angle", "missing_side"])
     if kind == "other_angle":
-        prompt = (f"A {hyp}-foot ladder leans against a wall with its base {adj} feet from the wall. If β is "
-                  "the angle the ladder makes with the wall, what is sin β?")
+        thing = "ladder" if _ladder(adj, hyp) else "wire"
+        prompt = ((f"A {hyp}-foot ladder leans against a wall with its base {adj} feet from the wall." if thing == "ladder" else
+                   f"A {hyp}-foot wire is stretched from a wall to a point on the ground {adj} feet from the wall.")
+                  + f" If β is the angle the {thing} makes with the wall, what is sin β?")
         val, ratio = f"{adj}/{hyp}", "sin β"
         ds = [(f"{opp}/{hyp}", "That is the sine of the angle with the ground; for β the opposite side is the ground distance."),
               (f"{adj}/{opp}", "That is tan β."), (f"{hyp}/{adj}", "This inverts sin β."),
               (f"{opp}/{adj}", "That is the tangent of the angle with the ground.")]
-        expl = (f"The wall, the ground and the ladder form a right triangle. Opposite β is the ground distance "
+        expl = (f"The wall, the ground and the {thing} form a right triangle. Opposite β is the ground distance "
                 f"{adj}, and the hypotenuse is {hyp}, so sin β = {val}.")
     else:
-        prompt = (f"A ramp {hyp} feet long reaches a loading dock {opp} feet above the ground. If θ is the angle "
-                  "the ramp makes with the ground, what is tan θ?")
+        prompt = (f"A ramp {hyp} feet long reaches a platform {opp} feet above the ground. If θ is the angle "
+                  "the ramp makes with the ground, what is tan θ?" if _ramp(adj, opp) else
+                  f"A cable {hyp} feet long runs from the ground to the top of a {opp}-foot pole. If θ is the angle "
+                  "the cable makes with the ground, what is tan θ?")
         val, ratio = f"{opp}/{adj}", "tan θ"
         ds = [(f"{opp}/{hyp}", "That is sin θ; tangent needs the horizontal distance, which must be found first."),
               (f"{adj}/{hyp}", "That is cos θ."), (f"{adj}/{opp}", "This inverts tan θ."),
@@ -5121,21 +5148,27 @@ def le_table_equation(rng, d):
                     stimulus=stim, verify=f"y={m}x+({b})")
 
 
-_RATE_CTX = [("A tank is being filled at a constant rate. After {min1} it holds {v1} liters, and after {t2} minutes it holds {v2} liters.", "liters per minute", "liters"),
-             ("A car travels at a constant speed. After {hrs1} it has gone {v1} miles, and after {t2} hours it has gone {v2} miles.", "miles per hour", "miles"),
-             ("A printer works at a constant rate. After {min1} it has printed {v1} pages, and after {t2} minutes it has printed {v2} pages.", "pages per minute", "pages"),
-             ("A plant grows at a constant rate. On day {t1} it was {v1} centimeters tall, and on day {t2} it was {v2} centimeters tall.", "centimeters per day", "centimeters")]
+# From zero (easy) or from a start value: the two readings, the unit of the rate, the question about
+# the start, the unit of time, the rates and the start values.
+_RATE_CTX = [("A tank is being filled at a constant rate. After {one} it holds {v1} liters, and after {t2} minutes it holds {v2} liters.", "liters per minute", None, "minutes", (4, 40), None),
+             ("A car travels at a constant speed. After {one} it has gone {v1} miles, and after {t2} hours it has gone {v2} miles.", "miles per hour", None, "hours", (30, 70), None),
+             ("A printer works at a constant rate. After {one} it has printed {v1} pages, and after {t2} minutes it has printed {v2} pages.", "pages per minute", None, "minutes", (8, 40), None),
+             ("A plant grown from seed gets taller at a constant rate. After {one} it is {v1} centimeters tall, and after {t2} weeks it is {v2} centimeters tall.", "centimeters per week", None, "weeks", (2, 9), None)]
+_RATE_FROM = [("A tank that already holds some water is filled at a constant rate. After {one} it holds {v1} liters, and after {t2} minutes it holds {v2} liters.", "liters per minute", "How many liters did the tank hold at the start?", "minutes", (4, 40), (10, 80)),
+              ("A car drives away from a city at a constant speed. After {one} it is {v1} miles from the city, and after {t2} hours it is {v2} miles from the city.", "miles per hour", "How many miles from the city was the car at the start?", "hours", (30, 70), (5, 80)),
+              ("The counter on a printer rises at a constant rate as pages are printed. After {one} it reads {v1}, and after {t2} minutes it reads {v2}.", "pages per minute", "What did the counter read at the start?", "minutes", (8, 40), (10, 200)),
+              ("A young plant grows at a constant rate in a garden. After {one} it is {v1} centimeters tall, and after {t2} weeks it is {v2} centimeters tall.", "centimeters per week", "How many centimeters tall was the plant when it was planted?", "weeks", (2, 9), (4, 30))]
 
 
 def le_rate_word(rng, d):
     """Two-step word problem: find the constant rate (or start value) from two readings."""
-    setup, unit, qty = rng.choice(_RATE_CTX)
-    r = rng.randint(2, 40)
-    b = rng.randint(0, 80) if d != "easy" else 0
-    t1 = rng.randint(1, 8)
-    t2 = t1 + rng.randint(2, 10)
+    setup, unit, start, clock, rates, starts = rng.choice(_RATE_CTX if d == "easy" else _RATE_FROM)
+    r = rng.randint(*rates)
+    b = rng.randint(*starts) if starts else 0
+    t1 = rng.randint(1, 4 if clock == "hours" else 8)
+    t2 = t1 + rng.randint(2, 5 if clock == "hours" else 10)      # nobody drives for 18 hours
     v1, v2 = r * t1 + b, r * t2 + b
-    prompt = setup.format(t1=t1, min1=_count(t1, "minutes"), hrs1=_count(t1, "hours"), v1=v1, t2=t2, v2=v2)
+    prompt = setup.format(one=_count(t1, clock), v1=v1, t2=t2, v2=v2)
     if d == "easy":
         prompt += f" What is the rate, in {unit}?"
         val = r
@@ -5147,7 +5180,7 @@ def le_rate_word(rng, d):
         expl = f"Rate = ({v2} − {v1})/({t2} − {t1}) = {v2 - v1}/{t2 - t1} = {r} (the starting amount {b} cancels)."
         ds = [(Fraction(v2, t2), "That divides the total by the total time, ignoring the starting amount."), (v2 - v1, "Divide the change by the time elapsed."), (Fraction(v1, t1), "That ignores the starting amount; use the change between the readings."), (Fraction(v2 - v1, t2), "Divide by the elapsed time {0} − {1}, not {0}.".format(t2, t1))]
     else:
-        prompt += f" How many {qty} were there at time 0?"
+        prompt += f" {start}"
         val = b
         expl = f"Rate = ({v2} − {v1})/({t2} − {t1}) = {r}; starting amount = {v1} − {r}·{t1} = {b}."
         ds = [(v1, "That is the amount at time {0}, not time 0.".format(t1)), (r, "That is the rate, not the starting amount."), (v1 - r, "Subtract the rate times {0}, not the rate once.".format(t1)), (b + r, "Arithmetic slip.")]
@@ -5281,12 +5314,11 @@ def li_compound(rng, d):
 def li_interpret(rng, d):
     """Interpret an inequality model in context (text options)."""
     ctx = rng.choice([
-        ("A caterer charges ${p} per guest and has a ${f} setup fee. {name} can spend at most ${B}.", "{p}g + {f} ≤ {B}", "g", "guests", "the number of guests"),
-        ("A ride-share costs ${f} plus ${p} per mile. {name} has budgeted at most ${B} for the trip.", "{p}m + {f} ≤ {B}", "m", "miles", "the number of miles"),
-        ("A club pays ${f} to rent a hall and ${p} per attendee for food, with a total budget of at most ${B}.", "{p}n + {f} ≤ {B}", "n", "attendees", "the number of attendees")])
+        ("A caterer charges ${p} per guest and a setup fee of ${f}. {name} can spend at most ${B}.", "{p}g + {f} ≤ {B}", "g", "guests", "the number of guests", (12, 40), (41, 200), (10, 60)),
+        ("A ride-share costs ${f} plus ${p} per mile. {name} has budgeted at most ${B} for the trip.", "{p}m + {f} ≤ {B}", "m", "miles", "the number of miles", (2, 5), (6, 15), (5, 40)),
+        ("A club pays ${f} to rent a hall and ${p} per attendee for food, with a total budget of at most ${B}.", "{p}n + {f} ≤ {B}", "n", "attendees", "the number of attendees", (8, 30), (80, 400), (20, 80))])
     name = rng.choice(NAMES)
-    p, f = rng.randint(3, 40), rng.randint(20, 200)
-    nmax = rng.randint(5, 60)
+    p, f, nmax = (rng.randint(*span) for span in ctx[5:])
     B = p * nmax + f + rng.randint(0, p - 1)
     setup = ctx[0].format(p=p, f=f, B=B, name=name)
     ineq = ctx[1].format(p=p, f=f, B=B)
@@ -5402,14 +5434,14 @@ def sys_rate_word(rng, d):
     elif d == "medium":
         pa, pb = rng.randint(2, 6), rng.randint(7, 15)
         na, nb = rng.randint(3, 20), rng.randint(3, 20)
-        prompt = (f"A vending machine sells snacks for ${pa} and drinks for ${pb}. In one day it sold {na + nb} items for a total of "
-                  f"${pa * na + pb * nb}. How much money, in dollars, came from drinks?")
+        prompt = (f"A food truck sells drinks for ${pa} and meals for ${pb}. In one hour it sold {na + nb} items for a total of "
+                  f"${pa * na + pb * nb}. How much money, in dollars, came from meals?")
         val = pb * nb
-        expl = f"s + d = {na + nb}, {pa}s + {pb}d = {pa * na + pb * nb} → d = {nb}; drinks brought in {pb}·{nb} = ${val}."
-        ds = [(nb, "That is the number of drinks, not the money."), (pa * na, "That is the money from snacks."), (pb * na, "That uses the number of snacks."), (val + pb, "Arithmetic slip.")]
+        expl = f"d + m = {na + nb}, {pa}d + {pb}m = {pa * na + pb * nb} → m = {nb}; meals brought in {pb}·{nb} = ${val}."
+        ds = [(nb, "That is the number of meals, not the money."), (pa * na, "That is the money from drinks."), (pb * na, "That uses the number of drinks."), (val + pb, "Arithmetic slip.")]
     else:
-        r1, r2 = rng.randint(3, 9), rng.randint(10, 20)
-        t1, t2 = rng.randint(2, 8), rng.randint(2, 8)
+        r1, r2 = rng.randint(4, 7), rng.randint(10, 18)      # speeds and times that a person can keep up
+        t1, t2 = rng.randint(1, 2), rng.randint(1, 4)
         prompt = (f"{name} jogged at {r1} miles per hour and then cycled at {r2} miles per hour, covering {r1 * t1 + r2 * t2} miles in {t1 + t2} hours. "
                   f"How many miles did {name} cycle?")
         val = r2 * t2
@@ -5770,14 +5802,14 @@ def rp_tax_tip(rng, d):
     name = rng.choice(NAMES)
     if d == "easy":
         P = rng.randint(8, 120)
-        t = rng.choice([5, 6, 7, 8, 10, 15, 20, 25])
         kind = rng.choice(["tax", "tip"])
+        t = rng.choice([4, 5, 6, 7, 8, 9, 10] if kind == "tax" else [10, 12, 15, 18, 20, 25])
         val = Fraction(P * (100 + t), 100)
         prompt = f"{name}'s {'restaurant bill' if kind == 'tip' else 'purchase'} comes to ${P}. If {name} {'leaves a' if kind == 'tip' else 'pays'} {t}% {kind}, what is the total amount paid, in dollars?"
-        expl = f"{t}% of {P} is {num_str(Fraction(P * t, 100))}; total = {P} + {num_str(Fraction(P * t, 100))} = {num_str(val)}."
+        expl = f"{t}% of ${P} is {_money(Fraction(P * t, 100))}. The total is ${P} + {_money(Fraction(P * t, 100))} = {_money(val)}."
         ds = [(Fraction(P * t, 100), f"That is the {kind} alone, not the total."), (P + t, "Percent of the bill, not a flat ${0}.".format(t)), (Fraction(P * (100 - t), 100), "A {0} is added, not subtracted.".format(kind)), (val + Fraction(P, 100), "Arithmetic slip.")]
     elif d == "medium":
-        t = rng.choice([4, 5, 6, 8, 10, 12, 15, 20, 25])
+        t = rng.randint(4, 10)
         P = rng.randint(30, 160)      # a jacket's price: large enough that every wrong answer is a sensible amount
         total = Fraction(P * (100 + t), 100)
         prompt = f"After a {t}% sales tax was added, {name} paid {_money(total)} for a jacket. What was the price of the jacket before tax, in dollars?"
@@ -5795,21 +5827,27 @@ def rp_tax_tip(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="percent_change", explanation=expl, tags=["percent", "money"], est=75 if d == "easy" else 95, fmt=lambda v: _money(v), qtype="multi_step_math" if d == "hard" else "multiple_choice", verify=f"val={num_str(val)}")
 
 
+# item, unit, package sizes, and the lowest and highest price of one unit in cents
+_PACKAGES = [("cereal", "ounce", (8, 10, 12, 16, 18, 20, 24, 32), 20, 45), ("juice", "liter", (2, 3, 4, 5, 6), 120, 350),
+             ("rice", "pound", (2, 3, 5, 10, 15, 20, 25), 80, 250), ("coffee", "ounce", (8, 10, 12, 16, 20, 24, 32, 40), 50, 125),
+             ("detergent", "liter", (2, 3, 4, 5, 6, 8), 200, 500), ("trail mix", "ounce", (6, 8, 10, 12, 16, 20, 24, 32), 35, 90),
+             ("coffee", "pound", (2, 3, 4, 5, 10), 700, 1400)]
+
+
 def rp_best_deal(rng, d):
     """Unit prices and comparing rates (text + numeric)."""
-    item = rng.choice(["cereal", "juice", "rice", "coffee", "detergent", "trail mix"])
-    unit = rng.choice(["ounce", "pound", "liter", "gram"])
+    item, unit, sizes, low, high = rng.choice(_PACKAGES)
     if d == "easy":
-        q = rng.choice([4, 5, 8, 10, 12, 16, 20, 25, 32])
-        per = rng.choice([Fraction(k, 100) for k in range(15, 400, 5)])
+        q = rng.choice(sizes)
+        per = Fraction(rng.randrange(low, high + 1, 5), 100)
         price = per * q
         prompt = f"A {q}-{unit} package of {item} costs {_money(price)}. What is the price per {unit}?"
         val = per
         expl = f"{_money(price)} ÷ {q} = {_money(per)} per {unit}."
         ds = [(price * q, "Divide the price by the quantity; don't multiply."), (Fraction(q, 1) / price if price else per + 1, "That is {0}s per dollar.".format(unit)), (per + Fraction(5, 100), "Arithmetic slip."), (price, "That is the package price, not the unit price.")]
         return _numeric_mc(rng, prompt, val, ds, subskill="unit_rate", explanation=expl, tags=["ratio", "unit-price"], est=70, fmt=lambda v: _money(v), verify=f"per={num_str(per)}")
-    sizes = sorted(rng.sample([6, 8, 10, 12, 16, 20, 24, 32, 40, 48], 4))
-    base = rng.choice([Fraction(k, 100) for k in range(20, 120, 5)])
+    sizes = sorted(rng.sample(sizes, 4))
+    base = Fraction(rng.randrange(low, high + 1, 5), 100)
     pers = [base + Fraction(rng.choice([-9, -6, -3, 3, 6, 9]), 100) for _ in sizes]
     best = min(range(4), key=lambda i: pers[i])
     if len({p for p in pers}) < 4:
@@ -5845,8 +5883,8 @@ def pr_shadow(rng, d):
         expl = f"Set up {h1}/{s1} = h/{s2}: h = {h1}·{s2}/{s1} = {h2}."
         ds = [(Fraction(s1 * s2, h1), "The proportion is inverted."), (h1 + (s2 - s1), "Shadows and heights scale multiplicatively."), (s2, "That is the tree's shadow, not its height."), (h2 + h1, "Arithmetic slip.")]
     elif d == "medium":
-        b1 = rng.randint(3, 12)
-        hgt = rng.randint(2, 10)
+        hgt = rng.randint(2, 5)
+        b1 = rng.randint(2 * hgt, 24)                        # a ramp is not steep
         mult = rng.choice([2, 3, 4, 5])
         b2 = b1 * mult
         prompt = f"A ramp rises {hgt} feet over a horizontal distance of {b1} feet. A longer ramp with the same slope covers a horizontal distance of {b2} feet. How many feet does the longer ramp rise?"
@@ -5854,10 +5892,9 @@ def pr_shadow(rng, d):
         expl = f"Same slope means similar triangles: rise/run is constant, {hgt}/{b1} = r/{b2}, so r = {hgt * mult}."
         ds = [(Fraction(b1 * b2, hgt), "The proportion is inverted."), (hgt + (b2 - b1), "Scale multiplicatively."), (b2, "That is the horizontal distance."), (hgt * mult + hgt, "Arithmetic slip.")]
     else:
-        d1, h1 = rng.randint(2, 6), rng.randint(3, 9)
-        D = d1 * rng.randint(3, 8)
-        # person height h1 at distance d1 from lamp base casts shadow s: h1/(s) = H/(d1+s); choose H, s nicely: pick s, then H = h1 (d1+s)/s integer
-        s = rng.choice([v for v in range(1, 7) if (h1 * (d1 + v)) % v == 0])
+        # a person h1 feet tall, d1 feet from the light, with a shadow of s feet: H = h1 (d1 + s)/s, whole and as tall as a streetlight
+        h1, d1, s = rng.choice([(h, far, s) for h in (4, 5, 6) for far in range(4, 31) for s in range(2, 13)
+                                if h * (far + s) % s == 0 and 10 <= h * (far + s) // s <= 30])
         H = h1 * (d1 + s) // s
         prompt = (f"A person {h1} feet tall stands {d1} feet from the base of a streetlight and casts a shadow {_count(s, 'feet')} long. "
                   f"How tall is the streetlight, in feet?")
@@ -6230,7 +6267,7 @@ def av_inscribed(rng, d):
         r = rng.randint(2, 40)
         s = 2 * r
         prompt = rng.choice([f"A circle of radius {r} is inscribed in a square. What is the area of the region inside the square but outside the circle, in terms of π?",
-                             f"A circular table top of radius {r} inches is cut from a square board whose sides equal the circle's diameter. What is the area of the board left over, in square inches, in terms of π?"])
+                             f"A circular piece of radius {r} inches is cut from a square board whose sides equal the circle's diameter. What is the area of the board left over, in square inches, in terms of π?"])
         correct = f"{s * s} − {r * r}π"
         ds = [(f"{s * s} − {2 * r}π", "Use the circle's area πr², not its circumference."), (f"{r * r} − {r * r}π", "The square's side is 2r = {0}, so its area is {1}.".format(s, s * s)), (f"{r * r}π − {s * s}", "Subtract the circle from the square, not the reverse."), (f"{s * s} − {s * s}π", "The circle's radius is {0}, not {1}.".format(r, s))]
         expl = f"Square side = diameter = {s}, area {s * s}; circle area π·{r}² = {r * r}π; shaded = {correct}."
