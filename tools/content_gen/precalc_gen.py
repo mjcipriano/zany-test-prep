@@ -9,6 +9,7 @@ from __future__ import annotations
 from .ap_core import F, coef, m, nz, num, pi, pick, poly, root, sg, sup, table, table_of, text
 from .calc_bc import pp_convert
 from .calc_gen import _ev
+from .util import count, joined, shifted, term
 
 
 def _vals(xs, ys, cap="Selected values of f", fx="f(x)"):
@@ -145,7 +146,7 @@ def rc_context(rng, d):
                         f"of change, in {u} per {t}?", r,
                    [(y1 - y0, "Divide by the number of time units."), (-r, "Subtract the earlier value from the later one."),
                     (F(y1, t0 + dt), "Use the change in the quantity, not the quantity itself.")],
-                   sub="average_rate", tags=["rate-of-change", "context"], why=f"({y1} − {y0})/{dt} = {m(r)} {u} per {t}.")
+                   sub="average_rate", tags=["rate-of-change", "context"], why=f"({y1} − {y0})/{dt} = {count(r, u)} per {t}.")
     extra = rng.randint(1, 4)
     if d == "medium":
         val = y1 + r * extra
@@ -154,12 +155,12 @@ def rc_context(rng, d):
                    val, [(y1 + r, "Multiply the rate by the number of additional time units."), (y1 + extra, "Use the rate of change, not 1 per unit."),
                          (y0 + r * extra, "Start from the later measurement.")],
                    sub="average_rate", tags=["rate-of-change", "context"],
-                   why=f"The rate is {m(r)} {u} per {t}; {extra} more {t}(s) changes the {q} by {m(r * extra)}, giving {val}.")
+                   why=f"The rate is {count(r, u)} per {t}; {extra} more {t}{'s change' if extra > 1 else ' changes'} the {q} by {m(r * extra)}, giving {val}.")
     return text(rng, f"{ctx} is modeled by a function P of time in {t}s. On an interval, the average rate of "
-                     f"change of P is {m(r)} {u} per {t}. Which statement must be true?",
-                f"Over the interval, the {q} changed by {m(r)} {u} per {t} on average.",
-                [(f"The {q} changed by exactly {m(r)} {u} during every {t} of the interval.", "An average does not describe each individual unit of time."),
-                 (f"The {q} was {abs(r)} {u} at the end of the interval.", "A rate of change is not a value of the quantity."),
+                     f"change of P is {count(r, u)} per {t}. Which statement must be true?",
+                f"Over the interval, the {q} changed by {count(r, u)} per {t} on average.",
+                [(f"The {q} changed by exactly {count(r, u)} during every {t} of the interval.", "An average does not describe each individual unit of time."),
+                 (f"The {q} was {count(abs(r), u)} at the end of the interval.", "A rate of change is not a value of the quantity."),
                  (f"The {q} {'increased' if r < 0 else 'decreased'} over the interval.", "Check the sign of the rate."),
                  (f"The graph of P is a line on the interval.", "Many curves share the same average rate of change.")],
                 sub="average_rate", tags=["rate-of-change", "interpretation"],
@@ -201,7 +202,7 @@ def rf_end_behavior(rng, d):
     if d == "easy":
         n = rng.choice([2, 3, 4, 5])
         lead = nz(rng, -5, 5)
-        fx = f"{coef(lead, 'x' + sup(n))} {sg(nz(rng, -9, 9))}x {sg(rng.randint(1, 9))}"
+        fx = joined(coef(lead, 'x' + sup(n)), term(nz(rng, -9, 9), 'x'), rng.randint(1, 9))
         left = ("∞" if lead > 0 else "−∞") if n % 2 == 0 else ("−∞" if lead > 0 else "∞")
         right = "∞" if lead > 0 else "−∞"
         ans = f"f(x) → {left} as x → −∞ and f(x) → {right} as x → ∞"
@@ -407,7 +408,7 @@ def fc_exp_log(rng, d):
     if d == "medium":
         return text(rng, f"If f(x) = {b}^(x {sg(-h)}) {sg(k)}, which is f⁻¹(x)?", f"{lg}(x {sg(-k)}) {sg(h)}",
                     [(f"{lg}(x {sg(k)}) {sg(-h)}", "Undo each shift with the opposite operation."), (f"{lg}(x {sg(-h)}) {sg(k)}", "The roles of the two shifts swap in the inverse."),
-                     (f"{lg}(x) {sg(h - k)}", "Subtract k inside the logarithm."), (f"{b}^(x {sg(-k)}) {sg(h)}", "The inverse of an exponential is a logarithm.")],
+                     (shifted(h - k, f"{lg}(x)"), "Subtract k inside the logarithm."), (f"{b}^(x {sg(-k)}) {sg(h)}", "The inverse of an exponential is a logarithm.")],
                     sub="exponential_log_inverses", tags=["inverse", "logarithm"],
                     why=f"Solve y = {b}^(x {sg(-h)}) {sg(k)}: y {sg(-k)} = {b}^(x {sg(-h)}), so x = {lg}(y {sg(-k)}) {sg(h)}.")
     return text(rng, f"The function f(x) = {lg}(x {sg(-h)}) {sg(k)} has a vertical asymptote at x = {m(h)}. "
@@ -447,7 +448,7 @@ def fc_transform(rng, d):
                  (f"({m(p)}, {m(b * q + k)})", "The factor is inside the function, so it affects x."),
                  (f"({m(p // b)}, {m(q - k)})", "Adding k outside shifts the graph up by k."), (f"({m(p * b)}, {m(q - k)})", "Check both transformations.")],
                 sub="transformations", tags=["transformations", "dilation"],
-                why=f"g({m(p // b)}) = f({b}·{m(p // b)}) {sg(k)} = f({m(p)}) {sg(k)} = {m(q + k)}.")
+                why=f"g({m(p // b)}) = f({b}({m(p // b)})) {sg(k)} = f({m(p)}) {sg(k)} = {m(q + k)}.")
 
 
 def fc_inverse_table(rng, d):
@@ -547,7 +548,7 @@ def tf_model(rng, d):
     per = rng.choice([4, 6, 8, 10, 12, 24])
     ctx, u = rng.choice([("The height of a seat on a Ferris wheel", "meters"), ("The depth of water at a dock", "feet"),
                          ("The temperature in a greenhouse", "degrees")])
-    base = f"{ctx} varies sinusoidally between a minimum of {lo} {u} and a maximum of {hi} {u}"
+    base = f"{ctx} varies sinusoidally between a minimum of {count(lo, u)} and a maximum of {hi} {u}"
     if d == "easy":
         what, val = rng.choice([("amplitude", amp), ("midline value", mid)])
         return num(rng, f"{base}. What is the {what} of the sinusoidal model?", val,
@@ -564,7 +565,7 @@ def tf_model(rng, d):
     t = rng.choice([per // 4, per // 2, 3 * per // 4])
     val = {per // 4: mid, per // 2: lo, 3 * per // 4: mid}[t]
     return num(rng, f"{base}, completing one cycle every {per} hours, and is at its maximum at t = 0. What is "
-                    f"its value at t = {m(F(per * {per // 4: 1, per // 2: 2, 3 * per // 4: 3}[t], 4))} hours?", val,
+                    f"its value at t = {count(F(per * {per // 4: 1, per // 2: 2, 3 * per // 4: 3}[t], 4), 'hours')}?", val,
                [(v, "A quarter of a cycle after the maximum the graph is at the midline; half a cycle after, at the minimum.") for v in (hi, lo, mid, amp) if v != val],
                sub="sinusoidal", tags=["trig", "model"],
                why=f"Starting at the maximum, the model reaches the midline ({mid}) after a quarter cycle, the minimum ({lo}) after half a cycle, and the midline again after three quarters.")
@@ -769,7 +770,7 @@ def pf_rose(rng, d):
                    why=f"n = {n} is {'odd' if n % 2 else 'even'}, so the rose has {val} petals.")
     a, b = rng.sample(range(1, 9), 2)
     kind = "a limaçon with an inner loop" if a < b else "a dimpled or convex limaçon without an inner loop"
-    return text(rng, f"Which describes the graph of the polar curve r = {a} + {b}{fn} θ?", kind.capitalize(),
+    return text(rng, f"Which describes the graph of the polar curve r = {a} + {coef(b, fn + ' θ')}?", kind.capitalize(),
                 [(o.capitalize(), "Compare the constant term with the coefficient of the trigonometric term.") for o in
                  ["a limaçon with an inner loop", "a dimpled or convex limaçon without an inner loop", "a cardioid", "a circle through the origin",
                   f"a rose with {b} petals"] if o != kind],
@@ -784,13 +785,13 @@ def pf_value(rng, d):
     if d == "easy":
         fn, v = rng.choice([("sin", s), ("cos", c)])
         val = a + b * v
-        return num(rng, f"For the polar function r = {a} + {b}{fn} θ, what is r when θ = {th}?", val,
+        return num(rng, f"For the polar function r = {a} + {coef(b, fn + ' θ')}, what is r when θ = {th}?", val,
                    [(a + b, "Evaluate the trigonometric function at the given angle."), (a - b, "Evaluate the trigonometric function at the given angle."), (a, "Check whether the trigonometric term is zero here.")],
-                   sub="polar_graphs", tags=["polar"], why=f"{fn}({th}) = {v}, so r = {a} + {b}({v}) = {val}.")
+                   sub="polar_graphs", tags=["polar"], why=f"{fn}({th}) = {v}, so r = {a} + {coef(b, f'({m(v)})')} = {m(val)}.")
     if d == "medium":
         val = abs(a - b) if a != b else a + b
         ask = "least" if a != b else "greatest"
-        return num(rng, f"For the polar curve r = {a} + {b}cos θ, what is the {ask} distance from the origin "
+        return num(rng, f"For the polar curve r = {a} + {coef(b, 'cos θ')}, what is the {ask} distance from the origin "
                         f"among the points where θ = 0 and θ = π?", val,
                    [(a + b if ask == "least" else 0, "Compare |r| at the two angles."), (a, "Include the cosine term."), (b, "Add or subtract the constant.")],
                    sub="polar_graphs", tags=["polar", "distance"],
@@ -829,12 +830,12 @@ def pf_points(rng, d):
     x, y = rng.choice([(1, 1), (-1, 1), (-1, -1), (1, -1)])
     k = rng.randint(1, 6)
     ang = {(1, 1): F(1, 4), (-1, 1): F(3, 4), (-1, -1): F(5, 4), (1, -1): F(7, 4)}[(x, y)]
-    right = f"({k}√2, {pi(ang)})"
+    right = f"({coef(k, '√2')}, {pi(ang)})"
     return text(rng, f"Which polar coordinates represent the point with rectangular coordinates ({m(k * x)}, {m(k * y)})?", right,
-                [(f"({k}√2, {pi(a)})", "Check the quadrant of the point.") for a in (F(1, 4), F(3, 4), F(5, 4), F(7, 4)) if a != ang]
+                [(f"({coef(k, '√2')}, {pi(a)})", "Check the quadrant of the point.") for a in (F(1, 4), F(3, 4), F(5, 4), F(7, 4)) if a != ang]
                 + [(f"({k}, {pi(ang)})", "r = √(x² + y²).")],
                 sub="polar_coordinates", tags=["polar"],
-                why=f"r = √({k * k} + {k * k}) = {k}√2, and the point lies in the quadrant where θ = {pi(ang)}.")
+                why=f"r = √({k * k} + {k * k}) = {coef(k, '√2')}, and the point lies in the quadrant where θ = {pi(ang)}.")
 
 
 # The other topic-level skills that use these families are assembled in

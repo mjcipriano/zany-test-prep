@@ -130,7 +130,11 @@ def _perturb(right):
                 v = int(sp.group()) + delta
                 if v <= 0:
                     continue
-                cand = right[:sp.start()] + str(v) + right[sp.end():]
+                rest = right[sp.end():]
+                if v == 1 and re.match(r" [a-z]", rest):                     # "1 points" would not agree with its unit
+                    continue
+                bare = v == 1 and re.match(r"[√πa-zA-Z(]", rest)             # π and √3, not 1π and 1√3
+                cand = right[:sp.start()] + ("" if bare else str(v)) + rest
                 if cand not in seen:
                     seen.add(cand)
                     out.append((cand, "Recheck the arithmetic step by step."))

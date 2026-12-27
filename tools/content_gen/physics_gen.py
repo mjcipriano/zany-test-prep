@@ -11,6 +11,7 @@ import functools
 import re
 
 from .ap_core import Item, authored, dec, num, sig, table, table_of, text
+from .util import term
 
 G = 10
 USE_G = "Use g = 10 m/s²."
@@ -2121,11 +2122,11 @@ def os_graph(rng, d):
                   (1 / (2 * period), "f = 1/T, with T the time for one full cycle.")],
                  stim=stim, sub="shm_data", tags=["oscillations", "data"], qtype="data_interpretation",
                  why=f"T = {dec(period)} s, so f = 1/T = {dec(1 / period, 3)} Hz.")
-    return text(rng, lead + "What is the block's maximum speed?", f"{dec(2 * amp / period, 3)}π cm/s",
-                [(f"{dec(amp / period, 3)}π cm/s", "ω = 2π/T, so v_max = 2πA/T."), (f"{dec(4 * amp / period, 3)} cm/s", "That is the average speed over a cycle, not the maximum."),
-                 (f"{dec(2 * amp * period, 3)}π cm/s", "Divide by the period."), (f"{dec(4 * amp / period, 3)}π cm/s", "v_max = Aω, with ω = 2π/T.")],
+    return text(rng, lead + "What is the block's maximum speed?", f"{term(round(2 * amp / period, 3), 'π')} cm/s",
+                [(f"{term(round(amp / period, 3), 'π')} cm/s", "ω = 2π/T, so v_max = 2πA/T."), (f"{dec(4 * amp / period, 3)} cm/s", "That is the average speed over a cycle, not the maximum."),
+                 (f"{term(round(2 * amp * period, 3), 'π')} cm/s", "Divide by the period."), (f"{term(round(4 * amp / period, 3), 'π')} cm/s", "v_max = Aω, with ω = 2π/T.")],
                 stim=stim, sub="shm_data", tags=["oscillations", "data"], qtype="data_interpretation",
-                why=f"v_max = Aω = A(2π/T) = ({amp})(2π)/{dec(period)} = {dec(2 * amp / period, 3)}π cm/s.")
+                why=f"v_max = Aω = A(2π/T) = ({amp})(2π)/{dec(period)} = {term(round(2 * amp / period, 3), 'π')} cm/s.")
 
 
 def fl_flow_rate(rng, d):

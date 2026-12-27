@@ -7,6 +7,7 @@ from fractions import Fraction as F
 from . import figures
 from .ap_core import Degenerate, coef, table
 from .hard_sat_algebra import cents, dec, equal, money, need, number, nz, par, percent, show, tenth, words
+from .util import count as counted
 from .math_gen import _lin as lin, _pm as pm
 
 
@@ -292,7 +293,7 @@ def st_mean(rng, d):
         u, v = rng.choice(_CLASSES)
         return number(rng, f"On a skills test, the mean score of the {n} people in the {u} was {a}, and the mean score of the people in the {v} was {b}. The mean score of all the people was {c}. How many people were in the {v}?", m2,
                       [(n, f"The mean {c} is not midway between {a} and {b}, so the groups are not the same size."), (n + m2, "This is the number of people in both groups."), (F(n * (b - c), c - a), "The ratio is upside down: the larger group has the mean closer to the overall mean."), (round(F(n * b, a)), "The sizes are not in the ratio of the means."), (abs(m2 - n), "This is the difference between the sizes.")],
-                      f"If the {v} had x people, then {n} × {a} + {b}x = {c}({n} + x). Collecting terms, {show(b - c)}x = {show(n * (c - a))}, so x = {show(m2)}.", pos=True, whole=True)
+                      f"If the {v} had x people, then {n} × {a} + {b}x = {c}({n} + x). Collecting terms, {coef(b - c, 'x')} = {show(n * (c - a))}, so x = {show(m2)}.", pos=True, whole=True)
     n, M, bad, good = rng.randint(6, 20), rng.randint(20, 80), rng.randint(12, 98), rng.randint(12, 98)
     diff = F(good - bad, n)
     need(bad != good and diff.denominator == 1 and 15 <= F(n * M - bad, n - 1) <= 90)
@@ -366,7 +367,7 @@ def st_frequency(rng, d):
     low, high = sum(fr[i] for i in range(target) if i != slot), sum(fr[i] for i in range(target + 1, 5) if i != slot)
     side, opp = (high, low) if slot == 4 else (low, high)
     return number(rng, f"The table shows the number of {what} for a group of {who}, where n is a positive integer. The median number of {what} is {at}. What is the greatest possible value of n?", val,
-                  [(val + 1, f"With this value the median is no longer {at}."), (val - 1, f"One more still leaves the median at {at}."), (min(good), f"This keeps the median at {at}, but greater values do too."), (opp, f"This leaves out the {mid} {who} with exactly {at} {what}."), (opp + mid, f"This does not allow for the {who} already on the same side as n." if side else f"With this value the median is no longer {at}."), (opp + mid + side, "This adds the frequencies on the same side as n instead of subtracting them.")],
+                  [(val + 1, f"With this value the median is no longer {at}."), (val - 1, f"One more still leaves the median at {at}."), (min(good), f"This keeps the median at {at}, but greater values do too."), (opp, f"This leaves out the {mid} {who} with exactly {counted(at, what)}."), (opp + mid, f"This does not allow for the {who} already on the same side as n." if side else f"With this value the median is no longer {at}."), (opp + mid + side, "This adds the frequencies on the same side as n instead of subtracting them.")],
                   f"There are {opp} {who} on one side of {at}, {mid} at {at}, and {f'{side} + n' if side else 'n'} on the other side. The median stays at {at} while {f'{side} + n' if side else 'n'} is less than {opp} + {mid} = {opp + mid}. The greatest whole number that allows this is n = {val}.", stim=stim, pos=True, whole=True)
 
 

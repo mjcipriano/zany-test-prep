@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import math
 
-from .ap_core import F, coef, ep, m, nz, num, pi, pick, poly, root, sg, sup, table, table_of, text
+from .ap_core import Degenerate, F, coef, ep, m, nz, num, pi, pick, poly, retrying, root, sg, sup, table, table_of, text
+from .util import bracket, count, joined, term, units
 
 DNE = "The limit does not exist."
 
@@ -300,7 +301,7 @@ def lim_ivt(rng, d):
                [(v, "Count the intervals where f moves from one side of the target to the other: each "
                     "guarantees exactly one solution.") for v in range(0, n + 1) if v != count],
                sub="intermediate_value_theorem", tags=["ivt", "table"], stim=stim,
-               why=f"f − {k} changes sign {count} time(s) between consecutive table values, and the "
+               why=f"{joined('f', m(-k))} changes sign {count} {units(count, 'times')} between consecutive table values, and the "
                    f"Intermediate Value Theorem guarantees a solution in each such interval.")
 
 
@@ -368,7 +369,7 @@ def dv_definition(rng, d):
                     (_ev(c, b) - _ev(c, a), "Divide the change in f by the length of the interval."),
                     (_ev(_d(c), b), "That is the instantaneous rate at the right endpoint.")],
                    sub="rates_of_change", tags=["derivative", "average-rate"],
-                   why=f"(f({b}) − f({a}))/({b} − {a}) = ({m(_ev(c, b))} − {m(_ev(c, a))})/{b - a} = {m(val)}.")
+                   why=f"(f({b}) − f({a}))/({b} − {a}) = ({m(_ev(c, b))} − {bracket(_ev(c, a))})/{b - a} = {m(val)}.")
     fn = poly(c)
     right = f"The limit of (f({a} + h) − f({a})) / h as h approaches 0"
     return text(rng, f"For f(x) = {fn}, which expression gives the instantaneous rate of change of f at "
@@ -389,11 +390,11 @@ def dv_table_rules(rng, d):
     if d == "easy":
         k, j = nz(rng, 2, 5), nz(rng, -4, 4)
         val = k * fp + j * gp
-        return num(rng, f"Using the table, if h(x) = {k}f(x) {sg(j)}g(x), what is h′({a})?", val,
+        return num(rng, f"Using the table, if h(x) = {joined(term(k, 'f(x)'), term(j, 'g(x)'))}, what is h′({a})?", val,
                    [(k * f + j * g, "Use the derivative values, not the function values."),
                     (fp + gp, "Keep the constant multiples."), (k * fp - j * gp, "Check the sign of the second term.")],
                    sub="derivative_rules", tags=["derivative", "table"], stim=stim,
-                   why=f"h′ = {k}f′ {sg(j)}g′ = {k}({m(fp)}) {sg(j)}({m(gp)}) = {m(val)}.")
+                   why=f"h′ = {joined(term(k, 'f′'), term(j, 'g′'))} = {joined(term(k, f'({m(fp)})'), term(j, f'({m(gp)})'))} = {m(val)}.")
     if d == "medium":
         val = fp * g + f * gp
         return num(rng, f"Using the table, if h(x) = f(x)·g(x), what is h′({a})?", val,
@@ -412,6 +413,7 @@ def dv_table_rules(rng, d):
                why=f"h′ = (f′g − fg′)/g² = (({m(fp)})({m(g)}) − ({m(f)})({m(gp)}))/{g * g} = {m(val)}.")
 
 
+@retrying
 def dv_tangent_line(rng, d):
     """Equation of a tangent line (and where a tangent is horizontal)."""
     a = nz(rng, -3, 3)
@@ -432,14 +434,16 @@ def dv_tangent_line(rng, d):
             return f"y = {m(b_)}"
         return f"y = {coef(s_, 'x')} {sg(b_)}" if b_ else f"y = {coef(s_, 'x')}"
     b = y0 - s * a
+    wrong = [(line(s, y0), "y₀ is the point's height, not the y-intercept of the tangent."),
+             (line(y0 if y0 else 1, s), "The slope is f′(a), not f(a)."),
+             (line(-s if s else 2, b), "Check the sign of the slope."),
+             (line(s, b + a if a else b + 1), "Use y − f(a) = f′(a)(x − a) and simplify.")]
+    if len({o for o, _why in wrong} - {line(s, b)}) < 3:
+        raise Degenerate("the tangent y = x at x = 1 leaves two different wrong lines")
     return text(rng, f"Which is an equation of the line tangent to the graph of f(x) = {poly(c)} at "
-                     f"x = {m(a)}?", line(s, b),
-                [(line(s, y0), "y₀ is the point's height, not the y-intercept of the tangent."),
-                 (line(y0 if y0 else 1, s), "The slope is f′(a), not f(a)."),
-                 (line(-s if s else 2, b), "Check the sign of the slope."),
-                 (line(s, b + a if a else b + 1), "Use y − f(a) = f′(a)(x − a) and simplify.")],
+                     f"x = {m(a)}?", line(s, b), wrong,
                 sub="tangent_lines", tags=["derivative", "tangent"],
-                why=f"f({m(a)}) = {m(y0)} and f′({m(a)}) = {m(s)}, so y − ({m(y0)}) = {m(s)}(x − ({m(a)})), "
+                why=f"f({m(a)}) = {m(y0)} and f′({m(a)}) = {m(s)}, so {joined('y', m(-y0))} = {term(s, f'({joined(chr(120), m(-a))})')}, "
                     f"which simplifies to {line(s, b)}.")
 
 
@@ -448,10 +452,10 @@ def dv_transcendental(rng, d):
     a, b = nz(rng, -6, 6), nz(rng, -6, 6)
     if d == "easy":
         pt, val, why = rng.choice([
-            ("0", a, f"f′(x) = {a}cos x − ({b})sin x; at 0 that is {a}."),
-            ("π/2", -b, f"f′(x) = {a}cos x − ({b})sin x; at π/2 that is {-b}."),
-            ("π", -a, f"f′(x) = {a}cos x − ({b})sin x; at π that is {-a}.")])
-        return num(rng, f"If f(x) = {coef(a, 'sin x')} {sg(b)}cos x, what is f′({pt})?", val,
+            ("0", a, f"f′(x) = {joined(term(a, 'cos x'), term(-b, 'sin x'))}; at 0 that is {m(a)}."),
+            ("π/2", -b, f"f′(x) = {joined(term(a, 'cos x'), term(-b, 'sin x'))}; at π/2 that is {m(-b)}."),
+            ("π", -a, f"f′(x) = {joined(term(a, 'cos x'), term(-b, 'sin x'))}; at π that is {m(-a)}.")])
+        return num(rng, f"If f(x) = {joined(term(a, 'sin x'), term(b, 'cos x'))}, what is f′({pt})?", val,
                    [(b if b != val else b + 1, "The derivative of cos x is −sin x."),
                     (-val if val else 2, "Check the sign: the derivative of sin x is cos x."),
                     (a + b if a + b != val else a - b, "Evaluate sin and cos separately at the point.")],
@@ -459,7 +463,7 @@ def dv_transcendental(rng, d):
     if d == "medium":
         k = rng.randint(1, 5)
         val = a + F(b, k)
-        return num(rng, f"If f(x) = {coef(a, 'x')} {sg(b)}ln x, what is f′({k})?", val,
+        return num(rng, f"If f(x) = {joined(term(a, 'x'), term(b, 'ln x'))}, what is f′({k})?", val,
                    [(a * k + b, "The derivative of ln x is 1/x, not 1."),
                     (a + b * k, "Divide by x; do not multiply."), (F(b, k), "Differentiate the linear term too.")],
                    sub="transcendental", tags=["derivative", "ln"],
@@ -472,7 +476,7 @@ def dv_transcendental(rng, d):
                  (coef(a * k, ep(k - 1)), "eˣ is its own derivative; the power rule does not apply to it."),
                  (coef(val, "e"), "Evaluate eˣ at the given point.")],
                 sub="transcendental", tags=["derivative", "product-rule"],
-                why=f"f′(x) = {m(a)}eˣ + {m(a)}x·eˣ = {m(a)}(1 + x)eˣ, so f′({k}) = {coef(val, ep(k))}.")
+                why=f"f′(x) = {joined(term(a, 'eˣ'), term(a, 'x·eˣ'))} = {term(a, '(1 + x)eˣ')}, so f′({k}) = {coef(val, ep(k))}.")
 
 
 def dv_estimate(rng, d):
@@ -503,12 +507,12 @@ def dv_estimate(rng, d):
         val = F(ys[i + 1] - ys[i], xs[i + 1] - xs[i])
         mid = F(xs[i] + xs[i + 1], 2)
         pr = f"Using the table, what is the best estimate of f′({m(mid)})?"
-        why = f"Use the two nearest points: ({m(ys[i + 1])} − {m(ys[i])})/({xs[i + 1]} − {xs[i]}) = {m(val)}."
+        why = f"Use the two nearest points: ({m(ys[i + 1])} − {bracket(ys[i])})/({xs[i + 1]} − {xs[i]}) = {m(val)}."
     else:
         val = F(ys[i + 1] - ys[i - 1], xs[i + 1] - xs[i - 1])
         pr = (f"Using the table, what is the estimate of f′({xs[i]}) given by the average rate of change "
               f"over [{xs[i - 1]}, {xs[i + 1]}]?")
-        why = (f"({m(ys[i + 1])} − {m(ys[i - 1])})/({xs[i + 1]} − {xs[i - 1]}) = {m(val)}.")
+        why = (f"({m(ys[i + 1])} − {bracket(ys[i - 1])})/({xs[i + 1]} − {xs[i - 1]}) = {m(val)}.")
     return num(rng, pr, val,
                [(ys[i + 1] - ys[i], "Divide the change in f by the change in x."),
                 (-val if val else 1, "Subtract in the same order on top and bottom."),
@@ -837,7 +841,7 @@ def ca_rates_context(rng, d):
                    [(_ev(c, t), "That is the amount, not the rate."), (_d(_d(c))[0], "That is the rate of change of the rate."),
                     (F(_ev(c, t), t), "An average of amount over time is not the instantaneous rate.")],
                    sub="interpretation", tags=["rates"],
-                   why=f"N′(t) = {poly(_d(c), 't')}, so N′({t}) = {m(val)} {unit}.")
+                   why=f"N′(t) = {poly(_d(c), 't')}, so N′({t}) = {count(val, unit)}.")
     if d == "medium":
         c[0] = -abs(c[0])
         val = F(-c[1], 2 * c[0])
@@ -848,15 +852,15 @@ def ca_rates_context(rng, d):
                    sub="interpretation", tags=["rates"], why=f"N′(t) = {poly(_d(c), 't')} = 0 at t = {m(val)}.")
     rin, rout = rng.randint(5, 12), rng.randint(1, 4)
     val = F(rin, rout)
-    return num(rng, f"Water enters a tank at a constant {rin} liters per minute and leaves at a rate of {rout}t "
+    return num(rng, f"Water enters a tank at a constant {rin} liters per minute and leaves at a rate of {term(rout, 't')} "
                     f"liters per minute, where t is the time in minutes. At what time is the amount of water "
                     f"in the tank greatest?", val,
                [(rin - rout, "Set the two rates equal; do not subtract the constants."),
                 (F(rin, 2 * rout), "The amount peaks when the net rate is zero."),
                 (rin * rout, "Solve rin = rout·t for t.")],
                sub="interpretation", tags=["rates", "optimization"],
-               why=f"The amount increases while {rin} > {rout}t and decreases afterwards, so it peaks when "
-                   f"{rin} = {rout}t, at t = {m(val)}.")
+               why=f"The amount increases while {rin} > {term(rout, 't')} and decreases afterwards, so it peaks when "
+                   f"{rin} = {term(rout, 't')}, at t = {m(val)}.")
 
 
 # --------------------------------------------------------------------------- #
@@ -1350,7 +1354,7 @@ def de_general(rng, d):
                  (str(-a), "The equilibrium is where dy/dx = 0."), (str(2 * a), "The solution cannot pass the equilibrium value.")],
                 sub="solutions", tags=["differential-equations", "equilibrium"],
                 why=f"y = {a} is an equilibrium (dy/dx = 0). Starting below it, the solution rises toward {a} "
-                    f"and levels off: y = {a}(1 − e^(−x)).")
+                    f"and levels off: y = {term(a, '(1 − e^(−x))')}.")
 
 
 # --------------------------------------------------------------------------- #
@@ -1399,7 +1403,7 @@ def ia_area(rng, d):
                [(F(2 * k * a ** 3, 3), "Integrate over the whole interval between the intersection points."),
                 (2 * k * a ** 3, "Subtract the area under the parabola."), (F(k * a ** 3, 3), "The region runs from −a to a.")],
                sub="area", tags=["area-between"],
-               why=f"The boundary curves meet at x = ±{a}. The integral of {k}({a * a} − x²) from −{a} to {a} is {m(val)}.")
+               why=f"The boundary curves meet at x = ±{a}. The integral of {term(k, f'({a * a} − x²)')} from −{a} to {a} is {m(val)}.")
 
 
 def ia_volume(rng, d):
@@ -1413,7 +1417,7 @@ def ia_volume(rng, d):
                     [(pi(F(k * b * b, 2)), "Square the radius: integrate π(kx)²."), (m(v), "Disks have area πr²; keep the π."),
                      (pi(F(k * k * b ** 3, 1)), "Integrating x² gives x³/3."), (pi(F(k * k * b * b, 2)), "Integrate (kx)², not kx·k.")],
                     sub="volume", tags=["volume", "disk"],
-                    why=f"V = π·integral of ({k}x)² from 0 to {b} = π·{k * k}·{b ** 3}/3 = {pi(v)}.")
+                    why=f"V = π·integral of ({term(k, 'x')})² from 0 to {b} = π·{'' if k == 1 else f'{k * k}·'}{b ** 3}/3 = {pi(v)}.")
     if d == "medium":
         k = rng.randint(1, 4)
         v = F(k * k * b * b, 2)
@@ -1422,7 +1426,7 @@ def ia_volume(rng, d):
                     [(pi(F(2 * k * b * b + 1, 3)), "Square the radius first: (k√x)² = k²x."), (m(v), "Keep the factor of π."),
                      (pi(k * k * b * b), "Integrating x gives x²/2."), (pi(F(k * b * b, 2)), "Square the constant as well.")],
                     sub="volume", tags=["volume", "disk"],
-                    why=f"V = π·integral of {k * k}x from 0 to {b} = π·{k * k}·{b * b}/2 = {pi(v)}.")
+                    why=f"V = π·integral of {term(k * k, 'x')} from 0 to {b} = π·{'' if k == 1 else f'{k * k}·'}{b * b}/2 = {pi(v)}.")
     k = rng.randint(1, 3)
     val = F(k * k * b ** 3, 3)
     return num(rng, f"The base of a solid is the region bounded by y = {coef(k, 'x')}, the x-axis and x = {b}. "
@@ -1430,7 +1434,7 @@ def ia_volume(rng, d):
                val, [(F(k * b * b, 2), "That is the area of the base; square the side length before integrating."),
                      (k * k * b ** 3, "Integrating x² gives x³/3."), (F(k * k * b * b, 2), "Integrate the square of the side.")],
                sub="volume", tags=["volume", "cross-sections"],
-               why=f"Each square has side {k}x and area {k * k}x². Integrating from 0 to {b} gives {m(val)}.")
+               why=f"Each square has side {term(k, 'x')} and area {term(k * k, 'x²')}. Integrating from 0 to {b} gives {m(val)}.")
 
 
 def ia_motion(rng, d):
@@ -1484,12 +1488,12 @@ def ia_accumulation(rng, d):
                    sub="accumulation", tags=["net-change"], why=f"The integral of r from 0 to {T} is {m(tot)}.")
     out = rng.randint(1, 5)
     val = start + tot - out * T
-    return num(rng, f"{ctx} at a rate of r(t) = {poly(c, 't')} {u} per hour while {out} {u} per hour leave. "
+    return num(rng, f"{ctx} at a rate of r(t) = {poly(c, 't')} {u} per hour while {count(out, u)} per hour {'leave' if out > 1 else 'leaves'}. "
                     f"There are {start} {u} at t = 0. How many {u} are there at t = {T} hours?", val,
                [(start + tot, "Subtract the amount that leaves."), (tot - out * T, "Add the starting amount."),
                 (start + _ev(c, T) - out, "Integrate the rates over the interval.")],
                sub="accumulation", tags=["net-change"],
-               why=f"{start} + (integral of r from 0 to {T}) − {out}·{T} = {start} + {m(tot)} − {out * T} = {m(val)}.")
+               why=f"{start} + (integral of r from 0 to {T}) − {out}·{T} = {joined(start, m(tot), -out * T)} = {m(val)}.")
 
 
 # The topic-level skills that use these families are assembled in calc_topics.

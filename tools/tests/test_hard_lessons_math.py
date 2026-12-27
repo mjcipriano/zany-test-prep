@@ -1249,13 +1249,21 @@ def _(t):
 
 @example("sequences", 2)
 def _(t):
-    a, r = t.given("covers # cm. Each swing after that is # as long")
-    n = t.given("the first # swings")
-    t.says("a₁ = 48 and r = 3/4", (a, r) == (48, .75))
-    swings = [a * r ** k for k in range(400)]
-    t.eq("48(1 − (3/4)³)/(1 − 3/4) = 48(37/64)(4) = 111", sum(swings[:int(n)]))
-    t.eq("48/(1 − 3/4) = 48(4) = 192", sum(swings))
-    t.says("48 + 36 + 27 = 111", swings[:3] == [48, 36, 27] and n == 3)
+    i, j, k, u, v, w = t.given("Terms #, # and # of a sequence are #, # and #")
+    n = t.given("What is term #")
+    t.says("The gaps are 2 steps and 3 steps", (j - i, k - j) == (2, 3))
+    slopes = (v - u) / (j - i), (w - v) / (k - j)
+    t.eq("12/2 = 6", slopes[0])
+    t.says("112/3 is about 37. Not arithmetic", w - v == 112 and round(slopes[1]) == 37 and not near(*slopes))
+    r = solve(lambda s: u * s ** (j - i) - v, .01, 9.02)[0]
+    t.eq("16/4 = 4", r ** 2)
+    t.label("r²")
+    t.eq("128/16 = 8", r ** 3)
+    t.label("r³")
+    t.says("Both give r = 2", near(r, 2) and near(v * r ** (k - j), w))
+    t.says("From term 6 to term 8 there are 2 steps", (k, n, n - k) == (6, 8, 2))
+    t.eq("128·2² = 512", w * r ** (n - k))
+    t.says("4, 8, 16, 32, 64, 128, 256, 512", [round(u * r ** m) for m in range(int(n))] == [4, 8, 16, 32, 64, 128, 256, 512])
 
 
 @example("exponential", 1)
@@ -1578,8 +1586,8 @@ FACTS = [
     ("exponential", 0, "1.22² is about 1.49, not 1.44", lambda: round(1.22 ** 2, 2) == 1.49),
     ("logarithms", 2, "log₁₀(1000x) = 3 + log₁₀(x)", lambda: everywhere(lambda x: math.log10(1000 * x), lambda x: 3 + math.log10(x))),
     ("function_composition_inverses", 1, "finds f(15), because g(7) = 15", lambda: 2 * 7 + 1 == 15),
-    ("sequences", 2, "a₁(1 − rⁿ)/(1 − r)", lambda: 5 + 10 + 20 + 40 == 5 * (1 - 2 ** 4) / (1 - 2)),
-    ("sequences", 2, "the number of terms times the average of the first and the last", lambda: 5 + 8 + 11 + 14 == 4 * (5 + 14) / 2),
+    ("sequences", 2, "6, 18, 54 gives changes of 12 and 36", lambda: 18 - 6 == 12 and 54 - 18 == 36 and 36 / 12 == 18 / 6),
+    ("sequences", 2, "the change per term doubles, but the ratio is squared", lambda: (5 + 6 * 3) - (5 + 4 * 3) == 2 * 3 and 5 * 3 ** 6 / (5 * 3 ** 4) == 3 ** 2),
     ("sinusoidal_functions", 0, "tan(bx) has the period π/b", lambda: everywhere(lambda x: math.tan(2 * x), lambda x: math.tan(2 * (x + π / 2)))),
     ("polar_functions", 1, "a < b has an inner loop, a = b is a cardioid, a > b has no loop",
      lambda: 2 + 4 * -1 < 0 and 3 + 3 * -1 == 0 and 6 + 4 * -1 > 0),

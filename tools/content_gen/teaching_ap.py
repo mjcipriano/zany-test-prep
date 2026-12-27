@@ -851,7 +851,7 @@ TEACHING_AP = {
         "A = πr² with dr/dt = 2: dA/dt = 2πr·dr/dt, so at r = 5 the area grows at 20π."),
     "linearization_lhopital": card(
         "Linearization & L'Hôpital's Rule",
-        "Near x = a a differentiable function is close to its tangent line, L(x) = f(a) + f′(a)(x − a). For limits of "
+        "Near x = a, a differentiable function is close to its tangent line, L(x) = f(a) + f′(a)(x − a). For limits of "
         "the form 0/0 or ∞/∞, the limit of f/g equals the limit of f′/g′ when the latter exists.",
         ["A tangent-line estimate is an overestimate where the graph is concave down, an underestimate where concave up.",
          "Check that the form is indeterminate before using L'Hôpital's rule.",

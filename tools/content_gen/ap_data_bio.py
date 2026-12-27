@@ -7,6 +7,7 @@ import math
 from . import figures as F
 from .ap_core import Degenerate, dec, table
 from .ap_data import ask, both_ways, course
+from .util import count
 
 TAGS = ["biology"]
 
@@ -199,7 +200,7 @@ def enzyme_curves(rng, d):
     if (pa > pb) == (x == 1):                                   # then "has the higher peak" is true as well; make the peak a false lead
         raise Degenerate
     return _ask(rng, f"Equal amounts of the two enzymes are tested at {say(v)}. Which is more active?", right, wrong,
-                f"At {say(v)} the curves stand at about {dec(max(va, vb), 0)} and {dec(min(va, vb), 0)} units; Enzyme {x} is higher. The curves "
+                f"At {say(v)} the curves stand at about {dec(max(va, vb), 0)} and {count(round(min(va, vb)), 'units')}; Enzyme {x} is higher. The curves "
                 f"cross at about {say(round(cross, 1)) if what == 'pH' else say(cross)}.", stim)
 
 
@@ -311,8 +312,8 @@ def mitotic_index(rng, d):
         mins = pct[k] * hours * 60 / 100
         return _ask(rng, f"The cells take {hours} hours to complete one cycle. If the share of cells in a phase matches the share of time spent in it, "
                          f"about how long does {phases[k].lower()} last?", f"{dec(mins, 0)} minutes",
-                    [(f"{dec(count[k], 0)} minutes", "That is the number of cells, not a time."), (f"{dec(mins * 2, 0)} minutes", "Check the total number of cells."),
-                     (f"{dec(mins / 6, 0)} minutes", "An hour has 60 minutes."), (f"{dec(100 * count[k] / (n - count[0]) * hours * 0.6, 0)} minutes", "Divide by all of the cells, interphase included.")],
+                    [w for w in [(f"{dec(count[k], 0)} minutes", "That is the number of cells, not a time."), (f"{dec(mins * 2, 0)} minutes", "Check the total number of cells."),
+                     (f"{dec(mins / 6, 0)} minutes", "An hour has 60 minutes."), (f"{dec(100 * count[k] / (n - count[0]) * hours * 0.6, 0)} minutes", "Divide by all of the cells, interphase included.")] if not w[0].startswith("1 ")],
                     f"{count[k]} of {n} cells is {pct[k]}%, and {pct[k]}% of {hours} hours is {dec(mins, 0)} minutes.", stim)
     block = rng.choice([0, 2, 4])
     treated = list(pct)

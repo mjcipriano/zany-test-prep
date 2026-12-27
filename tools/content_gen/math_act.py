@@ -850,7 +850,7 @@ def sq_arithmetic_term(rng, d):
         val = a1 + (n - 1) * dd
         prompt = f"In an arithmetic sequence, the {_ordinal(p)} term is {_m(ap_)} and the {_ordinal(q)} term is {_m(aq)}. What is the {_ordinal(n)} term?"
         expl = f"d = ({_m(aq)} − ({_m(ap_)}))/({q} − {p}) = {_m(dd)}; a₁ = {_m(ap_)} − {p - 1}·({_m(dd)}) = {_m(a1)}; a_{n} = {_m(a1)} + {n - 1}·({_m(dd)}) = {_m(val)}."
-        ds = [(ap_ + (n - p) * dd + dd, "From the {0} term there are n − {1} = {2} steps.".format(_ordinal(p), p, n - p)), (a1 + n * dd, "Use n − 1 steps from the first term."), (ap_ + (n - p) * (aq - ap_), "Divide the difference of terms by the number of steps between them to get d."), (val + dd, "Arithmetic slip.")]
+        ds = [(ap_ + (n - p) * dd + dd, f"From the {_ordinal(p)} term the number of steps is n − {p} = {_m(n - p)}."), (a1 + n * dd, "Use n − 1 steps from the first term."), (ap_ + (n - p) * (aq - ap_), "Divide the difference of terms by the number of steps between them to get d."), (val + dd, "Arithmetic slip.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="arithmetic", explanation=expl, tags=["sequences", "arithmetic"], est=75 if d == "easy" else 95, verify=f"a1={a1},d={dd},val={val}")
 
 
@@ -861,7 +861,7 @@ def sq_geometric_term(rng, d):
     if d == "easy":
         r = rng.choice([2, 3, 4, 5, 10, -2])
         a1 = rng.randint(1, 12)
-        n = rng.randint(5, 8) if abs(r) <= 3 else rng.randint(4, 6)
+        n = rng.randint(5, 8) if abs(r) <= 3 else 5 + rng.randint(0, 1)
         terms = ", ".join(num_str(a1 * r ** k) for k in range(4))
         val = a1 * r ** (n - 1)
         prompt = f"The first four terms of a geometric sequence are {terms}, … What is the {_ordinal(n)} term?"

@@ -53,7 +53,7 @@ CARDS = {
                         "With the same base, multiplying adds the exponents and dividing subtracts them. A power of a power multiplies "
                         "them. The base never changes.",
                         ["Multiply → add; divide → subtract.", "Power of a power → multiply."],
-                        "3⁴ · 3² = 3⁶.  3⁶ ÷ 3² = 3⁴.  (3²)³ = 3⁶."),
+                        "3⁴ · 3² = 3⁶.\n3⁶ ÷ 3² = 3⁴.\n(3²)³ = 3⁶."),
                 _screen("Negative and zero exponents",
                         "Any number but 0 to the power 0 is 1. A negative exponent means one over the power: x⁻ⁿ = 1/xⁿ.",
                         ["x⁰ = 1.", "x⁻ⁿ = 1/xⁿ. It does not make the value negative."],

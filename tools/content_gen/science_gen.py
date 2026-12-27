@@ -34,7 +34,7 @@ import math
 import re
 import random
 
-from .util import mc, shuffle_with_correct
+from .util import count as _count, mc, shuffle_with_correct
 
 SUBSKILLS = {
     "data_representation": [
@@ -305,7 +305,7 @@ SCENARIOS = [
     _S(id="battery", title="Battery Voltage Over Time",
        summary="Voltage of a battery after several hours of powering a lamp.",
        x=("Time", "h"), xs=[0, 2, 4, 6, 8, 10],
-       x_desc="the time the lamp had been on", x_short="time",
+       x_desc="the time the lamp had been lit", x_short="time",
        y=("Voltage", "V"), y_desc="the voltage of the battery", y_short="voltage",
        shape="dec", dec=2,
        params=lambda r: {"V0": r.uniform(1.50, 1.62), "a": r.uniform(0.015, 0.03),
@@ -1637,7 +1637,7 @@ def dr_count_above(rng, difficulty):
     ])
     if count == 0:
         return None
-    correct = (str(count), f"Correct. Exactly {count} entries in the {col['header']} column are "
+    correct = (str(count), f"Correct. Exactly {_count(count, 'entries')} in the {col['header']} column {'is' if count == 1 else 'are'} "
                            f"{word} than {thr_s}.")
     distractors = []
     for c in (count + 1, count - 1, n - count, count + 2, n):
@@ -1646,7 +1646,7 @@ def dr_count_above(rng, difficulty):
                    if c == n - count else "Recount the column carefully; this is off by one or more.")
             distractors.append((str(c), why))
     expl = (f"Compare each entry in the {col['header']} column with {thr_s}; {count} of the "
-            f"{n} entries are {word} than it.")
+            f"{n} entries {'is' if count == 1 else 'are'} {word} than it.")
     return _emit(rng, prompt, correct, distractors, subskill="consistent_statement",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=DR_TAGS + ["count"],
                  stimulus=table_stimulus(ds),
@@ -3242,14 +3242,14 @@ def dr_two_condition_count(rng, difficulty):
         f"In how many rows of Table 1 is the {a['label']} value {w[op_a]} {ta_s} while the "
         f"{b['label']} value is {w[op_b]} {tb_s}?",
     ])
-    correct = (str(count), f"Correct. Exactly {count} rows satisfy both conditions at once.")
+    correct = (str(count), f"Correct. Exactly {_count(count, 'rows')} {'satisfies' if count == 1 else 'satisfy'} both conditions at once.")
     distractors = [(str(only_a), f"This counts rows meeting only the {a['label']} condition "
                                  f"({w[op_a]} {ta_s}), ignoring the second condition.")]
     for c in (count + 1, count - 1, n - count, n):
         if 1 <= c <= n and str(c) not in [d[0] for d in distractors] + [str(count)]:
             distractors.append((str(c), "Check each row against both conditions; this count is wrong."))
     expl = (f"Go row by row: a row counts only if its {a['label']} value is {w[op_a]} {ta_s} and its "
-            f"{b['label']} value is {w[op_b]} {tb_s}. {count} rows pass both tests.")
+            f"{b['label']} value is {w[op_b]} {tb_s}. {_count(count, 'rows')} {'passes' if count == 1 else 'pass'} both tests.")
     return _emit(rng, prompt, correct, distractors, subskill="consistent_statement",
                  explanation=expl, qtype=QT_TABLE, est=75, tags=DR_TAGS + ["conditions", "count"],
                  stimulus=table_stimulus(ds),

@@ -21,6 +21,7 @@ from .ap_core import Degenerate, dec, nz, table
 from .ap_data import both_ways
 from .hard_calc import n_, par, say, val
 from .hard_tasks import hard
+from .util import joined, term
 
 
 def two_by_two(rng, prompt, verdicts, reasons, right, note, why, stim=None, **kw):
@@ -477,7 +478,7 @@ def rv_missing(rng, d):
     wrong += [(v, f"Then P(X = {Y}) would be {dec(float(left - v), 3)} and the mean would be {dec(float(known + X * v + Y * (left - v)), 3)}.") for v in (ans + F(1, 10), ans - F(1, 10), ans + F(1, 20), ans - F(1, 20)) if 0 < v < left]
     wrong = [(v, t) for v, t in wrong if 0 < v < 1 and (1000 * v).denominator == 1]
     return val(rng, f"{what} has the distribution in the table, with two probabilities missing. The mean of X is {dec(float(mu), 2)}. What is P(X = {X})?", ans, wrong,
-               f"The missing probabilities add to {dec(float(left))}. Their products with x must add to {dec(float(mu), 2)} − {dec(float(known), 2)} = {dec(float(mu - known), 2)}. Solving {xs[i]}a + {xs[j]}b = {dec(float(mu - known), 2)} with a + b = {dec(float(left))} gives P(X = {X}) = {dec(float(ans))}.",
+               f"The missing probabilities add to {dec(float(left))}. Their products with x must add to {dec(float(mu), 2)} − {dec(float(known), 2)} = {dec(float(mu - known), 2)}. Solving {joined(term(xs[i], 'a'), term(xs[j], 'b'))} = {dec(float(mu - known), 2)} with a + b = {dec(float(left))} gives P(X = {X}) = {dec(float(ans))}.",
                table("Distribution of X", ["x", "P(X = x)"], [[str(x), c] for x, c in zip(xs, cells)]), fmt=lambda v: dec(float(v), 3))
 
 

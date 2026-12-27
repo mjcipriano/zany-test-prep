@@ -1,9 +1,10 @@
 """Further AP Precalculus families and the course's topic-level skills."""
 from __future__ import annotations
 
-from .ap_core import F, m, nz, num, pi, poly, sg, sup, table, table_of, text
+from .ap_core import F, coef, m, nz, num, pi, poly, sg, sup, table, table_of, text
 from . import precalc_gen as _p, precalc_graphs as _pg
 from .calc_topics import lim_vertical
+from .util import joined
 
 
 # --------------------------------------------------------------------------- Unit 1
@@ -43,7 +44,7 @@ def pm_end_behavior(rng, d):
     """End behavior, multiplicity and complex zeros of polynomials."""
     lead, n = nz(rng, -6, 6), rng.randint(2, 7)
     rest = [nz(rng, -9, 9) for _ in range(2)]
-    f = f"{m(lead) if abs(lead) != 1 else ('−' if lead < 0 else '')}x{sup(n)} {sg(rest[0])}x {sg(rest[1])}"
+    f = joined(coef(lead, 'x' + sup(n)), coef(rest[0], 'x'), m(rest[1]))
     up_right = lead > 0
     up_left = up_right if n % 2 == 0 else not up_right
     if d == "easy":
@@ -54,7 +55,7 @@ def pm_end_behavior(rng, d):
                      ("0", "A polynomial of degree 1 or more is unbounded at both ends."),
                      (m(lead), "The leading coefficient is not a limit of the function.")],
                     sub="end_behavior", tags=["polynomials", "end-behavior"],
-                    why=f"For large |x| the term {m(lead) if abs(lead) != 1 else ('−' if lead < 0 else '')}x{sup(n)} dominates. "
+                    why=f"For large |x| the term {coef(lead, 'x' + sup(n))} dominates. "
                         f"Its degree is {'even' if n % 2 == 0 else 'odd'} and its coefficient is "
                         f"{'positive' if lead > 0 else 'negative'}, so f(x) approaches {ans}.")
     if d == "medium":
@@ -83,12 +84,12 @@ def pm_end_behavior(rng, d):
     re, im, k = nz(rng, -5, 5), rng.randint(1, 6), rng.randint(1, 3)
     reals = rng.sample(range(-6, 7), k)
     deg = 2 + k
-    return num(rng, f"A polynomial with real coefficients has zeros {m(re)} + {im}i and "
+    return num(rng, f"A polynomial with real coefficients has zeros {m(re)} + {coef(im, 'i')} and "
                     f"{', '.join(m(r) for r in reals)}. What is the least possible degree of the polynomial?", deg,
                [(deg - 1, "Non-real zeros of a real polynomial come in conjugate pairs."), (deg + 1, "Only the non-real zero brings a partner."),
                 (2 * (k + 1), "Real zeros do not need partners.")],
                sub="complex_zeros", tags=["polynomials", "zeros", "complex"], fmt=lambda v: str(int(v)),
-               why=f"The conjugate {m(re)} − {im}i must also be a zero. With {k} real zero{'s' if k > 1 else ''}, the "
+               why=f"The conjugate {m(re)} − {coef(im, 'i')} must also be a zero. With {k} real zero{'s' if k > 1 else ''}, the "
                    f"degree is at least {deg}.")
 
 
@@ -120,7 +121,7 @@ def xm_equations(rng, d):
                 (F(base ** k + a, 2), "The logs combine into a product, x(x − " + str(a) + "), not a sum."),
                 (base ** k, "Combine the logarithms before converting.")],
                sub="logarithmic_equations", tags=["logarithms", "equations"],
-               why=f"{lg}(x(x − {a})) = {k} gives x² − {a}x − {base ** k} = 0, so x = {x0} or x = {m(a - x0)}. Only "
+               why=f"{lg}(x(x − {a})) = {k} gives x² − {coef(a, 'x')} − {base ** k} = 0, so x = {x0} or x = {m(a - x0)}. Only "
                    f"x = {x0} makes both logarithms defined.")
 
 
@@ -188,7 +189,7 @@ def xm_semilog(rng, d):
                         "linear on a semi-log plot.")
     c, slope, k = rng.choice([(1, 0.5, 2), (2, 0.5, 2), (1, 1, 1), (2, 1, 2), (3, 0.5, 4), (1, 0.25, 4), (2, 2, 1), (0, 1, 2),
                               (1, 0.5, 4), (3, 1, 1), (2, 0.25, 8), (0, 0.5, 6)])
-    line = f"log₁₀ y = {c} + {slope:g}x"
+    line = f"log₁₀ y = {joined(c, coef(slope, 'x'))}"
     if d == "medium":
         return num(rng, f"Data on a semi-log plot follow the line {line}. What is the value of y when x = 0?", 10 ** c,
                    [(c if c > 1 else 5, "That is log₁₀ y; convert back to y." if c > 1 else "y = 10 raised to the power " + str(c) + "."),

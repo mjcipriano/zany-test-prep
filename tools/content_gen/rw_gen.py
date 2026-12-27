@@ -1171,8 +1171,11 @@ def bnd_passage(rng, difficulty):
               (f"{a_last}; {conj} {b_first}", f"A semicolon should not be paired with '{conj}'."),
               (f"{a_last}, {adv}, {b_first}", f"'{adv}' does not have the joining power of a "
                                               "conjunction; this is a comma splice.")]
-    ds_all.append((f"{a_last}, {conj} {adv}, {b_first}", f"'{conj}' and '{adv}' signal the same "
-                                                         "link; pairing them is redundant."))
+    if rel == "sequence":                   # "and then then"
+        ds_all.append((f"{a_last} {adv}, {b_first}", f"'{adv}' does not join two clauses, so nothing ends the first one."))
+    else:
+        ds_all.append((f"{a_last}, {conj} {adv}, {b_first}", f"'{conj}' and '{adv}' signal the same "
+                                                             "link; pairing them is redundant."))
     ds = ds_all[:3] if kind != "semi_adv" else [ds_all[3], ds_all[0], ds_all[4]]
     if difficulty == "hard" and kind == "conj":
         ds = [ds_all[0], ds_all[3], ds_all[2]]

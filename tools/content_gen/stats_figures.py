@@ -1161,7 +1161,7 @@ def sf_regression(rng, d):
         if pred + e <= 0 or pred - e <= 0:
             raise Degenerate("a value below zero")
         yu = ctx[6]
-        eq = f"predicted {ctx[1]} = {n_(b0)} {'+' if b1 > 0 else '−'} {n_(abs(b1))}({ctx[0]})"
+        eq = f"predicted {ctx[1]} = {n_(b0)} {'+' if b1 > 0 else '−'} {'' if abs(b1) == 1 else n_(abs(b1))}({ctx[0]})"
         wrong = [(pred, "That is the predicted value. The observed value is the prediction plus the residual."),
                  (pred - e, "A residual is observed minus predicted, so observed = predicted + residual."),
                  (b0 + e, f"Put {ctx[0]} = {x} into the equation before adding the residual."),
@@ -1172,7 +1172,7 @@ def sf_regression(rng, d):
                    f"the eight {ctx[10]} in the data. What was the observed {ctx[1]} for the point with {ctx[3][0].lower() + ctx[3][1:]} equal to {x}?",
                    _u(pred + e, yu), [(_u(v, yu), note) for v, note in wrong if v > 0], sub="regression",
                    tags=tags + ["residual_plot", "residual"], est=120,
-                   why=f"The predicted value is {n_(b0)} {'+' if b1 > 0 else '−'} {n_(abs(b1))}({x}) = {n_(pred)} and the residual at {x} "
+                   why=f"The predicted value is {n_(b0)} {'+' if b1 > 0 else '−'} {'' if abs(b1) == 1 else n_(abs(b1))}({x}) = {n_(pred)} and the residual at {x} "
                        f"is {n_(e)}. Observed = predicted + residual = {n_(pred + e)} {yu}.")
     ctx, xs, ys, b0, b1, step, fig = _fit(rng)
     line = lambda x: b0 + b1 * x
@@ -1203,7 +1203,7 @@ def sf_regression(rng, d):
         return ask(rng, fig, f"{intro} What is the slope of the line?", _u(b1, rate), [(_u(v, rate), note) for v, note in wrong if _tidy(v, 3)],
                    sub="regression", tags=tags + ["slope"],
                    why=f"The line passes through (0, {n_(line(0))}) and ({far}, {n_(line(far))}), so its slope is "
-                       f"({n_(line(far))} − {n_(line(0))}) ÷ {far} = {n_(b1)} {rate}.")
+                       f"({n_(line(far))} − {n_(line(0))}) ÷ {far} = {_u(b1, rate)}.")
     pool = [i for i, x in enumerate(xs) if ys[i] != line(x) and (line(x) / (step / 2)).denominator == 1]
     if not pool:
         raise Degenerate("no point off the line above a readable height")
@@ -1217,4 +1217,4 @@ def sf_regression(rng, d):
              (y - b0, "Subtract the height of the line above this point, not the line's height at zero.")]
     return ask(rng, fig, f"{intro} One of the data points is ({x}, {n_(y)}). What is the residual for this point?", _u(e, yu),
                [(_u(v, yu), note) for v, note in wrong], sub="regression", tags=tags + ["residual"],
-               why=f"Above {x}, the line predicts {n_(pred)} {yu}. Residual = observed − predicted = {n_(y)} − {n_(pred)} = {n_(e)} {yu}.")
+               why=f"Above {x}, the line predicts {n_(pred)} {yu}. Residual = observed − predicted = {n_(y)} − {n_(pred)} = {_u(e, yu)}.")

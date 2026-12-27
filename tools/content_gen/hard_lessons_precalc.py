@@ -203,20 +203,20 @@ HARD = {
                      "4. Two steps on: 48 + 2(14) = 76, and 48·2² = 192.",
                      "5. The difference is 192 − 76 = 116.",
                      "Check: 6, 12, 24, 48 and 6, 20, 34, 48 both work.")),
-        screen("One term or a sum?",
-               "“How many in the 10th row?” asks for a term. “All together,” “in total” "
-               "and “rows 1 through 10” ask for a sum.\n"
-               "Arithmetic sum: the number of terms times the average of the first and the last.\n"
-               "Geometric sum of n terms: a₁(1 − rⁿ)/(1 − r).\n"
-               "Geometric sum without end, −1 < r < 1: a₁/(1 − r).",
-               ["For a sum you need the first term. Go back to it from the term you know.",
-                "Slip: giving the last term as the total."],
-               steps("The first swing of a pendulum covers 48 cm. Each swing after that is 3/4 as long as the one before. How far does "
-                     "it move in the first 3 swings, and how far in all?",
-                     "1. Geometric with a₁ = 48 and r = 3/4.",
-                     "2. Three swings: 48(1 − (3/4)³)/(1 − 3/4) = 48(37/64)(4) = 111 cm.",
-                     "3. In all: 48/(1 − 3/4) = 48(4) = 192 cm.",
-                     "Check: 48 + 36 + 27 = 111, and the total is larger than that.")),
+        screen("A table that skips values of n",
+               "Work with one step, not with one row. Divide each change by its number of steps. "
+               "If the results are equal, the sequence is arithmetic. If not, divide the terms and take the root for the number of "
+               "steps. If those are equal, it is geometric.",
+               ["In a geometric sequence the changes are multiplied by r too: 6, 18, 54 gives changes of 12 and 36.",
+                "Every second term: the change per term doubles, but the ratio is squared.",
+                "With r > 1 and positive terms, geometric passes any arithmetic one in the end. Go term by term to find where.",
+                "Slip: going on from the last row by the change of the last row."],
+               steps("Terms 1, 3 and 6 of a sequence are 4, 16 and 128. The sequence is arithmetic or geometric. What is term 8?",
+                     "1. The gaps are 2 steps and 3 steps.",
+                     "2. Changes per step: 12/2 = 6, but 112/3 is about 37. Not arithmetic.",
+                     "3. Factors: 16/4 = 4 = r² and 128/16 = 8 = r³. Both give r = 2.",
+                     "4. From term 6 to term 8 there are 2 steps: 128·2² = 512.",
+                     "Check: 4, 8, 16, 32, 64, 128, 256, 512.")),
     ],
     "exponential": [
         screen("Plan: a factor belongs to a length of time",
