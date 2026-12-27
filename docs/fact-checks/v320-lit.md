@@ -5,7 +5,7 @@ Eighteen texts, 216 questions: `lit_texts3.py` (13, public domain), `lit_origina
 
 ## How this was checked
 
-- Dates: read on the pages named, 27 and 28 December 2026 (Wikipedia, and the title pages of the first editions on Project
+- Dates: read on the pages named, 27 December 2026 (Wikipedia, and the title pages of the first editions on Project
   Gutenberg). Three details still rest on a search summary and are marked so in the table.
 - Texts: extracted by `tools/audit/extract_lit_texts.py --third` from public GitHub repositories, each file at a fixed
   commit (`CREDITS[key]["source"]`). None was typed. The second list was rebuilt with the changed script and came out
@@ -34,7 +34,7 @@ Eighteen texts, 216 questions: `lit_texts3.py` (13, public domain), `lit_origina
 Eleven of the thirteen date from 1901 to 1927. For range: a Native American, a South Asian and three African American
 writers, a Jewish immigrant, and the first texts between 1633 and 1813.
 
-## Word for word against a second copy (28 December 2026)
+## Word for word against a second copy (27 December 2026)
 
 Each excerpt was compared word by word, by script, with the text on gutenberg.org.
 
@@ -80,7 +80,7 @@ Line" is recomputed in `test_lit3.py`. "Interpreter" does not name its language,
 
 - Moore's *Observations* (1924): not on Gutenberg. *Harmonium* is (78743) and can be used.
 - **A Latina author, found.** María Amparo Ruiz de Burton, *The Squatter and the Don* (San Francisco, 1885, as by "C. Loyal"),
-  https://www.gutenberg.org/ebooks/35538, read 28 December 2026; the author from
+  https://www.gutenberg.org/ebooks/35538, read 27 December 2026; the author from
   https://en.wikipedia.org/wiki/Mar%C3%ADa_Ruiz_de_Burton. The passage to use is in chapter XXXI, "A Snow Storm": from "About
   midnight Don Mariano awoke, startled" to "which must disappear with the first rays of day" (766 words, no offensive
   language): the snow that comes without a sound, the son who cannot stand, the "phantom battle" by the fires. A second choice is in chapter XXXVI:

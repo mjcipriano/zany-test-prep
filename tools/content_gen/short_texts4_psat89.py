@@ -275,7 +275,7 @@ IDEAS = [
      "Until the last sentence these are only work pants. Then they turn out to be the first blue jeans, which everyone knows."),
     ("structure", "medium", "Taller Than Everest",
      "Which mountain is the tallest? The top of Mount Everest is more than 29,000 feet above sea level, higher than any other. But Mauna Kea, in Hawaii, "
-     "stands on the floor of the ocean, and most of it is underwater. From its base to its top, it measures nearly 33,500 feet. The answer "
+     "stands on the floor of the ocean, and most of it is underwater. From its base to its top, it measures more than 30,000 feet. The answer "
      "depends on where you start to measure.",
      STRUCTURE,
      "It asks a question and shows that there are two reasonable answers to it.",

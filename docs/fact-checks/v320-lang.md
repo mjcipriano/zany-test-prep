@@ -1,6 +1,6 @@
 # AP English Language, exam-length passages and drafts (v3.20)
 
-Checked 27 December 2026, and again on 28 December, when the pages of the College Board, Project Gutenberg, Wikipedia and
+Checked 27 December 2026, and again the same evening, when the pages of the College Board, Project Gutenberg, Wikipedia and
 PubMed could be opened. "Read" means that the page itself was read. "Search" means that only a search tool's summary of the
 page was seen, because the site is still refused; where two sources disagreed, the draft was cut down to what they share.
 
@@ -8,9 +8,9 @@ page was seen, because the site is still refused; where two sources disagreed, t
 
 | Fact | Source | How read |
 |---|---|---|
-| 45 questions, 60 minutes, five sets; 23 to 25 reading and 20 to 22 writing questions; three essays in 2 hours 15 minutes; 12 May 2027 | https://apcentral.collegeboard.org/courses/ap-english-language-and-composition/exam | read 28 December |
-| Sets 1 and 2: 11 to 14 reading questions; sets 3 and 4: 7 to 9 writing questions; set 5: 4 to 6 | Course and Exam Description (effective Fall 2024), page 109, https://apcentral.collegeboard.org/media/pdf/ap-english-language-and-composition-course-and-exam-description.pdf | read 28 December |
-| Skill weights: reading 11-14, 13-16, 13-16 and 11-14%; writing 11-14% each | the same, page 108 | read 28 December |
+| 45 questions, 60 minutes, five sets; 23 to 25 reading and 20 to 22 writing questions; three essays in 2 hours 15 minutes; 12 May 2027 | https://apcentral.collegeboard.org/courses/ap-english-language-and-composition/exam | read 27 December |
+| Sets 1 and 2: 11 to 14 reading questions; sets 3 and 4: 7 to 9 writing questions; set 5: 4 to 6 | Course and Exam Description (effective Fall 2024), page 109, https://apcentral.collegeboard.org/media/pdf/ap-english-language-and-composition-course-and-exam-description.pdf | read 27 December |
+| Skill weights: reading 11-14, 13-16, 13-16 and 11-14%; writing 11-14% each | the same, page 108 | read 27 December |
 
 The practice test deals 12, 12, 8, 8 and 5. The lengths of the exam's passages are not
 published; "600 to 850 words" describes our passages, and the app does not claim more.
@@ -37,7 +37,7 @@ releases its editions under CC0; the GITenberg repositories mirror Project Guten
 
 The other pages in the table were read on 27 December and agree: Huxley, Twain, Du Bois.
 
-**Word for word against the copies on gutenberg.org (28 December 2026, by script).** The same: Johnson (12050), Montagu (17520),
+**Word for word against the copies on gutenberg.org (27 December 2026, by script).** The same: Johnson (12050), Montagu (17520),
 Nightingale (17366 and 12439, the American edition), Huxley (10060, 1315 and 16729), Twain (119 and 5788), Zitkala-Ša (10376), Keller (27683),
 Woolf (64457), Franklin (40236). Differences: Du Bois (408) has "class-rooms", "to-day" and "Leipsic", which Standard Ebooks
 modernizes. Franklin's letter in the edition of 1806 (48137) has "chusing", "surprize" and "afterwards". Montagu's letter was
