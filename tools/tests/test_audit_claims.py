@@ -95,6 +95,7 @@ FORMS = [
     ("a rounded mass before a bracket", "", "36 before, 1² + 2.33(3)² = 22 after.",
      "36 before, 1² + 2.33(3)² = 23 after."),
     ("a third shown as 3.33", "", "X and Y: 18 × 3.33 = 60 million years.", "X and Y: 18 × 3.33 = 61 million years."),
+    ("fraction of π", "", "Semicircle ½π·5² = 25π/2.", "Semicircle ½π·5² = 25/2π."),
     ("π ÷ 2π", "", "The coefficient is π ÷ 2π = 0.5.", "The coefficient is π ÷ 2π = 0.6."),
     ("π ÷ π/2", "", "The coefficient is π ÷ π/2 = 2.", "The coefficient is π ÷ π/2 = 1."),
     ("2π/2π", "", "The coefficient of x is 2π/2π = 1.", "The coefficient of x is 2π/2π = 2."),
