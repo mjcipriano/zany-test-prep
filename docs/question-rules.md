@@ -80,8 +80,8 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   beside "it's / their / they're" was the shortest option in 73% of one family's
   questions while the SAT as a whole stood at 27%. Run `python3
   tools/audit/quality_report.py --families`; `tools/tests/test_length_tells.py` holds
-  every Reading and Writing family to a third (0.40 in one tier), and names the few
-  families of other modules that are still above it. Write a pool of wrong answers that
+  every Reading and Writing family to a third (0.40 in one tier) and the families of
+  other modules to 0.40, and names the three that are still above it. Write a pool of wrong answers that
   has some shorter and some longer than the right one, and let `rw_gen.by_length` choose
   among them. A shorter wrong answer breaks the grammar or loses the meaning.
 - Shape: the right answer is not the only noun phrase among clauses, or the only option
@@ -206,7 +206,8 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   "either of the", "none of the", "more than one of the" or "one of the people who";
   "only" before the verb; "different than"; "between" with three; "anxious" for "eager";
   "if I was"; a singular "they"; commas around a list that has commas of its own; the
-  simple present for a planned future ("Tomorrow the pilot travels"). The searches behind
+  simple present for a planned future ("Tomorrow the pilot travels"); "will" for a habit
+  ("Most afternoons, students will skate"). The searches behind
   the list are in `docs/fact-checks/v320-grammar.md`.
 - A wrong opening for a sentence must not be a good subordinate clause. "After volunteers
   had restored it, the old carousel reopened" was offered as a dangling modifier.

@@ -3122,8 +3122,8 @@ _SHIFT = [
     ("If students miss the deadline,", "forfeit the deposit", "they"),
     ("Once the hikers reach the ridge,", "can see the whole valley", "they"),
     ("If travelers miss the last ferry,", "must stay the night on the island", "they"),
-    ("When new members join the club,", "receive a key to the workshop", "they"),
-    ("Before the divers go down,", "check each other's tanks", "they"),
+    ("When new members sign the book,", "receive a key to the workshop", "they"),
+    ("If divers stay down too long,", "run short of air", "they"),
     ("If a visitor arrives after closing,", "will find the gates locked", "he or she"),
     ("Once a person learns to sail,", "never forgets the feel of the wind", "he or she"),
 ]

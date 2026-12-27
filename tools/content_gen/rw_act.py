@@ -61,7 +61,7 @@ _CONF = [
     ("Everyone ___ {N} had already left the lab by six.", "except",
      [("accept", "'accept' means to receive willingly; the sentence means 'other than'."),
       ("excepting for", "'excepting for' is nonstandard here; 'except' alone is idiomatic."),
-      ("but for", "'but for' means 'if not for,' which changes the meaning.")],
+      ("excepted", "'excepted' would have to follow the name ('Lena excepted'); it cannot come before it.")],
      "'Except' means 'other than,' which is the meaning needed.", "easy"),
     ("The committee voted to ___ the revised proposal without changes.", "accept",
      [("except", "'except' means 'other than'; the committee receives the proposal, so 'accept'."),

@@ -58,6 +58,7 @@ to open, with the points to confirm, is at the end.
 - **Futurate present** ("Tomorrow the pilot travels to the site") is normal English for plans, so
   the simple present is no longer a wrong answer to a question set in the future; an
   agreement error or a past form takes its place. Not looked up; removed as a precaution.
+  The same goes for "will" in a present habit ("Most afternoons, students will skate").
 - **Opening clauses** ("After volunteers had restored it, the old carousel reopened") were
   offered as dangling modifiers. They are good English and were replaced.
 - **Comma after an opening dependent clause**: Cottey College and the NPS writing center

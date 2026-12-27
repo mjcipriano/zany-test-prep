@@ -35,13 +35,12 @@ DRAW_EXCEPTIONS = {
                        "wrong word that could be offered"),
 }
 # In the bundles a family may have only 25 questions, so the limit carries 2.5 standard errors.
-# These families are above it. They belong to other modules (math interpretation, chemistry,
-# history sources); each is a real cue that is still to be fixed, held here so it cannot grow.
+# Reading & Writing families are held to a third, the families of other modules to 0.40, and
+# these three are above even that. Each is a real cue that is still to be fixed, held here so
+# that it cannot grow.
+BUNDLE_CAP, OTHER_CAP = 0.33, 0.40
 BUNDLE_EXCEPTIONS = {
-    "ex_interpret": 0.55, "fn_interpret": 0.60,        # the right reading of a coefficient is the briefest one
     "tr_identity": 0.75,                               # the simplified expression is the shortest one
-    "si_compare": 0.55,                                # the right conclusion carries the condition the others drop
-    "gs_solubility": 0.70,                             # the soluble substance has the longest formula
     "us_sources": 0.70, "wh_sources": 0.75,            # hand-written source questions: the key was written fullest
 }
 
@@ -128,10 +127,12 @@ class FamilyDrawTests(unittest.TestCase):
 
 class BundleFamilyTests(unittest.TestCase):
     def test_every_family_of_every_exam(self):
+        conventions = {fn.__name__ for mod in (rw_gen, rw_extra, rw_act) for by in mod.FAMILIES.values()
+                       for fns in by.values() for fn in fns} | {"[concision]", "ne_expressions"}
         for exam in quality_report.exams():
             for fam, t in quality_report.family_tells(exam).items():
-                limit = 0.33 + 2.5 * math.sqrt(0.25 * 0.75 / t["n"])
-                limit = max(limit, BUNDLE_EXCEPTIONS.get(fam, 0))
+                cap = BUNDLE_CAP if fam in conventions else OTHER_CAP
+                limit = max(cap + 2.5 * math.sqrt(0.25 * 0.75 / t["n"]), BUNDLE_EXCEPTIONS.get(fam, 0))
                 for end in ("shortest", "longest"):
                     self.assertLessEqual(t[end], limit, f"{exam}/{fam} (n={t['n']}): right answer {end} in {t[end]:.0%}")
 

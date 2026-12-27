@@ -105,7 +105,8 @@ _VT_NEED = {"past": "the past tense", "present": "the present tense",
 def _tense_pool(tense, plural, base, s3, past, pp, ing, sets):
     """Wrong forms for a verb whose tense is fixed: (text, rationale) pairs, shorter and
     longer than the right form. For a future time the simple present of the right number
-    is never offered: English uses it for plans ("Tomorrow the pilot travels to ...")."""
+    is never offered: English uses it for plans ("Tomorrow the pilot travels to ..."). For a
+    present habit "will" is not offered either ("Most afternoons, students will skate")."""
     present, clash = (base, s3) if plural else (s3, base)
     be, have = ("were", "have") if plural else ("was", "has")
     num = "plural" if plural else "singular"
@@ -113,7 +114,7 @@ def _tense_pool(tense, plural, base, s3, past, pp, ing, sets):
     need = _VT_NEED[tense]
     forms = {"past": past, "present": present, "future": f"will {base}"}
     pool = [(forms[k], f"'{forms[k]}' is {label[k]}, but {sets} requires {need}.")
-            for k in forms if k != tense and not (tense == "future" and k == "present")]
+            for k in forms if k != tense and {k, tense} != {"present", "future"}]
     pool += [(ing, "An -ing form alone cannot be the main verb of the sentence."),
              (f"to {base}", "An infinitive cannot be the main verb of the sentence."),
              (clash, f"'{clash}' does not agree with the {num} subject.")]
@@ -121,8 +122,9 @@ def _tense_pool(tense, plural, base, s3, past, pp, ing, sets):
         pool.append((f"{have} {pp}", f"The present perfect does not go with a finished past time; {sets} requires "
                                      f"{need}."))
     elif tense == "present":
-        pool.append((f"had {pp}", f"The past perfect places the action before another past event, but {sets} requires "
-                                  f"{need}."))
+        pool += [(f"had {pp}", f"The past perfect places the action before another past event, but {sets} requires "
+                               f"{need}."),
+                 (f"{be} {ing}", f"The past progressive describes a past action, but {sets} requires {need}.")]
     else:
         pool += [(f"had {pp}", f"The past perfect looks back from a past moment, but {sets} requires {need}."),
                  (f"{be} {ing}", f"The past progressive describes a past action, but {sets} requires {need}.")]
@@ -1326,7 +1328,7 @@ _COND = [
      "A hypothetical future uses 'were to.'"),
     ("The judge requested that the witness ___ her answer.", "repeat", ["repeats", "repeated", "will repeat"],
      "After 'request that,' the base form is used."),
-    ("If {N} ___ here now, she would know what to do.", "were", ["is", "will be", "being"],
+    ("If {N} ___ here now, the meeting could begin.", "were", ["is", "will be", "being"],
      "A present situation contrary to fact uses 'were.'"),
     ("The director demanded that the set ___ finished by Friday.", "be", ["is", "was", "will be"],
      "After 'demand that,' the subjunctive base form 'be' is used."),
