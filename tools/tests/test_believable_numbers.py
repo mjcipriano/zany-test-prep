@@ -166,6 +166,16 @@ class ReachableTotalTests(unittest.TestCase):
                 right = next(c["text"] for c in body["choices"] if c["id"] == body["correct_choice"])
                 self.assertEqual(F(right.replace(",", "")), asked(x, y, a, b), body["prompt"])
 
+    def test_two_quotes_meet_where_the_answer_says(self):
+        fees = collections.Counter()
+        for b in draws(math_extra.wp_fee_rate, "hard", 4000):        # many draws: one start in a few hundred has no second plan
+            f1, r1, f2, r2 = map(int, re.findall(r"\$(\d+)", b["prompt"]))
+            n = int(next(c["text"] for c in b["choices"] if c["id"] == b["correct_choice"]))
+            self.assertEqual(f1 + r1 * n, f2 + r2 * n, b["prompt"])
+            self.assertTrue(r1 != r2 and f2 >= 5, b["prompt"])
+            fees[f1, r1] += 1
+        self.assertGreater(len(fees), 1000)
+
     def test_the_limits_leave_room(self):
         for b in draws(math_gen.li_model, "easy", 300):
             money, fee, each = map(int, re.findall(r"\$(\d+)", b["prompt"]))

@@ -49,8 +49,11 @@ def wp_fee_rate(rng, d):
               (a + 2, "Arithmetic slip.")]
     else:
         # plan 1: b + a h ; plan 2: b2 + a2 h ; equal at h = n, with two fees that could be real
-        a2, n = rng.choice([(v, k) for v in range(rates[0], rates[1] + 1) if v != a for k in range(max(3, amounts[0]), min(20, amounts[1]) + 1)
-                            if 5 <= b + (a - v) * k <= 2 * fees[1] and (a - v) * k])
+        plans = [(v, k) for v in range(rates[0], rates[1] + 1) if v != a for k in range(max(3, amounts[0]), min(20, amounts[1]) + 1)
+                 if 5 <= b + (a - v) * k <= 2 * fees[1]]
+        if not plans:                                        # the lowest rate with the lowest fee leaves no second plan
+            return wp_fee_rate(rng, d)
+        a2, n = rng.choice(plans)
         b2 = b + (a - a2) * n
         prompt = (f"Two {workers} quote prices for the same job. The first charges ${b} plus ${a} "
                   f"per {unit}; the second charges ${b2} plus ${a2} per {unit}. For how many {unit}s "
