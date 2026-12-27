@@ -116,9 +116,11 @@ def chi_value(tail: float, df: float) -> float:
     return _where(lambda x: chi_right(x, df), tail)
 
 
-def _places(v: float) -> str:
-    """Three places, fewer as the number grows: 2.228, 12.71, 318.3."""
-    return f"{v:.3f}" if v < 9.9995 else f"{v:.2f}" if v < 99.995 else f"{v:.1f}"
+def _places(v: float, most: int) -> str:
+    """At most four figures: 2.228, 12.71, 318.3 (`most` is the places of a small number)."""
+    if most == 3 and v < 9.9995:
+        return f"{v:.3f}"
+    return f"{v:.2f}" if v < 99.995 else f"{v:.1f}"
 
 
 def _lead(v: str) -> str:
@@ -144,7 +146,7 @@ def z_grid() -> dict:
 
 def t_grid() -> dict:
     rows = [{"h": "∞" if df is None else str(df),
-             "v": [_places(t_value(float(p), df)) for p in TAILS]} for df in T_ROWS]
+             "v": [_lead(_places(t_value(float(p), df), 3)) for p in TAILS]} for df in T_ROWS]
     levels = [f"{100 * (1 - 2 * float(p)):g}%" for p in TAILS]
     return {"type": "grid", "corner": "df", "columns": [_lead(p) for p in TAILS],
             "second": {"title": "C", "columns": levels}, "rows": rows}
@@ -152,4 +154,4 @@ def t_grid() -> dict:
 
 def chi_grid(tails: list[str] = TAILS, rows: list[int] = CHI_ROWS) -> dict:
     return {"type": "grid", "corner": "df", "columns": [_lead(p) for p in tails],
-            "rows": [{"h": str(df), "v": [f"{chi_value(float(p), df):.2f}" for p in tails]} for df in rows]}
+            "rows": [{"h": str(df), "v": [_places(chi_value(float(p), df), 2) for p in tails]} for df in rows]}

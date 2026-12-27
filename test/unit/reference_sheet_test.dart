@@ -20,6 +20,7 @@ const _sheets = {
   'apphysics1': 'apphysics1',
   'apchem': 'apchem',
   'apbio': 'apbio',
+  'apes': 'apes',
   'apcsp': 'apcsp',
 };
 
@@ -46,7 +47,9 @@ Iterable<String> _labels(ReferenceSheet sheet) sync* {
     if (item is SymbolsItem) yield* item.rows.expand((r) => r);
     if (item is TableItem) {
       yield* item.headers;
-      yield* item.rows.expand((r) => r);
+      // What to type on a keyboard is not markup.
+      final markup = item.headers.length - (item.typed ? 1 : 0);
+      yield* item.rows.expand((r) => r.take(markup));
       yield item.note;
     }
   }
@@ -187,6 +190,7 @@ void main() {
         r'\choose{n}{x}p^x': 'n choose x, p to the power x',
         r'\frac{a + b}{c}': 'the fraction a plus b, over c, end fraction',
         'pH = 7': 'pH equals 7',
+        'I′ = I_{cm} + Md^2': 'I prime equals I sub cm plus M d squared',
       };
       for (final MapEntry(key: math, value: words) in spoken.entries) {
         expect(speakMath(math), words, reason: math);

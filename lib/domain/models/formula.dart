@@ -208,6 +208,7 @@ class _Speaker {
     '∩': ' and ',
     '∥': ' parallel ',
     '⊥': ' perpendicular ',
+    '′': ' prime ',
     '∞': ' infinity ',
     '[': ' concentration of ',
     ']': ' ',

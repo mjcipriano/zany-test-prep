@@ -31,6 +31,8 @@ Future<void> _open(WidgetTester tester) async {
 
 Future<void> _pick(WidgetTester tester, String section) async {
   final chip = find.byKey(Key('reference-section-$section'));
+  // A sheet with one section has no chips.
+  if (chip.evaluate().isEmpty) return;
   await tester.ensureVisible(chip);
   await tester.pumpAndSettle();
   await tester.tap(chip);
@@ -135,7 +137,7 @@ void main() {
     });
 
     testWidgets('an exam that gives none has no button', (tester) async {
-      for (final exam in ['act', 'apush', 'apes']) {
+      for (final exam in ['act', 'apush', 'apcalcab']) {
         await pumpPhone(tester, store: a11yStore(examId: exam));
         expect(find.text('Reference sheet'), findsNothing, reason: exam);
         await openRoute(tester, '/lesson/${firstLessonId(tester)}');
@@ -235,7 +237,8 @@ void main() {
         ('sat', 'you can open a reference sheet in Math'),
         ('apchem', 'you can open a reference sheet.'),
         ('act', 'The ACT gives no formula sheet.'),
-        ('apes', 'This app has no copy of it yet'),
+        ('apes', 'you can open a reference sheet.'),
+        ('apcalcab', 'The AP Calculus AB Exam gives no formula sheet.'),
       ]) {
         await pumpPhone(tester, store: a11yStore(examId: exam));
         await openRoute(tester, '/test');
@@ -347,8 +350,21 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('keyboard answers are shown as they are typed', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpPhone(tester, store: a11yStore(examId: 'apes'));
+    await openRoute(tester, '/reference');
+    // The first is the subscript, drawn; the second is what to type.
+    expect(find.text('NO_3'), findsOneWidget);
+    expect(find.bySemanticsLabel('NO sub 3: type NO_3'), findsOneWidget);
+    expect(find.textContaining('only in Bluebook'), findsOneWidget);
+    handle.dispose();
+  });
+
   group('every section', () {
-    const exams = ['sat', 'apstats', 'apphysics1', 'apchem', 'apbio', 'apcsp'];
+    const exams = [
+      'sat', 'apstats', 'apphysics1', 'apchem', 'apbio', 'apes', 'apcsp', //
+    ];
 
     Future<void> each(
       WidgetTester tester,

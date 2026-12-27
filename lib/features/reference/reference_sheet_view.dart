@@ -341,6 +341,9 @@ class _SmallTable extends StatelessWidget {
   /// "30°, sin θ: one half"; a table of names and values needs no heading.
   String _cellLabel(List<String> row, int column) {
     String say(String text) => speakMath(text, prose: true);
+    if (item.typed && column == row.length - 1) {
+      return '${say(row.first)}: type ${row[column]}';
+    }
     final heading = item.headers.length > 2
         ? ', ${say(item.headers[column])}'
         : '';
@@ -359,6 +362,21 @@ class _SmallTable extends StatelessWidget {
         style: TextStyle(
           fontSize: 15,
           fontWeight: head ? FontWeight.w700 : null,
+        ),
+      ),
+    );
+    Widget typed(String text) => Padding(
+      padding: const EdgeInsets.fromLTRB(0, 7, 0, 7),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontFamily: AppTheme.codeFont,
+          fontFeatures: [
+            FontFeature.disable('liga'),
+            FontFeature.disable('calt'),
+          ],
+          fontSize: 14,
+          height: 1.35,
         ),
       ),
     );
@@ -384,7 +402,10 @@ class _SmallTable extends StatelessWidget {
                 if (i == 0)
                   ExcludeSemantics(child: cell(text))
                 else
-                  _spoken(_cellLabel(r, i), cell(text)),
+                  _spoken(
+                    _cellLabel(r, i),
+                    item.typed && i == r.length - 1 ? typed(text) : cell(text),
+                  ),
             ],
           ),
       ],

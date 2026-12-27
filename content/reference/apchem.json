@@ -2,16 +2,17 @@
  "schema_version": 1,
  "id": "apchem",
  "title": "Chemistry reference",
- "about": "The AP Chemistry Exam gives a periodic table and a list of equations and constants for both sections. The order and labels here are our own. Atomic masses are the IUPAC standard values.",
+ "about": "The AP Chemistry Exam gives a periodic table and these equations and constants for both sections. The order and labels here are our own.",
  "sections": [
   {
    "id": "elements",
    "title": "Periodic table",
-   "verified": false,
+   "verified": true,
    "sources": [
-    "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf",
+    "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-course-and-exam-description.pdf",
     "https://www.ciaaw.org/abridged-atomic-weights.htm"
    ],
+   "intro": "The exam’s table shows numbers, symbols and masses, but no names.",
    "items": [
     {
      "type": "elements",
@@ -27,7 +28,7 @@
       {"z": 9, "symbol": "F", "name": "Fluorine", "period": 2, "group": 17, "mass": "19.00"},
       {"z": 10, "symbol": "Ne", "name": "Neon", "period": 2, "group": 18, "mass": "20.18"},
       {"z": 11, "symbol": "Na", "name": "Sodium", "period": 3, "group": 1, "mass": "22.99"},
-      {"z": 12, "symbol": "Mg", "name": "Magnesium", "period": 3, "group": 2, "mass": "24.31"},
+      {"z": 12, "symbol": "Mg", "name": "Magnesium", "period": 3, "group": 2, "mass": "24.30"},
       {"z": 13, "symbol": "Al", "name": "Aluminum", "period": 3, "group": 13, "mass": "26.98"},
       {"z": 14, "symbol": "Si", "name": "Silicon", "period": 3, "group": 14, "mass": "28.09"},
       {"z": 15, "symbol": "P", "name": "Phosphorus", "period": 3, "group": 15, "mass": "30.97"},
@@ -78,7 +79,7 @@
       {"z": 60, "symbol": "Nd", "name": "Neodymium", "period": 6, "mass": "144.24"},
       {"z": 61, "symbol": "Pm", "name": "Promethium", "period": 6},
       {"z": 62, "symbol": "Sm", "name": "Samarium", "period": 6, "mass": "150.36"},
-      {"z": 63, "symbol": "Eu", "name": "Europium", "period": 6, "mass": "151.96"},
+      {"z": 63, "symbol": "Eu", "name": "Europium", "period": 6, "mass": "151.97"},
       {"z": 64, "symbol": "Gd", "name": "Gadolinium", "period": 6, "mass": "157.25"},
       {"z": 65, "symbol": "Tb", "name": "Terbium", "period": 6, "mass": "158.93"},
       {"z": 66, "symbol": "Dy", "name": "Dysprosium", "period": 6, "mass": "162.50"},
@@ -141,24 +142,219 @@
   {
    "id": "atoms",
    "title": "Atoms and light",
-   "verified": false,
-   "sources": [
-    "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap24-frq-chemistry.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/chemistry-equations-sheet-2020.pdf"
-   ],
+   "verified": true,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf"],
    "items": [
     {"type": "formula", "label": "Energy of a photon", "lines": [{"math": "E = hν"}]},
     {"type": "formula", "label": "Speed of light", "lines": [{"math": "c = λν"}]},
-    {"type": "formula", "label": "Force between two charges", "lines": [{"math": "F \\propto \\frac{q_1q_2}{r^2}"}]},
+    {
+     "type": "formula",
+     "label": "Force between two charges",
+     "lines": [{"math": "F_{coulombic} \\propto \\frac{q_1q_2}{r^2}"}]
+    },
     {
      "type": "table",
      "headers": ["Constant", "Value"],
      "rows": [
       ["Planck’s constant, h", "6.626 × 10^{−34} J·s"],
       ["Speed of light, c", "2.998 × 10^8 m/s"],
-      ["Avogadro’s number", "6.022 × 10^{23} mol^{−1}"],
-      ["Charge of an electron, e", "−1.602 × 10^{−19} coulomb"]
+      ["Avogadro’s number", "6.022 × 10^{23} mol^{−1}"]
+     ]
+    },
+    {
+     "type": "symbols",
+     "rows": [["E", "energy"], ["ν", "frequency"], ["λ", "wavelength"], ["F", "force"], ["q", "charge"], ["r", "separation"]]
+    }
+   ]
+  },
+  {
+   "id": "gases",
+   "title": "Gases and solutions",
+   "verified": true,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf"],
+   "items": [
+    {
+     "type": "formula",
+     "label": "The same gas before and after",
+     "lines": [{"math": "\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}"}]
+    },
+    {"type": "formula", "label": "Ideal gas law", "lines": [{"math": "PV = nRT"}]},
+    {
+     "type": "formula",
+     "label": "Partial pressure",
+     "lines": [{"math": "P_A = P_{total} × X_A"}, {"math": "X_A = \\frac{moles A}{total moles}", "name": "where"}]
+    },
+    {"type": "formula", "label": "Total pressure", "lines": [{"math": "P_{total} = P_A + P_B + P_C + ..."}]},
+    {
+     "type": "formula",
+     "label": "Moles from mass",
+     "lines": [{"math": "n = \\frac{m}{M}"}],
+     "note": "Here M is molar mass. The exam prints it in bold to tell it from molarity."
+    },
+    {"type": "formula", "label": "Density", "lines": [{"math": "D = \\frac{m}{V}"}]},
+    {"type": "formula", "label": "Kinetic energy of a particle", "lines": [{"math": "KE = \\frac{1}{2}mv^2"}]},
+    {"type": "formula", "label": "Molarity", "lines": [{"math": "M = \\frac{n_{solute}}{L_{solution}}"}]},
+    {"type": "formula", "label": "Beer-Lambert law", "lines": [{"math": "A = εbc"}]},
+    {
+     "type": "table",
+     "headers": ["Constant", "Value"],
+     "rows": [
+      ["Gas constant, R", "8.314 J/(mol·K)"],
+      ["R with liters and atm", "0.08206 L·atm/(mol·K)"],
+      ["Standard conditions (STP)", "273.15 K and 1.0 atm"],
+      ["Ideal gas at STP", "22.4 L/mol"]
+     ]
+    },
+    {
+     "type": "symbols",
+     "rows": [
+      ["P", "pressure"],
+      ["V", "volume"],
+      ["T", "temperature"],
+      ["n", "number of moles"],
+      ["X", "mole fraction"],
+      ["m", "mass"],
+      ["v", "velocity"],
+      ["A", "absorbance"],
+      ["ε", "molar absorptivity"],
+      ["b", "path length"],
+      ["c", "concentration"]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinetics",
+   "title": "Reaction rates",
+   "verified": true,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf"],
+   "items": [
+    {"type": "formula", "label": "Zero order", "lines": [{"math": "[A]_t − [A]_0 = −kt"}]},
+    {"type": "formula", "label": "First order", "lines": [{"math": "ln[A]_t − ln[A]_0 = −kt"}]},
+    {"type": "formula", "label": "Second order", "lines": [{"math": "\\frac{1}{[A]_t} − \\frac{1}{[A]_0} = kt"}]},
+    {"type": "formula", "label": "Half-life, first order", "lines": [{"math": "t_{1/2} = \\frac{0.693}{k}"}]},
+    {
+     "type": "symbols",
+     "rows": [
+      ["k", "rate constant"],
+      ["t", "time"],
+      ["t_{1/2}", "half-life"],
+      ["[A]_t", "concentration at time t"],
+      ["[A]_0", "concentration at the start"]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equilibrium",
+   "title": "Equilibrium",
+   "verified": true,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf"],
+   "items": [
+    {
+     "type": "formula",
+     "label": "Concentrations: aA + bB forms cC + dD",
+     "lines": [{"math": "K_c = \\frac{[C]^c[D]^d}{[A]^a[B]^b}"}]
+    },
+    {"type": "formula", "label": "Gas pressures", "lines": [{"math": "K_p = \\frac{(P_C)^c(P_D)^d}{(P_A)^a(P_B)^b}"}]},
+    {
+     "type": "formula",
+     "label": "Water at 25°C",
+     "lines": [{"math": "K_w = [H_3O^+][OH^−] = 1.0 × 10^{−14}"}, {"math": "pK_w = 14 = pH + pOH"}]
+    },
+    {"type": "formula", "label": "pH and pOH", "lines": [{"math": "pH = −log[H_3O^+]"}, {"math": "pOH = −log[OH^−]"}]},
+    {
+     "type": "formula",
+     "label": "Weak acid",
+     "lines": [{"math": "K_a = \\frac{[H_3O^+][A^−]}{[HA]}"}, {"math": "pK_a = −log K_a"}]
+    },
+    {
+     "type": "formula",
+     "label": "Weak base",
+     "lines": [{"math": "K_b = \\frac{[OH^−][HB^+]}{[B]}"}, {"math": "pK_b = −log K_b"}]
+    },
+    {
+     "type": "formula",
+     "label": "An acid and its conjugate base",
+     "lines": [{"math": "K_w = K_a × K_b"}, {"math": "pK_w = pK_a + pK_b"}]
+    },
+    {"type": "formula", "label": "Buffer", "lines": [{"math": "pH = pK_a + log \\frac{[A^−]}{[HA]}"}]}
+   ]
+  },
+  {
+   "id": "thermo",
+   "title": "Heat and electricity",
+   "verified": true,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf"],
+   "items": [
+    {"type": "formula", "label": "Heating or cooling", "lines": [{"math": "q = mcΔT"}]},
+    {
+     "type": "formula",
+     "label": "Enthalpy of a reaction",
+     "lines": [{"math": "ΔH° = ΣΔH_f°_{products} − ΣΔH_f°_{reactants}"}]
+    },
+    {
+     "type": "formula",
+     "label": "Entropy of a reaction",
+     "lines": [{"math": "ΔS° = ΣS°_{products} − ΣS°_{reactants}"}]
+    },
+    {
+     "type": "formula",
+     "label": "Free energy of a reaction",
+     "lines": [{"math": "ΔG° = ΣΔG_f°_{products} − ΣΔG_f°_{reactants}"}]
+    },
+    {
+     "type": "formula",
+     "label": "Free energy, three more ways",
+     "lines": [{"math": "ΔG° = ΔH° − TΔS°"}, {"math": "ΔG° = −RT ln K"}, {"math": "ΔG° = −nFE°"}]
+    },
+    {"type": "formula", "label": "Current", "lines": [{"math": "I = \\frac{q}{t}"}]},
+    {
+     "type": "formula",
+     "label": "Cell potential away from standard conditions",
+     "lines": [{"math": "E_{cell} = E°_{cell} − \\frac{RT}{nF} ln Q"}]
+    },
+    {
+     "type": "table",
+     "headers": ["Constant", "Value"],
+     "rows": [["Faraday’s constant, F", "96,485 coulombs per mole of electrons"]]
+    },
+    {
+     "type": "symbols",
+     "rows": [
+      ["q", "heat; in I = q/t, charge in coulombs"],
+      ["m", "mass"],
+      ["c", "specific heat capacity"],
+      ["T", "temperature"],
+      ["H°", "standard enthalpy"],
+      ["S°", "standard entropy"],
+      ["G°", "standard Gibbs free energy"],
+      ["R", "gas constant"],
+      ["K", "equilibrium constant"],
+      ["n", "moles of electrons"],
+      ["E°", "standard potential"],
+      ["I", "current in amperes"],
+      ["t", "time in seconds"],
+      ["Q", "reaction quotient"]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "title": "Units",
+   "verified": true,
+   "sources": ["https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf"],
+   "items": [
+    {
+     "type": "table",
+     "headers": ["Conversion", "Equals"],
+     "rows": [
+      ["1 hertz", "1 s^{−1}"],
+      ["1 atm", "760 mm Hg = 760 torr"],
+      ["Kelvins", "°C + 273.15"],
+      ["1 volt", "1 joule per coulomb"],
+      ["1 ampere", "1 coulomb per second"]
      ]
     },
     {
@@ -177,160 +373,25 @@
      "caption": "Metric prefixes"
     },
     {
-     "type": "symbols",
-     "rows": [["E", "energy"], ["ν", "frequency"], ["λ", "wavelength"], ["q", "charge"], ["r", "distance between charges"]]
-    }
-   ]
-  },
-  {
-   "id": "gases",
-   "title": "Gases and solutions",
-   "verified": false,
-   "sources": [
-    "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap24-frq-chemistry.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/chemistry-equations-sheet-2020.pdf"
-   ],
-   "items": [
-    {"type": "formula", "label": "Ideal gas law", "lines": [{"math": "PV = nRT"}]},
-    {
-     "type": "formula",
-     "label": "Partial pressure",
-     "lines": [{"math": "P_A = P_{total} × X_A"}, {"math": "\\frac{moles of A}{total moles}", "name": "X_A is"}]
-    },
-    {"type": "formula", "label": "Total pressure", "lines": [{"math": "P_{total} = P_A + P_B + P_C + ..."}]},
-    {"type": "formula", "label": "Density", "lines": [{"math": "D = \\frac{m}{V}"}]},
-    {"type": "formula", "label": "Kinetic energy of a particle", "lines": [{"math": "KE = \\frac{1}{2}mv^2"}]},
-    {"type": "formula", "label": "Molarity", "lines": [{"math": "M = \\frac{moles of solute}{liters of solution}"}]},
-    {"type": "formula", "label": "Beer-Lambert law", "lines": [{"math": "A = εbc"}]},
-    {
      "type": "table",
-     "headers": ["Constant", "Value"],
+     "headers": ["Unit", "Symbol"],
      "rows": [
-      ["Gas constant, R", "8.314 J/(mol·K)"],
-      ["R with liters and atm", "0.08206 L·atm/(mol·K)"],
-      ["Standard conditions (STP)", "273.15 K and 1.0 atm"],
-      ["One mole of ideal gas at STP", "22.4 L"],
-      ["1 atm", "760 torr"]
-     ]
-    },
-    {
-     "type": "symbols",
-     "rows": [
-      ["P", "pressure"],
-      ["V", "volume"],
-      ["n", "number of moles"],
-      ["T", "temperature in kelvins"],
-      ["A", "absorbance"],
-      ["ε", "molar absorptivity"],
-      ["b", "path length"],
-      ["c", "concentration"]
-     ]
-    }
-   ]
-  },
-  {
-   "id": "kinetics",
-   "title": "Reaction rates",
-   "verified": false,
-   "sources": [
-    "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap24-frq-chemistry.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/chemistry-equations-sheet-2020.pdf"
-   ],
-   "items": [
-    {"type": "formula", "label": "Zero order", "lines": [{"math": "[A]_t − [A]_0 = −kt"}]},
-    {"type": "formula", "label": "First order", "lines": [{"math": "ln[A]_t − ln[A]_0 = −kt"}]},
-    {"type": "formula", "label": "Second order", "lines": [{"math": "\\frac{1}{[A]_t} − \\frac{1}{[A]_0} = kt"}]},
-    {"type": "formula", "label": "Half-life, first order", "lines": [{"math": "t_{1/2} = \\frac{0.693}{k}"}]},
-    {
-     "type": "symbols",
-     "rows": [
-      ["k", "rate constant"],
-      ["t", "time"],
-      ["[A]_t", "concentration at time t"],
-      ["[A]_0", "concentration at the start"]
-     ]
-    }
-   ]
-  },
-  {
-   "id": "equilibrium",
-   "title": "Equilibrium",
-   "verified": false,
-   "sources": [
-    "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap24-frq-chemistry.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/chemistry-equations-sheet-2020.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-course-and-exam-description.pdf"
-   ],
-   "items": [
-    {
-     "type": "formula",
-     "label": "Concentrations: aA + bB forms cC + dD",
-     "lines": [{"math": "K_c = \\frac{[C]^c[D]^d}{[A]^a[B]^b}"}]
-    },
-    {"type": "formula", "label": "Gas pressures", "lines": [{"math": "K_p = \\frac{(P_C)^c(P_D)^d}{(P_A)^a(P_B)^b}"}]},
-    {"type": "formula", "label": "Weak acid", "lines": [{"math": "K_a = \\frac{[H_3O^+][A^−]}{[HA]}"}]},
-    {"type": "formula", "label": "Weak base", "lines": [{"math": "K_b = \\frac{[OH^−][HB^+]}{[B]}"}]},
-    {
-     "type": "formula",
-     "label": "Water at 25°C",
-     "lines": [{"math": "K_w = [H_3O^+][OH^−] = 1.0 × 10^{−14}"}, {"math": "K_w = K_a × K_b"}]
-    },
-    {
-     "type": "formula",
-     "label": "pH and pOH",
-     "lines": [{"math": "pH = −log[H_3O^+]"}, {"math": "pOH = −log[OH^−]"}, {"math": "14 = pH + pOH"}]
-    },
-    {
-     "type": "formula",
-     "label": "Acid and base strength",
-     "lines": [{"math": "pK_a = −log K_a"}, {"math": "pK_b = −log K_b"}, {"math": "pK_w = pK_a + pK_b"}]
-    },
-    {"type": "formula", "label": "Buffer", "lines": [{"math": "pH = pK_a + log \\frac{[A^−]}{[HA]}"}]}
-   ]
-  },
-  {
-   "id": "thermo",
-   "title": "Heat and electricity",
-   "verified": false,
-   "sources": [
-    "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-equations-sheet.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap24-frq-chemistry.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/chemistry-equations-sheet-2020.pdf",
-    "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-course-and-exam-description.pdf"
-   ],
-   "items": [
-    {"type": "formula", "label": "Heating or cooling", "lines": [{"math": "q = mcΔT"}]},
-    {"type": "formula", "label": "Entropy change", "lines": [{"math": "ΔS° = ΣS°_{products} − ΣS°_{reactants}"}]},
-    {
-     "type": "formula",
-     "label": "Enthalpy change",
-     "lines": [{"math": "ΔH° = ΣΔH_f°_{products} − ΣΔH_f°_{reactants}"}]
-    },
-    {
-     "type": "formula",
-     "label": "Free energy change",
-     "lines": [{"math": "ΔG° = ΔH° − TΔS°"}, {"math": "ΔG° = −RT ln K"}, {"math": "ΔG° = −nFE°"}]
-    },
-    {"type": "formula", "label": "Current", "lines": [{"math": "I = \\frac{q}{t}"}]},
-    {"type": "formula", "label": "Nernst equation", "lines": [{"math": "E_{cell} = E°_{cell} − \\frac{RT}{nF} ln Q"}]},
-    {
-     "type": "table",
-     "headers": ["Constant", "Value"],
-     "rows": [["Faraday’s constant, F", "96,485 coulombs per mole of electrons"]]
-    },
-    {
-     "type": "symbols",
-     "rows": [
-      ["q", "heat; in I = q/t, charge"],
-      ["m", "mass"],
-      ["c", "specific heat capacity"],
-      ["n", "moles of electrons"],
-      ["Q", "reaction quotient"],
-      ["E°", "standard potential"]
-     ]
+      ["gram", "g"],
+      ["mole", "mol"],
+      ["liter", "L"],
+      ["meter", "m"],
+      ["second", "s"],
+      ["hertz", "Hz"],
+      ["atmosphere", "atm"],
+      ["millimeter of mercury", "mm Hg"],
+      ["degree Celsius", "°C"],
+      ["kelvin", "K"],
+      ["joule", "J"],
+      ["volt", "V"],
+      ["coulomb", "C"],
+      ["ampere", "A"]
+     ],
+     "caption": "Unit symbols"
     }
    ]
   }

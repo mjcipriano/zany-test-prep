@@ -9,6 +9,10 @@ weights 2021 (abridged value where the standard one is a range), rounded to two 
 hydrogen to three and lead to one. Read from the tables of two Python packages,
 ``periodictable`` 2.1.0 (which quotes ciaaw.org) and ``mendeleev`` 1.4.0; the two agree
 on every element. The 2024 revisions (Gd, Lu, Zr) do not change the second decimal place.
+
+All 118 were compared with the table students get (AP Chemistry Course and Exam Description,
+Appendix 1). It prints Mg 24.30 (IUPAC 24.305) and Eu 151.97 (IUPAC 151.964); those two are given
+here as printed there, so that a sum worked with this table comes out as it does on the exam.
 """
 ELEMENTS = """
 1 H Hydrogen 1 1 1.008
@@ -22,7 +26,7 @@ ELEMENTS = """
 9 F Fluorine 2 17 19.00
 10 Ne Neon 2 18 20.18
 11 Na Sodium 3 1 22.99
-12 Mg Magnesium 3 2 24.31
+12 Mg Magnesium 3 2 24.30
 13 Al Aluminum 3 13 26.98
 14 Si Silicon 3 14 28.09
 15 P Phosphorus 3 15 30.97
@@ -73,7 +77,7 @@ ELEMENTS = """
 60 Nd Neodymium 6 - 144.24
 61 Pm Promethium 6 - -
 62 Sm Samarium 6 - 150.36
-63 Eu Europium 6 - 151.96
+63 Eu Europium 6 - 151.97
 64 Gd Gadolinium 6 - 157.25
 65 Tb Terbium 6 - 158.93
 66 Dy Dysprosium 6 - 162.50

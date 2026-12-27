@@ -1,9 +1,9 @@
 """The reference sheets: every exam accounted for, every table worked out again.
 
-``ALLOW_UNVERIFIED`` is the one switch that lets the sheets sit in the repository while
-some of their rows have not been read against the exam owner's own pages. Set it to False
-(and set ``verified`` in ``reference_sheets.py``) before a release: ``test_all_verified``
-then fails on anything that is still open. See docs/fact-checks/v320-refsheets.md.
+Every section was read against the exam owner's own page (docs/fact-checks/v320-refsheets.md).
+``ALLOW_UNVERIFIED`` is the one switch that lets a sheet sit in the repository while that is
+still to be done; it must be False for a release, and ``test_all_verified`` then fails on
+anything marked ``verified=False`` in ``reference_sheets.py``.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import make_reference  # noqa: E402  (helpers puts tools/ on the path)
 from content_gen import reference_sheets, reference_tables as tables
 from jsonschema import Draft7Validator
 
-ALLOW_UNVERIFIED = True
+ALLOW_UNVERIFIED = False
 
 FOLDER = ROOT / "content" / "reference"
 DOCS = {p.stem: json.loads(p.read_text()) for p in FOLDER.glob("*.json")}
@@ -27,8 +27,6 @@ INDEX = DOCS["index"]["exams"]
 SHEETS = {k: v for k, v in DOCS.items() if k != "index"}
 
 GIVEN = {"sat", "psat", "psat89", "apstats", "apphysics1", "apchem", "apbio", "apes", "apcsp"}
-# The exam gives one, but what is on it has not been read, so there is no sheet yet.
-NOT_BUILT = {"apes"}
 
 
 def items(sheet_id: str, kind: str):
@@ -120,7 +118,7 @@ class Exams(unittest.TestCase):
 
     def test_who_gives_a_sheet(self):
         self.assertEqual({e for e, i in INDEX.items() if i["gives"]}, GIVEN)
-        self.assertEqual({e for e, i in INDEX.items() if "sheet" in i}, GIVEN - NOT_BUILT)
+        self.assertEqual({e for e, i in INDEX.items() if "sheet" in i}, GIVEN)
 
     def test_sheets_and_exams_match(self):
         self.assertEqual({i["sheet"] for i in INDEX.values() if "sheet" in i}, set(SHEETS))
@@ -129,7 +127,12 @@ class Exams(unittest.TestCase):
         """An exam without a sheet to open that a student could expect one from says so."""
         for exam in ("act", "apprecalc", "apcalcab", "apcalcbc", "apmacro", "apmicro"):
             self.assertIn("gives no formula sheet", INDEX[exam]["note"])
-        self.assertIn("This app has no copy", INDEX["apes"]["note"])
+
+    def test_environmental_science_does_not_overstate(self):
+        """College Board does not post this sheet, so ours says where its rows come from."""
+        about = SHEETS["apes"]["about"]
+        for words in ("only in Bluebook", "does not post a copy", "the 2025 exam"):
+            self.assertIn(words, about)
 
     def test_domains_exist(self):
         for exam, info in INDEX.items():
@@ -141,7 +144,6 @@ class Exams(unittest.TestCase):
         """Nothing that was not read on the exam owner's page may ship."""
         unread = [f"index: {e}" for e, i in INDEX.items() if not i["verified"]]
         unread += [f"{s['id']}: {x['id']}" for s in SHEETS.values() for x in s["sections"] if not x["verified"]]
-        unread += [f"{e}: no sheet" for e in sorted(NOT_BUILT)]
         if ALLOW_UNVERIFIED:
             self.assertTrue(unread, "everything is verified: set ALLOW_UNVERIFIED to False")
             self.skipTest(f"{len(unread)} parts still rest on search results")
@@ -209,8 +211,8 @@ class Tables(unittest.TestCase):
         for row in g["rows"]:
             df = int(row["h"])
             for p, shown in zip(g["columns"], row["v"]):
-                x = float(shown)
-                step = (chi_square_left(x + 0.005, df) - chi_square_left(x - 0.005, df)) / 2
+                x, half = float(shown), 0.5 * 10 ** -len(shown.split(".")[1])
+                step = (chi_square_left(x + half, df) - chi_square_left(x - half, df)) / 2
                 self.assertAlmostEqual(1 - chi_square_left(x, df), float(p), delta=step * 1.02 + 1e-9,
                                        msg=(row["h"], p))
 
@@ -226,6 +228,14 @@ class Tables(unittest.TestCase):
         self.assertAlmostEqual(tables.chi_value(0.05, 29), 42.557, places=3)
         self.assertAlmostEqual(tables.chi_value(0.025, 99), 128.422, places=3)
         self.assertAlmostEqual(tables.chi_value(0.975, 99), 73.361, places=3)
+
+    def test_four_places_where_the_printed_tables_differ(self):
+        """All 1,564 cells were compared with Tables A to C of the AP Statistics sheet (2026). The
+        rest are the same; in these four the printed last digit is not the nearest one."""
+        t = {r["h"]: dict(zip(grid("t")["columns"], r["v"])) for r in grid("t")["rows"]}
+        chi = {r["h"]: dict(zip(grid("chi")["columns"], r["v"])) for r in grid("chi")["rows"]}
+        ours = (t["18"][".001"], t["∞"][".20"], t["∞"][".001"], chi["5"][".001"])
+        self.assertEqual(ours, ("3.610", ".842", "3.090", "20.52"))  # printed 3.611 .841 3.091 20.51
 
     def test_biology_uses_the_same_values(self):
         g = grid("chi")
@@ -269,12 +279,12 @@ class Facts(unittest.TestCase):
         r, r_atm = constant("apchem", "Gas constant, R"), constant("apchem", "R with liters")
         self.assertAlmostEqual(r / r_atm, 101.325, delta=0.02)  # 1 L·atm in joules
         self.assertAlmostEqual(r_atm * constant("apchem", "Standard conditions"),
-                               constant("apchem", "One mole of ideal gas"), delta=0.05)
-        charge = constant("apchem", "Charge of an electron")
-        self.assertAlmostEqual(-charge * constant("apchem", "Avogadro"),
-                               constant("apchem", "Faraday"), delta=20)
-        # h·c in eV·nm is 1240, the usual check on both.
-        hc = constant("apchem", "Planck") * constant("apchem", "Speed of light") / -charge * 1e9
+                               constant("apchem", "Ideal gas at STP"), delta=0.05)
+        # Faraday's constant over Avogadro's number is the charge of an electron, and h·c in eV·nm
+        # is 1240: a slip in any of the four would show.
+        charge = constant("apchem", "Faraday") / constant("apchem", "Avogadro")
+        self.assertAlmostEqual(charge * 1e19, 1.602, delta=0.001)
+        hc = constant("apchem", "Planck") * constant("apchem", "Speed of light") / charge * 1e9
         self.assertAlmostEqual(hc, 1240, delta=1)
 
     def test_half_life_constant(self):
@@ -283,7 +293,7 @@ class Facts(unittest.TestCase):
 
     def test_biology_gas_constant(self):
         rows = [r for _, i in items("apbio", "symbols") for r in i["rows"]]
-        shown = float(next(m for s, m in rows if s == "R").split()[0])
+        shown = float(re.search(r"[\d.]+", next(m for s, m in rows if s == "R")).group())
         self.assertAlmostEqual(shown, constant("apchem", "Gas constant, R") / 100, delta=0.0001)
 
 
@@ -310,10 +320,12 @@ class Elements(unittest.TestCase):
         self.assertEqual(len(places), len(set(places)))
 
     def test_masses(self):
-        """Values of the CIAAW abridged table (ciaaw.org), rounded as the sheet rounds."""
+        """Values of the CIAAW abridged table (ciaaw.org), rounded; Mg and Eu as the table in the
+        AP Chemistry course description prints them. All 118 cells were compared with it."""
         mass = {e["symbol"]: e.get("mass") for e in self.all}
         for symbol, shown in {"H": "1.008", "Li": "6.94", "B": "10.81", "Cl": "35.45", "Zr": "91.22",
-                              "Pb": "207.2", "Gd": "157.25", "C": "12.01", "O": "16.00", "Fe": "55.85"}.items():
+                              "Pb": "207.2", "Gd": "157.25", "C": "12.01", "O": "16.00", "Fe": "55.85",
+                              "Mg": "24.30", "Eu": "151.97"}.items():
             self.assertEqual(mass[symbol], shown)
         with_mass = [e for e in self.all if "mass" in e]
         # 84 elements have a standard atomic weight: all to Bi but Tc and Pm, and Th, Pa, U.
@@ -343,6 +355,9 @@ class Text(unittest.TestCase):
     def strings(self, value):
         if isinstance(value, str):
             yield value
+        elif isinstance(value, dict) and value.get("typed"):  # keyboard text is not markup
+            yield from self.strings({k: v for k, v in value.items() if k not in ("typed", "rows")})
+            yield from (row[0] for row in value["rows"])
         elif isinstance(value, dict):
             for k, v in value.items():
                 if k not in ("sources", "source"):
@@ -373,6 +388,36 @@ class Text(unittest.TestCase):
                 self.assertLessEqual(set(re.findall(r"\\[a-z]+", text)), commands, (name, text))
                 self.assertEqual(text.count("{"), text.count("}"), (name, text))
                 self.assertNotRegex(text, r"[²³₀₁₂]|(?<![\w°])-\d", (name, text))
+
+
+class Typing(unittest.TestCase):
+    """Keyboard answers use only what a keyboard has, and say the same as the written form."""
+
+    def rows(self):
+        for name in ("apstats", "apes"):
+            for _, t in items(name, "table"):
+                if t.get("typed"):
+                    yield from t["rows"]
+
+    def test_plain_keys(self):
+        rows = list(self.rows())
+        self.assertGreater(len(rows), 20)
+        for _, keys in rows:
+            self.assertTrue(keys.isascii(), keys)
+
+    def test_typed_math_has_the_same_value(self):
+        typed = {written: keys for written, keys in self.rows()}
+
+        def value(keys: str) -> float:
+            keys = keys.split(" or ")[0].replace(" x ", " * ").replace("^", "**").replace("sqrt", "math.sqrt")
+            self.assertRegex(keys, r"^[\d. ()*/+a-z-]+$")
+            return eval(keys, {"math": math})  # noqa: S307 (our own strings, checked above)
+        self.assertAlmostEqual(value(typed["\\paren{\\frac{2}{3}}^4"]), 16 / 81)
+        self.assertAlmostEqual(value(typed["\\frac{8}{\\sqrt{50}}"]), 8 / 50 ** 0.5)
+        self.assertAlmostEqual(value(typed["0.6^{5 − 1}(0.4)"]), 0.6 ** 4 * 0.4)
+        self.assertAlmostEqual(value(typed["\\frac{8 + 4}{9 − 6}"]), 4)
+        self.assertAlmostEqual(value(typed["\\frac{21}{4}"]), 5.25)
+        self.assertAlmostEqual(value(typed["6 × 3"]), 18)
 
 
 class Pseudocode(unittest.TestCase):
