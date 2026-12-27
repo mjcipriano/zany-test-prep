@@ -35,6 +35,13 @@ class WorkflowTests(unittest.TestCase):
                                 failed = f"steps.{step.get('id')}.outcome == 'failure'"
                                 self.assertTrue(any(s.get("if") == failed and "exit 1" in s["run"] for s in steps))
 
+    def test_the_emulator_runs_every_device_test(self):
+        # Up to v3.19.0 it named one file, and app_test.dart was never run anywhere.
+        jobs = yaml.safe_load((ROOT / ".github" / "workflows" / "device-smoke.yml").read_text())["jobs"]
+        scripts = [s["with"]["script"] for s in jobs["emulator"]["steps"] if "script" in s.get("with", {})]
+        self.assertEqual(scripts, ["bash tools/dev/device_tests.sh"])
+        self.assertIn("integration_test/*_test.dart", (ROOT / "tools" / "dev" / "device_tests.sh").read_text())
+
     def test_a_release_waits_for_the_checks(self):
         jobs = yaml.safe_load((ROOT / ".github" / "workflows" / "release.yml").read_text())["jobs"]
         self.assertEqual(jobs["checks"]["uses"], "./.github/workflows/ci.yml")
