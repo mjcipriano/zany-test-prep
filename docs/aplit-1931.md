@@ -19,7 +19,7 @@ and Stevens have one each), and texts are cut by script from a named file (`tool
 | 5 | E. E. Cummings, *ViVa* | Short poems that depend on where the line breaks | Horace Liveright, New York, 1931. A seller's listing puts "somewhere i have never travelled,gladly beyond" in this book; confirm it in the 1931 pages. Later editions reset the spacing | Project Gutenberg, perhaps. Needs a look on a phone: the spacing is the poem |
 | 6 | Lynn Riggs, *Green Grow the Lilacs* | A Cherokee playwright, and the play behind *Oklahoma!*. Good for idiom and setting | Samuel French, New York, 1931 (the book carries 1930 and 1931 dates) | The New York Public Library lists a copy in its digital collections; no transcription found |
 | 7 | Langston Hughes, "The Negro Mother" | A speaker who answers "Mother to Son", already in the course: a natural pair for comparison | *The Negro Mother and Other Dramatic Recitations*, Golden Stair Press, New York, 1931. *Dear Lovely Death* (Troutbeck Press, 1931) is the other book of that year | Standard Ebooks has a Hughes poetry collection and may extend it |
-| 8 | Wallace Stevens, poems added to *Harmonium* in 1931 | "The Death of a Soldier" is twelve short lines with a whole argument in them | *Harmonium*, second edition, Knopf, 1931: fourteen poems added, three dropped. Some of the fourteen were printed earlier in magazines and may be free already | Project Gutenberg 78743 is *Harmonium*; find out which edition |
+| 8 | Wallace Stevens, poems added to *Harmonium* in 1931 | "The Death of a Soldier" is twelve short lines with a whole argument in them | *Harmonium*, second edition, Knopf, 1931: fourteen poems added, three dropped. Some of the fourteen were printed earlier in magazines and may be free already | Not online yet as far as we found. Project Gutenberg 78743 is the first edition, 1923 (see below) |
 
 ## Not first choices
 
@@ -33,6 +33,15 @@ and Stevens have one each), and texts are cut by script from a named file (`tool
 O'Neill's *Beyond the Horizon* and *Anna Christie* are free now and in the GITenberg repositories, if another play is
 wanted before January.
 
+## Free already, for a later round
+
+Read on gutenberg.org on 27 December 2026:
+
+- **Wallace Stevens, *Harmonium* (1923): there.** Ebook 78743, released in May 2026, made from the first edition (Knopf, September
+  1923: "The Silver Plough-Boy", which the second edition dropped, is in it, and "The Death of a Soldier" is not). It has the
+  eight-part "Sunday Morning"; the course uses parts I and II of the five-part text of 1915.
+- **Marianne Moore, *Observations* (1924): not there.** A search for Moore finds only *Poems* (1921), ebook 62833, which the course uses.
+
 ## In January, for each text
 
 1. Check the date and the imprint against a catalog record or the title page, not against a later collection.
@@ -42,7 +51,7 @@ wanted before January.
    rule is the United States rule; say so if the app is offered elsewhere.
 4. Change `PUBLIC_DOMAIN_THROUGH` to 1931 in the new text module, "first published in 1930 or earlier" in the course
    introduction (`tools/content_gen/ap_exams2.py`) and in `docs/question-rules.md`, and the year in the tests.
-5. Add the new sets at the end of `lit_reading4.SETS`, so that `text-43` to `text-60` keep their ids.
+5. Add the new sets at the end of `lit_reading4.py`, so that `text-43` to `text-61` keep their ids.
 6. If the new texts are good, retire one or two of the five written for the app rather than keeping both.
 
 ## Sources (all by web search, 27 December 2026)

@@ -36,7 +36,7 @@ read; where a detail could not be confirmed the entry says so. The rule is for
 the United States only: several of these authors died after 1955, so their work
 is still protected in countries that count 70 years from the author's death.
 
-Third batch (lit_texts3.py, 13 texts, December 2026). FILES3 names each file at the
+Third batch (lit_texts3.py, 14 texts, December 2026). FILES3 names each file at the
 commit it was read at; `python3 extract_lit_texts.py --third` downloads what is missing
 into the folder it runs in and writes lit_texts3.py alone. The rule is the same (first
 published in 1930 or earlier) and so are the changes made to a text, with two additions:
@@ -362,6 +362,7 @@ FILES3 = {
     'joan.xhtml': _at('standardebooks/george-bernard-shaw_saint-joan', 'd0bcf9cff55bd709b780cecdfb35179575b1b52e', 'src/epub/text/scene-5.xhtml'),
     'gulliver.xhtml': _at('standardebooks/jonathan-swift_gullivers-travels', 'be4a1b631da29fda52c10348361f8916cf623d32',
                           'src/epub/text/chapter-2-7.xhtml'),
+    'squatter.txt': _at('GITenberg/The-Squatter-and-the-Don_35538', '399aa6b9f1dc5d0c3cfe829eb6a864d0eb598f91', '35538-0.txt'),
 }
 
 def single_quoted(t):
@@ -437,6 +438,10 @@ def third_batch():
         'Hogarth Press, London, 5 May 1927, and Harcourt, Brace, New York, 1927',
         'https://en.wikipedia.org/wiki/To_the_Lighthouse', 'lighthouse.xhtml',
         prose('lighthouse.xhtml', 'But what have I done with my life?', 'remind herself to move the tree.'))
+    new('snow', 'María Amparo Ruiz de Burton', 'The Squatter and the Don', 1885,
+        'San Francisco, 1885, as by “C. Loyal”; chapter XXXI, “A Snow Storm”',
+        'https://en.wikipedia.org/wiki/The_Squatter_and_the_Don', 'squatter.txt',
+        prose('squatter.txt', 'About midnight Don Mariano awoke, startled', 'hand-to-hand fight was raging.', end_at='hand-to-hand fight was raging.'))
     write_new('LIT_TEXTS3_OUT', 'lit_texts3.py', '"""More public-domain texts for AP English Literature (third batch).\n\n'
               'Written by tools/audit/extract_lit_texts.py --third from Project Gutenberg editions (GITenberg mirrors)\n'
               'and Standard Ebooks transcriptions, so the wording is the source\'s; only line wrapping,\n'

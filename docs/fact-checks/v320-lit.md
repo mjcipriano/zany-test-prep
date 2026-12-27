@@ -1,7 +1,7 @@
 # AP English Literature: the third list of texts (December 2026)
 
-Eighteen texts, 216 questions: `lit_texts3.py` (13, public domain), `lit_original.py` (5, written for the app),
-`lit_reading3.py` (poems) and `lit_reading4.py` (prose and drama). Sets `lit-43` to `lit-60`.
+Nineteen texts, 228 questions: `lit_texts3.py` (14, public domain), `lit_original.py` (5, written for the app),
+`lit_reading3.py` (poems) and `lit_reading4.py` (prose and drama). Sets `lit-43` to `lit-61`.
 
 ## How this was checked
 
@@ -13,7 +13,7 @@ Eighteen texts, 216 questions: `lit_texts3.py` (13, public domain), `lit_origina
 - Rule: first published in 1930 or earlier is free in the United States in 2026 (sources in
   `dec16-lit-texts.md`, section 2). United States only.
 
-## The thirteen public-domain texts
+## The fourteen public-domain texts
 
 | Set | Text | Shown as | First publication | Checked at | File |
 |---|---|---|---|---|---|
@@ -30,9 +30,10 @@ Eighteen texts, 216 questions: `lit_texts3.py` (13, public domain), `lit_origina
 | 57 | Jonathan Swift, *Gulliver's Travels*, II.7 | 1726 | Benjamin Motte, London, 28 October 1726 | https://en.wikipedia.org/wiki/Gulliver%27s_Travels | Standard Ebooks |
 | 58 | Jean Toomer, "Fern" | 1922 | *The Little Review*, Autumn 1922; *Cane* (Boni & Liveright, 1923), the text used | https://www.gutenberg.org/ebooks/60093 (copyright 1923; it thanks *The Little Review* among others). The issue, Autumn 1922: search summary only (scalar.lehigh.edu) | Standard Ebooks |
 | 59 | Virginia Woolf, *To the Lighthouse*, "The Window" 17 | 1927 | Hogarth Press, London, 5 May 1927; Harcourt, Brace, New York, 1927 | https://en.wikipedia.org/wiki/To_the_Lighthouse | Standard Ebooks |
+| 61 | María Amparo Ruiz de Burton, *The Squatter and the Don*, chapter XXXI | 1885 | San Francisco, 1885, as by "C. Loyal" (title page) | https://www.gutenberg.org/ebooks/35538 and https://en.wikipedia.org/wiki/The_Squatter_and_the_Don | GITenberg 35538 |
 
-Eleven of the thirteen date from 1901 to 1927. For range: a Native American, a South Asian and three African American
-writers, a Jewish immigrant, and the first texts between 1633 and 1813.
+Eleven of the fourteen date from 1901 to 1927. For range: a Native American, a South Asian, a Mexican American and three African
+American writers, a Jewish immigrant, and the first texts between 1633 and 1813.
 
 ## Word for word against a second copy (27 December 2026)
 
@@ -53,12 +54,18 @@ Each excerpt was compared word by word, by script, with the text on gutenberg.or
 | Swift | 829 and 17157 | the same as 829. 17157, another early text, has small differences ("workman" for "workmen", "in return" for "in turn") |
 | Toomer | 60093 | the same |
 | Woolf | not on Gutenberg | one copy only (Standard Ebooks) |
+| Ruiz de Burton | 35538 as served today | the same |
 
 ## Points to know
 
 - **Stevens.** The set uses the five-part text of 1915, as reprinted in 1917. *Harmonium* has the same words. Its parts I and II are parts I and VIII of the 1923 poem. The title line says 1915.
 - **Moore.** Printings divide the stanzas in different ways. Ours is the text of *Poems* (1921): eight stanzas of six lines,
   with their indentation kept.
+- **Ruiz de Burton.** Wikipedia: a Californio author, "best known as the first female Mexican-American writer to be published in
+  English"; the novel sets the Alamar family, owners of a large ranch near San Diego, against squatters, the courts and the railroad.
+  All of chapter XXXI was read: Don Mariano and his son Victoriano are driving cattle over the mountains to the Colorado River,
+  and Victoriano's legs trouble him for weeks afterward. The excerpt is 690 words and ends inside the paragraph of the "phantom battle",
+  at a full stop.
 - **Bradstreet.** The old spelling is kept. "Then" for "than" (lines 3 and 16) is explained in the first question.
 - **Tagore.** One secondary source gives 1891 for the Bengali and 1911 for a first English version; not confirmed, so the
   title line gives the 1918 book.
@@ -79,12 +86,6 @@ Line" is recomputed in `test_lit3.py`. "Interpreter" does not name its language,
 ## Wanted and not obtained
 
 - Moore's *Observations* (1924): not on Gutenberg. *Harmonium* is (78743) and can be used.
-- **A Latina author, found.** María Amparo Ruiz de Burton, *The Squatter and the Don* (San Francisco, 1885, as by "C. Loyal"),
-  https://www.gutenberg.org/ebooks/35538, read 27 December 2026; the author from
-  https://en.wikipedia.org/wiki/Mar%C3%ADa_Ruiz_de_Burton. The passage to use is in chapter XXXI, "A Snow Storm": from "About
-  midnight Don Mariano awoke, startled" to "which must disappear with the first rays of day" (766 words, no offensive
-  language): the snow that comes without a sound, the son who cannot stand, the "phantom battle" by the fires. A second choice is in chapter XXXVI:
-  Gabriel's fall with the bricks, and "that hod full of bricks". No questions are written yet.
 - María Cristina Mena's magazine stories (1913 to 1916): not on Gutenberg.
 - William Carlos Williams, already in the course, had a mother from Mayagüez, Puerto Rico
   (https://en.wikipedia.org/wiki/William_Carlos_Williams), so "no Latino author" was not quite exact.
