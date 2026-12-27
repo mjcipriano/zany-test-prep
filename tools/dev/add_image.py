@@ -84,12 +84,17 @@ def from_commons(url, get=fetch):
     if not full:
         raise SystemExit("no file link on the page")
 
+    # Wikimedia asks scripts for one of the sizes it lists, not for the original, which can be hundreds of megabytes
+    listed = re.findall(r'"https://\w+\.wikimedia\.org(/wikipedia/commons/thumb/[^"?]+?/(\d+)px-[^"?]+)', text)
+    mine = full[1].split("/commons/", 1)[1]
+    sizes = sorted((int(w), path) for path, w in listed if f"/thumb/{mine}/" in path and 900 <= int(w) <= 1280)
+
     def cell(kind):
         m = re.search(rf'id="fileinfotpl_{kind}".*?</t[dh]>\s*<td[^>]*>(.*?)</td>', text, re.S)
         return _plain(m[1]) if m else ""
     said = [_plain(m) for m in re.findall(r'(?s)<span class="licensetpl_(?:short|long|usageterms)"[^>]*>(.*?)</span>', text)]
     title = cell("art_title") or cell("desc")
-    return {"image": html.unescape(full[1]), "title": title if len(title) < 120 else name.rsplit(".", 1)[0].replace("_", " "),
+    return {"image": html.unescape("https://upload.wikimedia.org" + sizes[0][1] if sizes else full[1]), "title": title if len(title) < 120 else name.rsplit(".", 1)[0].replace("_", " "),
             "creator": cell("aut"), "date": re.sub(r"\s*date QS:.*", "", cell("date")), "source_url": page, "rights": "; ".join(dict.fromkeys(filter(None, said))), "rights_url": page}
 
 
