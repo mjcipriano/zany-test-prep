@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/app_controller.dart';
+import '../../app/reference_providers.dart';
 import '../../design/theme.dart';
 import '../../domain/models/exam.dart';
 import '../../domain/models/progress.dart';
@@ -29,6 +30,8 @@ class HomeScreen extends ConsumerWidget {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     final bundle = data.bundle;
+    final hasReference =
+        ref.watch(examReferenceProvider).valueOrNull?.sheetId != null;
     final progress = data.progress;
     final game = progress.game;
     const level = LevelEngine();
@@ -162,6 +165,13 @@ class HomeScreen extends ConsumerWidget {
                 color: AppTheme.domainPalette[5],
                 onTap: () => context.push('/test'),
               ),
+              if (hasReference)
+                QuickAction(
+                  icon: Icons.functions_rounded,
+                  label: 'Reference sheet',
+                  color: AppTheme.domainPalette[4],
+                  onTap: () => context.push('/reference'),
+                ),
             ],
           ),
           if (bundle.freeResponse.isNotEmpty) ...[

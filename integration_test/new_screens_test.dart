@@ -15,6 +15,7 @@ import 'package:zany_test_prep/features/lessons/figure_view.dart';
 import 'package:zany_test_prep/features/lessons/question_view.dart';
 
 import '../test/fixtures/figures_demo.dart';
+import '../test/helpers/device_flows.dart' show waitFor;
 
 /// On-device smoke test for the screens added with the graph, table, program
 /// and two-answer questions. It runs on an Android emulator (the "Device smoke
@@ -61,7 +62,8 @@ void main() {
         child: const ZanyTestPrepApp(),
       ),
     );
-    await tester.pumpAndSettle(const Duration(seconds: 1));
+    // The SAT loads in another isolate; the splash shows until it is there.
+    await waitFor(tester, find.text('Welcome to Zany Test Prep'));
     expect(tester.takeException(), isNull);
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.text('Welcome to Zany Test Prep'), findsOneWidget);

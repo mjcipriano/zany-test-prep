@@ -45,6 +45,10 @@ long paragraphs (Montagu, Twain, Du Bois).
 Background lines shown above a passage: Montagu's husband was ambassador to the Ottoman
 Empire (the chnm.gmu.edu page); Zitkala-Ša (1876-1938), Yankton Sioux, taught at the
 Carlisle school (Wikipedia, New-York Historical; the sources disagree on the years, so none is given);
+the boarding schools took Native children from their homes
+and sought to erase their languages and cultures (Interior Department report, as summarized at
+https://www.npr.org/2024/07/31/nx-s1-5051978/the-interior-department-concludes-3-year-probe-of-indian-boarding-schools);
+"carbonic acid" was the older name of carbon dioxide (https://www.etymonline.com/word/carbon%20dioxide);
 Du Bois was at Atlanta University from 1897 to 1910
 (https://www.georgiaencyclopedia.org/articles/history-archaeology/w-e-b-du-bois-in-georgia/);
 *The Idler* ran in the *Universal Chronicle* from 1758 to 1760; Keller (1880-1968) lost sight and
@@ -70,13 +74,16 @@ John"; a test checks that no two sets, AP Lit's included, share a run of twelve 
 | Goodbye to the Penny | last circulating strike 12 November 2025, Philadelphia; 232 years; 3.69 cents each in 2024; $85 million; still legal tender | https://www.usmint.gov/news/press-releases/united-states-mint-hosts-historic-ceremonial-strike-for-final-production-of-the-circulating-one-cent-coin ; Fox 35 Orlando (cost) |
 | same | rounding in Canada brings a grocery store about $157 a year | Cheung, *Atlantic Economic Journal* 2018, https://doi.org/10.1007/s11293-018-9584-8 , figure from CTV's report of it. The study found that stores gain; the industry disputes even that |
 | Leave the Umpire In | ABS challenges from 2026; two a team, kept if right; pitcher, catcher or batter only; twelve cameras; graphic on the video board; 288 games, 4.1 challenges, 13.8 seconds; 72% of fans positive; 52.2% overturned; catchers did better than pitchers | https://www.mlb.com/news/abs-challenge-system-mlb-2026 ; https://www.mlb.com/news/automated-ball-strike-system-results-mlb-spring-training-2025 |
-| With the Captions On | YouGov, 29 June to 5 July 2023, 1,000 adults: 63% under thirty, 38% of all prefer subtitles on; AP-NORC: about 3 in 10 because of noise, about a quarter because of poor audio | https://yougov.com/en-us/articles/45987-american-adults-under-30-watching-tv-subtitles ; https://www.ktvu.com/news/young-adults-subtitles-tv-movies-poll |
+| With the Captions On | YouGov, 29 June to 5 July 2023, 1,000 adults: 63% under thirty, 38% of all prefer subtitles on; AP-NORC, 21 to 25 August 2025, 1,182 adults. **Corrected after the blind reading:** the reasons were asked of people who use subtitles, not of all adults: a third because of noise (40% of those under 45, 25% of older people), a quarter because of poor audio, about half to catch every word; trouble with accents 28% and 52%. News reports say "U.S. adults", and the first draft followed them | https://yougov.com/en-us/articles/45987-american-adults-under-30-watching-tv-subtitles ; https://apnorc.org/?p=11067 ("Closed captioning on? It's a generational thing") |
 | Who Answers the Siren | nearly 900,000 volunteers in 1984; 635,100 in 2023; about two-thirds of firefighters | https://www.firehouse.com/careers-education/article/12213966/ ; National Volunteer Fire Council infographics of 2026 and 2020, https://www.nvfc.org |
 | same | rooms with synthetic furniture burn much faster; property-tax relief for volunteers in Connecticut and New York | https://fsri.org/research/new-comparison-natural-and-synthetic-home-furnishings ; Conn. Gen. Stat. 12-81w; https://www.nysenate.gov |
 | The Real Price of a Free Return | $890 billion, 16.9% of sales in 2024, as estimated by retailers; "bracketing" | https://nrf.com/media-center/press-releases/nrf-and-happy-returns-report-2024-retail-returns-total-890-billion ; https://www.nbcnews.com/news/us-news/retail-returns-890-billion-problem-rcna183359 |
 | The Pen and the Keyboard | Mueller and Oppenheimer 2014 (67 students); Urry and others 2021 at Tufts (145; one report says 142); more words, more of them verbatim, no better or worse on the quiz; combined with similar studies, not significant | https://www.psychologicalscience.org/news/releases/no-benefit-handwriting-notes.html |
 | Fifteen Dollars a Day | California pays $15 from the second day; employers need not pay; minimum wage $16.90 from January 2026 | https://courts.ca.gov/courts/jury-service/employer-information ; https://www.dir.ca.gov/DIRNews/2025/2025-118.html |
 | same | "Be the Jury", 2022: $100 a day, low and moderate incomes, criminal trials; 84% could serve because of it | https://treasurer.sf.gov/economicjustice/reports/be-jury-one-year-evaluation-program |
+
+The National Retail Federation figure is described in a question as the stores' own estimate: the report's
+16.9% is what "retailers estimated".
 
 Invented, and not presented as fact outside the drafts: every person, school and town
 (Hollis High School, Easton Falls, Marsden, the county hospital), their figures,

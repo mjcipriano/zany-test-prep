@@ -11,6 +11,7 @@ import '../../domain/models/lesson_resume.dart';
 import '../../domain/models/question.dart';
 import '../../domain/services/answer_checker.dart';
 import '../../domain/services/game_service.dart';
+import '../reference/reference_sheet_screen.dart';
 import 'lesson_bottom_bar.dart';
 import 'lesson_summary.dart';
 import 'question_view.dart';
@@ -332,6 +333,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayer> {
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
+              ReferenceButton(domain: _q.domain),
             ],
           ),
         ),

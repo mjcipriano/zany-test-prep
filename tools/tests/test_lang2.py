@@ -261,7 +261,13 @@ class CourseTests(unittest.TestCase):
                     self.assertEqual(c["rationale"], notes.get(c["text"], "Correct. " + q[4]))
             tags = {t for _, body in made["questions"] for t in body["tags"]}
             self.assertEqual(sum(t.startswith(lang_sets.SET_TAG) for t in tags), 1)
-        self.assertLess(max(letters.values()) - min(letters.values()), 5, letters)
+        # each place is drawn on its own: even over all the sets, and not made even inside one, where a
+        # student who counts letters could use it
+        for letter in "ABCD":
+            self.assertTrue(0.20 <= letters[letter] / sum(letters.values()) <= 0.31, letters)
+        even = [s["id"] for s in built if len(set(collections.Counter(b["correct_choice"] for _, b in s["questions"]).values())) == 1
+                and len({b["correct_choice"] for _, b in s["questions"]}) == 4]
+        self.assertLess(len(even), len(built) / 4, even)
 
     def test_the_practice_test_is_dealt_from_the_exam_length_sets(self):
         spec = yaml.safe_load((ROOT / "content" / "exams" / "aplang" / "exam.yaml").read_text())["timed_test"]
