@@ -1,16 +1,70 @@
-"""Authored revision items for the concision skill's medium and hard tiers.
+"""Authored revision items for the concision skill.
 
-The easy tier (in ``rw_gen``) offers one tight sentence against three padded
-ones, so the shortest choice is right. These items show the wordy original and
-ask for the revision that is concise *and complete*, which is what the tests
-reward: the shortest choice often drops a fact, and the tempting ones remove
-one repeated idea but keep another.
+Every item shows a wordy original and asks for the revision that is concise
+*and complete*, which is what the tests reward: the shortest choice often drops
+a fact, and the tempting ones remove one repeated idea but keep another.
 
-Each item: ``(original, best, cut, [(still wordy, the repeated idea), ...])``.
+Easy (``EASY``): short sentences with one plain repetition. The wrong choices
+are a revision that adds a detail nobody asked for, one that repeats an idea in
+another way, and a third that is either cut too short (11 of 16) or still wordy.
+
+Medium and hard: ``(original, best, cut, [(still wordy, the repeated idea), ...])``.
 ``cut`` is short because it leaves information out. An item with three "still
 wordy" revisions is used without its ``cut`` choice, so the best revision is
 the shortest there and "never the shortest" is not a rule that works.
 """
+
+# (original, best, adds a detail, still wordy, third wrong choice, "cut" or "wordy")
+EASY = [
+    ("The device saves and conserves energy.", "The device saves energy.",
+     "The device, being modern, saves energy.", "Energy is saved by the device, which conserves it.",
+     "The device saves energy and conserves it as well.", "wordy"),
+    ("The printer jammed and got stuck yet again once more.", "The printer jammed again.",
+     "The printer, an old model, jammed again.", "Once more, the printer experienced another jam again.",
+     "The printer jammed.", "cut"),
+    ("The trail reopened and was opened again to hikers in May.", "The trail reopened to hikers in May.",
+     "The trail, now cleared, reopened to hikers in May.", "The trail reopened again to hikers, who could use it again in May.",
+     "The trail reopened in May.", "cut"),
+    ("The lake froze into ice in the month of December.", "The lake froze in December.",
+     "The lake, which is shallow, froze in December.", "December was the month during which the lake froze into ice.",
+     "The lake froze.", "cut"),
+    ("The school added and introduced brand-new courses in art.", "The school added new art courses.",
+     "The school, responding to demand, added new art courses.",
+     "New courses in art are what the school introduced and added.", "The school added courses.", "cut"),
+    ("The species adapts and adjusts quickly.", "The species adapts quickly.",
+     "The species, when threatened, adapts quickly.", "Quick adaptation is something the species does rapidly.",
+     "The species is quick in adapting and adjusting.", "wordy"),
+    ("The garden needs only a small, little amount of water.", "The garden needs little water.",
+     "The garden, full of cacti, needs little water.", "A small, little amount of water is all the garden needs.",
+     "The garden needs a small quantity of water that is little.", "wordy"),
+    ("The new law reduced and lowered the amount of truck traffic.", "The new law reduced truck traffic.",
+     "The new law, passed in June, reduced truck traffic.", "Truck traffic was reduced by the new law, which lowered it.",
+     "The law reduced traffic.", "cut"),
+    ("The pool is closed and not open on Mondays.", "The pool is closed on Mondays.",
+     "The pool, which is heated, is closed on Mondays.", "Mondays are days on which the pool is closed and not open.",
+     "The pool is closed.", "cut"),
+    ("The train arrives each and every single hour until midnight.", "The train arrives every hour until midnight.",
+     "The train, which is rarely late, arrives every hour until midnight.",
+     "Every hour, on an hourly basis, the train arrives until midnight.", "The train arrives every hour.", "cut"),
+    ("The report omitted and left out two key, important details.", "The report omitted two key details.",
+     "The report, written in haste, omitted two key details.", "Two key details were omitted and left out of the report.",
+     "The report omitted details.", "cut"),
+    ("The survey reached and got to many readers in rural towns.", "The survey reached many readers in rural towns.",
+     "The survey, sent by mail, reached many readers in rural towns.",
+     "Many readers in rural towns are the ones whom the survey reached and got to.", "The survey reached many readers.", "cut"),
+    ("The team practiced each and every morning before the race.", "The team practiced every morning before the race.",
+     "The team, eager to improve, practiced every morning before the race.",
+     "Every morning before the race was when the team did its morning practice.", "The team practiced before the race.", "cut"),
+    ("The festival drew and attracted large, sizable crowds.", "The festival drew large crowds.",
+     "The festival, held downtown, drew large crowds.", "Large crowds were drawn and attracted to the festival.",
+     "The festival drew crowds that were large in size.", "wordy"),
+    ("The museum reopened once again in the month of May.", "The museum reopened in May.",
+     "The museum, freshly painted, reopened in May.", "May was the month in which the museum reopened again.",
+     "The museum reopened again in May.", "wordy"),
+    ("The ferry was delayed and late because of heavy fog.", "The ferry was delayed by heavy fog.",
+     "The ferry, an older boat, was delayed by heavy fog.", "Heavy fog was the reason why the ferry was delayed and late.",
+     "The ferry was delayed.", "cut"),
+]
 
 MEDIUM = [
     ("The museum, on the day of Sunday, is free of charge and costs nothing.",
@@ -188,6 +242,15 @@ HARD = [
       ("Currently, the museum has no plans at this time to reopen the gallery before the end of the year.",
        "“currently” and “at this time”")]),
 ]
+
+def easy_choices(item):
+    """(best, [(wrong, why), ...]) for one easy item."""
+    original, best, adds, wordy, third, kind = item
+    return best, [(adds, "This adds a detail that the original sentence does not give."),
+                  (wordy, "Still wordy: it says the same thing in two ways."),
+                  (third, "Too short: this leaves out information that the original sentence gives." if kind == "cut"
+                   else "Still wordy: it repeats an idea that one word already gives.")]
+
 
 PROMPT = ("A student wants to make the sentence below concise without losing any of its information.\n\n"
           "“{original}”\n\nWhich revision best accomplishes this goal?")

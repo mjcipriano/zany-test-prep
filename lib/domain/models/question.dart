@@ -89,12 +89,29 @@ class Stimulus {
   /// numbered paragraphs). The short shared pool stays well under it.
   static const longPassageWords = 400;
 
+  /// A student's draft at least this long, its sentences numbered, gets the
+  /// same layout: eight questions in a row refer to its paragraphs, and two
+  /// screens of text above each of them would hide the question.
+  static const longDraftWords = 240;
+
+  static final _sentenceNumber = RegExp(r'^\(\d+\) ');
+
+  /// Every paragraph opens with a sentence number, as in AP English Language
+  /// drafts. (ACT essays number sentences in at most some paragraphs.)
+  bool get _isNumberedDraft =>
+      type == 'passage' &&
+      paragraphs.isNotEmpty &&
+      paragraphs.every(_sentenceNumber.hasMatch);
+
   /// Words in [text] plus [textB].
   int get wordCount => _countWords(text) + _countWords(textB);
 
-  /// An ACT-length prose passage (single or paired).
+  /// An ACT-length prose passage (single or paired), or a long draft.
   bool get isLongPassage =>
-      !isTable && !isFigure && wordCount >= longPassageWords;
+      !isTable &&
+      !isFigure &&
+      (wordCount >= longPassageWords ||
+          (wordCount >= longDraftWords && _isNumberedDraft));
 
   /// [text] split into paragraphs (blank-line separated).
   List<String> get paragraphs => _splitParagraphs(text);
@@ -147,6 +164,17 @@ class StimulusTable {
   );
 }
 
+/// A wrong typed answer worth explaining: the value and what went wrong.
+class CommonMistake {
+  const CommonMistake({required this.value, required this.note});
+
+  final num value;
+  final String note;
+
+  factory CommonMistake.fromJson(Map<String, dynamic> json) =>
+      CommonMistake(value: json['value'] as num, note: json['note'] as String);
+}
+
 /// A numeric/string answer for student-produced (grid-in) questions.
 class ProducedAnswer {
   const ProducedAnswer({
@@ -154,6 +182,7 @@ class ProducedAnswer {
     this.value,
     required this.accepted,
     this.tolerance = 0,
+    this.mistakes = const [],
   });
 
   /// 'numeric' or 'string'.
@@ -162,13 +191,38 @@ class ProducedAnswer {
   final List<String> accepted;
   final double tolerance;
 
+  /// Wrong answers students often type, each with a note.
+  final List<CommonMistake> mistakes;
+
   bool get isNumeric => type == 'numeric';
+
+  /// The answer as it is shown: "24", "−3/4", or "−8 or 3" when a question has
+  /// several right answers. The first accepted form of each value is shown.
+  String get display {
+    if (!isNumeric) return accepted.firstOrNull ?? '';
+    final shown = <double, String>{};
+    for (final a in accepted) {
+      final parts = a.split('/').map(double.tryParse).toList();
+      final v = parts.contains(null)
+          ? null
+          : parts.length == 2
+          ? parts[0]! / parts[1]!
+          : parts[0]!;
+      if (shown.keys.any((k) => v != null && (k - v).abs() < 1e-9)) continue;
+      shown[v ?? double.nan] = a.replaceAll('-', '−');
+    }
+    return shown.values.join(' or ');
+  }
 
   factory ProducedAnswer.fromJson(Map<String, dynamic> json) => ProducedAnswer(
     type: json['type'] as String,
     value: json['value'] as num?,
     accepted: (json['accepted'] as List).map((e) => e.toString()).toList(),
     tolerance: (json['tolerance'] as num?)?.toDouble() ?? 0,
+    mistakes: [
+      for (final m in (json['mistakes'] as List?) ?? const [])
+        CommonMistake.fromJson((m as Map).cast<String, dynamic>()),
+    ],
   );
 }
 

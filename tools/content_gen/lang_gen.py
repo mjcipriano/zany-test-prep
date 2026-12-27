@@ -1,14 +1,17 @@
 """AP English Language and Composition.
 
-Three kinds of topic, as on the exam's multiple-choice section:
+Two kinds of topic, as on the exam's multiple-choice section, and a warm-up:
 
-* concept tables (rhetorical situation and appeals, reasoning and fallacies,
-  style and devices), built by concept_gen like the other concept courses;
-* reading questions on nonfiction passages (lang_reading);
-* revision questions on student drafts (lang_writing).
+* reading questions on nonfiction passages (lang_reading, about 250 words);
+* revision questions on student drafts (lang_writing, about 110 words);
+* the terms of the subject (rhetorical situation and appeals, reasoning and
+  fallacies, style and devices), built by concept_gen like the other concept
+  courses. The exam asks no such questions, so their titles say "Term warm-up".
 
 Reading and writing questions are written by hand, one function per question,
 so a lesson serves them in order, grouped by passage, and never repeats one.
+The passages and drafts of the exam's length (lang_reading2, lang_writing2) are
+practice sets built whole by lang_sets; the practice test is dealt from them.
 """
 from __future__ import annotations
 
@@ -16,6 +19,7 @@ from .ap_core import table_of, text
 from .concept_gen import topic
 from .lang_reading import READ
 from .lang_writing import WRITE
+from .lang_writing2 import SHORT_AUD
 from .teaching_ap import card
 
 OVERLAPS = {
@@ -33,9 +37,13 @@ def _t(skill, title, intro, block):
                  overlap=OVERLAPS.get(skill, ""))
 
 
+# The exam puts every multiple-choice question on a passage or a draft; it does not test these names by themselves.
+WARM_UP = ("This is a warm-up. On the exam every multiple-choice question is about a passage or a draft, and none asks "
+           "for a definition. These words help you say what you see there. ")
+
 TOPICS = [
-    _t("lang_appeals", "The Rhetorical Situation & Appeals",
-       "Every piece of nonfiction is written by someone, for someone, for a reason. Naming those three things, and the "
+    _t("lang_appeals", "Term warm-up: Situation & Appeals",
+       WARM_UP + "Every piece of nonfiction is written by someone, for someone, for a reason. Naming those three things, and the "
        "means the writer uses to persuade, is the first step in reading rhetorically.", """
 exigence | the problem, event or need that prompts a writer to speak or write | A mayor gives a speech the morning after a bridge collapses. | A student writes to the school paper the week the library announces shorter hours. | situation
 audience | the people a writer or speaker is trying to reach | A doctor explains a new treatment one way to colleagues and another way to patients. | A candidate chooses farming examples when speaking in a rural county. | situation
@@ -50,8 +58,8 @@ counterargument | a view opposed to the writer's own, which the writer raises in
 qualifier | a word or phrase that limits how far a claim extends | A writer changes "homework hurts students" to "homework often hurts younger students." | A claim reads "in most cases" where an earlier draft said "always." | argument
 thesis | the main claim that a whole argument is written to support | An essay's first paragraph ends: "The city should replace its buses with a light-rail line." | Every paragraph of an editorial leads back to one sentence: the curfew should be repealed. | argument
 """),
-    _t("lang_fallacies", "Reasoning & Fallacies",
-       "An argument moves from evidence to a conclusion. Sound reasoning makes that move in a way a careful reader can "
+    _t("lang_fallacies", "Term warm-up: Reasoning & Fallacies",
+       WARM_UP + "An argument moves from evidence to a conclusion. Sound reasoning makes that move in a way a careful reader can "
        "check; a fallacy makes it in a way that only looks convincing.", """
 inductive reasoning | reasoning from specific cases to a general conclusion | After a month in which the 8:05 bus is late most mornings, a rider concludes that the route is unreliable. | A biologist examines hundreds of samples from a lake before saying what lives in it. | sound
 deductive reasoning | reasoning from a general principle to a conclusion about a specific case | All club members pay dues; Ana is a member; so Ana pays dues. | A writer starts from "every citizen may vote" and concludes that one particular citizen may. | sound
@@ -66,9 +74,9 @@ false cause | a claim that one event caused another only because it came first |
 bandwagon appeal | an argument that something is right or good because many people believe or do it | An ad urges readers to switch phones because "everyone else already has." | A speaker says a policy must be wise since most towns have adopted it. | relevance
 red herring | an irrelevant point raised to draw attention away from the issue | Asked about a budget shortfall, an official talks about his love for the city. | A company questioned about pollution replies by praising its charity work. | relevance
 """),
-    _t("lang_devices", "Style & Rhetorical Devices",
-       "Style is the sum of a writer's choices: which words, in what order, at what length. The exam asks less for the "
-       "name of a device than for what it does, but you need the names to talk about the effects.", """
+    _t("lang_devices", "Term warm-up: Style & Devices",
+       WARM_UP + "Style is the sum of a writer's choices: which words, in what order, at what length. For each device, "
+       "ask what it does to a reader.", """
 anaphora | the repetition of a word or phrase at the beginning of successive clauses or sentences | "We asked for a hearing. We asked for a vote. We asked, at the least, for an answer." | Three sentences in a row begin with the words "I remember." | structure
 parallelism | the use of the same grammatical structure for ideas of equal weight | "She came to listen, to learn and to lead." | A writer lists what a town needs: "clean water, safe roads, good schools." | structure
 antithesis | the placement of opposite ideas in a balanced structure | "The plan asks little of the rich and much of the poor." | "He promised us summer and delivered winter." | structure
@@ -87,25 +95,27 @@ imagery | language that appeals to the senses | A writer describes "the sour sme
 # ---- authored reading and writing questions -------------------------------------------------------
 
 READING = {"sit": "lang_situation", "cla": "lang_claims", "rea": "lang_reasoning", "sty": "lang_style"}
-WRITING = {"evi": "lang_evidence", "org": "lang_organization", "rev": "lang_revision"}
+WRITING = {"aud": "lang_audience", "evi": "lang_evidence", "org": "lang_organization", "rev": "lang_revision"}
 
 _NOT = {
     "sit": "The passage does not support that reading of the writer, the audience or the purpose.",
     "cla": "The passage does not make that claim, or does not use the evidence that way.",
     "rea": "That is not how the argument is put together.",
     "sty": "That misreads the effect of the writer's choice.",
+    "aud": "That choice would not work as well for these readers.",
     "evi": "That choice does not do what the question asks for the claim or its evidence.",
     "org": "That choice would not help the draft's order or the links between its sentences.",
     "rev": "That choice is less clear, exact or fitting than the best one.",
 }
 _SUB = {"sit": "rhetorical_situation", "cla": "claims_evidence", "rea": "reasoning_organization", "sty": "style",
-        "evi": "claims_evidence", "org": "reasoning_organization", "rev": "style"}
+        "aud": "rhetorical_situation", "evi": "claims_evidence", "org": "reasoning_organization", "rev": "style"}
 
 
 def _question(name, key, stim, prompt, right, wrong, why, est, set_id):
     def fn(rng, d):
-        return text(rng, prompt, right, [(w, _NOT[key]) for w in wrong], sub=_SUB[key], why=why, est=est,
-                    tags=["english_language", "reading" if key in READING else "writing", SET_TAG + set_id],
+        return text(rng, prompt, right, [w if isinstance(w, tuple) else (w, _NOT[key]) for w in wrong], sub=_SUB[key], why=why, est=est,
+                    tags=["english_language", "reading" if key in READING else "writing",
+                          *(["audience"] if key == "aud" else []), SET_TAG + set_id],
                     stim=stim, qtype="passage_reading")
     fn.__name__ = name
     fn.__doc__ = prompt
@@ -129,7 +139,9 @@ def _authored(sets, skills, prefix, est):
 
 
 _READ = _authored(READ, READING, "r", 90)
-_WRITE = _authored(WRITE, WRITING, "w", 75)
+# the short drafts, each with its four questions on openings, endings and audience at the end
+_WRITE = _authored([(tier, stim, questions + SHORT_AUD[stim["title"].split(" · ")[0]]) for tier, stim, questions in WRITE],
+                   WRITING, "w", 75)
 
 FAMILIES = {**table_of(*TOPICS), **_READ, **_WRITE}
 
@@ -141,7 +153,7 @@ TIERS = {
 BANK = {skill: 12 for skill, _ in TOPICS}
 
 UNITS = [
-    ("lang_u1", "Unit 1 · The Rhetorical Situation", ["lang_appeals", "lang_situation"]),
+    ("lang_u1", "Unit 1 · The Rhetorical Situation", ["lang_appeals", "lang_situation", "lang_audience"]),
     ("lang_u2", "Unit 2 · Claims & Evidence", ["lang_claims", "lang_evidence"]),
     ("lang_u3", "Unit 3 · Reasoning & Organization", ["lang_fallacies", "lang_reasoning", "lang_organization"]),
     ("lang_u4", "Unit 4 · Style", ["lang_devices", "lang_style", "lang_revision"]),
@@ -152,6 +164,7 @@ TITLES = {
     "lang_claims": "Reading: Claims & Evidence",
     "lang_reasoning": "Reading: Line of Reasoning",
     "lang_style": "Reading: Style & Tone",
+    "lang_audience": "Writing: Openings, Endings & Audience",
     "lang_evidence": "Writing: Supporting a Claim",
     "lang_organization": "Writing: Organization & Transitions",
     "lang_revision": "Writing: Revising Sentences",
@@ -202,6 +215,17 @@ CARDS = {
         "After several long, balanced sentences, a speech ends: “We have given it four walls and three hundred "
         "volumes. The rest they will supply.” The plainness is the point: the speaker stops arguing and hands the "
         "room over."),
+    "lang_audience": card(
+        TITLES["lang_audience"],
+        "A draft is written for somebody. These questions ask which opening would bring those readers in, which ending "
+        "would leave them where the writer wants them, and which sentence would help or lose them on the way.",
+        ["Find out who will read it. The question often says: the principal, the town, readers who disagree.",
+         "An opening gives these readers a reason to go on. Announcing the topic does not.",
+         "To win doubtful readers, show that their concern is understood. Do not scold them, and do not give up the claim.",
+         "An ending does more than repeat. It returns to the opening, asks for something, or shows what is at stake."],
+        "A student asks the principal to open the gym early and writes of the cost, “That is a small price for anyone who "
+        "truly cares about students.” The principal may feel accused. “That is less than $15 a day” gives the same reader "
+        "something to use."),
     "lang_evidence": card(
         TITLES["lang_evidence"],
         "These questions put you in the writer's chair. You are shown a draft and asked which sentence would best "

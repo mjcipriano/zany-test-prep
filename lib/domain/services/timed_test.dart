@@ -108,6 +108,12 @@ SectionRoute routeFor(int correct, int total, AdaptiveSpec spec) {
 /// by share; elsewhere a tagged question is dealt only once its section has
 /// no other left.
 ///
+/// An adaptive module's `typed` says how many questions of each share are typed
+/// (student-produced): that many places of the share, drawn at random over its
+/// difficulties, take a typed question and the others take one with options.
+/// The shares, the difficulty mix and the quotas hold as before; a share that
+/// runs out of one form is made up from the other.
+///
 /// All randomness comes from the injected [Random] (shuffled once, up front),
 /// so the same seed, pool and routes always produce the same test. No
 /// question is used twice in one test; a module is simply shorter when its
@@ -311,10 +317,42 @@ class TestAssembler {
       final before = picked.length;
       final first = wanted[e.key] ?? const <Question>[];
       take(first, first.length);
-      for (final d in Difficulty.values) {
-        final n = split[e.key]![d.index];
-        final given = d == Difficulty.hard ? first.length : 0;
-        take(of(d).where((q) => _within(q, e.key)), n - given);
+      final places = {
+        for (final d in Difficulty.values)
+          d: split[e.key]![d.index] - (d == Difficulty.hard ? first.length : 0),
+      };
+      if (m.typed.isEmpty) {
+        for (final d in Difficulty.values) {
+          take(of(d).where((q) => _within(q, e.key)), places[d]!);
+        }
+      } else {
+        final typed = (m.typed[e.key] ?? 0) - first.where(_isTyped).length;
+        // Which places take a typed question is left to chance, so that no
+        // difficulty is always typed.
+        final order = [
+          for (final d in Difficulty.values)
+            for (var i = 0; i < places[d]!; i++) d,
+        ]..shuffle(_rng);
+        final typedAt = order.take(max(0, typed)).toList();
+        for (final d in Difficulty.values) {
+          final n = typedAt.where((t) => t == d).length;
+          final here = of(d).where((q) => _within(q, e.key));
+          take(here.where(_isTyped), n);
+          take(here.where((q) => !_isTyped(q)), places[d]! - n);
+        }
+        // A form that ran out at one difficulty is made up at the nearest.
+        for (final d in mix.fillOrder) {
+          final here = of(d).where((q) => _within(q, e.key));
+          final need = e.value - (picked.length - before);
+          final have = picked.skip(before).where(_isTyped).length;
+          final short = max(0, (m.typed[e.key] ?? 0) - have);
+          take(here.where(_isTyped), min(short, need));
+        }
+        for (final d in mix.fillOrder) {
+          final here = of(d).where((q) => _within(q, e.key));
+          final need = e.value - (picked.length - before);
+          take(here.where((q) => !_isTyped(q)), need);
+        }
       }
       for (final kept in [false, if (keptTags.isNotEmpty) true]) {
         for (final d in mix.fillOrder) {
@@ -347,6 +385,8 @@ class TestAssembler {
   /// for finer control inside a section, a skill's.
   static bool _within(Question q, String key) =>
       q.section == key || q.skill == key;
+
+  static bool _isTyped(Question q) => q.type.isStudentProduced;
 
   /// The first of [from] whose section is furthest short of its target, as a
   /// share of that target. A question worded like one of [chosen] comes last.
@@ -416,7 +456,8 @@ class TestAssembler {
   /// each quota's count, shared over the sections like the module itself, and
   /// never more in a section than its [places] for hard questions. A section
   /// without enough of them leaves its part to the others. Without [targets]
-  /// the module is one section, named ''.
+  /// the module is one section, named ''. No section gets more typed questions
+  /// than the module's `typed` gives it.
   Map<String, List<Question>> _quotaPicks(
     TestModule m,
     Map<String, int> targets,
@@ -424,7 +465,11 @@ class TestAssembler {
     Iterable<Question> hard,
   ) {
     final out = {for (final key in places.keys) key: <Question>[]};
-    bool inside(Question q, String key) => key.isEmpty || _within(q, key);
+    bool inside(Question q, String key) =>
+        (key.isEmpty || _within(q, key)) &&
+        (m.typed.isEmpty ||
+            !_isTyped(q) ||
+            out[key]!.where(_isTyped).length < (m.typed[key] ?? 0));
     for (final quota in m.quotas) {
       final left = [
         for (final q in hard)

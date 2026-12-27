@@ -48,7 +48,10 @@ const List<(List<String>, IconData)> _bySkill = [
     ['lang_situation', 'lang_claims', 'lang_reasoning', 'lang_style'],
     Icons.menu_book_rounded,
   ),
-  (['lang_evidence', 'lang_organization', 'lang_revision'], Icons.edit_rounded),
+  (
+    ['lang_audience', 'lang_evidence', 'lang_organization', 'lang_revision'],
+    Icons.edit_rounded,
+  ),
   (['lang_'], Icons.record_voice_over_rounded),
   // statistics and data
   (

@@ -60,7 +60,7 @@ class _DiagnosticScreenState extends ConsumerState<DiagnosticScreen> {
   Question get _question => _questions[_index];
 
   bool get _canAnswer => _question.type.isStudentProduced
-      ? _text.text.trim().isNotEmpty
+      ? _checker.canCheck(_question, _text.text)
       : _selected != null;
 
   @override

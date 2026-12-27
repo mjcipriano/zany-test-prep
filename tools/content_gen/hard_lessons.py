@@ -63,11 +63,14 @@ def load(exam_id: str | None = None) -> dict:
 
 def for_tier(card: dict, skill: str, difficulty: str, hard: dict, added=()) -> dict:
     """The teaching card of one tier. `added` holds screens that other modules put at the end of
-    every tier's card (how the exam asks, how to read its data); they stay."""
+    every tier's card (how the exam asks, how to read its data); they stay. A hard lesson is the
+    summary, the hard-tier screens, as many of the card's other screens as fit (they hold formulas
+    the hard questions still need, and a student may start at this tier), then `added`."""
     if difficulty != "hard" or skill not in hard:
         return {**card, "screens": list(card.get("screens", [])) + list(added)} if added else dict(card)
     summary = {k: v for k, v in card.items() if k in ("title", "body", "key_points")}
-    screens = [card["screens"][0] if card.get("screens") else summary, *hard[skill], *added]
-    if len(screens) > MAX_SCREENS:
-        raise ValueError(f"{skill}: {len(screens)} hard-tier screens; at most {MAX_SCREENS}")
-    return {**card, "screens": screens}
+    first, *others = card.get("screens") or [summary]
+    room = MAX_SCREENS - 1 - len(hard[skill]) - len(added)
+    if room < 0:
+        raise ValueError(f"{skill}: {MAX_SCREENS - room} hard-tier screens; at most {MAX_SCREENS}")
+    return {**card, "screens": [first, *hard[skill], *others[:room], *added]}
