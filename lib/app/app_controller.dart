@@ -92,6 +92,12 @@ final keyValueStoreProvider = FutureProvider<KeyValueStore>((ref) async {
   return PrefsStore.create();
 });
 
+/// The exam whose content is being loaded after the start (an exam switch, the
+/// end of onboarding, a restored backup); null when nothing is. The big
+/// bundles take seconds on a slow phone, so the app covers itself meanwhile
+/// (see ZanyTestPrepApp).
+final examLoadingProvider = StateProvider<String?>((ref) => null);
+
 final gameServiceProvider = Provider<GameService>((ref) => const GameService());
 
 /// Provides the avatar catalog repository (overridable in tests).
@@ -125,8 +131,10 @@ class AppController extends AsyncNotifier<AppData> {
     final examId = exams.any((e) => e.id == wanted)
         ? wanted
         : (exams.isEmpty ? wanted : exams.first.id);
+    // Side by side: each is parsed in an isolate of its own.
+    final loadingCatalog = avatars.loadCatalog(); // never fails
     final bundle = await content.loadBundle(examId);
-    final catalog = await avatars.loadCatalog();
+    final catalog = await loadingCatalog;
     final data = AppData(
       bundle: bundle,
       profile: profile,
@@ -183,12 +191,23 @@ class AppController extends AsyncNotifier<AppData> {
   /// exam-prefixed, so each exam's path keeps its own completion state while
   /// XP, streaks, and rewards carry across.
   Future<void> switchExam(String examId) async {
-    final data = _data;
-    if (data.bundle.exam.id == examId) return;
-    final bundle = await ref.read(contentRepositoryProvider).loadBundle(examId);
-    final profile = data.profile?.copyWith(examId: examId);
+    if (_data.bundle.exam.id == examId) return;
+    final bundle = await _loadExam(examId);
+    // Read after the wait, so that nothing changed during it is undone.
+    final profile = _data.profile?.copyWith(examId: examId);
     if (profile != null) await _repo.saveProfile(profile);
-    state = AsyncData(data.bump(bundle: bundle, profile: profile));
+    state = AsyncData(_data.bump(bundle: bundle, profile: profile));
+  }
+
+  /// Loads another exam's content while the app says so.
+  Future<ContentBundle> _loadExam(String examId) async {
+    final loading = ref.read(examLoadingProvider.notifier);
+    loading.state = examId;
+    try {
+      return await ref.read(contentRepositoryProvider).loadBundle(examId);
+    } finally {
+      loading.state = null;
+    }
   }
 
   /// Creates the local profile at the end of onboarding and loads the chosen
@@ -206,7 +225,7 @@ class AppController extends AsyncNotifier<AppData> {
     ).copyWith(targetTestDate: targetTestDate, reminders: reminders);
     final bundle = data.bundle.exam.id == examId
         ? data.bundle
-        : await ref.read(contentRepositoryProvider).loadBundle(examId);
+        : await _loadExam(examId);
     await _repo.saveProfile(profile);
     await _repo.setOnboarded(true);
     _emitAndSync(data.bump(profile: profile, onboarded: true, bundle: bundle));
@@ -511,9 +530,7 @@ class AppController extends AsyncNotifier<AppData> {
     var profile = data.profile;
     if (wantedExam != data0.bundle.exam.id) {
       try {
-        bundle = await ref
-            .read(contentRepositoryProvider)
-            .loadBundle(wantedExam);
+        bundle = await _loadExam(wantedExam);
       } catch (_) {
         // Unknown exam: keep the current bundle and point the profile at it.
         profile = profile?.copyWith(examId: data0.bundle.exam.id);

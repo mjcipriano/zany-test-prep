@@ -87,8 +87,8 @@ Drafts are in `freeResponseDrafts.v1`, held by `freeResponseDraftsProvider`
   "saved": false } ] }                           // these marks are already a saved score
 ```
 
-- Written 0.6 s after typing or marking stops, when the scoring guide opens, on leaving
-  the screen, and when the app goes to the background.
+- Written every 0.6 s while the student types or marks, when the scoring guide opens, on
+  leaving the screen, and when the app goes to the background.
 - `guide` is a hash of the rubric. If the shipped guide changes, the marks are dropped
   (they might sit beside other rows) and the writing is kept.
 - There is no cap on the number of drafts, and backups include them (optional key

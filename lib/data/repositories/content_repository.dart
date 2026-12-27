@@ -4,25 +4,28 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../../domain/models/content_bundle.dart';
 import '../../domain/models/exam.dart';
-
-/// Reads a raw asset string. Injectable so tests can supply content directly.
-typedef AssetReader = Future<String> Function(String path);
-
-Future<String> _rootBundleReader(String path) => rootBundle.loadString(path);
+import 'json_asset.dart';
 
 /// Loads offline content bundles from assets/content/.
+///
+/// Bundles are parsed in a background isolate unless a test supplies a
+/// [reader]; see [loadJsonAsset].
 class ContentRepository {
-  ContentRepository({AssetReader? reader})
-    : _reader = reader ?? _rootBundleReader;
+  ContentRepository({this.reader, this.readBytes});
 
-  final AssetReader _reader;
-  final Map<String, ContentBundle> _cache = {};
+  final AssetReader? reader;
+  final AssetBytesReader? readBytes;
+
+  /// Loads by exam id, finished or under way.
+  final Map<String, Future<ContentBundle>> _bundles = {};
 
   /// The enabled exams (from assets/content/exams.json). Tolerates both the
   /// legacy `{"enabled": ["sat"]}` shape and the richer
   /// `{"enabled": [...], "exams": [{id, name, display_name, tagline}]}` shape.
   Future<List<ExamInfo>> enabledExams() async {
-    final raw = await _reader('assets/content/exams.json');
+    final raw = await (reader ?? rootBundle.loadString)(
+      'assets/content/exams.json',
+    );
     final json = jsonDecode(raw) as Map<String, dynamic>;
     final enabled = (json['enabled'] as List? ?? const [])
         .map((e) => e.toString())
@@ -43,14 +46,24 @@ class ContentRepository {
   Future<List<String>> enabledExamIds() async =>
       (await enabledExams()).map((e) => e.id).toList();
 
-  /// Loads (and caches) the content bundle for an exam.
+  /// Loads (and caches) the content bundle for an exam. Two calls at the same
+  /// time share one load; a load that fails is forgotten, so it can be tried
+  /// again.
   Future<ContentBundle> loadBundle(String examId) async {
-    final cached = _cache[examId];
-    if (cached != null) return cached;
-    final raw = await _reader('assets/content/$examId.bundle.json');
-    final json = jsonDecode(raw) as Map<String, dynamic>;
-    final bundle = ContentBundle.fromJson(json);
-    _cache[examId] = bundle;
-    return bundle;
+    final loading = _bundles.putIfAbsent(
+      examId,
+      () => loadJsonAsset(
+        'assets/content/$examId.bundle.json',
+        ContentBundle.fromJson,
+        reader: reader,
+        readBytes: readBytes,
+      ),
+    );
+    try {
+      return await loading;
+    } catch (_) {
+      _bundles.removeWhere((_, load) => identical(load, loading));
+      rethrow;
+    }
   }
 }

@@ -158,8 +158,8 @@ python -m unittest discover -s tools/tests -t .
 # Run unit + widget tests
 flutter test
 
-# Run the integration test (launch → onboard → lesson → persist)
-flutter test integration_test
+# Run the device tests on a connected phone or emulator
+tools/dev/device_tests.sh
 
 # Build a release APK
 flutter build apk --release
