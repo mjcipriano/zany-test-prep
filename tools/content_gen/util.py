@@ -83,7 +83,10 @@ def bracket(x) -> str:
 
 
 def term(c, symbol) -> str:
-    """A coefficient and its symbol: '3x', 'x', '−x', '−2x', and '0' for none."""
+    """A coefficient and its symbol: '3x', 'x', '−x', '−2x', and '0' for none. A fraction
+    of π keeps the π on top, '25π/2': '25/2π' reads as 25 divided by 2π."""
+    if symbol == "π" and isinstance(c, Fraction) and c.denominator != 1:
+        return f"{term(c.numerator, symbol)}/{c.denominator}"
     return "0" if c == 0 else {1: "", -1: "−"}.get(c, minus(c)) + symbol
 
 
