@@ -873,10 +873,10 @@ SETS = [
         "id": "chadwick-ages", "difficulty": "easy",
         "source": table(
             "Average age at death, in years, in three places in England. Rutland was a farming county; Manchester and Liverpool "
-            "were fast-growing cities. Farmers count as tradesmen. Source: Edwin Chadwick, Report on the Sanitary Condition of the Labouring Population of "
+            "were fast-growing cities. Gentry includes the professions; trade includes farmers. Source: Edwin Chadwick, Report on the Sanitary Condition of the Labouring Population of "
             "Great Britain, 1842.",
-            ["Class", "Rutland", "Manchester", "Liverpool"],
-            [["Gentry, professions", 52, 38, 35], ["Tradesmen", 41, 20, 22], ["Laborers", 38, 17, 15]]),
+            ["Place", "Gentry", "Trade", "Laborers"],
+            [["Rutland", 52, 41, 38], ["Manchester", 38, 20, 17], ["Liverpool", 35, 22, 15]]),
         "questions": [
             ("eu_industry", "causation",
              "Wages in Manchester were almost twice as high as in Rutland. Which conclusion did Chadwick draw from figures like "
@@ -894,7 +894,7 @@ SETS = [
              "Why would it be wrong to conclude that most laborers in Liverpool died at about the age of 15?",
              "So many died as small children that the average falls far below the age that others reached",
              [("The averages were worked out for all classes together",
-               "The table gives each class a row of its own."),
+               "The table gives each class a column of its own."),
               ("The figures leave out everyone who died before the age of five",
                "They are included, and that is what makes the averages so low."),
               ("Few of the city's laborers were ill, since most had only just arrived from the country",

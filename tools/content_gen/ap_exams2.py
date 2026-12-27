@@ -63,14 +63,16 @@ CONCEPT_COURSES = [
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: "
      "production possibilities, aggregate demand and supply, the money market, the market for reserves, loanable "
      "funds, the Phillips curve and foreign exchange. The last 18 follow a change through one market or several, "
-     "or work from a table. Free-response tasks are practiced separately, from the home screen.\n", {}),
+     "or work from a table. The College Board's sample questions have five choices, where these have four. "
+     "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
      ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: supply "
      "and demand, price controls, a tax, a competitive firm's cost curves, monopoly, monopolistic competition, "
      "a labor market with one employer, externalities and Lorenz curves. Payoff matrices and long-run cost "
-     "curves are not drawn. The last 18 follow a change to its results, or work from a table. Free-response tasks are practiced "
+     "curves are not drawn. The last 18 follow a change to its results, or work from a table. The College Board's sample "
+     "questions have five choices, where these have four. Free-response tasks are practiced "
      "separately, from the home screen.\n", {}),
     ("csp_gen", "apcsp", "AP CSP", "AP Computer Science Principles", "Programs, data & the Internet", 20261224,
      ("computer_science", "Computer Science"), "csp",
