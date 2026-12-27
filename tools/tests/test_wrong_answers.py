@@ -13,7 +13,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from content_gen import apush_gen, concept_gen, lang_gen, world_gen  # noqa: E402,F401
+from content_gen import (apush_gen, concept_gen, lang_gen, lang_reading2, lang_sets, lang_writing2,  # noqa: E402,F401
+                         world_gen)
 from content_gen import bio_gen, gov_gen, hug_gen, psych_gen, stats_gen  # noqa: E402,F401  (fill concept_gen.ROWS)
 from content_gen import csp_gen, env_gen, lit_gen, macro_gen, micro_gen  # noqa: E402,F401  (the same)
 from content_gen import wrong_apush, wrong_concepts, wrong_world  # noqa: E402
@@ -167,9 +168,9 @@ class LangTests(unittest.TestCase):
     def test_a_lesson_keeps_each_passage_s_questions_together(self):
         by_lesson = collections.defaultdict(list)
         for q in _bundle("aplang"):
-            if q["question_type"] == "passage_reading" and "-q" in q["question_id"]:
-                by_lesson[q["lesson_id"]].append(q)
-        self.assertEqual(len(by_lesson), 21)       # seven reading and writing topics, three tiers each
+            if q["question_type"] == "passage_reading" and q["question_id"].startswith(q["lesson_id"] + "-q"):
+                by_lesson[q["lesson_id"]].append(q)    # a lesson's own questions; the exam-length sets are practice files
+        self.assertEqual(len(by_lesson), 24)       # eight reading and writing topics, three tiers each
         for lesson, questions in by_lesson.items():
             questions.sort(key=lambda q: q["question_id"])
             titles = [q["stimulus"]["title"] for q in questions]
@@ -184,13 +185,17 @@ class LangTests(unittest.TestCase):
             tags = [t for t in q["tags"] if t.startswith(lang_gen.SET_TAG)]
             self.assertEqual(len(tags), 1 if q["question_type"] == "passage_reading" else 0, q["question_id"])
             sets.update(tags)
-        self.assertEqual(len(sets), 15)
-        self.assertEqual(set(sets.values()), {12})
+        # nine short passages; six short drafts (twelve questions and four on audience); twelve
+        # exam-length passages; nine exam-length drafts
+        self.assertEqual(collections.Counter(sets.values()), {12: 9 + 12, 16: 6, 8: 9})
 
     def test_every_written_question_is_in_the_exam_once(self):
         prompts = collections.Counter((q["stimulus"]["title"], q["prompt"]) for q in _bundle("aplang")
                                       if q["question_type"] == "passage_reading")
         written = [(stim["title"], q[1]) for _, stim, qs in READ + WRITE for q in qs]
+        written += [(title + " · a student's draft", q[1]) for title, qs in lang_writing2.SHORT_AUD.items() for q in qs]
+        written += [(lang_sets.stimulus(s)["title"], q[1]) for s in lang_reading2.SETS2 + lang_writing2.DRAFTS2
+                    for q in s["questions"]]
         self.assertEqual(sorted(prompts), sorted(written))
         self.assertEqual(set(prompts.values()), {1})
 

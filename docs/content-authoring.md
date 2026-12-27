@@ -93,6 +93,19 @@ or add a `SkillSpec` to the exam's plan (each skill is an independent easy→med
 track), then regenerate. New families need a unit test in `tools/tests/` — the harness
 (`tools/tests/helpers.py`) validates every family against the schema on every tier.
 
+### Typed questions (the SAT suite)
+
+`typed_gen.py` holds the families whose answer is typed. `typed_from(fn)` turns a computed
+multiple-choice family into one: it keeps the numbers, the key and the explanation, rewords
+the stem, and keeps the family's own wrong answers as `mistakes`. A reviewer reads the result:
+a stem that needs its options is not converted. The `ty_...` functions there are new families.
+All are marked `sat_only`, which the ACT plan leaves out, and a converted family's `base` is
+the family it comes from.
+
+`ExamPlan.typed_slots` says which places of every eight hold a typed question, in lessons and
+in the bank, so the share is a quarter however many families a skill has. In a practice test,
+`typed` on a module in `exam.yaml` gives the number for each domain.
+
 ### Checking quality
 
 The full list of rules and the checklist to run is in [question-rules.md](question-rules.md).

@@ -157,11 +157,16 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
 
   void _record(String value) => _answers[_question.id] = value;
 
+  /// Keeps what is in the answer field; an emptied field takes the answer back.
+  void _saveTyped() {
+    if (!_question.type.isStudentProduced) return;
+    final text = _text.text.trim();
+    text.isEmpty ? _answers.remove(_question.id) : _record(text);
+  }
+
   void _go(int delta) {
     final next = (_q + delta).clamp(0, _qs.length - 1);
-    if (_question.type.isStudentProduced && _text.text.trim().isNotEmpty) {
-      _record(_text.text.trim());
-    }
+    _saveTyped();
     setState(() {
       _q = next;
       _syncText();
@@ -174,9 +179,7 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
     if (_ending || _phase != _Phase.module) return;
     _ending = true;
     _timer?.cancel();
-    if (_question.type.isStudentProduced && _text.text.trim().isNotEmpty) {
-      _record(_text.text.trim());
-    }
+    _saveTyped();
     // Routing happens here: the next module is assembled from this one's
     // answers before the student sees the transition screen.
     final next = _nextPlayable(_moduleIndex);
@@ -453,10 +456,7 @@ class _TimedTestScreenState extends ConsumerState<TimedTestScreen> {
                         current: i == _q,
                         onTap: () {
                           Navigator.pop(ctx);
-                          if (_question.type.isStudentProduced &&
-                              _text.text.trim().isNotEmpty) {
-                            _record(_text.text.trim());
-                          }
+                          _saveTyped();
                           setState(() {
                             _q = i;
                             _syncText();

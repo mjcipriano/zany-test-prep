@@ -17,6 +17,7 @@ from content_gen import (concept_gen, csp_code, csp_extra, csp_gen, econ_graphs,
 from content_gen.ap_exams import COURSES  # noqa: E402
 from content_gen.lit_reading import KEYS, SETS  # noqa: E402
 from content_gen.lit_reading2 import SETS as MORE_SETS  # noqa: E402
+from content_gen.lit_gen import THIRD as LATEST_SETS  # noqa: E402
 from content_gen.lit_texts import TEXTS  # noqa: E402
 from content_gen.teaching_ap2 import TEACHING_AP2  # noqa: E402
 from tests import helpers  # noqa: E402
@@ -429,15 +430,15 @@ class LiteratureTests(unittest.TestCase):
             tags = [t for t in q["tags"] if t.startswith(lit_gen.SET_TAG)]
             self.assertEqual(len(tags), 1, q["question_id"])
             sets.update(tags)
-        self.assertEqual(len(sets), 42)             # 18 texts in the lessons, 24 more in the bank
+        self.assertEqual(len(sets), 42 + len(LATEST_SETS))      # 18 texts in the lessons, the others in the bank
         self.assertEqual(set(sets.values()), {12})
         prompts = collections.Counter((q["stimulus"]["title"], q["prompt"]) for q in reading)
-        written = [(stim["title"], q[1]) for _, _, stim, qs in list(SETS) + list(MORE_SETS) for q in qs]
+        written = [(stim["title"], q[1]) for _, _, stim, qs in list(SETS) + list(MORE_SETS) + list(LATEST_SETS) for q in qs]
         self.assertEqual(sorted(prompts), sorted(written))
         self.assertEqual(set(prompts.values()), {1})
         by_lesson = collections.defaultdict(list)
         for q in reading:
-            if re.search(r"-q\d+$", q["question_id"]):      # a lesson's own questions, not the bank's
+            if q["question_id"].startswith(q["lesson_id"] + "-q"):      # a lesson's own questions, not the bank's
                 by_lesson[q["lesson_id"]].append(q)
         self.assertEqual(len(by_lesson), 18)        # six reading topics, three tiers each
         for lesson, questions in by_lesson.items():
@@ -451,7 +452,8 @@ class LiteratureTests(unittest.TestCase):
         import yaml
         for exam, want in (("aplit", [("poetry", 1, 11), ("prose", 1, 11), ("poetry", 1, 11), ("prose", 1, 11),
                                       (None, 1, 11)]),
-                           ("aplang", [("reading", 2, 12), ("writing", 3, 7)])):
+                           ("aplang", [("reading-earlier", 1, 12), ("reading-later", 1, 12), ("writing-draft", 2, 8),
+                                       ("writing-draft", 1, 5)])):
             spec = yaml.safe_load((ROOT / "content" / "exams" / exam / "exam.yaml").read_text())
             (module,) = spec["timed_test"]["modules"]
             rules = [(r.get("tag"), r["count"], r["size"]) for r in module["sets"]]

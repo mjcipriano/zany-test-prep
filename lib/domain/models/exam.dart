@@ -198,6 +198,7 @@ class TestModule {
     this.sets = const [],
     this.quotas = const [],
     this.shares = const {},
+    this.typed = const {},
   });
 
   final String name;
@@ -219,6 +220,10 @@ class TestModule {
   /// pool falls.
   final Map<String, double> shares;
 
+  /// How many of the questions each share gets are typed (student-produced),
+  /// by the keys of [shares]; the rest have options. Empty: as they fall.
+  final Map<String, int> typed;
+
   factory TestModule.fromJson(Map<String, dynamic> json) => TestModule(
     name: json['name'] as String? ?? json['domain'].toString(),
     domain: json['domain'].toString(),
@@ -235,6 +240,10 @@ class TestModule {
     shares: {
       for (final e in ((json['shares'] as Map?) ?? const {}).entries)
         e.key.toString(): (e.value as num).toDouble(),
+    },
+    typed: {
+      for (final e in ((json['typed'] as Map?) ?? const {}).entries)
+        e.key.toString(): (e.value as num).toInt(),
     },
   );
 }

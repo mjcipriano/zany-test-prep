@@ -112,6 +112,13 @@ def validate_exam(exam_id, rep: Report):
     for m in (exam.get("timed_test") or {}).get("modules", []):
         if m.get("domain") not in domain_ids:
             rep.err(f"timed_test module {m.get('name')!r} uses unknown domain {m.get('domain')!r}")
+        for key, n in (m.get("typed") or {}).items():
+            if key not in (m.get("shares") or {}):
+                rep.err(f"timed_test module {m.get('name')!r}: typed names {key!r}, which has no share")
+            if not isinstance(n, int) or isinstance(n, bool) or n < 0:
+                rep.err(f"timed_test module {m.get('name')!r}: typed {key!r} must be a whole number, got {n!r}")
+        if sum((m.get("typed") or {}).values()) > m.get("count", 0):
+            rep.err(f"timed_test module {m.get('name')!r} has more typed questions than questions")
     adaptive = (exam.get("timed_test") or {}).get("adaptive")
     if isinstance(adaptive, dict) and "route_threshold" in adaptive:
         t = adaptive["route_threshold"]

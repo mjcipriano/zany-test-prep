@@ -120,8 +120,8 @@ def courses(Course):
 
 
 def _lit(Course):
-    # AP English Literature: four concept topics plus reading questions on
-    # public-domain poems and prose, written by hand in fixed numbers per tier.
+    # AP English Literature: four concept topics plus reading questions on poems
+    # and prose (public domain, and five texts of our own), written by hand.
     from . import concept_gen, lit_gen
     return Course(
         "aplit", "AP Lit", "AP English Literature & Composition", "Poetry, fiction & drama", 20261228,
@@ -132,27 +132,33 @@ def _lit(Course):
             {"count": 1, "size": 11}]})],
         "This mirrors the multiple-choice section: 55 questions in 60 minutes, in five sets of eleven, each on one "
         "poem or one passage of fiction or drama. At least two sets are poetry and two are prose, as on the exam, "
-        "whose sets run from 8 to 13 questions. The reading questions cover 42 public-domain texts, 21 poems and "
-        "21 passages of fiction or drama, from Shakespeare and Herbert to Hughes, Woolf, Hemingway and Faulkner. "
-        "Every one was first published in 1930 or earlier, because later writing is still in copyright in the "
-        "United States; the exam also draws on recent work. The three essays are "
+        "whose sets run from 8 to 13 questions. The reading questions cover 60 texts, 29 poems and 31 passages of "
+        "fiction or drama, from Shakespeare and Bradstreet to Hurston, Toomer, Woolf and Faulkner. Of these, 55 were "
+        "first published in 1930 or earlier, because later writing is still in copyright in the United States. The "
+        "exam draws more on recent work, so three poems and two stories were written for this app; their title lines "
+        "say so. The three essays are "
         "practiced separately, from the home screen.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lit_gen.TITLES}, tiers=dict(lit_gen.TIERS), bank=dict(lit_gen.BANK))
 
 
 def _lang(Course):
-    # AP English Language: three concept topics plus reading and revision
-    # questions written by hand, which come in fixed numbers per tier.
+    # AP English Language: reading and revision questions written by hand, which come
+    # in fixed numbers per tier, and three concept topics as a warm-up. The practice
+    # test deals only the exam-length sets (lang_sets.py): one text printed before 1900
+    # and one since, then three drafts.
     from . import concept_gen, lang_gen
     return Course(
         "aplang", "AP Lang", "AP English Language & Composition", "Rhetoric, argument & revision", 20261220,
         ("english_language", "English Language"), "lang", list(lang_gen.UNITS),
         [("Section I · Multiple choice", 45, 60, {"sets": [
-            {"tag": "reading", "count": 2, "size": 12}, {"tag": "writing", "count": 3, "size": 7}]})],
-        "This mirrors the multiple-choice section: 45 questions in 60 minutes. Two nonfiction passages come first, "
-        "with twelve reading questions each, then three student drafts with seven writing questions each. The exam "
-        "has the same split: 23 to 25 reading questions and 20 to 22 writing questions. The three essays are "
-        "practiced separately, from the home screen.\n",
+            {"tag": "reading-earlier", "count": 1, "size": 12}, {"tag": "reading-later", "count": 1, "size": 12},
+            {"tag": "writing-draft", "count": 2, "size": 8}, {"tag": "writing-draft", "count": 1, "size": 5}]})],
+        "This mirrors the multiple-choice section: 45 questions in 60 minutes. Two nonfiction passages of 600 to 850 "
+        "words come first, one printed before 1900 and one since, with twelve reading questions each. Then come three "
+        "student drafts of about 300 words, with eight, eight and five writing questions. The exam has the same "
+        "split: 23 to 25 reading questions and 20 to 22 writing questions. With twelve "
+        "passages and nine drafts, you can take three tests before a draft comes back. The three essays are practiced "
+        "separately, from the home screen.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lang_gen.TITLES}, tiers=dict(lang_gen.TIERS), bank=dict(lang_gen.BANK))

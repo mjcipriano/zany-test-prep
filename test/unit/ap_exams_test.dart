@@ -463,7 +463,7 @@ void main() {
     }
   });
 
-  test('the AP Lang practice test is two passages, then three drafts', () {
+  test('the AP Lang practice test is two long passages, then three drafts', () {
     final bundle = realBundle('aplang');
     for (final seed in [1, 2, 3]) {
       final module = TestAssembler(
@@ -476,13 +476,22 @@ void main() {
       final reading = module.sublist(0, 24);
       final writing = module.sublist(24);
       expect(reading.every((q) => q.tags.contains('reading')), isTrue);
-      expect(writing.every((q) => q.tags.contains('writing')), isTrue);
+      expect(writing.every((q) => q.tags.contains('writing-draft')), isTrue);
+      // One text printed before 1900 and one since, each of the exam's length.
+      expect(reading.first.tags, contains('reading-earlier'));
+      expect(reading.last.tags, contains('reading-later'));
+      for (final q in reading) {
+        expect(
+          q.stimulus!.text!.split(RegExp(r'\s+')).length,
+          greaterThan(550),
+        );
+      }
       for (var i = 0; i < 24; i += 12) {
         final run = reading.sublist(i, i + 12);
         expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
       }
-      for (var i = 0; i < 21; i += 7) {
-        final run = writing.sublist(i, i + 7);
+      for (final (start, size) in [(0, 8), (8, 8), (16, 5)]) {
+        final run = writing.sublist(start, start + size);
         expect(run.map((q) => q.passageSetId).toSet(), hasLength(1));
       }
       expect(module.map((q) => q.passageSetId).toSet(), hasLength(5));

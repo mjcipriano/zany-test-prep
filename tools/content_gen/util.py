@@ -9,7 +9,7 @@ The body dict uses these keys:
 and EITHER:
     choices (list of {id,text,rationale}) + correct_choice         # MC-style
 or:
-    answer ({type,value,accepted,tolerance})                       # student_produced
+    answer ({type,value,accepted,tolerance[,mistakes]})            # student_produced
 optionally:
     stimulus ({type,...})                                          # passage/table
 """
@@ -108,8 +108,9 @@ def mc(prompt, options, correct_index, rationales, *, subskill, explanation,
 
 
 def spr(prompt, value, *, subskill, explanation, accepted=None, tolerance=0.0,
-        est=75, tags=None, stimulus=None, verify=None):
-    """Build a student-produced-response (grid-in) numeric body."""
+        est=75, tags=None, stimulus=None, verify=None, mistakes=()):
+    """Build a student-produced-response (grid-in) numeric body. ``mistakes`` holds
+    ``(value, note)`` for wrong answers worth explaining when a student types one."""
     if accepted is None:
         accepted = [num_str(value)]
     body = {
@@ -126,11 +127,28 @@ def spr(prompt, value, *, subskill, explanation, accepted=None, tolerance=0.0,
         "estimated_time_seconds": est,
         "tags": tags or [],
     }
+    if mistakes:
+        body["answer"]["mistakes"] = [{"value": v, "note": note} for v, note in mistakes]
     if stimulus:
         body["stimulus"] = stimulus
     if verify:
         body["answer_verification"] = verify
     return body
+
+
+TYPED_ROOM = 5       # characters in the SAT suite's answer field, not counting a minus sign
+
+
+def fits_field(text) -> bool:
+    """Whether a typed answer written this way goes into the field (a decimal may drop its 0)."""
+    t = str(text).lstrip("-")
+    return len(t[1:] if t.startswith("0.") else t) <= TYPED_ROOM
+
+
+def typed_key_fits(body, domain=None) -> bool:
+    """False for a typed question whose exact answer cannot be typed in any form."""
+    answer = body.get("answer")
+    return not answer or any(fits_field(a) for a in answer["accepted"])
 
 
 def num_str(x):

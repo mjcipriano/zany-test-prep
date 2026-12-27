@@ -59,7 +59,7 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
   Question get _question => _pool[_index];
 
   bool get _canCheck => _question.type.isStudentProduced
-      ? _text.text.trim().isNotEmpty
+      ? _checker.canCheck(_question, _text.text)
       : _selected != null;
 
   @override
@@ -191,7 +191,7 @@ class _SurvivalScreenState extends ConsumerState<SurvivalScreen> {
     final fill = _lastCorrect ? colors.correctFill : colors.incorrectFill;
     final q = _question;
     final answer = q.type.isStudentProduced
-        ? (q.answer?.accepted.first ?? '')
+        ? (q.answer?.display ?? '')
         : (q.correct?.text ?? '');
     return Container(
       width: double.infinity,

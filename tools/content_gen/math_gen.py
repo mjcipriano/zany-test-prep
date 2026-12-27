@@ -2891,7 +2891,7 @@ def rp_gridin(rng, d):
         old = rng.randint(2, 50) * 20
         pct = rng.choice([5, 10, 15, 20, 25, 30, 40, 50])
         new = old + old * pct // 100
-        prompt = f"A value increases from {old} to {new}. By what percent did it increase? (Ignore the percent sign when gridding.)"
+        prompt = f"A value increases from {old} to {new}. By what percent did it increase?"
         val = pct
         expl = f"({new} − {old})/{old} × 100 = {pct}."
     else:
