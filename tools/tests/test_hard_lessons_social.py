@@ -17,7 +17,7 @@ from content_gen.exam_plans import PLANS
 
 MODULES = (hard_lessons_psych, hard_lessons_gov, hard_lessons_hug, hard_lessons_history, hard_lessons_english)
 HARD = {skill: screens for m in MODULES for skill, screens in m.HARD.items()}
-EXAMS = {"appsych": 13, "apgov": 10, "aphug": 11, "apush": 16, "apworld": 15, "apeuro": 10, "aplang": 10, "aplit": 10}
+EXAMS = {"appsych": 13, "apgov": 10, "aphug": 11, "apush": 16, "apworld": 15, "apeuro": 10, "aplang": 11, "aplit": 10}
 ALL = [(skill, i, s) for skill, screens in HARD.items() for i, s in enumerate(screens)]
 
 
