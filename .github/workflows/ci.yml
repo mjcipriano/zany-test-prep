@@ -67,6 +67,11 @@ jobs:
       - name: Validate content
         run: python tools/validate_content.py
 
+      # Works out the answer keys and the sums in the explanations again, wherever the
+      # tool can read them, for every exam the app offers. Any disagreement fails the job.
+      - name: Recompute answer keys and explanations
+        run: python tools/audit/automated_checks.py --strict
+
       # Rebuild the asset bundle from canonical content and fail if the committed
       # bundle is stale, so assets/ never drifts from content/.
       - name: Build content bundle and check it is up to date
