@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../domain/services/reminder_planner.dart';
@@ -23,6 +23,13 @@ const String kReminderIcon = 'ic_stat_notify';
 const MethodChannel kNotificationSettingsChannel = MethodChannel(
   'ai.zanybot.zany_test_prep/notification_settings',
 );
+
+/// The time zone Android calls [id]. It uses old names too ("Etc/UTC",
+/// "Asia/Calcutta"), which only the package's full database has.
+tz.Location locationNamed(String id) {
+  tz_data.initializeTimeZones();
+  return tz.getLocation(id);
+}
 
 /// [NotificationGateway] backed by flutter_local_notifications (Android).
 ///
@@ -67,11 +74,11 @@ class LocalNotificationGateway implements NotificationGateway {
   Future<tz.Location> localLocation() async {
     final cached = _location;
     if (cached != null) return cached;
-    tz_data.initializeTimeZones();
     var location = tz.UTC;
     try {
-      final info = await FlutterTimezone.getLocalTimezone();
-      location = tz.getLocation(info.identifier);
+      location = locationNamed(
+        (await FlutterTimezone.getLocalTimezone()).identifier,
+      );
     } catch (e) {
       // Unknown zone id: fall back to UTC; reminders may drift by the offset
       // but still fire daily.
