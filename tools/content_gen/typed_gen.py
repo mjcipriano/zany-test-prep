@@ -98,7 +98,6 @@ _REWORD = (
 )
 # Slips of the older templates that a typed question would show as well.
 _TIDY = (
-    (re.compile(r"\b([Aa]) (?=(electrician|octagon)\b)"), r"\1n "),
     (re.compile(r"(?<![\w)])-(?=\d)"), "−"),                    # a hyphen used as a minus sign
     (re.compile(r"− −(?=\d)"), "+ "),
     (re.compile(r"(?<![\d.,])1(?=x\b)"), ""),
@@ -863,14 +862,10 @@ _YINT = swap((r"What is the y-intercept of the graph of (.+) in the xy-plane\?",
 _PRICE = swap((r"What is the price per (\w+)\?", r"What is the price, in dollars, per \1?"))
 _RESID = swap((r"How much greater or less is the actual y-value than the value predicted by the line at x = (\S+)\?",
                r"What is the actual y-value minus the y-value that the line predicts at x = \1?"))
-_TRIPS = swap((r"rental companys", "rental companies"))
 _ONE = lambda word: (lambda prompt, key: not re.search(rf"\b1 ({word})s\b", prompt))    # noqa: E731  "1 cups"
 _WHOLE = lambda prompt, key: key.denominator == 1    # noqa: E731
-_NO_MILES = lambda prompt, key: "miles" not in prompt    # noqa: E731  a mile can be driven in part, so the greatest number is not whole
-_MORE = lambda prompt, key: re.search(r"working ([2-9]|1\d) more", prompt) is not None    # noqa: E731
 _COUNTED = lambda prompt, key: not re.search(r"count of 1 |dollars|population of \d+ (users|views|subscribers)", prompt)    # noqa: E731
 _JAR = swap((r"How many (bacteria|cells|fruit flies) in a \w+ are there", r"How many \1 are there"))
-_TOGETHER = swap((r" pool per hour; time = (\S+) = (\S+) hours", r" of the job in one unit of time; time = \1 = \2"), (r"time = (\S+) = \1$", r"time = \1"))
 _AS_DECIMALS = lambda why: re.sub(r"\b\d+/\d+\b", lambda h: decimal(F(h.group())) or h.group(), why)    # noqa: E731
 
 
@@ -890,17 +885,17 @@ FAMILIES = {
     "linear_inequalities": {
         "easy": [T(m.li_extreme_integer), T(m.li_word_max), ty_one_integer],
         "medium": [T(m.li_extreme_integer), T(m.li_word_max), T(m.li_compound), ty_one_integer],
-        "hard": [T(m.li_extreme_integer), T(m.li_word_max), T(m.li_interpret, keep=_NO_MILES)],
+        "hard": [T(m.li_extreme_integer), T(m.li_word_max), T(m.li_interpret)],
     },
     "systems_of_equations": {
-        "easy": [T(m.sys_substitution), T(m.sys_word), T(m.sys_rate_word, keep=_MORE)],
+        "easy": [T(m.sys_substitution), T(m.sys_word), T(m.sys_rate_word)],
         "medium": [T(m.sys_solve), T(m.sys_word), T(m.sys_dependent), T(m.sys_rate_word)],
         "hard": [T(m.sys_solve), T(m.sys_word), T(m.sys_solution_count), T(m.sys_dependent), T(m.sys_rate_word)],
     },
     "word_problems": {
         "easy": [T(x.wp_two_numbers), T(x.wp_consecutive), T(x.wp_rate_time), T(x.wp_age_money), T(x.wp_meeting)],
         "medium": [T(x.wp_fee_rate), T(x.wp_consecutive), T(x.wp_rate_time), T(x.wp_age_money), T(x.wp_meeting)],
-        "hard": [T(x.wp_fee_rate, _TRIPS), T(x.wp_consecutive), T(x.wp_rate_time, tell=_TOGETHER), T(x.wp_age_money), T(x.wp_meeting)],
+        "hard": [T(x.wp_fee_rate), T(x.wp_consecutive), T(x.wp_rate_time), T(x.wp_age_money), T(x.wp_meeting)],
     },
     "absolute_value": {
         "easy": [T(x.ab_solve), T(x.ab_vertex), T(x.ab_distance_form)],

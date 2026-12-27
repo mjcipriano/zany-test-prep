@@ -1833,10 +1833,20 @@ def cx_conj_product(rng, d):
         expl = f"({_cx(a, b)})({_cx(c, e)}) = ({_m(a * c)} − ({_m(b * e)})) + ({_m(a * e)} + ({_m(b * c)}))i = {_cx(re, im)}; the {which} part is {_m(val)}."
         ds = [(im if which == "real" else re, f"That is the {'imaginary' if which == 'real' else 'real'} part."), (a * c + b * e if which == "real" else a * e - b * c, "Watch the sign from i² = −1." if which == "real" else "Add the outer and inner products."), (a * c if which == "real" else a * e, "Include both contributing terms."), (-val if val else val + 1, "Sign slip.")]
     else:
-        prompt = f"If z = {_cx(a, b)}, what is the value of z·z̄ − |z|², where z̄ is the conjugate of z?"
-        val = 0
-        expl = f"z·z̄ = a² + b² = {a * a + b * b} and |z|² = a² + b² = {a * a + b * b}; the difference is 0."
-        ds = [(a * a + b * b, "z·z̄ and |z|² are equal, so they cancel."), (2 * (a * a + b * b), "z·z̄ equals |z|², not −|z|²."), (2 * a * b, "No cross term survives."), (a * a - b * b, "|z|² = a² + b², and z·z̄ is the same.")]
+        n = a * a + b * b
+        squares = f"z·z̄ = {a * a} + {b * b} = {n}"
+        form = rng.choice(["+", "−", "||"])
+        if form == "||":
+            asked, val = "z·z̄ + |z|²", 2 * n
+            expl = f"{squares}, and |z|² is the same number, {n}. The sum is {val}."
+            ds = [(n, "Both terms equal this number. Add them."), (0, "The two terms are added, not subtracted."), (2 * (a * a - b * b), "Because i² = −1, the term with b² is added."), (n * n, "Add the two terms; do not multiply them.")]
+        else:
+            sign, twice = 1 if form == "+" else -1, _m(2 * a) if a > 0 else f"({_m(2 * a)})"
+            asked, val = f"z·z̄ {form} (z + z̄)", n + sign * 2 * a
+            expl = f"{squares}. In z + z̄ the imaginary parts cancel, which leaves {_m(a)} + {_m(a) if a > 0 else f'({_m(a)})'} = {_m(2 * a)}. So the value is {n} {form} {twice} = {_m(val)}."
+            ds = [(n, f"This is z·z̄ alone. Include z + z̄, which is {_m(2 * a)}."), (n - sign * 2 * a, "Check the sign of z + z̄."), (n + sign * a, "z + z̄ is twice the real part."),
+                  (a * a - b * b + sign * 2 * a, "Because i² = −1, the term with b² in z·z̄ is added."), (n + sign * 2 * b, "The imaginary parts of z and z̄ cancel; the real parts add.")]
+        prompt = f"If z = {_cx(a, b)}, what is the value of {asked}, where z̄ is the conjugate of z?"
     return _numeric_mc(rng, prompt, val, ds, subskill="conjugate_modulus", explanation=expl, tags=["complex", "conjugate"], est=75 if d != "hard" else 90, verify=f"a={a},b={b},val={val}")
 
 
