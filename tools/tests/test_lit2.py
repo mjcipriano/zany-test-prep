@@ -162,6 +162,8 @@ class CourseTests(unittest.TestCase):
             self.skipTest("aplit content not generated")
         lessons, bank = collections.Counter(), collections.Counter()
         for path in sorted(folder.rglob("*.json")):
+            if "-text-" in path.name:           # the third list's files, one for each text (test_lit3)
+                continue
             data = json.loads(path.read_text())
             for q in data if isinstance(data, list) else data["questions"]:
                 if q.get("question_type") == "passage_reading":

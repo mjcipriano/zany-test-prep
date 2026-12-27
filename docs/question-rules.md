@@ -225,6 +225,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Public-domain texts are extracted by script from a Project Gutenberg edition
   (`lit_texts.py`), never typed from memory, and the title line carries the year. A test
   checks that every quotation in a question occurs in its text.
+- A text written for the app says so in its title line ("Written for this app, 2026") and
+  imitates no named writer. In a hard AP Literature set, one wrong option of each question
+  is a reading that is partly true, and its note says which part; a line number is checked
+  against the line (`tools/tests/test_lit3.py`).
 
 ## 8. Teaching
 

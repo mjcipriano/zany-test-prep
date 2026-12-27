@@ -120,8 +120,8 @@ def courses(Course):
 
 
 def _lit(Course):
-    # AP English Literature: four concept topics plus reading questions on
-    # public-domain poems and prose, written by hand in fixed numbers per tier.
+    # AP English Literature: four concept topics plus reading questions on poems
+    # and prose (public domain, and five texts of our own), written by hand.
     from . import concept_gen, lit_gen
     return Course(
         "aplit", "AP Lit", "AP English Literature & Composition", "Poetry, fiction & drama", 20261228,
@@ -132,10 +132,11 @@ def _lit(Course):
             {"count": 1, "size": 11}]})],
         "This mirrors the multiple-choice section: 55 questions in 60 minutes, in five sets of eleven, each on one "
         "poem or one passage of fiction or drama. At least two sets are poetry and two are prose, as on the exam, "
-        "whose sets run from 8 to 13 questions. The reading questions cover 42 public-domain texts, 21 poems and "
-        "21 passages of fiction or drama, from Shakespeare and Herbert to Hughes, Woolf, Hemingway and Faulkner. "
-        "Every one was first published in 1930 or earlier, because later writing is still in copyright in the "
-        "United States; the exam also draws on recent work. The three essays are "
+        "whose sets run from 8 to 13 questions. The reading questions cover 60 texts, 29 poems and 31 passages of "
+        "fiction or drama, from Shakespeare and Bradstreet to Hurston, Toomer, Woolf and Faulkner. Of these, 55 were "
+        "first published in 1930 or earlier, because later writing is still in copyright in the United States. The "
+        "exam draws more on recent work, so three poems and two stories were written for this app; their title lines "
+        "say so. The three essays are "
         "practiced separately, from the home screen.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lit_gen.TITLES}, tiers=dict(lit_gen.TIERS), bank=dict(lit_gen.BANK))
