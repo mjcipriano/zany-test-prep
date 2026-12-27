@@ -254,11 +254,14 @@ def pl_formula(rng, d):
     return text(rng, prompt, right, rng.sample(wrong, 3), sub="multistep" if d == "hard" else "one_variable", tags=["linear", "formula"], why=why)
 
 
-# exam -> skill -> level -> families added to those of the skill
+# exam -> skill -> level -> families added to those of the skill. A family named twice comes up twice as
+# often: official practice tests ask for a margin of error, and for a quadratic that needs the formula,
+# in two forms of three, and one family among a dozen would give a practice test one in ten.
 EXTRA = {
-    "psat": {"statistics": {"easy": [ps_count, ps_mean, si_margin, ps_margin], "medium": [ps_count, ps_mean, si_margin, ps_margin, ps_gridin],
-                            "hard": [ps_count, ps_mean, ps_margin, ps_gridin]},
-             "quadratics": {"medium": [qs_solve], "hard": [qs_solve]}},
+    "psat": {"statistics": {"easy": [ps_count, ps_mean, si_margin, ps_margin],
+                            "medium": [ps_count, ps_mean, si_margin, ps_margin, ps_margin, ps_gridin],
+                            "hard": [ps_count, ps_mean, ps_margin, ps_margin, ps_gridin]},
+             "quadratics": {"medium": [qs_solve, qs_solve], "hard": [qs_solve, qs_solve]}},
     "psat89": {"linear_equations": {"easy": [pl_formula], "medium": [pl_formula], "hard": [pl_formula]},
-               "quadratics": {"easy": [ne_system], "medium": [ne_system, qs_solve], "hard": [qs_solve]}},
+               "quadratics": {"easy": [ne_system], "medium": [ne_system, qs_solve, qs_solve], "hard": [qs_solve, qs_solve]}},
 }
