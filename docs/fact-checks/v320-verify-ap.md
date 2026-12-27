@@ -29,7 +29,7 @@ Physics 1, Chemistry, Biology and Statistics, and `ap24-cr-report-statistics.pdf
 ## Exam layout, May 2027
 
 The exam page and the CED's exam section agree with each other and with `content/exams/<id>/exam.yaml` and the
-free-response lists for all eleven courses. Nothing had to change.
+free-response lists for all eleven courses. No setting had to change.
 
 | Course | Multiple choice | Free response | Calculator |
 |---|---|---|---|
@@ -43,8 +43,13 @@ free-response lists for all eleven courses. Nothing had to change.
 | Macro, Micro | 60 in 70; 66% | 1 long (10), 2 short (5) in 60, 10 of them for reading; 33% | four-function allowed throughout |
 | CS Principles | 57 + 5 with a passage + 8 select-two in 120; 70%; four options | Create task 30%, with 2 written-response questions (4 prompts) in 60 min | none named |
 
-The unit weights in the CEDs also match the `shares`. The sample questions of both economics CEDs have five options
-(A to E); the exam pages give no number, and the app has four (known: `docs/gaps/apmicro.md`, G9).
+The unit weights in the CEDs also match the `shares`.
+
+**Five choices in economics.** All 15 sample multiple-choice questions in each economics CED have choices A to E (Macroeconomics pp. 134 to 138,
+Microeconomics pp. 126 to 132). The exam pages give no number, and the College Board's list of course changes
+(https://apcentral.collegeboard.org/courses/how-ap-develops-courses-and-exams/course-changes-overview) records a cut from five to four for the two English
+courses ("Fall 2024") and none for these two. The app's questions have four. Both practice tests now say so in their
+intro, and the work stays open in `docs/gaps/apmacro.md` (G7) and `docs/gaps/apmicro.md` (G9). The samples of the other nine CEDs have four.
 
 ## Wrong in the app, and corrected
 
