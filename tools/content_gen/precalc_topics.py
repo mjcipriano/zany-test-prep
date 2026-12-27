@@ -278,6 +278,57 @@ def te_count(rng, d):
                why=f"Set each factor to zero: {w1}, and {w2}. Together that is {total}.")
 
 
+# --------------------------------------------------------------------------- Unit 3: a point on a circle (topics 3.2 and 3.3)
+
+_TRIPLES = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (9, 40, 41)]
+_HALVES = {"1/6": ("√3", ""), "1/4": ("√2", "√2"), "1/3": ("", "√3")}          # 2·cos and 2·sin of π/6, π/4, π/3
+_CIRCLE = [(F(1, 6), "1/6", 1, 1, "I"), (F(1, 4), "1/4", 1, 1, "I"), (F(1, 3), "1/3", 1, 1, "I"),
+           (F(2, 3), "1/3", -1, 1, "II"), (F(3, 4), "1/4", -1, 1, "II"), (F(5, 6), "1/6", -1, 1, "II"),
+           (F(7, 6), "1/6", -1, -1, "III"), (F(5, 4), "1/4", -1, -1, "III"), (F(4, 3), "1/3", -1, -1, "III"),
+           (F(5, 3), "1/3", 1, -1, "IV"), (F(7, 4), "1/4", 1, -1, "IV"), (F(11, 6), "1/6", 1, -1, "IV")]
+
+
+def uc_circle_point(rng, d):
+    """The point where a terminal ray meets a circle: from the point to sine, cosine and tangent, and from the angle
+    to the point."""
+    if d == "hard":
+        a, ref, sx, sy, quad = rng.choice(_CIRCLE)
+        half = rng.randint(2, 9)
+        c, s = _HALVES[ref]
+        size = lambda k, root: f"{k if k > 1 or not root else ''}{root}"
+        pt = lambda x, y, p, q: f"({'−' if p < 0 else ''}{x}, {'−' if q < 0 else ''}{y})"
+        X, Y = size(half, c), size(half, s)
+        bigger = pt(size(2 * half, c), size(2 * half, s), sx, sy)
+        wrong = [(pt(Y, X, sx, sy), "The first coordinate is r cos θ and the second is r sin θ.") if X != Y else
+                 (bigger, "The cosine and the sine of this angle each have a 2 underneath."),
+                 (pt(X, Y, -sx, sy), f"The angle is in Quadrant {quad}. Check the sign of x there."),
+                 (pt(X, Y, sx, -sy), f"The angle is in Quadrant {quad}. Check the sign of y there."), (bigger, "The cosine and the sine of this angle each have a 2 underneath.")]
+        return text(rng, f"An angle of {pi(a)} radians is in standard position. Where does its terminal ray meet the circle of radius {2 * half} "
+                         f"centered at the origin?", pt(X, Y, sx, sy), wrong, sub="unit_circle", tags=["trig", "unit-circle", "coordinates"],
+                    why=f"The point is (r cos θ, r sin θ) with r = {2 * half}. The reference angle is {pi(F(ref))} and the angle is in Quadrant {quad}, "
+                        f"which gives {pt(X, Y, sx, sy)}.")
+    x, y, r = rng.choice(_TRIPLES)
+    if rng.random() < 0.5:
+        x, y = y, x
+    if r <= 17:
+        k = rng.choice([1, 2])
+        x, y, r = x * k, y * k, r * k
+    sx, sy = (1, 1) if d == "easy" else rng.choice([(-1, 1), (-1, -1), (1, -1)])
+    x, y = sx * x, sy * y
+    n = lambda v: f"{v}".replace("-", "−")
+    fr = lambda p, q: ("−" if (p < 0) != (q < 0) else "") + f"{F(abs(p), abs(q))}"
+    vals = {"sin": (y, r, "y/r"), "cos": (x, r, "x/r"), "tan": (y, x, "y/x")}
+    fn = rng.choice(["sin", "cos", "tan"] if d == "medium" else ["sin", "cos"])
+    p, q, rule = vals[fn]
+    others = [g for g in vals if g != fn]
+    wrong = [(fr(vals[g][0], vals[g][1]), f"That is {g} θ, which is {vals[g][2]}.") for g in others]
+    wrong += [(fr(-p, q), "Keep the signs of the coordinates. The radius is positive.") if d == "medium" else
+              (fr(q, p), f"The ratio is upside down: {fn} θ = {rule}."), (fr(q, p), f"The ratio is upside down: {fn} θ = {rule}.")]
+    return text(rng, f"The terminal ray of an angle θ in standard position meets the circle of radius {r} centered at the origin at the point "
+                     f"({n(x)}, {n(y)}). What is {fn} θ?", fr(p, q), wrong, sub="unit_circle", tags=["trig", "unit-circle", "coordinates"],
+                why=f"{fn} θ = {rule} = {fr(p, q)}, with x = {n(x)}, y = {n(y)} and r = {r}.")
+
+
 # The pg_ families (precalc_graphs) show a graph to read; they come last in
 # each list, so a lesson deals them after the families that were there before.
 FAMILIES = table_of(
@@ -286,7 +337,8 @@ FAMILIES = table_of(
     ("rational_zeros", [_p.rf_zeros, _p.rf_inequality, lim_vertical, _pg.pg_rational_holes]),
     ("function_composition_inverses", [_p.fc_compose, _p.fc_inverse, _p.fc_inverse_table, _pg.pg_exp_log]),
     ("exp_log_models", [_p.fc_exp_log, xm_equations, xm_growth, xm_semilog, _pg.pg_model_fit, _pg.pg_semilog]),
-    ("unit_circle_trig", [_p.tf_unit_circle, _p.tf_radians, _p.tf_triangle_laws]),
+    # The laws of sines and cosines are in Unit 4 (4.8.D.2), which the exam does not assess.
+    ("unit_circle_trig", [_p.tf_unit_circle, _p.tf_radians, uc_circle_point]),
     ("sinusoidal_functions", [_p.tf_sinusoid, _p.tf_model, ts_tangent, _pg.pg_sinusoid, _pg.pg_tangent]),
     ("inverse_trig_equations", [_p.te_solve, _p.te_inverse, te_count]),
     ("trig_identities", [_p.te_pythagorean, _p.te_identities, _p.te_sum]),

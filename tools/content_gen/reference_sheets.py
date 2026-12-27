@@ -235,7 +235,9 @@ PHYSICS = {
                    ["Gravitational field strength at Earth’s surface, g", "9.8 N/kg"],
                    ["Gravitational constant, G", "6.67 × 10^{−11} m^3/(kg·s^2)"],
                    ["G in other units", "6.67 × 10^{−11} N·m^2/kg^2"],
-                   ["1 atmosphere of pressure, 1 atm", "1.0 × 10^5 N/m^2 = 1.0 × 10^5 Pa"]]),
+                   ["1 atmosphere of pressure, 1 atm", "1.0 × 10^5 N/m^2 = 1.0 × 10^5 Pa"]],
+                  note="The sheet gives 9.8 for g. Our questions say when to use 10, as the course does. The exam "
+                       "accepts 10, 9.8 and 9.81."),
             fact("Unless a question says otherwise, the frame of reference is inertial, air resistance "
                  "is too small to matter, springs, strings and fluids are ideal, and pipes are full."),
             units("hertz Hz, joule J, kilogram kg, meter m, newton N, pascal Pa, second s, watt W"),

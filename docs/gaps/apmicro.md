@@ -95,6 +95,8 @@ Shares count `mic_graphs` questions by their subject, not under Unit 2 where the
 - Official: the CED's sample questions have five options (A–E); the exam pages do not state a number. Unconfirmed for May 2027.
 - App: four options throughout.
 - Suggested work: confirm with a current practice exam in AP Classroom.
+- Status, 27 December 2026: open. Questions have four choices, the exam's samples five (course description effective Fall 2026, pp. 126 to 132). The
+  College Board's list of course changes records no cut to four for this course. The practice test's intro now says so; no question was changed.
 - Size: S
 
 ### G10. Low variety and weak wrong answers

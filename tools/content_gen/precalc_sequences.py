@@ -1,6 +1,8 @@
 """AP Precalculus, topic 2.1: arithmetic and geometric sequences as functions of whole numbers.
 
-The ACT asks for sums of sequences and for terms from recursive rules; the AP course does not (docs/gaps/apprecalc.md).
+The ACT asks for sums of sequences and for terms from recursive rules; the AP course does not. Its course description
+(Effective Fall 2026) says that series are "formally outside of the scope of this framework" (topic notes, page 169) and
+never mentions a recursive rule; 2.1.A.3 and 2.1.B.2 give the general terms used here (page 55).
 So the skill ``sequences`` draws its questions and its lesson from the key ``sequences_as_functions`` here in AP Precalculus
 (``Course.sources``) and from math_act in the ACT. Four math_act families that stay inside the topic serve both.
 

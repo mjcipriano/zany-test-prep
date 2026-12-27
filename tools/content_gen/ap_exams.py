@@ -42,7 +42,7 @@ AP_TITLES = {
     "rational_asymptotes": "Rational Functions: Asymptotes & End Behavior",
     "rational_zeros": "Rational Functions: Zeros, Holes & Inequalities",
     "exp_log_models": "Exponential & Log Equations and Models",
-    "unit_circle_trig": "The Unit Circle, Radians & Triangles",
+    "unit_circle_trig": "The Unit Circle & Radians",
     "sinusoidal_functions": "Sinusoidal & Tangent Functions",
     "inverse_trig_equations": "Inverse Trig & Trig Equations", "trig_identities": "Trigonometric Identities",
     "function_composition_inverses": "Composition & Inverses", "trig_functions": "Trigonometric Functions",

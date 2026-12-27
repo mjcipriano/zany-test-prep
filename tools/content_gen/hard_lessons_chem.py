@@ -321,15 +321,15 @@ HARD = {
                 "log 2 = 0.30: a pH 0.30 above the pKa means twice as much A⁻ as HA.",
                 "Equivalence point: what is left is a salt. A⁻ from a weak acid puts the pH above 7.",
                 "Indicator: its range must include the pH at the equivalence point, which is not always 7."]),
-        screen("Worked example: acid into a buffer",
-               "1.0 L of a buffer holds 0.30 mol of HA and 0.30 mol of A⁻. The pKa of HA is 4.70. What is the pH after 0.10 mol of HCl is added? Assume that the volume does not change. (log 0.50 = −0.30)",
-               ["The added H⁺ reacts with A⁻, the base in the buffer. HA goes up by the same amount.",
-                "Do not find the pH of the HCl and combine it with the pH of the buffer."],
-               "1. H⁺ + A⁻ → HA uses up all of the H⁺.\n"
-               "2. A⁻: 0.30 − 0.10 = 0.20 mol. HA: 0.30 + 0.10 = 0.40 mol.\n"
-               "3. Ratio [A⁻]/[HA] = 0.20 ÷ 0.40 = 0.50.\n"
-               "4. pH = 4.70 + log 0.50 = 4.70 − 0.30 = 4.40.\n"
-               "5. Check: acid was added, so the pH must fall, and in a buffer only a little: from 4.70 to 4.40. In 1.0 L of pure water the same HCl would give a pH of 1.0."),
+        screen("Worked example: the pKa from one reading",
+               "A student dissolves 6.00 mmol of an unknown weak acid, HA, in water and adds 20.0 mL of 0.100 M NaOH. A meter then reads pH 4.40. What is the pKa of the acid? How many mL of the NaOH does it take in all to react with every HA? (log 0.50 = −0.30)",
+               ["Each OH⁻ turns one HA into one A⁻. Work in millimoles: mL × M.",
+                "For acid or base added to a finished buffer, the exam asks why the pH hardly changes, not for the new pH."],
+               "1. OH⁻ added: 20.0 × 0.100 = 2.00 mmol, so A⁻ is 2.00 mmol and HA is 6.00 − 2.00 = 4.00 mmol.\n"
+               "2. Ratio [A⁻]/[HA] = 2.00 ÷ 4.00 = 0.50.\n"
+               "3. 4.40 = pKa + log 0.50 = pKa − 0.30, so pKa = 4.70.\n"
+               "4. All 6.00 mmol need 6.00 ÷ 0.100 = 60.0 mL. The pKa is 4.70.\n"
+               "5. Check: halfway there, at 30.0 mL, the pH equals the pKa, 4.70. At 20.0 mL it is still lower, as measured."),
         screen("What does a mistake do to a titration?",
                "The concentration of the acid is M(base) × V(base) ÷ V(acid). Ask what the mistake changes: the volume of base that the buret shows, the molarity written on the bottle, or the amount of acid that really was in the flask. Moles matter in the flask, not concentrations.",
                ["More base used than the acid needed, such as going past the end point: result too high.",
