@@ -750,7 +750,7 @@ def mf_org_map(rng, d):
 
 # Only maps whose borders are right for their date are drawn. Two are: the United States of 1861, built from
 # today's state outlines by joining what was then one (tools/make_map_outlines.py says how), and Europe since
-# 1993, whose borders the outlines have. A map of 1648, 1815, 1914 or the Cold War needs borders this data lacks.
+# 1993, whose borders the outlines have. Maps of 1550, 1648, 1815, 1914, the Cold War and the empires: history_maps.py.
 HISTORY_FAMILIES = []
 _LEVEL = [{"fill": "surface"}, {"fill": "accent"}, {"fill": "accent", "solid": True}]
 _LEVEL_WORD = ["Not shaded", "Lightly shaded", "Strongly shaded"]

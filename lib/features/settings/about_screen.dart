@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../app/app_controller.dart';
 import '../../core/app_info.dart';
@@ -101,36 +102,23 @@ class AboutScreen extends ConsumerWidget {
                   'College Board or ACT, Inc. material. "SAT" and "AP" are '
                   'trademarks of the College Board and "ACT" is a trademark of '
                   'ACT, Inc.; neither is affiliated with nor endorses this app. '
-                  'AP practice covers the multiple-choice section only.',
+                  'AP courses have multiple-choice questions and '
+                  'free-response tasks that you score yourself.',
                   style: TextStyle(height: 1.5),
                 ),
               ],
             ),
           ),
           Gap.m,
-          const AppCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Credits',
-                  style: TextStyle(
-                    fontFamily: AppTheme.displayFont,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Gap.s,
-                Text(
-                  'Headings are set in Fredoka, © The Fredoka Project Authors, '
-                  'and program listings in JetBrains Mono, © The JetBrains '
-                  'Mono Project Authors, both used under the SIL Open Font '
-                  'License 1.1. Interface clicks are CC0 sounds by Kenney. '
-                  'AP English Literature reprints poems and passages that are '
-                  'in the public domain, from Project Gutenberg and Standard '
-                  'Ebooks editions.',
-                  style: TextStyle(height: 1.5),
-                ),
-              ],
+          AppCard(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.menu_book_rounded),
+              title: const Text('Sources and credits'),
+              subtitle: const Text('Pictures, maps, texts, fonts and sounds'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push('/credits'),
             ),
           ),
         ],

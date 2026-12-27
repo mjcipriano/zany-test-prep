@@ -20,6 +20,11 @@ FIXTURE = ROOT / "test" / "fixtures" / "history_maps.json"
 SHADED = {
     "europe_1815": dict(shade={"Prussia": 2, "Netherlands": 1}, key={2: "State X", 1: "State Y"}, letters={"A": "Russia", "B": "Austria"}),
     "africa_1914": dict(shade={"Britain": 2, "France": 1}, key={2: "British", 1: "French"}, letters={"A": "Cameroon", "B": "Angola", "C": "Belgian Congo"}, names=["Ethiopia", "Liberia"]),
+    "empires_1700": dict(shade={"Qing Empire": 2, "Safavid Empire": 1}, key={2: "Empire X", 1: "Empire Y"}, letters={"A": "Mughal Empire", "B": "Ottoman Empire"}, names=["Russia"]),
+    "europe_1550": dict(shade={"Spain and its lands": 1, "Austrian Habsburg lands": 2}, key={1: "Charles V", 2: "His brother Ferdinand"}, letters={"A": "Poland-Lithuania"}),
+    "europe_1648": dict(shade={"Sweden": 1, "Brandenburg-Prussia": 2}, key={1: "State X", 2: "State Y"}, letters={"A": "Dutch Republic"}, names=["France", "Russia"]),
+    "europe_1914": dict(M.ALLIANCES_1914, letters={"A": "Serbia"}),
+    "europe_1955": dict(M.BLOCS_1955, letters={"A": "Yugoslavia"}),
     "khanates_1300": dict(shade=["Golden Horde"], key={2: "Realm X"}, letters={"A": "Ilkhanate", "B": "Yuan dynasty"}, names=False),
 }
 

@@ -195,7 +195,8 @@ above and its `credit` below; a tap opens it full screen with pinch zoom.
   as tall as wide. The id is `<exam>-<slug>`.
 - Ledger: one entry in `content/images/<exam>.json` with `id`, `title`, `creator`, `date`,
   `source_url`, `rights` (the holder's own words), `rights_url`, `checked` (the day the page
-  was read), `width`, `height`. The app shows the ledger under About, Sources and credits.
+  was read), `width`, `height`. The app shows the ledger under About, Sources and credits;
+  the screen's other entries (maps, texts, fonts, sounds) are in `content/credits.json`.
 - Only items the holder marks as public domain or "no known restrictions", published before
   1931 or made by the U.S. government.
 - `alt` says everything that is seen and every word that can be read, at least 25 words, and
@@ -205,6 +206,16 @@ above and its `credit` below; a tap opens it full screen with pinch zoom.
 Commons, crops and scales it, and writes the file and the entry. The validator
 (`tools/content_gen/source_images.py`) checks the limits, that every entry is complete, that
 every picture shown has an entry and that every entry is shown.
+
+#### Maps of the past
+
+`tools/content_gen/history_maps.py` draws eight maps for the history sets (Europe about 1550, after
+1648, in 1815, 1914 and 1955; Eurasia about 1700; the Mongol khanates about 1300; Africa in 1914) with
+the letters, names and shading a question needs, and writes their `alt`. The outlines are in
+`tools/content_gen/data/history_outlines.json`, made by `tools/make_history_outlines.py` from
+Cliopatria (CC BY 4.0, credited in the app) and Natural Earth. `docs/fact-checks/v320-images.md`
+says what was checked and which borders no question may turn on. After a change run
+`python3 tools/audit/history_maps.py` and look at the previews.
 
 ### The `answer` object (student-produced / grid-in)
 

@@ -61,3 +61,59 @@ Checked against Wikipedia, "Ilkhanate", "Golden Horde", "Chagatai Khanate", "Yua
   the Seljuks of Rum with the Ilkhanate.
 - The Russian principalities paid tribute to the Golden Horde and are not drawn as part of it. The northern edge there is approximate: Moscow lies on the line.
 - Approximate: every border in Siberia, and that between the Chagatai Khanate and the Yuan, which was fought over (the Chagatai article describes Kaidu's wars).
+
+## Empires of Eurasia, about 1700
+
+Checked against Wikipedia, "Mughal Empire" ("The empire at its greatest extent c. 1700, under Aurangzeb"), "Treaty of Karlowitz", "Treaty of
+Zuhab", "Treaty of Nerchinsk", "Qing dynasty".
+
+- Agrees: the Ottomans hold Mesopotamia with Baghdad (1639) and have lost Hungary and Croatia (1699); the Safavids hold eastern Armenia and
+  Georgia; the Qing hold Taiwan (1683) and Outer Mongolia (the wars against Galdan), but not yet Dzungaria or Tibet; Russia reaches the Pacific and its
+  border with the Qing runs north of the Amur (1689).
+- Drawn together: the Crimean Khanate, Wallachia and Moldavia with the Ottoman Empire, as vassals.
+- "Russia", not "Russian Empire": the tsar took the title of emperor in 1721.
+- Approximate: the desert borders of Arabia and Egypt, the southern tip of India (the Mughals were at war with the Marathas there), the edge of Russian
+  Siberia toward the Kazakh steppe, Azov (ceded to Russia from 1700 to 1711).
+- The map of three empires about 1600 was not made: this one shows the same three, with borders set by treaties.
+
+## Europe about 1550
+
+Checked against Wikipedia, "Charles V, Holy Roman Emperor" (his inheritance: Spain, Naples, Sicily, Sardinia, the Low Countries, Franche-Comté), "Duchy of Prussia" (a
+fief of the Polish crown).
+
+- Found and corrected: the file joins Austria, Bohemia and Royal Hungary to Spain and calls the Netherlands and Franche-Comté "Habsburg Monarchy"; they are
+  sorted here into Charles V's Spanish and Burgundian lands ("Spain and its lands") and those his brother Ferdinand governed ("Austrian Habsburg lands"). Charles
+  was emperor over the whole Empire: a question must not say that the unshaded German states were outside it. The Genoese coast, drawn as
+  Spanish, is put with the Italian states; Utrecht, drawn as an imperial state, with the Netherlands.
+- Drawn together: Milan and Naples with Spain; Transylvania, Wallachia, Moldavia and the Crimea with the Ottoman Empire, as vassals; Savoy and Piedmont with
+  France, which occupied them from 1536 to 1559; Trent with Austria; all Ireland as one area, though the English crown ruled only part of it.
+- Not shown: the outline of the Holy Roman Empire, Calais, Ragusa, Malta, the borders between German states.
+- Approximate: Livonia's and Russia's borders, the Ottoman border in Hungary.
+
+## Europe after the Peace of Westphalia, 1648
+
+Borders of 1650. Checked against Wikipedia, "Peace of Westphalia": Sweden has Western Pomerania, Wismar, Bremen and Verden; Brandenburg-Prussia has Farther Pomerania, Halberstadt and
+Minden; France has Metz, Toul, Verdun and the towns of Alsace; the Dutch Republic and Switzerland are independent.
+
+- Found and corrected: Catalonia, which French armies held from 1641 until Spain retook Barcelona in 1652 (Wikipedia, "Reapers' War"), and Roussillon are drawn as Spanish.
+  The file has no state in the north of Scotland; it is put with the rest. Its name "Commonwealth of England" (from 1649) is not used: the map says "British kingdoms".
+- Approximate: Alsace and Lorraine (a patchwork), Magdeburg (promised to Brandenburg in 1648), the borders of the southern steppe.
+- Not shown: the outline of the Holy Roman Empire.
+
+## Europe in the summer of 1914
+
+Checked against Wikipedia, "Triple Alliance (1882)", "Triple Entente", "Treaty of Bucharest (1913)", and today's borders where they have not moved.
+
+- Agrees: Alsace-Lorraine, Posen and northern Schleswig are German; Trent, Trieste, Galicia and Bosnia Austro-Hungarian; Finland, Poland and Bessarabia Russian; after the Balkan
+  Wars Serbia has Skopje, Greece has Salonika, Bulgaria reaches the Aegean and the Ottomans keep Edirne.
+- `ALLIANCES_1914` shades the alliances as they stood before the war: Italy belonged to the Triple Alliance and did not join its war in 1914.
+- Luxembourg is drawn with Belgium (too small); Crete with Greece; Cyprus lies outside the frame.
+
+## Europe in 1955
+
+Checked against Wikipedia, "Member states of NATO" (twelve founders; Greece and Turkey 1952; West Germany 1955) and "Warsaw Pact" (signed 14 May 1955
+by Albania, Bulgaria, Czechoslovakia, East Germany, Hungary, Poland, Romania and the Soviet Union). The membership is typed a second time in the test.
+
+- The Saar, under French protection until the end of 1956, is drawn with France, as it was in 1955 (Wikipedia, "Saar Protectorate").
+- West Berlin is too small to show. The United States, Canada and Iceland, members of NATO, lie outside the frame.
+- Spain joined NATO only in 1982; Yugoslavia was communist and in neither alliance.

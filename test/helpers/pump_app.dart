@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zany_test_prep/app/app.dart';
 import 'package:zany_test_prep/app/app_controller.dart';
+import 'package:zany_test_prep/app/credits_providers.dart';
 import 'package:zany_test_prep/app/reference_providers.dart';
 import 'package:zany_test_prep/core/notifications/notification_gateway.dart';
 import 'package:zany_test_prep/core/notifications/reminder_scheduler.dart';
@@ -12,6 +13,7 @@ import 'package:zany_test_prep/core/sound_service.dart';
 import 'package:zany_test_prep/data/local/key_value_store.dart';
 import 'package:zany_test_prep/data/repositories/avatar_repository.dart';
 import 'package:zany_test_prep/data/repositories/content_repository.dart';
+import 'package:zany_test_prep/data/repositories/credits_repository.dart';
 import 'package:zany_test_prep/data/repositories/reference_repository.dart';
 
 import 'fake_notification_gateway.dart';
@@ -43,6 +45,10 @@ AvatarRepository _testAvatarRepository() =>
 ReferenceRepository testReferenceRepository() =>
     ReferenceRepository(reader: (path) async => File(path).readAsStringSync());
 
+/// Reads the committed credit files from disk.
+CreditsRepository testCreditsRepository() =>
+    CreditsRepository(reader: (path) async => File(path).readAsStringSync());
+
 /// The provider overrides [pumpApp] uses (real content, in-memory store,
 /// silent audio, fake notifications). [content] replaces the real bundles.
 /// Also handy for pumping a single screen
@@ -58,6 +64,7 @@ List<Override> testOverrides(
   ),
   avatarRepositoryProvider.overrideWithValue(_testAvatarRepository()),
   referenceRepositoryProvider.overrideWithValue(testReferenceRepository()),
+  creditsRepositoryProvider.overrideWithValue(testCreditsRepository()),
   keyValueStoreProvider.overrideWith((ref) async => memory),
   soundServiceProvider.overrideWithValue(NoopSoundService()),
   notificationGatewayProvider.overrideWithValue(
