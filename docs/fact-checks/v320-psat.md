@@ -60,7 +60,9 @@ pages named were in its results and were not opened. Where sources differ, the t
 |---|---|---|
 | Kernel by Kernel | water turns to steam, the hull holds it, bursts at about 180°C | student.societyforscience.org, "How popcorn got its pop"; scientificamerican.com |
 | Changing Colors | boldest changes are signals; dark when cold. "Mostly" a misconception, since some matching exists | nationalgeographic.com, chameleon color myth |
-| Cubes in the Bush | cubes left on rocks and logs; that they do not roll is what scientists "suspect" | smithsonianmag.com, pbs.org (NOVA) |
+| Cubes in the Bush | cubes left on rocks and logs, to mark territory. Why they are cubes is not settled (pbs.org, NOVA: "no complete consensus"), so the text says "some scientists have suggested" | smithsonianmag.com, pbs.org (NOVA) |
+| Under the Ice | ice is less dense, lakes freeze from the top, the ice slows the loss of heat, fish survive | iowadnr.gov, wtamu.edu, worldatlas.com |
+| Round Covers | cannot fall in, can be rolled, need no lining up | livescience.com, mentalfloss.com |
 | Fifty Words | Cerf's bet of $50; 50 words; "anywhere" the only one of more than one syllable; 1960 | marketplace.org, snopes.com. The year of the bet differs, so it is not given |
 | A Coin for Water | Hero's coin-operated water machine: coin, lever, valve | mentalfloss.com, 99percentinvisible.org |
 | Cold Sand | dry, clear air lets heat escape at night | livescience.com, theweathernetwork.com |
@@ -68,15 +70,15 @@ pages named were in its results and were not opened. Where sources differ, the t
 | Supper in Orbit | Neri Vela, tortillas, 1985; crumbs | npr.org (21 July 2019), Wikipedia |
 | The Green Statue | brown as a penny in 1886; green in 20 to 30 years (sources: 1906, or about 30); the layer protects | nps.gov/stli FAQ; acs.org |
 | Big Ears | thin skin, vessels, flapping cools the blood | sites.nd.edu (Biomechanics in the Wild), popsci.com |
-| Rivets | Davis of Reno, 1872 letter, copper rivets, patent he could not pay for | history.com, prologue.blogs.archives.gov |
+| Rivets | Davis of Reno, 1872 letter, copper rivets, patent he could not pay for, the start of blue jeans | history.com, npr.org (21 May 2023), prologue.blogs.archives.gov |
 | Taller Than Everest | Mauna Kea nearly 33,500 ft from its base; Everest more than 29,000 | usgs.gov FAQ |
 | The Goldfish's Reputation | known since the 1950s; lever for food; used in studies of memory | livescience.com. The claim of "three months" is disputed and not used |
-| Rolling In | seeds in flaxseed, South Dakota, 1870s | nationalgeographic.com, nhm.ac.uk |
+| Rolling In | seeds in flaxseed, in what is now South Dakota (Dakota Territory then), 1870s | nationalgeographic.com, nhm.ac.uk |
 | An Extra Day | 365.2422 days; exceptions | scientificamerican.com, pbs.org. "Winter in July after 700 years" is computed in the test |
 | Counting by Stain | stains seen by satellite; unknown colonies found | esa.int, smithsonianmag.com |
 | The Color of the Bridge | red primer, Morrow, hills and sea; black and gray rejected | goldengate.org. The Navy's stripes could not be confirmed and are not used |
 | Four Letters Fewer | HOLLYWOODLAND 1923; LAND removed 1949 | history.com, dornsife.usc.edu |
-| Wilson Bentley | January 1885; camera and microscope; more than 5,000; died 1931 | siarchives.si.edu, guinnessworldrecords.com |
+| Wilson Bentley | January 1885; camera and microscope; more than 5,000 from then until his death in 1931; a book in 1931 | siarchives.si.edu, guinnessworldrecords.com |
 | The windshield wiper | Anderson, New York streetcar, lever, patent November 1903, never produced | invent.org, lemelson.mit.edu, encyclopediaofalabama.org |
 | The Cherokee writing system | finished 1821; signs for syllables; a few weeks to learn; Cherokee Phoenix 1828 | history.com, nps.gov. The number of signs differs (85 or 86) and is not given |
 | The 1925 serum run | train to Nenana, 674 miles, 20 drivers, Togo and Balto | neh.gov, gi.alaska.edu, smithsonianmag.com |
@@ -86,7 +88,7 @@ pages named were in its results and were not opened. Where sources differ, the t
 | Never in the Shell; The Fruit and the Nut | nut below the cashew apple; caustic oil in the shell; not sold in the shell | ask.ifas.ufl.edu, livescience.com |
 | Forty Thousand Columns | 40,000 columns, five to eight sides, cooling lava, about 60 million years | bgs.ac.uk, unesco.org.uk, nationaltrust.org.uk |
 | Word-Cross | 21 December 1913, Wynne, diamond; name switched by accident, he did not object | smithsonianmag.com, guinnessworldrecords.com. Who made the slip differs and is not said |
-| Walls Without Mortar | 11th to 15th centuries; Mauch and Bent; Caton-Thompson 1929, ignored | worldhistory.org, "The Impact of Prejudice on the History of Great Zimbabwe" |
+| Walls Without Mortar | 11th to 15th centuries; Mauch and Bent; Caton-Thompson 1929. Corrected after the blind reading: the first draft said that her answer "was ignored" (so worldhistory.org), but archaeologists accepted it (cambridge.org, *Antiquity*); it was the settlers who refused it | pbs.org/wgbh/nova, "Mysteries of Great Zimbabwe" (found by the second reader); worldhistory.org |
 | Marie Tharp | the notch, "girl talk," earthquakes in the valley | aip.org, smithsonianmag.com. That she was kept off ships did not come up and is not said |
 | The origins of Monopoly | patent 1904; Parker Brothers and Darrow 1935; $500; credited late | history.com, womenshistory.org |
 | Maria Mitchell | 1 October 1847, roof, medal, Vassar 1865 | nps.gov, siarchives.si.edu. Which king gave the medal differs; he is not named |
@@ -95,7 +97,16 @@ pages named were in its results and were not opened. Where sources differ, the t
 | Charts made in 1900 | Du Bois, Atlanta University, about sixty charts by hand, Library of Congress | blogs.loc.gov, loc.gov. Counts of 60 to 63 are given |
 | An invention of 1942 | Lamarr and Antheil, patent of 1942, Navy: too bulky; Bluetooth jumps too | aps.org, lemelson.mit.edu. "88 frequencies" was not found and is not used |
 
+## Blind reading (27 December 2026)
+
+A second reader answered all 115 without the keys and agreed with every key. His doubts led to these changes:
+Marcus now counts his socks as they go into the washer; the notes on Bentley, on the lunch survey and on Ross
+say what the keys rest on; seven pairs of notes questions no longer give each other's answer (a test keeps it
+so); eight PSAT notes questions ask for two facts to be joined or a goal to be weighed; three keys that stood
+out were rewritten; three questions moved a tier. He listed ten science texts as not searched by him: Kernel
+by Kernel, Changing Colors, Pink by Dinner, Big Ears, Cold Sand, An Extra Day, Under the Ice, Blue Without Blue
+and the two on cashews. All ten had been searched before they were written; the sources are in the table.
+
 ## Not done
 
-- The blind sheet of the 115 questions was written for a second reader; its result is not in this file yet.
 - The level of the PSAT 8/9 texts was judged by sentence and word length, not by an official measure.

@@ -152,6 +152,19 @@ class NotesTests(unittest.TestCase):
                             self.assertIn(name[:4], source, option)
 
 
+    def test_neither_question_gives_the_answer_of_the_other(self):
+        """Both questions on one set of notes can come in one practice test, so no wrong option of
+        the one is, or nearly is, the right answer of the other (seven were, in the blind reading)."""
+        stop = set("the and that with from were was for had has have who which their this into than when they them there".split())
+        content = lambda s: {w for w in re.findall(r"[a-z0-9']{3,}", s.lower()) if w not in stop}
+        for mod in NEW.values():
+            for _, topic, _, goals in mod.NOTES:
+                for (_, _, wrong), (_, right, _) in (goals, goals[::-1]):
+                    for option, _ in wrong:
+                        shared = len(content(option) & content(right)) / len(content(right))
+                        self.assertLess(shared, 0.7, (topic, option))
+
+
 class LevelTests(unittest.TestCase):
     def test_the_psat_8_9_is_written_in_plainer_sentences(self):
         """Longer words are rarer on the younger test, in the new texts and in all its short texts."""
