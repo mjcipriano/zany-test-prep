@@ -643,7 +643,7 @@ CSP = {
             code("Return a value", "RETURN(expression)",
                  "Ends the procedure at once, wherever it stands, and hands the value back to the "
                  "call."),
-            code("Use the value", "result ← procName(arg1, arg2, ...)",
+            code("Use the value", "result ← procName(arg1, ...)",
                  "Runs the procedure and stores what it returns."),
             sources=_CSP),
         section(
