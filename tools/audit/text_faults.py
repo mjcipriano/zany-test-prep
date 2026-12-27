@@ -100,10 +100,24 @@ def bundle(exam: str) -> list:
     return [*b.get("lessons", []), *b.get("questions", []), *b.get("free_response", [])]
 
 
-def drawn(draws: int, only=None):
-    """Fresh questions of every family and tier, for options in fours and in fives."""
+def python_312():
+    """Python 3.13 writes f"{Fraction(5, 1):,}"; the project's 3.12 stops there. Make every version stop."""
+    from fractions import Fraction
+    plain = Fraction.__format__
+
+    def strict(self, spec):
+        if spec and spec[-1] not in "eEfFgG%":
+            raise ValueError(f"Invalid format specifier {spec!r} for a Fraction")
+        return plain(self, spec)
+    Fraction.__format__ = strict
+
+
+def drawn(draws: int, only=None, failed=None):
+    """Fresh questions of every family and tier, for options in fours and in fives. What could not be
+    built goes to the list ``failed`` as (family, tier, reason), or to stderr."""
     import random
     import zlib
+    python_312()
     sys.path.insert(0, str(ROOT / "tools"))
     import generate_content
     from content_gen import ap_data, registry, util
@@ -125,8 +139,11 @@ def drawn(draws: int, only=None):
                         yield registry.run_family(fn, rng, tier)
                     except AssertionError:          # a family over a fixed list has nothing for this tier
                         break
-                    except RuntimeError as e:
-                        print(f"   could not be built: {name}/{tier}: {e}", file=sys.stderr)
+                    except (RuntimeError, ValueError, TypeError) as e:
+                        if failed is None:
+                            print(f"   could not be built: {name}/{tier}: {e}", file=sys.stderr)
+                        else:
+                            failed.append((name, tier, str(e)))
     util.set_option_count(4)
 
 
