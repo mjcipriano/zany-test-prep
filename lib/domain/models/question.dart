@@ -164,6 +164,17 @@ class StimulusTable {
   );
 }
 
+/// A wrong typed answer worth explaining: the value and what went wrong.
+class CommonMistake {
+  const CommonMistake({required this.value, required this.note});
+
+  final num value;
+  final String note;
+
+  factory CommonMistake.fromJson(Map<String, dynamic> json) =>
+      CommonMistake(value: json['value'] as num, note: json['note'] as String);
+}
+
 /// A numeric/string answer for student-produced (grid-in) questions.
 class ProducedAnswer {
   const ProducedAnswer({
@@ -171,6 +182,7 @@ class ProducedAnswer {
     this.value,
     required this.accepted,
     this.tolerance = 0,
+    this.mistakes = const [],
   });
 
   /// 'numeric' or 'string'.
@@ -179,13 +191,38 @@ class ProducedAnswer {
   final List<String> accepted;
   final double tolerance;
 
+  /// Wrong answers students often type, each with a note.
+  final List<CommonMistake> mistakes;
+
   bool get isNumeric => type == 'numeric';
+
+  /// The answer as it is shown: "24", "−3/4", or "−8 or 3" when a question has
+  /// several right answers. The first accepted form of each value is shown.
+  String get display {
+    if (!isNumeric) return accepted.firstOrNull ?? '';
+    final shown = <double, String>{};
+    for (final a in accepted) {
+      final parts = a.split('/').map(double.tryParse).toList();
+      final v = parts.contains(null)
+          ? null
+          : parts.length == 2
+          ? parts[0]! / parts[1]!
+          : parts[0]!;
+      if (shown.keys.any((k) => v != null && (k - v).abs() < 1e-9)) continue;
+      shown[v ?? double.nan] = a.replaceAll('-', '−');
+    }
+    return shown.values.join(' or ');
+  }
 
   factory ProducedAnswer.fromJson(Map<String, dynamic> json) => ProducedAnswer(
     type: json['type'] as String,
     value: json['value'] as num?,
     accepted: (json['accepted'] as List).map((e) => e.toString()).toList(),
     tolerance: (json['tolerance'] as num?)?.toDouble() ?? 0,
+    mistakes: [
+      for (final m in (json['mistakes'] as List?) ?? const [])
+        CommonMistake.fromJson((m as Map).cast<String, dynamic>()),
+    ],
   );
 }
 

@@ -116,10 +116,14 @@ def check_structure(q: dict):
         if not acc:
             return "no accepted answer forms"
         tol = max(float(ans.get("tolerance") or 0), 1e-6)
-        for a in acc:
+        # "What is one solution ...": every right value is accepted, and the first is `value`
+        several = "several-answers" in (q.get("tags") or [])
+        for i, a in enumerate(acc):
             av = parse_number(a)
             if av is None:
                 return f"accepted form {a!r} does not parse"
+            if several and i:
+                continue
             if abs(float(av) - float(v)) > tol * max(1.0, abs(float(v))):
                 return f"accepted form {a!r} != value {v}"
         return PASS

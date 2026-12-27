@@ -51,9 +51,14 @@ timed_test:
                   standard_english_conventions: 26, rhetorical_synthesis: 10, transitions: 10 } }
     # quotas: on the harder route, module 2 takes up to this many of its hard questions from
     # those that need several steps (hard_sat.py); they stay out of every other module.
+    # typed: how many questions of each domain are typed answers (student-produced responses),
+    # the rest have options. The framework gives about 25% of Math; by domain,
+    # 3-4, 2-3, 2-3 and 1-2 of the 40 scored questions. Here 11 of 44 (docs/fact-checks/v320-typed.md).
     - { name: "Math — Module 1", domain: math, count: 22, minutes: 35,
+        typed: { algebra: 2, advanced_math: 1, problem_solving_data: 1, geometry_trigonometry: 1 },
         shares: { algebra: 35, advanced_math: 35, problem_solving_data: 15, geometry_trigonometry: 15 } }
     - { name: "Math — Module 2", domain: math, count: 22, minutes: 35, quotas: [ { tag: multistep, count: 5 } ],
+        typed: { algebra: 2, advanced_math: 2, problem_solving_data: 1, geometry_trigonometry: 1 },
         shares: { algebra: 35, advanced_math: 35, problem_solving_data: 15, geometry_trigonometry: 15 } }
 # How raw accuracy maps to the reported scale: each section 160-760, total =
 # sum of the two sections (320-1520).
