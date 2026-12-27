@@ -26,7 +26,8 @@ CONCEPT_COURSES = [
      ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60, {"quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. The first 42 ask you to define "
      "concepts, apply them to places and situations and read maps; the last 18 use tables and graphs. The real exam "
-     "also uses photographs and satellite images. Free-response tasks are practiced separately, from the home screen.\n", {}),
+     "also uses photographs and satellite images, and the College Board's sample questions have five choices, where these "
+     "have four. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
      ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first 37 ask you to define "
@@ -37,14 +38,14 @@ CONCEPT_COURSES = [
      ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 12, "size": 3}]})],
      "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Thirty-six of "
      "them come in twelve sets of three, each on a source: a document, a passage by a historian, a chart or a table. "
-     "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
-     "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n", {}),
+     "The rest test causes, effects, chronology and short source passages. On the real exam questions usually "
+     "come in sets of three or four. The short-answer and essay parts are practiced separately, from the home screen.\n", {}),
     ("euro_gen", "apeuro", "AP Euro", "AP European History", "1450 to the present", 20261225,
      ("european_history", "European History"), "eu", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 12, "size": 3}]})],
      "This mirrors the timing of the multiple-choice part of the exam: 55 questions in 55 minutes. Thirty-six of "
      "them come in twelve sets of three, each on a source: a document, a passage by a historian, a chart or a table. "
-     "The rest test causes, effects, chronology and short source passages. On the real exam every question belongs "
-     "to a set. The short-answer and essay parts are practiced separately, from the home screen.\n", {}),
+     "The rest test causes, effects, chronology and short source passages. On the real exam questions usually "
+     "come in sets of three or four. The short-answer and essay parts are practiced separately, from the home screen.\n", {}),
     ("bio_gen", "apbio", "AP Bio", "AP Biology", "Cells, genes, evolution & ecology", 20261219,
      ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 27}, {"tag": "multistep", "count": 6}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. The first 27 ask you to define "

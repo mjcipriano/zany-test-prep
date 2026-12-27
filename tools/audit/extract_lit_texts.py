@@ -391,12 +391,12 @@ def third_batch():
         'johnson.xhtml', poem('johnson.xhtml', 'Don’t knock at my door, little child,', 'I must not give you birth!'))
     new('widow', 'William Carlos Williams', 'The Widow’s Lament in Springtime', 1921,
         'Sour Grapes (Four Seas Company, Boston, 1921)',
-        'https://www.ebsco.com/research-starters/literature-and-writing/widows-lament-springtime-william-carlos-williams',
+        'https://en.wikipedia.org/wiki/Sour_Grapes_(poetry_collection)',
         'williams.xhtml', poem('williams.xhtml', 'Sorrow is my own yard', 'and sink into the marsh near them.'))
     new('sunday', 'Wallace Stevens', 'Sunday Morning, parts I and II', 1915,
         'Poetry, November 1915, in five parts; text from The New Poetry: An Anthology, ed. Harriet Monroe and Alice Corbin '
         'Henderson (Macmillan, 1917), which reprints the five-part version. In Harmonium (1923), with eight parts, these are I and VIII',
-        'https://rpo.library.utoronto.ca/content/sunday-morning', 'newpoetry.txt',
+        'https://en.wikipedia.org/wiki/Sunday_Morning_(poem)', 'newpoetry.txt',
         re.sub(r'\n+II\n+', '\n\n', poem('newpoetry.txt', 'Complacencies of the peignoir, and late', 'Downward to darkness, on extended wings.')))
     new('fish', 'Marianne Moore', 'The Fish', 1918,
         'The Egoist, London, August 1918; Poems (The Egoist Press, London, 1921), the text used. Printings differ '
@@ -406,7 +406,7 @@ def third_batch():
     # ---- prose fiction and drama
     new('sioux', 'Zitkala-Ša', '“The Soft-Hearted Sioux”', 1901,
         'Harper’s Monthly Magazine, March 1901; American Indian Stories (Hayworth, Washington, 1921), the text used',
-        'https://libcat.library.tamu.edu/Record/in00000573571/Description', 'sioux.xhtml',
+        'https://en.wikipedia.org/wiki/Zitkala-Sa', 'sioux.xhtml',
         prose('sioux.xhtml', 'Nine winters’ snows had buried deep that night', 'when the sacred man was gone.'))
     new('kitchen', 'Anzia Yezierska', '“The Lost ‘Beautifulness’”', 1920,
         'Hungry Hearts (Houghton Mifflin, Boston and New York, 1920); an earlier magazine printing was not found',
@@ -419,7 +419,7 @@ def third_batch():
         single_quoted(no_notes(prose('mashi.txt', "The postmaster said: 'I am going away to-morrow, Ratan.'", 'Alas for the foolish human heart!'))))
     new('sweat', 'Zora Neale Hurston', '“Sweat”', 1926,
         'Fire!!, November 1926, its only number, the text used',
-        'https://scalar.lehigh.edu/african-american-poetry-a-digital-anthology/editors-note-zora-neale-hurstons-sweat-1926', 'fire.txt',
+        'https://www.gutenberg.org/ebooks/71448', 'fire.txt',
         prose('fire.txt', 'for no fuss t’night Sykes', 'indifference to all that he was or did.'))
     new('joan', 'Bernard Shaw', 'Saint Joan', 1924,
         'First acted at the Garrick Theatre, New York, 28 December 1923; printed in 1924 (Constable, London; Brentano’s, New York)',

@@ -59,11 +59,11 @@ HARD = {
     "gov_congress": [
         screen(
             "Two redistricting cases, two complaints",
-            "Both required cases let voters challenge district lines in federal court, so “unfair districts” is not "
-            "enough to choose between them. Ask what is wrong with the lines: the number of people in each district, "
-            "or the use of race to draw them.",
+            "Both required cases let voters challenge district lines in federal court. Ask what is wrong with the "
+            "lines: the number of people in each district, or the use of race to draw them. Shaw still applies: in "
+            "Louisiana v. Callais (2026) the Court struck down another map as drawn by race.",
             ["Baker v. Carr (1962): courts can hear a claim that districts have very unequal populations.",
-             "Shaw v. Reno (1993): a district drawn mainly by race can be challenged under equal protection.",
+             "Shaw v. Reno (1993): a district that only race can explain can be challenged under equal protection.",
              "Rules Committee and discharge petition: House. Filibuster and cloture: Senate.",
              "Delegate: votes as the voters wish. Trustee: votes by his or her own judgment."]),
         screen(
@@ -161,7 +161,7 @@ HARD = {
             "unequally. The equal protection clause limits states. Reaching a private restaurant or employer took a "
             "law passed by Congress. Then ask where it happened: a school, a job, a hotel or a polling place.",
             ["Brown v. Board of Education (1954): segregated public schools violate equal protection.",
-             "Civil Rights Act of 1964: public places and jobs. Voting Rights Act of 1965: elections.",
+             "Civil Rights Act, 1964: public places, jobs. Voting Rights Act, 1965: elections. The Court narrowed it in 2013, and again in 2026.",
              "Title IX (1972): sex discrimination in education programs that take federal money.",
              "Required by law: de jure. Results from housing and choices: de facto."]),
         screen(

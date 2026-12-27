@@ -53,8 +53,28 @@ leaves them out (gap reports). The framework was followed.
 ## Facts in the new texts
 
 115 questions in `short_texts4_psat89.py` (63) and `short_texts4_psat.py` (52). Undated schools, towns,
-companies, studies and people are invented. The facts below were looked up with a web search; the
-pages named were in its results and were not opened. Where sources differ, the text says only what they share.
+companies, studies and people are invented. The facts below were first looked up with a web search. On the evening of
+27 December 2026 they were checked again on the Wikipedia articles, which could then be opened; the third column keeps
+the pages of the search. Where sources differ, the text says only what they share.
+
+**Read and agreeing** (article in brackets where its name differs): Kernel by Kernel (Popcorn), Changing Colors (Chameleon), Cubes in the Bush
+(Wombat), Round Covers (Manhole cover), Fifty Words (Green Eggs and Ham), A Coin for Water (Hero of Alexandria), Cold Sand
+(Desert climate), Pink by Dinner (Flamingo), Supper in Orbit (Rodolfo Neri Vela), The Green Statue (Statue of Liberty), Big Ears
+(Elephant), Rivets (Jacob W. Davis), The Goldfish's Reputation (Goldfish), Rolling In (Salsola tragus), An Extra Day (Leap year),
+Counting by Stain (Emperor penguin), Four Letters Fewer (Hollywood Sign), Wilson Bentley, the windshield wiper (Mary Anderson), the
+Cherokee writing system (Sequoyah; Cherokee syllabary; Cherokee Phoenix), the 1925 serum run, basketball, the first Ferris wheel,
+Blue Without Blue (Blue jay), the two on cashews, Forty Thousand Columns (Giant's Causeway), Word-Cross (Crossword), Marie Tharp,
+the origins of Monopoly (Lizzie Magie), Maria Mitchell, Mary Golda Ross, Cahokia (and Monks Mound), Charts made in 1900
+(The Exhibit of American Negroes), An invention of 1942 (Hedy Lamarr).
+
+**Changed.** Taller Than Everest gave Mauna Kea "nearly 33,500 feet" from its base (the USGS figure). Wikipedia gives 30,610 feet,
+measured from a different base. The text now says "more than 30,000 feet", which is true of both.
+
+**Still a search summary only:** that goldfish memory was known since the 1950s; that black and gray were the usual colors for a
+bridge; the "few weeks" that Word-Cross waited for its slip, and that it was an accident (Wikipedia: "an illustrator later
+reversed" the name); the year 1929 for the digging at Great Zimbabwe (Wikipedia: invited in 1928) and the names Mauch and Bent;
+that ground blue feathers lose their color; that the ice on a lake slows the loss of heat; that Bentley's was the first photograph
+of a single snow crystal.
 
 | Text | Fact used | Source |
 |---|---|---|
@@ -71,7 +91,7 @@ pages named were in its results and were not opened. Where sources differ, the t
 | The Green Statue | brown as a penny in 1886; green in 20 to 30 years (sources: 1906, or about 30); the layer protects | nps.gov/stli FAQ; acs.org |
 | Big Ears | thin skin, vessels, flapping cools the blood | sites.nd.edu (Biomechanics in the Wild), popsci.com |
 | Rivets | Davis of Reno, 1872 letter, copper rivets, patent he could not pay for, the start of blue jeans | history.com, npr.org (21 May 2023), prologue.blogs.archives.gov |
-| Taller Than Everest | Mauna Kea nearly 33,500 ft from its base; Everest more than 29,000 | usgs.gov FAQ |
+| Taller Than Everest | Mauna Kea more than 30,000 ft from its base; Everest more than 29,000 | usgs.gov FAQ (33,500 ft); Wikipedia, Mauna Kea (30,610 ft; Everest 29,032 ft) |
 | The Goldfish's Reputation | known since the 1950s; lever for food; used in studies of memory | livescience.com. The claim of "three months" is disputed and not used |
 | Rolling In | seeds in flaxseed, in what is now South Dakota (Dakota Territory then), 1870s | nationalgeographic.com, nhm.ac.uk |
 | An Extra Day | 365.2422 days; exceptions | scientificamerican.com, pbs.org. "Winter in July after 700 years" is computed in the test |

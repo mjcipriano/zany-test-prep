@@ -370,7 +370,7 @@ CREDITS = {
         'title': 'The Widow’s Lament in Springtime',
         'year': 1921,
         'published': 'Sour Grapes (Four Seas Company, Boston, 1921)',
-        'checked': 'https://www.ebsco.com/research-starters/literature-and-writing/widows-lament-springtime-william-carlos-williams',
+        'checked': 'https://en.wikipedia.org/wiki/Sour_Grapes_(poetry_collection)',
         'source': 'https://raw.githubusercontent.com/standardebooks/william-carlos-williams_poetry/a96340e105d1833adf81d9b7a82caf4a22f2e70c/src/epub/text/poetry.xhtml',
     },
     'sunday': {
@@ -378,7 +378,7 @@ CREDITS = {
         'title': 'Sunday Morning, parts I and II',
         'year': 1915,
         'published': 'Poetry, November 1915, in five parts; text from The New Poetry: An Anthology, ed. Harriet Monroe and Alice Corbin Henderson (Macmillan, 1917), which reprints the five-part version. In Harmonium (1923), with eight parts, these are I and VIII',
-        'checked': 'https://rpo.library.utoronto.ca/content/sunday-morning',
+        'checked': 'https://en.wikipedia.org/wiki/Sunday_Morning_(poem)',
         'source': 'https://raw.githubusercontent.com/GITenberg/The-New-Poetry-An-Anthology_65807/a62342c554262fe509682118d65a8806fb0cc9fc/65807-0.txt',
     },
     'fish': {
@@ -394,7 +394,7 @@ CREDITS = {
         'title': '“The Soft-Hearted Sioux”',
         'year': 1901,
         'published': 'Harper’s Monthly Magazine, March 1901; American Indian Stories (Hayworth, Washington, 1921), the text used',
-        'checked': 'https://libcat.library.tamu.edu/Record/in00000573571/Description',
+        'checked': 'https://en.wikipedia.org/wiki/Zitkala-Sa',
         'source': 'https://raw.githubusercontent.com/standardebooks/zitkala-sa_american-indian-stories/96057ee90972840963425fece5ce06a0ebe9597b/src/epub/text/the-softhearted-sioux.xhtml',
     },
     'kitchen': {
@@ -418,7 +418,7 @@ CREDITS = {
         'title': '“Sweat”',
         'year': 1926,
         'published': 'Fire!!, November 1926, its only number, the text used',
-        'checked': 'https://scalar.lehigh.edu/african-american-poetry-a-digital-anthology/editors-note-zora-neale-hurstons-sweat-1926',
+        'checked': 'https://www.gutenberg.org/ebooks/71448',
         'source': 'https://raw.githubusercontent.com/GITenberg/Fire-b-A-quarterly-devoted-to-the-younger-Negro-artists-Volume-1-Number-1_71448/b7dd76238b087553626c65c7ac273173d5c94afa/71448-0.txt',
     },
     'joan': {
