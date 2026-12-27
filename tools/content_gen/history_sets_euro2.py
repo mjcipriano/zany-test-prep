@@ -387,7 +387,7 @@ SETS = [
              "Peter the Great's orders that Russians take up the dress and manners of western Europe",
              [("Ivan the Terrible's use of armed riders to terrify the great nobles",
                "Ivan's terror belongs to the 1560s. The barber's coat and hat are of the 1700s."),
-              ("Catherine the Great's invitation to foreign craftsmen to settle in Russia as free farmers",
+              ("Catherine the Great's invitation to foreign families to come and farm in Russia",
                "She did invite settlers, but they were promised their own customs. They did not shave Russians."),
               ("Alexander II's reforms, which ended serfdom and set up local councils",
                "Those came in the 1860s and had nothing to do with beards.")],
@@ -867,7 +867,7 @@ SETS = [
         "id": "chadwick-ages", "difficulty": "easy",
         "source": table(
             "Average age at death, in years, in three places in England. Rutland was a farming county; Manchester and Liverpool "
-            "were fast-growing cities. Source: Edwin Chadwick, Report on the Sanitary Condition of the Labouring Population of "
+            "were fast-growing cities. Farmers count as tradesmen. Source: Edwin Chadwick, Report on the Sanitary Condition of the Labouring Population of "
             "Great Britain, 1842.",
             ["Class", "Rutland", "Manchester", "Liverpool"],
             [["Gentry, professions", 52, 38, 35], ["Tradesmen", 41, 20, 22], ["Laborers", 38, 17, 15]]),
@@ -1020,13 +1020,13 @@ SETS = [
              "What had just happened to provoke this letter?",
              "An army court had cleared an officer of the treason for which an innocent Jewish captain was in prison",
              [("The government had taken French citizenship away from the Jews of Paris",
-               "French Jews had been citizens since 1791 and lost that right only under the Vichy regime in 1940."),
+               "French Jews had been citizens since 1791, and the republic did not take that away."),
               ("The Church had been cut off from the state and had blamed Jewish politicians for the loss",
                "Church and state were separated in 1905, partly as a result of this affair."),
               ("A Jewish captain had been found to have sold secrets to Germany and had confessed",
                "Alfred Dreyfus never confessed. The papers used against him were forged or beside the point.")],
              "Dreyfus had been sentenced in 1894. When evidence pointed to another officer, the army tried that man and "
-             "acquitted him in two days. Zola accused the generals by name, so that he would be put on trial himself."),
+             "acquitted him behind closed doors. Zola accused the generals by name, so that he would be put on trial himself."),
             ("eu_nationalism", "source_analysis",
              "By speaking of \"the great liberal France of the rights of man,\" Zola appeals most directly to",
              "the ideals of 1789, which the Third Republic claimed as its own",
@@ -1071,23 +1071,23 @@ SETS = [
         ]),
         "questions": [
             ("eu_nationalism", "source_analysis",
-             "What does Source 2 do in answer to the charge in Source 1?",
-             "It accepts the loss of people but puts the blame on a disease",
-             [("It denies that the population has fallen and calls the count a lie",
-               "It says that the fall is \"only too true.\" The quarrel is about the cause."),
-              ("It accepts that the rubber tax did harm but says that the tax has been ended",
-               "It denies that the administration was \"too exacting\" and does not mention the tax here."),
-              ("It blames African chiefs, who are said to have made war on one another",
-               "It names sleeping sickness and says nothing in this passage about chiefs.")],
-             "Granting a fact that cannot be hidden and offering another cause is an old way to defend a government. Sleeping "
-             "sickness was real, and Casement listed it too, but he put forced labor and violence beside it."),
+             "Which finding would most strengthen Source 1 against the answer given in Source 2?",
+             "Nearby districts with sleeping sickness but no rubber tax had kept most of their people",
+             [("Sleeping sickness was killing great numbers of people in British Uganda in the same years",
+               "It was, and this helps Source 2. It shows what the disease could do without any rubber tax."),
+              ("The Free State's own doctors had been slow to study the sickness and to open hospitals",
+               "This is a fault of the government, but it would still leave the sickness as the cause."),
+              ("Exports of rubber from the Free State had risen many times over since 1893",
+               "They had. That shows how hard rubber was sought, not what became of the villagers.")],
+             "The two agree that the villages had emptied and differ about the cause. To test them, look for places where only "
+             "one of the two causes was at work. Casement himself put disease beside forced labor and violence."),
             ("eu_nationalism", "source_analysis",
              "Which question should a historian ask first about the reliability of Source 2?",
              "What did its authors stand to lose if other governments believed Casement?",
              [("Did its authors wish to win the Congo for the British Empire?",
-               "They were defending Leopold's rule. They accused the British of having designs on the Congo."),
+               "They were defending the rule of King Leopold against a report by a British official."),
               ("Did its authors write so long after the events that they had forgotten them?",
-               "It was written within weeks of the report that it answers."),
+               "It was written in March 1904, about a month after the report was printed."),
               ("Did its authors know that Africans in the region had died of any illness?",
                "They did, and they build their case on it. The doubt is about what they leave out.")],
              "The authors spoke for the king whose profits and whose right to rule were under attack. That does not prove them "
@@ -1177,7 +1177,8 @@ SETS = [
                "It was meant to be seen and understood at a glance. The words say what the shapes mean."),
               ("Western buyers of modern art were expected to pay for the printing",
                "It was printed for the Red Army's political department, not for buyers abroad.")],
-             "In 1920 well over half the people of Russia could not read. A red point splitting a white circle needs no "
+             "The census of 1897 found that only 28 percent of the empire's people could read, and twenty years later many "
+             "still could not. A red point splitting a white circle needs no "
              "schooling. To artists like Lissitzky, new shapes also seemed right for a new society."),
             ("eu_wwii", "causation",
              "By the late 1930s art of this kind had vanished from Soviet posters. Why?",
@@ -1185,7 +1186,7 @@ SETS = [
              [("The end of the civil war had closed the offices that ordered posters",
                "The state went on printing posters in great numbers through the 1930s and after."),
               ("Italian fascists had taken the style over and made it their own",
-               "Some modern artists did work for Mussolini, but this isn't why Soviet policy changed."),
+               "Some modern artists did work for Mussolini, but that is not why Soviet policy changed."),
               ("Soviet artists were free to follow public taste, and it had turned to landscapes",
                "They were not free. Work had to pass the party and the official unions of artists.")],
              "From the early 1930s Socialist Realism was the only approved style. Stalin's officials called abstract art empty "
@@ -1229,7 +1230,7 @@ SETS = [
              "Clemenceau, limits on German strength were a matter of safety and not of spite."),
             ("eu_wwii", "causation",
              "How did arguments like this one most affect British policy in the 1930s?",
-             "They made many people feel that Germany's complaints about the treaty were fair",
+             "They made many people feel that Germany had been treated unfairly",
              [("They led Britain to send troops into the Ruhr to collect what Germany owed",
                "French and Belgian troops occupied the Ruhr in 1923. Britain took no part."),
               ("They persuaded Britain to raise the sum that Germany had to pay",
@@ -1370,7 +1371,7 @@ SETS = [
              "Yugoslavia had a communist government. Why is it unshaded on the map?",
              "Its leader, Tito, had broken with Stalin in 1948 and joined neither side",
              [("Allied troops still occupied it, and it was waiting for a peace treaty",
-               "Tito's own army had freed most of the country in 1944 and 1945. No Allied zones were set up there."),
+               "Tito's own army had done much to free the country by 1945. No Allied zones were set up there."),
               ("Its communists had lost a free election and a pro-Western party ruled",
                "Tito's party allowed no rivals and held power until long after his death."),
               ("The other members had refused to admit a state with so many different peoples",
@@ -1383,10 +1384,10 @@ SETS = [
              [("West Germany had already sent soldiers across East Germany to their borders",
                "It had no army at all until 1955, and no such march took place."),
               ("both countries had fought on Germany's side and feared to be punished for it",
-               "Both were victims of Germany. Hungary and Romania had been its allies."),
+               "Germany broke up Czechoslovakia in 1939 and then overran Poland. Hungary and Romania had been its allies."),
               ("their own governments had hoped to join the North Atlantic alliance first",
                "Communist governments that looked to Moscow had no such hope.")],
-             "Poland had lost about a fifth of its people in the war. Moscow used the memory for its own ends, but the fear of a "
+             "Poland had lost nearly a fifth of its people in the war. Moscow used the memory for its own ends, but the fear of a "
              "new German army was real, and it was felt in France as well."),
         ],
     },
@@ -1399,8 +1400,8 @@ SETS = [
             "put a wife's housework before her right to work until 1977. What changed these laws was less the ballot than the "
             "payroll. Offices, schools and hospitals were short of staff in the boom years, and they hired wives. A woman with "
             "wages of her own, and from the later 1960s with a legal contraceptive pill, was a different person to argue with at "
-            "the kitchen table. When marchers filled the streets of Paris and Rome after 1970, the newspapers wrote of a sudden "
-            "revolt. Their readers' accountants could have told them that it was coming.",
+            "the kitchen table. When marchers filled the streets of Paris and Rome after 1970, the newspapers called it a "
+            "sudden revolt.",
             OURS),
         "questions": [
             ("eu_coldwar", "source_analysis",
@@ -1456,12 +1457,12 @@ SETS = [
         "questions": [
             ("eu_absolutism", "causation",
              "The words quoted from the treaty help most to explain which fact about the German lands for the next 150 years?",
-             "They stayed divided among hundreds of rulers, whom the emperor could not command",
+             "They stayed divided among hundreds of rulers, each with wide powers of his own",
              [("They became the core of a strong monarchy governed from Vienna",
                "The Habsburgs built such a monarchy in their own lands. The treaty blocked it in the rest of Germany."),
               ("They returned to one church, since rulers had to share the emperor's faith",
                "The rulers' rights are \"Ecclesiastick, as Politick.\" Catholic, Lutheran and Calvinist lands remained."),
-              ("They were governed by France and Sweden, which had won the war",
+              ("They were governed by France and Sweden, the two that had gained most",
                "Both gained land and influence in Germany, but the princes went on ruling.")],
              "Each prince could now settle religion in his land within limits, keep an army and sign treaties abroad. The empire "
              "lived on as a loose body until 1806, and the old hope of a united Christendom faded."),
@@ -1477,10 +1478,10 @@ SETS = [
              "A is the Dutch Republic. Its revolt against Philip II began as a fight over taxes, old rights and the "
              "persecution of Calvinists, and it lasted, with one truce, for eighty years."),
             ("eu_absolutism", "causation",
-             "How did the rulers of the scattered lands marked B turn them into a great power over the next hundred years?",
+             "The lands of state B lay scattered from the Rhine to the Baltic. How did its rulers make it a great power over the next hundred years?",
              "They built a large standing army and a civil service to collect the taxes for it",
              [("They won colonies overseas and lived on the profits of the sugar trade",
-               "Its one small attempt at trade with Africa and the Caribbean was soon given up."),
+               "Its few forts for trade on the coast of West Africa earned little and were sold to the Dutch."),
               ("They gave an elected parliament control of the army in return for money",
                "They did the reverse and pushed the noble assemblies aside to raise taxes on their own."),
               ("They joined their lands to Poland under one crown and one set of laws",
