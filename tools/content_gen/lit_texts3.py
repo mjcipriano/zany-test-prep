@@ -355,7 +355,7 @@ CREDITS = {
         'year': 1678,
         'published': 'Several Poems (John Foster, Boston, 1678), the second edition of her book, printed after her death; text from Helen Campbell, Anne Bradstreet and Her Time (1891), which keeps the old spelling',
         'checked': 'https://rpo.library.utoronto.ca/content/author-her-book',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/GITenberg/Anne-Bradstreet-and-Her-Time_6854/f832dbcc334daee0b8fee3c268ee8145fc7ac630/6854.txt',
     },
     'blackwoman': {
         'author': 'Georgia Douglas Johnson',
@@ -363,7 +363,7 @@ CREDITS = {
         'year': 1922,
         'published': 'The Crisis, October 1922, in an earlier version called “Motherhood”; Bronze (1922), the text used',
         'checked': 'https://scalar.lehigh.edu/african-american-poetry-a-digital-anthology/editors-note-on-georgia-douglas-johnson-black-woman--motherhood',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/standardebooks/georgia-douglas-johnson_poetry/7f20880111859b3b677b7d67454dccd8a1ddec7f/src/epub/text/poetry.xhtml',
     },
     'widow': {
         'author': 'William Carlos Williams',
@@ -371,7 +371,7 @@ CREDITS = {
         'year': 1921,
         'published': 'Sour Grapes (Four Seas Company, Boston, 1921)',
         'checked': 'https://www.ebsco.com/research-starters/literature-and-writing/widows-lament-springtime-william-carlos-williams',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/standardebooks/william-carlos-williams_poetry/a96340e105d1833adf81d9b7a82caf4a22f2e70c/src/epub/text/poetry.xhtml',
     },
     'sunday': {
         'author': 'Wallace Stevens',
@@ -379,15 +379,15 @@ CREDITS = {
         'year': 1915,
         'published': 'Poetry, November 1915, in five parts; text from The New Poetry: An Anthology, ed. Harriet Monroe and Alice Corbin Henderson (Macmillan, 1917), which reprints the five-part version. In Harmonium (1923), with eight parts, these are I and VIII',
         'checked': 'https://rpo.library.utoronto.ca/content/sunday-morning',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/GITenberg/The-New-Poetry-An-Anthology_65807/a62342c554262fe509682118d65a8806fb0cc9fc/65807-0.txt',
     },
     'fish': {
         'author': 'Marianne Moore',
         'title': 'The Fish',
         'year': 1918,
-        'published': 'The Egoist, London, August 1918; Poems (The Egoist Press, London, 1921), the text used; her American edition, Observations (1924), prints it in stanzas of a different length',
+        'published': 'The Egoist, London, August 1918; Poems (The Egoist Press, London, 1921), the text used. Printings differ in how the stanzas are divided; this one has eight of six lines',
         'checked': 'https://en.wikipedia.org/wiki/The_Fish_(poem)',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/GITenberg/Poems_62833/38673be50b04e006803f0a773b89331ce604f63b/62833-0.txt',
     },
     'sioux': {
         'author': 'Zitkala-Ša',
@@ -395,7 +395,7 @@ CREDITS = {
         'year': 1901,
         'published': 'Harper’s Monthly Magazine, March 1901; American Indian Stories (Hayworth, Washington, 1921), the text used',
         'checked': 'https://libcat.library.tamu.edu/Record/in00000573571/Description',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/standardebooks/zitkala-sa_american-indian-stories/96057ee90972840963425fece5ce06a0ebe9597b/src/epub/text/the-softhearted-sioux.xhtml',
     },
     'kitchen': {
         'author': 'Anzia Yezierska',
@@ -403,7 +403,7 @@ CREDITS = {
         'year': 1920,
         'published': 'Hungry Hearts (Houghton Mifflin, Boston and New York, 1920); an earlier magazine printing was not found',
         'checked': 'https://en.wikipedia.org/wiki/Hungry_Hearts_(short_story_collection)',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/GITenberg/Hungry-Hearts_41232/529cb8b982e1fc788b7dab8c1f3b00469fd4b503/41232-0.txt',
     },
     'postmaster': {
         'author': 'Rabindranath Tagore, translated from the Bengali',
@@ -411,7 +411,7 @@ CREDITS = {
         'year': 1918,
         'published': 'Bengali 1891, reported; this English text: Mashi and Other Stories (Macmillan, New York and London, 1918), whose title page says only that the stories are “Translated from the original Bengali by various writers”',
         'checked': 'https://www.gutenberg.org/files/34757/34757-h/34757-h.htm',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/GITenberg/Mashi-and-Other-Stories_34757/dbfc8d452a169f1549001ef37f7436fa05cdf61a/34757-0.txt',
     },
     'sweat': {
         'author': 'Zora Neale Hurston',
@@ -419,7 +419,7 @@ CREDITS = {
         'year': 1926,
         'published': 'Fire!!, November 1926, its only number, the text used',
         'checked': 'https://scalar.lehigh.edu/african-american-poetry-a-digital-anthology/editors-note-zora-neale-hurstons-sweat-1926',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/GITenberg/Fire-b-A-quarterly-devoted-to-the-younger-Negro-artists-Volume-1-Number-1_71448/b7dd76238b087553626c65c7ac273173d5c94afa/71448-0.txt',
     },
     'joan': {
         'author': 'Bernard Shaw',
@@ -427,7 +427,7 @@ CREDITS = {
         'year': 1924,
         'published': 'First acted at the Garrick Theatre, New York, 28 December 1923; printed in 1924 (Constable, London; Brentano’s, New York)',
         'checked': 'https://en.wikipedia.org/wiki/Saint_Joan_(play)',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/standardebooks/george-bernard-shaw_saint-joan/d0bcf9cff55bd709b780cecdfb35179575b1b52e/src/epub/text/scene-5.xhtml',
     },
     'gunpowder': {
         'author': 'Jonathan Swift',
@@ -435,7 +435,7 @@ CREDITS = {
         'year': 1726,
         'published': 'Travels into Several Remote Nations of the World (Benjamin Motte, London, 28 October 1726), part II, chapter VII',
         'checked': 'https://en.wikipedia.org/wiki/Gulliver%27s_Travels',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/standardebooks/jonathan-swift_gullivers-travels/be4a1b631da29fda52c10348361f8916cf623d32/src/epub/text/chapter-2-7.xhtml',
     },
     'fern': {
         'author': 'Jean Toomer',
@@ -443,7 +443,7 @@ CREDITS = {
         'year': 1922,
         'published': 'The Little Review, Autumn 1922; Cane (Boni & Liveright, New York, 1923), the text used',
         'checked': 'https://scalar.lehigh.edu/jean-toomers-cane-1923/fern',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/standardebooks/jean-toomer_cane/2a728872d5f9b4b813ef13b92c9b1a874295e5e4/src/epub/text/fern.xhtml',
     },
     'dinner': {
         'author': 'Virginia Woolf',
@@ -451,6 +451,6 @@ CREDITS = {
         'year': 1927,
         'published': 'Hogarth Press, London, 5 May 1927, and Harcourt, Brace, New York, 1927',
         'checked': 'https://en.wikipedia.org/wiki/To_the_Lighthouse',
-        'source': 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)',
+        'source': 'https://raw.githubusercontent.com/standardebooks/virginia-woolf_to-the-lighthouse/cdd07910623bed8db6ae399ad8694cedf3b74b31/src/epub/text/chapter-1-17.xhtml',
     },
 }

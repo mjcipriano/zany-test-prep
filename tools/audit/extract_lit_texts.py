@@ -206,7 +206,7 @@ NEW = {}
 def new(key, author, title, year, published, checked, file, text):
     assert year <= 1930, key
     NEW[key] = dict(author=author, title=title, year=year, published=published, checked=checked,
-                    source=FILES2.get(file, 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)'), text=text)
+                    source={**FILES2, **FILES3}.get(file, 'GITenberg/The-Oxford-Book-of-English-Verse (obev.txt, first batch)'), text=text)
 
 def second_batch():
     # ---- poems
@@ -399,8 +399,8 @@ def third_batch():
         'https://rpo.library.utoronto.ca/content/sunday-morning', 'newpoetry.txt',
         re.sub(r'\n+II\n+', '\n\n', poem('newpoetry.txt', 'Complacencies of the peignoir, and late', 'Downward to darkness, on extended wings.')))
     new('fish', 'Marianne Moore', 'The Fish', 1918,
-        'The Egoist, London, August 1918; Poems (The Egoist Press, London, 1921), the text used; her American edition, '
-        'Observations (1924), prints it in stanzas of a different length',
+        'The Egoist, London, August 1918; Poems (The Egoist Press, London, 1921), the text used. Printings differ '
+        'in how the stanzas are divided; this one has eight of six lines',
         'https://en.wikipedia.org/wiki/The_Fish_(poem)', 'moore.txt',
         shaped('moore.txt', '    wade', 'its youth. The sea grows old in it.'))
     # ---- prose fiction and drama
