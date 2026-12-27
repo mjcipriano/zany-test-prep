@@ -3,6 +3,19 @@
   "$id": "https://zanybot.ai/schemas/question.schema.json",
   "title": "Exam Question",
   "description": "Exam-agnostic question item. Used for SAT now; ACT/AP reuse the same shape.",
+  "definitions": {
+    "image": {
+      "description": "Only for type 'image': a picture used as a source. The file is assets/images/sources/<id>.webp; its origin and rights are in content/images/<exam>.json (see docs/content.md, Picture sources).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "alt", "credit"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)+$" },
+        "alt": { "type": "string", "minLength": 80 },
+        "credit": { "type": "string", "minLength": 5 }
+      }
+    }
+  },
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -38,15 +51,18 @@
       "additionalProperties": false,
       "required": ["type"],
       "properties": {
-        "type": { "enum": ["passage", "table", "paired_passages", "figure", "code", "set"] },
+        "type": { "enum": ["passage", "table", "paired_passages", "figure", "image", "code", "set"] },
         "parts": {
-          "description": "Only for type 'set': the pieces shown one under another (an introduction, then tables or figures). Each is itself a passage, table or figure stimulus.",
+          "description": "Only for type 'set': the pieces shown one under another (an introduction, then tables, figures or images). Each is itself a passage, table, figure or image stimulus.",
           "type": "array",
           "minItems": 2,
           "items": {
             "type": "object",
             "required": ["type"],
-            "properties": { "type": { "enum": ["passage", "table", "figure"] } }
+            "properties": {
+              "type": { "enum": ["passage", "table", "figure", "image"] },
+              "image": { "$ref": "#/definitions/image" }
+            }
           }
         },
         "title": { "type": "string" },
@@ -74,7 +90,8 @@
             "kind": { "type": "string" },
             "caption": { "type": "string" }
           }
-        }
+        },
+        "image": { "$ref": "#/definitions/image" }
       }
     },
     "prompt": { "type": "string", "minLength": 5 },

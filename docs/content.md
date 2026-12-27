@@ -165,7 +165,7 @@ is typically `"Correct."`). Every choice must have a non-empty rationale.
 
 ```jsonc
 {
-  "type": "passage" | "table" | "paired_passages" | "figure" | "code" | "set",
+  "type": "passage" | "table" | "paired_passages" | "figure" | "image" | "code" | "set",
   "title": "optional title",
   "text": "passage text",          // primary passage / table intro
   "text_b": "second passage",      // only for paired_passages
@@ -175,14 +175,36 @@ is typically `"Correct."`). Every choice must have a non-empty rationale.
     "rows": [["2019", "120"], ["2020", "98"]]
   },
   "figure": { "kind": "graph", "alt": "..." },  // only for figure stimuli; see Figures below
+  "image": { "id": "apush-...", "alt": "...", "credit": "..." },  // only for image stimuli; see Picture sources
   "parts": [ { "type": "passage", ... }, { "type": "table", ... } ]   // only for set stimuli
 }
 ```
 
 A `set` stimulus is several pieces under one title, shown one under another: an
-introduction (a `passage` part with its own title), then `table` or `figure` parts. ACT
+introduction (a `passage` part with its own title), then `table`, `figure` or `image` parts. ACT
 Science passage sets use it (`tools/content_gen/act_science_sets.py`). Every question of
 a set carries the same stimulus and a `passage-set:<id>` tag.
+
+#### Picture sources
+
+A cartoon, poster, photograph or old map is an `image` stimulus (AP history courses; build
+it with `history_sets.image`). The app shows it at the width of the card with its `title`
+above and its `credit` below; a tap opens it full screen with pinch zoom.
+
+- File: `assets/images/sources/<id>.webp`, 320 to 900 px wide, at most 90 KB, at most twice
+  as tall as wide. The id is `<exam>-<slug>`.
+- Ledger: one entry in `content/images/<exam>.json` with `id`, `title`, `creator`, `date`,
+  `source_url`, `rights` (the holder's own words), `rights_url`, `checked` (the day the page
+  was read), `width`, `height`. The app shows the ledger under About, Sources and credits.
+- Only items the holder marks as public domain or "no known restrictions", published before
+  1931 or made by the U.S. government.
+- `alt` says everything that is seen and every word that can be read, at least 25 words, and
+  nothing about what it means. It is the screen reader's text and stands in for a missing file.
+
+`tools/dev/add_image.py URL ID` downloads a picture from the Library of Congress or Wikimedia
+Commons, crops and scales it, and writes the file and the entry. The validator
+(`tools/content_gen/source_images.py`) checks the limits, that every entry is complete, that
+every picture shown has an entry and that every entry is shown.
 
 ### The `answer` object (student-produced / grid-in)
 

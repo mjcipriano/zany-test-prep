@@ -8,6 +8,7 @@ import '../../design/widgets.dart';
 import '../../domain/models/question.dart';
 import '../../domain/services/answer_checker.dart';
 import 'figure_view.dart';
+import 'image_card.dart';
 import 'passage_panel.dart';
 
 /// Renders a single question and its input. Stateless: the player owns state.
@@ -389,7 +390,7 @@ List<InlineSpan> markedSpans(String text, {int? focus, required Color tint}) {
 }
 
 /// A stimulus as an exam shows it: a passage, a pair of passages, a table, a
-/// figure, a program, or several of these one under another.
+/// figure, a picture, a program, or several of these one under another.
 class StimulusView extends StatelessWidget {
   const StimulusView({
     super.key,
@@ -422,6 +423,9 @@ class StimulusView extends StatelessWidget {
     }
     if (stimulus.isFigure && stimulus.figure != null) {
       return FigureView(figure: stimulus.figure!);
+    }
+    if (stimulus.isImage && stimulus.image != null) {
+      return ImageCard(title: stimulus.title, image: stimulus.image!);
     }
     if (stimulus.isCode) {
       return CodeCard(
