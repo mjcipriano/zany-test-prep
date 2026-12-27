@@ -118,7 +118,7 @@ class Builder:
         self.plan = plan
         self.families = families
         self.teaching = teaching
-        self.hard_screens = hard_lessons.load()
+        self.hard_screens = hard_lessons.load(plan.exam_id)
         self.rng = random.Random(plan.seed)
         self.skill_index = load_skill_index(plan.exam_id)
         self.seen = set()
