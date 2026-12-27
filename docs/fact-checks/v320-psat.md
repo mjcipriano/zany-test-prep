@@ -97,5 +97,5 @@ pages named were in its results and were not opened. Where sources differ, the t
 
 ## Not done
 
-- The questions have not been answered blind by a second reader (`tools/dev/blind_sheet.py`).
+- The blind sheet of the 115 questions was written for a second reader; its result is not in this file yet.
 - The level of the PSAT 8/9 texts was judged by sentence and word length, not by an official measure.
