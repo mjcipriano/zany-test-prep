@@ -108,7 +108,7 @@ CREDITS = {
         'title': 'letter to Oliver Neave on learning to swim',
         'year': 1769,
         'published': 'Experiments and Observations on Electricity (London, 1769), as Letter XLIV, without a date',
-        'checked': 'https://founders.archives.gov/documents/Franklin/01-15-02-0169',
+        'checked': 'https://www.gutenberg.org/ebooks/48137',
         'source': 'https://github.com/GITenberg/Memoirs-of-Benjamin-Franklin--Written-by-Himself-Volume-II--of-2-With-his-Most-Interesting-Es__40236/blob/master/40236-8.txt',
     },
     'idler': {
@@ -116,7 +116,7 @@ CREDITS = {
         'title': 'The Idler, No. 31',
         'year': 1758,
         'published': 'The Universal Chronicle (London), 18 November 1758',
-        'checked': 'https://www.johnsonessays.com/category/the-idler/page/8/',
+        'checked': 'https://en.wikipedia.org/wiki/The_Idler_(1758%E2%80%931760)',
         'source': 'https://github.com/GITenberg/The-Works-of-Samuel-Johnson-Volume-04--13-The-Adventurer--The-Idler_12050/blob/master/12050-8.txt',
     },
     'ingrafting': {
@@ -124,7 +124,7 @@ CREDITS = {
         'title': 'letter to Sarah Chiswell from Adrianople',
         'year': 1763,
         'published': 'written 1 April 1717; first printed in Letters of the Right Honourable Lady M--y W---y M----e (London, 1763)',
-        'checked': 'https://chnm.gmu.edu/cyh/teaching-modules/166?section=primarysources&source=157.html',
+        'checked': 'https://en.wikipedia.org/wiki/Turkish_Embassy_Letters',
         'source': 'https://github.com/GITenberg/Letters-of-the-Right-Honourable-Lady-M-y-W-y-M-eWritten-during-Her-Travels-in-Europe-Asia-and__17520/blob/master/17520.txt',
     },
     'variety': {
@@ -132,7 +132,7 @@ CREDITS = {
         'title': 'Notes on Nursing',
         'year': 1859,
         'published': 'Notes on Nursing: What It Is, and What It Is Not (London: Harrison, 1859; New York: Appleton, 1860)',
-        'checked': 'https://archive.org/details/notesnursingwhat00nigh',
+        'checked': 'https://en.wikipedia.org/wiki/Notes_on_Nursing',
         'source': 'https://github.com/GITenberg/Notes-on-NursingWhat-It-Is-and-What-It-Is-Not_17366/blob/master/17366-8.txt',
     },
     'chalk': {
@@ -156,7 +156,7 @@ CREDITS = {
         'title': 'An Indian Teacher Among Indians',
         'year': 1900,
         'published': 'The Atlantic Monthly, vol. 85 (1900); collected in American Indian Stories (1921), the text used',
-        'checked': 'https://wams.nyhistory.org/modernizing-america/modern-womanhood/zitkala-sa/',
+        'checked': 'https://en.wikipedia.org/wiki/Zitkala-Sa',
         'source': 'https://github.com/standardebooks/zitkala-sa_american-indian-stories/blob/master/src/epub/text/an-indian-teacher-among-indians.xhtml',
     },
     'atalanta': {
@@ -172,7 +172,7 @@ CREDITS = {
         'title': 'The World I Live In',
         'year': 1908,
         'published': 'The World I Live In (New York: Century, October 1908), chapter IV, “The Power of Touch”',
-        'checked': 'https://storyoftheweek.loa.org/2024/09/the-power-of-touch.html',
+        'checked': 'https://en.wikipedia.org/wiki/Helen_Keller',
         'source': 'https://github.com/GITenberg/The-World-I-Live-In_27683/blob/master/27683-8.txt',
     },
     'patron': {
@@ -180,7 +180,7 @@ CREDITS = {
         'title': 'The Patron and the Crocus',
         'year': 1925,
         'published': 'The Common Reader (New York: Harcourt, Brace, 1925)',
-        'checked': 'https://www.smith.edu/libraries/libs/rarebook/exhibitions/penandpress/case7a.htm',
+        'checked': 'https://www.gutenberg.org/ebooks/64457',
         'source': 'https://github.com/GITenberg/The-Common-Reader_64457/blob/master/64457-0.txt',
     },
 }

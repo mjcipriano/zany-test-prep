@@ -21,22 +21,22 @@ PLAN = {
               "latin-1", "I cannot be of opinion with you, that it is too late", "so advantageous an art, which, once learned, is never forgotten.", {
         "author": "Benjamin Franklin", "title": "letter to Oliver Neave on learning to swim", "year": 1769,
         "published": "Experiments and Observations on Electricity (London, 1769), as Letter XLIV, without a date",
-        "checked": "https://founders.archives.gov/documents/Franklin/01-15-02-0169"}),
+        "checked": "https://www.gutenberg.org/ebooks/48137"}),
     "idler": ("The-Works-of-Samuel-Johnson-Volume-04--13-The-Adventurer--The-Idler_12050/12050-8.txt",
               "latin-1", "But idleness predominates in many lives where it is not suspected;", "betake himself to rational and useful diligence.", {
         "author": "Samuel Johnson", "title": "The Idler, No. 31", "year": 1758,
         "published": "The Universal Chronicle (London), 18 November 1758",
-        "checked": "https://www.johnsonessays.com/category/the-idler/page/8/"}),
+        "checked": "https://en.wikipedia.org/wiki/The_Idler_(1758%E2%80%931760)"}),
     "ingrafting": ("montagu2/17520.txt",
                    "latin-1", "THOSE dreadful stories you have heard", "admire the heroism in the heart of Your friend, &c.", {
         "author": "Lady Mary Wortley Montagu", "title": "letter to Sarah Chiswell from Adrianople", "year": 1763,
         "published": "written 1 April 1717; first printed in Letters of the Right Honourable Lady M--y W---y M----e (London, 1763)",
-        "checked": "https://chnm.gmu.edu/cyh/teaching-modules/166?section=primarysources&source=157.html"}),
+        "checked": "https://en.wikipedia.org/wiki/Turkish_Embassy_Letters"}),
     "variety": ("Notes-on-NursingWhat-It-Is-and-What-It-Is-Not_17366/17366-8.txt",
               "latin-1", "The effect in sickness of beautiful objects,", "look without being unpleasant, he is exercising self-control.", {
         "author": "Florence Nightingale", "title": "Notes on Nursing", "year": 1859,
         "published": "Notes on Nursing: What It Is, and What It Is Not (London: Harrison, 1859; New York: Appleton, 1860)",
-        "checked": "https://archive.org/details/notesnursingwhat00nigh"}),
+        "checked": "https://en.wikipedia.org/wiki/Notes_on_Nursing"}),
     "chalk": ("Discourses--Biological--amp--Geological--13-Essays_10060/10060-8.txt",
               "latin-1", "What is this wide-spread component of the surface of the earth?", "the earth-kettle, which is kept pretty hot below.", {
         "author": "Thomas Henry Huxley", "title": "On a Piece of Chalk", "year": 1868,
@@ -51,7 +51,7 @@ PLAN = {
                       "utf-8", "Leaving my mother, I returned to the school in the East.", "beneath this semblance of civilization.", {
         "author": "Zitkala-Ša", "title": "An Indian Teacher Among Indians", "year": 1900,
         "published": "The Atlantic Monthly, vol. 85 (1900); collected in American Indian Stories (1921), the text used",
-        "checked": "https://wams.nyhistory.org/modernizing-america/modern-womanhood/zitkala-sa/"}),
+        "checked": "https://en.wikipedia.org/wiki/Zitkala-Sa"}),
     "atalanta": ("w-e-b-du-bois_the-souls-of-black-folk/src/epub/text/of-the-wings-of-atalanta.xhtml",
                  "utf-8", "The hundred hills of Atlanta are not all crowned with factories.", "on which is built the kindergarten’s A.B.C.", {
         "author": "W. E. B. Du Bois", "title": "The Souls of Black Folk", "year": 1903,
@@ -61,12 +61,12 @@ PLAN = {
               "latin-1", "SOME months ago, in a newspaper which announced", "are to be felt everywhere in the house.", {
         "author": "Helen Keller", "title": "The World I Live In", "year": 1908,
         "published": "The World I Live In (New York: Century, October 1908), chapter IV, “The Power of Touch”",
-        "checked": "https://storyoftheweek.loa.org/2024/09/the-power-of-touch.html"}),
+        "checked": "https://en.wikipedia.org/wiki/Helen_Keller"}),
     "patron": ("The-Common-Reader_64457/64457-0.txt",
                "utf-8", "Young men and women beginning to write are generally given", "But the night comes and these flowers fade.", {
         "author": "Virginia Woolf", "title": "The Patron and the Crocus", "year": 1925,
         "published": "The Common Reader (New York: Harcourt, Brace, 1925)",
-        "checked": "https://www.smith.edu/libraries/libs/rarebook/exhibitions/penandpress/case7a.htm"}),
+        "checked": "https://www.gutenberg.org/ebooks/64457"}),
 }
 
 # (key, as in the source, as shown): slips of the source file and small capitals, nothing else
