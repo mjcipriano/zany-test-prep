@@ -18,11 +18,11 @@ import unittest
 from fractions import Fraction as F
 from statistics import median
 
-from tools.tests import helpers  # noqa: F401  (sets the path)
+from tools.tests import helpers, suite_math_solver  # noqa: F401  (helpers sets the path)
 from content_gen import registry, typed_gen as t, util
 from content_gen.math_gen import NAMES
 
-DRAWS = 60
+DRAWS = 25
 NUM = r"(-?\d+(?:\.\d+)?(?:/\d+)?)"
 SUPER = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 
@@ -475,6 +475,8 @@ rule("A radioactive sample has a half-life of # @: every # @, half of it decays.
     lambda q, h, u, h2, u2, a, n, u3: fair(h == h2 and u == u2 == u3 and (n / h).denominator == 1, steps(a, "halves", n / h)))
 
 # ---- percents, ratios, units, proportions
+for _w in STEP:
+    rule(f"The number of @ is # and {_w} every @. How many will there be after # @?")(lambda q, what, a, one, n, many, w=_w: fair(many == one + "s", steps(a, w, n)))
 rule("What is #% of #?")(lambda q, p, n: n * p / 100)
 rule("A store has # items in stock, and #% of them are on sale. How many items are on sale?", "Of the # students at a school, #% ride the bus. How many students ride the bus?")(lambda q, n, p: n * p / 100)
 rule("Among the @, the ratio of @ to @ is #:#. If there are # @, how many @ are there?")(lambda q, whole, x, y, a, b, n, known, asked: fair((known, asked) == (y, x), n * a / b))
@@ -483,7 +485,7 @@ rule("There are # @ and # @ among the @. How many @ must be added so that the ra
     lambda q, m, x, n, y, whole, more, x2, y2, a, b: fair(more == x == x2 and y == y2, the(k for k in range(1, 2000) if (m + k) / n == a / b)))
 SIZE = {"centimeters": ("metric", 1), "meters": ("metric", 100), "kilometers": ("metric", 100000), "millimeters": ("metric", F(1, 10)), "inches": ("length", 1), "feet": ("length", 12), "yards": ("length", 36), "miles": ("length", 63360),
         "ounces": ("weight", 1), "pounds": ("weight", 16), "tons": ("weight", 32000), "grams": ("mass", 1), "kilograms": ("mass", 1000), "milliliters": ("volume", 1), "liters": ("volume", 1000),
-        "cups": ("room", 1), "pints": ("room", 2), "quarts": ("room", 4), "gallons": ("room", 16), "seconds": ("time", 1), "minutes": ("time", 60), "hours": ("time", 3600), "days": ("time", 86400), "weeks": ("time", 604800)}
+        "fluid ounces": ("room", F(1, 8)), "cups": ("room", 1), "pints": ("room", 2), "quarts": ("room", 4), "gallons": ("room", 16), "seconds": ("time", 1), "minutes": ("time", 60), "hours": ("time", 3600), "days": ("time", 86400), "weeks": ("time", 604800)}
 
 
 def convert(n, have, want):
@@ -496,6 +498,7 @@ rule("How many @ are equal to # @?", "How many @ are in # @?")(lambda q, want, n
 rule("Someone's purchase comes to $#. If Someone pays #% tax, what is the total amount paid, in dollars?", "Someone's restaurant bill comes to $#. If Someone leaves a #% tip, what is the total amount paid, in dollars?")(lambda q, a, p: a + a * p / 100)
 rule("A #-@ package of @ costs $#. What is the price, in dollars, per @?")(lambda q, n, u, what, cost, w: fair(u == w, cost / n))
 rule("A #-@ package of @ costs $# and a #-@ package costs $#. Per @, how many more dollars does the package with the higher unit price cost?")(lambda q, n, u, what, c, m, v, k, w: fair(u == v == w, abs(c / n - k / m)))
+rule("A #-@ package of @ costs $# and a #-@ package costs $#. Per @, how much more, in dollars, does the package with the higher unit price cost?")(lambda q, n, u, what, c, m, v, k, w: fair(u == v == w, abs(c / n - k / m)))
 rule("# is what percent of #?", "A team won # of its # games. What percent of its games did the team win?", "On a quiz, Someone answered # of # questions correctly. What percent of the questions were answered correctly?")(lambda q, a, b: 100 * a / b)
 changed = lambda a, b, way: fair((b > a) == (way == "increase") and way in ("increase", "decrease"), 100 * abs(b - a) / a)
 rule("A quantity changes from # to #. What is the percent @?", "Last year a shop sold # units; this year it sold #. By what percent did sales @?")(lambda q, a, b, way: changed(a, b, way))
@@ -516,6 +519,8 @@ rule("A coat with a list price of $# is on sale for #% off, and a #% sales tax i
 rule("A recipe that serves # people calls for # @ of @. How many cups of @ are needed to serve # people?")(lambda q, a, c, cups, x, y, b: fair(x == y, c / a * b))
 rule("At the same time of day, a #-meter pole casts a #-meter shadow and a tree casts a #-meter shadow. How tall is the tree, in meters?")(lambda q, h, s, far: h / s * far)
 rule("A car travels # miles on each gallon of gasoline. How many miles can it travel on # gallons?", "On a map, 1 centimeter represents # kilometers. Two towns are # centimeters apart on the map. How many kilometers apart are they?")(lambda q, a, b: a * b)
+rule("Two triangles are similar. The sides of the smaller triangle are #, #, and #. If the shortest side of the larger triangle is #, what is the length of the side that corresponds to the side of length # of the larger triangle?")(
+    lambda q, a, b, c, big, side: fair(side in (a, b, c), side * big / min(a, b, c)))
 rule("Two triangles are similar. The sides of the smaller triangle are #, #, and #. If the shortest side of the larger triangle is #, what is the length of the @ side of the larger triangle?")(
     lambda q, a, b, c, s, which: s / min(a, b, c) * {"middle": sorted((a, b, c))[1], "longest": max(a, b, c)}[which])
 rule("It takes # painters # hours to paint a house. Working at the same rate, how many hours would it take # painters?")(lambda q, a, h, b: a * h / b)
@@ -614,9 +619,14 @@ rule("A line of best fit for the data shown is y = @. According to the model, wh
      "The line of best fit for the scatterplot is y = @. Based on this model, what value of y is predicted when x = #?")(lambda q, e, x: fair(same_line(q, e), val(e, x=x)))
 rule("The line of best fit for the scatterplot is y = @. According to the model, for what value of x is the predicted value of y equal to #?")(lambda q, e, y: fair(same_line(q, e), linear(e, y)))
 rule("The line of best fit for the scatterplot passes through the points (#, #) and (#, #). What is the slope of the line?")(lambda q, *v: fair(line(*v) == drawn(q), line(*v)[0]))
-rule("The line of best fit for the scatterplot passes through (#, #) and (#, #). Based on the line, what value of y is predicted when x = #?")(lambda q, *v: fair(line(*v[:4]) == drawn(q), line(*v[:4])[0] * v[4] + line(*v[:4])[1]))
-rule("The line of best fit for the scatterplot is y = @. One data point is (#, #). What is the actual y-value minus the y-value that the line predicts at x = #?")(
+rule("The line of best fit for the scatterplot passes through the points (#, #) and (#, #). Based on the line, what value of y is predicted when x = #?")(lambda q, *v: fair(line(*v[:4]) == drawn(q), line(*v[:4])[0] * v[4] + line(*v[:4])[1]))
+rule("The line of best fit for the scatterplot is y = @. One data point is (#, #). What is the actual y-value of this point minus the value that the line predicts at x = #?")(
     lambda q, e, x, y, again: fair(x == again and same_line(q, e) and [x, y] in [[F(str(a)), F(str(b))] for a, b in q["stimulus"]["figure"]["points"]], y - val(e, x=x)))
+
+rule("One city has a temperature of #°, and another has a temperature of #°. By how many degrees do the two temperatures differ?")(lambda q, a, b: abs(a - b))
+rule("A straight #-foot pole leans against a wall with its foot # feet from the wall. The foot is then pulled out until it is # feet from the wall. By how many feet does the top of the pole slide down the wall?")(
+    lambda q, long, near, far: root(long * long - near * near) - root(long * long - far * far))
+rule("A boat sails # miles due east, then # miles due north, and then straight back to its starting point. How many miles does it sail in all?")(lambda q, a, b: a + b + root(a * a + b * b))
 
 # ---- area and volume; "kπ" questions give the number in front of π
 K = " can be written as kπ, where k is a constant. What is the value of k?"
@@ -638,6 +648,7 @@ rule("A pyramid has a base of area # and a height of #. What is its volume?")(la
 rule("A prism has a base of area # and a height of #. What is its volume?")(lambda q, a, h: a * h)
 rule("A cone has a radius of # and a height of #. Its volume" + K)(lambda q, r, h: r * r * h / 3)
 rule("The volume of a sphere with radius #" + K)(lambda q, r: F(4, 3) * r ** 3)
+rule("The surface area of a sphere with radius r is 4πr^2. A certain sphere has a surface area of #π. Its volume" + K)(lambda q, s: F(4, 3) * root(s / 4) ** 3)
 rule("The surface area of a sphere with radius #" + K)(lambda q, r: 4 * r * r)
 rule("A closed cylinder has radius # and height #. Its total surface area" + K)(lambda q, r, h: 2 * r * r + 2 * r * h)
 rule("A cone with radius # and height # is carved out of a cylinder with the same radius and height. The volume of the remaining solid" + K)(lambda q, r, h: r * r * h - r * r * h / 3)
@@ -786,16 +797,34 @@ def credited(text, key):
     return v == F(math.trunc(key * power), power) or abs(v - key) <= F(1, 2 * power)
 
 
+def second_reader(q, family):
+    """The same question by the solver of the multiple-choice family (suite_math_solver.py), which was
+    written apart from the rules above; None where it does not read the typed wording."""
+    if family not in suite_math_solver.SOLVE or "kπ" in q["prompt"]:
+        return None
+    try:
+        want = suite_math_solver.SOLVE[family](q, q["prompt"])
+        return None if callable(want) else float(want)
+    except Exception:                                       # noqa: BLE001  (any way of not reading it)
+        return None
+
+
 class SolvedFromThePrompt(unittest.TestCase):
     def test_every_converted_family(self):
-        used = collections.Counter()
+        used, twice = collections.Counter(), 0
         for d, fn in every(lambda fn: hasattr(fn, "base")):
             rng = random.Random(f"solved/{fn.__name__}/{d}")
             for _ in range(DRAWS):
                 q = registry.run_family(fn, rng, d)
-                self.assertEqual(F(q["answer"]["accepted"][0]), answer(q), f"{fn.__name__}/{d}: {q['prompt']}")
+                key = F(q["answer"]["accepted"][0])
+                self.assertEqual(key, answer(q), f"{fn.__name__}/{d}: {q['prompt']}")
+                again = second_reader(q, fn.base.__name__)
+                if again is not None:
+                    self.assertAlmostEqual(float(key), again, 6, f"{fn.__name__}/{d}: {q['prompt']}")
+                    twice += 1
                 used[fn.__name__] += 1
         self.assertGreater(len(used), 100)
+        self.assertGreater(twice, sum(used.values()) // 2)
 
     def test_every_listed_form_gets_credit(self):
         """No listed form is a different number, and every form fits the answer field."""

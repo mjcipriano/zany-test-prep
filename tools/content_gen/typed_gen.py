@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction as F
+from math import gcd
 
 from . import figures, gaps_gen as g, math_act as a, math_extra as x, math_gen as m, util
 from .util import fits_field as fits
@@ -105,7 +106,7 @@ _TIDY = (
 )
 _PI = re.compile(r"What is ([^?]*?),? in terms of π\?$")
 
-_GENERIC = re.compile(r"arithmetic slip|can be negative|work through each step again|work the last step again|option|choice|recheck", re.I)
+_GENERIC = re.compile(r"arithmetic slip|compare your steps|can be negative|work through each step again|work the last step again|option|choice|recheck", re.I)
 
 
 def number_in(text):
@@ -145,11 +146,15 @@ def answer(prompt, value, why, wrong=(), *, sub, tags=(), est=85, stim=None, als
     accepted = [t for v in right for t in forms(v) if fits(t)]
     if written:
         accepted = [written, *(t for t in accepted if t != written)]
+    years = {str(r[0]) for r in (((stim or {}).get("table") or {}).get("rows") or []) if re.fullmatch(r"(19|20)\d\d", str(r[0]))}
+    prompt, why = util.grouped(prompt, years), util.grouped(why, years)
+    if F(value).denominator > 1 and not any(re.search(rf"(?<![\d./]){re.escape(t)}(?![\d/]|\.\d)", why.replace("−", "-")) for t in accepted):
+        why = f"{why} In the answer field, type {accepted[0]}."                                # the explanation ends in another form
     notes = {}
     for v, note in wrong:
         v = F(v)
         if v not in right and v not in notes and note and not _GENERIC.search(note):
-            notes[v] = util.a_an(note)
+            notes[v] = util.a_an(util.grouped(note, years))
     body = util.spr(util.a_an(prompt), int(value) if F(value).denominator == 1 else float(value), subskill=sub,
                     explanation=util.a_an(why), accepted=accepted, est=est, stimulus=stim,
                     tags=[*(t for t in tags if t != "grid-in"), "grid-in", *(["several-answers"] if also else [])],
@@ -279,7 +284,7 @@ def ty_one_root(rng, d):
                  (r + s, "This is the sum of the two solutions.")]
     else:
         k = rng.choice((2, 3, 4, 5))
-        need((r * k) % 10 and abs(r) % k and typable(F(r, k)))
+        need(abs(r) != 1 and gcd(abs(r), k) == 1 and typable(F(r, k)))
         # (kx − r)(x − s) = 0
         prompt = f"{quad(k, -(r + k * s), 0)} = {sh(-r * s)}\nWhat is one solution to the given equation?"
         why = (f"Write the equation as {quad(k, -(r + k * s), r * s)} = 0. It factors as ({lin(k, -r)})(x {pm(-s)}) = 0, so x = {sh(F(r, k))} or "
@@ -317,7 +322,7 @@ def ty_power_rule(rng, d):
     word = {2: "√(x^{0})", 3: "the cube root of x^{0}", 4: "the fourth root of x^{0}", 5: "the fifth root of x^{0}"}[root].format(inside)
     if rng.random() < 0.5:
         prompt = f"For all positive values of x, {word} is equal to x^n, where n is a constant. What is the value of n?"
-        val, how = F(inside, root), f"A root of index {root} divides the exponent by {root}: n = {inside}/{root}."
+        val, how = F(inside, root), f"A root of index {root} divides the exponent by {root}: n = {inside}/{root}{'' if gcd(inside, root) == 1 else f' = {sh(F(inside, root))}'}."
         wrong = [(F(root, inside), "The exponent inside is the numerator."), (inside - root, f"Divide the exponent by {root}; do not subtract."), (inside * root, f"The root divides the exponent by {root}; it does not multiply it.")]
     else:
         prompt = f"For all positive values of x, the product of x^{q} and {word} is equal to x^n, where n is a constant. What is the value of n?"
@@ -479,8 +484,7 @@ def ty_growth_constant(rng, d):
 def ty_growth_periods(rng, d):
     """A quantity that doubles or triples every so many hours."""
     b, p, first = rng.choice((2, 3)), rng.randint(2, 9), rng.choice((3, 4, 5, 6, 7, 8, 9, 12, 15, 20, 25, 40))
-    what = rng.choice(("bacteria in a dish", "cells in a sample", "duckweed plants in a pond", "yeast cells in a jar"))
-    unit = rng.choice(("hours", "days"))
+    what, unit = rng.choice((("bacteria in a dish", "hours"), ("yeast cells in a jar", "hours"), ("duckweed plants in a pond", "days"), ("cells in a sample", "days"), ("aphids on a rose bush", "days")))
     k = rng.randint(2, 5)
     prompt = f"The number of {what} {'doubles' if b == 2 else 'triples'} every {p} {unit}. There are {first} at the start. How many are there after {p * k} {unit}?"
     why = f"In {p * k} {unit} there are {p * k}/{p} = {k} periods of {p} {unit}. The number is {first} · {b}^{k} = {first * b ** k}."
@@ -493,7 +497,7 @@ def ty_growth_periods(rng, d):
 def ty_growth_exponent(rng, d):
     """The time in which an exponential function grows by its stated percent."""
     what, unit, one, (_, high), starts = rng.choice(_GROW)
-    start, r = rng.choice(starts), rng.choice([v for v in (4, 5, 8, 10, 12, 15, 20, 25, 30, 40, 50) if v <= high * 3 // 2])
+    start, r = rng.choice(starts), rng.choice([v for v in (1, 2, 3, 4, 5, 8, 10, 12, 15, 20, 25, 30, 40, 50) if v <= high * 3 // 2])
     base = decimal(F(100 + r, 100))
     if rng.random() < 0.5:
         n = rng.choice((2, 3, 4, 5, 6, 8, 10, 12))
@@ -504,7 +508,7 @@ def ty_growth_exponent(rng, d):
                  (r, f"This is the percent, not the number of {unit}.")]
         return answer(prompt, n, why, wrong, sub="growth_decay", tags=["exponential", "period"], est=100)
     n = rng.choice((2, 3, 4, 6, 12))
-    need(unit == "years")
+    need(unit == "years" and r * n <= high * 2)                 # the change in a whole year is believable too
     prompt = (f"The function P(t) = {start}({base})^({n}t) gives {what} t years after it was first measured. According to the function, the value "
               f"increases by {r}% every m months, where m is a constant. What is the value of m?")
     why = f"The value increases by {r}% each time {n}t grows by 1, which is every 1/{n} of a year. That is 12/{n} = {12 // n} month{'s' if n < 12 else ''}, so m = {12 // n}."
@@ -678,7 +682,7 @@ def ty_mean_table(rng, d):
     both = F(n1 * m1 + n2 * m2, n1 + n2)
     need(n1 != n2 and abs(m1 - m2) > 2 and len(decimal(both) or "123456") <= 4)
     who, second = rng.choice((("students in the morning class", "students in the afternoon class"), ("players on one team", "players on the other team"),
-                              ("students in the first group", "students in the second group"), ("contestants in the morning round", "contestants in the afternoon round")))
+                              ("students in the first group", "students in the second group"), ("contestants on Saturday", "contestants on Sunday")))
     everyone = who.split()[0]
     if rng.random() < 0.5:
         prompt = f"The mean score of the {n1} {who} is {m1}. The mean score of the {n2} {second} is {m2}. What is the mean score of all {n1 + n2} {everyone}?"
@@ -826,34 +830,37 @@ def ty_sample_total(rng, d):
     return answer(prompt, pop, why, wrong, sub="sample_estimates", tags=["data", "inference"], est=120)
 
 
-_FITS = (("the height of a plant, in centimeters", "weeks after it was planted", "week", "weeks"), ("the cost of a taxi ride, in dollars", "miles of the ride", "mile", "miles"),
-         ("the number of pages printed", "minutes after a printer was started", "minute", "minutes"), ("the total mass of a crate, in kilograms", "bottles in the crate", "bottle", "bottles"),
-         ("the distance of a hiker from camp, in kilometers", "hours after the hiker left", "hour", "hours"))
+# what y and x are; x in short, one and many; slopes, starting values and the largest x that are believable
+_FITS = (("the height of a plant, in centimeters", "weeks after it was planted", "week", "weeks", ("1.2", "1.5", "1.8", "2.4", "2.5", "3.2", "3.5", "4.2"), (2, 12), 24),
+         ("the cost of a taxi ride, in dollars", "miles of the ride", "mile", "miles", ("1.5", "1.8", "2.4", "2.5", "3.2", "3.5"), (3, 9), 30),
+         ("the amount of water in a tank, in liters", "minutes after a pump was started", "minute", "minutes", ("2.4", "3.5", "4.5", "5.5", "6.4", "7.5"), (5, 30), 30),
+         ("the total mass of a crate, in kilograms", "bottles in the crate", "bottle", "bottles", ("0.5", "0.8", "1.2", "1.5"), (2, 9), 24),
+         ("the distance of a hiker from camp, in kilometers", "hours after noon", "hour", "hours", ("2.5", "3.2", "3.5", "4.2", "4.5"), (2, 12), 8))
 
 
 @redraw
 def ty_fit_context(rng, d):
     """Read or use a line of best fit that has a setting."""
-    y_is, x_is, one, many = rng.choice(_FITS)
-    slope, start = F(rng.choice((5, 12, 15, 18, 24, 25, 32, 35, 42, 45, 55, 64, 75)), 10), rng.randint(2, 30)
+    y_is, x_is, one, many, slopes, starts, most = rng.choice(_FITS)
+    slope, start = F(rng.choice(slopes)), rng.randint(*starts)
     eq = f"y = {decimal(slope)}x + {start}"
     intro = f"A line of best fit for a set of data is {eq}, where y is {y_is}, and x is the number of {x_is}."
     if d == "easy":
-        k = rng.randint(2, 12) * 2
+        k = rng.randint(2, most // 2) * 2
         val = slope * k + start
         need(len(decimal(val)) <= 5)
         return answer(f"{intro} What value of y does the line predict when x = {k}?", val, f"Substitute x = {k}: y = {decimal(slope)} · {k} + {start} = {decimal(val)}.",
                       [(slope * k, f"Add {start} as well."), ((slope + start) * k, f"Multiply {k} by {decimal(slope)} only, and then add {start}."), (slope + start + k, f"Multiply {decimal(slope)} by {k}; do not add them.")],
                       sub="model_interpret", tags=["data", "scatterplot"], est=70, written=decimal(val) if val.denominator > 1 else None)
     if d == "medium":
-        k = rng.randint(2, 12)
+        k = rng.randint(2, min(12, most))
         val = slope * k
         need(len(decimal(val)) <= 5 and val != start)
         return answer(f"{intro} According to the line, by how much does the predicted value of y increase when x increases by {k}?", val,
                       f"The slope says that y goes up by {decimal(slope)} for each additional {one}. For {k} more {many}: {k} · {decimal(slope)} = {decimal(val)}.",
                       [(val + start, f"This is the value of y at x = {k}. The increase does not include the starting value, {start}."), (slope, f"This is the increase for one {one}."), (start, "This is the value of y when x = 0.")],
                       sub="model_interpret", tags=["data", "scatterplot", "slope"], est=85, written=decimal(val) if val.denominator > 1 else None)
-    k = rng.randint(3, 15) * 2
+    k = rng.randint(2, most // 2) * 2
     y = slope * k + start
     off = F(rng.choice([v for v in range(-40, 41, 5) if v]), 10)
     seen = y + off
@@ -877,6 +884,7 @@ _YINT = swap((r"What is the y-intercept of the graph of (.+) in the xy-plane\?",
 _PRICE = swap((r"What is the price per (\w+)\?", r"What is the price, in dollars, per \1?"))
 _RESID = swap((r"How much greater or less is the actual y-value than the value predicted by the line at x = (\S+)\?",
                r"What is the actual y-value minus the y-value that the line predicts at x = \1?"))
+_BALL = swap((r"If a sphere has a surface area of (\S+)π, what is its volume, in terms of π\?", r"A certain sphere has a surface area of \1π. What is its volume, in terms of π?"))
 _ONE = lambda word: (lambda prompt, key: not re.search(rf"\b1 ({word})s\b", prompt))    # noqa: E731  "1 cups"
 _WHOLE = lambda prompt, key: key.denominator == 1    # noqa: E731
 _COUNTED = lambda prompt, key: not re.search(r"population of \d+ (users|views|subscribers)", prompt)    # noqa: E731
@@ -986,7 +994,7 @@ FAMILIES = {
     "area_volume": {
         "easy": [T(m.av_perimeter), T(m.av_volume), T(m.av_composite), T(m.av_composite_shapes), T(m.av_solids)],
         "medium": [T(m.av_perimeter), T(m.av_volume), T(m.av_composite), T(m.av_composite_shapes), T(m.av_solids)],
-        "hard": [T(m.av_rect_tri), T(m.av_perimeter), T(m.av_volume), T(m.av_composite_shapes), T(m.av_solids)],
+        "hard": [T(m.av_rect_tri), T(m.av_perimeter), T(m.av_volume), T(m.av_composite_shapes), T(m.av_solids, _BALL)],
     },
     "circles": {
         "easy": [T(m.ci_basic), T(m.ci_reverse), T(m.ci_arc_sector), T(m.ci_tangent)],
