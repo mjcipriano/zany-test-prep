@@ -2983,8 +2983,7 @@ PAIRED3 = [
         "text_b": (
             "By all means stop changing the clocks. But stop them in summer. At six in the morning few of us do "
             "anything with light except draw the curtains against it. At six in the evening, light is used. Children "
-            "play in it, shops do business in it, and drivers can see who is crossing the road. One analysis found "
-            "that keeping summer time all year would prevent about 170 deaths among people on foot each year. The "
+            "play in it, shops do business in it, and drivers can see who is crossing the road. One analysis found that keeping daylight saving time all year would prevent about 170 deaths among people on foot each year. The "
             "body may well prefer the morning, as doctors tell us. But most of what we do outdoors, we do after "
             "work."),
         "questions": [
@@ -2995,8 +2994,8 @@ PAIRED3 = [
               "They disagree about whether the clocks should go on being changed twice a year.",
               "They disagree about whether light in the morning has any effect on the body."],
              0,
-             ["Correct. Text 1 wants standard time all year, and Text 2 wants summer time.",
-              "They want different times: standard time in Text 1, summer time in Text 2.",
+             ["Correct. Text 1 wants standard time all year, and Text 2 wants daylight saving time.",
+              "They want different times: standard time in Text 1, daylight saving time in Text 2.",
               "Text 2 begins, 'By all means stop changing the clocks.'",
               "Text 2 grants that the body 'may well prefer the morning.'"],
              "'But stop them in summer' marks the point where the two part company."),
