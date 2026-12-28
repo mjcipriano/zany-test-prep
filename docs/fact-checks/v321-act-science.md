@@ -115,8 +115,18 @@ showed a loss **before** winter); the pebbles (rock "from mountains far upstream
 ## The older passage sets
 
 `lake-oxygen`, `planets`, `pendulum`, `tanner-boulders`: confirmed earlier, `docs/fact-checks.md`. The others, now:
-`sliding-block`, W: Friction (proportional to the load, not to the area; the coefficients 0.03 to 0.7 are ordinary: memory);
-`duckweed`, W: Lemnoideae and Chlorophyll (fronds; reflects green light); `fizzing-tablets`, W: Alka-Seltzer (bicarbonate
-and citric acid give off carbon dioxide); `drying-soils`, W: Permanent wilting point (the percentages are of the usual size:
-memory); `two-harbors`, W: Tide (about twice a day; the passage uses 12 hours for 12 h 25 min); `yeast`, W: Baker's yeast;
-`insulation`, W: Newton's law of cooling; `marsh-frogs`, invented species and pond, its acid tolerance stated in the passage.
+- `sliding-block`: page, W: Friction (proportional to the load, not to the area; most dry pairs 0.3 to 0.6). The low values
+  for ice and waxed wood: memory.
+- `duckweed`: page, W: Lemnoideae (fronds; takes up nitrogen), Chlorophyll (reflects green light); search (faster growth with
+  suitable nitrate, frond counts as the usual measure). The size of the effect of color: invented.
+- `fizzing-tablets`: page, W: Alka-Seltzer (bicarbonate and citric acid give off carbon dioxide).
+- `drying-soils`: page, W: Permanent wilting point; search (Cornell, Minnesota: sand 3% to 10%, loam 9% to 15%, clay about 20%;
+  the passage has 26% for clay, at the top of what soils guides give).
+- `two-harbors`: page, W: Tide (about twice a day; the passage uses 12 hours for 12 h 25 min).
+- `yeast`: page, W: Baker's yeast; search (most gas near 35°C).
+- `insulation`: page, W: Newton's law of cooling, List of thermal conductivities (foam and cotton low, metals high).
+- `marsh-frogs`: search (acid water harms frog eggs, more so in very acid ponds); page, W: Acid rain (frogs stand more acid water
+  than trout). The pond, the frog and its limit of pH 5.5 are the passage's own.
+
+The four families on the purpose of a step rest on W: Scientific control, Observational error (random errors are reduced by repeated
+measurements, constant ones are not), Dependent and independent variables.
