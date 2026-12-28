@@ -104,9 +104,9 @@ COMPLETIONS = [
 
 EVIDENCE = [
     ("easy", "Soaked Beans",
-     "For the science fair, Priya planted twenty bean seeds. She had soaked ten of them in water overnight and left the other ten dry. Her "
+     "For the science fair, Joana planted twenty bean seeds. She had soaked ten of them in water overnight and left the other ten dry. Her "
      "hypothesis is that soaking makes bean seeds sprout sooner.",
-     SUPPORT.format(whose="Priya's hypothesis"),
+     SUPPORT.format(whose="Joana's hypothesis"),
      "Most of the soaked seeds sprouted by the fifth day, and most of the dry ones by the eighth.",
      [("The soaked seeds were a little heavier than the dry ones on the day she planted them.", "Heavier seeds have taken in water; this says nothing about when they sprouted."),
       ("All twenty of the seeds had sprouted by the end of the second week.", "This does not show which group sprouted first."),
@@ -365,14 +365,14 @@ IDEAS = [
       ("They question whether the sign was still worth keeping after 1949.", "They tell what the sign meant and do not doubt its worth.")],
      "Without LAND the sign named a place and its business, and the last two sentences spell that out."),
     ("structure", "hard", "Second Place",
-     "Ines hung the ribbon on the inside of her closet door. It was red, for second place. Her mother, putting away the laundry, asked why she didn't "
-     "hang it where people could see it. 'I can see it,' Ines said. Every morning that spring, before she went out to run, she opened the closet, "
+     "Keiko hung the ribbon on the inside of her closet door. It was red, for second place. Her mother, putting away the laundry, asked why she didn't "
+     "hang it where people could see it. 'I can see it,' Keiko said. Every morning that spring, before she went out to run, she opened the closet, "
      "whether or not she needed a shirt.",
      LAST,
-     "It shows that Ines uses the ribbon to push herself.",
-     [("It shows that Ines has come to wish she had never entered the race.", "She trains every morning, which does not look like regret."),
-      ("It explains why Ines's mother wanted the ribbon to be moved.", "Her mother's reason, that people could see it, comes earlier."),
-      ("It suggests that Ines has begun to forget about the ribbon.", "She opens the closet just to look at it.")],
+     "It shows that Keiko uses the ribbon to push herself.",
+     [("It shows that Keiko has come to wish she had never entered the race.", "She trains every morning, which does not look like regret."),
+      ("It explains why Keiko's mother wanted the ribbon to be moved.", "Her mother's reason, that people could see it, comes earlier."),
+      ("It suggests that Keiko has begun to forget about the ribbon.", "She opens the closet just to look at it.")],
      "She looks at second place each day before she trains, so the ribbon is a spur and not a prize."),
     ("structure", "hard", "The Seventh Chair",
      "There were six of us at dinner and seven chairs. My aunt had set the table. Nobody said anything about the extra plate, and my uncle passed the bread "

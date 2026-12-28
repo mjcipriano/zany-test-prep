@@ -239,25 +239,23 @@ HARD = {
                      "Check: 15 is divisible by 5 too, but it comes after 20.")),
     ],
     "csp_algorithms": [
-        screen("Plan: what must wait, what can be skipped?",
-               "For a search, ask whether the list is sorted. A linear search may look at every item, while a binary "
-               "search throws away half of what is left at each look and needs sorted data. For steps shared among "
-               "processors, put the step that must come first at the front, and run the rest side by side.",
+        screen("Plan: count the work, then let it grow",
+               "To compare two methods, count how often their steps run, not the seconds on one computer. Then ask what "
+               "happens to that count when the input doubles. For a search, ask first whether the list is sorted.",
                ["Binary search, worst case: 1,000 sorted items take at most 10 looks, because 2^10 is 1,024.",
-                "Parallel time = steps that cannot be shared + the longest load on any processor.",
-                "Speedup = sequential time ÷ parallel time.",
-                "Trap: twice as many processors do not halve the time if some steps have to wait."]),
-        screen("Worked example: two processors and a wait",
-               "Step A takes 30 seconds and must finish before anything else can start. Steps B, C, D and E take 50, 40, "
-               "30 and 20 seconds and do not depend on one another. There are two identical processors. What is the "
-               "least time for all five steps, and what is the speedup?",
-               ["A cannot be shared, so it goes in front.",
-                "For the rest, look for the most even split into two loads."],
-               steps("1. One processor: 30 + 50 + 40 + 30 + 20 = 170 seconds.",
-                     "2. After A there are 140 seconds of work. The best split would be 70 and 70.",
-                     "3. It can be done: B and E take 50 + 20 = 70, and C and D take 40 + 30 = 70.",
-                     "4. Least time: 30 + 70 = 100 seconds. Speedup: 170 ÷ 100 = 1.7.",
-                     "Check: even with four processors after A, B alone takes 50, so the time is at least 30 + 50 = 80.")),
+                "One loop over n items runs n times. A loop inside it, over the same items, makes n × n.",
+                "Twice the input: n steps double, and n × n steps become 4 times as many. With 2^n steps, one more item is enough to double them.",
+                "Trap: a binary search of a list that is not sorted can miss an item that is there."]),
+        screen("Worked example: the list grows",
+               "A store keeps a sorted list of 2,000 product codes. In the worst case, how many codes does a linear search "
+               "check, and how many does a binary search? The list grows to 8,000 codes. What happens to each number?",
+               ["“Worst case” for a linear search: the code is last, or it is not there.",
+                "For the binary search, find the power of 2 that is just above the length of the list."],
+               steps("1. Linear search: all 2,000 codes.",
+                     "2. Binary search: 2^10 = 1,024 is below 2,000, and 2^11 = 2,048 is above it. At most 11 codes.",
+                     "3. The new list is 4 times as long. Linear search: 4 × 2,000 = 8,000 codes.",
+                     "4. Two doublings add only 2 checks to the binary search: 11 + 2 = 13 codes.",
+                     "Check: 2^13 = 8,192 is above 8,000, and 2^12 = 4,096 is not.")),
         screen("What kind of problem is it?",
                "Ask what the answer looks like, and whether a method can always find it. Be careful with the last two "
                "points: slow and impossible are different things.",
@@ -310,6 +308,17 @@ HARD = {
                      "3. P has only 2 links, P–Q and P–R. If both fail, P is cut off.",
                      "4. The answer is 2. The second path is redundancy, and it makes the network fault tolerant.",
                      "Check: T also has only 2 links, R–T and S–T, and losing those two cuts it off as well.")),
+        screen("Worked example: two processors and a wait",
+               "Step A takes 30 seconds and must finish before anything else can start. Steps B, C, D and E take 50, 40, "
+               "30 and 20 seconds and do not depend on one another. There are two identical processors. What is the "
+               "least time for all five steps, and what is the speedup?",
+               ["A cannot be shared, so it goes in front.",
+                "For the rest, look for the most even split into two loads."],
+               steps("1. One processor: 30 + 50 + 40 + 30 + 20 = 170 seconds.",
+                     "2. After A there are 140 seconds of work. The best split would be 70 and 70.",
+                     "3. It can be done: B and E take 50 + 20 = 70, and C and D take 40 + 30 = 70.",
+                     "4. Least time: 30 + 70 = 100 seconds. Speedup: 170 ÷ 100 = 1.7.",
+                     "Check: even with four processors after A, B alone takes 50, so the time is at least 30 + 50 = 80.")),
     ],
     # ------------------------------------------------- Big Idea 5: Impact of Computing
     "csp_impact": [

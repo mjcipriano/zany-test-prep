@@ -64,18 +64,18 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/calc` | AP Calculus AB, BC | working: 0 reviews logged, 192 topics listed |
 | `v321/precalc` | AP Precalculus | working: 0 reviews logged, 53 topics listed |
 | `v321/stats` | AP Statistics | working: 0 reviews logged, 22 topics listed |
-| `v321/physics` | AP Physics 1 | working: 236 reviews logged, 43 topics listed |
+| `v321/physics` | AP Physics 1 | merged; three pieces being re-read with the newer index; its new questions wait for a blind reader |
 | `v321/chem` | AP Chemistry | working: 0 reviews logged, 91 topics listed |
-| `v321/bio` | AP Biology | working: 282 reviews logged, 113 topics listed |
-| `v321/apes` | AP Environmental Science | working: 386 reviews logged, 102 topics listed |
-| `v321/csp` | AP Computer Science Principles | working: 334 reviews logged, 35 topics listed |
-| `v321/macro` | AP Macroeconomics | working: 275 reviews logged, 131 topics listed |
-| `v321/micro` | AP Microeconomics | working: 0 reviews logged, 131 topics listed |
-| `v321/gov` | AP Government | working: 401 reviews logged, 113 topics listed |
+| `v321/bio` | AP Biology | finished and merged; 77 pieces wait for a blind reader |
+| `v321/apes` | AP Environmental Science | finished and merged; its new questions wait for a blind reader |
+| `v321/csp` | AP Computer Science Principles | finished and merged; 159 pieces wait for a blind reader |
+| `v321/macro` | AP Macroeconomics | finished and merged; its new questions wait for a blind reader |
+| `v321/micro` | AP Microeconomics | finished and merged; 91 pieces wait for a blind reader |
+| `v321/gov` | AP Government | finished and merged; 246 pieces wait for a blind reader |
 | `v321/psych` | AP Psychology | working: 496 reviews logged, 97 topics listed |
 | `v321/hug` | AP Human Geography | working: 0 reviews logged, 90 topics listed |
 | `v321/ush` | AP U.S. History | working: 309 reviews logged, 105 topics listed |
-| `v321/world` | AP World History | working: 0 reviews logged, 71 topics listed |
+| `v321/world` | AP World History | merged; the helper is looking up the facts of 148 rows whose notes rest on memory; 53 new sets wait for a blind reader |
 | `v321/euro` | AP European History | working: 0 reviews logged, 88 topics listed |
 | `v321/lang` | AP English Language | finished and merged |
 | `v321/lit` | AP English Literature | finished and merged |
@@ -89,4 +89,4 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/actsci` | ACT Science | working: 86 reviews logged, 26 topics listed |
 | `v321/acteng` | ACT English and Reading | working: 47 reviews logged, 66 topics listed |
 | `v321/blind-eng` | blind reader: Language, PSAT pairs | finished and merged |
-| `v321/blind-lit` | blind reader: Literature | working |
+| `v321/blind-lit` | blind reader: Literature | finished and merged, 630 of 630 |

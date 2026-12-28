@@ -8,13 +8,13 @@ from .concept_gen import topic
 # Pairs of concepts too close to be offered against each other (one is a kind
 # of the other, or a situation showing one fairly shows both).
 OVERLAPS = {
-    "gov_foundations": ("popular sovereignty ~ participatory democracy, Gettysburg Address, Declaration of Independence; "
-                        "natural rights ~ Declaration of Independence; social contract ~ Declaration of Independence; "
+    "gov_foundations": ("popular sovereignty ~ participatory democracy, republicanism, social contract, Gettysburg Address, Declaration of Independence; "
+                        "natural rights ~ Declaration of Independence, limited government; pluralist democracy ~ Federalist No. 10; social contract ~ Declaration of Independence; "
                         "Declaration of Independence ~ Gettysburg Address; republicanism ~ Gettysburg Address"),
     "gov_federalism": ("federalism ~ concurrent powers, reserved powers, enumerated powers; "
                        "McCulloch v. Maryland ~ necessary and proper clause, supremacy clause; "
                        "commerce clause ~ United States v. Lopez, enumerated powers; federalism ~ Federalist No. 39"),
-    "gov_congress": "oversight ~ power of the purse",
+    "gov_congress": "oversight ~ power of the purse, standing committee; standing committee ~ House Rules Committee",
     "gov_presidency": "veto ~ pocket veto; rule making ~ bureaucratic discretion",
     "gov_judiciary": ("judicial review ~ Marbury v. Madison, judicial activism; stare decisis ~ precedent, judicial restraint; "
                       "life tenure ~ Federalist No. 78; appellate jurisdiction ~ writ of certiorari"),
@@ -81,7 +81,7 @@ Federalist No. 39 | the essay arguing that the Constitution sets up a republic t
        "Congress makes law through two chambers with different rules. The House is run by its majority; the Senate "
        "gives individual members far more power to delay.", """
 filibuster | a tactic in the Senate of extended debate used to delay or block a vote | A senator speaks for hours to prevent a bill from coming to a vote. | A minority of senators refuses to end debate on an immigration bill. | senate
-cloture | a vote, requiring 60 senators, to end debate on a bill | Supporters of a bill gather three-fifths of the Senate to cut off a filibuster. | A motion to end debate on a bill fails with 57 votes. | senate
+cloture | a vote, requiring 60 senators, to end debate on a bill | Supporters of a bill gather three-fifths of the Senate to cut off a filibuster. | Senators vote 63 to 37 to limit further debate on a bill and move toward a final vote. | senate
 standing committee | a permanent committee that considers bills in a particular policy area | The House Agriculture Committee holds hearings on a farm bill. | A bill on banking is sent first to the panel that always handles financial matters. | organization
 conference committee | a temporary committee of members of both chambers that resolves differences between their versions of a bill | Senators and representatives meet to merge two versions of a budget bill. | A compromise text is written after the House and Senate pass different bills. | organization
 House Rules Committee | the committee that sets the terms of debate for bills on the House floor | A panel decides that a bill may be debated for one hour with no amendments. | Leaders use a committee to control which amendments members may offer. | organization
@@ -119,13 +119,13 @@ Marbury v. Madison | the 1803 decision that established judicial review | The Co
 Federalist No. 78 | the essay arguing that the judiciary is the least dangerous branch and that judges need life tenure to be independent | Hamilton writes that courts have neither the sword nor the purse, only judgment. | An essay defends permanent tenure for judges as protection for the Constitution. | documents
 stare decisis | the practice of deciding cases according to earlier rulings | A court follows a decision made fifty years ago in a similar case. | Judges decline to overturn a long-settled rule. | practice
 precedent | an earlier ruling that guides the decision of later, similar cases | Lawyers cite a past Supreme Court decision to support their argument. | A lower court is bound by what the high court has already decided. | practice
-judicial activism | the view that courts should be willing to strike down laws and make bold rulings to protect rights | A court overturns a long-standing state law to recognize a new right. | Judges set aside the decision of an elected legislature on constitutional grounds. | philosophy
-judicial restraint | the view that courts should defer to elected branches and overturn laws only when clearly necessary | A justice votes to uphold a law she dislikes because the legislature had the power to pass it. | Judges say that policy changes should come from lawmakers, not courts. | philosophy
+judicial activism | the view that courts should be willing to overturn precedents and strike down acts of the elected branches | A court sets aside its own older ruling and strikes down a law that passed by a wide margin. | Judges set aside the decision of an elected legislature on constitutional grounds. | philosophy
+judicial restraint | the view that courts should follow precedent, defer to the elected branches and overturn laws only when clearly necessary | A justice votes to uphold a law she dislikes because the legislature had the power to pass it. | Judges say that policy changes should come from lawmakers, not courts. | philosophy
 original jurisdiction | the authority of a court to hear a case first | A dispute between two states goes directly to the Supreme Court. | A federal district court holds the trial in a new case. | jurisdiction
 appellate jurisdiction | the authority of a court to review decisions of lower courts | The Supreme Court reviews a ruling by a federal court of appeals. | A higher court examines whether a trial court applied the law correctly. | jurisdiction
 writ of certiorari | an order by which the Supreme Court agrees to hear a case from a lower court | Four justices vote to review a lower court's ruling. | The Court calls up the record of a case it has chosen to decide. | jurisdiction
 life tenure | the provision that federal judges hold office during good behavior | A justice appointed decades ago continues to serve long after the president who chose her has left. | Judges cannot be removed for unpopular rulings. | power
-majority opinion | the written explanation of a court's decision, joined by most of the judges | Five justices sign a statement of the Court's reasoning that becomes binding law. | The winning side's rationale is published as the ruling of the Court. | practice
+majority opinion | the written explanation of a court's decision, joined by most of the judges | Five justices sign one statement that explains why their side won the case. | The winning side's rationale is published as the ruling of the Court. | practice
 """),
     # ---- Unit 3: Civil Liberties and Civil Rights ------------------------------------------------
     _t("gov_liberties", "Civil Liberties",
@@ -167,8 +167,8 @@ Emancipation Proclamation | Lincoln's 1863 wartime order declaring enslaved peop
        "People's political beliefs come from their upbringing and experiences, and they shape views on what "
        "government should do. Polls measure those views, well or badly.", """
 political socialization | the process by which people acquire their political beliefs | A child adopts the party loyalty of her parents. | A person's views are shaped by family, school, friends and the news. | beliefs
-liberal ideology | the belief that government should act to promote equality and regulate the economy, while protecting personal freedoms | A voter favors more spending on social programs and stricter rules for business. | A candidate calls for expanded public health insurance. | ideologies
-conservative ideology | the belief in limited government involvement in the economy, lower taxes and traditional social values | A voter wants lower taxes and fewer business regulations and supports laws that uphold traditional social values. | A candidate calls for a stronger military, lower taxes and a return to traditional values. | ideologies
+liberal ideology | the belief that the national government should do more to regulate the economy and to meet social needs such as health and education | A voter favors more spending on social programs and stricter rules for business. | A candidate calls for expanded public health insurance. | ideologies
+conservative ideology | the belief that the national government should do less in the economy and in social policy, leaving more to markets, families and the states | A voter wants lower taxes and fewer business regulations and supports laws that uphold traditional social values. | A candidate wants lower taxes, fewer federal rules and more decisions about schools left to the states. | ideologies
 libertarian ideology | the belief that government should stay out of both economic and personal matters as far as possible | A voter opposes both business regulation and laws restricting private behavior. | A candidate wants minimal taxes and minimal government in every area of life. | ideologies
 free enterprise | an economic system in which individuals and businesses compete in markets with little government regulation | A voter says that prices and wages should be set by buyers and sellers, not by a government board. | A shop owner argues that anyone should be free to open a rival store and compete for her customers. | beliefs
 The Wealth of Nations | Adam Smith's 1776 book arguing that self-interest and competition in free markets serve the public good | A writer argues that the baker supplies bread out of regard for his own interest, and that competition turns this to everyone's benefit. | A book claims that people seeking their own gain are led, as if by an invisible hand, to promote the good of society. | beliefs
@@ -188,7 +188,7 @@ exit poll | a survey of voters taken as they leave polling places | Reporters as
 rational-choice voting | voting on the basis of what a citizen sees as his or her own interest | A voter picks the candidate whose tax plan would save her the most money. | A citizen weighs each party's promises and chooses what benefits him. | models
 retrospective voting | voting on the basis of how a party or official has performed in the past | A voter turns against the president's party because the economy has worsened. | A mayor is re-elected because crime fell during her term. | models
 prospective voting | voting on the basis of what a candidate is expected to do in the future | A voter supports a challenger because of the changes he promises to make. | A citizen chooses the candidate whose plans for the next four years she prefers. | models
-party-line voting | voting for the candidates of one party for every office | A voter marks every candidate from the same party on the ballot. | A citizen never splits her ticket between parties. | models
+straight-ticket voting | voting for the candidates of one party for every office | A voter marks every candidate from the same party on the ballot. | A citizen chooses her party's candidate in every race, from governor down to county clerk. | models
 political efficacy | a citizen's belief that his or her participation can make a difference | A woman votes in every election because she is sure her voice counts. | A man writes to his mayor, convinced that officials will listen to people like him. | turnout
 voter turnout | the share of eligible voters who cast a ballot | About 60 percent of eligible citizens vote in a presidential election. | Participation drops sharply in midterm and local elections. | turnout
 Fifteenth Amendment | the amendment that barred denying the vote on the basis of race | After the Civil War, Black men gained a constitutional guarantee of the vote. | A constitutional change forbids racial restrictions on voting. | amendments
@@ -201,7 +201,7 @@ political party | an organization that seeks to win elections and control govern
     _t("gov_elections", "Elections, Interest Groups & the Media",
        "Election rules, money, organized interests and the news media all shape who wins office and what government "
        "does afterward.", """
-closed primary | a primary election in which only registered members of a party may vote | Only registered Democrats may help choose the Democratic nominee. | An independent voter is turned away from a party's nominating election. | elections
+closed primary | a primary election in which only registered members of a party may vote | A woman registered with one party asks for the other party's ballot and is told that she may not have it. | An independent voter is turned away from a party's nominating election. | elections
 open primary | a primary election in which voters may choose which party's contest to vote in, whatever their registration | A voter decides on election day which party's ballot to take. | Independents help choose a party's nominee. | elections
 caucus | a meeting of party members to choose candidates or delegates | Neighbors gather in a school gym to debate and declare their support for candidates. | Party members meet in person, instead of casting secret ballots, to select delegates. | elections
 Electoral College | the body of electors that formally chooses the president | A candidate wins the presidency with 270 electoral votes while losing the national popular vote. | Each state has as many electors as it has members of Congress. | elections

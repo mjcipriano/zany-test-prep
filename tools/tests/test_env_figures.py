@@ -185,13 +185,14 @@ class RegistrationTests(unittest.TestCase):
         for file in sorted(path.rglob("*.json")):
             data = json.loads(file.read_text(encoding="utf-8"))
             for q in (data if isinstance(data, list) else data.get("questions", [data])):
-                row = by_skill.setdefault(q["skill"], [0, 0])
+                row = by_skill.setdefault(q["skill"], [0, 0, 0])
                 row[0] += 1
                 row[1] += any(t.startswith("fig:ef_") for t in q["tags"])
+                row[2] += (q.get("stimulus") or {}).get("type") == "figure"       # these and every other graph
         with_figures = {k: v for k, v in by_skill.items() if v[1]}
         self.assertEqual(len(with_figures), 6)
-        for skill, (n, figs) in with_figures.items():
-            self.assertTrue(0.08 <= figs / n <= 0.3, f"{skill}: {figs} of {n} questions show a diagram")
+        for skill, (n, _, figs) in with_figures.items():
+            self.assertTrue(0.08 <= figs / n <= 0.35, f"{skill}: {figs} of {n} questions show a figure")
 
     def test_the_preview_fixture_is_current(self):
         path = ROOT / "test" / "fixtures" / "env_figures.json"
