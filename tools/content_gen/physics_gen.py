@@ -275,14 +275,14 @@ def kn_graphs(rng, d):
         "slope_v": ("The object's acceleration", "On a velocity–time graph, what does the slope of the line at a given instant represent?"),
         "area_a": ("The object's change in velocity", "What does the area between an acceleration–time graph and the time axis represent?"),
     }[which]
-    options = ["The object's velocity", "The object's displacement", "The object's acceleration",
-               "The object's change in velocity", "The object's position"]
-    return text(rng, prompt, right,
-                [(o, "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'.")
-                 for o in options if o != right][:4],
+    other = {"The object's velocity": "That is the slope of a position–time graph.", "The object's displacement": "That is the area under a velocity–time graph.",
+             "The object's acceleration": "That is the slope of a velocity–time graph.", "The object's change in velocity": "That is the area under an acceleration–time graph.",
+             "The object's position": "That can be read directly from a position–time graph."}
+    what = {"slope_x": "change in position divided by time", "area_v": "velocity multiplied by time", "slope_v": "change in velocity divided by time", "area_a": "acceleration multiplied by time"}[which]
+    return text(rng, prompt, right, rng.sample([(o, note) for o, note in other.items() if o != right], 4),
                 sub="motion_graphs", tags=["kinematics", "graphs"],
-                why="Slope gives the rate of change of the plotted quantity; area gives that quantity "
-                    "multiplied by time. " + right + " is the result here.")
+                why=f"{'A slope is the change up the graph divided by the change along it' if 'slope' in which else 'An area is a height on the graph multiplied by a length along it'}: here "
+                    f"{what}. That is {right[0].lower() + right[1:]}.")
 
 
 _KN_CONCEPTS = {
@@ -1519,10 +1519,11 @@ _SPRINGS = [(1, 25, "0.4π"), (1, 100, "0.2π"), (4, 25, "0.8π"), (9, 100, "0.6
 _PENDULUMS = [(2.5, "π"), (0.4, "0.4π"), (0.9, "0.6π"), (1.6, "0.8π"), (10, "2π"), (0.1, "0.2π"), (3.6, "1.2π")]
 
 
-def _pi_alts(right):
-    """Wrong multiples of π near a right answer like '0.4π'."""
-    base = float(right[:-1] or 1)
-    return [_pi_times(x) for x in (base * 2, base / 2, base * base if base != 1 else 4, base * 5)]
+def _period_slips(ratio, top, under):
+    """Wrong periods, as multiples of π, for T = 2π√(top/under), each with the slip that gives it."""
+    root = ratio ** 0.5
+    return [(_pi_times(round(x, 2)), note) if isinstance(x, float) else (x, note) for x, note in ((root, "The period is 2π times the root. The factor of 2 is missing."), (2 * ratio, f"Take the square root of {top}/{under}."),
+            (2 / root, f"Upside down: {top} goes on top and {under} underneath."), (4 * root, "The period is 2π times the root, not 4π times it."), (dec(2 * root, 3), "The π is missing."))]
 
 
 def os_spring(rng, d):
@@ -1556,7 +1557,7 @@ def os_spring(rng, d):
     mass, k, right = rng.choice(_SPRINGS)
     return text(rng, f"A {mass} kg block attached to a spring (k = {k} N/m) oscillates on a frictionless "
                      f"surface. What is the period of the motion?", f"{right} s",
-                [(f"{a} s", "Use T = 2π√(m/k).") for a in _pi_alts(right) if a != right][:4],
+                [(f"{a} s", note) for a, note in _period_slips(mass / k, "m", "k") if a != right],
                 sub="spring_period", tags=["oscillations", "spring"],
                 why=f"T = 2π√(m/k) = 2π√({mass}/{k}) = {right} s.")
 
@@ -1586,7 +1587,7 @@ def os_pendulum(rng, d):
     if d == "medium":
         length, right = rng.choice(_PENDULUMS)
         return text(rng, f"What is the period of a simple pendulum of length {length} m? {USE_G}", f"{right} s",
-                    [(f"{a} s", "Use T = 2π√(L/g).") for a in _pi_alts(right) if a != right][:4],
+                    [(f"{a} s", note) for a, note in _period_slips(length / 10, "L", "g") if a != right],
                     sub="pendulum", tags=["oscillations", "pendulum"],
                     why=f"T = 2π√(L/g) = 2π√({length}/10) = {right} s.")
     period = rng.choice([1, 1.5, 2, 3])
@@ -1661,9 +1662,10 @@ def os_equation(rng, d):
                  sub="shm_equation", tags=["oscillations", "equation"],
                  why=f"ω = {wtxt} rad/s and f = ω/(2π) = {dec(f)} Hz.")
     vtxt = _pi_times(amp * 2 * f)
-    alts = [_pi_times(amp * 2 * f * c) for c in (2, 0.5, 4)] + [dec(amp, 3)]
+    alts = [(_pi_times(2 * f), "That is ω, in rad/s. Multiply it by the amplitude."), (_pi_times(amp * f), "That uses half of ω. The number in front of t is all of ω."), (dec(amp, 3), "That is the amplitude, in meters. Multiply it by ω."),
+            (dec(amp * 2 * f, 3), f"The π belongs to ω: ω = {wtxt} rad/s."), (_pi_times(2 * f / amp), "Multiply ω by the amplitude; do not divide.")]
     return text(rng, f"The position of an oscillating block is {eq}. What is the block's maximum speed?",
-                f"{vtxt} m/s", [(f"{a} m/s", "v_max = Aω.") for a in alts if a != vtxt],
+                f"{vtxt} m/s", [(f"{a} m/s", note) for a, note in alts if a != vtxt],
                 sub="shm_equation", tags=["oscillations", "equation"],
                 why=f"v_max = Aω = ({amp})({wtxt}) = {vtxt} m/s.")
 
