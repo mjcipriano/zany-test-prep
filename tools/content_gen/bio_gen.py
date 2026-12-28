@@ -1,8 +1,12 @@
 """Concept tables and calculation families for AP Biology."""
 from __future__ import annotations
 
-from .ap_core import dec, table_of, text
+from fractions import Fraction
+
+from .ap_core import by_rank, dec, table_of, text
+from .ap_data import both_ways
 from .concept_gen import topic
+from .util import count
 
 TAGS = ["biology"]
 
@@ -10,19 +14,20 @@ TAGS = ["biology"]
 # Pairs of concepts too close to be offered against each other (one is a kind
 # of the other, or a situation showing one fairly shows both).
 OVERLAPS = {
-    "bio_chemistry": ("hydrogen bond ~ cohesion, nucleic acid; carbohydrate ~ dehydration synthesis; "
+    "bio_chemistry": ("hydrogen bond ~ cohesion, nucleic acid; carbohydrate ~ dehydration synthesis, hydrolysis; "
                       "protein ~ primary structure, hydrolysis"),
     "bio_cells": "ribosome ~ rough endoplasmic reticulum; endosymbiosis ~ mitochondrion, chloroplast",
     "bio_membranes": ("phospholipid bilayer ~ selective permeability; aquaporin ~ facilitated diffusion, osmosis; "
-                      "active transport ~ sodium-potassium pump, selective permeability"),
+                      "active transport ~ sodium-potassium pump, selective permeability; selective permeability ~ sodium-potassium pump"),
     "bio_enzymes": ("active site ~ substrate, induced fit; allosteric regulation ~ noncompetitive inhibitor, feedback inhibition, cofactor"),
     "bio_energetics": ("light reactions ~ photolysis, electron transport chain; Calvin cycle ~ carbon fixation; "
                        "electron transport chain ~ chemiosmosis, final electron acceptor; glycolysis ~ fermentation"),
-    "bio_signaling": "ligand ~ reception; signal transduction ~ phosphorylation cascade, second messenger",
+    "bio_signaling": ("ligand ~ reception, endocrine signaling, paracrine signaling; signal transduction ~ phosphorylation cascade, second messenger; "
+                      "endocrine signaling ~ reception, negative feedback, positive feedback; paracrine signaling ~ quorum sensing"),
     "bio_cell_cycle": "interphase ~ S phase; cell cycle checkpoint ~ cyclin, metaphase, tumor suppressor gene",
     "bio_heredity": "crossing over ~ linked genes",
     "bio_expression": "semiconservative replication ~ DNA polymerase; translation ~ codon; point mutation ~ silent mutation",
-    "bio_regulation": "operon ~ repressor; transcription factor ~ cell differentiation",
+    "bio_regulation": "operon ~ repressor; transcription factor ~ cell differentiation, repressor",
     "bio_evolution": ("natural selection ~ directional selection, stabilizing selection, disruptive selection; "
                       "genetic drift ~ bottleneck effect, founder effect"),
     "bio_ecology": "logistic growth ~ carrying capacity, density-dependent factor; keystone species ~ trophic cascade; invasive species ~ exponential growth",
@@ -39,45 +44,72 @@ def _nq(rng, prompt, right, wrong, *, sub, why, tags=()):
     for w, note in wrong:
         if w not in seen:
             seen.add(w)
-            opts.append((w, note))
+            opts.append((w, note.strip()))
     return text(rng, prompt, right, opts[:4], sub=sub, why=why, tags=TAGS + list(tags))
 
 
 # --------------------------------------------------------------------------- calculations
+
+def _share(cross, kind):
+    """The share of a one-gene cross's offspring of one kind, counted from its four squares."""
+    one, two = cross.split(" × ")
+    kids = ["".join(sorted(x + y)) for x in one for y in two]
+    fits = {"AA": lambda k: k == "AA", "Aa": lambda k: k == "Aa", "aa": lambda k: k == "aa", "dominant": lambda k: "A" in k,
+            "homozygous": lambda k: k != "Aa"}[kind]
+    return Fraction(sum(map(fits, kids)), 4)
+
+
+def _squares(cross):
+    """'1 AA : 2 Aa : 1 aa' or 'all Aa', the offspring of a one-gene cross."""
+    n = {k: _share(cross, k) for k in ("AA", "Aa", "aa")}
+    if only := next((k for k in n if n[k] == 1), None):
+        return f"all {only}"
+    least = min(v for v in n.values() if v)
+    return " : ".join(f"{v / least} {k}" for k, v in n.items() if v)
+
 
 def bi_punnett(rng, d):
     """Probabilities from monohybrid and dihybrid crosses."""
     trait, dom, rec = rng.choice([("flower color", "purple", "white"), ("seed shape", "round", "wrinkled"), ("fur color", "black", "brown"),
                                   ("wing shape", "normal", "vestigial"), ("stem height", "tall", "short")])
     if d == "easy":
-        cross, frac, how = rng.choice([("Aa × Aa", "1/4", "The offspring are 1 AA : 2 Aa : 1 aa."), ("Aa × aa", "1/2", "The offspring are 1 Aa : 1 aa."),
-                                       ("AA × aa", "0", "Every offspring is Aa."), ("aa × aa", "1", "Every offspring is aa.")])
+        cross = rng.choice(["Aa × Aa", "Aa × aa", "AA × aa", "aa × aa"])
+        gives = {"1/4": f"That is the share of {rec} offspring from Aa × Aa.", "1/2": f"That is the share of {rec} offspring from Aa × aa.",
+                 "0": f"With no {rec} offspring, one parent would have to be AA.", "1": f"For all of the offspring to be {rec}, both parents would have to be aa.",
+                 "3/4": f"That is the share of {dom} offspring from Aa × Aa."}
         return _nq(rng, f"For {trait}, {dom} (A) is dominant to {rec} (a). In the cross {cross}, what fraction of the offspring "
-                        f"are expected to be {rec}?", frac,
-                   [(f, "Draw the Punnett square and count the aa offspring.") for f in ("1/4", "1/2", "3/4", "0", "1")],
-                   sub="mendelian_genetics", tags=["punnett"], why=f"{how} Only aa offspring are {rec}.")
+                        f"are expected to be {rec}?", str(_share(cross, "aa")), list(gives.items()), sub="mendelian_genetics", tags=["punnett"],
+                   why=f"The offspring are {_squares(cross)}, and only aa offspring are {rec}.")
     if d == "medium":
-        cross, ask, frac, how = rng.choice([
-            ("Aa × Aa", "heterozygous", "1/2", "The offspring are 1 AA : 2 Aa : 1 aa, so the fraction that is Aa is 2/4 = 1/2."),
-            ("Aa × Aa", f"{dom}", "3/4", "AA and Aa both show the dominant trait, so the fraction is 3/4."),
-            ("Aa × aa", "heterozygous", "1/2", "The offspring are 1 Aa : 1 aa, so the fraction is 1/2."),
-            ("AA × Aa", "heterozygous", "1/2", "The offspring are 1 AA : 1 Aa, so the fraction is 1/2."),
-            ("AA × Aa", f"{dom}", "1", "Every offspring has at least one A, so the fraction is 1."),
-            ("Aa × Aa", "homozygous", "1/2", "AA and aa together make up 2/4 = 1/2.")])
+        want = rng.choice([Fraction(1, 4), Fraction(1, 2), Fraction(3, 4), Fraction(1)])
+        named = {"AA": "homozygous dominant", "Aa": "heterozygous", "aa": "homozygous recessive", "dominant": dom, "homozygous": "homozygous"}
+        cross, ask = rng.choice([(c, k) for c in ("Aa × Aa", "Aa × aa", "AA × Aa", "AA × aa") for k in named if _share(c, k) == want])
+        note = lambda v: next((f"That is the share that is {named[k]}." for k in named if _share(cross, k) == Fraction(v)),
+                              f"The four squares are {_squares(cross)}; no kind of offspring makes up {v} of them.")
         return _nq(rng, f"For {trait}, {dom} (A) is dominant to {rec} (a). In the cross {cross}, what fraction of the offspring "
-                        f"are expected to be {ask}?", frac,
-                   [(f, "Count the matching genotypes in the Punnett square.") for f in ("1/4", "1/2", "3/4", "1", "0")],
-                   sub="mendelian_genetics", tags=["punnett"], why=how)
-    cross, ask, frac, how = rng.choice([
-        ("AaBb × AaBb", "dominant for both traits", "9/16", "(3/4)(3/4) = 9/16."), ("AaBb × AaBb", "recessive for both traits", "1/16", "(1/4)(1/4) = 1/16."),
-        ("AaBb × AaBb", "dominant for the first trait and recessive for the second", "3/16", "(3/4)(1/4) = 3/16."),
-        ("AaBb × aabb", "recessive for both traits", "1/4", "(1/2)(1/2) = 1/4."), ("AaBb × aabb", "dominant for both traits", "1/4", "(1/2)(1/2) = 1/4."),
-        ("AaBb × Aabb", "dominant for both traits", "3/8", "(3/4)(1/2) = 3/8."), ("AaBb × AaBB", "dominant for both traits", "3/4", "(3/4)(1) = 3/4."),
-        ("AaBb × Aabb", "recessive for both traits", "1/8", "(1/4)(1/2) = 1/8.")])
+                        f"are expected to be {named[ask]}?", str(want), [(v, note(v)) for v in ("1/4", "1/2", "3/4", "1", "0")],
+                   sub="mendelian_genetics", tags=["punnett"],
+                   why=f"The offspring are {_squares(cross)}. " + {"dominant": f"AA and Aa are both {dom}", "homozygous": "AA and aa are homozygous"}.get(ask, f"Only {ask} is {named[ask]}") + f", which makes {want}.")
+    first, second, kinds = rng.choice([("Aa × Aa", "Bb × Bb", "dd"), ("Aa × Aa", "Bb × Bb", "rr"), ("Aa × Aa", "Bb × Bb", "dr"), ("Aa × aa", "Bb × bb", "rr"),
+                                       ("Aa × aa", "Bb × bb", "dd"), ("Aa × Aa", "Bb × bb", "dd"), ("Aa × Aa", "Bb × BB", "dd"), ("Aa × Aa", "Bb × bb", "rr")])
+    cross = " × ".join(x + y for x, y in zip(first.split(" × "), second.split(" × ")))
+    one = {k: _share(first, "dominant" if k == "d" else "aa") for k in "dr"}
+    two = {k: _share(second.replace("B", "A").replace("b", "a"), "dominant" if k == "d" else "aa") for k in "dr"}
+    said = {"dd": "dominant for both traits", "rr": "recessive for both traits", "dr": "dominant for the first trait and recessive for the second",
+            "rd": "recessive for the first trait and dominant for the second"}
+    right = one[kinds[0]] * two[kinds[1]]
+    def note(v):
+        v = Fraction(v)
+        if v in (one[kinds[0]], two[kinds[1]]):
+            return "That is the share for one of the two traits. Multiply the two shares."
+        same = next((k for k in said if one[k[0]] * two[k[1]] == v), None)
+        return f"That is the share that is {said[same]}." if same else {"9/16": "That is the share dominant for both traits when both parents are AaBb.",
+            "3/16": "When both parents are AaBb, that is the share with one named trait dominant and the other recessive.", "1/16": "That is the share recessive for both traits when both parents are AaBb.",
+            "3/8": "That is 3/4 of 1/2, the shares for another cross.", "1/8": "That is 1/4 of 1/2, the shares for another cross."}.get(str(v), "Find the share for each trait, then multiply the two.")
     return _nq(rng, f"Two genes assort independently, and A and B are each completely dominant. In the cross {cross}, what "
-                    f"fraction of the offspring are expected to be {ask}?", frac,
-               [(f, "Find the probability for each gene separately, then multiply.") for f in ("9/16", "3/16", "1/16", "1/4", "3/8", "1/8", "3/4", "1/2")],
-               sub="mendelian_genetics", tags=["dihybrid"], why=f"Treat each gene separately and multiply: {how}")
+                    f"fraction of the offspring are expected to be {said[kinds]}?", str(right),
+               [(f, note(f)) for f in ("9/16", "3/16", "1/16", "1/4", "3/8", "1/8", "3/4", "1/2")],
+               sub="mendelian_genetics", tags=["dihybrid"], why=f"Treat each gene separately and multiply: {one[kinds[0]]} × {two[kinds[1]]} = {right}.")
 
 
 def bi_hardy(rng, d):
@@ -116,47 +148,58 @@ def bi_energy(rng, d):
                         f"about how much is available to {name}?", f"{e // 10 ** lvl:,} kJ",
                    [(f"{e // 10 ** (lvl - 1):,} kJ", "Apply the 10% rule once more."), (f"{e // 10 ** (lvl + 1):,} kJ", "That is one level too high."),
                     (f"{e // 10 * lvl:,} kJ", "Take 10% at each step; do not multiply by the number of steps.")],
-                   sub="energy_flow", tags=["ecology"], why=f"Each step keeps about 10%: {e:,} × (0.1)^{lvl} = {e // 10 ** lvl:,} kJ.")
-    r, n, k = rng.choice([0.5, 0.2, 0.1, 0.4]), rng.choice([100, 200, 400, 500]), 1000
+                   sub="energy_flow", tags=["ecology"], why=f"Each step keeps about 10%: {e:,}{' × 0.1' * lvl} = {e // 10 ** lvl:,} kJ.")
+    r, n, k = rng.choice([0.5, 0.2, 0.1, 0.4]), rng.choice([100, 200, 300, 400, 600, 700, 800]), 1000
     val = r * n * (k - n) / k
+    f = lambda v: f"{dec(v, 1)} individuals per year"
+    pool = [(f(r * n), "That is exponential growth, with no limit. Multiply by (K − N)/K as well."),
+                *rng.sample([(f(r * (k - n)), f"That leaves out N. The {n} individuals are the ones that reproduce."), (f(n * (k - n) / k), "That leaves out r, the growth rate for each individual."),
+                             (f(r * n * n / k), "That uses N/K, the share of the capacity already used, where the formula has the share still free.")], 3),
+            (f(val / 10), f"Check the decimal point: {r} × {n} is {dec(r * n, 1)}, and {dec((k - n) / k, 1)} of that is ten times as much as this.")]
     return _nq(rng, f"A population of {n} has a maximum per-capita growth rate of {r} per year and a carrying capacity of {k:,}. "
-                    f"Using dN/dt = rN(K − N)/K, what is its growth rate?", f"{dec(val, 1)} individuals per year",
-               [(f"{dec(r * n, 1)} individuals per year", "That is exponential growth; include the factor (K − N)/K."),
-                (f"{dec(r * (k - n), 1)} individuals per year", "Multiply r by N and by (K − N)/K."), (f"{dec(val / 2, 1)} individuals per year", "Recheck the arithmetic."),
-                (f"{dec(r * n * n / k, 1)} individuals per year", "Use (K − N), not N, in the last factor.")],
+                    f"Using dN/dt = rN(K − N)/K, what is its growth rate?", f(val), by_rank(rng, f(val), pool),
                sub="population_growth", tags=["ecology"],
-               why=f"dN/dt = ({r})({n})({k} − {n})/{k} = {dec(val, 1)} individuals per year.")
+               why=f"dN/dt = {r} × {n} × ({k:,} − {n})/{k:,} = {f(val)}.")
 
 
 def bi_water(rng, d):
-    """Tonicity and water potential."""
+    """Tonicity and water potential. No open solution has a potential above zero, and no cell here does."""
     if d == "easy":
         sol, moves, why = rng.choice([
-            ("a hypertonic solution", "Water leaves the cell and the cell shrinks", "Water moves toward the higher solute concentration outside."),
-            ("a hypotonic solution", "Water enters the cell and the cell swells", "Water moves toward the higher solute concentration inside."),
-            ("an isotonic solution", "There is no net movement of water", "Solute concentrations are equal on both sides.")])
-        return _nq(rng, f"An animal cell is placed in {sol}. What happens?", moves,
-                   [(m, "Water moves toward the side with more solute.") for m in ("Water leaves the cell and the cell shrinks", "Water enters the cell and the cell swells",
-                                                                                 "There is no net movement of water", "Solutes are pumped out of the cell")],
-                   sub="osmosis", tags=["osmosis"], why=why)
-    s = rng.choice([-0.3, -0.5, -0.7, -0.9, -1.2])
-    p = rng.choice([0.2, 0.3, 0.4, 0.6])
-    fmt = lambda v: f"{dec(v, 1)} MPa".replace("-", "−")
+            ("a hypertonic solution", "Water leaves the cell and the cell shrinks", "A hypertonic solution holds more solute than the cell, and water moves toward it."),
+            ("a hypotonic solution", "Water enters the cell and the cell swells", "A hypotonic solution holds less solute than the cell, so water moves in, toward the cell's solutes."),
+            ("an isotonic solution", "There is no net movement of water", "An isotonic solution has the same solute concentration as the cell.")])
+        needs = {"Water leaves the cell and the cell shrinks": "That needs more solute outside than inside: a hypertonic solution.",
+                 "Water enters the cell and the cell swells": "That needs less solute outside than inside: a hypotonic solution.",
+                 "There is no net movement of water": "That needs equal solute concentrations: an isotonic solution.",
+                 "Solutes are pumped out of the cell": "Pumping solutes is active transport. Osmosis moves water."}
+        return _nq(rng, f"An animal cell is placed in {sol}. What happens?", moves, list(needs.items()), sub="osmosis", tags=["osmosis"], why=why)
+    fmt = lambda v: count(v, "bars")
     if d == "medium":
+        s = rng.choice([-5, -6, -7, -8, -9, -10, -12])
+        p = rng.choice([v for v in (2, 3, 4, 5, 6) if v < -s - 1 and 2 * v != -s])
         return _nq(rng, f"A plant cell has a solute potential of {fmt(s)} and a pressure potential of {fmt(p)}. What is its water potential?",
-                   fmt(s + p), [(fmt(s - p), "Add the two potentials."), (fmt(s), "Include the pressure potential."), (fmt(-(s + p)), "Keep the sign of each term."),
-                                (fmt(p), "Include the solute potential.")], sub="water_potential", tags=["osmosis"],
-                   why=f"Ψ = Ψs + Ψp = ({fmt(s)}) + ({fmt(p)}) = {fmt(s + p)}.")
-    cell = round(s + p, 1)
-    out = round(cell + rng.choice([-0.4, -0.2, 0.2, 0.4]), 1)
+                   fmt(s + p), by_rank(rng, fmt(s + p), [(fmt(s - p), "That subtracts the pressure potential. The two are added, and the pressure is positive."), (fmt(s), "That is the solute potential alone. The wall's pressure counts too."),
+                                (fmt(-(s + p)), "The size is right and the sign is not: the solutes lower the potential by more than the pressure raises it."),
+                                (fmt(p), "That is the pressure potential alone.")]), sub="water_potential", tags=["osmosis"],
+                   why=f"Ψ = Ψs + Ψp = {fmt(s)} + {fmt(p)} = {fmt(s + p)}.")
+    one = lambda v: f"{v:.1f} bars".replace("-", "−")
+    for _ in range(200):
+        s, p, c = rng.choice([-6, -7, -8, -9, -10, -12]), rng.choice([1, 2, 3, 4]), rng.choice([0.1, 0.15, 0.2, 0.25, 0.3, 0.4])
+        out, cell = -c * 0.0831 * 300, s + p
+        # as often as not the solute potentials alone would point the other way
+        if abs(out - cell) > 0.8 and abs(out - s) > 0.5 and ((out > cell) != (out > s) or rng.random() < 0.35):
+            break
     into = out > cell
-    return _nq(rng, f"A plant cell with a water potential of {fmt(cell)} is placed in a solution with a water potential of {fmt(out)}. "
-                    f"In which direction is the net movement of water?",
-               "Into the cell, from higher to lower water potential" if into else "Out of the cell, from higher to lower water potential",
-               [("Out of the cell, from higher to lower water potential" if into else "Into the cell, from higher to lower water potential", "Compare the two values: water moves toward the lower (more negative) one."),
-                ("Into the cell, from lower to higher water potential", "Water moves from higher to lower water potential."),
-                ("There is no net movement", "The two water potentials differ.")], sub="water_potential", tags=["osmosis"],
-               why=f"Water moves from the higher water potential to the lower: {fmt(max(cell, out))} to {fmt(min(cell, out))}.")
+    where = lambda i: "Into the cell" if i else "Out of the cell"
+    side = lambda i: f"the {'solution' if i else 'cell'} has the higher water potential"
+    right, wrong = both_ways([where(True), where(False)], [side(True), side(False)], where(into), side(into),
+                             lambda v, r: (f"Ψ is {one(out)} in the solution and {one(cell)} in the cell. " if r != side(into) else "")
+                             + ("Water moves from the higher potential to the lower." if v != where(into) or r != side(into) else ""))
+    return _nq(rng, f"A plant cell with a solute potential of {fmt(s)} and a pressure potential of {fmt(p)} is placed in an open beaker of {dec(c)} M sucrose at 27°C (300 K). "
+                    "Use Ψs = −iCRT, with i = 1 and R = 0.0831 L·bar/(mol·K). In which direction does water move, and why?", right, wrong,
+               sub="water_potential", tags=["osmosis"],
+               why=f"The solution: Ψ = −(1)({dec(c)})(0.0831)(300) = {one(out)}. The cell: Ψ = {fmt(s)} + {fmt(p)} = {fmt(cell)}. Water moves from the higher potential to the lower.")
 
 
 TOPICS = [
@@ -164,7 +207,7 @@ TOPICS = [
     _t("bio_chemistry", "Chemistry of Life",
        "Life depends on the properties of water and on four classes of large carbon-based molecules built from "
        "smaller units.", """
-hydrogen bond | a weak attraction between a slightly positive hydrogen atom and a slightly negative atom of another molecule | Neighboring water molecules are held to one another by many weak attractions. | The two strands of DNA are held together by weak attractions between paired bases. | water
+hydrogen bond | a weak attraction between a slightly positive hydrogen atom and a slightly negative atom, in the same molecule or in another | Neighboring water molecules are held to one another by many weak attractions. | The two strands of DNA are held together by weak attractions between paired bases. | water
 cohesion | the attraction of water molecules to one another | A column of water is pulled up a tree's xylem without breaking. | Water forms beads on a waxy leaf. | water
 high specific heat | the ability of water to absorb a large amount of heat with only a small change in temperature | A lake's temperature changes far less than the air's over a day. | Coastal regions have milder climates than inland ones. | water
 dehydration synthesis | a reaction that joins two molecules by removing a molecule of water | Two amino acids are linked and a water molecule is released. | Glucose units are joined into starch, giving off water. | reactions
@@ -174,7 +217,7 @@ lipid | a mostly nonpolar molecule such as a fat, an oil or a steroid | Molecule
 protein | a polymer of amino acids whose folded shape determines its function | An enzyme speeds up a reaction in a cell. | Hemoglobin carries oxygen in red blood cells. | molecules
 nucleic acid | a polymer of nucleotides that stores and transmits genetic information | DNA carries the instructions for making proteins. | Messenger RNA carries a gene's sequence to a ribosome. | molecules
 denaturation | the loss of a protein's shape, and so of its function, caused by heat or a change in pH | An enzyme stops working after being heated well above body temperature. | Acid unfolds a protein so that it can no longer bind its substrate. | structure
-primary structure | the sequence of amino acids in a protein | A mutation replaces one amino acid in hemoglobin's chain with another. | The order of amino acids is read directly from a gene. | structure
+primary structure | the sequence of amino acids in a protein | A mutation replaces one amino acid in hemoglobin's chain with another. | Two proteins of equal length differ because their amino acids are joined in a different order. | structure
 tertiary structure | the overall three-dimensional shape of a polypeptide, formed by interactions among R groups | Hydrophobic side chains cluster in the interior of a folded protein. | Disulfide bridges between distant amino acids hold a protein in its shape. | structure
 """),
     # ---- Unit 2 ---------------------------------------------------------------------------------
@@ -188,15 +231,15 @@ lysosome | a membrane-bound sac of digestive enzymes | A white blood cell breaks
 mitochondrion | the organelle where cellular respiration produces most of a cell's ATP | Muscle cells, which need a great deal of energy, are packed with these. | This organelle has a folded inner membrane and its own DNA. | energy
 chloroplast | the organelle where photosynthesis takes place | Leaf cells capture light energy in this organelle. | This organelle contains stacks of thylakoids and its own DNA. | energy
 central vacuole | a large sac in plant cells that stores water and helps maintain pressure against the cell wall | A wilted plant recovers when this compartment refills with water. | Most of the volume of a mature plant cell is taken up by this structure. | storage
-cell wall | a rigid layer outside the plasma membrane of plants, fungi and bacteria | A plant cell in pure water swells but does not burst. | Cellulose fibers give plant cells their fixed shape. | storage
+cell wall | a rigid layer outside the plasma membrane of plants, fungi and most prokaryotes | A plant cell in pure water swells but does not burst. | Cellulose fibers give plant cells their fixed shape. | storage
 endosymbiosis | the theory that mitochondria and chloroplasts descend from free-living prokaryotes engulfed by an ancestral cell | Mitochondria have their own circular DNA and ribosomes like those of bacteria. | Chloroplasts divide independently and are surrounded by a double membrane. | theory
 surface area-to-volume ratio | the relationship that limits cell size, because exchange depends on membrane area while demand depends on volume | A large cell cannot take in nutrients fast enough through its membrane. | Cells lining the intestine have microvilli that increase the area for absorption. | theory
 cytoskeleton | a network of protein fibers that gives a cell its shape and moves materials within it | Vesicles travel along microtubules from the Golgi to the membrane. | Fibers pull chromosomes apart during cell division. | storage
-nucleus | the organelle that houses a eukaryotic cell's DNA | Transcription takes place inside this double-membraned compartment. | Messenger RNA leaves this organelle through pores. | synthesis
+nucleus | the organelle that houses a eukaryotic cell's DNA | Nearly all of a eukaryotic cell's genes are transcribed inside this compartment. | Messenger RNA leaves this organelle through pores. | synthesis
 """),
     _t("bio_membranes", "Membranes & Transport",
-       "The plasma membrane controls what enters and leaves a cell. Small nonpolar molecules cross freely; everything "
-       "else needs a protein, and moving against a gradient needs energy.", """
+       "The plasma membrane controls what enters and leaves a cell. Small nonpolar molecules cross freely; ions and large "
+       "polar molecules need a protein, and moving against a gradient needs energy.", """
 phospholipid bilayer | the double layer of lipids, with hydrophilic heads outward and hydrophobic tails inward, that forms a membrane | In water, membrane lipids line up in two sheets with their tails tucked inside, away from the water. | Seen edge-on, a membrane shows two rows of hydrophilic heads with hydrophobic tails between them. | structure
 selective permeability | the property of a membrane that lets some substances cross more easily than others | Small nonpolar molecules cross a membrane quickly while ions do not. | A cell keeps a different mix of solutes inside than outside. | structure
 simple diffusion | the movement of molecules from higher to lower concentration directly across a membrane, without energy | Oxygen moves from the lungs into the blood. | Carbon dioxide leaves a cell where it is more concentrated. | passive
@@ -235,7 +278,7 @@ chemiosmosis | the production of ATP as protons flow down their gradient through
 fermentation | a pathway that regenerates NAD⁺ without oxygen so that glycolysis can continue | Yeast in a sealed tank produce ethanol and carbon dioxide. | Muscle cells short of oxygen produce lactate. | respiration
 final electron acceptor | the molecule that receives electrons at the end of an electron transport chain | In aerobic respiration, oxygen picks up electrons and forms water. | Without oxygen, electrons back up and the chain stops. | respiration
 photolysis | the splitting of water by light energy during photosynthesis | The oxygen a plant gives off comes from water molecules. | Electrons taken from water replace those lost by chlorophyll. | photosynthesis
-carbon fixation | the incorporation of carbon dioxide into an organic molecule | The enzyme rubisco attaches carbon dioxide to a five-carbon sugar. | Atmospheric carbon enters a plant's sugars. | photosynthesis
+carbon fixation | the incorporation of carbon dioxide into an organic molecule | An enzyme in the stroma attaches carbon dioxide to a five-carbon sugar. | Atmospheric carbon enters a plant's sugars. | photosynthesis
 """),
     # ---- Unit 4 ---------------------------------------------------------------------------------
     _t("bio_signaling", "Cell Communication",
@@ -292,8 +335,8 @@ helicase | the enzyme that unwinds the DNA double helix at the replication fork 
 transcription | the synthesis of RNA from a DNA template | RNA polymerase reads a gene and builds a complementary strand of mRNA. | In the nucleus, the information in a gene is copied into RNA. | expression
 translation | the synthesis of a polypeptide at a ribosome using the sequence of mRNA | Transfer RNAs bring amino acids to a ribosome in the order set by codons. | A chain of amino acids grows as a ribosome moves along mRNA. | expression
 RNA splicing | the removal of introns from a pre-mRNA and the joining of exons | A eukaryotic transcript is shortened before it leaves the nucleus. | Different combinations of exons give different proteins from one gene. | expression
-codon | a sequence of three mRNA nucleotides that specifies an amino acid or a stop signal | The triplet AUG signals the start of translation and codes for methionine. | Each group of three bases in mRNA specifies one amino acid. | expression
-point mutation | a change in a single nucleotide pair of DNA | One base is replaced by another in the gene for hemoglobin, causing sickle-cell disease. | A single-letter change in a gene alters one codon. | mutation
+codon | a sequence of three mRNA nucleotides that specifies an amino acid or a stop signal | The triplet AUG signals the start of translation and codes for methionine. | The bases GCU in an mRNA specify the amino acid alanine. | expression
+point mutation | the substitution of one nucleotide for another in DNA | One base is replaced by another in the gene for hemoglobin, causing sickle-cell disease. | A G in the middle of a gene becomes a T, which alters one codon. | mutation
 frameshift mutation | an insertion or deletion of nucleotides, not in a multiple of three, that shifts the reading frame | Deleting one base changes every codon that follows it. | An extra nucleotide causes a completely different amino acid sequence downstream. | mutation
 silent mutation | a change in DNA that does not change the amino acid sequence of the protein | A base is substituted, yet the new codon specifies the same amino acid. | A mutation has no effect on the protein because the genetic code is redundant. | mutation
 """),
