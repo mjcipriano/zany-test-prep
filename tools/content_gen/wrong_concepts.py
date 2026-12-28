@@ -533,7 +533,7 @@ translation :: the synthesis of mRNA in the nucleus using the sequence of DNA | 
 RNA splicing :: the removal of exons from a pre-mRNA and the joining of introns | the addition of a cap and a poly-A tail to a pre-mRNA
 codon :: a sequence of three tRNA nucleotides that pairs with a matching sequence in mRNA | a sequence of DNA where RNA polymerase binds to begin transcription
 point mutation :: the loss of a whole chromosome | a change in the number of chromosome sets
-frameshift mutation :: a substitution of one nucleotide for another that changes a single amino acid in the protein | an insertion or deletion of exactly three nucleotides, which adds or removes one amino acid
+frameshift mutation :: the reversal of a stretch of DNA, so that its bases are read in the opposite order | an insertion or deletion of exactly three nucleotides, which adds or removes one amino acid
 silent mutation :: a change in DNA that creates an early stop codon | a change in DNA that replaces one amino acid with another
 operon :: a single eukaryotic gene with its own promoter and several enhancers | a segment of DNA that can move from one place in a genome to another
 repressor :: a protein that binds DNA and increases transcription | an RNA that blocks a ribosome
