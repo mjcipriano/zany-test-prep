@@ -599,7 +599,7 @@ exigence :: the limit on time or length under which a writer has to work | the d
 audience :: the people whom a text is about | the people who agreed with the writer before they had read a word
 purpose :: the subject that a text discusses | the good that a text turned out to do, whatever its writer had in mind when it was written
 context :: the subject of a text and the opinion that its writer holds of it | the books and other sources that a writer has consulted before beginning to write
-ethos :: an appeal to the customs and laws of a community | an appeal to an ideal that the whole audience is known to share
+ethos :: an appeal to the customs of a place | an appeal to what has always been thought right or done in the past
 pathos :: an appeal to custom | an appeal that asks the audience to remember what has been said earlier in the speech
 logos :: an appeal made through a memorable phrase or slogan | an appeal to a sign or symbol that the audience will know at once
 concession :: a statement that the writer's whole argument was wrong | a promise to come back to an opposing point later in the essay

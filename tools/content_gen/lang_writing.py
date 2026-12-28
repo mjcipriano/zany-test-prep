@@ -27,7 +27,7 @@ def _d(tier, title, body, questions):
 
 
 _d("easy", "The Tool Library", """
-(1) Most households own a drill. (2) Yet a typical drill spends nearly all of its life in a closet. (3) This is a waste. (4) A tool library lets neighbors borrow tools the way they borrow books. (5) Members pay a small yearly fee. (6) They can check out a ladder, a saw, or a sewing machine for a week. (7) My town opened one in an old firehouse two years ago. (8) Tools are expensive. (9) Some people worry that borrowed tools will come back broken. (10) The library keeps a volunteer who inspects each return. (11) Tool libraries are good.
+(1) Many households own a drill. (2) Yet a typical drill spends nearly all of its life in a closet. (3) This is a waste. (4) A tool library lets neighbors borrow tools the way they borrow books. (5) Members pay a small yearly fee. (6) They can check out a ladder, a saw, or a sewing machine for a week. (7) My town opened one in an old firehouse two years ago. (8) Tools are expensive. (9) Some people worry that borrowed tools will come back broken. (10) The library keeps a volunteer who inspects each return. (11) Tool libraries are good.
 """, [
     ("evi", "The writer wants to add a sentence after sentence 7 giving specific evidence that the town’s tool library is used. Which sentence does this best?",
      "In its first year, members borrowed more than two thousand items.",
