@@ -477,7 +477,7 @@ e: Colonial economies became diverse and largely self-sufficient in most goods |
 # 6 Resistance & Migration
 WRONG.update(history("""
 # the Irish Potato Famine
-d: A war against British rule ended in a treaty that divided the island in two | A crop disease destroyed France's vineyards | A potato blight led Britain to grant Ireland independence
+d: A war against British rule ended in a treaty, and the island was divided in two | A crop disease destroyed France's vineyards | A potato blight led Britain to grant Ireland independence
 c: Overproduction of grain and a British ban on emigration from Irish ports | A drought across the British Isles that dried up the rivers and killed the cattle | A war with France that kept grain ships from reaching the ports of Ireland
 e: The population of Ireland doubled within a decade as food grew cheaper | The Irish stopped emigrating, since there was now land for everyone | Ireland soon became Europe's leading exporter of grain and beef
 

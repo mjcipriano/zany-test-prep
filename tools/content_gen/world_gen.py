@@ -77,7 +77,7 @@ def _about(name):
 def _apart(e, right, first):
     """How far a dated development lies from the one asked for."""
     n = abs(e[1] - right[1])
-    return f"{_cap(e[0])} came in {e[1]}, {n} year{'s' if n != 1 else ''} {'later' if first else 'earlier'} than {right[0]}."
+    return f"{_cap(e[0])} ({e[1]}) came {n} year{'s' if n != 1 else ''} {'after' if first else 'before'} {right[0]} ({right[1]})."
 
 
 def _misplaced(order):

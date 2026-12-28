@@ -1,4 +1,5 @@
-"""The source sets for AP World History written topic by topic (tools/content_gen/topics_apworld.py).
+"""The source sets for AP World History written topic by topic (tools/content_gen/topics_apworld.py), and the notes on the
+wrong answers in its table of developments (notes_world.py).
 
 Run from the repo root:  python3 -m unittest tools.tests.test_topics_apworld
 
@@ -7,13 +8,14 @@ fixtures/topics_apworld_sources.json. The claims made about the tables are worke
 """
 from __future__ import annotations
 
+import collections
 import json
 import re
 import unittest
 from pathlib import Path
 
 from tools.tests import helpers
-from content_gen import history_sets as H, topics, topics_apworld as T
+from content_gen import history_sets as H, topics, topics_apworld as T, world_gen as W
 from tools.tests.test_history_sets import parts, plain
 
 SETS = T.SETS["apworld"]
@@ -28,6 +30,7 @@ def saved_text(s, respell=False):
     """A saved copy without note numbers, marginal notes, marks for italics and hyphens (the page of Eisenhower's speech lost one)."""
     s = re.sub(r"\[\d+\]|\[[A-Z]+\d*\]|\{\d+[a-z]?\}|\[(?:Sidenote|Marginal note):[^\]]*\]", "", s).replace("_", "").replace("`", "'")
     s = re.sub(r"\s*—\s*", "—", plain(s.replace("--", "—").replace("-", "")).lower())
+    s = s.replace("[", "").replace("]", "")                                  # Yule brackets what one version of Polo adds
     for old, new in RESPELLED.items() if respell else ():
         s = re.sub(rf"(?<![a-z0-9]){re.escape(old)}(?![a-z])", new, s)
     return s
@@ -139,6 +142,26 @@ class TopicsWorldTests(unittest.TestCase):
         self.assertEqual((t["World"][1] - t["World"][0], t["World"][2] - t["World"][1]), (12, 11))
         t = rows("olympic-teams")
         self.assertEqual([round(100 * w / n) for w, n in ((0, 241), (331, 3963), (678, 5151), (2194, 8391), (5357, 10714))], [r[1] for r in t.values()])
+
+
+class WorldTableTests(unittest.TestCase):
+    ENTRIES = [e for _, _, rows in W.TOPICS.values() for e in rows]
+
+    def test_every_wrong_answer_has_a_note_of_its_own(self):
+        self.assertEqual(set(W.NOTES), {e[0] for e in self.ENTRIES})
+        for name, kinds in W.NOTES.items():
+            for kind, notes in kinds.items():
+                for option in W.WRONG[name][kind]:
+                    said = W.note(name, kind, option)
+                    self.assertRegex(said, r"[.?]$")
+                    self.assertGreaterEqual(len(said.split()), 3, f"{name}/{kind}: {said}")
+
+    def test_the_length_rank_of_the_right_answer_is_spread(self):
+        """The right answer used to be the second longest of the four in two questions out of three."""
+        for kind, i in (("d", 2), ("c", 3), ("e", 4)):
+            rank = collections.Counter(sum(len(w) > len(e[i].rstrip(".")) for w in W.WRONG[e[0]][kind]) for e in self.ENTRIES)
+            for place in range(4):
+                self.assertTrue(0.15 <= rank[place] / len(self.ENTRIES) <= 0.35, f"{kind}: {dict(rank)}")
 
 
 if __name__ == "__main__":

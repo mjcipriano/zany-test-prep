@@ -194,25 +194,25 @@ SETS = {"apworld": [
     {"id": "paper-money-of-the-khan", "difficulty": "medium",                                   # 2.1
      "source": text(
          "Money Made of Bark",
-         "With these pieces of paper, made as I have described, he [the Great Khan] causes all payments on his own account to be made; and he makes them to pass current universally over all his kingdoms and provinces and territories. ... And nobody, however important he may think himself, dares to refuse them on pain of death. ... And all the while they are so light that ten bezants’ worth does not weigh one golden bezant [a gold coin]. ... And with this paper-money they [merchants from abroad] can buy what they like anywhere over the Empire, whilst it is also vastly lighter to carry about on their journeys.",
+         "He [the Great Khan] makes them take of the bark of a certain tree, in fact of the Mulberry Tree, the leaves of which are the food of the silkworms ... and this they make into something resembling sheets of paper, but black. When these sheets have been prepared they are cut up into pieces of different sizes. ... All these pieces of paper are issued with as much solemnity and authority as if they were of pure gold or silver. ... Any one forging it would be punished with death. And the Kaan [khan] causes every year to be made such a vast quantity of this money, which costs him nothing, that it must equal in amount all the treasure in the world.",
          "Marco Polo of Venice, on China under Kublai Khan in the late 1200s, The Book of Ser Marco Polo, translated by Henry Yule, 3rd edition, 1903"),
      "questions": [
          ("wh_exchange", "source_analysis",
           "This kind of money depended most on which condition?",
           "A government strong enough to make people accept it",
-          [("A stock of gold in every town, ready to be paid out for each note", "The passage says that people had to take the paper, not that they could change it for gold everywhere."),
+          [("A stock of gold in every town, ready to be paid out for each note", "The passage says that the paper was treated like gold. It does not say that gold stood ready behind each note."),
            ("A single religion shared by all buyers and sellers", "Merchants of many faiths used the notes in the khan's lands."),
            ("A group of bankers in Venice who had agreed to honor it", "The notes were good inside the khan's empire. Venice had no part in them.")],
-          "The notes passed “universally” because the ruler paid with them and because “nobody ... dares to refuse them on pain of death.” Their value rested on the power of the state and on trust in it."),
+          "Bark paper is worth almost nothing in itself. It passed as money because the khan's officials issued it “with as much solemnity and authority” as gold and because the khan punished anyone who copied it. Its value rested on the power of the state and on trust in it."),
          ("wh_exchange", "causation",
-          "Which practice met the same need for merchants farther west?",
+          "Paper was much lighter to carry than coins. Which practice met the same need for merchants farther west?",
           "Bills of exchange, by which money paid in one city was collected in another",
           [("Caravanserais, where merchants and their animals could rest for the night", "These met the need for shelter. They did not take the place of coins."),
            ("Guild rules, which fixed the price and quality of goods made in a town", "Rules on prices did not make money easier to carry."),
            ("Tribute missions, on which envoys brought gifts to a foreign court", "These were part of diplomacy. An ordinary merchant could not pay with them.")],
-          "Coins were heavy and could be stolen. A bill of exchange let a merchant travel with a letter and collect the sum when he arrived. Such forms of credit helped long-distance trade to grow."),
+          "Coins were also easy to steal. A bill of exchange let a merchant travel with a letter and collect the sum when he arrived. Such forms of credit helped long-distance trade to grow."),
          ("wh_exchange", "causation",
-          "Later rulers of the dynasty printed far more notes than before. What was the result?",
+          "Later rulers of the dynasty printed far more notes even than the “vast quantity” described here. What was the result?",
           "Prices rose, and people lost faith in the notes",
           [("Silver lost its value, and miners in the Andes stopped work", "Silver kept its value, and the great mines of the Andes were opened only in the 1500s."),
            ("The notes replaced coins from Persia to western Europe", "Persia tried paper money in 1294 and gave it up almost at once. Europe used coins."),
@@ -312,9 +312,9 @@ SETS = {"apworld": [
 
     {"id": "three-networks", "difficulty": "easy",                                              # 2.7
      "source": table(
-         "Three networks of trade, about 1200 to 1450. A simplified summary written for this app",
-         ["Network", "Carried by", "Main goods"],
-         [["Silk Roads", "camels, horses", "silk, jewels"], ["Indian Ocean", "ships", "cloth, pepper, timber"], ["Sahara", "camels", "gold, salt"]]),
+         "Three networks of trade, about 1200 to 1450: what carried the goods, and two main goods of each. A simplified summary written for this app",
+         ["Network", "By", "Goods"],
+         [["Silk Roads", "camels", "silk, jewels"], ["Indian Ocean", "ships", "cloth, timber"], ["Sahara", "camels", "gold, salt"]]),
      "questions": [
          ("wh_exchange", "causation",
           "Why were bulky goods such as timber traded mainly on the Indian Ocean?",
