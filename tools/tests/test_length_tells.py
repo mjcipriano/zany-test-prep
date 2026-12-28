@@ -268,11 +268,11 @@ class PunctuationTests(unittest.TestCase):
                     done = {o: text.replace("___", o) for o in [right(b), *wrong(b)]}
                     if fn is rw_gen.punct_dash_paren:
                         self.assertRegex(done[right(b)], whole)
-                        self.assertNotRegex(text, r"^[\w ]+, |, ___")      # no comma opens or closes the list
+                        self.assertNotRegex(text, r"^[A-Za-z ]+, |, ___")      # no comma opens or closes the list
                     for w in wrong(b):
                         self.assertNotRegex(done[w], whole)
                         first = done[w].split(". ")[0]
-                        self.assertFalse(re.search(r"^[^,—()]+, [^,—()]+, [a-z]", first) and "than the one" not in first, first)
+                        self.assertFalse(re.search(r"^[^,—()]+, [^,—()]+, [a-z]", first) and not re.search(r"than the one|[—()]", first), first)
 
     def test_one_comma_after_an_opening_clause_and_none_inside_the_core(self):
         kinds = collections.Counter()

@@ -261,7 +261,7 @@ def vt_irregular(rng, difficulty):
     """Irregular past vs. past participle (began/begun, saw/seen)."""
     forms = {v[0]: v for v in _IRREG}
     name = rng.choice(NAMES)
-    if rng.random() < {"easy": 0.6, "medium": 0.5, "hard": 0.45}[difficulty]:
+    if rng.random() < {"easy": 0.48, "medium": 0.44, "hard": 0.42}[difficulty]:
         frame, base = rng.choice(_VT_IRREG_PAST_FRAMES)
         b, s3, past, pp, ing = forms[base]
         correct = (past, f"Correct. With no helping verb, the simple past '{past}' is needed.")
@@ -782,10 +782,10 @@ def _subj_opts(plural, noun, sing, plur, ing):
 @family(fill_in=True)
 def pa_possessive(rng, difficulty):
     """its / their / it's / they're, with an opposite-number noun between antecedent and pronoun."""
-    plural = rng.random() < 0.5
+    plural = rng.random() < 0.52
     side = "plur" if plural else "sing"
     ante = rng.choice(_PA_PLUR if plural else _PA_SING)
-    own = rng.random() < 0.72
+    own = rng.random() < 0.62
     mid = ""
     if own and difficulty != "easy":
         bait = "singular" if plural else "plural"
@@ -966,7 +966,7 @@ def pa_whole_sentence(rng, difficulty):
     plural = rng.random() < 0.5
     side = "plur" if plural else "sing"
     ante = rng.choice(_PA_PLUR if plural else _PA_SING)
-    own = rng.random() < 0.75
+    own = rng.random() < 0.62
     tail = rng.choice((_PA_TAILS if own else _PA_TAILS_BE)[side])
     mid = "" if difficulty == "easy" or not own else " " + rng.choice(_PA_BAIT_SHORT["singular" if plural else "plural"])
     def sent(pr):
@@ -1409,7 +1409,7 @@ def _perfect_item(rng, difficulty, main):
 
     Each of the three families that call this leads with its own case and takes the others
     as contrasts, so that the form a family is named for is not always its answer."""
-    kind = main if rng.random() < (0.36 if main == "by then" else 0.45) else rng.choice([k for k in ("earlier", "perfect", "by then", "present") if k != main])
+    kind = main if rng.random() < (0.32 if main == "by then" else 0.45) else rng.choice([k for k in ("earlier", "perfect", "by then", "present") if k != main])
     row = rng.choice({"earlier": _VT_SEQ, "perfect": _VT_SINCE, "by then": _FUT_PERF, "present": _VT_HABIT}[kind])
     cue, subj, forms, rest = row[:4]
     name = rng.choice(NAMES)
@@ -1455,7 +1455,7 @@ def vt_reported(rng, difficulty):
     """Tense in reported speech: would / will / simple past, fixed by the times the sentence names."""
     subj, base, past, rest = rng.choice(_REPORTED)
     name = rng.choice(NAMES)
-    kind = rng.choice(["would", "will", "past"])
+    kind = rng.choice(["would", "will", "past", "would", "will", "past", "would"])
     if kind == "would":
         text = f"In {rng.choice(['2009', '2012', '2015'])} {name} {rng.choice(['announced', 'promised', 'told a reporter'])} that {subj} ___ {rest} {rng.choice(['the following year', 'within a few months'])}."
         why = "The telling is in the past, and what was promised still lay ahead at that time, so 'will' becomes 'would'."
@@ -1567,7 +1567,7 @@ _PA_PLURAL = [("The jurors", "verdict"), ("The trustees", "decision"), ("The pla
 def pa_collective(rng, difficulty):
     """A collective noun acting as one body takes 'it' and 'its'; a plural noun for the same
     people takes 'they' and 'their'."""
-    plural = rng.random() < 0.48
+    plural = rng.random() < 0.55
     ante, thing = rng.choice(_PA_PLURAL if plural else _PA_COLL)
     noun = ante.split()[1]
     # each interrupter keeps the group acting as ONE body (the old "whose members rarely agree"
@@ -1615,11 +1615,38 @@ _PA_INDEF_PLURAL = [("Both of the companies", "released ___ annual reports"),
                     ("Many of the museums", "reopened ___ east wings"), ("Both of the choirs", "have chosen ___ programs")]
 
 
+# the same antecedents where a contraction is right: {plural?: [(antecedent, rest)]}
+_PA_INDEF_BE = {
+    False: [("One of the ferries", "stays in port because ___ low on fuel"), ("Each of the rooms", "is locked when ___ empty"),
+            ("Only one of the bridges", "is closed, since ___ being repainted"), ("Every one of the ovens", "is cleaned when ___ cool"),
+            ("One of the bakeries", "has moved because ___ too large for the old shop"), ("Each of the paintings", "is insured while ___ on loan")],
+    True: [("Both of the bridges", "are closed because ___ being repainted"), ("Several of the rooms", "are locked when ___ empty"),
+           ("Many of the ferries", "stay in port because ___ low on fuel"), ("A few of the lamps", "flicker when ___ cold"),
+           ("Both of the bakeries", "have moved because ___ too large for their old shops"), ("Several of the paintings", "are insured while ___ on loan")]}
+
+
 @family(fill_in=True)
 def pa_indefinite(rng, difficulty):
     """Indefinite pronouns (each, one of, every one of) are singular antecedents."""
     leads = ["According to the newsletter, ", "As of this month, ", "To the surprise of many, "]
-    if rng.random() < 0.48:
+    if rng.random() < 0.3:              # the clause needs a subject and a verb, so a contraction is right
+        plural = rng.random() < 0.5
+        ante, frame = rng.choice(_PA_INDEF_BE[plural])
+        head = "A few" if ante.startswith("A few") else ante.split(" of ")[0]
+        text = f"{ante} {frame}."
+        if difficulty != "easy":
+            text = rng.choice(leads) + low(text)
+        if difficulty == "hard":
+            text += " " + rng.choice(["The decision drew little notice.", "Nobody noticed at first.", "The sign on the door says so."])
+        right, ds, pool = _poss_opts(plural, head, False)
+        num = "plural" if plural else "singular"
+        return build(rng, fill(text, conv_stem(rng)),
+                     (right, f"Correct. '{head}' is {num}, and the clause needs a subject and a verb: '{right}'."), ds, pool=pool,
+                     subskill="pronoun_antecedent",
+                     explanation=(f"'{head}' is {num}, whatever noun follows 'of'. Read the clause with '{'they are' if plural else 'it is'}' in "
+                                  f"the blank: it works, so '{right}' is right."),
+                     tags=["conventions", "pronoun-antecedent", "indefinite"])
+    if rng.random() < 0.52:
         # the contrast case, so that "its" is not right every time: both, several, many, a few are plural
         ante, pred = rng.choice(_PA_INDEF_PLURAL)
         head = "A few" if ante.startswith("A few") else ante.split()[0]
@@ -1687,6 +1714,14 @@ _PA_DISTANT.extend([
      "By the time of the last survey ___ a dozen hurricanes", ("had survived", "had survived", "having survived"), False, "pier"),
     ("The youngest violinists sat near the door.", "The hall was cold, and the concert ran late.",
      "By ten o'clock ___ asleep", ("was", "were", "being"), True, "violinists"),
+    ("The beekeepers sell honey at the Saturday market.", "The square is crowded by nine.",
+     "By noon ___ every jar", ("has sold", "have sold", "having sold"), True, "beekeepers"),
+    ("The town clock was repaired in June.", "Two clockmakers had given up on it.",
+     "Since then ___ hands have moved without a pause", "poss", False, "clock"),
+    ("The rowing teams train on the upper lake.", "The boathouse was rebuilt after the fire.",
+     "Every evening ___ boats are washed and dried", "poss", True, "teams"),
+    ("The comet could be seen for nine nights.", "Crowds gathered on the hills to watch.",
+     "On the last night ___ behind the ridge", ("sank", "sank", "sinking"), False, "comet"),
 ])
 
 

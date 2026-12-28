@@ -1217,7 +1217,7 @@ def _dependent_second(rng, back):
     stop = rng.choice([";", "."])
     second = f"{a}{stop} {b if stop == ';' else cap(b)}"
     none = f"{a} {b}"
-    ds = [(f"{a}: {b}", f"A colon cannot come before a clause that begins with '{word}' here."),
+    ds = [(f"{a} {rest.split()[0]}", f"Without '{word}' two clauses run together with nothing between them."),
           (f"{a} and {b}", f"'and' joins like parts, but what follows '{word}' is not a match for what comes before it.")]
     if opens:
         correct = (second, f"Correct. The '{word}' clause belongs to the statement after it, so the first sentence ends before '{word}'.")
@@ -1551,7 +1551,7 @@ def _pair_marks(rng, head, inner, pred, kinds, side, bare=None):
 
     ``side``: "close" (blank after the interruption) or "open" (blank before it). ``bare``:
     a rest of the sentence for which the phrase needs no marks at all."""
-    kind = rng.choice(kinds + ([""] if bare else []))
+    kind = rng.choice(kinds + [""] * (len(kinds) // 2 if bare else 0))
     names = {",": "comma", " —": "dash", ")": "parenthesis", "": "no mark"}
     if side == "close":
         a, b = inner.split()[-1], (bare or pred if kind == "" else pred).split()[0]
@@ -1586,7 +1586,7 @@ def _pair_marks(rng, head, inner, pred, kinds, side, bare=None):
 def punct_nonrestrictive(rng, difficulty):
     """Extra information is set off on both sides; information the reader needs is not."""
     head, inner, pred, bare = rng.choice(_APPOS if difficulty == "easy" or rng.random() < 0.4 else [x for x in _APPOS if x[3]])
-    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [",", " —"], "close", bare)
+    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [","] * 3 + [" —"] * 2, "close", bare)
     if difficulty == "hard":
         text += " " + rng.choice(["The guidebook gives it a full page.", "Few visitors know the difference.", "The newsletter tells the whole story."])
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation", explanation=expl,
@@ -1715,7 +1715,7 @@ _ONE_COMMA = [
 def punct_no_comma(rng, difficulty):
     """No mark inside subject + verb + object; a comma after an opening clause; a semicolon
     between two full clauses. The same four marks are offered every time."""
-    kind = rng.choice({"easy": ["core", "opening"], "medium": ["core", "opening", "clauses"], "hard": ["core", "opening", "clauses"]}[difficulty])
+    kind = rng.choice({"easy": ["core", "opening", "clauses"], "medium": ["core", "opening", "clauses"], "hard": ["core", "opening", "clauses"]}[difficulty])
     if kind == "core":
         subj, verb, obj = rng.choice(_NO_COMMA)
         if rng.random() < 0.35:
@@ -1999,7 +1999,8 @@ _REFL = [
 @family(fill_in=True)
 def pron_reflexive(rng, difficulty):
     """he, him, his, himself for one named person: who acts on whom?"""
-    frame, role = rng.choice(_REFL)
+    want = rng.choice(["reflexive", "object", "subject"])
+    frame, role = rng.choice([x for x in _REFL if x[1] == want])
     name = rng.choice([n for n in NAMES if n not in _UNISEX])
     key = pron(name)[0]
     s, o, p, r, other = _PRON_SETS[key]
@@ -2117,11 +2118,11 @@ def pron_clause_options(rng, difficulty):
 _MODIFIERS = [
     ("Walking through the old town,", "the travelers", "the cobblestones", "the photographs", "the afternoon",
      "admired the architecture", "The tour began at the harbor gate.", "They reached the cathedral by dusk.", "the travelers' cameras"),
-    ("Built more than a century ago,", "the bridge", "the engineers", "the traffic", "the commuters",
+    ("Built more than a century ago,", "the stone bridge", "the engineers", "the traffic", "the commuters",
      "still carries thousands of cars each day", "The river has three crossings.", "Inspectors check it every spring.", "the bridge's daily traffic"),
     ("Having studied all night,", "Maya", "the exam", "the textbook", "the classroom",
      "felt ready for the exam", "The chemistry final was scheduled for eight.", "She finished with ten minutes to spare.", "Maya's notes"),
-    ("Painted a bright shade of blue,", "the house", "the painter", "the neighbors", "the weather",
+    ("Painted a bright shade of blue,", "the corner house", "the painter", "the neighbors", "the weather",
      "stood out on the quiet street", "Every other home on the block was white.", "Visitors used it as a landmark.", "the house's address"),
     ("After finishing the marathon,", "the runner", "the medal", "the finish line", "the route",
      "could barely stand", "The course climbed two long hills.", "A volunteer handed him water.", "the runner's shoes"),
@@ -2131,25 +2132,25 @@ _MODIFIERS = [
      "published their findings at once", "The sensor had recorded an unexpected signal.", "Other labs rushed to confirm it.", "the scientists' report"),
     ("Carefully wrapped in paper,", "the gift", "the child", "the birthday song", "the party",
      "sat waiting on the table", "The birthday party started at noon.", "Nobody guessed what was inside.", "the gift's giver"),
-    ("Running low on fuel,", "the pilot", "the runway", "the storm", "the control tower",
+    ("Running low on fuel,", "the young pilot", "the runway", "the storm", "the control tower",
      "decided to land early", "The flight had been diverted around a storm.", "The passengers never noticed.", "the pilot's map"),
-    ("Translated into a dozen languages,", "the novel", "the author", "the readers", "the prize",
+    ("Translated into a dozen languages,", "the short novel", "the author", "the readers", "the prize",
      "reached readers worldwide", "The book was first printed in a run of five hundred.", "It has never gone out of print.", "the novel's author"),
-    ("Worried about the deadline,", "the editor", "the article", "the printing press", "the front page",
+    ("Worried about the deadline,", "the managing editor", "the article", "the printing press", "the front page",
      "worked late into the night", "The magazine goes to press on Thursdays.", "The issue shipped on time.", "the editor's desk"),
-    ("Frozen solid overnight,", "the lake", "the skaters", "the shovel", "the morning",
+    ("Frozen solid overnight,", "the mountain lake", "the skaters", "the shovel", "the morning",
      "was safe to walk across", "A cold front arrived in late December.", "Children were skating by noon.", "the lake's name"),
     ("Trained for years in the studio,", "the dancer", "the routine", "the music", "the stage",
      "moved with effortless grace", "The company's new season opened in May.", "Critics singled her out.", "the dancer's costume"),
-    ("Buried in the garden for centuries,", "the coins", "the gardener", "the museum", "the discovery",
+    ("Buried in the garden for centuries,", "the silver coins", "the gardener", "the museum", "the discovery",
      "gleamed when finally unearthed", "A gardener was digging a new bed.", "The coins now belong to the museum.", "the coins' new owner"),
     ("Eager to begin,", "the students", "the lesson", "the bell", "the classroom",
      "raced into the room", "The first day of the robotics course had arrived.", "The teacher could barely keep up.", "the students' backpacks"),
     ("Damaged by the flood,", "the records", "the clerk", "the weather report", "the summer",
      "had to be carefully restored", "Water rose two feet in the archive.", "The work took eighteen months.", "the records' keeper"),
-    ("Covered in fresh snow,", "the field", "the storm", "the morning", "the forecast",
+    ("Covered in fresh snow,", "the empty field", "the storm", "the morning", "the forecast",
      "looked completely transformed", "The storm ended just before dawn.", "By noon the snow had melted.", "the field's price"),
-    ("Sealed for a hundred years,", "the letter", "the historian", "the mail carrier", "the attic light",
+    ("Sealed for a hundred years,", "the forgotten letter", "the historian", "the mail carrier", "the attic light",
      "revealed a forgotten secret", "The envelope was found in an attic trunk.", "The family had never heard the story.", "the letter's writer"),
     ("Startled by the noise,", "the deer", "the trail", "the fallen branch", "the silence",
      "bolted into the trees", "A branch snapped on the trail.", "The hikers waited quietly for a minute.", "the deer's tracks"),
@@ -2157,7 +2158,7 @@ _MODIFIERS = [
      "caught every reader's eye", "The paper's front page was redesigned.", "Sales rose that week.", "the headline's writer"),
     ("Exhausted after the climb,", "the hikers", "the summit", "the gear", "the weather",
      "rested at the top", "The ascent took eleven hours.", "They came down the next morning.", "the hikers' tents"),
-    ("Polished to a shine,", "the trophy", "the winner", "the speech", "the ceremony",
+    ("Polished to a shine,", "the silver trophy", "the winner", "the speech", "the ceremony",
      "gleamed under the lights", "The awards dinner was held in the gym.", "It now sits in the lobby case.", "the trophy's history"),
     ("Lost in thought,", "the writer", "the deadline", "the clock", "the afternoon",
      "barely noticed the time", "The chapter had stalled for days.", "She finished it that night.", "the writer's lamp"),
@@ -2173,7 +2174,7 @@ _MODIFIERS = [
      "has never needed repair", "The estate dates from the 1700s.", "It still swings without a sound.", "the gate's maker"),
     ("Tired of the long commute,", "Samir", "the train", "the ticket", "the schedule",
      "moved closer to the city", "The trip took ninety minutes each way.", "He now walks to work.", "Samir's apartment"),
-    ("Praised by every critic,", "the novel", "the bookstore", "the readers", "the printing press",
+    ("Praised by every critic,", "the slender novel", "the bookstore", "the readers", "the printing press",
      "sold out its first printing in a week", "The publisher had printed only a few thousand copies.", "A second printing followed.", "the novel's price"),
     ("Left in the sun all afternoon,", "the chocolate", "the heat", "the recipe", "the forecast",
      "melted into a puddle", "Nobody had thought to pack a cooler.", "The sandwiches survived.", "the chocolate's sweet smell"),
@@ -2183,13 +2184,13 @@ _MODIFIERS = [
      "slowed to a crawl", "A cold front had arrived at dusk.", "No accidents were reported.", "the drivers' headlights"),
     ("Fed twice a day,", "the goats", "the hay", "the barn", "the winter",
      "grew fat by spring", "The hay came from the upper field.", "The kids were born in April.", "the goats' wool"),
-    ("Carved from a single log,", "the canoe", "the carver", "the river", "the village",
+    ("Carved from a single log,", "the slender canoe", "the carver", "the river", "the village",
      "weighs less than fifty pounds", "The log came from a fallen cedar.", "It has crossed the lake many times.", "the canoe's owner"),
     ("Alarmed by the smoke,", "the neighbors", "the fire", "the kitchen", "the toaster",
      "called the fire department", "The smoke turned out to be burnt toast.", "Everyone laughed about it later.", "the neighbors' telephone"),
     ("Delayed by fog,", "the ferries", "the lighthouse", "the harbor", "the tide",
      "ran two hours late", "A thick fog settled over the bay at dawn.", "The last boat left after dark.", "the ferries' timetable"),
-    ("Hoping to attract younger readers,", "the magazine", "the headline", "the deadline", "the newsstand",
+    ("Hoping to attract younger readers,", "the travel magazine", "the headline", "the deadline", "the newsstand",
      "redesigned its cover", "Sales had slipped for three years.", "Subscriptions rose that fall.", "the magazine's price"),
     ("Perched on the cliff,", "the lighthouse", "the ocean", "the waves", "the storm",
      "can be seen for twenty miles", "The cliff rises three hundred feet above the surf.", "Its lamp still turns each night.", "the lighthouse's long history"),
@@ -2197,7 +2198,7 @@ _MODIFIERS = [
      "was finally torn down", "The pier had stood since 1902.", "A new one opened the next summer.", "the old pier's builder"),
     ("Grateful for the rain,", "the farmers", "the fields", "the crops", "the forecast",
      "postponed the irrigation", "The spring had been the driest in decades.", "The barley recovered within weeks.", "the farmers' pumps"),
-    ("Stacked to the ceiling,", "the boxes", "the movers", "the hallway", "the afternoon",
+    ("Stacked to the ceiling,", "the cardboard boxes", "the movers", "the hallway", "the afternoon",
      "blocked the only window", "The archive had run out of shelf space.", "Volunteers sorted them over the winter.", "the boxes' weight"),
     ("Famous for its sourdough,", "the bakery", "the customers", "the oven", "the morning",
      "sells out by ten", "The shop has stood on Elm Street since 1962.", "Regulars arrive before the doors open.", "the bakery's front door"),
@@ -2205,9 +2206,9 @@ _MODIFIERS = [
      "practiced the opening bars one more time", "The audition was held in the old concert hall.", "She won the seat.", "Chloe's violin"),
     ("Hidden by tall grass,", "the stone marker", "the survey", "the map", "the summer",
      "went unnoticed for years", "The marker dates from the first survey of the valley.", "A ranger found it last July.", "the stone marker's age"),
-    ("Rebuilt after the fire,", "the barn", "the farmer", "the horses", "the winter",
+    ("Rebuilt after the fire,", "the red barn", "the farmer", "the horses", "the winter",
      "now has a metal roof", "Lightning struck the old barn in August.", "The horses moved back in by spring.", "the barn's insurance"),
-    ("Impressed by the design,", "the judges", "the bridge", "the drawings", "the ceremony",
+    ("Impressed by the design,", "the three judges", "the bridge", "the drawings", "the ceremony",
      "awarded first prize to the students", "The competition drew entries from six schools.", "The bridge will be built next year.", "the judges' scores"),
 ]
 
@@ -2251,7 +2252,7 @@ def mod_blank_subject(rng, difficulty):
         text = f"{lead} {text}"
     elif difficulty == "hard":
         text = f"{lead} {text} {close}"
-    return build(rng, fill(text, conv_stem(rng)), correct, pool[3:] if difficulty != "easy" and rng.random() < 0.7 else [], pool=pool, subskill="modifiers",
+    return build(rng, fill(text, conv_stem(rng)), correct, pool[3:] if difficulty != "easy" and rng.random() < 0.5 else [], pool=pool, subskill="modifiers",
                  explanation=(f"Ask who or what the words '{low(mod[:-1])}' describe: {right}. That noun must "
                               "immediately follow the opening phrase."),
                  tags=["conventions", "modifiers", "blank-subject"], est=50)
@@ -2410,7 +2411,7 @@ def mod_passage(rng, difficulty):
     correct = (f"{right} {pred}", f"Correct. '{mod[:-1]}' describes {right}, which follows it directly.")
     pool = _mod_wrong(row, f"{{}} {pred}")
     text = f"{lead} {mod} ___. {close}" if not (difficulty == "easy" and rng.random() < 0.5) else f"{lead} {mod} ___."
-    return build(rng, fill(text, conv_stem(rng)), correct, pool[3:] if difficulty != "easy" and rng.random() < 0.7 else [], pool=pool, subskill="modifiers",
+    return build(rng, fill(text, conv_stem(rng)), correct, pool[3:] if difficulty != "easy" and rng.random() < 0.5 else [], pool=pool, subskill="modifiers",
                  explanation=(f"Read the opening phrase and ask who or what it describes: {right}. That noun "
                               "must be the subject that comes right after the comma."),
                  tags=["conventions", "modifiers", "passage"], est=55)
@@ -3046,7 +3047,7 @@ def sva_gerund(rng, difficulty):
         rule = (f"the subject is the whole activity '{low(ger)}', which is one thing; '{bait}' is only part of it")
     mid = {"easy": "", "medium": f", {rng.choice(['as the newsletter points out', 'for better or worse', 'as a rule'])},",
            "hard": f", {rng.choice(['whatever the older books may say', 'as the article in the newspaper explained', 'despite the claims of several experts', 'to the surprise of most visitors'])},"}[difficulty]
-    text, correct, ds, pool, when = _agree(rng, f"{ger}{mid} ___ {tail}.", plural, verbs, kinds=("plain", "now", "then"))
+    text, correct, ds, pool, when = _agree(rng, f"{ger}{mid} ___ {tail}.", plural, verbs, kinds=("plain", "now", "then", "then"))
     return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="subject_verb_agreement",
                  explanation=("An activity named by an -ing phrase is one thing and takes a singular verb. When the "
                               f"-ing phrase only describes a noun, the verb agrees with that noun. Here {rule}.{when}"),
@@ -3159,7 +3160,7 @@ def punct_dash_paren(rng, difficulty):
     rather than wrong ("The oldest trees, two oaks, an elm, and a beech, predate the
     village"). See docs/fact-checks/v320-grammar.md."""
     head, inner, pred = rng.choice(_DASH_PAREN)
-    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [" —"] * 2 + [")"] * 3, rng.choice(["open", "close"]))
+    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [" —"] * 3 + [")"] * 7, rng.choice(["open", "close"]))
     if difficulty == "hard":
         text = text + " " + rng.choice(["The story is well known locally.", "Few people remember the details.",
                                         "A short article explains why."])
@@ -3184,6 +3185,9 @@ _TITLES = [
 ]
 
 
+# main clauses for the title in an opening phrase ("After a talk with volcano expert Lena Marsh, ...")
+_TITLE_AFTER = ["the museum opened a new room", "the club planned its next trip", "the students finished their film", "the library started a series of lectures",
+                "the town saved the old mill", "the choir found a larger hall"]
 _LAST_NAMES = ["Marsh", "Haddad", "Sen", "Ibarra", "Lane", "Sato", "Ruiz", "Adler", "Bello", "Park", "Moreau", "Rahman", "Okafor", "Lindqvist"]
 
 
@@ -3193,25 +3197,31 @@ def punct_title_name(rng, difficulty):
     name that is added to a full phrase ("A marine biologist from Maine, Lena Marsh, ...")."""
     title, phrase, rest = rng.choice(_TITLES)
     name = f"{rng.choice(NAMES)} {rng.choice(_LAST_NAMES)}"
-    kind = "phrase" if rng.random() < 0.4 else "title"
-    lead = title if kind == "title" else phrase
+    kind = rng.choice(["phrase", "title", "opening"])
+    lead = phrase if kind == "phrase" else title
+    if kind == "opening":           # the title and name end an opening phrase, and one comma closes that
+        lead, rest = f"{rng.choice(['After a talk with', 'With help from', 'Thanks to'])} {low(title)}", rng.choice(_TITLE_AFTER)
     if difficulty != "easy":
-        lead = f"{rng.choice(['According to the program,', 'In the last chapter,', 'That same year,'])} {low(lead)}"
+        lead = f"{rng.choice(['According to the program,', 'In the last chapter,', 'That same year,'])} {low(lead)}" if kind != "opening" else (
+            f"{rng.choice(['The program tells the story.', 'The last chapter is short.', 'That was a good year.'])} {lead}")
     a, (b, *_), z = lead.split()[-1], name.split(), rest.split()[0]
     whole = {"none": f"{a} {name} {z}", "both": f"{a}, {name}, {z}", "first": f"{a}, {name} {z}", "last": f"{a} {name}, {z}"}
-    good = "none" if kind == "title" else "both"
+    good = {"title": "none", "phrase": "both", "opening": "last"}[kind]
     why = {"none": f"The words '{name}' are added to a phrase that is already complete, so they need a comma on each side.",
-           "both": f"'{lead.split(', ')[-1]}' works as a title, part of the name, so no commas divide them.",
-           "first": "One comma alone opens an interruption that is never closed." if kind != "title" else "No comma divides a title from the name.",
+           "both": f"'{low(title)}' works as a title, part of the name, so no comma divides them.",
+           "first": "One comma alone opens an interruption that is never closed." if kind == "phrase" else "No comma divides a title from the name.",
            "last": "One comma alone separates the subject from its verb."}
+    if kind == "opening":
+        why["none"] = "Without a comma the opening phrase runs into the main clause."
     correct = (whole[good], f"Correct. A title that comes straight before a name is part of it, so there are no commas." if kind == "title" else
-               "Correct. The added words are set off by a comma on each side.")
+               "Correct. The added words are set off by a comma on each side." if kind == "phrase" else
+               "Correct. No comma divides the title from the name; the one after the name closes the opening phrase.")
     text = f"{' '.join(lead.split()[:-1])} ___ {' '.join(rest.split()[1:])}.".strip()
     if difficulty == "hard":
         text += " " + rng.choice(["The interview is online.", "A photograph shows the event.", "The town still talks about it."])
     return build(rng, fill(text, conv_stem(rng)), correct, [(whole[k], why[k]) for k in whole if k != good], subskill="punctuation",
                  explanation=("A title without 'a' or 'the' belongs to the name: no commas. When a full noun phrase already names the person, "
-                              "the second one is extra information and takes a comma on each side."),
+                              "the second one is extra information and takes a comma on each side. An opening phrase ends with a comma of its own."),
                  tags=["conventions", "punctuation", "title-and-name"], est=50)
 
 
@@ -3332,7 +3342,7 @@ def pron_vague(rng, difficulty):
     grammar of the sentence; name which of two things is meant. No option begins with a broad
     'which', which many editors accept."""
     stem = conv_stem(rng)
-    if rng.random() < 0.55:
+    if rng.random() < 0.48:
         lead, phrase, noun, plural, tail = rng.choice(_VAGUE)
         it, this = ("they", "these") if plural else ("it", "this")
         full = rng.random() < 0.5          # a new clause after a semicolon, or a phrase after a comma
@@ -3361,7 +3371,7 @@ def pron_vague(rng, difficulty):
         stem = rng.choice(["Which choice leaves no doubt about what the text means?", "Which choice makes the meaning of the text clear?"])
         correct = (meant, f"Correct. Two things have been named, and the last sentence shows that {meant} is meant.")
         ds = [(other, "This is clear, but it goes against the last sentence."), ("it", f"'it' could be {meant} or {other}."),
-              (rng.choice(["that one", "one of them"]), "This still does not say which of the two is meant.")]
+              (rng.choice(["one of them", "one of the two"]), "This still does not say which of the two is meant.")]
         text = f"{lead} ___ {clause}. {settle}"
         if difficulty == "hard":
             text = rng.choice(["The report is brief. ", "The guide tells it this way. ", "Here is how it went. "]) + text

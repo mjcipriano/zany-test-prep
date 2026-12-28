@@ -362,8 +362,13 @@ class OtherFlaggedTest(unittest.TestCase):
                 self.assertNotIn("(percent)", q["stimulus"]["table"]["caption"])
             for q in sample(rw_extra.qe_category_max, diff, n=60):
                 self.assertNotRegex(keyed(q), r"by \d+ percent\.|\d+ percent higher", keyed(q))
-        for q in sample(rw_extra.qe_compare_two, "hard", n=60):
-            self.assertNotIn("has been closing", q["prompt"])
+        closing = 0
+        for q in sample(rw_extra.qe_compare_two, "hard", n=120):
+            if "has been closing" in q["prompt"]:       # said only of a gap that shrinks every year and never turns round
+                gaps = [int(r[2]) - int(r[1]) for r in q["stimulus"]["table"]["rows"]]
+                self.assertTrue(all(a > b > 0 for a, b in zip(gaps, gaps[1:])), gaps)
+                closing += 1
+        self.assertGreater(closing, 10)
 
     def test_number_amount_has_no_tense_clash(self):
         for d in ("medium", "hard"):
@@ -454,7 +459,7 @@ class Round2Test(unittest.TestCase):
     def test_collective_items_mark_the_group_as_one_unit(self):
         for diff in ("easy", "medium", "hard"):
             for q in sample(rw_extra.pa_collective, diff):
-                if keyed(q) == "their":      # the plural contrast case ("The jurors ... their verdict")
+                if re.match(r"(their|they)\b", keyed(q)):      # the plural contrast case ("The jurors ... their verdict")
                     self.assertRegex(q["prompt"], r"^The (jurors|trustees|players|musicians|editors|judges|"
                                                   r"directors|senators)\b", q["prompt"])
                     continue
