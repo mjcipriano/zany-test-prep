@@ -4,6 +4,8 @@ Checked 27 December 2026, and again the same evening, when the pages of the Coll
 PubMed could be opened. "Read" means that the page itself was read. "Search" means that only a search tool's summary of the
 page was seen, because the site is still refused; where two sources disagreed, the draft was cut down to what they share.
 
+The figures marked "search" were gone over again on 28 December 2026: see `v321-aplang.md`.
+
 ## The format of the section
 
 | Fact | Source | How read |
