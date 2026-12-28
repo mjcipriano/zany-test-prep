@@ -165,6 +165,21 @@ def alloys(rng, d):
     stim = F.stimulus(F.diagram(els, height=h, caption="Atoms in one layer of an alloy", alt=f"Rows of large open circles, with {size}."))
     if d == "medium":
         inter = kind == "interstitial"
+        if rng.random() < 0.7:
+            # name the second element from its size
+            host = rng.choice(["iron", "copper", "nickel", "titanium", "silver", "gold", "platinum"])
+            R = RADII[host]
+            close = [m for m, r in RADII.items() if m != host and abs(r - R) <= 0.09 * R]
+            far = [m for m, r in RADII.items() if r >= 1.25 * R]
+            small = ["carbon", "nitrogen", "boron"]
+            right, others = (rng.choice(small), rng.sample(close, 2) + [rng.choice(far)]) if inter else (rng.choice(close), rng.sample(small, 2) + [rng.choice(far)])
+            size = {**RADII, **SMALL}
+            say = lambda e: f"{e.capitalize()}, {size[e]} pm"
+            note = lambda e: (f"The filled circles are {'small and lie in the gaps' if inter else 'as large as the open ones and take their places'}. {e.capitalize()} atoms are "
+                              + (f"about as large as {host} atoms." if e in close else f"much {'smaller' if size[e] < R else 'larger'} than {host} atoms."))
+            return ask(rng, f"The open circles in the drawing are {host} atoms, with a radius of {R} pm. Which element could the filled circles be?", say(right), [(say(e), note(e)) for e in others],
+                       (f"The filled circles are small and lie in the gaps, as in an interstitial alloy. Only {right} has atoms that small." if inter else
+                        f"The filled circles are about as large as the open ones and take their places, as in a substitutional alloy. {right.capitalize()} atoms are close in size to {host} atoms."), stim)
         ex = ("steel, iron with a little carbon", "brass, copper with zinc") if inter else ("brass, copper with zinc", "steel, iron with a little carbon")
         return grid(rng, "The drawing shows the atoms in one layer of an alloy. What kind of alloy is it, and which alloy could it be?",
                     ("Interstitial", "Substitutional") if inter else ("Substitutional", "Interstitial"), ex,
