@@ -100,7 +100,7 @@ class EuroTopicSetsTests(unittest.TestCase):
 
     def test_tables_agree_with_the_answers(self):
         rows, _ = table_of("slump-table")
-        trade, output = ([abs(int(x)) for x in rows[k]] for k in ("Foreign trade", "Industrial output"))
+        trade, output = ([int(x.lstrip("−")) for x in rows[k]] for k in ("Foreign trade", "Industrial output"))
         self.assertTrue(all(t > o for t, o in zip(trade, output)))
         self.assertEqual((min(trade), max(trade), min(output), max(output)), (54, 61, 23, 41))
         self.assertEqual((trade.index(max(trade)), output.index(max(output))), (2, 2))            # Germany, both times

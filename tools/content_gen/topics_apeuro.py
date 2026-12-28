@@ -1588,8 +1588,8 @@ UNITS_7_AND_8 = [
         "source": table(
             "Change from 1929 to 1932, in percent. Source: Jerome Blum and others, The European World: A History, 1970.",
             ["", "Britain", "France", "Germany"],
-            [["Industrial output", "-23", "-24", "-41"],
-             ["Foreign trade", "-60", "-54", "-61"],
+            [["Industrial output", "−23", "−24", "−41"],
+             ["Foreign trade", "−60", "−54", "−61"],
              ["Number out of work", "+129", "+214", "+232"]]),
         "questions": [
             ("eu_wwi", "source_analysis",
@@ -2081,7 +2081,7 @@ UNIT_9 = [
             "Two Decisions about the Pill",
             "The contraceptive pill reached European drugstores in the early 1960s. In France it could not lawfully be sold as birth control. A law "
             "of 1920, passed to fill the cradles that the war had emptied, had made it a crime even to advertise such things. In December 1967 the "
-            "parliament in Paris struck that ban down. Seven months later Pope Paul VI was asked by many Catholics to allow the pill too. A group of "
+            "parliament in Paris made the pill legal. Seven months later Pope Paul VI was asked by many Catholics to allow the pill too. A group of "
             "experts whom the popes had chosen had advised him to, but in July 1968 he refused. What happened next surprised the bishops. Millions of "
             "Catholic women in France, Italy and Spain went on going to church, and took the pill. In the same years the birth rate fell in all three "
             "countries, whatever the law or the pope said.",
