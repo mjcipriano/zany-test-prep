@@ -27,21 +27,21 @@ the summary of a web search was read.
 | Statement in a question | What the page says |
 |---|---|
 | A spacecraft launched in 2024 will fly past Europa dozens of times | [Europa Clipper](https://en.wikipedia.org/wiki/Europa_Clipper): launched October 14, 2024; 49 flybys planned |
-| 'Jeans' comes from the French name for Genoa | [Jeans](https://en.wikipedia.org/wiki/Jeans): the cloth came from Genoa. That the word is from the French name: memory |
+| 'Jeans' comes from the French name for Genoa | [Jeans](https://en.wikipedia.org/wiki/Jeans): "Gênes, the French word for Genoa, is the origin of the word" |
 | The snowshoe hare turns white in winter | [Snowshoe hare](https://en.wikipedia.org/wiki/Snowshoe_hare): "in winter ... a longer coat of white fur" |
-| Many desert plants store water in their stems; the barrel cactus does | [Cactus](https://en.wikipedia.org/wiki/Cactus): most cacti store water in the stem; "thick, spongy tissue": memory |
+| Many desert plants store water in their stems; a cactus can be as much as 90 percent water | [Cactus](https://en.wikipedia.org/wiki/Cactus): the stem stores it; "up to 90% of the total mass" |
 | Deep mud slowed the French at Agincourt in 1415; the smaller English army won | [Battle of Agincourt](https://en.wikipedia.org/wiki/Battle_of_Agincourt): thick mud, French knights sank to the knees; English "vastly outnumbered" |
 | A modern needle looks much like a bone needle | [Sewing needle](https://en.wikipedia.org/wiki/Sewing_needle): eyed bone needles 45,000 to 25,000 years old |
 | Bamboo is ready to cut within a few years | [Bamboo](https://en.wikipedia.org/wiki/Bamboo): culms ready for construction "within about three to seven years" |
 | Venice's posts have held because the mud keeps air away | *Search*: a 2025 study of piles in Venice and Amsterdam, decay very slow for lack of oxygen ([Delft](https://repository.tudelft.nl/file/File_a5ecfdac-472d-415d-ab48-3ed48f3a2c64)) |
-| Wind power capacity has tripled in a decade | [Wind power](https://en.wikipedia.org/wiki/Wind_power): "wind generation has nearly tripled since 2015"; capacity itself: memory |
-| Desert tortoises spend most of the year in burrows that shelter other animals | [Desert tortoise](https://en.wikipedia.org/wiki/Desert_tortoise): at least 95% of their lives in burrows, useful to other reptiles, mammals, birds and invertebrates. "Dozens of species": memory |
+| Wind farms make nearly three times as much electricity as in 2015 (it said "capacity has tripled in a decade") | [Wind power](https://en.wikipedia.org/wiki/Wind_power): "wind generation has nearly tripled since 2015" |
+| Desert tortoises spend most of the year in burrows that shelter other animals | [Desert tortoise](https://en.wikipedia.org/wiki/Desert_tortoise): at least 95% of their lives in burrows, useful to other reptiles, mammals, birds and invertebrates. It said "dozens of other species"; now "many other animals" |
 | Lichens grow on bare rock and help to turn it into soil | [Lichen](https://en.wikipedia.org/wiki/Lichen): they break down minerals, "by which rocks are gradually turned into soil" |
 | Vanilla has no natural pollinator outside its range and is pollinated by hand; the flower lasts a day | [Vanilla](https://en.wikipedia.org/wiki/Vanilla): hand pollination used worldwide; one day: *search* ([American Orchid Society](https://www.aos.org/orchids/orchid-breeding-and-hybridizing/pollinating-the-vanilla-flower)) |
 | Octopuses squeeze through small gaps, change color and texture, open jars, solve mazes | [Octopus](https://en.wikipedia.org/wiki/Octopus): all four |
 | Octopuses are color-blind (lessons) | *Search*: one type of light-sensing cell; "most octopuses" ([Scientific American](https://www.scientificamerican.com/article/octopuses-are-colorblind-heres-how-they-see-the-world/)); the lesson speaks of one octopus in its example passage |
 | Morse code can be sent with a flashlight | [Morse code](https://en.wikipedia.org/wiki/Morse_code): sound, radio, visible light |
-| The first malaria vaccine was more than thirty years in the making | [RTS,S](https://en.wikipedia.org/wiki/RTS,S): created in the late 1980s; that it was recommended in 2021: memory |
+| The first malaria vaccine was more than thirty years in the making | [RTS,S](https://en.wikipedia.org/wiki/RTS,S): created in the late 1980s, endorsed by the WHO in October 2021 |
 | The bar-tailed godwit flies more than 7,000 miles nonstop | [Bar-tailed godwit](https://en.wikipedia.org/wiki/Bar-tailed_godwit): 7,260 miles in eight days in 2007 |
 | A hummingbird must feed many times an hour | [Hummingbird](https://en.wikipedia.org/wiki/Hummingbird): highest metabolic rate for its weight of any warm-blooded animal, up to 99 wingbeats a second in small ones; *search*: 14 to 18 feeding bouts an hour ([Stanford](https://web.stanford.edu/group/stanfordbirds/text/essays/Hummingbird_Foraging.html)) |
 | Crows have bent wire into hooks | [New Caledonian crow](https://en.wikipedia.org/wiki/New_Caledonian_crow): Betty bent a straight wire into a hook |
@@ -61,10 +61,11 @@ the summary of a web search was read.
 | Set | Page |
 |---|---|
 | Hummingbirds: about 80 beats a second in some small ones; energy use | [Hummingbird](https://en.wikipedia.org/wiki/Hummingbird) |
-| Perseids: every August; dust of the comet Swift-Tuttle | [Perseids](https://en.wikipedia.org/wiki/Perseids); 60 or more an hour: memory |
+| Perseids: every August; dust of the comet Swift-Tuttle | [Perseids](https://en.wikipedia.org/wiki/Perseids): "60 or more per hour" at the peak |
 | Sea turtles: warmer sand, more females; same beach every two to four years. **The first draft said "every year"; corrected** | [Sea turtle](https://en.wikipedia.org/wiki/Sea_turtle) |
-| Corals that release their eggs on one night after a full moon | [Coral reef](https://en.wikipedia.org/wiki/Coral_reef) for the common release; the moon: memory |
-| Bog mud keeps old wood (oxygen); marsh mud holds carbon | memory |
+| Corals that release their eggs on one night after a full moon | [Coral reef](https://en.wikipedia.org/wiki/Coral_reef): sometimes three to six days after a full moon |
+| Bogs hold very little oxygen, so what lies in them hardly rots | [Bog body](https://en.wikipedia.org/wiki/Bog_body): "almost completely anaerobic"; a canoe about 10,000 years old came out of a Dutch bog ([Pesse canoe](https://en.wikipedia.org/wiki/Pesse_canoe)) |
+| An acre of marsh holds more carbon than an acre of woods; drained, it gives it off | *Search*: marshes hold three to five times as much carbon per acre as tropical forests, and disturbed soil gives it off as carbon dioxide ([NOAA](https://oceanservice.noaa.gov/ecosystems/coastal-blue-carbon/)) |
 
 The other sets are about invented towns, schools and projects.
 
@@ -84,4 +85,4 @@ Done: all types rebuilt so that the options do not give the answer away (`test_r
 33 notes questions rewritten; a reason of its own for 126 wrong options that shared one sentence;
 the lessons read against the changed types and corrected; a new type for their/there/they're and your/you're.
 
-Left: the statements marked *memory* above.
+Left: nothing of this part that is known; the usage rows of `ui_*` rest on memory where no source is named above.

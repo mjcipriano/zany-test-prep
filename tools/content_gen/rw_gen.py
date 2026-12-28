@@ -2483,8 +2483,8 @@ _TRANS_ITEMS = [
     ("The apartment is close to the station.", "its rent is the lowest on the street.", "addition"),
     ("The beetle's shell is hard enough to turn a needle.", "its colors warn birds that it is poisonous.", "addition"),
     # example: one case of the general statement before it
-    ("Renewable energy use has grown quickly.", "wind power capacity has tripled in a decade.", "example"),
-    ("Many desert plants store water in their stems.", "the barrel cactus holds it in thick, spongy tissue.", "example"),
+    ("Renewable energy use has grown quickly.", "wind farms make nearly three times as much electricity as they did in 2015.", "example"),
+    ("Many desert plants store water in their stems.", "a cactus can be as much as 90 percent water.", "example"),
     ("Kite festivals draw crowds in many coastal towns.", "the one in Harlan fills every hotel.", "example"),
     ("Some animals change color with the season.", "the snowshoe hare turns white in winter.", "example"),
     ("Many everyday words began as names of places.", "'jeans' comes from the French name for Genoa.", "example"),
@@ -3160,7 +3160,7 @@ def punct_dash_paren(rng, difficulty):
     rather than wrong ("The oldest trees, two oaks, an elm, and a beech, predate the
     village"). See docs/fact-checks/v320-grammar.md."""
     head, inner, pred = rng.choice(_DASH_PAREN)
-    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [" —"] * 3 + [")"] * 7, rng.choice(["open", "close"]))
+    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [" —"] * 8 + [")"] * 17, rng.choice(["open", "close"]))
     if difficulty == "hard":
         text = text + " " + rng.choice(["The story is well known locally.", "Few people remember the details.",
                                         "A short article explains why."])
@@ -3727,7 +3727,7 @@ _TRANS_PARA = [
      "a climbing gym, and a bicycle repair shop.", "contrast"),
     ("Desert tortoises spend most of the year underground. Their burrows stay cool through the hottest "
      "afternoons and hold warmth on winter nights.",
-     "dozens of other species shelter in those burrows during the hottest months. Biologists call the tortoise an engineer "
+     "many other animals shelter in those burrows during the hottest months. Biologists call the tortoise an engineer "
      "of its ecosystem.", "cause"),
     ("The school garden began as a single raised bed behind the cafeteria. Each spring a new class added "
      "another bed, and by the fifth year the beds filled the whole courtyard.",

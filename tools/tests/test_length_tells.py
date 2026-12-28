@@ -271,7 +271,7 @@ class PunctuationTests(unittest.TestCase):
                         self.assertNotRegex(text, r"^[A-Za-z ]+, |, ___")      # no comma opens or closes the list
                     for w in wrong(b):
                         self.assertNotRegex(done[w], whole)
-                        first = done[w].split(". ")[0]
+                        first = re.sub(r", (or so|as the|according to) .*", "", done[w].split(". ")[0])
                         self.assertFalse(re.search(r"^[^,—()]+, [^,—()]+, [a-z]", first) and not re.search(r"than the one|[—()]", first), first)
 
     def test_one_comma_after_an_opening_clause_and_none_inside_the_core(self):

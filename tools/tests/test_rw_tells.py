@@ -53,8 +53,10 @@ SELF_CONTAINED = {"bnd_colon", "punct_series", "ui_preposition", "ui_prep_passag
     "bnd_join_whole", "bnd_splice_repair", "mod_misplaced", "mod_squinting", "par_whole_sentence", "pa_whole_sentence",
     "pron_clause_options", "sva_clause_options", "ui_wordy", "ui_redundancy", "ui_double_negative", "ui_precision",
     "vt_irregular", "mod_only"}
-# The options of these show the words on both sides of a mark, which is part of the evidence.
-MARKS = {"punct_no_comma", "punct_semicolon_list", "bnd_mark_choice", "bnd_conjunctive_adverb", "bnd_blank_junction"}
+# The options of these show the words on both sides of a mark, which is part of the evidence, or ask for
+# one of only two marks (a dash is longer than a parenthesis, so it may not be right half the time).
+MARKS = {"punct_no_comma", "punct_semicolon_list", "bnd_mark_choice", "bnd_conjunctive_adverb", "bnd_blank_junction",
+         "punct_title_name", "punct_dash_paren"}
 CAP, MARKS_CAP, EVIDENCE_CAP = 0.72, 0.82, 0.45
 
 
