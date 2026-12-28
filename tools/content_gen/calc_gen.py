@@ -483,6 +483,8 @@ def dv_definition(rng, d):
                     (-val, "Subtract in the same order above and below."), (F(yb, b), f"Use both ends: f({b}) − f({a}) over {b} − {a}."), (F(ya + yb, 2), "That is the average of the two values, not a rate of change.")],
                    sub="rates_of_change", tags=["derivative", "average-rate"],
                    why=f"(f({b}) − f({a}))/({b} − {a}) = ({m(yb)} − {bracket(ya)})/{b - a} = {m(val)}.")
+    if _ev(_d(c), a) in (0, _ev(c, a)):                          # then a wrong expression has the right value
+        raise Degenerate
     kind = rng.choice(["h", "x"])
     S = lambda body, to: f"The limit of {body} as {to}"
     right = S(f"[f({a} + h) − f({a})]/h", "h approaches 0") if kind == "h" else S(f"[f(x) − f({a})]/(x − {a})", f"x approaches {a}")

@@ -234,7 +234,7 @@ def _(q, d):
         return where(lambda o: same(lambda x: der(f, x), fn(trig(o)), [0.11, 0.13, 0.17, 0.29, 0.8, 1.6]) if "arc" not in q.p else same(lambda x: der(f, x), fn(o), [0.01, 0.03, 0.05, 0.07, 0.09]))(q)
     f = fn(trig(re.search(r"f\(x\) = (.*?)(?:, what|\. What)", q.p).group(1)))
     a = N(re.search(r"(?:f′\(|x = )([^()?]+)\)?\?", q.p).group(1))
-    return equal(der(f, a, 1e-6), 1e-4)(q)
+    return equal(der(f, a, 1e-5), 1e-6)(q)
 
 
 @solver("dv_definition")
@@ -1140,9 +1140,9 @@ def _(q, d):
     def fits(o):
         R = val(o)
         if R == math.inf:
-            return abs(t(60, 5.0)) < 1e-6 and abs(t(80, 5.0)) < abs(t(60, 5.0))
+            return abs(t(150, 5.0)) < 1e-6 and abs(t(160, 5.0)) < abs(t(150, 5.0))
         if R == 0:
-            return abs(t(150, 0.05)) > abs(t(149, 0.05)) and abs(t(150, 0.05)) > 1
+            return t(149, 0.05) != 0 and abs(t(150, 0.05) / t(149, 0.05)) > 1.8 * abs(t(76, 0.05) / t(75, 0.05))        # the ratio itself keeps growing
         return abs(t(61, R * 0.9)) < abs(t(60, R * 0.9)) and abs(t(61, R * 1.1)) > abs(t(60, R * 1.1))
     return where(fits)(q)
 
