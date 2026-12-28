@@ -7,10 +7,25 @@ topics_apmacro_sets.py, which topics.py finds by itself. Every wrong option is t
 names the slip."""
 from __future__ import annotations
 
+import functools
+
 from . import figures as F
-from .ap_core import Degenerate, retrying, table
+from .ap_core import Degenerate, table
 from .ap_reason_econ import CHAINS, DOWN, UP, chains, exact, tell
 from .econ_graphs import _seg, graph, mg_equilibrium, mg_shift
+
+
+def patient(fn):
+    """Draw again, many times if need be, until the numbers come out even and the wrong answers differ."""
+    @functools.wraps(fn)
+    def run(rng, d):
+        for _ in range(3000):
+            try:
+                return fn(rng, d)
+            except Degenerate:
+                continue
+        raise Degenerate(f"{fn.__name__}: no draw fits at {d}")
+    return run
 
 
 def bn(v):
@@ -41,7 +56,7 @@ def _tell(rng, prompt, right, wrong, why, stim=None, **kw):
 
 # ------------------------------------------------------------------- Unit 1
 
-@retrying
+@patient
 def tm_market(rng, d):
     """1.6 (MKT-2.E, F, G): a demand and supply schedule: equilibrium, imbalance, a shift."""
     good, unit = rng.choice([("umbrellas", "a day"), ("pizzas", "a day"), ("toy trucks", "a week"), ("haircuts", "a day"), ("lamps", "a week"),
@@ -93,13 +108,13 @@ def tm_market(rng, d):
 
 # ------------------------------------------------------------------- Unit 2
 
-@retrying
+@patient
 def tm_jobless(rng, d):
     """2.3 (MEA-1.E): the types of unemployment, the natural rate and the cyclical rate."""
     lf = rng.choice([200, 400, 500, 600, 800])
     f, s, c = (rng.choice([1, 1.5, 2, 2.5, 3, 3.5, 4]) for _ in range(3))
     n = [lf * r / 100 for r in (f, s, c)]
-    if len({f, s, c}) < 3 or any(x != int(x) for x in n):
+    if len({f, s, c, f + s}) < 4 or any(x != int(x) for x in n):
         raise Degenerate
     job = lf - sum(n)
     rate = f + s + c
@@ -147,7 +162,7 @@ def tm_jobless(rng, d):
                 f"The unemployment rate is {people:g} ÷ {lf:,} = {pc(real)}. Less the natural rate of {pc(nat)} that leaves {pc(gap)}: output is {up} its full-employment level.", stim)
 
 
-@retrying
+@patient
 def tm_switch(rng, d):
     """2.4 (MEA-1.G): substitution bias, on a basket in which the household switches goods."""
     x, y = rng.choice([("beef", "chicken"), ("butter", "margarine"), ("apples", "pears"), ("rice", "pasta"), ("coffee", "tea")])
@@ -202,7 +217,7 @@ _SIDES = {  # who pays (+1) or receives (-1) a fixed number of dollars, and whic
 }
 
 
-@retrying
+@patient
 def tm_surprise(rng, d):
     """2.5 (MEA-1.H): whom unexpected inflation helps and hurts."""
     exp = rng.choice([2, 3, 4])
@@ -238,7 +253,7 @@ def tm_surprise(rng, d):
                  f"{_SIDES[right][1]} fixed in dollars. Prices rose {'more' if more else 'less'} than expected, so each dollar buys {worth} than both sides planned on. {helps(right)}")
 
 
-@retrying
+@patient
 def tm_cycle(rng, d):
     """2.7 (MEA-2.A): the phases and turning points of a business cycle, and the output gap."""
     # real GDP turns at the tops and bottoms; potential output is a straight line between them
@@ -309,7 +324,7 @@ _AS = {UP: ["The world price of oil falls", "A fall in expected inflation holds 
        DOWN: ["The world price of oil jumps", "A rise in expected inflation pushes up new wage contracts", "The wages that firms pay rise", "The price of imported parts jumps"]}
 
 
-@retrying
+@patient
 def tm_adas_shift(rng, d):
     """3.6 (MOD-2.H): a shock on the AD-AS graph: the new equilibrium, its cause, two shocks."""
     y, p = rng.choice([300, 400]), rng.choice([80, 100, 120])
@@ -377,13 +392,18 @@ def tm_adas_shift(rng, d):
 
 # ------------------------------------------------------------------- Unit 4
 
-@retrying
+@patient
 def tm_money(rng, d):
     """4.3 (MEA-3.C): the monetary base, M1 and M2 from their parts. Savings deposits count in M1,
     as the Federal Reserve has counted them since 2020; the question says so."""
     cur, chk, sav, cds, mmf = (rng.choice(r) for r in ((100, 150, 200, 250), (300, 400, 500, 600), (500, 700, 800, 900), (50, 150, 350), (120, 240, 420)))
     res = rng.choice([80, 180, 220, 280])
     parts = {"cur": cur, "chk": chk, "sav": sav, "cds": cds, "mmf": mmf, "res": res}
+    if d == "hard":                                         # reserves that make the money multiplier come out even
+        fits = [r for r in range(40, 400, 10) if (cur + chk + sav) * 2 % (cur + r) == 0]
+        if not fits:
+            raise Degenerate
+        res = parts["res"] = rng.choice(fits)
     if len(set(parts.values())) < 6:
         raise Degenerate
     base, m1 = cur + res, cur + chk + sav
@@ -410,8 +430,6 @@ def tm_money(rng, d):
                      (b(m2 - cur), "Add the currency in circulation.")]
         return _tell(rng, f"How large is {which}?", b(m1 if which == "M1" else m2), wrong,
                     f"M1 = {cur} + {chk} + {sav} = {b(m1)}." + ("" if which == "M1" else f" M2 = M1 + small time deposits + money market funds = {m1:,} + {cds} + {mmf} = {b(m2)}."), stim)
-    if m1 * 10 % base:
-        raise Degenerate
     mult = m1 / base
     return _tell(rng, "Measure the money supply by M1. How large is the money multiplier?", f"{mult:g}",
                 [(one(m1 / res), "Divide by the whole monetary base: currency in circulation is part of it."), (one(m2 / base), "That uses M2 as the money supply."),
@@ -420,7 +438,7 @@ def tm_money(rng, d):
                 f"Money multiplier = money supply ÷ monetary base = {m1:,} ÷ {base} = {mult:g}.", stim)
 
 
-@retrying
+@patient
 def tm_ledger(rng, d):
     """4.4 (POL-2.A.1) and 4.6 (POL-1.D.3): how a transaction changes a bank's balance sheet."""
     rr = rng.choice([10, 20])
@@ -474,7 +492,7 @@ def tm_ledger(rng, d):
                 f"Reserves are now {res} − {x} = ${after_r} million. The requirement is {rr}% × {after_d} = ${need} million. {'The bank has to borrow or call in loans.' if over < 0 else 'The rest is excess reserves.'}", stim)
 
 
-@retrying
+@patient
 def tm_saving(rng, d):
     """4.7 (MKT-4.B): private, public and national saving, and investment in an open economy."""
     y, c, g = rng.choice([800, 900, 1000, 1200, 2000]), rng.choice([500, 600, 700, 1300]), rng.choice([150, 200, 250])
@@ -515,7 +533,7 @@ _BANK = {UP: ["lowers the interest rate it pays on reserves", "lowers its admini
          DOWN: ["raises the interest rate it pays on reserves", "raises its administered interest rates"]}
 
 
-@retrying
+@patient
 def tm_policy_mix(rng, d):
     """5.1 (POL-1.F): fiscal and monetary policy together. Fiscal expansion raises output and, through
     borrowing, interest rates; monetary expansion raises output and lowers interest rates."""
@@ -577,7 +595,7 @@ def tm_policy_mix(rng, d):
     return _tell(rng, f"{goal} Which policy would do that in the short run?", right, [*options, clash], why)
 
 
-@retrying
+@patient
 def tm_budget(rng, d):
     """5.4 (POL-3.B): the budget balance, the debt it adds to, and the interest on the debt."""
     debt = rng.choice([500, 800, 1000, 1200, 2000])
@@ -621,7 +639,7 @@ def tm_budget(rng, d):
                  f"Interest = {r}% × {end:,} = {cost}. New debt = {end:,} {'−' if nxt > 0 else '+'} {abs(nxt)} + {cost} = {bn(end - nxt + cost)}.", stim)
 
 
-@retrying
+@patient
 def tm_growth(rng, d):
     """5.6 (MEA-2.B): real GDP per person and its growth."""
     names = rng.sample(["Arda", "Belmar", "Corin", "Dovany", "Elsk", "Farrow"], 2)
@@ -678,7 +696,7 @@ def tm_growth(rng, d):
 _APF = [[(0, 0), (20, 30), (40, 50), (60, 60), (80, 65)], [(0, 0), (20, 25), (40, 40), (60, 50), (80, 55)]]
 
 
-@retrying
+@patient
 def tm_production(rng, d):
     """5.6 (MEA-2.B.2 to B.5): the aggregate production function: along the curve or to a new one."""
     pts = rng.choice(_APF)
@@ -745,7 +763,7 @@ def tm_production(rng, d):
 
 # ------------------------------------------------------------------- Unit 6
 
-@retrying
+@patient
 def tm_bop(rng, d):
     """6.1 (MEA-4.A): the current account, and the capital and financial account that matches it."""
     x, m = rng.choice([200, 300, 400, 500]), rng.choice([250, 320, 380, 450, 520])
@@ -778,7 +796,7 @@ def tm_bop(rng, d):
                  f"The current account is {x} − {m} {'+' if inc > 0 else '−'} {abs(inc)} {'+' if tr > 0 else '−'} {abs(tr)} = {neg(ca)}. The two accounts add to zero, so the capital and financial account shows {low(-ca)}.", stim)
 
 
-@retrying
+@patient
 def tm_capital(rng, d):
     """6.6 (MKT-5.G): real interest rates in two countries, the flow of funds, and what it does."""
     a, b = rng.sample([("Arda", "ardo"), ("Belmar", "belo"), ("Corin", "crown"), ("Dovany", "dov"), ("Farrow", "faro")], 2)
@@ -789,7 +807,7 @@ def tm_capital(rng, d):
         raise Degenerate                                       # the country with the higher nominal rate has the lower real one
     c = (a, b)
     w, l = (0, 1) if r[0] > r[1] else (1, 0)
-    stim = table("Interest rates and expected inflation in two countries", ["Country", "Nominal rate", "Exp. inflation"], [[c[i][0], pc(nom[i]), pc(e[i])] for i in (0, 1)])
+    stim = table("The nominal interest rate and the inflation that people expect, in percent a year", ["Country", "Rate", "Inflation"], [[c[i][0], pc(nom[i]), pc(e[i])] for i in (0, 1)])
     real = f"Real rates: {c[0][0]} {nom[0]} − {e[0]} = {r[0]}%, {c[1][0]} {nom[1]} − {e[1]} = {r[1]}%."
     if d == "easy":
         say = lambda i, t: f"To {c[i][0]}, {t}"
@@ -835,6 +853,8 @@ CHAINS["mac_trade_policy"] = [                               # 6.4 (MKT-5.E): wh
 
 
 
+mg_equilibrium.sub, mg_shift.sub = "equilibrium", "shifts"       # the topic each is filed under (scaffold_exams.py)
+
 COURSE = {"apmacro": [
     ("mac_basics", tm_market, {"easy": 3, "medium": 4, "hard": 4}),
     ("mac_basics", mg_equilibrium, {"easy": 3}),
@@ -849,3 +869,110 @@ COURSE = {"apmacro": [
     ("mac_trade", tm_bop, {"easy": 3, "medium": 3, "hard": 4}), ("mac_trade", tm_capital, {"easy": 3, "medium": 3, "hard": 4}),
     ("mac_trade", chains("mac_trade_policy"), {"easy": 4, "medium": 5}),
 ]}
+
+
+SCREENS = {
+    "mac_basics": [
+        ("Shortage, surplus and the way back",
+         "Equilibrium is the one price at which buyers want exactly what sellers offer. At any other price, read both quantities at that price and compare them with each other.",
+         ["Price too low: more demanded than supplied, a shortage. Buyers compete and the price rises.",
+          "Price too high: more supplied than demanded, a surplus. Sellers compete and the price falls.",
+          "At $4, 90 demanded and 50 supplied: a shortage of 90 − 50 = 40."]),
+        ("Along the curve or a new curve?",
+         "A change in a good's own price moves buyers and sellers along their curves. Anything else that changes how much they want or offer at every price moves a curve.",
+         ["Demand moves with incomes, tastes, the number of buyers, and the prices of substitutes and complements.",
+          "Supply moves with the prices of inputs, technology, taxes and the number of sellers.",
+          "Demand right: price and quantity rise. Supply right: price falls, quantity rises."]),
+    ],
+    "mac_gdp": [
+        ("What GDP leaves out",
+         "GDP adds up what is produced and sold. It is a useful measure of output, but it was never meant to measure well-being, and it misses some output too.",
+         ["Not counted: unpaid work at home, food grown for the family, sales hidden from the government.",
+          "Not shown: free time, harm to health and nature, better quality, how income is shared.",
+          "Rebuilding after a storm adds to GDP, but the loss of the old houses is not subtracted."]),
+    ],
+    "mac_indicators": [
+        ("Why the CPI runs a little high",
+         "The CPI prices the same basket every year. When beef becomes dear, people buy more chicken, so their own spending rises less than the cost of the fixed basket. This is substitution bias.",
+         ["The basket went from $160 to $240: the index says +50%.",
+          "The household switched and now spends $208: +30%.",
+          "Improvements in quality that go unnoticed push the index up as well."]),
+        ("Who gains when inflation surprises?",
+         "Loans, rents and wages are often fixed in dollars. Inflation that everyone expected is already built in. A surprise moves wealth from one side of the contract to the other.",
+         ["Higher than expected: each dollar buys less. Those who pay fixed dollars gain, and those who receive them lose.",
+          "Lower than expected: the other way round.",
+          "Borrowers, tenants and employers pay. Lenders, landlords and workers receive."]),
+        ("The business cycle and the output gap",
+         "Real GDP moves up and down around potential output, the amount produced when unemployment is at its natural rate. The turning points are peaks and troughs.",
+         ["Peak: output stops rising. Trough: it stops falling. Between them lie contraction and expansion.",
+          "Output gap = actual output − potential output. Negative: a recessionary gap.",
+          "Cyclical unemployment = actual rate − natural rate. Natural rate = frictional + structural."]),
+    ],
+    "mac_adas": [
+        ("One shock, three results",
+         "Decide which curve moves, find the new crossing, and read three things from it: output, the price level, and unemployment, which goes the opposite way from output.",
+         ["AD right: output and the price level rise. AD left: both fall.",
+          "SRAS left (dearer oil, higher expected inflation): output falls and the price level rises.",
+          "SRAS slopes up because wages lag behind prices. In the long run they catch up, and LRAS is vertical."]),
+    ],
+    "mac_fiscal": [
+        ("Stabilizers that need no vote",
+         "When incomes fall, people owe less tax and more of them receive benefits. Nobody has to pass a law. Disposable income falls less than output does, and so does spending.",
+         ["Recession: taxes fall, benefits rise, and the budget moves toward a deficit.",
+          "Boom: taxes rise, benefits fall, and spending grows more slowly.",
+          "A rule that the budget must balance every year would undo this."]),
+    ],
+    "mac_money": [
+        ("Adding up money",
+         "Three totals are built from the same list. Start with the most liquid items and work outward. Bank reserves belong to the monetary base only: the public cannot spend them.",
+         ["Monetary base = currency in circulation + bank reserves.",
+          "M1 = currency + checkable deposits + savings deposits, which the Federal Reserve has counted here since 2020.",
+          "M2 = M1 + small time deposits + money market funds. Money multiplier = money supply ÷ monetary base."]),
+        ("What a transaction does to a bank",
+         "Both sides of a balance sheet always change by the same total. Ask what the bank gains or gives up, and to whom it owes more or less.",
+         ["A customer withdraws $20 in cash: reserves −20, deposits −20.",
+          "The central bank buys $20 of bonds from the bank: reserves +20, bonds −20, deposits unchanged.",
+          "After a withdrawal, work out the requirement again from the deposits that are left."]),
+    ],
+    "mac_assets": [
+        ("Old bonds and new interest rates",
+         "A bond pays a fixed amount each year. When new bonds pay more, nobody will give the full price for an old one, so its price falls until its return matches.",
+         ["A bond that pays $60: at $1,000 it returns 6%, at $1,200 only 5%.",
+          "Interest rates and the prices of existing bonds move in opposite directions.",
+          "Cash pays nothing, so the interest given up is the cost of holding it."]),
+        ("Where the funds for investment come from",
+         "A nation saves what it neither consumes nor spends through its government. Foreign savers can add to that, and home savers can lend abroad.",
+         ["Private saving = income − net taxes − consumption. Public saving = net taxes − government purchases.",
+          "National saving = private + public saving = income − consumption − government purchases.",
+          "Investment = national saving + net capital inflow."]),
+    ],
+    "mac_longrun": [
+        ("Two policies at once",
+         "Take each policy's effect on output and on interest rates one at a time. Where both push the same way, the result is certain. Where they pull apart, it depends on which is stronger.",
+         ["Fiscal expansion: output up, and interest rates up, because the government borrows.",
+          "Monetary expansion: output up, because interest rates go down.",
+          "Both together: output up for sure, interest rates uncertain."]),
+        ("Deficits, debt and money over the years",
+         "A deficit is one year's shortfall. The debt is everything still owed. In the long run borrowing changes how much capital a country has, and money growth changes only prices.",
+         ["Budget balance = taxes − purchases − transfers. Each deficit, and the interest on old debt, adds to the debt.",
+          "More borrowing, a higher real interest rate, less private investment, less capital later.",
+          "At full employment, twice the money means twice the price level and the same real output."]),
+        ("What makes output per person grow",
+         "Divide real GDP by population in each year before you compare. The aggregate production function shows what one worker produces with more and more capital.",
+         ["More capital per worker: a move along the curve, with smaller and smaller gains.",
+          "Better technology or skills: the whole curve moves up.",
+          "Policy helps through schools, research, infrastructure and incentives to work, save and invest. LRAS and the PPC move outward together."]),
+    ],
+    "mac_trade": [
+        ("Two accounts that add to zero",
+         "Every payment into a country is a credit and every payment out of it is a debit. What a country spends abroad beyond its earnings is paid for by selling assets to foreigners.",
+         ["Current account = net exports + net income from abroad + net transfers.",
+          "Capital and financial account: purchases and sales of assets such as bonds, shares and factories.",
+          "Current account −$55 billion: the other account shows +$55 billion."]),
+        ("Real rates move funds, and funds move currencies",
+         "Savers compare what their money will buy, so take expected inflation off each nominal rate first. To buy assets abroad, they must first buy that country's currency.",
+         ["8% with 6% inflation is 2% real. 5% with 2% inflation is 3% real, so funds go there.",
+          "Funds flow in: the currency gains value, the supply of loanable funds rises, and net exports fall.",
+          "A tariff cuts imports, so fewer dollars are offered, and the dollar gains value."]),
+    ],
+}

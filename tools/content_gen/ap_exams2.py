@@ -61,9 +61,9 @@ CONCEPT_COURSES = [
      ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: "
-     "production possibilities, aggregate demand and supply, the money market, the market for reserves, loanable "
-     "funds, the Phillips curve and foreign exchange. The last 18 follow a change through one market or several, "
-     "or work from a table. The College Board's sample questions have five choices, where these have four. "
+     "production possibilities, supply and demand, the business cycle, aggregate demand and supply, the money market, the market "
+     "for reserves, loanable funds, the Phillips curve, the aggregate production function and foreign exchange. The last 18 follow "
+     "a change through one market or several, or work from a table. Each question has five choices, as in the College Board's samples. "
      "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
      ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],

@@ -455,6 +455,7 @@ def ag_adas(rng, d):
                     [(say(other, y, gap), f"Output of ${y:g} billion is {'below' if y < full else 'above'} full-employment output of ${full:g} billion."),
                      (say(other, full, gap), "Short-run output is where AD crosses SRAS; LRAS marks full-employment output."),
                      (say(kind, y, full), "The gap is the distance between actual and full-employment output."),
+                     (say(kind, y, y), "That is output itself. The gap is its distance from full-employment output."),
                      (say(kind, full, gap), f"The gap is right, but ${full:g} billion is full-employment output. AD crosses SRAS at ${y:g} billion.")],
                     sub="ad_as", est=95, tags=TAGS, stim=stim, why=f"Short-run output is ${y:g} billion and LRAS is at ${full:g} billion: {'a' if kind[0] == 'r' else 'an'} {kind} gap of ${gap:g} billion.")
     if rng.random() < 0.5:
