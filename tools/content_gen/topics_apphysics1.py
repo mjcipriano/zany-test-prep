@@ -340,6 +340,28 @@ def hung_by_ropes(rng, d):
                   f"Up and down: T({s_}) = {W}, so T = {n_(r3(T))} N in the slanted rope." + (f" Sideways: the level rope balances T({c_}) = {n_(r3(H))} N." if side else " The level rope pulls only sideways and holds up nothing."), sub="equilibrium", est=120)
 
 
+def pushed_in_a_row(rng, d):
+    """2.3: blocks that push on one another, and push back just as hard."""
+    a, b, c = rng.sample(range(1, 9), 3)
+    acc = rng.choice([1, 1.5, 2, 2.5, 3, 4])
+    if d == "easy":
+        return amount(rng, f"Block A ({a} kg) and Block B ({b} kg) stand side by side on a smooth floor. A hand pushes on A, A pushes on B, and the two speed up together at {n_(acc)} m/s². Block A pushes on Block B with {n_(b * acc)} N. With what force does Block B push on Block A?", b * acc, "N",
+                      [(a * acc, "That is the net force on Block A: the push of the hand minus the push of Block B."), ((a + b) * acc, "That is the push of the hand."), (0, "Block B pushes back on Block A. Forces come in pairs."), (r3(b * acc / 2), "The two pushes are equal in size, whether the blocks move or not.")],
+                      f"By Newton's third law the two blocks push on each other equally hard: {n_(b * acc)} N, in opposite directions. The masses and the acceleration do not matter for that.", sub="force_concepts", est=70)
+    if d == "medium":
+        F_ = (a + b) * acc
+        return amount(rng, f"Block A ({a} kg) and Block B ({b} kg) stand side by side on a smooth floor. A hand pushes on Block A with a level force of {n_(F_)} N, and the two speed up together. With what force does Block B push back on Block A?", b * acc, "N",
+                      [(F_, "The hand's push does not pass on in full. A part of it accelerates Block A."), (a * acc, "That is the net force on Block A. The push of Block B equals the push that Block B gets."), (F_ / 2, "The blocks have different masses, so the push is not halved."), (0, "Block A pushes on Block B, so Block B pushes back.")],
+                      f"Together: a = {n_(F_)} ÷ {a + b} = {n_(acc)} m/s². Block A must push on Block B with ({b})({n_(acc)}) = {n_(b * acc)} N, and Block B pushes back just as hard.", sub="force_concepts", est=100)
+    F_ = (a + b + c) * acc
+    first = rng.random() < 0.5
+    val = (b + c) * acc if first else c * acc
+    ask_ = "Block B push back on Block A" if first else "Block C push back on Block B"
+    return amount(rng, f"Blocks A ({a} kg), B ({b} kg) and C ({c} kg) stand in a row on a smooth floor and touch. A hand pushes on Block A, toward the others, with a level force of {n_(F_)} N. With what force does {ask_}?", val, "N",
+                  [(c * acc if first else (b + c) * acc, "That is the force between Blocks B and C." if first else "That is the force between Blocks A and B, which has to accelerate two blocks."), (F_, "A part of the hand's push accelerates the blocks before that point."), (b * acc, "That is the net force on Block B alone."), (a * acc, "That is the net force on Block A alone."), (r3(F_ / 3), "The blocks have different masses, so the push is not shared equally.")],
+                  f"Together: a = {n_(F_)} ÷ {a + b + c} = {n_(acc)} m/s². " + (f"Block A must push Blocks B and C with ({b} + {c})({n_(acc)}) = {n_(val)} N" if first else f"Block B must push Block C with ({c})({n_(acc)}) = {n_(val)} N") + ", and it is pushed back just as hard.", sub="force_concepts", est=120)
+
+
 def felt_weight(rng, d):
     """2.6: apparent weight."""
     m = rng.choice([40, 50, 60, 70, 80])
@@ -1154,13 +1176,13 @@ def pipe_that_climbs(rng, d):
 
 COURSE = {"apphysics1": [
     ("motion_1d", one_line, 2), ("motion_1d", moving_frame, 3), ("motion_1d", which_graph, {"easy": 3, "medium": 3, "hard": 3}),
-    ("newtons_laws", balance_point, 2), ("newtons_laws", hung_by_ropes, 2), ("newtons_laws", felt_weight, 2), ("newtons_laws", which_forces, {"easy": 2, "medium": 3, "hard": 3}),
+    ("newtons_laws", balance_point, 2), ("newtons_laws", hung_by_ropes, 3), ("newtons_laws", pushed_in_a_row, 2), ("newtons_laws", felt_weight, 2), ("newtons_laws", which_forces, {"easy": 2, "medium": 3, "hard": 3}),
     ("friction_inclines", hold_or_slide, 3),
     ("circular_gravity", speeding_on_a_curve, 2), ("circular_gravity", bank_for_a_speed, 2), ("circular_gravity", moons_of_one_planet, 2),
-    ("work_power", whose_kinetic_energy, 2), ("work_power", which_path, 2),
+    ("work_power", whose_kinetic_energy, 3), ("work_power", which_path, 2),
     ("energy_conservation", far_from_the_planet, 3),
     ("impulse_momentum", momentum_graph, 2),
-    ("collisions", two_directions, 3), ("collisions", table_of_collisions, 2),
+    ("collisions", two_directions, 3), ("collisions", table_of_collisions, 3),
     ("rotational_dynamics", points_on_a_wheel, 2), ("rotational_dynamics", moved_axis, 2),
     ("rotational_energy", torque_angle_graph, 2),
     ("angular_momentum_orbits", straight_past, 2), ("angular_momentum_orbits", getting_away, 3),
@@ -1168,7 +1190,7 @@ COURSE = {"apphysics1": [
     ("pressure_buoyancy", density_from_samples, 2), ("pressure_buoyancy", let_go_under_water, 2),
     ("fluid_flow", pipe_that_climbs, 2)]}
 # The subskill of each family, for skills.yaml (scaffold_exams.py).
-for _fn, _sub in ((one_line, "vectors_one_dimension"), (moving_frame, "relative_velocity"), (which_graph, "motion_graphs"), (balance_point, "center_of_mass"), (hung_by_ropes, "equilibrium"), (felt_weight, "apparent_weight"),
+for _fn, _sub in ((one_line, "vectors_one_dimension"), (moving_frame, "relative_velocity"), (which_graph, "motion_graphs"), (balance_point, "center_of_mass"), (hung_by_ropes, "equilibrium"), (felt_weight, "apparent_weight"), (pushed_in_a_row, "force_concepts"),
                   (which_forces, "force_concepts"), (hold_or_slide, "static_friction"), (speeding_on_a_curve, "circular_motion"), (bank_for_a_speed, "banked_curves"), (moons_of_one_planet, "orbits"), (whose_kinetic_energy, "kinetic_energy"),
                   (which_path, "work"), (far_from_the_planet, "gravitational_potential_energy"), (momentum_graph, "impulse"), (two_directions, "two_dimensional_collisions"), (table_of_collisions, "elastic_collisions"), (points_on_a_wheel, "linear_and_angular"),
                   (moved_axis, "parallel_axis"), (torque_angle_graph, "torque_work"), (straight_past, "angular_momentum"), (getting_away, "orbits"), (restoring_force, "defining_shm"), (which_wave, "shm_graphs"),
@@ -1233,7 +1255,7 @@ SETS = {"apphysics1": [
     one("tug-of-war", "hard", "newtons_laws", "force_concepts", "Two teams pull on the ends of a light rope, and Team A drags Team B toward itself at a growing speed. What makes Team A win?",
         "The ground pushes on Team A with more friction than on Team B", [("Team A pulls on the rope harder than Team B does", "A light rope pulls just as hard at both ends, whoever wins."), ("Team B pulls on Team A with less force than Team A pulls on Team B", "Through the rope the two teams exert equal forces on each other."), ("Team A has the greater mass, so the rope pulls on it less", "The rope pulls equally hard on both. Mass helps only by letting the shoes grip harder.")],
         "The pull of the rope is the same on both teams. What differs is the friction from the ground, the outside force that accelerates the two teams together."),
-    one("rope-to-the-own-boat", "medium", "newtons_laws", "force_concepts", "A fisher sits in a small boat on a calm lake and pulls on a rope. In which case does the boat begin to move?",
+    one("pull-on-your-own-boat", "medium", "newtons_laws", "force_concepts", "A fisher sits in a small boat on a calm lake and pulls on a rope. In which case does the boat begin to move?",
         "The other end of the rope is tied to a tree on the shore", [("The other end of the rope is tied to the front of the same boat", "Fisher, rope and boat are then one system, and forces inside a system cannot move it."), ("The other end of the rope is held by a friend in the same boat", "The friend is part of the system. The pulls on the two people cancel."), ("The rope is tied to the front of the boat and is pulled twice as hard", "However hard the pull is, the boat pulls back on the fisher just as hard.")],
         "To move the center of mass of the boat and fisher, a force from outside is needed. The tree, through the rope, supplies it."),
     # 2.4 Newton's first law
@@ -1369,7 +1391,7 @@ SETS = {"apphysics1": [
     one("straw", "medium", "pressure_buoyancy", "pressure", "A person drinks water through a straw. What pushes the water up the straw?",
         "The air pressure on the water in the glass, which is greater than the pressure in the mouth", [("The low pressure in the mouth, which pulls the water up", "A low pressure does not pull. The greater pressure on the other side pushes."), ("The buoyant force on the water in the straw", "That would hold the water at the level in the glass, not raise it above."), ("The difference in density between the water in the straw and in the glass", "It is the same water with the same density.")],
         "A fluid flows because of a difference in pressure. Lowering the pressure in the mouth lets the pressure of the air on the glass push the water up."),
-    one("sinking-can", "hard", "pressure_buoyancy", "buoyancy", "A stone sinks through deep water. After a moment it falls at a constant speed. How large is the drag force of the water on it then?",
+    one("sinking-stone", "hard", "pressure_buoyancy", "buoyancy", "A stone sinks through deep water. After a moment it falls at a constant speed. How large is the drag force of the water on it then?",
         "Equal to its weight minus the buoyant force", [("Equal to its weight", "The buoyant force also points up and carries a part of the weight."), ("Equal to the buoyant force", "Both point up. Together they balance the weight, but they need not be equal."), ("Zero, because its speed is constant", "A constant speed means that the forces balance, not that one of them is missing.")],
         "At a constant velocity the net force is zero. Up: buoyant force and drag. Down: the weight. So drag = weight − buoyant force."),
     one("hose-pointed-up", "medium", "fluid_flow", "continuity", "Water leaves a hose that points straight up. A camera shows that the stream gets wider as it rises. Air resistance is negligible. Why does it?",

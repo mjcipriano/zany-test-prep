@@ -309,6 +309,16 @@ rule(r"weighs # N hangs at rest from two ropes of equal length\. Each rope makes
 rule(r"weighs # N hangs at rest from a ring.*at #° above the horizontal.*tension in the (level|slanted)")(lambda q, W, a, w: f(W) / SIN[int(f(a))] * (COS[int(f(a))] if w == "level" else 1))
 
 
+rule(r"Block A pushes on Block B with # N\. With what force does Block B push on Block A")(lambda q, F: f(F))
+rule(r"^Block A \(# kg\) and Block B \(# kg\) .*level force of # N")(lambda q, a, b, F: f(F) * f(b) / (f(a) + f(b)))
+
+
+@rule(r"Blocks A \(# kg\), B \(# kg\) and C \(# kg\).*level force of # N\. With what force does Block (B|C) push back")
+def _(q, a, b, c, F, who):
+    a, b, c = f(a), f(b), f(c)
+    return f(F) / (a + b + c) * (b + c if who == "B" else c)
+
+
 @rule(r"A # kg person stands on a scale in an elevator that (?:accelerates (upward|downward)|is moving (up|down) and (speeding up|slowing down)) at # m/s²")
 def _(q, m, way, going, change, a):
     up = way == "upward" if way else (going == "up") == (change == "speeding up")
