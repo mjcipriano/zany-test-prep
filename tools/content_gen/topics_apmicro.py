@@ -578,8 +578,9 @@ def five_goods(rng, d):
     """2.5: income and cross-price elasticities of five goods, from how each one responded."""
     w = rng.choice(_W)
     di, dw = rng.choice([5, 10]), rng.choice([10, 20])
-    inc = rng.sample([-2, -0.5, 0, 0.4, 0.5, 1.2, 1.5, 2, 3], 5)
-    cro = rng.sample([-1.5, -1, -0.6, -0.2, 0, 0.2, 0.4, 0.8, 1.2], 5)
+    zero = [] if d == "hard" else [0]                       # an unrelated good fits neither description
+    inc = rng.sample([-2, -1.2, -0.5, *zero, 0.4, 0.5, 1.2, 1.5, 2, 3], 5)
+    cro = rng.sample([-1.5, -1, -0.6, -0.2, *zero, 0.2, 0.4, 0.8, 1.2], 5)
     names = list("ABCDE")
     I, C = [e * di for e in inc], [e * dw for e in cro]
     pct = lambda v: ("+" if v > 0 else "") + num(v) + "%"
@@ -611,11 +612,11 @@ def five_goods(rng, d):
                      (other_e, "That uses the other column."), (e * 2, f"{num(change)}% ÷ {base}%: work it out again."), (e / 2, f"{num(change)}% ÷ {base}%: work it out again."), (-round(1 / e, 2), "That is upside down and has the wrong sign.")],
                     f"{num(change)}% ÷ {base}% = {num(e)}.", stim)
     pairs = [(signs(a), rel(b)) for a, b in zip(inc, cro)]
-    if pairs.count(pairs[i]) != 1 or "neither" in pairs[i] or "unrelated" in pairs[i]:
+    alone = [j for j in range(5) if pairs.count(pairs[j]) == 1]
+    if not alone:
         raise Degenerate
+    i = rng.choice(alone)
     big = lambda s: {"substitute": f"a substitute for {w}", "complement": f"a complement to {w}"}[s]
-    if any("neither" in p or "unrelated" in p for p in pairs):
-        raise Degenerate
     return ask(rng, f"Which good is both {'an inferior good' if pairs[i][0] == 'inferior' else 'a normal good'} and {big(pairs[i][1])}?", f"Good {names[i]}",
                [(f"Good {names[j]}", f"It is {'an inferior' if pairs[j][0] == 'inferior' else 'a normal'} good and {big(pairs[j][1])}: its income elasticity is {num(inc[j])} and its cross-price elasticity {num(cro[j])}.") for j in range(5) if j != i],
                f"Good {names[i]}: when incomes rise its quantity {'falls' if inc[i] < 0 else 'rises'}, and when {w} cost{'' if w.endswith('s') else 's'} more its quantity {'rises' if cro[i] > 0 else 'falls'}.", stim)
@@ -893,6 +894,46 @@ def _clip(at_zero, slope, x_max, y_lo, y_hi):
     return [(x, round(at_zero + slope * x, 6)) for x in (inside[0], inside[-1])]
 
 
+def falling_price(rng, d):
+    """5.1 and 5.3: marginal revenue product when the firm has power over the price of its product."""
+    good = rng.choice(["surfboards", "guitars", "lamps", "tents", "rugs"])
+    p0, step = rng.choice([40, 50, 60, 80]), rng.choice([1, 2, 3, 4])
+    gain = [rng.randint(8, 12)]
+    for _ in range(4):
+        gain.append(gain[-1] - rng.randint(1, 2))
+    if min(gain) < 2:
+        raise Degenerate
+    Q = [sum(gain[:i + 1]) for i in range(5)]
+    P = [p0 - step * i for i in range(5)]
+    TR = [p * q for p, q in zip(P, Q)]
+    mrp = [TR[0]] + [b - a for a, b in zip(TR, TR[1:])]
+    if any(m <= 0 for m in mrp) or any(a <= b for a, b in zip(mrp, mrp[1:])):
+        raise Degenerate
+    stim = table(f"A firm that must lower its price to sell more {good}. Output and price for each day", ["Workers", "Output", "Price"], [[i + 1, q, f"${p}"] for i, (q, p) in enumerate(zip(Q, P))])
+    n = rng.randint(2, 5)
+    if d == "easy":
+        return pick(rng, f"How much total revenue does the firm take in with {n} workers?", TR[n - 1], usd,
+                    [(TR[n - 2], f"That is the revenue with {n - 1} worker{'' if n == 2 else 's'}."), (mrp[n - 1], f"That is what worker {n} adds to revenue."), (P[0] * Q[n - 1], f"With {n} workers the price is ${P[n - 1]}, for every unit."), (P[n - 1] * gain[n - 1], f"That counts only the units that worker {n} adds."),
+                     (TR[n] if n < 5 else TR[n - 1] + P[4] * 2, f"That is the revenue with {n + 1} workers." if n < 5 else f"Multiply {Q[4]} by ${P[4]}."), (sum(p * g for p, g in zip(P[:n], gain[:n])), "All the units of a day sell at the same price."), (TR[n - 1] + P[n - 1] * 5, f"Multiply {Q[n - 1]} by ${P[n - 1]}.")],
+                    f"{Q[n - 1]} × ${P[n - 1]} = {usd(TR[n - 1])}.", stim)
+    if d == "medium":
+        return pick(rng, f"What is the marginal revenue product of worker {n}?", mrp[n - 1], usd,
+                    [(gain[n - 1] * P[n - 1], f"That is the added output times the price. To sell it the firm also lowered the price of the first {Q[n - 2]} units."), (gain[n - 1] * P[n - 2], f"That uses the old price. With {n} workers every unit sells for ${P[n - 1]}."), (TR[n - 1], f"That is the total revenue with {n} workers."), (mrp[n - 2], f"That is the marginal revenue product of worker {n - 1}."),
+                     (mrp[n] if n < 5 else mrp[n - 1] - 2 * step, f"That is the marginal revenue product of worker {n + 1}." if n < 5 else "Take the change in total revenue."), (TR[n - 1] / n, "That is revenue for each worker, an average."), (max(mrp[n - 1] - gain[n - 1] * step, 1), "Take the change in total revenue from one row to the next."), (max(mrp[n - 1] - 2 * gain[n - 1] * step, 2), "Take the change in total revenue from one row to the next.")],
+                    f"Revenue goes from {Q[n - 2]} × ${P[n - 2]} = {usd(TR[n - 2])} to {Q[n - 1]} × ${P[n - 1]} = {usd(TR[n - 1])}: {usd(mrp[n - 1])} more.", stim)
+    k = rng.randint(2, 4)
+    if mrp[k - 1] - mrp[k] < 6:
+        raise Degenerate
+    wage = rng.randint(mrp[k] + 2, mrp[k - 1] - 2)
+    simple = sum(g * p >= wage for g, p in zip(gain, P))    # what marginal product times price would suggest
+    if simple == k:
+        raise Degenerate("the trap must show")
+    note = lambda j: (f"Worker {j + 1} would add {usd(mrp[j])} to revenue, more than the wage." if j < k else f"Worker {j} adds only {usd(mrp[j - 1])} to revenue, less than the wage." +
+                      (" Marginal product times price leaves out the lower price on the other units." if j == simple else "")) if j else f"Worker 1 would add {usd(mrp[0])}, more than the wage."
+    return pick(rng, f"The firm hires in a competitive labor market at ${wage} a day. How many workers should it hire?", k, num, [(j, note(j)) for j in dict.fromkeys([simple, k - 1, k + 1, 5, 1, 0, 2, 3, 4]) if j != k],
+                "Revenue is " + ", ".join(usd(t) for t in TR) + f". Worker {k} adds {usd(mrp[k - 1])}, more than ${wage}, and worker {k + 1} would add only {usd(mrp[k])}.", stim, est=120)
+
+
 def input_mix(rng, d):
     """5.3: five ways to make the same output, and the cheapest at given input prices."""
     thing = rng.choice(["100 crates an hour", "50 doors a day", "200 meals a day", "80 lamps a day"])
@@ -1084,10 +1125,10 @@ def one_supplier(rng, d):
     stim = table(f"One firm supplies all of a town's water. Homes served{u}, the price at which that many buy, and average total cost, to the cent. Marginal cost is ${c} at every quantity", ["Homes", "Price", "ATC"], [[q, f"${p}", usd(v)] for q, p, v in zip(Q, P, atc)])
     at = lambda q: f"${P[q - 1]}, with {num(q * t)} homes served"
     if d == "easy":
-        return ask(rng, "A regulator sets the price at which the firm just breaks even. What are the price and the number of homes served?", at(qf),
-                   [(at(qc), f"That price equals marginal cost. ATC there is {usd(atc[qc - 1])}, so the firm would lose money."), (at(qm), "That is what the firm would choose without regulation: it earns the most there."), (f"${P[qf - 1]}, with {num(qc * t)} homes served", f"At ${P[qf - 1]} only {num(qf * t)} homes buy."),
-                    (f"${c}, with {num(qf * t)} homes served", f"${c} is marginal cost. The fixed cost has to be covered as well.")],
-                   f"The firm breaks even where price equals ATC. In the table that is at ${P[qf - 1]}, with {num(qf * t)} homes. There price is still above marginal cost, so output is short of the efficient quantity.", stim)
+        return ask(rng, "A regulator sets the lowest price at which the firm still breaks even. What are the price and the number of homes served?", at(qf),
+                   [(at(qc), f"That price equals marginal cost. ATC there is {usd(atc[qc - 1])}, so the firm would lose money."), (at(qm), "That is what the firm would choose without regulation: it earns the most there."), (at(qc - qf), f"The firm breaks even there too, but it also does at ${P[qf - 1]}, with more homes served."),
+                    (f"${P[qf - 1]}, with {num(qc * t)} homes served", f"At ${P[qf - 1]} only {num(qf * t)} homes buy.")],
+                   f"The firm breaks even where price equals ATC: at ${P[qc - qf - 1]} and at ${P[qf - 1]}. The lower one is ${P[qf - 1]}, with {num(qf * t)} homes. There price is still above marginal cost, so output is short of the efficient quantity.", stim)
     if d == "medium":
         return ask(rng, "Which price and output give the largest total surplus in this market?", at(qc),
                    [(at(qf), f"There the firm breaks even, but the next homes would pay more than the ${c} it costs to serve them."), (at(qm), "There the firm earns the most, by holding output down."), (f"${P[qm - 1]}, with {num(qc * t)} homes served", f"At ${P[qm - 1]} only {num(qm * t)} homes buy."), (f"${c}, with {num(qm * t)} homes served", f"At ${c} there are {num(qc * t)} homes that want the service, and each is worth serving.")],
@@ -1154,6 +1195,69 @@ COURSE = {"apmicro": [
     ("mic_elasticity", best_bundle, 3), ("mic_elasticity", price_points, 4), ("mic_elasticity", supply_response, 3), ("mic_elasticity", five_goods, 3),
     ("mic_markets", demand_sum, 2), ("mic_markets", supply_sum, 2), ("mic_markets", two_schedules, 4), ("mic_markets", subsidy_graph, 3),
     ("mic_costs", ledger, 3), ("mic_imperfect", each_buyer, 4), ("mic_imperfect", cheating, 4),
-    ("mic_factors", labor_market, 4), ("mic_factors", input_mix, 3), ("mic_factors", one_employer, 3),
+    ("mic_factors", labor_market, 4), ("mic_factors", falling_price, 3), ("mic_factors", input_mix, 3), ("mic_factors", one_employer, 3),
     ("mic_failure", last_unit, 4), ("mic_failure", bargain, 3), ("mic_policy", tariff_graph, 4), ("mic_policy", one_supplier, 4), ("mic_policy", three_taxes, 3),
 ]}
+
+# One screen for each thing the lessons had not taught. A lesson shows five at most.
+SCREENS = {
+    "mic_basics": [
+        ("Three kinds of economic system", "Every economy settles three questions: what to produce, how to produce it, and who gets it. Systems differ in who decides, and in what tells people what to do.",
+         ["Command economy: a central authority decides, and orders move resources.", "Market economy: buyers and sellers decide, and prices move resources.", "Mixed economy: markets allocate most goods, and the government allocates some. Most real economies are mixed.",
+          "A price set far from the cost of a good sends a false signal, and people act on it."]),
+        ("Total or marginal?", "First ask whether the choice can be made one step at a time. If it can, go on while the next step adds more benefit than cost. If it is all or nothing, compare total benefit with total cost.",
+         ["Net benefit = total benefit − total cost. The best choice makes it as large as possible.", "Total cost includes what you give up, not only what you pay.", "Money that is already spent and cannot be returned is a sunk cost. Leave it out.", "A fee that is the same at every quantity does not change the best quantity."]),
+        ("When the table gives hours", "Some tables show output per hour, and others show the hours each unit takes. Read the caption first, because the two are turned round.",
+         ["Hours per unit: the smaller number has the absolute advantage.", "Cost of one table in chairs = hours for a table ÷ hours for a chair.", "The producer with the lower cost makes the good. Both gain at any price between the two costs."]),
+    ],
+    "mic_markets": [
+        ("Why demand slopes down, and what moves supply", "Two effects of a lower price raise the quantity demanded. The substitution effect: the good is now cheaper than others. The income effect: the same income buys more.",
+         ["Market demand and market supply: add up the quantities of all buyers, or of all sellers, at each price.", "Supply shifts with input prices, technology, taxes on sellers, the number of sellers, expected prices and what else the producer could make.", "The good's own price moves the market along the curves. It shifts neither."]),
+        ("A subsidy, step by step", "A subsidy to sellers lowers supply by the amount of the subsidy. Read the new quantity where the lower curve meets demand.",
+         ["Buyers pay the price at the new crossing. Sellers receive that price plus the subsidy.", "Cost to the government = subsidy × new quantity.", "In an efficient market it leads to too much output: deadweight loss = ½ × subsidy × rise in quantity.", "The steeper curve belongs to the side that gains more."]),
+    ],
+    "mic_elasticity": [
+        ("Elasticity from two rows of a table", "Turn both changes into percents of the starting values, then divide: percent change in quantity ÷ percent change in price. The change in units ÷ the change in dollars is a slope, not an elasticity.",
+         ["Price $20 to $22 is up 10%. Quantity 400 to 320 is down 20%. Elasticity: 20 ÷ 10 = 2, elastic.", "On a straight demand line elasticity changes: elastic at high prices, inelastic at low ones.", "Revenue rises with the price where demand is inelastic, and falls where it is elastic."]),
+        ("Elasticity of supply", "Percent change in quantity supplied ÷ percent change in price. It is large when producers can make more quickly and cheaply.",
+         ["Good alternatives for inputs and idle machines make supply more elastic.", "So does time: a grower can plant more trees in five years, not in five weeks.", "Perfectly inelastic: the quantity is fixed, so a change in demand moves only the price."]),
+        ("Two more elasticities, and their signs", "Divide by whatever caused the change: income, or the price of the other good. Keep the sign.",
+         ["Income elasticity: above 0, a normal good; below 0, an inferior good.", "Cross-price elasticity: above 0, substitutes; below 0, complements; 0, not related."]),
+    ],
+    "mic_costs": [
+        ("From a ledger to economic profit", "Sort the year's figures into money paid out and money given up. Accounting profit subtracts only the first. Economic profit subtracts both.",
+         ["Paid out: wages, rent, materials. Given up: pay from another job, interest on savings put into the firm.", "Economic profit above zero: this is the best use of the owner's time and money.", "Below zero: the next-best use would do better, even if the books show a profit."]),
+    ],
+    "mic_competition": [
+        ("Three kinds of industry in the long run", "In the long run the price returns to the lowest average total cost. So ask what growth of the industry does to that cost.",
+         ["Constant costs: the lowest ATC stays the same. The price returns to where it was, and long-run supply is flat.", "Increasing costs: growth bids up input prices. The long-run price is higher, and long-run supply slopes up.", "Decreasing costs: growth makes inputs cheaper. The long-run price is lower, and long-run supply slopes down."]),
+    ],
+    "mic_imperfect": [
+        ("Agreements, and the reason to cheat", "Two firms could earn the most together by keeping the price high. Hold the rival's choice fixed and compare your two payoffs: if a price cut pays in both cases, it is dominant, and the agreement breaks.",
+         ["Gain from cheating = payoff from cutting − payoff from keeping, while the rival keeps.", "To make “keep” dominant, a fine must be larger than the gain from cutting in both cases.", "Price and output end up between the competitive level and the monopoly level."]),
+        ("One price, or a price for each buyer", "A seller with one price must lower it for everyone to sell one more, so it stops early. A seller that can charge each buyer the most he or she would pay sells to all who would pay at least marginal cost.",
+         ["Consumer surplus falls to zero, and so does deadweight loss. Profit rises.", "It needs power over price, a way to tell buyers apart and no resale between them.", "With two groups, the one with less elastic demand pays more."]),
+    ],
+    "mic_factors": [
+        ("What shifts the labor market", "Labor demand comes from firms, and labor supply from people. Decide which side an event touches, and then read the wage and employment from the new crossing.",
+         ["Demand: the price of the product, output per worker, and the price of machines that replace workers or work with them.", "Supply: pay and conditions in other jobs, training, licenses, migration, age and the value people put on free time.", "The wage itself moves the market along the curves."]),
+        ("The cheapest mix of inputs", "Several mixes can make the same output. Multiply each input by its price and add, or compare output per dollar for the last unit of each input.",
+         ["Marginal product ÷ price should be equal for every input. If not, use more of the one that gives more per dollar.", "When one input gets dearer, the cheapest mix uses less of it and more of the other.", "A firm that is the only employer adds the raise it gives to all its workers: marginal factor cost is above the wage."]),
+    ],
+    "mic_failure": [
+        ("Is the last unit worth it?", "Output is efficient when the last unit is worth to society exactly what it costs society. Too few or too many units both lose surplus: add up the gap between benefit and cost, unit by unit.",
+         ["Market power: too little is made.", "A cost to outsiders: too much is made. A benefit to outsiders: too little.", "One side knows more than the other (asymmetric information): good trades are not made. Inspections, labels and warranties help."]),
+        ("Property rights and bargaining", "External costs arise where no one has a right that must be paid for, or where making a deal costs too much. With clear rights and cheap bargaining, neighbors can reach the efficient outcome themselves.",
+         ["Compare the harm with the cost of ending it. The cheaper of the two is the efficient outcome.", "The law decides who pays whom, not which outcome is efficient.", "With thousands of people involved, a tax or a rule usually works better than a deal."]),
+        ("Where unequal incomes come from", "People earn what their labor, skills, land and capital bring in. They own different amounts of each.",
+         ["Human capital: schooling and training raise pay.", "Inheritance: wealth brings income year after year.", "Discrimination, access to credit, bargaining power and the tax system matter as well."]),
+    ],
+    "mic_policy": [
+        ("Reading a graph of trade", "Draw the world price across the graph. Home sellers supply up to S, buyers want as much as D, and trade fills the gap. A tariff raises the line.",
+         ["World price below the home price: imports. Above it: exports.", "Tariff revenue = tariff × the units still imported.", "Deadweight loss: two triangles, one for the extra home output and one for the purchases given up.", "A quota with free licenses raises the price in the same way, but the license holders get the revenue."]),
+        ("Two prices for a natural monopoly", "Average total cost falls over the whole market, so one firm is cheapest. The regulator has to choose between two prices.",
+         ["P = MC: the efficient quantity, but the firm loses its fixed cost. A lump sum can cover the loss without changing output.", "P = ATC: the firm breaks even, and output is a little too small."]),
+        ("Which kind of tax is it?", "Divide the tax by income at each level, and watch the share.",
+         ["Share rises with income: progressive. Falls: regressive. Stays the same: proportional.", "Marginal rate = additional tax ÷ additional income. Average rate = total tax ÷ total income."]),
+    ],
+}
