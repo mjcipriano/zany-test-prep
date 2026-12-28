@@ -52,11 +52,12 @@ CONCEPT_COURSES = [
      "concepts, apply them to situations and do the course's standard calculations; the next 27 use tables, graphs, "
      "pedigrees and cladograms; the last six take several steps. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("env_gen", "apes", "AP Enviro", "AP Environmental Science", "Ecosystems, resources & pollution", 20261221,
-     ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90, {"quotas": [{"tag": "multistep", "count": 8}]})],
-     "This mirrors the multiple-choice section of the exam: 80 questions in 90 minutes. Questions ask you to define "
-     "concepts, recognize them in situations, do the course's standard calculations and read data tables and "
-     "graphs; the last eight take several steps. The real exam also uses maps and diagrams, which are not drawn here. Free-response tasks are practiced "
-     "separately, from the home screen.\n", {}),
+     ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90, {"sets": [{"tag": "data-set", "count": 6, "size": 3}, {"tag": "text-set", "count": 2, "size": 3}],
+                                                               "quotas": [{"tag": "multistep", "count": 8}]})],
+     "This mirrors the multiple-choice section of the exam: 80 questions in 90 minutes. The first 24 come in eight sets of three: "
+     "six sets on a table or a graph and two on a short text. The rest stand alone. They ask you to explain ideas, recognize them in "
+     "situations, do the course's standard calculations and read tables, graphs and diagrams; the last eight take several steps. The real "
+     "exam also uses maps, and its sets differ in length. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("macro_gen", "apmacro", "AP Macro", "AP Macroeconomics", "Output, prices, money & trade", 20261222,
      ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
