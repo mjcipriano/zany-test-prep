@@ -6,6 +6,7 @@ situations written to look like the term and miss it. No wrong option is then
 the right answer to another question.
 
 One line per term:  term :: third wrong definition :: near miss | near miss | near miss
+(a course with five answer choices needs a fourth near miss)
 
 A near miss is a short scene that a student who half-knows the term would
 pick: it shares the setting or the surface of the idea and lacks the feature
@@ -21,7 +22,7 @@ import importlib
 from .wrong_concepts import WRONG
 
 NEAR: dict[str, dict[str, tuple[str, ...]]] = {}
-COURSES = ("env", "mac", "mic", "csp", "lit")
+COURSES = ("env", "mac", "mic", "csp", "lit", "hug", "psy", "gov", "bio", "stat", "lang")     # those that have a file
 
 
 def read(key: str, block: str) -> None:
@@ -36,7 +37,7 @@ def read(key: str, block: str) -> None:
         scenes = tuple(s.strip() for s in scenes.split("|"))
         assert term in table and term not in near, f"{key}: unknown or repeated term: {term}"
         assert len(table[term]) == 2, f"{key}: {term} already has a third wrong definition"
-        assert third and len(scenes) == 3 and all(scenes) and len(set(scenes)) == 3, line
+        assert third and len(scenes) in (3, 4) and all(scenes) and len(set(scenes)) == len(scenes), line
         assert all(s[-1] in ".?!”" for s in scenes), f"{key}: a scene needs its full stop: {line}"
         table[term] = list(table[term]) + [third.rstrip(".")]
         near[term] = scenes

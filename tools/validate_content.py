@@ -276,6 +276,8 @@ def validate_exam(exam_id, rep: Report):
             if len(cids) != len(set(cids)):
                 rep.err(f"{where}: duplicate choice ids")
             ctexts = [c["text"].strip() for c in choices]
+            if len(choices) != (want := (exam.get("validation") or {}).get("choices", 4)):
+                rep.err(f"{where}: {len(choices)} answer choices; this exam has {want}")
             if len(ctexts) != len(set(ctexts)):
                 rep.err(f"{where}: duplicate choice texts")
             if q.get("correct_choice") not in cids:
