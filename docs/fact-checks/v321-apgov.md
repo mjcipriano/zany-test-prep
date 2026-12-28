@@ -71,8 +71,8 @@ Every excerpt was compared with the page by script, segment by segment (13 texts
 
 ## Changed in the older rows
 
-- Thirty-three of the 262 wrong definitions were the real definition of another term of the same group, so two of four options could say
-  the same thing ("the division of power between the national government and the states" beside *federalism* itself). Rewritten.
+- For more than 30 of the 131 terms a wrong definition was rewritten. Most were the real definition of another term of the same group, so two of
+  four options could say the same thing ("the division of power between the national government and the states" beside *federalism* itself). Rewritten.
 - *Liberal* and *conservative ideology* now follow the course description (4.9, 4.10) in matching words. "While protecting personal
   freedoms" stood on one side only.
 - *Judicial activism* no longer says "to protect rights": it is a view of the judge's role, whichever side gains. *Judicial restraint*
