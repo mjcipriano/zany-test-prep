@@ -462,7 +462,7 @@ def cp_robot_fix(rng, d):
     # The kind of the right change and the kinds of the four options are drawn apart from each other. Until v3.21
     # the medium tier always offered one new turn among three loop changes, and the turn was always right.
     many = len(turns) == 2
-    kind = "turn" if rng.random() < (0.5 if many else 0.3) else "loop"
+    kind = "turn" if rng.random() < (0.35 if many else 0.3) else "loop"
     _, _, blegs, bturns = rng.choice([c for c in changes(legs, turns) if c[0] == kind and not reaches(c[2], c[3])] or [(0, 0, 0, 0)])
     if not blegs:
         raise Degenerate("no bug breaks the path")
