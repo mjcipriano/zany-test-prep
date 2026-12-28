@@ -32,6 +32,16 @@ def _u(unit):
     return fmt
 
 
+# What a wrong answer that is the right one times a plain factor says about the slip.
+_SLIPS = {2: "That is twice the answer. Look for a factor of ½ left out, or a 2 used twice.",
+          0.5: "That is half of the answer. Look for a factor of ½ too many.",
+          4: "That is four times the answer. Look for a 2 that was squared, or a square that was left out.",
+          0.25: "That is one fourth of the answer. Look for a 2 that was squared, or a factor of ½ used twice.",
+          10: "That is ten times the answer. Check the decimal point, and whether g was used once too often.",
+          0.1: "That is one tenth of the answer. Check the decimal point, and whether g was left out.",
+          3: "That is three times the answer. Put the numbers into the equation again, one at a time."}
+
+
 def q(rng, prompt, val, unit, wrong, **kw):
     """Numeric multiple choice with a unit on every option.
 
@@ -39,9 +49,9 @@ def q(rng, prompt, val, unit, wrong, **kw):
     answer (a slipped factor of 2 or 10), never the small ± offsets the shared
     padder uses, which can turn a time or a mass negative.
     """
-    spare = [(val * k, "Recheck each factor in the calculation.") for k in (2, 0.5, 4, 0.25, 10, 0.1, 3)]
+    spare = [(val * k, _SLIPS[k]) for k in (2, 0.5, 4, 0.25, 10, 0.1, 3)]
     if not val:
-        spare = [(k, "Recheck each factor in the calculation.") for k in (1, 2, 5, 10)]
+        spare = [(k, "The terms cancel exactly here: nothing is left over.") for k in (1, 2, 5, 10)]
     # Answers are chosen to come out round, and a wrong formula usually does not,
     # so "pick the tidy number" would work too often. When every wrong answer
     # that would be shown is longer than the right one, usually trade the
@@ -70,29 +80,37 @@ def _times(k):
 
 # --------------------------------------------------------------------------- Unit 1: Kinematics
 
+# What moves, its first speeds (m/s), its accelerations (m/s²) and the times (s): the final speed stays one it can reach.
+_MOVERS = [("car", (0, 5, 8, 10, 12), (2, 3, 4), (2, 3, 4)), ("cyclist", (0, 2, 3, 4), (1, 2), (2, 3)), ("train", (0, 5, 10, 15), (1,), (4, 6, 8, 10)),
+           ("cart", (0, 1, 2, 3), (1, 2, 3), (2, 3, 4)), ("motorcycle", (0, 6, 9), (3, 4, 5), (2, 3)), ("speedboat", (2, 4, 6), (2, 3), (2, 3, 4)),
+           ("runner", (0, 1, 2), (2, 3), (1, 2))]
+
+
 def kn_accel(rng, d):
     """Constant-acceleration equations."""
-    v0, a, t = rng.randint(0, 8), rng.randint(2, 6), rng.randint(2, 6)
-    thing = rng.choice(["car", "cyclist", "train", "cart", "runner"])
+    thing, starts, rates, times = rng.choice(_MOVERS)
+    v0, a, t = rng.choice(starts), rng.choice(rates), rng.choice(times)
+    lead = f"A {thing} starts from rest and" if not v0 else f"A {thing} moving at {v0} m/s"
     if d == "easy":
         v = v0 + a * t
-        return q(rng, f"A {thing} moving at {v0} m/s accelerates uniformly at {a} m/s² for {t} s. What is its "
+        return q(rng, f"{lead} accelerates uniformly at {a} m/s² for {t} s. What is its "
                       f"final speed?", v, "m/s",
                  [(a * t, "That is only the change in speed."), (v0 * t + a, "Use v = v₀ + at."),
                   (v0 + a, "Multiply the acceleration by the time.")],
                  sub="constant_acceleration", tags=["kinematics"],
                  why=f"v = v₀ + at = {v0} + ({a})({t}) = {v} m/s.")
     if d == "medium":
-        t = rng.choice([2, 4, 6])
-        dx = v0 * t + a * t * t // 2
-        return q(rng, f"A {thing} moving at {v0} m/s accelerates uniformly at {a} m/s² for {t} s. How far does "
+        dx = v0 * t + a * t * t / 2
+        return q(rng, f"{lead} accelerates uniformly at {a} m/s² for {t} s. How far does "
                       f"it travel during this time?", dx, "m",
                  [(v0 * t, "That ignores the distance gained by speeding up."),
                   (v0 * t + a * t * t, "The second term is ½at², not at²."),
                   ((v0 + a * t) * t, "That uses the final speed for the whole interval.")],
                  sub="constant_acceleration", tags=["kinematics", "displacement"],
-                 why=f"Δx = v₀t + ½at² = ({v0})({t}) + ½({a})({t})² = {dx} m.")
-    a, k = rng.choice([2, 4, 5]), rng.randint(2, 5)
+                 why=f"Δx = v₀t + ½at² = ({v0})({t}) + ½({a})({t})² = {dec(dx)} m.")
+    thing, a, ks = rng.choice([("car", 4, (3, 4, 5, 6)), ("car", 5, (2, 3, 4, 5, 6)), ("cyclist", 2, (2, 3, 4, 5)), ("motorcycle", 4, (4, 5, 6)),
+                               ("train", 1, (10, 12, 16, 20)), ("cart", 1, (2, 3, 4)), ("truck", 3, (4, 5, 6, 8)), ("bus", 2, (5, 6, 8))])
+    k = rng.choice(ks)
     v = a * k  # stopping distance v²/(2a) = a k² / 2
     dist = a * k * k / 2
     return q(rng, f"A {thing} traveling at {v} m/s brakes with a constant deceleration of {a} m/s². How far "
@@ -153,8 +171,11 @@ def kn_projectile(rng, d):
     t = rng.randint(1, 4)
     h, vx = 5 * t * t, rng.randint(3, 15)
     if d == "easy":
-        return q(rng, f"A ball rolls off a horizontal table {h} m high at {vx} m/s. Ignoring air resistance, "
-                      f"how long does it take to reach the floor? {USE_G}", t, "s",
+        t, h, place, lands = rng.choice([(0.3, 0.45, "a low shelf", "floor"), (0.4, 0.8, "a table", "floor"), (0.5, 1.25, "a counter", "floor"),
+                                         (0.6, 1.8, "a stage", "floor"), (1, 5, "a flat roof", "ground"), (2, 20, "a flat roof", "ground"), (3, 45, "a tall building", "ground")])
+        vx = rng.randint(2, 4) if t < 1 else rng.randint(3, 12)
+        return q(rng, f"A ball rolls off the edge of {place} {h} m high at {vx} m/s. Ignoring air resistance, "
+                      f"how long does it take to reach the {lands}? {USE_G}", t, "s",
                  [(h / vx, "The horizontal speed does not affect the fall time."), (h / G, "Use h = ½gt²."),
                   (t * 2, "It starts with no vertical velocity, so h = ½gt².")],
                  sub="projectile", tags=["kinematics", "projectile"],
@@ -193,6 +214,32 @@ def kn_projectile(rng, d):
              why=f"h = v_y²/(2g) = {vy}²/20 = {vy * vy // 20} m.")
 
 
+def _table_there_and_back(rng):
+    """Displacement from a velocity table, with a part of the trip in the other direction."""
+    dt = rng.choice([1, 2, 4])
+    for _ in range(200):
+        vs = [rng.choice([0, 2, 4, 6, 8])]
+        for _ in range(4):
+            vs.append(vs[-1] + rng.choice([-4, -2, 2, 4]))
+        pairs = list(zip(vs, vs[1:]))
+        if min(vs) < 0 < max(vs) and all(-8 <= v <= 8 for v in vs) and all(a * b >= 0 for a, b in pairs):
+            break
+    parts = [(a + b) * dt / 2 for a, b in pairs]
+    disp, dist = sum(parts), sum(abs(p) for p in parts)
+    sign = lambda v: str(v).replace("-", "−")
+    stim = table("Velocity of a cart along a straight track", ["Time (s)", "Velocity (m/s)"], [[str(i * dt), sign(v)] for i, v in enumerate(vs)])
+    wrong = [(dist, "That is the distance traveled. Where the velocity is negative the cart comes back, and that part is subtracted."),
+             (sum(p for p in parts if p > 0), "That stops where the cart turns round. Include the part with negative velocity."),
+             (vs[-1] * 4 * dt, "That uses the last velocity for the whole time."),
+             (sum(vs) * dt, "Each interval counts with the average of its two velocities, not with one reading per row."),
+             (-disp, "Take the sign from the velocities: positive ones carry the cart forward.")]
+    return q(rng, "The table shows a cart's velocity. Between one reading and the next the velocity changes at a constant rate. "
+                  f"What is the cart's displacement from t = 0 to t = {4 * dt} s?", disp, "m", wrong,
+             stim=stim, sub="motion_graphs", tags=["kinematics", "data"], qtype="data_interpretation", est=110,
+             why="In each interval the displacement is the average of the two velocities times the time: "
+                 + ", ".join(sign(dec(p)) for p in parts) + f" m. With their signs they add up to {sign(dec(disp))} m.")
+
+
 def kn_graphs(rng, d):
     """Reading motion data: slopes and areas."""
     v0, a = rng.randint(0, 6), rng.choice([-3, -2, 2, 3, 4, 5])
@@ -201,7 +248,7 @@ def kn_graphs(rng, d):
     times = [0, 1, 2, 3, 4]
     stim = table("Velocity of a cart moving along a straight track", ["Time (s)", "Velocity (m/s)"],
                  [[str(t), str(v0 + a * t).replace("-", "−")] for t in times])
-    if d == "easy":
+    if d == "easy" and rng.random() < 0.7:
         return q(rng, "The table shows a cart's velocity at one-second intervals. What is the cart's "
                       "acceleration?", a, "m/s²",
                  [(v0 + 4 * a, "That is the final velocity."), (-a, "Check whether the velocity rises or falls."),
@@ -219,6 +266,8 @@ def kn_graphs(rng, d):
                  stim=stim, sub="motion_graphs", tags=["kinematics", "data"], qtype="data_interpretation",
                  why=f"For constant acceleration, Δx = (average velocity)(time) = "
                      f"½({v0} + {v0 + a * t2})({t2}) = {dx} m. This is the area under the velocity–time graph.")
+    if d == "hard":
+        return _table_there_and_back(rng)
     which = rng.choice(["slope_x", "area_v", "slope_v", "area_a"])
     right, prompt = {
         "slope_x": ("The object's velocity", "On a position–time graph, what does the slope of the line at a given instant represent?"),
@@ -285,11 +334,12 @@ _KN_CONCEPTS = {
              "The slope of a position–time graph is velocity; a constant negative slope is a constant negative velocity."),
     ],
     "hard": [
-        Item("A boat points straight across a river and moves at 4 m/s relative to the water. The current flows "
-             "at 3 m/s. What is the boat's speed relative to the riverbank?", "5 m/s",
-             [("7 m/s", "The velocities are perpendicular, so they add as vectors."), ("1 m/s", "Subtracting applies only to opposite directions."),
-              ("4 m/s", "The current adds a perpendicular component.")],
-             "The two velocities are perpendicular: √(4² + 3²) = 5 m/s."),
+        Item("A swimmer who can do 1.5 m/s in still water swims straight up a river, against the current, and moves at 0.5 m/s past the "
+             "bank. She turns and swims back down the river with the same effort. How fast does she move past the bank then?", "2.5 m/s",
+             [("2 m/s", "That is her speed in still water plus 0.5 m/s. The current is 1 m/s, the difference between 1.5 and 0.5."),
+              ("1.5 m/s", "That is her speed relative to the water. The current now carries her along as well."),
+              ("0.5 m/s", "The current slowed her on the way up. On the way down it helps her.")],
+             "Going up, the current takes 1.5 − 0.5 = 1 m/s away from her speed. Going down, it adds 1 m/s: 1.5 + 1 = 2.5 m/s."),
         Item("Two balls are thrown from a cliff at the same speed, one straight up and one straight down. "
              "Ignoring air resistance, how do their speeds compare just before hitting the ground?",
              "They are equal", [("The ball thrown down is faster", "The ball thrown up returns to the launch point at the same speed, now moving down."),
@@ -389,14 +439,14 @@ def fd_incline(rng, d):
         ang = rng.choice([30, 37, 53])
         s, c = INCLINE[ang]
         if rng.random() < 0.5:
-            return q(rng, f"A {mass} kg block rests on a ramp inclined at {ang}°. What is the component of its "
+            return q(rng, f"A {mass} kg block is on a ramp inclined at {ang}°. What is the component of its "
                           f"weight parallel to the ramp? (sin {ang}° = {s}, cos {ang}° = {c}) {USE_G}",
                      mass * G * s, "N",
                      [(mass * G * c, "That is the component perpendicular to the ramp."), (mass * G, "That is the full weight."),
                       (mass * s, "Weight is mg, not m.")],
                      sub="inclines", tags=["forces", "incline"],
                      why=f"The parallel component is mg sin θ = ({mass})(10)({s}) = {dec(mass * G * s)} N.")
-        return q(rng, f"A {mass} kg block rests on a ramp inclined at {ang}°. What is the normal force on the "
+        return q(rng, f"A {mass} kg block is on a ramp inclined at {ang}°. What is the normal force on the "
                       f"block? (sin {ang}° = {s}, cos {ang}° = {c}) {USE_G}", mass * G * c, "N",
                  [(mass * G * s, "That is the component along the ramp."), (mass * G, "The normal force equals the full weight only on a level surface."),
                   (mass * c, "Weight is mg, not m.")],
@@ -477,8 +527,9 @@ def F_(n, dn):
 def fd_circular(rng, d):
     """Circular motion and gravitation."""
     if d == "easy":
-        r, v = rng.choice([(2, 4), (4, 6), (5, 10), (8, 4), (10, 10), (3, 6), (9, 6), (20, 10)])
-        return q(rng, f"A car travels at a constant {v} m/s around a circular track of radius {r} m. What is "
+        thing, r, v = rng.choice([("toy car", 2, 4), ("toy car", 0.5, 1), ("toy car", 0.8, 2), ("toy car", 1, 3), ("runner", 32, 8), ("cyclist", 20, 10), ("cyclist", 24, 6),
+                                  ("cyclist", 16, 8), ("car", 50, 10), ("car", 40, 10), ("car", 45, 15), ("car", 80, 20), ("car", 100, 20), ("car", 64, 16)])
+        return q(rng, f"A {thing} travels at a constant {v} m/s around a circular track of radius {r} m. What is "
                       f"the magnitude of its acceleration?", v * v / r, "m/s²",
                  [(0, "Its direction is changing, so it is accelerating."), (v / r, "a = v²/r."),
                   (v * v * r, "Divide by the radius.")],
@@ -495,8 +546,8 @@ def fd_circular(rng, d):
                      sub="circular_motion", tags=["forces", "circular"],
                      why=f"The tension supplies the centripetal force: T = mv²/r = ({mass})({v})²/{r} = "
                          f"{dec(mass * v * v / r)} N.")
-        mu, r = rng.choice([(0.5, 20), (0.25, 40), (0.5, 5), (0.2, 50), (0.5, 80), (0.2, 8), (0.8, 8), (0.2, 18),
-                            (0.8, 2), (0.5, 45), (0.2, 72), (0.8, 18)])
+        mu, r = rng.choice([(0.5, 20), (0.25, 40), (0.2, 50), (0.5, 80), (0.2, 18), (0.5, 45), (0.2, 72), (0.8, 18), (0.8, 32), (0.8, 50),
+                            (0.4, 25), (0.4, 36), (0.9, 25), (0.1, 40)])
         v = round((mu * G * r) ** 0.5, 2)
         return q(rng, f"A car rounds a flat curve of radius {r} m. The coefficient of static friction between "
                       f"the tires and the road is {mu}. What is the greatest speed at which it can take the "
@@ -654,13 +705,16 @@ def we_conservation(rng, d):
     h, v = rng.choice([(0.8, 4), (1.8, 6), (3.2, 8), (5, 10), (7.2, 12), (20, 20), (0.2, 2), (11.25, 15)])
     where = rng.choice(["frictionless slide", "frictionless ramp", "frictionless track"])
     if d == "easy":
-        return q(rng, f"A child starts from rest at the top of a {where} {h} m high. What is the child's speed "
+        who = "child" if h <= 5 else "roller-coaster car"
+        where = where if h <= 5 else "frictionless track"
+        return q(rng, f"A {who} starts from rest at the top of a {where} {h} m high. What is the {who}'s speed "
                       f"at the bottom? {USE_G}", v, "m/s",
                  [(G * h, "v² = 2gh; take the square root."), (round((G * h) ** 0.5, 2), "mgh = ½mv² gives v² = 2gh."),
                   (2 * G * h, "That is v², not v.")],
                  sub="energy_conservation", tags=["energy", "conservation"],
                  why=f"mgh = ½mv², so v = √(2gh) = √(2·10·{h}) = {v} m/s. The mass cancels.")
     if d == "medium":
+        h, v = rng.choice([(0.05, 1), (0.2, 2), (0.45, 3), (0.8, 4), (1.25, 5), (1.8, 6), (3.2, 8)])
         return q(rng, f"A pendulum bob passes through its lowest point at {v} m/s. Ignoring air resistance, how "
                       f"high above the lowest point does it rise? {USE_G}", h, "m",
                  [(v * v / G, "½mv² = mgh has a factor of ½."), (v / G, "Energy involves v²."),
@@ -721,14 +775,14 @@ def we_power(rng, d):
                  sub="power", tags=["energy", "power"], why=f"P = W/t = {p * t}/{t} = {p} W.")
     if d == "medium":
         force, v = rng.choice([200, 400, 500, 800, 1000]), rng.randint(2, 25)
-        return q(rng, f"A car's engine exerts a constant forward force of {force} N on the car while it moves "
-                      f"at a steady {v} m/s. What power does the engine deliver to the car?", force * v, "W",
+        return q(rng, f"A car moves at a steady {v} m/s. The forward force that keeps it moving against friction and air "
+                      f"resistance is {force} N. What power does this force deliver to the car?", force * v, "W",
                  [(force / v, "P = Fv."), (force * v / 2, "For a steady speed, P = Fv with no factor of ½."),
                   (force * v * v, "Power is force times speed.")],
                  sub="power", tags=["energy", "power"], why=f"P = Fv = ({force})({v}) = {force * v} W.")
     mass, h, t = rng.choice([(50, 6, 10), (60, 5, 10), (40, 3, 4), (100, 12, 30), (20, 9, 6), (80, 3, 8), (30, 4, 5)])
     p = mass * G * h / t
-    return q(rng, f"A lift raises a {mass} kg load {h} m at constant speed in {t} s. What is its power "
+    return q(rng, f"A crane raises a {mass} kg load {h} m at constant speed in {t} s. What is its power "
                   f"output? {USE_G}", p, "W",
              [(mass * h / t, "The force needed is the weight, mg."), (mass * G * h, "That is the work; divide by the time."),
               (mass * G * h * t, "Divide by the time.")],
@@ -776,10 +830,10 @@ _WE_CONCEPTS = {
               ("A negative amount", "The force is always perpendicular to the motion."),
               ("It depends on the satellite's mass", "The work is zero for any mass.")],
              "Gravity points toward the center, perpendicular to the velocity, so it does no work."),
-        Item("A ball is thrown upward. Ignoring air resistance, what happens to its mechanical energy as it rises?",
+        Item("A ball is thrown upward. Ignoring air resistance, what happens to the mechanical energy of the ball–Earth system as the ball rises?",
              "It stays constant",
              [("It decreases", "Kinetic energy becomes potential energy; the total is unchanged."),
-              ("It increases", "No force adds energy to the ball."),
+              ("It increases", "Nothing outside the system does work on it."),
               ("It becomes zero at the top", "Only the kinetic energy is zero at the top.")],
              "With only gravity acting, kinetic energy converts to potential energy and the total is conserved."),
         Item("A box is carried horizontally at constant velocity. How much work does the upward supporting "
@@ -808,6 +862,12 @@ _WE_CONCEPTS = {
               ("It is faster at the second point", "Nothing adds energy to the car."),
               ("It depends on the shape of the track between them", "Only the height matters when energy is conserved.")],
              "Equal heights mean equal potential energy, so the kinetic energies are equal too."),
+        Item("A force–position graph for a cart is a straight line from F = 0 at x = 0 to F = 12 N at x = 4 m. "
+             "How much work is done on the cart over this distance?", "24 J",
+             [("48 J", "The force is not 12 N for the whole distance; use the area under the line."),
+              ("12 J", "The area of the triangle is ½(4 m)(12 N)."),
+              ("3 J", "Work is the area under the graph, not its slope.")],
+             "Work is the area under the force–position graph: ½(4)(12) = 24 J."),
     ],
     "hard": [
         Item("A system consists of a block and the Earth. A person lifts the block at constant speed. Which "
@@ -823,12 +883,14 @@ _WE_CONCEPTS = {
               ("The sliding ball is faster", "Both convert the same potential energy to kinetic energy."),
               ("It depends on the ramp's angle", "The angle changes the time taken, not the final speed.")],
              "Each loses the same potential energy mgh, so each gains the same kinetic energy."),
-        Item("A force–position graph for a cart is a straight line from F = 0 at x = 0 to F = 12 N at x = 4 m. "
-             "How much work is done on the cart over this distance?", "24 J",
-             [("48 J", "The force is not 12 N for the whole distance; use the area under the line."),
-              ("12 J", "The area of the triangle is ½(4 m)(12 N)."),
-              ("3 J", "Work is the area under the graph, not its slope.")],
-             "Work is the area under the force–position graph: ½(4)(12) = 24 J."),
+        Item("A crate is pushed once around a closed path on a rough, level floor and ends where it began. Which statement "
+             "about the work done on it during the whole trip is correct?",
+             "Friction does negative work and gravity does no work",
+             [("Neither friction nor gravity does any work, because the crate is back where it began", "That holds for gravity, a conservative force. Friction points against the motion all the way round."),
+              ("Friction does no work and gravity does negative work", "The floor is level, so gravity is at right angles to every step of the path."),
+              ("Friction and gravity both do negative work", "Gravity is at right angles to the motion on a level floor, and its work depends only on the start and the end.")],
+             "Friction opposes the motion on every part of the path, so its work adds up and depends on the path. The work of gravity "
+             "depends only on the first and last positions, and here they are the same."),
     ],
 }
 we_concepts = authored("we_concepts", "energy_concepts", _WE_CONCEPTS, tags=["energy", "concept"])
@@ -864,14 +926,14 @@ def mo_impulse(rng, d):
                  f"{dec(dp)} kg·m/s.")
 
 
+# masses and speed after sticking, with a whole first speed that a cart on a track can have
+_STICKING = [(a, b, v) for a in range(1, 7) for b in range(1, 7) for v in range(1, 6) if (a + b) * v % a == 0 and (a + b) * v <= 10 * a]
+
+
 def mo_inelastic(rng, d):
     """Perfectly inelastic collisions."""
-    m1, m2 = rng.randint(1, 6), rng.randint(1, 6)
-    vf = rng.randint(1, 5)
-    v1 = F_((m1 + m2) * vf, m1)
-    if (m1 + m2) * vf % m1:
-        m2 = m1 * rng.randint(1, 3)
-        v1 = (m1 + m2) * vf // m1
+    m1, m2, vf = rng.choice(_STICKING)
+    v1 = (m1 + m2) * vf // m1
     if d == "easy":
         return q(rng, f"A {m1} kg cart moving at {dec(v1)} m/s collides with and sticks to a stationary {m2} kg "
                       f"cart. What is their speed just after the collision?", vf, "m/s",
@@ -1018,11 +1080,11 @@ _MO_CONCEPTS = {
               ("Each object's momentum", "Each object's momentum changes; the total does not."),
               ("Each object's velocity", "The velocities change.")],
              "With no external forces, the total momentum of the system is conserved in any collision."),
-        Item("A bowling ball and a tennis ball have the same momentum. Which has the greater speed?",
-             "The tennis ball",
-             [("The bowling ball", "With p = mv equal, the larger mass has the smaller speed."),
-              ("They have the same speed", "Their masses differ, so their speeds must differ."),
-              ("It cannot be determined", "p = mv settles it.")],
+        Item("A bowling ball and a tennis ball have the same momentum, which is not zero. How do their speeds compare?",
+             "The tennis ball is faster",
+             [("The bowling ball is faster", "With p = mv equal, the larger mass has the smaller speed."),
+              ("Their speeds are equal", "Equal momenta with different masses need different speeds."),
+              ("The tennis ball is at rest", "Then its momentum would be zero.")],
              "For equal momentum, the object with less mass must move faster."),
     ],
     "medium": [
@@ -1115,7 +1177,7 @@ def tr_balance(rng, d):
                  sub="equilibrium", tags=["rotation", "equilibrium"],
                  why=f"The torques balance: ({m1})({d1}) = ({m2})d, so d = {dec(d2)} m.")
     if d == "medium":
-        d1, w1, d2 = rng.choice([(0.2, 60, 0.6), (0.3, 40, 0.4), (0.1, 90, 0.3), (0.25, 80, 0.5), (0.4, 30, 0.3), (0.5, 12, 0.2)])
+        d1, w1, d2 = rng.choice([(0.2, 60, 0.4), (0.3, 40, 0.4), (0.1, 90, 0.3), (0.25, 80, 0.5), (0.4, 30, 0.3), (0.5, 12, 0.2)])
         w2 = d1 * w1 / d2
         return q(rng, f"A meter stick is balanced on a pivot at its center. A {w1} N weight hangs {d1} m to the "
                       f"left of the pivot. What weight must hang {d2} m to the right of the pivot to keep the "
@@ -1466,8 +1528,11 @@ def _pi_alts(right):
 def os_spring(rng, d):
     """Mass on a spring."""
     if d == "easy":
-        period = rng.choice([0.1, 0.2, 0.25, 0.4, 0.5, 0.8, 1.25, 2, 2.5, 4, 5, 8, 10])
-        return q(rng, f"A {rng.choice(['mass on a spring', 'pendulum', 'buoy bobbing on a lake', 'vibrating reed'])} completes one full oscillation every {period} s. What is the "
+        thing, periods = rng.choice([("mass on a spring", (0.2, 0.25, 0.4, 0.5, 0.8, 1.25, 2)), ("pendulum", (0.8, 1.25, 2, 2.5, 4, 5)),
+                                     ("buoy bobbing on a lake", (1.25, 2, 2.5, 4, 5)), ("vibrating reed", (0.01, 0.02, 0.04, 0.05, 0.1)),
+                                     ("tall building swaying in the wind", (4, 5, 8, 10))])
+        period = rng.choice(periods)
+        return q(rng, f"A {thing} completes one full oscillation every {period} s. What is the "
                       f"frequency of the oscillation?", 1 / period, "Hz",
                  [(period, "Frequency is the reciprocal of the period."), (round(6.28 / period, 2), "That is the angular frequency, in rad/s."),
                   (period * 2, "f = 1/T.")],
@@ -1555,7 +1620,7 @@ def os_energy(rng, d):
                   (amp * k, "v_max = A√(k/m).")],
                  sub="shm_energy", tags=["oscillations", "energy"],
                  why=f"½kA² = ½mv², so v_max = A√(k/m) = ({amp})√({k}/{mass}) = {dec(vmax)} m/s.")
-    w, amp, x = rng.choice([(10, 0.5, 0.3), (10, 0.5, 0.4), (20, 0.05, 0.03), (4, 0.5, 0.3), (5, 1, 0.6), (2, 5, 4), (20, 0.1, 0.06)])
+    w, amp, x = rng.choice([(10, 0.5, 0.3), (10, 0.5, 0.4), (20, 0.05, 0.03), (4, 0.5, 0.3), (5, 1, 0.6), (2, 0.5, 0.4), (20, 0.1, 0.06)])
     v = round(w * (amp * amp - x * x) ** 0.5, 3)
     return q(rng, f"A block on a spring oscillates with amplitude {amp} m and angular frequency {w} rad/s. "
                   f"What is its speed when it is {x} m from equilibrium?", v, "m/s",
@@ -1635,11 +1700,11 @@ _OS_CONCEPTS = {
               ("It stays the same", "A larger amplitude stores more energy."),
               ("It becomes half as large", "A larger amplitude stores more energy.")],
              "E = ½kA², so doubling A quadruples E."),
-        Item("At what position does a mass–spring oscillator with amplitude A have equal kinetic and "
-             "potential energy?", "At x = A/√2",
-             [("At x = A/2", "There the potential energy is only one-fourth of the total."),
-              ("At x = 0", "There all the energy is kinetic."), ("At x = A", "There all the energy is potential.")],
-             "½kx² = ½(½kA²) gives x = A/√2."),
+        Item("How long does an oscillator with period T take to move from maximum displacement to the "
+             "equilibrium position?", "T/4",
+             [("T/2", "That is the time between the two extremes."), ("T", "That is a full cycle."),
+              ("T/8", "From an extreme to equilibrium is one quarter of a cycle.")],
+             "A full cycle is four such segments: extreme, equilibrium, other extreme, equilibrium, back."),
     ],
     "hard": [
         Item("A mass hangs at rest from a vertical spring and is then pulled down and released. Compared with "
@@ -1654,11 +1719,11 @@ _OS_CONCEPTS = {
               ("3 cm and 0.4 Hz", "0.4 s is the period; the frequency is its reciprocal."),
               ("6 cm and 0.4 Hz", "Amplitude is half the peak-to-peak range, and frequency is cycles per second.")],
              "Amplitude is the maximum displacement from equilibrium (3 cm); frequency = 5 cycles / 2 s = 2.5 Hz."),
-        Item("How long does an oscillator with period T take to move from maximum displacement to the "
-             "equilibrium position?", "T/4",
-             [("T/2", "That is the time between the two extremes."), ("T", "That is a full cycle."),
-              ("T/8", "From an extreme to equilibrium is one quarter of a cycle.")],
-             "A full cycle is four such segments: extreme, equilibrium, other extreme, equilibrium, back."),
+        Item("At what position does a mass–spring oscillator with amplitude A have equal kinetic and "
+             "potential energy?", "At x = A/√2",
+             [("At x = A/2", "There the potential energy is only one-fourth of the total."),
+              ("At x = 0", "There all the energy is kinetic."), ("At x = A", "There all the energy is potential.")],
+             "½kx² = ½(½kA²) gives x = A/√2."),
     ],
 }
 os_concepts = authored("os_concepts", "shm_concepts", _OS_CONCEPTS, tags=["oscillations", "concept"])
@@ -1723,13 +1788,14 @@ def fl_buoyancy(rng, d):
                      f"fraction is ρ_block/ρ_water = {rho}/1,000 = {dec(rho / 10)}%.")
     vol = rng.choice([0.0005, 0.001, 0.0015, 0.002, 0.003, 0.004])
     mass = round(vol * rng.choice([2000, 2500, 4000, 5000, 8000]), 2)
+    mass = int(mass) if mass == int(mass) else mass
     app = mass * G - 10000 * vol
     return q(rng, f"A {mass} kg metal block of volume {vol} m³ hangs from a string and is completely submerged "
                   f"in water. What is the tension in the string? {RHO_W} {USE_G}", app, "N",
              [(mass * G, "The buoyant force supports part of the weight."), (10000 * vol, "That is the buoyant force alone."),
               (mass * G + 10000 * vol, "The buoyant force acts upward, reducing the tension.")],
              sub="buoyancy", tags=["fluids", "buoyancy"],
-             why=f"T + F_b = mg, with F_b = (1,000)({vol})(10) = {dec(10000 * vol)} N. So T = {mass * G} − "
+             why=f"T + F_b = mg, with F_b = (1,000)({vol})(10) = {dec(10000 * vol)} N. So T = {dec(mass * G)} − "
                  f"{dec(10000 * vol)} = {dec(app)} N.")
 
 
@@ -1830,8 +1896,8 @@ _FL_CONCEPTS = {
              "A floating object is in equilibrium, so the buoyant force equals its weight."),
     ],
     "medium": [
-        Item("A fully submerged submarine dives from 50 m to 100 m. Assuming the water's density is constant, "
-             "what happens to the buoyant force on it?", "It stays the same",
+        Item("A fully submerged submarine with a rigid hull dives from 50 m to 100 m. The water has the same density at both depths. "
+             "What happens to the buoyant force on it?", "It stays the same",
              [("It doubles", "The pressure increases, but the volume of water displaced does not."),
               ("It halves", "The displaced volume is unchanged."),
               ("It drops to zero", "It still displaces the same water.")],
@@ -1857,12 +1923,13 @@ _FL_CONCEPTS = {
               ("It depends on the depth of the pool", "The depth does not matter.")],
              "While floating, the anchor displaces water equal to its weight; sunk, it displaces only its own "
              "smaller volume."),
-        Item("Fast-moving air passes over the top of a sheet of paper held at one edge, and the paper rises. "
-             "Which idea explains this?", "The faster-moving air above the paper is at lower pressure than the still air below",
-             [("The moving air pushes the paper upward directly", "The air moves along the top, not up from below."),
-              ("The moving air is denser than still air", "Its density is essentially unchanged."),
-              ("Still air exerts no pressure", "Still air exerts atmospheric pressure.")],
-             "By Bernoulli's principle, the faster air has lower pressure, so the net force is upward."),
+        Item("A cork is held under water in a closed jar by a string tied to the bottom. The jar is dropped, and jar, water and cork fall freely "
+             "together. Air resistance is negligible. What happens to the tension in the string during the fall?", "It drops to zero",
+             [("It stays the same", "In free fall the water no longer presses harder at the bottom of the cork than at the top, so nothing pulls the string tight."),
+              ("It increases, because the jar speeds up", "The cork falls with the same acceleration as the jar, and gravity alone supplies it."),
+              ("It decreases to the weight of the cork", "Gravity alone gives the cork the acceleration of the jar, so no other force can act on it.")],
+             "Everything falls with acceleration g, which gravity alone supplies. Pressure no longer grows with depth, so there is no "
+             "buoyant force, and the string has nothing to hold back."),
         Item("Two identical beakers are filled to the brim with water. A block of wood floats in one of them, "
              "having displaced some water over the side. How do the total weights of the two beakers and "
              "their contents compare?", "They are equal",
@@ -1877,8 +1944,14 @@ fl_concepts = authored("fl_concepts", "fluid_concepts", _FL_CONCEPTS, tags=["flu
 
 # --------------------------------------------------------------------------- further topic families
 
+# launch speed, angle, horizontal and vertical parts, time, vertical velocity then, speed then
+_LATER = [(v, ang, vx, vy, round((vy - up) / 10, 1), up, speed)
+          for v, ang, vx, vy in ((25, 53, 15, 20), (20, 53, 12, 16), (15, 53, 9, 12), (30, 37, 24, 18), (25, 37, 20, 15), (40, 37, 32, 24), (30, 53, 18, 24))
+          for up, speed in ((u_, round((vx * vx + u_ * u_) ** 0.5)) for u_ in range(-vy + 1, vy)) if up and speed * speed == vx * vx + up * up and speed != v]
+
+
 def kn_vectors(rng, d):
-    """Vector components, resultants and relative velocity."""
+    """Vector components, resultants, and a projectile's velocity part by part."""
     if d == "easy":
         ang, (s, c) = rng.choice(list(INCLINE.items()))
         v = rng.choice([10, 20, 30, 40, 50])
@@ -1899,25 +1972,28 @@ def kn_vectors(rng, d):
                   (b - a, "Perpendicular displacements combine by the Pythagorean theorem."), (a * b / 2, "Use √(a² + b²).")],
                  sub="vectors", tags=["kinematics", "vectors", "displacement"],
                  why=f"The two legs are perpendicular: √({a}² + {b}²) = {h} km.")
-    if rng.random() < 0.5:
-        # airspeed, crosswind, ground speed: Pythagorean triples with a wind an aircraft could actually meet
-        air, wind, ground = rng.choice([(120, 50, 130), (240, 70, 250), (84, 13, 85), (60, 11, 61), (112, 15, 113),
-                                        (144, 17, 145), (80, 18, 82), (180, 19, 181)])
-        return q(rng, f"A plane flies with an airspeed of {air} m/s due north while a wind blows due east at "
-                      f"{wind} m/s. What is the plane's speed relative to the ground?", ground, "m/s",
-                 [(air + wind, "Perpendicular velocities add as vectors, not as plain numbers."),
-                  (air - wind, "Subtracting applies only to opposite directions."), (air, "The wind adds a perpendicular component.")],
-                 sub="relative_velocity", tags=["kinematics", "vectors", "relative"],
-                 why=f"The velocities are perpendicular: √({air}² + {wind}²) = {ground} m/s.")
-    w, vb, vc = rng.choice([(60, 3, 2), (80, 4, 3), (120, 4, 1.5), (100, 5, 2), (90, 3, 1), (200, 5, 4), (150, 3, 2)])
-    t = w / vb
-    return q(rng, f"A boat points straight across a river {w} m wide and moves at {vb} m/s relative to the water. "
-                  f"The current flows at {vc} m/s. How far downstream does the boat land?", vc * t, "m",
-             [(w, "That is the width of the river."), (vc * w / (vb + vc), "The crossing time depends only on the across-river speed."),
-              (vb * t / vc if vb * t / vc != vc * t else w * 2, "Downstream drift = current speed × crossing time.")],
-             sub="relative_velocity", tags=["kinematics", "vectors", "relative"],
-             why=f"Crossing time = {w}/{vb} = {dec(t)} s, set by the across-river speed alone. Drift = ({vc})({dec(t)}) = "
-                 f"{dec(vc * t)} m.")
+    if rng.random() < 0.4:
+        a, b, h = rng.choice([(3, 4, 5), (6, 8, 10), (5, 12, 13), (8, 15, 17), (9, 12, 15), (4, 3, 5), (8, 6, 10), (12, 5, 13)])
+        back = rng.randint(2, 6)
+        out = a + back
+        return q(rng, f"A hiker walks {out} km east, then {b} km north, then {back} km west. How far is the hiker from the starting point, "
+                      f"in a straight line?", h, "km",
+                 [(out + b + back, "That is the distance walked."), (round((out * out + b * b) ** 0.5, 2), f"The last {back} km bring the hiker back toward the west."),
+                  (a + b, "The two remaining parts are at a right angle: use the Pythagorean theorem."),
+                  (round(((out + back) ** 2 + b * b) ** 0.5, 2), "East and west are opposite directions, so subtract one from the other.")],
+                 sub="vectors", tags=["kinematics", "vectors", "displacement"],
+                 why=f"East and west together leave {out} − {back} = {a} km east. With {b} km north, √({a}² + {b}²) = {h} km.")
+    v, ang, vx, vy, later, up, speed = rng.choice(_LATER)
+    s, c = INCLINE[ang]
+    now = "still rising" if up > 0 else "on its way down"
+    return q(rng, f"A ball is kicked from level ground at {v} m/s, {ang}° above the horizontal. Air resistance is negligible. What is its speed "
+                  f"{later} s after the kick? (sin {ang}° = {s}, cos {ang}° = {c}) {USE_G}", speed, "m/s",
+             [(vx, "That is only the horizontal part. The ball also has a vertical velocity then."), (abs(up), "That is only the vertical part. The horizontal part has not changed."),
+              (abs(v - G * later), "Gravity changes only the vertical part of the velocity, not the speed as a whole."),
+              (vx + abs(up), "The two parts are at a right angle, so they combine by the Pythagorean theorem."), (v, "The ball has that speed only at the height of the kick.")],
+             sub="projectile", tags=["kinematics", "vectors", "projectile"], est=110,
+             why=f"The parts at the start are {v}({c}) = {vx} m/s across and {v}({s}) = {vy} m/s up. After {later} s the vertical part is {vy} − 10({later}) = "
+                 f"{str(up).replace('-', '−')} m/s ({now}), and the horizontal part is still {vx} m/s: √({vx}² + {abs(up)}²) = {speed} m/s.")
 
 
 def fd_hooke(rng, d):
@@ -1956,7 +2032,7 @@ def fd_gravity(rng, d):
     """Weight and gravitational field strength."""
     mass = rng.choice([2, 5, 10, 50, 60, 80])
     if d == "easy":
-        name, g = rng.choice([("the Moon", 1.6), ("Mars", 3.7), ("Jupiter", 25), ("Venus", 8.9), ("a planet where g = 4 m/s²", 4)])
+        name, g = rng.choice([("the Moon", 1.6), ("Mars", 3.7), ("Venus", 8.9), ("Titan, a moon of Saturn", 1.4), ("a planet where g = 4 m/s²", 4)])
         extra = "" if "where" in name else f", where the gravitational field strength is {g} N/kg"
         return q(rng, f"What is the weight of a {mass} kg object on {name}{extra}?", mass * g, "N",
                  [(mass * G, "That is its weight on Earth."), (mass, "Weight is a force: mass times field strength."),
@@ -1988,8 +2064,8 @@ def fd_gravity(rng, d):
 def fd_vertical_circle(rng, d):
     """Motion in vertical circles."""
     if d == "easy":
-        r, v = rng.choice([(0.9, 3), (1.6, 4), (2.5, 5), (3.6, 6), (4.9, 7), (6.4, 8), (10, 10), (14.4, 12), (22.5, 15)])
-        return q(rng, f"A roller-coaster car goes around the inside of a vertical loop of radius {r} m. What is the "
+        r, v = rng.choice([(0.1, 1), (0.4, 2), (0.9, 3), (4.9, 7), (6.4, 8), (8.1, 9), (10, 10), (12.1, 11), (14.4, 12)])
+        return q(rng, f"A {'toy' if r < 1 else 'roller-coaster'} car goes around the inside of a vertical loop of radius {r} m. What is the "
                       f"minimum speed it must have at the top to stay on the track? {USE_G}", v, "m/s",
                  [(G * r, "Take the square root: v² = gr."), (round((2 * G * r) ** 0.5, 2), "At the top, mg = mv²/r, with no factor of 2."),
                   (0, "With no speed the car would fall away from the track.")],
