@@ -77,8 +77,9 @@ section 4, which also finds every quotation in the rows).
 | free verse, couplet, quatrain, volta, iambic pentameter, assonance, onomatopoeia | W: the article of that name (volta: Volta (literature)) |
 | soliloquy, aside, monologue, dialogue, dramatic irony, tragedy, comedy, farce, tragic flaw, comic relief, stage direction | W: the article of that name; Irony, Hamartia and Play (theatre) for the irony, the flaw and the direction |
 
-Quotations in the new rows: "It was the best of times, it was the worst of times" (W: A Tale of Two Cities); "I come to bury Caesar, not to
-praise him" (W: Friends, Romans, countrymen, lend me your ears).
+Quotations in the new rows: "It was the best of times, it was the worst of times" (W: A Tale of Two Cities); "To err is human; to forgive,
+divine" (W: An Essay on Criticism, Pope, 1711). It took the place of "I come to bury Caesar, not to praise him," which is an antithesis but
+also a well-known piece of verbal irony, and was once offered with "verbal irony" as a wrong answer.
 
 Two pairs could both fit one situation and are no longer offered together: apostrophe and personification ("Death, be not proud" is both),
 allusion and metaphor ("met his Waterloo").
@@ -86,5 +87,7 @@ allusion and metaphor ("met his Waterloo").
 ## Not verified
 
 - *Drum-Taps* for Whitman's poem rests on a search summary.
-- The new questions and notes have been read only by their author. They are marked "(author)" in the log.
+- The 84 new questions and the questions on the eight new terms were answered blind by a second reader on 28 December 2026: all agree with
+  the key. Five of the 84 (the evidence question on texts 19, 20, 22, 25 and 28) were then rewritten, because an older question on the same
+  text printed the line and said what it shows. Nobody but their writer has read those five.
 - `short_texts.py` (SAT) still dates Dunbar's poem 1896 in its title line.

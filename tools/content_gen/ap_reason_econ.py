@@ -3,10 +3,28 @@ work from. See ap_reason.py."""
 from __future__ import annotations
 
 from .ap_core import Degenerate, table
+from .econ_graphs import worked
 from .ap_data import course
 from .ap_reason import ask
+from .econ_graphs import spread
+from . import util
 
 UP, DOWN, SAME = 1, -1, 0
+
+
+def tell(rng, prompt, right, wrong, why, stim=None, **kw):
+    """ask(), with the working in the note of an option that by_rank had to add."""
+    body = ask(rng, prompt, right, wrong, why, stim, **kw)
+    for c in body["choices"]:
+        if c["id"] != body["correct_choice"]:
+            ((_, c["rationale"]),) = worked([(c["text"], c["rationale"])], why)
+    return body
+
+
+def exact(value, note):
+    """[(value, note)] if the value is a whole number, else nothing: a slip that would have to be rounded is left out."""
+    return [(int(value), note)] if value == int(value) else []
+
 VERB = {UP: ("rises", "rise"), DOWN: ("falls", "fall"), SAME: ("stays the same", "stay the same")}
 
 # skill: list of shocks. Each is (what happens, what happens the other way round, effects,
@@ -130,11 +148,17 @@ def chains(skill):
         ra, rb = way(a[1]), way(b[1])
         alt = lambda s: rng.choice([UP, DOWN]) if s == SAME else rng.choice([-s, -s, SAME]) if any(e[1] == SAME for e in effects) else -s
         xa, xb = alt(ra), alt(rb)
+        # Four options are a grid of two results for each thing. In the fifth, one of the two takes its
+        # third value, beside a right or a wrong result for the other, so the count of parts gives nothing away.
+        third = lambda s, x: next(v for v in (SAME, UP, DOWN) if v not in (s, x))
+        fifth = rng.choice([(ra, third(rb, xb)), (xa, third(rb, xb)), (third(ra, xa), rb), (third(ra, xa), xb)])
         opt = lambda s, t: (_says(a[0], s) + " and " + _says(b[0], t))
         cap = lambda s: s[0].upper() + s[1:]
         prompt = other if flip else first
         prompt = f"{prompt} What happens?" if prompt.endswith(".") else f"{prompt.rstrip(',')}, what happens?"
-        wrong = [((ra, xb), f"The first part is right, but {_says(b[0], rb)}."), ((xa, rb), f"The second part is right, but {_says(a[0], ra)}."), ((xa, xb), "Neither part is right.")]
+        note = lambda s, t: (f"The first part is right, but {_says(b[0], rb)}." if s == ra else f"The second part is right, but {_says(a[0], ra)}." if t == rb else
+                             f"Neither part is right: {_says(a[0], ra)} and {_says(b[0], rb)}.")
+        wrong = [((s, t), note(s, t)) for s, t in ((ra, xb), (xa, rb), (xa, xb), fifth)]
         return ask(rng, prompt, cap(opt(ra, rb)), [(cap(opt(*w)), note) for w, note in wrong], why_other if flip else why, tags=["cause-and-effect"], est=75)
     family.__name__ = "chains"
     return family
@@ -155,11 +179,24 @@ def two_shifts(rng, d):
     tails = {"The price": ", and the quantity could rise or fall", "The quantity": ", and the price could rise or fall"}
     full = lambda s: s + tails[" ".join(s.split()[:2])]
     others = [s for s in ("The quantity rises", "The quantity falls", "The price rises", "The price falls") if s != known]
-    event = f"{rng.choice(DEMAND[a])}, and at the same time {rng.choice(SUPPLY[b])}."
+    way = lambda s: "right" if s == UP else "left"
+    up = lambda s: "up" if s == UP else "down"
+
+    def note(s):
+        what = s.split()[1]
+        by_supply = up(-b) if what == "price" else up(b)
+        if by_supply == up(a):
+            return f"Both shifts push the {what} {up(a)}."
+        return f"The shift of demand pushes the {what} {up(a)} and the shift of supply pushes it {by_supply}, so the {what} could go either way."
+    event = f"{rng.choice(DEMAND[a])}. At the same time, {rng.choice(SUPPLY[b])}."
     sure = "price" if price_known else "quantity"
     free = "quantity" if price_known else "price"
-    return ask(rng, f"In the market for {good}, two things change. {event} What can be said about the new equilibrium?", full(known), [(full(s), "Take one shift at a time. Where both push the same way the result is certain; where they pull apart it is not.") for s in others],
-               f"Demand shifts {'right' if a == UP else 'left'} and supply shifts {'right' if b == UP else 'left'}. Both push the {sure} the same way and the {free} opposite ways, so the {free} depends on which shift is larger.", tags=["cause-and-effect"], est=80)
+    # "Stays the same" goes with the certain result or its opposite at random, so it does not point to either.
+    start = rng.choice([known, next(s for s in others if s.split()[1] == sure)])
+    level = (f"{start}, and the {free} stays the same", f"The {free} stays the same only if the two shifts happen to cancel, and nothing here says that they do."
+             if start == known else note(start) + f" The {free} depends on which shift is larger.")
+    return ask(rng, f"In the market for {good}, two things change. {event} What can be said about the new equilibrium?", full(known), [(full(s), note(s)) for s in others] + [level],
+               f"Demand shifts {way(a)} and supply shifts {way(b)}. Both push the {sure} the same way and the {free} opposite ways, so the {free} depends on which shift is larger.", tags=["cause-and-effect"], est=80)
 
 
 # ------------------------------------------------------------------- tables
@@ -174,7 +211,8 @@ def labor_schedule(rng, d):
     stim = table("Workers and output per day", ["Workers", "Output"], list(enumerate(out)))
     if d == "easy":
         n = rng.randint(2, 6)
-        return ask(rng, f"What is the marginal product of worker {n}?", gains[n - 1], [(out[n], "That is the output of all the workers together."), (gains[n - 2], "That is the worker before."), (round(out[n] / n), "That is about the average product."), (out[n - 1], "That is the output without this worker."), (gains[n % 6], "That is another worker.")],
+        return tell(rng, f"What is the marginal product of worker {n}?", gains[n - 1], [(out[n], f"That is the total output of {n} workers."), (gains[n - 2], f"That is what worker {n - 1} adds."), (out[n - 1], f"That is the output of the first {n - 1}, without worker {n}.")] +
+                   [(gains[k - 1], f"That is what worker {k} adds.") for k in rng.sample([k for k in range(1, 7) if k not in (n, n - 1)], 4)],
                    f"Output goes from {out[n - 1]} to {out[n]}: a gain of {gains[n - 1]}.", stim)
     if d == "medium":
         return _begin(rng)
@@ -183,8 +221,18 @@ def labor_schedule(rng, d):
     wage = rng.randint(gains[k] * price + 1, gains[k - 1] * price - 1) if gains[k - 1] * price - gains[k] * price > 2 else None
     if wage is None or price * out[k] - wage * k <= 0:      # early workers may cost more than they bring in
         raise Degenerate
-    return ask(rng, f"The firm sells each unit for ${price} and pays each worker ${wage} a day, and both markets are competitive. How many workers should it hire to earn the most profit?", k, [(k - 1, f"The next worker would add ${gains[k - 1] * price} and cost ${wage}."), (k + 1, f"The last of these would add only ${gains[k] * price} and cost ${wage}."), (6, "More output is not always more profit."), (2, "Marginal product is greatest there, but profit is not.")],
+    return ask(rng, f"The firm sells each unit for ${price} and pays each worker ${wage} a day, and both markets are competitive. How many workers should it hire to earn the most profit?", k, _others(rng, k, lambda j: f"With {k} workers it takes in more than it pays them. With none it earns nothing." if j == 0 else f"Worker {j + 1} would add ${gains[j] * price} and cost ${wage}: hire more." if j < k else f"Worker {j} adds only ${gains[j - 1] * price} and costs ${wage}: hire fewer."),
                f"Worker {k} adds {gains[k - 1]} × ${price} = ${gains[k - 1] * price}, more than the wage of ${wage}. Worker {k + 1} would add only ${gains[k] * price}.", stim, rank=False)
+
+
+def _others(rng, k, note):
+    """Wrong answers for "how many", from 0 to 6: the rows beside the right one first, and the right one
+    now near the top of the list and now near the bottom."""
+    n = util.OPTION_COUNT - 1
+    r = rng.choice([r for r in range(n + 1) if r <= k and n - r <= 6 - k])
+    below, above = list(range(k - 1)), list(range(k + 2, 7))
+    pick = ([k - 1] + rng.sample(below, r - 1) if r else []) + ([k + 1] + rng.sample(above, n - r - 1) if n > r else [])
+    return [(j, note(j)) for j in pick]
 
 
 def _begin(rng):
@@ -198,7 +246,8 @@ def _begin(rng):
         out.append(out[-1] + g)
     n = peak + 1
     options = [k for k in range(1, 7) if k != n]
-    return ask(rng, "With which worker do diminishing marginal returns begin?", f"Worker {n}", [(f"Worker {k}", "Find each worker's marginal product, and look for the first one that is smaller than the one before.") for k in rng.sample(options, 3)],
+    return ask(rng, "With which worker do diminishing marginal returns begin?", f"Worker {n}", [(f"Worker {k}", "There is no earlier worker to compare worker 1 with." if k == 1 else f"Worker {k} adds {gains[k - 1]}, more than the {gains[k - 2]} of worker {k - 1}: returns are still rising." if k < n else
+                                 f"Worker {k} does add less than the one before, but the fall begins earlier, with worker {n}.") for k in rng.sample(options, 4)],
                f"The marginal products are {', '.join(map(str, gains))}. Worker {n} is the first to add less than the one before.", table("Workers and output per day", ["Workers", "Output"], list(enumerate(out))), rank=False)
 
 
@@ -214,21 +263,22 @@ def cost_schedule(rng, d):
     stim = table("Output and total cost per hour", ["Output", "Total cost ($)"], list(enumerate(tc)))
     n = rng.randint(2, 6)
     if d == "easy":
-        return ask(rng, f"What is the marginal cost of unit {n}?", f"${mc[n - 1]}", [(f"${tc[n]}", "That is the cost of all the units together."), (f"${mc[n - 2]}", "That is the unit before."), (f"${tc[n] - fixed}", "That is the variable cost of all the units."), (f"${mc[n % 6]}", "That is another unit.")],
+        return tell(rng, f"What is the marginal cost of unit {n}?", f"${mc[n - 1]}", [(f"${tc[n]}", f"That is the total cost of {n} units."), (f"${mc[n - 2]}", f"That is the marginal cost of unit {n - 1}."), (f"${tc[n] - fixed}", f"That is the variable cost of {n} units in all.")] +
+                   [(f"${v}", f"That is the marginal cost of unit {k}.") for k, v in rng.sample([(k + 1, v) for k, v in enumerate(mc) if k + 1 not in (n, n - 1) and v not in (mc[n - 1], mc[n - 2])], 3)],
                    f"Total cost goes from ${tc[n - 1]} to ${tc[n]}.", stim)
     if d == "medium":
         q = rng.choice([k for k in range(2, 7) if tc[k] % k == 0 and (tc[k] - fixed) % k == 0 or k in (2, 4, 5)])
         money = lambda v: f"${v:.2f}"
         kind = rng.choice(["total", "variable", "fixed"])
         val = {"total": tc[q] / q, "variable": (tc[q] - fixed) / q, "fixed": fixed / q}
-        return ask(rng, f"What is the average {kind} cost of {q} units?", money(val[kind]), [(money(v), f"That is the average {k} cost.") for k, v in val.items() if k != kind] + [(money(mc[q - 1]), f"That is the marginal cost of unit {q}."), (money(tc[q]), "Divide by the number of units.")],
+        return tell(rng, f"What is the average {kind} cost of {q} units?", money(val[kind]), [(money(v), f"That is the average {k} cost.") for k, v in val.items() if k != kind] + [(money(mc[q - 1]), f"That is the marginal cost of unit {q}."), (money(tc[q]), "Divide by the number of units.")],
                    f"With no output the cost is ${fixed}, which is fixed. " + {"total": f"${tc[q]} ÷ {q}", "variable": f"(${tc[q]} − ${fixed}) ÷ {q}", "fixed": f"${fixed} ÷ {q}"}[kind] + f" = {money(val[kind])}.", stim)
     k = rng.randint(3, 5)
     p = rng.randint(mc[k - 1] + 1, mc[k] - 1) if mc[k] - mc[k - 1] > 2 else None
     if p is None or p * k < tc[k] - fixed:
         raise Degenerate
     prof = p * k - tc[k]
-    return ask(rng, f"A firm in a perfectly competitive market can sell all it makes at ${p} a unit. How many units an hour should it make?", k, [(k - 1, f"One more unit would bring in ${p} and cost only ${mc[k - 1]}."), (k + 1, f"The last of these would cost ${mc[k]} and bring in only ${p}."), (6, "More revenue is not always more profit."), (0, "The price covers average variable cost, so the firm should produce."), (2, "Marginal cost is lowest there, but profit is not greatest.")],
+    return ask(rng, f"A firm in a perfectly competitive market can sell all it makes at ${p} a unit. How many units an hour should it make?", k, _others(rng, k, lambda j: f"The price covers average variable cost, so by producing it does better than losing its fixed cost, ${fixed}." if j == 0 else f"Unit {j + 1} would bring in ${p} and cost only ${mc[j]}: make more." if j < k else f"Unit {j} costs ${mc[j - 1]} and brings in only ${p}: make fewer."),
                f"Unit {k} costs ${mc[k - 1]} and unit {k + 1} would cost ${mc[k]}, against a price of ${p}. The {'profit' if prof >= 0 else 'loss'} is ${abs(prof)}, and no other output does better than {k}.", stim, rank=False)
 
 
@@ -242,9 +292,18 @@ def demand_schedule(rng, d):
     stim = table("Demand for a monopolist's product", ["Quantity", "Price ($)"], [[i + 1, p] for i, p in enumerate(P)])
     n = rng.randint(2, 5)
     if d == "easy":
-        return ask(rng, f"What is the monopolist's total revenue if it sells {n} units at one price?", f"${TR[n - 1]}", [(f"${sum(P[:n])}", "Every unit sells at the same price."), (f"${P[n - 1]}", "That is the price of one unit."), (f"${MR[n - 1]}", "That is the revenue added by the last unit."), (f"${TR[n]}", "That is one unit more."), (f"${TR[n - 2]}", "That is one unit fewer.")], f"{n} × ${P[n - 1]} = ${TR[n - 1]}.", stim)
+        return tell(rng, f"What is the monopolist's total revenue if it sells {n} units at one price?", f"${TR[n - 1]}", [(f"${sum(P[:n])}", "Every unit sells at the same price."), (f"${P[n - 1]}", "That is the price of one unit."), (f"${MR[n - 1]}".replace("$-", "−$"), f"That is what unit {n} adds to revenue."), (f"${TR[n]}", f"That is the revenue from {n + 1} units."), (f"${TR[n - 2]}", f"That is the revenue from {n - 1} unit{'s' if n > 2 else ''}.")], f"{n} × ${P[n - 1]} = ${TR[n - 1]}.", stim)
     if d == "medium":
-        return ask(rng, f"The monopolist charges every buyer the same price. What is the marginal revenue of unit {n}?", f"${MR[n - 1]}".replace("$-", "−$"), [(f"${P[n - 1]}", "To sell one more unit it must lower the price of the others too."), (f"${TR[n - 1]}", "That is total revenue."), (f"${MR[n]}".replace("$-", "−$"), f"That is unit {n + 1}."), (f"${P[n - 1] - 1 if MR[n - 1] != P[n - 1] - 1 else P[n - 1] + 1}", "Work out total revenue at both quantities.")],
+        show = lambda v: f"−${-v}" if v < 0 else f"${v}"
+        r = MR[n - 1]
+        cands = [(P[n - 1], "To sell one more unit it must lower the price of the others too."), (MR[n], f"That is the marginal revenue of unit {n + 1}."),
+                 (MR[n - 2], f"That is the marginal revenue of unit {n - 1}."), (TR[n - 1], "That is the total revenue."),
+                 (r - step, f"The price falls by ${step} a unit and marginal revenue by twice as much. Take the change in total revenue."),
+                 (r - 3 * step, f"Marginal revenue falls by ${2 * step} from one unit to the next. Take the change in total revenue."),
+                 (r - 5 * step, f"Marginal revenue falls by ${2 * step} from one unit to the next. Take the change in total revenue."),
+                 (TR[n - 2], f"That is the total revenue from {n - 1} unit{'s' if n > 2 else ''}.")]
+        picks = spread(rng, r, show(r), [(v, show(v), note) for v, note in cands])
+        return ask(rng, f"The monopolist charges every buyer the same price. What is the marginal revenue of unit {n}?", show(r), picks,
                    f"Total revenue goes from ${TR[n - 2]} to ${TR[n - 1]}.", stim, rank=False)
     k = rng.randint(2, 4)
     if MR[k - 1] - MR[k] < 3 or MR[k - 1] < 3:
@@ -256,32 +315,39 @@ def demand_schedule(rng, d):
 
 def price_basket(rng, d):
     goods = rng.sample([("bread", 2, 4), ("bus rides", 1, 3), ("shirts", 10, 20), ("coffee", 3, 5), ("books", 8, 15), ("haircuts", 12, 25)], 3)
-    for _ in range(400):                                    # until the index is a whole number
+    for _ in range(4000):                                   # until the index is a whole number, with prices up by at most 30%
         q = [rng.choice([2, 4, 5, 10, 20]) for _ in goods]
         p1 = [rng.randint(a, b) for _, a, b in goods]
         p2 = [p + rng.randint(0, 3) for p in p1]
         c1, c2 = sum(a * b for a, b in zip(q, p1)), sum(a * b for a, b in zip(q, p2))
-        if c2 != c1 and (d == "easy" or 100 * c2 % c1 == 0):
+        if c1 < c2 <= 1.3 * c1 and (d == "easy" or 100 * c2 % c1 == 0):
             break
     else:
         raise Degenerate
     stim = table("The basket of a typical household, with the price of each good in dollars in two years", ["Good", "Quantity", "Year 1", "Year 2"], [[g[0], n, a, b] for g, n, a, b in zip(goods, q, p1, p2)])
     cpi = 100 * c2 // c1
     if d == "easy":
-        return ask(rng, "What does the basket cost in Year 2?", f"${c2}", [(f"${c1}", "That is Year 1."), (f"${sum(p2)}", "Multiply each price by its quantity first."), (f"${c2 - c1}", "That is the change from Year 1."), (f"${c1 + c2}", "Use one year's prices.")], " + ".join(f"{n} × ${b}" for n, b in zip(q, p2)) + f" = ${c2}.", stim)
+        return tell(rng, "What does the basket cost in Year 2?", f"${c2}", [(f"${c1}", "That is Year 1."), (f"${c1 + c2}", "That adds the two years together."), (f"${sum(p2)}", "Multiply each price by its quantity first."), (f"${sum(q) * sum(p2)}", "Multiply each quantity by its own price, not the totals."), (f"${c2 - c1}", "That is the change from Year 1."), (f"${sum(q) * max(p2)}", "The goods do not all have the price of the dearest one."), (f"${max(a * b for a, b in zip(q, p2))}", "That is one of the three goods. Add all three.")], " + ".join(f"{n} × ${b}" for n, b in zip(q, p2)) + f" = ${c2}.", stim)
     if d == "medium":
-        return ask(rng, "Year 1 is the base year. What is the consumer price index in Year 2?", cpi, [(cpi - 100, "That is the percent change since Year 1."), (100, "That is the index in the base year."), (c2, "That is the cost of the basket in dollars."), (round(100 * sum(p2) / sum(p1)), "Weight each price by its quantity."), (round(100 * c1 / c2), "Divide Year 2 by Year 1.")],
-                   f"The basket costs ${c1} in Year 1 and ${c2} in Year 2: ${c2} ÷ ${c1} × 100 = {cpi}.", stim, rank=False)
+        return tell(rng, "Year 1 is the base year. What is the consumer price index in Year 2?", cpi, [(cpi - 100, "That is the percent change since Year 1."), (c2, "That is the cost of the basket in dollars."), (100, "That is the index in the base year."), (round(100 * sum(p2) / sum(p1)), "Weight each price by its quantity."), (round(100 * c1 / c2), "Divide Year 2 by Year 1, not the reverse."), (100 + c2 - c1, "That adds the rise in dollars to 100. The index is a ratio times 100."), (c1, "That is the cost of the basket in Year 1, in dollars.")],
+                   f"The basket costs ${c1} in Year 1 and ${c2} in Year 2: {c2} ÷ {c1} × 100 = {cpi}.", stim, rank=False)
     w = rng.choice([20, 25, 30, 40, 50])
-    w2 = w * rng.choice([cpi, 100, cpi - 5 if cpi > 105 else cpi, cpi + 10]) / 100
+    w2 = w * rng.choice([cpi, 100, cpi - 5 if cpi > 105 else cpi, cpi + 10, cpi + 5]) / 100
     if w2 != int(w2):
         raise Degenerate
     w2 = int(w2)
     real = w2 * 100 / cpi
     word = "rose" if real > w else "fell" if real < w else "did not change"
+    grew, dearer = 100 * (w2 - w) / w, cpi - 100
     opts = {"rose": "It rose, since the wage grew faster than the cost of the basket", "fell": "It fell, since the wage grew more slowly than the cost of the basket", "did not change": "It did not change, since the wage and the cost of the basket grew equally"}
-    return ask(rng, f"A worker's wage went from ${w} an hour in Year 1 to ${w2} in Year 2. What happened to the wage in real terms?", opts[word], [(o, "Compare the percent change in the wage with the percent change in the cost of the basket.") for k, o in opts.items() if k != word] + [("It cannot be known, since the table gives no wages", "The question gives both wages, and the table gives the change in prices.")],
-               f"The basket went from ${c1} to ${c2}, a rise of {cpi - 100}%. The wage rose by {100 * (w2 - w) / w:g}%.", stim)
+    # a true remark that settles nothing, for each verdict
+    half = {"rose": "It rose, since the worker is paid more dollars an hour than before" if w2 > w else "It rose, since the basket was cheaper in Year 1 than in Year 2",
+            "fell": "It fell, since the basket costs more dollars than it did in Year 1",
+            "did not change": "It did not change, since the wage is the same number of dollars" if w2 == w else "It did not change, since the basket holds the same goods in both years"}
+    compare = f"The wage {f'grew by {grew:g}%' if grew else 'did not grow'}, and the cost of the basket grew by {dearer}%."
+    return ask(rng, f"A worker's wage was ${w} an hour in Year 1 and ${w2} in Year 2. What happened to the wage in real terms?", opts[word],
+               [(o, compare) for k, o in opts.items() if k != word] + [(o, f"That is true of the {'wage' if ('wage' in o or 'worker' in o) else 'basket'}, but a real wage compares the two. {compare}") for k, o in half.items() if k != word],
+               f"The basket went from ${c1} to ${c2}, a rise of {dearer}%. The wage {f'rose by {grew:g}%' if grew else 'did not change'}, so an hour of work {'buys more than' if word == 'rose' else 'buys less than' if word == 'fell' else 'buys the same as'} before.", stim)
 
 
 def gdp_table(rng, d):
@@ -298,12 +364,12 @@ def gdp_table(rng, d):
     stim = table("Everything an economy produced: quantities (Q) and prices in dollars (P) in Year 1 and Year 2", ["Good", "Q1", "P1", "Q2", "P2"], [[g, a, b, c, e] for g, a, b, c, e in zip(goods, q1, p1, q2, p2)])
     show = lambda q, p: " + ".join(f"{a} × ${b}" for a, b in zip(q, p))
     if d == "easy":
-        return ask(rng, "What was nominal GDP in Year 2?", f"${n2}", [(f"${r2}", "That uses the prices of Year 1."), (f"${n1}", "That is Year 1."), (f"${sum(a * b for a, b in zip(q1, p2))}", "Use the quantities of Year 2."), (f"${n2 - n1}", "That is the change from Year 1.")], f"{show(q2, p2)} = ${n2}.", stim)
+        return tell(rng, "What was nominal GDP in Year 2?", f"${n2:,}", [(f"${r2:,}", "That uses the prices of Year 1."), (f"${n1:,}", "That is Year 1."), (f"${sum(q2) * sum(p2):,}", "Multiply each quantity by its own price, not the totals."), (f"${sum(a * b for a, b in zip(q1, p2)):,}", "Use the quantities of Year 2."), (f"${n1 + n2:,}", "That adds the two years together."), (f"${n2 - n1:,}", "That is the change from Year 1.")], f"{show(q2, p2)} = ${n2:,}.", stim)
     if d == "medium":
-        return ask(rng, "Year 1 is the base year. What was real GDP in Year 2?", f"${r2}", [(f"${n2}", "That is nominal GDP: use the prices of the base year."), (f"${n1}", "That is Year 1."), (f"${sum(a * b for a, b in zip(q1, p2))}", "Use the quantities of Year 2 and the prices of Year 1."), (f"${n2 - r2}", "That is the part of the rise that comes from prices.")], f"{show(q2, p1)} = ${r2}.", stim)
+        return tell(rng, "Year 1 is the base year. What was real GDP in Year 2?", f"${r2:,}", [(f"${n2:,}", "That is nominal GDP: use the prices of the base year."), (f"${n1:,}", "That is Year 1."), (f"${sum(q2) * sum(p1):,}", "Multiply each quantity by its own price, not the totals."), (f"${n1 + n2:,}", "That adds the two years together."), (f"${sum(a * b for a, b in zip(q1, p2)):,}", "Use the quantities of Year 2 and the prices of Year 1."), (f"${n2 - r2:,}", "That is the part of the rise that comes from prices.")], f"{show(q2, p1)} = ${r2:,}.", stim)
     f = 100 * n2 // r2
-    return ask(rng, "Year 1 is the base year. What was the GDP deflator in Year 2?", f, [(round(100 * n2 / n1), "That compares nominal GDP in the two years, so it mixes prices with quantities."), (round(100 * r2 / n1), "That compares real GDP in the two years."), (round(100 * r2 / n2), "Divide nominal by real GDP."), (100, "That is the deflator in the base year."), (f - 100, "That is the percent rise in prices.")],
-               f"Nominal GDP was ${n2} and real GDP ${r2}: ${n2} ÷ ${r2} × 100 = {f}.", stim, rank=False)
+    return tell(rng, "Year 1 is the base year. What was the GDP deflator in Year 2?", f, [(round(100 * n2 / n1), "That compares nominal GDP in the two years, so it mixes prices with quantities."), (round(100 * r2 / n1), "That compares real GDP in the two years."), (round(100 * r2 / n2), "Divide nominal by real GDP."), (100, "That is the deflator in the base year."), (f - 100, "That is the percent rise in prices.")],
+               f"Nominal GDP was ${n2:,} and real GDP ${r2:,}: {n2:,} ÷ {r2:,} × 100 = {f}.", stim, rank=False)
 
 
 def t_account(rng, d):
@@ -316,10 +382,10 @@ def t_account(rng, d):
     stim = table(f"Balance sheet of First Bank ($ millions). Banks must hold {rr}% of deposits as reserves.", ["Assets", "$", "Liabilities", "$"], [["Reserves", res, "Deposits", f"{dep:,}"], ["Loans", dep + 50 - res - bonds, "Equity", 50], ["Bonds", bonds, "", ""]])
     m = lambda v: f"${v:,} million"
     if d == "easy":
-        return ask(rng, "How large are the bank's required reserves?", m(req), [(m(res), "That is all of its reserves."), (m(exc), "Those are its excess reserves."), (m(res * rr // 100), "Take the percentage of deposits, not of reserves."), (m(dep - req), "That is the part of deposits that need not be held.")], f"{rr}% of ${dep:,} million = {m(req)}.", stim)
+        return tell(rng, "How large are the bank's required reserves?", m(req), [(m(res), "That is all of its reserves."), (m(exc), "Those are its excess reserves."), *[(m(v), t) for v, t in exact(res * rr / 100, "Take the percentage of deposits, not of reserves.")], (m(dep - req), "That is the part of deposits that need not be held."), *[(m(v), t) for v, t in exact((dep + 50) * rr / 100, "Take the percentage of deposits only, not of all liabilities and equity.")]], f"{rr}% of ${dep:,} million = {m(req)}.", stim)
     if d == "medium":
-        return ask(rng, "By how much can this bank increase its loans without breaking the reserve rule?", m(exc), [(m(req), "That is what it must hold."), (m(res), "It must keep the required part."), (m(dep - req), "Most of that has been lent already."), (m(exc * 100 // rr), "That is what the whole banking system could lend.")], f"Required reserves are {m(req)}. It holds {m(res)}, which leaves {m(exc)}.", stim)
-    return ask(rng, "The bank lends all of its excess reserves. If every bank lends as much as it can and no one holds cash, by how much can the money supply grow in all?", m(exc * 100 // rr), [(m(exc), "That is only the first loan."), (m(res * 100 // rr), "Use the excess reserves, not all of the reserves."), (m(exc * rr // 100 or 1), "Divide by the reserve requirement."), (m(dep + exc), "Find the money multiplier, 1 ÷ the reserve requirement.")],
+        return tell(rng, "By how much can this bank increase its loans without breaking the reserve rule?", m(exc), [(m(req), "That is what it must hold."), (m(res), "It must keep the required part."), (m(dep - req), "Most of that has been lent already."), (m(exc * 100 // rr), "That is what the whole banking system could lend."), *[(m(v), t) for v, t in exact(exc * (100 - rr) / 100, "Required reserves have been taken out already. All of the rest can be lent.") + exact(res * rr / 100, "That is a share of reserves. Required reserves are a share of deposits.")]], f"Required reserves are {m(req)}. It holds {m(res)}, which leaves {m(exc)}.", stim)
+    return tell(rng, "The bank lends all of its excess reserves. If every bank lends as much as it can and no one holds cash, by how much can the money supply grow in all?", m(exc * 100 // rr), [(m(exc), "That is only the first loan."), (m(res * 100 // rr), "Use the excess reserves, not all of the reserves."), *[(m(v), t) for v, t in exact(exc * rr / 100, "Divide by the reserve requirement; do not multiply by it.") if v], (m(exc * (100 - rr) // rr), "All of the excess reserves can be lent; nothing has to be held back from them first."), (m(dep + exc), "That adds the first loan to the bank's deposits. Find the money multiplier, 1 ÷ the reserve requirement.")],
                f"The multiplier is 1 ÷ {rr / 100:g} = {100 / rr:g}. {m(exc)} × {100 / rr:g} = {m(exc * 100 // rr)}.", stim)
 
 

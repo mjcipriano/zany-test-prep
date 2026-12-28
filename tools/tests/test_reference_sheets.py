@@ -437,7 +437,7 @@ class Pseudocode(unittest.TestCase):
         folder = ROOT / "content/exams/apcsp"
         for path in [*folder.glob("questions/**/*.json"), folder / "free_response.json"]:
             for text in programs(json.loads(path.read_text())):
-                text = re.sub(r'"[^"]*"|<[^>]*>', "", text)
+                text = re.sub(r'"[^"]*"|<[^>]*>|(?m:^(?:I|II|III|IV)\. )', "", text)      # numerals number the lines of a two-answer question
                 words.update(re.findall(r"\b[A-Z][A-Z_]+\b", text))
                 words.update(re.findall(r"[←≠≤≥]", text))
         self.assertGreaterEqual(len(words), 20)

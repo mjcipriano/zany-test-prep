@@ -1190,7 +1190,7 @@ _p("easy", "prose", "brill", "from “Miss Brill”", "Katherine Mansfield, 1920
      "gives to a thing the affection she has no one else to give",
      [("is vain about her clothes and wishes to be admired", "She pets it as one would a small animal; she does not think of being seen."),
       ("is careless with her belongings and lets them spoil in their boxes", "She has “given it a good brush” and mended its look with care."),
-      ("plans to sell the fur as soon as the season is over", "She calls it “Dear little thing!” Nobody sells what they talk to so.")],
+      ("plans to sell the fur as soon as the season is over", "She calls it “Dear little thing!” People do not sell a thing they are so fond of.")],
      "She calls it “Dear little thing!” and “Little rogue,” and thinks of stroking it on her lap."),
     ("fc1.A", "That the fur's nose will be mended “when the time came—when it was absolutely necessary” suggests that Miss Brill",
      "makes do with little and puts off even small expenses",
