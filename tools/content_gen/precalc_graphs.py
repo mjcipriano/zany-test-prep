@@ -444,7 +444,7 @@ def pg_exp_log(rng, d):
                + axis_words(xr, yr))
         fig = G.graph("Graph of f", "x", "y", xr, yr, lines=[G.fn("", f, -3, 3, n=40, color="accent", label_at="none")],
                       points=[G.point(x, y, color="accent") for x, y in marks], alt=plain(alt))
-        x0, y0 = rng.choice(marks)
+        x0, y0 = rng.choice([p for p in marks if p[0] != p[1]])       # (1, 1) would be on both graphs
         right = (y0, x0)
         on_inverse = lambda p: abs(f(p[1]) - p[0]) < 1e-9
         cands = [((x1, y1), "That point is on the graph of f itself. The inverse swaps the two coordinates.") for x1, y1 in marks]
