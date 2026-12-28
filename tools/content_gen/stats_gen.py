@@ -22,6 +22,50 @@ def dec(x, places=2):
     return ap_core.dec(x + math.copysign(10.0 ** -(places + 6), x), places).replace("-", "−")
 
 
+def spread(rng, val, wrong, fmt, lo=None, hi=None):
+    """Three wrong answers for a number, chosen so that the right one is as likely to be the smallest
+    option as the largest. ``wrong`` holds (value, note) pairs. Where a side has too few of them, a slip
+    of a factor or of the decimal point fills it now and then. Nothing is offered outside ``lo`` to ``hi``."""
+    right = fmt(val)
+    whole = "." not in right
+    sides, seen = ([], []), {right}
+
+    def add(v, note, top):
+        if (lo is not None and v < lo) or (hi is not None and v > hi) or v == val or fmt(v) in seen:
+            return
+        if lo is None and not (whole and "." not in fmt(v)) and abs(v - val) < 0.02 * abs(val):       # 0.99 beside 1.00 would be a trap, not a mistake
+            return
+        if lo is not None and hi is not None and lo > 0 and fmt(v) in ("0", "1", "0%", "100%"):       # rounds to an end of the range
+            return
+        side = sides[v > val]
+        if len(side) < top:
+            seen.add(fmt(v))
+            side.append((fmt(v), note))
+    for v, note in wrong:
+        add(v, note, 9)
+    own = [k for k in range(4) if k <= len(sides[0]) and 3 - k <= len(sides[1])]
+    n_own = len(sides[0]), len(sides[1])
+    if not own or rng.random() < 0.45:
+        for f, note in ((2, "That is twice the answer: check each step."), (0.5, "That is half the answer: check each step."), (0.1, "That is ten times too small: check the decimal point."),
+                        (1.5, "That is too large: check each step."), (0.75, "That is too small: check each step."), (0.25, "That is a quarter of the answer: check each step."), (3, "That is three times the answer: check each step."), (1.25, "That is a little too large: check the last step.")):
+            v = val * f
+            if not whole or abs(v - round(v)) < 1e-9:
+                add(v, note, 3)
+        if whole:
+            for k in (1, -1, 2, -2, 3, -3):
+                if lo is not None or val + k > 0 or val <= 0:
+                    add(val + k, "That is close, but not what the numbers give: check the last step.", 3)
+        own = [k for k in range(4) if k <= len(sides[0]) and 3 - k <= len(sides[1])]
+    if not own:
+        raise ap_core.Degenerate(f"too few wrong answers for {right}")
+    k = rng.choice(own)
+    out = []
+    for side, want, first in ((sides[0], k, n_own[0]), (sides[1], 3 - k, n_own[1])):        # the family's own come before the fillers
+        mine = side[:first]
+        out += rng.sample(mine, want) if want <= len(mine) else mine + side[first:first + want - len(mine)]
+    return out
+
+
 def nq(rng, prompt, val, wrong, *, places=2, unit="", sub, why, tags=(), stim=None, pre="", prob=False, top=None):
     """Numeric multiple choice with a fixed number of decimal places. With ``prob``, the
     answer is a probability and every option offered lies between 0 and 1. ``top`` is the
@@ -30,38 +74,8 @@ def nq(rng, prompt, val, wrong, *, places=2, unit="", sub, why, tags=(), stim=No
         if pre == "$":
             return f"{'−' if round(v, 2) < 0 else ''}${abs(v):.2f}"
         return f"{pre}{dec(v, places)}{unit}"
-    right, seen, opts = fmt(val), set(), []
-    seen.add(right)
-    spare = [(val * k, "Recheck the set-up and the arithmetic.") for k in (2, 0.5, 1.5, 0.75, 3, 1.25)]
-    spare += [(val + k, "Recheck the set-up and the arithmetic.") for k in (1, -1, 2, 10)]
-    if prob:
-        wrong = [(v, note) for v, note in wrong if 0 < v < 1]
-        spare = [(v, "Recheck the set-up and the arithmetic.") for v in
-                 (val / 2, (1 + val) / 2, val * 0.75, 1 - val, val * 1.25, val * 0.6, (2 + val) / 3) if 0 < v < 1]
-    cands = [c for c in list(wrong) + spare if top is None or c[0] <= top]
-    # Wrong answers fall on both sides of the right one, so left alone it is
-    # rarely the largest or the smallest choice. Now and then, use only the
-    # candidates on one side (never a negative or above-1 value the family did
-    # not supply itself).
-    u = rng.random()
-    if u < 0.24:
-        def fits(v):
-            return (v < val if u < 0.16 else v > val) and not (val > 0 and v <= 0) and not (0 < val < 1 and v >= 1)
-        side, got = [], {right}
-        for v, note in [c for c in cands if fits(c[0])]:
-            if fmt(v) not in got:
-                got.add(fmt(v))
-                side.append((v, note))
-        if len(side) >= 3:
-            cands = side[:3]
-    for v, note in cands:
-        s = fmt(v)
-        if s not in seen:
-            seen.add(s)
-            opts.append((s, note))
-        if len(opts) == 4:
-            break
-    return text(rng, prompt, right, opts, sub=sub, why=why, tags=T + list(tags), stim=stim)
+    lo, hi = (1e-9, 1 - 1e-9) if prob else (None, top)
+    return text(rng, prompt, fmt(val), spread(rng, val, wrong, fmt, lo, hi), sub=sub, why=why, tags=T + list(tags), stim=stim)
 
 
 def pick(rng, items, prompt, *, sub, tags, note, labels=None, stim=None):
@@ -242,8 +256,10 @@ def sz_transform(rng, d):
         ask_sd = rng.random() < 0.5
         return nq(rng, f"A set of scores has mean {mean} and standard deviation {sd}. If {b} points are added to every score, "
                        f"what is the new {'standard deviation' if ask_sd else 'mean'}?", sd if ask_sd else mean + b,
-                  [(sd + b if ask_sd else mean, "Adding a constant shifts the center but not the spread."),
-                   (sd * b if ask_sd else mean * b, "The scores are shifted, not rescaled.")],
+                  ([(sd + b, "Adding a constant shifts the center but not the spread."), (mean + b, "That is the new mean."), (sd * b, "The scores are shifted, not rescaled."), (mean, "That is the old mean."),
+                    (b, "That is the number of points added.")] if ask_sd else
+                   [(mean, "Every score is raised, so the mean rises too."), (mean - b, "The points are added, not taken away."), (mean + sd, f"Add the {b} points, not the standard deviation."), (sd, "That is the standard deviation, which does not change."),
+                    (mean + 2 * b, "Each score is raised once.")]),
                   sub="transformations", tags=["transform"],
                   why=f"Adding {b} moves every score by {b}: the mean becomes {mean + b} and the standard deviation stays {sd}.")
     if d == "medium":
@@ -280,7 +296,7 @@ def sz_percentile(rng, d):
                   why=f"A percentile is the percent of values at or below a value: {upto}/{n} = {pct}%, so Sam's score is at percentile {pct}.")
     p = rng.choice([10, 20, 25, 60, 75, 80, 90])
     if d == "medium":
-        total = n * 10
+        total = rng.choice([200, 300, 400, 500, 600, 800])
         return nq(rng, f"A runner's time is at the {p}th percentile of {total} finishing times. About how many of the times "
                        f"were less than or equal to hers?", total * p / 100,
                   [(total * (100 - p) / 100, "That is about how many times were longer than hers."), (p, f"Take {p}% of the {total} times."),
@@ -288,7 +304,7 @@ def sz_percentile(rng, d):
                   places=0, top=total, sub="percentiles", tags=["percentile"], why=f"{p}% of {total} is {dec(total * p / 100, 0)}.")
     return text(rng, f"On an exam, Lee's score is at the {p}th percentile. Which statement is correct?",
                 f"About {p}% of the scores are at or below Lee's score",
-                [(f"Lee answered about {p}% of the questions correctly", "A percentile compares Lee with other people, not with the total marks."),
+                [(f"Lee answered about {p}% of the questions on the exam correctly", "A percentile compares Lee with other people, not with the total marks."),
                  (f"About {p}% of the scores are above Lee's score", "A percentile gives the percent at or below a score."),
                  (f"Lee's score is about {p}% of the highest score", "A percentile is a position in the distribution, not a share of the top score.")],
                 sub="percentiles", tags=T + ["percentile"], why="A percentile is the percent of the distribution at or below a value.")
@@ -330,17 +346,20 @@ def sn_prob(rng, d):
     base = f"X is normally distributed with mean {mu} and standard deviation {sigma}. "
     if d == "easy":
         return nq(rng, base + f"What is P(X < {dec(x)})? {given}", p,
-                  [(1 - p, "That is the area to the right."), (z, "That is the z-score, not a probability."), (2 * p - 1, "That is the area between −z and z.")],
+                  [(1 - p, "That is the area to the right."), (z, "That is the z-score, not a probability."), (2 * p - 1, "That is the area between −z and z."),
+                   (p - 0.5, "That is the area between the mean and this value. Add the half below the mean."), ((1 + p) / 2, "Read the area straight from the z-score. Nothing is added to it.")],
                   places=4, prob=True, sub="normal_probability", tags=["normal"], why=f"z = ({dec(x)} − {mu})/{sigma} = {dec(z)}, so the probability is {dec(p, 4)}.")
     if d == "medium":
         left = rng.random() < 0.5
         xx = mu - z * sigma if left else x
         return nq(rng, base + f"What is P(X {'<' if left else '>'} {dec(xx)})? {given}", 1 - p,
-                  [(p, "Use the complement, or symmetry."), (z, "That is the z-score."), (2 * (1 - p), "That is both tails.")],
+                  [(p, f"That is the area on the other side of z = {dec(-z if left else z)}."), (z, "That is the z-score, not a probability."), (2 * (1 - p), "That is both tails."),
+                   (p - 0.5, "That is the area between the mean and this value."), (2 * p - 1, "That is the area between −z and z."), ((1 - p) / 2, "The tail is not halved.")],
                   places=4, prob=True, sub="normal_probability", tags=["normal"],
                   why=f"z = {dec(-z if left else z)}. By {'symmetry' if left else 'the complement rule'}, the area is 1 − {dec(p, 4)} = {dec(1 - p, 4)}.")
     return nq(rng, base + f"What is P({dec(mu - z * sigma)} < X < {dec(x)})? {given}", 2 * p - 1,
-              [(p, "Subtract the area in the left tail."), (1 - p, "That is one tail."), (2 * (1 - p), "That is the area outside the interval.")],
+              [(p, "Subtract the area in the left tail."), (1 - p, "That is one tail."), (2 * (1 - p), "That is the area outside the interval."), (p - 0.5, "That is only the half of the interval above the mean."),
+               ((1 + p) / 2, f"Take away both tails, each of area {dec(1 - p, 4)}.")],
               places=4, prob=True, sub="normal_probability", tags=["normal"],
               why=f"The limits are z = ±{dec(z)}. Area between = {dec(p, 4)} − (1 − {dec(p, 4)}) = {dec(2 * p - 1, 4)}.")
 
@@ -356,7 +375,8 @@ def sn_inverse(rng, d):
         return nq(rng, f"A machine fills bags with a mean of {mu} g, and the weights are normally distributed. If {dec(pct, 1)}% "
                        f"of bags weigh less than {dec(x, 2)} g, what is the standard deviation? (The {dec(pct, 1)}th percentile of the "
                        f"standard normal distribution is z = {dec(z, 3)}.)", sigma,
-                  [(abs(x - mu), "Divide the distance from the mean by z."), (sigma * abs(z), "Divide by z, do not multiply.")],
+                  [(abs(x - mu), "That is the distance from the mean. Divide it by z."), (abs(x - mu) * abs(z), "Divide the distance by z, do not multiply."), (abs(x - mu) / (pct / 100), "Divide by the z-score, not by the percentile."),
+                   (abs(x / z), "Take the distance from the mean, not the weight itself."), (abs(x - mu) * 2, "One distance, divided by z, gives the standard deviation.")],
                   places=1, unit=" g", sub="normal_inverse", tags=["normal"],
                   why=f"{dec(x, 2)} = {mu} + ({dec(z, 3)})σ, so σ = {dec(x - mu, 2)}/{dec(z, 3)} ≈ {dec(sigma, 1)} g.")
     return nq(rng, f"Scores are normally distributed with mean {mu} and standard deviation {sigma}. What score is at the "
@@ -404,7 +424,7 @@ def pr_rules(rng, d):
                   places=3, prob=True, sub="probability_rules", tags=["equally_likely"],
                   why=f"All {n} are equally likely to be chosen, and {x} of them are {names[i]}: {x}/{n} = {dec(x / n, 3)}.")
     if d == "medium":
-        a, b, both = rng.choice([0.2, 0.3, 0.4, 0.5]), rng.choice([0.25, 0.35, 0.45, 0.6]), rng.choice([0.05, 0.1, 0.15])
+        a, b, both = rng.choice([(a, b, c) for a in (0.2, 0.3, 0.4, 0.5) for b in (0.25, 0.35, 0.45, 0.6) for c in (0.05, 0.1, 0.15) if a + b - c < 0.99])
         things, one, first, second = rng.choice(_BOTH)
         ans = a + b - both
         return nq(rng, f"One of the {things} is chosen at random. The probability that the {one} {first} is {a}, the probability that the "
@@ -487,7 +507,7 @@ def pr_conditional(rng, d):
     size = f"the counts with “{col}” are {a} for “{r1}” and {c} for “{r2}”"
     return text(rng, f"In which row of the table is a {one} more likely to be in the column “{col}”?", f"“{r1}”, because {rate}",
                 [(f"“{r2}”, because {size}", f"The two rows have different totals, {a + b} and {c + e}. Compare proportions, not counts."),
-                 (f"Neither, because each row has some {one}s in both columns", "The question is whether the proportions differ, and they do."),
+                 (f"Neither, because each of the two rows has some {one}s in the column “{col}” and some in the column “{cols[1][0]}”", "The question is whether the proportions differ, and they do."),
                  (f"“{r1}”, because its row total, {a + b}, is less than {c + e}, the total for “{r2}”", "The row is right, but not for this reason: a small row can have a low proportion too.")],
                 sub="conditional_probability", tags=T + ["association"], stim=stim,
                 why=f"{a}/{a + b} = {dec(p1)} for “{r1}” and {c}/{c + e} = {dec(p2)} for “{r2}”. The proportions differ, so the two variables are associated in these data.")
@@ -530,7 +550,7 @@ def rv_expected(rng, d):
                   [(sum(vals) / 3, "Weight each value by its probability."), (vals[probs.index(max(probs))], "That is the most likely value."),
                    (sum(vals), "Multiply each value by its probability, then add.")], sub="expected_value", tags=["random_variable"], stim=stim,
                   why="E(X) = " + " + ".join(f"{v}({dec(p)})" for v, p in zip(vals, probs)) + f" = {dec(ev)}.")
-    cost = rng.choice([1, 2, 3])
+    cost = rng.choice([c for c in (1, 2, 3) if abs(c - ev) > 0.05])                     # a fair game has nothing to work out
     if d == "medium":
         return nq(rng, f"X is the prize, in dollars, in a game that costs ${cost} to play. What is the expected net gain per play?",
                   ev - cost, [(ev, "Subtract the cost of playing."), (cost - ev, "Net gain is winnings minus cost."), (ev + cost, "Subtract the cost.")],
@@ -762,12 +782,12 @@ def bi_meaning(rng, d):
         if ask_mean:
             return text(rng, lead + "Which statement interprets the mean?", f"Over many sets of {n} {unit}, the average value of X would be close to {dec(mu)}",
                         [(f"In the next set of {n} {unit}, the value of X will be {dec(mu)}", "The mean describes the long run, not one set."),
-                         (f"In half of all sets of {n} {unit}, the value of X is greater than {dec(mu)}", "That describes a median. The mean is the long-run average."),
+                         (f"In about half of all sets of {n} {unit}, the value of X would turn out to be greater than {dec(mu)}", "That describes a median. The mean is the long-run average."),
                          (f"In every set of {n} {unit}, the value of X is at most {dec(mu)}", f"X can be any whole number from 0 to {n}. The mean does not limit it.")],
                         sub="binomial", tags=T + ["binomial", "interpretation"], why=f"The mean, np = {n}({p}) = {dec(mu)}, is the long-run average of X over many sets of {n} {unit}.")
         return text(rng, lead + "Which statement interprets the standard deviation?", f"In sets of {n} {unit}, X typically differs from {dec(mu)} by about {dec(sd, 1)}",
                     [(f"In every set of {n} {unit}, X is within {dec(sd, 1)} of {dec(mu)}", "The standard deviation is a typical distance from the mean, not a limit."),
-                     (f"From one set of {n} {unit} to the next, X changes by {dec(sd, 1)}", "It measures distance from the mean, not from one value to the next."),
+                     (f"From one set of {n} {unit} to the next one, the value of X changes by {dec(sd, 1)}, up or down", "It measures distance from the mean, not from one value to the next."),
                      (f"In {dec(sd, 1)}% of sets of {n} {unit}, X equals {dec(mu)}", "The standard deviation has the units of X. It is not a percent of the sets.")],
                     sub="binomial", tags=T + ["binomial", "interpretation", "sd"], why=f"√(np(1 − p)) = √({dec(mu)}·{q}) ≈ {dec(sd, 1)} is the typical distance of X from its mean, {dec(mu)}.")
     # hard: X in small sets, simulated 200 times
@@ -1086,7 +1106,7 @@ def tp_conclude(rng, d):
                 f"If the null hypothesis were true, results at least as extreme as those observed would occur with probability {pval}",
                 [(f"The probability that the null hypothesis is true is {pval}", "The P-value assumes the null hypothesis; it is not its probability."),
                  (f"The probability that the alternative hypothesis is true is {dec(1 - pval, 3)}", "A P-value is not the probability of a hypothesis."),
-                 (f"The observed result would occur in {dec(pval * 100, 1)}% of all samples, whatever the truth", "It is computed assuming H₀ is true.")],
+                 (f"The observed result, or one more extreme, would occur in {dec(pval * 100, 1)}% of all samples, whether the null hypothesis is true or false", "It is computed assuming that H₀ is true.")],
                 sub="significance_tests", tags=T + ["p_value", "interpretation"],
                 why="A P-value is the probability, computed assuming H₀ is true, of a result at least as extreme as the one observed.")
 
@@ -1144,8 +1164,8 @@ def tp_errors(rng, d):
 
 def p2_interval(rng, d):
     """Two-proportion estimates."""
-    n1, n2 = rng.choice([(100, 100), (200, 200), (400, 400), (150, 250), (500, 500)])
-    p1, p2 = rng.choice([(0.6, 0.5), (0.4, 0.3), (0.5, 0.4), (0.3, 0.2), (0.7, 0.5), (0.45, 0.4)])
+    n1, n2, p1, p2 = rng.choice([(a, b, p, q) for a, b in ((100, 100), (200, 200), (400, 400), (150, 250), (500, 500)) for p, q in ((0.6, 0.5), (0.4, 0.3), (0.5, 0.4), (0.3, 0.2), (0.7, 0.5), (0.45, 0.4))
+                                 if abs(a * p - round(a * p)) < 1e-9 and abs(b * q - round(b * q)) < 1e-9])          # whole numbers of people
     se = math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)
     base = (f"In random samples, {dec(p1 * n1, 0)} of {n1} urban residents and {dec(p2 * n2, 0)} of {n2} rural residents "
             f"favor a policy. ")
@@ -1171,7 +1191,7 @@ def p2_interval(rng, d):
                  "The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher"),
                 [(("The interval is entirely above zero, so there is convincing evidence that the urban proportion is higher" if covers else
                    "Zero is in the interval, so a difference between the groups is not clearly shown"), "Check whether 0 lies between the limits."),
-                 ("The two population proportions are equal", "An interval cannot prove equality."),
+                 ("The two population proportions are equal, because two samples always differ a little by chance", "An interval cannot prove equality."),
                  ("95% of urban residents favor the policy more than rural residents do", "The interval is about the difference in proportions.")],
                 sub="two_proportions", tags=T + ["interval", "interpretation"],
                 why=f"The interval {'contains' if covers else 'does not contain'} 0, the value that would mean no difference.")
@@ -1261,7 +1281,7 @@ def cs_counts(rng, d):
                     why=f"The smallest expected count is {rows[i]} × {cols[j]} ÷ {n} = {dec(low, 1)}. All six are at least 5, "
                         f"so the condition is met, although one observed count is {obs[a][b]}.")
     ctx, rows, cols, n, exp, obs = _cs_draw(rng)
-    i, j = rng.randrange(2), rng.randrange(3)
+    i, j = rng.choice([(i, j) for i in range(2) for j in range(3) if (obs[i][j] - exp[i][j]) ** 2 / exp[i][j] >= 0.1])      # not so small that rounding decides
     cell, e, o = f"{ctx[1][i]}, {ctx[2][j]}", exp[i][j], obs[i][j]
     stim = _cs_stim(ctx, rows, cols, obs, f"{n} {ctx[3]} by {ctx[4]} and {ctx[5]}")
     if d == "easy":
@@ -1311,7 +1331,7 @@ def cs_setup(rng, d):
              f"The distribution of {b} is the same in the two populations")
     wrong = [(f"In the population, {a} and {b} are associated", "That is the alternative; the null hypothesis says there is no association."),
              (f"The mean {b} is the same for every {a}", "The variables are categorical, so there are no means."),
-             ("The six cells of the table have equal expected counts", "Expected counts follow the row and column totals; they need not be equal."),
+             ("In the population, the six cells of the table would all have equal expected counts", "Expected counts follow the row and column totals; they need not be equal."),
              (f"In the sample, the distribution of {b} is the same in each row", "Hypotheses are about populations, not the sample.")]
     return text(rng, design + " Which is the null hypothesis of the chi-square test?", right, wrong,
                 sub="choosing_a_test", tags=["chi_square", "hypotheses"],
@@ -1364,7 +1384,7 @@ def cs_conclude(rng, d):
                         f"association is {'rejected' if reject else 'not rejected'}.")
     return text(rng, lead + "Which is a correct interpretation of the P-value?",
                 f"If {a} and {b} were independent, a statistic of {dec(stat, 1)} or more would occur with probability {dec(p, 3)}",
-                [(f"Given these data, the probability that {a} and {b} are independent in the population is {dec(p, 3)}", "A P-value is computed assuming the null hypothesis; it is not the chance that it is true."),
+                [(f"Given these data, the probability that {a} and {b} are independent is {dec(p, 3)}, and the probability that they are associated is {dec(1 - p, 3)}", "A P-value is computed assuming the null hypothesis; it is not the chance that it is true."),
                  (f"Given these data, the probability that {a} and {b} are associated in the population is {dec(1 - p, 3)}", "A P-value is not the probability of either hypothesis."),
                  (f"A proportion {dec(p, 3)} of the {ctx[3]} in the sample do not fit the pattern of an association", "The P-value describes the statistic, not individuals."),
                  (f"If {a} and {b} were associated, a statistic of {dec(stat, 1)} or less would occur with probability {dec(p, 3)}", "The P-value assumes independence and counts statistics this large or larger.")],
@@ -1817,10 +1837,10 @@ def rg_slope(rng, d):
     far = rng.choice(far)
     return text(rng, f"A least-squares line, {eq}, was fitted to data with {xs} between {lo} and {hi}. Why should it not be used "
                      f"to predict {yname} when {xs} is {far}?",
-                "That value is far outside the data, and the linear pattern may not continue (extrapolation)",
+                "It is far outside the range of the data, where the linear pattern may not continue",
                 [("The residual at that value is known to be too large for the line to be of any use", "There is no observation there, so there is no residual."),
                  ("The slope of the line changes sign outside the range of the data, so the answer is wrong", "The equation has one slope everywhere. The trouble is that the pattern may not hold there."),
-                 ("The correlation is not exactly 1, so the line cannot be used to predict any new value", "Predictions inside the range of the data are reasonable without r = 1.")],
+                 ("The correlation is not exactly 1, so the line predicts nothing", "Predictions inside the range of the data are reasonable without r = 1.")],
                 sub="regression", tags=T + ["extrapolation"], why="Predicting beyond the range of the explanatory variable is extrapolation and is unreliable.")
 
 

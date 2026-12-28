@@ -76,10 +76,10 @@ def estimators(rng, d):
     a, b = dec(top, 0), dec(s1, 0)
     stim = table(f"Estimates of N in 5,000 simulated samples (true N = {N})", ["Estimate", "Mean", "SD"], [["Largest number", a, b], ["Twice the mean, minus 1", str(N), dec(s2, 0)]])
     return say(rng, f"Raffle tickets are numbered from 1 to N, and N is to be estimated from a random sample of {n} tickets. Two estimates are tried in a simulation with N = {N}: the largest number in the sample, and twice the sample mean minus 1. What do the results in the table show?",
-               f"The largest number varies less from sample to sample, but it is biased: it tends to be too low",
+               "The largest number varies less, but it is biased: it tends to be too low",
                [("The largest number is the better estimate in both ways: it varies less, and it is unbiased", f"Its estimates average {a}, below {N}. A sample cannot hold a number above N, so this estimate cannot be too high."),
                 ("Twice the mean, minus 1, is biased, because its estimates vary more from sample to sample", f"Variability is not bias. Its estimates average {N}, the true value, so it is unbiased."),
-                ("Both estimates are unbiased, because the tickets in each sample are chosen at random", f"Random sampling does not make every statistic unbiased: the largest number averages {a}, not {N}.")],
+                ("Both estimates are unbiased, because tickets are chosen at random", f"Random sampling does not make every statistic unbiased: the largest number averages {a}, not {N}.")],
                f"Bias is about the mean of the estimates: {a} for the largest number and {N} for the other. Variability is about their standard deviation: {b} against {dec(s2, 0)}.", stim, sub=sub, tags=tags + ["variability"], est=110)
 
 
@@ -246,7 +246,7 @@ def tail_p(rng, d):
         sign = "<" if z > 0 else ">"
         ans, where = up, f"to the {'left' if z > 0 else 'right'} of z = {dec(z)}, the direction of Hₐ"
     notes = [(tail, "That is the area in one tail" + (". Hₐ has two directions, so double it." if d == "medium" else f" beyond z = {dec(z)}, away from the direction of Hₐ.")), (round(2 * tail, 4), "That doubles the tail. Hₐ has only one direction."),
-             (up, f"That is the area on the other side of z = {dec(z)}."), (round(tail / 2, 4), "The area is not halved."), (round(up - 0.5, 4), f"That is the area between 0 and {dec(a)}."), (round(1 - 2 * tail, 4), f"That is the area between −{dec(a)} and {dec(a)}."), (0.05, "That is a common significance level, not a P-value from these data.")]
+             (up, f"That is the area on the other side of z = {dec(z)}."), (round(tail / 2, 4), "The area is not halved."), (round(1 - tail / 2, 4), "The tail is not halved before it is taken from 1."), (round(up - 0.5, 4), f"That is the area between 0 and {dec(a)}."), (round(1 - 2 * tail, 4), f"That is the area between −{dec(a)} and {dec(a)}."), (0.05, "That is a common significance level, not a P-value from these data.")]
     end = {"easy": "", "medium": "", "hard": " The sample points away from Hₐ, so the P-value is large."}[d]
     return num(rng, f"A z test of H₀: p = {p0} against Hₐ: p {sign} {p0} is carried out, where p is the proportion of all {who} who {do}. The test statistic is z = {dec(z)}. What is the P-value? (P(Z < {dec(a)}) = {dec(up, 4)})", ans, notes,
                f"The P-value is the area {where}: {dec(ans, 4)}.{end}", fmt=lambda v: dec(v, 4), lo=0.0001, hi=0.9999, sub="significance_tests", tags=["p_value"], est=90)
@@ -364,7 +364,7 @@ def diff_prop_meaning(rng, d):
     inside = claim > lo
     center = (lo + hi) / 2
     return grid(rng, f"From independent random samples, a {level}% confidence interval for the difference in the proportions who {do} ({a} minus {b}) is {f(lo)} to {f(hi)}. A writer claims that the proportion is more than {f(claim)} higher among {a}. Does the interval give convincing evidence for the claim?", ["Yes", "No"],
-                [f"some values in the interval are {f(claim)} or less" if inside else f"every value in the interval is greater than {f(claim)}", f"the difference between the samples is {f(center)}, " + ("more" if center > claim else "less") + f" than {f(claim)}"], ("No" if inside else "Yes", f"some values in the interval are {f(claim)} or less" if inside else f"every value in the interval is greater than {f(claim)}"),
+                [(r1 := f"some of the plausible values in the interval are {f(claim)} or less" if inside else f"every plausible value in the interval is greater than {f(claim)}"), f"the difference between the samples is {f(center)}, " + ("more" if center > claim else "less") + f" than {f(claim)}"], ("No" if inside else "Yes", r1),
                 lambda v, r: ((f"Values such as {f(lo)} are plausible, so the claim is not established." if inside else f"Even the lowest plausible value, {f(lo)}, is greater than {f(claim)}, so the claim is supported.") if "in the interval" in r else "The difference between two samples does not allow for chance. The whole interval has to agree with the claim."),
                 f"The claim is supported only if the whole interval lies above {f(claim)}. It runs from {f(lo)} to {f(hi)}.", sub=sub, tags=tags + ["claim"], est=100)
 
@@ -428,7 +428,7 @@ def two_prop_conclude(rng, d):
     if d == "medium":
         diff = dec(x1 / n1 - x2 / n2, 3)
         return say(rng, lead + f"The difference in sample proportions is {diff}. A test of H₀: p₁ = p₂ against Hₐ: p₁ > p₂, where p₁ is for {a}, gives a P-value of {P(pv)}. Which is a correct interpretation of the P-value?", f"If the two population proportions were equal, the probability of a sample difference of {diff} or more would be {P(pv)}",
-                   [(f"The probability that the two population proportions are equal is {P(pv)}, given the two samples", "The P-value is worked out by supposing that they are equal. It is not the probability that they are."), (f"If the first population proportion were {diff} greater, the probability of these samples would be {P(pv)}", "The P-value supposes H₀: no difference between the populations."), (f"If the samples were taken again, the probability of a difference other than {diff} would be {P(pv)}", "It is the probability of a difference at least this large, if H₀ is true.")],
+                   [(f"Given these samples, the probability that the two population proportions are equal is {P(pv)}, and the probability that the first is greater is {dec(1 - pv, 3)}", "The P-value is worked out by supposing that they are equal. It is not the probability that they are."), (f"If the first population proportion were {diff} greater, the probability of these samples would be {P(pv)}", "The P-value supposes H₀: no difference between the populations."), (f"If the samples were taken again, the probability of a difference other than {diff} would be {P(pv)}", "It is the probability of a difference at least this large, if H₀ is true.")],
                    f"The P-value supposes that H₀ is true, so that p₁ = p₂. It is the probability of a difference at least as large as the one observed, {diff}.", sub=sub, tags=["test", "p_value"], est=90)
     units, new, old, good = rng.choice(TRIALS2)
     n = rng.choice([150, 200, 250])
@@ -570,7 +570,7 @@ def mean_interval_meaning(rng, d):
         h = rng.choice([0.6, 0.8, 1.2]) if hi_ < 40 else rng.choice([3.2, 4.4])
         a, b = fixed(m - h, 1), fixed(m + h, 1)
         return say(rng, f"From a random sample, a {level}% confidence interval for the mean {what} of the {pop} is {a} to {b} {unit}. Which is a correct interpretation?", f"We are {level}% confident that the mean {what} of all the {pop} is between {a} and {b} {unit}",
-                   [(f"{level}% of all the {pop} have a {what} between {a} and {b} {unit}", "The interval is about the mean, not about single values. Single values are far more spread out."), (f"We are {level}% confident that the mean {what} in the sample is between {a} and {b} {unit}", "The sample mean is known: it is the center of the interval."), (f"{level}% of all random samples of this size have a mean {what} between {a} and {b} {unit}", "Other samples give other intervals. The level says how many of those contain the population mean.")],
+                   [(f"{level}% of all the {pop} have a {what} between {a} and {b} {unit}", "The interval is about the mean, not about single values. Single values are far more spread out."), (f"We are {level}% confident that the mean {what} in this one random sample of the {pop} is between {a} and {b} {unit}", "The sample mean is known: it is the center of the interval."), (f"{level}% of all random samples of this size would have a mean {what} that lies between {a} and {b} {unit}", "Other samples give other intervals. The level says how many of those contain the population mean.")],
                    "The interval estimates the population mean. The confidence is in the method that produced it.", sub=sub, tags=tags)
     scene, order, what, unit, shows, _ = rng.choice(MATCHED)
     n = rng.choice([12, 16, 20, 25, 36])
@@ -700,7 +700,7 @@ def diff_mean_dist(rng, d):
         r1 = "both populations are approximately normal" if norm else f"both samples have at least 30 {a.split()[0]}" if ok else f"one of the samples has only {min(n1, n2)} values, and its population is skewed"
         if a.split()[0] != b.split()[0]:
             r1 = r1.replace(a.split()[0], "values")
-        r2 = f"the two samples together have {n1 + n2} values"
+        r2 = f"the two samples together have {n1 + n2} values, which is far more than 30"
         return grid(rng, f"The mean {what} of random samples of {n1} {a} and {n2} {b} is to be compared. {shape}. Is the sampling distribution of the difference in sample means approximately normal?", ["Yes", "No"] if ok else ["Yes", "Not necessarily"], [r1, r2], ("Yes" if ok else "Not necessarily", r1),
                     lambda v, r: ("That is the right thing to look at, and it leads to the other answer." if r == r1 else "The total does not decide it. Each sample must be large, at least 30, or come from a normal population."),
                     ("Normal populations give a normal sampling distribution for samples of any size." if norm else "With at least 30 values in each sample, the difference in means is approximately normal, although the populations are skewed." if ok else f"Skewed populations need at least 30 values in each sample. Here one has {min(n1, n2)}."), sub=sub, tags=tags + ["conditions"], est=90)
@@ -777,7 +777,7 @@ def diff_mean_meaning(rng, d):
     if c >= hi - 0.4 or abs(c - lo) < 0.15 or abs((lo + hi) / 2 - c) < 0.15:
         raise Degenerate
     inside = c > lo
-    r1 = f"the interval includes values of {c} or less" if inside else f"every value in the interval is greater than {c}"
+    r1 = f"some of the plausible values in the interval are {c} or less" if inside else f"every plausible value in the interval is greater than {c}"
     r2 = f"the difference between the sample means is {D2((lo + hi) / 2)}, {'more' if (lo + hi) / 2 > c else 'less'} than {c}"
     return grid(rng, head(lo, hi) + f"A report claims that the mean for {a} is more than {c} {unit if c > 1 else unit[:-1]} greater. Does the interval give convincing evidence for the claim?", ["Yes", "No"], [r1, r2], ("No" if inside else "Yes", r1),
                 lambda v, r: ((f"The interval starts at {fixed(lo, 1)}, so a difference of {c} is still plausible." if inside else f"The lowest plausible value, {fixed(lo, 1)}, is already greater than {c}.") if r == r1 else "The difference between two samples does not allow for chance. The whole interval has to agree with the claim."),
@@ -853,7 +853,7 @@ def two_mean_conclude(rng, d):
     diff = m1 - m2
     if d == "medium":
         return say(rng, lead + test + f"gives a P-value of {P(pv)}. Which is a correct interpretation of the P-value?", f"If the two population means were equal, sample means that differ by {diff} {unit} or more in this direction would occur with probability {P(pv)}",
-                   [(f"Given these samples, the probability that the two population means are equal is {P(pv)}, and otherwise the first is greater", "The P-value supposes that the means are equal. It is not the probability that they are."), (f"If the first population mean were {diff} {unit} greater, sample means like these would occur with probability {P(pv)}", "The P-value supposes H₀: no difference between the population means."), (f"In a proportion {P(pv)} of all pairs of samples, the first sample mean is greater than the second", "The P-value is about differences at least as large as this one, if H₀ is true.")],
+                   [(f"Given these samples, the probability that the two population means are equal is {P(pv)}, and the probability that the first is greater is {dec(1 - pv, 3)}", "The P-value supposes that the means are equal. It is not the probability that they are."), (f"If the first population mean were {diff} {unit} greater, sample means like these would occur with probability {P(pv)}", "The P-value supposes H₀: no difference between the population means."), (f"In a proportion {P(pv)} of all pairs of samples, the first sample mean is greater than the second", "The P-value is about differences at least as large as this one, if H₀ is true.")],
                    f"The P-value supposes that H₀ is true, so that μ₁ = μ₂. It is the probability of a difference in sample means of at least {diff} {unit} in the direction of Hₐ.", sub=sub, tags=["test", "p_value"], est=100)
     crit = {17: 1.740, 19: 1.729, 29: 1.699, 31: 1.696, 35: 1.690, 49: 1.677}[min(n1, n2) - 1]
     if abs(t - crit) < 0.2:

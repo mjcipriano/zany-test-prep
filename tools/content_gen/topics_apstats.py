@@ -16,7 +16,7 @@ from fractions import Fraction as F
 from . import figures as G
 from .ap_core import Degenerate, table
 from .ap_data import ask, both_ways
-from .stats_gen import dec
+from .stats_gen import dec, spread
 from .util import count as many
 
 TAG = "by-topic"
@@ -24,6 +24,8 @@ TAG = "by-topic"
 
 def say(rng, prompt, right, wrong, why, stim=None, *, sub, tags=(), est=75):
     """A question whose options are words."""
+    if stim and stim["type"] == "figure":                  # the duplicate check counts any other minus sign as six characters
+        stim["figure"]["alt"] = stim["figure"]["alt"].replace("−", "-")
     return ask(rng, prompt, right, wrong, why, stim, rank=False, tag=TAG, sub=sub, tags=["statistics", *tags], est=est,
                qtype="multiple_choice" if stim is None else "data_interpretation")
 
@@ -32,17 +34,7 @@ def num(rng, prompt, value, wrong, why, stim=None, *, fmt=None, sub, tags=(), lo
     """A question whose answer is a number. ``wrong`` holds (value, note) pairs; those outside ``lo`` to
     ``hi`` are left out, and three are taken so that the answer is as likely to be the least as the greatest."""
     fmt = fmt or (lambda v: dec(float(v)))
-    right, below, above, seen = fmt(value), [], [], {fmt(value)}
-    for v, note in wrong:
-        if (lo is not None and v < lo) or (hi is not None and v > hi) or fmt(v) in seen:
-            continue
-        seen.add(fmt(v))
-        (below if v < value else above).append((fmt(v), note))
-    ways = [k for k in range(4) if k <= len(below) and 3 - k <= len(above)]
-    if not ways:
-        raise Degenerate(prompt)
-    k = rng.choice(ways)
-    return say(rng, prompt, right, rng.sample(below, k) + rng.sample(above, 3 - k), why, stim, sub=sub, tags=tags, est=est)
+    return say(rng, prompt, fmt(value), spread(rng, value, wrong, fmt, lo, hi), why, stim, sub=sub, tags=tags, est=est)
 
 
 def grid(rng, prompt, verdicts, reasons, right, note, why, stim=None, **kw):
@@ -451,13 +443,13 @@ def describe_dots(rng, d):
         hi = min(v for v in vals if v > 10)
         return say(rng, lead + "Which description says the most about the distribution?", f"There are two clusters, one around {a} and one around {b}, with a gap from {lo} to {hi}",
                    [(f"The mean is about {dec(float(mean), 0)}, so a typical value is about {dec(float(mean), 0)}", f"No value lies near {dec(float(mean), 0)}. With two clusters, one number for the center hides the shape."),
-                    (f"The values run from {vals[0]} to {vals[-1]}, so they are spread evenly over that range", "The range is right, but the values are not spread evenly: there is a wide gap in the middle."),
+                    (f"The values run from {vals[0]} to {vals[-1]}, so they are spread about evenly over the whole of that range", "The range is right, but the values are not spread evenly: there is a wide gap in the middle."),
                     (f"There is one peak around {a}, and the values around {b} are outliers", f"About half of the values are around {b}. A cluster that size is not a set of outliers.")],
                    "A description covers shape, center, variability and unusual features. Here the two clusters and the gap between them are what stands out.", G.stimulus(fig), sub=sub, tags=tags + ["clusters"], est=90)
     far = facts[0]
     side = kind
     return grid(rng, lead + "Which measures of center and variability describe a typical value and the spread best?", ["The median and the interquartile range", "The mean and the standard deviation"],
-                [f"the distribution is skewed to the {side}, with an unusual value at {far}", "the distribution is roughly symmetric, with no unusual values"], ("The median and the interquartile range", f"the distribution is skewed to the {side}, with an unusual value at {far}"),
+                [f"the distribution is skewed to the {side}, with an unusual value at {far}", "the distribution is roughly symmetric, with no gaps and no unusual values on either side"], ("The median and the interquartile range", f"the distribution is skewed to the {side}, with an unusual value at {far}"),
                 lambda v, r: (f"The description fits, but the mean and the standard deviation are pulled by the value at {far}." if "skewed" in r else f"The measures are right for these data, but the distribution is not symmetric: look at the value at {far}." if "median" in v else f"The distribution is not symmetric: the value at {far} makes one tail long, and it pulls the mean and the standard deviation."),
                 f"The long tail and the value at {far} pull the mean and the standard deviation. The median and the IQR are resistant.", G.stimulus(fig), sub=sub, tags=tags + ["resistant"], est=90)
 
@@ -483,11 +475,12 @@ def two_outlier_rules(rng, d):
     f1, f2 = q1 - 1.5 * iqr, q3 + 1.5 * iqr
     l1, l2 = m - 2 * s, m + 2 * s
     x = rng.choice([rng.randint(m + s, m + 4 * s), rng.randint(max(1, m - 4 * s), m - s)])
+    want = rng.choice([(True, True), (True, False), (False, True), (False, False)])       # each rule and each verdict as often
+    if (x < f1 or x > f2, x < l1 or x > l2) != want:
+        raise Degenerate
     if min(abs(x - t) for t in (f1, f2, l1, l2)) < 1 or iqr < 4 or s < 0.55 * iqr:            # an SD that fits the quartiles
         raise Degenerate
-    a, b = x < f1 or x > f2, x < l1 or x > l2
-    if not a and not b and rng.random() < 0.5:
-        raise Degenerate
+    a, b = want
     O = {(True, True): "By both rules", (True, False): "By the 1.5 × IQR rule only", (False, True): "By the 2 standard deviation rule only", (False, False): "By neither rule"}
     fact = f"1.5 × IQR: the fences are {dec(f1)} and {dec(f2)}, and {x} is {'outside' if a else 'inside'} them. 2 standard deviations: the limits are {l1} and {l2}, and {x} is {'outside' if b else 'inside'} them."
     return say(rng, f"The table summarizes the {what}. One of the values is {x}. By which rule is it an outlier: more than 1.5 × IQR beyond a quartile, or more than 2 standard deviations from the mean?", O[a, b],
@@ -1080,11 +1073,11 @@ def randomization(rng, d):
     sub, tags = "sampling_distributions", ["randomization_distribution"]
     if d == "easy":
         if rng.random() < 0.5:
-            return say(rng, lead + "What does one dot stand for?", "The difference in means after one random reassignment of the results to the two groups",
+            return say(rng, lead + "What does one dot stand for?", "The difference in means after one random reassignment",
                        [(f"The result of one of the {2 * m} {who}", f"Each dot is a difference of two means, worked out from all {2 * m} results."), (f"The difference between two {who}, one from each group", "Each dot uses all the results, not only two of them."), (f"The difference in means in one new experiment with {2 * m} other {who}", "No new data are collected. The same results are dealt out again.")],
                        f"The computer deals the {2 * m} results out again {runs} times. Each deal gives one difference in means, and one dot.", G.stimulus(fig), sub=sub, tags=tags)
         return say(rng, lead + "Why is the dot plot centered near 0?", "The groups are made by chance alone, so neither group is favored",
-                   [(f"The experiment showed that {new} has no effect", f"The experiment gave a difference of {x}. The plot shows what chance alone would give."), ("Every difference is measured from the mean of the first group", "Each dot is one group's mean minus the other's."), (f"A computer can only give results that average 0", "The center is 0 because the results are dealt out at random to both groups.")],
+                   [(f"The experiment showed that {new} has no effect", f"The experiment gave a difference of {x}. The plot shows what chance alone would give."), (f"Every difference is measured from the mean of the group with {old}", "Each dot is one group's mean minus the other's."), ("A computer that deals results out at random can only give an average of 0, whatever the results are", "The center is 0 because the results are dealt out at random to both groups.")],
                    "Random reassignment treats both groups alike. Positive and negative differences are equally likely, so they center at 0.", G.stimulus(fig), sub=sub, tags=tags)
     est = F(up, runs)
     if d == "medium":
