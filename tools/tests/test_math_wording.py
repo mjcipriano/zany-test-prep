@@ -23,7 +23,8 @@ def draws(fn, tier, n=300, options=4):
     util.set_option_count(options)
     try:
         rng = random.Random(zlib.crc32(f"{fn.__name__}/{tier}/{options}".encode()))
-        return [registry.run_family(fn, rng, tier) for _ in range(n)]
+        bodies = [registry.run_family(fn, rng, tier) for _ in range(n)]
+        return [{**b, "prompt": helpers.plain_numbers(b["prompt"])} for b in bodies]
     finally:
         util.set_option_count(4)
 

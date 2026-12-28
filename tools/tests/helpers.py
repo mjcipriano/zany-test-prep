@@ -94,6 +94,11 @@ def shape(text: str) -> str:
     return s
 
 
+def plain_numbers(text: str) -> str:
+    """A prompt without the commas of its long numbers, for tests that read them: '$1,250' -> '$1250'."""
+    return re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
+
+
 def sample_family(fn, difficulty: str, n: int, seed: int = 1) -> list[dict]:
     """Generate ``n`` bodies from one family with a fixed seed (family-tagged)."""
     rng = random.Random(seed)

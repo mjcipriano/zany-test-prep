@@ -4986,7 +4986,8 @@ def tr_find_side(rng, d):
     other = [r for r in ("sin", "cos", "tan") if r not in (given, want)][0]
     ds = [(vals[given], f"That is {given} θ again."),
           (vals[other], f"That is {other} θ."),
-          (f"{val.split('/')[1]}/{val.split('/')[0]}", f"This is {want} θ upside down.")]
+          (f"{val.split('/')[1]}/{val.split('/')[0]}", f"This is {want} θ upside down."),
+          ("/".join(reversed(vals[given].split("/"))), f"This is {given} θ upside down.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="sohcahtoa", explanation=expl,
                        tags=["trigonometry"], fmt=str, est=95, verify=f"{want}={val}")
 
@@ -5023,13 +5024,14 @@ def tr_complementary(rng, d):
         adj, opp, hyp, fig = _trig_setup(rng)
         g = math.gcd(adj, opp)
         adj, opp, hyp = adj // g, opp // g, hyp // g
-        prompt = rng.choice([f"In a right triangle with acute angles A and B, sin A = {opp}/{hyp}. What is the value of cos B?",
-                             f"Angles A and B are the acute angles of a right triangle. If sin A = {opp}/{hyp}, what is cos B?",
-                             f"In right triangle ABC with right angle at C, sin A = {opp}/{hyp}. What is the value of cos B?"])
+        given, asked, tans = rng.choice([("sin", "cos", ("A", "B")), ("cos", "sin", ("B", "A"))])     # opp/hyp is the ratio given
+        prompt = rng.choice([f"In a right triangle with acute angles A and B, {given} A = {opp}/{hyp}. What is the value of {asked} B?",
+                             f"Angles A and B are the acute angles of a right triangle. If {given} A = {opp}/{hyp}, what is {asked} B?",
+                             f"In right triangle ABC with right angle at C, {given} A = {opp}/{hyp}. What is the value of {asked} B?"])
         val = f"{opp}/{hyp}"
-        expl = f"A and B are complementary, so cos B = sin A = {val}."
-        ds = [(f"{adj}/{hyp}", "That is cos A, not cos B."), (f"{opp}/{adj}", "That is tan A."),
-              (f"{hyp}/{opp}", "That is the reciprocal of sin A."), (f"{adj}/{opp}", "That is tan B.")]
+        expl = f"A and B are complementary, so {asked} B = {given} A = {val}."
+        ds = [(f"{adj}/{hyp}", f"That is {asked} A, not {asked} B."), (f"{opp}/{adj}", f"That is tan {tans[0]}."),
+              (f"{hyp}/{opp}", f"That is the reciprocal of {given} A."), (f"{adj}/{opp}", f"That is tan {tans[1]}.")]
         return _numeric_mc(rng, prompt, val, ds, subskill="sohcahtoa", explanation=expl,
                            tags=["trigonometry", "complementary"], fmt=str, est=90, verify=f"cosB={val}")
     return _numeric_mc(rng, prompt, val, ds, subskill="sohcahtoa", explanation=expl,
