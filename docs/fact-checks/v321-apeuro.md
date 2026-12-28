@@ -5,8 +5,8 @@ Gutenberg file, cut by script. "S:" is the summary of a web search only: the pag
 
 ## The course description
 
-*AP European History Course and Exam Description, effective Fall 2026* (V.1), the PDF on apcentral.collegeboard.org, read page by page for
-units 1 to 9: 88 topics, listed in `content/coverage/apeuro.json`. "Contextualizing", "Causation", "Comparison" and "Continuity" topics repeat the
+*AP European History Course and Exam Description, effective Fall 2026* (V.1), the PDF on apcentral.collegeboard.org, its topic pages
+for units 1 to 9: 88 topics, listed in `content/coverage/apeuro.json`. "Contextualizing", "Causation", "Comparison" and "Continuity" topics repeat the
 key concepts of their unit, and their lists name pieces that ask for context or causes across the unit.
 
 ## Texts (`tools/content_gen/topics_apeuro.py`)
@@ -52,7 +52,7 @@ compared in `tools/tests/test_topics_apeuro.py`.
 |---|---|---|---|
 | slump-table | Change 1929 to 1932: output −23, −24, −41; trade −60, −54, −61; unemployment +129, +214, +232 | W: Great Depression, table from Blum, Cameron and Barnes, 1970 | confirmed |
 | drina-towns | Višegrad 63.55 to 9.78, Foča 51.32 to 6.94, Zvornik 59.17 to 33.73, Prijedor 43.85 to 32.48, by district | W: each town, table of ethnic composition | confirmed; whole country 43.48 to 50.11, W: Demographics of Bosnia and Herzegovina |
-| women-commons | 19 (1979), 60 (1992), 120 (1997, 101 of them Labour), 263 (2024) | W: Women in the House of Commons; W: 1997 United Kingdom general election; S: for 1979 | confirmed; the size of the House in 1979 and 1992 is from general knowledge |
+| women-commons | 19 (1979), 60 (1992), 120 (1997, 101 of them Labour), 263 (2024) | W: Women in the House of Commons; W: 1997 United Kingdom general election; S: for 1979 | confirmed; the size of the House, 635 and 651, on the pages of the elections of 1979 and 1992 |
 | greens-votes | 1.5, 5.6, 8.3, 5.1, 7.3 and 6.7 percent; 0, 27, 42, 8, 49 and 47 seats | W: the page of each election | confirmed; 1990 adds the two green lists |
 
 A table of ships sent to Asia by seven countries (Maddison) and one of captives by century (SlaveVoyages) were planned and dropped: no page that
@@ -104,8 +104,8 @@ opened gives the figures.
 
 990 notes, one for each written wrong answer, took the place of three stock sentences. The rows themselves (dates, descriptions, causes, effects)
 stand on `dec16-euro.md`. Of the 280 notes that give a year or a number, 193 were matched by script with the article on their subject (the year
-beside the name), and the other 87 were read against the nearest passage: about half were confirmed there and the rest are common dates that the articles
-opened do not give. **The notes without a date rest on general knowledge**, so the log enters the rows with the basis `memory` although the rows are sourced.
+beside the name), and the other 87 were read against the nearest passage: by eye, about half were confirmed there; the rest are common dates that the articles
+opened do not give, and nobody has confirmed them. **The notes without a date rest on general knowledge**, so the log enters the rows with the basis `memory` although the rows are sourced.
 
 ## Further pages opened for the new sets
 
