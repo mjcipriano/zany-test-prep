@@ -75,7 +75,7 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/psych` | AP Psychology | working: 496 reviews logged, 97 topics listed |
 | `v321/hug` | AP Human Geography | working: 0 reviews logged, 90 topics listed |
 | `v321/ush` | AP U.S. History | working: 309 reviews logged, 105 topics listed |
-| `v321/world` | AP World History | working: 0 reviews logged, 71 topics listed |
+| `v321/world` | AP World History | merged; the helper is looking up the facts of 148 rows whose notes rest on memory; 53 new sets wait for a blind reader |
 | `v321/euro` | AP European History | working: 0 reviews logged, 88 topics listed |
 | `v321/lang` | AP English Language | finished and merged |
 | `v321/lit` | AP English Literature | finished and merged |
