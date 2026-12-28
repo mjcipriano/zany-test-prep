@@ -54,7 +54,7 @@ def _seg(at_zero, slope, x_max, y_max):
     if slope:
         xs += [(0 - at_zero) / slope, (y_max - at_zero) / slope]
     inside = sorted({round(x, 6) for x in xs if 0 <= x <= x_max and -1e-9 <= at_zero + slope * x <= y_max + 1e-9})
-    return [(inside[0], at_zero + slope * inside[0]), (inside[-1], at_zero + slope * inside[-1])]
+    return [(x, round(at_zero + slope * x, 5) + 0.0) for x in (inside[0], inside[-1])]      # no 1e-07 in the description
 
 
 # The notes ap_core gives an option that by_rank had to add, and what is worth keeping of each.
@@ -72,7 +72,7 @@ def worked(picks, why):
     return out
 
 
-def _ask(rng, stim, prompt, right, wrong, *, sub, why, tags=(), redo=False):
+def _ask(rng, stim, prompt, right, wrong, *, sub, why, tags=(), redo=True):
     seen, opts = {right}, []
     for w, note in wrong:
         if w not in seen:

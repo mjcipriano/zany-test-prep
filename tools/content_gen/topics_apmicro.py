@@ -818,7 +818,7 @@ def cheating(rng, d):
         return pick(rng, f"{told}They have agreed that both will keep the price high. How much more would {a} earn each month by secretly cutting its price, if {b} keeps its word?", tempt - good, k,
                     [(tempt, f"That is {a}'s whole profit when it cheats. Subtract what it earns by keeping the agreement."), (good - low, "That is what each loses when both cut the price."), (good, "That is what it earns by keeping the agreement."), (good - sucker, f"That is what {b} would lose."), (tempt - low, f"That compares cheating with both cutting the price. {b} still keeps its price high."),
                      (tempt - sucker, "That is the gap between the two firms' profits when one cheats."), (low - sucker, f"That is what {a} would gain from cutting its price if {b} cut too."), ((tempt - good) * 2, f"Compare ${tempt} with ${good}."), ((tempt - good) / 2, f"Compare ${tempt} with ${good}.")],
-                    f"While {b} keeps its price high, {a} earns ${tempt},000 by cutting and ${good},000 by keeping: {tempt} − {good} = {tempt - good}.", stim)
+                    f"While {b} keeps its price high, {a} earns ${tempt},000 by cutting and ${good},000 by keeping: {tempt} − {good} = {tempt - good}, or {k(tempt - good)}.", stim)
     if d == "medium":
         say = lambda p, q, x, y: f"{a}: {p}; {b}: {q}, for " + (f"{k(x)} each" if x == y else f"{k(x)} and {k(y)}")
         return ask(rng, f"{told}They cannot make an agreement that anyone would enforce, and each chooses without knowing the other's choice. What is the likely outcome?", say("Drop", "Drop", low, low),

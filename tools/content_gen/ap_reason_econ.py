@@ -211,7 +211,7 @@ def labor_schedule(rng, d):
     stim = table("Workers and output per day", ["Workers", "Output"], list(enumerate(out)))
     if d == "easy":
         n = rng.randint(2, 6)
-        return ask(rng, f"What is the marginal product of worker {n}?", gains[n - 1], [(out[n], f"That is the total output of {n} workers."), (gains[n - 2], f"That is what worker {n - 1} adds."), (out[n - 1], f"That is the output of the first {n - 1}, without worker {n}.")] +
+        return tell(rng, f"What is the marginal product of worker {n}?", gains[n - 1], [(out[n], f"That is the total output of {n} workers."), (gains[n - 2], f"That is what worker {n - 1} adds."), (out[n - 1], f"That is the output of the first {n - 1}, without worker {n}.")] +
                    [(gains[k - 1], f"That is what worker {k} adds.") for k in rng.sample([k for k in range(1, 7) if k not in (n, n - 1)], 4)],
                    f"Output goes from {out[n - 1]} to {out[n]}: a gain of {gains[n - 1]}.", stim)
     if d == "medium":
@@ -263,7 +263,7 @@ def cost_schedule(rng, d):
     stim = table("Output and total cost per hour", ["Output", "Total cost ($)"], list(enumerate(tc)))
     n = rng.randint(2, 6)
     if d == "easy":
-        return ask(rng, f"What is the marginal cost of unit {n}?", f"${mc[n - 1]}", [(f"${tc[n]}", f"That is the total cost of {n} units."), (f"${mc[n - 2]}", f"That is the marginal cost of unit {n - 1}."), (f"${tc[n] - fixed}", f"That is the variable cost of {n} units in all.")] +
+        return tell(rng, f"What is the marginal cost of unit {n}?", f"${mc[n - 1]}", [(f"${tc[n]}", f"That is the total cost of {n} units."), (f"${mc[n - 2]}", f"That is the marginal cost of unit {n - 1}."), (f"${tc[n] - fixed}", f"That is the variable cost of {n} units in all.")] +
                    [(f"${v}", f"That is the marginal cost of unit {k}.") for k, v in rng.sample([(k + 1, v) for k, v in enumerate(mc) if k + 1 not in (n, n - 1) and v not in (mc[n - 1], mc[n - 2])], 3)],
                    f"Total cost goes from ${tc[n - 1]} to ${tc[n]}.", stim)
     if d == "medium":
@@ -271,7 +271,7 @@ def cost_schedule(rng, d):
         money = lambda v: f"${v:.2f}"
         kind = rng.choice(["total", "variable", "fixed"])
         val = {"total": tc[q] / q, "variable": (tc[q] - fixed) / q, "fixed": fixed / q}
-        return ask(rng, f"What is the average {kind} cost of {q} units?", money(val[kind]), [(money(v), f"That is the average {k} cost.") for k, v in val.items() if k != kind] + [(money(mc[q - 1]), f"That is the marginal cost of unit {q}."), (money(tc[q]), "Divide by the number of units.")],
+        return tell(rng, f"What is the average {kind} cost of {q} units?", money(val[kind]), [(money(v), f"That is the average {k} cost.") for k, v in val.items() if k != kind] + [(money(mc[q - 1]), f"That is the marginal cost of unit {q}."), (money(tc[q]), "Divide by the number of units.")],
                    f"With no output the cost is ${fixed}, which is fixed. " + {"total": f"${tc[q]} ÷ {q}", "variable": f"(${tc[q]} − ${fixed}) ÷ {q}", "fixed": f"${fixed} ÷ {q}"}[kind] + f" = {money(val[kind])}.", stim)
     k = rng.randint(3, 5)
     p = rng.randint(mc[k - 1] + 1, mc[k] - 1) if mc[k] - mc[k - 1] > 2 else None
@@ -292,7 +292,7 @@ def demand_schedule(rng, d):
     stim = table("Demand for a monopolist's product", ["Quantity", "Price ($)"], [[i + 1, p] for i, p in enumerate(P)])
     n = rng.randint(2, 5)
     if d == "easy":
-        return ask(rng, f"What is the monopolist's total revenue if it sells {n} units at one price?", f"${TR[n - 1]}", [(f"${sum(P[:n])}", "Every unit sells at the same price."), (f"${P[n - 1]}", "That is the price of one unit."), (f"${MR[n - 1]}".replace("$-", "−$"), f"That is what unit {n} adds to revenue."), (f"${TR[n]}", f"That is the revenue from {n + 1} units."), (f"${TR[n - 2]}", f"That is the revenue from {n - 1} unit{'s' if n > 2 else ''}.")], f"{n} × ${P[n - 1]} = ${TR[n - 1]}.", stim)
+        return tell(rng, f"What is the monopolist's total revenue if it sells {n} units at one price?", f"${TR[n - 1]}", [(f"${sum(P[:n])}", "Every unit sells at the same price."), (f"${P[n - 1]}", "That is the price of one unit."), (f"${MR[n - 1]}".replace("$-", "−$"), f"That is what unit {n} adds to revenue."), (f"${TR[n]}", f"That is the revenue from {n + 1} units."), (f"${TR[n - 2]}", f"That is the revenue from {n - 1} unit{'s' if n > 2 else ''}.")], f"{n} × ${P[n - 1]} = ${TR[n - 1]}.", stim)
     if d == "medium":
         show = lambda v: f"−${-v}" if v < 0 else f"${v}"
         r = MR[n - 1]

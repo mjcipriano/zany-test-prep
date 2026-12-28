@@ -230,7 +230,7 @@ class Solvers:
         (q0, p0), (q1, pb) = meet(D, S1), meet(D, S2)
         s = money(b["prompt"])
         ps = pb + s
-        self.assertAlmostEqual(S1[1] - S2[1], s)
+        self.assertAlmostEqual(S1[1] - S2[1], s, places=4)
         if d == "easy":
             return lambda t: all(map(near, numbers(t), (pb, ps, q1)))
         if d == "medium":

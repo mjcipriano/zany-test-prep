@@ -9,7 +9,7 @@ from .econ_graphs import (mg_equilibrium, mg_externality, mg_firm, mg_labor, mg_
                           mg_monopoly_cost, mg_payoff, mg_ppc, mg_shift, mg_tax)
 from .teaching_ap import card
 from .concept_gen import topic
-from .macro_gen import BASICS, BASICS_INTRO, BASICS_OVERLAP, ec_advantage, money, n, nq, spread
+from .macro_gen import BASICS, BASICS_INTRO, BASICS_OVERLAP, ec_advantage, money, mq as nq, n, spread
 
 TAGS = ["microeconomics"]
 
