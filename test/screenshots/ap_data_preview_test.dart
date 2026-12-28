@@ -55,7 +55,7 @@ const _ids = {
   },
   'appsych': {
     'practice_schedules': 'appsych-psy-psy-memory-medium-d0004',
-    'signal_detection': 'appsych-psy-psy-perception-medium-d0001',
+    'threshold_curve': 'appsych-psy-psy-brain-medium-d0003',
     'hypnogram': 'appsych-psy-psy-brain-medium-d0001',
     'action_potential': 'appsych-psy-psy-neurons-medium-d0001',
     'normal_scores': 'appsych-psy-psy-intelligence-medium-d0001',

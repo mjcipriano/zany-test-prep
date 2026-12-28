@@ -350,7 +350,7 @@ void main() {
     const counts = {
       'apbio': [20, 6],
       'apchem': [20, 8],
-      'appsych': [24],
+      'appsych': [15],
       'apgov': [18],
       'aphug': [18],
       'apphysics1': [14, 6],
