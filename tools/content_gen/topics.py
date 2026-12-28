@@ -10,7 +10,8 @@ in this folder supplies some. It is found by its name; nothing has to be registe
      "source": None | table(...) | text(...) | figure(...) | image(...),   # from history_sets
      "questions": [(skill, subskill, prompt, right, [(wrong, note), ...], explanation), ...]}
 
-    The right answer comes first and the options are shuffled by the set's own random stream.
+    The right answer comes first and the options are shuffled by the set's own random stream. A set may
+    add ``"tags": [...]``, the ones its course's practice test deals sets by (``sets`` in exam.yaml).
 
 ``COURSE``   {exam id: [(skill, family, count), ...]}, computed families as in ap_data.py, with
              ``count`` a number for every tier or a dictionary of tiers.
@@ -32,6 +33,7 @@ from .history_sets import figure, image, several, table, text  # noqa: F401  (fo
 from .util import mc
 
 SINGLE, GROUP = "topic", "passage-set"
+HISTORIES = ("apush", "apworld", "apeuro")     # their practice tests are dealt from sets of three on a source
 
 
 def modules():
@@ -55,7 +57,7 @@ def screens(exam_id, skill):
     return out
 
 
-def build_sets(exam_id):
+def build_sets(exam_id, choices=4):
     """The hand-written sets of a course, options in their final order. A set of two or more
     questions carries the tag by which the app keeps them together."""
     out, seen = [], set()
@@ -67,15 +69,18 @@ def build_sets(exam_id):
             rng = random.Random(zlib.crc32(f"topics:{name}".encode()))
             source, together = s.get("source"), len(s["questions"]) > 1
             assert source or not together, f"{name}: several questions need a source"
+            tags = ["by-topic", *s.get("tags", ())]
+            if exam_id in HISTORIES and len(s["questions"]) >= 3:
+                tags.append("source-set")
             questions = []
             for skill, sub, prompt, right, wrong, why in s["questions"]:
-                rows = list(wrong)
+                rows = list(wrong[:choices - 1])
                 rng.shuffle(rows)
                 place = rng.randrange(len(rows) + 1)
                 rows.insert(place, (right, "Correct. " + why))
                 kind = {"passage": "passage_reading"}.get((source or {}).get("type"), "data_interpretation" if source else "multiple_choice")
                 questions.append((skill, mc(prompt, [o for o, _ in rows], place, [n for _, n in rows], subskill=sub, qtype=kind,
-                                            explanation=why, tags=["by-topic", f"{GROUP if together else SINGLE}:{name}"],
+                                            explanation=why, tags=[*tags, f"{GROUP if together else SINGLE}:{name}"],
                                             est=s.get("seconds", 75), stimulus=source)))
             out.append({"id": s["id"], "file": f"topic-{s['id']}", "difficulty": s["difficulty"], "questions": questions})
     return out
