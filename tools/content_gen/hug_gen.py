@@ -9,22 +9,34 @@ from . import map_figures as _mf
 # Pairs of concepts too close to be offered against each other (one is a kind
 # of the other, or a situation showing one fairly shows both).
 OVERLAPS = {
-    "hug_thinking": "relative location ~ situation",
+    "hug_thinking": ("relative location ~ situation; formal region ~ choropleth map; "      # a map shades the counties where ...
+                     "functional region ~ distance decay"),                                  # a radio station's listeners
     "hug_population": "Malthusian theory ~ carrying capacity",
-    "hug_migration": "forced migration ~ refugee, internally displaced person",
-    "hug_culture": "cultural landscape ~ sequent occupance",
+    "hug_migration": ("forced migration ~ refugee, internally displaced person; "
+                      "push factor ~ forced migration, refugee, internally displaced person; "   # war and flood push people out
+                      "pull factor ~ brain drain, chain migration; remittances ~ guest worker"),
+    "hug_culture": ("cultural landscape ~ sequent occupance, placelessness; "
+                    "stimulus diffusion ~ syncretism, acculturation"),                       # a burger chain's Indian menu
     "hug_language_religion": "lingua franca ~ pidgin",
-    "hug_political": "state ~ sovereignty, nation-state, multinational state; nation ~ stateless nation",
-    "hug_governance": "centrifugal force ~ balkanization, devolution",
+    "hug_political": ("state ~ sovereignty, nation-state, multinational state; "
+                      "nation ~ stateless nation, nation-state"),                            # "nearly everyone in Japan ..."
+    # the course description uses "devolution" for states that break up as well
+    "hug_governance": "devolution ~ centrifugal force, balkanization, federal state; centrifugal force ~ balkanization",
     "hug_agriculture": ("commercial agriculture ~ plantation agriculture, agribusiness, extensive agriculture, "
                         "intensive agriculture; "
                         "subsistence agriculture ~ shifting cultivation, intensive agriculture, extensive agriculture; "
                         "intensive agriculture ~ von Thünen model; "
-                        "extensive agriculture ~ shifting cultivation; "
+                        "extensive agriculture ~ shifting cultivation, von Thünen model, plantation agriculture; "
+                        "desertification ~ intensive agriculture, extensive agriculture; "
                         "plantation agriculture ~ intensive agriculture, agribusiness"),
-    "hug_urban": "suburbanization ~ urban sprawl, edge city",
-    "hug_development": "dependency theory ~ world-systems theory, commodity dependence; sustainable development ~ ecotourism",
-    "hug_industry": "least-cost theory ~ bulk-reducing industry, bulk-gaining industry, agglomeration",
+    "hug_urban": "suburbanization ~ urban sprawl, edge city; edge city ~ multiple nuclei model",
+    "hug_development": ("dependency theory ~ world-systems theory, commodity dependence; "
+                        "world-systems theory ~ commodity dependence; sustainable development ~ ecotourism"),
+    # "hundreds of technology companies in one valley" shows a sector as well as a cluster
+    "hug_industry": ("least-cost theory ~ bulk-reducing industry, bulk-gaining industry, agglomeration; "
+                     "quaternary sector ~ agglomeration; primary sector ~ bulk-reducing industry; "
+                     "secondary sector ~ bulk-reducing industry, bulk-gaining industry, agglomeration; "
+                     "outsourcing ~ deindustrialization, tertiary sector"),
 }
 
 
