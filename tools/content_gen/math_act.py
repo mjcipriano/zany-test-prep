@@ -278,7 +278,7 @@ def np_gcf_lcm(rng, d):
             (60 // l if 60 // l else None, "That is the number for the first minute only."),
             (val + 1, "The question counts the time after the start, so the start itself is left out."),
             (60 * minutes // (a + b), "Adding the two times does not give a time at which both happen.")],
-            f"The two are together every {l} seconds, the least common multiple of {a} and {b}. {minutes} minutes are {60 * minutes} seconds, and {60 * minutes} ÷ {l} = {_n(F(60 * minutes, l)) if (60 * minutes) % l == 0 else f'{val} with a remainder'}, so it happens {val} times.", sub=sub, tags=tags, est=100, qtype="multi_step_math")
+            f"The two are together every {l} seconds, the least common multiple of {a} and {b}. {minutes} minutes are {60 * minutes} seconds, and {f'{60 * minutes} ÷ {l} = {val}' if (60 * minutes) % l == 0 else f'{l} goes into {60 * minutes} {val} times, with some seconds left over'}. So it happens {val} times.", sub=sub, tags=tags, est=100, qtype="multi_step_math")
     x, y, z = sorted(rng.sample([6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 24, 25, 28, 30, 36, 40, 45], 3))
     val = math.lcm(x, y, z)
     _need(val <= 720, val != math.lcm(y, z), val != z)
@@ -1494,7 +1494,7 @@ def ap_polygon(rng, d):
         (ratio + 1, "That is the number of equal parts in 180°. The exterior angles add up to 360°."),
         (180 - out, "That is the measure of each interior angle."),
         (n + 2, f"360 ÷ {out} is the number of sides already. Do not add 2.")],
-        f"The two angles add up to 180°. If the exterior angle is e, then {_n(ratio)}e + e = 180 and e = {out}. The exterior angles add up to 360°, so there are 360 ÷ {out} = {n} sides.", sub="polygon_angles", tags=tags, est=95, qtype="multi_step_math")
+        f"The two angles add up to 180°. If the exterior angle measures x°, then {_n(ratio)}x + x = 180 and x = {out}. The exterior angles add up to 360°, so there are 360 ÷ {out} = {n} sides.", sub="polygon_angles", tags=tags, est=95, qtype="multi_step_math")
 
 
 ap_polygon.small_space = True
@@ -1815,7 +1815,7 @@ def sq_sum(rng, d):
         (F(n * (terms[0] + terms[-1]), 2), "Averaging the first and the last term works for an arithmetic sequence, not for a geometric one."),
         (sum(abs(t) for t in terms) if r < 0 else None, "Every other term is negative, so it is subtracted."),
         (n * terms[0] * r, "The terms are not all equal.")],
-        f"The common ratio is {_n(r)}, so the terms are {_and(_n(t) for t in terms)}. They add up to {_n(total)}. The formula {size} gives the same with a₁ = {_n(a1)} and r = {_n(r)}.", sub=sub, tags=[*tags, "geometric"], est=105, qtype="multi_step_math", signed=r < 0)
+        f"The common ratio is {_n(r)}. Use the formula {size} with a₁ = {_n(a1)} and r = {_n(r)}, or write the terms out: {_and(_n(t) for t in terms)}. They add up to {_n(total)}.", sub=sub, tags=[*tags, "geometric"], est=105, qtype="multi_step_math", signed=r < 0)
 
 
 _WORDS = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
@@ -2180,7 +2180,7 @@ def lg_convert(rng, d):
         lead = f"{b}{sup(e)} = {_n(x)}"
         prompt = rng.choice([f"Which of the following equations is equivalent to {lead}?", f"Which of the following is another way to write {lead}?"])
         return _texts(rng, prompt, log(b, x, e), [
-            (log(e, x, b), f"That says {e}{sup(b)} = {_n(x)}. The base of the power is the base of the logarithm."),
+            (log(e, x, b), f"That says that {e} to the power {b} is {_n(x)}. The base of the power, {b}, is the base of the logarithm."),
             (log(b, e, x), f"That says that {b} to the power {_n(x)} is {e}. The logarithm is equal to the exponent."),
             (log(x, b, e) if x <= 999 else None, f"That says that {_n(x)} to the power {e} is {b}. The base is {b}."),
             (log(x, e, b) if x <= 999 else None, f"That says that {_n(x)} to the power {b} is {e}. The base is {b}."),
@@ -3016,7 +3016,7 @@ _IF_THEN = [
     ("a quadrilateral is a square", "a quadrilateral is not a square", "it is a rectangle", "it is not a rectangle", "a 3-by-5 rectangle", ("a quadrilateral is a rectangle", "a quadrilateral is not a rectangle", "it is a square", "it is not a square")),
     ("a quadrilateral is a rhombus", "a quadrilateral is not a rhombus", "it is a parallelogram", "it is not a parallelogram", "a 3-by-5 rectangle", ("a quadrilateral is a parallelogram", "a quadrilateral is not a parallelogram", "it is a rhombus", "it is not a rhombus")),
     ("a triangle is equilateral", "a triangle is not equilateral", "it is isosceles", "it is not isosceles", "a triangle with sides of 5, 5, and 8", ("a triangle is isosceles", "a triangle is not isosceles", "it is equilateral", "it is not equilateral")),
-    ("two triangles are congruent", "two triangles are not congruent", "they have the same area", "they do not have the same area", "triangles with bases of 4 and 6 and heights of 6 and 4", ("two triangles have the same area", "two triangles do not have the same area", "they are congruent", "they are not congruent")),
+    ("two triangles are congruent", "two triangles are not congruent", "they have the same area", "they do not have the same area", "a right triangle with legs of 3 and 4 and one with legs of 2 and 6", ("two triangles have the same area", "two triangles do not have the same area", "they are congruent", "they are not congruent")),
     ("an integer is a multiple of 6", "an integer is not a multiple of 6", "it is even", "it is odd", "the integer 8", ("an integer is even", "an integer is odd", "it is a multiple of 6", "it is not a multiple of 6")),
     ("an integer ends in 0", "an integer does not end in 0", "it is a multiple of 5", "it is not a multiple of 5", "the integer 15", ("an integer is a multiple of 5", "an integer is not a multiple of 5", "it ends in 0", "it does not end in 0")),
     ("a triangle has a right angle", "a triangle has no right angle", "it has no obtuse angle", "it has an obtuse angle", "an equilateral triangle", ("a triangle has no obtuse angle", "a triangle has an obtuse angle", "it has a right angle", "it has no right angle")),
@@ -3119,7 +3119,7 @@ def ge_construct(rng, d):
     must = {"bisector": [(say("Segment {A}{P} is equal in length to segment {A}{B}."), "That is true only if the compass was opened to exactly the length of the segment."), (say("Segment {P}{Q} is equal in length to segment {A}{B}."), "The length of {P}{Q} depends on how far the compass was opened.".format(**L)), (say("Triangle {A}{B}{P} is a right triangle."), "Its angle at {P} depends on how far the compass was opened.".format(**L)), (say("Segment {A}{B} crosses segment {P}{Q} at an angle of 60°."), "They are perpendicular.")],
             "angle": [(say("Segment {A}{P} is equal in length to segment {P}{B}."), "The two arcs do not have to have the same radius."), (say("Angle {P}{A}{Q} is a right angle."), "The steps work for an angle of any size."), (say("Triangle {A}{P}{Q} is equilateral."), say("{A}{P} and {A}{Q} are equal, but {P}{Q} depends on the size of the angle.")), (say("Segment {P}{Q} is parallel to ray {A}{B}."), say("Ray {A}{B} crosses segment {P}{Q} at its midpoint."))],
             "equilateral": [(say("Angle {A}{P}{B} is a right angle."), "All three sides are equal, so all three angles are equal, and 180° ÷ 3 is 60°."), (say("Point {P} is the midpoint of segment {A}{B}."), say("{P} is not on the segment at all.")), (say("Segment {A}{P} is longer than segment {A}{B}."), "They are radii of the same length."), (say("Angle {A}{P}{B} measures 45°."), "All three sides are equal, so all three angles are equal, and 180° ÷ 3 is 60°.")],
-            "perpendicular": [(say("Segment {A}{P} is equal in length to segment {A}{B}."), say("The length of {A}{B} depends on the radius of the arcs that cross at {B}.")), (say("Triangle {P}{Q}{B} is a right triangle."), say("The right angles are at {A}, not at a corner of this triangle.")), (say("Triangle {P}{Q}{B} is equilateral."), say("{P}{B} and {Q}{B} are equal, but {P}{Q} depends on the radius of the first arc.")), (say("Angle {P}{B}{Q} is a right angle."), "That angle depends on the two radii that were chosen.")]}[kind]
+            "perpendicular": [(say("Segment {A}{P} is equal in length to segment {A}{B}."), say("The length of {A}{B} depends on the radius of the arcs that cross at {B}.")), (say("Triangle {P}{Q}{B} is a right triangle."), say("The right angles are at {A}. The angles of this triangle depend on the two radii that were chosen.")), (say("Triangle {P}{Q}{B} is equilateral."), say("{P}{B} and {Q}{B} are equal, but {P}{Q} depends on the radius of the first arc.")), (say("Angle {P}{B}{Q} is a right angle."), "That angle depends on the two radii that were chosen.")]}[kind]
     if d == "medium":
         return _texts(rng, f"{lead} Which of the following must be true?", fact, must, f"{why} That makes the result {what}. {fact}", sub=sub_, tags=tags, est=100)
     reasons = {k: say(v[2]) for k, v in _BUILD.items()}
@@ -3225,7 +3225,7 @@ def q_inequality(rng, d):
     end = 2 * peak
     return _nums(rng, f"A ball is thrown straight up. After t seconds its height, in feet, is −16t² + {speed}t{f' + {start}' if start else ''}. For how many seconds is the ball more than {level} feet high?", val, [
         (F(t2), f"That is the time at which it comes back down to {level} feet. It is not that high from the start."), (F(t1), f"That is the time it takes to reach {level} feet on the way up."), (peak, "That is the time it takes to reach its greatest height."), (F(t1 + t2), "Subtract the two times to find how long it is above that height; do not add them."), (val / 2, "That counts only the way up or only the way down."), (end - val if end - val != val else None, "That is how long it is below that height, from the throw until it is back where it started.")],
-        f"Set the height equal to {level}: −16t² + {speed}t{f' + {start}' if start else ''} = {level}, or t² − {_t(F(speed, 16), 't') if F(speed, 16).denominator == 1 else f'({F(speed, 16)})t'} + {F(t1) * t2} = 0. The solutions are t = {F(t1)} and t = {F(t2)}. Between these times the ball is higher, for {F(t2)} − {F(t1)} = {val} seconds.", sub=sub_, tags=[*tags, "word-problem"], est=120, qtype="multi_step_math")
+        f"Set the height equal to {level}: −16t² + {speed}t{f' + {start}' if start else ''} = {level}, or t² − {_t(F(speed, 16), 't') if F(speed, 16).denominator == 1 else f'({F(speed, 16)})t'} + {F(t1) * t2} = 0. The solutions are t = {F(t1)} and t = {F(t2)}. Between these times the ball is higher, for {F(t2)} − {F(t1)} = {_count(val, 'seconds')}.", sub=sub_, tags=[*tags, "word-problem"], est=120, qtype="multi_step_math")
 
 
 @retrying

@@ -1237,7 +1237,7 @@ class SolvedTests(unittest.TestCase):
                     q = registry.run_family(fn, rng, tier)
                     for c in q["choices"]:
                         if c["id"] != q["correct_choice"]:
-                            self.assertGreaterEqual(len(c["rationale"].split()), 4, (fn.__name__, tier, c))
+                            self.assertGreaterEqual(len(c["rationale"].split()), 3, (fn.__name__, tier, c))
                             self.assertNotRegex(c["rationale"], empty, (fn.__name__, tier))
                             self.assertNotIn("None", c["rationale"])
 

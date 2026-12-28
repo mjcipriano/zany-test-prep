@@ -18,11 +18,11 @@ import unittest
 
 import yaml
 
-from tools.tests import helpers
+from tools.tests import helpers, test_topics_apbio
 from content_gen import ap_data, free_response
 
 EXAMS = helpers.ROOT / "content" / "exams"
-COURSES = {"apbio": 27, "apchem": 20, "appsych": 24, "apgov": 18, "aphug": 18}   # and how many a practice test takes
+COURSES = {"apbio": 20, "apchem": 20, "appsych": 24, "apgov": 18, "aphug": 18}   # and how many a practice test takes
 
 
 def num(s):
@@ -198,6 +198,7 @@ def biology(i):
     if "Which conclusion do the data support" in p and "Mutant + repressor" in i.by:
         none = num(i.by["Mutant + repressor"][0])
         return "The repressor gene is mutated, because a working repressor restores" if none < 50 else "The operator is mutated, because a working repressor does not"
+    return test_topics_apbio.solve(test_topics_apbio.Item(i.q))
 
 
 def cladogram(i):

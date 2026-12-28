@@ -970,8 +970,8 @@ TEACHING_AP = {
         ["vₓ = v cos θ and v_y = v sin θ for an angle measured from the horizontal.",
          "Perpendicular vectors combine as √(a² + b²).",
          "A projectile's horizontal velocity is constant; its vertical motion is free fall.",
-         "Relative velocity: add the velocity of the object relative to the medium and the velocity of the medium."],
-        "A boat aims straight across a 60 m river at 3 m/s in a 2 m/s current: it takes 20 s and drifts 40 m downstream."),
+         "Speed partway through a flight: find vₓ and v_y at that moment, then √(vₓ² + v_y²)."],
+        "A ball leaves a 5 m high roof horizontally at 6 m/s. Falling 5 m takes 1 s, so it lands 6 m away. Then v_y = 10 m/s."),
     "friction_inclines": card(
         "Friction, Inclines & Springs",
         "Friction opposes sliding and depends on the normal force. On an incline, resolve the weight into a part along "
@@ -1400,7 +1400,8 @@ _DROP = {
 # key points to replace outright, where too few of the originals were on topic
 _POINTS = {
     "torque_equilibrium": [
-        "τ = rF sin θ: only the part of the force perpendicular to the lever arm turns the object.",
+        "Only the part of the force at a right angle to r turns the object.",
+        "Lever arm: the distance from the pivot to the line of the force, r sin θ. Torque is force × lever arm.",
         "A force applied at the pivot, or directed through it, exerts no torque.",
         "Equilibrium: the net force and the net torque are both zero.",
         "Choose the pivot at an unknown force to remove it from the torque equation."],
@@ -1435,8 +1436,8 @@ _TEXT = {
         "calorimeter: by adding steps (Hess's law), from enthalpies of formation, or from bond enthalpies.",
         "CH₄ + 2O₂ → CO₂ + 2H₂O(l): ΔH° = [(−394) + 2(−286)] − [(−75) + 0] = −891 kJ."),
     "torque_equilibrium": (
-        "Torque is the turning effect of a force: τ = rF sin θ, largest when the force is perpendicular to the "
-        "lever arm. An object stays balanced when the torques on it cancel.", None),
+        "Torque is the turning effect of a force: τ = rF sin θ. Here r runs from the pivot to the point where the force "
+        "acts, and θ is the angle between r and the force. An object stays balanced when the torques on it cancel.", None),
     "limits_algebraic": (
         "A limit describes the value a function approaches near a point, whether or not the function is defined "
         "there. When substitution gives 0/0, rewrite the expression (factor, rationalize or use a known "

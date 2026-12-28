@@ -680,7 +680,7 @@ def ab_extraneous(rng, d):
     val, bad = good[0], x2 if good[0] == x1 else x1
     need(val.denominator <= 3, bad.denominator <= 5, val)
     return nums(rng, f"What is the sum of all real values of x for which {_abs(1, -b)} = {poly([k, -c])}?", val,
-                [(x1 + x2, f"One of the two candidates, {n(bad)}, makes the right side negative, so it is not a solution."), (bad, f"At x = {n(bad)} the right side is {n(k * bad - c)}, and an absolute value is never negative."), (-val, f"At x = {n(-val)} the left side is {n(abs(-val - b))}, and the right side is {n(k * -val - c)}."), (F(c, k), "That is where the right side is 0."), (F(b), "That is where the left side is 0."), (F(b + c, k - 1), f"In x − {b} = −({poly([k, -c])}) the term {k}x moves to the left side, which makes {k + 1}x, not {k - 1}x.")],
+                [(x1 + x2, f"One of the two candidates, {n(bad)}, makes the right side negative, so it is not a solution."), (bad, f"At x = {n(bad)} the right side is {n(k * bad - c)}, and an absolute value is never negative."), (-val, f"At x = {n(-val)} the left side is {n(abs(-val - b))}, and the right side is {n(k * -val - c)}."), (F(c, k), "That is where the right side is 0."), (F(b), "That is where the left side is 0."), (F(b + c, k - 1), f"In x − {b} = −({poly([k, -c])}) the term {k}x moves to the left side, which makes {k + 1}x, not {cterm(k - 1, "x")}.")],
                 f"x − {b} = {poly([k, -c])} gives x = {n(x1)}, and x − {b} = −({poly([k, -c])}) gives x = {n(x2)}. The right side must not be negative. At x = {n(bad)} it is {n(k * bad - c)}, so that value is rejected. The only solution is {n(val)}.", pos=False)
 
 

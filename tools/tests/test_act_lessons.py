@@ -116,7 +116,7 @@ STATED = {
         ("With a₃ = 12 and a₆ = 96, r³ = 96/12 = 8, so r = 2", lambda: after(12, lambda v: 2 * v, 4) == 96),
         ("so a₆ = 2 · 3⁵ = 486", lambda: after(2, lambda v: 3 * v, 6) == 486),
         ("3, 7, 15, 31", lambda: [after(3, lambda v: 2 * v + 1, n) for n in (1, 2, 3, 4)] == [3, 7, 15, 31]),
-        ("1 + 2 + 3 + … + 40 = 40(1 + 40)/2 = 820", lambda: sum(range(41)) == 820),
+        ("The whole numbers from 1 to 40 add up to 40(1 + 40)/2 = 820", lambda: sum(range(41)) == 820),
         ("12 + 6 + 3 + … without end is 12/(1 − 1/2) = 24", lambda: near(sum(12 / 2 ** k for k in range(80)), 24)),
         ("The 10th term is the difference: 130 − 108 = 22", lambda: sum(2 * k + 2 for k in range(1, 11)) == 130 and all(sum(2 * k + 2 for k in range(1, n + 1)) == n * n + 3 * n for n in range(1, 11)) and 2 * 10 + 2 == 22),
     ],
