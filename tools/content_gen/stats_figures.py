@@ -709,7 +709,7 @@ _RV = [
     ("the number of defective bulbs in a randomly chosen pack of four", "Defective bulbs in a pack", "Number of defective bulbs", 0),
     ("the number of cars a dealer sells on a randomly chosen day", "Cars sold in a day", "Number of cars sold", 0),
     ("the number of goals a team scores in a randomly chosen match", "Goals scored in a match", "Number of goals", 0),
-    ("the number of people in a randomly chosen car entering a car park", "People in a car", "Number of people", 1),
+    ("the number of people in a randomly chosen car entering a parking garage", "People in a car", "Number of people", 1),
     ("the number of pets in a randomly chosen household in a town", "Pets in a household", "Number of pets", 0),
     ("the number of items a randomly chosen customer buys at a kiosk", "Items bought by a customer", "Number of items", 1),
     ("the number of calls a help desk receives in a randomly chosen minute", "Calls received in a minute", "Number of calls", 0),
@@ -776,9 +776,9 @@ def sf_probdist(rng, d):
                  (mean - 1, "Multiply each value of X, not its place in the list, by its probability."),
                  (mean / 5, "Do not divide by the number of values: the probabilities already do the averaging."),
                  (max(ps), "That is the largest probability, not a value of X.")]
-        return ask(rng, _rv_fig(ctx, xs, ps), f"{intro} What is the expected value (mean) of X?", _p2(mean),
-                   [(_p2(v), n) for v, n in wrong if v > 0], sub="expected_value", tags=tags + ["expected_value"],
-                   why="E(X) = " + " + ".join(f"{x}({_p2(p)})" for x, p in zip(xs, ps)) + f" = {_p2(mean)}.")
+        return _capped(ask(rng, _rv_fig(ctx, xs, ps), f"{intro} What is the expected value (mean) of X?", _p2(mean),
+                           [(_p2(v), n) for v, n in wrong if 0 < v <= xs[-1]], sub="expected_value", tags=tags + ["expected_value"],
+                           why="E(X) = " + " + ".join(f"{x}({_p2(p)})" for x, p in zip(xs, ps)) + f" = {_p2(mean)}."), xs[-1])
     hide = rng.choice([i for i in range(5) if xs[i] >= 1])
     k, pk = xs[hide], ps[hide]
     shown_sum = sum(x * p for i, (x, p) in enumerate(zip(xs, ps)) if i != hide)
@@ -788,12 +788,12 @@ def sf_probdist(rng, d):
              (shown_sum + k, f"Multiply {k} by its probability, {_p2(pk)}, before adding it."),
              (mean + 1, "Multiply each value of X, not its place in the list, by its probability."),
              (mean / 2, "Add value times probability over all five values.")]
-    return ask(rng, _rv_fig(ctx, xs, ps, hide), f"{intro} The bar for X = {k} has been left off the graph. What is the expected value "
-                                                 f"(mean) of X?", _p2(mean), [(_p2(v), n) for v, n in wrong if v > 0 and _tidy(v, 2)],
+    return _capped(ask(rng, _rv_fig(ctx, xs, ps, hide), f"{intro} The bar for X = {k} has been left off the graph. What is the expected value "
+                                                         f"(mean) of X?", _p2(mean), [(_p2(v), n) for v, n in wrong if 0 < v <= xs[-1] and _tidy(v, 2)],
                sub="expected_value", tags=tags + ["expected_value", "missing"], est=110,
                why=f"The probabilities add to 1, so P(X = {k}) = 1 − " +
                    " − ".join(_p2(p) for i, p in enumerate(ps) if i != hide) + f" = {_p2(pk)}. Then E(X) = " +
-                   " + ".join(f"{x}({_p2(p)})" for x, p in zip(xs, ps)) + f" = {_p2(mean)}.")
+                   " + ".join(f"{x}({_p2(p)})" for x, p in zip(xs, ps)) + f" = {_p2(mean)}."), xs[-1])
 
 
 # --------------------------------------------------------------------------- simulated results
