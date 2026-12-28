@@ -82,6 +82,8 @@ All studies, counts and species without a name are invented.
 
 ## Not verified
 
-- Statements marked *memory* in the log (`review_log.py todo --exam apbio --basis memory`).
+- Four terms rest on the summary of a web search, not on an opened page: optimum pH, convergent evolution, logistic growth,
+  density-independent factor. No piece in the log rests on memory alone.
+- Of the older `hard_science.py` families two to four draws were read, not always four of each tier; their keys are solved by a test.
 - The new graphs use kinds of figure that were already in the app (lines, bars, layers), but nobody has looked at these in the app.
 - Nobody but the author has read the new sets.
