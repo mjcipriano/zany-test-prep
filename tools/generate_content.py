@@ -26,7 +26,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_gen import registry, util, passages, rw_gen, short_texts, short_texts2  # noqa: E402
 from content_gen import act_essays, act_science_sets, ap_data, free_response, hard_lessons  # noqa: E402
-from content_gen import psat_math, suite_split, teaching_psat, topics  # noqa: E402
+from content_gen import psat_math, suite_math, suite_split, teaching_psat, topics  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
 from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
 
@@ -188,6 +188,8 @@ class Builder:
         typed (True) or have options (False), if there are any."""
         fns = registry.families_for(self.families, spec.family_key, diff)
         fns = fns + psat_math.EXTRA.get(self.plan.exam_id, {}).get(spec.skill, {}).get(diff, [])
+        if self.plan.suite:
+            fns = fns + suite_math.FAMILIES.get(spec.skill, {}).get(diff, [])
         kept = [fn for fn in fns if not self.plan.exclude_family(fn, domain)
                 and self.plan.in_scope(registry.family_name(fn), diff)]
         if typed is not None:
