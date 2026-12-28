@@ -628,7 +628,7 @@ _RV_MEANING = [("the number of customers who come to a food truck in an hour", "
                ("the number of points a player scores in a game", "18.6", "5.2", "points", "game"),
                ("the number of emails a clerk receives in a day", "46.5", "8.3", "emails", "day"),
                ("the number of eggs a flock lays in a day", "21.3", "2.4", "eggs", "day"),
-               ("the number of minutes a bus runs late on a trip", "6.8", "4.5", "minutes", "trip")]
+               ("the number of riders who get on a bus at one stop", "6.8", "2.5", "riders", "trip")]
 
 
 def rv_meaning(rng, d):
@@ -685,7 +685,7 @@ BINOM_SETTINGS = [
     ("Counting the free throws made in 12 attempts by a player who makes 80%, independently", "Yes: every condition is met", "Fixed n, independent trials, constant p."),
     ("Counting defective items among 8 chosen from a box of 10 without replacement", "No: the trials are not independent",
      "Sampling a large share of a small population without replacement breaks independence."),
-    ("Counting the days until it next rains", "No: the number of trials is not fixed", "The count of trials is itself the random quantity."),
+    ("Counting the tickets bought until the first one that wins, when each wins with probability 0.1, independently", "No: the number of trials is not fixed", "The count of trials is itself the random quantity."),
     ("Counting correct guesses on a 25-question true/false quiz answered at random", "Yes: every condition is met", "25 independent trials, each with probability 0.5."),
 ]
 
@@ -914,7 +914,7 @@ def sm_concepts(rng, d):
         value, what, kind = rng.choice([
             ("In a poll of 800 voters, 54% favor a measure", "54%", "A statistic"), ("The mean height of all the students at a school is 65 inches", "65 inches", "A parameter"),
             ("A sample of 40 batteries lasts 9.2 hours on average", "9.2 hours", "A statistic"), ("Of all the cars a plant made last year, 2% needed repair", "2%", "A parameter"),
-            ("A random sample of 50 trees has a mean diameter of 12 inches", "12 inches", "A statistic"), ("The census found that 61% of all households own a pet", "61%", "A parameter")])
+            ("A random sample of 50 trees has a mean diameter of 12 inches", "12 inches", "A statistic"), ("A town counted all of its households and found that 61% own a pet", "61%", "A parameter")])
         return text(rng, f"{value}. Is the value {what} a parameter or a statistic?", kind,
                     [("A parameter" if kind == "A statistic" else "A statistic", "Ask whether it describes the whole population or a sample."),
                      ("A random variable", "The stated value is a fixed number."), ("A standard error", "It is a mean or a proportion.")],
@@ -1446,18 +1446,18 @@ def p2_design(rng, d):
                     "{x}. How are these data structured?", sub="choosing_procedures", tags=["design"],
                     note="Ask whether each observation in one group is linked to one in the other.", labels=labels)
     setting, proc, why = rng.choice([
-        ("the proportions of smokers in two cities, from separate random samples", "A two-sample z procedure for a difference in proportions", "Two independent samples and a categorical variable."),
-        ("the mean reaction time before and after caffeine, measured on the same people", "A paired t procedure for a mean difference", "Paired quantitative data."),
-        ("the mean salaries of graduates of two colleges, from separate random samples", "A two-sample t procedure for a difference in means", "Two independent samples and a quantitative variable."),
-        ("the proportion of voters who favor a candidate, from one random sample", "A one-sample z procedure for a proportion", "One sample and a categorical variable."),
-        ("the mean weight of apples from one orchard, from one random sample", "A one-sample t procedure for a mean", "One sample and a quantitative variable.")])
+        ("compare the proportions of smokers in two cities, from separate random samples", "A two-sample z procedure for a difference in proportions", "Two independent samples and a categorical variable."),
+        ("compare the mean reaction times before and after caffeine, measured on the same people", "A paired t procedure for a mean difference", "Paired quantitative data."),
+        ("compare the mean salaries of graduates of two colleges, from separate random samples", "A two-sample t procedure for a difference in means", "Two independent samples and a quantitative variable."),
+        ("estimate the proportion of voters who favor a candidate, from one random sample", "A one-sample z procedure for a proportion", "One sample and a categorical variable."),
+        ("estimate the mean weight of apples from one orchard, from one random sample", "A one-sample t procedure for a mean", "One sample and a quantitative variable.")])
     opts = ["A two-sample z procedure for a difference in proportions", "A paired t procedure for a mean difference",
             "A two-sample t procedure for a difference in means", "A one-sample z procedure for a proportion", "A one-sample t procedure for a mean"]
     needs = dict(zip(opts, ("That compares proportions: a yes-or-no variable in two independent groups.", "That needs two measurements on each unit, or matched pairs.",
                             "That compares means: a measured variable in two independent groups.", "That is for one group and a yes-or-no variable.", "That is for one group and a measured variable.")))
-    wrong = [o for o in opts if o != proc]
+    wrong = [o for o in opts if o != proc and not (proc == opts[1] and o == opts[4])]          # a paired t is a one-sample t, of the differences
     rng.shuffle(wrong)
-    return text(rng, f"A researcher wants to compare or estimate {setting}. Which inference procedure is appropriate?", proc,
+    return text(rng, f"A researcher wants to {setting}. Which inference procedure is appropriate?", proc,
                 [(w, needs[w]) for w in wrong[:3]],
                 sub="choosing_procedures", tags=T + ["procedure"], why=why)
 
@@ -1678,7 +1678,7 @@ CORR = [
     ("Outdoor temperature and a home's heating bill", "Negative", "Warmer weather means less heating."),
     ("The number of pages in a book and its weight", "Positive", "Longer books tend to weigh more."),
     ("Altitude and air pressure", "Negative", "Pressure falls as altitude rises."),
-    ("Adults' shoe size and their income", "Close to zero", "There is no reason for these to be related."),
+    ("The day of the month on which adults were born and their income", "Close to zero", "There is no reason for these to be related."),
     ("The speed of a car and its stopping distance", "Positive", "Faster cars need more distance to stop."),
     ("Hours of television watched per day and hours spent on other activities", "Negative", "Time spent on one leaves less for the others."),
     ("The diameter of a tree and its height", "Positive", "Larger trees tend to be both wider and taller."),
