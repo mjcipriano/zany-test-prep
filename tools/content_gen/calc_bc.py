@@ -147,7 +147,7 @@ def bi_improper(rng, d):
         return text(rng, prompt, m(val),
                     [(DIV, f"The function is unbounded near 0, but the exponent {m(q)} is less than 1, so the area is finite."), (m(k * (1 - q)), f"Divide by the new exponent, {m(1 - q)}. Do not multiply by it."), (m(k), f"That is the function at x = 1. The antiderivative divides by {m(1 - q)}.")],
                     sub="improper_integrals", tags=["improper"],
-                    why=f"An antiderivative is {f'({m(val)})' if F(val).denominator > 1 else m(val)}x^({m(1 - q)}), which is 0 at x = 0 and {m(val)} at x = 1.")
+                    why=f"An antiderivative is {f'({m(val)})' if F(val).denominator > 1 else m(val)}x^({m(1 - q)}). At x = 0 it is 0, and at x = 1 it is {m(val)}.")
     naive = F(k, 1) / (1 - q) if q != 1 else None
     return text(rng, prompt, DIV,
                 [(m(naive), "That puts in the two limits as if the function were defined at 0. The antiderivative has no finite value there.") if naive is not None else ("0", "ln 1 is 0, but ln x tends to −∞ as x approaches 0."),
