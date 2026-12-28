@@ -1353,7 +1353,7 @@ def washer_axis(rng, d):
     c = k * k
     if d == "easy":
         # which radii: y = kx and y = x²
-        ax = rng.choice(["x", "y"])
+        ax = rng.choice(["x", "y"]) if k > 1 else "x"          # about the y-axis, k = 1 gives ∫ (√y − y) dy the same value
         if ax == "x":
             R, r, a, b = coef(k, "x"), "x²", 0, k
             sR, sr = coef(c, "x²"), "x⁴"
@@ -1512,7 +1512,7 @@ def parametric_second_more(rng, d):
             t0 = rng.choice([1, 2, -1, 3])
             c3, c1 = rng.randint(1, 3), rng.randint(-6, 6)
             # x = p t² , y = c3 t^4 + c1 t² -> dy/dx = (4c3 t³ + 2c1 t)/(2pt) = (2c3 t² + c1)/p ; d/dt = 4 c3 t/p ; / (2pt) = 2c3/p²
-            y = joined(coef(c3, "t⁴"), term(c1, "t²") if c1 else "")
+            y = J(coef(c3, "t⁴"), term(c1, "t²") if c1 else "")
             ans = F(2 * c3, p * p)
             first = F(2 * c3 * t0 * t0 + c1, p)
             dt = F(4 * c3 * t0, p)
@@ -1666,9 +1666,9 @@ def vector_more(rng, d):
         # position → acceleration at t0 ; r = <a t³ , b t² + q t>
         t0 = rng.randint(1, 3)
         right = V(n_(6 * p * t0), n_(2 * q))
-        return say(rng, f"A vector-valued function is given by r(t) = {V(coef(p, 't³'), joined(coef(q, 't²'), term(x0, 't') if x0 else ''))}. What is r″({t0})?", right,
+        return say(rng, f"A vector-valued function is given by r(t) = {V(coef(p, 't³'), J(coef(q, 't²'), term(x0, 't') if x0 else ''))}. What is r″({t0})?", right,
                    [(V(n_(3 * p * t0 * t0), n_(2 * q * t0 + x0)), f"That is r′({t0}). Differentiate once more."), (V(n_(6 * p), n_(2 * q)), f"Substitute t = {t0} in the first component."), (V(n_(6 * p * t0), n_(2 * q + x0)), f"The term {coef(x0, 't')} has a constant derivative, and that vanishes in the second one." if x0 else f"Check the second component."), (V(n_(p * t0 ** 3), n_(q * t0 * t0 + x0 * t0)), f"That is r({t0}).")],
-                   f"r′(t) = {V(coef(3 * p, 't²'), joined(coef(2 * q, 't'), n_(x0) if x0 else ''))} and r″(t) = {V(coef(6 * p, 't'), n_(2 * q))}. At t = {t0} this is {right}.")
+                   f"r′(t) = {V(coef(3 * p, 't²'), J(coef(2 * q, 't'), n_(x0) if x0 else ''))} and r″(t) = {V(coef(6 * p, 't'), n_(2 * q))}. At t = {t0} this is {right}.")
     x0, y0 = rng.randint(-4, 6), rng.randint(-4, 6)
     if rng.random() < 0.5:
         # v = <a cos t? , ...>: r'(t) = <k sin t, 2ct>, r(0) known, find r(π)
@@ -1961,7 +1961,7 @@ def taylor_build(rng, d):
         v = [nz(rng, -6, 9) for _ in range(3)]
         v[2] = 2 * nz(rng, -4, 5)
         U = br(c)
-        P = lambda c0, c1, c2: joined(n_(c0), coef(c1, U) if c1 not in (0,) else "", coef(c2, U + "²") if F(c2).denominator == 1 else f"({c2}){U}²")
+        P = lambda c0, c1, c2: J(n_(c0), coef(c1, U) if c1 else "", coef(c2, U + "²") if F(c2).denominator == 1 else f"({c2}){U}²")
         right = P(v[0], v[1], v[2] // 2)
         return say(rng, f"A function f has f({n_(c)}) = {n_(v[0])}, f′({n_(c)}) = {n_(v[1])} and f″({n_(c)}) = {n_(v[2])}. What is the second-degree Taylor polynomial for f about x = {n_(c)}?", right,
                    [(P(v[0], v[1], v[2]), "The coefficient of the squared term is f″ divided by 2!."), (P(v[0], v[1], 2 * v[2]), "Divide f″ by 2!, do not multiply."), (P(v[1], v[2] // 2 if v[2] // 2 != v[1] else v[2], v[0]), "The coefficients are in the wrong places: the constant term is f at the center."), (P(v[0], v[1], v[2] // 2).replace(U, f"(x + {c})" if c > 0 else f"(x − {-c})") if c else P(v[0], 2 * v[1], v[2]), f"The powers are powers of x − {n_(c) if c >= 0 else '(' + n_(c) + ')'}." if c else "Only the coefficients of degree 2 and higher are divided by a factorial.")],
@@ -1993,7 +1993,7 @@ def taylor_build(rng, d):
         else:
             k = rng.choice([1, 2, -1])
             h = rng.choice([F(1, 2), F(1, 5), F(1, 10)])
-            n = rng.choice([2, 3])
+            n = rng.choice([2, 3]) if h == F(1, 2) else 2            # with a small step a third term hardly shows
             u = k * h
             t = [F(1), u, u * u / 2, u ** 3 / 6]
             ans, c, x, f = sum(t[:n + 1]), 0, h, f"e^({coef(k, 'x')})" if k != 1 else "eˣ"
@@ -2028,7 +2028,7 @@ def taylor_build(rng, d):
     a2 = rng.randint(1, 4)
     # P2 for g(x) = f(kx) or product: f = a + bx + cx² → g(x)= e^x f(x)
     a, b, c = nz(rng, -4, 5), nz(rng, -4, 5), nz(rng, -4, 5)
-    P = lambda *v: joined(n_(v[0]), term(v[1], "x") if v[1] else "", term(v[2], "x²") if v[2] and F(v[2]).denominator == 1 else (f"({v[2]})x²" if v[2] else ""))
+    P = lambda *v: J(n_(v[0]), term(v[1], "x") if v[1] else "", term(v[2], "x²") if v[2] and F(v[2]).denominator == 1 else (f"({v[2]})x²" if v[2] else ""))
     if rng.random() < 0.5:
         right = P(a, b * k, c * k * k)
         return say(rng, f"The second-degree Taylor polynomial for f about x = 0 is {P(a, b, c)}. What is the second-degree Taylor polynomial for g(x) = f({k}x) about x = 0?", right,
@@ -2147,4 +2147,67 @@ _THREE_AB = {extreme_value, implicit_behavior, sigma_sums, divide_or_square, int
 COURSE = {
     "apcalcab": [(s, f, 3 if f in _THREE_AB else 2) for s, f in _SHARED],
     "apcalcbc": [(s, f, 2) for s, f in _SHARED] + [(s, f, 3) for s, f in _BC_ONLY],
+}
+
+# A lesson screen for each topic that the skill's lesson did not teach. The BC skills come last.
+SCREENS = {
+    "limits_estimating": [
+        ("What a limit says", "“The limit of f(x) as x approaches 3 is 7” means: f(x) is as close to 7 as you like for every x close enough to 3, other than 3 itself. It says nothing about f(3). The velocity at one instant is such a limit. It is the number that average velocities approach as the interval shrinks.",
+         ["x → 3⁺: x comes from the right, from larger numbers. x → 3⁻: from the left.", "A table, a formula, a graph or a sentence can give the limit of a function. Find each limit first, then combine them.", "The average rate from t = 2 to t = 2 + h is 12 + 5h? Then the rate at t = 2 is 12."])],
+    "limits_algebraic": [
+        ("Which method first?", "Substitute and look at the form. A number over a number that is not 0 is the answer. For 0/0, choose by what you see.",
+         ["A polynomial over x − a: factor and cancel.", "A square root: multiply by the conjugate.", "Fractions inside a fraction: combine them into one.", "A number other than 0 over 0: compare the signs on the two sides. There is no finite limit.", "x → ∞: divide by the highest power of x."])],
+    "continuity": [
+        ("Continuous on an interval", "A function is continuous on an interval if it is continuous at every point of it. Polynomials, roots, exponentials, logarithms, trigonometric functions and their quotients are continuous wherever they are defined. So look for the places where the formula breaks down.",
+         ["A denominator must not be 0.", "ln u needs u > 0, and √u needs u ≥ 0.", "tan x and sec x break down where cos x = 0."])],
+    "derivative_rules": [
+        ("Tangent, cotangent, secant, cosecant", "Write each one with sines and cosines, and the quotient rule gives its derivative. For tan x = sin x/cos x the result is (cos²x + sin²x)/cos²x = 1/cos²x.",
+         ["(tan x)′ = sec²x and (cot x)′ = −csc²x.", "(sec x)′ = sec x tan x and (csc x)′ = −csc x cot x.", "The three that start with “co” have a minus sign: cos, cot, csc.", "At π/4, sec²x = 2. At π/3 it is 4."])],
+    "chain_rule": [
+        ("Choosing the rules", "Ask what you would do last if you had to work out f(x) for a number. That operation names the first rule: a multiplication means the product rule, a division the quotient rule, a power or a function of something the chain rule.",
+         ["x²·sin(3x): product rule first, then the chain rule for sin(3x).", "(x³ + 4x)/x²: divide first. x + 4/x needs no quotient rule.", "A product of two functions has a derivative with two terms."])],
+    "mvt_extrema": [
+        ("The Extreme Value Theorem", "A function that is continuous on a closed interval [a, b] has an absolute maximum and an absolute minimum there. Both conditions matter: 1/x is not continuous on [−1, 1], and the interval (0, 1) is not closed.",
+         ["The theorem says that the extreme values exist, not where they are.", "They can only be at a critical point or at an end.", "A critical point is where f′ is 0 or does not exist. It need not be an extremum: x³ at 0."])],
+    "curve_analysis": [
+        ("Three graphs: f, f′ and f″", "To tell a function from its derivative, look at the turning points. Wherever one graph has a level tangent, the graph of its derivative meets the x-axis.",
+         ["f rises where f′ is above the axis.", "f is steepest where f′ turns, and there f″ is 0.", "A graph that turns at a point where the other is not 0 is not its antiderivative."]),
+        ("Curves given by an equation", "For a curve such as x² − xy + y² = 12, find dy/dx by implicit differentiation. A critical point is a point on the curve where dy/dx is 0 or does not exist. Then d²y/dx² tells whether the curve bends up or down.",
+         ["Numerator 0, denominator not: level tangent. Denominator 0, numerator not: vertical tangent.", "At a level tangent dy/dx = 0, so most terms of d²y/dx² vanish.", "d²y/dx² < 0 there: a relative maximum."])],
+    "riemann_accumulation": [
+        ("Riemann sums in short form", "Divide the interval from a to b into n equal parts. Each has width (b − a)/n, and the right end of the kth part is a + k(b − a)/n. Add width times height for k = 1 to n. As n grows, the sum approaches the integral.",
+         ["From 2 to 5: width 3/n, right ends 2 + 3k/n.", "Back again: the factor 3/n is dx, and 2 + 3k/n is x. At k = n, x is 5.", "The area under a graph of a rate has the units of the amount: gallons per hour times hours."])],
+    "fundamental_theorem": [
+        ("Read the derivatives backward", "Every derivative you know gives an antiderivative. The four below come from tan x, cot x, sec x and csc x.",
+         ["∫ sec²x dx = tan x + C and ∫ csc²x dx = −cot x + C.", "∫ sec x tan x dx = sec x + C and ∫ csc x cot x dx = −csc x + C.", "tan²x has no rule of its own: write sec²x − 1.", "(3 + sin x)/cos²x = 3 sec²x + sec x tan x. Split first, then integrate."])],
+    "substitution": [
+        ("Divide, or complete the square", "Two forms need rewriting before any rule fits. If the numerator has at least the degree of the denominator, divide. If the denominator is a quadratic that does not factor, complete the square.",
+         ["(x² + 3)/(x + 1) = x − 1 + 4/(x + 1).", "x² + 6x + 13 = (x + 3)² + 4, so 1/(x² + 6x + 13) leads to (1/2) arctan((x + 3)/2).", "x/(x² + 4) is a substitution, 1/(x² + 4) an arctangent. Look at the numerator."])],
+    "separable_equations": [
+        ("The general solution", "Without an initial condition the answer is a family of functions, with one constant C. Write + C at the moment you integrate, then solve for y. What you do to y you also do to C.",
+         ["dy/dx = 2xy: ln|y| = x² + C₁, so y = Ce^(x²). C is a factor.", "dy/dx = 2xy²: −1/y = x² + C, so y = −1/(x² + C). C stays inside.", "Only a product of a function of x and a function of y can be separated."])],
+    "integral_area_volume": [
+        ("Slices along y", "If the right and left edges of a region are easier to describe than the top and bottom, slice horizontally. The width of a slice is the right x minus the left x, both written with y, and the limits are values of y.",
+         ["Between x = y² and x = y + 2: ∫ (y + 2 − y²) dy from −1 to 2.", "If two graphs change places, split the integral there and add the areas."]),
+        ("Discs and washers", "Slice at right angles to the axis of revolution. A radius is the distance from the axis to an edge of the region. If the region touches the axis along a side, the slices are discs. If there is a gap, they are washers, π(R² − r²).",
+         ["About the y-axis or x = c: horizontal slices, dy, and x written with y.", "About y = c: subtract c from the height, or the height from c, whichever is positive.", "Other solids: the area of a slice. Square s², semicircle πs²/8, equilateral triangle √3s²/4."])],
+    "integration_techniques": [
+        ("Which method?", "Look for a substitution first: is the derivative of the inside there as a factor? If not, a product of two different kinds asks for parts, and a fraction with a denominator that factors asks for partial fractions.",
+         ["x·e^(x²): substitution. x·eˣ: parts.", "Degree on top at least as high as below: divide first.", "ln x and arctan x alone: parts with dv = dx."])],
+    "parametric_vector": [
+        ("The second derivative", "dy/dx is a function of t. To find d²y/dx², differentiate it with respect to t and divide by dx/dt once more.",
+         ["d²y/dx² is not y″(t)/x″(t).", "x = t², y = t³: dy/dx = 3t/2, its derivative is 3/2, and dividing by 2t gives 3/(4t).", "Vectors are differentiated and integrated one component at a time. Add the starting vector."])],
+    "polar_calculus": [
+        ("Slopes on a polar curve", "Use x = r cos θ and y = r sin θ, with r a function of θ. The product rule gives dx/dθ and dy/dθ, and dy/dx is their quotient.",
+         ["dx/dθ = (dr/dθ) cos θ − r sin θ and dy/dθ = (dr/dθ) sin θ + r cos θ.", "Horizontal tangent: dy/dθ = 0 and dx/dθ is not.", "dr/dθ is not the slope. With r > 0 and dr/dθ > 0 the point moves away from the pole."])],
+    "series_convergence": [
+        ("Integral and comparison tests", "If f is positive, continuous and decreasing, ∑ f(n) and the integral of f(x) from 1 to ∞ both converge or both diverge. A comparison uses a series you know, most often a p-series.",
+         ["The value of the integral is not the sum of the series.", "Smaller than a convergent series: converges. Larger than a divergent one: diverges.", "Limit comparison: if the ratio of the terms approaches a positive number, both do the same."]),
+        ("Alternating series and ratio tests", "An alternating series converges if the absolute values of its terms decrease and approach 0. The ratio test looks at the limit of |aₙ₊₁/aₙ|.",
+         ["Limit less than 1: converges absolutely. Greater than 1, or ∞: diverges.", "Limit 1: no conclusion. This happens for every p-series.", "Use the ratio test for n! and for powers such as 3ⁿ."])],
+    "power_series": [
+        ("Taylor polynomials", "The Taylor polynomial of degree 2 for f about x = a is f(a) + f′(a)(x − a) + (f″(a)/2!)(x − a)². Near a it is close to f, so it gives approximate values.",
+         ["Divide the nth derivative by n!.", "√x about 4: 2 + (x − 4)/4 − (x − 4)²/64. At x = 5 it gives 2.234, and √5 is 2.236.", "No term in x − a means f′(a) = 0."]),
+        ("New series from old ones", "Inside the interval of convergence you may substitute, multiply by a power of x, differentiate and integrate term by term. The radius of convergence stays the same when you differentiate or integrate.",
+         ["1/(1 + x²): put −x² for x in 1/(1 − x).", "Integrate that series to get arctan x, and the one for 1/(1 + x) to get ln(1 + x).", "Differentiate 1/(1 − x) to get 1/(1 − x)² = 1 + 2x + 3x² + …"])],
 }
