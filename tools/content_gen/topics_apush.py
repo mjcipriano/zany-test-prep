@@ -550,11 +550,11 @@ PERIOD_4_AND_5 = [
            ("To raise wages for workers in the eastern mills", "Some workers voted for the party because they feared competition, but its program was aimed at newcomers.")],
           "Lincoln says that the party would shut out 'foreigners and Catholics'. It wanted a much longer wait for citizenship and only native-born people in office."),
          (SEC, CAUSE, "Which development of the ten years before this letter did most to build up the party?",
-          "The arrival of nearly three million immigrants, many of them Irish and Catholic",
+          "The arrival of more than two million immigrants, many of them Irish and Catholic",
           [("The movement of free Black families from the South to northern cities", "Large migrations of this kind came after 1910. Few Black southerners were free to move in the 1850s."),
            ("The arrival of large numbers of people from Italy, Russia and Austria-Hungary", "Immigration from southern and eastern Europe became large in the 1880s and later."),
            ("The loss of a war with Mexico and the flight of beaten soldiers across the border", "The United States won the war, which ended in 1848.")],
-          "The potato famine drove about a million and a half people from Ireland. Many settled in eastern cities, where Protestants feared for their jobs, their schools and their votes."),
+          "The potato famine drove more than a million people from Ireland. Many settled in eastern cities, where Protestants feared for their jobs, their schools and their votes."),
          (SEC, SRC, "How does Lincoln connect slavery with the hostility to immigrants?",
           "He says that both deny the promise of the Declaration of Independence",
           [("He says that immigrants had brought slavery to the northern states", "He makes no such claim. He puts immigrants among those who are wronged."),
@@ -899,7 +899,7 @@ PERIOD_6_AND_7 = [
           [("The Selective Service Act", "This set up the draft. The charge against Schenck was that he had tried to obstruct it."),
            ("The Smith Act", "This law against calling for the overthrow of the government was passed in 1940."),
            ("The Alien Enemies Act", "This old law of 1798 was used in the war to hold Germans. Schenck was an American.")],
-          "The act of 1917, widened in 1918, punished people who hindered the draft or attacked the war effort. About two thousand were charged, among them the socialist leader Eugene Debs."),
+          "The act of 1917, widened in 1918, punished people who hindered the draft or attacked the war effort. About two thousand were arrested, among them the socialist leader Eugene Debs."),
          (PROG, SRC, "Which later development best continues the mood that the case reflects?",
           "The Palmer raids of 1919 and 1920",
           [("The decision of the Senate to join the League of Nations", "The Senate voted against joining."),
@@ -1233,7 +1233,7 @@ PERIOD_8_AND_9 = [
     {"id": "grape-strike", "difficulty": "medium",
      "source": text("The strike in the vineyards",
                     "In September 1965 Filipino farm workers around Delano, California, put down their tools and walked out of the vineyards. They were led by Larry Itliong, and most of them were past fifty. Growers had beaten such strikes "
-                    "before by playing one people against another. This time Itliong asked Cesar Chavez, Dolores Huerta and their union of Mexican American workers to join, and eight days later they did. Farm workers had no protection under the labor "
+                    "before by playing one people against another. This time Itliong asked Cesar Chavez, Dolores Huerta and their union of Mexican American workers to join, and a week later they did. Farm workers had no protection under the labor "
                     "law of 1935, so the strikers looked past the fields. They sent people to cities to ask shoppers to leave grapes on the shelf. Millions did. The growers signed in 1970. The strike had been about wages. The boycott made it about "
                     "who counted.",
                     FOR_APP),
@@ -1298,7 +1298,7 @@ PERIOD_8_AND_9 = [
          (RIGHTS, SRC, "What is the historian's main point about the Stonewall riot?",
           "It turned a cause that a few people had already begun into a mass movement",
           [("It was the first time that anyone had protested against treatment of this kind", "The passage describes pickets at the White House four years before."),
-           ("It mattered less than the court case that Kameny had won in 1957", "Kameny 'appealed and lost'."),
+           ("It mattered less than the court case that Kameny had won in 1957", "There was no such win: Kameny 'appealed and lost'."),
            ("It harmed the cause, because the public turned against the protesters", "The passage says that groups soon appeared in every large city.")],
           "The last two sentences sum it up: 'The pickets had made the argument. Stonewall brought the numbers.'"),
          (RIGHTS, CAUSE, "Kameny's dismissal reflected which wider feature of the 1950s?",
@@ -1354,7 +1354,7 @@ PERIOD_8_AND_9 = [
      "questions": [
          (RIGHTS, SRC, "What do the two historians disagree about?",
           "Whether political protest and the counterculture were separate things",
-          [("Whether young people in the 1960s had good reasons for opposing the war", "Neither judges their reasons."),
+          [("Whether young people in the 1960s had good reasons for opposing the war", "Neither of them judges the reasons for opposing the war."),
            ("Whether the rebels of the 1960s were mostly from poor families", "Neither deals with this, though both hint at comfortable homes."),
            ("Whether the music of the 1960s was better than the music of the 1950s", "Historian 2 uses songs as evidence, and neither ranks the music.")],
           "Historian 1 sees 'two different people'. Historian 2 says that the same student might do it all 'and think of it all as one refusal'."),
