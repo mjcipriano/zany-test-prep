@@ -8,6 +8,7 @@ from fractions import Fraction as F
 from .ap_core import Degenerate, coef, m
 from .hard_tasks import ask, typed
 from .math_gen import NAMES, _lin as lin, _pm as pm
+from .util import grouped
 
 TYPED = 0.3        # share of the numeric questions that are typed
 WORD = {2: "twice", 3: "three times", 4: "four times", 5: "five times"}
@@ -49,6 +50,11 @@ def par(x):
     return f"({show(x)})" if x < 0 else show(x)
 
 
+def over(x):
+    """A number after a division sign: 5, (−5), (3/2)."""
+    return f"({show(x)})" if x < 0 or F(x).denominator > 1 else show(x)
+
+
 def nz(rng, lo, hi):
     return rng.choice([v for v in range(lo, hi + 1) if v])
 
@@ -85,7 +91,12 @@ def number(rng, prompt, val, wrong, why, *, fmt=show, stim=None, pos=False, whol
     often the smallest option as the largest. ``kind`` is the chance of a typed answer."""
     val = F(val)
     if rng.random() < kind and len(m(val).lstrip("−")) <= 5 and fmt in (show, dec, cents, tenth, money):
-        return typed(prompt, val, why, stim)
+        slips = {}
+        for v, note in wrong:
+            v = F(v)
+            if v != val and not (pos and v <= 0 or whole and v.denominator > 1 or below is not None and v >= below):
+                slips.setdefault(v, note)
+        return typed(grouped(prompt), val, grouped(why), stim, mistakes=[(v, grouped(note)) for v, note in slips.items()][:4])
     seen, less, more, like = {fmt(val)}, [], [], {}
     for v, note in wrong:
         v = F(v)
@@ -122,7 +133,7 @@ def _plain(rng, side, k, val):
 
 def words(rng, prompt, right, wrong, why, stim=None):
     """A question whose options are expressions or statements."""
-    return ask(rng, prompt, right, wrong, why, stim, rank=False)
+    return ask(rng, grouped(prompt), right, [(o, grouped(note)) for o, note in wrong], grouped(why), stim, rank=False)
 
 
 # ------------------------------------------------------------------- linear equations
@@ -163,7 +174,7 @@ def le_line(rng, d):
         need(k)
         return number(rng, f"In the xy-plane, line ℓ passes through the point ({show(x1)}, {show(y1)}) and is perpendicular to the line {two(p, q)} = {r}. The point (k, {show(y2)}) also lies on line ℓ. What is the value of k?", k,
                       [(x1 - p * t, "The slope has the wrong sign: the slopes of perpendicular lines multiply to −1."), (x1 + q * t, "This takes the change in y for the change in x."), (p * t, f"This is the change in x. Add it to {show(x1)}."), (x1 - q * t, "This takes the change in y for the change in x, with the opposite sign."), (x1 + 2 * p * t, "This moves twice as far along the line as the change in y allows.")],
-                      f"The given line has slope {show(F(-p, q))}, so line ℓ has slope {show(F(q, p))}. From y = {show(y1)} to y = {show(y2)} the change is {show(q * t)}, so x changes by {show(q * t)} ÷ {par(F(q, p))} = {show(p * t)}. Then k = {show(x1)} + {par(p * t)} = {show(k)}.")
+                      f"The given line has slope {show(F(-p, q))}, so line ℓ has slope {show(F(q, p))}. From y = {show(y1)} to y = {show(y2)} the change is {show(q * t)}, so x changes by {show(q * t)} ÷ {over(F(q, p))} = {show(p * t)}. Then k = {show(x1)} + {par(p * t)} = {show(k)}.")
     if form == "multiple":
         k, slope, n, a = nz(rng, -9, 9), nz(rng, -6, 6), rng.choice((2, 3, 4, 5)), nz(rng, -6, 6)
         b = n * k - slope * (k - a)

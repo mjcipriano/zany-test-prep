@@ -302,10 +302,10 @@ _SURVEYS = [
     ("registered voters in a city", "city's registered voters", "voter", (20, 90), "All registered voters in the country", "at a city council meeting",
      ("registered voters under 30 in a city", "registered voters under 30 in the city", "registered voters under 30 in the country"),
      ["support a new bus line", "support a tax for parks", "follow the local news", "voted in the last election"]),
-    ("adults in a county", "county's adults", "adult", (30, 200), "All adults in the country", "at a county fair",
+    ("adults in a county", "county's adults", "adult", (30, 100), "All adults in the country", "at a county fair",
      ("adults in a county who own a home", "adults in the county who own a home", "adults in the country who own a home"),
      ["exercise at least three times a week", "read at least one book a month", "have a library card", "plan to buy an electric car"]),
-    ("customers of a streaming service", "service's customers", "customer", (20, 400), "All people who use a streaming service", "who had written to complain",
+    ("customers of a streaming service", "service's customers", "customer", (20, 100), "All people who use a streaming service", "who had written to complain",
      ("customers of a streaming service who joined this year", "customers of the service who joined this year", "people in the country who joined a streaming service this year"),
      ["prefer the new home page", "watch mostly on a phone", "watch something every day", "are satisfied with the service"]),
     ("employees of a hospital system", "hospital system's employees", "employee", (3, 20), "All people who work in hospitals", "in the cafeteria at noon",
@@ -381,7 +381,7 @@ def _members(rng, n, sizes):
 @retrying
 def si_estimate(rng, d):
     """Estimate a population count from a sample."""
-    pop, poss, one_, sizes, *_, topics = rng.choice([s for s in _SURVEYS if s[3][1] <= 400])
+    pop, poss, one_, sizes, *_, topics = rng.choice([s for s in _SURVEYS if s[3][1] <= 100])
     topic = rng.choice(topics)
     sub, tags = "sample_estimates", ["inference", "estimate"]
     if d == "hard":

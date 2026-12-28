@@ -124,6 +124,15 @@ def plugged(coeffs, x) -> str:
     return joined(*(minus(c) if i == top else term(c, f"({minus(x)}){power[top - i]}") for i, c in enumerate(coeffs)))
 
 
+_LONG_NUMBER = re.compile(r"(?<![\w.,])\d{4,}(?!\d)")
+
+
+def grouped(text, keep=()):
+    """Commas in the numbers of a text: '1520' -> '1,520'. Decimals are left alone after the point, and so
+    are the numbers in ``keep`` (years)."""
+    return _LONG_NUMBER.sub(lambda h: h.group() if h.group() in keep else f"{int(h.group()):,}", text)
+
+
 _SINGULAR = {"people": "person", "feet": "foot", "children": "child", "bacteria": "bacterium", "mice": "mouse", "men": "man",
              "women": "woman", "loaves": "loaf", "halves": "half", "inches": "inch", "boxes": "box", "bunches": "bunch",
              "sandwiches": "sandwich", "classes": "class", "passes": "pass", "matches": "match", "tomatoes": "tomato",
