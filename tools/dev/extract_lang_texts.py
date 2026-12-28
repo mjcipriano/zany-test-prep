@@ -3,7 +3,8 @@
     python3 -I tools/dev/extract_lang_texts.py SOURCES > tools/content_gen/lang_texts.py
 
 SOURCES is a folder that holds shallow clones of the repositories named in PLAN (Project
-Gutenberg texts mirrored by the GITenberg organization on GitHub, and Standard Ebooks).
+Gutenberg texts mirrored by the GITenberg organization on GitHub, and Standard Ebooks), and
+pg<number>.txt, a plain text as gutenberg.org serves it.
 Nothing is typed from memory: a passage is the run of source text between two phrases,
 with only line wrapping, quotation marks, dashes, italics and editors' notes normalized.
 Every change to a word is in FIXES and is a printing or transcription slip of the source.
@@ -67,6 +68,11 @@ PLAN = {
         "author": "Virginia Woolf", "title": "The Patron and the Crocus", "year": 1925,
         "published": "The Common Reader (New York: Harcourt, Brace, 1925)",
         "checked": "https://www.gutenberg.org/ebooks/64457"}),
+    "windstorm": ("pg10012.txt",
+                  "utf-8", "One of the most beautiful and exhilarating storms I ever enjoyed", "so fresh, so joyous, so immortal.", {
+        "author": "John Muir", "title": "A Wind-Storm in the Forests", "year": 1894,
+        "published": "The Mountains of California (New York: Century, 1894), chapter X; an earlier form in Scribner's Monthly, 1878",
+        "checked": "https://en.wikipedia.org/wiki/John_Muir"}),
 }
 
 # (key, as in the source, as shown): slips of the source file and small capitals, nothing else
@@ -80,9 +86,15 @@ FIXES = [
 BREAKS = [("ingrafting", "The Grecians have commonly"), ("ingrafting", "I am patriot enough"),
           ("german", "For instance, my book inquires"), ("german", "Very well, I begin to cipher"),
           ("german", "Having completed the grammatical horoscope"), ("atalanta", "In a half-dozen classrooms")]
-# a passage may leave out a run of its source, and says so
-CUTS = {"neave": ("I will, however, take this opportunity of repeating", "he would find them very heavy indeed.",
-                  "[Franklin then lists seven facts about how the body floats.]")}
+# a passage may leave out runs of its source, and says so: (first words, last words, what the reader is told)
+CUTS = {
+    "neave": [("I will, however, take this opportunity of repeating", "he would find them very heavy indeed.",
+               "[Franklin then lists seven facts about how the body floats.]")],
+    "windstorm": [("It was still early morning when I found myself", "giving rise to storm effects indescribably glorious.",
+                   "[Muir walks through the woods all morning, listening to the trees.]"),
+                  ("Excepting only the shadows there was nothing somber", "may behold of these storm-streams of air in the mountain woods.",
+                   "[From his perch he describes the colors, the sounds and the scents of the storm.]")],
+}
 
 
 def plain(raw, is_html):
@@ -93,7 +105,7 @@ def plain(raw, is_html):
         raw = re.sub(r"</?(?:p|h\d|div|section|blockquote|header|hgroup|li|table|tr|td|br)\b[^>]*>", "\n\n", raw)
         raw = html.unescape(re.sub(r"<[^>]+>", "", raw))
     raw = raw.replace("\r", "").replace("\u2060", "").replace("\ufeff", "")
-    raw = re.sub(r"\[Sidenote:[^\]]*\]", "", raw)
+    raw = re.sub(r"\[(?:Sidenote|Illustration):[^\]]*\]", "", raw)
     raw = re.sub(r"\[\d+\]", "", raw)                      # note marks
     raw = re.sub(r"_([^_]+)_", r"\1", raw)                 # italics
     raw = re.sub(r"(\w)-\n(\w)", r"\1-\2", raw)            # a hyphen at the end of a line
@@ -125,8 +137,7 @@ def extract(folder, key):
         if k == key:
             assert out.count(" " + words) == 1, (k, words)
             out = out.replace(" " + words, "\n\n" + words)
-    if key in CUTS:
-        a, b, note = CUTS[key]
+    for a, b, note in CUTS.get(key, ()):
         i, j = out.index(a), out.index(b) + len(b)
         out = out[:i] + note + out[j:]
     return out
@@ -149,6 +160,11 @@ def main(folder):
         lines.append(f"    {key!r}: {{")
         for field, value in credit.items():
             lines.append(f"        {field!r}: {value!r},")
+        if path.startswith("pg"):                      # the plain text that gutenberg.org serves
+            number = path[2:-4]
+            lines.append(f"        'source': {f'https://www.gutenberg.org/cache/epub/{number}/{path}'!r},")
+            lines.append("    },")
+            continue
         repo, rest = path.split("/", 1)
         owner = "standardebooks" if "/epub/" in path else "GITenberg"
         repo = {"montagu2": "Letters-of-the-Right-Honourable-Lady-M-y-W-y-M-eWritten-during-Her-Travels-in-Europe-Asia-and__17520"}.get(repo, repo)
