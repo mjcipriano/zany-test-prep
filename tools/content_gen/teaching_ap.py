@@ -488,7 +488,7 @@ TEACHING_AP = {
         ("Photoelectron spectra", "Each peak in a photoelectron spectrum is one subshell. Its position shows how "
          "tightly those electrons are held, and its height shows how many electrons the subshell contains.",
          ["Add the electrons in all peaks to identify the element.",
-          "Peaks at higher binding energy are closer to the nucleus."])),
+          "Electrons in a peak at higher binding energy are closer to the nucleus."])),
     "bonding_structure": card(
         "Bonding & Molecular Structure",
         "Atoms bond by transferring electrons (ionic), sharing them (covalent) or pooling them (metallic). A Lewis "
@@ -628,7 +628,7 @@ TEACHING_AP = {
         ("Titrations", "At the equivalence point, moles of acid equal moles of base. Strong acid with strong base "
          "gives pH 7; a weak acid with a strong base gives pH above 7. Halfway to equivalence in a weak-acid "
          "titration, pH = pKa.",
-         ["MₐVₐ = M_bV_b for one-to-one reactions.", "Pick an indicator that changes near the equivalence-point pH."])),
+         ["For one-to-one reactions, M × V of the acid = M × V of the base.", "Pick an indicator that changes near the equivalence-point pH."])),
     "thermodynamics_electrochemistry": card(
         "Thermodynamics & Electrochemistry",
         "A process is thermodynamically favorable when ΔG = ΔH − TΔS is negative. Entropy rises when matter becomes "

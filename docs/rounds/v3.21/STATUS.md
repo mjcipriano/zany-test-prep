@@ -65,7 +65,7 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/precalc` | AP Precalculus | working: 0 reviews logged, 53 topics listed |
 | `v321/stats` | AP Statistics | finished and merged; waits for a blind reader |
 | `v321/physics` | AP Physics 1 | finished and merged; waits for a blind reader |
-| `v321/chem` | AP Chemistry | working: 0 reviews logged, 91 topics listed |
+| `v321/chem` | AP Chemistry | finished and merged; waits for a blind reader |
 | `v321/bio` | AP Biology | finished and merged; 77 pieces wait for a blind reader |
 | `v321/apes` | AP Environmental Science | finished and merged; its new questions wait for a blind reader |
 | `v321/csp` | AP Computer Science Principles | finished and merged; 159 pieces wait for a blind reader |
@@ -86,7 +86,13 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/texts2` | PSAT passages and short texts | finished and merged |
 | `v321/texts3` | PSAT 8/9 passages and short texts | finished and merged; rewritten options wait for a second reader |
 | `v321/actmath` | ACT Math | working: 0 reviews logged, 101 topics listed |
-| `v321/actsci` | ACT Science | working: 86 reviews logged, 26 topics listed |
+| `v321/actsci` | ACT Science | finished and merged; waits for a blind reader |
 | `v321/acteng` | ACT English and Reading | finished and merged; waits for a blind reader |
 | `v321/blind-eng` | blind reader: Language, PSAT pairs | finished and merged |
 | `v321/blind-lit` | blind reader: Literature | finished and merged, 630 of 630 |
+| `v321/blind-a` | blind reader: CSP, Government | working since 22:00 UTC |
+| `v321/blind-b` | blind reader: Environmental Science, Biology | working since 22:00 UTC |
+| `v321/blind-c` | blind reader: Macro, Micro | working since 22:00 UTC |
+| `v321/blind-d` | blind reader: Psychology, Statistics | working since 22:00 UTC |
+| `v321/blind-e` | blind reader: World and European History sets | working since 22:00 UTC |
+| `v321/blind-f` | blind reader: Physics 1, ACT English and Reading, PSAT 8/9 options | working since 22:00 UTC |

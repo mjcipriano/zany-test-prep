@@ -18,7 +18,8 @@ import unittest
 
 import yaml
 
-from tools.tests import helpers, test_topics_apbio
+from tools.tests import helpers, test_chem_families, test_topics_apbio
+from tools.tests.test_hard_science import the_option
 from tools.tests.test_topics_appsych import schedule
 from content_gen import ap_data, free_response
 
@@ -266,6 +267,11 @@ def power(s):
 
 def chemistry(i):
     p, R = i.prompt, 0.0821
+    family = next((t.split(":", 1)[1] for t in i.q.get("tags", []) if t.startswith("family:")), "")
+    if family in test_chem_families.S:                    # topics_apchem.py: solved in test_chem_families.py
+        body = test_chem_families.Q(i.q)
+        hits = the_option(body, test_chem_families.S[family](body, i.q["difficulty"]))
+        return hits[0] if len(hits) == 1 else "no single option fits"
     if "most moles of gas" in p:
         return "Flask " + top({r[0]: num(r[-3]) * num(r[-2]) / num(r[-1]) for r in i.rows})
     if m := i.find(r"moles of gas are in Flask (\d)"):
@@ -280,6 +286,12 @@ def chemistry(i):
         peak = lambda n: max(i.fig["lines"][n]["points"], key=lambda q: q[1])[0]
         why = "its particles have the higher average speed" if "hotter" in p else "more of its molecules are beyond the energy a reaction needs"
         return f"Curve {1 if peak(0) > peak(1) else 2}, because {why}"
+    if i.caption.startswith("Speeds of particles") and "Which statement" in p:
+        peak = lambda n: max(i.fig["lines"][n]["points"], key=lambda q: q[1])[0]
+        mass = {"Ar": 40, "Ne": 20, "CO₂": 44, "CH₄": 16, "O₂": 32, "Kr": 84, "N₂": 28}
+        g = sorted(re.search(r"particles of (\S+) and (\S+) at", i.caption).groups(), key=mass.get)
+        slow = 1 if peak(0) < peak(1) else 2
+        return lambda o: o in (f"Curve {slow} is {g[1]}, because heavier particles are slower on average", f"Curve {3 - slow} is {g[0]}, because lighter particles are faster on average")
     if "average atomic mass of element X" in p:
         b = next(iter(i.bars().values()))
         return sum(num(k) * v for k, v in b.items()) / sum(b.values())
@@ -316,7 +328,7 @@ def chemistry(i):
         ca, cp = int(ca or 1), int(cp or 1)
         n = min(a / ca, b)
         if "limiting" in p:
-            return f"{A}, because it runs out while some {B}" if a / ca < b else f"{B}, because it runs out while some {A}"
+            return f"{A if a / ca < b else B}, because the reaction can run {int(n)} times"
         assert n == int(n)
         left = [f"{int(x)} {y}" for x, y in ((a - n * ca, A), (b - n, B)) if x]
         return " and ".join([f"{int(n * cp)} {P}"] + left) if left else None
@@ -337,6 +349,8 @@ def chemistry(i):
     if i.caption.startswith("Energy along"):
         ln = i.fig["lines"][0]["points"]
         r, top_, pr = ln[0][1], max(q[1] for q in ln), ln[-1][1]
+        if "have on ΔH" in p:
+            return "ΔH stays the same, because both ends" if pr == i.fig["lines"][1]["points"][-1][1] else None
         if "ΔH for" in p:
             return pr - r
         if "What is the activation energy" in p:
@@ -352,13 +366,18 @@ def chemistry(i):
             return abs(h) * k
         exact = f"{abs(h) * k:,.1f}".removesuffix(".0")       # a number of moles gives an exact figure: 0.2 × 178 = 35.6
         return f"{exact} kJ {'released' if h < 0 else 'absorbed'}"
-    if "flat part" in p or "the substance?" in p:
+    if "flat part" in p or "the substance?" in p or i.caption.startswith("Heating one mole"):
         m = re.search(r"stays at (\S+)°C until (\d+) kJ, then rises to (\S+)°C at (\d+) kJ, then stays at \S+°C until (\d+) kJ", i.fig["alt"])
         lo, a1, hi, b0, b1 = map(num, m.groups())
         a0 = num(re.search(r"between 0 and (\d+) kJ", i.fig["alt"])[1])
         for words, v in (("melting point", lo), ("boiling point", hi), ("enthalpy of fusion", a1 - a0), ("enthalpy of vaporization", b1 - b0)):
             if words in p:
                 return v
+        if "into gas" in p:
+            return b1 - a0
+        if "Which takes more heat" in p:
+            melt, warm = a1 - a0, b0 - a1
+            return f"{'Melting the sample' if melt > warm else 'Warming the liquid'}, by {abs(melt - warm):g} kJ"
         return None
     if "heat per gram" in p:
         return top({r[0]: num(r[2]) / num(r[1]) for r in i.rows}, max if "most" in p else min)

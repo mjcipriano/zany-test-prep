@@ -109,7 +109,7 @@ SCREENS = {
                   ["Primate city: more than twice the size of the next, and dominant in jobs and services.", "To test the rule, divide the largest population by the rank."]),
     "gases": ("One equation for every gas", "PV = nRT holds for any gas that behaves ideally, whatever its identity. Temperature is in kelvins.",
               ["Moles are proportional to PV/T.", "Molar mass = mass ÷ moles, with moles from PV/RT.", "Same temperature, same average kinetic energy: lighter particles are faster.", "Hotter gas: the curve of speeds is wider, lower and shifted right."]),
-    "atomic_structure_trends": ("Photoelectron spectra", "Each peak is a sublevel. Its height gives the number of electrons and its position how tightly they are held.",
+    "atomic_structure_trends": ("Naming an element from its spectrum", "Each peak is a sublevel. Its height gives the number of electrons and its position how tightly they are held.",
                                 ["Highest binding energy: 1s, closest to the nucleus.", "Add up the electrons to identify the element.", "One more proton moves every peak to higher energy."]),
     "mechanisms_energy": ("Reading an energy profile", "The peak sets the rate, and the two ends set ΔH.",
                           ["Activation energy: peak minus starting level.", "ΔH: products minus reactants.", "A catalyst lowers the peak for both directions and leaves the ends, and K, unchanged."]),
