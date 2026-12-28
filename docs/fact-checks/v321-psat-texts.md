@@ -76,7 +76,7 @@ about the world:
   search summary (whoi.edu, npr.org).
 - **Corn with Beans.** W: Intercropping; Land equivalent ratio (its example: each crop yields less than alone, and
   the mixture still saves land). **Sealed Cones.** W: Serotiny; Pinus contorta. **Trees on Request.** W: Urban heat island.
-  **Laundry at Midnight.** W: Peak demand. **Phones at Night.** W: Digital media use and mental health ("causality
+  **Laundry at Midnight.** W: Peak demand. **The Pumpkin Patch at Night.** W: Squash bee. **The New Manager.** W: Regression toward the mean. **Phones at Night.** W: Digital media use and mental health ("causality
   remains unclear"). **Salt Roads.** W: Via Salaria. **Heat as a Fluid.** W: Caloric theory.
 - Spot checks of earlier notes, all in agreement: Blue Seaweed, One Cathedral, Kober's Grid, Island Glass, Io Is Late,
   The Planet That Was Not There, Words for Wheels, Dinosaur Colors, Word-Cross.
@@ -84,7 +84,7 @@ about the world:
 ## Explanations and notes
 
 Two explanations quoted words that their passage does not have ("quiet hinge on which math turns"; "has not yet"). About
-70 notes on wrong options of the ten older passages said nothing ("Memory is not the sense.") and now give the
+60 notes on wrong options of the ten older passages said nothing ("Memory is not the sense.") and now give the
 reason. Wrong options that nobody would choose were replaced ("fills a suitcase", "lost its paint", "listing the safety
 steps a driller must follow on the ice"). Two right answers were reworded: the main idea of Seven Years of Silence
 broke off ("not just supplying cheap labor"), and that of What Is Ours said "less painful", which its last lines dispute.
