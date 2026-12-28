@@ -94,14 +94,14 @@ PASSAGES2 = [
         "id": 'canal_locks', "title": 'Stairs for Boats',
         "text": (
             "Rivers do not run level, and for centuries that simple fact kept many boats from going far inland. "
-            "Rapids or a mill weir were often the end of the line. The lock changed this. A lock is a chamber "
+            "Rapids or a mill weir was often the end of the line. The lock changed this. A lock is a chamber "
             "with a gate at each end; a boat enters, the gates close behind it, and water is let in or drained "
             "out until the boat has risen or fallen to the level of the next stretch. String several locks "
             "together and a vessel can climb a hillside the way a person climbs a staircase, one step at a time. "
             "The engineering is humble, relying on nothing more exotic than gravity and patience. Usually no "
-            "pump is needed; water runs downhill on its own. Yet locks knit distant towns into trading partners, "
-            "and in eighteenth-century England they turned shallow rivers and hand-dug canals into the roads on "
-            "which coal and pottery moved."),
+            "pump is needed; the water runs downhill on its own. Yet locks knit distant towns into trading "
+            "partners, and in eighteenth-century England they turned shallow rivers and hand-dug canals into the "
+            "roads on which coal and pottery moved."),
         'main_idea': (
             "Which choice best states the main idea of the passage?",
             ["Locks were first built in eighteenth-century England so that coal and pottery could be moved.",
@@ -124,8 +124,8 @@ PASSAGES2 = [
             ["Nothing is said about how boats were moved between the steep places.",
              "Coal and pottery belong to the canals of a later time, after locks were built.",
              "A pump is mentioned only to say that a lock does without one.",
-             "Correct. Rapids or a weir were 'often the end of the line,' because a boat had no way to climb to the next level."],
-            "Rapids or a weir were 'often the end of the line,' because a boat had no way to climb to the next level."),
+             "Correct. Rapids or a weir was 'often the end of the line,' because a boat had no way to climb to the next level."],
+            "Rapids or a weir was 'often the end of the line,' because a boat had no way to climb to the next level."),
         'structure': (
             "The author compares a series of locks to a staircase mainly to",
             ["help readers picture how a boat can go up a hill in stages.",
@@ -285,14 +285,14 @@ PASSAGES2 = [
             "Sailors went after pepper because it was rare and costly, and their success made it neither."),
         'wic': (
             "As used in the passage, the word “dissolved” most nearly means",
-            ["were mixed into water",
-             "were ended by law",
-             "were shared out",
+            ["melted into liquid",
+             "came to a legal end",
+             "went to other people",
              "faded away"],
             3,
-            ["That is how sugar dissolves. Fortunes are not stirred into anything.",
+            ["That is how sugar dissolves. A fortune is not a solid.",
              "A marriage or a parliament can be dissolved by law, but it was falling prices that ended these fortunes.",
-             "Nothing says that the money was divided among other people.",
+             "Nothing says who had the money afterward.",
              "Correct. The fortunes had been built on rarity, and when pepper was no longer rare, they shrank to nothing."],
             "The fortunes had been built on rarity, and when pepper was no longer rare, they shrank to nothing."),
         'evidence': (
@@ -1093,17 +1093,17 @@ PASSAGES2 = [
              "The phrase names radar but says nothing of how it works."],
             "Both the farmer and the forecaster look for signs of coming weather. Only the instrument has changed."),
         'wic': (
-            'As used in the passage, the word “absorbed” most nearly means',
-            ['softened a heavy blow',
-              'took in and incorporated',
-              'soaked up a spilled liquid',
-              "fully occupied one's attention"],
+            "As used in the passage, the word “absorbed” most nearly means",
+            ["soaked up like a liquid",
+             "took in and kept",
+             "softened the force of",
+             "held the attention of"],
             1,
-            ["The 'cushioned an impact' sense does not fit here.",
-              'Correct. Modern forecasting took in and incorporated the best of the old signs.',
-              'No literal liquid is soaked up.',
-              "The 'held attention' sense does not fit the context."],
-            "Forecasting 'absorbed' the best parts by taking them in and incorporating them."),
+            ["A sponge absorbs water, but no liquid is meant here.",
+             "Correct. Forecasting made the best of the old signs part of itself.",
+             "A cushion absorbs a blow, but nothing is being struck.",
+             "A good book can absorb its reader; here the word tells what forecasting did."],
+            "Forecasting made the best of the old signs part of itself."),
         'evidence': (
             "Which detail from the passage best supports the claim that some folk signs had real value?",
             ["Weather clues were gathered into almanacs and passed down through families.",

@@ -501,7 +501,7 @@ PASSAGES = [
              "Nothing is being frightened.",
              "It spreads ash, not destroys it.",
              "Scattering is the opposite of collecting."],
-            "To 'scatter ash' is to spread it over a wide area."),
+            "To scatter ash is to spread it over a wide area."),
         "evidence": (
             "Which detail best supports the claim that volcanic regions attract dense settlement?",
             ["the statement that slopes near certain volcanoes are crowded with farms and villages",

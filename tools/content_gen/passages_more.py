@@ -464,9 +464,7 @@ PASSAGES3 = [
             "Whenever a city faces a budget shortfall, someone proposes cutting the "
             "library. The reasoning is familiar: books are cheap, the internet is "
             "everywhere, and surely a building full of shelves is a luxury. This reasoning "
-            "misunderstands what a library now does. In many cities the library is one of the few "
-            "indoor places where no one is required to buy anything. It is "
-            "where people without a home address receive mail, where job seekers print "
+            "misunderstands what a library now does. In many cities the library is one of the few indoor places where no one is required to buy anything. It is where people without a home can spend a cold day, where job seekers print "
             "résumés, where children whose parents work late are safe until dinner, and "
             "where someone learning a new language can practice without embarrassment. "
             "None of these services appears in a count of books checked out, which is why "
@@ -845,7 +843,7 @@ PASSAGES3 = [
             ["Farmers of the northern plains have long struggled to clear the enormous boulders that litter their fields and block their plows.",
              "The last ice age ended when sheets of ice more than a kilometer thick melted rapidly within a single warm century.",
              "Geologists have been unable to explain how boulders came to rest in fields far from any rock of the same kind.",
-             "Out-of-place boulders and gravel ridges are traces of ancient ice sheets that geologists use to reconstruct their movement."],
+             "Out-of-place boulders and ridges of debris are traces of ancient ice sheets that geologists use to reconstruct their movement."],
             3,
             ["Farming difficulty is never discussed.",
              "The speed of melting is not stated, and the passage is about what the ice left behind.",
@@ -866,7 +864,7 @@ PASSAGES3 = [
             "These ridges mark 'the farthest advance of the ice,' so beyond them it did not go."),
         "structure": (
             "The author compares terminal moraines to 'the rim of a dried puddle' in order to",
-            ["illustrate how farmers mistook moraines for natural hills",
+            ["show how farmers mistook moraines for ordinary hills",
              "help the reader picture how melting ice left a ridge at its edge",
              "suggest that the ice sheets were much smaller than once believed",
              "argue that moraines are temporary features that will soon vanish"],
@@ -1029,7 +1027,7 @@ PASSAGES3 = [
              "The coach is absent; the voice is remembered.",
              "Correct. The coach's words rose into Priya's awareness.",
              "A voice cannot appear on a board."],
-            "A remembered voice 'surfacing' is one coming to mind."),
+            "When a remembered voice surfaces, it comes to mind."),
         "evidence": (
             "Which quotation best supports the idea that Priya feels reluctance about her chosen move?",
             ["'her hand did not want to do'",
@@ -1693,7 +1691,7 @@ PASSAGES3 = [
              "No use is made of the kelp.",
              "Stacking is irrelevant.",
              "Correct. The urchins leveled the kelp forests entirely."],
-            "'Mowed down' means destroyed completely."),
+            "To mow the forests down is to destroy them completely."),
         "evidence": (
             "Which detail best supports the claim that otters, not pollution, caused the kelp loss?",
             ["Kelp recovered where otters were reintroduced.",
