@@ -1883,7 +1883,7 @@ def close(option, value, places=None):
 def fault(q):
     """None when the key is the one right answer; otherwise what is wrong."""
     family = next(t[7:] for t in q["tags"] if t.startswith("family:"))
-    p = q["prompt"]
+    p = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", q["prompt"])
     want = SOLVE[family](q, p)
     rounded = bool(_ROUNDED.search(p)) or "$" in p and not callable(want)
     if q.get("choices"):

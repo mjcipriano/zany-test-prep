@@ -92,6 +92,9 @@ def _spr_num(prompt, value, **kw):
     # A grid-in has no options, so a stem written for multiple choice is reworded.
     prompt = prompt.replace("Which of the following is the solution to",
                             "What is the solution to")
+    prompt = util.grouped(prompt)
+    if kw.get("explanation"):
+        kw["explanation"] = util.grouped(kw["explanation"])
     if isinstance(value, Fraction):
         if value.denominator == 1:
             value = int(value)
@@ -104,7 +107,7 @@ def _spr_num(prompt, value, **kw):
                 d //= 5
             if d == 1:
                 acc.append(num_str(float(value)))
-            kw.setdefault("accepted", acc)
+            kw.setdefault("accepted", [a for a in acc if util.fits_field(a)] or acc)
             value = float(value)
     return spr(prompt, value, **kw)
 
@@ -134,13 +137,14 @@ def _size(text):
 def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation,
                 est=70, tags=None, fmt=num_str, verify=None,
                 qtype="multiple_choice", correct_note="Correct.", stimulus=None,
-                pad=None):
+                pad=None, years=()):
     """Assemble a multiple-choice item with deduped distractors.
 
     ``correct`` may be a number (int/float/Fraction) or a string (expression,
     statement, '12π', ...). Numeric answers are padded with near-miss values up
     to ``OPTION_COUNT - 1`` distractors; string answers must bring at least 3
-    distinct distractors (4 preferred) or a ``pad(ds, n)`` callback.
+    distinct distractors (4 preferred) or a ``pad(ds, n)`` callback. Numbers of
+    1,000 and more get their comma here; ``years`` names those that are years.
     """
     need = _need()
     seen = {fmt(correct)}
@@ -175,7 +179,8 @@ def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation
     if numeric and pad is None and len(ds) == need:
         ds = _extreme_distractors(rng, prompt, correct, distractor_specs, ds, need, fmt) or ds
     options, ci, rats = shuffle_with_correct(rng, (fmt(correct), correct_note), ds)
-    return mc(prompt, options, ci, rats, subskill=subskill, explanation=explanation,
+    commas = lambda text: util.grouped(text, years)
+    return mc(commas(prompt), list(map(commas, options)), ci, list(map(commas, rats)), subskill=subskill, explanation=commas(explanation),
               qtype=qtype, est=est, tags=tags, verify=verify, stimulus=stimulus)
 
 
@@ -3489,7 +3494,7 @@ def da_two_year(rng, d):
                 f"more than for any other {cat.lower()}.")
     return _text_mc(rng, prompt, correct, ds, subskill="tables", explanation=expl,
                     qtype="data_interpretation", tags=["data", "table", "compare"],
-                    est=80 if d == "easy" else 100, stimulus=stim, verify=f"{correct}")
+                    est=80 if d == "easy" else 100, stimulus=stim, years=(str(y1), str(y2)), verify=f"{correct}")
 
 
 def da_rate_table(rng, d):
