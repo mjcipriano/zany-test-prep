@@ -158,9 +158,30 @@ def verb_number(verb):
         return "p"
     if first in ("to", "being", "having") or first.endswith("ing"):
         return None
+    if first == "that":
+        return verb_number(verb[5:])
     if (first.endswith("ed") and first != "need") or first in ("spoke", "met"):
         return None
     return "s" if first.endswith("s") else "p"
+
+
+def verb_time(verb):
+    """'since' (has done), 'past' (was, was doing) or 'now'."""
+    first = verb.split()[0]
+    return "since" if first in ("has", "have") else "past" if first in ("was", "were") else "now"
+
+
+def sentence_time(prompt):
+    """The time that the words of the sentence name, or None."""
+    text = prompt.split("\n\n")[0]
+    if re.search(r" since (?!2019 [a-z])", text):
+        return "since"
+    if re.search(r"\b(In 1995|Last summer|A decade ago|Thirty years ago|In my grandmother's day|In those days|At that time|During the tour|"
+                 r"the 1995 survey|visited last May)\b", text):
+        return "past"
+    if re.search(r"\b(These days|Nowadays|Today|Even today|As things stand today)\b", text):
+        return "now"
+    return None
 
 
 class AgreementTests(unittest.TestCase):
@@ -173,22 +194,24 @@ class AgreementTests(unittest.TestCase):
                 for b in draws(fn, tier, 150):
                     key = verb_number(right(b))
                     self.assertIsNotNone(key, (fn.__name__, right(b)))
-                    past = re.search(r" at the time\b| when the inspectors ", b["prompt"])
                     for w in wrong(b):
-                        got = verb_number(w)
-                        if got == key:          # only a present form beside a sentence set in the past
-                            self.assertTrue(past and w in ("is", "are"), (fn.__name__, b["prompt"], w))
+                        if verb_number(w) == key and not w.startswith("that "):
+                            # the number is right, so a time in the sentence must rule the form out
+                            self.assertNotEqual(verb_time(w), sentence_time(b["prompt"]), (fn.__name__, b["prompt"], w))
+                    if sentence_time(b["prompt"]):
+                        self.assertEqual(verb_time(right(b)), sentence_time(b["prompt"]), b["prompt"])
 
     def test_the_number_of_the_subject_is_read_correctly(self):
         """A few subjects whose number can be told from the words alone."""
-        rule = [(r"^(Each|Every one|One|Just one|Only one|Not one) of the |^Everyone |^The number of ", "s"),
-                (r"^(Several|Both|Many|Few|A few|Quite a few|Most) of the |^A (number|majority) of the ", "p")]
+        rule = [(r"^(?:[\w ]+, )?(Each|Every one|One|Just one|Only one|Not one) of the |^(?:[\w ]+, )?(Everyone |The number of )", "s"),
+                (r"^(?:[\w ]+, )?(Several|Both|Many|Few|A few|Quite a few|Most) of the |^(?:[\w ]+, )?A (number|majority) of the ", "p")]
+        rule = [(re.compile(pat, re.I), n) for pat, n in rule]
         for tier in registry.DIFFICULTIES:
             for b in draws(rw_gen.sva_indefinite, tier, 200):
                 want = next(n for pat, n in rule if re.search(pat, b["prompt"]))
                 self.assertEqual(verb_number(right(b)), want, b["prompt"])
             for b in draws(rw_gen.sva_either_or, tier, 200) + draws(rw_gen.sva_compound, tier, 200):
-                text = b["prompt"].split("___")[0]
+                text = re.sub(r"^(These days|Nowadays|In 1995|Last summer|A decade ago), ", "", b["prompt"].split("___")[0])
                 m = re.search(r"(?: and | or | nor | but also )the ([a-z ]+?)(?:,.*)? $", text)
                 if " and " in text:
                     want = "p"
@@ -213,15 +236,15 @@ class PronounTests(unittest.TestCase):
         for tier in ("medium", "hard"):
             for b in draws(rw_gen.pron_vague, tier, 300):
                 key = right(b)
-                if b["prompt"].startswith("___"):
-                    forms["source"] += 1
-                    self.assertTrue(any(w.startswith("The ") for w in wrong(b)), (key, wrong(b)))
-                elif " that " in key:
-                    forms["sum up"] += 1        # another option opens with the same noun phrase
-                    self.assertTrue(any(w.startswith(key.split(" that ")[0]) for w in wrong(b)), (key, wrong(b)))
-                else:
-                    forms["which of two"] += 1
+                if re.match(r"the (old |new )?\w+$", key):
+                    forms["which of two"] += 1        # both things are offered, and the last sentence decides
+                    self.assertEqual(sum(w.startswith("the ") for w in wrong(b)), 1, (key, wrong(b)))
                     self.assertGreaterEqual(b["prompt"].lower().count(key.split()[-1]), 1)
+                else:                                 # the noun phrase and the full clause are both offered; the mark decides
+                    clause = bool(re.match(r"(this|these) ", key))
+                    forms["clause" if clause else "phrase"] += 1
+                    self.assertIn("; ___" if clause else ", ___", b["prompt"])
+                    self.assertEqual(sum(" that " in w for w in wrong(b)), int(clause), (key, wrong(b)))
         self.assertEqual(len(forms), 3)
         self.assertLess(max(forms.values()) / sum(forms.values()), 0.6)
 
@@ -237,27 +260,28 @@ class PronounTests(unittest.TestCase):
 class PunctuationTests(unittest.TestCase):
     def test_an_interrupting_list_is_never_offered_between_commas(self):
         """Many guides call that weaker, not wrong."""
-        pairs = {" — ": " —", " (": ")"}
-        for tier in ("medium", "hard"):
-            for b in draws(rw_gen.punct_dash_paren, tier, 300):
-                key = right(b)
-                open_mark = next(o for o in pairs if key.startswith(o))
-                inner = key[len(open_mark):-len(pairs[open_mark])]
-                for w in wrong(b):
-                    self.assertNotEqual(w, f", {inner},")
-                    self.assertNotEqual(w, f", {inner}")        # reads as one long list with the subject
-                    before, after = w.split(inner)
-                    self.assertFalse(before in pairs and after == pairs[before], w)
+        whole = re.compile(r" — [^—(]+ — | \([^—(]+\) ")
+        for fn in (rw_gen.punct_dash_paren, rw_gen.punct_paired, rw_gen.punct_nonrestrictive):
+            for tier in ("medium", "hard"):
+                for b in draws(fn, tier, 300):
+                    text = b["prompt"].split("\n\n")[0]
+                    done = {o: text.replace("___", o) for o in [right(b), *wrong(b)]}
+                    if fn is rw_gen.punct_dash_paren:
+                        self.assertRegex(done[right(b)], whole)
+                        self.assertNotRegex(text, r"^[\w ]+, |, ___")      # no comma opens or closes the list
+                    for w in wrong(b):
+                        self.assertNotRegex(done[w], whole)
+                        first = done[w].split(". ")[0]
+                        self.assertFalse(re.search(r"^[^,—()]+, [^,—()]+, [a-z]", first) and "than the one" not in first, first)
 
     def test_one_comma_after_an_opening_clause_and_none_inside_the_core(self):
         kinds = collections.Counter()
         for tier in ("easy", "hard"):
             for b in draws(rw_gen.punct_no_comma, tier, 200):
-                n = right(b).count(",")
-                kinds[n] += 1
-                self.assertIn(n, (0, 1))
-                self.assertFalse(right(b).startswith(",") or right(b).endswith(","))
-        self.assertGreater(kinds[1], kinds[0])
+                marks = sorted(re.sub(r"[^,;:]", "", o) for o in [right(b), *wrong(b)])
+                self.assertEqual(marks, ["", ",", ":", ";"], b["choices"])
+                kinds[re.sub(r"[^,;:]", "", right(b))] += 1
+        self.assertGreater(min(kinds[""], kinds[","], kinds[";"]), 40, kinds)
 
 
 class ModifierTests(unittest.TestCase):
@@ -272,7 +296,10 @@ class ModifierTests(unittest.TestCase):
                 "the bakery sells rye bread only on": "the bakery only sells rye bread on",
                 "the telescope can be used only by": "the telescope can only be used by",
                 "the orchestra plays the symphony only": "the orchestra only plays the symphony",
-                "the ranger checks only": "the ranger only checks"}
+                "the ranger checks only": "the ranger only checks",
+                "two bridges are open only": "two bridges are only open", "two divers reached only": "two divers only reached",
+                "the bakery sells only rye bread on": "the bakery only sells rye bread on",
+                "the orchestra plays only the symphony": "the orchestra only plays the symphony"}
         inside = {row[2] for row in rw_gen._ONLY if " only" in row[2]}
         self.assertEqual(inside, set(same))         # a new row needs its line here
         for _, _, key, wrongs in rw_gen._ONLY:
@@ -282,10 +309,12 @@ class ModifierTests(unittest.TestCase):
         """"After volunteers had restored it, ..." and "With fog delaying them, ..." are good
         openings, so none of the wrong ones is a full subordinate clause or a 'with' phrase."""
         self.assertEqual(len({r[0] for r in rw_gen._MOD_OPENINGS}), len(rw_gen._MOD_OPENINGS))
-        for good, dangling, splice, brief, rest in rw_gen._MOD_OPENINGS:
-            self.assertLess(len(brief), len(good), good)
-            for w in (dangling, brief):
-                self.assertNotRegex(w, r"^(After|When|Because|Since|With|Without|Although)\b", good)
+        for thing, people, clause, brief, *rests in rw_gen._MOD_OPENINGS:
+            for w in (thing, people, brief):
+                self.assertNotRegex(w, r"^(After|When|Because|Since|With|Without|Although)\b", thing)
+            self.assertRegex(people, r"^Having ")
+            self.assertRegex(rests[2], r"^(and|but|so) ")         # after which only the full clause can stand
+            self.assertFalse(any(re.match(r"(and|but|so) ", r) for r in rests[:2]), thing)
 
 
 class UsageTests(unittest.TestCase):

@@ -70,7 +70,11 @@ _VT_DO = {
     "organize": (["the teachers", "the volunteers", "the council", "the library"], ["the harvest festival", "a coat drive"], ["a street fair every June", "two concerts each season"]),
     "review": (["the editors", "the judges", "the board", "the coach"], ["the safety plan", "the entire collection"], ["the schedule every Friday", "ten applications a day"]),
     "measure": (["the scientists", "the farmers", "the surveyor", "the station"], ["the snowpack", "the width of the river"], ["the snowpack every morning", "the river's depth twice a day"]),
-    "paint": (["the artists", "the neighbors", "the carpenter", "the club"], ["the north wall", "the old boathouse"], ["the fence every spring", "one small portrait each day"]),
+    "complete": (["the engineers", "the students", "the council", "the crew"], ["the wetland survey", "the renovation of the lobby"], ["one small project each month", "the same form every week"]),
+    "go": (["the twins", "the volunteers", "the captain", "the choir"], ["on a tour of the archive", "to the harvest festival"], ["to the market every Saturday", "for a walk before breakfast"]),
+    "break": (["the workers", "the students", "the crew", "the owner"], ["the old attendance record", "ground on the new library"], ["the ice on the pond each morning", "at least one plate a week"]),
+    "run": (["the sisters", "the volunteers", "the coach", "the nurse"], ["a summer workshop", "a marathon"], ["a repair shop on weekends", "five miles every morning"]),
+    "forget": (["the twins", "the actors", "the pilot", "the baker"], ["the way to the site", "the end of the story"], ["a line or two at every rehearsal", "something at home every day"]),
     "begin": (["the farmers", "the players", "the orchestra", "the baker"], ["the season early", "a new project"], ["the day at five", "each practice with a song"]),
     "write": (["the students", "the historians", "the mayor", "the captain"], ["a history of the mill", "a letter to the editor"], ["one page every night", "a column each week"]),
     "see": (["the hikers", "the children", "the pilot", "the ranger"], ["the comet from the ridge", "the first cranes of the season"], ["the ferry pass every evening", "deer near the barn most mornings"]),
@@ -1101,7 +1105,7 @@ def qe_category_max(rng, difficulty):
     while True:
         vals = rng.sample(range(12, 90), k)
         srt = sorted(vals)
-        if srt[-1] - srt[0] > 25 and min(b - a for a, b in zip(srt, srt[1:])) < (srt[-1] - srt[0]) / 2:
+        if srt[-1] - srt[0] > 25 and min(b - a for a, b in zip(srt, srt[1:])) <= 8:
             break
     rows = list(zip(names, vals))
     order = sorted(rows, key=lambda r: r[1])
@@ -1835,9 +1839,9 @@ def qe_two_groups(rng, difficulty):
     def said(p, q):
         return (f"{a} {move(p)} {by} while {b} {move(q)}." if form == 0 else f"From {y1} to {y2}, {a} {move(p)} {by} and {b} {move(q)}.")
     misread = [(said(da + rng.choice([3, 4, 5]), db), f"{a} went from {a1} to {a2}, a change of {da}."),
-               (said(da, -db), f"{b} went from {b1} to {b2}: it {move(db)}."),
+               (said(da, -db), f"{b} went from {b1} to {b2}: the figure {move(db)}."),
                (said(max(a2 - b2, 6) if a2 - b2 != da else da + 6, db), f"The change in {a} is {a2} − {a1} = {da}; compare each group with itself, not with the other."),
-               (said(da, 5 if db != 5 else 6), f"{b} went from {b1} to {b2}: it {move(db)}.")]
+               (said(da, 5 if db != 5 else 6), f"{b} went from {b1} to {b2}: the figure {move(db)}.")]
     right = said(da, db)
     misread = [m for m in misread if m[0] != right]
     top, under = ((a, a2), (b, b2)) if a2 > b2 else ((b, b2), (a, a2))

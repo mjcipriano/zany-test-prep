@@ -289,7 +289,7 @@ def _agree(rng, sentence, plural, verbs, kinds=("plain", "now", "then", "since")
     pp = "been" if be else _PP.get(past, past)
     if plur in _STATIVE:
         kinds = [k for k in kinds if k in ("plain", "since")] or ["plain"]
-    kind = rng.choice(kinds)
+    kind = rng.choices(kinds, weights=[2 if k == "plain" else 3 for k in kinds])[0]
     num, anti = ("plural", "singular") if plural else ("singular", "plural")
     simple = (plur, sing) if plural else (sing, plur)                      # (right number, other number)
     perfect = (f"have {pp}", f"has {pp}") if plural else (f"has {pp}", f"have {pp}")
@@ -960,7 +960,7 @@ def bnd_join_whole(rng, difficulty):
 @family(fill_in=True)
 def bnd_blank_junction(rng, difficulty):
     """The blank sits where two parts of a sentence meet; the structure decides the mark."""
-    structure = rng.choice({"easy": ["full", "full", "opening"], "medium": ["full", "opening", "object"],
+    structure = rng.choice({"easy": ["full", "opening", "object"], "medium": ["full", "opening", "object"],
                             "hard": ["full", "opening", "object"]}[difficulty])
     if structure == "object":
         left, right = rng.choice(_BND_OBJECT)
@@ -1018,7 +1018,7 @@ _BND_ADV_INSIDE = [
 def bnd_conjunctive_adverb(rng, difficulty):
     """Marks around 'however', 'therefore': the adverb may open the second clause, close the
     first one, or interrupt a clause, so the same four options have three possible answers."""
-    kind = rng.choice({"easy": ["opens", "opens", "inside"], "medium": ["opens", "inside", "closes"],
+    kind = rng.choice({"easy": ["opens", "inside"], "medium": ["opens", "inside", "closes"],
                        "hard": ["opens", "inside", "closes", "closes"]}[difficulty])
     if kind == "opens":
         a, b, rel, _, _ = rng.choice(_BND)
@@ -1077,15 +1077,15 @@ _BND_EXPLAIN = [
     ("The results surprised the team", "every sample contained traces of copper", "had expected no metal at all"),
     ("The decision was easy for the board", "the second site was closer to the river", "had visited both sites twice"),
     ("The bridge cannot carry the new trucks", "its deck was built for wagons", "weigh twice as much as the old ones"),
-    ("The plan had a flaw", "it depended on a single supplier", "nobody had noticed in time"),
+    ("The plan had a flaw", "it depended on a single supplier", "went unnoticed for months"),
     ("The crew faced a new problem", "the only road to the site had washed out", "took three weeks to solve"),
     ("The data told a clear story", "the colony had doubled in size", "surprised even the biologists"),
-    ("The audience had one complaint", "the hall was far too cold", "the manager has heard before"),
-    ("The coach made an unusual request", "the team would practice in silence", "the players soon came to enjoy"),
+    ("The audience had one complaint", "the hall was far too cold", "has come up before"),
+    ("The coach made an unusual request", "the team would practice in silence", "puzzled the players"),
     ("Her answer surprised the panel", "she had never taken a formal lesson", "had praised her technique all morning"),
-    ("The experiment had an obvious limitation", "it lasted only a single week", "the authors admit in a footnote"),
+    ("The experiment had an obvious limitation", "it lasted only a single week", "is mentioned only in a footnote"),
     ("The town made a bold choice", "it banned cars from the main square", "has drawn visitors ever since"),
-    ("The storm did one good thing", "it filled the empty reservoir", "the forecasters had not predicted"),
+    ("The storm did one good thing", "it filled the empty reservoir", "surprised the forecasters"),
 ]
 
 
@@ -1121,9 +1121,7 @@ def bnd_colon(rng, difficulty):
             correct = (f"{a}, {who} {first}", f"Correct. The words after the blank are not a sentence of their own; '{who}' ties them to '{a}'.")
             ds = [(f"{a}: {first}", "A colon could introduce an explanation, but these words are missing the noun that they describe."),
                   (f"{a}, {first}", f"Without '{who}', nothing connects the second part to '{a}'."),
-                  (f"{a}; {first}", "A semicolon needs an independent clause on each side.")]
-            if first in ("nobody", "the"):          # "a flaw nobody had noticed" is good English
-                ds[1] = (f"{a}: {who} {first}", f"A colon cannot come before a clause that begins with '{who}'.")
+                  (f"{a} {first}", "With no mark and no joining word, the second verb has no subject.")]
         expl = ("A colon can join two independent clauses when the second explains the first. A clause that only describes the noun before "
                 "it begins with 'which' or 'who', after a comma.")
         left = lead
@@ -1494,7 +1492,7 @@ def _pair_marks(rng, head, inner, pred, kinds, side, bare=None):
 def punct_nonrestrictive(rng, difficulty):
     """Extra information is set off on both sides; information the reader needs is not."""
     head, inner, pred, bare = rng.choice(_APPOS if difficulty == "easy" or rng.random() < 0.4 else [x for x in _APPOS if x[3]])
-    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [",", " —"] if difficulty != "easy" else [",", ","], "close", bare)
+    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [",", " —"], "close", bare)
     if difficulty == "hard":
         text += " " + rng.choice(["The guidebook gives it a full page.", "Few visitors know the difference.", "The newsletter tells the whole story."])
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation", explanation=expl,
@@ -1529,9 +1527,9 @@ _SERIES = [
 def punct_series(rng, difficulty):
     """What separates the items of a list: commas, semicolons when the items hold commas
     of their own, and nothing between two items joined by 'and'."""
-    kind = rng.choice({"easy": ["three", "three", "two"], "medium": ["three", "two", "complex"], "hard": ["three", "two", "complex"]}[difficulty])
+    kind = rng.choice({"easy": ["three", "two"], "medium": ["three", "two", "complex"], "hard": ["three", "two", "complex"]}[difficulty])
     if kind == "complex":
-        lead, items = rng.choice(_SEMI_LISTS)
+        lead, items, _ = rng.choice(_SEMI_LISTS)
         (a1, a2), (b1, b2), (c1, c2) = items
         left, right = f"{lead} {a1}, {a2}", f"{b1}, {b2}; and {c1}, {c2}."
         good, right_why = ";", "The items have commas inside them, so semicolons separate them, here as before the last one."
@@ -1615,7 +1613,7 @@ _ONE_COMMA = [
 def punct_no_comma(rng, difficulty):
     """No mark inside subject + verb + object; a comma after an opening clause; a semicolon
     between two full clauses. The same four marks are offered every time."""
-    kind = rng.choice({"easy": ["core", "core", "opening"], "medium": ["core", "opening", "clauses"], "hard": ["core", "opening", "clauses"]}[difficulty])
+    kind = rng.choice({"easy": ["core", "opening"], "medium": ["core", "opening", "clauses"], "hard": ["core", "opening", "clauses"]}[difficulty])
     if kind == "core":
         subj, verb, obj = rng.choice(_NO_COMMA)
         if rng.random() < 0.6:
@@ -2725,40 +2723,40 @@ def bnd_splice_repair(rng, difficulty):
 # (opening that needs a main clause, the main clause, its verb phrase without a subject, first
 #  sentence that is already complete, the phrase that may follow it, "ing" or "which")
 _BND_FRAG = [
-    ("Having reviewed the budget for a week,", "the committee approved it without changes", "approved it without changes",
-     "The committee voted on the budget last night,", "approving it without changes", "ing"),
-    ("Built on a bluff above the harbor,", "the lighthouse guided ships for a century", "guided ships for a century",
+    ("After the committee had reviewed the budget for a week,", "it approved the plan without changes", "approved the plan without changes",
+     "The committee voted on the budget last night,", "approving the plan without changes", "ing"),
+    ("Because the lighthouse stood on a high bluff,", "it guided ships for a century", "guided ships for a century",
      "The town is proud of its lighthouse,", "which guided ships for a century", "which"),
-    ("Hoping to attract younger readers,", "the magazine redesigned its cover", "redesigned its cover",
+    ("When the magazine wanted younger readers,", "it redesigned its cover", "redesigned its cover",
      "The magazine made one last change before the anniversary,", "redesigning its cover", "ing"),
-    ("Because the river had flooded the lower fields,", "the farmers waited until June to plant", "waited until June to plant",
+    ("Because the farmers had lost a month to the flood,", "they waited until June to plant", "waited until June to plant",
      "The farmers lost a month to the flood,", "waiting until June to plant", "ing"),
-    ("Wrapped in a fog that lasted all morning,", "the harbor was nearly invisible", "was nearly invisible",
-     "The captain steered by sound toward the harbor,", "which was nearly invisible", "which"),
-    ("Once the mural was finished,", "the city held a small ceremony", "held a small ceremony",
-     "The city thanked the painters in May,", "holding a small ceremony", "ing"),
-    ("Trained as a chemist,", "Rosa treats cooking like an experiment", "treats cooking like an experiment",
+    ("Although the harbor was wrapped in fog,", "it stayed open all morning", "stayed open all morning",
+     "The captain steered by sound toward the harbor,", "which stayed open all morning", "which"),
+    ("Once the painters had finished the mural,", "they held a small ceremony", "held a small ceremony",
+     "The painters thanked the city in May,", "holding a small ceremony", "ing"),
+    ("Since Rosa was trained as a chemist,", "she treats cooking like an experiment", "treats cooking like an experiment",
      "Rosa brings her chemistry training to the kitchen,", "treating cooking like an experiment", "ing"),
-    ("While the orchestra tuned,", "the audience waited in silence", "waited in silence",
+    ("While the audience could hear the orchestra tuning,", "it waited in silence", "waited in silence",
      "The audience sat down without a word,", "waiting in silence", "ing"),
-    ("Discovered in a flea market,", "the painting turned out to be worth a fortune", "turned out to be worth a fortune",
+    ("Although the painting came from a flea market,", "it turned out to be worth a fortune", "turned out to be worth a fortune",
      "A teacher paid ten dollars for the painting,", "which turned out to be worth a fortune", "which"),
-    ("Even though the forecast promised sun,", "a thunderstorm soaked the parade", "soaked the parade",
-     "Nobody had expected the thunderstorm,", "which soaked the parade", "which"),
-    ("When the last ferry had left,", "the island fell silent", "fell silent",
-     "At dusk the last tourists left the island,", "which fell silent", "which"),
-    ("After a decade of repairs,", "the old mill opened as a theater", "opened as a theater",
+    ("Because the storm moved faster than expected,", "it soaked the whole parade", "soaked the whole parade",
+     "Nobody had expected the storm,", "which soaked the whole parade", "which"),
+    ("When the last visitors had left the island,", "it fell silent again", "fell silent again",
+     "At dusk the last visitors left the island,", "which fell silent again", "which"),
+    ("After the mill had stood empty for a decade,", "it opened as a theater", "opened as a theater",
      "The town spent a decade on the old mill,", "which opened as a theater", "which"),
-    ("To keep the paintings from fading,", "the curators dimmed the lights", "dimmed the lights",
+    ("Before the curators opened the gallery,", "they dimmed the lights", "dimmed the lights",
      "The curators changed the look of the gallery,", "dimming the lights", "ing"),
-    ("Although the climb had been long,", "the hikers cheered at the summit", "cheered at the summit",
+    ("Although the hikers were exhausted,", "they cheered at the summit", "cheered at the summit",
      "The hikers reached the top at noon,", "cheering at the summit", "ing"),
 ]
 
 
-_ING = {"approved": "approving", "guided": "guiding", "redesigned": "redesigning", "waited": "waiting", "was": "being",
-        "held": "holding", "treats": "treating", "turned": "turning", "soaked": "soaking",
-        "fell": "falling", "opened": "opening", "dimmed": "dimming", "cheered": "cheering"}
+_ING = {"approved": "approving", "guided": "guiding", "redesigned": "redesigning", "waited": "waiting", "stayed": "staying",
+        "held": "holding", "treats": "treating", "turned": "turning", "soaked": "soaking", "fell": "falling", "opened": "opening",
+        "dimmed": "dimming", "cheered": "cheering"}
 
 
 @family(fill_in=True)
@@ -2979,25 +2977,25 @@ def sva_either_or(rng, difficulty):
 
 
 _SEMI_LISTS = [
-    ("The tour stops in", [("Lyon", "France"), ("Turin", "Italy"), ("Basel", "Switzerland")]),
-    ("The panel includes", [("Lena Marsh", "a marine biologist"), ("Omar Haddad", "an architect"), ("Priya Sen", "a historian")]),
-    ("The orchestra will perform in", [("Portland", "Maine"), ("Austin", "Texas"), ("Boise", "Idaho")]),
-    ("The judges were", [("Rosa Ibarra", "a chef"), ("Victor Lane", "a baker"), ("Hana Sato", "a food writer")]),
-    ("The expedition visited", [("Tromsø", "Norway"), ("Nuuk", "Greenland"), ("Reykjavík", "Iceland")]),
-    ("The grant funds", [("new microscopes", "ordered in May"), ("a visiting lecturer", "arriving in fall"), ("two internships", "starting in June")]),
-    ("The festival honored", [("Mateo Ruiz", "a sculptor"), ("Wren Adler", "a poet"), ("Idris Bello", "a filmmaker")]),
-    ("The relay passed through", [("Dover", "Delaware"), ("Salem", "Oregon"), ("Helena", "Montana")]),
-    ("The museum acquired", [("a map", "drawn in 1790"), ("a ledger", "kept by the first mayor"), ("a quilt", "sewn by mill workers")]),
-    ("The crew included", [("Chloe Park", "the navigator"), ("Felix Moreau", "the cook"), ("Nadia Rahman", "the medic")]),
+    ("The tour stops in", [("Lyon", "France"), ("Turin", "Italy"), ("Basel", "Switzerland")], "The tour has three stops"),
+    ("The panel includes", [("Lena Marsh", "a marine biologist"), ("Omar Haddad", "an architect"), ("Priya Sen", "a historian")], "The panel has three members"),
+    ("The orchestra will perform in", [("Portland", "Maine"), ("Austin", "Texas"), ("Boise", "Idaho")], "The orchestra will play in three cities"),
+    ("The judges were", [("Rosa Ibarra", "a chef"), ("Victor Lane", "a baker"), ("Hana Sato", "a food writer")], "The contest had three judges"),
+    ("The expedition visited", [("Tromsø", "Norway"), ("Nuuk", "Greenland"), ("Reykjavík", "Iceland")], "The expedition visited three northern towns"),
+    ("The grant funds", [("new microscopes", "ordered in May"), ("a visiting lecturer", "arriving in fall"), ("two internships", "starting in June")], "The grant pays for three things"),
+    ("The festival honored", [("Mateo Ruiz", "a sculptor"), ("Wren Adler", "a poet"), ("Idris Bello", "a filmmaker")], "The festival honored three artists"),
+    ("The relay passed through", [("Dover", "Delaware"), ("Salem", "Oregon"), ("Helena", "Montana")], "The relay passed through three state capitals"),
+    ("The museum acquired", [("a map", "drawn in 1790"), ("a ledger", "kept by the first mayor"), ("a quilt", "sewn by mill workers")], "The museum acquired three objects"),
+    ("The crew included", [("Chloe Park", "the navigator"), ("Felix Moreau", "the cook"), ("Nadia Rahman", "the medic")], "The boat had a crew of three"),
 ]
 
 
 @family(fill_in=True, small_space=True)
 def punct_semicolon_list(rng, difficulty):
     """Items that contain commas are separated by semicolons; the comma inside an item stays."""
-    lead, items = rng.choice(_SEMI_LISTS)
+    lead, items, whole = rng.choice(_SEMI_LISTS)
     (a1, a2), (b1, b2), (c1, c2) = items
-    kind = rng.choice(["between", "inside", "plain"] if difficulty != "hard" else ["between", "last", "inside", "plain"])
+    kind = rng.choice(["between", "inside", "plain", "announced", "open"] if difficulty != "hard" else ["between", "last", "inside", "announced", "open"])
     colon = "A colon introduces a list; it cannot stand inside one."
     if kind == "between":
         left, right = f"{lead} {a1}, {a2}", f"{b1}, {b2}; and {c1}, {c2}."
@@ -3013,6 +3011,15 @@ def punct_semicolon_list(rng, difficulty):
         good, right_why = ",", "Inside an item, a comma sets off the words that describe it; the semicolons separate the items."
         why = {";": "A semicolon separates one item from the next, but these words describe the item before them.", ":": colon,
                "": "The words that describe the item need a comma before them, as in the other items."}
+    elif kind in ("announced", "open"):
+        left, right = whole if kind == "announced" else lead, f"{a1}, {a2}; {b1}, {b2}; and {c1}, {c2}."
+        last = left.split()[-1]
+        good, right_why = (":", "A complete clause announces the list, so a colon introduces it.") if kind == "announced" else \
+            ("", f"The words up to '{last}' are not complete without the list, so no mark comes between them.")
+        why = {",": "A comma cannot introduce a list." if kind == "announced" else f"No comma goes between '{last}' and what completes it.",
+               ";": "The semicolons in this sentence separate the items; none belongs before the first one.",
+               ":": f"A colon must follow a complete clause, and the words up to '{last}' are not one.",
+               "": "With no mark, the announcement runs straight into the list."}
     else:
         left, right = f"{lead} {a1}", f"{b1}, and {c1}."
         good, right_why = ",", "These items have no commas inside them, so commas separate them."
@@ -3022,7 +3029,7 @@ def punct_semicolon_list(rng, difficulty):
         text = rng.choice(["The program is printed on the back. ", "The notice went up on Monday. ", "The details were announced in May. "]) + text
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation",
                  explanation=("Find where each item begins and ends. When items have commas inside them, semicolons separate one item from the "
-                              "next, and the commas stay inside the items. When they have none, commas are enough."),
+                              "next, and the commas stay inside the items. A colon comes before a list only after a complete clause."),
                  tags=["conventions", "punctuation", "semicolon-list"], est=55)
 
 
@@ -3084,7 +3091,7 @@ def punct_title_name(rng, difficulty):
     name that is added to a full phrase ("A marine biologist from Maine, Lena Marsh, ...")."""
     title, phrase, rest = rng.choice(_TITLES)
     name = f"{rng.choice(NAMES)} {rng.choice(_LAST_NAMES)}"
-    kind = rng.choice(["title", "phrase", "after"])
+    kind = rng.choice(["title", "title", "phrase", "after"])
     if kind == "after":          # the name comes first, the phrase after it
         name, phrase = low(phrase), name
     lead = title if kind == "title" else phrase
@@ -3745,17 +3752,15 @@ _DELETE_TEXT = "DELETE it"
 @family(fill_in=False, small_space=True)
 def trans_delete(rng, difficulty):
     """Decide whether a bracketed transition should be kept, replaced, or deleted."""
-    if rng.random() < 0.47:
+    if rng.random() < 0.42:
         s1, s2 = rng.choice(_TRANS_DELETE)
         shown = rng.choice(["Therefore", "However", "Consequently"] if difficulty == "easy"
                            else ["Therefore", "However", "As a result", "Consequently", "Nevertheless"])
-        # Only relations a plain continuation clearly lacks: an addition word ("Moreover") or a
-        # sequence word ("Next") could arguably stay.
+        # Only relations a plain continuation clearly lacks: an addition word ("Moreover"), a sequence
+        # word ("Next") or an example marker ("For instance, a tapestry hangs ...") could arguably stay.
         correct = (_DELETE_TEXT, "Correct. The second sentence simply adds a detail of the description; no link needs to be named.")
-        ds = []
-        for rel in ("contrast", "cause", "example"):
-            w = rng.choice([w for w in _TRANS_BANK[rel] if w not in (shown, "Specifically")])
-            ds.append((f"{w},", f"'{w}' signals {_TRANS_REL_NAMES[rel]}, a relationship the two sentences do not have."))
+        ds = [(f"{w},", f"'{w}' signals {_TRANS_REL_NAMES[rel]}, a relationship the two sentences do not have.")
+              for rel, n in (("contrast", 1), ("cause", 2)) for w in rng.sample([w for w in _TRANS_BANK[rel] if w != shown], n)]
         expl = ("A transition must name a real relationship between two ideas. The second sentence only goes on with the "
                 "description, so no transition is needed.")
     else:
@@ -3766,7 +3771,11 @@ def trans_delete(rng, difficulty):
         word = rng.choice(_TRANS_BANK[rel])
         shown = rng.choice([w for r in _TRANS_DISTRACTOR_RELS[rel] for w in _TRANS_BANK[r]])
         used = {word.lower(), shown.lower()}
-        ds = _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: f"{w},", n=2, right=word, beside=[_DELETE_TEXT])
+        if rng.random() < 0.7:          # the same mixture as beside "DELETE it", so the mixture tells nothing
+            ds = [(f"{w},", f"'{w}' signals {_TRANS_REL_NAMES['cause']}, but the sentences need {_TRANS_REL_NAMES[rel]}.")
+                  for w in rng.sample([w for w in _TRANS_BANK["cause"] if w != shown], 2)]
+        else:
+            ds = _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: f"{w},", n=2, right=word, beside=[_DELETE_TEXT])
         ds.append((_DELETE_TEXT, "Without a transition the reader meets a surprise with no warning: the second sentence goes against the first."))
         correct = (f"{word},", f"Correct. The second sentence goes against what the first one leads the reader to expect, and '{word}' signals that.")
         expl = ("The second sentence goes against what the first one leads the reader to expect. The bracketed word signals something else, so "
@@ -4070,156 +4079,14 @@ def pool_concision(rng: random.Random):
 # Authored pool: rhetorical synthesis
 # --------------------------------------------------------------------------- #
 # (topic, notes[list], goal, correct_sentence, distractors[list])
-# Each distractor is a full sentence of length comparable to the key, but it
-# fails the stated goal (wrong emphasis, mere listing, or an off-goal point).
-_SYNTHESIS = [
-    ("a hummingbird study",
-     ["Hummingbirds beat their wings up to 80 times per second.",
-      "They have the fastest metabolism of any bird.",
-      "A researcher recorded their heart rates in the wild."],
-     "emphasize the birds' extreme physiology",
-     "With wings beating up to 80 times per second and the fastest metabolism of any bird, hummingbirds push avian physiology to its limits.",
-     ["A researcher who recorded hummingbirds' heart rates in the wild found that they have the fastest metabolism of any bird.",
-      "Although hummingbirds beat their wings quickly, the study focused mainly on how a researcher recorded their heart rates outdoors.",
-      "Hummingbirds, which a researcher studied in the wild, are among the many bird species that beat their wings to stay aloft."]),
-    ("a coastal restoration project",
-     ["The marsh lost 40% of its area since 1990.",
-      "Volunteers replanted native grasses in 2023.",
-      "Bird sightings rose the following spring."],
-     "present the project's result",
-     "After volunteers replanted native grasses, bird sightings in the marsh rose the following spring.",
-     ["Having lost 40% of its area since 1990, the marsh had clearly declined long before volunteers ever arrived to help.",
-      "In 2023, a group of dedicated volunteers who care deeply about the coast decided to replant native grasses in the marsh.",
-      "The marsh, which had lost much of its area since 1990, is the kind of place where native grasses can be replanted."]),
-    ("a telescope upgrade",
-     ["The old mirror was 2 meters wide.",
-      "The new mirror is 4 meters wide.",
-      "The upgrade doubled the telescope's resolution."],
-     "highlight the improvement",
-     "By replacing the 2-meter mirror with a 4-meter one, the upgrade doubled the telescope's resolution.",
-     ["The telescope, once fitted with a 2-meter mirror, was changed at some point so that it now carries a wider mirror instead.",
-      "The old 2-meter mirror was fairly small, which is one of several reasons astronomers decided the telescope was due for work.",
-      "Astronomers rely on large telescopes like this one to gather light and study faint, distant objects across the night sky."]),
-    ("a community garden",
-     ["The garden has 30 plots.",
-      "Residents grow vegetables and herbs.",
-      "Surplus produce is donated to a food bank."],
-     "explain how the garden benefits others",
-     "Beyond its 30 plots of vegetables and herbs, the garden donates surplus produce to a local food bank.",
-     ["Across its 30 plots, the residents of the neighborhood grow a wide variety of fresh vegetables and fragrant herbs.",
-      "The garden is divided into 30 separate plots, each tended by a different resident who grows their own produce.",
-      "A food bank, which gathers and distributes donated food, is one of many organizations that serve people in need."]),
-    ("an ancient road discovery",
-     ["Archaeologists found a stone road buried under a field.",
-      "The road is about 2,000 years old.",
-      "It connected two former market towns."],
-     "introduce the discovery to readers",
-     "Archaeologists have uncovered a 2,000-year-old stone road, buried beneath a field, that once linked two market towns.",
-     ["The road that the archaeologists studied, now roughly 2,000 years old, must have seemed quite modern when it was first built.",
-      "Long ago, the stone road connected two market towns whose traders likely carried goods back and forth along its surface.",
-      "Archaeologists, the scientists who study the human past, often spend years carefully excavating sites buried under fields."]),
-    ("a recycling program",
-     ["The town added curbside glass pickup.",
-      "Glass recycling rose 60% in one year.",
-      "Landfill waste dropped noticeably."],
-     "emphasize the program's impact",
-     "After the town added curbside glass pickup, glass recycling jumped 60% and landfill waste dropped noticeably.",
-     ["The town decided to add curbside glass pickup so that residents would no longer need to haul their bottles to a center.",
-      "Glass recycling in the town rose by 60% over a single year, a figure that the program's organizers found encouraging.",
-      "Recycling, the process of collecting used materials so they can be remade, is practiced by many towns in different ways."]),
-    ("a language preservation effort",
-     ["Only 200 fluent speakers of the language remain.",
-      "A school began teaching it to children in 2020.",
-      "Enrollment has grown each year since."],
-     "convey both the threat and the response",
-     "With only 200 fluent speakers left, a school began teaching the language to children in 2020, and enrollment has grown every year since.",
-     ["In 2020 a local school began teaching the language to children, and the number of students enrolling in those classes has grown each year since.",
-      "With only about 200 fluent speakers still living, the language is in real danger of disappearing within a generation.",
-      "A language, which is a shared system that lets a community communicate, can fade once its fluent speakers grow few."]),
-    ("a solar farm",
-     ["The farm covers 50 acres.",
-      "It powers about 9,000 homes.",
-      "It replaced a closed coal plant."],
-     "stress the shift from fossil fuels",
-     "Built on the site of a closed coal plant, the 50-acre solar farm now powers about 9,000 homes.",
-     ["Stretching across 50 acres, the solar farm is large enough to supply electricity to roughly 9,000 nearby homes.",
-      "The solar farm, which now occupies 50 acres of open land, delivers enough power for about 9,000 households in the area.",
-      "Solar farms such as this one generate electricity by capturing sunlight with rows of panels spread across the ground."]),
-    ("a bicycle-sharing launch",
-     ["The city placed 500 bikes at 60 stations.",
-      "Riders took 12,000 trips in the first week.",
-      "Most trips replaced short car rides."],
-     "show that the program changed how people travel",
-     "In its first week, the 500-bike program logged 12,000 trips, most of them replacing short car rides.",
-     ["To launch the program, the city carefully placed a fleet of 500 bicycles at 60 docking stations across the downtown area.",
-      "In just its first week of operation, the new bike-sharing program recorded an impressive total of 12,000 separate trips.",
-      "Bicycles, a common and affordable form of city transportation, are used by commuters and visitors alike in many places."]),
-    ("a coral nursery",
-     ["Divers grow coral fragments on underwater frames.",
-      "Fragments are replanted on damaged reefs.",
-      "Survival rates exceed 70%."],
-     "explain the method and its success",
-     "Divers grow coral fragments on underwater frames and replant them on damaged reefs, where more than 70% survive.",
-     ["More than 70% of the transplanted coral fragments survive, a rate the nursery's divers consider a genuine success.",
-      "Working below the surface, divers carefully grow small coral fragments on specially built underwater frames.",
-      "Coral reefs, which shelter a quarter of all marine species, are among the most important ecosystems in the ocean."]),
-    ("a library renovation",
-     ["The library added a quiet study wing.",
-      "Weekly visits rose by a third.",
-      "Evening hours were extended."],
-     "report the effect of the changes",
-     "After the library added a quiet study wing and extended evening hours, weekly visits rose by a third.",
-     ["As part of the renovation, the library added a brand-new quiet study wing and kept its doors open later into the evening.",
-      "Weekly visits to the library rose by a full third, a jump the staff were pleased to see after months of construction.",
-      "A public library, which lends books and other materials at no charge, serves readers of every age in its community."]),
-    ("a wetland bird census",
-     ["Counters logged 84 species in spring.",
-      "That is up from 61 a decade ago.",
-      "Restored marshland likely drove the gain."],
-     "highlight the increase over time",
-     "Spring counts have climbed from 61 species a decade ago to 84 today, a gain likely driven by restored marshland.",
-     ["This spring, the volunteer counters carefully logged a total of 84 different bird species across the wetland.",
-      "The gain in the number of species is most likely the result of the marshland that was restored in recent years.",
-      "A census, which is a careful count of a population, is repeated regularly so that changes can be tracked over time."]),
-    ("a 3D-printed housing project",
-     ["A printer builds each wall in under 24 hours.",
-      "Material costs are roughly half those of brick.",
-      "The first ten homes were occupied this year."],
-     "emphasize speed and cost",
-     "Printing each wall in under a day and at roughly half the material cost of brick, the project delivered its first ten homes this year.",
-     ["The very first ten homes built by the project were finished and occupied by families earlier this year.",
-      "Using a large printer mounted on rails, crews are able to build each individual wall of a house in well under twenty-four hours of work.",
-      "3D printing, which forms objects by adding material layer upon layer, is now being applied to houses as well."]),
-]
 
 
 def pool_synthesis(rng: random.Random):
-    items = []
-    # Order easy -> hard by prose density so the tiers (drawn in order) ramp.
-    ordered = sorted(
-        _SYNTHESIS,
-        key=lambda it: len(it[3]) + sum(len(n) for n in it[1]),
-    )
-    for topic, notes, goal, correct_s, wrongs in ordered:
-        note_block = "\n".join(f"• {n}" for n in notes)
-        correct = (correct_s, f"Correct. This sentence uses the notes to {goal}.")
-        distractors = [(w, f"This is accurate but does not {goal} as the prompt asks.")
-                       for w in wrongs]
-        options, ci, rats = shuffle_with_correct(rng, correct, distractors)
-        prompt = (f"While researching {topic}, a student took the following notes:\n"
-                  f"{note_block}\n\n"
-                  f"The student wants to {goal}. Which choice most effectively uses "
-                  "the relevant information to accomplish this goal?")
-        items.append(mc(prompt, options, ci, rats, subskill="synthesize_notes",
-                        qtype="multiple_choice",
-                        explanation=(f"The goal is to {goal}; only the correct choice "
-                                     "selects and combines the notes to do that."),
-                        tags=["expression", "synthesis"], est=70))
-    return items
+    from . import rw_synthesis
+    return rw_synthesis.pool(rng, mc, shuffle_with_correct)
 
 
 # Extend the authored pools with additional original items (kept in a separate
 # module so it can be generated/expanded independently).
-from .pools_extra import TRANS2, SYNTH2  # noqa: E402
+from .pools_extra import TRANS2  # noqa: E402
 _TRANS_ITEMS.extend(TRANS2)
-_SYNTHESIS.extend(SYNTH2)
