@@ -187,8 +187,10 @@ def bits_needed(rng, d):
     if d == "easy":
         b, step = rng.randint(4, 9), rng.choice([1, -1, 2])
         says = {1: "It doubles", -1: "It is cut in half", 2: "It is multiplied by 4"}
-        more = {1: ("It goes up by 1", "It goes up by 2", "It is squared"), -1: ("It goes down by 1", "It goes down by 2", "It is cut to a quarter"), 2: ("It goes up by 2", "It goes up by 4", "It doubles")}[step]
-        return _ask(rng, f"A program uses {b} bits for each code. It is changed to use {b + step} bits. What happens to the number of different codes?", says[step], [(o, "Each bit that is added doubles the number of codes, and each bit that is taken away halves it.") for o in more],
+        more = {1: [("It goes up by 1", "That is how the number of bits changes."), ("It goes up by 2", "Each new bit multiplies the number of codes by 2; it does not add 2."), ("It is squared", f"That would take twice as many bits, {2 * b}.")],
+                -1: [("It goes down by 1", "That is how the number of bits changes."), ("It goes down by 2", "Taking a bit away divides the number of codes by 2; it does not subtract 2."), ("It is cut to a quarter", "That would mean two bits fewer.")],
+                2: [("It goes up by 2", "That is how the number of bits changes."), ("It goes up by 4", "The two new bits multiply the number of codes by 2 × 2; they do not add 4."), ("It doubles", "That is what one new bit does. Here two are added.")]}[step]
+        return _ask(rng, f"A program uses {b} bits for each code. It is changed to use {b + step} bits. What happens to the number of different codes?", says[step], more,
                     f"{b} bits give 2^{b} = {2 ** b} codes, and {b + step} bits give 2^{b + step} = {2 ** (b + step)}.", est=50)
     b = rng.randint(4, 9)
     n = rng.randint(2 ** (b - 1) + 1, 2 ** b - 1)
@@ -207,7 +209,7 @@ def random_values(rng, d):
     if d == "easy":
         k = rng.randint(2, 6)
         n = b - a + 1
-        return _ask(rng, "How many different values can the program display?", n, [(n - 1, "Both ends of the range can come up, so there is one more than the difference."), (b, f"The values do not start at 1: the first is {a}."), (n + 1, "Count the whole numbers from the first to the last."), (b + k, "That is the greatest value it can display."), (n + k, f"Adding {k} moves every value; it does not make more of them."), (n - 2, "Both ends of the range can come up.")],
+        return _ask(rng, "How many different values can the program display?", n, [(n - 1, "Both ends of the range can come up, so there is one more than the difference."), (b, f"The values do not start at 1: the first is {a}."), (n + 1, "Count the whole numbers from the first to the last."), (b + k, "That is the greatest value it can display."), (n + k, f"Adding {k} moves every value; it does not make more of them."), (n - 2, "Both ends of the range can come up."), (a, f"{a} is the smallest value that RANDOM can give here, not how many there are.")],
                     f"RANDOM({a}, {b}) gives a whole number from {a} to {b}: {b} − {a} + 1 = {n} values. Adding {k} changes each value but not how many there are.", listing(f"x ← RANDOM({a}, {b}) + {k}", "DISPLAY(x)"))
     if d == "medium":
         m = rng.choice([2, 3, 4, 5])
@@ -215,7 +217,7 @@ def random_values(rng, d):
         inside = [v for v in range(vals[0], vals[-1]) if v % m]
         # half of the time a multiple just outside the range, so that checking the multiples is not enough
         bad = rng.choice(inside if rng.random() < 0.5 else [m * (a - 1), m * (b + 1)])
-        return _ask(rng, "Which value can the program NOT display?", bad, [(v, f"The first line can give {v // m}.") for v in rng.sample(vals, 3)], f"x is a whole number from {a} to {b}, and the program displays {m} times that number: {', '.join(map(str, vals))}.", listing(f"x ← RANDOM({a}, {b})", f"DISPLAY(x * {m})"), rank=False)
+        return _ask(rng, "Which value can the program NOT display?", bad, [(v, f"The first line can give {v // m}.") for v in rng.sample(vals, 3)], f"x is a whole number from {a} to {b}, and the program displays {'twice' if m == 2 else f'{m} times'} that number: {', '.join(map(str, vals))}.", listing(f"x ← RANDOM({a}, {b})", f"DISPLAY(x * {m})"), rank=False)
     n = rng.choice([4, 5, 10, 20])
     k = rng.randint(2, n - 1)                       # with k = 1, "= 1" would be a second right answer
     pct = 100 * k // n

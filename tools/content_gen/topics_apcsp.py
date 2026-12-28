@@ -1164,7 +1164,7 @@ _CODE = [
     _q("two-correct-algorithms", "medium", A, "Two programs both sort a list correctly. For 1,000 names the first needs 1 second and the second needs 2. For 10,000 names the first needs 100 seconds and the second needs 25. Which statement is true?",
        "Both are correct, but the second grows more slowly and suits long lists better",
        "The first is better for every list, because it was faster on the short one", "For 10,000 names it is four times as slow as the second.",
-       "One of them must be wrong, because two correct programs take the same time", "Correct algorithms for the same problem can differ in efficiency.",
+       "One of them must be wrong, because two correct programs take the same time", "Two correct algorithms for the same problem can differ in efficiency.",
        "Both take an unreasonable time, because the times get longer with the list", "Every sort takes longer for a longer list. Unreasonable means exponential growth or worse.",
        "Ten times as many names make the first program 100 times slower, and the second only about 13 times slower."),
     _q("decision-or-optimization", "hard", A, "Which pair names a decision problem first and an optimization problem second, about the same set of flights?",

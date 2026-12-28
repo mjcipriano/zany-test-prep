@@ -307,7 +307,8 @@ def cp_loop(rng, d):
     val = a * (b + extra)
     return ask(rng, stim, RUN, val,
                [(a + b + extra, "The inner loop runs in full on every pass of the outer loop; multiply."),
-                (a * b + extra if extra else a + b + 1, "The line after the inner loop is also inside the outer loop."),
+                (a * b + extra, "The line after the inner loop is also inside the outer loop.") if extra else
+                ((a - 1) * b, f"The outer loop runs {a} times, not {a - 1}."),
                 (b + extra if extra else b, "The outer loop repeats the whole inner loop."),
                 *([(a * b * (1 + extra), "The line after the inner loop is outside it, so it runs once on each outer pass."),
                    (a * b, "The line after the inner loop adds to count too.")] if extra else []),
@@ -437,7 +438,7 @@ def cp_proc(rng, d):
         stim = listing(*block(f"PROCEDURE {name}(n)", f"RETURN(n * {k} + {c})"), f"DISPLAY({name}({a}) + {name}({b}))")
         return ask(rng, stim, RUN, f(a) + f(b),
                    [(f(a + b), f"The procedure is called twice, once with {a} and once with {b}; add the two results."),
-                    (f(a), "Add the result of the second call."), ((a + b) * k, f"Each call also adds {c}."), (f(a) * f(b), "The two results are added."),
+                    (f(a), "Add the result of the second call."), ((a + b) * k, f"Each call also adds {c}."), (f(a) * f(b), "The two results are added, not multiplied."),
                     ((a + b) * (k + c), "Inside the procedure the multiplication is done before the addition."), (f(b), "Add the result of the first call.")],
                    sub="procedures", tags=["procedure_call"], why=f"{name}({a}) returns {a} × {k} + {c} = {f(a)}; {name}({b}) returns {f(b)}. The sum is {f(a) + f(b)}.")
     if d == "medium":

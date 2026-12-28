@@ -152,8 +152,8 @@ def cp_each(rng, d):
                 (max([x for x in a if x % 2 == 0] or [a[0]]) + max([x for x in b if x % 2 == 0] or [b[0]]),
                  "An even value replaces best only if it is also greater than best."),
                 (a[0] + right, "best is replaced by the larger value; the first element is not added to it."),
-                (pick(a), "The two calls are added together."),
-                (pick(b), "The two calls are added together."),
+                (pick(a), "That is the first call alone; the second one is added."),
+                (pick(b), "That is the second call alone; the first one is added."),
                 (max(a) + pick(b), "An odd value never replaces best, however large it is."),
                 (pick(a) + max(b), "An odd value never replaces best, however large it is.")],
                sub="procedures", tags=["procedures", "lists"],
@@ -771,9 +771,50 @@ to reports from accounts that had never been seen moving on the streets they rep
 ])
 
 
+# Why each wrong option is wrong, in the order in which the options stand above.
+READ_NOTES = {
+    "Dock Watch": [
+        ["Nothing in the passage is about prices.", "Trips are recorded, but the passage does not speak of bikes that are kept too long.", "The predictions are about stations, not about bicycle lanes."],
+        ["Names are stored in a separate database, and ages and addresses are not mentioned.", "That could be useful data, but the passage lists only trips.", "The system works from the trip records. There are no photographs."],
+        ["The passage does not say what a trip costs.", "Nothing says that stations were closed; bikes are moved between them.", "Stolen bikes are not mentioned."],
+        ["Nothing links the drivers with passwords.", "That is a question of accuracy, not of privacy.", "That is a question of speed, not of privacy."],
+        ["Splitting the data does not speed up a prediction.", "A truck does not carry the records.", "Riders are not said to see their records."]],
+    "Shelf Sense": [
+        ["No librarian chooses titles; the system uses loans.", "New books have few loans, so they are hardly ever suggested.", "The system never looks at what is in a book."],
+        ["Addresses play no part in the suggestions.", "The passage mentions loans, not reviews.", "Prices play no part in the suggestions."],
+        ["New authors almost never appear. That is the drawback.", "Loans of older books rose; nothing says that the total fell.", "The passage does not say how many copies were bought."],
+        ["Passwords are not mentioned.", "The suggested books had sat on the library's shelves, so it owns them.", "Speed is not mentioned."],
+        ["Switching off changes whose loans are used, not what the site costs.", "It is about consent, not about whether a suggestion is good.", "The number of loans is not limited by the feature."]],
+    "Field Eye": [
+        ["Nothing is weighed; the program compares photographs.", "The program was given labeled photographs, not rules written by farmers.", "The program marks patches before anyone reports disease."],
+        ["The passage says nothing about giving up inspections.", "Prices are not mentioned.", "The maps help to treat disease; they do not keep it from reaching a field."],
+        ["The passage does not mention the time of day.", "Farmers do not enter data; the drone takes the photographs.", "The trouble is what the photographs show, wheat of one region, not how many are healthy."],
+        ["More flights give more images of the same plants, and the program would misjudge those too.", "Who sees the maps has no effect on the mistakes.", "A sharper or faster picture of a yellowish leaf is still a yellowish leaf."],
+        ["Storage is not a concern about sharing.", "Nothing suggests that the program depends on one member.", "Members spray less than before, and sharing maps does not change that."]],
+    "High Water": [
+        ["Where data is stored has nothing to do with who supplies it.", "Donations are not mentioned.", "It was built by a volunteer group, and who writes the code is not the point."],
+        ["The rule limits what turns red, not who can look.", "Waiting for three reports does not make a map load faster.", "The city's sensors are not on most of these streets."],
+        ["The site reports on water. It does not hold it back.", "The sensors still cover the main roads. The map added the others.", "Reports come in during a storm, not before it."],
+        ["That could be true, but the passage does not say so.", "The city used the map to send crews, so it did trust it.", "The passage does not say that three reports are seldom reached."],
+        ["Without accounts there are no passwords to steal.", "Residents do report from smartphones.", "The map shows any street that is reported."]],
+    "Ward Signal": [
+        ["The program alerts the nurses; it does not take their place.", "Movement is recorded, but as one of the signs that a patient is getting worse.", "The patients are already in the hospital."],
+        ["The earlier patients did not wear the sensor for this. Their records were used.", "Keeping records may be required, but that is not why known outcomes matter.", "The program scores readings. It does not suggest a treatment."],
+        ["The passage does not speak of training. Too many alerts were the trouble.", "The nurses received too many alerts, not too few.", "On average, declines were noticed about two hours sooner."],
+        ["No such rule is mentioned. The fault lies in the readings that go in.", "The number of nurses is not mentioned.", "Every patient is scored equally often, so that cannot explain a difference."],
+        ["A program, not a nurse, looks through the readings, and this has nothing to do with the maker's servers.", "The passage does not say that the hospital has lost access to the scores.", "The sensor records every minute, asleep or awake."]],
+    "Shortcut": [
+        ["The app uses its users' phones, not schedules.", "No cameras are mentioned.", "Reports are typed in as well, but travel times are estimated from the phones."],
+        ["The app worked as designed. The street names were right.", "The traffic came first. The residents' false reports were an answer to it.", "The makers did not foresee it, so it was not planned."],
+        ["It is the other way around: drivers save time, and residents bear the traffic.", "The passage does not speak of money.", "The school asked for a guard because of the traffic, and drivers still have the shortcut."],
+        ["The estimates were good: trips became four minutes shorter.", "They used the same reports as anyone else.", "The makers did find a way to give less weight to such reports."],
+        ["The makers acted by themselves. The city is not asked.", "Residents can still use the app. Only some reports count for less.", "Reports are still accepted; they are weighed differently."]],
+}
+
+
 def _read_question(name, stim, prompt, right, wrong, why, set_id):
     def fn(rng, d):
-        return text(rng, prompt, right, [(w, "The passage does not support that.") for w in wrong], sub="reading_set",
+        return text(rng, prompt, right, wrong, sub="reading_set",
                     why=why, est=90, tags=["computer_science", "reading", "passage-set:" + set_id], stim=stim,
                     qtype="passage_reading")
     fn.__name__ = name
@@ -784,8 +825,10 @@ def _read_question(name, stim, prompt, right, wrong, why, set_id):
 def reading_families():
     out = {"easy": [], "medium": [], "hard": []}
     for n, (tier, stim, questions) in enumerate(READ, 1):
-        for k, (prompt, right, wrong, why) in enumerate(questions, 1):
-            out[tier].append(_read_question(f"cs_read{n}_q{k}", stim, prompt, right, wrong, why, f"csp-{n}"))
+        notes = READ_NOTES[stim["title"].split(" · ")[0]]
+        assert [len(x) for x in notes] == [3] * 5, stim["title"]
+        for k, ((prompt, right, wrong, why), because) in enumerate(zip(questions, notes), 1):
+            out[tier].append(_read_question(f"cs_read{n}_q{k}", stim, prompt, right, list(zip(wrong, because)), why, f"csp-{n}"))
     return out
 
 
