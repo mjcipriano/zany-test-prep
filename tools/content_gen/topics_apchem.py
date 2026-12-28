@@ -2,7 +2,7 @@
 
 Topic codes are those of the AP Chemistry Course and Exam Description (Fall 2024); the list with
 its question counts is ``content/coverage/apchem.json``. The hand-written sets for the other thin
-topics are in ``topics_apchem_sets.py``. ``tools/tests/test_topics_apchem.py`` works every answer
+topics are in ``topics_apchem_sets.py``. ``tools/tests/test_chem_families.py`` works every answer
 out again from the printed question.
 
 Substances called A, X or HA are invented, and so are their data. Real values (atomic masses and
@@ -573,6 +573,71 @@ def elementary_steps(rng, d):
                f"The rate law is {_rate(left)}, so k has units of (M/s) ÷ {'M' if n == 1 else 'M²'} = {unit[n]}.")
 
 
+# =================================================================== 5.9 Pre-equilibrium approximation
+
+# (reactants of the fast step, its product, what that meets in the slow step, products of the slow step)
+FAST_FIRST = [(("NO", "NO"), "N₂O₂", "O₂", "2NO₂"), (("NO", "NO"), "N₂O₂", "H₂", "N₂O + H₂O"), (("NO", "Br₂"), "NOBr₂", "NO", "2NOBr"), (("NO", "O₂"), "NO₃", "NO", "2NO₂"),
+              (("A", "B"), "X", "B", "C"), (("A", "B"), "X", "A", "C + D"), (("A", "B"), "X", "C", "D"), (("A", "A"), "X", "B", "C"), (("D", "E"), "Y", "E", "2G"), (("D", "D"), "Y", "E", "G")]
+
+
+def _law_of(names):
+    return "".join(f"[{n}]" + (sup(names.count(n)) if names.count(n) > 1 else "") for n in dict.fromkeys(names))
+
+
+def _times(v):
+    return "It does not change" if v == 1 else f"It becomes {'half' if v == 0.5 else 'twice' if v == 2 else dec(v, 2) + ' times'} as large"
+
+
+def fast_equilibrium(rng, d):
+    """A fast equilibrium comes before the slow step, so the rate law needs the intermediate replaced (5.9)."""
+    left, mid, other, made = rng.choice(FAST_FIRST)
+    two = left[0] == left[1]
+    step1 = f"{'2' + left[0] if two else ' + '.join(left)} ⇌ {mid}"
+    if d == "easy" and rng.random() < 0.6:
+        k = _law_of(left)
+        wrong = [(f"{k}/K", f"K = [{mid}]/({k}), so [{mid}] is K multiplied by {k}."), (f"K/({k})" if not two else f"K/{k}", f"More of the reactants of step 1 gives more {mid}, not less."),
+                 (f"K[{left[0]}]", f"Two particles of {left[0]} make one {mid}, so [{left[0]}] is squared in K." if two else f"Step 1 needs {left[1]} as well."),
+                 (f"2K[{left[0]}]" if two else f"K([{left[0]}] + [{left[1]}])", "A coefficient becomes an exponent in K, not a factor." if two else "In K the concentrations are multiplied, not added.")]
+        rng.shuffle(wrong)
+        return ask(rng, f"The first step of a proposed mechanism is fast and stays at equilibrium: {step1}. Its equilibrium constant is K. Which expression gives the concentration of the intermediate, [{mid}]?", f"K{k}", wrong,
+                   f"For step 1, K = [{mid}]/({k}). Solving for the intermediate gives [{mid}] = K{k}. A slow step that uses {mid} then has a rate that depends on {' and '.join(dict.fromkeys(left))}.")
+    order = list(left) + ([] if d == "easy" else [other])
+    law = _law_of(order)
+    if d == "medium":
+        wrong = [(f"rate = k[{mid}][{other}]", f"{mid} is an intermediate. Replace it by using the equilibrium of step 1."), (f"rate = k{_law_of(left)}", f"That is the rate of the fast step. The slow step sets the rate, and it uses {other}."),
+                 (f"rate = k[{left[0]}][{other}]" if left[0] != other else f"rate = k[{left[0]}]²", f"[{mid}] is proportional to {_law_of(left)}, not to [{left[0]}] alone."), (f"rate = k[{other}]", f"The slow step also needs {mid}, and its amount depends on step 1."),
+                 (f"rate = k{_law_of(left)}[{mid}]" + (f"[{other}]" if other not in left else ""), f"{mid} is an intermediate, so it cannot stand in the final rate law.")]
+        seen = {f"rate = k{law}"}
+        wrong = [w for w in wrong if not (w[0] in seen or seen.add(w[0]))]
+        first, rest = wrong[0], wrong[1:]
+        rng.shuffle(rest)
+        return ask(rng, f"A proposed mechanism has two steps. Step 1 (fast, at equilibrium): {step1}. Step 2 (slow): {mid} + {other} → {made}. Which rate law does it give?", f"rate = k{law}", [first] + rest,
+                   f"The slow step gives rate = k₂[{mid}][{other}]. From step 1, [{mid}] = K{_law_of(left)}. Putting that in gives rate = k{law}, where k = k₂K.")
+    names = list(dict.fromkeys(order))
+    changes = rng.choice([c for c in ((2,), (3,), (2, 0.5), (0.5, 2), (3, 0.5), (0.5, 3), (4, 0.5), (2, 2), (0.5, 4)) if len(c) <= len(names)])
+    who = rng.sample(names, len(changes))
+    say = {2: "doubled", 3: "made three times as large", 4: "made four times as large", 0.5: "cut in half"}
+    val = math.prod(c ** order.count(n) for c, n in zip(changes, who))
+    change = " and ".join(f"[{n}] is {say[c]}" for n, c in zip(who, changes))
+    if len(names) > len(who):
+        rest = [f"[{n}]" for n in names if n not in who]
+        change = change.replace(" and [", ", [") + f", and {' and '.join(rest)} {'is' if len(rest) == 1 else 'are'} kept the same"
+    what = f"[{mid}]" if d == "easy" else "the rate of the reaction"
+    target = f"K{law}" if d == "easy" else f"k{law}"
+    rule = f"{'[' + mid + ']' if d == 'easy' else 'Rate'} = {target}. Raise each change to the exponent of its substance, then multiply."
+    once = math.prod(changes)
+    step2_only = math.prod(c for c, n in zip(changes, who) if n == other)
+    pool = [(once, f"Each change counts as many times as its exponent says: {target}."), (sum(changes), "The effects are multiplied, not added."), (step2_only, f"The amount of {mid} changes too, because step 1 stays at equilibrium.") if d == "hard" else (1, f"Step 1 stays at equilibrium, so [{mid}] follows its reactants."),
+            (math.prod(c ** left.count(n) for c, n in zip(changes, who)), f"That is the change in [{mid}] only. {other} takes part in the slow step.") if d == "hard" else (once * 2, rule), (1 / val, "The change goes the other way."), (val * 2, rule), (val / 2, rule), (val * 3, rule), (val * 4, rule)]
+    if d == "hard":
+        q = f"A proposed mechanism has two steps. Step 1 (fast, at equilibrium): {step1}. Step 2 (slow): {mid} + {other} → {made}. At constant temperature {change}. How does the rate of the reaction change?"
+        why = f"The slow step gives rate = k₂[{mid}][{other}], and step 1 gives [{mid}] = K{_law_of(left)}. So rate = k{law}, and the changes multiply the rate by {dec(val, 2)}."
+    else:
+        q = f"The first step of a proposed mechanism is fast and stays at equilibrium: {step1}. At constant temperature {change}. How does the concentration of the intermediate, {what}, change?"
+        why = f"At equilibrium [{mid}] = K{law}. K does not change at constant temperature, so the changes multiply [{mid}] by {dec(val, 2)}."
+    return num(rng, q, val, pool, why, None, _times, gap=0.0)
+
+
 # =================================================================== 5.10 Energy profiles of several steps
 
 def step_profiles(rng, d):
@@ -1016,7 +1081,7 @@ def cell_conditions(rng, d):
 
 COURSE = {"apchem": [
     ("moles_formulas", sample_purity, 4), ("bonding_solids", alloys, 4), ("lewis_vsepr", lewis_drawings, 4), ("solutions_spectroscopy", solution_boxes, 4),
-    ("reaction_types", reaction_pictures, 4), ("reaction_types", half_reactions, 4), ("mechanisms_energy", elementary_steps, 4), ("mechanisms_energy", step_profiles, 4),
+    ("reaction_types", reaction_pictures, 4), ("reaction_types", half_reactions, 4), ("mechanisms_energy", elementary_steps, 4), ("mechanisms_energy", fast_equilibrium, 3), ("mechanisms_energy", step_profiles, 4),
     ("enthalpy", energy_levels, 4), ("equilibrium_constants", toward_equilibrium, 4), ("equilibrium_shifts", two_rates, 3), ("equilibrium_constants", equilibrium_boxes, 4),
     ("ph_weak_acids", neutral_water, 3), ("buffers_titrations", main_form, 4), ("buffers_titrations", buffer_capacity, 3), ("electrochemistry", cell_conditions, 3),
 ]}

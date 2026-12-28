@@ -1178,6 +1178,34 @@ def elementary_steps(q, d):
     return f"{ {1: 's⁻¹', 2: 'M⁻¹s⁻¹'}[n]}, because {'one particle takes part, so the step is first order' if n == 1 else 'two particles meet, so the step is second order'}"
 
 
+@check
+def fast_equilibrium(q, d):
+    left, mid = re.search(r"at equilibrium\)?: (.+?) ⇌ (\S+?)\. ", q.p).groups()
+    need = collections.Counter({f: c for c, f in species(f"{left} → Z")[0]})
+    if "Which expression" in q.p:
+        vals = {f: 1.3 + 0.7 * i for i, f in enumerate(need)}
+        K = 3.7
+        want = K * math.prod(vals[f] ** n for f, n in need.items())
+
+        def fits(o):
+            e = re.sub(r"\[([^\]]+)\](²?)", lambda m: f"*({vals[m[1]]})**{2 if m[2] else 1}", o).replace("K", "*K")
+            e = re.sub(r"(^|[(/]|\+ )\*", r"\1", e)
+            return abs(eval(e.replace("K(", "K*("), {"K": K}) - want) < 1e-9
+        return fits
+    m = re.search(r"Step 2 \(slow\): (\S+) \+ (\S+) → (.+?)\. ", q.p)
+    if m:
+        assert m[1] == mid
+        need[m[2]] += 1
+        if re.search("[a-z₂]", mid):
+            assert balanced(f"{left} + {m[2]} → {m[3]}")
+    if "Which rate law" in q.p:
+        law = lambda o: collections.Counter({f: 2 if s else 1 for f, s in re.findall(r"\[([^\]]+)\](²?)", o)})
+        return lambda o: law(o) == need
+    w = {"doubled": 2, "made three times as large": 3, "made four times as large": 4, "cut in half": 0.5}
+    r = math.prod(w[c] ** need[f] for f, c in re.findall(r"\[(\S+?)\] is (doubled|cut in half|made \w+ times as large)", q.p))
+    return lambda o: abs({"It does not change": 1}.get(o, {"half": 0.5, "twice": 2}.get(o.split()[2], num(o))) - r) < 0.006
+
+
 def turns(q):
     """Levels and peaks along a drawn profile."""
     y = [p[1] for p in q.fig["lines"][0]["points"]]
@@ -1390,7 +1418,7 @@ class ChemistryFamilyTests(unittest.TestCase):
                         for c in b["choices"]:
                             self.assertTrue(c["rationale"].strip())
                         text = " ".join([b["prompt"], b["explanation"], *(c["text"] + " " + c["rationale"] for c in b["choices"])])
-                        self.assertIsNone(re.search(r"\bNone\b|\bnan\b|--|  |_|It cannot be predicted|They are equal", text), text)
+                        self.assertIsNone(re.search(r"\bNone\b(?! of)|\bnan\b|--|  |_|It cannot be predicted|They are equal", text), text)
 
     def test_the_tables_agree_with_one_another(self):
         for sp, _, _, _ in ((c[0], *c[1:]) for c in chem_gen.OXNUM):
