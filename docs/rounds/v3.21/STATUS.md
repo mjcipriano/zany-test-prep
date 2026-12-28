@@ -82,7 +82,7 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/satmath` | SAT suite math 1: math_gen, math_extra, lessons, coverage | working: 175 reviews logged, 0 topics listed |
 | `v321/satmath2` | SAT suite math 2: typed_gen, hard_sat, gaps_gen, psat_math | working: 175 reviews logged, 101 topics listed |
 | `v321/satrw` | SAT and ACT grammar and evidence types, lessons, coverage | working: 0 reviews logged, 0 topics listed |
-| `v321/suitetexts` | SAT passages and short texts (texts1) | working: 296 reviews logged, 53 topics listed |
+| `v321/suitetexts` | SAT passages and short texts (texts1) | finished and merged; rewritten pairs and options with blind-eng |
 | `v321/texts2` | PSAT passages and short texts | finished and merged |
 | `v321/texts3` | PSAT 8/9 passages and short texts | finished and merged; rewritten options wait for a second reader |
 | `v321/actmath` | ACT Math | working: 0 reviews logged, 101 topics listed |
