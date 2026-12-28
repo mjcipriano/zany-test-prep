@@ -492,13 +492,13 @@ TEACHING = {
             },
             {
                 "title": "Joining two independent clauses",
-                "body": ("Two independent clauses need a real boundary between them: a "
-                         "period (two sentences), a semicolon, or a comma PLUS a FANBOYS "
-                         "word (and, but, or, so…). A comma by itself is a comma splice; "
-                         "nothing at all is a run-on."),
-                "key_points": ["Period, semicolon, or comma + FANBOYS — pick one.",
-                               "Comma alone = splice; no punctuation = run-on.",
-                               "Don't use a semicolon AND 'and' together."],
+                "body": ("Two independent clauses need a real boundary between them: a period (two "
+                         "sentences), a semicolon, or a comma plus a word such as 'and,' 'but,' "
+                         "'or,' or 'so.' A colon works too, when the second clause explains the "
+                         "first. A comma by itself is a comma splice; nothing at all is a run-on."),
+                "key_points": ["Period, semicolon, or comma + and/but/or/so.",
+                               "Comma alone = splice; no mark = run-on.",
+                               "Colon: the second clause explains the first."],
             },
             {
                 "title": "When one clause is dependent",
@@ -509,6 +509,29 @@ TEACHING = {
                 "key_points": ["Dependent + main clause = join with a comma.",
                                "A period after a dependent clause = fragment.",
                                "Don't semicolon a dependent clause."],
+            },
+            {
+                "title": "Where 'however' belongs",
+                "body": ("'However' and 'therefore' are adverbs, so they cannot join two clauses "
+                         "the way 'but' and 'so' do. When one opens a clause, a period or "
+                         "semicolon goes before it and a comma after it: 'Rain fell; however, the "
+                         "game went on.' When it interrupts a single clause, commas go on both "
+                         "sides: 'The game, however, went on.' Look for a complete sentence on "
+                         "each side of the word before you choose."),
+                "key_points": ["Between two clauses: semicolon before, comma after.",
+                               "Inside one clause: a comma on each side.",
+                               "Test: is there a full sentence before it and after it?"],
+            },
+            {
+                "title": "The mark at the end",
+                "body": ("A direct question ends in a question mark: 'Where did the bees go?' A "
+                         "sentence that reports a question is a statement and ends in a period: "
+                         "'Researchers asked where the bees had gone.' The order of the words "
+                         "tells you which one you have. In a direct question the helping verb "
+                         "comes before the subject ('did the bees'); in a reported one the subject "
+                         "comes first ('the bees had')."),
+                "key_points": ["Helping verb before the subject = question mark.",
+                               "'She asked where …' = a statement, so a period."],
             },
             {
                 "title": "Try the moves",
@@ -589,14 +612,26 @@ TEACHING = {
             },
             {
                 "title": "Dodge the traps",
-                "body": ("The wrong choices are usually transitions from a *different* "
-                         "family that sound smooth but signal the wrong link — the SAT "
-                         "leans on the near-misses (addition vs. emphasis, cause vs. "
-                         "sequence). 'However' and 'therefore' are opposites; don't let a "
-                         "sentence's flow fool you into the wrong relationship."),
+                "body": ("The wrong choices are usually transitions from a different family. They "
+                         "sound smooth but signal the wrong link, and the hardest ones are "
+                         "near-misses: addition and emphasis, or result and sequence. 'However' "
+                         "and 'therefore' point in opposite directions; don't let the flow of a "
+                         "sentence talk you into the wrong one."),
                 "key_points": ["A smooth-sounding word can still be the wrong relationship.",
                                "Watch close pairs: addition vs. emphasis, cause vs. sequence.",
                                "Plug your choice back in and check the logic."],
+            },
+            {
+                "title": "Although, despite, however",
+                "body": ("Three words, one meaning, three kinds of grammar. 'Although' takes a "
+                         "full clause: 'Although the road was icy, the bus came.' 'Despite' takes "
+                         "only a noun phrase: 'Despite the ice, the bus came.' 'However' joins "
+                         "nothing by itself, so it follows a period or semicolon: 'The road was "
+                         "icy; however, the bus came.' Check what comes after the blank as well as "
+                         "the logic."),
+                "key_points": ["although + subject and verb",
+                               "despite + noun phrase",
+                               "; however, + full clause"],
             },
             {
                 "title": "Try the moves",
@@ -621,12 +656,11 @@ TEACHING = {
         "screens": [
             {
                 "title": "Say it once",
-                "body": ("Concision questions ask for the clearest version with no "
-                         "repeated ideas and no filler. The goal is to keep the full "
-                         "meaning while cutting words that don't add anything. Shorter "
-                         "usually wins — as long as nothing important is lost."),
+                "body": ("Concision questions ask for the clearest version with no repeated ideas "
+                         "and no filler. The goal is to keep the full meaning while cutting words "
+                         "that don't add anything. Shorter wins only as long as nothing is lost."),
                 "key_points": ["Keep all the meaning; cut only the dead weight.",
-                               "Among correct options, the shortest is usually best."],
+                               "Of the choices that keep all of it, take the shortest."],
             },
             {
                 "title": "Spot the padding",
@@ -649,12 +683,13 @@ TEACHING = {
             },
             {
                 "title": "Try the moves",
-                "body": ("'Due to the fact that of scheduling, the meeting was postponed "
-                         "until a later time' is padded twice over. 'The meeting was "
-                         "postponed' keeps the whole meaning with none of the filler — "
-                         "'postponed' already means 'put off until later.'"),
-                "worked_example": ("Cut 'due to the fact that' and 'until a later time' "
-                                   "(redundant with 'postponed') -> 'The meeting was "
+                "body": ("'Due to the fact that there was a conflict in the schedule, the meeting "
+                         "was postponed until a later time' is padded twice over. 'Because of a "
+                         "schedule conflict, the meeting was postponed' keeps the whole meaning, "
+                         "since 'postponed' already means 'put off until later.' 'The meeting was "
+                         "postponed' is shorter still, but it loses the reason."),
+                "worked_example": ("Cut 'due to the fact that' and 'until a later time,' but keep "
+                                   "the reason: 'Because of a schedule conflict, the meeting was "
                                    "postponed.'"),
             },
         ],
@@ -718,23 +753,23 @@ TEACHING = {
             },
             {
                 "title": "Dodge the traps",
-                "body": ("Common wrong answers: says it 'held steady' or moved both ways "
-                         "when it didn't; claims it changed by the *same amount* each year "
-                         "when the steps actually vary; pins the change to one span when "
-                         "every year moved; or exaggerates a one-year jump. Check the "
-                         "arithmetic — don't trust the vibe."),
-                "key_points": ["'Same amount each year' is false when the steps differ.",
-                               "'Held steady' / 'both directions' must match the column.",
-                               "Verify any specific number it names."],
+                "body": ("Wrong choices come in two kinds. Some say the right sort of thing with a "
+                         "figure that is not in the table: the wrong row, the wrong year, or a "
+                         "difference worked out wrongly. Others quote the table correctly but do "
+                         "not bear on the claim. So ask two questions of every choice: Is it true "
+                         "of this table? And does it make this claim more believable?"),
+                "key_points": ["Check every number against its row and column.",
+                               "A true figure can still be beside the point.",
+                               "Percent change = change ÷ starting value."],
             },
             {
                 "title": "Try the moves",
-                "body": ("Claim: the value rose steadily 2018–2021. Table: 40, 46, 54, "
-                         "60. It rises every year, so 'the value increased each year, from "
-                         "40 to 60' is supported. 'Rose by the same amount each year' is a "
-                         "trap — the steps are 6, 8, 6, not constant."),
-                "worked_example": ("Trend = up every year (40→60). Reject 'constant "
-                                   "increase': the yearly steps (6, 8, 6) aren't equal."),
+                "body": ("Claim: the value rose steadily from 2018 to 2021. Table: 40, 46, 54, 60. "
+                         "'The value rose each year, from 40 to 60' is true and covers every year. "
+                         "'The value rose each year, from 40 to 54' misreads the last row. 'In "
+                         "2021 the value was 60' is true, but one year cannot show a steady rise."),
+                "worked_example": ("Trend = up every year (40 to 60). Reject the misread figure, "
+                                   "then the true one that shows only a single year."),
             },
         ],
     },
@@ -850,13 +885,28 @@ TEACHING_SCREENS = {
                   "real subject — it's often not the noun closest to the verb."),
          "key_points": ["Singular subject -> singular verb; plural -> plural.",
                         "Find the true subject before choosing the verb."]},
-        {"title": "Ignore what's in between",
-         "body": ("Phrases between the subject and verb — especially 'of …' phrases — are "
-                  "there to bait you. Mentally cross them out: 'The box of old tools (is/"
-                  "are)' -> 'The box … is.' Also know that 'each,' 'every,' and 'neither' "
-                  "are singular even though they feel plural."),
-         "key_points": ["Cross out 'of the …' phrases, then check.",
-                        "each / every / neither / one = singular."]},
+        {
+            "title": "Ignore what's in between",
+            "body": ("Phrases between the subject and verb — especially 'of …' phrases — are there "
+                     "to bait you. Mentally cross them out: 'The box of old tools (is/are)' -> "
+                     "'The box … is.' Also know that 'each,' 'every,' and 'neither' are singular "
+                     "even though they feel plural."),
+            "key_points": ["Cross out 'of the …' phrases, then check.",
+                           "each / every / neither / one = singular.",
+                           "A pair of commas can hide the subject, too."],
+        },
+        {
+            "title": "Subjects that fool the ear",
+            "body": ("'The number of visitors has grown' is singular, but 'A number of visitors "
+                     "have left' is plural. With 'or' and 'nor,' the nearer subject decides: "
+                     "'Neither the coach nor the players were ready.' In 'On the shelf stand three "
+                     "clocks,' the subject comes after the verb. Once the number is right, check "
+                     "the time: 'since 2010' asks for 'has' or 'have,' and 'in 1995' asks for a "
+                     "past form."),
+            "key_points": ["The number: singular. A number: plural.",
+                           "or / nor: match the nearer subject.",
+                           "Number first, then time."],
+        },
         {"title": "Try the moves",
          "body": ("'The collection of rare coins (was/were) donated.' The subject is "
                   "'collection' (singular), not 'coins,' so the verb is 'was.' The plural "
@@ -877,6 +927,18 @@ TEACHING_SCREENS = {
                   "pair of commas around nonessential information you could lift out."),
          "key_points": ["it's = it is; its = belonging to it.",
                         "Nonessential info gets a comma on both sides."]},
+        {
+            "title": "Pairs, names, and lists",
+            "body": ("An interruption takes the same mark on both sides: two commas, two dashes, "
+                     "or two parentheses. A title right before a name is part of the name and "
+                     "takes no commas ('marine biologist Lena Marsh'); a full phrase with its own "
+                     "'a' or 'the' does ('A marine biologist from Maine, Lena Marsh, spoke'). "
+                     "Commas separate the items of a list. If the items have commas inside them, "
+                     "semicolons do."),
+            "key_points": ["Find the first mark, then match it.",
+                           "Title + name: no commas. Phrase + name: a pair.",
+                           "Items with commas inside: semicolons between them."],
+        },
         {"title": "Try the moves",
          "body": ("'The teams' uniforms' = uniforms of several teams. 'The team's "
                   "uniform' = one team. And 'The dog wagged its tail' takes no apostrophe — "
@@ -896,6 +958,16 @@ TEACHING_SCREENS = {
                   "if 'he' fits, use 'who'; if 'him' fits, use 'whom' (both end in m)."),
          "key_points": ["Compound: remove the other name and check.",
                         "he = who; him = whom."]},
+        {
+            "title": "-self words, and one person throughout",
+            "body": ("'Myself' and 'themselves' point back to someone already named as the "
+                     "subject: 'I taught myself,' but 'She taught Leo and me.' Also keep the same "
+                     "person from start to finish. A sentence that begins with 'you' goes on with "
+                     "'you,' and one that begins with 'one' goes on with 'one,' unless it really "
+                     "turns to someone else."),
+            "key_points": ["myself needs 'I' earlier in the same clause.",
+                           "Don't drift from 'you' to 'one' or 'they.'"],
+        },
         {"title": "Try the moves",
          "body": ("'The coach emailed Noah and (I/me).' Drop 'Noah and': 'emailed me.' "
                   "'The athlete (who/whom) the judges praised' — the judges praised HIM, "
@@ -909,12 +981,26 @@ TEACHING_SCREENS = {
                   "modifier 'dangles' and the sentence says something absurd."),
          "key_points": ["The noun after the comma must fit the opening phrase.",
                         "Wrong noun = a dangling/misplaced modifier."]},
-        {"title": "Spot the absurdity",
-         "body": ("Read the opening phrase, then ask 'who or what is doing this?' The "
-                  "answer must be the first word after the comma. 'Walking to school, the "
-                  "rain soaked us' wrongly says the rain was walking."),
-         "key_points": ["Name the doer, then check it's right after the comma.",
-                        "Fix by putting the right noun first (or rewriting)."]},
+        {
+            "title": "Spot the absurdity",
+            "body": ("Read the opening phrase, then ask 'who or what is doing this?' The answer "
+                     "must come right after the comma. 'Walking to school, the rain soaked us' "
+                     "wrongly says the rain was walking. Watch for an owner standing in for the "
+                     "person: in 'Walking home, Maya's shoes got wet,' the noun after the comma is "
+                     "'shoes,' not 'Maya.'"),
+            "key_points": ["Name the doer, then check it's right after the comma.",
+                           "Fix by putting the right noun first (or rewriting)."],
+        },
+        {
+            "title": "Keep describing words close",
+            "body": ("A phrase in the middle or at the end describes what stands next to it. 'She "
+                     "served soup to the guests in paper cups' puts the guests in cups; 'She "
+                     "served the guests soup in paper cups' does not. 'Only' works the same way: "
+                     "'Only Ana read the poem' (nobody else did) is not the same as 'Ana read only "
+                     "the poem' (she read nothing else)."),
+            "key_points": ["Put a phrase next to the word it describes.",
+                           "'Only' limits the words that come right after it."],
+        },
         {"title": "Try the moves",
          "body": ("'Having studied all night, the exam felt easy' — the exam didn't study. "
                   "The right subject is the student: 'Having studied all night, she found "
@@ -934,11 +1020,27 @@ TEACHING_SCREENS = {
                   "'had finished' (before a past point), 'has finished' (up to now)."),
          "key_points": ["-ing alone isn't a complete verb.",
                         "had + verb = earlier past; has/have + verb = up to now."]},
-        {"title": "Try the moves",
-         "body": ("'Last spring the crew (plants/planted) trees.' 'Last spring' is past, "
-                  "so 'planted.' 'By the time we arrived, the show (started/had started)' "
-                  "needs 'had started' — it happened first."),
-         "worked_example": "Last year -> 'traveled' (past), not 'travels.'"},
+        {
+            "title": "Conditions, demands, and the future",
+            "body": ("For something unreal now, use 'were' in the 'if' part and 'would' in the "
+                     "other: 'If the bridge were wider, trucks would use it.' For an unreal past, "
+                     "use 'had' and 'would have': 'If they had left earlier, they would have "
+                     "caught the bus.' After a demand, the plain form stands: 'The rules require "
+                     "that each entry be original.' For something complete by a future time, use "
+                     "'will have': 'By June she will have finished.'"),
+            "key_points": ["Unreal now: if … were, … would.",
+                           "Demand or requirement + that: be.",
+                           "By a future time: will have + participle."],
+        },
+        {
+            "title": "Try the moves",
+            "body": ("'Last spring the crew (plants/planted) trees.' 'Last spring' is past, so "
+                     "'planted.' 'When we got there, the first act (has/had) already ended.' The "
+                     "act ended before a moment in the past, so 'had.' 'Since 2010 the town "
+                     "(planted/has planted) a tree every year.' The period reaches the present, so "
+                     "'has planted.'"),
+            "worked_example": "Last year -> 'traveled' (past), not 'travels.'",
+        },
     ],
     "parallel_structure": [
         {"title": "Same form in a series",
@@ -960,12 +1062,15 @@ TEACHING_SCREENS = {
          "worked_example": "to read, to write, and to edit (all to-verbs), not '…editing.'"},
     ],
     "pronoun_antecedent": [
-        {"title": "Agree in number",
-         "body": ("A pronoun must match the noun it stands for (its antecedent) in number. "
-                  "A singular antecedent takes a singular pronoun (its, his, her); a plural "
-                  "antecedent takes a plural one (their)."),
-         "key_points": ["Singular antecedent -> its/his/her.",
-                        "Plural antecedent -> their."]},
+        {
+            "title": "Agree in number",
+            "body": ("A pronoun must match the noun it stands for (its antecedent) in number. A "
+                     "thing or a group acting as one takes 'its'; more than one takes 'their.' "
+                     "('They' for one person whose gender is not given is widely accepted, and the "
+                     "questions here never call it an error.)"),
+            "key_points": ["One thing or one group -> it/its.",
+                           "More than one -> they/their."],
+        },
         {"title": "Find the real antecedent",
          "body": ("Look past phrases that come between the noun and the pronoun. 'The "
                   "company, along with its partners,' is still singular — 'company,' not "
