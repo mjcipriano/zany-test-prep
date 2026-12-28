@@ -225,6 +225,14 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   together; the question names who in Text 2 is responding and to what in Text 1; wrong
   answers overstate the disagreement, reverse the two positions, or state something
   neither text says.
+- Each text of a pair speaks for itself. "The bans do reduce litter, this author agrees" is a summary, not a
+  voice. When a question asks what the authors disagree about, a wrong option is something that one of them says and
+  the other does not deny, or that neither takes up; "museums display objects that visitors can come to see" tests nothing.
+- A note on a word question says what the other sense would fit ("A plumber lags a pipe by wrapping it"), not that the
+  sense "is not meant". When a passage is reworded, its notes are read again: `tools/tests/test_passage_quotes.py` finds
+  the ones that quote words the passage no longer has.
+- A figure from a famous study is taken from the study's own table. "A second mint raises tips by 23 percent" is
+  repeated everywhere; by accounts of its table, tips were 23 percent of the bill, a rise of 21 (`fact-checks/v321-sat-texts.md`).
 - ACT English essays (`act_essays.py`): about 250 to 340 words in five paragraphs, ten
   questions in the mix 4 Conventions, 2 Knowledge of Language, 4 Production of Writing.
   A tested portion is written `[3: wording as written]`, a point in the text `[3]`,
