@@ -30,7 +30,7 @@ SUPER = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 # ------------------------------------------------------------------ reading
 def plain(text):
     text = re.sub(r"[²³⁴⁵]", lambda h: "^" + h.group().translate(SUPER), text.replace("−", "-"))
-    return re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
+    return re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
 
 
 def root(v):
@@ -743,34 +743,56 @@ rule("A #-foot wire is stretched from a wall to a point on the ground # feet fro
      "A #-foot ladder leans against a wall with its base # feet from the wall. If β is the angle the ladder makes with the wall, what is sin β?")(lambda q, h, far: far / h)
 
 # ---- angles
-rule("Two angles of a triangle measure #° and #°. What is the measure, in degrees, of the third angle?", "In triangle ABC, ∠A = #° and ∠B = #°. What is the measure, in degrees, of ∠C?",
-     "Three angles together form a straight line. Two of them measure #° and #°. What is the measure, in degrees, of the third angle?")(lambda q, a, b: 180 - a - b)
-rule("What is the measure, in degrees, of the @ of a #° angle?")(lambda q, which, a: {"complement": 90, "supplement": 180}[which] - a)
-rule("Two parallel lines are cut by a transversal. Two alternate interior angles measure (@)° and #°. What is the value of x?")(lambda q, e, a: linear(e, a))
-rule("Two parallel lines are cut by a transversal. Two same-side interior angles measure (@)° and #°. What is the value of x?")(lambda q, e, a: linear(e, 180 - a))
-rule("An isosceles triangle has two angles that each measure #°. What is the measure, in degrees, of the third angle?")(lambda q, a: 180 - 2 * a)
-rule("In an isosceles triangle, the vertex angle (between the two congruent sides) measures #°. What is the measure, in degrees, of each base angle?")(lambda q, a: (180 - a) / 2)
-rule("In a triangle, two interior angles measure #° and #°. What is the measure, in degrees, of the exterior angle at the third vertex?")(lambda q, a, b: 180 - (180 - a - b))
-rule("Two @ angles measure (@)° and (@)°. What is the value of x?")(lambda q, kind, a, b: linear(a, b) if kind == "vertical" else linear(f"{a} + {b}", {"supplementary": 180, "complementary": 90}[kind]))
-share = lambda whole, parts: whole * max(parts) / sum(parts)
-rule("Three angles meet at a point and together measure 360°. If their measures are in the ratio #:#:#, what is the measure, in degrees, of the largest angle?",
-     "Three angles with a common vertex fill the full turn around that vertex, and their measures are in the ratio #:#:#. What is the measure, in degrees, of the largest angle?",
-     "The angles around a point are in the ratio #:#:#. What is the measure, in degrees, of the largest of the three angles?")(lambda q, *r: share(360, r))
-rule("The measures of the angles of a triangle are in the ratio #:#:#. What is the measure, in degrees, of the largest angle?")(lambda q, *r: share(180, r))
+WHOLE = {"supplementary": 180, "complementary": 90, "supplement": 180, "complement": 90}
+FIRST = "What is the measure, in degrees, of "
+
+
+def share(total, parts):
+    return [F(total) * part / sum(parts) for part in parts]
 
 
 def angles(total, *parts):
+    """The measures of angles that are given as expressions in x and add up to a total."""
     x = linear(" + ".join(map(str, parts)), total)
     out = [val(e, x=x) for e in parts]
     return fair(min(out) > 0, out)
 
 
-rule("Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (@)° and (@)°. What is the measure, in degrees, of the smaller of the two angles?")(lambda q, a, b: min(angles(180, a, b)))
-rule("The angles of a triangle measure (@)°, (@)°, and #°. What is the measure, in degrees, of the largest angle?")(lambda q, a, b, c: max(angles(180, a, b, c)))
-rule("Ray OB lies inside angle AOC, which measures #°. If angle AOB measures (@)° and angle BOC measures x°, what is the measure, in degrees, of angle BOC?")(lambda q, whole, e: angles(whole, e, "x")[1])
-rule("The interior angles of a polygon sum to #°. How many sides does the polygon have?")(lambda q, s: the(n for n in range(3, 200) if 180 * n - 360 == s))
+def end(which, values):
+    return {"largest": max, "larger": max, "smallest": min, "smaller": min}[which](values)
+
+
+rule("Two angles of a triangle measure #° and #°. " + FIRST + "the third angle?", "In triangle ABC, the measure of angle A is #° and the measure of angle B is #°. " + FIRST + "angle C?",
+     "Three angles share a vertex and together form a straight angle. Two of them measure #° and #°. " + FIRST + "the third?",
+     "From a point on a line, two rays are drawn on the same side of the line, making three angles. Two of the angles measure #° and #°. " + FIRST + "the third?")(lambda q, a, b: 180 - a - b)
+rule("Two angles are @, and one of them measures #°. " + FIRST + "the other?", FIRST + "the @ of an angle that measures #°?")(lambda q, kind, a: WHOLE[kind] - a)
+rule("Two parallel lines are cut by a transversal. Two @ angles measure (@)° and #°. What is the value of x?")(
+    lambda q, kind, e, a: linear(e, {"alternate interior": a, "corresponding": a, "same-side interior": 180 - a}[kind]))
+rule("An isosceles triangle has two angles that each measure #°. " + FIRST + "the third angle?")(lambda q, a: 180 - 2 * a)
+rule("In an isosceles triangle, the angle between the two sides of equal length measures #°. " + FIRST + "each of the other two angles?")(lambda q, a: (180 - a) / 2)
+rule("Two interior angles of a triangle measure #° and #°. " + FIRST + "the exterior angle at the third vertex?")(lambda q, a, b: 180 - (180 - a - b))
+rule("Two lines cross. Two vertical angles at the crossing measure (@)° and (@)°. What is the value of x?")(lambda q, a, b: linear(a, b))
+rule("Two @ angles measure (@)° and (@)°. What is the value of x?")(lambda q, kind, a, b: linear(f"{a} + {b}", WHOLE[kind]))
+rule("Three angles share a vertex and fill the full turn around it. Their measures are in the ratio #:#:#. " + FIRST + "the @ angle?",
+     "Three rays from one point divide the full turn around it into three angles with measures in the ratio #:#:#. " + FIRST + "the @ angle?")(lambda q, a, b, c, which: end(which, share(360, (a, b, c))))
+rule("The measures of the three angles of a triangle are in the ratio #:#:#. " + FIRST + "the @ angle?")(lambda q, a, b, c, which: end(which, share(180, (a, b, c))))
+rule("Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (@)° and (@)°. " + FIRST + "the @ of the two angles?")(lambda q, a, b, which: end(which, angles(180, a, b)))
+rule("The angles of a triangle measure (@)°, (@)°, and #°. " + FIRST + "the @ angle?")(lambda q, a, b, c, which: end(which, angles(180, a, b, c)))
+rule("The four angles of a quadrilateral measure x°, (@)°, (@)°, and (@)°. " + FIRST + "the @ angle?")(lambda q, a, b, c, which: end(which, angles(360, "x", a, b, c)))
+rule("Ray OB lies inside angle AOC, which measures #°. If angle AOB measures (@)° and angle BOC measures x°, what is the measure, in degrees, of angle @?")(
+    lambda q, whole, e, which: angles(whole, e, "x")[["AOB", "BOC"].index(which)])
+rule("The interior angles of a convex polygon add up to #°. How many sides does the polygon have?")(lambda q, s: the(n for n in range(3, 200) if 180 * n - 360 == s))
 rule("Each interior angle of a regular polygon measures #°. How many sides does the polygon have?")(lambda q, a: the(n for n in range(3, 400) if 180 * n - 360 == a * n))
-rule("Three angles of a quadrilateral measure #°, #°, and #°. What is the measure, in degrees, of the fourth angle?")(lambda q, a, b, c: 360 - a - b - c)
+rule("In a regular polygon, each interior angle is # times as large as each exterior angle. How many sides does the polygon have?")(lambda q, k: the(n for n in range(3, 400) if 180 * n - 360 == k * 360))
+
+
+@rule("The measure of an angle is #° @ than @ the measure of its @. " + FIRST + "the @ of the two angles?")
+def an_angle_and_its_partner(q, by, way, times, kind, which):
+    k = {"twice": 2}.get(times) or F(times.removesuffix(" times"))
+    partner = the(F(n, 10) for n in range(1, 1800) if k * F(n, 10) + (by if way == "more" else -by) == WHOLE[kind] - F(n, 10))
+    return end(which, fair(way in ("more", "less"), [partner, WHOLE[kind] - partner]))
+
+
 rule("If @ = @, what is the value of x?")(lambda q, a, b: linear(a, b))        # the plainest wording, tried last
 
 
@@ -803,7 +825,7 @@ def second_reader(q, family):
     if family not in suite_math_solver.SOLVE or "kπ" in q["prompt"]:
         return None
     try:
-        want = suite_math_solver.SOLVE[family](q, q["prompt"])
+        want = suite_math_solver.SOLVE[family](q, re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", q["prompt"]))
         return None if callable(want) else float(want)
     except Exception:                                       # noqa: BLE001  (any way of not reading it)
         return None

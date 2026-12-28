@@ -963,7 +963,7 @@ FAMILIES = {
     "proportions": {
         "easy": [T(m.pr_recipe, keep=_ONE("cup")), T(m.pr_shadow), T(m.pr_fuel), T(m.pr_similar)],
         "medium": [T(m.pr_similar), T(m.pr_inverse), T(m.pr_shadow), T(m.pr_fuel)],
-        "hard": [T(m.pr_direct), T(m.pr_inverse), T(m.pr_similar), T(m.pr_recipe), T(m.pr_shadow), T(m.pr_fuel)],
+        "hard": [T(m.pr_inverse), T(m.pr_similar), T(m.pr_recipe), T(m.pr_shadow), T(m.pr_fuel)],
     },
     "data_analysis": {
         "easy": [ty_table_compare, ty_bar_compare, T(m.da_mean_from_table)],
@@ -994,7 +994,7 @@ FAMILIES = {
     "area_volume": {
         "easy": [T(m.av_perimeter), T(m.av_volume), T(m.av_composite), T(m.av_composite_shapes), T(m.av_solids)],
         "medium": [T(m.av_perimeter), T(m.av_volume), T(m.av_composite), T(m.av_composite_shapes), T(m.av_solids)],
-        "hard": [T(m.av_rect_tri), T(m.av_perimeter), T(m.av_volume), T(m.av_composite_shapes), T(m.av_solids, _BALL)],
+        "hard": [T(m.av_perimeter), T(m.av_volume), T(m.av_composite_shapes), T(m.av_solids, _BALL)],
     },
     "circles": {
         "easy": [T(m.ci_basic), T(m.ci_reverse), T(m.ci_arc_sector), T(m.ci_tangent)],
