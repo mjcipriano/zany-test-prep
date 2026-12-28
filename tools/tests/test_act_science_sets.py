@@ -14,7 +14,7 @@ import jsonschema
 import yaml
 
 from tools.tests import helpers
-from content_gen import act_science_sets as S, act_science_sets2 as S2, util
+from content_gen import act_science_sets as S, act_science_sets2 as S2, act_science_sets3 as S3, util
 
 BY_ID = {s["id"]: s for s in S.SETS}
 
@@ -33,10 +33,12 @@ def right(sset, n):
 class ShapeTests(unittest.TestCase):
     def test_kinds_and_sizes(self):
         """In the test's proportions, two Data Representation to three Research Summaries to one
-        Conflicting Viewpoints, enough for two sections without a repeat; six questions each; at least two tables except where the passage
+        Conflicting Viewpoints, enough for three sections without a repeat; six questions each; at least two tables except where the passage
         is an argument between two students."""
         kinds = collections.Counter(s["kind"] for s in S.SETS)
-        self.assertEqual(dict(kinds), {"DR": 4, "RS": 6, "CV": 2})
+        self.assertEqual(dict(kinds), {"DR": 6, "RS": 9, "CV": 3})
+        # ACT puts one to three engineering passages in every form
+        self.assertGreaterEqual(sum(S3.ENGINEERING in s.get("tags", ()) for s in S.SETS), 2)
         for sset in S.SETS:
             self.assertEqual(len(sset["questions"]), 6, sset["id"])
             self.assertEqual(sset["parts"][0]["type"], "passage", sset["id"])
@@ -252,6 +254,92 @@ class SecondBatchTests(unittest.TestCase):
         self.assertGreater(size[-1], size[0])       # no fall with distance
 
 
+class ThirdBatchTests(unittest.TestCase):
+    """The sets of act_science_sets3.py: laws applied again, and every key from the printed tables."""
+
+    def test_light(self):
+        s = BY_ID["bending-light"]
+        fig = next(p["figure"] for p in s["parts"] if p["type"] == "figure")
+        lines = {ln["label"]: dict(ln["points"]) for ln in fig["lines"]}
+        for name, n in {"Water": 1.33, "Glass": 1.52, "Diamond": 2.42}.items():    # published indexes
+            for a, b in lines[name].items():
+                self.assertAlmostEqual(n * math.sin(math.radians(b)), math.sin(math.radians(a)), delta=0.03)
+        speed = {row[0]: float(row[1]) for row in S.tables(s)[0]["rows"]}
+        self.assertEqual(right(s, 1), f"{lines['Glass'][60]}°.")
+        water = list(lines["Water"].values())
+        steps = [b - a for a, b in zip(water, water[1:])]
+        self.assertEqual(steps, sorted(set(steps), reverse=True))
+        self.assertEqual(sorted(speed, key=speed.get), sorted(lines, key=lambda k: lines[k][60]))
+        self.assertTrue(speed["Diamond"] < 1.69 < speed["Glass"])
+        self.assertEqual(right(s, 4), f"between {lines['Diamond'][60]}° and {lines['Glass'][60]}°.")
+        self.assertTrue(lines["Diamond"][60] < math.degrees(math.asin(math.sin(math.radians(60)) / 1.77)) < lines["Glass"][60])
+        self.assertEqual(right(s, 5), f"{3.00 / speed['Diamond']:.1f}.")
+        self.assertLess(lines["Water"][80], 1.8 * lines["Water"][40])
+
+    def test_snapdragons(self):
+        s = BY_ID["snapdragons"]
+        rows = {r[0]: [int(v) for v in r[1:]] for r in S.tables(s)[0]["rows"]}
+        amount = [float(r[1]) for r in S.tables(s)[1]["rows"]]
+        self.assertEqual([k[0] for k, v in rows.items() if v[2]], ["2", "4"])
+        three = rows["3: red × pink"]
+        mean = sum(n * a for n, a in zip(three, amount)) / sum(three)
+        self.assertEqual(right(s, 2), f"{round(mean / 25) * 25}%.")
+        two = rows["2: pink × pink"]
+        self.assertEqual(right(s, 4), f"{round(400 * two[2] / sum(two) / 100) * 100}.")
+        self.assertEqual([k for k, v in rows.items() if v[1] and not v[0] and not v[2]], ["1: red × white"])
+        # the counts are such as chance gives around 1:2:1 and 1:1 (chi-square below the 5% point)
+        for got, want in ((two, (1, 2, 1)), (three[:2], (1, 1)), (rows["4: pink × white"][1:], (1, 1))):
+            each = [sum(got) * w / sum(want) for w in want]
+            self.assertLess(sum((g - e) ** 2 / e for g, e in zip(got, each)), 3.84)
+
+    def test_filter(self):
+        s = BY_ID["muddy-water"]
+        deep = {int(r[0]): (int(r[1]), float(r[2])) for r in S.tables(s)[0]["rows"]}
+        grain = {r[0]: (int(r[1]), float(r[2])) for r in S.tables(s)[1]["rows"]}
+        self.assertEqual(deep[30], grain["0.50"])
+        filters = {f"{d} cm of sand with 0.50 mm grains": v for d, v in deep.items()} | \
+            {f"30 cm of sand with {g} mm grains": v for g, v in grain.items()}
+        self.assertEqual([k for k, (c, f) in filters.items() if c <= 5 and f >= 0.5], [right(s, 3)])
+        flows = {round(d * f, 1) for d, (_, f) in deep.items()}
+        self.assertEqual(flows, {24.0})                  # flow goes as one over the thickness
+        self.assertLess(24 / 60, 0.5)
+        for a, b in (("0.25", "0.50"), ("0.50", "1.00")):    # and as the square of the grain size
+            self.assertAlmostEqual(grain[b][1] / grain[a][1], 4)
+
+    def test_magnesium(self):
+        s = BY_ID["magnesium-acid"]
+        rows = S.tables(s)[0]["rows"]
+        for mg, ml, left in rows:
+            used = min(float(mg) / 24.305, 1.0)           # mmol; 2 mmol of acid use up 1 of metal
+            self.assertAlmostEqual(float(ml), used * 24.47, delta=0.06)
+            self.assertEqual(left, "yes" if float(mg) > 24.305 else "no")
+        fig = next(p["figure"] for p in s["parts"] if p["type"] == "figure")
+        points = {round(x, 2): y for x, y in fig["lines"][0]["points"]}
+        self.assertEqual(points[0.10], float(rows[-1][1]))
+        self.assertEqual(right(s, 3), f"{(points[0.04] + points[0.06]) / 2:.0f} mL.")
+        self.assertEqual(right(s, 4), f"{rows[-1][1]} mL.")
+
+    def test_hot_pack(self):
+        s = BY_ID["hot-pack"]
+        salts = {r[0]: int(r[1]) for r in S.tables(s)[0]["rows"]}
+        mass = {int(r[0]): int(r[1]) for r in S.tables(s)[1]["rows"]}
+        self.assertEqual(salts["calcium chloride"], mass[10])
+        self.assertEqual(right(s, 1).lower(), min(salts, key=salts.get))
+        self.assertEqual([g for g, t in mass.items() if 40 <= t <= 45], [15])
+        self.assertEqual(right(s, 4), f"between {mass[10]}°C and {mass[15]}°C.")
+        sleeves = {r[0]: (float(r[1]), int(r[2])) for r in S.tables(s)[2]["rows"]}
+        self.assertEqual([k for k, (cm, t) in sleeves.items() if 1.0 + cm <= 1.5 and t >= 38], ["cloth"])
+        self.assertEqual(right(s, 6), f"{mass[15] - 20}°C.")
+
+    def test_giraffes(self):
+        s = BY_ID["giraffe-neck"]
+        female, male, bite = column(s, 0, "Females (%)"), column(s, 0, "Males (%)"), column(s, 0, "Bite (g)")
+        self.assertEqual((sum(female), sum(male)), (100, 100))
+        self.assertGreater(female[0], 50)
+        self.assertEqual(bite, sorted(bite))
+        self.assertTrue(female[-1] < 50 and male[-1] < 50)
+
+
 class BuildTests(unittest.TestCase):
     def test_bodies_fit_the_schema(self):
         util.set_option_count(4)
@@ -295,7 +383,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(rules, {"data-representation": 2, "research-summaries": 3, "conflicting-viewpoints": 1})
         have = collections.Counter(S.KIND_TAG[s["kind"]] for s in S.SETS)
         for tag, n in rules.items():
-            self.assertGreaterEqual(have[tag], 2 * n, "two sections without a repeat")
+            self.assertGreaterEqual(have[tag], 3 * n, "three sections without a repeat")
         self.assertLessEqual(6 * sum(rules.values()), science["count"])
 
 

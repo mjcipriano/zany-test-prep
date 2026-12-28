@@ -4,7 +4,7 @@ with the multi-screen mini-lesson already attached under ``screens``)."""
 TEACHING_SCIENCE = {
     "data_representation": {
         "title": "Reading Tables and Graphs Fast",
-        "body": ("ACT Science data questions are open-book: every answer is sitting in the "
+        "body": ("ACT Science data questions are open-book: nearly every answer is sitting in the "
                  "table or graph. Your job is to find the right cell quickly. Read the "
                  "question first, find the variable it names in the headers, locate the row "
                  "or point it asks about, and only then read the number. Watch the units and "
@@ -18,14 +18,15 @@ TEACHING_SCIENCE = {
             "A difference or ratio needs two reads; write both numbers down before combining.",
             "Converting units? Multiply by the factor and check the size makes sense (1.2 km is 1200 m, not 12).",
             "'Which graph matches the table?' Look at the row-to-row changes: equal steps mean a straight line.",
+            "A few questions need a fact from basic science that the passage leaves out, such as what an acid or a gene does.",
         ],
         "worked_example": ("Table: 20 cm → 0.90 s, 40 cm → 1.27 s, 60 cm → 1.55 s. 'What was the "
                            "period at 40 cm?' Row 40 cm, column Period: 1.27 s. Not 1.55 s (that is "
                            "the next row)."),
         "screens": [
             {"title": "The data is the answer key",
-             "body": ("Science passages look intimidating, but data questions do not test "
-                      "memory. Each one points at a specific place in a table or figure. Skim "
+             "body": ("Science passages look intimidating, but data questions seldom test "
+                      "memory. Nearly every one points at a specific place in a table or figure. Skim "
                       "the setup for what was varied and what was measured, then go straight "
                       "to the questions and let them tell you where to look."),
              "key_points": ["Skim the setup: what changed, what was measured, in what units.",
@@ -157,14 +158,19 @@ TEACHING_SCIENCE = {
              "worked_example": ("Period in water is higher than in air at every length → the "
                                 "medium affects period. Period rising with length in both "
                                 "experiments is about length, not the medium.")},
-            {"title": "Designing the next experiment",
-             "body": ("To test whether some factor affects the result, vary that factor and "
-                      "keep everything else, including the original independent variable, "
-                      "fixed. Changing two things at once makes the result impossible to "
-                      "interpret. To predict a new trial, place it between the tested "
-                      "conditions that bracket it and expect a result between theirs."),
+            {"title": "The next experiment, the next design",
+             "body": ("To test whether a factor matters, vary that factor and keep everything "
+                      "else, including the original independent variable, fixed. A setting "
+                      "between two tested ones should give a result between theirs. Some "
+                      "passages are about engineering: people build something that has to meet "
+                      "goals and stay within limits. Check each design against every goal in "
+                      "turn; the best on one goal often fails another. Giving up some of one "
+                      "thing to gain another is a trade-off."),
              "key_points": ["One new variable at a time.",
-                            "A setting between two tested ones gives a result between theirs."]},
+                            "A design must meet every goal, not only the first.",
+                            "Trade-off: say what is gained and what it costs."],
+             "worked_example": ("Goals: 5 units or less, at least 0.5 L/min. Filter A: 1 unit, 0.2 L/min. "
+                                "Filter B: 3 units, 0.6 L/min. A is clearer but too slow; B meets both.")},
         ],
     },
     "conflicting_viewpoints": {
@@ -174,8 +180,8 @@ TEACHING_SCIENCE = {
                  "each view: the cause each proposes and the key evidence each cites. Most "
                  "questions then ask what one scientist would agree with, what both accept, "
                  "which finding would help one side, or how a new observation changes the "
-                 "balance. Stay inside the passage; your own science knowledge is not the "
-                 "answer."),
+                 "balance. Judge each choice by what the passage says, not by which "
+                 "scientist you think is right."),
         "key_points": [
             "Summarize each viewpoint in one line: cause + main evidence.",
             "Agreement questions: the answer restates that scientist's own claim.",
