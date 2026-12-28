@@ -19,11 +19,13 @@ import unittest
 import yaml
 
 from tools.tests import helpers, test_topics_apbio
+from tools.tests.test_topics_appsych import schedule
 from content_gen import ap_data, exam_plans, free_response  # noqa: F401  (exam_plans loads before ap_exams)
 from content_gen.ap_exams import FIVE_CHOICES
 
 EXAMS = helpers.ROOT / "content" / "exams"
-COURSES = {"apbio": 20, "apchem": 20, "appsych": 24, "apgov": 18, "aphug": 12}   # and how many a practice test takes
+COURSES = {"apbio": 20, "apchem": 20, "appsych": 15, "apgov": 18, "aphug": 12}   # and how many a practice test takes;
+# Biology and Human Geography deal four sets of three before them, Psychology five (their topics_*.py)
 
 
 def num(s):
@@ -412,13 +414,58 @@ def psychology(i):
         if "coefficient" in p:
             return min(i.options, key=lambda o: abs(num(o) - r))
         return "A person's place" if abs(r) < 0.3 else "People high on one measure tend to be high" if r > 0 else "People high on one measure tend to be low"
-    if m := i.find(r"How many (hits|misses|false alarms|correct rejections) did Observer (\w)"):
-        n = int(re.search(r"on (\d+) trials", i.caption)[1])
-        hit, fa = map(num, i.by[m[1]])
-        return {"hits": hit, "misses": n - hit, "false alarms": fa, "correct rejections": n - fa}[m[0]]
-    if m := i.find(r"What was the (hit|false alarm) rate of Observer (\w)"):
-        n = int(re.search(r"on (\d+) trials", i.caption)[1])
-        return 100 * num(i.by[m[1]][0 if m[0] == "hit" else 1]) / n
+    if i.caption.startswith("How often"):
+        cross = {ln["label"]: next(x for x, y in ln["points"] if y >= 50) for ln in i.fig["lines"]}
+        if m := i.find(r"^At (\d+) "):
+            y = height(i.line(), int(m[0]))
+            return "More than half" if y > 50 else "Less than half" if y < 50 else "About half"
+        if "What is this person's absolute threshold" in p:
+            return cross["Detected"]
+        if "How far apart" in p:
+            return abs(cross[min(cross)] - cross[max(cross)])
+        return f"{min(cross, key=cross.get)} is more sensitive, because that person's threshold is lower"
+    if i.caption.startswith("Share of"):
+        good = {k: int(re.search(r"(\d+)%", k)[1]) for k in (i.by if "Description" in i.heads else [i.rows[0][1]])}
+        if "How many percentage points more" in p:
+            a, b = i.col(1).values()
+            return a - b
+        if "Which wording" in p:
+            (said, g), = good.items()
+            words = lambda s: re.sub(r"\d+%", "", s.strip("“”"))
+            return lambda o: int(re.search(r"(\d+)%", o)[1]) == 100 - g and words(o) != words(said)
+        same = sum(good.values()) == 100
+        return f"{'Yes' if same else 'No'}, because the two descriptions give {'the same' if same else 'different'} facts"
+    if i.caption.startswith(("Pecks of one", "Lever presses")):
+        kinds = [schedule(ln["points"]) for ln in i.fig["lines"]]
+        if len(kinds) == 2:
+            return f"Rat A: {kinds[0].lower()}; Rat B: {kinds[1].lower()}"
+        return kinds[0] if "Which schedule" in p else None
+    if i.caption.startswith("Recall of") and i.fig:
+        y = {q[0]: q[1] for q in i.line()}
+        if m := i.find(r"forgotten after (\d)"):
+            return 100 - y[int(m[0])]
+        if m := i.find(r"There were (\d+) items"):
+            return int(m[0]) * (y[1] - y[7]) / 100 if abs(num(i.right) - int(m[0]) * (y[1] - y[7]) / 100) <= 1 else -1
+        return "More was lost on the first day" if "fits the curve" in p else None
+    if i.caption.startswith("Results of an early"):
+        iq = {n: 100 * num(m) / num(c) for n, (c, m) in i.by.items()}
+        if m := i.find(r"What is (\w+)'s IQ"):
+            return iq[m[0]]
+        if "highest IQ" in p:
+            return f"{top(iq)}, with {max(iq.values()):.0f}"
+        age, mental = map(int, i.find(r"a person of (\d+) has a “mental age” of (\d+)"))
+        return f"{mental * 100 // age}; the formula does not work for adults"
+    if i.caption.startswith("Four experiments"):
+        size = {k: num(v[0]) for k, v in i.by.items()}
+        if "largest effect" in p:
+            return top(size)
+        if m := i.find(r"effect size for “(.+?)”"):
+            return "Small" if size[m[0]] <= 0.2 else "Large" if size[m[0]] >= 0.8 else "Medium"
+        real = {k for k, v in i.by.items() if v[1].startswith("<") or num(v[1].replace(".", "0.", 1)) < 0.05}
+        if "Which result" in p:
+            return next(k for k in real if (size[k] <= 0.2) == ("effect is small" in p))
+        k = i.find(r"result for “(.+?)”")[0]
+        return f"{'unlikely to be chance alone' if k in real else 'could easily be chance'}, and it is {'small' if size[k] <= 0.2 else 'large'}"
     if i.caption.startswith("Smallest noticeable"):
         f = {num(r[1]) / num(r[0]) for r in i.rows}
         assert max(f) - min(f) < 1e-9
@@ -442,7 +489,7 @@ def psychology(i):
     if m := i.find(r"How much (?:lower|higher) is the bar for (\S+) than the bar for (\S+)\?"):
         b = next(iter(i.bars().values()))
         return abs(b[m[0]] - b[m[1]])
-    if m := i.find(r"score for (\w+) mean"):
+    if m := i.find(r"score for ([\w ]+) mean"):
         return f"scored higher than about {i.by[m[0].capitalize()][0]}% of people"
     if "chance" not in p and "chose which group" in p or "coin toss" in p:
         chance = "coin toss" in p
@@ -468,8 +515,10 @@ def psychology(i):
         rest = i.line()[0][1]
         top_ = max(q[1] for q in i.line())
         return f"An impulse with a peak of about +{top_} mV" if rest + int(m[1]) >= -int(m[0]) else "No impulse, because threshold is not reached"
-    if m := i.find(r"point (\w)\?"):
-        return {"A": "The neuron is at rest", "B": "Sodium ions are rushing into", "C": "Potassium ions are flowing out"}.get(m[0])
+    if m := i.find(r"what point (\w) shows"):
+        x, y = next((q["x"], q["y"]) for q in i.fig["points"] if q["label"] == m[0])
+        rest = i.line()[0][1]
+        return "Depolarization" if height(i.line(), x + 0.05) > height(i.line(), x - 0.05) + 5 else "The refractory period" if y < rest else "The resting potential"
     if "do the rates for" in p:
         a, b = map(num, i.by[re.search(r"Disorder \w", p)[0]])
         return "Genes play a large part in it, because identical twins share it far" if a - b >= 20 else "Genes play a small part in it, because both kinds" if a - b <= 6 else None

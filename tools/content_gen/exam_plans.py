@@ -166,7 +166,7 @@ SKILL_TITLES = {
     "number_properties": "Number Properties", "coordinate_geometry": "Coordinate Geometry",
     "angles_polygons": "Angles & Polygons", "sequences": "Sequences",
     "logarithms": "Logarithms", "complex_numbers": "Complex Numbers",
-    "usage_idioms": "Usage & Idioms",
+    "usage_idioms": "Usage & Word Choice",
     "data_representation": "Reading Tables & Graphs",
     "trends_extrapolation": "Trends & Extrapolation",
     "experimental_design": "Experimental Design",
@@ -180,7 +180,7 @@ ACT_TITLE_OVERRIDES = {
     "rhetorical_synthesis": "Writer's Goal",
     "cross_text_connections": "Comparing Passages",
     "command_of_evidence": "Supporting Details",
-    "concision": "Concision & Precision",
+    "concision": "Concision, Precision & Tone",
 }
 
 # --------------------------------------------------------------------------- #
@@ -303,7 +303,7 @@ ACT_SCIENCE = [
     SkillSpec("data_representation", tiers=SCI3),
     SkillSpec("trends_extrapolation", tiers=SCI3),
     SkillSpec("experimental_design", tiers=SCI3),
-    SkillSpec("conflicting_viewpoints", tiers=READ3),
+    SkillSpec("conflicting_viewpoints", tiers=READ3, bank_per_tier=30),   # 129 written questions in all
 ]
 
 
@@ -360,9 +360,14 @@ def act_no_change(body: dict, domain: str, rng: random.Random) -> dict:
     return out
 
 
+# The enhanced ACT has no "usage items testing idiomatic language" (Design Framework for the ACT
+# Enhancements, R2519, February 2026, section 1.5.1.2.4): "capable of", "superior to" and the like.
+ACT_DROPPED = {"ui_preposition", "ui_prep_passage", "ui_compare_prep"}
+
+
 def _act_exclude(fn: Callable, domain: str) -> bool:
     # Grid-in (student-produced) families are SAT-only; the ACT is all MC.
-    return bool(getattr(fn, "sat_only", False))
+    return bool(getattr(fn, "sat_only", False)) or getattr(fn, "__name__", "") in ACT_DROPPED
 
 
 def _act_accept(body: dict, domain: str) -> bool:
@@ -377,7 +382,6 @@ ACT_PLAN = ExamPlan(
     skill_titles={**SKILL_TITLES, **ACT_TITLE_OVERRIDES},
     # ACT Math has had four options, like the other sections, since the 2025 enhancements.
     bank_per_kind={"english": 200, "math": 160, "science": 150},
-    no_bank_skills=frozenset({"conflicting_viewpoints"}),
     transforms=[act_no_change],
     exclude_family=_act_exclude,
     accept_body=_act_accept,

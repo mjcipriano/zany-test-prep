@@ -3,7 +3,7 @@
 The solvers below read the prompt (and the table or graph) as a student does and use none of the
 generator's numbers. They cover the calculation families of physics_gen.py and the families of
 topics_apphysics1.py. The figure families have theirs in test_physics_figures.py, the multi-step
-ones in test_hard_science.py and the reasoning ones in test_ap_reason.py.
+ones in test_hard_science.py and the formulas in symbols in test_ap_reason.py.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import unittest
 import zlib
 
 from tools.tests.helpers import TOOLS  # noqa: F401  (puts tools/ on the path)
-from content_gen import physics_gen, topics_apphysics1, util
+from content_gen import ap_reason_physics, physics_gen, topics_apphysics1, util
 from content_gen.ap_core import retrying
 
 N = r"(−?\d[\d,]*(?:\.\d+)?)"
@@ -678,6 +678,110 @@ class SolvedFromThePrompt(unittest.TestCase):
                 if m and m[1] in limit:
                     speeds = [f(v) for v in re.findall(N + r" m/s(?!²)", q["prompt"] + " " + right)]
                     self.assertLessEqual(max(speeds, default=0), limit[m[1]], q["prompt"])
+
+
+# What each situation of the reasoning questions gives, worked out in steps from forces, energy and
+# momentum, and not from the formula that the question prints: the start of the prompt, the quantity.
+def _falls(v):
+    return math.sqrt(2 * G * v["g"] * v["h"]) / (G * v["g"])          # speed at the ground over the acceleration
+
+
+FIRST = {
+    ("A car brakes", "stopping distance"): ("v a", lambda v: v["v"] / v["a"] * v["v"] / 2),
+    ("A stone is dropped", "time it takes to fall"): ("h g m", _falls),
+    ("A ball is launched over", "horizontal range"): ("v g m", lambda v: 2 * v["v"] * 0.6 / v["g"] * v["v"] * 0.8),
+    ("A ball rolls off", "horizontal distance"): ("v h", lambda v: v["v"] * _falls({**v, "g": 1})),
+    ("A cart on a level", "acceleration"): ("F m", lambda v: v["F"] / v["m"]),
+    ("A crate slides", "distance it slides"): ("v mu m", lambda v: v["m"] * v["v"] ** 2 / 2 / (v["mu"] * v["m"] * G)),
+    ("A ball on a string", "tension"): ("v r m", lambda v: v["m"] * v["v"] * (v["v"] / v["r"])),
+    ("Two small spheres", "gravitational force"): ("m r", lambda v: v["m"] * 5 / v["r"] / v["r"]),
+    ("A crane lifts", "power"): ("m v", lambda v: v["m"] * G * v["v"]),
+    ("A truck moves", "kinetic energy"): ("v m", lambda v: v["m"] * v["v"] * v["v"] / 2),
+    ("A compressed spring", "greatest height"): ("x m k", lambda v: (v["k"] * v["x"]) * v["x"] / 2 / (v["m"] * G)),
+    ("A thrown ball", "average force"): ("v t m", lambda v: v["m"] * (v["v"] / v["t"])),
+    ("A lump of clay", "speed of the block"): ("m v M", lambda v: v["m"] * v["v"] / v["M"]),
+    ("A light, level rod", "push"): ("W d L", lambda v: v["W"] * v["d"] / v["L"]),
+    ("Two small, equal masses", "angular acceleration"): ("r T m", lambda v: v["T"] / (v["m"] * v["r"] ** 2 + v["m"] * v["r"] ** 2)),
+    ("A flywheel spins", "kinetic energy"): ("w I", lambda v: v["I"] * v["w"] * v["w"] / 2),
+    ("A satellite moves", "orbital speed"): ("r M m", lambda v: math.sqrt(v["M"] * v["m"] / v["r"] ** 2 * v["r"] / v["m"])),
+    ("A block oscillates", "period"): ("m k A", lambda v: 2 * math.pi * v["A"] / math.sqrt(v["k"] * v["A"] ** 2 / v["m"])),      # once round the reference circle
+    ("A simple pendulum", "period"): ("L m g", lambda v: 2 * math.pi / math.sqrt(v["m"] * v["g"] / v["L"] / v["m"])),
+    ("A block oscillates", "greatest kinetic energy"): ("A k m", lambda v: v["k"] * v["A"] / 2 * v["A"]),
+    ("A block oscillates", "greatest speed"): ("A m k", lambda v: math.sqrt(2 * (v["k"] * v["A"] / 2 * v["A"]) / v["m"])),
+    ("A block is held", "buoyant force"): ("V p h", lambda v: v["p"] * (v["h"] + v["V"]) * G - v["p"] * v["h"] * G),             # pressure below less pressure above, on 1 m²
+    ("A small sensor", "gauge pressure"): ("h p s", lambda v: v["p"] * v["h"] * v["s"] * G / v["s"]),
+    ("Water fills a pipe", "speed of the water"): ("d Q", lambda v: v["Q"] / (math.pi * (v["d"] / 2) ** 2)),
+}
+# The words for each letter, by the setting they stand in.
+WORD = {"v": "speed", "a": "size of the acceleration", "h": "height|depth", "g": "gravitational field", "m": "the mass|^each mass", "F": "the force", "mu": "coefficient", "r": "radius|distance", "x": "compression", "k": "spring constant",
+        "t": "time taken", "M": "mass of the (?:block|planet)", "W": "the weight$", "d": "distance of the weight|diameter", "L": "distance of the push|length", "T": "torque", "w": "angular speed", "I": "rotational inertia", "A": "amplitude",
+        "V": "volume of the block", "p": "density", "s": "size of the sensor", "Q": "volume of water"}
+CHANGED = {"doubled": 2, "tripled": 3, "made four times as large": 4, "halved": 1 / 2, "cut to one third": 1 / 3, "cut to one fourth": 1 / 4}
+
+
+def factor(text):
+    """"1/√3 of what it was" as a number."""
+    text = text.replace("The same", "the same")
+    if text.startswith("the same"):
+        return 1.0
+    top, _, under = text.split(" ")[0].partition("/")
+    number = lambda t: math.sqrt(float(t[1:])) if t.startswith("√") else float(t)
+    return number(top) / (number(under) if under else 1)
+
+
+class Reasoning(unittest.TestCase):
+    """The scaling questions of ap_reason_physics.py, every skill, from the prompt and from first principles."""
+
+    def read(self, prompt):
+        hits = [(k, letters.split(), fn) for k, (letters, fn) in FIRST.items() if prompt.startswith(k[0]) and re.search(k[1] + r"[^.,]*(?:\?|to stay the same)", re.split(r"nothing else changes|made four times as large\.|(?:ed|third|fourth)\. For", prompt)[-1])]
+        self.assertEqual(len(hits), 1, prompt)
+        return hits[0]
+
+    def letter(self, name, letters):
+        """The letter that a name stands for: "the mass of the planet" is M where the setting has one."""
+        found = [x for x in letters if re.search(WORD[x], name)]
+        found = [x for x in found if x == "M"] or [x for x in found if not (x == "v" and "w" in letters)]
+        self.assertEqual(len(found), 1, (name, letters))
+        return found[0]
+
+    def test_scaling(self):
+        util.set_option_count(4)
+        seen = set()
+        for skill in ap_reason_physics.LAWS:
+            fn = retrying(ap_reason_physics.scaling(skill))
+            for tier in ("easy", "medium", "hard"):
+                rng = random.Random(zlib.crc32(f"scaling/{skill}/{tier}".encode()))
+                for _ in range(150):
+                    try:
+                        q = fn(rng, tier)
+                    except Exception as e:                                  # a law with one variable has no hard question
+                        if type(e).__name__ != "Degenerate":
+                            raise
+                        continue
+                    prompt = q["prompt"]
+                    key, letters, law = self.read(prompt)
+                    seen.add((skill, key, tier))
+                    base = {x: 7.0 + 2 * i for i, x in enumerate(letters)}
+                    base["g"] = base.get("g", 1.0)
+                    now = dict(base)
+                    changes = re.findall(rf"(the [^,.]*?|each mass) is ({'|'.join(CHANGED)})", prompt[len(key[0]):])
+                    self.assertEqual(len(changes), 2 if tier == "medium" else 1, prompt)
+                    for name, how in changes:
+                        now[self.letter(name, letters)] *= CHANGED[how]
+                    right = next(c["text"] for c in q["choices"] if c["id"] == q["correct_choice"])
+                    if tier == "hard":
+                        b = self.letter(re.search(r"what must (.+?) become", prompt)[1], letters)
+                        result = lambda t: law({**now, b: base[b] * factor(t)}) / law(base)
+                        fits = [c["text"] for c in q["choices"] if abs(result(c["text"]) - 1) < 1e-9]
+                        for c in q["choices"]:                              # a note that says what would happen instead is true
+                            if m := re.search(r"would be (.+?)\. The law", c["rationale"]):
+                                self.assertAlmostEqual(result(c["text"]), factor(m[1]), 6, (prompt, c))
+                    else:
+                        ratio = law(now) / law(base)
+                        fits = [c["text"] for c in q["choices"] if abs(factor(c["text"]) - ratio) < 1e-9]
+                    self.assertEqual(fits, [right], prompt)
+        self.assertEqual({s for s, _, _ in seen}, set(ap_reason_physics.LAWS))
+        self.assertEqual({k for _, k, _ in seen}, set(FIRST), "a situation that no draw reached")
 
 
 class HandWritten(unittest.TestCase):
