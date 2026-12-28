@@ -77,6 +77,8 @@ it was read, and for each the pieces that test it (shell patterns of unit ids):
      "topics": [{"code": "7.9", "title": "Phylogeny", "units": ["family:ap_data_bio.bd_clado*", "set:apbio-outgroup-*"]},
                 {"code": "4.1", "title": "…", "not_tested": "free response only", "units": []}]}
 
-List a piece only where its questions really are about the topic. Where a piece mixes topics (a literary text with
-fourteen questions on as many skills), add `"questions": 9`, the number that are about this one, and a test that counts them. New questions for a topic go in
+Where the official list is one of skills and a set of questions tests several of them, `"questions": {"set:lang-birds": "1.A 7.A 3.A …"}`
+gives the code of each question of the set in the order of its source, and only those with the code are counted (see `aplang.json`).
+
+List a piece only where its questions really are about the topic. New questions for a topic go in
 `tools/content_gen/topics_<name>.py`; that package's `topics.py` explains the format.

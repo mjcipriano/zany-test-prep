@@ -34,19 +34,21 @@ def questions():
 class CoverageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.topics = json.loads((ROOT / "content" / "coverage" / "aplit.json").read_text(encoding="utf-8"))["topics"]
-        cls.asked = collections.defaultdict(list)
+        plan = json.loads((ROOT / "content" / "coverage" / "aplit.json").read_text(encoding="utf-8"))
+        cls.topics, cls.codes = plan["topics"], plan["questions"]
+        cls.asked, cls.carried = collections.defaultdict(list), collections.defaultdict(list)
         for n, _, _, q in questions():
             cls.asked[q[0][2:]].append(n)
+            cls.carried[f"set:lit-{n}"].append(q[0][2:])
 
     def test_the_list_says_what_the_questions_carry(self):
+        self.assertEqual({u: c.split() for u, c in self.codes.items()}, self.carried)
         self.assertEqual(len(self.topics), 31)
         for t in self.topics:
             here = self.asked.pop(t["code"], [])
             if t.get("not_tested"):
                 self.assertEqual((here, t["units"]), ([], []), t["code"])
                 continue
-            self.assertEqual(t["questions"], len(here), t["code"])
             self.assertEqual(t["units"], [f"set:lit-{n}" for n in dict.fromkeys(here)], t["code"])
             self.assertGreaterEqual(len(here), 8, t["code"])
         self.assertEqual(dict(self.asked), {})          # no code that the description does not have

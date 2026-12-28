@@ -15,6 +15,7 @@ from __future__ import annotations
 import random
 import zlib
 
+from . import util
 from .ap_core import text
 from .teaching_ap import card
 from .wrong_concepts import WRONG
@@ -36,7 +37,7 @@ def parse(block):
 
 
 def cap(s):
-    return s[0].upper() + s[1:]
+    return s if s.startswith("r-selected") else s[0].upper() + s[1:]      # the r is the growth rate, as K is the limit
 
 
 def parse_overlap(text, rows):
@@ -76,7 +77,7 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
     def shows(scene):
         """The note on another concept's situation: what it shows."""
         r = row_of[2].get(scene) or row_of[3][scene]
-        return f"That situation shows {r[0]}: {r[1]}."
+        return f"That situation illustrates “{r[0]}”: {r[1]}."
 
     def others(rng, row, field, mode):
         """Up to four other rows' ``field``. mode: far, mixed or close."""
@@ -104,10 +105,12 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
         borrowed = others(rng, row, 1, mode)
         authored = list((wrong or {}).get(row[0], ()))
         if not authored:
-            return [(cap(w), f"That defines {row_of[1][w][0]}.") for w in borrowed]
+            return [(cap(w), f"That defines “{row_of[1][w][0]}.”") for w in borrowed]
         if len(authored) >= 3:
-            # three written for this term: nothing is taken from another term
+            # three written for this term: nothing is taken from another term, but for a fifth choice
             out = [(cap(a), "That changes a key part of the definition.") for a in authored[:3]]
+            if util.OPTION_COUNT > 4:
+                out.append((cap(borrowed[0]), f"That defines “{row_of[1][borrowed[0]][0]}.”"))
             rng.shuffle(out)
             return out
         close = others(rng, row, 1, "close")
@@ -116,7 +119,7 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
             fit = [c for c in close if len(c) > len(row[1])]
         related = (fit or close or borrowed)[0]
         out = [(cap(a), "That changes a key part of the definition.") for a in authored]
-        out.append((cap(related), f"That defines {row_of[1][related][0]}."))
+        out.append((cap(related), f"That defines “{row_of[1][related][0]}.”"))
         rng.shuffle(out)
         return out
 
@@ -137,23 +140,27 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
         return text(rng, f"{scene} Which of the following does this best illustrate?", cap(r[0]),
                     [(cap(w), means(w)) for w in others(rng, r, 0, mode)],
                     sub="applications", tags=tags + ["application"],
-                    why=f"The situation shows {r[0]}: {r[1]}.")
+                    why=f"The situation illustrates “{r[0]}”: {r[1]}.")
 
     def example(rng, d):
         r = rng.choice(rows)
         f, mode = (2, "mixed") if d == "medium" else (3, "close")
         written = (near or {}).get(r[0])
         if written:
-            # three situations written to resemble this term and miss it
+            # situations written to resemble this term and miss it
+            fifth = [(w, shows(w)) for w in others(rng, r, f, "close")[:1]] if len(written) < util.OPTION_COUNT - 1 else []
             return text(rng, f"Which of the following best illustrates “{r[0]}”?", r[f],
-                        [(w, f"That situation is close, but it is not {r[0]}: {r[1]}.") for w in written],
+                        [(w, f"That situation is close, but it is not “{r[0]}”: {r[1]}.") for w in written] + fifth,
                         sub="applications", tags=tags + ["example"], why=f"{cap(r[0])}: {r[1]}.")
         wrong = others(rng, r, 5 - f, mode)[:2] + others(rng, r, f, mode)
-        seen, picks = {r[f]}, []
-        for w in wrong:
-            if w not in seen:
-                seen.add(w)
-                picks.append(w)
+        # one situation from each of the other concepts: two that show the same thing would leave the
+        # right one standing alone
+        source = lambda w: (row_of[2].get(w) or row_of[3][w])[0]
+        seen, picks, spare = {r[0]}, [], []
+        for w in dict.fromkeys(wrong):
+            (spare if source(w) in seen else picks).append(w)
+            seen.add(source(w))
+        picks += [w for w in spare if source(w) != r[0]]
         return text(rng, f"Which of the following best illustrates “{r[0]}”?", r[f],
                     [(w, shows(w)) for w in picks[:4]],
                     sub="applications", tags=tags + ["example"], why=f"{cap(r[0])}: {r[1]}.")
@@ -164,7 +171,7 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
         return text(rng, f"{scene} Which statement describes the idea this situation illustrates?", cap(r[1]),
                     definitions(rng, r, mode),
                     sub="applications", tags=tags + ["principle"],
-                    why=f"The situation shows {r[0]}: {r[1]}.")
+                    why=f"The situation illustrates “{r[0]}”: {r[1]}.")
 
     def pair(rng, d):
         """Two situations; name what each one shows. The two are close cousins where possible."""
@@ -191,13 +198,18 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
             fourth = [r[0] for r in rows if r[0] not in taken and frozenset((r[0], b[0])) not in overlap]
             side.shuffle(fourth)
         e = fourth[0]
-        wrong = [(label(a[0], e), f"Situation 1 is named correctly. Situation 2 shows {b[0]}: {b[1]}."),
-                 (label(c, b[0]), f"Situation 2 is named correctly. Situation 1 shows {a[0]}: {a[1]}."),
-                 (label(c, e), "Neither fits. Check each situation against the definitions; these concepts are easy to mix up.")]
+        wrong = [(label(a[0], e), f"Situation 1 is named correctly. Situation 2 illustrates “{b[0]}”: {b[1]}."),
+                 (label(c, b[0]), f"Situation 2 is named correctly. Situation 1 illustrates “{a[0]}”: {a[1]}."),
+                 (label(c, e), f"Neither fits. Situation 1 illustrates “{a[0]},” and Situation 2 illustrates “{b[0]}.”")]
+        if util.OPTION_COUNT > 4:              # two names that stand nowhere else, so that no name of the key recurs more
+            spare = [r[0] for r in rows if r[0] not in taken | {e} and frozenset((r[0], a[0])) not in overlap
+                     and frozenset((r[0], b[0])) not in overlap]
+            side.shuffle(spare)
+            wrong.append((label(spare[0], spare[1]), f"Neither fits. Situation 1 illustrates “{a[0]},” and Situation 2 illustrates “{b[0]}.”"))
         return text(rng, f"Situation 1: {sa} Situation 2: {sb} Which choice correctly names what each situation illustrates?",
                     label(a[0], b[0]), wrong,
                     sub="comparisons", tags=tags + ["comparison"],
-                    why=f"Situation 1 shows {a[0]}: {a[1]}. Situation 2 shows {b[0]}: {b[1]}.")
+                    why=f"Situation 1 illustrates “{a[0]}”: {a[1]}. Situation 2 illustrates “{b[0]}”: {b[1]}.")
 
     fns = [define, meaning, apply, example, principle, pair]
     for fn in fns:
