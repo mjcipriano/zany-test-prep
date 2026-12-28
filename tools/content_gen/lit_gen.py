@@ -36,9 +36,15 @@ OVERLAPS = {
     "lit_poetics": ("blank verse ~ free verse, iambic pentameter; sonnet ~ volta, quatrain, couplet; "
                     "enjambment ~ caesura; alliteration ~ assonance, onomatopoeia"),
     "lit_figures": ("metaphor ~ simile, personification, conceit, symbol; simile ~ conceit; hyperbole ~ understatement; "
-                    "paradox ~ verbal irony; understatement ~ verbal irony; symbol ~ imagery, allusion"),
+                    "paradox ~ verbal irony; understatement ~ verbal irony; symbol ~ imagery, allusion; "
+                    "juxtaposition ~ antithesis, paradox, verbal irony, imagery; antithesis ~ paradox; "
+                    "motif ~ symbol, imagery; ambiguity ~ paradox, symbol, verbal irony; "
+                    "apostrophe ~ personification; allusion ~ metaphor"),
     "lit_narrative": ("first-person narrator ~ unreliable narrator; omniscient narrator ~ third-person limited narration; "
-                      "protagonist ~ antagonist, foil; flashback ~ foreshadowing; antagonist ~ foil"),
+                      "protagonist ~ antagonist, foil; flashback ~ foreshadowing; antagonist ~ foil; "
+                      "stream of consciousness ~ third-person limited narration, flashback, first-person narrator; "
+                      "in medias res ~ flashback, conflict; conflict ~ antagonist, protagonist; "
+                      "narrative distance ~ tone, first-person narrator, unreliable narrator, flashback, conflict"),
     "lit_drama": ("soliloquy ~ monologue, aside; monologue ~ dialogue; tragedy ~ tragic flaw, catharsis; "
                   "comedy ~ farce, comic relief; farce ~ comic relief"),
 }
@@ -51,8 +57,8 @@ def _t(skill, title, intro, block):
 
 TOPICS = [
     _t("lit_poetics", "Poetic Form & Sound",
-       "A poem's shape is part of what it says. Knowing the names for lines, stanzas and sounds lets you say exactly "
-       "what a poet has done and then ask what it does for the poem.", """
+       "A poem's shape is part of what it says. The exam will not ask you to name a form, a meter or a rhyme scheme. "
+       "The names help you see what a poet has done, and then you can ask what it does for the poem.", """
 sonnet | a fourteen-line poem, usually in five-beat lines, with a set rhyme scheme | A poet works a problem through in exactly fourteen rhymed lines. | A love poem's first eight lines pose a question that its last six answer, in a fixed pattern of rhymes. | form
 blank verse | unrhymed lines of iambic pentameter | A play's nobles speak in five-beat lines that never rhyme. | An epic runs for thousands of ten-syllable lines with no rhymes at their ends. | form
 free verse | poetry with no regular meter or rhyme scheme | A poem's lines vary from two words to twenty, following the rhythm of speech. | A poet breaks lines where a breath falls, with no pattern of stresses or rhymes. | form
@@ -80,6 +86,10 @@ hyperbole | deliberate exaggeration for effect | A speaker claims to have seen �
 understatement | presenting something as less important than it is | After a flood ruins the town, a character remarks that it has been “a bit damp.” | A soldier describes a great battle as “some unpleasantness.” | emphasis
 paradox | a statement that seems to contradict itself but holds a truth | A poem ends, “Death, thou shalt die.” | A character says that land “gives one position, and prevents one from keeping it up.” | meaning
 allusion | a brief reference to a well-known person, text or event | A narrator likens a young woman's sleeves to those of the Virgin in Italian paintings. | A character in trouble is said to have “met his Waterloo.” | meaning
+juxtaposition | the placing of two things side by side so that each changes how the other is seen | A story moves without a word of comment from a banquet to the beggars at its gate. | A poem sets a wedding song beside the tolling of a funeral bell. | emphasis
+antithesis | the balancing of two opposite ideas in a matching form of words | A speaker says, “I come to bury Caesar, not to praise him.” | A novel begins, “It was the best of times, it was the worst of times.” | emphasis
+motif | an object or image that keeps returning through a text and builds up one idea | In every chapter of a novel about a failing marriage, some clock stops, runs slow or breaks. | Cages, windows and open skies come back all through a story about a woman who longs to be free. | meaning
+ambiguity | the quality of words that a text lets readers take in more than one way | A last line says that a widow “left the light on,” and nothing tells us whether from hope or from habit. | The “it” that a speaker fears may be the storm or the quarrel, and the poem makes sense either way. | meaning
 verbal irony | saying one thing while meaning the opposite or something quite different | A narrator calls it “a truth universally acknowledged” that rich men need wives, meaning only that mothers think so. | Looking at a burnt dinner, the cook says, “Well, that went perfectly.” | emphasis
 """),
     _t("lit_narrative", "Narration & Structure",
@@ -94,8 +104,12 @@ antagonist | the character or force that opposes the central character | A detec
 foil | a character whose contrast with another highlights that other's traits | A practical sister with “more common-sense” makes a heroine's high-mindedness stand out. | A cautious friend makes a hero's rashness plainer. | character
 flashback | a scene that interrupts the story to show earlier events | In the middle of a trial, a chapter returns to the defendant's childhood. | A soldier's march is broken by a scene from the summer before the war. | structure
 foreshadowing | a hint of what is to come later in the story | A storm gathers in chapter one of a novel that ends in shipwreck. | A character jokes about a loose stair that will later cause a fall. | structure
+in medias res | the beginning of a story in the middle of its action, before anything has been explained | A novel opens on a man running across a roof; who is after him, and why, we learn much later. | An epic starts when its war is already years old and its heroes are quarreling. | structure
+conflict | a struggle between opposing values or forces, inside a character or outside one | A doctor must choose between keeping a patient's secret and obeying the law. | A family fights to hold on to its farm through three years of drought. | structure
 epiphany | a character's sudden moment of insight | Watching snow fall, a man suddenly understands how little he has known his wife. | A boy at a fair sees all at once that his errand was vanity. | structure
-setting | the time and place in which a story happens | A novel opens with fog on a London river at dusk. | A tale unfolds in one farmhouse during a single winter. | structure
+setting | the time, place and society in which a story happens | A novel opens with fog on a London river at dusk. | A tale unfolds in one farmhouse during a single winter. | structure
+stream of consciousness | narration that follows a character's thoughts in the order and shape in which they come | As a woman crosses a street, one sentence runs from a squeaking hinge to a summer long ago to the price of flowers. | A man on a bus half remembers a tune, frets about the rent and drifts back to the tune, all in one breathless paragraph. | narrator
+narrative distance | how far a storyteller stands from the events in time, place or feeling | A woman of seventy tells of a quarrel she had at school and can smile now at both girls. | A clerk reports, as coolly as if reading a list, a fire that he has only heard about. | narrator
 tone | the attitude of a storyteller or speaker toward the subject | A miser is described with obvious relish and disapproval. | Dry asides show a storyteller's amusement at a talkative wife. | narrator
 """),
     _t("lit_drama", "Drama",
@@ -243,7 +257,8 @@ CARDS = {
         "Structure is the order of a poem's parts and the pattern of its lines. Questions ask where the poem turns, "
         "how its sections relate, and what a pattern of rhyme, rhythm or repetition does.",
         ["Count lines and look at the rhymes: fourteen lines usually means a sonnet.",
-         "Three quatrains and a rhymed pair is the English sonnet; eight lines and six is the Italian.",
+         "Three quatrains and a rhymed pair is the English sonnet; eight lines and six is the Italian. The exam asks what "
+         "the pattern does, not its name.",
          "A repeated word or opening ties sections together; ask what changes each time it returns.",
          "Short, plain sentences after long ones are placed for force."],
         "A sonnet begins three sections with “When I …” and holds its main clause back until “then” in the twelfth "

@@ -644,5 +644,46 @@ MORE = {
     ],
 }
 
-# Screens for the lessons on the reading skills, whose cards say little about these questions.
-SCREENS = {}
+# (title, body, points): shown at every tier whose lesson has room
+SCREENS = {
+    "lit_narrative": [(
+        "Order, distance and struggle",
+        "A story need not begin at the beginning, and a narrator may stand close to the events or far from them. On the exam, "
+        "ask what such a choice does for the reader: what we have to guess, what we are made to wait for, how much we trust.",
+        ["In medias res: the story begins in the middle of its action, and we piece the start together.",
+         "Stream of consciousness: we follow a character's thoughts as they come, jumps and all.",
+         "Narrative distance: how far the teller stands from the events in time, place or feeling.",
+         "Conflict: a struggle of values or forces, inside a character or outside one. Often both at once."])],
+    "lit_figures": [(
+        "Side by side, and again and again",
+        "Not every effect is a comparison. A writer can simply put two things next to each other, bring one image back "
+        "again and again, or choose words that can be taken in two ways. Ask what the reader is left to notice.",
+        ["Juxtaposition: two things side by side, with no comment. Each changes how you see the other.",
+         "Antithesis: opposite ideas in matching words: “to bury Caesar, not to praise him.”",
+         "Motif: an image that keeps returning and gathers meaning. One appearance is not a motif.",
+         "Ambiguity: words with two fair readings. Do not pick one; say what the doubt adds."])],
+    "lit_poem_meaning": [(
+        "Claims and evidence",
+        "About one question in ten asks for the best interpretation of the whole text, or for the words that best support "
+        "a claim. In the first kind, a wrong choice fits one part and breaks on another. In the second, a wrong choice is "
+        "a true quotation about something else.",
+        ["Test an interpretation against the last lines as well as the first.",
+         "Underline what the claim really says: who, what and how strongly.",
+         "Then ask of each quotation: would it still fit if the claim were false?",
+         "A quotation can be the most striking line in the poem and prove nothing about this claim."])],
+    "lit_prose_character": [(
+        "What is the struggle about?",
+        "A conflict is a clash of values as well as of people. Name both sides as things that someone wants or believes. "
+        "Then look inside: the person who argues with others is often arguing with himself or herself too.",
+        ["Outside: a person, a group, a law or nature stands in the way.",
+         "Inside: two wishes, or a wish and a belief, pull one character two ways.",
+         "What a character gives up shows which side matters more.",
+         "Two characters set side by side (foils) make each other's values plain."])],
+    "lit_prose_narration": [(
+        "People and places",
+        "A setting does more than tell you where you are. How a person behaves in a place tells you about both. Ask whether "
+        "the character belongs there, resists it, hides in it or takes on its mood.",
+        ["Watch what changes when the character moves from one place to another.",
+         "Two places set side by side often stand for two ways of living.",
+         "A teller who feels gloomy sees a gloomy room. The room is evidence about the teller."])],
+}
