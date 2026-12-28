@@ -529,7 +529,7 @@ def _(q, d):
 def shells(height, lo, hi, axis):
     """The volume swept by a region of the given height over [lo, hi] (x or y) about a line at right
     angles to that direction, by cylindrical shells."""
-    return 2 * math.pi * quad(lambda t: abs(t - axis) * height(t), lo, hi, 20000)
+    return 2 * math.pi * quad(lambda t: abs(t - axis) * height(t), lo, hi, 6000)
 
 
 @solver("disc_axis", "disc_line", "washer_axis", "washer_line")
