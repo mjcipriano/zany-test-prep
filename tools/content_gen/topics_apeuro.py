@@ -99,7 +99,7 @@ UNITS_1_TO_3 = [
              "and still counted the policy a success."),
             ("eu_reformation", "causation",
              "Which later ruler used religion to strengthen the crown in the most similar way?",
-             "Henry VIII, who made himself head of the English church and took the land of its monasteries",
+             "Henry VIII, who made himself head of the church and took the monasteries' land",
              [("Charles V, who accepted that German princes could choose the religion of their own lands",
                "The settlement of 1555 made the princes stronger and the emperor weaker."),
               ("Philip II, whose measures against heresy helped to set off a revolt in the Netherlands",
@@ -136,7 +136,7 @@ UNITS_1_TO_3 = [
              "middlemen."),
             ("eu_renaissance", "source_analysis",
              "What does the meeting with two merchants from Tunis show about Calicut in 1498?",
-             "It already belonged to a trading network that reached the Mediterranean",
+             "It was already part of a wide trading network",
              [("It had never before been visited by people from outside India",
                "The two men were from North Africa and spoke two European languages."),
               ("It had just been conquered by the Ottoman sultan",
@@ -228,11 +228,11 @@ UNITS_1_TO_3 = [
              "The king issued the New Laws in 1542, which forbade the enslavement of Indigenous people. Many colonists resisted them."),
             ("eu_renaissance", "causation",
              "Many historians think that the passage leaves out the greatest cause of death on the islands. Which cause?",
-             "Diseases from Europe, such as smallpox, to which the islanders had never been exposed",
+             "Smallpox and other diseases brought from Europe",
              [("A long drought that had turned the fields of Cuba into a desert",
                "\"Like a Desert\" here means empty of people. Cuba had not dried up."),
               ("Wars among the islanders that had begun before Columbus came",
-               "Las Casas would have mentioned them only to excuse the Spaniards, and they do not explain so great a fall."),
+               "Wars like these had been going on for a long time and had not emptied the islands."),
               ("A shortage of food as the population grew too fast after 1492",
                "The population was collapsing in these years, not growing.")],
              "Violence and forced labor killed many, as he says. Epidemics killed far more, and hunger and overwork made people less "
@@ -264,10 +264,10 @@ UNITS_1_TO_3 = [
         "questions": [
             ("eu_renaissance", "source_analysis",
              "According to the author, why did the planters of Brazil turn to enslaved Africans?",
-             "They wanted workers whom they could drive without limit and who could not easily escape",
+             "They wanted workers who could be driven hard and could not easily escape",
              [("Only African farmers knew how sugarcane had to be planted and cut",
                "The author says nothing of special skill. Local peoples were tried first."),
-              ("Royal laws protected the local peoples, and the planters obeyed them",
+              ("Royal laws protected the local peoples, and most planters were afraid to break them",
                "The passage gives disease and flight as the reasons, not the law."),
               ("So many free Europeans came to Brazil that wages rose too high",
                "\"Few free men would do that twice.\" The planters could not get them at all.")],
@@ -284,7 +284,7 @@ UNITS_1_TO_3 = [
              "Sugar, tobacco and coffee became everyday goods, and most of them were grown by enslaved people."),
             ("eu_renaissance", "causation",
              "The trade described here is best seen as part of which larger change?",
-             "The center of Europe's commerce moved from the Mediterranean to the Atlantic",
+             "Commerce moved from the Mediterranean to the Atlantic",
              [("The cities of Italy took control of the trade with the New World",
                "They were left to one side. Lisbon, Seville, Amsterdam and London gained."),
               ("Europe's trade with Asia ended as American goods took its place",
@@ -322,7 +322,7 @@ UNITS_1_TO_3 = [
              "share in the defense of the city."),
             ("eu_reformation", "source_analysis",
              "Which statement best sums up William's reason for leaving the Anabaptists alone?",
-             "Belief is not the business of a city council while people do their share and harm no one",
+             "Belief is no business of a city while people do their share and harm no one",
              [("All Protestants must join in one church before the war against Spain can be won",
                "He does not ask the Anabaptists to join another church."),
               ("The Anabaptists are right about oaths, and other citizens should follow their example",
@@ -427,7 +427,7 @@ UNITS_1_TO_3 = [
              "Giant columns, a sudden open space and a far-off figure in a window all work on the feelings."),
             ("eu_absolutism", "source_analysis",
              "Which fact would best support the comparison in the last sentence?",
-             "Louis XIV had the ceiling of a great hall painted with his own victories",
+             "Louis XIV had a great hall painted with his own victories",
              [("Louis XIV ended the toleration that the Huguenots had been given",
                "That shows how he used law and force in religion. The comparison is about buildings."),
               ("Louis XIV sold public offices in order to pay for his wars",
@@ -468,7 +468,7 @@ UNITS_1_TO_3 = [
                "A village loom was an old and simple machine."),
               ("It made cloth so costly that townspeople went without it",
                "Merchants used village labor because it was cheap."),
-              ("It forced guild masters to leave the towns and work on farms",
+              ("It forced guild masters to leave the towns and take up work on farms in the country",
                "It moved the work to the villages. It did not move the masters.")],
              "Guilds controlled training, quality and numbers inside the town walls. A weaver in a village was out of their reach."),
             ("eu_absolutism", "causation",
@@ -509,7 +509,7 @@ UNITS_1_TO_3 = [
              "difference in gold and silver."),
             ("eu_absolutism", "causation",
              "Which policy is the best example of the \"restraints\" that Smith attacks?",
-             "Britain's ban on printed cotton cloth from India, which its own weavers had asked for",
+             "Britain's ban on printed cottons from India, which protected its own weavers",
              [("The low duties that the Dutch charged on goods entering their ports",
                "Low duties made imports cheap, which helped the consumer."),
               ("The loans that the Bank of England made to the crown in time of war",
@@ -556,7 +556,7 @@ UNITS_1_TO_3 = [
              "than faith did."),
             ("eu_enlightenment", "causation",
              "Which development followed most directly from the change in the Habsburg lands that the author describes?",
-             "Maria Theresa and Joseph II ruled many peoples from Vienna and looked east more than to Germany",
+             "The Habsburgs ruled many peoples along the Danube and looked less to Germany",
              [("The Holy Roman Empire became a single strong state with its capital at Vienna",
                "The German princes kept the freedom that they had won in 1648."),
               ("The Ottoman Empire took back Hungary and besieged Vienna a third time",
@@ -662,7 +662,7 @@ UNITS_4_TO_6 = [
              "that writers of the Enlightenment admired in the Romans."),
             ("eu_revolution", "source_analysis",
              "The painting was made for the king. Why could it still please revolutionaries a few years later?",
-             "Its heroes could be seen as citizens ready to die for their country",
+             "Its heroes looked like citizens ready to die for their country",
              [("Its three brothers were portraits of leaders of the Jacobins",
                "It was finished in 1785, before there were any Jacobins."),
               ("It had been hidden by the king until the crowd found it in 1789",
@@ -687,7 +687,7 @@ UNITS_4_TO_6 = [
         "questions": [
             ("eu_enlightenment", "source_analysis",
              "How does Beccaria argue against torture in this passage?",
-             "He reasons that it cannot do what it is supposed to do",
+             "He reasons that it does not find the truth",
              [("He quotes the Bible to show that it is a sin",
                "He makes no use of Scripture here."),
               ("He shows that it costs the courts too much money",
@@ -712,7 +712,7 @@ UNITS_4_TO_6 = [
              "Rulers made the state more rational without giving up their own power",
              [("Rulers let elected assemblies write the criminal law",
                "Frederick II and Maria Theresa made these changes by their own orders."),
-              ("Rulers acted only after revolutions had forced them to",
+              ("Rulers acted only after revolutions at home had forced them to change the law",
                "The changes in both states came before 1789."),
               ("Rulers left the law alone and spent their money on the arts",
                "Law reform was one of the things that enlightened rulers cared about most.")],
@@ -790,7 +790,7 @@ UNITS_4_TO_6 = [
              "\"Everyone in Europe could wear cotton, and nobody needed more nutmeg.\""),
             ("eu_revolution", "source_analysis",
              "Which fact best supports the claim that the Dutch held the spice islands \"by force\"?",
-             "In 1621 the company killed, enslaved or drove out most of the people of the nutmeg islands of Banda",
+             "In 1621 the company killed or drove out most people of the nutmeg islands",
              [("In 1602 the Dutch government gave the company the sole right to Dutch trade in Asia",
                "That kept other Dutch merchants out. It is not evidence of how the islands were held."),
               ("In 1609 a Dutch lawyer published a book which said that the sea was free to all nations",
@@ -918,7 +918,7 @@ UNITS_4_TO_6 = [
              "He links simple people, strong passions and the \"permanent forms of nature.\""),
             ("eu_revolution", "source_analysis",
              "Against which way of thinking was Wordsworth reacting most directly?",
-             "The Enlightenment's trust in reason and in fixed rules of good taste",
+             "The Enlightenment's trust in reason and in rules of taste",
              [("The Realists' interest in factories, slums and the working day",
                "Realism came half a century later."),
               ("Rousseau's belief that people are corrupted by polite society",
@@ -931,7 +931,7 @@ UNITS_4_TO_6 = [
              "Mills and enclosure were breaking up the country life that he praised",
              [("Farm workers had just been given the right to vote",
                "Most farm workers waited until 1884 for the vote."),
-              ("Nobles were giving their land away to the villagers",
+              ("Nobles had given most of their land away to the villagers who worked on it",
                "Enclosure did the opposite. It turned common land into private fields."),
               ("Schools had taught nearly every villager to read poetry",
                "Many villagers in 1800 could not read. His readers were mostly from the middle class.")],
@@ -947,7 +947,7 @@ UNITS_4_TO_6 = [
             "churchmen had troubled to look for them. Wesley spoke of sin and forgiveness, and some of his hearers wept. His followers, whom "
             "their neighbors called Methodists, met in small groups, sang hymns and looked after one another when they were ill. Educated "
             "people found it all embarrassing. They had been told that theirs was an age of reason, and here were grown men in tears. But "
-            "Wesley was as orderly as any philosopher. He traveled by timetable, kept accounts and gave out tickets to his members.",
+            "Wesley was as orderly as any philosopher. He wrote out rules for his members, and each carried a ticket with his or her name on it.",
             OURS),
         "questions": [
             ("eu_revolution", "source_analysis",
@@ -962,7 +962,7 @@ UNITS_4_TO_6 = [
              "\"Few churchmen had troubled to look for them.\" Wesley went to where they were, and his message moved them."),
             ("eu_revolution", "causation",
              "How is the spread of Methodism connected with Romanticism?",
-             "Both gave emotion a value that writers of the Enlightenment had doubted",
+             "Both gave new value to strong feeling",
              [("Both hoped to bring England back to the Catholic faith",
                "Methodism was a Protestant movement."),
               ("Both were led by scientists who had lost their faith",
@@ -979,7 +979,7 @@ UNITS_4_TO_6 = [
                "This tells us who listened, not how Wesley thought."),
               ("\"a sermon belongs in a church\"",
                "This is the older rule that Wesley broke.")],
-             "The author ends with Wesley's timetable, accounts and tickets. He was methodical in an age that admired method."),
+             "The author ends with Wesley's rules and his members' tickets. He was methodical in an age that admired method."),
         ],
     },
     # ------------------------------------------------------------------ Unit 6
@@ -1018,7 +1018,7 @@ UNITS_4_TO_6 = [
              "schools paid for by the public."),
             ("eu_industry", "causation",
              "How had the policy of British Liberals changed by 1911?",
-             "They had set up state insurance against sickness and unemployment",
+             "They had set up state insurance for workers",
              [("They had cut the state back to the army and the law courts",
                "The state did far more in 1911 than in 1859."),
               ("They had brought back high tariffs to protect landowners",
@@ -1043,7 +1043,7 @@ UNITS_4_TO_6 = [
         "questions": [
             ("eu_industry", "source_analysis",
              "What is the store owner's plan?",
-             "To earn a little on each thing and sell a very large number of things",
+             "To earn a little on each sale and sell a great deal",
              [("To sell a few fine things at a very high price",
                "He is content with \"a very small profit\" on each."),
               ("To keep goods in the store until their price goes up",
@@ -1093,7 +1093,7 @@ UNITS_4_TO_6 = [
                "Both men wanted to end private ownership of the means of production."),
               ("workers were treated unjustly under capitalism",
                "They agreed that workers were exploited."),
-              ("the revolution would need the help of the churches",
+              ("the revolution would need the churches to win over the peasants",
                "Both rejected religion. The title of the book makes Bakunin's view plain.")],
              "Marx expected the workers to use the state for a time after the revolution. Bakunin thought that any government, even one of "
              "wise men, would become a new master."),
@@ -1115,7 +1115,7 @@ UNITS_4_TO_6 = [
               ("The defeat of the Paris Commune by the troops of the French government in 1871",
                "This shows the harshness of an ordinary state, not of rule by theorists."),
               ("The spread of free public schools across western Europe after 1870",
-               "Schools spread knowledge. Bakunin had no quarrel with science that \"enlightens life.\"")],
+               "Schools spread knowledge. Bakunin had no quarrel with science as long as it did not rule.")],
              "Anarchists such as Emma Goldman came to see the Bolsheviks as the rulers whom Bakunin had warned of: men who claimed that their "
              "science of history gave them the right to command."),
         ],
@@ -1187,7 +1187,7 @@ UNITS_7_AND_8 = [
         "questions": [
             ("eu_nationalism", "source_analysis",
              "What is the third \"insult\" of which Freud speaks?",
-             "Much of the mind works without our knowing or controlling it",
+             "Much of the mind works without our knowing it",
              [("Human beings are descended from other animals",
                "That is the second blow, \"his descent from the animal kingdom.\""),
               ("Illness of the mind is a punishment for sin",
@@ -1244,7 +1244,7 @@ UNITS_7_AND_8 = [
              "at the center."),
             ("eu_nationalism", "source_analysis",
              "The listeners do not believe in God either. Why does the madman still think that they have not understood?",
-             "They have not seen that their morals and their sense of order rested on that belief",
+             "They have not seen how much else rested on that belief",
              [("They are secretly religious and afraid to say so in public",
                "The credit line says that they \"did not believe in God.\""),
               ("They think that science will soon bring religion back",
@@ -1277,7 +1277,7 @@ UNITS_7_AND_8 = [
         "questions": [
             ("eu_nationalism", "source_analysis",
              "The painting is a good example of Romanticism mainly because it shows",
-             "one person alone with his feelings before a vast, mysterious nature",
+             "one person alone with his feelings before a vast nature",
              [("ordinary workers doing hard labor in a plain, honest way",
                "That is Realism. This man is not working."),
               ("a hero of ancient Rome giving up his life for the state",
@@ -1297,7 +1297,7 @@ UNITS_7_AND_8 = [
              "We cannot read his face, so we put our own thoughts in its place. The scene becomes an inner one."),
             ("eu_nationalism", "source_analysis",
              "How would a Realist painter of the 1850s most likely have changed this scene?",
-             "By showing the people who lived and worked in the valley",
+             "By showing the people who worked in the valley",
              [("By adding angels and saints in the clouds above the man",
                "Realists painted what they could see. Courbet said that he could not paint an angel."),
               ("By making the rocks sharper and the storm more violent",
@@ -1339,7 +1339,7 @@ UNITS_7_AND_8 = [
              "Iron, glass, steam and crowds were the new sights of the century. Monet treated them as worth painting in their own right."),
             ("eu_nationalism", "source_analysis",
              "Many critics of the 1870s disliked pictures like this one. What was their usual complaint?",
-             "The paintings looked like unfinished sketches and not like proper art",
+             "The paintings looked like sketches, not finished art",
              [("The paintings copied the old masters too closely",
                "They broke with the old masters' finish and subjects."),
               ("The paintings called on the workers to rise against the rich",
@@ -1364,7 +1364,7 @@ UNITS_7_AND_8 = [
         "questions": [
             ("eu_nationalism", "source_analysis",
              "What does the repetition of \"the same\" and \"like one another\" do in this passage?",
-             "It makes the reader feel how dull and mechanical life in the town is",
+             "It makes the reader feel how dull life in the town is",
              [("It shows that the workers of the town had won equal rights",
                "They are alike because the town has made them so. Nobody has won anything."),
               ("It proves that the author did not know the town well",
@@ -1424,10 +1424,10 @@ UNITS_7_AND_8 = [
              "Brooke turns the dead soldier into a piece of England. Owen calls the praise of such a death \"the old Lie.\""),
             ("eu_wwi", "causation",
              "What had happened between the writing of the first poem and the second that best explains the change?",
-             "Trench warfare, machine guns and gas had killed millions for little gain",
+             "Trench warfare and gas had killed millions for little gain",
              [("Britain had been defeated and occupied by the German army",
                "Britain was never occupied, and it ended the war on the winning side."),
-              ("The government had ordered poets to write against the war",
+              ("The government had ordered its poets to write against the war",
                "Governments wanted the opposite."),
               ("Britain had changed sides and joined Germany",
                "It fought Germany from the first day to the last.")],
@@ -1469,7 +1469,7 @@ UNITS_7_AND_8 = [
              "Governments directed industry, rationed goods and called on women to do work that had been closed to them."),
             ("eu_wwi", "source_analysis",
              "What does the phrase \"suspended for the duration of the war\" suggest about the unions?",
-             "They expected men to have the skilled jobs back when peace came",
+             "They wanted the old rules back afterward",
              [("They had asked for women to be paid more than men",
                "Unions feared that cheaper female labor would pull men's wages down."),
               ("They had been abolished by the government in 1914",
@@ -1525,7 +1525,7 @@ UNITS_7_AND_8 = [
              "confidence in progress."),
             ("eu_wwii", "causation",
              "Which circumstance best explains why much of the work on the atomic bomb was done by scientists born in Europe?",
-             "Many of them had fled from fascist governments to Britain and the United States",
+             "Many of them had fled from fascist rule to Britain and America",
              [("The bomb was first built in Germany and then captured by the Allies",
                "The German project never came near to building a bomb."),
               ("American law did not allow its own citizens to work on weapons",
@@ -1550,7 +1550,7 @@ UNITS_7_AND_8 = [
         "questions": [
             ("eu_wwi", "source_analysis",
              "How should a historian weigh this book as evidence?",
-             "He met the leaders himself, but he published while his country was fighting on the other side",
+             "He met the leaders himself, but wrote while his country was on the other side",
              [("He was never in the empire, so he could only repeat what refugees had told him",
                "He was the ambassador there, and he reports his own \"conversations.\""),
               ("He was an Ottoman official, so he would have tried to protect his government",
@@ -1561,7 +1561,7 @@ UNITS_7_AND_8 = [
              "them, agree with him on the deportations and the killing."),
             ("eu_wwi", "causation",
              "How did the war help to bring about the events in the passage?",
-             "Ottoman leaders treated the Armenians as a danger behind the front against Russia",
+             "Ottoman leaders saw the Armenians as a danger behind the Russian front",
              [("Russia had asked the sultan to move the Armenians away from the border",
                "Russia was the empire's enemy and claimed to protect its Christians."),
               ("The Allies had occupied the empire and ordered the deportations",
@@ -1572,7 +1572,7 @@ UNITS_7_AND_8 = [
              "to offer and hid what it was doing."),
             ("eu_wwi", "source_analysis",
              "Historians widely call these events a genocide. Which part of the passage bears most directly on that judgment?",
-             "The authorities knew that they were \"giving the death warrant to a whole race\"",
+             "The orders were \"giving the death warrant to a whole race\"",
              [("The Armenians lived \"in the several sections of the empire\"",
                "This tells us where the people lived, not what was intended."),
               ("The government \"announced its intention\" in public",
@@ -1594,7 +1594,7 @@ UNITS_7_AND_8 = [
         "questions": [
             ("eu_wwi", "source_analysis",
              "Which statement does the table support?",
-             "In all three countries trade shrank more than industrial output",
+             "In all three countries trade shrank more than output",
              [("France had more people out of work in 1932 than Britain",
                "The table gives the change, not the number. France began with very few out of work."),
               ("Britain was the only one whose industry escaped the slump",
@@ -1659,7 +1659,7 @@ UNITS_7_AND_8 = [
              "Minutes, orders and reports written by the killers themselves have been a main source for historians of the Holocaust ever since."),
             ("eu_wwii", "source_analysis",
              "Which idea that guided the trial broke most sharply with the older view of state sovereignty?",
-             "Leaders can be punished for what they did in the name of the state",
+             "Leaders can be punished for acts of state",
              [("A state may choose its own form of government",
                "This is part of the older view. It protects a state from outsiders."),
               ("A state that loses a war may have to give up land",
@@ -1683,11 +1683,11 @@ UNIT_9 = [
         "questions": [
             ("eu_coldwar", "causation",
              "Which event best explains the change shown in the table?",
-             "The driving out and killing of Bosniaks by Serb forces in the war of 1992 to 1995",
+             "The killing and driving out of Bosniaks in the war of 1992 to 1995",
              [("The departure of Bosniaks for jobs in western Europe in the boom of the 1960s",
                "The census of 1991 was taken long after that boom, and the fall comes later."),
               ("A fall in the birth rate that halved the number of Bosniaks in the whole country",
-               "In the country as a whole their share rose, from about 43 to 50 percent."),
+               "In the country as a whole their share rose from about 43 to 50 percent."),
               ("The decision of most Bosniaks to call themselves Yugoslavs in the census of 2013",
                "Yugoslavia had broken up more than twenty years before.")],
              "These districts lay in land that Serb leaders wanted for a state of their own. An international court has convicted commanders of "
@@ -1730,7 +1730,7 @@ UNIT_9 = [
         "questions": [
             ("eu_coldwar", "source_analysis",
              "What is the author's main claim about the conflict?",
-             "It was about national loyalty and unequal rights more than about faith",
+             "It was about national loyalty and rights more than faith",
              [("It was caused by a dispute between churches over the Mass",
                "The author begins by rejecting this view."),
               ("It was planned by the British government to divide Ireland",
@@ -1790,7 +1790,7 @@ UNIT_9 = [
              "Source 1 describes people using the clinics that they paid for. Source 2 says that voters would not give the health service up."),
             ("eu_coldwar", "causation",
              "According to Source 2, why did the cost of welfare become a problem after 1973?",
-             "Slower growth had to support more pensioners and more people without work",
+             "Slower growth had to support more people in need",
              [("Governments had stopped collecting taxes from the rich",
                "Nothing is said of this."),
               ("Doctors and nurses had left for better pay in the United States",
@@ -1818,9 +1818,9 @@ UNIT_9 = [
             "François Mitterrand was elected president of France in May 1981 on a promise to break with capitalism, and for two years he seemed to "
             "mean it. The state took over banks and large companies. The minimum wage went up. Workers got a fifth week of paid vacation and a "
             "shorter working week, and could retire at sixty. The plan was that people with more money would buy more and put others back to work. "
-            "They did buy more, and much of it was German and Japanese. Prices rose, unemployment did not fall, and the franc was devalued three "
+            "They did buy more, and much of it came from abroad. Prices rose, unemployment did not fall, and the franc was devalued three "
             "times. In March 1983 Mitterrand had to choose. He could leave the European system that tied the franc to its neighbors' currencies, "
-            "or he could stay in it and cut spending. He stayed. No French government of the left has tried the first plan again.",
+            "or he could stay in it and cut spending. He stayed. The Socialists argued about it for a generation.",
             OURS),
         "questions": [
             ("eu_coldwar", "source_analysis",
@@ -1832,7 +1832,7 @@ UNIT_9 = [
                "The passage has the state taking the banks over, not giving them back."),
               ("The other states of Europe cut off all their trade with France",
                "Trade went on, and imports were the problem.")],
-             "\"They did buy more, and much of it was German and Japanese.\" French spending created jobs in other countries."),
+             "\"They did buy more, and much of it came from abroad.\" French spending created jobs in other countries."),
             ("eu_coldwar", "source_analysis",
              "What does Mitterrand's choice of 1983 best illustrate about European integration?",
              "Membership limited what a government could do with its own economy",
@@ -2045,7 +2045,7 @@ UNIT_9 = [
         "questions": [
             ("eu_coldwar", "source_analysis",
              "What does the author want the reader to see about this new treatment?",
-             "It gave hope to many people and raised moral questions that remain open",
+             "It gave hope to many and raised questions that remain open",
              [("It was a trick of the newspapers and had not really worked",
                "The child was born, and \"millions of people\" have followed."),
               ("It was accepted at once by the law and by all the churches",
@@ -2065,7 +2065,7 @@ UNIT_9 = [
              "In both cases medicine made something possible, and people who differed in religion and philosophy could not agree on whether it was right."),
             ("eu_coldwar", "causation",
              "Which broad change in European life does the passage illustrate best?",
-             "Science gave people new choices in private life and new disputes in public life",
+             "Science gave people new choices and society new disputes",
              [("Governments left medicine entirely to doctors and patients",
                "The British state made a law about it."),
               ("Religion had disappeared from public debate by the 1970s",
@@ -2109,7 +2109,7 @@ UNIT_9 = [
              "France had lost about 1.4 million soldiers, and its birth rate had been low for a century. Its leaders thought of population as strength."),
             ("eu_coldwar", "causation",
              "How did the pill most affect the lives of women in western Europe?",
-             "They could plan when to have children and stay longer in school or at work",
+             "They could plan births and stay longer in school or at work",
              [("They began to have larger families than their mothers had had",
                "Families became smaller."),
               ("They lost the right to divorce in most countries",
@@ -2163,8 +2163,8 @@ UNIT_9 = [
         "id": "coca-cola-france", "difficulty": "easy",                                   # 9.13
         "source": text(
             "A Drink Goes to Paris",
-            "When the Coca-Cola Company set out to bottle its drink in France in the late 1940s, it met an odd alliance. The Communist newspaper "
-            "warned that the bottlers were spies. Winegrowers feared for their sales. The finance ministry did not want profits to leave a poor "
+            "When the Coca-Cola Company set out to bottle its drink in France in the late 1940s, it met an odd alliance. The Communists "
+            "warned that the bottlers would be spies. Winegrowers feared for their sales. The finance ministry did not want profits to leave a poor "
             "country for a rich one. Behind these complaints lay a larger one. American money was rebuilding France, American films filled its "
             "theaters, and some people wondered what would be left that was French. The company won. Within a few years the young were drinking the "
             "stuff in cafés, under posters for American movies, and going home to listen to jazz. Their parents worried. They need not have. The French "
@@ -2210,8 +2210,9 @@ UNIT_9 = [
             "It began over small things: overcrowded lecture halls and rules about who might visit whose rooms at the new university in Nanterre. In "
             "the first days of May 1968 the police cleared students out of the Sorbonne, and by the end of the month millions of workers were on "
             "strike and there was no gasoline to be had. The students had grown up with refrigerators and full employment, and they were bored. Their "
-            "walls said that it was forbidden to forbid. The strikers wanted something else. When the government offered them higher pay, most of "
-            "them went back to work, and in June voters gave General de Gaulle a landslide. So nothing had changed? In politics, not much. But in the "
+            "walls said that it was forbidden to forbid. The strikers wanted something else. Higher pay "
+            "brought most of them back to work in June, and at the end of the month voters gave General de Gaulle a landslide. So nothing had changed? "
+            "In politics, not much. But in the "
             "next few years teachers, bosses, husbands and priests found that they were expected to explain themselves.",
             OURS),
         "questions": [
@@ -2227,7 +2228,7 @@ UNIT_9 = [
              "The last sentence names the change. It took place in schools, workplaces, homes and churches."),
             ("eu_coldwar", "source_analysis",
              "How did the aims of the strikers differ from those of the students, according to the author?",
-             "The strikers wanted better pay, and the students wanted a different way of life",
+             "The strikers wanted better pay, and the students a different life",
              [("The strikers wanted a revolution, and the students wanted better jobs",
                "Most strikers accepted a raise. The students had grown up with full employment."),
               ("The strikers supported de Gaulle, and the students supported the police",
@@ -2272,7 +2273,7 @@ UNIT_9 = [
              "\"It was hard, after Auschwitz, to go on teaching as if words had no consequences.\""),
             ("eu_reformation", "source_analysis",
              "How did this council differ most from the Council of Trent four centuries earlier?",
-             "It looked for common ground with other Christians, while Trent had drawn a line against them",
+             "It looked for common ground with other Christians, as Trent had not",
              [("It was held without the pope, while Trent had been led by one in person",
                "John XXIII called it and Paul VI finished it."),
               ("It kept the Mass in Latin, while Trent had allowed the languages of the people",
@@ -2282,11 +2283,11 @@ UNIT_9 = [
              "Trent answered the Reformation by making Catholic teaching sharper. The council of the 1960s spoke of dialogue."),
             ("eu_coldwar", "source_analysis",
              "What does the end of the passage suggest?",
-             "Reform inside the church did not stop Europe from becoming more secular",
+             "Church reform did not stop Europe from becoming more secular",
              [("The council caused most of the bishops to leave the church",
                "It was churchgoing among the people that fell."),
               ("Europeans went to church more often once they understood the Mass",
-               "\"In the next thirty years a great part of it stopped.\""),
+               "\"In the next thirty years a great part of it stopped.\" The Mass in their own language did not bring them back."),
               ("The council failed because John XXIII had not wanted any change",
                "He was the one who called it and wanted renewal.")],
              "The author does not blame the council. Prosperity, city life and the new freedoms of the 1960s were drawing people away in Protestant "
@@ -2297,7 +2298,7 @@ UNIT_9 = [
         "id": "sartre-lecture", "difficulty": "hard",                                     # 9.14
         "source": text(
             "No Excuses",
-            "In October 1945 so many people tried to get into a lecture hall in Paris that chairs were broken and women fainted. They had come to hear a "
+            "In October 1945 so many people pushed into a lecture hall in Paris that chairs were broken and several fainted. They had come to hear a "
             "philosopher. Jean-Paul Sartre told them that there is no God, no human nature and no plan, and that we make ourselves by what we do. It "
             "sounds bleak. Sartre said that it was the reverse, since a coward could stop being one. The crowd had just lived through four years of "
             "German occupation. They had seen neighbors hide a Jewish child and other neighbors write to the police. Most had done neither, and had "
@@ -2307,7 +2308,7 @@ UNIT_9 = [
         "questions": [
             ("eu_coldwar", "source_analysis",
              "What is the author's explanation for the appeal of existentialism in 1945?",
-             "It spoke to people who had faced hard choices under the occupation",
+             "It spoke to people who had just faced hard choices",
              [("It gave people a scientific account of how history would end",
                "Sartre denied that there is any plan."),
               ("It promised that God would reward those who had resisted",
@@ -2327,7 +2328,7 @@ UNIT_9 = [
              "He taught that people hide behind such excuses. In his view we are always free enough to be responsible."),
             ("eu_coldwar", "causation",
              "Existentialism continued which earlier trend in European thought?",
-             "The questioning of reason and progress that began before 1914 and deepened with two wars",
+             "The questioning of reason and progress that had begun before 1914",
              [("The confidence of the positivists that science would solve moral questions",
                "Existentialists doubted that science could tell anyone how to live."),
               ("The belief of the Enlightenment that all people share one unchanging nature",
