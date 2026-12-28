@@ -52,7 +52,7 @@ e: This describes the Chesapeake. | Families came together in large numbers. Sin
 
 # the-headright-system
 d: The land went to the person who paid for the voyage, not to the servant. | The law was about land for bringing people over, not about what they planted. | In New England land went to towns. This was Virginia.
-c: The company wanted more tobacco, not less, and more people to grow it. | The grants rewarded those who brought workers, not soldiers. | The assembly was a separate step, taken in 1619.
+c: The company did hope to sell goods other than tobacco. The grants had another purpose: to bring in people. | The grants rewarded those who brought workers, not soldiers. | The assembly was a separate step, taken in 1619.
 e: Most servants got little or no good land. Wealth became less equal, not more. | Tobacco spread as more workers arrived. | The system brought more migrants, because someone else paid their passage.
 
 # the-maryland-toleration-act
@@ -62,7 +62,7 @@ e: The act protected some kinds of worship. It did not separate church and state
 
 # the-mayflower-compact
 d: The settlers wrote it themselves. It was no royal charter and gave no title to land. | The Wampanoag were not a party to it. It bound the settlers to one another. | It set up a civil government for Plymouth, not a church.
-c: No assembly was required of them. They had landed outside the company's land. | The settlers had left that church. They swore to obey laws that they made themselves. | It was signed before they had met the Wampanoag.
+c: No assembly was required of them. They wrote the agreement themselves, on board the ship. | The settlers had left that church. They swore to obey laws that they made themselves. | It was signed before they had met the Wampanoag.
 e: They still called themselves subjects of the king. | Women did not sign it or vote. | Plymouth governed itself for decades.
 
 # the-navigation-acts
@@ -76,14 +76,14 @@ c: The Awakening came about forty years later. | There was no such order. The ch
 e: The ministers lost standing because of the trials. | Courts became more careful about such evidence, not less. | No one was expelled in this way.
 
 # bacons-rebellion
-d: =the Stono Rebellion | The great planters sided with the governor. The rebels were small farmers and servants. | =the Pueblo Revolt
+d: =the Stono Rebellion | The rebels were small farmers, servants and enslaved people, and their quarrel was with the governor. | =the Pueblo Revolt
 c: The governor had no such plan. It was Bacon who promised freedom to those who joined him. | Virginia was not a Puritan colony, and the quarrel was over land and Native attacks. | The rebels wanted land. The headright system was not their target.
 e: Slavery grew after the rebellion. | The large planters kept control of the assembly. | The change went the other way, from servants to enslaved Africans.
 
 # king-philips-war
 d: =Bacon's Rebellion | =the Pequot War | The colonists fought Native nations of New England, not the French.
 c: The conflict grew out of land and sovereignty in New England. France did not start it. | Trade went on for years. There was no such ban. | Quakers had been punished earlier, but this did not set off the war.
-e: Native nations lost land and power. | Some towns were burned, but they were rebuilt and settlement spread. | The Wampanoag were defeated and lost their lands.
+e: Native nations lost land and power. | Twelve towns were destroyed, but the colonies stayed and settlement went on. | The Wampanoag were defeated and lost their lands.
 
 # the-first-great-awakening
 d: This describes the Enlightenment, which put reason first. | =the Second Great Awakening | The revivals grew outside official control and often divided the established churches.
@@ -702,10 +702,10 @@ e: The way west led to the Americas, not to Asia. | Portugal went on around Afri
 # juan-de-o-ates-colonization-of-new-mexico
 d: Spain's missions in California began in 1769. | This was Hernando de Soto, around 1540. | This was La Salle, in 1682.
 c: The Pueblo did not ask for Spanish rule. | This was the reason for St. Augustine. | There was no such treaty.
-e: Resentment grew and led to the revolt of 1680. | New Mexico had no such mines and stayed poor. | The Pueblo stayed in their towns.
+e: Resentment grew and led to the revolt of 1680. | Explorers had hoped for cities of gold. New Mexico had none. | The Pueblo stayed in their towns.
 
 # the-columbian-exchange
-d: Spain found no such route. The exchange was between Europe, Africa and the Americas. | It was no treaty. Plants, animals and diseases spread without any plan. | The silver fleets were only one part of the traffic.
+d: Spain found no such route. The exchange was between Europe, Africa and the Americas. | It was no treaty. It was the movement of plants, animals and diseases between two halves of the world. | The silver fleets were only one part of the traffic.
 c: There was no such agreement. Spain conquered the Aztecs. | Portugal's sugar was grown in Brazil and on Atlantic islands. | No such passage was found.
 e: Native populations fell steeply from disease. | It was the other way round. Europe's population grew. | They had no protection, which is why the epidemics were so deadly.
 
@@ -717,7 +717,7 @@ e: Native people did not gain ownership. | Forced labor went on for a long time 
 # the-founding-of-st-augustine
 d: This was Fort Caroline, which the Spanish destroyed. | This was in New Mexico, founded in 1598. | Roanoke came twenty years later.
 c: Spain found no gold there. | Furs were the business of the French and the Dutch. | The rivals in Florida in 1565 were French.
-e: The French were driven out, and Spain stayed. | Florida was a poor outpost that cost money. | St. Augustine stood nearly alone.
+e: The French were driven out, and Spain stayed. | Florida never became a rich farming colony and had trouble feeding itself. | Spain had a few missions, small forts and settlements there, and most were given up.
 
 # the-new-laws-of-1542
 d: The crown kept trade in its own hands. | The laws tried to stop encomiendas from being inherited. | The laws were about labor, not about moving people to missions.
@@ -726,7 +726,7 @@ e: The colonists protested, and in Peru they rose in revolt. | It was a system f
 
 # the-spanish-caste-system
 d: Ancestry, not land, was the basis. | Such marriages took place, and the system ranked the children. | It ranked people by ancestry, not churches.
-c: Contact and children of mixed families are what the system tried to put in order. | Few Spanish women came, so men often had children with Native and African women. | The system grew up inside the Spanish Empire.
+c: Contact and children of mixed families are what the system tried to put in order. | Marriages and children between Spaniards and Native and African people were common. | The system grew up inside the Spanish Empire.
 e: The system made such differences matter. | They became a large part of the population. | Ancestry mattered a great deal.
 
 # the-spanish-conquest-of-the-aztec-empire
@@ -751,8 +751,8 @@ e: It was the other way round. | They paid no attention to the line. | The great
 
 # the-valladolid-debate
 d: This was settled in 1494, at Tordesillas. | It was a debate about justice, not a church council on missions. | The subject was the treatment of Native people, not trade.
-c: That rivalry had been settled by treaty. | Colonists did not have this right, but it was not the subject. | English attacks came later and were not discussed.
-e: Forced labor went on, and no one was paid for the past. | No such ruling was made, and neither side was declared the winner. | Spain went on to new conquests.
+c: That rivalry had been settled by treaty. | The subject was the treatment of Native people, not elections. | English attacks came later and were not discussed.
+e: Forced labor went on in Spanish America under other names. | No such ruling was made, and neither side was declared the winner. | Spain went on to new conquests.
 
 # the-affordable-care-act
 d: =the creation of Medicare | People kept private plans, now with new rules. | This was a law of 2003.
