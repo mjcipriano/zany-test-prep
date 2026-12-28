@@ -93,3 +93,11 @@ with the pieces that test each. The skills by weight: concepts 25-36%, spatial r
 - The lesson said "African Union: all 55 states of Africa". One of the 55 is the Sahrawi Republic, whose land Morocco claims
   (W: African Union). The screen now says so.
 - The three densities are Topic 2.1. Their question type and lesson screen stood under Unit 1 and now stand under Population.
+- A question on city sizes offered, as a wrong answer to "Which country has a primate city?", a country whose first city was 2.1 times
+  its second. The term means more than twice as large, so that answer was right as well. Such countries now stay below two times.
+- Situations that showed two of the terms on offer: a map that shades counties (formal region, choropleth map), a radio station's
+  listeners (functional region, distance decay), "Nearly everyone in Japan shares one language and identity" (nation-state, nation),
+  "Hundreds of technology companies gather in one valley" (agglomeration, quaternary sector), a flood that drives people to another
+  province (internally displaced person, push factor), and others. Those pairs are in `OVERLAPS` in `hug_gen.py` and are not offered
+  side by side.
+- A map question needed the Pythagorean theorem, which the course does not ask. It now asks for the scale of an enlarged copy.
