@@ -1108,7 +1108,8 @@ def _figure(v, desc: str) -> Expect:
     """An answer worked out numerically: a choice is right when it states the same
     number, or its correct rounding."""
     def pred(text: str) -> Optional[bool]:
-        t = re.split(r"\s+(?=[A-Za-zµ°%])", text.strip().rstrip("."))[0]
+        # the unit is cut off: '3 liters' -> '3', but '2 ln 4' is a number to the end
+        t = re.split(r"\s+(?=[A-Za-zµ°%])(?!(?:arc)?(?:ln|sin|cos|tan|sec|csc|cot)\b)", text.strip().rstrip("."))[0]
         x = claims.value(t)
         if x is None:
             return None

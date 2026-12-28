@@ -225,6 +225,14 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   together; the question names who in Text 2 is responding and to what in Text 1; wrong
   answers overstate the disagreement, reverse the two positions, or state something
   neither text says.
+- Each text of a pair speaks for itself. "The bans do reduce litter, this author agrees" is a summary, not a
+  voice. When a question asks what the authors disagree about, a wrong option is something that one of them says and
+  the other does not deny, or that neither takes up; "museums display objects that visitors can come to see" tests nothing.
+- A note on a word question says what the other sense would fit ("A plumber lags a pipe by wrapping it"), not that the
+  sense "is not meant". When a passage is reworded, its notes are read again: `tools/tests/test_passage_quotes.py` finds
+  the ones that quote words the passage no longer has.
+- A figure from a famous study is taken from the study's own table. "A second mint raises tips by 23 percent" is
+  repeated everywhere; by accounts of its table, tips were 23 percent of the bill, a rise of 21 (`fact-checks/v321-sat-texts.md`).
 - ACT English essays (`act_essays.py`): about 250 to 340 words in five paragraphs, ten
   questions in the mix 4 Conventions, 2 Knowledge of Language, 4 Production of Writing.
   A tested portion is written `[3: wording as written]`, a point in the text `[3]`,
@@ -235,6 +243,12 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   before generating: it must read as clean prose. A pronoun question needs one possible
   antecedent: the first draft asked about "them" where both "the plot" and "the plants"
   could be meant, and was rewritten.
+  Knowledge of Language means concision, a precise word, tone, or style; a commonly confused
+  word counts as Conventions, and the enhanced ACT has no question on idiom alone ("opposed to").
+- ACT Reading sets (`passages_long_sets.py`, `passages_long_sets2.py`): each question has one of the
+  kinds in `passages_long.KINDS`, which are ACT's own question forms, and over all sets the three
+  reporting categories keep their official shares (a test counts them). What a note or an option
+  puts in quotation marks must stand in the passage word for word (a test reads them back).
 - When a "should the writer add this sentence" question is keyed Yes, read the sentence
   after the insertion point with the addition in place: a pronoun there ("It does not
   explain ...") must still point to what it pointed to before.
@@ -534,6 +548,25 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   passes (`tools/tests/test_gaps_solved.py` is an example). Checking only the key missed all 57.
 - Two estimates whose ranges overlap a little may still differ. Ask only when the gap is within one
   margin of error or beyond both, and give each sample a margin that its size can have.
+
+## Rules from the review of ACT Science (December 2026)
+
+- **No form of option is always wrong.** "The values are tied", "It would never reach it", "Neither; both were the same"
+  and "the color of the wires" were offered in every question of their family and never right, so they left three
+  options, and often two. Count, over a few hundred draws, how often each kind of option is right (numbers replaced by
+  one sign); a kind that is offered in one question of seven or more has to be right sometimes, or go.
+- **One right answer said in one way for every draw is a tell** ("Serve as a control ..."). Write three, of different
+  lengths, and more wrong ones than are needed, and let the length choose among them (`science_gen._by_length`).
+- **Two names for one thing are two right answers.** "The trial at 0 µg/mL" and "the trial with the greatest count" were the
+  same trial wherever the treatment lowers the result.
+- **No wrong range may share part of the right one.** "Between 5.3 cm and 7.2 cm" is true whenever "between 5.3 cm and
+  6.2 cm" is. Ranges may touch at an end and no more. In the same way 0.503 is "approximately half" and also "more than
+  half": do not offer both.
+- **A number beside a label must fit the label.** Volumes under "0.10 M base" came from a base drawn at random; a turbine
+  with 0.5 m blades gave more power than the wind holds. Work one row out by hand for every labeled condition.
+- **No ratio, percent change or "twice" of a temperature in °C or of a pH.** Their zero is not "none".
+- **A finding that is to support one view must fit that view's stage of events.** Butterflies missing on arrival at the
+  winter forest do not show deaths in winter.
 
 ## Checklist before a content change is done
 

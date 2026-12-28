@@ -754,7 +754,7 @@ def boiling_free_energy(q):
 
 @check
 def cell_disturbed(q):
-    a, c = re.search(r"galvanic cell has a (\w+) electrode.*?and a (\w+) electrode", q.p).groups()
+    a, c = re.search(r"galvanic cell has an electrode of (\w+) in.*?and an electrode of (\w+) in", q.p).groups()
     names = {"copper": "Cu", "lead": "Pb", "nickel": "Ni", "cobalt": "Co", "cadmium": "Cd", "iron": "Fe", "zinc": "Zn", "manganese": "Mn"}
     def change(o):
         conc = {a: 1.0, c: 1.0}

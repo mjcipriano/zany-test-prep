@@ -8,12 +8,12 @@ from .concept_gen import topic
 # Pairs of concepts too close to be offered against each other (one is a kind
 # of the other, or a situation showing one fairly shows both).
 OVERLAPS = {
-    "psy_neurons": "reuptake ~ agonist; sympathetic nervous system ~ endocrine system",
+    "psy_neurons": "sympathetic nervous system ~ endocrine system",
     "psy_brain": "frontal lobe ~ Broca's area",
     "psy_perception": "top-down processing ~ perceptual set; mental set ~ functional fixedness",
     "psy_memory": "encoding ~ chunking; retrieval ~ episodic memory, semantic memory",
     "psy_learning": "classical conditioning ~ stimulus generalization, stimulus discrimination, extinction",
-    "psy_health": "learned helplessness ~ external locus of control",
+    "psy_health": "learned helplessness ~ external locus of control; tend-and-befriend response ~ emotion-focused coping",
     "psy_treatment": "person-centered therapy ~ active listening; cognitive therapy ~ cognitive-behavioral therapy",
 }
 
@@ -30,7 +30,7 @@ TOPICS = [
        "with random assignment can show cause and effect.", """
 independent variable | the factor a researcher deliberately changes to see its effect | In a study of caffeine and memory, the amount of caffeine each group receives. | A researcher varies the volume of background music while people solve puzzles. | variables
 dependent variable | the outcome a researcher measures to see whether it was affected | In a study of caffeine and memory, the number of words each person recalls. | After different amounts of sleep, participants' reaction times are recorded. | variables
-operational definition | a precise statement of how a variable will be measured or manipulated | A researcher states that "aggression" will mean the number of times a child hits a doll in ten minutes. | "Stress" is recorded as a participant's score on a 20-item questionnaire. | variables
+operational definition | a precise statement of how a variable will be measured or manipulated | A researcher states that "aggression" will mean the number of times a child hits a doll in ten minutes. | A researcher writes that in her study "stress" will mean a score on a certain 20-item questionnaire. | variables
 confounding variable | a factor other than the one being studied that could explain the results | The group given the new study method also happened to meet in a quieter room. | Participants who chose to exercise also slept more, so sleep might explain their better mood. | variables
 random assignment | placing participants into groups by chance so the groups are alike at the start | A coin flip decides whether each volunteer joins the treatment group or the control group. | A computer shuffles participants into the three conditions of an experiment. | design
 random sampling | choosing participants so that every member of the population has an equal chance of being included | A researcher draws 200 names by lottery from the list of all students in a district. | Survey takers are selected by a random number generator from the full voter roll. | design
@@ -41,12 +41,12 @@ double-blind procedure | a procedure in which neither participants nor the resea
 informed consent | agreement to take part given after being told what a study involves | Before an experiment, participants read a description of the procedures and sign that they agree. | Volunteers are told the risks of a sleep study before deciding to join. | ethics
 debriefing | explaining a study's true purpose and any deception to participants afterward | After an experiment that used a cover story, the researcher explains what was really being tested. | Participants are told at the end that the "other student" was an actor. | ethics
 """),
-    _t("psy_neurons", "Neurons & the Nervous System",
-       "Behavior starts with cells. Neurons carry electrical signals along their length and pass chemical signals "
-       "across the gaps between them.", """
+    _t("psy_neurons", "Heredity & the Nervous System",
+       "Genes and experience shape behavior together, and both act through cells. Neurons carry electrical signals along "
+       "their length and pass chemical signals across the gaps between them.", """
 action potential | a brief electrical impulse that travels down a neuron's axon | Once a neuron is stimulated past its threshold, a signal of fixed strength races along its axon. | A neuron either fires completely or does not fire at all. | neuron
 neurotransmitter | a chemical released by a neuron that carries a signal across a synapse | Molecules released from one neuron cross a tiny gap and bind to receptors on the next. | Dopamine released at a synapse changes the activity of the receiving cell. | neuron
-reuptake | the reabsorption of a neurotransmitter by the neuron that released it | After signaling, leftover serotonin is drawn back into the sending neuron. | A drug blocks the sending cell from taking its chemical messenger back, leaving more in the gap. | neuron
+reuptake | the reabsorption of a neurotransmitter by the neuron that released it | After signaling, leftover serotonin is drawn back into the sending neuron. | The sending cell pumps its dopamine back in, and the signal at the synapse ends. | neuron
 myelin sheath | a fatty covering on some axons that speeds the transmission of impulses | Signals travel faster along axons wrapped in an insulating layer. | In multiple sclerosis, the insulation around axons breaks down and signals slow. | neuron
 agonist | a drug that mimics or increases the action of a neurotransmitter | Morphine binds to the brain's endorphin receptors and activates them. | A medication boosts the effect of dopamine at its receptors. | drugs
 antagonist | a drug that blocks or reduces the action of a neurotransmitter | A drug sits in a receptor without activating it, so the natural chemical cannot bind. | Curare blocks acetylcholine receptors, leaving muscles unable to contract. | drugs
@@ -173,7 +173,7 @@ in-group bias | the tendency to favor members of one's own group | Fans rate the
        "explain what energizes and directs behavior.", """
 conscientiousness | the Big Five trait of being organized, careful and dependable | An employee always meets deadlines and keeps a detailed planner. | A student prepares for exams weeks ahead and never loses assignments. | traits
 extraversion | the Big Five trait of being sociable, energetic and outgoing | A woman feels energized at large parties and seeks out new people. | A talkative student volunteers to lead every group activity. | traits
-neuroticism | the Big Five trait of emotional instability, including anxiety and moodiness | A man worries constantly and is easily upset by small setbacks. | A student becomes tense and irritable over minor problems. | traits
+emotional stability | the Big Five trait of staying calm and secure; its low end, anxious and moody, is also called neuroticism | A man shrugs off small setbacks and stays even-tempered in a crisis. | Stuck in traffic on the way to an interview, a woman stays composed and her mood hardly changes. | traits
 projection | a defense mechanism in which a person attributes his or her own unacceptable feelings to someone else | A man who dislikes a coworker insists that the coworker hates him. | A student tempted to cheat accuses classmates of cheating. | defenses
 displacement | a defense mechanism in which feelings are redirected from their real target to a safer one | After being criticized by her boss, a woman goes home and snaps at her children. | A boy angry at his teacher kicks his backpack. | defenses
 rationalization | a defense mechanism in which a person offers a reasonable-sounding excuse in place of the real reason for a behavior | A student who fails a test says the course was not worth taking anyway. | A man who was turned down for a job says he never wanted it. | defenses
@@ -181,7 +181,7 @@ self-efficacy | a person's belief in his or her ability to succeed at a particul
 intrinsic motivation | the desire to do something for its own sake | A girl practices the piano simply because she enjoys playing. | A retiree studies history out of curiosity, with no grade or pay involved. | motivation
 extrinsic motivation | the desire to do something to gain a reward or avoid a punishment | A teenager mows the lawn only to earn his allowance. | An employee works overtime for the bonus. | motivation
 drive-reduction theory | the idea that a physiological need creates a state of tension that motivates behavior to satisfy it | A person who has not eaten all day feels hungry and looks for food. | After hours in the heat, a hiker's thirst pushes her to find water. | motivation
-facial feedback effect | the tendency of facial expressions to influence the emotions a person feels | In a well-known experiment, people holding a pen between their teeth, which forms a smile, rated cartoons as funnier. | Breaking into a broad smile makes a small pleasure feel bigger to a person. | emotion
+facial-feedback hypothesis | the idea that a person's facial expression influences the emotion the person feels | Researchers have people hold a pen between their teeth, which forms a smile, and test whether cartoons then seem funnier. | A coach tells nervous players to smile, expecting that the smile itself will make them feel happier. | emotion
 display rules | cultural norms about when and how emotions may be expressed | In one culture people hide disappointment in public, while in another they show it openly. | A child learns to smile and say thank you for a gift she dislikes. | emotion
 """),
     # ---- Unit 5: Mental and Physical Health -----------------------------------------------------
@@ -220,7 +220,7 @@ psychodynamic therapy | therapy that seeks insight into unconscious conflicts an
 person-centered therapy | humanistic therapy in which the therapist offers acceptance, genuineness and empathy and lets the client lead | A therapist listens without judgment and restates the client's feelings instead of giving advice. | A counselor shows unconditional positive regard and trusts the client to find her own direction. | insight
 active listening | echoing, restating and seeking clarification of what a person says | A therapist says, "It sounds as if you felt ignored when that happened." | A counselor paraphrases a client's words and asks whether she has understood correctly. | insight
 systematic desensitization | a behavior therapy that pairs relaxation with gradually stronger anxiety-provoking stimuli | A person afraid of flying learns to relax while imagining, then visiting, an airport and finally boarding a plane. | A client with a fear of dogs relaxes while looking at pictures, then watching a dog from afar, then petting one. | behavior
-aversive conditioning | a behavior therapy that pairs an unwanted behavior with an unpleasant stimulus | A person who bites his nails paints them with a bitter-tasting polish. | A patient takes a drug that causes nausea whenever alcohol is drunk. | behavior
+aversion therapy | a behavior therapy that pairs an unwanted behavior with an unpleasant stimulus | A person who bites his nails paints them with a bitter-tasting polish. | A patient takes a drug that causes nausea whenever alcohol is drunk. | behavior
 token economy | a behavior therapy in which desired behaviors earn tokens that can be exchanged for rewards | Patients on a ward receive chips for making their beds and trade them for privileges. | Students earn points for completed homework and spend them on free time. | behavior
 cognitive therapy | therapy that teaches people to identify and change unhelpful ways of thinking | A therapist helps a client question the belief that one mistake makes her a total failure. | A client learns to notice and replace thoughts such as "Nobody could ever like me." | cognitive
 cognitive-behavioral therapy | therapy that combines changing self-defeating thoughts with changing behavior | A client challenges her fearful thoughts about crowds and also practices short trips to busy places. | A therapist assigns a man with depression both a thought record and a schedule of daily activities. | cognitive

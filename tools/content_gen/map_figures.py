@@ -172,8 +172,8 @@ def mf_choropleth(rng, d):
         notes = {sum(v == k for v in levels): f"That counts only the class “{labels[k]}”; the class above it counts too.",
                  sum(v >= 1 for v in levels): f"That includes the class “{labels[1]}”, which is below {cuts[1]}.",
                  6 - count: f"That counts the provinces below {cuts[k - 1]}."}
-        below = rng.choice([b for b in range(4) if count - b >= 0 and count + 3 - b <= 6])   # the options are four counts in a row
-        wrong = [(n_(v), notes.get(v, "Use the key: count the provinces in every class that is at or above the value.")) for v in range(count - below, count - below + 4) if v != count]
+        below = rng.choice([b for b in range(5) if count - b >= 0 and count + 4 - b <= 6])   # the options are five counts in a row
+        wrong = [(n_(v), notes.get(v, "Use the key: count the provinces in every class that is at or above the value.")) for v in range(count - below, count - below + 5) if v != count]
         return text(rng, f"{intro} In how many provinces is the value {cuts[k - 1]} or more?", n_(count), wrong, sub="maps",
                     tags=tags + ["counting"], stim=F.stimulus(fig),
                     why=(f"Only the class “{labels[2]}” is {cuts[1]} or more." if k == 2 else
@@ -368,7 +368,7 @@ def _town_map(rng, pair):
 
 @family
 def mf_scale(rng, d):
-    """A map with a grid and a scale bar: a direction; a distance along the grid; a straight-line distance across it."""
+    """A map with a grid and a scale bar: a direction; a distance along the grid; the scale as a ratio, of the map or of a copy."""
     tags = ["map_scale"]
     km = lambda v: f"{n_(v)} km"
     if d == "easy":
@@ -411,20 +411,20 @@ def mf_scale(rng, d):
                    sub="maps", tags=tags + ["ratio"], est=120,
                    why=f"The scale bar shows that one grid square stands for {unit} km, and a square is {k} cm wide, so 1 cm stands for "
                        f"{n_(Fraction(unit, k))} km. One kilometer is 100,000 cm, so 1 cm on the map is {int(cm):,} cm on the ground: 1 : {int(cm):,}.")
-    a, b, c = rng.choice([(3, 4, 5), (4, 3, 5)])
-    sx, sy = rng.choice([1, -1]), rng.choice([1, -1])
-    names, spots, unit, fig = _town_map(rng, (a * sx, b * sy))
-    v = c * unit
-    wrong = [((a + b) * unit, "That is the distance along the grid lines. A straight path cuts across the squares."),
-             (max(a, b) * unit, "That is only the longer of the two legs. Use both, with the Pythagorean theorem."),
-             (min(a, b) * unit, "That is only the shorter of the two legs."), (c, "That is the number of squares along the straight path. Multiply by the distance each stands for."),
-             ((c + 1) * unit, "Use the Pythagorean theorem on the two legs."), (a * b * unit, "Square the two legs, add them, and take the square root."),
-             (2 * v, f"The whole scale bar is {2 * unit} km, but one grid square is {unit} km.")]
-    return ask(rng, fig, f"Each square of the map's grid is {unit} km on a side, as the scale bar shows. A straight road runs "
-                         f"from {names[0]} to {names[1]}, across the grid. How long is the road?", km(v), [(km(w), note) for w, note in wrong if w != v],
-               sub="maps", tags=tags + ["distance", "diagonal"], est=120,
-               why=f"The towns are {a} squares apart east to west and {b} squares apart north to south. The straight path is the "
-                   f"hypotenuse: √({a}² + {b}²) = {c} squares, and {c} × {unit} km = {km(v)}.")
+    w1, w2 = rng.choice([(1, 2), (1, 4), (1, 5), (2, 1), (4, 1), (5, 1), (2, 4), (4, 2)])      # cm to a square, on the map and on the copy
+    names, spots, unit, fig = _town_map(rng, (rng.choice([2, 3, 4]), rng.choice([-1, 1, 2])))
+    first, cm = unit * 100000 // w1, unit * 100000 // w2
+    ratio = lambda v: f"1 : {int(v):,}"
+    wrong = [(first, f"One centimeter on the copy stands for {'less' if w2 > w1 else 'more'} ground than before, so the ratio must change."),
+             (first * w2 // w1, f"That turns the change around. Each square is {'wider' if w2 > w1 else 'narrower'}, so one centimeter covers {'less' if w2 > w1 else 'more'} ground."),
+             (cm * 10, "There are 100,000 centimeters in a kilometer, not a million."), (cm // 10, "There are 100,000 centimeters in a kilometer, not 10,000."),
+             (unit * 100000 * w2 * w1, "Divide the ground distance by the width of a square; do not multiply."), (cm * 2, "Check how many kilometers one centimeter stands for on the copy.")]
+    return ask(rng, fig, f"On the printed map each grid square is {w1} cm wide, which makes its scale {ratio(first)}. On a copy of the map each square is {w2} cm wide. "
+                         "What is the scale of the copy?", ratio(cm), [(ratio(w), note) for w, note in wrong if w != cm and w >= 10],
+               sub="maps", tags=tags + ["ratio", "copy"], est=110,
+               why=f"On the copy {w2} cm stand for {unit} km, so 1 cm stands for {n_(Fraction(unit, w2))} km, or {int(cm):,} cm: 1 : {int(cm):,}. "
+                   f"{'Enlarging a map gives it a larger scale, with a smaller number after the colon' if w2 > w1 else 'Shrinking a map gives it a smaller scale, with a larger number after the colon'}. "
+                   "The scale bar changes size with the map, so it stays right.")
 
 
 # --------------------------------------------------------------------------- kinds of thematic map
@@ -664,7 +664,7 @@ def _real_map(region, members, letters=(), what="Members"):
 def _lettered(rng, names):
     names = list(names)
     rng.shuffle(names)
-    return list(zip("ABCD", names))
+    return list(zip("ABCDE", names))
 
 
 @real
@@ -689,8 +689,8 @@ def mf_org_map(rng, d):
         name, short, region, members, _, _ = _ORGS[key]
         small = {"Switzerland", "Serbia", "Austria", "Ireland", "Iceland"}     # a letter all but covers these: not for a question read off the shading
         ins, outs = labeled(region, members - small), labeled(region, set(_anchored(region)) - members - small)
-        want_member = rng.random() < 0.5 and len(outs) >= 3         # NATO leaves only two large states of Europe outside it
-        picks = [rng.choice(ins)] + rng.sample(outs, 3) if want_member else rng.sample(ins, 3) + [rng.choice(outs)]
+        want_member = rng.random() < 0.5 and len(outs) >= 4         # NATO leaves only two large states of Europe outside it
+        picks = [rng.choice(ins)] + rng.sample(outs, 4) if want_member else rng.sample(ins, 4) + [rng.choice(outs)]
         letters = _lettered(rng, picks)
         fig = _real_map(region, members, letters)
         right = next(l for l, n in letters if (n in members) == want_member)
@@ -705,7 +705,7 @@ def mf_org_map(rng, d):
             key = rng.choice(["EU", "NATO"])
             other = "NATO" if key == "EU" else "EU"
             fig = _real_map("europe", _ORGS[key][3])
-            extra = rng.sample(_OTHER_ORGS + [(_ORGS["ASEAN"][0], _ORGS["ASEAN"][5]), (_ORGS["AU"][0], _ORGS["AU"][5])], 2)
+            extra = rng.sample(_OTHER_ORGS + [(_ORGS["ASEAN"][0], _ORGS["ASEAN"][5]), (_ORGS["AU"][0], _ORGS["AU"][5])], 3)
             return ask(rng, fig, "Two organizations named in this course have most of their members in Europe, and the map shades the "
                                  "members of one of them. Which organization is it?", _ORGS[key][0],
                        [(_ORGS[other][0], _ORGS[other][5] + ": compare them with the map.")] + [(n, note + ".") for n, note in extra],
@@ -721,21 +721,21 @@ def mf_org_map(rng, d):
             return ask(rng, fig, "The shaded states are the members of one organization. Which description fits that organization?", kind,
                        wrong, sub="maps", tags=tags + ["purpose"], est=110, why=f"The map shades the members of {short}. {kind}: that is {short}.")
         members = EU
-        picks = ["United Kingdom"] + rng.sample(["Norway", "Switzerland", "Türkiye", "Ukraine", "Belarus", "Serbia"], 3)
+        picks = ["United Kingdom"] + rng.sample(["Norway", "Switzerland", "Türkiye", "Ukraine", "Belarus", "Serbia"], 4)
         letters = _lettered(rng, picks)
         fig = _real_map("europe", members, letters)
         right = next(l for l, n in letters if n == "United Kingdom")
         return ask(rng, fig, f"The map shades the members of the European Union in {_AS_OF}. Which lettered state was a member until 2020?",
                    right, [(l, f"{l} marks {n}, which has never been a member of the European Union.") for l, n in letters if l != right],
                    sub="maps", tags=tags + ["left"], est=110,
-                   why=f"{right} marks the United Kingdom, which left the European Union at the end of January 2020. The other three "
+                   why=f"{right} marks the United Kingdom, which left the European Union at the end of January 2020. The other four "
                        "lettered states have never been members.")
     neither = ["Switzerland", "Ukraine", "Belarus", "Serbia"]
     if rng.random() < 0.5:
         shown, asked, one = "EU", "NATO", rng.choice(["Norway", "United Kingdom", "Türkiye"])
     else:
         shown, asked, one = "NATO", "EU", rng.choice(["Austria", "Ireland"])
-    letters = _lettered(rng, [one] + rng.sample(neither, 3))
+    letters = _lettered(rng, [one] + rng.sample(neither, 4))
     fig = _real_map("europe", _ORGS[shown][3], letters, what="Members" if shown == "EU" else "Members (in Europe)")
     right = next(l for l, n in letters if n == one)
     return ask(rng, fig, f"The map shades the {'members of the European Union' if shown == 'EU' else 'European members of NATO'} in {_AS_OF}. "

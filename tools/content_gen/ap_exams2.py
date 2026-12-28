@@ -18,16 +18,17 @@ STATS_TITLES = {
 #  [(test module name, questions, minutes)], test intro, extra titles)
 CONCEPT_COURSES = [
     ("psych_gen", "appsych", "AP Psych", "AP Psychology", "Mind, brain & behavior", 20261215,
-     ("psychology", "Psychology"), "psy", [("Section I · Multiple choice", 75, 90, {"quotas": [{"tag": "data-question", "count": 24}]})],
+     ("psychology", "Psychology"), "psy", [("Section I · Multiple choice", 75, 90, {"sets": [{"tag": "by-topic", "count": 5, "size": 3}], "quotas": [{"tag": "data-question", "count": 15}]})],
      "This mirrors the multiple-choice section of the exam: 75 questions in 90 minutes, four choices each. The first "
-     "51 ask you to define concepts and apply them to situations; the last 24 give you a study, a table or a graph. "
+     "15 come in five sets on a short study or report, as the real exam has some; the next 45 ask you to define concepts "
+     "and apply them to situations; the last 15 give you a study, a table or a graph. "
      "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("hug_gen", "aphug", "AP Human Geo", "AP Human Geography", "People, places & patterns", 20261216,
-     ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60, {"quotas": [{"tag": "data-question", "count": 18}]})],
-     "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. The first 42 ask you to define "
-     "concepts, apply them to places and situations and read maps; the last 18 use tables and graphs. The real exam "
-     "also uses photographs and satellite images, and the College Board's sample questions have five choices, where these "
-     "have four. Free-response tasks are practiced separately, from the home screen.\n", {}),
+     ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60, {"sets": [{"tag": "by-topic", "count": 4, "size": 3}], "quotas": [{"tag": "data-question", "count": 12}]})],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes, five choices each. The first 12 come "
+     "in four sets of three, each on a table, a graph or a short text. The next 36 ask you to define concepts, apply them to "
+     "places and situations and read maps, and the last 12 use tables and figures. The real exam also uses photographs and "
+     "satellite images. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
      ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"sets": [{"tag": "document-set", "count": 3, "size": 3}], "quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first nine come in three "
@@ -117,9 +118,13 @@ def courses(Course):
                  ["stat_ci_proportion", "stat_test_proportion", "stat_two_proportions", "stat_chi_square"]),
                 ("stat_u4", "Unit 4 · Inference for Means", ["stat_t_intervals", "stat_t_tests"]),
                 ("stat_u5", "Unit 5 · Regression Analysis", ["stat_correlation", "stat_regression"])],
-               [("Section I · Multiple choice", 42, 90, {"quotas": [{"tag": "multistep", "count": 7}]})],
+               [("Section I · Multiple choice", 42, 90, {
+                   # The exam has two sets of three questions, one from Unit 2 and one from Unit 5.
+                   "sets": [{"tag": "unit-2-set", "count": 1, "size": 3}, {"tag": "unit-5-set", "count": 1, "size": 3}],
+                   "quotas": [{"tag": "multistep", "count": 7}]})],
                "This mirrors the multiple-choice section of the exam as it runs from May 2027: 42 questions in 90 "
-               "minutes, four choices each. Critical values and normal areas a question needs are given in it. The "
+               "minutes, four choices each. Two sets of three questions share a source, one from Unit 2 and one from "
+               "Unit 5. Critical values and normal areas a question needs are given in it. The "
                "last seven take several steps. Free-response tasks are practiced "
                "separately, from the home screen.\n",
                bank_per_tier=12, stems=True, numeric=False, titles=titles),

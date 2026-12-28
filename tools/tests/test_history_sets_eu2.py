@@ -12,7 +12,7 @@ import re
 import unittest
 
 from tools.tests import helpers
-from content_gen import history_sets as H, history_sets_euro as OLD, history_sets_euro2 as M, source_images
+from content_gen import history_sets as H, history_sets_euro as OLD, history_sets_euro2 as M, source_images, topics_apeuro
 
 SOURCES = json.loads((helpers.ROOT / "tools" / "tests" / "data" / "eu2_sources.json").read_text(encoding="utf-8"))
 UNITS = {"eu_renaissance": 1, "eu_reformation": 2, "eu_absolutism": 3, "eu_enlightenment": 4, "eu_revolution": 5, "eu_industry": 6,
@@ -74,7 +74,8 @@ class SecondEuroSetsTests(unittest.TestCase):
             self.assertTrue((helpers.ROOT / source_images.FOLDER / f"{im['id']}.webp").exists(), im["id"])
             self.assertGreaterEqual(len(im["alt"].split()), 40, im["id"])
             self.assertRegex(ledger[im["id"]]["rights"].lower(), "public domain")
-        self.assertEqual(sorted(ledger), sorted(im["id"] for im in shown))
+        by_topic = [p["image"]["id"] for s in topics_apeuro.SETS["apeuro"] for p in parts(s["source"]) if p["type"] == "image"]
+        self.assertEqual(sorted(ledger), sorted([im["id"] for im in shown] + by_topic))
 
     def test_length_of_the_right_answer(self):
         longest = shortest = n = 0
