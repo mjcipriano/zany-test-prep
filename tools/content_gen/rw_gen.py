@@ -3142,7 +3142,7 @@ def punct_title_name(rng, difficulty):
     name that is added to a full phrase ("A marine biologist from Maine, Lena Marsh, ...")."""
     title, phrase, rest = rng.choice(_TITLES)
     name = f"{rng.choice(NAMES)} {rng.choice(_LAST_NAMES)}"
-    kind = rng.choice(["title", "phrase"])
+    kind = "phrase" if rng.random() < 0.42 else "title"
     lead = title if kind == "title" else phrase
     if difficulty != "easy":
         lead = f"{rng.choice(['According to the program,', 'In the last chapter,', 'That same year,'])} {low(lead)}"
