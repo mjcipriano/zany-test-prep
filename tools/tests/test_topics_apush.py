@@ -9,6 +9,7 @@ first line ("-1" and "-2" for the two texts of a pair).
 from __future__ import annotations
 
 import json
+import random
 import re
 import unittest
 
@@ -16,7 +17,7 @@ import yaml
 
 from tools.tests import helpers
 from tools.tests.test_history_sets import parts, plain, quotations, words_of
-from content_gen import frq_history, history_sets as H, topics_apush as T
+from content_gen import apush_gen, frq_history, history_sets as H, topics_apush as T, util
 
 DATA = helpers.ROOT / "tools" / "tests" / "data" / "topics_us"
 SETS = {s["id"]: s for s in T.SETS["apush"]}
@@ -164,6 +165,46 @@ class TopicSetTests(unittest.TestCase):
         self.assertEqual(sorted(trust.values(), reverse=True), list(trust.values()))
         births = bars("baby-boom")
         self.assertEqual(max(births, key=births.get), "1960")
+
+
+class TableNotesTests(unittest.TestCase):
+    """The notes on the written wrong answers of the table of developments, and the order questions."""
+
+    def test_every_written_wrong_answer_has_a_note_of_its_own(self):
+        names = [e[0] for _, _, _, rows in apush_gen.topics() for e in rows]
+        self.assertEqual({apush_gen.slug(n) for n in names}, set(apush_gen.NOTES))
+        for name in names:
+            notes = apush_gen.NOTES[apush_gen.slug(name)]
+            for kind in "dce":
+                self.assertEqual(len(notes[kind]), len(apush_gen.WRONG[name][kind]), (name, kind))
+                for n in notes[kind]:
+                    if n.startswith("="):
+                        self.assertIn(n[1:], names, name)
+                    else:
+                        self.assertRegex(n, r"[.!?]$", name)
+
+    def test_order_questions_leave_three_clear_years(self):
+        util.set_option_count(4)
+        years = {e[0]: apush_gen.SPANS.get(e[0], (e[1], e[1])) for _, _, _, rows in apush_gen.topics() for e in rows if e[1]}
+        seen = 0
+        for _, period, _, rows in apush_gen.topics():
+            fn = next(f for f in apush_gen._make(period, rows) if f.__name__ == "us_chronology")
+            for tier in ("easy", "medium", "hard"):
+                for k in range(12):
+                    try:
+                        q = fn(random.Random(k), tier)
+                    except (IndexError, ValueError, KeyError):
+                        break
+                    order = re.findall(r"(?:In order: |; )(.+?), \d{4}", q["explanation"])
+                    order = [next(n for n in years if n.lower() == o.lower()) for o in order]
+                    self.assertGreaterEqual(len(order), 3, q["explanation"])
+                    pairs = ([(order[0], x) for x in order[1:]] if "earliest?" in q["prompt"] else
+                             [(x, order[-1]) for x in order[:-1]] if "latest?" in q["prompt"] and tier != "hard" else
+                             list(zip(order, order[1:])))
+                    for a, b in pairs:          # what the question asks about: the answer against the rest, or each step
+                        self.assertGreaterEqual(years[b][0] - years[a][1], 3, (a, b))
+                    seen += 1
+        self.assertGreater(seen, 300)
 
 
 if __name__ == "__main__":

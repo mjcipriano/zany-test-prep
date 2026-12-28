@@ -98,11 +98,27 @@ All on English Wikipedia (read as text and searched for the claim), unless said 
 | Kameny dismissed in 1957; suits and dresses; groups in every major city within two years | Frank Kameny; Stonewall riots |
 | Port Huron Statement, 1962; East Los Angeles walkouts, 1968 | their own pages |
 
+## The facts behind the right answers, second pass
+
+The pages below were downloaded and searched for the statement that a right answer depends on: Shays's Rebellion, Anti-Federalists, John Trumbull, L'Enfant
+Plan, American System, Culture of Domesticity, Republican motherhood, Second Party System, Transcendentalism, King Cotton, Copperheads, Fifteenth
+Amendment, NAACP, Haymarket affair, William Graham Sumner, Palmer raids, Kellogg–Briand Pact, Japanese invasion of Manchuria, Bretton Woods Conference,
+McCarthyism, Sun Belt, Kerner Commission, Montgomery bus boycott, Title IX, Lavender Scare, Tet Offensive, Watergate scandal, Ronald Reagan (the
+inaugural address), Labor unions in the United States, Digital divide, Immigration to the United States. The causes of the baby boom are a search result
+(put-off marriages, good jobs, help for veterans); historians and economists weigh them differently.
+
+This pass found one fault. A question on the chart of births tied "the years when births were highest" to the students of the 1960s, but
+children born in the peak years of 1955 to 1960 were still at school then. It now asks about the first children of the boom.
+
 ## Not looked up
 
-Standard course knowledge in notes to wrong options was written from memory: for example the dates of the XYZ affair, the reaper, the Twelfth and
-Twenty-second Amendments, the Smith Act, the Freedom Riders, the sit-down strikes, Goldwater's election, Pinchot's own support for the dam, Douglass's last
-day, half a million people at Woodstock, and the dismissal of the air traffic controllers.
+- Four right answers rest on general knowledge that no page read states outright: why the treaty of 1928 suited the United States, the usual reply to
+  Sumner, television and suburbs as one complaint about sameness, and that the Confederacy could win by holding out.
+- Standard course knowledge in the notes to wrong options, in all sets, was written from memory. Some dates in them were checked later (below).
+- The lessons were read for truth, but sentences that go beyond the table of developments were not looked up one by one.
+
+For these reasons the log gives `memory` as the basis of the facts of nearly every piece: by the rule of `docs/review-guide.md` one unchecked
+statement is enough. The `answer` column says how the right answer itself was checked. The new sets have been read by their writer only.
 
 ## Notes on wrong answers (`tools/content_gen/notes_apush.py`)
 
