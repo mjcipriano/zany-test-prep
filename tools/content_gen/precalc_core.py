@@ -1034,7 +1034,7 @@ def lx_model(rng, d):
         up = rng.random() < 0.75
         xs = [start * b ** k for k in range(4)]
         ys = [c + (s if up else -s) * k + (0 if up else 3 * s) for k in range(4)]
-        if rng.random() < 0.25:                                       # now and then the other way round: exponential
+        if rng.random() < 0.25:                                       # now and then the other way around: exponential
             xs, ys = [start + 2 * k for k in range(4)], [c * b ** k for k in range(4)]
             need(max(ys) <= 6000)
             first, second = ["Exponential", "Logarithmic"], ["equal steps in x multiply y by equal factors", "equal factors of x add equal amounts to y"]
@@ -1150,7 +1150,7 @@ TEACHING = {
              "worked_example": "2 log₃ x − log₃ y + log₃ 5 = log₃(5x²/y)."},
             {"title": "Equations and inequalities",
              "body": ("Get the power or the logarithm alone, then change the form. With logarithms, check the inputs at the end: every one must be positive. "
-                      "In an inequality the direction stays for a base above 1 and turns round for a base below 1."),
+                      "In an inequality the direction stays for a base above 1 and turns around for a base below 1."),
              "key_points": ["3·5ˣ = 21 gives 5ˣ = 7 and x = log₅ 7.",
                             "log₂ x < 3 gives 0 < x < 8, not just x < 8.",
                             "(1/2)ˣ < 1/8 gives x > 3."],

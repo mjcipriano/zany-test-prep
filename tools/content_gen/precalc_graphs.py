@@ -68,7 +68,8 @@ def pg_poly_zeros(rng, d):
         say = lambda lf, rt: f"f(x) approaches {INF[lf]} as x approaches −∞, and f(x) approaches {INF[rt]} as x approaches ∞"
         return ask(rng, fig, "The graph of the polynomial function f is shown; the arrowheads show that the graph continues. "
                              "Which statement describes the end behavior of f?", say(up_left, up_right),
-                   [(say(lf, rt), "Follow each arrowhead: up means f(x) increases without bound, down means it decreases without bound.")
+                   [(say(lf, rt), " ".join(w for w in (f"The arrowhead on the left points {'up' if up_left else 'down'}." if lf != up_left else "",
+                                                       f"The arrowhead on the right points {'up' if up_right else 'down'}." if rt != up_right else "") if w))
                     for lf in (True, False) for rt in (True, False) if (lf, rt) != (up_left, up_right)],
                    sub="end_behavior", tags=["polynomials", "end-behavior"],
                    why=f"On the left the graph heads {'up' if up_left else 'down'}; on the right it heads {'up' if up_right else 'down'}.")
@@ -95,7 +96,7 @@ def pg_poly_zeros(rng, d):
                   [(-a, "Check the sign: substitute x = 0 and compare with the y-intercept."), (f0, "That is the y-intercept. Divide it by the product of the factors at x = 0."),
                    (Fraction(f0, math.prod(-r for r in roots)), "Raise each factor to its power when you substitute x = 0."),
                    (1 / a, "Solve a·(product of the factors at 0) = y-intercept for a."), (a * 2, "Substitute x = 0 into every factor."),
-                   (a / 2, "Substitute x = 0 into every factor."), (Fraction(base, f0), "Divide the y-intercept by the product, not the other way round."),
+                   (a / 2, "Substitute x = 0 into every factor."), (Fraction(base, f0), "Divide the y-intercept by the product, not the other way around."),
                    (a * 3, "Substitute x = 0 into every factor."), (a / 3, "Substitute x = 0 into every factor."), (a * 4, "Substitute x = 0 into every factor.")],
                   sub="multiplicity", tags=["polynomials", "zeros", "leading-coefficient"], est=120,
                   why=f"The graph passes through (0, {n_(f0)}). Substituting x = 0: a·({n_(base)}) = {n_(f0)}, so a = {n_(a)}.")
@@ -169,7 +170,8 @@ def pg_rational_asym(rng, d):
     say = lambda lf, rt: (f"As x approaches {n_(v)} from the left, f(x) {word[lf]} without bound; as x approaches {n_(v)} from the right, "
                           f"f(x) {word[rt]} without bound")
     return ask(rng, r.fig, intro + f"Which statement describes f near x = {n_(v)}?", say(not r.up_right, r.up_right),
-               [(say(lf, rt), "Follow each branch toward the dashed vertical line and see whether it heads up or down.")
+               [(say(lf, rt), " ".join(w for w in (f"The branch on the left heads {'down' if r.up_right else 'up'} beside the dashed line." if lf == r.up_right else "",
+                                                   f"The branch on the right heads {'up' if r.up_right else 'down'} beside it." if rt != r.up_right else "") if w))
                 for lf in (True, False) for rt in (True, False) if (lf, rt) != (not r.up_right, r.up_right)],
                sub="end_behavior", tags=["rational", "asymptotes", "one-sided"],
                why=f"Left of x = {n_(v)} the graph heads {'down' if r.up_right else 'up'}; right of it the graph heads "
@@ -342,12 +344,12 @@ def pg_avg_rate(rng, d):
         return asknum(rng, fig, f"The graph of the function f is shown. What is the average rate of change of f on the interval "
                                 f"[{n_(a)}, {n_(b)}]?", val,
                       [(fb - fa, "That is the change in f. Divide by the change in x."), (-val, "Subtract in the same order on top and bottom."),
-                       (Fraction(b - a, fb - fa), "Divide the change in f by the change in x, not the other way round."),
+                       (Fraction(b - a, fb - fa), "Divide the change in f by the change in x, not the other way around."),
                        (Fraction(fa + fb, 2), "That averages the two outputs; a rate of change is a slope."),
-                       (Fraction(fb - fa, b - a + 1), "Count the units from one end of the interval to the other."),
-                       (Fraction(fb - fa, b - a - 1), "Count the units from one end of the interval to the other."),
-                       (Fraction(fa - fb, b - a + 1), "Check the order of subtraction and the length of the interval."),
-                       (val * 2, "Check the length of the interval."), (val / 2, "Check the length of the interval.")],
+                       (Fraction(fb - fa, b - a + 1), f"From {n_(a)} to {n_(b)} there are {b - a} units."),
+                       (Fraction(fb - fa, b - a - 1), f"From {n_(a)} to {n_(b)} there are {b - a} units."),
+                       (Fraction(fa - fb, b - a + 1), f"The interval is {b - a} units long, and the change in f is {n_(fb)} − {par(fa)}."),
+                       (val * 2, f"The interval is {b - a} units long."), (val / 2, f"The interval is {b - a} units long.")],
                       sub="average_rate", tags=["rate-of-change", "graph"],
                       why=f"f({n_(a)}) = {n_(fa)} and f({n_(b)}) = {n_(fb)}: ({n_(fb)} − {par(fa)})/({n_(b)} − {par(a)}) = {n_(val)}.")
     spans = list(zip(nodes, nodes[1:]))
@@ -380,7 +382,7 @@ def pg_piecewise(rng, d):
         return asknum(rng, g.fig, intro + f"What is f({n_(x)})?", val,
                       [(open_y, "That is the height of the open circle, which is not a value of f. The filled dot gives the value."),
                        (Fraction(val + open_y, 2), "f has one value at each x: the height of the filled dot."), (x, "That is the input, not the output."),
-                       *[(val + k, "Read the height of the filled dot from the grid.") for k in (1, -1, 2, -2, 3, -3)]],
+                       *[(val + k, f"The filled dot at x = {n_(x)} is at height {n_(val)}.") for k in (1, -1, 2, -2, 3, -3)]],
                       sub="function_types", tags=["piecewise", "evaluate"],
                       why=f"At x = {n_(x)} the filled dot is at height {n_(val)} (the open circle at height {n_(open_y)} is not part of the graph), "
                           f"so f({n_(x)}) = {n_(val)}.")
@@ -396,7 +398,7 @@ def pg_piecewise(rng, d):
             raise Degenerate("line off the grid")
         return asknum(rng, fig, intro + f"The dashed line is y = {n_(k)}. How many solutions does the equation f(x) = {n_(k)} have "
                                         f"in that interval?", counts[k],
-                      [(v, "Count the points where the graph meets the dashed line; each piece of the graph can meet it once at most.")
+                      [(v, "Each piece of the graph can meet the dashed line once at most, and " + (f"only {counts[k]} of the {len(ends)} pieces {'does' if counts[k] == 1 else 'do'}." if counts[k] < len(ends) else f"all {len(ends)} pieces do."))
                        for v in (counts[k] + 1, counts[k] - 1, len(ends), counts[k] + 2, 0, 5)],
                       sub="function_types", tags=["piecewise", "solutions"], slips="step",
                       why=f"The graph meets the line y = {n_(k)} on {counts[k]} of its {len(ends)} pieces, once on each, so there "
@@ -412,10 +414,10 @@ def pg_piecewise(rng, d):
     return asknum(rng, g.fig, intro + f"What is the average rate of change of f from x = {n_(a)} to x = {n_(b)}?", val,
                   [(Fraction(limit[b] - limit[a], b - a), "Use the values of f: at a break, the filled dot, not the open circle."),
                    (value[b] - value[a], "Divide the change in f by the change in x."), (-val, "Subtract in the same order on top and bottom."),
-                   (Fraction(b - a, value[b] - value[a]), "Divide the change in f by the change in x, not the other way round."),
-                   (Fraction(value[b] - value[a], b - a + 1), "Count the units from one x-value to the other."),
-                   (Fraction(value[b] - value[a], b - a - 1) if b - a > 1 else val * 2, "Count the units from one x-value to the other."),
-                   (val / 2, "Check the length of the interval.")],
+                   (Fraction(b - a, value[b] - value[a]), "Divide the change in f by the change in x, not the other way around."),
+                   (Fraction(value[b] - value[a], b - a + 1), f"From {n_(a)} to {n_(b)} there are {b - a} units."),
+                   (Fraction(value[b] - value[a], b - a - 1) if b - a > 1 else val * 2, f"From {n_(a)} to {n_(b)} there are {b - a} units."),
+                   (val / 2, f"The interval is {b - a} units long.")],
                   sub="average_rate", tags=["piecewise", "rate-of-change"], est=110,
                   why=f"f({n_(a)}) = {n_(value[a])} and f({n_(b)}) = {n_(value[b])} (filled dots give the values at a break): "
                       f"({n_(value[b])} − {par(value[a])})/({n_(b)} − {par(a)}) = {n_(val)}.")
@@ -448,8 +450,8 @@ def pg_exp_log(rng, d):
         right = (y0, x0)
         on_inverse = lambda p: abs(f(p[1]) - p[0]) < 1e-9
         cands = [((x1, y1), "That point is on the graph of f itself. The inverse swaps the two coordinates.") for x1, y1 in marks]
-        cands += [((y1 + 1, x1), "Swap the coordinates of a point on the graph of f, changing neither.") for x1, y1 in marks]
-        cands += [((y1, x1 + 1), "Swap the coordinates of a point on the graph of f, changing neither.") for x1, y1 in marks]
+        cands += [((y1 + 1, x1), f"That needs the point {pt((x1, y1 + 1))} on the graph of f. The graph has {pt((x1, y1))}.") for x1, y1 in marks]
+        cands += [((y1, x1 + 1), f"That needs the point {pt((x1 + 1, y1))} on the graph of f. The graph has {pt((x1, y1))}.") for x1, y1 in marks]
         cands += [((y0, -x0), "Swap the coordinates; do not change a sign."), ((-y0, x0), "Swap the coordinates; do not change a sign.")]
         wrong = [(pt(p), note) for p, note in cands if not on_inverse(p) and p != right]
         rng.shuffle(wrong)
@@ -558,7 +560,7 @@ def pg_sinusoid(rng, d):
                       [(Pi(0, Fraction(p, 2)), "That is the distance from a high point to the next low point: half a period."),
                        (Pi(0, 2 * p), "One period runs from a high point to the next high point."), (Pi(0, Fraction(3 * p, 2)), "That is the width of the part of the graph shown."),
                        (Pi(0, Fraction(p, 4)), "That is one quarter of a period: the distance from the midline to the next high or low point."),
-                       (Pi(0, Fraction(3 * p, 4)), "Measure from one high point to the next high point.")],
+                       (Pi(0, Fraction(3 * p, 4)), "That is three quarters of a period: from a point on the midline to the second turning point after it, for example.")],
                       sub="sinusoidal", tags=["trig", "sinusoid", "period"],
                       why=f"One full cycle, for example from one high point to the next, has width {_pi(p)}.")
     if rng.random() < 0.5:
@@ -578,7 +580,7 @@ def pg_sinusoid(rng, d):
     inner = {Fraction(2): "2(x − c)", Fraction(1): "x − c", Fraction(1, 2): "(x − c)/2"}[B]
     return asknum(rng, fig, intro + f"It can be written as f(x) = {lead}({inner}){' ' + sg(D) if D else ''}, where c is the least positive number "
                                     f"for which this is true. What is c?", Pi(0, shift),
-                  [(Pi(0, Fraction(p * i, 4)), "c is the x-value of a high point of the graph: a cosine curve starts at its maximum.") for i in range(1, 7)
+                  [(Pi(0, Fraction(p * i, 4)), f"At x = {_pi(Fraction(p * i, 4))} the graph is {'at a high point too, but not at the first one' if (Fraction(p * i, 4) - shift) % p == 0 else 'at a low point' if (Fraction(p * i, 4) - shift) % p == Fraction(p) / 2 else 'on its midline'}. A cosine starts at a high point.") for i in range(1, 7)
                    if Fraction(p * i, 4) != shift],
                   sub="sinusoidal", tags=["trig", "sinusoid", "phase-shift"], est=120,
                   why=f"A cosine graph has a maximum where its angle is 0, so c is the x-value of a high point. The first high point with x > 0 "
@@ -685,8 +687,8 @@ def pg_model_fit(rng, d):
                 "sum": "Yes: the residuals add up to about 0" + tail(", which is all that a good linear model needs") + (", so the line fits" if rng.random() < 0.5 else ""),
                 "neg": "No: some of the residuals are negative, so the line sits too high" + tail(" for these data and should be lowered")}
         notes = {"yes": "Look again: the residuals at the two ends have one sign and those in the middle the other, a clear pattern.",
-                 "cup": "Check the signs of the residuals at the two ends and in the middle.",
-                 "cap": "Check the signs of the residuals at the two ends and in the middle.",
+                 "cup": "It is the other way around: these are negative at both ends and positive in the middle." if curved else "The signs change again and again from left to right. The ends and the middle do not differ.",
+                 "cap": "It is the other way around: these are positive at both ends and negative in the middle." if curved else "The signs change again and again from left to right. The ends and the middle do not differ.",
                  "sum": "Residuals of a least-squares line always add up to about 0; what matters is whether they show a pattern.",
                  "neg": "Any line of fit has points above it and below it, so some residuals are always negative."}
         right = ("cup" if flip > 0 else "cap") if curved else "yes"
@@ -715,8 +717,8 @@ def pg_model_fit(rng, d):
     if d == "easy":
         return asknum(rng, fig, intro + f"What is the residual for the data point at x = {x}?", r,
                       [(-r, "A residual is the actual value minus the predicted value, in that order."), (actual, "That is the actual value. Subtract the value the line predicts."),
-                       (pred, "That is the value the line predicts. Subtract it from the actual value."), (r + 1, "Read both heights from the grid."),
-                       *[(r + j, "Read both heights from the grid.") for j in (-1, 2, -2, 3, -3, -4)]],
+                       (pred, "That is the value the line predicts. Subtract it from the actual value."), (r + 1, f"The data point is at height {actual} and the line at height {pred}."),
+                       *[(r + j, f"The data point is at height {actual} and the line at height {pred}.") for j in (-1, 2, -2, 3, -3, -4)]],
                       sub="model_validation", tags=["models", "residuals"],
                       why=f"At x = {x} the data point is at height {actual} and the line is at height {pred}. Residual = actual − predicted = "
                           f"{actual} − {pred} = {n_(r)}.")
@@ -726,7 +728,7 @@ def pg_model_fit(rng, d):
     return ask(rng, fig, intro + f"For the data point at x = {x}, how does the value predicted by the line compare with the actual value?",
                say(r < 0, size),
                [(say(r > 0, size), "A point below the line means the line's prediction is too high: an overestimate. A point above it means an underestimate."),
-                (say(r < 0, other), "Read the two heights from the grid and subtract."), (say(r > 0, other), "Check the two heights, and which of them is greater.")],
+                (say(r < 0, other), f"The line is at height {pred} and the data point at height {actual}."), (say(r > 0, other), f"The line is at height {pred} and the data point at height {actual}, so the prediction is too {'high' if r < 0 else 'low'}.")],
                sub="model_validation", tags=["models", "residuals", "prediction"], est=100,
                why=f"At x = {x} the line predicts {pred} and the actual value is {actual}. The prediction is {size} too "
                    f"{'high' if r < 0 else 'low'}: the line {'over' if r < 0 else 'under'}estimates.")
@@ -763,7 +765,7 @@ def pg_semilog(rng, d):
     if d == "easy":
         x = rng.choice(on_grid)
         e = int(c + s * x)
-        wrong = [(_POWERS[j], "Find x on the horizontal axis, go up to the point, then read across to the vertical scale.") for j in range(5) if j != e]
+        wrong = [(_POWERS[j], next((f"That is the value of y at x = {t}." for t in on_grid if int(c + s * t) == j), f"The point at x = {x} is on another grid line, the one for {_POWERS[e]}.")) for j in range(5) if j != e]
         linear = round(10000 * (e / 4)) if e not in (0, 4) else None                 # reading the scale as if it were evenly spaced
         if linear:
             wrong.insert(1, (f"{linear:,}", "The scale is not evenly spaced: each grid line is ten times the one below it."))
@@ -832,8 +834,8 @@ def pg_tangent(rng, d):
         return asknum(rng, fig, intro + "What is the period of f?", Pi(0, p),
                       [(Pi(0, 2 * p), "The tangent function repeats once between each pair of neighboring asymptotes, not once every two."),
                        (Pi(0, p / 2), "That is the distance from a zero of the basic shape to the next asymptote: half a period."),
-                       (Pi(0, p / 4), "Measure from one asymptote to the next."), (Pi(0, 4 * p), "Measure from one asymptote to the next."),
-                       (Pi(0, p * Fraction(3, 2)), "Measure from one asymptote to the next.")],
+                       (Pi(0, p / 4), f"One period runs from the asymptote at x = −{_pi(p / 2)} to the one at x = {_pi(p / 2)}."), (Pi(0, 4 * p), f"One period runs from the asymptote at x = −{_pi(p / 2)} to the one at x = {_pi(p / 2)}."),
+                       (Pi(0, p * Fraction(3, 2)), "That is the width of the part of the graph shown.")],
                       sub="tangent_function", tags=["trig", "tangent", "period", "graph"],
                       why=f"Neighboring asymptotes are at x = −{_pi(p / 2)} and x = {_pi(p / 2)}, a distance of {_pi(p)} apart: one period.")
     if d == "medium":
