@@ -1362,7 +1362,7 @@ UNIT_5 = [
          ("The presidency and about half of the seats in the House", "The presidency is not on the ballot, and all House seats are.")],
         "House terms last two years and Senate terms six. Many states also elect their governors in midterm years."),
     one("5-9-midterm-loss", "medium", EL,
-        "In most midterm elections the president's party loses seats in Congress. Which explanation is most widely accepted?",
+        "In most midterm elections the president's party loses seats in Congress. Which of these explanations fits what is known about voters?",
         "Voters unhappy with the president turn out, while supporters stay home",
         [("The Constitution gives the other party extra seats in the middle of a term", "The Constitution does not mention parties."),
          ("Members of the president's party may not raise money in midterm years", "The same rules on money apply to both parties."),
@@ -1381,7 +1381,7 @@ UNIT_5 = [
         [("A seat where a member of the other party is seeking a sixth term", "A long-serving incumbent is hard to beat, even in an even district."),
          ("A seat where its own member is seeking a sixth term", "Its member already has the advantage, so extra money would do less."),
          ("A seat where a member of the other party won by a wide margin last time", "An incumbent with a wide margin is the hardest to defeat.")],
-        "Without an incumbent, neither side starts with name recognition or a ready list of donors. That is why open seats draw the most money and the strongest candidates."),
+        "Without an incumbent, neither side starts with a record in office, a well-known name and an easy path to donors. Open seats are usually the easiest to win from the other party."),
     # ---------------------------------------------------------------- 5.10 Modern campaigns
     one("5-10-consultants", "easy", EL,
         "A candidate for the Senate hires one firm to take polls, another to make videos and a third to plan where she should appear. This shows that modern campaigns",

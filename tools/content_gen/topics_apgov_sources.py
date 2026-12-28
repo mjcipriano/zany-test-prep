@@ -593,7 +593,7 @@ CASES = [
          ),
     trio("case-tinker-morse", "medium",
          text("Morse v. Frederick (2007)",
-              "In 2002 the Olympic torch passed a high school in Juneau, Alaska, and students were allowed to leave class to watch it from the street. As the television cameras came by, "
+              "In 2002 the Olympic torch passed a high school in Juneau, Alaska, while students stood across the street to watch. As the television cameras came by, "
               "Joseph Frederick held up a long banner with a slogan that seemed to praise smoking marijuana. The principal told him to take it down. He refused, and she suspended him. "
               "By 5 to 4 the Supreme Court ruled for the principal. The students were at an event supervised by the school, it said, and a school may stop a message that can "
               "reasonably be read as promoting illegal drugs.",
