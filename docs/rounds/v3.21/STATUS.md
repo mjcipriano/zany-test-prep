@@ -71,7 +71,7 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/csp` | AP Computer Science Principles | finished and merged; 159 pieces wait for a blind reader |
 | `v321/macro` | AP Macroeconomics | working: 275 reviews logged, 131 topics listed |
 | `v321/micro` | AP Microeconomics | working: 0 reviews logged, 131 topics listed |
-| `v321/gov` | AP Government | working: 401 reviews logged, 113 topics listed |
+| `v321/gov` | AP Government | finished and merged; 246 pieces wait for a blind reader |
 | `v321/psych` | AP Psychology | working: 496 reviews logged, 97 topics listed |
 | `v321/hug` | AP Human Geography | working: 0 reviews logged, 90 topics listed |
 | `v321/ush` | AP U.S. History | working: 309 reviews logged, 105 topics listed |
