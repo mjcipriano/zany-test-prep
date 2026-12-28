@@ -2187,7 +2187,7 @@ STRENGTH = [("HCl", "HF", "the H–Cl bond is weaker and more easily broken than
 ACID_SERIES = [(["HF", "HCl", "HBr", "HI"], "the bond to hydrogen gets longer and weaker as the halogen gets larger"),
                (["HClO", "HClO₂", "HClO₃", "HClO₄"], "each added oxygen pulls electron density from the O–H bond and spreads out the charge of the anion"),
                (["CH₃COOH", "CH₂ClCOOH", "CHCl₂COOH", "CCl₃COOH"], "each added chlorine pulls electron density from the O–H bond and stabilizes the anion"),
-               (["CH₂ICOOH", "CH₂BrCOOH", "CH₂ClCOOH", "CH₂FCOOH"], "a more electronegative halogen pulls more electron density from the O–H bond and stabilizes the anion better"),
+               (["CH₃COOH", "CH₂FCOOH", "CHF₂COOH", "CF₃COOH"], "each added fluorine pulls electron density from the O–H bond and stabilizes the anion"),
                (["H₂O", "H₂S", "H₂Se", "H₂Te"], "the bond to hydrogen gets longer and weaker as the other atom gets larger")]
 
 
