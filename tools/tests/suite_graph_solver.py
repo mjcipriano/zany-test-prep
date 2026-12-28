@@ -121,6 +121,35 @@ def _(q, p):
     return lambda o: kind(o) == want
 
 
+@solves("le_constraint")
+def _(q, p):
+    n = r"(\d[\d,]*)"
+    num = lambda v: int(v.replace(",", ""))
+    total = num(re.search(rf"exactly {n}", p).group(1))
+    if "Which equation models" in p:
+        a, b = (num(v) for v in re.findall(rf"(?:burns|takes|costs) {n}", p))
+        spots = [(F(total, a), F(0)), (F(0), F(total, b)), (F(1), F(0)), (F(3), F(2))]
+        def fits(o):
+            l, r = o.replace(",", "").split("=")
+            return all((ev(l, x=x, y=y) == ev(r)) == (a * x + b * y == total) for x, y in spots)
+        return fits
+    a, b, c = (num(v) for v in re.search(rf"{n}x \+ {n}y = {n}", p).groups())
+    assert c == total
+    xs, ys = re.search(r": x ([a-z ]+?) and y ([a-z ]+?)\.", p).groups()
+    if "how many" in p:
+        given, known = re.search(r"there were (\d+) ([a-z ]+),", p).groups()
+        return F(total - a * int(given), b) if known == xs else F(total - b * int(given), a)
+    if "best interpretation" in p:
+        thing = ys if re.search(r"interpretation of [\d,]+y", p) else xs
+        return lambda o: "together" in o and thing in o
+    if "What does this mean" in p:
+        (x, y), = pts(p.split("The point")[1])
+        assert a * x + b * y == total
+        return lambda o: o.startswith(f"With {x} {xs} and {y} {ys}, the total is {total:,} ")
+    more = int(re.search(r"x grows by (\d+)", p).group(1))
+    return lambda o: o == f"It must fall by {F(a * more, b)}."
+
+
 @solves("le_solution_count")
 def _(q, p):
     eq = next(l for l in p.split("\n") if "=" in l)

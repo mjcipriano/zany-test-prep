@@ -662,6 +662,8 @@ def ex_interpret(rng, d):
     """Read parameters of an exponential model: initial value, rate, meaning."""
     n0 = rng.choice([50, 80, 120, 150, 200, 250, 300, 400, 500, 600, 750, 800, 1000, 1200, 2000])
     pct = rng.choice([2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30])
+    if d == "medium" and pct < 10 and rng.random() < 0.6:       # a percent of one digit is always the shortest choice
+        pct = rng.choice([10, 12, 15, 20, 25, 30])
     up = rng.random() < 0.5
     f = (100 + pct) / 100 if up else (100 - pct) / 100
     ctx = rng.choice([("the number of fish in a lake", "years", "fish"), ("the value, in dollars, of a collectible", "years", "dollars"),

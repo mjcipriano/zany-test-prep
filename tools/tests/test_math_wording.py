@@ -78,8 +78,9 @@ class WordProblemTests(unittest.TestCase):
 class TwoColumnTests(unittest.TestCase):
     """da_two_series, from the printed table alone."""
     FITS = {"Daily ticket sales": {"Online", "At the door", "Matinee", "Evening", "Adult", "Student"},
-            "Monthly rainfall": {"By day", "By night", "Days 1–15", "Days 16 on"}, "Bike sales by store": {"New", "Used", "Online", "In store", "Adult", "Child"},
-            "Points scored": {"At home", "Away", "First half", "Second half"}, "Growth (cm)": {"June", "July", "Week 1", "Week 2", "Month 1", "Month 2"}}
+            "Books borrowed by month": {"Adults", "Children", "Fiction", "Nonfiction"}, "Bike sales by store": {"New", "Used", "Online", "In store", "Adult", "Child"},
+            "Points scored": {"At home", "Away", "First half", "Second half"},
+            "Cans collected by club": {"Soup", "Vegetables", "Fruit", "Beans", "Week 1", "Week 2"}}
 
     def test_every_answer(self):
         for options in (4, 5):
