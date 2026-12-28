@@ -517,7 +517,7 @@ def farm_size(rng, d):
     s1 = rng.choice([20, 25, 30, 40])
     s2 = s1 * n1 // n2 * rng.choice([95, 100, 100, 90]) // 100
     if d != "hard":
-        stim = table("Farms in one country", ["Year", "Farms (thousands)", "Average (ha)"], [[y1, n1, s1], [y2, n2, s2]])
+        stim = table("Farms in one country: number (thousands) and average size (hectares)", ["Year", "Farms", "Size"], [[y1, n1, s1], [y2, n2, s2]])
         if d == "easy":
             i = rng.randrange(2)
             n, s = ((n1, s1), (n2, s2))[i]
@@ -529,7 +529,7 @@ def farm_size(rng, d):
             n1, n2, s1, s2 = n2, n1, s2, s1
         if kind == "lost":
             n2, s2 = n1 * rng.choice([60, 65, 70]) // 100, s1 * rng.choice([80, 90, 100]) // 100
-        stim = table("Farms in one country", ["Year", "Farms (thousands)", "Average (ha)"], [[y1, n1, s1], [y2, n2, s2]])
+        stim = table("Farms in one country: number (thousands) and average size (hectares)", ["Year", "Farms", "Size"], [[y1, n1, s1], [y2, n2, s2]])
         t1, t2 = n1 * s1, n2 * s2
         say = {"merged": "Large commercial farms took over the land of small ones", "divided": "Large estates were broken up into many small farms", "lost": "A large part of the farmland passed out of farming",
                "opened": "Settlers cleared new land and doubled the area farmed", "steady": "The number of farms changed, but not their average size"}
@@ -548,7 +548,7 @@ def farm_size(rng, d):
     if any(v != int(v) for v in c):
         raise Degenerate
     c = [int(v) for v in c]
-    stim = table("Yearly costs of two wheat farms with the same machines", ["Farm", "Hectares", "Machines ($)", "Seed, per ha ($)"], [["Small", sizes[0], f"{fixed:,}", var], ["Large", sizes[1], f"{fixed:,}", var]])
+    stim = table("Yearly costs of two wheat farms: machines for the whole farm ($) and seed for each hectare ($)", ["Farm", "Hectares", "Machines", "Seed"], [["Small", sizes[0], f"{fixed:,}", var], ["Large", sizes[1], f"{fixed:,}", var]])
     diff = c[0] - c[1]
     return hug(rng, "Count the cost of machines and of seed. How much less does the large farm spend on each hectare than the small farm?", f"${diff:,}",
                [("$0", "Seed costs the same per hectare, but the cost of the machines is spread over more land on the large farm."), (f"${c[1]:,}", "That is the whole cost per hectare on the large farm."), (f"${c[0]:,}", "That is the whole cost per hectare on the small farm."), (f"${fixed // sizes[0]:,}", "That is the cost of the machines per hectare on the small farm."), (f"${fixed // sizes[1]:,}", "That is the cost of the machines per hectare on the large farm.")],

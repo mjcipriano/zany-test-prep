@@ -137,7 +137,7 @@ def rules(i):
     if m := re.search(r"land was farmed in (\d{4})", p):
         a, b = map(num, by[m[1]])
         return a * b / 1000
-    if i.caption == "Farms in one country":
+    if i.caption.startswith("Farms in one country"):
         (n1, s1), (n2, s2) = (map(num, r[1:]) for r in i.rows)
         if n2 * s2 < 0.75 * n1 * s1:
             return "A large part of the farmland passed out of farming"
@@ -217,7 +217,7 @@ def rules(i):
         rich = [r for r in i.rows if num(r[1]) > 30]
         return min(rich, key=lambda r: num(r[2]) + num(r[3]))[0]
     if m := re.search(r"Country A has (\w+) to sell and needs (\w+)\.", p):
-        return next(r[0] for r in i.rows if r[1].lower() == m[2] and r[2].lower() == m[1])
+        return "Country " + next(r[0] for r in i.rows if r[1].lower() == m[2] and r[2].lower() == m[1])
     if i.caption == "Hours of work needed to make one crate":
         x, y = (h.lower() for h in i.heads[1:])
         t = {r[0]: (num(r[1]), num(r[2])) for r in i.rows}

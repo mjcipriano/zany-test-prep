@@ -19,7 +19,7 @@ import unittest
 import yaml
 
 from tools.tests import helpers
-from content_gen import ap_data, free_response
+from content_gen import ap_data, exam_plans, free_response  # noqa: F401  (exam_plans loads before ap_exams)
 from content_gen.ap_exams import FIVE_CHOICES
 
 EXAMS = helpers.ROOT / "content" / "exams"

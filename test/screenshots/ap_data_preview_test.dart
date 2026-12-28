@@ -71,9 +71,9 @@ const _ids = {
   },
   'aphug': {
     'diffusion_table': 'aphug-hug-hug-culture-medium-d0001',
-    'scale_and_density': 'aphug-hug-hug-thinking-medium-d0001',
+    'scale_and_density': 'aphug-hug-hug-population-medium-d0001',
     'bid_rent': 'aphug-hug-hug-agriculture-medium-d0001',
-    'age_structure': 'aphug-hug-hug-population-medium-d0007',
+    'age_structure': 'aphug-hug-hug-population-medium-d0011',
     'development_table': 'aphug-hug-hug-development-medium-d0001',
   },
   'apphysics1': {
