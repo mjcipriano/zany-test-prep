@@ -1080,7 +1080,7 @@ def density_from_samples(rng, d):
                       [(other, f"That is the density of Material {'B' if which == 'A' else 'A'}."), (r3(1 / val), "Density is mass divided by volume, not volume divided by mass."), (val * top, "That is the mass of a 10 cm³ sample. Divide it by the volume."), (val * 2, "Read the mass and the volume at the same point of the line."), (val / 2, "Read the mass and the volume at the same point of the line.")],
                       f"Density is mass over volume, the slope of the line: at 10 cm³ the mass is {n_(val * top)} g, and {n_(val * top)} ÷ 10 = {n_(val)} g/cm³.", sub="density", stim=stim, est=65)
     if d == "medium":
-        (na, ra), (nb, rb) = rng.sample([("oil", 800), ("water", 1000), ("syrup", 1300), ("glycerin", 1200), ("alcohol", 800), ("salt water", 1100)], 2)
+        (na, ra), (nb, rb) = rng.sample([("alcohol", 800), ("cooking oil", 900), ("water", 1000), ("salt water", 1100), ("glycerin", 1200), ("syrup", 1300)], 2)
         if ra == rb:
             raise Degenerate
         va, vb = rng.sample([1, 2, 3, 4, 5, 6], 2)
@@ -1096,7 +1096,7 @@ def density_from_samples(rng, d):
         return amount(rng, f"A sealed box with a volume of {va + vb} m³ holds {va} m³ of a liquid of density {ra:,} kg/m³ and is filled up with a liquid of density {rb:,} kg/m³. The two do not mix. What is the total mass of the liquids?", ma + mb, "kg",
                       [(int((ra + rb) / 2 * (va + vb)), "The volumes are not equal, so the mean of the densities does not count."), (vb * ra + va * rb, "The volumes are switched: each density goes with its own volume."), (ma, "The second liquid has mass as well."), ((ra + rb) * (va + vb), "Each liquid fills only its own part of the box.")],
                       f"The second liquid fills {vb} m³. The mass is {va}({ra:,}) + {vb}({rb:,}) = {ma + mb:,} kg.", sub="density", est=85)
-    name, rho = rng.choice([("aluminum", 2.7), ("steel", 8), ("brass", 8.5), ("glass", 2.5)])
+    name, rho = rng.choice([("aluminum", 2.7), ("steel", 7.8), ("brass", 8.6), ("glass", 2.5)])
     solid = rng.choice([20, 40, 50, 60, 80, 100, 200])
     hollow = rng.choice([10, 20, 30, 40, 50, 60, 100])
     mass, V = rho * solid, solid + hollow
@@ -1105,7 +1105,7 @@ def density_from_samples(rng, d):
     floats = mass < V
     if rng.random() < 0.6:
         return amount(rng, f"A closed, hollow {name} ball has a volume of {V} cm³ and a mass of {n_(mass)} g. The density of {name} is {rho} g/cm³. What is the volume of the empty space inside? Ignore the mass of the air.", hollow, "cm³",
-                      [(solid, f"That is the volume of the {name} itself."), (V, "That is the volume of the whole ball."), (r3(abs(V - mass)), "Divide the mass by the density first; a mass and a volume cannot be subtracted."), (r3(mass / V * 10), "That starts from the mean density of the ball. Find the volume of the metal first."), (V + solid, "The metal is a part of the volume of the ball, so subtract.")],
+                      [(solid, f"That is the volume of the {name} itself."), (V, "That is the volume of the whole ball."), (r3(abs(V - mass)), "Divide the mass by the density first; a mass and a volume cannot be subtracted."), (r3(mass / V * 10), f"That starts from the mean density of the ball. Find the volume of the {name} itself first."), (V + solid, f"The {name} is a part of the volume of the ball, so subtract.")],
                       f"The {name} takes up {n_(mass)} ÷ {rho} = {solid} cm³. The rest, {V} − {solid} = {hollow} cm³, is empty.", sub="density", est=100)
     dens = mass / V
     return ask(rng, f"A closed, hollow {name} ball has a volume of {V} cm³ and a mass of {n_(mass)} g. The density of {name} is {rho} g/cm³, and the density of water is 1 g/cm³. What happens when the ball is let go under water?",
