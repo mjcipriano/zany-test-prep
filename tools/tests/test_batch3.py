@@ -115,7 +115,8 @@ class ConceptWrongAnswerTests(unittest.TestCase):
             self.assertEqual(set(table), set(covered[prefix]), prefix)
             real = {d.lower().rstrip(".") for d in covered[prefix].values()}
             for term, options in table.items():
-                self.assertEqual(len(set(options)), 3, term)   # two, and a third from wrong_more
+                self.assertIn(len(options), (3, 4), term)      # two, a third from wrong_more, and a fourth for five choices
+                self.assertEqual(len(set(options)), len(options), term)
                 for option in options:
                     self.assertNotIn(option.lower().rstrip("."), real, f"{prefix}: {term} copies a real definition")
 
@@ -132,7 +133,7 @@ class ConceptWrongAnswerTests(unittest.TestCase):
 
 
 class NearMissTests(unittest.TestCase):
-    """Questions answered by a situation show three situations written for
+    """Questions answered by a situation show three situations (four with five choices) written for
     that term, so nothing is borrowed from another question."""
 
     def rows(self, prefix):
@@ -146,7 +147,8 @@ class NearMissTests(unittest.TestCase):
             used = collections.Counter(s for scenes in near.values() for s in scenes)
             for r in rows:
                 scenes = near[r[0]]
-                self.assertEqual(len(set(scenes)), 3, r[0])
+                self.assertIn(len(scenes), (3, 4), r[0])       # a fourth for five choices
+                self.assertEqual(len(set(scenes)), len(scenes), r[0])
                 for s in scenes:
                     self.assertNotIn(s, real, f"{prefix}: a near miss for {r[0]} is another term's example")
                     self.assertEqual(used[s], 1, f"{prefix}: near miss used for two terms: {s}")
