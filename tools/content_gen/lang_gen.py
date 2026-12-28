@@ -28,7 +28,8 @@ OVERLAPS = {
     "lang_fallacies": ("inductive reasoning ~ hasty generalization; ad hominem ~ red herring; "
                        "straw man ~ slippery slope"),
     "lang_devices": ("anaphora ~ parallelism, periodic sentence; parallelism ~ periodic sentence, antithesis; "
-                     "antithesis ~ juxtaposition; understatement ~ verbal irony; metaphor ~ allusion, imagery, hyperbole"),
+                     "antithesis ~ juxtaposition; understatement ~ verbal irony; hyperbole ~ verbal irony; "
+                     "metaphor ~ allusion, imagery, hyperbole"),
 }
 
 
@@ -97,23 +98,13 @@ imagery | language that appeals to the senses | A writer describes "the sour sme
 READING = {"sit": "lang_situation", "cla": "lang_claims", "rea": "lang_reasoning", "sty": "lang_style"}
 WRITING = {"aud": "lang_audience", "evi": "lang_evidence", "org": "lang_organization", "rev": "lang_revision"}
 
-_NOT = {
-    "sit": "The passage does not support that reading of the writer, the audience or the purpose.",
-    "cla": "The passage does not make that claim, or does not use the evidence that way.",
-    "rea": "That is not how the argument is put together.",
-    "sty": "That misreads the effect of the writer's choice.",
-    "aud": "That choice would not work as well for these readers.",
-    "evi": "That choice does not do what the question asks for the claim or its evidence.",
-    "org": "That choice would not help the draft's order or the links between its sentences.",
-    "rev": "That choice is less clear, exact or fitting than the best one.",
-}
 _SUB = {"sit": "rhetorical_situation", "cla": "claims_evidence", "rea": "reasoning_organization", "sty": "style",
         "aud": "rhetorical_situation", "evi": "claims_evidence", "org": "reasoning_organization", "rev": "style"}
 
 
 def _question(name, key, stim, prompt, right, wrong, why, est, set_id):
     def fn(rng, d):
-        return text(rng, prompt, right, [w if isinstance(w, tuple) else (w, _NOT[key]) for w in wrong], sub=_SUB[key], why=why, est=est,
+        return text(rng, prompt, right, list(wrong), sub=_SUB[key], why=why, est=est,
                     tags=["english_language", "reading" if key in READING else "writing",
                           *(["audience"] if key == "aud" else []), SET_TAG + set_id],
                     stim=stim, qtype="passage_reading")
