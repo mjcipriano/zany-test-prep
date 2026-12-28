@@ -289,7 +289,7 @@ LIT = {
             ["Thoughts of two or more characters, stated as fact: omniscient.",
              "One character's thoughts, others only guessed: third-person limited.",
              "Unreliable: the facts told do not fit the opinion offered.",
-             "Tone is the teller's attitude. Setting is place and time. Foil is a character, not a fact."]),
+             "Tone is the teller's attitude. Setting is place, time and society. Foil is a character, not a fact."]),
         screen(
             "Worked example: the coins in the pocket",
             "Two versions, written for this lesson. (a) “Mr. Crane thought the boy sullen. The boy was counting the coins he "

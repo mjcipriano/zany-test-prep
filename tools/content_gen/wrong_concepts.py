@@ -308,24 +308,24 @@ popular sovereignty :: the principle that a monarch's authority comes from God |
 social contract :: the idea that people keep all their natural freedoms and owe no obedience to any government they form | the idea that rulers receive their power by inheritance and that subjects owe them loyalty in return for order
 limited government :: the principle that government may do anything the Constitution does not specifically forbid | the principle that the national government has fewer powers than the governments of the states
 republicanism :: the principle that citizens vote directly on every law | the principle that power belongs to the states rather than the people
-participatory democracy :: a model of democracy in which citizens leave decisions to a few experts | a model of democracy in which organized groups bargain on citizens' behalf
-pluralist democracy :: a model of democracy in which citizens vote directly on most laws | a model of democracy in which one dominant group sets policy
-elite democracy :: a model of democracy in which all citizens take part directly in making most decisions | a model of democracy in which competing interest groups share influence so that none dominates
-Federalist No. 10 :: the essay arguing that each branch must have the means to resist the others | the essay arguing that a strong single executive is needed for good government
-Brutus No. 1 :: the essay arguing that a large republic would control the effects of faction | the Anti-Federalist essay arguing that the national government would be too weak to defend the states
-Federalist No. 51 :: the essay arguing that the judiciary is the weakest branch and needs life tenure | the essay arguing that a large republic makes it hard for any one faction to gain control
+participatory democracy :: a model of democracy in which citizens elect leaders and then leave every decision to them until the next election | a model of democracy in which every citizen is required by law to hold public office for a time
+pluralist democracy :: a model of democracy in which the majority's view becomes law and smaller groups have little say | a model of democracy in which many small parties share seats in proportion to their votes
+elite democracy :: a model of democracy in which only citizens who pass a test of knowledge are allowed by law to vote | a model of democracy in which the upper house is filled by families who inherit their seats
+Federalist No. 10 :: the essay arguing that a small republic controls the dangers of faction better than a large one | the essay arguing that a strong single executive is needed for good government
+Brutus No. 1 :: the Anti-Federalist essay arguing that a large republic is safe so long as a bill of rights is added | the Anti-Federalist essay arguing that the national government would be too weak to defend the states
+Federalist No. 51 :: the essay arguing that the judiciary is the weakest branch and needs life tenure | the essay arguing that the executive must be stronger than the legislature so that it can control the government
 Articles of Confederation :: the first national framework, which created a strong president and federal courts | the document that listed the colonies' grievances and declared their independence
-separation of powers :: the division of power between the national government and the governments of the fifty states | the rule that no person may serve in Congress or as president for more than a fixed number of terms
-checks and balances :: the assignment of lawmaking to Congress alone | the division of authority between nation and states
-federalism :: the division of the national government into three separate branches | the concentration of all governing power in one central government
+separation of powers :: the rule that each branch must approve the actions of the other two before they take effect | the rule that no person may serve in Congress or as president for more than a fixed number of terms
+checks and balances :: the rule that each branch must do its own work without any part in the work of the others | the requirement that both major parties be represented in every branch
+federalism :: the right of each state to ignore any national law that its legislature rejects | the concentration of all governing power in one central government
 enumerated powers :: powers that are not listed but are needed to carry out listed ones | powers that the Constitution denies to the national government
-reserved powers :: powers that the Constitution gives only to Congress | powers that belong to the president in wartime
+reserved powers :: powers that the national government holds back for use in an emergency | powers that belong to the president in wartime
 concurrent powers :: powers denied to both levels of government | powers that states hold but the nation lacks
 necessary and proper clause :: the clause that reserves to the states all powers not given to Congress | the clause that requires states to honor one another's laws and court rulings
-supremacy clause :: the clause that lets Congress make laws needed to carry out its powers | the clause that gives states the final say when laws conflict
+supremacy clause :: the clause that gives Congress the final say when it disagrees with the president or the courts | the clause that gives states the final say when laws conflict
 commerce clause :: the clause that gives Congress power to tax and to borrow money | the clause that bars states from making treaties with other nations
-categorical grant :: federal money given to states to spend as they choose, with no conditions | a federal loan that a state must repay with interest
-block grant :: federal money given to states for one narrow project, with strict rules | federal money paid directly to individual citizens
+categorical grant :: federal money paid to a state only in years when its own tax revenue falls | a federal loan that a state must repay with interest
+block grant :: federal money that a state receives only if it raises the same sum from its own taxes | federal money paid directly to individual citizens
 unfunded mandate :: a federal grant that states may accept or refuse without any penalty | a state law that the federal government must pay to carry out
 McCulloch v. Maryland :: the decision that established the Supreme Court's power to strike down acts of Congress | the decision that let states tax federal agencies operating within their borders
 United States v. Lopez :: the decision that expanded Congress's commerce power to cover any activity that might affect the economy | the decision that struck down a state law because it conflicted with a federal law regulating guns
@@ -336,15 +336,15 @@ conference committee :: a temporary committee of one chamber created to investig
 House Rules Committee :: the committee that writes all tax bills | the committee that investigates members accused of misconduct
 discharge petition :: a petition signed by voters to remove a member of Congress from office | a motion in the Senate to end debate and move to a vote
 pork-barrel legislation :: spending that is required by existing law, such as Social Security | a bill with unrelated amendments attached to help it pass
-logrolling :: delaying a bill by long debate | adding local projects to a bill
+logrolling :: changing one's vote on a bill after pressure from party leaders | attaching an unrelated amendment to a bill that is sure to pass
 trustee model :: the view that a representative should follow the party's leaders on every vote, whatever voters think | the view that a representative should act as constituents wish on some issues and use judgment on others
-delegate model :: the view that a representative should follow his or her own conscience | the view that a representative should vote with the president
+delegate model :: the view that a representative should vote as party leaders ask, so that the party keeps its promises | the view that a representative should support any president of the same party
 oversight :: presidential review of bills before they are signed into law | judicial review of whether a law is constitutional
 power of the purse :: the president's authority to refuse to spend money | the Treasury's authority to print currency
 Baker v. Carr :: the decision that federal courts may not hear disputes over how legislative districts are drawn, since they are political | the decision that states may set limits on the number of terms their members of Congress serve
 Shaw v. Reno :: the decision that legislative districts must be roughly equal in population | the decision that race may never be considered at all when districts are drawn
 veto :: the president's formal rejection of a bill, which Congress cannot override under any circumstances | the president's power to cancel individual spending items in a bill while signing the rest into law
-pocket veto :: the president's rejection of a bill by returning it to Congress with a list of objections | the president's approval of a bill by leaving it unsigned for ten days while Congress is in session
+pocket veto :: the president's rejection of one part of a bill while signing the rest into law | the president's approval of a bill by leaving it unsigned for ten days while Congress is in session
 executive order :: a presidential directive that must be approved by two-thirds of the Senate | a law passed by Congress that the president must carry out
 executive agreement :: a formal treaty that takes effect only after two-thirds of the Senate votes to ratify it | an agreement between the president and congressional leaders on the federal budget
 signing statement :: a president's written explanation of why a bill is being returned to Congress unsigned | a president's order directing agencies how to act, issued without any action by Congress
@@ -361,9 +361,9 @@ Federalist No. 78 :: the essay arguing that the executive must be a single perso
 stare decisis :: the practice of overturning rulings when the Court's membership changes | the power to refuse to hear a case
 precedent :: a law passed by Congress that overrides a court's ruling | a written argument submitted by someone not party to a case
 judicial activism :: the view that judges should interpret the Constitution only by its meaning when it was written | the view that judges should be chosen by election rather than by appointment
-judicial restraint :: the view that courts should strike down any law that judges consider unwise or outdated | the view that courts may not review acts of the president
-original jurisdiction :: the authority to review a lower court's ruling | the authority to interpret the Constitution's original meaning
-appellate jurisdiction :: the authority of a court to hold the first trial in a case | the authority of a court to advise Congress on bills
+judicial restraint :: the view that courts should set policy whenever the elected branches fail to act | the view that courts may not review acts of the president
+original jurisdiction :: the authority to hear only cases that involve the federal government or its officials | the authority to interpret the Constitution's original meaning
+appellate jurisdiction :: the authority of a court to hold a second trial, with a new jury, when the loser asks for one | the authority of a court to advise Congress on bills
 writ of certiorari :: an order requiring that a prisoner be brought before a judge | a brief filed by an outside group in support of one side
 life tenure :: the provision that judges serve one long fixed term | the provision that judges may be removed by the president
 majority opinion :: a statement by a judge who agrees with the outcome but for different reasons | a statement by judges who disagree with the outcome
@@ -384,40 +384,40 @@ equal protection clause :: the Fifth Amendment clause that requires the federal 
 due process clause :: the clause that guarantees a speedy and public trial by jury in criminal cases | the clause that bars government from punishing an act that was legal when committed
 Brown v. Board of Education :: the decision that upheld separate facilities so long as they were equal | the decision that ordered busing to integrate schools
 Civil Rights Act of 1964 :: the law that banned discrimination in the sale and rental of housing | the amendment that abolished poll taxes in federal elections
-Voting Rights Act of 1965 :: the law that banned discrimination in hotels, restaurants and hiring and cut federal funds to programs that discriminated | the constitutional amendment that barred the states from denying the right to vote on account of race or color
+Voting Rights Act of 1965 :: the law that moved control of all state and local elections to a single federal agency | the constitutional amendment that barred the states from denying the right to vote on account of race or color
 Title IX :: the section of the 1964 law that bans job discrimination on the basis of race and sex | the 1990 law that bans discrimination against people with disabilities
 Letter from Birmingham Jail :: the speech in which Martin Luther King Jr. described his dream of racial equality at the Lincoln Memorial | the document in which civil rights leaders urged patience and asked protesters to wait for the courts
 civil disobedience :: the use of violence to resist a government considered illegitimate | the refusal to vote in protest at the candidates on offer
 affirmative action :: policies that forbid any consideration of race or sex in hiring | laws that punish employers who discriminate
-de jure segregation :: separation that arises from private choices | separation that courts have ordered ended
-de facto segregation :: separation of groups that is written into law and enforced by the government | separation of groups that ended when the courts struck down segregation laws
+de jure segregation :: separation of groups that is found only in private clubs and businesses | separation of groups that courts have ordered ended
+de facto segregation :: separation of groups that a state law permits but does not require | separation of groups that ended when the courts struck down segregation laws
 Nineteenth Amendment :: the amendment that provided for the direct election of senators | the amendment that guaranteed equal pay for women
 political socialization :: the process by which parties choose their candidates | the movement of voters from one party to another
-liberal ideology :: the belief that government should leave the economy alone but enforce traditional values in personal life | the belief that government should own the major industries and plan the economy in place of private markets
-conservative ideology :: the belief that government should expand social programs and regulate business more closely | the belief that government should stay out of the economy and out of all questions of personal morality
-libertarian ideology :: the belief that government should regulate the economy closely but leave personal choices free | the belief that government should guide both the economy and personal conduct
+liberal ideology :: the belief that government should leave the economy alone but enforce traditional values in personal life | the belief that the government should own the major industries and plan the economy in place of private markets
+conservative ideology :: the belief that the president should have more power than Congress in both foreign and domestic policy | the belief that laws, taxes and customs should stay exactly as they are, whatever the voters in any state decide
+libertarian ideology :: the belief that the majority, acting through government, may decide both how people trade and how they live | the belief that government should be run by experts who stand apart from party politics
 Keynesian economics :: the view that government should balance its budget every year, even in a recession | the view that controlling the money supply is the key to a stable economy
-supply-side economics :: the view that government spending is the best cure for unemployment | the view that higher taxes on the wealthy speed economic growth
+supply-side economics :: the view that the central bank should create more money whenever output falls | the view that higher taxes on the wealthy speed economic growth
 fiscal policy :: the government's rules on what businesses may produce and sell | the government's agreements on tariffs with other countries
 monetary policy :: the regulation of banks' lending practices by state governments | the setting of the minimum wage and price controls by federal agencies
 random sample :: a sample made up of the people who choose to respond to a survey | a sample chosen to include only likely voters
 sampling error :: the mistake made when a poll's questions are worded in a way that pushes respondents toward an answer | the difference between what people tell pollsters they will do and what they actually do on election day
 tracking poll :: a poll taken once, just after an election | a poll designed to spread negative claims
 exit poll :: a survey of voters taken a week before an election | a survey of people who chose not to vote
-rational-choice voting :: voting for the same party in every election out of habit | voting on the basis of a candidate's personality
+rational-choice voting :: voting only after studying every candidate's record and qualifications in detail | voting on the basis of a candidate's personality
 retrospective voting :: voting on the basis of one's parents' party loyalty | voting on the basis of advice from interest groups
 prospective voting :: voting on the basis of which candidate leads in the polls | voting on the basis of one's long-standing party identification
-party-line voting :: voting for candidates of different parties on one ballot | voting only in presidential elections
+straight-ticket voting :: voting for candidates of different parties on one ballot | voting only in presidential elections
 political efficacy :: a citizen's knowledge of how government works | a citizen's loyalty to one political party
-voter turnout :: the share of citizens registered to vote | the number of votes the winner receives
+voter turnout :: the share of citizens registered to vote | the change in a party's share of the vote from one election to the next
 Fifteenth Amendment :: the amendment that gave women the right to vote | the amendment that abolished slavery
-Twenty-Sixth Amendment :: the amendment that banned poll taxes | the amendment that limited presidents to two terms
-Twenty-Fourth Amendment :: the amendment that lowered the voting age | the amendment that gave electoral votes to the District of Columbia
+Twenty-Sixth Amendment :: the amendment that gave the vote to everyone in the armed forces, whatever their age | the amendment that limited presidents to two terms
+Twenty-Fourth Amendment :: the amendment that banned literacy tests as a condition of voting | the amendment that gave electoral votes to the District of Columbia
 linkage institution :: an agency that carries out federal law | a court that settles disputes between states
 voter registration :: the requirement that citizens show identification at the polls | the requirement that citizens vote or pay a fine
 political party :: an organization that seeks to influence policy without running candidates | a committee that raises money for candidates
-closed primary :: a primary election in which any voter may take part | a general election between two parties' nominees
-open primary :: a primary election in which only voters registered with a party may take part in that party's contest | a single primary in which all candidates appear on one ballot and the top two advance, whatever their party
+closed primary :: a primary election held in private, with the results announced at the party's convention | a general election between two parties' nominees
+open primary :: a primary election in which any citizen may run, whether or not a party approves | a single primary in which all candidates appear on one ballot and the top two advance, whatever their party
 caucus :: a statewide election held by secret ballot | a convention at which a party adopts its platform
 Electoral College :: the body that counts the national popular vote | the group of party leaders who pick nominees
 winner-take-all :: the rule by which a state's electoral votes are divided in proportion to each candidate's share of the vote | the rule by which the candidate with the most votes nationwide wins the presidency
@@ -595,42 +595,42 @@ replication :: repeating the measurement on a single experimental unit many time
 """)
 
 WRONG["lang"] = concepts("""
-exigence :: the group of readers or listeners that a writer most hopes to persuade | the result that a writer hopes a piece of writing will bring about
-audience :: the people whom a text is about | the person or group who produces a text and stands behind it
-purpose :: the event or problem that first moved a writer to take up the subject | the main claim that the writer states and then supports with evidence
-context :: the attitude that a writer takes toward the subject and the audience | the reasons and evidence that a writer offers in support of a claim
-ethos :: an appeal based on the values and beliefs the audience already holds | an appeal that rests on facts, figures and the testimony of experts
-pathos :: an appeal to the speaker's good name | an appeal to what the audience can be shown by reasoning to be true
-logos :: an appeal to loyalty, fear or pride | an appeal based on the reputation and experience of the speaker
-concession :: a statement that the writer's own claim was wrong | an argument showing that an opposing point is mistaken or unsupported
-refutation :: an admission that part of an opposing argument is correct | a restatement of the writer's own claim in stronger and plainer terms
-counterargument :: evidence that the writer offers in support of the main claim | a second claim by the writer that goes further than the first one did
-qualifier :: a word that makes a claim more sweeping | a reason given to show that a claim applies in every possible case
-thesis :: the piece of evidence on which an argument most heavily depends | the opening sentence of an essay, whatever that sentence happens to say
-inductive reasoning :: reasoning from a general rule to one case | reasoning that compares two cases alike in some important respect
-deductive reasoning :: reasoning from a number of observed cases to a general rule | reasoning that assumes the truth of the conclusion it is meant to reach
-analogy :: a conclusion about a whole group that is drawn from a few of its members | a contrast showing that two things which seem alike are in fact different
-hasty generalization :: a conclusion that restates one of the argument's own premises | a claim that a single cause explains an event that in fact had many causes
-ad hominem :: an appeal to the authority of a well-known person in place of evidence | a weakened version of an opponent's argument that is easy to defeat
-straw man :: an attack on an opponent's character instead of the opponent's argument | an irrelevant point introduced to lead the audience away from the issue
-false dilemma :: a choice between two identical options | a claim that a first step must lead to a series of worse ones
-slippery slope :: a presentation of only two extreme outcomes as the available choices | a claim that an event was caused by whatever happened just before it
+exigence :: the limit on time or length under which a writer has to work | the difficulty that an audience has in following a text on an unfamiliar subject
+audience :: the people whom a text is about | the people who agreed with the writer before they had read a word
+purpose :: the subject that a text discusses | the good that a text turned out to do, whatever its writer had in mind when it was written
+context :: the subject of a text and the opinion that its writer holds of it | the books and other sources that a writer has consulted before beginning to write
+ethos :: an appeal to the customs of a place | an appeal to what has always been thought right or done in the past
+pathos :: an appeal to custom | an appeal that asks the audience to remember what has been said earlier in the speech
+logos :: an appeal made through a memorable phrase or slogan | an appeal to a sign or symbol that the audience will know at once
+concession :: a statement that the writer's whole argument was wrong | a promise to come back to an opposing point later in the essay
+refutation :: a refusal to discuss any opposing point | a restatement of the writer's own claim in stronger and plainer terms
+counterargument :: a mistake in reasoning that weakens the writer's own case | a second claim by the writer that goes further than the first one did
+qualifier :: a word that makes a claim sound more certain | a fact about writers that shows they are fit to speak on their subject
+thesis :: a question that an essay raises and leaves for its readers to answer | the opening sentence of an essay, whatever that sentence happens to say
+inductive reasoning :: reasoning that rules out every explanation except one | reasoning backward from a result to the single thing that must have caused it
+deductive reasoning :: reasoning that removes the weak points of an argument until only the strong ones are left | reasoning that offers the most likely explanation of a surprising fact
+analogy :: a brief and amusing story told before an argument begins | a contrast showing that two things which seem alike are in fact different
+hasty generalization :: a general statement that is true but is offered without support | a judgment announced before the other side has been allowed to speak
+ad hominem :: an argument addressed to one listener instead of to the whole audience | an appeal to the authority of a well-known person in place of evidence
+straw man :: an imaginary person whose story is told in support of a claim | an argument that a speaker makes and then withdraws because it is weak
+false dilemma :: a choice between two identical options | a decision that is made to look harder than it really is for the people who must make it
+slippery slope :: a gradual change in the meaning of a word during an argument | an argument that moves so fast that some of its steps are left out
 circular reasoning :: an argument that returns at its end to an image used at its beginning | an argument whose conclusion contradicts one of its own premises
-false cause :: a claim that two events are unrelated because they happened at different times | a conclusion about a whole group drawn from a few cases
+false cause :: a claim that two events are unrelated because they happened at different times | a claim that nobody can know why something happened
 bandwagon appeal :: an argument that something is true because an expert has said so | an argument that something is good because it is new and untried
-red herring :: a misleading version of an opponent's position that is easy to attack | a personal attack on an opponent used in place of a reply to the argument
+red herring :: a false statement that is repeated until people come to believe it | an early hint of a conclusion that will be stated only at the end
 anaphora :: the repetition of a word or phrase at the end of successive clauses or sentences | the repetition of the same consonant sound at the start of nearby words
-parallelism :: the repetition of the same opening word in a series of sentences | the placement of two contrasting images next to each other in a passage
+parallelism :: the use of sentences of about the same length throughout a paragraph | the telling of two stories in turn so that each throws light on the other
 antithesis :: similar ideas set in a balanced structure | a statement that seems to contradict itself but proves to be true
-juxtaposition :: the comparison of two things by speaking of one as if it were the other | the placement of similar things side by side so that they blur together
-rhetorical question :: a question that a writer answers at once | a question addressed to an opponent who is expected to reply
-understatement :: a statement that means the opposite of what its words appear to say | the deliberate presentation of something as larger than it is
-hyperbole :: a description of something as less than it is | a comparison of two unlike things that uses the word "like" or "as"
-verbal irony :: a statement that describes something as much greater than it is | an outcome that is the reverse of what the audience was led to expect
-metaphor :: a comparison of two unlike things that uses the word "like" or "as" | a brief reference to a person or event that the reader is expected to know
-allusion :: a direct quotation with its source named | a comparison that speaks of one thing as though it were another
-periodic sentence :: a sentence that states its main clause first | a sentence that repeats its opening phrase at the start of each clause
-imagery :: abstract and general language | language that compares two things without using "like" or "as"
+juxtaposition :: the separation of two related ideas by a long interruption | the placement of similar things together so that they blur into one
+rhetorical question :: a question that a writer raises and then answers at once | a question addressed to an opponent who is expected to reply
+understatement :: a statement that leaves out its main point by mistake | a bare statement of the facts that offers no opinion about them
+hyperbole :: a false statement that the audience is meant to believe | a comparison that is carried on through the whole of a passage
+verbal irony :: a statement that means more to the audience than the speaker knows | an outcome that is the reverse of what the audience was led to expect
+metaphor :: a comparison of two unlike things that uses the word "like" or "as" | the use of a word whose sound imitates the thing that it names
+allusion :: a direct quotation with its source named | a false impression that a writer creates in order to mislead the audience
+periodic sentence :: a sentence that states its main clause first | a sentence that breaks off before its thought has been completed
+imagery :: language that names ideas and feelings without describing them | the photographs and drawings that are printed beside a text
 """)
 
 WRONG["env"] = concepts("""
@@ -1114,7 +1114,7 @@ append :: the adding of a value at the beginning of an ordered collection | the 
 insert :: the replacing of the value at a chosen position in an ordered collection with a new one, leaving the length unchanged | the swapping of two values in an ordered collection
 procedure :: a single instruction that stores a value under a name | a value that a block of code hands back to the line that asked for it
 parameter :: a value that the calling code supplies to a procedure at the moment the procedure is called | the result that a procedure sends back
-argument :: a name in a procedure's definition that stands for a value to be supplied later | a disagreement between two parts of a program
+argument :: a name in a procedure's definition that stands for a value to be supplied later | the value that a procedure hands back to the code that called it
 return value :: a value passed into a procedure when it is called | the line of code to which a program goes back after a loop
 procedural abstraction :: the rewriting of a procedure's instructions in full at every place in a program where they are needed | the removal of unused procedures
 library :: a collection of data files, such as images and sounds, that a program reads while it runs | a document that explains how a program works
@@ -1122,14 +1122,14 @@ algorithm :: a programming language used to write instructions for a computer | 
 simulation :: a program that controls a real machine directly | a test of a program with every input that a user could possibly give it
 random number generator :: a procedure that returns the same value each time it is called | a procedure that sorts numbers into order
 linear search :: a method that sorts a collection by repeatedly swapping neighboring items that are out of order | a method that looks only at the first and the last item of a collection
-binary search :: a method that checks each item of a collection in order from the first to the last until the target turns up | a search of base-2 numbers
+binary search :: a method that checks each item of a collection in order from the first to the last until the target turns up | a method that checks the first and last items of a collection, then the next two inward, and so on
 efficiency :: a measure of how often a method gives the correct answer when it is tested | a measure of how many lines of code a program has
 reasonable time :: a running time that doubles, or worse, each time one more item is added to the input | a running time of less than one second
 unreasonable time :: a running time that grows in direct proportion to the size of the input | a running time of more than one minute
 heuristic :: an approach that is guaranteed to find the best possible solution, however long the search takes | a proof that a problem cannot be solved
 optimization problem :: a problem of rewriting a working program so that it uses less memory and time | a problem that no method can solve for every input
 decision problem :: a problem of finding the best of many possible solutions | a problem for which every method runs too slowly
-undecidable problem :: a problem that can be solved, but only by a method that takes far too long to be practical | a problem with two answers
+undecidable problem :: a problem that can be solved, but only by a method that takes far too long to be practical | a yes-or-no problem for which nobody has yet written a program
 computer network :: a single computer with more than one processor | the collection of linked pages and files that web browsers request and display
 packet :: the complete message that a sender wants to deliver, sent whole along a single fixed path | the path that data follows to its destination
 routing :: the process of breaking a message into small pieces | the process of checking that data arrived without errors
@@ -1157,8 +1157,8 @@ plagiarism :: the reuse of another's work with full credit and permission | the 
 personally identifiable information :: data about a group of people from which no individual can be picked out | any data stored on a personal device
 cookie :: a program that hides on a computer in order to damage its files or steal information from them | a message asking a user to reveal a password
 encryption :: the shrinking of a file so that it takes less space | the checking of a user's identity with a password before any access is granted
-symmetric key encryption :: a method in which one key scrambles a message and a second, private key is needed to unscramble it | a method with no key
-public key encryption :: a method in which sender and receiver share one secret key that both scrambles and unscrambles a message, and must keep it from everyone else | a method anyone can undo
+symmetric key encryption :: a method in which one key scrambles a message and a second, private key is needed to unscramble it | a method in which a key is needed to scramble a message but not to unscramble it
+public key encryption :: a method in which sender and receiver share one secret key that both scrambles and unscrambles a message, and must keep it from everyone else | a method in which a message is scrambled with the receiver's private key and unscrambled with a key anyone may know
 certificate authority :: an organization that assigns numeric addresses and domain names to devices and sites on the Internet | a program that removes malware
 multifactor authentication :: the requirement of a long password that must be changed at least once a month | the use of one password for many accounts
 strong password :: a login secret that is short and easy to remember, such as a pet's name or a birth year | a password that is written down
@@ -1208,6 +1208,10 @@ hyperbole :: accidental error in a speaker's account | repeating a phrase for ef
 understatement :: leaving the most important event out of a story | presenting something exactly as it is, in plain words
 paradox :: a statement that is false and is meant to deceive the listener | a pair of opposite words set side by side, such as “cold fire”
 allusion :: a false belief that a character holds about another | a long quotation printed at the head of a chapter
+juxtaposition :: the use of a word in a place where it does not belong, for the sake of a joke or a surprise | the repeating of one sentence in two chapters
+antithesis :: the statement of a rule, followed at once by a list of the exceptions to it | the telling of two unrelated stories in one book
+motif :: the reason that a character has for acting as he or she does | the lesson that a story states in so many words at its end
+ambiguity :: a slip of grammar that leaves a sentence with no meaning at all | a character's habit of putting off every decision that he or she has to make
 verbal irony :: saying the same thing twice over, in different words, for the sake of emphasis | saying something false in the hope that it will be believed
 first-person narrator :: a storyteller who addresses the reader throughout as “you” | a storyteller who happens to be the first character to appear in the story
 omniscient narrator :: a storyteller inside the story who reports only what he or she sees | a storyteller who reports speech and action but no one's thoughts
@@ -1218,6 +1222,10 @@ antagonist :: the character who is punished or dies at a story's end | the chara
 foil :: a character who defeats another's plans by cunning and trickery | a character who closely resembles another and comes to share the same fate
 flashback :: a scene that leaps ahead to show what happens later | a summary of the plot given at the start of a chapter
 foreshadowing :: a reminder of what happened earlier in the story | a full account of the ending, given at the start
+in medias res :: the breaking off of a story before its main question has been settled | the telling of a story from its last event back to its first
+conflict :: the scene in which the events of a story reach their highest and most exciting point | a mistake in a plot that its author has overlooked
+stream of consciousness :: a speech in which a character explains his or her beliefs to other people, point by point | a story told in letters
+narrative distance :: the length of time that a story covers, from its first event to its last | the coldness between two characters who have quarreled
 epiphany :: a character's long-delayed punishment | a character's first entrance in a story
 setting :: the order in which a story's events are told | the main problem that a story's characters face
 tone :: the feeling that a reader is left with on finishing a work | the pitch of an actor's voice in speaking a given line

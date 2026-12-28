@@ -1,4 +1,4 @@
-"""AP English Language, the exam-length sets (lang_texts, lang_reading2, lang_writing2, lang_sets).
+"""AP English Language, the exam-length sets (lang_texts, lang_reading2, lang_writing2, lang_sets, topics_aplang).
 
 Guards the rules in docs/question-rules.md for the sets added in v3.20: real texts in the
 United States public domain, extracted and never retyped; passages and drafts of the
@@ -19,15 +19,17 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from content_gen import concept_gen, lang_gen, lang_reading, lang_sets, lang_texts, lang_writing  # noqa: E402
-from content_gen import lit_texts, lit_texts2  # noqa: E402
+from content_gen import lit_texts, lit_texts2, topics, topics_aplang  # noqa: E402
 from content_gen.lang_reading2 import SETS2, shown  # noqa: E402
 from content_gen.lang_writing2 import DRAFTS2, SHORT_AUD  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-# sha256 over the ten extracted texts (sorted key, NUL, text, NUL): change it only after running
+# sha256 over the extracted texts (sorted key, NUL, text, NUL): change it only after running
 # tools/dev/extract_lang_texts.py again
-TEN_TEXTS = "925f0636999e844d0a4d766eb6a25f7a9562c031752c555ae9329563b3ecbdbf"
+EXTRACTED = "39d3b811acf3a2e2eb1b96a506ad418bcd43d72d9d54e653e5137827f9c91349"
 LOW, HIGH = 0.18, 0.33
+SETS2 = SETS2 + topics_aplang.READINGS3            # v3.21: two passages and three drafts for skills with few questions
+DRAFTS2 = DRAFTS2 + topics_aplang.DRAFTS3
 
 
 def _flat(s):
@@ -63,6 +65,7 @@ def _runs(text, n=12):
 
 READING_QS = [q for s in SETS2 for q in s["questions"]]
 WRITING_QS = [q for d in DRAFTS2 for q in d["questions"]] + [q for qs in SHORT_AUD.values() for q in qs]
+BUILT = lang_sets.build_sets() + topics.build_sets("aplang")
 SHORT = {stim["title"].split(" · ")[0]: stim["text"] for _, stim, _ in lang_writing.WRITE}
 
 
@@ -71,8 +74,8 @@ class TextTests(unittest.TestCase):
         h = hashlib.sha256()
         for key in sorted(lang_texts.TEXTS):
             h.update(key.encode() + b"\0" + lang_texts.TEXTS[key].encode() + b"\0")
-        self.assertEqual(len(lang_texts.TEXTS), 10)
-        self.assertEqual(h.hexdigest(), TEN_TEXTS)
+        self.assertEqual(len(lang_texts.TEXTS), 11)
+        self.assertEqual(h.hexdigest(), EXTRACTED)
 
     def test_every_text_has_its_publication_and_source_recorded(self):
         self.assertEqual(set(lang_texts.CREDITS), set(lang_texts.TEXTS))
@@ -81,7 +84,7 @@ class TextTests(unittest.TestCase):
             for field in ("author", "title", "published", "checked", "source"):
                 self.assertTrue(str(credit[field]).strip(), (key, field))
             self.assertTrue(credit["checked"].startswith("https://"), key)
-            self.assertRegex(credit["source"], r"^https://github\.com/(GITenberg|standardebooks)/", key)
+            self.assertRegex(credit["source"], r"^https://(github\.com/(GITenberg|standardebooks)|www\.gutenberg\.org/cache/epub)/", key)
             self.assertLessEqual(credit["year"], lang_texts.PUBLIC_DOMAIN_THROUGH, key)
             self.assertIn(str(credit["year"]), credit["published"], key)
 
@@ -95,9 +98,9 @@ class TextTests(unittest.TestCase):
             self.assertIn(credit["author"], s["source"])
             self.assertEqual(s["era"], "earlier" if credit["year"] < 1900 else "later")
 
-    def test_the_two_written_for_this_app_say_so(self):
+    def test_the_three_written_for_this_app_say_so(self):
         own = [s for s in SETS2 if not s["key"]]
-        self.assertEqual(len(own), 2)
+        self.assertEqual(len(own), 3)
         for s in own:
             self.assertTrue(s["source"].endswith("written for this app"), s["title"])
             self.assertEqual(s["era"], "later")
@@ -113,7 +116,7 @@ class TextTests(unittest.TestCase):
 
     def test_the_writers_differ(self):
         authors = [c["author"] for c in lang_texts.CREDITS.values()]
-        self.assertEqual(len(set(authors)), 10)
+        self.assertEqual(len(set(authors)), 11)
 
     def test_passages_and_drafts_are_of_the_exam_s_length(self):
         for s in SETS2:
@@ -154,9 +157,9 @@ class TextTests(unittest.TestCase):
 
 class QuestionTests(unittest.TestCase):
     def test_sets_are_complete_and_the_tiers_are_even(self):
-        self.assertEqual(collections.Counter(s["tier"] for s in SETS2), {"easy": 4, "medium": 4, "hard": 4})
-        self.assertEqual(collections.Counter(d["tier"] for d in DRAFTS2), {"easy": 3, "medium": 3, "hard": 3})
-        self.assertEqual(collections.Counter(s["era"] for s in SETS2), {"earlier": 6, "later": 6})
+        self.assertEqual(collections.Counter(s["tier"] for s in SETS2), {"easy": 4, "medium": 5, "hard": 5})
+        self.assertEqual(collections.Counter(d["tier"] for d in DRAFTS2), {"easy": 4, "medium": 4, "hard": 4})
+        self.assertEqual(collections.Counter(s["era"] for s in SETS2), {"earlier": 7, "later": 7})
         self.assertEqual({len(s["questions"]) for s in SETS2}, {12})
         self.assertEqual({len(d["questions"]) for d in DRAFTS2}, {8})
         self.assertEqual(set(SHORT_AUD), set(SHORT))
@@ -246,8 +249,9 @@ class QuestionTests(unittest.TestCase):
 
 class CourseTests(unittest.TestCase):
     def test_sets_are_built_whole_in_the_order_of_the_text(self):
-        built = lang_sets.build_sets()
-        self.assertEqual(len(built), 21)
+        by_id = {s["id"]: s for s in BUILT}
+        self.assertEqual(len(by_id), 26)
+        built = [by_id[s["id"]] for s in SETS2 + DRAFTS2]
         letters = collections.Counter()
         for source, made in zip(SETS2 + DRAFTS2, built):
             self.assertEqual([body["prompt"] for _, body in made["questions"]], [q[1] for q in source["questions"]])
@@ -276,7 +280,7 @@ class CourseTests(unittest.TestCase):
         self.assertEqual(sum(r["count"] * r["size"] for r in module["sets"]), 45)
         reading = sum(r["count"] * r["size"] for r in module["sets"] if r["tag"].startswith("reading"))
         self.assertTrue(23 <= reading <= 25 and 20 <= 45 - reading <= 22)       # the exam's split
-        built = lang_sets.build_sets()
+        built = BUILT
         for tag in {r["tag"] for r in module["sets"]}:
             sets = [s for s in built if tag in s["questions"][0][1]["tags"]]
             asked = [r for r in module["sets"] if r["tag"] == tag]

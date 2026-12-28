@@ -202,7 +202,7 @@ IDEAS = [
 
     ("structure", "medium", "Walls Without Mortar",
      "The stone walls of Great Zimbabwe were fitted together without mortar. They were built between the eleventh and fifteenth centuries. Some "
-     "European visitors of the nineteenth century credited the Phoenicians or the Queen of Sheba. In 1929 the archaeologist Gertrude Caton-Thompson dug at the site and "
+     "European visitors of the nineteenth century credited the Phoenicians or the Queen of Sheba. In the late 1920s the archaeologist Gertrude Caton-Thompson dug at the site and "
      "concluded that its builders were African. Not everyone was pleased, and for years many settlers refused to accept her answer.",
      LAST,
      "It shows that good evidence did not settle the question for everybody.",
