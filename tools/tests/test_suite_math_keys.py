@@ -1,12 +1,13 @@
-"""Every key of the SAT suite's computed math types (math_gen, math_extra), worked out again from
-the question alone by ``suite_math_solver.py``, and no second right option. ``SUITE_MATH_DRAWS=300``
+"""Every key of the SAT suite's computed math types (math_gen, math_extra, suite_math), worked out again
+from the question alone by ``suite_math_solver.py`` and ``suite_graph_solver.py``, and no second right option. ``SUITE_MATH_DRAWS=300``
 runs more draws of each type and tier than CI does."""
 import os
 import random
 import unittest
 
 from tools.tests import helpers  # noqa: F401  (puts tools/ on the path)
-from content_gen import math_extra, math_gen, registry
+from content_gen import math_extra, math_gen, registry, suite_math
+from tools.tests import suite_graph_solver  # noqa: F401  (adds the solvers of suite_math)
 from tools.tests import suite_math_solver as solver
 
 DRAWS = int(os.environ.get("SUITE_MATH_DRAWS", 8))
@@ -17,7 +18,7 @@ AUDITED = {"ex_evaluate", "ex_rules", "fn_compose_transform", "le_both_sides", "
 
 class SuiteMathKeys(unittest.TestCase):
     def families(self):
-        for module in (math_gen, math_extra):
+        for module in (math_gen, math_extra, suite_math):
             for tiers in module.FAMILIES.values():
                 for tier, fns in tiers.items():
                     for fn in fns:

@@ -196,6 +196,13 @@ _MANY_VALUES = re.compile(r"which of the following|could|possible|a solution|sat
                           r"largest|smallest|greatest|least|\bor\b|except|true|between|range|interval", re.I)
 
 
+def _put(c, v):
+    """The term c·v with v put in for its letter: '3(5)', '−2(−4)', and for c = ±1 '5', '−(−4)'."""
+    if abs(c) != 1:
+        return f"{_m(c)}({_m(v)})"
+    return _m(v) if c == 1 else f"−{_br(v)}"
+
+
 def _too_far(below):
     """The note on a wrong number that no particular mistake leads to."""
     return f"This is too {'small' if below else 'large'}. Compare your steps with the explanation to see where the difference comes in."
@@ -741,7 +748,7 @@ def le_intercepts(rng, d):
         expl = (f"Set {other} = 0: {_t(coef, which)} = {_m(c)}, so {which} = "
                 f"{_m(c)}/{_br(coef)} = {_m(val)}.")
         ds = [(Fraction(c, bb if which == "x" else a), f"That is the {other}-intercept."),
-              (-val, f"The sign is wrong: {_t(coef, f'({_m(-val)})')} = {_m(-c)}, not {_m(c)}."),
+              (-val, f"The sign is wrong: {_t(coef, f'({_m(-val)})')} = {_m(-c)}, not {_m(c)}." if abs(coef) != 1 else f"The sign is wrong: the equation gives {which} = {_m(val)} here."),
               (c, f"Divide {_m(c)} by the coefficient of {which}."),
               (Fraction(coef, c) if c else val + 1, "This inverts the division.")]
     else:
@@ -1030,7 +1037,7 @@ def li_extreme_integer(rng, d):
         expl = (f"Subtract {b}: {_m(-a)}x {sym} {_m(c - b)}. Dividing by {_m(-a)} flips the "
                 f"sign: x {flipped} {x}. The {word} integer is {val}.")
         ds = [(x + 1 if word == "greatest" else x - 1, "This value does not satisfy the inequality."),
-              (-x, f"The sign is wrong: with x = {-x} the left side is {a * x + b}, not {_m(c)}."),
+              (-x, f"The sign is wrong: with x = {_m(-x)} the left side is {a * x + b}, not {_m(c)}."),
               (val - 1 if word == "greatest" else val + 1, f"This works but is not the {word} such value."),
               (x if val != x else x + (1 if word == "least" else -1), "Check whether the endpoint is included.")]
     else:
@@ -1945,11 +1952,12 @@ def q_roots(rng, d):
         other = root1 + r2 - val if which != "sum" else root1
         expl = (f"Factor: ({_lin(a, -p)}){_factor(-r2)} = 0, so x = {num_str(root1)} or "
                 f"x = {_m(r2)}. Then {ask} is {num_str(val)}.")
-        ds = [(Fraction(a, p), f"{_lin(a, -p)} is 0 at x = {num_str(Fraction(p, a))}, not at x = {num_str(Fraction(a, p))}."),
+        ds = [(Fraction(a, p), f"{_lin(a, -p)} is 0 at x = {_m(Fraction(p, a))}, not at x = {_m(Fraction(a, p))}."),
               (other, "That is the other solution." if which != "sum" else "That is one of the solutions, not their sum."),
-              (-val, f"The sign is wrong: put {num_str(-val)} into the equation, and the left side is not 0."),
-              (Fraction(-b, a), "That is the sum of the two solutions, −b/a.") if which != "sum" else
-              (Fraction(p * r2, a), "That is the product of the solutions, c/a.")]
+              (-val, f"The sign is wrong: put {_m(-val)} into the equation, and the left side is not 0." if which != "sum" else
+               f"The sign is wrong: {_m(root1)} and {_m(r2)} add up to {_m(val)}."),
+              (Fraction(-b, a), "That is the sum of the two solutions.") if which != "sum" else
+              (Fraction(p * r2, a), "That is the product of the solutions.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="roots", explanation=expl,
                        tags=["quadratics", "factoring"], est=85, verify=f"val={num_str(val)}")
 
@@ -2554,7 +2562,7 @@ def poly_expand(rng, d):
     elif target == "const":
         val = const
         prompt = f"In the expansion of {expr}, what is the constant term?"
-        expl = f"The constant term is ({_m(b)})·({_m(e)}) = {_m(const)}."
+        expl = f"The constant term is {_m(b)}·{_br(e)} = {_m(const)}."
         ds = [(x1, "This is the coefficient of x, not the constant."),
               (x2, "This is the coefficient of x², not the constant."),
               (b + e, "Multiply the constants; don't add them."),
@@ -2563,8 +2571,8 @@ def poly_expand(rng, d):
         val = x1
         prompt = rng.choice([f"In the expansion of {expr}, what is the coefficient of x?",
                              f"If {expr} is written in the form px² + qx + r, what is the value of q?"])
-        expl = (f"Using FOIL, the x-terms are {_t(a, 'x')}·({_m(e)}) and ({_m(b)})·{_t(c, 'x')}, giving "
-                f"({_m(a * e)}) + ({_m(b * c)}) = {_m(x1)}.")
+        expl = (f"Two products contain x: {_t(a, 'x')}·{_br(e)} = {_t(a * e, 'x')} and {_m(b)}·{_t(c, 'x')} = {_t(b * c, 'x')}. "
+                f"The coefficient of x is {_m(a * e)} + {_br(b * c)} = {_m(x1)}.")
         ds = [(x2, "This is the coefficient of x², not x."),
               (const, "This is the constant term, not the x coefficient."),
               (a * e, "This includes only one of the two x-terms."),
@@ -2679,7 +2687,7 @@ def poly_evaluate(rng, d):
         prompt = f"What is the value of {p} when x = {_m(k)}?"
         expl = f"Substitute: {_plugged([a, b, c], k)} = {_joined(_m(a * k * k), _m(b * k), _m(c))} = {_m(val)}."
         ds = [(a * k + b * k + c, f"This uses {_br(k)} where the first term needs {_br(k)}² = {k * k}."),
-              (a * k * k - b * k + c, f"The x-term is {_plugged([b, 0], k)} = {_m(b * k)}, not {_m(-b * k)}."),
+              (a * k * k - b * k + c, f"The x-term is {_put(b, k)} = {_m(b * k)}, not {_m(-b * k)}."),
               (-a * k * k + b * k + c, f"({_m(k)})² is positive, {k * k}.") if k < 0 else
               ((a * k) ** 2 + b * k + c, f"Only x is squared, not {a}x."),
               (val - c, f"This leaves out the constant, {_m(c)}.")]
@@ -2708,7 +2716,7 @@ def poly_evaluate(rng, d):
         expl = (f"Since x {_pm(-r)} is a factor, p({_m(r)}) = 0. Substituting x = {_m(r)}: "
                 f"{_m(a * r ** 3)} {_pm(b * r * r)} {_pm(c * r)} + k = 0, so k = {_m(val)}.")
         ds = [(-val, "That is the sum of the other terms; k is its opposite, so that the total is 0."),
-              (-(a * r ** 3 + b * r * r - c * r), f"The x-term is {_plugged([c, 0], r)} = {_m(c * r)}, not {_m(-c * r)}."),
+              (-(a * r ** 3 + b * r * r - c * r), f"The x-term is {_put(c, r)} = {_m(c * r)}, not {_m(-c * r)}."),
               (-(a * (-r) ** 3 + b * r * r + c * (-r)), f"This puts in x = {_m(-r)}. The factor x {_pm(-r)} is 0 at x = {_m(r)}."),
               (-(a * r * r + b * r + c), "x³ means the cube of x, not the square.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="operations", explanation=expl,
@@ -5273,8 +5281,8 @@ def le_point_on_line(rng, d):
             prompt = f"Which of the following ordered pairs (x, y) is a solution to the equation {line}?"
             good = rng.choice(goods)
             correct = f"({_m(good[0])}, {_m(good[1])})"
-            ds = [(f"({_m(x)}, {_m(y)})", f"{_joined(_t(a, f'({_m(x)})'), _t(bb, f'({_m(y)})'))} = {_m(a * x + bb * y)}, not {_m(c)}.") for x, y in offs]
-            expl = f"Check {correct}: {_joined(_t(a, f'({_m(good[0])})'), _t(bb, f'({_m(good[1])})'))} = {_m(c)}."
+            ds = [(f"({_m(x)}, {_m(y)})", f"{_joined(_put(a, x), _put(bb, y))} = {_m(a * x + bb * y)}, not {_m(c)}.") for x, y in offs]
+            expl = f"Check {correct}: {_joined(_put(a, good[0]), _put(bb, good[1]))} = {_m(c)}."
         else:
             prompt = f"Which of the following ordered pairs (x, y) is NOT a solution to the equation {line}?"
             bad = offs[0]
@@ -5282,8 +5290,8 @@ def le_point_on_line(rng, d):
             picks = rng.sample(goods, min(4, len(goods)))
             if len(picks) < 3:
                 return le_point_on_line(rng, d)
-            ds = [(f"({_m(x)}, {_m(y)})", f"This pair satisfies the equation: {_joined(_t(a, f'({_m(x)})'), _t(bb, f'({_m(y)})'))} = {_m(c)}.") for x, y in picks]
-            expl = f"For {correct}: {_joined(_t(a, f'({_m(bad[0])})'), _t(bb, f'({_m(bad[1])})'))} = {_m(a * bad[0] + bb * bad[1])} ≠ {_m(c)}, so it is not a solution."
+            ds = [(f"({_m(x)}, {_m(y)})", f"This pair satisfies the equation: {_joined(_put(a, x), _put(bb, y))} = {_m(c)}.") for x, y in picks]
+            expl = f"For {correct}: {_joined(_put(a, bad[0]), _put(bb, bad[1]))} = {_m(a * bad[0] + bb * bad[1])} ≠ {_m(c)}, so it is not a solution."
         verify = f"line {a}x+({bb})y={c}"
     else:
         a, bb = rng.choice([v for v in range(2, 10)]), rng.choice([v for v in range(-9, 10) if v])
