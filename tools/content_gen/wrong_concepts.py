@@ -1208,6 +1208,10 @@ hyperbole :: accidental error in a speaker's account | repeating a phrase for ef
 understatement :: leaving the most important event out of a story | presenting something exactly as it is, in plain words
 paradox :: a statement that is false and is meant to deceive the listener | a pair of opposite words set side by side, such as “cold fire”
 allusion :: a false belief that a character holds about another | a long quotation printed at the head of a chapter
+juxtaposition :: the use of a word in a place where it does not belong, for the sake of a joke or a surprise | the repeating of one sentence in two chapters
+antithesis :: the statement of a rule, followed at once by a list of the exceptions to it | the telling of two unrelated stories in one book
+motif :: the reason that a character has for acting as he or she does | the lesson that a story states in so many words at its end
+ambiguity :: a slip of grammar that leaves a sentence with no meaning at all | a character's habit of putting off every decision that he or she has to make
 verbal irony :: saying the same thing twice over, in different words, for the sake of emphasis | saying something false in the hope that it will be believed
 first-person narrator :: a storyteller who addresses the reader throughout as “you” | a storyteller who happens to be the first character to appear in the story
 omniscient narrator :: a storyteller inside the story who reports only what he or she sees | a storyteller who reports speech and action but no one's thoughts
@@ -1218,6 +1222,10 @@ antagonist :: the character who is punished or dies at a story's end | the chara
 foil :: a character who defeats another's plans by cunning and trickery | a character who closely resembles another and comes to share the same fate
 flashback :: a scene that leaps ahead to show what happens later | a summary of the plot given at the start of a chapter
 foreshadowing :: a reminder of what happened earlier in the story | a full account of the ending, given at the start
+in medias res :: the breaking off of a story before its main question has been settled | the telling of a story from its last event back to its first
+conflict :: the scene in which the events of a story reach their highest and most exciting point | a mistake in a plot that its author has overlooked
+stream of consciousness :: a speech in which a character explains his or her beliefs to other people, point by point | a story told in letters
+narrative distance :: the length of time that a story covers, from its first event to its last | the coldness between two characters who have quarreled
 epiphany :: a character's long-delayed punishment | a character's first entrance in a story
 setting :: the order in which a story's events are told | the main problem that a story's characters face
 tone :: the feeling that a reader is left with on finishing a work | the pitch of an actor's voice in speaking a given line

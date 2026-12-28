@@ -19,6 +19,7 @@ from content_gen.lit_reading import KEYS, SETS  # noqa: E402
 from content_gen.lit_reading2 import SETS as MORE_SETS  # noqa: E402
 from content_gen.lit_gen import THIRD as LATEST_SETS  # noqa: E402
 from content_gen.lit_texts import TEXTS  # noqa: E402
+from content_gen import topics_aplit  # noqa: E402
 from content_gen.teaching_ap2 import TEACHING_AP2  # noqa: E402
 from tests import helpers  # noqa: E402
 
@@ -407,10 +408,10 @@ class LiteratureTests(unittest.TestCase):
     def test_sets_are_complete(self):
         for tier, kind, stim, questions in SETS:
             self.assertEqual(len(questions), 12, stim["title"])
-            self.assertEqual(collections.Counter(q[0] for q in questions), {k: 4 for k in KEYS[kind]})
+            self.assertEqual(collections.Counter(q[0][:2] for q in questions), {k: 4 for k in KEYS[kind]})
             self.assertEqual(len({q[1] for q in questions}), 12, stim["title"])
             for _, prompt, right, wrong, why in questions:
-                self.assertEqual(len({right, *wrong}), 4, prompt)
+                self.assertEqual(len({right, *(w for w, _ in wrong)}), 4, prompt)
                 self.assertTrue(why.strip(), prompt)
 
     def test_quotations_come_from_the_text(self):
@@ -423,9 +424,9 @@ class LiteratureTests(unittest.TestCase):
                         self.assertIn(part, body, f"{stim['title']}: {quoted}")
 
     def test_length_does_not_point_to_the_answer(self):
-        questions = [q for _, _, _, qs in SETS for q in qs]
-        longest = sum(len(q[2]) > max(map(len, q[3])) for q in questions) / len(questions)
-        shortest = sum(len(q[2]) < min(map(len, q[3])) for q in questions) / len(questions)
+        questions = [(len(q[2]), [len(w) for w, _ in q[3]]) for _, _, _, qs in SETS for q in qs]
+        longest = sum(right > max(wrong) for right, wrong in questions) / len(questions)
+        shortest = sum(right < min(wrong) for right, wrong in questions) / len(questions)
         self.assertLess(longest, 0.33)
         self.assertLess(shortest, 0.33)
 
@@ -437,9 +438,11 @@ class LiteratureTests(unittest.TestCase):
             self.assertEqual(len(tags), 1, q["question_id"])
             sets.update(tags)
         self.assertEqual(len(sets), 42 + len(LATEST_SETS))      # 18 texts in the lessons, the others in the bank
-        self.assertEqual(set(sets.values()), {12})
+        extra = topics_aplit.MORE                       # two more questions on each text of the first two lists
+        self.assertEqual(sets, {f"{lit_gen.SET_TAG}lit-{n}": 12 + len(extra.get(n, ())) for n in range(1, 43 + len(LATEST_SETS))})
         prompts = collections.Counter((q["stimulus"]["title"], q["prompt"]) for q in reading)
         written = [(stim["title"], q[1]) for _, _, stim, qs in list(SETS) + list(MORE_SETS) + list(LATEST_SETS) for q in qs]
+        written += [(lit_gen.SETS[n - 1][2]["title"], q[1]) for n, qs in extra.items() for q in qs]
         self.assertEqual(sorted(prompts), sorted(written))
         self.assertEqual(set(prompts.values()), {1})
         by_lesson = collections.defaultdict(list)
