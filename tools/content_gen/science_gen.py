@@ -2016,8 +2016,8 @@ def dr_count_above(rng, difficulty):
     distractors = _spread(rng, str(count), wrong)
     if distractors is None:
         return None
-    expl = (f"Compare each entry in the {col['header']} column with {thr_s}. {count} of the "
-            f"{n} {'is' if count == 1 else 'are'} {word}: {listed}.")
+    expl = (f"Compare each entry in the {col['header']} column with {thr_s}. {listed} {'is' if count == 1 else 'are'} "
+            f"{word}, so the count is {count}.")
     return _emit(rng, prompt, correct, distractors, subskill="consistent_statement",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=DR_TAGS + ["count"],
                  stimulus=table_stimulus(ds),
@@ -2694,11 +2694,11 @@ def _bucket(r):
         return "half"
     if 0.23 <= r <= 0.27:
         return "quarter"
-    if 1.05 <= r <= 1.85:
+    if 1.05 <= r <= 1.8:
         return "inc_lt2"
-    if 2.2 <= r <= 3.7:
+    if 2.25 <= r <= 3.6:
         return "inc_gt2"
-    if 0.55 <= r <= 0.95:
+    if 0.6 <= r <= 0.95:
         return "dec_lt_half"
     return None
 
@@ -2731,7 +2731,9 @@ def tr_doubling(rng, difficulty):
         f"{_vu(ds['xstrs'][j], xu)}, {col['desc']}:",
     ])
     correct = (_BUCKETS[b], f"Correct. {col['strs'][j]} ÷ {col['strs'][i]} ≈ {r:.2f}.")
-    others = [k for k in _BUCKETS if k != b]
+    # 0.503 is "approximately half" and also, to the letter, "more than half": the two are never offered together.
+    also = "inc_lt2" if 1 < r < 2 else "inc_gt2" if 2 < r < 4 else "dec_lt_half" if 0.5 < r < 1 else None
+    others = [k for k in _BUCKETS if k not in (b, also)]
     rng.shuffle(others)
     meaning = {"double": "2", "quad": "4", "half": "0.5", "quarter": "0.25", "inc_lt2": "between 1 and 2",
                "inc_gt2": "between 2 and 4", "dec_lt_half": "between 0.5 and 1"}
@@ -3515,7 +3517,15 @@ def ed_predict_between_conditions(rng, difficulty):
     scen, c = ds["scen"], ds["cond"]
     a, b = ds["cols"]
     n = len(ds["xs"])
-    i = rng.randrange(n)
+    def bounds(j):
+        return sorted([a["strs"][j], b["strs"][j]], key=float)
+    def apart(p, q, lo, hi):                                   # a range that shares part of the right one is right too
+        return float(q) <= float(lo) or float(p) >= float(hi)
+    rows = [i for i in range(n) if len(set(bounds(i))) == 2
+            and any(apart(*bounds(j), *bounds(i)) for j in range(n) if j != i)]
+    if not rows:
+        return None
+    i = rng.choice(rows)
     xu, yu = ds["xunit"], a["unit"]
     x = _vu(ds["xstrs"][i], xu)
     prompt = rng.choice([
@@ -3525,8 +3535,6 @@ def ed_predict_between_conditions(rng, difficulty):
         f"If a third experiment used {c['mid']} and all other conditions of Experiments 1 and 2, "
         f"{a['desc']} at {x} would most likely be:",
     ])
-    def bounds(j):
-        return sorted([a["strs"][j], b["strs"][j]], key=float)
     def between(p, q):
         return f"between {_vu(p, yu)} and {_vu(q, yu)}"
     lo_s, hi_s = bounds(i)
@@ -3534,11 +3542,13 @@ def ed_predict_between_conditions(rng, difficulty):
                f"Correct. At {x}, Experiment 1 gave {a['strs'][i]} and Experiment 2 gave {b['strs'][i]}; "
                f"an intermediate setting should give an intermediate result.")
     others = [(between(*bounds(j)), f"These are the results of the two experiments at {_vu(ds['xstrs'][j], xu)}, not at {x}.")
-              for j in range(n) if j != i]
-    j = i + 1 if i + 1 < n else i - 1
-    e1 = sorted([a["strs"][i], a["strs"][j]], key=float)
-    others += [(between(*e1), f"Both of these results come from Experiment 1, at {x} and at {_vu(ds['xstrs'][j], xu)}; "
-                              "the new setting lies between the two experiments.")] if len(set(e1)) == 2 else []
+              for j in range(n) if j != i and len(set(bounds(j))) == 2 and apart(*bounds(j), lo_s, hi_s)]
+    for col, name in ((a, "Experiment 1"), (b, "Experiment 2")):
+        for j in (i - 1, i + 1):
+            pair = sorted([col["strs"][i], col["strs"][j]], key=float) if 0 <= j < n else []
+            if len(set(pair)) == 2 and apart(*pair, lo_s, hi_s):
+                others.append((between(*pair), f"Both of these results come from {name}, at {x} and at "
+                                               f"{_vu(ds['xstrs'][j], xu)}; the new setting lies between the two experiments."))
     rng.shuffle(others)
     outside = [(f"below {_vu(lo_s, yu)}", f"At {x} both experiments gave at least {lo_s}; a setting between theirs should not fall below."),
                (f"above {_vu(hi_s, yu)}", f"At {x} neither experiment gave more than {hi_s}; a setting between theirs should not rise above.")]
@@ -3547,9 +3557,10 @@ def ed_predict_between_conditions(rng, difficulty):
         if text not in seen:
             seen.add(text)
             pool.append((text, note))
-    if len(pool) < 2:
+    if not pool:
         return None
-    distractors = pool[:2] + [rng.choice(outside)]
+    rng.shuffle(outside)
+    distractors = (pool[:2] + outside)[:3]
     expl = (f"The two experiments bracket the new setting, so the result at {x} should lie between "
             f"{lo_s} and {hi_s} {yu}.".replace(" .", "."))
     return _emit(rng, prompt, correct, distractors, subskill="predict_result",

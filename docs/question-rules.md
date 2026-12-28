@@ -520,6 +520,9 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   lengths, and more wrong ones than are needed, and let the length choose among them (`science_gen._by_length`).
 - **Two names for one thing are two right answers.** "The trial at 0 µg/mL" and "the trial with the greatest count" were the
   same trial wherever the treatment lowers the result.
+- **No wrong range may share part of the right one.** "Between 5.3 cm and 7.2 cm" is true whenever "between 5.3 cm and
+  6.2 cm" is. Ranges may touch at an end and no more. In the same way 0.503 is "approximately half" and also "more than
+  half": do not offer both.
 - **A number beside a label must fit the label.** Volumes under "0.10 M base" came from a base drawn at random; a turbine
   with 0.5 m blades gave more power than the wind holds. Work one row out by hand for every labeled condition.
 - **No ratio, percent change or "twice" of a temperature in °C or of a pH.** Their zero is not "none".

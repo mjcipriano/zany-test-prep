@@ -25,8 +25,8 @@ TEACHING_SCIENCE = {
                            "the next row)."),
         "screens": [
             {"title": "The data is the answer key",
-             "body": ("Science passages look intimidating, but data questions do not test "
-                      "memory. Each one points at a specific place in a table or figure. Skim "
+             "body": ("Science passages look intimidating, but data questions seldom test "
+                      "memory. Nearly every one points at a specific place in a table or figure. Skim "
                       "the setup for what was varied and what was measured, then go straight "
                       "to the questions and let them tell you where to look."),
              "key_points": ["Skim the setup: what changed, what was measured, in what units.",

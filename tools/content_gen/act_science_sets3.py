@@ -168,7 +168,8 @@ SETS3 = [
              "Cross 3 gave 58 red and 62 pink offspring, nearly equal numbers, so average 100% and 51%: about 75%."),
             ("experimental_design", "hypothesis_support",
              "The two copies of the gene in a pink-flowered plant are most likely:",
-             ["R and R.", "R and r.", "r and r.", "neither R nor r."], 1,
+             ["both R, the allele for red pigment.", "one R and one r.", "both r, the allele without pigment.",
+              "neither R nor r, but a third allele."], 1,
              ["Two copies of R would give a red flower.",
               "Correct. Pink plants arise from a red (RR) and a white (rr) parent, so they have one copy from each, and about half the pigment.",
               "Two copies of r would give a white flower, with almost no pigment.",
@@ -181,7 +182,7 @@ SETS3 = [
               "About half of the offspring were pink, not white.",
               "About three-quarters had some red pigment; only a quarter had none.",
               "Most of the offspring of Cross 2 were red or pink."],
-             "29 of 120 is close to one-fourth, so expect about one-fourth of 400."),
+             "29 of 120 is close to one-fourth. One-fourth of 400 is 100."),
             ("experimental_design", "hypothesis_support",
              "A student claimed that in a pink plant the red and the white have mixed for good, like two paints. Which result best "
              "shows that this claim is wrong?",

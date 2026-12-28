@@ -390,9 +390,10 @@ def target(p):
     return right
 
 
+# The ranges are read to the letter (0.503 is "more than half"), so that no option beside "approximately half" is true as well.
 RATIOS = {"approximately doubled": (1.9, 2.1), "approximately quadrupled": (3.8, 4.2), "approximately half": (0.48, 0.52),
-          "one-fourth": (0.23, 0.27), "increased, but to less than twice": (1.03, 1.89), "more than doubled": (2.11, 3.79),
-          "decreased, but to more than half": (0.53, 0.97)}
+          "one-fourth": (0.23, 0.27), "increased, but to less than twice": (1.0001, 1.9999), "more than doubled": (2.0001, 3.9999),
+          "decreased, but to more than half": (0.5001, 0.9999)}
 
 
 def doubling(p):
@@ -619,6 +620,21 @@ class ScienceSolverTests(unittest.TestCase):
                 right = SOLVERS[fn.__name__](p)
                 got = [o for o in p.options if right(o)]
                 self.assertEqual(got, [p.key], f"{fn.__name__} #{i}\n{p.prompt}\n{p.options}\n{p.xs} {p.strs}")
+
+    def test_no_wrong_range_shares_part_of_the_right_one(self):
+        """"Between 5.3 and 7.2" is true too when the answer is "between 5.3 and 6.2"."""
+        for tier, fn in families():
+            if fn.__name__ not in ("tr_interpolate_range", "tr_beyond_direction", "ed_predict_trial",
+                                   "ed_predict_between_conditions"):
+                continue
+            rng = random.Random(f"ranges/{fn.__name__}")
+            for i in range(DRAWS):
+                p = Page(fn(rng, tier))
+                lo, hi = bounds(p.key)
+                for o in p.options:
+                    if o != p.key:
+                        a, b = bounds(o)
+                        self.assertTrue(b <= lo or a >= hi, f"{fn.__name__} #{i}\n{p.prompt}\n{p.options}")
 
 
 if __name__ == "__main__":

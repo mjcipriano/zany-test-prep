@@ -77,7 +77,7 @@ Also: "twice as great" and percent changes are no longer asked of temperatures i
 | Titration curve | pH jumps at the equivalence point | worked out for a strong acid and base |
 | Airplane drag | induced drag falls with speed, parasitic drag rises | page, W: Drag (physics) |
 | Amylase | fastest near 37°C; iodine turns blue-black in starch | search (several laboratory guides) |
-| Aluminum, iron | 2.70 and 7.87 g/cm³ | page, W: Aluminium; iron: memory |
+| Aluminum, iron | 2.70 and 7.87 g/cm³ | page, W: Aluminium; W: Density (iron 7,870 kg/m³) |
 
 ## The viewpoint passages
 
