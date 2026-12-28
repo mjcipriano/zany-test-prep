@@ -5072,8 +5072,8 @@ VIEWPOINTS = [
             "Honeybees find their way home using the sun. A forager keeps track of the angle "
             "between its flight path and the sun, and it can read the pattern of polarized "
             "light in the sky even when the sun itself is hidden by clouds. Bees kept in the "
-            "dark for several hours and then released set off in a direction shifted by the "
-            "amount the sun has moved, showing that they steer by a remembered sun position. "
+            "dark for several hours and then released still set off in the right direction, "
+            "although the sun has moved, so they must know the time of day and allow for it. "
             "On fully overcast days with no polarized light, foragers often fail to return. "
             "Bees are also known to communicate the direction of food relative to the sun, "
             "which would be pointless unless the sun were their compass."),
@@ -5096,7 +5096,7 @@ VIEWPOINTS = [
                 0,
                 ["Correct. Scientist 1 says bees read the pattern of polarized light even when the sun is hidden.",
                  "Magnetite is part of Scientist 2's explanation.",
-                 "Scientist 1 says bees kept in the dark become misdirected, and overcast days cause failures.",
+                 "Scientist 1 says bees steer by the sun or the light of the sky, and often fail to return on overcast days.",
                  "This is Scientist 2's argument."],
                 "Polarized-light detection is central to Scientist 1's sun-compass view."),
             "common": (
@@ -5114,7 +5114,7 @@ VIEWPOINTS = [
             "evidence": (
                 "Suppose each of the following were discovered. Which one would most strengthen Scientist 2's position?",
                 ["Bees trained in a windowless room still orient correctly after the only lamp is moved.",
-                 "Bees released after hours in the dark fly off in a direction shifted by the sun's movement.",
+                 "Bees whose inner clock has been set three hours late fly off at the wrong angle to the sun.",
                  "Foragers frequently fail to return to the hive on days that are fully overcast.",
                  "Bees fly directly home whenever the polarization pattern of the sky is visible."],
                 0,
@@ -5145,7 +5145,7 @@ VIEWPOINTS = [
                 ["Correct. Sun and polarized light versus the magnetic field is the central dispute.",
                  "Both accept that bees navigate home successfully.",
                  "Scientist 1 does not dispute the presence of magnetite, only its importance.",
-                 "Both accept that the sun moves; Scientist 1 even uses this to explain misdirected bees."],
+                 "Both accept that the sun moves; Scientist 1 says that bees allow for it."],
                 "The disagreement is about the main cue, not about whether bees navigate or whether magnetite exists."),
             "assumption": (
                 "Both scientists assume that:",
@@ -5162,7 +5162,7 @@ VIEWPOINTS = [
             "weaken": (
                 "Which of the following findings, if true, would most weaken Scientist 1's viewpoint?",
                 ["Bees whose view of the sky is blocked by a cap return home as reliably as bees with a clear view.",
-                 "Bees held in the dark for several hours fly off in a direction shifted by the amount the sun has moved.",
+                 "Bees whose inner clock has been set three hours late fly off at the wrong angle to the sun.",
                  "Bees communicate the direction of food relative to the sun.",
                  "Bees often fail to return on days with no polarized light in the sky."],
                 0,
