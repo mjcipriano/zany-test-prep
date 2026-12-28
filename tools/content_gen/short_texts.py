@@ -342,13 +342,13 @@ COMPLETIONS = [
      "Remove the browsing and, if browsing was the cause, the willows grow."),
     ("hard", "Sponges Under the Ice",
      "Glass sponges on the Antarctic seafloor were thought to grow and multiply very slowly. Then an ice shelf "
-     "collapsed, sunlight reached water that had long been dark, and between two surveys made four years apart the "
-     "sponges there roughly tripled in number. The finding implies that the sponges' slow growth had been ______",
+     "collapsed. Sunlight reached water that had long been dark, the tiny algae on which seafloor life there depends "
+     "for food could grow, and between two surveys made four years apart the sponges roughly tripled in number. The finding implies that the sponges' slow growth had been ______",
      "a response to scarce food, not a fixed trait.",
      [("a fixed trait that no change in their surroundings could alter.", "The sponges grew quickly once conditions changed."),
       ("caused by too much light under the ice.", "The water under the ice shelf was dark."),
       ("a sign that the sponges were dying out.", "The sponges multiplied when conditions changed, which dying animals would not do.")],
-     "Fast growth after the change shows that conditions, not the animals' nature, had held them back."),
+     "Once food arrived, the sponges multiplied quickly, so it was conditions, not the animals' nature, that had held them back."),
     ("hard", "The Jar of Coins",
      "In a well-known classroom auction, students bid for a jar of coins whose total value none of them knows. In "
      "one series of such auctions the students' average estimate of the jar's value was well below the true value, "

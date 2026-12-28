@@ -856,7 +856,7 @@ GRAPHS = [
      [("beginners who had studied solved problems scored 70 percent, which was higher than the 60 percent scored by advanced students who had done the same.", "This is accurate, but it compares two groups that used one method, so it cannot show which method suits whom."),
       ("advanced students scored 80 percent after solving problems for themselves, the highest average score that either group earned by either of the two methods.", "This is accurate, but alone it might suggest that solving problems is best for everyone."),
       ("beginners and advanced students alike scored higher after studying problems that someone else had solved.", "Advanced students scored lower that way, 60 percent against 80.")],
-     "“Neither is best for all” needs one group that did better with each method."),
+     "The claim that neither method is best for all students needs one group that did better with each."),
     ("medium", "Plugged In, Doing Nothing",
      "Many devices go on drawing a little power when nobody is using them. Because they sit idle for most of the day, "
      "the little can add up. For some devices, engineer Bettina Szabo tells homeowners, a year of doing nothing costs "
