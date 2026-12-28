@@ -15,7 +15,7 @@ import math
 import statistics
 from fractions import Fraction as F
 
-from . import figures as fg
+from . import figures as fg, psat_math
 from .math_gen import (NAMES, _chances, _dec, _is, _lin, _low, _m, _numeric_mc, _pm, _put, _rounded, _table, _text_mc, _undo)
 from .util import bracket as _b, count as _count, factor as _factor, factors as _factors, joined as _joined, num_str, ordinal, plugged as _plugged, shifted as _sh, term as _t
 
@@ -275,6 +275,52 @@ def le_meaning(rng, d):
     why = {"coef": f"{each} is multiplied by x, so it is the amount for one x.", "const": f"{fixed} is added once, whatever x is.", "term": f"{each} for each x, times x, is the amount for all of them together.",
            "total": "The right side is the sum of the two parts.", "sol": f"{_undo(fixed)} on both sides: {each}x = {total - fixed}, so x = {n}."}[ask]
     return _mc(rng, f"{setup} What does {what} stand for?", right, wrong, "one_variable", f"{why} So {'it' if ask != 'sol' else 'the solution'} is {right}.", ["linear", "interpret"], est=75)
+
+
+# two things that use up a total: setup, one of each, many of each, what one of each uses, unit
+_USES = [("{name} exercises by running and by cycling and burned exactly {C} calories in one week", "one hour of running", "one hour of cycling", "hours of running", "hours of cycling", "burns {n} calories", "calories"),
+         ("A printer used exactly {C} grams of ink for posters and flyers", "one poster", "one flyer", "posters", "flyers", "takes {n} grams of ink", "grams"),
+         ("A school spent exactly {C} dollars on tablets and keyboards", "one tablet", "one keyboard", "tablets", "keyboards", "costs {n} dollars", "dollars"),
+         ("A farmer planted corn and beans on exactly {C} square meters", "one row of corn", "one row of beans", "rows of corn", "rows of beans", "takes {n} square meters", "square meters")]
+
+
+def le_constraint(rng, d):
+    """Ax + By = C in a context: the other value, the equation, what a term or the slope stands for."""
+    setup, one, two, ones, twos, uses, unit = rng.choice(_USES)
+    g = 1 if unit in ("grams", "square meters") else 50 if unit == "calories" else 10
+    a, b = rng.sample([2, 3, 4, 5, 6, 7, 8, 9], 2)
+    x, y = rng.randint(2, 9), rng.randint(2, 9)
+    A, B, C = a * g, b * g, g * (a * x + b * y)
+    if math.gcd(a, b) != 1 or len({A, B, x, y}) < 4 or (unit == "calories" and min(a, b) < 4):
+        raise _Again
+    story = f"{setup.format(name=rng.choice(NAMES), C=f'{C:,}')}: x {ones} and y {twos}."
+    lead = f"{story} The equation {A}x + {B}y = {C:,} models the situation."
+    if d == "easy":
+        swap = rng.random() < 0.5
+        known, want, kx, ky, own, other, given, val = (twos, ones, "y", "x", B, A, y, x) if swap else (ones, twos, "x", "y", A, B, x, y)
+        return _mc(rng, f"{lead} If there were {given} {known}, how many {want} were there?", val,
+                   [(F(C, other), f"This leaves out the {given} {known}."), (given, f"That is the number of {known}."), (C - own * given, f"That is what the {want} take together. Divide it by {other}."),
+                    (F(C - other * given, own), f"This puts {given} in place of {ky}. It belongs to {kx}.") if C > other * given else (F(C, own), f"That is the number of {known} if there were no {want}.")],
+                   "two_variable", f"Put {given} in place of {kx}: {own}·{given} = {own * given:,}. So {other}{ky} = {C:,} − {own * given:,} = {C - own * given:,}, and {ky} = {val}.", ["linear", "constraint"], est=80, fmt=_short)
+    if d == "medium":
+        each = f"{one[0].upper()}{one[1:]} {uses.format(n=A)}, and {two} {uses.format(n=B)}."
+        return _mc(rng, f"{story} {each} Which equation models the situation?", f"{A}x + {B}y = {C:,}",
+                   [(f"{B}x + {A}y = {C:,}", f"This multiplies x by {B}, but {B} belongs to the {twos}."), (f"{A + B}(x + y) = {C:,}", f"This counts {A + B} {unit} for every one of them."), (f"x + y = {C:,}", f"This adds up the numbers of {ones} and {twos}. {C:,} is the total of the {unit}."),
+                    (f"x/{A} + y/{B} = {C:,}", f"{A} {unit} for each of x {ones} make {A}x, not x/{A}.")],
+                   "two_variable", f"The {ones} take {A}x {unit} and the {twos} take {B}y {unit}. Together that is {C:,}.", ["linear", "constraint", "model"], est=80)
+    kind = rng.choice(["term", "pair", "trade"])
+    if kind == "term":
+        return _mc(rng, f"{lead} What is the best interpretation of {B}y?", f"the {unit} for all {twos} together",
+                   [(f"the {unit} for {two} alone", f"That is {B}."), (f"the number of all {twos}", "That is y."), (f"the {unit} for all {ones} together", f"That is {A}x.")],
+                   "two_variable", f"{two[0].upper()}{two[1:]} {uses.format(n=B)}, and y is the number of {twos}. The product is what all of them take together.", ["linear", "constraint", "interpret"], est=85)
+    if kind == "pair":
+        return _mc(rng, f"{lead} The point ({x}, {y}) lies on the graph of the equation in the xy-plane. What does this mean?", f"With {x} {ones} and {y} {twos}, the total is {C:,} {unit}.",
+                   [(f"With {y} {ones} and {x} {twos}, the total is {C:,} {unit}.", f"The first coordinate is x, the number of {ones}."), (f"With {x} {ones} and {y} {twos}, the total is {x + y} {unit}.", f"{x + y} is the number of {ones} and {twos}, not of {unit}."),
+                    (f"For every {x} {ones}, there are always {y} {twos}.", "That holds at this point. At other points of the line the numbers have another ratio.")],
+                   "two_variable", f"The coordinates of a point on the graph make the equation true: {A}·{x} + {B}·{y} = {A * x:,} + {B * y:,} = {C:,}.", ["linear", "constraint", "interpret"], est=90)
+    return _mc(rng, f"{lead} If x grows by {b}, how must y change so that the equation is still true?", f"It must fall by {a}.",
+               [(f"It must fall by {b}.", f"{b} more {ones} take {A * b:,} {unit}, but {b} fewer {twos} save {B * b:,}."), (f"It must grow by {a}.", "Then both terms would grow, and so would the total."), (f"It must fall by {a + b}.", f"{a + b} fewer {twos} save {B * (a + b):,} {unit}, but {b} more {ones} take only {A * b:,}.")],
+               "two_variable", f"{b} more in x adds {A}·{b} = {A * b:,} {unit}. For the same total, {B}y must fall by {A * b:,}, so y falls by {A * b:,}/{B} = {a}.", ["linear", "constraint", "slope"], est=105, kind="multi_step_math")
 
 
 def le_solution_count(rng, d):
@@ -1283,7 +1329,7 @@ def _all(*fns):
 
 
 FAMILIES = {
-    "linear_equations": _all(sg_line_context, sg_line_rule, sg_budget_line, le_meaning, le_solution_count),
+    "linear_equations": _all(sg_line_context, sg_line_rule, sg_budget_line, le_constraint, le_meaning, le_solution_count),
     "systems_of_equations": _all(sg_two_lines),
     "linear_inequalities": _all(sg_region, li_table),
     "quadratics": _all(sg_parabola, sg_height, sg_line_parabola, q_which_form),
@@ -1298,3 +1344,11 @@ FAMILIES = {
     "circles": _all(ci_moved),
     "trigonometry": _all(tr_unit_circle, tr_similar),
 }
+
+
+def families(exam_id: str, skill: str, tier: str) -> list:
+    """The types of one skill and tier; exam_plans.py leaves out what a test does not ask."""
+    fns = list(FAMILIES.get(skill, {}).get(tier, []))
+    if exam_id == "sat" and skill == "quadratics" and tier != "easy":
+        fns.append(psat_math.qs_solve)          # the PSATs have it from psat_math.EXTRA
+    return fns

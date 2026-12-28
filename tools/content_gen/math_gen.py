@@ -6267,6 +6267,8 @@ def da_two_series(rng, d):
         else:
             pct = _rounded(Fraction(100 * s1, s1 + s2))
             val = pct
+            if abs(pct - 50) < 4:              # 50% and the other column's share are among the wrong answers
+                return da_two_series(rng, d)
             prompt = f"{shows} Approximately what percent of the sum of all the values in the table is in the “{col1}” column?"
             expl = f"The “{col1}” column adds up to {s1}, and {s1}/({s1} + {s2}) × 100 {_is(Fraction(100 * s1, s1 + s2), 0)}%."
             ds = [(_rounded(Fraction(100 * s1, s2)), "Divide by the grand total, not by the other column."), (100 - pct, f"That is the share of the “{col2}” column."), (50, "That would need two columns with equal totals."), (s1, "That is the total of the column, not a percent.")]
