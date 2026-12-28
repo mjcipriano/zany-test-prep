@@ -164,7 +164,7 @@ TEACHING_ACT = {
          "For an arithmetic sequence, multiply the number of terms by the average of the first and the last. For a geometric "
          "sequence the sum of the first n terms is a₁(rⁿ − 1)/(r − 1). If r is between −1 and 1, even a sum without end has a "
          "value: a₁/(1 − r).",
-         ["1 + 2 + 3 + … + 40 = 40(1 + 40)/2 = 820.",
+         ["The whole numbers from 1 to 40 add up to 40(1 + 40)/2 = 820.",
           "1 + 2 + 4 + 8 + 16 = (2⁵ − 1)/(2 − 1) = 31.",
           "12 + 6 + 3 + … without end is 12/(1 − 1/2) = 24."])),
     "logarithms": _card(

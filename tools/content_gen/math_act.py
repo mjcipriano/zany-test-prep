@@ -278,7 +278,7 @@ def np_gcf_lcm(rng, d):
             (60 // l if 60 // l else None, "That is the number for the first minute only."),
             (val + 1, "The question counts the time after the start, so the start itself is left out."),
             (60 * minutes // (a + b), "Adding the two times does not give a time at which both happen.")],
-            f"The two are together every {l} seconds, the least common multiple of {a} and {b}. {minutes} minutes are {60 * minutes} seconds, and {60 * minutes} ÷ {l} = {_n(F(60 * minutes, l)) if (60 * minutes) % l == 0 else f'{val} with a remainder'}, so it happens {val} times.", sub=sub, tags=tags, est=100, qtype="multi_step_math")
+            f"The two are together every {l} seconds, the least common multiple of {a} and {b}. {minutes} minutes are {60 * minutes} seconds, and {f'{60 * minutes} ÷ {l} = {val}' if (60 * minutes) % l == 0 else f'{l} goes into {60 * minutes} {val} times, with some seconds left over'}. So it happens {val} times.", sub=sub, tags=tags, est=100, qtype="multi_step_math")
     x, y, z = sorted(rng.sample([6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 24, 25, 28, 30, 36, 40, 45], 3))
     val = math.lcm(x, y, z)
     _need(val <= 720, val != math.lcm(y, z), val != z)
@@ -1494,7 +1494,7 @@ def ap_polygon(rng, d):
         (ratio + 1, "That is the number of equal parts in 180°. The exterior angles add up to 360°."),
         (180 - out, "That is the measure of each interior angle."),
         (n + 2, f"360 ÷ {out} is the number of sides already. Do not add 2.")],
-        f"The two angles add up to 180°. If the exterior angle is e, then {_n(ratio)}e + e = 180 and e = {out}. The exterior angles add up to 360°, so there are 360 ÷ {out} = {n} sides.", sub="polygon_angles", tags=tags, est=95, qtype="multi_step_math")
+        f"The two angles add up to 180°. If the exterior angle measures x°, then {_n(ratio)}x + x = 180 and x = {out}. The exterior angles add up to 360°, so there are 360 ÷ {out} = {n} sides.", sub="polygon_angles", tags=tags, est=95, qtype="multi_step_math")
 
 
 ap_polygon.small_space = True
@@ -1815,7 +1815,7 @@ def sq_sum(rng, d):
         (F(n * (terms[0] + terms[-1]), 2), "Averaging the first and the last term works for an arithmetic sequence, not for a geometric one."),
         (sum(abs(t) for t in terms) if r < 0 else None, "Every other term is negative, so it is subtracted."),
         (n * terms[0] * r, "The terms are not all equal.")],
-        f"The common ratio is {_n(r)}, so the terms are {_and(_n(t) for t in terms)}. They add up to {_n(total)}. The formula {size} gives the same with a₁ = {_n(a1)} and r = {_n(r)}.", sub=sub, tags=[*tags, "geometric"], est=105, qtype="multi_step_math", signed=r < 0)
+        f"The common ratio is {_n(r)}. Use the formula {size} with a₁ = {_n(a1)} and r = {_n(r)}, or write the terms out: {_and(_n(t) for t in terms)}. They add up to {_n(total)}.", sub=sub, tags=[*tags, "geometric"], est=105, qtype="multi_step_math", signed=r < 0)
 
 
 _WORDS = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
@@ -2180,7 +2180,7 @@ def lg_convert(rng, d):
         lead = f"{b}{sup(e)} = {_n(x)}"
         prompt = rng.choice([f"Which of the following equations is equivalent to {lead}?", f"Which of the following is another way to write {lead}?"])
         return _texts(rng, prompt, log(b, x, e), [
-            (log(e, x, b), f"That says {e}{sup(b)} = {_n(x)}. The base of the power is the base of the logarithm."),
+            (log(e, x, b), f"That says that {e} to the power {b} is {_n(x)}. The base of the power, {b}, is the base of the logarithm."),
             (log(b, e, x), f"That says that {b} to the power {_n(x)} is {e}. The logarithm is equal to the exponent."),
             (log(x, b, e) if x <= 999 else None, f"That says that {_n(x)} to the power {e} is {b}. The base is {b}."),
             (log(x, e, b) if x <= 999 else None, f"That says that {_n(x)} to the power {b} is {e}. The base is {b}."),
