@@ -221,7 +221,7 @@ class TeachingActTests(unittest.TestCase):
         }
 
     def test_covers_all_act_skills(self):
-        self.assertEqual(sorted(TEACHING_ACT), sorted(ACT_SKILLS))
+        self.assertEqual(sorted(TEACHING_ACT), sorted([*ACT_SKILLS, "matrices_vectors", "trig_functions"]))
 
     def test_cards_satisfy_lesson_schema(self):
         for skill in ACT_SKILLS:

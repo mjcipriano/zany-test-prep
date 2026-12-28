@@ -1932,7 +1932,7 @@ def sq_which_term(rng, d):
             (F(aq - ap, k - 1), f"There are {k} steps from the {_ordinal(p)} term to the {_ordinal(q)}, not {k - 1}."),
             (-s, f"The terms {'rise' if s > 0 else 'fall'} from the {_ordinal(p)} to the {_ordinal(q)}, so the common difference is {'positive' if s > 0 else 'negative'}."),
             (F(aq, q) if aq % q == 0 else None, f"The first term does not have to be equal to the common difference."),
-            (s + 1, f"With that difference the terms would change by {k * (s + 1)} over {k} steps, not by {_m(aq - ap)}."), (s - 1, f"With that difference the terms would change by {_m(k * (s - 1))} over {k} steps, not by {_m(aq - ap)}.")],
+            (s + 1, f"With that difference the terms would change by {_m(k * (s + 1))} over {k} steps, not by {_m(aq - ap)}."), (s - 1, f"With that difference the terms would change by {_m(k * (s - 1))} over {k} steps, not by {_m(aq - ap)}.")],
             f"The change is {_gap(ap, aq)} = {_m(aq - ap)}, over {q} − {p} = {k} steps. Each step is {_m(aq - ap)} ÷ {k} = {_m(s)}.", sub=sub_, tags=tags, est=75, signed=True)
     kind = rng.randrange(3)
     if kind == 0:
@@ -2267,7 +2267,7 @@ def lg_properties(rng, d):
         if kind == "prod":
             _need((x, y) != (2, 5))
             val, lead = u + v, ask(x * y, f"{one} and {two}")
-            wrong = [(u * v, "The logarithm of a product is the sum of the logarithms, not their product."), (v - u, f"That is the logarithm of {y}/{x}."), ((u + v) / 2, "Add the two logarithms; do not average them."), (u + 2 * v, f"That is the logarithm of {x} · {y}² = {x * y * y}."), (2 * u + v, f"That is the logarithm of {x}² · {y} = {x * x * y}.")]
+            wrong = [(u * v, "The logarithm of a product is the sum of the logarithms, not their product."), (v - u, f"That is the logarithm of {y}/{x}."), ((u + v) / 2, "Add the two logarithms; do not average them."), (u + 2 * v, f"That is the logarithm of {x} · {y}² = {_n(x * y * y)}."), (2 * u + v, f"That is the logarithm of {x}² · {y} = {_n(x * x * y)}.")]
             why = f"{x * y} = {x} · {y}, so log({x * y}) = log({x}) + log({y}) ≈ {put(u)} + {put(v)} = {put(val)}."
         elif kind == "quot":
             val, lead = v - u, ask(f"{y}/{x}", f"{one} and {two}")
@@ -2288,7 +2288,7 @@ def lg_properties(rng, d):
             n = x * x * y
             _need(n <= 700)
             val, lead = 2 * u + v, ask(n, f"{one} and {two}")
-            wrong = [(u + v, f"That is the logarithm of {x} · {y} = {x * y}."), (u * u + v, f"The exponent 2 multiplies log({x}). The logarithm is not squared."), (u + 2 * v, f"That is the logarithm of {x} · {y}² = {x * y * y}."), (2 * u * v, "The logarithm of a product is a sum, not a product."), (2 * (u + v), f"That is the logarithm of ({x} · {y})² = {(x * y) ** 2}.")]
+            wrong = [(u + v, f"That is the logarithm of {x} · {y} = {x * y}."), (u * u + v, f"The exponent 2 multiplies log({x}). The logarithm is not squared."), (u + 2 * v, f"That is the logarithm of {x} · {y}² = {_n(x * y * y)}."), (2 * u * v, "The logarithm of a product is a sum, not a product."), (2 * (u + v), f"That is the logarithm of ({x} · {y})² = {_n((x * y) ** 2)}.")]
             why = f"{n} = {x}² · {y}, so log({n}) = 2 · log({x}) + log({y}) ≈ 2 · {put(u)} + {put(v)} = {put(val)}."
         rounded = [(round(float(t), 3), note) for t, note in wrong if t is not None and abs(t - val) > F(1, 20)]
         return _nums(rng, lead, float(val), rounded, why, sub=sub_, tags=tags, est=85, signed=kind == "quot")
@@ -2919,7 +2919,7 @@ def rn_irrational(rng, d):
         trap = [v for v in (a + 1, 2 * n, n + a, j * j, n - 1, n + 1, 2 * a, k * k * 4) if v in near and v > 1]
         _need(len(set(trap)) >= 3)
         return _nums(rng, f"For which of the following values of n is √{a} · √n a rational number?", n, [(v, f"√{a} · √{v} = √{a * v}, and {a * v} is not a square.") for v in dict.fromkeys(trap)],
-                     f"√{a} · √{n} = √{a * n} = {math.isqrt(a * n)}, a whole number. The product is rational only when {a} · n is a square.", sub=sub_, tags=tags, est=90, qtype="multi_step_math")
+                     f"√{a} · √{n} = √{_n(a * n)} = {math.isqrt(a * n)}, a whole number. The product is rational only when {a} · n is a square.", sub=sub_, tags=tags, est=90, qtype="multi_step_math")
     always = [("r + s", "Subtracting r from it"), ("rs", "Dividing it by r"), ("s − r", "Adding r to it"), ("s/r", "Multiplying it by r"), ("r/s", "Dividing r by it")]      # how s comes back
     never = [("s + t", "With s = √2 and t = −√2 this is 0."), ("st", "With s = √2 and t = √8 this is √16 = 4."), ("s²", "With s = √3 this is 3."), ("s/t", "With s = √8 and t = √2 this is √4 = 2."), ("s² + t²", "With s = √2 and t = √3 this is 5."), ("s − t", "With s = 1 + √2 and t = √2 this is 1."), ("r²", "The square of a rational number is always rational.")]
     must = rng.random() < 0.5

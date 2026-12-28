@@ -541,7 +541,7 @@ def mv_determinant(rng, d):
         p = rng.randint(2, 20)
         q = _nz(rng, -12, 20)
         _need(F(q) * a != F(p) * c)
-        ask = f"For what value of k does the system of equations {joined(term(a, 'x'), term(b, 'y'))} = {p} and {joined(term(c, 'x'), 'ky')} = {q} have no solution?"
+        ask = f"For what value of k does the system of equations {joined(term(a, 'x'), term(b, 'y'))} = {_n(p)} and {joined(term(c, 'x'), 'ky')} = {_n(q)} have no solution?"
         lead = "When the determinant of the coefficients is 0, the two lines have the same slope, and here they are not the same line, so they never meet."
     return _nums(rng, ask, k, [
         (-k, f"{m(a)}k is equal to {bracket(b)} · {bracket(c)}, not to its opposite."), (b * c, f"That is {m(a)}k. Divide by {m(a)}."), (F(a * c, b), f"The product {bracket(b)} · {bracket(c)} goes with {m(a)}k. That multiplies {m(a)} and {m(c)}."), (F(a * b, c), f"The product {bracket(b)} · {bracket(c)} goes with {m(a)}k. That multiplies {m(a)} and {m(b)}."),
