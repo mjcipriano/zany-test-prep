@@ -154,7 +154,7 @@ def answer(prompt, value, why, wrong=(), *, sub, tags=(), est=85, stim=None, als
     for v, note in wrong:
         v = F(v)
         if v not in right and v not in notes and note and not _GENERIC.search(note):
-            notes[v] = util.a_an(util.grouped(note, years))
+            notes[v] = util.a_an(util.grouped(tidy(note), years))
     body = util.spr(util.a_an(prompt), int(value) if F(value).denominator == 1 else float(value), subskill=sub,
                     explanation=util.a_an(why), accepted=accepted, est=est, stimulus=stim,
                     tags=[*(t for t in tags if t != "grid-in"), "grid-in", *(["several-answers"] if also else [])],

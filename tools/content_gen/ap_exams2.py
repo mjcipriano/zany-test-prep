@@ -29,11 +29,12 @@ CONCEPT_COURSES = [
      "also uses photographs and satellite images, and the College Board's sample questions have five choices, where these "
      "have four. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
-     ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"quotas": [{"tag": "data-question", "count": 18}]})],
-     "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first 37 ask you to define "
-     "concepts, recognize them in situations and recall landmark cases and documents; the last 18 use tables and "
-     "charts. The real exam also uses text excerpts and political cartoons. Free-response tasks are practiced "
-     "separately, from the home screen.\n", {}),
+     ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"sets": [{"tag": "document-set", "count": 3, "size": 3}], "quotas": [{"tag": "data-question", "count": 18}]})],
+     "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first nine come in three "
+     "sets, each on a text: an excerpt from a foundational document, or a Supreme Court case to compare with a required one. "
+     "The next 28 ask you to define concepts and apply them to situations; the last 18 use tables and charts. The real "
+     "exam also uses political cartoons, maps and infographics. Free-response tasks are practiced separately, from the "
+     "home screen.\n", {}),
     ("world_gen", "apworld", "AP World", "AP World History: Modern", "1200 to the present", 20261218,
      ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 18, "size": 3}]})],
      "This mirrors the multiple-choice part of the exam: 55 questions in 55 minutes. Fifty-four of them come "
