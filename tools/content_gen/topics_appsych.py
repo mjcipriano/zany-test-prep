@@ -221,7 +221,7 @@ RESEARCH = [
         [("The right to have their results kept private", "Nothing is said about who will see the results."), ("The right to be told the results of the study", "Being told the results is not what the warning affects."),
          ("The right to choose which group they will be in", "There is no such right. Groups are best formed by chance.")],
         "Participants must be free to stop without a penalty. Taking back money that they have earned pressures them to stay."),
-    one("same-study-again", "easy", _R, "A famous experiment found that people solve more puzzles in a tidy room. Three other laboratories follow the same steps with new participants, and none of them finds a difference. What should psychologists conclude?",
+    one("same-study-again", "easy", _R, "An experiment that was in all the papers found that people solve more puzzles in a tidy room. Three other laboratories follow the same steps with new participants, and none of them finds a difference. What should psychologists conclude?",
         "The first result may not be dependable", [("The three new results must be mistaken", "Three failures to find the effect count for more than one success."), ("The first researchers must have been dishonest", "A chance result can come from careful, honest work."),
                                                   ("A tidy room makes people solve fewer puzzles", "None of the studies found that.")],
         "Replication is how science checks itself. A result that others cannot repeat may have been due to chance or to something special about the first study."),

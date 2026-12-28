@@ -401,7 +401,7 @@ def framing_table(rng, d):
 
 
 def weber(rng, d):
-    sense, unit, k = rng.choice([("weight", "g", 0.02), ("weight", "g", 0.05), ("line length", "mm", 0.10), ("brightness", "units", 0.08), ("loudness", "units", 0.10), ("sweetness", "g/L", 0.20)])
+    sense, unit, k = rng.choice([("weight", "g", 0.02), ("weight", "g", 0.05), ("line length", "mm", 0.03), ("brightness", "units", 0.08), ("loudness", "units", 0.05), ("sweetness", "g/L", 0.20)])
     std = rng.sample([100, 200, 300, 400, 500], 3)
     std.sort()
     j = [round(s * k, 2) for s in std]
@@ -470,7 +470,7 @@ def practice_schedules(rng, d):
         who = ["studied in one evening", "studied over four days"][i]
         drop = now[i] - wk[i]
         return _ask(rng, f"By how many percentage points did recall fall in a week for the group that {who}?", drop, [(now[1 - i] - wk[1 - i], "That is the other group."), (wk[i], "That is what they still recalled."), (abs(now[0] - now[1]), "That compares the groups on the same day."), (abs(wk[0] - wk[1]), "That compares the groups a week later.")],
-                    f"{now[i]} − {wk[i]} = {drop}.", stim)
+                    f"{now[i]} − {wk[i]} = {drop}.", stim, rank=False)
     if d == "medium" and rng.random() < 0.6:
         gain = wk[1] - wk[0]
         return _ask(rng, "Both groups studied for four hours in all. After a week, how many percentage points higher was recall in the group that spread its study out?", gain,
@@ -525,11 +525,12 @@ def conditioning_curve(rng, d):
 # ------------------------------------------------------------------- development, social, personality, health, treatment
 
 def age_designs(rng, d):
-    what = rng.choice(["Vocabulary score", "Reaction speed score", "Reasoning score", "Life satisfaction score"])
+    # measures that hold up with age: a study that follows people must not show reactions or reasoning staying level
+    what = rng.choice(["Vocabulary score", "General knowledge score", "Spelling score", "Life satisfaction score"])
     base = rng.randint(50, 60)
     ages = [30, 50, 70]
     cross = [base + rng.randint(8, 12), base + rng.randint(3, 6), base - rng.randint(4, 8)]
-    longi = [cross[0], cross[0] + rng.randint(0, 3), cross[0] - rng.randint(0, 3)]
+    longi = [cross[0], cross[0] + rng.randint(0, 3), cross[0] - rng.randint(1, 3)]
     y = rng.choice([1980, 1982, 1985])
     stim = table(f"{what} by age and design", ["Age", "Study 1", "Study 2"], [[a, c, l] for a, c, l in zip(ages, cross, longi)])
     intro = f"Study 1 tested people aged 30, 50 and 70 in one year. Study 2 tested one group at 30, in {y}, and again at 50 and at 70. "
@@ -561,6 +562,8 @@ def twin_table(rng, d):
     gap = rng.sample([2, 10, 18, 30], 4)
     dz = [max(2, m - g) for m, g in zip(mz, gap)]
     if len({m - z for m, z in zip(mz, dz)}) < 4 or mz.index(max(mz)) == gap.index(30):
+        raise Degenerate
+    if max(range(4), key=lambda q: mz[q] / dz[q]) != gap.index(30):    # the widest gap is also the largest ratio
         raise Degenerate
     stim = table("When one twin has a disorder, how often does the other? (%)", ["Disorder", "Identical", "Fraternal"], [[n, a, b] for n, a, b in zip(names, mz, dz)])
     i = gap.index(30)
@@ -644,7 +647,7 @@ def trait_profiles(rng, d):
     if vals[hi] < 76 or vals[lo] > 24:
         raise Degenerate
     if d == "easy":
-        k = rng.randrange(5)
+        k = rng.choice([i for i in range(5) if vals[i] != 50])       # at 50, "lower than 50%" would be right as well
         v = vals[k]
         return _ask(rng, f"What does {who}'s score for {names[k].lower()} mean?", f"{who} scored higher than about {v}% of people", [(f"{who} answered about {v}% of the items correctly", "A percentile compares people; it is not a percent correct."), (f"{who} scored lower than about {v}% of people", f"That would be a percentile of {100 - v}."), (f"{who} shows the trait about {v}% of the time", "A percentile compares people; it does not measure how often.")],
                     f"A percentile rank of {v} means that about {v}% of people scored lower.", stim)
@@ -653,8 +656,8 @@ def trait_profiles(rng, d):
         right = f"{who} {traits[names[k]][side]}"
         wrong = [(f"{who} {traits[names[k]][1 - side]}", "That is the other end of the same trait.")]
         for q in range(5):
-            if q != k and (vals[q] >= 63 or vals[q] <= 38):
-                wrong.append((f"{who} {traits[names[q]][1 if vals[q] >= 63 else 0]}", f"{who} is at the {vals[q]}th percentile for {names[q].lower()}, the opposite of this.".replace("63th", "63rd")))
+            if q != k and (vals[q] >= 76 or vals[q] <= 24):
+                wrong.append((f"{who} {traits[names[q]][1 if vals[q] >= 76 else 0]}", f"{who} is at the {vals[q]}th percentile for {names[q].lower()}, the opposite of this."))
         return _ask(rng, f"Which description best fits {who}'s scores?", right, wrong, f"{who}'s {'highest' if side == 0 else 'lowest'} score is for {names[k].lower()}, at percentile {vals[k]}.", stim)
     again = [min(99, max(1, v + rng.randint(-3, 3))) for v in vals]
     steady = rng.random() < 0.5

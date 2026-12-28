@@ -344,7 +344,7 @@ HEALTH = [
         (_H, "In which part is a person most likely to fall ill, and why?", "In C, because the body's resources are used up",
          [("In A, because the body has just been taken by surprise", "The dip is short, and the body recovers from it."), ("In B, because the body is working harder than usual", "In this phase resistance is above normal."), ("In C, because the stress has begun only recently", "It has lasted for more than nine weeks.")],
          "Long stress wears the body down. Resistance falls below normal, and with it the defense against disease.")),
-    one("flat-tire-lost-keys", "easy", _H, "A flat tire on Monday, lost keys on Tuesday, a rude customer on Wednesday. By Friday Nell has a headache and snaps at everyone. What does this show?", "Daily hassles can add up to real stress",
+    one("flat-tire-and-rain", "easy", _H, "A flat tire on Monday, a broken umbrella on Tuesday, a jammed printer on Wednesday. By Friday Nell has a headache and snaps at everyone. What does this show?", "Daily hassles can add up to real stress",
         [("Only traumatic events can cause real stress", "None of these was traumatic, and they wore her down."), ("Eustress turns into distress after five days", "None of these events was motivating to begin with."), ("Small events do not have any effect on the body", "She has a headache.")],
         "Stressors can be traumatic, or small and frequent. Small ones that pile up are linked to poor health as well."),
     one("caught-in-the-headlights", "easy", _H, "Hearing glass break downstairs at night, one sister grabs a lamp, one runs to the balcony and one cannot move. Which response do all three show?", "The fight-flight-freeze response of the alarm phase",

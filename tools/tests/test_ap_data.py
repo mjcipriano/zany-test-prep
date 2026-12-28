@@ -487,7 +487,7 @@ def psychology(i):
     if m := i.find(r"How much (?:lower|higher) is the bar for (\S+) than the bar for (\S+)\?"):
         b = next(iter(i.bars().values()))
         return abs(b[m[0]] - b[m[1]])
-    if m := i.find(r"score for (\w+) mean"):
+    if m := i.find(r"score for ([\w ]+) mean"):
         return f"scored higher than about {i.by[m[0].capitalize()][0]}% of people"
     if "chance" not in p and "chose which group" in p or "coin toss" in p:
         chance = "coin toss" in p
