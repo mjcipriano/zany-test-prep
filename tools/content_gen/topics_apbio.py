@@ -190,11 +190,11 @@ CELL = [
            ("Mitochondria are pieces of the nucleus that broke off in the past", "The DNA in the nucleus is in linear chromosomes. That of mitochondria is a circle, as in bacteria.")],
           "In its DNA, its ribosomes, its response to the drug and the way it multiplies, a mitochondrion is like a bacterium and unlike the cell around it. This supports endosymbiosis."),
          (CELLS, IDEA, "Mitochondria have two membranes. How does endosymbiosis explain this?",
-          "One came from the bacterium and one from the cell that took it in",
+          "The inner one was the membrane of the bacterium that was taken in",
           [("One is for making ATP and one is for making proteins and lipids", "This says what a membrane might do, not where it came from. Proteins are made on ribosomes."),
            ("One was added when the cell first moved from water onto the land", "Mitochondria are far older than the first plants and animals on land."),
            ("One is left over from the last time that the mitochondrion divided", "When a mitochondrion divides, both of its membranes divide.")],
-          "A cell takes in a large object by folding its own membrane around it. The bacterium had a membrane of its own, and the vesicle around it added a second."),
+          "The bacterium brought a membrane of its own, which became the inner one. It still makes ATP with an H⁺ gradient, as the membrane of a bacterium does. Whether the outer one came from the host cell or from the bacterium as well is still debated."),
          (CELLS, IDEA, "Which further finding would support the idea most directly?",
           "The genes of mitochondria resemble those of certain living bacteria",
           [("The cells of muscle hold more mitochondria than the cells of skin do", "This fits the need for ATP. It says nothing about origins."),
@@ -256,13 +256,13 @@ ENERGETICS = [
           "Fuel lets the cells make ATP again. With ATP the pump works, and it moves K⁺ back in against its gradient."),
      ]},
     {"id": "one-fuel-two-ways", "difficulty": "medium",
-     "source": table("What becomes of the energy in one mole of sugar, burned in air or used by cells (kJ, rounded)", ["", "Burned", "In cells"],
+     "source": table("What becomes of the energy in one mole of glucose, burned in air or used by cells (kJ, rounded)", ["", "Burned", "In cells"],
                      [["Released in all", "2,800", "2,800"], ["Kept in ATP", 0, 900], ["Given off as heat", "2,800", "1,900"], ["Steps", "one", "over 20"]]),
      "questions": [
-         (ENERGY, DATA, "What do cells gain by breaking down sugar in many steps?",
+         (ENERGY, DATA, "What do cells gain by breaking down glucose in many steps?",
           "Each step releases an amount of energy small enough to be captured",
           [("The many steps release more energy in all than a flame does", "The table shows the same total, 2,800 kJ, for both."),
-           ("Each step adds a little new energy that was not in the sugar", "Energy is not created. All of it was in the sugar and the oxygen."),
+           ("Each step adds a little new energy that was not in the glucose", "Energy is not created. All of it was in the glucose and the oxygen."),
            ("The many steps keep any of the energy from being lost as heat", "Cells still give off 1,900 kJ of the 2,800 as heat.")],
           "A flame releases everything at once, as heat. In a cell the product of one step is the starting material of the next, and small amounts of energy are passed on to ATP and to electron carriers."),
          (ENERGY, DATA, "About what percent of the energy released do the cells keep in ATP?",
@@ -362,7 +362,7 @@ HEREDITY = [
     {"id": "one-shrub-three-soils", "difficulty": "easy",
      "source": study("One shrub, three soils",
                      "A gardener took 60 cuttings from one hydrangea bush and planted 20 of them in each of three soils. All of the plants got the same light, water and fertilizer.",
-                     table("Color of the flowers", ["pH of the soil", "Color"], [["5.0", "blue"], ["6.5", "purple"], ["7.5", "pink"]])),
+                     table("Color of the flowers", ["pH of the soil", "Color"], [["5.0", "blue"], ["6.0", "purple"], ["7.5", "pink"]])),
      "questions": [
          (HERED, DATA, "Why did all of the cuttings come from a single bush?",
           "So that the plants differed in their soil and not in their genotype",
@@ -501,7 +501,7 @@ GENES = [
            ("It makes the mRNA break down once a protein is finished", "The versions with a tail lasted the longest.")],
           "With a tail the mRNA lasts 210 to 240 minutes, without one 25 to 35 minutes. The tail makes the mRNA more stable."),
          (EXPR, DATA, "The version with only a tail lasts almost as long as the full one. Why is so little protein made from it?",
-          "Ribosomes only seldom attach to an mRNA that does not have a cap",
+          "Ribosomes rarely attach to an mRNA that does not have a cap",
           [("Ribosomes break the mRNA down before they can read it", "Its half-life is 210 minutes, almost as long as that of the full mRNA."),
            ("Ribosomes read it in a frame that is shifted by one base", "The cap is not part of a codon. Reading starts at AUG with or without it."),
            ("Ribosomes run out of amino acids, which the tail uses up", "The tail is made of nucleotides. It uses no amino acids.")],
@@ -1443,8 +1443,8 @@ def cells_in_meiosis(rng, d):
     """5.1: chromosome numbers, stages and errors of meiosis."""
     n = rng.choice([4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 21, 24])
     if d == "easy":
-        kind, animal = rng.choice(["egg", "body", "zygote"]), rng.choice(["an insect", "a fish", "a lizard", "a small mammal", "a worm"])
-        ask_ = {"egg": (f"The body cells of {animal} have {2 * n} chromosomes. How many are in one of its egg cells?", n), "body": (f"The sperm cells of {animal} have {n} chromosomes. How many are in one of its skin cells?", 2 * n),
+        kind, animal = rng.choice(["egg", "body", "zygote"]), rng.choice(["an insect", "a worm", *(["a fish", "a lizard", "a small mammal"] if n > 10 else [])])
+        ask_ = {"egg": (f"The body cells of {animal} have {2 * n} chromosomes. How many are in one of its egg cells?", n), "body": (f"The sperm cells of {animal} have {n} chromosomes. How many are in one of its nerve cells?", 2 * n),
                 "zygote": (f"In {animal}, body cells have {2 * n} chromosomes. An egg cell is fertilized by a sperm cell. How many chromosomes does the fertilized egg have?", 2 * n)}[kind]
         means = {n: "That is the number in one gamete, which has one chromosome of each pair.", 2 * n: "That is the number in a body cell. Meiosis halves it.", 4 * n: "That would take two body cells. Gametes have half the number of a body cell.",
                  n / 2: "Meiosis halves the number of chromosomes once, not twice.", 3 * n: "That would be a body cell and a gamete together."}
@@ -1549,7 +1549,7 @@ def clocks_in_rock(rng, d):
         asked = f"Carbon-14 has a half-life of about 5,730 years. Tests show that {thing} holds {left[k]} of the carbon-14 that it once had. How old is it?"
         if rng.random() < 0.5:
             half = rng.choice([20, 40, 50, 80, 700]) * 10 ** 6
-            asked = f"An isotope that is found in volcanic ash has a half-life of {years(half)}. One layer of ash holds {left[k]} of the amount that it had when it was laid down. How old is the layer?"
+            asked = f"Suppose that an isotope in volcanic ash has a half-life of {years(half)}. One layer of ash holds {left[k]} of the amount that it had when it was laid down. How old is the layer?"
         opts = [(half * j, f"After {years(half * j)}, {left[j]} would be left.") for j in (1, 2, 3, 4, 5) if j != k] + [(half * 2 ** k, f"That multiplies the half-life by {2 ** k}. The amount is halved once in each half-life, and it was halved {k} time{'s' * (k > 1)}.")]
         rng.shuffle(opts)
         return _ask(rng, asked, years(half * k), [(years(v), t) for v, t in dict(opts).items()],
@@ -1643,11 +1643,11 @@ def what_keeps_them_apart(rng, d):
                  "die": f"They mate, and the eggs are fertilized, but only {rows['die'][1]}% of the embryos live. The barrier is postzygotic.", "sterile": f"They mate and the hybrids live, but only {rows['sterile'][2]}% of them are fertile. The barrier is postzygotic."}[k], stim)
 
 
-NITROGEN = {  # step: (from and to, what the soil shows when it stops)
-    "Nitrogen fixation": ("Bacteria in soil and in roots turn nitrogen gas into ammonia", "Less ammonia is made from the air, and plants run short of nitrogen", "bacteria that turn nitrogen gas into ammonia"),
-    "Nitrification": ("Soil bacteria turn ammonium into nitrate", "Ammonium builds up, and there is less nitrate", "bacteria that turn ammonium into nitrate"),
-    "Denitrification": ("Bacteria in wet soil turn nitrate into nitrogen gas", "Nitrate builds up, and less nitrogen gas escapes to the air", "bacteria that turn nitrate into nitrogen gas"),
-    "Ammonification": ("Decomposers turn the nitrogen in dead matter into ammonium", "Nitrogen stays locked in dead matter, and there is less ammonium", "decomposers that turn the nitrogen of dead matter into ammonium"),
+NITROGEN = {  # step: (from and to, what the soil shows when it stops, who carries it out)
+    "Nitrogen fixation": ("Bacteria in soil and in roots turn nitrogen gas into ammonia", "Less ammonia is made from the air, and plants run short of nitrogen", "bacteria"),
+    "Nitrification": ("Soil bacteria turn ammonium into nitrate", "Ammonium builds up, and there is less nitrate", "bacteria"),
+    "Denitrification": ("Bacteria in wet soil turn nitrate into nitrogen gas", "Nitrate builds up, and less nitrogen gas escapes to the air", "bacteria"),
+    "Ammonification": ("Decomposers turn the nitrogen in dead matter into ammonium", "Nitrogen stays locked in dead matter, and there is less ammonium", "decomposers"),
     "Assimilation": ("Plants take up nitrate and build it into proteins", "Nitrate builds up, and less protein is made in leaves", "")}
 
 
@@ -1664,9 +1664,9 @@ def steps_of_nitrogen(rng, d):
         step = rng.choice([s for s in NITROGEN if NITROGEN[s][2]])
         place = rng.choice(["a forest", "a meadow", "a marsh", "an old field"])
         rest = [s for s in NITROGEN if s != step and NITROGEN[s][2]]
-        return _ask(rng, f"A pollutant kills only the {NITROGEN[step][2]} in the soil of {place}. What should be found there some months later?", NITROGEN[step][1],
-                    [(NITROGEN[s][1], f"That would follow if {s.lower()} had stopped. Those {'decomposers' if s == 'Ammonification' else 'bacteria'} are unharmed.") for s in rest],
-                    f"This step is {step.lower()}. When a step stops, what goes into it piles up, and what comes out of it becomes scarce.")
+        return _ask(rng, f"In the soil of {place}, a pollutant kills only the {NITROGEN[step][2]} that carry out {step.lower()}. What should be found there some months later?", NITROGEN[step][1],
+                    [(NITROGEN[s][1], f"That would follow if {s.lower()} had stopped. Those {NITROGEN[s][2]} are unharmed.") for s in rest],
+                    f"In {step.lower()}, {NITROGEN[step][0][0].lower() + NITROGEN[step][0][1:]}. When a step stops, what goes into it piles up, and what comes out of it becomes scarce.")
     fix, fert = rng.choice([20, 30, 40, 60, 80]), rng.choice([0, 50, 70, 90, 110])
     crop, wash, gas = rng.choice([50, 60, 80, 100, 120]), rng.choice([5, 10, 15, 25]), rng.choice([5, 10, 15, 20])
     net = fix + fert - crop - wash - gas
@@ -1692,7 +1692,7 @@ def carbon_in_the_air(rng, d):
     B = rng.choice([5, 10, 15, 20, 30])
     net = R + D + B - P
     flows = [["Photosynthesis", P], ["Respiration of plants", R], ["Decomposition", D], ["Burning", B]]
-    stim = table(f"Carbon exchanged with the air in {place} (tons per year)", ["Process", "Carbon"], flows)
+    stim = table(f"Carbon exchanged between {there} and the air (tons per year)", ["Process", "Carbon"], flows)
     if d == "easy":
         up = rng.choice(range(5, 25, 5))
         which, note = rng.choice([("Photosynthesis", ""), ("Burning", "")])
@@ -1742,7 +1742,9 @@ def how_fast_it_grows(rng, d):
         grow = int(grow)
         if rng.random() < 0.5:
             return _ask(rng, f"A population of {n:,} {animal} has more food and space than it can use. Its maximum per-capita growth rate is {r} per year. How fast is it growing?", f"{grow:,} per year",
-                        [(f"{n + grow:,} per year", "That is about the size after one year, not the growth."), (f"{dec(n / r, 0)} per year", f"Multiply {n:,} by {r}. Dividing gives more animals than there are."), (f"{dec(grow / 2)} per year", f"That would be a rate of {dec(r / 2, 3)} for each animal."), (f"{dec(grow / 10)} per year", f"Check the decimal point: {r} × {n:,} is {grow:,}."), (f"{dec(grow * 3 / 4)} per year", f"That would be a rate of {dec(r * 3 / 4, 4)} for each animal."), (f"{grow * 2:,} per year", f"That would be a rate of {dec(r * 2)} for each animal.")],
+                        [(f"{round(v):,} per year", note) for v, note in (
+                            (n + grow, "That is about the size after one year, not the growth."), (n / r, f"Multiply {n:,} by {r}. Dividing gives more animals than there are."), (grow / 2, f"That would be a rate of {dec(r / 2, 3)} for each animal."), (grow / 10, f"Check the decimal point: {r} × {n:,} is {grow:,}."),
+                            (grow * 3 / 4, f"That would be a rate of {dec(r * 3 / 4, 4)} for each animal."), (grow * 2, f"That would be a rate of {dec(r * 2)} for each animal.")) if abs(v - round(v)) < 1e-9],            # one that is not whole would stand out
                         f"Without limits growth is exponential: dN/dt = rN = {r} × {n:,} = {grow:,} per year.")
         m = rng.choice([20, 30, 40, 50, 60])
         b = grow + m
@@ -1766,7 +1768,7 @@ LAWS = {"Large population": "Chance changes the allele frequencies of a small po
         "No new mutations": "A mutation adds an allele that was not there before. At first only one individual or a few carry it.", "Random mating": "When mates are chosen by a trait or by nearness, genotypes do not occur in the expected proportions.",
         "No natural selection": "When some genotypes survive or reproduce better, their alleles become more common."}
 CASES = [("Large population", "Eleven lizards live on a small rock in the sea. In one year, by luck, only three of them breed."), ("Large population", "A mountain meadow holds nine plants of a rare orchid. A falling stone happens to crush four of them."),
-         ("Large population", "After a flood, only fourteen beetles are left in a valley. Which of them had survived had nothing to do with their traits."), ("No migration", "Every spring, wind carries pollen from a field of red clover to a white one that lies downwind."),
+         ("Large population", "After a flood, only fourteen beetles are left in a valley. Which of them had survived had nothing to do with their traits."), ("No migration", "Every summer, wind carries pollen from one stand of a wild grass into another that lies downwind."),
          ("No migration", "Young wolves leave the pack in which they were born and join packs in the next valley, where they breed."), ("No migration", "Each year some salmon stray into the wrong river and spawn with the fish that live there."),
          ("No new mutations", "In a large population of flies, a change in one base gives rise to an allele that no fly had before."), ("No new mutations", "Radiation in an abandoned mine changes bases in the egg cells of the mice that live there."),
          ("Random mating", "In a large flock, tall geese pair with tall ones and short geese with short ones."), ("Random mating", "In a plant that grows in large stands, most flowers are fertilized by pollen from the same flower."),

@@ -55,7 +55,7 @@ UNIT_6 = [
             ("One that is driven by steam from hot rock", "Geothermal plants give off little carbon dioxide.")],
            "Coal, above all soft coal, gives off the most carbon dioxide for each unit of electricity. A tax makes cleaner sources cheaper by comparison, and that is its purpose."),
     group("from-peat-to-hard-coal", "medium",
-          table("Solid fuels made from buried plants, and the heat that a kilogram gives as it comes from the ground", ["Fuel", "Buried", "MJ/kg"],
+          table("Solid fuels made from buried plants, and the heat in a kilogram as a power plant receives it", ["Fuel", "Buried", "MJ/kg"],
                 [["Peat", "surface", "8"], ["Lignite", "shallow", "15"], ["Bituminous", "deep", "27"], ["Anthracite", "deepest", "30"]]),
           (ENE, "What turned some of the plant matter into anthracite and not into lignite?",
            "More heat and pressure, from being buried more deeply",
@@ -1114,17 +1114,17 @@ UNIT_9 = [
             ("A ban on fishing, which had taken their food", "Fishing was not banned.")],
            "DDT built up along the food chain to the top predators. Once it was banned and the birds were protected by law, their eggs hatched again."),
     group("why-species-vanish", "medium",
-          table("Main threats to 400 threatened species in one country. A species can have more than one.", ["Threat", "Species"],
+          table("Main threats to the 400 threatened species of one country", ["Threat", "Species"],
                 [["Loss of habitat", "310"], ["Invasive species", "165"], ["Pollution", "90"], ["Hunting and fishing", "70"], ["Climate change", "85"]]),
           (GLO, "Which plan would remove a threat to the most species?",
-           "Stop the clearing of forests",
+           "Stop the clearing of wild land",
            [("Ban all hunting and fishing", "That would help 70 of the 400."),
             ("Clean up the most polluted rivers", "Pollution threatens 90, and rivers are only part of it."),
             ("Trap and remove invasive animals", "That would help up to 165, about half as many.")],
            "Loss of habitat threatens 310 of the 400 species, 78%. It is the first letter of HIPPCO: habitat destruction, invasive species, population growth, pollution, climate change, overexploitation."),
           (GLO, "The numbers in the table add up to 720, though there are only 400 species. What does this show?",
            "Many of the species face more than one threat",
-           [("Some of the species have been counted in the wrong country", "The note under the title explains the sum."),
+           [("Some of the species have been counted in the wrong country", "Nothing in the table points to that. A species with two threats is counted in two rows."),
             ("There are 720 threatened species in the country", "There are 400. Some are in several rows."),
             ("Only 320 of the species face any threat", "All 400 are threatened. The difference, 320, counts extra threats, not species.")],
            "A frog can lose its pond, meet a new predator, and be poisoned as well. Threats often act together."),
@@ -1179,7 +1179,8 @@ UNIT_9 = [
 # =================================================================== computed families
 
 def _ask(rng, prompt, right, wrong, why, sub, stim=None, est=95):
-    seen, kept = {right}, []
+    """``wrong`` may hold None in place of a value that does not come out even: it would stand out among whole numbers."""
+    seen, kept = {right, None}, []
     for w, note in wrong:
         if w not in seen:
             seen.add(w)
@@ -1226,7 +1227,7 @@ mn_ore_grade.sub = "resource_math"
 
 
 def _gal(v):
-    return f"{round(v):,} gallons" if abs(v - round(v)) < 1e-9 else f"{dec(v, 1)} gallons"
+    return f"{round(v):,} gallons" if abs(v - round(v)) < 1e-9 else None
 
 
 @retrying
@@ -1312,7 +1313,7 @@ def tx_dose_curve(rng, d):
                       tags=["environmental_science", "by-topic"], why=f"Go across at 50% and down to the dose. P crosses at {mg(p50)} and Q at {mg(q50)}. The smaller LD50 belongs to the more toxic chemical.")
     g = rng.choice([200, 400, 500, 600, 800])
     ans = p50 * g / 1000
-    f = lambda v: f"{dec(v, 2)} mg"
+    f = lambda v: f"{dec(v, 1)} mg" if abs(10 * v - round(10 * v)) < 1e-9 else None
     return _ask(rng, f"About how much of Chemical P would a fish of {g} g have to take in to reach the dose that kills half of such fish?", f(ans),
                 [(f(p50), "That is the amount for each kilogram. The fish weighs less than a kilogram."), (f(q50 * g / 1000), "That is for Chemical Q."), (f(p50 / (g / 1000)), "Multiply the dose by the body mass; do not divide."),
                  (f(ans * 10), f"{g} g is {dec(g / 1000, 2)} kg."), (f(ans / 10), f"{g} g is {dec(g / 1000, 2)} kg."), (f(ans * 2), "Read the dose at 50%, not at the top of the curve."), (f(ans / 2), "Read the dose at 50%, not lower down.")],
