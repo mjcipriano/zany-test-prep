@@ -33,6 +33,7 @@ the pairs are also on the ACT with the same wording. Log: `content/reviews/log/t
 | Pair on the four-day week | resignations "dropped by more than a third" in "trials across several countries" | "fewer people quit" | W: Four-day workweek; search (57 percent in the British trial, no figure for the others) |
 | Pair on remote work | "studies" of new hires "who never met their colleagues" find slower skill growth | one study of software engineers: less feedback for those who sat apart | search: Emanuel, Harrington and Pallais, NBER 31880 |
 | Pair on space | keeping people alive in space "has produced ... weather forecasting" | work done for space programs has improved it | W: Weather satellite (TIROS-1, 1960); W: NASA spin-off technologies |
+| Pair on grades | schools without grades "report students taking harder courses ... and revising work" | in one experiment, children given comments alone did better on a later creative task than children given grades | search: Ruth Butler's studies of the 1980s; no page was found for the old claim |
 | Pair on forest fires | seeds "which open only in heat" | cones of certain pines | W: Serotiny |
 
 One slip was not about the world: in A Letter from the Camp the party arrived "a full week later than Father feared", which
@@ -90,11 +91,6 @@ living for decades on little food; naturalists taking a torpid hummingbird for d
 glass being worth little; the copying-machine study behind "a reason, even a flimsy one"; injuries and sales on streets with
 protected lanes; zoo visitors months later; critics of the telephone; pianists expected to play from memory; a satellite part
 cut from 1,454 to 500 grams.
-
-## Rests on memory
-
-What people say about grades and feedback in the pair on grades (that students take harder courses is reported by the
-schools, and no page was found for it).
 
 ## Not done
 

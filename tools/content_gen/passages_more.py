@@ -3074,11 +3074,12 @@ PAIRED3 = [
         "text_a": (
             "Grades are a poor measure of learning and a worse motivator. Students taught to chase a "
             "letter learn to ask what will be on the test rather than what is true, and they abandon a "
-            "subject the moment the grade is secured. Schools that have replaced grades with written "
-            "feedback report students taking harder courses, asking more questions, and revising work they "
-            "would once have discarded. The letter grade compresses a semester of thinking into a single "
-            "symbol that tells a student almost nothing about what to do next. Feedback tells them exactly "
-            "that, and does so while there is still time to act on it."),
+            "subject the moment the grade is secured. Some schools have replaced grades with written "
+            "feedback, and with reason: in one experiment, schoolchildren who were given comments alone "
+            "did better on a later creative task than children who were given grades. The letter grade "
+            "compresses a semester of thinking into a single symbol that tells a student almost nothing "
+            "about what to do next. Feedback tells them exactly that, and does so while there is still "
+            "time to act on it."),
         "text_b": (
             "Written feedback is valuable, and no one defends a grade as a complete account of a student. "
             "But grades do work that feedback cannot. They are comparable across teachers and schools, "
