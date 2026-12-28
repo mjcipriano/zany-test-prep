@@ -124,7 +124,7 @@ SETS = {"apworld": [
           "Trade had made towns rich, and by joining together they could defend their markets and their right to govern themselves. The Hanseatic League of northern Germany was the best-known example."),
          ("wh_tapestry", "source_analysis",
           "Which contrast with Ming China, founded twelve years later, does the passage best support?",
-          "The Ming emperor appointed his officials; this emperor bargained with hereditary lords",
+          "The Ming emperor appointed his officials; this emperor had to bargain with his lords",
           [("The Ming emperor was elected by princes; this emperor inherited the throne from his father", "It is the other way around. The Ming throne passed within a family, and this one was filled by election."),
            ("The Ming emperor let towns govern themselves; this emperor governed every town directly", "Chinese towns were under appointed magistrates. Here lords, not the emperor, hold most towns."),
            ("The Ming emperor claimed no religious role; this emperor was the head of the Church", "The Ming emperor carried out rites to Heaven, and the head of the Western Church was the pope.")],
@@ -366,13 +366,13 @@ SETS = {"apworld": [
           [("Large farming colonies that reached deep into the interior", "Disease and strong African states kept the Portuguese near the coast."),
            ("An alliance with Songhai that gave them control of Morocco", "They made no such alliance, and Morocco stayed independent."),
            ("A caravan route that carried silver across the Sahara to Lisbon", "They came by sea, partly to get around the caravans of the desert.")],
-          "Each voyage went a little farther south. By the 1480s the Portuguese had a fort at Elmina on the Gold Coast and sugar plantations on São Tomé worked by enslaved Africans, a pattern later carried across the Atlantic."),
+          "Each voyage went a little farther south. In 1482 the Portuguese built a fort at Elmina on the Gold Coast. In 1493 they settled São Tomé, where enslaved Africans were soon growing sugar, a pattern later carried across the Atlantic."),
      ]},
 
     {"id": "the-king-of-kongo", "difficulty": "medium",                                         # 4.4
      "source": text(
          "What the King of Kongo Wanted",
-         "Portuguese ships reached Kongo in 1483, and its rulers saw a use for them. King Afonso, who took the throne in 1509, was a Christian who had churches built and sent young nobles to study in Lisbon. He traded copper, ivory and some captives taken in war for cloth and other foreign goods, which he gave out to the lords who obeyed him. Then the sugar planters on the island of São Tomé began to want workers without end. Traders dealt with his nobles behind his back, and free people were kidnapped and sold. In 1526 he complained to the king of Portugal that his land was being emptied. He set up a board to check whether each person sold was lawfully a slave. The trade went on. Afonso had never wished to end it. He wished to be the one who ran it.",
+         "Portuguese ships reached Kongo in 1483, and its rulers saw a use for them. King Afonso, who took the throne in 1509, was a Christian who had churches built and sent young nobles to study in Lisbon. He traded copper, ivory and some captives taken in war for cloth and other foreign goods, which he gave out to the lords who obeyed him. Then the sugar planters on the island of São Tomé began to want workers without end. Traders dealt with his nobles behind his back, and free people were kidnapped and sold. In 1526 he complained to the king of Portugal that his land was being emptied. He set up a board to check whether each person sold was lawfully a slave. The trade went on. Afonso had threatened to end it altogether. What he wanted was to be the one who ran it.",
          f"A historian's argument about a kingdom in west central Africa. {HISTORIAN}"),
      "questions": [
          ("wh_colonial", "source_analysis",
@@ -401,7 +401,7 @@ SETS = {"apworld": [
     {"id": "who-ran-the-indian-ocean", "difficulty": "hard",                                    # 4.4, 4.8
      "source": text(
          "Who Ran the Indian Ocean?",
-         "Read the letters of Portuguese captains, and the Indian Ocean became a Portuguese lake after 1500. They had seized Goa, Malacca and Hormuz, and they sold passes to ships that wished to sail in peace. Look instead at who filled the holds. Merchants from Gujarat went on carrying cotton cloth to Arabia, East Africa and Sumatra. Some bought passes. Many slipped by without them. Javanese and Chinese traders kept to their old rounds. In the 1690s an Omani fleet besieged the great Portuguese fort at Mombasa and took it. The Dutch did more damage. They killed or drove off most of the people of the Banda Islands to control nutmeg. Even so, much of what a Dutch ship carried in Asia was bought in one Asian port to be sold in another. Newcomers had joined a trade. They had not replaced it.",
+         "Read the letters of Portuguese captains, and the Indian Ocean became a Portuguese lake after 1500. They had seized Goa, Malacca and Hormuz, and they sold passes to ships that wished to sail in peace. Look instead at who filled the holds. Merchants from Gujarat went on carrying cotton cloth to Arabia, East Africa and Sumatra. Some bought passes. Many slipped by without them. Chinese merchants went on sailing to Java. In the 1690s an Omani fleet besieged the great Portuguese fort at Mombasa and took it. The Dutch did more damage. They killed or drove off most of the people of the Banda Islands to control nutmeg. Even so, much of what a Dutch ship carried in Asia was bought in one Asian port to be sold in another. Newcomers had joined a trade. They had not replaced it.",
          f"A historian's argument about the years 1500 to 1750. {HISTORIAN}"),
      "questions": [
          ("wh_colonial", "source_analysis",
@@ -584,7 +584,7 @@ SETS = {"apworld": [
      "questions": [
          ("wh_revolutions", "source_analysis",
           "Which method of argument do the two sources share?",
-          "They turn the ideas of a revolution against those who led it",
+          "They turn the ideas of a revolution against men who claimed to hold them",
           [("They prove from history that women once governed most nations", "Neither text looks back to an earlier time when women ruled."),
            ("They ask rulers to restore the old customs that protected families", "Both ask for change, not for a return to custom."),
            ("They claim that women are by nature more peaceful than men are", "Both argue from what women share with men: reason and rights.")],
@@ -1160,7 +1160,7 @@ SETS = {"apworld": [
            ("It wished to punish him for being friendly to the Soviet Union", "He was a strong opponent of communism.")],
           "Salvador Allende, the president he overthrew, was a Marxist who had taken over American-owned copper mines. In the Cold War, Washington often preferred a dictator on its side to an elected government that might turn to Moscow."),
          ("wh_decolonization", "causation",
-          "Who bore the cost of Amin's order of 1972, and in what other way was it felt?",
+          "What came of Amin's order of 1972?",
           "Families of Indian descent lost their homes, and Uganda's trade collapsed",
           [("British officials lost their posts, and Uganda became independent", "Uganda had been independent since 1962."),
            ("Chinese miners lost their pay, and Uganda's gold mines had to close", "The order was aimed at people of South Asian descent, many of them traders."),
@@ -1200,7 +1200,7 @@ SETS = {"apworld": [
     {"id": "one-rivalry-two-wars", "difficulty": "hard",                                        # 8.3, 8.9
      "source": several("One Rivalry, Two Wars", [
          text("Historian A: Angola",
-              "Three movements had fought the Portuguese in Angola, and each drew on its own region and people. They would have fought one another in 1975 whoever was watching. What Moscow, Havana, Washington and Pretoria added was money, guns and, in the Cuban and South African cases, troops. That is why the war went on, with pauses, until 2002.",
+              "Three movements had fought the Portuguese in Angola, and each drew on its own region and people. They would have fought one another in 1975 whoever was watching. What Moscow, Havana, Washington and Pretoria added was money, guns and, in the Cuban and South African cases, troops. That made the war far bigger. The old quarrel outlasted all of them, and the fighting went on, with pauses, until 2002.",
               f"A historian's argument about Africa. {HISTORIAN}"),
          text("Historian B: Nicaragua",
               "In Nicaragua the outside power was there from the start. The Sandinistas overthrew a family of dictators whom Washington had backed for decades. When the new rulers turned to Cuba and the Soviet Union, the United States paid, armed and trained the rebels known as the contras. When the money dried up and both sides accepted an election in 1990, the war ended.",
@@ -1465,7 +1465,7 @@ SETS = {"apworld": [
     {"id": "caracas-1989", "difficulty": "medium",                                              # 9.7
      "source": text(
          "The Price of the Bus",
-         "On the morning of February 27, 1989, people on their way to work near Caracas, Venezuela, found that the bus cost far more than it had the week before. The country owed billions of dollars abroad. Its new president, Carlos Andrés Pérez, had criticized the International Monetary Fund when he ran for office. Within weeks of taking office he agreed to its terms for a loan: cut spending, free prices, let gasoline cost more. By evening shops were being looted. The army was sent in, and hundreds of people were killed. Nobody in the crowd that morning had voted for the terms, and few had heard them explained. Economists could say that the old system was bankrupt, and they were right. It does not follow that the bus passengers were wrong.",
+         "On the morning of February 27, 1989, people on their way to work near Caracas, Venezuela, found that the bus cost far more than it had the week before. The country owed billions of dollars abroad. Its new president, Carlos Andrés Pérez, had criticized the International Monetary Fund when he ran for office. Within weeks of taking office he agreed to its terms for a loan: cut spending, stop fixing prices, let gasoline cost more. By evening shops were being looted. The army was sent in, and hundreds of people were killed. Nobody in the crowd that morning had voted for the terms, and few had heard them explained. Economists could say that the old system was bankrupt, and they were right. It does not follow that the bus passengers were wrong.",
          f"A historian's account of protests in Venezuela. {HISTORIAN}"),
      "questions": [
          ("wh_globalization", "source_analysis",
