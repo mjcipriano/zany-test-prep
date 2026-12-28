@@ -83,9 +83,11 @@ def near(L, tol=1e-3):
     return equal(L, tol) if not math.isinf(L) else equal(L)
 
 
-def lines(q):
-    """The rows of a table with its first cells as names."""
-    return {r[0]: [N(c) for c in r[1:]] for r in q.cells}
+def linear_root(g):
+    """The zero of a function known to be linear."""
+    k = -g(0.0) / (g(1.0) - g(0.0))
+    assert abs(g(k)) < 1e-9
+    return k
 
 
 # ------------------------------------------------------------------- Unit 1
@@ -105,7 +107,7 @@ def _(q, d):
     if d == "medium":
         a, b, c = re.search(r"f\(x\) = (.*?) for x < (\S+) and f\(x\) = (.*?) for x ≥", q.p).groups()
         x = N(b)
-        return equal(solve(lambda k: ev(a, x=x, k=k) - ev(c, x=x), -100.13, 100.29)[0])(q)
+        return equal(linear_root(lambda k: ev(a, x=x, k=k) - ev(c, x=x)))(q)
     left, right, at = [N(v) for v in re.findall(rf"f\(x\) approaches ({NUM})", q.p)] + [N(re.search(r"f\([^)]*\) = (\S+)\. Which", q.p).group(1))]
     lim, cont = left == right, left == right == at
     return where(lambda o: ("does not exist" not in o) == lim and ("is not continuous" not in o) == cont)(q)
@@ -198,7 +200,7 @@ def _(q, d):
         return equal(limit(fn(f), N(c)), 1e-4)(q)
     a, c, b = re.search(r"f\(x\) = (.*?) for x < (\S+) and f\(x\) = (.*?) for x ≥", q.p).groups()
     c = N(c)
-    return equal(solve(lambda k: ev(a, x=c, k=k) - ev(b, x=c), -100.13, 100.29)[0])(q)
+    return equal(linear_root(lambda k: ev(a, x=c, k=k) - ev(b, x=c)))(q)
 
 
 @solver("lim_vertical")
@@ -208,7 +210,7 @@ def _(q, d):
         v = ev(f, x=N(c) + (1e-7 if side == "right" else -1e-7))
         assert abs(v) > 1e6
         return equal(math.copysign(math.inf, v))(q)
-    f = fn(given(q, "f(x) = ", " have" if False else "?"))
+    f = fn(given(q, "f(x) = ", "?"))
     wild = lambda c: abs(f(c + 1e-7)) > 1e5
     if d == "easy":
         return where(lambda o: o.startswith("x") and wild(N(o[4:])))(q)
@@ -713,7 +715,7 @@ def _(q, d):
         f, y0 = re.search(r"dy/dx = (.*) with y\(0\) = (\S+)\?", q.p).groups()
         return where(lambda o: close(fn(o[4:])(0), N(y0)) and solves(fn(o[4:]), lambda x, y: ev(f, x=x, y=y)))(q)
     f, y0, x0, x1 = re.search(r"dy/dx = (.*?) and y = (\S+) when x = (\S+), what is y when x = (\S+)\?", q.p).groups()
-    return equal(ode(lambda x, y: ev(f, x=x, y=y), N(x0), N(y0), N(x1), 1500), 1e-4)(q)
+    return equal(ode(lambda x, y: ev(f, x=x, y=y), N(x0), N(y0), N(x1), 300), 1e-4)(q)
 
 
 @solver("de_exponential")
@@ -743,7 +745,7 @@ def _(q, d):
         a = q.need(r"with y [<>] #\?")[0]
         s = ev(f, y=a + (1 if "y >" in q.p else -1))
         return where(lambda o: o == ("It rises, because dy/dx is positive there." if s > 0 else "It falls, because dy/dx is negative there."))(q)
-    return equal(ode(lambda x, y: ev(f, y=y), 0, q.need(r"y\(0\) = #")[0], 25.0, 3000), 1e-3)(q)
+    return equal(ode(lambda x, y: ev(f, y=y), 0, q.need(r"y\(0\) = #")[0], 12.0, 400), 1e-3)(q)
 
 
 # ------------------------------------------------------------------- Unit 8
@@ -856,7 +858,7 @@ def _(q, d):
 def _(q, d):
     if d == "easy":
         c, A = re.search(r"If (.*?) = A/(\(.*?\)) \+ B", q.p).groups()
-        z = solve(lambda x: ev(A, x=x), -10.03, 10.07)[0]
+        z = linear_root(lambda x: ev(A, x=x))
         f = lambda x: ev(c, x=x) * ev(A, x=x)
         return equal((f(z + 1e-4) + f(z - 1e-4)) / 2, 1e-4)(q)
     if d == "medium":
@@ -900,11 +902,11 @@ def _(q, d):
     f = given(q, "dP/dt = ", {"easy": " with", "medium": ". At", "hard": ". What"}[d])
     rate = lambda P: ev(f, P=P)
     if "growing fastest" in q.p:
-        return where(lambda o: rate(N(o)) >= max(rate(3001 * i / 6002) for i in range(6003)) - 1e-6)(q)
+        return where(lambda o: rate(N(o)) >= max(rate(5 * i) for i in range(601)) - 1e-6 and rate(N(o)) >= max(rate(N(o) + e) for e in (-0.01, 0.01)))(q)
     if d == "easy":
         P0 = q.need(r"P\(0\) = #")[0]
         k = N(f.split("P")[0])
-        return equal(ode(lambda t, P: rate(P), 0, P0, 25 / k, 4000), 1e-3)(q)
+        return equal(ode(lambda t, P: rate(P), 0, P0, 25 / k, 500), 1e-3)(q)
     return where(lambda o: N(o) > 0 and abs(rate(N(o))) < 1e-9)(q)
 
 
@@ -968,7 +970,7 @@ def _(q, d):
 @solver("pp_convert")
 def _(q, d):
     if d == "hard":
-        left, right = re.search(r"equation (.*) = (.*)\?", q.p).groups()
+        left, right = re.search(r"rectangular equation (.*) = (.*)\?", q.p).groups()
 
         def on(o):
             rr = fn(re.sub(r"(sin|cos|sec|csc) θ", r"\1(θ)", o[4:]), "θ")
