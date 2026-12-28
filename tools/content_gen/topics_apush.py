@@ -565,9 +565,9 @@ PERIOD_4_AND_5 = [
 
     # ---------------------------------------------------------------- 5.8 the war, 5.9 government policies during the war
     {"id": "north-south-resources", "difficulty": "easy",
-     "source": table("The two sides at the start of the Civil War, 1860. Figures as given in standard histories of the war.",
+     "source": table("The two sides at the start of the Civil War, 1860. People and bales of cotton are in millions; factory goods and arms are shares of the whole country. Figures as given in standard histories of the war.",
                      ["", "Union", "Confederacy"],
-                     [["People, in millions", "22.1", "9.1"], ["Miles of railroad", "21,800", "8,800"], ["Share of factory goods", "90%", "10%"], ["Share of arms made", "97%", "3%"], ["Cotton, million bales", "almost none", "4.5"]]),
+                     [["People", "22.1", "9.1"], ["Railroad miles", "21,800", "8,800"], ["Factory goods", "90%", "10%"], ["Arms made", "97%", "3%"], ["Bales of cotton", "few", "4.5"]]),
      "questions": [
          (WAR, SRC, "What does the table suggest about a long war?",
           "It would favor the Union, which could keep its armies supplied and replace its losses",
