@@ -1,9 +1,9 @@
 """Words in quotation marks in a passage question must stand in the passage.
 
-When a passage is reworded, its notes go on quoting the old text: in December 2026 eleven notes
-on the PSAT 8/9 passages quoted words that their passage no longer had ('still untangling', 'more
-than gold'). Checked here for the passages and pairs of the PSAT 8/9 (and of the ACT, which
-shares them); widen ``TESTS`` when the other tests' passages have been put right.
+When a passage is reworded, its notes go on quoting the old text: in December 2026 eight notes
+and stems of the PSAT 8/9 quoted words that their passage no longer had ('still untangling', 'more
+than gold'). Checked here for the passages and pairs of the two PSATs (and of the ACT, which
+shares them); add "sat" to ``TESTS`` when its passages have been put right.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from tools.tests import helpers  # noqa: F401  (puts tools/ on the path)
 from content_gen import passages
 from content_gen.suite_split import paired_owner, passage_owner
 
-TESTS = ("psat89",)
+TESTS = ("psat", "psat89")
 SKILLS = ("main_idea", "inference", "structure", "wic", "evidence")
 QUOTED = re.compile(r"(?<![A-Za-z0-9])'([^'](?:[^']|(?<=[A-Za-z])'(?=[a-z]))*?)'(?![a-z])")
 
@@ -26,9 +26,9 @@ def plain(text: str) -> str:
 def strays(text: str, question) -> list[str]:
     """Quoted phrases of a question that are not in its text; '...' may stand for words left out."""
     prompt, options, _ci, notes, explanation = question
-    here = plain(text)
+    here = re.sub("['\"“”]", "", plain(text))              # a quotation may have another inside it
     return [part for s in (prompt, *options, *notes, explanation) for m in QUOTED.finditer(plain(s))
-            for part in (p.strip(" .,;:?!") for p in m[1].split("...")) if part and part not in here]
+            for part in (re.sub("['\"“”]", "", p).strip(" .,;:?!") for p in m[1].split("...")) if part and part not in here]
 
 
 class QuotationTests(unittest.TestCase):
