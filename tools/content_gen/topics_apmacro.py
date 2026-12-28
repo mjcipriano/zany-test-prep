@@ -165,7 +165,7 @@ def tm_jobless(rng, d):
 @patient
 def tm_switch(rng, d):
     """2.4 (MEA-1.G): substitution bias, on a basket in which the household switches goods."""
-    x, y = rng.choice([("beef", "chicken"), ("butter", "margarine"), ("apples", "pears"), ("rice", "pasta"), ("coffee", "tea")])
+    x, y = rng.choice([("beef", "chicken"), ("butter", "margarine"), ("lamb", "turkey"), ("rice", "pasta"), ("coffee", "tea")])
     p, r = rng.choice([4, 5, 6, 8, 10]), rng.choice([2, 3, 4, 5])
     p2 = p + r
     q1, q2 = rng.choice([(10, 10), (12, 8), (20, 10), (15, 5), (20, 20)])

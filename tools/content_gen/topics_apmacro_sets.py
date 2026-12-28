@@ -240,7 +240,7 @@ _q("lras-right", "easy", A, "Which event would shift a country's long-run aggreg
 _q("lras-short-long", "medium", A, "What separates the short run from the long run in the AD-AS model?",
    "In the long run every wage and price has had time to adjust", [("In the long run the government has had time to act", "The long run does not depend on policy. Wages and prices adjust without it."), ("The short run lasts one year, and the long run lasts ten", "The two are not a number of years. They depend on whether wages and prices have adjusted."),
                                                                   ("In the long run the economy has had time to grow", "Growth is a shift of LRAS. The long run in this model is a full adjustment of wages and prices."),
-                                                                  ("In the short run prices are fixed, and in the long run output is zero", "In the short run some input prices are fixed, not all prices, and output is never zero.")],
+                                                                  ("In the short run wages and prices are flexible, and in the long run they are fixed", "It is the other way round: contracts and habits hold some of them in place only for a time.")],
    "In the short run some input prices are fixed, so output can be away from its full-employment level. In the long run they are flexible, and it cannot.")
 
 # ------------------------------------------------------------------- 3.9 Automatic stabilizers
