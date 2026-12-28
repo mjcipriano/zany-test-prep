@@ -555,6 +555,9 @@ def _par_compare(rng, difficulty, adjs, tag, lead_ins, closers):
     if rng.random() < 0.5:
         one, two = two, one
     k = rng.randrange(3)
+    if k == 2:                  # what can be said of a truck and a goat as well as of a novel ("less tiring than the tent" cannot)
+        adjs = ["as memorable as", "as interesting as"] if adjs[0].startswith("as ") else [
+            "more memorable than", "less memorable than", "more interesting than", "less interesting than"]
     adj, than = rng.choice(adjs).rsplit(" ", 1)
     text = f"It was {adj} {one[1]} {than} ___." if k == 1 else f"{cap(one[k])} was {adj} {than} ___."
     if difficulty != "easy":

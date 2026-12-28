@@ -371,7 +371,7 @@ def ui_comparative(rng, difficulty):
     kind = rng.choice(["plain", "more", "most"])
     a, b, key = rng.choice(_CMP_PAIRS)
     group, item, gkey = rng.choice(_CMP_GROUPS)
-    base, cmp_, sup = rng.choice(_ADJ[gkey if kind == "most" else key])
+    base, cmp_, sup = rng.choice([w for w in _ADJ[gkey if kind == "most" else key] if (w[0], a) != ("old", "the old bridge")])
     if kind == "plain":
         text = rng.choice([f"{cap(a)} is just as ___ as {b}.", f"{cap(a)} is not as ___ as {b}."])
         rule = "Between 'as' and 'as' stands the plain form of the adjective."
