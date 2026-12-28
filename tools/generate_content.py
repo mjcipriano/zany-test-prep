@@ -26,7 +26,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_gen import registry, util, passages, rw_gen, short_texts, short_texts2  # noqa: E402
 from content_gen import act_essays, act_science_sets, ap_data, free_response, hard_lessons  # noqa: E402
-from content_gen import psat_math, suite_split, teaching_psat  # noqa: E402
+from content_gen import psat_math, suite_split, teaching_psat, topics  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
 from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
 
@@ -350,6 +350,9 @@ class Builder:
                     title, body, points = ap_data.SCREENS[spec.skill]
                     added.append({"title": title, "body": body, "key_points": list(points)})
                 card = self.teaching.get(spec.family_key if spec.kind == "family" else spec.skill) or self.teaching[spec.skill]
+                shown = 1 + len(self.hard_screens[spec.skill]) if diff == "hard" and spec.skill in self.hard_screens \
+                    else len(card.get("screens", []))
+                added += topics.screens(self.plan.exam_id, spec.skill)[:max(0, hard_lessons.MAX_SCREENS - shown - len(added))]
                 tcard = hard_lessons.for_tier(card, spec.skill, diff, self.hard_screens, added)
                 tcard["title"] = f"{tcard['title']} ({DIFF_LABEL[diff]})"
                 lesson = {
@@ -448,6 +451,8 @@ class Builder:
             self.build_essay_sets()
         if self.plan.science_sets:
             self.build_science_sets()
+        if self.plan.exam_id.startswith("ap"):
+            self._authored_sets(topics.build_sets(self.plan.exam_id), next(iter(self.plan.domain_slug)), "topic set")
 
     def build_data_bank(self):
         """Questions on data and figures for the concept-table AP courses (ap_data.py). One

@@ -23,6 +23,7 @@ from .ap_core import Degenerate, by_rank, numeric_values, retrying, text
 TAG = "data-question"
 SUB = "data_analysis"
 DATA: dict = {}
+_LOADED: list = []                    # the topic modules' families are added once
 # The subskill of the courses whose questions here are reasoning, not data (ap_reason.py).
 SUB_OF = {"apphysics1": "reasoning", "apmicro": "reasoning", "apmacro": "reasoning", "apcsp": "reasoning"}
 
@@ -153,4 +154,9 @@ def load():
     for name in HARD:
         if (Path(__file__).parent / f"{name}.py").exists():
             importlib.import_module(f"{__package__}.{name}")
+    from . import topics
+    if not _LOADED:
+        for exam_id, *row in topics.families():
+            course(exam_id, row)
+        _LOADED.append(True)
     return DATA
