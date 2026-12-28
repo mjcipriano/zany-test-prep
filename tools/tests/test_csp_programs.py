@@ -228,7 +228,7 @@ def one_line(prompt, stim, options):
     if tries := cases(prompt):
         pass
     else:
-        var = re.search(r"every value of (\w+)", prompt)[1]
+        var = re.search(r"the value of (\w+)\?", prompt)[1]
         tries = [{var: Fraction(v)} for v in range(0, 100)]
 
     def after(program, given):

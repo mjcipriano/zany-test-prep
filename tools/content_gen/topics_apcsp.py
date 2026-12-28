@@ -13,7 +13,7 @@ import itertools
 import math
 
 from . import figures
-from .ap_core import Degenerate, code, passage, text as choices
+from .ap_core import Degenerate, passage, text as choices
 from .ap_reason_csp import TAGS, _ask, _list
 from .csp_code import block, listing
 from .csp_extra import _PAIRS, _ROMAN, SELECT_TWO, _off
@@ -107,14 +107,14 @@ def one_line(rng, d):
     if d in ("easy", "medium"):
         flip = d == "medium"
         op = rng.choice(["≥", ">"] if up != flip else ["<", "≤"])
-        stim = listing(*block(f"IF({var} {op} {k})", f"{name} ← {_truth(not flip)}"), *block("ELSE", f"{name} ← {_truth(flip)}"))
+        stim = listing(*block(f"IF({var} {op} {k})", f"{name} ← {_truth(not flip)}"), *block("ELSE", f"{name} ← {_truth(flip)}"), f"DISPLAY({name})")
         turned = {"≥": "<", ">": "≤", "<": "≥", "≤": ">"}[op]
         good = turned if flip else op
 
         def note(o):
             v = next(v for v in (k, k + 1, k - 1) if ops[o](v, k) != ops[good](v, k))
             return f"When {var} is {v}, this makes {name} {_truth(ops[o](v, k))}, and the program makes it {_truth(ops[good](v, k))}."
-        return _ask(rng, f"Which single line does the same as the program for every value of {var}?", f"{name} ← ({var} {good} {k})", [(f"{name} ← ({var} {o} {k})", note(o)) for o in ops if o != good],
+        return _ask(rng, f"Which single line can take the place of the whole IF statement, whatever the value of {var}?", f"{name} ← ({var} {good} {k})", [(f"{name} ← ({var} {o} {k})", note(o)) for o in ops if o != good],
                     (f"{name} becomes true exactly when {var} {op} {k} is false, and that is when {var} {turned} {k}." if flip else
                      f"The condition {var} {op} {k} is already true or false, so its value can be stored directly."), stim, est=70)
     p, q = rng.choice([("member", "paid"), ("raining", "windy"), ("signedIn", "adult"), ("ready", "charged")])
@@ -135,9 +135,9 @@ def one_line(rng, d):
     others = rng.sample([o for o in pool if o != right], 3)
     when = [(a, b) for a, b in itertools.product((True, False), repeat=2) if f(a, b)]
     said = " or ".join(f"{p} is {_truth(a)} and {q} is {_truth(b)}" for a, b in when)
-    return _ask(rng, f"{p} and {q} are Boolean variables. Which single line does the same as the program in every case?", right, [(o, note(o)) for o in others],
+    return _ask(rng, f"{p} and {q} are Boolean variables. Which single line can take the place of the whole IF statement in every case?", right, [(o, note(o)) for o in others],
                 f"Try the four combinations. ok ends as true only when {said}." if len(when) == 1 else
-                f"Try the four combinations. ok ends as false only when both are false.", listing(*lines))
+                f"Try the four combinations. ok ends as false only when both are false.", listing(*lines, "DISPLAY(ok)"))
 
 
 # ------------------------------------------------------------------- 1.4 and 3.9 a program to repair
@@ -635,7 +635,7 @@ def two_conditions(rng, d):
         seen.add(shown)
         lines.append(f"{_ROMAN[i]}. {shown}")
         whys.append(f"{_ROMAN[i]}: {why}.")
-    return _two_right(rng, f"x is {x} and y is {y}. Which two conditions are true?", lines, truth, " ".join(w for w, t in zip(whys, truth) if not t), stim=code("\n".join(lines), "Conditions"), note=lambda bad: "")
+    return _two_right(rng, f"x is {x} and y is {y}. Which two conditions are true?", lines, truth, " ".join(w for w, t in zip(whys, truth) if not t), stim=passage("\n".join(lines), "Conditions"), note=lambda bad: "")
 
 
 def two_calls(rng, d):
@@ -1307,7 +1307,7 @@ _IMPACT = [
        "The change is bad, because an innovation should have no harmful effect", "Hardly any innovation is free of harm. The question is who gains and who pays.",
        "The change has no effect on people, because only machines were added", "Shoppers wait less, and there is less work for cashiers.",
        "A single effect can be seen as beneficial and as harmful by different people, or even by the same person."),
-    _q("web-first-purpose", "medium", I, "The World Wide Web was first meant for scientists who wanted to share information quickly. Today people use it to shop, bank and watch films. What does this show?",
+    _q("web-first-purpose", "medium", I, "The World Wide Web was first meant for scientists who wanted to share information quickly. Today people use it to shop, bank and watch movies. What does this show?",
        "An innovation can have effects far beyond the purpose it was made for",
        "An innovation fails if people use it for something that was not planned", "The Web still serves scientists, and the other uses made it more important.",
        "The first users of the Web must have known what it would become", "Nobody can foresee all of the ways in which an innovation will be used.",
@@ -1481,11 +1481,11 @@ _IMPACT = [
        "The speaker may use more storage in the living room than a computer", "Storage at home is not the issue, and the maker stores the data elsewhere.",
        "The maker could lose money, because few of the recordings are useful", "That is a business question. The legal and ethical question is about the people recorded.",
        "Devices that collect data by watching or listening all the time raise legal and ethical concerns, for guests as well as for the owner."),
-    _q("streaming-copies", "hard", I, "A programmer writes a program that lets anyone download films from a paid streaming service without paying. She does not download any films herself. Which statement is best?",
+    _q("streaming-copies", "hard", I, "A programmer writes a program that lets anyone download movies from a paid streaming service without paying. She does not download any movies herself. Which statement is best?",
        "The program raises legal concerns, because it helps others to take protected work",
-       "The program raises no concerns, because she has not taken any film with it herself", "Making a tool for breaking the rules can have legal and ethical consequences too.",
-       "The program is open source, because it gives everyone access to the films", "Open source is about a program's own code, not about free access to other people's films.",
-       "The program is protected by a Creative Commons license, since films are art", "Such a license is given by the owner of a work. The film makers gave none.",
+       "The program raises no concerns, because she has not taken any movie with it herself", "Making a tool for breaking the rules can have legal and ethical consequences too.",
+       "The program is open source, because it gives everyone access to the movies", "Open source is about a program's own code, not about free access to other people's movies.",
+       "The program is protected by a Creative Commons license, since movies are art", "Such a license is given by the owner of a work. The movie makers gave none.",
        "Software that gives access to digital media is one of the innovations that raise legal and ethical concerns about intellectual property."),
     _q("ethics-social-post", "hard", I, "A program can predict from a person's posts how he or she is likely to vote. A campaign wants to use it to send each voter a different message. Which question about this is an ethical one, and not a technical one?",
        "Should people know that their posts are used in this way?",
