@@ -216,7 +216,7 @@ PERCEPTION = [
         (_P, "What do the guests who noticed nothing show?", "Change blindness",
          [("The cocktail party effect", "That is noticing something that matters to you, such as your name, in a crowd."), ("Hindsight bias", "That is believing afterward that one knew it all along."), ("Perceptual constancy", "That is seeing an object as the same while its image changes. Here the person really was a different one.")],
          "People often miss even a large change in a scene when attention is somewhere else, for example on a form."),
-        (_P, "What is the independent variable?", "Whether a guest had to remember a number",
+        (_P, "What is the independent variable in the hotel study?", "Whether a guest had to remember a number",
          [("Whether a guest noticed the new person", "That is the dependent variable, the outcome that was measured."), ("Whether the clerk was replaced by another", "The clerk was replaced for everyone, so this did not vary."), ("Whether a guest was staying at the hotel", "Every guest in the study was staying there, so this did not vary.")],
          "The researchers decided by chance who would carry a number in mind. That is the one thing that differed between the groups by design."),
         (_P, "Which conclusion do the results support?", "A load on memory leaves less attention for the scene",
