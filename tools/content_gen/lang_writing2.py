@@ -696,7 +696,7 @@ SHORT_AUD = {
           ("The students would have to work harder as well, and nobody seems to be worrying about them.", "It turns away from the teachers’ concern.")],
          "It admits the burden and offers a way of making it lighter."),
         ("aud", "Why might the examples in sentences 3 to 5 be especially effective with an audience of teachers?",
-         "They show people whom teachers have trained checking sources as part of good work.",
+         "They show that skilled people, once students themselves, check sources as part of good work.",
          [("They show that the professions ask more of people than schools ask of students.", "The examples describe how professionals work and make no comparison with schools."),
           ("They show that teachers in the past made students learn far too much by heart.", "The examples are about working adults, not about past lessons."),
           ("They show that professional examinations are always taken with books open.", "The people described are at work, not taking an examination.")],

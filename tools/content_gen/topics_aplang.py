@@ -106,7 +106,7 @@ The dairy had a fair argument. The state’s own manual told the people who draf
 
 That is where people stop when they tell the story, usually as a joke about grammarians. I think the joke lets somebody off. A comma has no power of its own; a tired typist can drop one, and a line in a manual can forbid them by the thousand. What the case shows is that an unclear sentence gets paid for sooner or later, and seldom by the person who wrote it. Whoever left that list as it was went home at five o’clock. The drivers went to court, and they were there for three years.
 
-Maine has since rewritten the list. I looked up the new version, expecting to find the comma in its place at last. It is not there. The legislature took out all the other commas as well and put a semicolon after every item, like a man who has locked himself out once and now wears his keys on a chain. Distribution stands by itself, fenced off from packing, and nobody can mistake it for a reason anymore. The next driver who goes to court over that list will lose.
+Maine has since rewritten the list. I looked up the new version, expecting to find the comma in its place at last. It is not there. The legislature took out all the other commas as well and put a semicolon after every item, like a man who has locked himself out once and now wears his keys on a chain. “Distribution” has become “distributing,” a job like the rest, fenced off from packing, and nobody can mistake it for a reason anymore. The next driver who goes to court over that list will lose.
 
 I think it is a worse law than the old one. I read it aloud in my kitchen, marks and all, and I could not find a thing wrong with the sentence.
 """.strip().split("\n\n"),
@@ -221,7 +221,7 @@ DRAFTS3 = [
          [("They show that students lose more things now than they did before.", "Nothing is said about earlier years."),
           ("They tell how one of the things came to be in the closet.", "They describe three kinds of things, and follow no single one."),
           ("They compare this closet with the ones at other schools.", "Only the closet at Weller High is mentioned.")],
-         "Sorting is useful here because two of the three kinds, the forgotten and the abandoned, will never be claimed. That is why a giveaway makes sense."),
+         "Sorting is useful here because in two of the three kinds, the forgotten and the abandoned, the owner knows where the thing is and does not come. That is why a giveaway makes sense."),
         ("evi", "Which addition after sentence 13 would best support the claim that the rule is wasteful?",
          "I opened one bag and found a calculator that still worked.",
          [("The city empties the dumpster on Tuesdays and Fridays.", "When it is emptied does not show that good things were in it."),
@@ -326,7 +326,7 @@ DRAFTS3 = [
          "Readers can agree with the coach, be corrected with him, and find in paragraph 2 that most people would have needed the correction."),
         ("evi", "Which choice would best replace sentence 6 as the thesis of the draft?",
          "A percentage means little until we are told what it is a percentage of, and whoever gives us the number should say.",
-         [("A forecast is right more often than people think, and those who plan games should pay more attention to it.", "The draft is about what the number means, not about how often it is right."),
+         [("A forecast is right more often than people think, and anyone who plans a game should pay more attention to it than that coach did.", "The draft is about what the number means, not about how often it is right."),
           ("A person who cannot understand a percentage should not be surprised to be caught in the rain.", "The draft blames the way the number is given, not the people who receive it."),
           ("A percentage is a poor way to describe the weather, and forecasters would do better to use plain words.", "Paragraph 3 argues against this.")],
          "It covers the misunderstanding in paragraph 2, the remedy in paragraph 4 and the numbers that have nothing to do with rain."),
@@ -339,7 +339,7 @@ DRAFTS3 = [
         ("evi", "Which sentence, added after sentence 11, would best acknowledge a limit of the survey without giving it up?",
          "The survey covered only five cities, and some time ago, but it shows how easily the phrase can be misread.",
          [("The survey was the work of trained researchers, who know how to ask questions in a careful way.", "It praises the survey and names no limit."),
-          ("The survey was made some time ago, so there is no telling whether anyone still misreads a forecast.", "It names a limit and throws the evidence away with it."),
+          ("The survey was made some time ago and in only five cities, so there is no telling whether anyone still misreads a forecast.", "It names the limits and throws the evidence away with them."),
           ("The survey proves that people in New York have a better head for numbers than people in Europe.", "It claims more than answers to one question can show.")],
          "It says plainly what the survey cannot show and then claims only what it can."),
         ("rev", "Which revision of sentence 15 corrects its punctuation and keeps its force?",
@@ -403,7 +403,7 @@ SCREENS = {
           "Quotation marks may hold a word at a distance: the writer is not sure that it is the right one."])],
     "lang_revision": [
         ("Four marks to get right", "A few questions turn on punctuation. Test what stands on each side of the mark. Could it be a sentence by itself?",
-         ["A semicolon needs a complete sentence on both sides. A comma alone cannot join two.",
+         ["A semicolon needs a complete sentence on both sides, unless it separates the items of a long list. A comma alone cannot join two.",
           "A colon needs a complete statement before it; a list or an explanation follows.",
           "Extra information in the middle of a sentence takes a comma on each side, or a dash on each side, or parentheses.",
           "A single comma must not come between a subject and its verb."])],
