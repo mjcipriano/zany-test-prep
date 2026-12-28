@@ -209,10 +209,10 @@ def approval(rng, d):
     stim = F.stimulus(F.line_graph("Approval of a president over two years", "Quarter in office", "Approve (%)", (1, 8, 1), (20, 80, 10), [("Approval", list(zip(q, vals)))]))
     steps = [b - a for a, b in zip(vals, vals[1:])]
     if d == "easy":
-        if vals.count(min(vals)) > 1:
+        if sorted(vals)[1] - min(vals) < 2:                   # one point apart cannot be read off the graph
             raise Degenerate
         lo = vals.index(min(vals)) + 1
-        if lo == 8 and rng.random() < 0.8:                    # approval drifts down; do not let the end always be the answer
+        if lo == 8 and rng.random() < 0.93:                    # approval drifts down; do not let the end always be the answer
             raise Degenerate
         return _gov(rng, "In which quarter was approval lowest?", f"Quarter {lo}", [(f"Quarter {i}", f"Approval was about {vals[i - 1]}% then, above {min(vals)}%.") for i in q if i != lo], f"The lowest point of the line, about {min(vals)}%, is at quarter {lo}.", stim)
     if d == "medium":
@@ -226,7 +226,7 @@ def approval(rng, d):
               ("Approval was below 50% in at least one quarter", min(vals) < 50), ("Approval never rose from one quarter to the next", max(steps) <= 0), ("Approval was at its highest in quarter 1", vals[0] == max(vals)), ("Approval rose in every quarter after the first", all(s > 0 for s in steps))]
     true = [c for c, t in claims if t]
     false = [c for c, t in claims if not t]
-    if not true or net == 0 or min(vals) == 50:
+    if not true or abs(net) < 3 or abs(min(vals) - 50) < 3 or abs(max(vals[1:]) - vals[0]) < 2:   # too close to read
         raise Degenerate
     right = rng.choice(true)
     return _gov(rng, "Which statement does the graph support?", right, [(c, "Check this against the line, point by point.") for c in rng.sample(false, 3)], f"Approval ran {', '.join(map(str, vals))}.", stim)
@@ -269,9 +269,12 @@ def grants(rng, d):
     up = rng.random() < 0.5
     c = sorted(rng.sample([30, 40, 50, 60, 70, 80], 3), reverse=up)
     b = sorted(rng.sample([10, 20, 30, 40, 50, 60], 3), reverse=not up)
+    if d == "medium":                     # any of the three years can be the extreme one
+        order = rng.sample(range(3), 3)
+        c, b = [c[i] for i in order], [b[i] for i in order]
     stim = F.stimulus(F.bar_chart("Federal grants to a state ($ millions)", "", "$ millions", yrs, [("Categorical", c), ("Block", b)], y=(0, 100, 20), show_values=True))
     if d == "easy":
-        i = rng.randrange(3)
+        i = rng.choice([i for i in range(3) if c[i] != b[i]])
         return _gov(rng, f"How much did the state receive in all in {yrs[i]}?", f"${c[i] + b[i]} million", [(f"${c[i]} million", "Add the block grants."), (f"${b[i]} million", "Add the categorical grants."), (f"${abs(c[i] - b[i])} million", "Add the two kinds; do not subtract."), (f"${c[(i + 1) % 3] + b[(i + 1) % 3]} million", "That is another year.")], f"{c[i]} + {b[i]} = {c[i] + b[i]}.", stim)
     share = [y / (x + y) for x, y in zip(c, b)]
     if d == "medium":
@@ -315,19 +318,28 @@ def amendments(rng, d):
 
 # =================================================================== Human Geography
 
-LANDS = ["Country A", "Country B", "Country C", "Country D"]
+def _half(v, r, right_v, right_r, fact, means):
+    """The note on a wrong option of a two-by-two (both_ways): which half is wrong, and what the data show."""
+    if v == right_v:
+        return f"The first half is right, but not the second: {fact}."
+    if r == right_r:
+        return f"The second half is right, but it points to {means}."
+    return f"{fact[0].upper()}{fact[1:]}, which points to {means}."
+
+
+LANDS = ["Country A", "Country B", "Country C", "Country D", "Country E"]      # the exam has five choices
 
 
 def vital_rates(rng, d):
-    prof = {2: (rng.randint(36, 44), rng.randint(9, 14)), 3: (rng.randint(18, 24), rng.randint(6, 8)), 4: (rng.randint(11, 13), rng.randint(9, 11)), 5: (rng.randint(7, 8), rng.randint(12, 14))}
-    order = rng.sample([2, 3, 4, 5], 4)
+    prof = {1: (rng.randint(40, 45), rng.randint(33, 38)), 2: (rng.randint(36, 44), rng.randint(9, 14)), 3: (rng.randint(18, 24), rng.randint(6, 8)), 4: (rng.randint(11, 13), rng.randint(9, 11)), 5: (rng.randint(7, 8), rng.randint(12, 14))}
+    order = rng.sample([1, 2, 3, 4, 5], 5)
     rows = [prof[s] for s in order]
-    stim = table("Births and deaths per 1,000 people in a year", ["", "Birth rate", "Death rate"], [[n, b, m] for n, (b, m) in zip(LANDS, rows)])
+    stim = table("Births and deaths per 1,000 people in a year, in five populations past and present", ["", "Birth rate", "Death rate"], [[n, b, m] for n, (b, m) in zip(LANDS, rows)])
     rate = lambda i: (rows[i][0] - rows[i][1]) / 10
-    i = rng.randrange(4)
+    i = rng.randrange(5)
     f = lambda v: f"{dec(v, 1)}%".replace("-", "−")
     if d == "easy":
-        return _hug(rng, f"What is the rate of natural increase of {LANDS[i]}?", f(rate(i)), [(f(rate(i) * 10), "Rates per 1,000 must be divided by 10 to give a percent."), (f((rows[i][0] + rows[i][1]) / 10), "Subtract the death rate; do not add it."), (f(-rate(i)) if rate(i) else "1%", "Subtract deaths from births, not the other way around.")] + [(f(rate(j)), "That is another country.") for j in range(4) if j != i],
+        return _hug(rng, f"What is the rate of natural increase of {LANDS[i]}?", f(rate(i)), [(f(rate(i) * 10), "Rates per 1,000 must be divided by 10 to give a percent."), (f((rows[i][0] + rows[i][1]) / 10), "Subtract the death rate; do not add it."), (f(-rate(i)) if rate(i) else "1%", "Subtract deaths from births, not the other way around.")] + [(f(rate(j)), f"That is {LANDS[j]}.") for j in range(5) if j != i],
                     f"({rows[i][0]} − {rows[i][1]}) ÷ 10 = {f(rate(i))}.", stim, rank=False)
     if d == "medium":
         r = rate(i)
@@ -338,9 +350,10 @@ def vital_rates(rng, d):
                     [(f"{dec(70 / (r * 10), 0)} years", "Change the rate to a percent first."), (f"{dec(70 / (rows[i][0] / 10), 0)} years", "Use the natural increase, not the birth rate."), (f"{dec(t * 2, 0)} years", "Check the division."), (f"{dec(t / 2, 0)} years", "Check the division."), (f"{dec(r * 70, 0)} years", "Divide 70 by the rate; do not multiply.")],
                     f"The rate is {f(r)}, and 70 ÷ {dec(r, 1)} is about {dec(t, 0)}.", stim)
     s = order[i]
-    say = {2: "Stage 2: high birth rate, death rate already low", 3: "Stage 3: birth rate falling, death rate low", 4: "Stage 4: birth and death rates both low", 5: "Stage 5: more deaths than births"}
-    return _hug(rng, f"In which stage of the demographic transition is {LANDS[i]}?", say[s], [(v, "Compare the two rates, and ask how far the birth rate has fallen.") for k, v in say.items() if k != s],
-                f"Its birth rate is {rows[i][0]} and its death rate {rows[i][1]}.", stim)
+    say = {1: "Stage 1: birth and death rates both high", 2: "Stage 2: high birth rate, death rate already low", 3: "Stage 3: birth rate falling, death rate low", 4: "Stage 4: birth and death rates both low", 5: "Stage 5: more deaths than births"}
+    return _hug(rng, f"In which stage of the demographic transition is {LANDS[i]}?", say[s], [(v, {1: "In stage 1 deaths nearly match births at a high level.", 2: "In stage 2 the death rate has dropped and the birth rate has not.", 3: "In stage 3 the birth rate is on its way down, below about 30 but not yet low.", 4: "In stage 4 both rates are low and close together, with births still at least equal to deaths.", 5: "In stage 5 deaths outnumber births."}[k]) for k, v in say.items() if k != s],
+                f"Its birth rate is {rows[i][0]} and its death rate {rows[i][1]}. " + {1: "Both are high, so the population hardly grows.", 2: "Deaths have fallen and births have not, so it grows fast.", 3: "Births have begun to follow deaths downward, and growth is slowing.",
+                                                                                      4: "Both are low, so the population changes little.", 5: "More people die than are born, so without migration it shrinks."}[s], stim)
 
 
 def age_structure(rng, d):
@@ -351,15 +364,21 @@ def age_structure(rng, d):
         v = [x + e for x, e in zip(kinds[k], rng.choice([[1, 0, -1, 1, -1], [-1, 1, 0, -1, 1], [0, 0, 0, 0, 0], [2, -1, -1, 0, 0], [-2, 0, 1, 1, 0]]))]
         stim = F.stimulus(F.bar_chart("Population of a country by age (%)", "Age", "Share (%)", bands, v, y=(0, 50, 10), show_values=True))
         if d == "easy":
-            say = {"growing fast": "It will grow rapidly for decades", "growing slowly": "It will change very little", "shrinking": "It will grow older and shrink"}
-            return _hug(rng, "If there is little migration, what will most likely happen to this population?", say[k], [(o, "Compare the share of children with the shares of the adult groups.") for q, o in say.items() if q != k] + [("It will double within ten years", "No human population grows that fast without migration.")],
+            shape = {"growing fast": "Then the youngest group would be by far the largest.", "growing slowly": "Then the groups would be about equal in size.", "shrinking": "Then the younger groups would be smaller than the older ones."}
+            say = {"growing fast": "It will grow rapidly for decades", "growing slowly": "It will stay about the same size", "shrinking": "It will grow older and then shrink"}
+            return _hug(rng, "If there is little migration, what will most likely happen to this population?", say[k], [(o, shape[q]) for q, o in say.items() if q != k] + [("It will double within ten years", "No human population grows that fast without migration."), ("It will grow younger as its oldest group dies out", "The next group takes the place of the oldest; only more births make a population younger.")],
                         {"growing fast": "Each age group is larger than the one above it, so many more people will soon reach the age of having children.", "growing slowly": "The groups are nearly equal, so each generation about replaces the last.", "shrinking": "Each younger group is smaller than the one above it, so there will be fewer parents and more old people."}[k], stim)
         need = {"growing fast": "More schools and more places in maternity wards", "shrinking": "More money for pensions and care of the old"}
         if k not in need:
             raise Degenerate
-        opts = {**need, "x": "Fewer jobs for young adults in ten years' time" if k == "growing fast" else "More playgrounds and larger primary schools", "y": "Tighter limits on the number of retirement homes"}
-        return _hug(rng, "Which demand on the government is this age structure most likely to create first?", need[k], [(o, "Ask which age group is largest, and what people of that age need.") for q, o in opts.items() if q != k and o != need[k]],
-                    f"The largest group is {bands[v.index(max(v))]}, {max(v)}% of the population.", stim)
+        opts = {**need, "x": "Fewer jobs for young adults in ten years' time" if k == "growing fast" else "More playgrounds and larger primary schools", "y": "Tighter limits on the number of retirement homes", "z": "Cash for couples who have a third child" if k == "growing fast" else "Campaigns that ask couples to have fewer children"}
+        young = k == "growing fast"
+        note = {"growing fast": "That is what a country with many children needs. Here children are the smallest group.", "shrinking": "That is what a country with many old people needs. Here they are the smallest group.",
+                "x": "Many young people are about to look for work, so more jobs will be needed, not fewer." if young else "There are fewer children in each new group, so schools will have places to spare.",
+                "y": "Few people here are old, so this is not a pressing matter." if young else "The number of old people is growing, so more homes for them will be needed.",
+                "z": "Births are already high. Such payments are made where they are low." if young else "Births are already low. Such campaigns are run where they are high."}
+        return _hug(rng, "Which demand on the government is this age structure most likely to create first?", need[k], [(o, note[q]) for q, o in opts.items() if q != k and o != need[k]],
+                    f"The largest group is {bands[v.index(max(v))]}, {max(v)}% of the population. " + ("Children need schools and clinics now, before they need anything else." if young else "People of that age draw pensions and need more care."), stim)
     young, old = rng.choice([(40, 4), (36, 4), (30, 8), (20, 14), (18, 16), (15, 21), (14, 24), (26, 7), (24, 12), (42, 3)])
     work = 100 - young - old
     i = rng.randrange(3)
@@ -377,29 +396,29 @@ def age_structure(rng, d):
 
 
 def migration_flows(rng, d):
-    names = ["Northport", "Easton", "Weston", "Southfield"]
+    names = ["Northport", "Easton", "Weston", "Southfield", "Lakeview"]
     if d != "hard":
         rows = [[rng.randint(5, 40), rng.randint(5, 40), rng.choice([200, 250, 400, 500])] for _ in names]
-        if len({a - b for a, b, _ in rows}) < 4 or any(a == b for a, b, _ in rows):
+        if len({a - b for a, b, _ in rows}) < 5 or any(a == b for a, b, _ in rows):
             raise Degenerate
         stim = table("People who moved in and out in one year (thousands)", ["City", "In", "Out", "Population"], [[n, *r] for n, r in zip(names, rows)])
-        i = rng.randrange(4)
+        i = rng.randrange(5)
         a, b, p = rows[i]
         sg = lambda v: (f"+{dec(v, 1)}" if v > 0 else f"−{dec(-v, 1)}" if v < 0 else "0")
         if d == "easy":
-            return _hug(rng, f"What was the net migration of {names[i]}?", f"{sg(a - b)} thousand", [(f"{sg(b - a)} thousand", "Take those who left away from those who arrived."), (f"{sg(a + b)} thousand", "Subtract; that is the total number of moves."), (f"{sg(a)} thousand", "Count those who left as well.")] + [(f"{sg(x - y)} thousand", "That is another city.") for j, (x, y, _) in enumerate(rows) if j != i], f"{a} − {b} = {sg(a - b)}.", stim, rank=False)
+            return _hug(rng, f"What was the net migration of {names[i]}?", f"{sg(a - b)} thousand", [(f"{sg(b - a)} thousand", "Take those who left away from those who arrived."), (f"{sg(a + b)} thousand", "Subtract; that is the total number of moves."), (f"{sg(a)} thousand", "Count those who left as well.")] + [(f"{sg(x - y)} thousand", f"That is {names[j]}.") for j, (x, y, _) in enumerate(rows) if j != i], f"{a} − {b} = {sg(a - b)}.", stim, rank=False)
         r = (a - b) / p * 1000
         return _hug(rng, f"What was the net migration rate of {names[i]}, per 1,000 people?", sg(r), [(sg(-r), "Take those who left away from those who arrived."), (sg(a - b), "Divide by the population and multiply by 1,000."), (sg((a + b) / p * 1000), "Subtract those who left; do not add them."), (sg(a / p * 1000), "Count those who left as well."), (sg(r / 10), "That is per 100 people.")], f"({a} − {b}) ÷ {p} × 1,000 = {sg(r)}.", stim, rank=False)
     pops = [rng.choice([1, 2, 3, 4, 6, 8]) for _ in names]
     dist = [rng.choice([1, 2, 3, 4]) for _ in names]
     pull = [p / q ** 2 for p, q in zip(pops, dist)]
     top = sorted(pull, reverse=True)
-    if top[0] < top[1] * 1.25 or len(set(zip(pops, dist))) < 4 or (pops[pull.index(top[0])] == max(pops) and dist[pull.index(top[0])] == min(dist)):
+    if top[0] < top[1] * 1.25 or len(set(zip(pops, dist))) < 5 or (pops[pull.index(top[0])] == max(pops) and dist[pull.index(top[0])] == min(dist)):
         raise Degenerate
     k = pull.index(top[0])
-    stim = table("Four cities that might attract migrants from Hill Town (population in millions, distance in hundreds of km)", ["City", "Population", "Distance"], [[n, p, q] for n, p, q in zip(names, pops, dist)])
-    return _hug(rng, "The gravity model divides a city's population by the square of its distance. To which city does it predict the most migration from Hill Town?", names[k], [(names[i], f"{pops[i]} ÷ {dist[i]}² = {dec(pull[i])}, less than {dec(pull[k])}.") for i in range(4) if i != k],
-                f"{pops[k]} ÷ {dist[k]}² = {dec(pull[k])}, the largest of the four. Size draws migrants, but distance counts twice over because it is squared.", stim)
+    stim = table("Five cities that might attract migrants from Hill Town (population in millions, distance in hundreds of km)", ["City", "Population", "Distance"], [[n, p, q] for n, p, q in zip(names, pops, dist)])
+    return _hug(rng, "The gravity model divides a city's population by the square of its distance. To which city does it predict the most migration from Hill Town?", names[k], [(names[i], f"{pops[i]} ÷ {dist[i]}² = {dec(pull[i])}, less than {dec(pull[k])}.") for i in range(5) if i != k],
+                f"{pops[k]} ÷ {dist[k]}² = {dec(pull[k])}, the largest of the five. Size draws migrants, but distance counts twice over because it is squared.", stim)
 
 
 def diffusion_table(rng, d):
@@ -422,21 +441,24 @@ def diffusion_table(rng, d):
     if d == "easy":
         return _hug(rng, "Which town was reached first?", towns[rank[0]], [(towns[i], f"It was reached in {year[i]}.") for i in rank[1:]], f"The earliest year in the table, {year[rank[0]]}, belongs to {towns[rank[0]]}.", stim)
     if d == "medium":
-        return _hug(rng, "Which best describes the order in which the towns were reached?", "From the nearest to the farthest" if kind == "contagious" else "From the largest to the smallest", [(o, "Put the rows in order of year, then read the other two columns.") for o in ("From the nearest to the farthest", "From the largest to the smallest", "From the farthest to the nearest", "From the smallest to the largest") if o != ("From the nearest to the farthest" if kind == "contagious" else "From the largest to the smallest")],
+        return _hug(rng, "Which best describes the order in which the towns were reached?", "From the nearest to the farthest" if kind == "contagious" else "From the largest to the smallest", [(o, {"From the smallest to the largest": "The largest town was not reached last.", "From the farthest to the nearest": "The nearest town was not reached last.", "From the newest to the oldest town": "The table does not say how old the towns are.",
+                    "From the largest to the smallest": "In order of year, the sizes go up and down.", "From the nearest to the farthest": "In order of year, the distances go up and down."}[o]) for o in ("From the nearest to the farthest", "From the largest to the smallest", "From the farthest to the nearest", "From the smallest to the largest", "From the newest to the oldest town") if o != ("From the nearest to the farthest" if kind == "contagious" else "From the largest to the smallest")],
                     "In order of year: " + ", ".join(f"{towns[i]} ({dist[i]} km, {pop[i]} thousand)" for i in rank) + ".", stim)
     a, b = "nearer towns were reached before farther ones", "larger towns were reached before smaller ones"
-    right, wrong = both_ways(["Contagious diffusion", "Hierarchical diffusion"], [a, b], "Contagious diffusion" if kind == "contagious" else "Hierarchical diffusion", a if kind == "contagious" else b, lambda v, r: "Sort the towns by year. Which other column then runs in order?")
+    right, wrong = both_ways(["Contagious diffusion", "Hierarchical diffusion"], [a, b], "Contagious diffusion" if kind == "contagious" else "Hierarchical diffusion", a if kind == "contagious" else b, lambda v, r: _half(v, r, "Contagious diffusion" if kind == "contagious" else "Hierarchical diffusion", a if kind == "contagious" else b,
+                                              "in order of year, the distances rise from town to town" if kind == "contagious" else "in order of year, the towns get smaller and smaller", f"{kind} diffusion"))
+    wrong.append(("Relocation diffusion, because people moved from town to town and took it along", "The table tells when the towns were reached. It says nothing of people who moved."))
     return _hug(rng, "Which kind of diffusion does the table show?", right, wrong, "Contagious diffusion spreads outward from neighbor to neighbor; hierarchical diffusion moves down from large places to small ones. " + ("Here distance sets the order." if kind == "contagious" else "Here size sets the order."), stim)
 
 
 def languages(rng, d):
-    names = ["Arvan", "Belic", "Corsa", "Dunish"]
-    first = rng.sample([2, 5, 9, 14, 22, 30, 41], 4)
-    second = rng.sample([1, 3, 4, 6, 8], 3) + [rng.choice([28, 35, 44])]
+    names = ["Arvan", "Belic", "Corsa", "Dunish", "Esmar"]
+    first = rng.sample([2, 5, 9, 14, 22, 30, 41], 5)
+    second = rng.sample([1, 3, 4, 6, 8], 4) + [rng.choice([28, 35, 44])]
     rng.shuffle(second)
     if first.index(max(first)) == second.index(max(second)):
         raise Degenerate
-    kids = rng.sample([6, 34, 41, 47], 4)
+    kids = rng.sample([6, 34, 41, 47, 52], 5)
     if d == "hard":
         stim = table("Languages of a country: first-language speakers (millions), and the share of their children who learn it at home (%)", ["Language", "Speakers", "Children (%)"], [[n, a, k] for n, a, k in zip(names, first, kids)])
         i = kids.index(6)
@@ -449,8 +471,8 @@ def languages(rng, d):
     if d == "medium":
         return _hug(rng, "Which language most likely serves as a lingua franca?", names[i], [(n, "Few people learn it in addition to their own language." + (" It has the most native speakers, which is not the same thing." if first[j] == max(first) else "")) for j, n in enumerate(names) if j != i],
                     f"A lingua franca is a common language between people with different first languages, so it has many second-language speakers. {names[i]} has {second[i]} million.", stim)
-    k = rng.randrange(4)
-    return _hug(rng, f"How many people in all speak {names[k]}?", f"{first[k] + second[k]} million", [(f"{first[k]} million", "Add those who speak it as a second language."), (f"{second[k]} million", "Add those who speak it as a first language."), (f"{abs(first[k] - second[k])} million", "Add the two columns; do not subtract.")] + [(f"{first[j] + second[j]} million", "That is another language.") for j in range(4) if j != k],
+    k = rng.randrange(5)
+    return _hug(rng, f"How many people in all speak {names[k]}?", f"{first[k] + second[k]} million", [(f"{first[k]} million", "Add those who speak it as a second language."), (f"{second[k]} million", "Add those who speak it as a first language."), (f"{abs(first[k] - second[k])} million", "Add the two columns; do not subtract.")] + [(f"{first[j] + second[j]} million", f"That is {names[j]}.") for j in range(5) if j != k],
                 f"{first[k]} + {second[k]} = {first[k] + second[k]}.", stim)
 
 
@@ -468,7 +490,7 @@ def bid_rent(rng, d):
         raise Degenerate
     if d == "easy":
         x = rng.choice([v for v in range(1, 21) if min(abs(v - c) for c in cross) > 1.2])
-        return _hug(rng, f"Which use of the land will most likely be found {x} km from the market?", best(x), [(u[0], "Its line is not the highest at that distance.") for u in uses if u[0] != best(x)] + [("None, since no use can pay any rent there", "At least one line is still above zero.")],
+        return _hug(rng, f"Which use of the land will most likely be found {x} km from the market?", best(x), [(u[0], "Its line is not the highest at that distance.") for u in uses if u[0] != best(x)] + [("None, since no use can pay any rent there", "At least one line is still above zero."), ("All three side by side, since each can pay some rent", "The land goes to the one use that can pay the most.")],
                     f"Land goes to whoever can pay the most. At {x} km the highest line is {best(x).lower()}.", stim)
     if d == "medium":
         i = rng.randrange(2)
@@ -481,12 +503,13 @@ def bid_rent(rng, d):
         right = out if cheap else down
         return _hug(rng, f"Suppose that moving dairy goods and vegetables became much {'cheaper' if cheap else 'more expensive'}, and nothing else changed. Where would the outer edge of the zone for dairy and vegetables move?", right,
                     [(o, "Cost of transport sets how fast a line falls with distance. The edge is where that line meets the line for grain.") for o in
-                     (out, down, "Farther from the market, because its line would fall more steeply", "Closer to the market, because its line would fall less steeply") if o != right],
+                     (out, down, "Farther from the market, because its line would fall more steeply", "Closer to the market, because its line would fall less steeply") if o != right] + [("Nowhere, because the rent that grain can pay has not changed", "The edge is where two lines meet, so it moves when either line does.")],
                     f"With {'cheaper' if cheap else 'more expensive'} transport each kilometer costs {'less' if cheap else 'more'}, so the line falls {'less' if cheap else 'more'} steeply and meets the line for grain {'farther out' if cheap else 'closer in'}.", stim)
     who, why = rng.choice([("Dairy and vegetables", "They spoil quickly and cost much to carry"), ("Ranching", "It needs a great deal of cheap land, and animals can be moved easily")])
     steep = who.startswith("Dairy")
-    opts = ["They spoil quickly and cost much to carry", "It needs a great deal of cheap land, and animals can be moved easily", "It can be done only where the soil is richest", "It is protected from competition by the government"]
-    return _hug(rng, f"In von Thünen's model, why is the line for {who.lower()} {'the steepest' if steep else 'the flattest'}?", why, [(o, "Think about how the cost of transport changes with distance for this product.") for o in opts if o != why],
+    opts = ["They spoil quickly and cost much to carry", "It needs a great deal of cheap land, and animals can be moved easily", "It can be done only where the soil is richest", "It is protected from competition by the government", "It is done on the largest farms, which can bargain for a lower rent"]
+    note = dict(zip(opts, ["That would make the line fall fast with distance, not slowly.", "That would make distance matter little, and the line would be flat.", "The model assumes the same soil everywhere.", "The model leaves governments out.", "The model says nothing about the size of farms. What counts is the cost of reaching the market."]))
+    return _hug(rng, f"In von Thünen's model, why is the line for {who.lower()} {'the steepest' if steep else 'the flattest'}?", why, [(o, note[o]) for o in opts if o != why],
                 ("A steep line means that each extra kilometer cuts deeply into profit. Fresh milk and vegetables must reach the market fast." if steep else "A flat line means that distance hardly matters. Ranchers can pay little anywhere, so they take the land no one else will rent."), stim)
 
 
@@ -498,49 +521,51 @@ def city_ranks(rng, d):
         return _hug(rng, f"By the rank-size rule, about how many people should live in the country's city of rank {r}?", f"{top // r:,} thousand", [(f"{top - r * 100:,} thousand", "Divide by the rank; do not subtract."), (f"{top // (r * r):,} thousand", "Divide by the rank once."), (f"{top // (r + 1):,} thousand", "That is the next city down."), (f"{top // (r - 1):,} thousand", "That is the city above it.")],
                     f"The rule divides the largest city's population by the rank: {top:,} ÷ {r} = {top // r:,}.", stim)
     countries = LANDS[:]
-    prim = rng.randrange(4)
+    prim = rng.randrange(5)
     rows = []
-    for i in range(4):
+    for i in range(5):
         t = rng.choice([1200, 1800, 2400, 3000, 4800])
         near = lambda k: round(t / k * rng.uniform(0.93, 1.07) / 10) * 10
         if i == prim:
             rows.append([t, round(t * rng.uniform(0.10, 0.18) / 10) * 10, round(t * rng.uniform(0.07, 0.09) / 10) * 10])
         else:
-            rows.append([t, near(2), near(3)])
+            rows.append([t, round(t / 2 * rng.uniform(1.02, 1.12) / 10) * 10, near(3)])       # never more than twice: that would be a primate city
     if d == "medium":
         stim = table("Populations of the three largest cities (thousands)", ["", "First", "Second", "Third"], [[n, *(f"{v:,}" for v in r)] for n, r in zip(countries, rows)])
         return _hug(rng, "Which country has a primate city?", countries[prim], [(c, f"Its largest city is only about {dec(r[0] / r[1], 1)} times the size of its second.") for j, (c, r) in enumerate(zip(countries, rows)) if j != prim],
                     f"A primate city is more than twice the size of the next one. In {countries[prim]} the largest is about {dec(rows[prim][0] / rows[prim][1], 0)} times the second.", stim)
     is_p = rng.random() < 0.5
-    r = rows[prim] if is_p else rows[(prim + 1) % 4]
+    r = rows[prim] if is_p else rows[(prim + 1) % 5]
     stim = table("The three largest cities of a country (thousands)", ["Rank", "Population"], [[i + 1, f"{v:,}"] for i, v in enumerate(r)])
-    a, b = "services and jobs are concentrated in one place", "services and jobs are spread among several cities"
-    right, wrong = both_ways(["It has a primate city", "It follows the rank-size rule"], [a, b], "It has a primate city" if is_p else "It follows the rank-size rule", a if is_p else b, lambda v, q: "Divide the largest population by the second and the third, then ask what each pattern means for people elsewhere.")
+    a, b = "services and jobs are concentrated in that one city", "services and jobs are spread more evenly"
+    right, wrong = both_ways(["It has a primate city", "It follows the rank-size rule"], [a, b], "It has a primate city" if is_p else "It follows the rank-size rule", a if is_p else b, lambda v, q: _half(v, q, "It has a primate city" if is_p else "It follows the rank-size rule", a if is_p else b, f"the first city is about {dec(r[0] / r[1], 1)} times as large as the second", "a primate city" if is_p else "the rank-size rule"))
+    wrong.append(("It follows neither pattern, because its people live almost entirely in villages", "The three sizes fit one of the two patterns closely, and the table says nothing of villages."))
     fix = lambda s: s.replace(", because", ", which suggests that")
     return _hug(rng, "What does the table suggest about this country?", fix(right), [(fix(o), n) for o, n in wrong], f"The second city is about {dec(r[1] / r[0] * 100, 0)}% of the first and the third about {dec(r[2] / r[0] * 100, 0)}%. " + ("One city towers over the rest." if is_p else "That is close to one half and one third."), stim)
 
 
 def development_table(rng, d):
-    prof = [[rng.randint(45, 62), rng.choice([1.4, 1.6, 1.7]), rng.randint(1, 3), rng.randint(97, 99)], [rng.randint(18, 28), rng.choice([1.8, 1.9, 2.0]), rng.randint(6, 12), rng.randint(92, 96)],
+    prof = [[rng.randint(45, 62), rng.choice([1.4, 1.6, 1.7]), rng.randint(1, 3), rng.randint(97, 99)], [rng.randint(20, 28), rng.choice([1.8, 1.9, 2.0]), rng.randint(6, 10), rng.randint(94, 96)],
+            [rng.randint(13, 16), rng.choice([2.2, 2.3, 2.4]), rng.randint(14, 18), rng.randint(90, 92)],
             [rng.randint(6, 11), rng.choice([2.9, 3.1, 3.3]), rng.randint(24, 36), rng.randint(78, 88)], [rng.randint(1, 3), rng.choice([4.6, 5.0, 5.4]), rng.randint(58, 72), rng.randint(42, 60)]]
-    order = rng.sample(range(4), 4)
+    order = rng.sample(range(5), 5)
     rows = [prof[i] for i in order]
     heads = ["", "Income", "Births", "Farm", "Read"]
     key = "income per person ($ thousands), births per woman, workers in farming (%) and adults who can read (%)"
     if d == "easy":
-        stim = table(f"Countries A to D: {key}", heads, [[n[-1], *r] for n, r in zip(LANDS, rows)])
-        want, k = rng.choice([("most", 0), ("least", 3)])
+        stim = table(f"Countries A to E: {key}", heads, [[n[-1], *r] for n, r in zip(LANDS, rows)])
+        want, k = rng.choice([("most", 0), ("least", 4)])
         i = order.index(k)
-        return _hug(rng, f"Which country is most likely the {want} developed?", LANDS[i], [(LANDS[j], "Compare all four measures: income and literacy rise with development, while family size and farm work fall.") for j in range(4) if j != i],
+        return _hug(rng, f"Which country is most likely the {want} developed?", LANDS[i], [(LANDS[j], f"Its income is ${rows[j][0]} thousand, and {rows[j][2]}% of its workers farm. In {LANDS[i]} the figures are ${rows[i][0]} thousand and {rows[i][2]}%.") for j in range(5) if j != i],
                     f"{LANDS[i]} has the {'highest' if k == 0 else 'lowest'} income and literacy and the {'lowest' if k == 0 else 'highest'} share of workers in farming.", stim)
     if d == "medium":
         col = rng.choice([1, 2])
-        hide = order.index(rng.choice([2, 3]))               # the two richer countries are too alike to tell apart
+        hide = order.index(rng.choice([3, 4]))               # the richer countries are too alike to tell apart
         shown = [[n[-1], *("?" if (j == col and i == hide) else v for j, v in enumerate(r))] for i, (n, r) in enumerate(zip(LANDS, rows))]
-        stim = table(f"Countries A to D, with one value missing: {key}", heads, shown)
+        stim = table(f"Countries A to E, with one value missing: {key}", heads, shown)
         val = rows[hide][col]
         unit = "%" if col == 2 else " children"
-        return _hug(rng, f"Which is the most likely value for the missing number for {LANDS[hide]}?", f"{val}{unit}", [(f"{p[col]}{unit}", "Match the country's other measures: this value goes with a different level of development.") for p in prof if p[col] != val],
+        return _hug(rng, f"Which is the most likely value for the missing number for {LANDS[hide]}?", f"{val}{unit}", [(f"{p[col]}{unit}", f"That goes with an income of about ${p[0]} thousand, as in {LANDS[order.index(q)]}.") for q, p in enumerate(prof) if p[col] != val],
                     f"{LANDS[hide]} has an income of ${rows[hide][0]} thousand and {rows[hide][3]}% literacy. Countries like it have " + (f"about {val} children per woman." if col == 1 else f"about {val}% of workers in farming."), stim, rank=False)
     i = order.index(rng.choice([1, 2]))
     nat = rows[i][0]
@@ -549,24 +574,25 @@ def development_table(rng, d):
         raise Degenerate
     stim = table("Income per person in one country ($ thousands)", ["Area", "Income"], [["Whole country", nat], ["Capital region", parts[0]], ["Northern region", parts[1]], ["Southern region", parts[2]]])
     right, wrong = both_ways(["The national figure hides wide differences", "The national figure describes every region well"], ["the regions differ far more than the average suggests", "the regions all lie close to the average"], "The national figure hides wide differences", "the regions differ far more than the average suggests",
-                             lambda v, r: "Compare the three regions with the national figure and with one another.")
+                             lambda v, r: ("The first half is right, but the regions are far from the average." if v.endswith("differences") else "The second half is right, and it means that the national figure describes no region well." if "far more" in r else f"The regions run from ${min(parts)} to ${max(parts)} thousand, far from the average of ${nat} thousand."))
+    wrong.append(("The regional figures cannot be right, because they do not add up to the national figure", "An average is not a sum: some regions lie above it and others below."))
     if rng.random() < 0.5:
-        return _hug(rng, "A company wants to open shops for well-off customers. At which scale should it study income, and why?", "By region, since the national average fits none of the regions well", [("By region, since every region has the same income", "The regions differ widely."), ("Nationally, since the national average fits every region well", "No region is close to it."), ("Nationally, since regions cannot be compared with one another", "The table compares them.")],
+        return _hug(rng, "A company wants to open shops for well-off customers. At which scale should it study income, and why?", "By region, since the national average fits none of the regions well", [("By region, since every region has the same income", "The regions differ widely."), ("Nationally, since the national average fits every region well", "No region is close to it."), ("Nationally, since regions cannot be compared with one another", "The table compares them."), ("By continent, since countries near one another have similar incomes", "That is a coarser scale still, and it would hide even more.")],
                     f"The country averages ${nat} thousand, but its regions run from ${min(parts)} to ${max(parts)} thousand. The scale of analysis changes the picture.", stim)
     return _hug(rng, "What does the table show about the scale of analysis?", right, wrong, f"The country averages ${nat} thousand; its regions run from ${min(parts)} to ${max(parts)} thousand.", stim)
 
 
 def job_sectors(rng, d):
-    names = LANDS[:3]
-    prof = {"farming": [rng.randint(55, 70), rng.randint(8, 14)], "factory": [rng.randint(12, 20), rng.randint(38, 46)], "service": [rng.randint(1, 4), rng.randint(16, 22)]}
-    order = rng.sample(list(prof), 3)
+    names = LANDS
+    prof = {"farming": [rng.randint(55, 70), rng.randint(8, 14)], "between": [rng.randint(28, 36), rng.randint(22, 27)], "nearly": [rng.randint(5, 8), rng.randint(26, 30)], "factory": [rng.randint(12, 20), rng.randint(38, 46)], "service": [rng.randint(1, 4), rng.randint(16, 22)]}
+    order = rng.sample(list(prof), 5)
     rows = [[*prof[k], 100 - sum(prof[k])] for k in order]
     if d == "easy":
-        stim = table("Workers in Countries A, B and C, by sector (%)", ["", "Primary", "Secondary", "Tertiary"], [[n[-1], *r] for n, r in zip(names, rows)])
+        stim = table("Workers in Countries A to E, by sector (%)", ["", "Primary", "Secondary", "Tertiary"], [[n[-1], *r] for n, r in zip(names, rows)])
         what, k = rng.choice([("a newly industrialized country whose factories supply the world", "factory"), ("a post-industrial economy of offices, shops and hospitals", "service"), ("a rural country where most families farm", "farming")])
         i = order.index(k)
-        return _hug(rng, f"Which is most likely {what}?", names[i], [(names[j], "Look at which sector employs an unusually large share of its workers.") for j in range(3) if j != i] + [("None of these, since all three have service workers", "Every economy has some; what matters is the balance.")],
-                    f"In {names[i]}, {rows[i][0]}% work in the primary sector, {rows[i][1]}% in the secondary and {rows[i][2]}% in the tertiary.", stim)
+        return _hug(rng, f"Which is most likely {what}?", names[i], [(names[j], f"There {rows[j][0]}% of workers are in the primary sector, {rows[j][1]}% in the secondary and {rows[j][2]}% in the tertiary.") for j in range(5) if j != i],
+                    f"In {names[i]}, {rows[i][0]}% work in the primary sector, {rows[i][1]}% in the secondary and {rows[i][2]}% in the tertiary. " + {"farming": "No other country has so many in farming.", "factory": "No other country has so many in manufacturing.", "service": "No other country has so many in services."}[k], stim)
     if d == "medium":
         a = [rng.randint(6, 12), rng.randint(36, 44)]
         b = [rng.randint(2, 4), rng.randint(14, 20)]
@@ -578,55 +604,68 @@ def job_sectors(rng, d):
             r2 = [*a, 100 - sum(a)]
         stim = table("Workers in one country, by sector (%)", ["", "Primary", "Secondary", "Tertiary"], [["1970", *r1], ["2020", *r2]])
         right = "Deindustrialization" if fwd else "Industrialization"
-        return _hug(rng, "Which process does the table show?", right, [(o, "Follow the share of workers in the secondary sector.") for o in ("Deindustrialization", "Industrialization") if o != right] + [("Counterurbanization", "The table gives kinds of work, not where people live."), ("Subsistence farming", "That is a way of farming, not a change over time.")],
+        return _hug(rng, "Which process does the table show?", right, [(o, f"Then the share of workers in the secondary sector would have {'fallen' if o == 'Deindustrialization' else 'risen'}. It {'rose' if o == 'Deindustrialization' else 'fell'} from {r1[1]}% to {r2[1]}%.") for o in ("Deindustrialization", "Industrialization") if o != right] + [("Counterurbanization", "The table gives kinds of work, not where people live."), ("Subsistence farming", "That is a way of farming, not a change over time."), ("Agglomeration", "That is the clustering of firms in one place, and the table names no places.")],
                     f"The secondary sector, manufacturing, went from {r1[1]}% to {r2[1]}% of workers.", stim)
     raw, out = rng.choice([(10, 2), (8, 3), (6, 1), (2, 6), (1, 5), (3, 8)])
     km = rng.choice([100, 200])
-    stim = table("Moving one day's materials and products", ["", "Tons"], [["Ore, from the mine", raw], ["Finished goods, to the market", out]])
     losing = raw > out
+    src, stuff, made = ("mine", "ore", "metal") if losing else ("supplier", "syrup", "soft drinks")      # the drinks are mostly water, which is found everywhere
+    stim = table("Moving one day's materials and products", ["", "Tons"], [[f"{stuff.capitalize()}, from the {src}", raw], [f"{made.capitalize()}, to the market", out]])
     if rng.random() < 0.4:
         cost = lambda x: raw * x + out * (km - x)
         best = 0 if losing else km
         val = cost(best)
-        return _hug(rng, f"The mine and the market are {km} km apart, and moving one ton one kilometer costs $1. What is the lowest possible daily cost of transport for a factory at the mine, at the market or halfway between?", f"${val:,}", [(f"${cost(km - best):,}", "That is the cost at the other end."), (f"${cost(km // 2):,}", "That is the cost halfway between."), (f"${(raw + out) * km:,}", "Only one of the two loads must travel the whole way."), (f"${abs(raw - out) * km:,}", "Add up the ton-kilometers; do not subtract them.")],
-                    f"At the {'mine' if losing else 'market'} only the {'goods' if losing else 'ore'} must be moved: {count(min(raw, out), 'tons')} × {km} km = ${val:,}.", stim)
+        return _hug(rng, f"The {src} and the market are {km} km apart, and moving one ton one kilometer costs $1. What is the lowest possible daily cost of transport for a factory at the {src}, at the market or halfway between?", f"${val:,}", [(f"${cost(km - best):,}", "That is the cost at the other end."), (f"${cost(km // 2):,}", "That is the cost halfway between."), (f"${(raw + out) * km:,}", "Only one of the two loads must travel the whole way."), (f"${abs(raw - out) * km:,}", "Add up the ton-kilometers; do not subtract them.")],
+                    f"At the {'mine' if losing else 'market'} only the {made if losing else stuff} must be moved: {count(min(raw, out), 'tons')} × {km} km = ${val:,}.", stim)
     a, b = "the product weighs less than the material it is made from", "the product weighs more than the material it is made from"
-    right, wrong = both_ways(["Near the mine", "Near the market"], [a, b], "Near the mine" if losing else "Near the market", a if losing else b, lambda v, r: "Compare the two weights, then place the factory so that the heavier load travels the shorter way.")
-    return _hug(rng, "By Weber's least cost theory, where should the factory be built?", right, wrong, ("This is a bulk-reducing industry: it costs less to ship the lighter goods than the heavy ore." if losing else "This is a bulk-gaining industry: the heavier goods should travel as short a way as possible."), stim)
+    right, wrong = both_ways([f"Near the {src}", "Near the market"], [a, b], f"Near the {src}" if losing else "Near the market", a if losing else b, lambda v, r: _half(v, r, "Near the mine" if losing else "Near the market", a if losing else b, f"{count(raw, 'tons')} of {stuff} {'makes' if raw == 1 else 'make'} {count(out, 'tons')} of {made}", "a site near the mine" if losing else "a site near the market"))
+    wrong.append(("Halfway between them, because the two loads then travel the same distance", "Equal distances do not make the cost least when one load is heavier than the other."))
+    return _hug(rng, "By Weber's least cost theory, where should the factory be built?", right, wrong, ("This is a bulk-reducing industry: it costs less to ship the light metal than the heavy ore." if losing else "This is a bulk-gaining industry: water is added at the factory, so the heavy drinks should travel as short a way as possible."), stim)
 
 
 def scale_and_density(rng, d):
     """Arithmetic, physiological and agricultural density."""
-    names = LANDS[:3]
-    rows, seen = [], set()
-    for _ in names:
+    names = LANDS
+    rows = []
+    for density in rng.sample([20, 40, 50, 80, 100, 150], 5):
         area = rng.choice([100, 200, 400, 500])
         farm = area * rng.choice([5, 10, 20, 25, 40, 50]) // 100
-        pop = area * rng.choice([20, 40, 50, 80, 100, 150]) // 1
+        pop = area * density
         farmers = pop * rng.choice([5, 10, 20, 40]) // 100
         rows.append((pop, area, farm, farmers))
     ar, ph = [r[0] / r[1] for r in rows], [r[0] / r[2] for r in rows]
-    if len(set(ar)) < 3 or len(set(ph)) < 3 or any(v != int(v) for v in ph):
+    comma = lambda v: f"{round(v):,}"
+    if len(set(ar)) < 5 or len(set(ph)) < 5 or any(v != int(v) for v in ph):
         raise Degenerate
-    stim = table("Countries A, B and C: people and farmers (thousands), land and the part of it that is farmland (thousands of km²)", ["", "People", "Land", "Farmed", "Farmers"], [[n[-1], *(f"{v:,}" for v in r)] for n, r in zip(names, rows)])
-    i = rng.randrange(3)
+    stim = table("Countries A to E: people and farmers (thousands), land and the part of it that is farmland (thousands of km²)", ["", "People", "Land", "Farmed", "Farmers"], [[n[-1], *(f"{v:,}" for v in r)] for n, r in zip(names, rows)])
+    i = rng.randrange(5)
     p, a, f, w = rows[i]
     if d == "easy":
-        return _hug(rng, f"What is the arithmetic density of {names[i]}, in people per km²?", dec(p / a, 0), [(dec(p / f, 0), "That divides by farmland only: the physiological density."), (dec(w / f, 1), "That is farmers on farmland: the agricultural density."), (dec(ar[(i + 1) % 3], 0), "That is another country."), (dec(ar[(i + 2) % 3], 0), "That is another country.")], f"{p:,} ÷ {a:,} = {dec(p / a, 0)}.", stim, rank=False)
+        return _hug(rng, f"What is the arithmetic density of {names[i]}, in people per km²?", comma(p / a), [(comma(p / f), "That divides by farmland only: the physiological density."), (dec(w / f, 1), "That is farmers on farmland: the agricultural density."), *((comma(ar[(i + k) % 5]), f"That is {names[(i + k) % 5]}.") for k in (1, 2, 3, 4))], f"{p:,} ÷ {a:,} = {comma(p / a)}.", stim, rank=False)
     if d == "medium":
-        return _hug(rng, f"What is the physiological density of {names[i]}, in people per km² of farmland?", dec(p / f, 0), [(dec(p / a, 0), "That divides by all of the land: the arithmetic density."), (dec(w / f, 1), "That counts farmers only: the agricultural density."), (dec(ph[(i + 1) % 3], 0), "That is another country."), (dec(ph[(i + 2) % 3], 0), "That is another country.")], f"{p:,} ÷ {f:,} = {dec(p / f, 0)}.", stim, rank=False)
+        return _hug(rng, f"What is the physiological density of {names[i]}, in people per km² of farmland?", comma(p / f), [(comma(p / a), "That divides by all of the land: the arithmetic density."), (dec(w / f, 1), "That counts farmers only: the agricultural density."), *((comma(ph[(i + k) % 5]), f"That is {names[(i + k) % 5]}.") for k in (1, 2, 3, 4))], f"{p:,} ÷ {f:,} = {comma(p / f)}.", stim, rank=False)
     k = ph.index(max(ph))
     if ar.index(max(ar)) == k:
         raise Degenerate
-    return _hug(rng, "In which country does the population press hardest on the land that can feed it?", names[k], [(names[j], f"It has {dec(ph[j], 0)} people for each km² of farmland, fewer than {dec(ph[k], 0)}." + (" Its arithmetic density is the highest, but much of its land can be farmed." if j == ar.index(max(ar)) else "")) for j in range(3) if j != k] + [("The pressure is the same in all three", "The three physiological densities differ.")],
-                f"Physiological density, people per km² of farmland, is the measure to use: {', '.join(dec(v, 0) for v in ph)}.", stim)
+    return _hug(rng, "In which country does the population press hardest on the land that can feed it?", names[k], [(names[j], f"It has {comma(ph[j])} people for each km² of farmland, fewer than {comma(ph[k])}." + (" Its arithmetic density is the highest, but much of its land can be farmed." if j == ar.index(max(ar)) else "")) for j in range(5) if j != k],
+                f"Physiological density, people per km² of farmland, is the measure to use: {', '.join(comma(v) for v in ph)}.", stim)
 
 
 def hug_districts(rng, d):
-    return districts(rng, d, _hug)
+    def five(rng, prompt, right, wrong, why, stim, **kw):
+        """A fifth choice for the course that has five."""
+        if d == "medium":
+            votes, seats = right.split(" of votes and ")
+            wrong = [*wrong, (f"{votes} of votes and {100 - int(seats.split('%')[0])}% of seats", "Those are Party X's votes but Party Y's seats.")]
+        if d == "hard":
+            fact = f"Party X wins {sum(float(x[1]) > 50 for x in stim['table']['rows'])} of the five districts, " + ("those by a landslide" if "packed" in right else "with about the same losing share in each")
+            wrong = [(o, _half("packed" in o, "crowded" in o, "packed" in right, "crowded" in right, fact, "packing" if "packed" in right else "cracking")) for o, _ in wrong]
+            wrong = [*wrong, ("Party X has been left out: its districts hold more voters than those of Party Y", "The caption says that the five districts have equal numbers of voters.")]
+        return _hug(rng, prompt, right, wrong, why, stim, **kw)
+    return districts(rng, d, five)
 
 
 course("apgov", ("gov_foundations", amendments, 5), ("gov_federalism", grants, 5), ("gov_congress", congress_math, 6), ("gov_congress", districts, 5), ("gov_presidency", approval, 5), ("gov_judiciary", court_votes, 5),
        ("gov_ideology", polls, 6), ("gov_participation", turnout, 6), ("gov_elections", electoral_votes, 6))
-course("aphug", ("hug_thinking", scale_and_density, 4), ("hug_population", vital_rates, 6), ("hug_population", age_structure, 4), ("hug_migration", migration_flows, 5), ("hug_culture", diffusion_table, 5), ("hug_language_religion", languages, 5),
+course("aphug", ("hug_population", scale_and_density, 4), ("hug_population", vital_rates, 6), ("hug_population", age_structure, 4), ("hug_migration", migration_flows, 5), ("hug_culture", diffusion_table, 5), ("hug_language_religion", languages, 5),
        ("hug_political", hug_districts, 5), ("hug_agriculture", bid_rent, 5), ("hug_urban", city_ranks, 5), ("hug_development", development_table, 5), ("hug_industry", job_sectors, 5))

@@ -1386,7 +1386,7 @@ SETS = [
                "That is closer to the case of Austria. The Red Army had passed through Yugoslavia in 1944 and moved on."),
               ("The other members had refused to admit a state with so many different peoples",
                "The Soviet Union itself held more peoples than Yugoslavia. That was no bar.")],
-             "Tito had come to power without the Red Army and would not take orders. Stalin expelled his party from the communist "
+             "Tito had come to power mainly through his own Partisans and would not take orders. Stalin expelled his party from the communist "
              "movement, and Yugoslavia then accepted aid from the West while it stayed communist."),
             ("eu_wwii", "causation",
              "The change in West Germany that the text describes caused special alarm in Poland and Czechoslovakia mainly because",
@@ -1436,7 +1436,7 @@ SETS = [
                "It was closer to the reverse. Many became doctors and engineers, and no elections were free.")],
              "Communist governments counted on women's labor and paid for child care. Women there spoke of a double burden, a "
              "job followed by a second shift at home."),
-            ("eu_nationalism", "source_analysis",
+            ("eu_coldwar", "source_analysis",
              "Which earlier book had already argued that women's dependence was made by society and not by nature?",
              "Simone de Beauvoir's The Second Sex, published in Paris in 1949",
              [("Jean-Jacques Rousseau's Émile, published in 1762",
