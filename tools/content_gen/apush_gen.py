@@ -10,6 +10,7 @@ Everything here is original text; no exam or textbook material is quoted.
 from __future__ import annotations
 
 from .ap_core import Item, passage, text
+from .notes_apush import NOTES, slug
 from .wrong_apush import WRONG
 
 # (name as it reads mid-sentence, year or None, description, a main cause, a direct effect, group)
@@ -443,7 +444,7 @@ PERIODS = {
          "A conservative era in national politics began", "conservative"),
         ("the Economic Recovery Tax Act", 1981, "A law sharply cutting federal income tax rates.",
          "Supply-side arguments that lower taxes would spur investment and growth",
-         "Federal budget deficits grew as tax revenue fell and defense spending rose", "conservative"),
+         "Federal budget deficits grew as revenue fell behind spending, above all on defense", "conservative"),
         ("the Iran–Contra affair", 1986, "A scandal involving secret arms sales and the diversion of the proceeds to rebels in Nicaragua.",
          "Administration efforts to free hostages and to aid anticommunist forces despite a congressional ban",
          "Several officials were investigated and convicted, damaging the administration's credibility", "cold_war_end"),
@@ -509,20 +510,33 @@ def _names(rng, period, entry, near):
         pool.sort(key=lambda e: abs(rows.index(e) - at))
         pool = pool[:5]
         rng.shuffle(pool)
-    return [e[0] for e in pool[:4]]
+    return pool[:4]
 
 
-# Why an authored wrong answer is wrong, by kind (see wrong_answers).
-_NOT = {"d": "That changes a key fact: compare it with the description in the explanation.",
-        "c": "That is not what brought it about.",
-        "e": "That is not what followed from it."}
+def _is(entry):
+    """What a development was, as a note on its name: 'That was a British tax on ... (1765).'"""
+    desc = entry[2].rstrip(".")
+    verb = "was" if desc.split()[0] in ("A", "An", "The") else "were"
+    return f"That {verb} {desc[0].lower()}{desc[1:]}{_when(entry)}." if verb == "was" else f"Those were {_lower(desc)}{_when(entry)}."
+
+
+def _lower(s):
+    return s if s.split()[0] in ("English", "Laws") and s.startswith("English") else s[0].lower() + s[1:]
+
+
+def _note(note):
+    """A note of notes_apush.py; '=X' names another development of the table."""
+    if not note.startswith("="):
+        return note
+    entry = next(e for rows in PERIODS.values() for e in rows if e[0] == note[1:])
+    return f"That describes {entry[0]}{_when(entry)}."
 
 
 def _wrong(rng, entry, kind):
-    """The three wrong answers written for this development, in random order."""
-    opts = list(WRONG[entry[0]][kind])
+    """The three wrong answers written for this development, in random order, each with its own note."""
+    opts = list(zip(WRONG[entry[0]][kind], NOTES[slug(entry[0])][kind]))
     rng.shuffle(opts)
-    return [(w, _NOT[kind]) for w in opts]
+    return [(w, _note(n)) for w, n in opts]
 
 
 # Periods 2-8 are each taught as two topics. An entry belongs to the second
@@ -557,10 +571,42 @@ def topics():
     return out
 
 
+# Developments that ran for years, or whose start is reckoned in more than one way. They are not set beside another
+# development of the same years when a question asks for the order (docs/gaps/apush.md, G7).
+SPANS = {
+    "the headright system": (1618, 1624), "the Navigation Acts": (1651, 1673), "the First Great Awakening": (1730, 1745),
+    "the Pequot War": (1636, 1638), "King Philip's War": (1675, 1678), "Bacon's Rebellion": (1676, 1677),
+    "the French and Indian War": (1754, 1763), "the Articles of Confederation": (1777, 1781), "Jay's Treaty": (1794, 1795),
+    "the Whiskey Rebellion": (1791, 1794), "the Bill of Rights": (1789, 1791), "the Nullification Crisis": (1828, 1833),
+    "the Bank War": (1832, 1836), "the Hartford Convention": (1814, 1815), "the Emancipation Proclamation": (1862, 1863),
+    "the formation of the Standard Oil trust": (1879, 1882), "the Senate's rejection of the Treaty of Versailles": (1919, 1920),
+    "the Marshall Plan": (1947, 1948), "the Korean War": (1950, 1953), "the Watergate scandal": (1972, 1974),
+    "the OPEC oil embargo": (1973, 1974), "the Montgomery Bus Boycott": (1955, 1956), "the Iran–Contra affair": (1985, 1987),
+    "the Persian Gulf War": (1990, 1991), "the North American Free Trade Agreement": (1992, 1994),
+}
+
+
+def _dated(entry, right, first):
+    """The note on a development that is not the earliest (or the latest)."""
+    gap = abs(entry[1] - right[1])
+    return f"This dates from {entry[1]}, {gap} years {'later' if first else 'earlier'} than the right answer."
+
+
+def _slip(order):
+    """The first pair that a wrong order puts the wrong way round."""
+    a, b = next((a, b) for a, b in zip(order, order[1:]) if a[1] > b[1])
+    return f"This puts {a[0]} ({a[1]}) before {b[0]} ({b[1]})."
+
+
 def _make(period, entries=None):
     entries = entries or PERIODS[period]
     # developments whose names give away their year stay out of ordering questions
     dated = [e for e in entries if e[1] and not any(ch.isdigit() for ch in e[0])]
+
+    def apart(a, b):
+        """Two developments whose order no careful student could dispute: at least three years lie between them."""
+        (a0, a1), (b0, b1) = (SPANS.get(e[0], (e[1], e[1])) for e in (a, b))
+        return b0 - a1 >= 3 or a0 - b1 >= 3
     span = TITLES[period]
 
     def us_identify(rng, d):
@@ -573,7 +619,7 @@ def _make(period, entries=None):
                         why=f"{_cap(name)}{when}: {desc}")
         wrong = _names(rng, period, e, near=(d != "easy"))
         return text(rng, f"{desc} Which development does this describe?", _cap(name),
-                    [(_cap(w), "That is a different development of the same period.") for w in wrong],
+                    [(_cap(w[0]), _is(w)) for w in wrong],
                     sub="identification", tags=["apush", f"period_{period}", "identification"],
                     why=f"The description fits {name}{when}.")
 
@@ -600,30 +646,33 @@ def _make(period, entries=None):
         for _ in range(300):
             picks = rng.sample(dated, 3 if d == "hard" else 4)
             years = sorted(e[1] for e in picks)
-            if len(set(years)) != len(years):
+            by_year = sorted(picks, key=lambda e: e[1])
+            ends = zip(by_year, by_year[1:]) if d == "hard" else [(by_year[0], e) for e in by_year[1:]] if first else [(by_year[-1], e) for e in by_year[:-1]]
+            if len(set(years)) != len(years) or not all(apart(a, b) for a, b in ends):
                 continue
             found.append((years[1] - years[0] if first else years[-1] - years[-2], len(found), picks))
             if d == "hard" or len(found) == min(5, max(1, len(dated) - 4)):
                 break
-        if d != "hard" and found:      # of up to five draws: the widest gap (easy) or the narrowest (medium)
+        assert found, "no developments far enough apart"
+        if d != "hard":                # of up to five draws: the widest gap (easy) or the narrowest (medium)
             picks = (max if d == "easy" else min)(found)[2]
         picks.sort(key=lambda e: e[1])
         listing = "; ".join(f"{_cap(e[0])}, {e[1]}" for e in picks)
         if d == "hard":
             order = lambda es: " → ".join(_cap(e[0]) for e in es)
             a, b, c = picks
-            wrong = [order(x) for x in ([b, a, c], [a, c, b], [c, b, a], [b, c, a], [c, a, b])]
+            wrong = [[b, a, c], [a, c, b], [c, b, a], [b, c, a], [c, a, b]]
             rng.shuffle(wrong)
             return text(rng, "Which sequence places these developments in the correct chronological order, from "
                              "earliest to latest?", order(picks),
-                        [(w, "Check which development created the conditions for the others.") for w in wrong[:4]],
+                        [(order(x), _slip(x)) for x in wrong[:4]],
                         sub="chronology", tags=["apush", f"period_{period}", "chronology"],
                         why=f"In order: {listing}.")
         right = picks[0] if first else picks[-1]
         shown = sorted(picks, key=lambda e: e[0])
         return text(rng, f"Which of these developments occurred {'earliest' if first else 'latest'}? "
                          + "; ".join(_cap(e[0]) for e in shown) + ".", _cap(right[0]),
-                    [(_cap(e[0]), "Place each development in the sequence of the period.") for e in picks if e is not right],
+                    [(_cap(e[0]), _dated(e, right, first)) for e in picks if e is not right],
                     sub="chronology", tags=["apush", f"period_{period}", "chronology"],
                     why=f"In order: {listing}.")
 
@@ -663,11 +712,12 @@ _P4 = _p("Between 1815 and 1848 a revolution in transportation remade American l
          "families began raising crops for distant markets. The same changes pulled the Northeast and the Old Northwest "
          "into a single commercial region, even as the cotton South was drawn ever more tightly to slavery and to "
          "customers across the Atlantic.")
-_P5 = _p("Reconstruction is too often judged only by its ending. For roughly a decade after 1865, formerly enslaved "
-         "people voted, held office, founded schools and churches and wrote new state constitutions. Three amendments "
-         "transformed the nation's fundamental law. These gains were rolled back by violence and by the North's fading "
-         "commitment, but the constitutional changes survived on paper, and a later generation would use them to "
-         "demand that the promises be kept.")
+_P5 = _p("What freedpeople wanted most from freedom was land. In 1865 General Sherman set aside a strip of the coast of "
+         "Georgia and South Carolina for them, and about forty thousand people settled there and planted. Before the year "
+         "was out President Andrew Johnson had pardoned the old owners and given the land back. What came instead was a "
+         "bargain that neither side had wanted. A family worked a piece of the owner's land and paid with half of the "
+         "crop. No overseer stood over them, and that mattered. But tools, seed and food came on credit, and the price of "
+         "the credit was set by the man who sold it. When cotton fell, the debt stayed.")
 _P6 = _p("The late nineteenth century made the United States the world's leading industrial producer, but it did not "
          "distribute the rewards evenly. Corporations grew to a scale no earlier business had approached, and their "
          "owners defended great fortunes as the natural result of competition. Workers who faced long hours, wage "
@@ -782,30 +832,30 @@ SOURCES = {
                        ("The collapse of the cotton economy before 1860", "Cotton production kept growing until the Civil War."),
                        ("The end of westward expansion", "Expansion accelerated.")],
                       "Diverging economies, one based on free labor and one on slavery, sharpened sectional tensions.", _P4)]},
-    5: {"easy": [Item("What is the author's main claim about Reconstruction?",
-                      "It produced real gains whose legal foundations outlasted its collapse",
-                      [("It accomplished nothing of importance", "The author lists significant achievements."),
-                       ("It ended because its goals had been fully met", "The author says its gains were rolled back."),
-                       ("It was opposed by formerly enslaved people", "The author describes their active participation.")],
-                      "The author stresses achievements and the survival of the constitutional amendments.", _P5)],
-        "medium": [Item("Which of the following is among the 'three amendments' the author mentions?",
-                        "The amendment guaranteeing equal protection of the laws",
-                        [("The amendment creating a federal income tax", "That is the Sixteenth Amendment, of 1913."),
-                         ("The amendment giving women the vote", "That is the Nineteenth Amendment, of 1920."),
-                         ("The amendment protecting freedom of speech", "That is the First Amendment, of 1791.")],
-                        "The Thirteenth, Fourteenth and Fifteenth Amendments abolished slavery, defined citizenship and equal protection, and protected voting rights.", _P5)],
-        "hard": [Item("Which development best illustrates the 'later generation' the author refers to?",
-                      "The civil rights movement of the 1950s and 1960s",
-                      [("The Populist movement of the 1890s", "That was primarily a farmers' economic movement."),
-                       ("The temperance movement", "That sought to restrict alcohol."),
-                       ("The isolationist movement of the 1930s", "That concerned foreign policy.")],
-                      "Civil rights lawyers and activists relied on the Fourteenth and Fifteenth Amendments.", _P5),
-                 Item("Which of the following most directly contributed to the 'rolling back' described in the passage?",
-                      "The withdrawal of federal troops from the South after the Compromise of 1877",
-                      [("The passage of the Homestead Act", "That concerned western land."),
-                       ("The creation of the Freedmen's Bureau", "That agency aided freed people."),
-                       ("The ratification of the Fifteenth Amendment", "That protected voting rights.")],
-                      "With federal enforcement gone, white Democrats regained control and stripped away Black political rights.", _P5)]},
+    5: {"easy": [Item("According to the passage, why did freedpeople lose the land that they had settled on the coast?",
+                      "The president returned it to its former owners",
+                      [("They could not pay the taxes on it", "The passage names no tax. It says that Johnson gave the land back."),
+                       ("They sold it in order to move to the cities", "They had 'settled there and planted'. The land was taken from them."),
+                       ("The Supreme Court ruled that Sherman's order was void", "The passage speaks of the president, not of the Court.")],
+                      "President Johnson pardoned the old owners before the end of 1865 and restored the land to them.", _P5)],
+        "medium": [Item("Which system does the author call a 'bargain that neither side had wanted'?",
+                        "Sharecropping",
+                        [("Indentured servitude", "This was a labor contract of the colonial period. No share of a crop was paid for land."),
+                         ("Homesteading", "Homesteaders got public land in the West. These families worked another man's land."),
+                         ("Convict leasing", "This hired out prisoners. The passage describes free families who paid with a crop.")],
+                        "A family that works the owner's land and pays 'with half of the crop' is sharecropping.", _P5)],
+        "hard": [Item("Which fact best supports the author's claim that planters had not wanted this arrangement either?",
+                      "They had first tried to hire freedpeople in gangs for wages",
+                      [("They had bought more cotton land in the years before the war", "This shows that they expected to profit from slavery. It says nothing of what they wanted afterward."),
+                       ("They had asked President Johnson for pardons in 1865", "They wanted their land back. This does not show how they hoped to have it worked."),
+                       ("They had sold goods to their tenants on credit", "Credit was part of the new system, and it brought some of them a profit.")],
+                      "Planters hoped to keep large gangs under an overseer. Freedpeople refused to work in that way, and dividing the land into family plots was the compromise.", _P5),
+                 Item("The situation in the last two sentences helped most to bring about which later development?",
+                      "The support of many poor farmers for the Populists in the 1890s",
+                      [("The passage of the Homestead Act during the Civil War", "The act came in 1862, before there were sharecroppers."),
+                       ("The growth of the Knights of Labor in northern cities", "The Knights organized wage workers. The debts described here were those of farm families."),
+                       ("The ratification of the Fifteenth Amendment", "This came in 1870 and was about voting.")],
+                      "Low cotton prices and debt to merchants trapped Black and white families alike. The Populists promised easier credit and higher prices.", _P5)]},
     6: {"easy": [Item("According to the passage, what new question did workers and farmers raise?",
                       "Whether government should limit private economic power",
                       [("Whether the United States should acquire colonies", "The passage does not discuss empire."),
@@ -833,7 +883,7 @@ SOURCES = {
                       "It changed what Americans expected of the federal government",
                       [("It ended the Great Depression by 1935", "The author says recovery came with wartime spending."),
                        ("It reduced the size of the federal government", "It enlarged the government's role."),
-                       ("It ended American involvement in world affairs", "The passage does not make this claim.")],
+                       ("It broke up most of the largest companies", "It regulated business. Large companies went on.")],
                       "The author locates the New Deal's importance in changed expectations of government.", _P7)],
         "medium": [Item("Which program is an example of the 'old-age pensions' mentioned in the passage?",
                         "Social Security", [("The Civilian Conservation Corps", "That provided jobs for young men."),
@@ -854,7 +904,7 @@ SOURCES = {
     8: {"easy": [Item("According to the passage, why did segregation matter to American foreign policy?",
                       "It undermined the nation's claim to lead the free world",
                       [("It strengthened ties with European allies", "The passage says it damaged the nation's image."),
-                       ("It was required by treaties with other nations", "No treaty required segregation."),
+                       ("It led allies to leave NATO", "The passage is about the loyalty of new nations in Asia and Africa. The allies stayed."),
                        ("It had no effect abroad", "The author argues the opposite.")],
                       "The author says images of segregation and violence damaged America's standing in the Cold War.", _P8)],
         "medium": [Item("Which event best illustrates the tactic described in the passage's final sentence?",
@@ -953,15 +1003,15 @@ SOURCES_B = {
                       "Control of money gave elected assemblies real power over royal officials.", _Q2),
                  Item("The experience described in the passage's last sentence most directly helps to explain which later development?",
                       "Colonial resistance to taxes imposed by Parliament after 1763",
-                      [("The founding of Jamestown", "That happened more than a century earlier."),
+                      [("The outbreak of war between Britain and France in 1754", "That war grew out of rival claims to the Ohio Valley, not out of self-government."),
                        ("The growth of the transatlantic slave trade", "That is not connected to the power of the assemblies."),
                        ("The decline of colonial trade with Britain", "Trade with Britain grew.")],
                       "Colonists used to taxing themselves through their own assemblies objected when Parliament began taxing them directly.", _Q2)]},
     3: {"easy": [Item("According to the passage, why did many leaders want to replace the first national government?",
                       "It was too weak to tax or to regulate trade",
-                      [("It had become a monarchy", "The passage describes a government with too little power."),
+                      [("It had raised taxes that farmers could not pay", "It had no power to tax. The taxes that hurt farmers were those of the states."),
                        ("It had abolished the state governments", "The states remained powerful."),
-                       ("It refused to make peace with Britain", "Peace had already been made.")],
+                       ("It had built an army that threatened the states", "It had almost no army and no money to pay for one.")],
                       "The author says the government 'could not tax or regulate trade' and seemed too weak to survive.", _Q3)],
         "medium": [Item("Which event is an example of the 'unrest among indebted farmers' the passage mentions?",
                         "Shays' Rebellion",
@@ -984,7 +1034,7 @@ SOURCES_B = {
     4: {"easy": [Item("According to the passage, how did the years after 1801 differ from what Jefferson had promised?",
                       "National power grew instead of shrinking",
                       [("The country lost territory", "The passage says the country doubled in size."),
-                       ("The Supreme Court was abolished", "The Court grew stronger."),
+                       ("The states took back powers from the nation", "The passage describes the reverse: national power was enlarged."),
                        ("The United States avoided all wars", "The passage mentions a second war with Britain.")],
                       "Jefferson promised small government, but the purchase of Louisiana, the Court and the war all enlarged national power.", _Q4)],
         "medium": [Item("In which case did the Supreme Court first claim 'the authority to strike down laws'?",
@@ -1114,8 +1164,8 @@ _R1 = _p("Before 1492 there was no single 'Native America.' The peoples of the c
 _R5 = _p("Reconstruction is often remembered as a failure, and by 1877 its enemies had indeed undone much of it. That "
          "judgment can hide how radical the attempt was. Within five years of the end of slavery, the Constitution "
          "had been amended to make the freedpeople citizens and to bar states from denying men the vote because of "
-         "race; some two thousand Black men held public office in the South, from county sheriff to United States "
-         "senator. No other society that abolished slavery in the nineteenth century went so far so quickly. The "
+         "race; more than fifteen hundred Black men held public office in the South, from county sheriff to "
+         "United States senator. No other society that abolished slavery in the nineteenth century went so far so quickly. The "
          "amendments survived the retreat, unenforced, and a later generation of lawyers would build the civil "
          "rights movement's case on them.")
 _R7 = _p("The Second World War did what the New Deal had not: it ended the Depression. Federal spending during the "

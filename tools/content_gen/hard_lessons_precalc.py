@@ -226,7 +226,7 @@ HARD = {
                ["44% in 2 days is not 22% a day. 1.22² is about 1.49, not 1.44.",
                 "Look for a common step: 2 hours and 3 hours both fit into steps of 1 hour.",
                 "b^(x + c) = b^c·bˣ, so a shift left or right is also a change of the number in front.",
-                "Yearly rate r, compounded n times a year: the factor for one period is 1 + r/n, and t years have nt periods."]),
+                "b = e^(ln b), so b^(t/p) = e^((ln b)t/p). For a decay ln b is negative."]),
         screen("Example: from 4 hours to 6 hours",
                "Both times are made of steps of 2 hours. So go down to 2 hours with a square root, then up to 6 hours with a cube.",
                ["Decay: the factor is 1 minus the percent as a decimal.",
@@ -422,7 +422,7 @@ HARD = {
                "sign. Last, keep the angles in the interval.",
                ["An inequality: solve the equation, then test one angle between the solutions.",
                 "sin(kx) = c: solve for kx on an interval k times as long, then divide by k.",
-                "arcsin and arctan give angles from −π/2 to π/2; arccos gives angles from 0 to π."]),
+                "arcsin gives angles from −π/2 to π/2, arctan angles between these two; arccos gives angles from 0 to π."]),
         screen("Example: how long above a level?",
                "The question asks for a time, not for an angle. Find which part of one turn satisfies the inequality, then take "
                "the same part of the period.",

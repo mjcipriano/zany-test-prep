@@ -211,6 +211,40 @@ def sn_first_beyond(b, d):
     return f"Term {n}"
 
 
+def rule(p):
+    """The sequence that a prompt describes, as a function of the number it gives to a term."""
+    arithmetic = "arithmetic" in p
+    given = [(int(n), number(v)) for n, v in re.findall(rf"term (\d+) is ({NUMBER})", p)]
+    step = re.search(rf"common (?:difference|ratio) is ({NUMBER})", p)
+    if "belong to n = 0" in p:
+        given = list(enumerate(numbers(re.search(r"The sequence (.*?), …", p)[1])))
+        assert kind([v for _, v in given]).lower().startswith("arithmetic" if arithmetic else "geometric"), p
+    i, u = given[0]
+    if step:
+        s = number(step[1])
+    elif arithmetic:
+        s = (given[1][1] - u) / (given[1][0] - i)
+    else:
+        s = next(F(x, y) for x in range(1, 7) for y in range(1, 7) if F(x, y) ** (given[1][0] - i) == given[1][1] / u)
+    return lambda n: u + s * (n - i) if arithmetic else u * s ** (n - i)
+
+
+@solver
+def sn_term(b, d):
+    p = b["prompt"]
+    return rule(p)(int(re.search(r"What is (?:term |the term for n = )(\d+)", p)[1]))
+
+
+@solver
+def sn_which(b, d):
+    p = b["prompt"]
+    v = number(re.search(rf"(?:is \wₙ =|Which term is) ({NUMBER})\?", p)[1])
+    f = formula(re.search(r"[ag]ₙ = (.*?)\. For", p)[1]) if d == "easy" else rule(p)
+    n = [k for k in range(0, 60) if f(k) == v]
+    assert len(n) == 1, p
+    return n[0] if d == "easy" else f"Term {n[0]}"
+
+
 OURS = [(fn, d) for d, fns in TABLE.items() for fn in fns if registry.family_name(fn).startswith("sn_")]
 
 

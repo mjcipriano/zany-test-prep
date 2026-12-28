@@ -694,9 +694,10 @@ def equal_masses(rng, d):
     k = min(ka, kb)
     left = m - k * exc[2] * exc[1]
     f = lambda v: f"{sf(v, 3)} g"
+    used = f"{m - left:.{len(sf(left, 3).partition('.')[2])}f}"           # as many decimals as the answer
     return num(rng, f"Equal masses of {A[0]} and {B[0]}, {m:g} g of each, react as completely as possible: {eq}. What mass of the reactant in excess is left? (Molar masses: {A[0]} {A[1]}, {B[0]} {B[1]} g/mol)", left,
                [(k * exc[2] * exc[1], "That is the mass of the excess reactant that was used up."), (m - k * exc[1] * lim[2] if m > k * exc[1] * lim[2] else k * exc[1] * lim[2], "The coefficients in the equation are switched."), (m - m / lim[1] * exc[1] if m > m / lim[1] * exc[1] else m / lim[1] * exc[1], "That uses the reactants mole for mole; the equation has other coefficients."), (2 * m - 2 * left if 2 * m > 2 * left else None, "That is the mass that reacted, not the mass left over."), (m, "Some of the reactant in excess does react."), (left / 2, None), (m + left if left < m else None, "Start from the mass of one reactant, not the two together.")],
-               f"{lim[0]} is limiting: {m:g} ÷ {lim[1]} = {sf(m / lim[1])} mol, which needs {sf(m / lim[1])} × {exc[2]}/{lim[2]} = {sf(k * exc[2])} mol of {exc[0]}, or {sf(k * exc[2] * exc[1])} g. That leaves {m:g} − {sf(k * exc[2] * exc[1])} = {f(left)}.", None, f, gap=0.06, check=lambda v: f"Then {n3(m - v)} g of {exc[0]} would have reacted, and that takes {n3((m - v) / exc[1] / exc[2] * lim[2] * lim[1])} g of {lim[0]}. There are only {m:g} g.", **CHEM)
+               f"{lim[0]} is limiting: {m:g} ÷ {lim[1]} = {sf(m / lim[1])} mol, which needs {sf(m / lim[1])} × {exc[2]}/{lim[2]} = {sf(k * exc[2])} mol of {exc[0]}, or {used} g. That leaves {m:g} − {used} = {f(left)}.", None, f, gap=0.06, check=lambda v: f"Then {n3(m - v)} g of {exc[0]} would have reacted, and that takes {n3((m - v) / exc[1] / exc[2] * lim[2] * lim[1])} g of {lim[0]}. There are only {m:g} g.", **CHEM)
 
 
 # salt 1 (ion that precipitates, count), salt 2, precipitate, ratio cation:anion
@@ -1252,7 +1253,7 @@ def make_a_buffer(rng, d):
     rr = {2: "2", 3: "3", 4: "4", 0.5: "1/2", 1 / 3: "1/3", 0.25: "1/4"}[r]
     return num(rng, f"About what volume of {cb:.2f} M NaOH must be added to {va:g} mL of a {ca:.2f} M solution of a weak acid with pKa = {pka:.2f} to make a buffer with a pH of {pka + dp:.2f}?", v,
                [(n * (1 / (1 + r)) / cb, "That gives the ratio of base to acid upside down."), (n / 2 / cb, "Half of the acid neutralized gives a pH equal to pKa."), (n * r / cb if r < 1 else n / cb, "The base that is added removes acid as it makes A⁻, so the two add up to the acid at the start." if r < 1 else "That is the equivalence point, where no acid is left to act as a buffer."), (n / cb, "That is the equivalence point, where no acid is left to act as a buffer."), (n * abs(dp) / cb, "The difference between pH and pKa is the logarithm of the ratio, not the ratio."), (v * 2, None), (v / 2, None)],
-               f"pH − pKa = log([A⁻]/[HA]) = {neg(f'{dp:.2f}')}, so the ratio is about {rr}. Of the {n:g} mmol of acid, {sf(frac, 2)} must become A⁻: {sf(n * frac)} mmol of NaOH, or {f(v)}.", None, f, est=130, check=lambda v: f"{f(v)} holds {n3(cb * v)} mmol of NaOH. " + (f"There are only {n:g} mmol of acid, so none would be left to act as a buffer." if cb * v >= n * 0.99 else f"That would turn {n3(cb * v)} of the {n:g} mmol of acid into A⁻ and give a pH of {pka + math.log10(cb * v / (n - cb * v)):.2f}."), **CHEM)
+               f"pH − pKa = log([A⁻]/[HA]) = {neg(f'{dp:.2f}')}, so the ratio is about {rr}. Of the {n:g} mmol of acid, {sf(frac, 2)} must become A⁻: {sf(n * frac)} mmol of NaOH, or {f(v)}.", None, f, est=130, check=lambda v: f"{f(v)} holds {n3(cb * v)} mmol of NaOH. " + (f"There are only {n:g} mmol of acid, so none would be left to act as a buffer." if cb * v >= n * 0.99 else f"That would turn {n3(cb * v)} of the {n:g} mmol of acid into A⁻ and give a pH of {pka + math.log10(cb * v / (n - cb * v)):.2f}."), gap=0.2, **CHEM)
 
 
 TITRATION_SLIPS = [
@@ -1346,7 +1347,7 @@ def cell_disturbed(rng, d):
           (f"Adding a substance to the {a} half-cell that precipitates {ION[a]}", 1, f"The solid takes {ION[a]} out of solution, so Q falls."), (f"Adding water to the {c} half-cell, which dilutes the {ION[c]}", -1, f"Dilution lowers [{ION[c]}], so Q rises."),
           (f"Adding a substance to the {c} half-cell that precipitates {ION[c]}", -1, f"The solid takes {ION[c]} out of solution, so Q rises."), (f"Replacing the {a} electrode with one twice as large", 0, "A solid is not in Q, so the size of an electrode does not affect the voltage."),
           (f"Replacing the {c} electrode with one twice as large", 0, f"Q holds only the two concentrations. More solid {c} changes neither."), (f"Doubling both [{ION[a]}] and [{ION[c]}]", 0, "Q is the ratio of the two concentrations, and the ratio does not change.")]
-    return mistake(rng, f"A galvanic cell has a {a} electrode in 1.0 M {ION[a]} and a {c} electrode in 1.0 M {ION[c]}. The cell reaction is {a}(s) + {ION[c]}(aq) → {ION[a]}(aq) + {c}(s). Which change would {'raise' if want > 0 else 'lower'} the voltage of the cell?".replace("  ", " "), ch, want,
+    return mistake(rng, f"A galvanic cell has an electrode of {a} in 1.0 M {ION[a]} and an electrode of {c} in 1.0 M {ION[c]}. The cell reaction is {a}(s) + {ION[c]}(aq) → {ION[a]}(aq) + {c}(s). Which change would {'raise' if want > 0 else 'lower'} the voltage of the cell?".replace("  ", " "), ch, want,
                    f"Q = [{ION[a]}]/[{ION[c]}]. The {'smaller' if want > 0 else 'larger'} Q is compared with K, the {'greater' if want > 0 else 'smaller'} the voltage.", outcome={1: "The voltage rises.", -1: "The voltage falls.", 0: "The voltage does not change."}, **CHEM)
 
 

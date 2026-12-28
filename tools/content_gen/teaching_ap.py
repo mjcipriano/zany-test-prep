@@ -288,7 +288,7 @@ TEACHING_AP = {
         ("How r changes", "As θ increases, the point moves away from the origin when |r| is increasing: r positive and "
          "increasing, or r negative and decreasing.",
          ["Track |r|, not r.", "r = 0 means the curve passes through the origin."]),
-        ("Limaçons", "r = a + b cos θ has an inner loop when a < b, is a cardioid when a = b, and has no loop when a > b.",
+        ("Limaçons", "Take a and b positive. Then r = a + b cos θ has an inner loop when a < b, is a cardioid when a = b, and has no loop when a > b.",
          ["a < b: inner loop.", "a = b: cardioid."])),
     # ---- SAT / ACT gap skills -------------------------------------------
     "nonlinear_equations": card(
@@ -488,7 +488,7 @@ TEACHING_AP = {
         ("Photoelectron spectra", "Each peak in a photoelectron spectrum is one subshell. Its position shows how "
          "tightly those electrons are held, and its height shows how many electrons the subshell contains.",
          ["Add the electrons in all peaks to identify the element.",
-          "Peaks at higher binding energy are closer to the nucleus."])),
+          "Electrons in a peak at higher binding energy are closer to the nucleus."])),
     "bonding_structure": card(
         "Bonding & Molecular Structure",
         "Atoms bond by transferring electrons (ionic), sharing them (covalent) or pooling them (metallic). A Lewis "
@@ -628,7 +628,7 @@ TEACHING_AP = {
         ("Titrations", "At the equivalence point, moles of acid equal moles of base. Strong acid with strong base "
          "gives pH 7; a weak acid with a strong base gives pH above 7. Halfway to equivalence in a weak-acid "
          "titration, pH = pKa.",
-         ["MₐVₐ = M_bV_b for one-to-one reactions.", "Pick an indicator that changes near the equivalence-point pH."])),
+         ["For one-to-one reactions, M × V of the acid = M × V of the base.", "Pick an indicator that changes near the equivalence-point pH."])),
     "thermodynamics_electrochemistry": card(
         "Thermodynamics & Electrochemistry",
         "A process is thermodynamically favorable when ΔG = ΔH − TΔS is negative. Entropy rises when matter becomes "
@@ -788,8 +788,8 @@ TEACHING_AP = {
          "The Cold War ended with the fall of the Berlin Wall and the breakup of the Soviet Union.",
          "Globalization and technology changed work; trade deals such as NAFTA were contested.",
          "The September 11 attacks led to wars in Afghanistan and Iraq and to new security laws."],
-        "The 1981 tax cuts lowered rates, but with higher defense spending the federal deficit grew: an effect the "
-        "exam often asks about.",
+        "The 1981 tax cuts lowered rates, but with higher defense spending the federal deficit grew. A "
+        "question may ask for either the aim of the law or its effect.",
         ("Debating government's role", "From welfare reform in 1996 to the Affordable Care Act in 2010, both parties "
          "argued over how much the federal government should do.",
          ["Conservatives distrusted programs begun under the New Deal and Great Society.", "Many of those programs nonetheless endured."]),
@@ -970,7 +970,7 @@ TEACHING_AP = {
         "A tide between 2 m and 8 m every 12 hours: amplitude 3, midline y = 5, b = 2π/12 = π/6."),
     "inverse_trig_equations": card(
         "Inverse Trig Functions & Trig Equations",
-        "Inverse trig functions return one angle from a restricted range: arcsin and arctan give angles in [−π/2, π/2], "
+        "Inverse trig functions return one angle from a restricted range: arcsin gives angles in [−π/2, π/2], arctan in (−π/2, π/2), "
         "arccos in [0, π]. A trig equation usually has more solutions than that.",
         ["On [0, 2π), sin x = c and cos x = c each have two solutions when −1 < c < 1.",
          "They have one solution when c = ±1 and none when |c| > 1.",
@@ -1154,7 +1154,7 @@ TEACHING_AP = {
         "Colonial Society & Conflict",
         "As the colonies grew, they fought Native nations for land, turned to enslaved African labor and developed a "
         "culture that was both more British and more self-governing.",
-        ["Wars over land: the Pequot War, King Philip's War; the Pueblo Revolt drove out the Spanish for a decade.",
+        ["Wars over land: the Pequot War, King Philip's War; the Pueblo Revolt drove out the Spanish for twelve years.",
          "Bacon's Rebellion (1676) pushed planters from indentured servants toward enslaved Africans.",
          "The Middle Colonies were the most diverse, in religion and in national origin.",
          "The First Great Awakening and the Zenger trial encouraged colonists to question authority."],
@@ -1281,7 +1281,7 @@ TEACHING_AP = {
          "Montgomery, Little Rock, the sit-ins and the March on Washington built pressure for federal action.",
          "The Civil Rights Act (1964) and the Voting Rights Act (1965).",
          "The Great Society: Medicare, aid to education, immigration reform; later, environmental and women's movements."],
-        "The Voting Rights Act (1965) banned literacy tests and sent federal examiners to the South; Black voter "
+        "The Voting Rights Act (1965) suspended literacy tests and sent federal examiners to the South; Black voter "
         "registration there rose dramatically."),
 }
 

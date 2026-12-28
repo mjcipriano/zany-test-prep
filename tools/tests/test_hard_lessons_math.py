@@ -1592,7 +1592,7 @@ FACTS = [
     ("polar_functions", 1, "a < b has an inner loop, a = b is a cardioid, a > b has no loop",
      lambda: 2 + 4 * -1 < 0 and 3 + 3 * -1 == 0 and 6 + 4 * -1 > 0),
     ("polar_functions", 2, "r = 2 csc θ", lambda: everywhere(lambda a: 2 / math.sin(a) * math.sin(a), lambda a: 2)),
-    ("exponential", 0, "is 1 + r/n, and t years have nt periods", lambda: near((1 + .06 / 2) ** (2 * 3), 1.03 ** 6)),
+    ("exponential", 0, "b^(t/p) = e^((ln b)t/p)", lambda: near(3 ** (7 / 4), math.exp(math.log(3) * 7 / 4)) and math.log(.8) < 0),
     ("exp_log_models", 0, "y = 10^c·(10^m)ˣ", lambda: everywhere(lambda x: 10 ** (.3 * x + 2), lambda x: 10 ** 2 * (10 ** .3) ** x)),
     ("exp_log_models", 1, "3^(2x + 1) = 3¹·(3²)ˣ", lambda: everywhere(lambda x: 3 ** (2 * x + 1), lambda x: 3 * 9 ** x)),
     ("trig_identities", 0, "cos²x − sin²x, 2cos²x − 1, 1 − 2sin²x",
