@@ -165,7 +165,7 @@ RESEARCH = [
          "If two people watching the same thing record the same thing, the measure is reliable. Agreement of 97% is high."),
         (_R, "Which question can this study NOT answer?", "Whether phones cause people to cross more slowly",
          [("What share of the people crossing looked at a phone", "It can: 203 of 812 is 25%."), ("How often two observers agree about what they saw", "It can: they agreed on 97% of the people."),
-          ("Whether phone use at a crosswalk on weekday mornings is common", "It can, for this crosswalk: one person in four did it.")],
+          ("Whether phone use is common at this crosswalk on weekday mornings", "It can: one person in four did it.")],
          "Nobody's phone use was changed and nobody's speed was measured. A claim about cause needs an experiment.")),
 
     study("two-reading-programs", "hard", report_and_table(
@@ -464,7 +464,7 @@ SENSES = [
          "Certain cells handle colors in pairs: red against green, blue against yellow, black against white. After the green side has been working for a while, the balance tips the other way, and white light looks reddish."),
         (_B, "Which theory best explains Dev's difficulty?", "The trichromatic theory, because one of three kinds of cone does not work",
          [("The trichromatic theory, because he sees only in black and white", "He sees color. He confuses some reds and greens."), ("Frequency theory, because some colors have too short a wavelength", "Frequency theory is about hearing."),
-          ("Volley theory, because the cones have to take turns in firing", "Volley theory is about hearing high tones.")],
+          ("Volley theory, because the cones have to take turns in firing", "Volley theory is about how we hear pitch.")],
          "Color vision starts with three kinds of cone, most sensitive to short, medium and long wavelengths. With one kind missing, some colors look alike. This is dichromatism.")),
     one("stars-at-night", "medium", _B, "A faint star disappears when you look straight at it and comes back when you look a little to one side. Why?", "Rods, which work in dim light, lie away from the center of the retina",
         [("Cones, which work in dim light, lie away from the center of the retina", "Cones need bright light, and they crowd together at the center."), ("The star falls on the blind spot whenever you look straight at it", "The blind spot is off to one side, not at the center."),
