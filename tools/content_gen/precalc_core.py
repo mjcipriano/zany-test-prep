@@ -840,7 +840,7 @@ def lx_scale(rng, d):
     hi, mid = lo * q, lo * root
     return number(rng, f"On a logarithmic scale, which number lies halfway between {lo} and {hi}?", mid,
                   [(F(lo + hi, 2), f"That is halfway on an ordinary scale, where equal steps are equal differences."), (hi - lo, "That is the difference of the two numbers."), (F(hi, 2), f"That is half of {hi}. Halfway along the scale means equal factors on both sides."), (root, f"That is the factor for half the way. Multiply {lo} by it.") if lo > 1 else (2 * root, f"The factor from 1 to {hi} is {hi}. For half the way take its square root."), (lo * q // 4 if lo * q % 4 == 0 and q > 16 else None, f"A quarter of {hi} is not the halfway point."), (2 * mid, f"From {lo} to this number the factor is {2 * root}, and from there to {hi} it is only {m(F(q, 2 * root))}."), (F(mid, 2), f"From {lo} to this number the factor is {m(F(root, 2))}, and from there to {hi} it is {2 * root}.")],
-                  f"Halfway means the same factor twice: {lo}·r·r = {hi}, so r² = {q} and r = {root}. The number is {lo}·{root} = {mid}.", sub="log_scale", tags=["logarithms", "scale"], est=90)
+                  f"Halfway means the same factor twice. {hi} is {q} times {lo}, so r² = {q} and r = {root}. The number is " + (f"{lo}·{root} = {mid}." if lo > 1 else f"{mid}."), sub="log_scale", tags=["logarithms", "scale"], est=90)
 
 
 @sturdy

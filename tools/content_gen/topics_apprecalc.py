@@ -526,10 +526,10 @@ def cp_decompose(rng, d):
         S = f"{s}" if s != F(1, 2) else "(1/2)"
         inside = rng.random() < 0.5
         if inside:
-            return ask(rng, f"The graph of y = f(x) is translated {abs(h_)} units to the {'right' if h_ > 0 else 'left'}. With which function g is the new graph the graph of y = f(g(x))?", f"g(x) = x {sg(-h_)}",
+            return ask(rng, f"The graph of y = f(x) is translated {count(abs(h_), 'units')} to the {'right' if h_ > 0 else 'left'}. With which function g is the new graph the graph of y = f(g(x))?", f"g(x) = x {sg(-h_)}",
                        [(f"g(x) = x {sg(h_)}", f"That moves the graph to the {'left' if h_ > 0 else 'right'}: f gets the input 0 at x = {m(-h_)}."), (f"g(x) = {m(-h_) if -h_ != 1 else ''}x" if h_ not in (-1, 1) else "g(x) = −x", "A factor stretches or reflects the graph. It does not move it sideways."), (f"g(x) = x/{abs(h_)}" if abs(h_) > 1 else "g(x) = 2x", "A factor inside stretches or squeezes the graph horizontally."), ("g(x) = x", "Composed with the identity function, f stays as it is.")],
                        f"At x = {m(h_)} the new graph shows what f does at 0, so g({m(h_)}) = 0 and g(x) = x {sg(-h_)}. A translation is a composition with a function of the form x + k.", sub="decomposition", first=1, tags=["composition", "transformations"], est=80)
-        return ask(rng, f"The graph of y = f(x) is dilated vertically by a factor of {S.strip('()')} and then translated {abs(k)} units {'up' if k > 0 else 'down'}. With which function g is the new graph the graph of y = g(f(x))?", f"g(x) = {S}x {sg(k)}",
+        return ask(rng, f"The graph of y = f(x) is dilated vertically by a factor of {S.strip('()')} and then translated {count(abs(k), 'units')} {'up' if k > 0 else 'down'}. With which function g is the new graph the graph of y = g(f(x))?", f"g(x) = {S}x {sg(k)}",
                    [(f"g(x) = {S}(x {sg(k)})", "That translates first and then stretches."), (f"g(x) = {S}x {sg(-k)}", f"That moves the graph {'down' if k > 0 else 'up'}."), (f"g(x) = {joined(m(k) + 'x' if abs(k) != 1 else 'x' if k > 0 else '−x', str(s) if s != F(1, 2) else '1/2')}", "The two numbers have changed places."), (f"g(x) = x {sg(k)}", f"The factor {S.strip('()')} is missing.")],
                    f"The output f(x) is multiplied by {S.strip('()')} and then {m(k)} is added: {S}f(x) {sg(k)}. That is g(f(x)) with g(x) = {S}x {sg(k)}.", sub="decomposition", first=1, tags=["composition", "transformations"], est=90)
     p, q = rng.choice([(2, 3), (3, 2), (2, 5), (5, 2), (3, 4), (4, 3)])

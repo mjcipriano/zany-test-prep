@@ -886,7 +886,7 @@ def pf_value(rng, d):
         ask = "least" if a != b else "greatest"
         return spread(rng, f"For the polar curve r = {a} + {coef(b, 'cos θ')}, what is the {ask} distance from the origin "
                         f"among the points where θ = 0 and θ = π?", val,
-                   [(a + b, "That is the distance at θ = 0, the greater of the two.") if ask == "least" else (0, "That is the distance at θ = π, the smaller of the two."), (a, "That is r where cos θ = 0, at neither of the two angles."), (b, f"That is the coefficient of cos θ. Add {a} to {b}·cos θ."), (a - b, "A distance is |r|, which is not negative.")],
+                   [(a + b, "That is the distance at θ = 0, the greater of the two.") if ask == "least" else (0, "That is the distance at θ = π, the smaller of the two."), (a, "That is r where cos θ = 0, at neither of the two angles."), (b, f"That is the coefficient of cos θ. Add {a} to {coef(b, 'cos θ')}."), (a - b, "A distance is |r|, which is not negative.")],
                    sub="polar_graphs", tags=["polar", "distance"],
                    why=f"At θ = 0, r = {a + b}; at θ = π, r = {m(a - b)}. The distance from the origin is |r|.")
     neg, dec = rng.random() < 0.5, rng.random() < 0.5
