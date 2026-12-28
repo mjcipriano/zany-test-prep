@@ -75,13 +75,19 @@ RULES = [
     rule(r"spring holding a mass of x grams is L = #x \+ #", lambda each, start: each < 0.5),
     rule(r"crate holding n identical jars is W = #n", between(1, 10)),
     rule(r"population has #", between(500, 100000)),
-    rule(r"country produces # × 10\^# kilograms of grain", lambda m, e: e <= 11),
-    rule(r"stores # × 10\^# bytes\. If the storage is split evenly across # servers", lambda m, e, n: m * 10 ** e / n < 1e15),
+    rule(r"country produces # × 10\^# kilograms of grain in a year and has a population of # × 10\^#", lambda m, e, n, k: e <= 11 and 50 <= m * 10 ** e / (n * 10 ** k) <= 1500),
+    rule(r"data center holds # × 10\^# bytes, split evenly among # × 10\^# drives", lambda m, e, n, k: 1e12 <= m * 10 ** e / (n * 10 ** k) <= 3e13),
     rule(r"star is # × 10\^# kilometers", lambda m, e: m * 10 ** e > 4e13),
+    rule(r"spent [^$]* of a paycheck on rent and then \$# on groceries, which left \$#", lambda food, left: 50 <= food <= 300 and left >= 100),
+    rule(r"runner in training covers # miles in the first week and # more miles each week", lambda first, more: first <= 30 and more <= 3),
+    rule(r"theater has # seats in the first row, and each row after the first has # more seats", lambda first, more: 10 <= first <= 40 and more <= 6),
 ]
 # things that grow, and how fast their count may be multiplied
 GROWTH = [(r"(?:fruit flies|rabbits)", r"every (?:\d+ )?(?:minute|hour|day)s?\b"), (r"(?:bacteria|cells|views)", r"every (?:\d+ )?(?:minute|month|year)s?\b"),
           (r"(?:users|subscribers)", r"every (?:\d+ )?(?:minute|hour)s?\b"), (r"(?:dollars in an account)", r"is multiplied by"), (r"ages of \d+ volunteers", r"")]
+
+
+RAISED = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")
 
 
 def families():
@@ -106,6 +112,7 @@ class SweepTests(unittest.TestCase):
         for fn, tier in families():
             for body in draws(fn, tier, DRAWS):
                 prompt = re.sub(r"(?<=\d),(?=\d{3}\b)", "", body["prompt"])
+                prompt = re.sub("(?<=10)[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+", lambda m: "^" + m.group(0).translate(RAISED), prompt)
                 for i, (pattern, check) in enumerate(RULES):
                     for found in pattern.finditer(prompt):
                         hits[i] += 1

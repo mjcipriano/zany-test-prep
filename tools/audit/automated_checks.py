@@ -60,10 +60,10 @@ from typing import Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from audit import claims, prose, solvers  # type: ignore  # noqa: E402
+    from audit import claims, prose, solvers, twins  # type: ignore  # noqa: E402
     from audit.expr import ExprError, holds, num_equal, parse_number  # type: ignore  # noqa: E402
 else:
-    from . import claims, prose, solvers
+    from . import claims, prose, solvers, twins
     from .expr import ExprError, holds, num_equal, parse_number
 import exam_files  # noqa: E402
 
@@ -184,7 +184,8 @@ def check_choices(q: dict):
     for a, b in _equal_value_pairs(choices):
         if cc in (a, b):
             return f"choices {a} and {b} have the same value (both correct)"
-    return PASS
+    twin = twins.second_right(q)
+    return PASS if twin is None else f"{twin!r} says the same as the marked choice (both correct)"
 
 
 # A choice "is a value" (rather than a form such as "5.6 × 10^-4" or "3 × 31",

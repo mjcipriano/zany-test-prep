@@ -160,7 +160,7 @@ class MeaningTests(unittest.TestCase):
     def test_two_samples(self):
         keyed = collections.Counter()
         for b in draws(gaps_gen.si_compare, "easy"):
-            n1, n2 = map(int, re.search(r"Sample A has (\d+) people and Sample B has (\d+)", b["prompt"]).groups())
+            n1, n2 = (int(n.replace(",", "")) for n in re.search(r"Sample A has ([\d,]+) \w+, and Sample B has ([\d,]+)\.", b["prompt"]).groups())
             big = "A" if n1 > n2 else "B"
             keyed[big] += 1
             self.assertEqual(right(b), f"Sample {big}'s, because it is larger")
@@ -171,6 +171,7 @@ class MeaningTests(unittest.TestCase):
             p1, p2, me = map(int, re.search(r"(\d+)% of Group 1 and (\d+)% of Group 2 .* error of (\d+) percentage", b["prompt"]).groups())
             self.assertNotEqual(p1, p2)
             overlap = max(p1, p2) - me <= min(p1, p2) + me
+            self.assertTrue(abs(p1 - p2) <= me or not overlap, b["prompt"])      # two ranges that overlap a little may still show a difference
             overlaps[overlap] += 1
             clear = f"The percentage is likely higher in the group with {max(p1, p2)}%."
             self.assertEqual(right(b), "The data do not show a clear difference between the two groups." if overlap else clear)
