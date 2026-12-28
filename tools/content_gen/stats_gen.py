@@ -12,7 +12,7 @@ from fractions import Fraction as F
 from . import ap_core
 from .ap_core import sup, table, table_of, text
 from .concept_gen import topic
-from .util import units
+from .util import one as single, units
 
 T = ["statistics"]
 
@@ -74,7 +74,8 @@ def nq(rng, prompt, val, wrong, *, places=2, unit="", sub, why, tags=(), stim=No
     def fmt(v):
         if pre == "$":
             return f"{'−' if round(v, 2) < 0 else ''}${abs(v):.2f}"
-        return f"{pre}{dec(v, places)}{unit}"
+        n = dec(v, places)
+        return f"{pre}{n}{' ' + single(unit[1:]) if n in ('1', '−1') and unit.startswith(' ') else unit}"
     lo, hi = (1e-9, 1 - 1e-9) if prob else (None, top)
     return text(rng, prompt, fmt(val), spread(rng, val, wrong, fmt, lo, hi), sub=sub, why=why, tags=T + list(tags), stim=stim)
 

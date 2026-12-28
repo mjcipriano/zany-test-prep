@@ -492,7 +492,7 @@ def chi_table(rng, d):
     R = lambda g: f"{x} is {'greater' if x > CHI_TABLE[g][1] else 'less'} than the critical value {CHI_TABLE[g][1]:.2f}, with df = {g}"
     slip = f"{x} is greater than 0.05, the significance level"
     return say(rng, lead + "What should be concluded at α = 0.05?", f"{V[yes]}, because {R(df)}.",
-               [(f"{V[not yes]}, because {R(q)}.", f"There are (rows − 1)(columns − 1) = ({r} − 1)({c} − 1) = {df} degrees of freedom."), (f"{V[not yes]}, because {R(df)}.", "A statistic beyond the critical value is evidence of an association; one below it is not."), (f"{V[yes]}, because {slip}.", "It is the P-value that is compared with 0.05. The statistic is compared with the critical value.")],
+               [(f"{V[not yes]}, because {R(q)}.", f"There are (rows − 1)(columns − 1) = ({r} − 1)({c} − 1) = {df}, the degrees of freedom."), (f"{V[not yes]}, because {R(df)}.", "A statistic beyond the critical value is evidence of an association; one below it is not."), (f"{V[yes]}, because {slip}.", "It is the P-value that is compared with 0.05. The statistic is compared with the critical value.")],
                f"df = ({r} − 1)({c} − 1) = {df}, and {R(df).split(', with')[0]}, so H₀ is {'rejected' if yes else 'not rejected'}.", stim, sub=sub, tags=["chi_square", "conclusion"], est=110)
 
 
@@ -706,6 +706,8 @@ def diff_mean_dist(rng, d):
                     ("Normal populations give a normal sampling distribution for samples of any size." if norm else "With at least 30 values in each sample, the difference in means is approximately normal, although the populations are skewed." if ok else f"Skewed populations need at least 30 values in each sample. Here one has {min(n1, n2)}."), sub=sub, tags=tags + ["conditions"], est=90)
     z = rng.choice([1, 1.5, 2, -1, -1.5, -2, 2.5])
     c = round(m1 - m2 + z * sd, 1)
+    if abs(c) == 1:                                         # "1 minutes"
+        raise Degenerate
     zz = round((c - (m1 - m2)) / sd, 2)
     A = abs(zz)
     tail = round(1 - phi(zz), 3)
