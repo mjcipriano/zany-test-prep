@@ -90,7 +90,7 @@ def sample_purity(rng, d):
         shown = sorted([right, *rng.sample(off, 3)], key=[r[0] for r in rows].index)
         if abs(found - share[name]) < 0.7:
             raise Degenerate
-        stim = table("Four chlorides", ["Compound", "Molar mass (g/mol)", "Cl in one mole (g)"], [[n, f"{m:.1f}", f"{c:.1f}"] for n, m, c in rows if n in shown])
+        stim = table("Mass of one mole of four chlorides, and of the Cl in it (g)", ["Compound", "One mole", "Cl in it"], [[n, f"{m:.1f}", f"{c:.1f}"] for n, m, c in rows if n in shown])
         return ask(rng, f"Pure {name} is {share[name]:.1f}% chlorine by mass. A sample sold as {name} is found to be {found:.1f}% chlorine. It is mixed with one of the compounds in the table. Which one could it be?", right,
                    [(n, f"{n} is {share[n]:.1f}% chlorine, so mixing it in would make the percent {'fall' if high else 'rise'}.") for n in shown if n != right],
                    f"The percent of chlorine in a mixture lies between those of its two parts. The sample has {'more' if high else 'less'} than {share[name]:.1f}%, so the other compound must be {'richer' if high else 'poorer'} in chlorine: {right} is {share[right]:.1f}%.", stim)
@@ -384,12 +384,9 @@ def solution_boxes(rng, d):
             wrong = [(n / 2, "There is less solution, but it is just as concentrated."), (n * 2, "Pouring away solution removes water and glucose together."), (n - 2, "The molecules are spread evenly, so an equal volume of what is left holds as many as before."), (n + 2, "Nothing has made the solution more concentrated.")]
         return num(rng, f"The box shows the glucose molecules in a very small volume of a solution. The water is left out. {what} How many glucose molecules should a box of the same size now hold, on average?", val, wrong, why, stim, f, gap=0.0)
     # hard: two solutions of different salts in equal volumes, compared as concentrations
-    (s1, c1, a1, p1, n1), (s2, c2, a2, p2, n2) = rng.sample([s for s in SALTS if s[3] != s[4]], 2)
-    k1, k2 = rng.sample([1, 2, 3], 2)
-    if (p1 + n1) * k1 > 12 or (p2 + n2) * k2 > 12 or {c1, a1} & {c2, a2} or (p1 + n1) * k1 == (p2 + n2) * k2:
-        raise Degenerate
-    if ((p1 + n1) * k1 > (p2 + n2) * k2) == (k1 > k2) and rng.random() < 0.8:        # best when the box with more ions holds less salt
-        raise Degenerate
+    pairs = [(s, t, j, k) for s in SALTS for t in SALTS for j in (1, 2, 3) for k in (1, 2, 3)
+             if s[3] != s[4] and t[3] != t[4] and j != k and not {s[1], s[2]} & {t[1], t[2]} and max((s[3] + s[4]) * j, (t[3] + t[4]) * k) <= 12 and (s[3] + s[4]) * j != (t[3] + t[4]) * k]
+    (s1, c1, a1, p1, n1), (s2, c2, a2, p2, n2), k1, k2 = rng.choice(pairs)
     stim = F.stimulus(F.particles([("Solution 1", {plain(c1): p1 * k1, plain(a1): n1 * k1}), ("Solution 2", {plain(c2): p2 * k2, plain(a2): n2 * k2})], seed=rng.randrange(1000)))
     hi, lo, kh, kl = ("Solution 1", "Solution 2", k1, k2) if k1 > k2 else ("Solution 2", "Solution 1", k2, k1)
     r = kh / kl
@@ -688,13 +685,13 @@ def energy_levels(rng, d):
     diff = rng.choice([-80, -60, -40, -20, 20, 40, 60, 80])
     hyd = lattice - diff                                       # heat given off by hydration
     f = lambda v: ("+" if v > 0 else "−") + f"{abs(v):,.0f} kJ/mol"
-    stim = table("Dissolving a salt MX in two steps", ["Step", "ΔH (kJ/mol)"], [["MX(s) → M⁺(g) + X⁻(g)", f"+{lattice}"], ["M⁺(g) + X⁻(g) → M⁺(aq) + X⁻(aq)", f"−{hyd}"]])
+    stim = table("Dissolving a salt MX (kJ/mol)", ["Step", "ΔH"], [["1. The ions are separated", f"+{lattice}"], ["2. Water surrounds the ions", f"−{hyd}"]])
     q = rng.random() < 0.5
     if q:
-        return num(rng, "The table splits the dissolving of a salt into two steps. What is ΔH for MX(s) → M⁺(aq) + X⁻(aq)?", diff, [(-diff, "The first step takes in energy and the second gives it off: add the two values with their signs."), (lattice + hyd, "The second step gives off energy, so its ΔH is negative."), (-(lattice + hyd), "The first step takes in energy, so its ΔH is positive."), (lattice, "That is the first step alone."), (-hyd, "That is the second step alone.")],
+        return num(rng, "Dissolving a salt can be split into two steps, as in the table. What is ΔH for MX(s) → M⁺(aq) + X⁻(aq)?", diff, [(-diff, "The first step takes in energy and the second gives it off: add the two values with their signs."), (lattice + hyd, "The second step gives off energy, so its ΔH is negative."), (-(lattice + hyd), "The first step takes in energy, so its ΔH is positive."), (lattice, "That is the first step alone."), (-hyd, "That is the second step alone.")],
                    f"The two steps add up to the whole change: +{lattice} − {hyd} = {f(diff)}.", stim, f)
     hot = diff < 0
-    return grid(rng, "The table splits the dissolving of a salt into two steps. What happens to the temperature of the water when some MX dissolves in it?", ("It rises", "It falls") if hot else ("It falls", "It rises"),
+    return grid(rng, "Dissolving a salt can be split into two steps, as in the table. What happens to the temperature of the water when some MX dissolves in it?", ("It rises", "It falls") if hot else ("It falls", "It rises"),
                 (f"the ions attract water {'more' if hot else 'less'} strongly than they attract each other", f"the ions attract water {'less' if hot else 'more'} strongly than they attract each other"),
                 f"ΔH for dissolving is +{lattice} − {hyd} = {f(diff)}: heat is {'given off to' if hot else 'taken from'} the water.", f"Compare the two sizes: {lattice} kJ/mol to separate the ions and {hyd} kJ/mol given off when water surrounds them.",
                 f"Separating the ions takes {lattice} kJ/mol and surrounding them with water gives off {hyd}. The difference is {f(diff)}, so dissolving is {'exothermic and the water warms' if hot else 'endothermic and the water cools'}.", stim)

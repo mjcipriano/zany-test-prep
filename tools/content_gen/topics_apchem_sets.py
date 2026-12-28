@@ -19,6 +19,11 @@ def one(id, tier, skill, sub, prompt, right, wrong, why, source=None):
     return {"id": id, "difficulty": tier, "source": source, "questions": [(skill, sub, prompt, right, wrong, why)]}
 
 
+def notes(title, *paragraphs):
+    """A short account of an experiment, written for the app."""
+    return {"type": "passage", "title": title, "text": "\n\n".join(paragraphs)}
+
+
 def _ionic_layer():
     els, step, x0, y0 = [], 34, 65, 24
     for r in range(4):
@@ -200,9 +205,10 @@ SETS = {"apchem": [
         "A dye that travels at the front is attracted to the solvent far more than to the paper. In a less polar solvent the paper competes better, and it holds the more polar dye back more."),
 
     # ------------------------------------------------------------------ 4.1 Physical and chemical changes: the evidence
-    {"id": "four-observations", "difficulty": "medium", "source": table("What was seen in four experiments", ["Experiment", "Observation"], [
-        ["1. Solid iodine is warmed in a flask", "Violet vapor; dark crystals form again on the cold lid"], ["2. Colorless solutions of Pb(NO₃)₂ and KI are mixed", "A bright yellow solid forms"],
-        ["3. Blue CuSO₄·5H₂O is heated in a tube", "It turns to a white powder; drops of water collect on the glass"], ["4. Sugar is stirred into water", "The crystals disappear; they come back when the water has evaporated"]]), "questions": [
+    {"id": "four-observations", "difficulty": "medium", "source": notes("Four experiments", "Experiment 1. Solid iodine is warmed in a flask. A violet vapor fills the flask, and dark crystals form again on the cold lid.",
+        "Experiment 2. Two colorless solutions, one of Pb(NO₃)₂ and one of KI, are mixed. A bright yellow solid forms.",
+        "Experiment 3. Blue crystals of CuSO₄·5H₂O are heated in a tube. They turn into a white powder, and drops of water collect on the glass.",
+        "Experiment 4. Sugar is stirred into water. The crystals disappear. They come back when the water has evaporated."), "questions": [
         (RXN, "reaction_types", "Which two experiments show physical changes only?", "Experiments 1 and 4",
          [("Experiments 1 and 3", "In Experiment 3 the solid gives off water and becomes a different compound."), ("Experiments 2 and 4", "In Experiment 2 a new substance forms that was in neither solution."), ("Experiments 2 and 3", "In both of these, substances with a new composition are formed.")],
          "In Experiment 1 iodine changes state and back. In Experiment 4 sugar mixes with water and can be recovered unchanged. In 2 and 3 new substances form."),
@@ -226,7 +232,7 @@ SETS = {"apchem": [
         "The same boiling point before and after shows that X is unchanged. Y gave two products, neither of which is Y, so it decomposed."),
 
     # ------------------------------------------------------------------ 4.4 Physical and chemical changes: which attractions
-    {"id": "three-processes-of-water-and-salt", "difficulty": "hard", "source": table("Enthalpy changes at 25°C", ["Process", "ΔH° (kJ/mol)"], [["1. H₂O(l) → H₂O(g)", "+44"], ["2. H₂O(g) → H₂(g) + ½O₂(g)", "+242"], ["3. NaCl(s) → Na⁺(aq) + Cl⁻(aq)", "+4"]]), "questions": [
+    {"id": "three-processes-of-water-and-salt", "difficulty": "hard", "source": table("Enthalpy changes at 25°C (kJ/mol)", ["Process", "ΔH°"], [["1. H₂O(l) → H₂O(g)", "+44"], ["2. H₂O(g) → H₂(g) + ½O₂(g)", "+242"], ["3. NaCl(s) → Na⁺(aq) + Cl⁻(aq)", "+4"]]), "questions": [
         (RXN, "reaction_types", "Why does Process 2 take so much more energy than Process 1?", "Process 2 breaks covalent bonds; Process 1 only separates molecules",
          [("Process 2 separates molecules; Process 1 breaks covalent bonds", "It is the other way round: boiled water is still made of H₂O molecules."), ("Process 2 starts from a gas, and gases take more energy to change", "What matters is which attractions are overcome, not the state at the start."),
           ("Process 2 makes two products, and each of them takes in heat of its own", "Forming H₂ and O₂ gives energy back. The cost is in breaking the O–H bonds.")],
@@ -248,7 +254,7 @@ SETS = {"apchem": [
         "A change of state overcomes the attractions between molecules and leaves each molecule as it was."),
 
     # ------------------------------------------------------------------ 4.6 Titration
-    {"id": "three-trials", "difficulty": "medium", "source": table("Titrating 20.0 mL samples of HCl with 0.100 M NaOH", ["Buret (mL)", "Trial 1", "Trial 2", "Trial 3"], [["Start", "0.30", "1.20", "0.85"], ["End", "26.10", "25.15", "24.90"]]), "questions": [
+    {"id": "three-trials", "difficulty": "medium", "source": table("Titrating 20.0 mL samples of HCl with 0.100 M NaOH: buret readings (mL)", ["", "Trial 1", "Trial 2", "Trial 3"], [["Start", "0.30", "1.20", "0.85"], ["End", "26.10", "25.15", "24.90"]]), "questions": [
         (STO, "stoichiometry", "Which trial should be left out of the average, and why?", "Trial 1, because it used nearly 2 mL more than the others",
          [("Trial 2, because its buret did not start near zero", "Only the difference between the two readings matters, not where they start."), ("Trial 3, because it used the smallest amount of base", "It used 24.05 mL, within 0.1 mL of Trial 2."), ("None, because an average needs as many trials as possible", "A trial that clearly went wrong makes the average worse. Trials 2 and 3 agree.")],
          "The volumes used are 25.80, 23.95 and 24.05 mL. Two of them agree closely; in the first the student probably went past the endpoint."),
@@ -289,7 +295,8 @@ SETS = {"apchem": [
          [("The reaction is twice as fast, and twice as much O₂ is made in the end", "The O₂ comes from the H₂O₂, and its amount has not changed."), ("The reaction is just as fast, and twice as much O₂ is made in the end", "The rate law has [I⁻] in it, and the O₂ comes from the H₂O₂."), ("The reaction is just as fast, because a catalyst is not used up", "It is not used up, but more of it means more collisions in the slow step.")],
          "Rate = k[H₂O₂][I⁻], so doubling [I⁻] doubles the rate. The catalyst is not a source of oxygen, so the final amount depends only on the H₂O₂."),
     ]},
-    {"id": "iron-surface", "difficulty": "hard", "source": table("Making ammonia on solid iron: N₂ + 3H₂ → 2NH₃", ["Stage", "What happens"], [["1", "N₂ and H₂ molecules stick to the iron"], ["2", "Their bonds break; single atoms sit on the surface"], ["3", "N and H atoms join into NH₃"], ["4", "NH₃ leaves the surface"]]), "questions": [
+    {"id": "iron-surface", "difficulty": "hard", "source": notes("Making ammonia on iron", "Ammonia is made by passing nitrogen and hydrogen over solid iron: N₂ + 3H₂ → 2NH₃. The reaction takes place in four stages.",
+        "1. N₂ and H₂ molecules stick to the surface of the iron.", "2. Their bonds break, and single N and H atoms are left bonded to the iron.", "3. The atoms join, one after another, into NH₃ molecules.", "4. The NH₃ leaves the surface, which is free again."), "questions": [
         (MECH, "collision_theory", "Nitrogen and hydrogen hardly react without the iron, because the N≡N bond is very strong. How does the iron help?", "It offers a path in which the bond breaks on the surface, with a lower barrier",
          [("It gives its own energy to the N₂ molecules, so that more of them can react", "A catalyst does not supply energy."), ("It makes the N≡N bond weaker in all of the N₂ gas around it", "Only molecules that stick to the surface are affected."), ("It takes the place of the nitrogen in the first stage of the reaction", "Nitrogen is a reactant. The iron only holds it.")],
          "On the surface the atoms bond to iron while the N≡N bond breaks. This path has a lower activation energy than breaking the bond in the gas."),
@@ -330,7 +337,7 @@ SETS = {"apchem": [
         "Energy is conserved. The gas lost energy in two ways: as heat to the walls and as work on the piston."),
 
     # ------------------------------------------------------------------ 6.3 Heat transfer and thermal equilibrium
-    {"id": "two-blocks", "difficulty": "medium", "source": table("Two metal blocks of equal mass, pressed together at 0 min and wrapped in foam", ["Time (min)", "Block A (°C)", "Block B (°C)"], [[0, 80, 20], [2, 60, 30], [5, 48, 36], [20, 40, 40], [30, 40, 40]]), "questions": [
+    {"id": "two-blocks", "difficulty": "medium", "source": table("Two metal blocks of equal mass, pressed together at 0 min and wrapped in foam (time in min, temperatures in °C)", ["Time", "Block A", "Block B"], [[0, 80, 20], [2, 60, 30], [5, 48, 36], [20, 40, 40], [30, 40, 40]]), "questions": [
         (CAL, "energy_transfer", "What is the same for both blocks at 20 min?", "The average kinetic energy of their particles", [("The average speed of their particles", "Particles with different masses have different speeds at the same average kinetic energy."), ("The total thermal energy they contain", "That also depends on the amount and the kind of material."), ("The heat each of them took in", "Block A gave off heat, and Block B took it in.")],
          "Both blocks are at 40°C. Temperature measures the average kinetic energy of the particles."),
         (CAL, "energy_transfer", "How does energy pass from Block A to Block B in the first minutes?", "Particles at the surface of A collide with those of B and pass on kinetic energy", [("Particles of A cross into B and carry their heat along with them", "The particles of the solids stay where they are. Only energy passes across."), ("Particles of B pull heat out of A until none is left there", "A still has thermal energy at 20 min. The transfer stops when the temperatures are equal."), ("Cold passes from B into A until both of them are at 40°C", "Cold is not something that flows. Energy passes from the hotter block to the cooler one.")],
