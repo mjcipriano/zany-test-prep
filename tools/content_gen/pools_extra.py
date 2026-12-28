@@ -21,7 +21,7 @@ from __future__ import annotations
 TRANS2 = [
     ("Tidal turbines are driven by the tides rather than the wind.", "they keep running even when the air is perfectly calm.", "cause"),
     ("The mayor pledged to plant a thousand street trees.", "the budget covered only a few dozen of them.", "contrast"),
-    ("Octopuses can change color in an instant.", "they can also reshape their skin to mimic rough coral.", "addition"),
+    ("Octopuses can change color in an instant.", "they can reshape their skin to mimic rough coral.", "addition"),
     ("Antarctica holds most of the planet's fresh water.", "almost none of it is available for people to drink.", "contrast"),
     ("The startup ran out of cash by the spring.", "its founders sold the patents to a rival.", "cause"),
     ("Honeybees communicate the location of food.", "a scout performs a looping dance on the comb.", "example"),
@@ -35,7 +35,7 @@ TRANS2 = [
     ("Sloths move slowly through the rainforest canopy.", "their fur hosts tiny algae that help them blend in.", "addition"),
     ("The clinic offered free screenings on weekends.", "turnout exceeded every projection.", "cause"),
     ("The professor warned that the proof was incomplete.", "no flaw in it has ever been found.", "contrast"),
-    ("Volcanic ash can blanket fields for miles.", "it eventually enriches the soil it once smothered.", "contrast"),
+    ("Volcanic ash can ruin a harvest in a day.", "it enriches the soil for years afterward.", "contrast"),
     ("The team gathered its supplies at base camp.", "it set out for the summit before dawn.", "sequence"),
     ("The new alloy resists rust remarkably well.", "shipbuilders have begun ordering it in bulk.", "cause"),
     ("The lecture was supposed to last an hour.", "it stretched well past lunchtime.", "contrast"),

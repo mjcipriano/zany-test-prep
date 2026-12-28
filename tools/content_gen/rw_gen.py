@@ -42,6 +42,10 @@ def pron(name):
     return ("she", "her", "her", "herself") if name in _FEM else ("he", "him", "his", "himself")
 
 
+# Names a reader might not read as "she" or "he": left out where the pronoun has to match.
+_UNISEX = {"Sora", "Wren", "Yuki"}
+
+
 CONV_STEMS = [
     "Which choice completes the text so that it conforms to the conventions of "
     "Standard English?",
@@ -1271,54 +1275,55 @@ _OWNERS_IRREGULAR = [("child", "children"), ("woman", "women"), ("man", "men"), 
 # =========================================================================== #
 # PUNCTUATION
 # =========================================================================== #
-# (words before the owner, words after it when it owns something, words after it when it owns nothing)
+# (words before the owner, words after it when it owns something, words after it when it owns
+# nothing). What is owned is singular: "these editor's plans" can be read as plans of a kind.
 _POSS_FRAMES = [
-    ("{D}", "design won several awards", "won several awards"),
-    ("{D}", "request was approved after a short debate", "made a request after a short debate"),
-    ("{D}", "results were published online in March", "published the results online in March"),
-    ("Judges praised {d}", "performance twice", "twice for a careful performance"),
-    ("Reporters described {d}", "answer as brief and clear", "as calm and well prepared"),
-    ("Everyone in the hall admired {d}", "patience", "for staying so patient"),
-    ("Nobody expected {d}", "plans to change", "to change the plans"),
-    ("The newspaper printed {d}", "letter on the front page", None),
-    ("The council thanked {d}", None, "for organizing the cleanup"),
+    ("The", "design won several awards", "won several awards"),
+    ("The", "request was approved after a short debate", "made one request after a short debate"),
+    ("The", "report was published online in March", "published a report online in March"),
+    ("Judges praised the", "performance twice", "twice for a careful performance"),
+    ("Reporters described the", "answer as brief and clear", "as calm and well prepared"),
+    ("Everyone in the hall admired the", "patience", "for staying so patient"),
+    ("Nobody expected the", "schedule to change", "to change the schedule"),
+    ("The newspaper printed the", "letter on the front page", None),
+    ("The council thanked the", None, "for months of work"),
 ]
-# Determiners that fix the owner's number, so exactly one form fits
-# ("this player's", "the three players'"). Without them "The ___ reputation"
-# took either "player's" or "players'" and the key was a coin flip.
-_POSS_DET = {"singular": ["this", "that"], "plural": ["the two", "the three", "both", "these"]}
+
+
+# A sentence that fixes how many owners there are; the later ones put a noun of the other
+# number in between. Without it "The ___ reputation" took "player's" or "players'".
+_POSS_LEADS = {
+    "easy": [("Only one {one} worked on the project.", "Three {many} worked on the project."),
+             ("A single {one} took part.", "Two {many} took part.")],
+    "medium": [("Only one {one} worked on the project, with help from several friends.", "Three {many} worked on the project, which lasted a year."),
+               ("Of all the people invited, a single {one} took part.", "Two {many} took part in the event, the first of its kind.")],
+}
 
 
 @family(fill_in=True)
 def punct_possessive(rng, difficulty):
     """One owner, several owners, or no owner at all: the same four forms of the noun."""
-    pool = _OWNERS_IRREGULAR if difficulty == "hard" and rng.random() < 0.6 else _OWNERS
-    one, many = rng.choice(pool)
-    irregular = pool is _OWNERS_IRREGULAR
-    plural = rng.random() < 0.5
-    owns = rng.random() < 0.6
+    irregular = difficulty == "hard" and rng.random() < 0.6
+    one, many = rng.choice(_OWNERS_IRREGULAR if irregular else _OWNERS)
+    plural, owns = rng.random() < 0.5, rng.random() < 0.6
     lead, owned, plain = rng.choice([f for f in _POSS_FRAMES if f[1 if owns else 2]])
-    det = rng.choice(_POSS_DET["plural" if plural else "singular"])
-    lead = lead.format(D=cap(det), d=det)
+    first = rng.choice(_POSS_LEADS["easy" if difficulty == "easy" else "medium"])[plural].format(one=one, many=many)
     forms = {"one's": f"{one}'s", "many's": f"{many}'s" if irregular else f"{many}'", "one": one, "many": many}
     good = {(True, False): "one's", (True, True): "many's", (False, False): "one", (False, True): "many"}[owns, plural]
-    owner = "plural" if plural else "singular"
-    why = {"one's": f"This is the form for one owner, but '{det}' points to more than one." if owns else
-           "An apostrophe shows ownership, and nothing here is owned: the noun is followed by "
-           f"{'its verb' if lead == cap(det) else 'the words that describe it'}.",
-           "many's": f"This is the form for more than one owner, but '{det}' points to one." if owns else
-           "An apostrophe shows ownership, and nothing here is owned.",
-           "one": "The plain noun does not show who owns what comes next." if owns else f"'{det}' calls for a plural noun.",
-           "many": "A plain plural does not show ownership." if owns else f"'{det}' calls for a singular noun."}
+    count = "more than one" if plural else "one"
+    none = "An apostrophe shows ownership, and nothing here is owned."
+    why = {"one's": f"This is the form for one owner, but the first sentence speaks of {count}." if owns else none,
+           "many's": f"This is the form for several owners, but the first sentence speaks of {count}." if owns else none,
+           "one": "The plain noun does not show who owns what comes next." if owns else f"The first sentence speaks of {count}.",
+           "many": "A plain plural does not show ownership." if owns else f"The first sentence speaks of {count}."}
     rule = ("a plural that does not end in -s takes 's" if irregular and plural else "a plural that ends in -s takes only an apostrophe"
             if plural else "a singular noun takes 's")
-    correct = (forms[good], f"Correct. {cap(det)} is followed by a {owner} noun, and {rule} to show ownership." if owns else
-               f"Correct. '{cap(det)}' needs a {owner} noun, and nothing here is owned, so there is no apostrophe.")
-    text = f"{lead} ___ {owned if owns else plain}."
-    if difficulty != "easy":
-        text = rng.choice(["The article is short but fair. ", "The story ran in Sunday's paper. ", "The newsletter tells the rest. "]) + text
-    return build(rng, fill(text, conv_stem(rng)), correct, [(forms[k], why[k]) for k in forms if k != good], subskill="punctuation",
-                 explanation=(f"Ask two questions. How many people are meant? '{cap(det)}' says {'more than one' if plural else 'one'}. Does the "
+    correct = (forms[good], f"Correct. There is one owner here, and {rule}." if owns and not plural else
+               f"Correct. There are several owners here, and {rule}." if owns else
+               f"Correct. The first sentence speaks of {count}, and nothing here is owned, so there is no apostrophe.")
+    return build(rng, fill(f"{first} {lead} ___ {owned if owns else plain}.", conv_stem(rng)), correct,
+                 [(forms[k], why[k]) for k in forms if k != good], subskill="punctuation",
+                 explanation=(f"Ask two questions. How many people are meant? The first sentence says {count}. Does the "
                               f"noun own what follows? {'Yes, so it needs an apostrophe' if owns else 'No, so it has no apostrophe'}: "
                               f"'{forms[good]}'."),
                  tags=["conventions", "punctuation", "possessive"])
@@ -1334,17 +1339,21 @@ def punct_two_nouns(rng, difficulty):
     one, many = rng.choice(_OWNERS)
     thing, part = rng.choice(_TWO_THINGS)
     kind = rng.choice(["many", "one", "part"])
-    det = rng.choice(["the two", "both", "these"] if kind == "many" else ["this", "that"])
     good = {"many": f"{many}' {thing}s", "one": f"{one}'s {thing}s", "part": f"{one}'s {thing}'s"}[kind]
-    options = {f"{many}' {thing}s": (f"This speaks of several {many}, but '{det}' points to one."),
-               f"{one}'s {thing}s": (f"This speaks of one {one}, but '{det}' points to more than one." if kind == "many" else
+    options = {f"{many}' {thing}s": f"This speaks of several {many}, but the first sentence names one.",
+               f"{one}'s {thing}s": (f"This speaks of one {one}, but the first sentence names several." if kind == "many" else
                                      f"Without an apostrophe, '{thing}s' does not own the {part}."),
-               f"{one}'s {thing}'s": (f"The apostrophe in '{thing}'s' claims that the {thing} owns the next word, and it does not."),
-               f"{many} {thing}'s": f"The apostrophe is on the wrong noun: the {thing}{'s belong' if kind != 'part' else ' belongs'} to the {many if kind == 'many' else one}."}
+               f"{one}'s {thing}'s": f"The apostrophe in '{thing}'s' claims that the {thing} owns the next word, and it does not.",
+               f"{many} {thing}'s": (f"The first apostrophe is missing: the {thing}{'s belong' if kind != 'part' else ' belongs'} to the "
+                                     f"{many if kind == 'many' else one}.")}
     rest = f"{part} was missing" if kind == "part" else rng.choice(["were on display in the lobby", "were lost in the flood",
                                                                      "were sold at the spring fair", "are kept in a glass case"])
-    lead = "" if difficulty == "easy" else rng.choice(["According to the program, ", "After the move, ", "To everyone's surprise, "])
-    text = f"{lead}{det if lead else cap(det)} ___ {rest}."
+    lead = rng.choice([("Only one {one} rented the studio last year.", "Two {many} shared the studio last year."),
+                       ("A single {one} lived in the house after the war.", "Three {many} lived in the house after the war.")])
+    lead = lead[kind == "many"].format(one=one, many=many)
+    if difficulty != "easy":
+        lead = lead[:-1] + rng.choice([", and the town remembers it well.", ", according to the old records."])
+    text = f"{lead} The ___ {rest}."
     if difficulty == "hard":
         text += " " + rng.choice(["The curator wrote a note about it.", "Nobody could say why.", "The local paper ran a short story."])
     word = {"many": f"There are several {many}, so the owner is '{many}'' with the apostrophe after the -s; '{thing}s' is only a plural.",
@@ -1700,11 +1709,33 @@ def punct_paired(rng, difficulty):
 # =========================================================================== #
 # PRONOUNS (case)
 # =========================================================================== #
-_PRON_SETS = {  # pronoun -> (subject, object, possessive, reflexive, label)
-    "I": ("I", "me", "my", "myself"), "he": ("he", "him", "his", "himself"),
-    "she": ("she", "her", "her", "herself"), "we": ("we", "us", "our", "ourselves"),
-    "they": ("they", "them", "their", "themselves"),
+_PRON_SETS = {  # pronoun -> (subject, object, possessive before a noun, reflexive, a wrong possessive form beside the object)
+    "I": ("I", "me", "my", "myself", "my"), "he": ("he", "him", "his", "himself", "his"),
+    "she": ("she", "her", "her", "herself", "hers"), "we": ("we", "us", "our", "ourselves", "our"),
+    "they": ("they", "them", "their", "themselves", "their"),
 }
+
+
+def _case_options(key, role, tested):
+    """The four forms of a pronoun: (right one with its reason, the other three).
+
+    ``role`` is "subject", "object" or "possessive"; ``tested`` is the clause with the
+    pronoun alone, which lets the ear decide."""
+    subj, obj, poss, refl, other = _PRON_SETS[key]
+    forms = {"subject": subj, "object": obj, "possessive": poss, "reflexive": refl}
+    if poss == obj:
+        forms["possessive" if role != "possessive" else "object"] = other
+    why = {"subject": f"'{subj}' can only be a subject, and here the pronoun is {'an object' if role == 'object' else 'the owner of what follows'}.",
+           "object": f"'{forms['object']}' {'cannot be a subject' if role == 'subject' else 'cannot come before a noun to show its owner'}.",
+           "possessive": f"'{forms['possessive']}' shows ownership, but nothing here is owned.",
+           "reflexive": f"'{refl}' needs '{subj}' as the subject of the same clause; it is not a careful way to say '{forms[role]}'."}
+    right_why = {"subject": "The pronoun is part of the subject", "object": "The pronoun is an object",
+                 "possessive": "The pronoun shows who owns the noun after it"}[role]
+    return (forms[role], f"Correct. {right_why}. Say it alone: '{tested}'."), [(forms[k], why[k]) for k in forms if k != role]
+
+
+_PRON_OWN = [("praised", "careful sketch", "bright sculpture"), ("quoted", "first letter", "short reply"), ("admired", "quick start", "strong finish"),
+             ("photographed", "old workshop", "new studio"), ("described", "calm voice", "sharp questions")]
 _PRON_VERBS_OBJ = ["thanked", "invited", "called", "emailed", "congratulated", "interviewed",
                    "photographed", "reminded"]
 _PRON_SUBJ_PAIRS = [("finished", "the survey"), ("presented", "the final report"),
@@ -1719,48 +1750,35 @@ _PRON_TIMES = ["after the match", "before the ceremony", "at the end of the tour
 
 @family(fill_in=True)
 def pron_compound(rng, difficulty):
-    """Compound subjects/objects: test the pronoun alone to hear the case."""
+    """Two people joined by 'and': test the pronoun alone to hear its case."""
     key = rng.choice(list(_PRON_SETS))
-    subj, obj, poss, refl = _PRON_SETS[key]
+    subj, obj, poss = _PRON_SETS[key][:3]
     name = rng.choice(NAMES)
-    role = rng.choice(["subject", "object"])
+    role = rng.choice(["subject", "object", "possessive"])
+    agent = rng.choice(_PRON_AGENTS)
     if role == "object":
-        agent = rng.choice(_PRON_AGENTS)
-        verb = rng.choice(_PRON_VERBS_OBJ)
-        time = rng.choice(_PRON_TIMES)
-        order = rng.random() < 0.5
-        pair = f"{name} and ___" if order else f"___ and {name}"
-        text = f"{agent} {verb} {pair} {time}."
-        correct = (obj, f"Correct. The pronoun is an object of '{verb},' so it takes the "
-                        f"objective case '{obj}'. Test it alone: '{agent} {verb} {obj}.'")
-        ds = [(subj, f"'{subj}' is subjective case; drop '{name}' and you would not say "
-                     f"'{agent} {verb} {subj}.'"),
-              (refl, "A reflexive pronoun needs the same person as the subject earlier in the clause."),
-              (poss if poss != obj else "mine", "A possessive cannot be the object of the verb here.")]
-        if poss == obj:
-            ds[2] = ("hers" if key == "she" else "mine", "A possessive pronoun cannot be the object here.")
+        verb, time = rng.choice(_PRON_VERBS_OBJ), rng.choice(_PRON_TIMES)
+        text = f"{agent} {verb} {name} and ___ {time}."
+        tested = f"{agent} {verb} {obj}"
+    elif role == "possessive":
+        verb, one, two = rng.choice(_PRON_OWN)
+        text = f"{agent} {verb} {name}'s {one} and ___ {two}."
+        tested = f"{agent} {verb} {poss} {two}"
     else:
         verb, thing = rng.choice(_PRON_SUBJ_PAIRS)
-        tail = rng.choice(["ahead of schedule", "over the weekend", "without any help",
-                           "in record time"])
-        text = f"{name} and ___ {verb} {thing} {tail}."
-        correct = (subj, f"Correct. The pronoun is part of the subject, so it takes the "
-                         f"subjective case '{subj}'. Test it alone: '{cap(subj)} {verb} {thing}.'")
-        ds = [(obj, f"'{obj}' is objective case; you would not say '{cap(obj)} {verb} {thing}.'"),
-              (refl, "A reflexive pronoun cannot serve as a subject."),
-              (poss, f"'{poss}' is possessive and cannot act as the subject.")]
-        if poss == obj:
-            ds[2] = ("hers" if key == "she" else poss, "A possessive pronoun cannot act as the subject.")
+        text = f"{name} and ___ {verb} {thing} {rng.choice(['ahead of schedule', 'over the weekend', 'without any help', 'in record time'])}."
+        tested = f"{cap(subj)} {verb} {thing}"
+    correct, ds = _case_options(key, role, tested)
     if difficulty != "easy":
         text = rng.choice(["According to the newsletter, ", "As everyone expected, ",
                            "To nobody's surprise, "]) + soft_low(text)
     if difficulty == "hard":
         text = text + " " + rng.choice(["The photograph ran in the paper the next day.",
-                                        "Nobody mentioned it again.",
+                                        "The newsletter gave it half a page.",
                                         "The story was retold for years."])
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
-                 explanation=("Remove the other person from the compound and say the sentence "
-                              "with the pronoun alone; the case that sounds right is the right one."),
+                 explanation=(f"Leave out {name} and say the sentence with the pronoun alone: '{tested}'. The form that sounds right "
+                              "there is right in the pair as well."),
                  tags=["conventions", "pronouns", "compound"])
 
 
@@ -1776,221 +1794,184 @@ _WHOSE_THINGS = ["first novel became a bestseller", "research changed the field"
                  "idea launched the company", "photographs toured the country"]
 _WHO_FRAMES = ["The prize went to {p} ___ {a}.", "Reporters interviewed {p} ___ {a}.",
                "{P} ___ {a} spoke briefly at the ceremony.", "Few people know {p} ___ {a}."]
-_WHICH_FRAMES = ["Visitors still ask about {p}, ___ {a}.", "The article describes {p}, ___ {a}.",
-                 "Two of the photographs show {p}, ___ {a}."]
 
 
 @family(fill_in=True)
 def pron_who_whom(rng, difficulty):
-    """who / whom / whose / which, chosen so no wording tell appears ('who' is always
-    the shortest option, so it is right in a little over a quarter of the questions)."""
+    """who / whom / whose / which: the same four choices, one context for each."""
+    kind = rng.choice({"easy": ["who", "whose", "which"], "medium": ["who", "whom", "whose", "which"],
+                       "hard": ["who", "whom", "whose", "which", "to"]}[difficulty])
     person = rng.choice(_PERSONS)
-    kinds = {"easy": ["who", "whose", "which"], "medium": ["who", "whom", "whose"],
-             "hard": ["who", "whom", "whose", "whom_prep"]}[difficulty]
-    kind = rng.choices(kinds, weights=[3 if k == "who" else 4 for k in kinds])[0]
-    frame = rng.choice(_WHO_FRAMES)
-    if kind == "who":
-        act = rng.choice(_WHO_ACTS)
-        correct = ("who", "Correct. The pronoun is the subject of the verb that follows, so 'who' is required.")
-        ds = [("whom", "'whom' is for objects; here the pronoun is the subject of the verb."),
-              ("which", "'which' refers to things, not people."),
-              ("whose", "'whose' is possessive and does not fit as the subject.")]
-        expl = f"The pronoun does the action '{act}', so it is a subject: 'who'."
-    elif kind == "whom":
-        act = rng.choice(_WHOM_ACTS)
-        correct = ("whom", "Correct. The pronoun is the object of the verb that follows, so 'whom' is required.")
-        ds = [("who", "'who' is subjective; here the pronoun is the object of the verb."),
-              ("which", "'which' refers to things, not people."),
-              ("whose", "'whose' is possessive and does not fit as the object.")]
-        expl = f"Rewrite the clause: '{act} him/her' — an object, so 'whom'."
-    elif kind == "whom_prep":
-        act = rng.choice(["the award was given", "the letter was addressed", "the lab was named",
-                          "the team owed its success"])
-        if act == "the lab was named":
-            act = "the lab was handed over"
-        correct = ("to whom", "Correct. After a preposition the pronoun is an object: 'to whom'.")
-        ds = [("to who", "'who' is subjective and cannot be the object of a preposition."),
-              ("whom", "The preposition 'to' is needed to complete the idiom with the verb that follows."),
-              ("to which", "'which' refers to things, not people.")]
-        expl = "A pronoun that is the object of a preposition takes the objective case: 'to whom'."
-    elif kind == "which":
-        frame = rng.choice(_WHICH_FRAMES)
-        person = rng.choice(["the mural", "the bridge", "the novel", "the telescope", "the recipe"])
-        act = rng.choice({"the mural": ["was finished last year", "covers an entire wall"],
-                          "the bridge": ["took a decade to complete", "opened in 1902"],
-                          "the novel": ["won a national prize", "took a decade to complete"],
-                          "the telescope": ["sits on a remote plateau", "opened in 1902"],
-                          "the recipe": ["calls for rye flour", "won first prize at the fair"]}[person])
-        correct = ("which", "Correct. 'which' refers to a thing.")
-        ds = [("who", "'who' refers to people, not things."),
-              ("whom", "'whom' refers to people, not things."),
-              ("whose", "'whose' is possessive and does not fit here.")]
-        expl = f"'{person}' is a thing, so the relative pronoun is 'which'."
+    expl = {"who": "Look inside the clause: the pronoun does the action, so it is the subject, 'who'.",
+            "whom": "Look inside the clause: it has a subject already, and the pronoun receives the action, so it is the object, 'whom'.",
+            "to": "The pronoun follows the preposition 'to', so it is an object: 'whom'.",
+            "whose": "The noun after the blank belongs to the person, so the word is the possessive 'whose'.",
+            "which": "The noun before the comma is a thing, not a person, so the clause begins with 'which'."}[kind]
+    if kind == "which":
+        thing, acts = rng.choice([("the mural", ["was finished last year", "covers an entire wall"]), ("the bridge", ["took a decade to complete", "opened in 1902"]),
+                                  ("the novel", ["won a national prize", "took a decade to complete"]), ("the telescope", ["sits on a remote plateau", "opened to visitors in 1902"]),
+                                  ("the recipe", ["calls for rye flour", "won first prize at the fair"]), ("the ferry", ["runs only in summer", "was built in 1964"])])
+        text = rng.choice(["Visitors still ask about {p}, ___ {a}.", "The article describes {p}, ___ {a}.", "Two of the photographs show {p}, ___ {a}."]).format(
+            p=thing, a=rng.choice(acts))
+        why = {"who": f"'who' refers to people, and {thing} is a thing.", "whom": f"'whom' refers to people, and {thing} is a thing.",
+               "whose": "'whose' needs a noun after it that belongs to someone or something."}
+        right = ("which", f"Correct. 'which' refers to a thing, here {thing}.")
     else:
-        act = rng.choice(_WHOSE_THINGS)
-        correct = ("whose", "Correct. The pronoun shows possession of the noun that follows, so 'whose' is required.")
-        ds = [("who's", "'who's' means 'who is'; possession needs 'whose'."),
-              ("who", "'who' is subjective and cannot show possession."),
-              ("whom", "'whom' is objective and cannot show possession.")]
-        expl = "The pronoun owns the noun after it, so the possessive 'whose' is needed."
-    text = frame.format(p=person, P=cap(person), a=act)
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
+        frame = rng.choice(["Few people know {p} to ___ {a}.", "The article names {p} to ___ {a}.", "Reporters found {p} to ___ {a}."]
+                           if kind == "to" else _WHO_FRAMES)
+        act = rng.choice({"who": _WHO_ACTS, "whom": _WHOM_ACTS, "whose": _WHOSE_THINGS,
+                          "to": ["the letter was addressed", "the medal was given", "the team owed its success", "the lab was handed over"]}[kind])
+        text = frame.format(p=person, P=cap(person), a=act)
+        good = "whom" if kind == "to" else kind
+        right = (good, {"who": "Correct. The pronoun is the subject of the verb that follows.",
+                        "whom": "Correct. The clause already has a subject, and the pronoun is its object." if kind == "whom" else
+                        "Correct. After a preposition the pronoun is an object.",
+                        "whose": "Correct. The noun that follows belongs to the person."}[good])
+        why = {"who": "'who' is a subject, but here the pronoun is an object." if good == "whom" else "'who' does not show ownership of the noun that follows.",
+               "whom": "'whom' is an object, but here the pronoun is the subject of the verb." if good == "who" else "'whom' does not show ownership of the noun that follows.",
+               "whose": "'whose' shows ownership, and nothing here is owned.", "which": "'which' refers to things, not to people."}
+    return build(rng, fill(text, conv_stem(rng)), right, [(w, r) for w, r in why.items() if w != right[0]], subskill="pronouns",
                  explanation=expl, tags=["conventions", "pronouns", "relative"])
 
 
+# (sentence, the word before the pair, does a full clause follow it?)
 _PREP_FRAMES = [
-    ("The invitation was addressed to {n} and ___", "to"),
-    ("Just between you and ___, the plan has a flaw", "between"),
-    ("The award will be shared among the finalists and ___", "among"),
-    ("Everyone except {n} and ___ had already left", "except"),
-    ("The manager saved the best seats for {n} and ___", "for"),
-    ("Nobody besides {n} and ___ knew the combination", "besides"),
+    ("The invitation was addressed to {n} and ___", "to", False), ("The bus left without {n} and ___", "without", False),
+    ("Everyone except {n} and ___ had already left", "except", False), ("The manager saved the best seats for {n} and ___", "for", False),
+    ("Nobody besides {n} and ___ knew the combination", "besides", False), ("The award was shared by {n} and ___", "by", False),
+    ("The bus left before {n} and ___ reached the stop", "before", True), ("Nobody ate until {n} and ___ sat down", "until", True),
+    ("The lights went out after {n} and ___ had left", "after", True), ("The room was quiet when {n} and ___ came in", "when", True),
+    ("The report was finished early because {n} and ___ stayed late", "because", True), ("The plan was approved while {n} and ___ were away", "while", True),
 ]
 
 
 @family(fill_in=True)
 def pron_preposition(rng, difficulty):
-    """Objects of prepositions, including 'between you and me' and we/us + noun."""
+    """After a preposition the object form; after a conjunction the subject of a new clause;
+    before a noun ("we volunteers") the form that would stand alone."""
     key = rng.choice(["I", "he", "she", "they", "we"])
-    subj, obj, poss, refl = _PRON_SETS[key]
     name = rng.choice(NAMES)
-    if difficulty == "hard" and rng.random() < 0.5:
-        # we/us + noun appositive
-        role = rng.choice(["subject", "object"])
+    if difficulty == "hard" and rng.random() < 0.35:
         group = rng.choice(["volunteers", "students", "residents", "cyclists", "musicians"])
+        role = rng.choice(["subject", "object"])
         if role == "subject":
-            text = f"___ {group} finished the cleanup before noon."
-            correct = ("We", f"Correct. Drop '{group}': 'We finished the cleanup.' The pronoun is the subject.")
-            ds = [("Us", f"Drop '{group}' and 'Us finished' is clearly wrong; the subject needs 'We'."),
-                  ("Ourselves", "A reflexive pronoun cannot be a subject."),
-                  ("Our", "A possessive cannot be the subject of the sentence.")]
+            text, tested = f"By noon ___ {group} had finished the cleanup.", "By noon we had finished the cleanup"
         else:
-            text = f"The mayor thanked ___ {group} for finishing the cleanup before noon."
-            correct = ("us", f"Correct. Drop '{group}': 'The mayor thanked us.' The pronoun is an object.")
-            ds = [("we", f"Drop '{group}' and 'thanked we' is clearly wrong; an object needs 'us'."),
-                  ("ourselves", "The subject is 'the mayor,' so a reflexive pronoun does not fit."),
-                  ("our", "A possessive cannot be the object here.")]
-        expl = "Say the sentence without the noun that follows the pronoun; the case that works is correct."
+            text, tested = f"The mayor thanked ___ {group} for finishing the cleanup before noon.", "The mayor thanked us"
+        correct, ds = _case_options("we", role, tested)
+        expl = f"Leave out '{group}' and listen: '{tested}'. The form that works alone is right before the noun too."
     else:
-        frame, prep = rng.choice(_PREP_FRAMES)
+        frame, word, clause = rng.choice(_PREP_FRAMES)
         text = frame.format(n=name) + "."
-        correct = (obj, f"Correct. The pronoun is an object of the preposition '{prep}', so it "
-                        f"takes the objective case '{obj}'.")
-        ds = [(subj, f"'{subj}' is subjective; a preposition's object needs the objective case."),
-              (refl, "A reflexive pronoun is used only when the subject acts on itself."),
-              (poss if poss != obj else ("hers" if key == "she" else "mine"),
-               "A possessive cannot be the object of a preposition here.")]
-        expl = (f"'{prep}' is a preposition, and every pronoun that follows it is an object: "
-                f"'{prep} {name} and {obj}'.")
+        role = "subject" if clause else "object"
+        shown = _PRON_SETS[key][0 if clause else 1]
+        rest = text.split("___")[1].strip(" .")
+        tested = f"{word} {shown} {rest}" if clause else f"{word} {shown}"
+        if clause and word == "while" and key == "I":
+            text, tested = text.replace(" were ", " spent the week "), tested.replace(" were ", " spent the week ")
+        correct, ds = _case_options(key, role, tested)
+        expl = (f"Here '{word}' opens a new clause with its own verb, so the pronoun is a subject: '{tested}'." if clause else
+                f"'{word}' is a preposition, and a pronoun after it is an object: '{tested}'.")
         if difficulty != "easy":
-            text = rng.choice(["As it turned out, ", "In the end, ", "Strangely enough, "]) + low(text)
+            text = rng.choice(["As it turned out, ", "On the last day, ", "Strangely enough, "]) + low(text)
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
                  explanation=expl, tags=["conventions", "pronouns", "preposition"])
 
 
-# Reflexive frames spell out that the subject acts on itself (no teacher, alone,
-# "{P} own" mistake): with a bare "{N} taught ___ to read music", the object
-# "him"/"her" (someone else) was just as grammatical as "himself"/"herself".
+# Reflexive frames spell out that the subject acts on itself (no teacher, alone, "{P} own"
+# mistake): with a bare "{N} taught ___ to read music", the object "him" or "her" (someone
+# else) was just as grammatical as "himself". In the object frames other people act.
 _REFL = [
-    ("With no teacher in town, {N} taught ___ to read music from library books", True),
-    ("Since the missed step had been {P} own mistake, {N} blamed ___ for the delay", True),
-    ("Having met the deadline on {P} own, {N} treated ___ to a day off", True),
-    ("Alone backstage, {N} quietly reminded ___ to breathe before the speech", True),
-    ("Please send the revised forms to {N} or ___", False),
-    ("The committee invited {N} and ___ to present the plan", False),
-    ("The tickets were reserved for {N} and ___", False),
-    ("Questions should be directed to {N} or ___", False),
+    ("With no teacher in town, {N} taught ___ to read music from library books", "reflexive"),
+    ("Since the missed step had been {P} own mistake, {N} blamed ___ for the delay", "reflexive"),
+    ("Having met the deadline on {P} own, {N} treated ___ to a day off", "reflexive"),
+    ("Alone backstage, {N} quietly reminded ___ to breathe before the speech", "reflexive"),
+    ("When {N} forgot the chords, two friends showed ___ the pattern again", "object"),
+    ("{N} was late, so the others left without ___", "object"),
+    ("Since {N} was new, two guards let ___ in by the side door", "object"),
+    ("After {N} missed the first question, the judges gave ___ a second chance", "object"),
+    ("Although {N} was tired, ___ finished the last mile", "subject"),
+    ("{N} stayed late because ___ had promised to lock up", "subject"),
+    ("{N} said that ___ had seen the painting before", "subject"),
 ]
 
 
 @family(fill_in=True)
 def pron_reflexive(rng, difficulty):
-    """Reflexive pronouns only when the subject acts on itself; 'myself' is not a polite 'me'."""
-    frame, needs_refl = rng.choice(_REFL)
-    name = rng.choice(NAMES)
-    s, o, p, r = pron(name)
-    if needs_refl:
-        correct = (r, f"Correct. {name} is both the subject and the object, so the reflexive "
-                      f"'{r}' is required.")
-        ds = [(o, f"'{o}' would refer to a different person; the subject acts on {r}."),
-              (s, f"'{s}' is subjective case and cannot be the object."),
-              (f"{s} {r}", f"'{s}' is subjective, and doubling the pronoun is ungrammatical here.")]
-        expl = "When the subject and the object are the same person, use the reflexive pronoun."
-    else:
-        correct = ("me", "Correct. The pronoun is an object, so 'me' is needed; a reflexive "
-                         "pronoun requires 'I' as the subject of the clause.")
-        ds = [("myself", "'myself' is reflexive and needs 'I' as the subject earlier in the clause; "
-                         "it is not a formal substitute for 'me'."),
-              ("I", "'I' is subjective, but the pronoun here is an object."),
-              ("my", "A possessive cannot stand alone as an object here.")]
-        expl = ("A reflexive pronoun reflects the subject; when the subject is someone else, "
-                "the plain object form 'me' is correct.")
+    """he, him, his, himself for one named person: who acts on whom?"""
+    frame, role = rng.choice(_REFL)
+    name = rng.choice([n for n in NAMES if n not in _UNISEX])
+    key = pron(name)[0]
+    s, o, p, r, other = _PRON_SETS[key]
     text = frame.format(N=name, P=p) + "."
-    if difficulty != "easy" and not needs_refl:
-        text = rng.choice(["Before the recital, ", "After the vote, ", "That winter, "]) + soft_low(text)
+    forms = {"subject": s, "object": o, "possessive": other, "reflexive": r}
+    why = {"subject": f"'{s}' can only be a subject, and here the pronoun is an object.",
+           "object": f"'{o}' would be someone other than {name}." if role == "reflexive" else f"'{o}' cannot be the subject of a verb.",
+           "possessive": f"'{other}' shows ownership, but nothing here is owned.",
+           "reflexive": f"'{r}' is right only when {name} is also the subject of the same verb." if role == "object" else f"'{r}' cannot be the subject of a verb."}
+    correct = (forms[role], {"reflexive": f"Correct. {name} is both the one who acts and the one acted on, so the pronoun is '{r}'.",
+                             "object": f"Correct. Other people act here, and {name} is the object: '{o}'.",
+                             "subject": f"Correct. The pronoun is the subject of its own clause: '{s}'."}[role])
+    if difficulty != "easy":
+        text = rng.choice(["The notes tell the story. ", "The interview is short. ", "The first chapter sets the scene. "]) + text
     if difficulty == "hard":
-        text = text + " " + rng.choice(["It made a surprising difference.", "No one argued.",
-                                        "The change was permanent."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
-                 explanation=expl, tags=["conventions", "pronouns", "reflexive"])
+        text = text + " " + rng.choice(["It was a small thing.", "Few people noticed.", "The rest of the evening went well."])
+    return build(rng, fill(text, conv_stem(rng)), correct, [(forms[k], why[k]) for k in forms if k != role], subskill="pronouns",
+                 explanation=(f"Find the verb and ask who does it to whom. If {name} does it to {name}, use '{r}'. If someone else does it, "
+                              f"use '{o}'. If the pronoun itself is the doer, use '{s}'."),
+                 tags=["conventions", "pronouns", "reflexive"])
 
 
+# (first sentence, sentence with the blank, role, pronouns that fit the people named, the clause with the pronoun alone, last sentence)
 _PRON_PASS = [
-    ("Lena and her brother run a small bookshop near the station.",
-     "Customers often ask {X} and ___ for recommendations", "object", "Lena",
-     "Both of them are happy to oblige."),
-    ("The debate team traveled to the state finals in April.",
-     "The coach praised Omar and ___ for the closing argument", "object", "Omar",
-     "The trophy now sits in the school lobby."),
-    ("Priya and Diego restored a 1950s radio over the winter.",
-     "By March, Diego and ___ had it playing again", "subject", "Diego",
-     "They sold it at the spring fair."),
-    ("Theo organizes the neighborhood cleanup every spring.",
-     "This year, Theo and ___ collected forty bags of litter", "subject", "Theo",
-     "The city sent a thank-you note."),
-    ("Two students, Hana and Felix, mapped every tree on campus.",
-     "The dean invited Hana and ___ to present the map to the trustees", "object", "Hana",
-     "The map is now posted at the main gate."),
-    ("Nadia and I entered the robotics contest as a team of two.",
-     "In the final round, Nadia and ___ repaired a broken sensor in under a minute", "subject", "Nadia",
-     "We finished third."),
+    ("Lena and her brother run a small bookshop near the station.", "Customers often ask Lena and ___ for recommendations", "object", ["he"],
+     "Customers often ask {x}", "Both of them are happy to oblige."),
+    ("The debate team traveled to the state finals in April.", "The coach praised Omar and ___ for the closing argument", "object",
+     ["I", "she", "we", "they"], "The coach praised {x}", "The trophy now sits in the school lobby."),
+    ("Priya and Diego restored a 1950s radio over the winter.", "By March, Diego and ___ had it playing again", "subject", ["she"],
+     "By March {x} had it playing", "They sold it at the spring fair."),
+    ("Theo organizes the neighborhood cleanup every spring.", "This year, Theo and ___ collected forty bags of litter", "subject",
+     ["I", "she", "we", "they"], "This year {x} collected forty bags", "The city sent a thank-you note."),
+    ("Two students, Hana and Felix, mapped every tree on campus.", "The dean invited Hana and ___ to present the map to the trustees", "object", ["he"],
+     "The dean invited {x}", "The map is now posted at the main gate."),
+    ("Nadia and I entered the robotics contest as a team of two.", "In the final round, Nadia and ___ repaired a broken sensor in under a minute",
+     "subject", ["I"], "In the final round {x} repaired a sensor", "We finished third."),
+    ("Samir and his sister gave a concert in May.", "The critic admired Samir's singing and ___ piano playing", "possessive", ["she"],
+     "The critic admired {x} piano playing", "The review ran on Monday."),
+    ("Ivy and her cousin Jonas share a workbench.", "Visitors can tell Ivy's careful joints from ___ rough ones", "possessive", ["he"],
+     "Visitors know {x} rough ones", "Both kinds hold."),
+    ("My cousins and I keep bees on the roof.", "Last fall the inspector thanked my cousins and ___ for our careful records", "object", ["I"],
+     "The inspector thanked {x}", "We gave her a jar of honey."),
+    ("The twins and their father rebuilt the porch.", "Neighbors brought the twins and ___ lemonade", "object", ["he"],
+     "Neighbors brought {x} lemonade", "The work took a week."),
+    ("Amara and two friends opened a repair shop.", "On the first day, Amara and ___ fixed nine bicycles", "subject", ["they"],
+     "On the first day {x} fixed nine bicycles", "The tenth had to wait."),
+    ("Victor teaches, and his wife, Elena, keeps the accounts.", "Parents trust Victor and ___ completely", "object", ["she"],
+     "Parents trust {x} completely", "The school has grown every year."),
+    ("Chloe and her uncle run the ferry in summer.", "In fog, passengers listen for Chloe's bell and ___ calm voice", "possessive", ["he"],
+     "Passengers listen for {x} calm voice", "Nobody has ever missed the dock."),
+    ("Idris and I wrote the play together.", "The director liked Idris's opening scene and ___ last act", "possessive", ["I"],
+     "The director liked {x} last act", "She cut nearly everything between them."),
+    ("The mayor and her deputy walk the whole route every May.", "This year the deputy and ___ found eleven broken lamps", "subject", ["she"],
+     "This year {x} found eleven broken lamps", "All of them were fixed by June."),
+    ("Tariq and his students dig at the old fort each summer.", "The museum gave Tariq and ___ a room for their finds", "object", ["they"],
+     "The museum gave {x} a room", "It is open on Sundays."),
 ]
 
 
-@family(fill_in=True)
+@family(fill_in=True, small_space=True)
 def pron_passage(rng, difficulty):
-    """Mini passage: the pronoun's case depends on the middle sentence's structure."""
-    lead, mid, role, partner, close = rng.choice(_PRON_PASS)
-    key = rng.choice(["I", "he", "she", "we", "they"])
-    if "I " in lead or "Nadia and I" in lead:
-        key = "I"
-    subj, obj, poss, refl = _PRON_SETS[key]
-    if role == "subject":
-        correct = (subj, f"Correct. '{partner} and ___' is the subject of the sentence, so the "
-                         f"subjective case '{subj}' is needed.")
-        ds = [(obj, f"'{obj}' is objective; test it alone: '{cap(obj)} had it playing' sounds wrong."),
-              (refl, "A reflexive pronoun cannot be part of a subject."),
-              (poss if poss != obj else ("hers" if key == "she" else "mine"),
-               "A possessive cannot act as the subject.")]
-    else:
-        correct = (obj, f"Correct. '{partner} and ___' is an object of the verb, so the objective "
-                        f"case '{obj}' is needed.")
-        ds = [(subj, f"'{subj}' is subjective; test it alone and the sentence would read "
-                     f"'...{subj}', which is wrong."),
-              (refl, "A reflexive pronoun needs the same person as the subject of the clause."),
-              (poss if poss != obj else ("hers" if key == "she" else "mine"),
-               "A possessive cannot be the object here.")]
-    mid_s = mid.format(X=partner) + "."
-    if difficulty == "easy":
-        text = f"{lead} {mid_s}"
-    else:
-        text = f"{lead} {mid_s} {close}"
-    if difficulty == "hard":
-        text = text.replace(mid_s, rng.choice(["Not surprisingly, ", "As the local paper reported, ",
-                                               "By all accounts, "]) + soft_low(mid_s))
+    """Mini passage: the sentences around it say who is meant, its own clause decides the case."""
+    lead, mid, role, keys, tested, close = rng.choice(_PRON_PASS)
+    key = rng.choice(keys)
+    form = _PRON_SETS[key][("subject", "object", "possessive").index(role)]
+    correct, ds = _case_options(key, role, tested.format(x=form))
+    if difficulty == "hard" and not mid.startswith(("By ", "This ", "In ", "Last ", "On ")):
+        mid = rng.choice(["Not surprisingly, ", "As the local paper reported, ", "By all accounts, "]) + soft_low(mid)
+    text = f"{lead} {mid}." if difficulty == "easy" else f"{lead} {mid}. {close}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
-                 explanation=("Find the pronoun's job in its own sentence (subject or object) and "
-                              "choose the matching case; test by dropping the other name."),
+                 explanation=(f"Leave out the other person and say the clause with the pronoun alone: '{tested.format(x=form)}'. The form "
+                              "that works alone is right in the pair as well."),
                  tags=["conventions", "pronouns", "passage"], est=55)
 
 
@@ -2030,203 +2011,226 @@ def pron_clause_options(rng, difficulty):
 # MODIFIERS
 # =========================================================================== #
 # (opening modifier, correct noun, wrong noun 1, wrong noun 2, wrong noun 3,
-#  predicate, lead sentence, closing sentence)
+# (opening modifier, the noun it describes, three nouns it cannot describe, predicate, first
+#  sentence, last sentence, something that belongs to the right noun but cannot be described
+#  by the opening either). No wrong noun may stand for people ("the office worked late").
 _MODIFIERS = [
     ("Walking through the old town,", "the travelers", "the cobblestones", "the photographs", "the afternoon",
-     "admired the architecture", "The tour began at the harbor gate.", "They reached the cathedral by dusk."),
+     "admired the architecture", "The tour began at the harbor gate.", "They reached the cathedral by dusk.", "the travelers' cameras"),
     ("Built more than a century ago,", "the bridge", "the engineers", "the traffic", "the commuters",
-     "still carries thousands of cars each day", "The river has three crossings.", "Inspectors check it every spring."),
-    ("Having studied all night,", "Maya", "the exam", "the results", "the room",
-     "felt ready for the exam", "The chemistry final was scheduled for eight.", "She finished with ten minutes to spare."),
+     "still carries thousands of cars each day", "The river has three crossings.", "Inspectors check it every spring.", "the bridge's daily traffic"),
+    ("Having studied all night,", "Maya", "the exam", "the textbook", "the classroom",
+     "felt ready for the exam", "The chemistry final was scheduled for eight.", "She finished with ten minutes to spare.", "Maya's notes"),
     ("Painted a bright shade of blue,", "the house", "the painter", "the neighbors", "the weather",
-     "stood out on the quiet street", "Every other home on the block was white.", "Visitors used it as a landmark."),
-    ("After finishing the marathon,", "the runner", "the medal", "the crowd", "the route",
-     "could barely stand", "The course climbed two long hills.", "A volunteer handed him water."),
-    ("Hidden beneath layers of dust,", "the manuscript", "the librarian", "the shelves", "the search",
-     "had gone unread for decades", "The library's basement held forgotten boxes.", "It is now on display upstairs."),
+     "stood out on the quiet street", "Every other home on the block was white.", "Visitors used it as a landmark.", "the house's address"),
+    ("After finishing the marathon,", "the runner", "the medal", "the finish line", "the route",
+     "could barely stand", "The course climbed two long hills.", "A volunteer handed him water.", "the runner's shoes"),
+    ("Hidden beneath layers of dust,", "the manuscript", "the librarian", "the reading room", "the search",
+     "had gone unread for decades", "The library's basement held forgotten boxes.", "It is now on display upstairs.", "the manuscript's author"),
     ("Excited about the discovery,", "the scientists", "the data", "the equipment", "the announcement",
-     "published their findings at once", "The sensor had recorded an unexpected signal.", "Other labs rushed to confirm it."),
-    ("Carefully wrapped in paper,", "the gift", "the child", "the table", "the party",
-     "sat waiting on the table", "The birthday party started at noon.", "Nobody guessed what was inside."),
-    ("Running low on fuel,", "the pilot", "the runway", "the storm", "the cargo",
-     "decided to land early", "The flight had been diverted around a storm.", "The passengers never noticed."),
+     "published their findings at once", "The sensor had recorded an unexpected signal.", "Other labs rushed to confirm it.", "the scientists' report"),
+    ("Carefully wrapped in paper,", "the gift", "the child", "the birthday song", "the party",
+     "sat waiting on the table", "The birthday party started at noon.", "Nobody guessed what was inside.", "the gift's giver"),
+    ("Running low on fuel,", "the pilot", "the runway", "the storm", "the control tower",
+     "decided to land early", "The flight had been diverted around a storm.", "The passengers never noticed.", "the pilot's map"),
     ("Translated into a dozen languages,", "the novel", "the author", "the readers", "the prize",
-     "reached readers worldwide", "The book was first printed in a run of five hundred.", "It has never gone out of print."),
-    ("Worried about the deadline,", "the editor", "the article", "the printing press", "the office",
-     "worked late into the night", "The magazine goes to press on Thursdays.", "The issue shipped on time."),
-    ("Frozen solid overnight,", "the lake", "the skaters", "the town", "the morning",
-     "was safe to walk across", "A cold front arrived in late December.", "Children were skating by noon."),
-    ("Trained for years in the studio,", "the dancer", "the routine", "the audience", "the stage",
-     "moved with effortless grace", "The company's new season opened in May.", "Critics singled her out."),
+     "reached readers worldwide", "The book was first printed in a run of five hundred.", "It has never gone out of print.", "the novel's author"),
+    ("Worried about the deadline,", "the editor", "the article", "the printing press", "the front page",
+     "worked late into the night", "The magazine goes to press on Thursdays.", "The issue shipped on time.", "the editor's desk"),
+    ("Frozen solid overnight,", "the lake", "the skaters", "the shovel", "the morning",
+     "was safe to walk across", "A cold front arrived in late December.", "Children were skating by noon.", "the lake's name"),
+    ("Trained for years in the studio,", "the dancer", "the routine", "the music", "the stage",
+     "moved with effortless grace", "The company's new season opened in May.", "Critics singled her out.", "the dancer's costume"),
     ("Buried in the garden for centuries,", "the coins", "the gardener", "the museum", "the discovery",
-     "gleamed when finally unearthed", "A gardener was digging a new bed.", "The coins now belong to the museum."),
+     "gleamed when finally unearthed", "A gardener was digging a new bed.", "The coins now belong to the museum.", "the coins' new owner"),
     ("Eager to begin,", "the students", "the lesson", "the bell", "the classroom",
-     "raced into the room", "The first day of the robotics course had arrived.", "The teacher could barely keep up."),
+     "raced into the room", "The first day of the robotics course had arrived.", "The teacher could barely keep up.", "the students' backpacks"),
     ("Damaged by the flood,", "the records", "the clerk", "the weather report", "the summer",
-     "had to be carefully restored", "Water rose two feet in the archive.", "The work took eighteen months."),
+     "had to be carefully restored", "Water rose two feet in the archive.", "The work took eighteen months.", "the records' keeper"),
     ("Covered in fresh snow,", "the field", "the storm", "the morning", "the forecast",
-     "looked completely transformed", "The storm ended just before dawn.", "By noon the snow had melted."),
-    ("Sealed for a hundred years,", "the letter", "the historian", "the mail carrier", "the family",
-     "revealed a forgotten secret", "The envelope was found in an attic trunk.", "The family had never heard the story."),
-    ("Startled by the noise,", "the deer", "the trail", "the forest", "the silence",
-     "bolted into the trees", "A branch snapped on the trail.", "The hikers waited quietly for a minute."),
+     "looked completely transformed", "The storm ended just before dawn.", "By noon the snow had melted.", "the field's price"),
+    ("Sealed for a hundred years,", "the letter", "the historian", "the mail carrier", "the attic light",
+     "revealed a forgotten secret", "The envelope was found in an attic trunk.", "The family had never heard the story.", "the letter's writer"),
+    ("Startled by the noise,", "the deer", "the trail", "the fallen branch", "the silence",
+     "bolted into the trees", "A branch snapped on the trail.", "The hikers waited quietly for a minute.", "the deer's tracks"),
     ("Printed in bold letters,", "the headline", "the editor", "the readers", "the morning",
-     "caught every reader's eye", "The paper's front page was redesigned.", "Sales rose that week."),
-    ("Exhausted after the climb,", "the team", "the summit", "the gear", "the weather",
-     "rested at the summit", "The ascent took eleven hours.", "They descended the next morning."),
+     "caught every reader's eye", "The paper's front page was redesigned.", "Sales rose that week.", "the headline's writer"),
+    ("Exhausted after the climb,", "the hikers", "the summit", "the gear", "the weather",
+     "rested at the top", "The ascent took eleven hours.", "They came down the next morning.", "the hikers' tents"),
     ("Polished to a shine,", "the trophy", "the winner", "the speech", "the ceremony",
-     "gleamed under the lights", "The awards dinner was held in the gym.", "It now sits in the lobby case."),
-    ("Lost in thought,", "the writer", "the deadline", "the office", "the afternoon",
-     "barely noticed the time", "The chapter had stalled for days.", "She finished it that night."),
-    ("Wrapped in fog,", "the harbor", "the weather report", "the noise", "the dawn",
-     "was almost invisible at dawn", "A thick fog settled overnight.", "The ferries ran late all morning."),
+     "gleamed under the lights", "The awards dinner was held in the gym.", "It now sits in the lobby case.", "the trophy's history"),
+    ("Lost in thought,", "the writer", "the deadline", "the clock", "the afternoon",
+     "barely noticed the time", "The chapter had stalled for days.", "She finished it that night.", "the writer's lamp"),
+    ("Wrapped in fog,", "the harbor", "the weather report", "the noise", "the schedule",
+     "was almost invisible at dawn", "A thick fog settled overnight.", "The ferries ran late all morning.", "the harbor's history"),
+    ("Soaked by the sudden downpour,", "the hikers", "the forecast", "the thunder", "the afternoon",
+     "took shelter under a ledge", "The forecast had promised sun.", "The rain stopped within an hour.", "the hikers' plans"),
+    ("Restored by local volunteers,", "the carousel", "the children", "the riders", "the summer",
+     "reopened in June", "The carousel had sat idle for a decade.", "Lines formed on the first day.", "the carousel's first riders"),
+    ("Known for her patience,", "the teacher", "the lesson", "the classroom", "the bell",
+     "waited for every hand to go down", "The class was unusually restless.", "The quiet lasted the rest of the hour.", "the teacher's lesson plan"),
+    ("Forged from a single piece of iron,", "the gate", "the blacksmith", "the garden", "the century",
+     "has never needed repair", "The estate dates from the 1700s.", "It still swings without a sound.", "the gate's maker"),
+    ("Tired of the long commute,", "Samir", "the train", "the ticket", "the schedule",
+     "moved closer to the city", "The trip took ninety minutes each way.", "He now walks to work.", "Samir's apartment"),
+    ("Praised by every critic,", "the novel", "the bookstore", "the readers", "the printing press",
+     "sold out its first printing in a week", "The publisher had printed only a few thousand copies.", "A second printing followed.", "the novel's price"),
+    ("Left in the sun all afternoon,", "the chocolate", "the heat", "the recipe", "the forecast",
+     "melted into a puddle", "Nobody had thought to pack a cooler.", "The sandwiches survived.", "the chocolate's sweet smell"),
+    ("Written in haste,", "the letter", "the clerk", "the mailbox", "the deadline",
+     "contained three spelling errors", "The deadline fell on a Friday.", "The errors were caught the next morning.", "the letter's reader"),
+    ("Warned about the ice,", "the drivers", "the road", "the bridge", "the night",
+     "slowed to a crawl", "A cold front had arrived at dusk.", "No accidents were reported.", "the drivers' headlights"),
+    ("Fed twice a day,", "the goats", "the hay", "the barn", "the winter",
+     "grew fat by spring", "The hay came from the upper field.", "The kids were born in April.", "the goats' wool"),
+    ("Carved from a single log,", "the canoe", "the carver", "the river", "the village",
+     "weighs less than fifty pounds", "The log came from a fallen cedar.", "It has crossed the lake many times.", "the canoe's owner"),
+    ("Alarmed by the smoke,", "the neighbors", "the fire", "the kitchen", "the toaster",
+     "called the fire department", "The smoke turned out to be burnt toast.", "Everyone laughed about it later.", "the neighbors' telephone"),
+    ("Delayed by fog,", "the ferries", "the lighthouse", "the harbor", "the tide",
+     "ran two hours late", "A thick fog settled over the bay at dawn.", "The last boat left after dark.", "the ferries' timetable"),
+    ("Hoping to attract younger readers,", "the magazine", "the headline", "the deadline", "the newsstand",
+     "redesigned its cover", "Sales had slipped for three years.", "Subscriptions rose that fall.", "the magazine's price"),
+    ("Perched on the cliff,", "the lighthouse", "the ocean", "the waves", "the storm",
+     "can be seen for twenty miles", "The cliff rises three hundred feet above the surf.", "Its lamp still turns each night.", "the lighthouse's long history"),
+    ("Weakened by years of flooding,", "the old pier", "the fishing season", "the tide", "the forecast",
+     "was finally torn down", "The pier had stood since 1902.", "A new one opened the next summer.", "the old pier's builder"),
+    ("Grateful for the rain,", "the farmers", "the fields", "the crops", "the forecast",
+     "postponed the irrigation", "The spring had been the driest in decades.", "The barley recovered within weeks.", "the farmers' pumps"),
+    ("Stacked to the ceiling,", "the boxes", "the movers", "the hallway", "the afternoon",
+     "blocked the only window", "The archive had run out of shelf space.", "Volunteers sorted them over the winter.", "the boxes' weight"),
+    ("Famous for its sourdough,", "the bakery", "the customers", "the oven", "the morning",
+     "sells out by ten", "The shop has stood on Elm Street since 1962.", "Regulars arrive before the doors open.", "the bakery's front door"),
+    ("Nervous before the audition,", "Chloe", "the violin", "the music stand", "the hall",
+     "practiced the opening bars one more time", "The audition was held in the old concert hall.", "She won the seat.", "Chloe's violin"),
+    ("Hidden by tall grass,", "the stone marker", "the survey", "the map", "the summer",
+     "went unnoticed for years", "The marker dates from the first survey of the valley.", "A ranger found it last July.", "the stone marker's age"),
+    ("Rebuilt after the fire,", "the barn", "the farmer", "the horses", "the winter",
+     "now has a metal roof", "Lightning struck the old barn in August.", "The horses moved back in by spring.", "the barn's insurance"),
+    ("Impressed by the design,", "the judges", "the bridge", "the drawings", "the ceremony",
+     "awarded first prize to the students", "The competition drew entries from six schools.", "The bridge will be built next year.", "the judges' scores"),
 ]
+
+
+def _mod_wrong(row, shape="{}"):
+    """The wrong subjects of a row of ``_MODIFIERS``: (text, rationale) pairs."""
+    mod, right, w1, w2, w3, *_, owned = row
+    out = [(shape.format(w), f"'{mod[:-1]}' cannot describe {w}, so the phrase is left without its noun.") for w in (w1, w2, w3)]
+    return out + [(shape.format(owned), f"The phrase describes {right}, but the subject here is '{owned.split(chr(39), 1)[1].lstrip('s ')}', "
+                                        f"which only belongs to {right}.")]
 _MOD_STEM = ("Which choice completes the sentence so that the introductory phrase modifies "
              "the correct noun?")
-
-
-def _possessive(np_):
-    return np_ + ("'" if np_.endswith("s") else "'s")
-
-
-_NO_DOER = "'there' names nothing, so the opening phrase has no noun to describe and the verb has no subject."
 
 
 @family(fill_in=False, small_space=True)
 def mod_whole_sentence(rng, difficulty):
     """Whole-sentence options; the subject after the modifier changes."""
-    mod, right, w1, w2, w3, pred, lead, close = rng.choice(_MODIFIERS)
-    correct = (f"{mod} {right} {pred}.", f"Correct. The modifier '{mod[:-1]}' logically describes "
-                                         f"'{right}', which directly follows it.")
-    pool = [(f"{mod} {w1} {pred}.", f"Dangling modifier: '{mod[:-1]}' cannot logically describe '{w1}'."),
-            (f"{mod} {w2} {pred}.", f"The opening phrase does not sensibly modify '{w2}'."),
-            (f"{mod} {w3} {pred}.", f"The opening phrase does not sensibly modify '{w3}'."),
-            (f"{mod} there {pred}.", _NO_DOER)]
-    ds = []
-    if difficulty == "hard" or (difficulty == "easy" and rng.random() < 0.5):
-        pool.append((f"{mod} {_possessive(right)} {w2.split()[-1]} {pred}.",
-                     f"The modifier must describe '{right}', not something that belongs to them."))
+    row = rng.choice(_MODIFIERS)
+    mod, right, *_, pred, lead, close, _owned = row
+    correct = (f"{mod} {right} {pred}.", f"Correct. '{mod[:-1]}' describes {right}, the noun that follows it.")
+    pool = _mod_wrong(row, f"{mod} {{}} {pred}.")
     prompt = rng.choice([_MOD_STEM, "Which choice places the noun that the opening phrase describes "
                                     "directly after that phrase?"]) if difficulty == "easy" else (
         f"{lead}\n\nWhich choice gives the sentence that should come next, so that its "
         "introductory phrase modifies the correct noun?")
-    return build(rng, prompt, correct, ds, pool=pool, subskill="modifiers",
-                 explanation=("An introductory modifier must be immediately followed by the noun "
-                              "it describes; otherwise it 'dangles.'"),
+    return build(rng, prompt, correct, pool[3:] if difficulty == "hard" else [], pool=pool, subskill="modifiers",
+                 explanation=(f"The noun right after an opening phrase is the one the phrase describes. Ask who or what was "
+                              f"'{low(mod[:-1])}': {right}."),
                  tags=["conventions", "modifiers"], est=50)
 
 
 @family(fill_in=True)
 def mod_blank_subject(rng, difficulty):
     """The blank is the subject right after the modifier; options are nouns."""
-    mod, right, w1, w2, w3, pred, lead, close = rng.choice(_MODIFIERS)
-    correct = (right, f"Correct. '{mod[:-1]}' describes '{right}', so that noun must come right after the phrase.")
-    ds = []
-    pool = [(w1, f"'{mod[:-1]}' cannot describe '{w1}'; the modifier would dangle."),
-            (w2, f"The opening phrase does not sensibly describe '{w2}'."),
-            (w3, f"The opening phrase does not sensibly describe '{w3}'.")]
-    owned = (f"{_possessive(right)} {w2.split()[-1]}",
-             f"The modifier describes '{right}', not something belonging to them; the "
-             "possessive makes the wrong noun the subject.")
-    pool += [owned, ("there", _NO_DOER)]
-    if difficulty != "easy" and rng.random() < 0.6:
-        ds = [owned]
-    if difficulty == "hard":
-        pool.append((f"it was {right} that", "This rewrites the clause so that 'it' follows the "
-                                             "modifier, leaving the phrase dangling."))
+    row = rng.choice(_MODIFIERS)
+    mod, right, *_, pred, lead, close, _owned = row
+    correct = (right, f"Correct. '{mod[:-1]}' describes {right}, so that noun comes right after the phrase.")
+    pool = _mod_wrong(row)
     text = f"{mod} ___ {pred}."
     if difficulty == "medium" or (difficulty == "easy" and rng.random() < 0.5):
         text = f"{lead} {text}"
     elif difficulty == "hard":
         text = f"{lead} {text} {close}"
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="modifiers",
-                 explanation=(f"Ask who or what '{mod[:-1]}' describes: '{right}'. That noun must "
+    return build(rng, fill(text, conv_stem(rng)), correct, pool[3:] if difficulty != "easy" and rng.random() < 0.7 else [], pool=pool, subskill="modifiers",
+                 explanation=(f"Ask who or what the words '{low(mod[:-1])}' describe: {right}. That noun must "
                               "immediately follow the opening phrase."),
                  tags=["conventions", "modifiers", "blank-subject"], est=50)
 
 
-# (opening that describes the subject, an opening that does not, a full clause, a shorter
-# wrong opening, rest of the sentence). An opening such as "After volunteers had restored it"
-# or "With fog delaying them" is not a wrong answer: it is good English before the same
-# subject. The wrong ones make the subject do something it did not do ("Having restored it,
-# the carousel ..."), name a thing where a description is needed, or use the wrong form.
+# (phrase that describes the thing, phrase that describes the people who acted, a full clause,
+#  a wrong short form; three ways to go on: with the thing as subject, with the people as
+#  subject, and with a conjunction, after which only the full clause can stand)
 _MOD_OPENINGS = [
-    ("Built more than a century ago", "Having built it more than a century ago", "Engineers built it more than a century ago",
-     "Building it a century ago", "the bridge still carries thousands of cars each day"),
-    ("Hoping to finish before dark", "High hopes of finishing before dark", "The crew hoped to finish before dark",
-     "Hoped to finish by dark", "the crew skipped its afternoon break"),
-    ("Exhausted after the climb", "Having exhausted them on the climb", "The climb exhausted them",
-     "Exhausting the climb", "the hikers rested at the summit"),
-    ("Written in a single week", "Having written it in a single week", "The author wrote it in a single week",
-     "Writing it in a week", "the novel reads like a long letter"),
-    ("Delayed by fog", "Having delayed them because of fog", "Fog delayed them",
-     "Delaying fog", "the ferries ran two hours late"),
-    ("Trained as a chemist", "Having trained her as a chemist", "She was trained as a chemist",
-     "Train as a chemist", "Rosa approached cooking like a laboratory experiment"),
-    ("Unsure of the route", "His unsureness about the route", "He was unsure of the route",
-     "Not sure the route", "Samir stopped to check the map"),
-    ("Restored by volunteers", "Having restored it over the summer", "Volunteers restored it over the summer",
-     "Restoring volunteers", "the old carousel reopened in June"),
-    ("Startled by the thunder", "Having startled them with its thunder", "The thunder startled them",
-     "Startling the thunder", "the horses bolted across the field"),
-    ("Discovered in a flea market", "Having discovered it in a flea market", "A collector discovered it in a flea market",
-     "Finding it at a market", "the painting turned out to be worth a fortune"),
-    ("Raised on a farm", "Having raised her on a farm", "She was raised on a farm",
-     "Raise on a farm", "Imani was comfortable around large animals"),
-    ("Hidden behind a false wall", "Having hidden it behind a false wall", "A false wall hid it for decades",
-     "Hiding it with a wall", "the staircase went unnoticed for decades"),
-    ("Worried about the forecast", "Having worried them about the forecast", "They worried about the forecast",
-     "Worrying the forecast", "the organizers moved the concert indoors"),
-    ("Praised by every critic", "Having praised it in every review", "Every critic praised it",
-     "Praising every critic", "the novel sold out in a week"),
-    ("Fed twice a day", "Having fed them twice a day", "The farmer fed them twice a day",
-     "Daily feeding", "the goats grew fat by spring"),
-    ("Alarmed by the smoke", "Having alarmed them with its smoke", "The smoke alarmed them",
-     "Alarming the smoke", "the neighbors called the fire department"),
-    ("Known for her patience", "Having known her for her patience", "She was known for her patience",
-     "Known her patience", "the teacher waited for the room to settle"),
-    ("Carved from a single log", "Having carved it from a single log", "The maker carved it from a single log",
-     "Carving a single log", "the canoe weighs less than fifty pounds"),
-    ("Grounded by heavy fog", "Having grounded them because of fog", "Heavy fog grounded them",
-     "Grounding heavy fog", "the planes sat on the runway until noon"),
-    ("Perched on the cliff", "Having perched it on the cliff", "Its builders perched it on the cliff",
-     "Perching the cliff", "the lighthouse can be seen for twenty miles"),
-    ("Nervous before the audition", "Having made her nervous before the audition", "She was nervous before the audition",
-     "Nerves before the audition", "Chloe practiced the opening bars once more"),
-    ("Impressed by the design", "Having impressed them with the design", "The design impressed them",
-     "Impressing the design", "the judges awarded first prize to the students"),
-    ("Rebuilt after the fire", "Having rebuilt it after the fire", "The farmer rebuilt it after the fire",
-     "Rebuilding the fire", "the barn now has a metal roof"),
-    ("Grateful for the rain", "Having made them grateful for the rain", "The rain was welcome to them",
-     "Gratitude for rain", "the farmers postponed the irrigation"),
+    ("Built in a single year", "Having built it in a single year", "Workers built it in a single year", "Building it in one year",
+     "the bridge still carries heavy trucks", "the workers named the bridge after their foreman", "and the bridge still carries heavy trucks"),
+    ("Written in a single week", "Having written it in a single week", "The author wrote it in a single week", "Writing it in a week",
+     "the novel reads like a long letter", "the author never changed a word of the novel", "and the novel reads like a long letter"),
+    ("Delayed by fog", "Having delayed them because of fog", "Fog delayed them", "Delaying fog",
+     "the ferries ran two hours late", "the harbormaster apologized to the passengers", "so the ferries ran two hours late"),
+    ("Trained as a chemist", "Having trained her as a chemist", "She was trained as a chemist", "Train as a chemist",
+     "Rosa treats cooking like a laboratory experiment", "the professor recommended Rosa for the job", "so Rosa treats cooking like a laboratory experiment"),
+    ("Restored by volunteers", "Having restored it over the summer", "Volunteers restored it over the summer", "Restoring volunteers",
+     "the old carousel reopened in June", "the volunteers took the first ride on the old carousel", "and the old carousel reopened in June"),
+    ("Startled by the thunder", "Having startled them with its roar", "The thunder startled them", "Startling the thunder",
+     "the horses bolted across the field", "the train slowed down until the horses were calm", "and the horses bolted across the field"),
+    ("Discovered in a flea market", "Having discovered it in a flea market", "A teacher discovered it in a flea market", "Finding it at a market",
+     "the painting turned out to be worth a fortune", "a teacher gave the painting to the town museum", "but the painting turned out to be worth a fortune"),
+    ("Raised on a farm", "Having raised her on a farm", "She was raised on a farm", "Raise on a farm",
+     "Imani was comfortable around large animals", "her parents taught Imani to handle large animals", "so Imani was comfortable around large animals"),
+    ("Hidden behind a false wall", "Having hidden it behind a false wall", "The owner hid it behind a false wall", "Hiding a false wall",
+     "the staircase went unnoticed for decades", "the owner never spoke of the staircase again", "and the staircase went unnoticed for decades"),
+    ("Praised by every critic", "Having praised it in every review", "Every critic praised it", "Praising every critic",
+     "the novel sold out in a week", "the critics gave the novel their yearly prize", "so the novel sold out in a week"),
+    ("Fed twice a day", "Having fed them twice a day", "The farmer fed them twice a day", "Daily feeding",
+     "the goats grew fat by spring", "the farmer was proud of how the goats had grown", "so the goats grew fat by spring"),
+    ("Carved from a single log", "Having carved it from a single log", "The maker carved it from a single log", "Carving a single log",
+     "the canoe weighs less than fifty pounds", "the maker signed the canoe near the bow", "and the canoe weighs less than fifty pounds"),
+    ("Grounded by heavy fog", "Having grounded them because of fog", "Heavy fog grounded them", "Grounding heavy fog",
+     "the planes sat on the runway until noon", "the airport closed the runway until noon", "so the planes sat on the runway until noon"),
+    ("Rebuilt after the fire", "Having rebuilt it after the fire", "The farmer rebuilt it after the fire", "Rebuilding the fire",
+     "the barn now has a metal roof", "the farmer gave the barn a metal roof", "and the barn now has a metal roof"),
+    ("Impressed by the design", "Having impressed them with the design", "The design impressed them", "Impressing the design",
+     "the judges awarded first prize to the students", "the students won first prize from the judges", "so the judges awarded first prize to the students"),
+    ("Chosen from two hundred entries", "Having chosen it from two hundred entries", "The jury chose it from two hundred entries", "Choosing two hundred entries",
+     "the poster will hang in every station", "the jury sent the poster to every station", "and the poster will hang in every station"),
+    ("Printed on blue paper", "Having printed them on blue paper", "The club printed them on blue paper", "Printing blue paper",
+     "the tickets were easy to spot", "the club could tell its tickets from the copies", "so the tickets were easy to spot"),
+    ("Tuned before every concert", "Having tuned it before every concert", "She tuned it before every concert", "Tuning every concert",
+     "the piano kept its warm sound", "the pianist knew the piano's every fault", "so the piano kept its warm sound"),
 ]
 
 
 @family(fill_in=True)
 def mod_opening_phrase(rng, difficulty):
-    """Options are the opening phrase itself; only one fits the subject that follows."""
-    good, dangling, splice, brief, rest = rng.choice(_MOD_OPENINGS)
-    subj = " ".join(rest.split()[:2]) if rest.startswith("the ") else rest.split()[0]
-    person = not rest.startswith("the ") or rest.split()[1] in ("crew", "hikers", "organizers", "neighbors", "teacher",
-                                                                "judges", "farmers")
-    many = subj.endswith("s") or subj == "the crew"
-    correct = (good, f"Correct. '{good}' describes '{subj}', the noun that follows the comma.")
-    pool = [(dangling, f"This says that '{subj}' did something to someone or something else, so the phrase dangles."
-             if dangling.startswith("Having") else f"This names a thing; it does not describe '{subj}'."),
-            (f"{'Who' if person else 'Which'} {'were' if many else 'was'} {low(good)}",
-             f"A clause that begins with '{'who' if person else 'which'}' has to follow the noun it describes; it "
-             "cannot open the sentence."),
-            (splice, "This is an independent clause, so a comma alone creates a comma splice."),
-            (brief, f"This is not a form that can describe '{subj}': set beside that noun, it "
-                    "says something impossible or breaks the grammar.")]
+    """Options are openings; the words after the comma decide which one fits: a phrase that
+    describes the thing, a phrase that describes the people, or a full clause."""
+    thing, people, clause, brief, *rests = rng.choice(_MOD_OPENINGS)
+    k = rng.randrange(3)
+    good = (thing, people, clause)[k]
+    rest = rests[k]
+    words = rest.split()
+    subj = " ".join(words[:2]) if words[0] in ("the", "a", "her") else words[0]
+    conj = words[0]
+    if k == 2:
+        subj = " ".join(words[1:3]) if words[1] == "the" else words[1]
+        why = {thing: f"'{conj}' joins two full clauses, and this phrase is not one.", people: f"'{conj}' joins two full clauses, and this phrase is not one.",
+               brief: "This is neither a clause nor a sensible phrase."}
+        right_why = f"Correct. '{conj}' joins two full clauses, so the opening must have a subject and a verb of its own."
+        expl = f"Look at the word after the comma. '{conj}' joins one full clause to another, so the sentence must open with a full clause, not with a phrase."
+    else:
+        why = {thing: f"These words describe something that was acted on, but the subject after the comma, {subj}, did the acting.",
+               people: f"This says that {subj} did something to someone or something else, so the phrase describes the wrong noun.",
+               clause: "This is a full clause, and a comma alone cannot join it to the next one.",
+               brief: f"Set beside '{subj}', these words say something that makes no sense."}
+        right_why = f"Correct. The phrase describes {subj}, the noun right after the comma."
+        expl = f"An opening phrase describes the noun that comes right after the comma. Here that noun is '{subj}'. Try each phrase beside it."
     text = f"___, {rest}."
-    return build(rng, fill(text, conv_stem(rng)), correct, [], pool=pool, subskill="modifiers",
-                 explanation=(f"The phrase before the comma must describe the subject that follows "
-                              f"it ('{subj}'), and it must be a phrase, not a complete clause."),
+    return build(rng, fill(text, conv_stem(rng)), (good, right_why), [(t, why[t]) for t in (thing, people, clause, brief) if t != good],
+                 subskill="modifiers", explanation=expl,
                  tags=["conventions", "modifiers", "opening-phrase"], est=50)
 
 
-# (correct sentence, misplaced 1, misplaced 2, misplaced 3)
+# (correct sentence, three sentences with the phrase in the wrong place)
 _MOD_MISPLACED = [
     ("The chef served the guests a cake covered in chocolate.",
      "The chef served the guests covered in chocolate a cake.",
@@ -2234,12 +2238,12 @@ _MOD_MISPLACED = [
      "The chef, covered in chocolate, served the guests a cake."),
     ("Wearing a bright scarf, the guide led the group through the market.",
      "The guide led the group through the market wearing a bright scarf.",
-     "The guide led the group wearing a bright scarf through the market.",
+     "The guide led the group through a market that was wearing a bright scarf.",
      "Wearing a bright scarf, the market was where the guide led the group."),
-    ("The librarian found a letter written in 1880 inside the atlas.",
+    ("Inside the atlas, the librarian found a letter written in 1880.",
      "The librarian, written in 1880, found a letter inside the atlas.",
      "Written in 1880, the librarian found a letter inside the atlas.",
-     "The librarian found a letter inside the atlas written in 1880."),
+     "The librarian found a letter inside, written in 1880, the atlas."),
     ("Tessa sold the bicycle with the flat tire to a neighbor.",
      "Tessa sold the bicycle to a neighbor with the flat tire.",
      "With the flat tire, Tessa sold the bicycle to a neighbor.",
@@ -2260,9 +2264,9 @@ _MOD_MISPLACED = [
      "With ancient drawings on its walls, the guide showed us a cave.",
      "The guide, with ancient drawings on its walls, showed us a cave.",
      "The guide showed us, with ancient drawings on its walls, a cave."),
-    ("Ravi photographed a heron standing in the shallow water.",
-     "Standing in the shallow water, Ravi's camera captured a heron from the bridge above.",
-     "Ravi, standing on the bridge above, photographed a heron in the shallow water that was standing.",
+    ("From the bridge above, Ravi photographed a heron standing in the shallow water.",
+     "Standing in the shallow water, Ravi's camera caught a heron from the bridge above.",
+     "Standing in the shallow water, the bridge above gave Ravi a view of a heron.",
      "Ravi photographed, standing in the shallow water, a heron from the bridge above."),
     ("Nina gave the puppy that had been shivering a warm blanket.",
      "Nina gave the puppy a warm blanket that had been shivering.",
@@ -2300,23 +2304,14 @@ def mod_misplaced(rng, difficulty):
 
 @family(fill_in=True)
 def mod_passage(rng, difficulty):
-    """Three-sentence passage; the dangling-modifier blank is in the middle."""
-    mod, right, w1, w2, w3, pred, lead, close = rng.choice(_MODIFIERS)
-    correct = (f"{right} {pred}", f"Correct. '{mod[:-1]}' describes '{right}', which follows it directly.")
-    ds = []
-    pool = [(f"{w1} {pred}", f"'{mod[:-1]}' cannot describe '{w1}'; the modifier dangles."),
-            (f"{w2} {pred}", f"The opening phrase does not sensibly describe '{w2}'."),
-            (f"{w3} {pred}", f"The opening phrase does not sensibly describe '{w3}'.")]
-    if difficulty != "easy":
-        owned = (f"{_possessive(right)} {w2.split()[-1]} {pred}",
-                 f"The possessive makes '{w2.split()[-1]}' the subject, which the modifier does not describe.")
-        ds = [owned] if rng.random() < 0.6 else []
-        pool += [owned, (f"there {pred}", _NO_DOER)]
-        pool.append((f"there was {right} that {pred}", "Beginning with 'there was' leaves the modifier with "
-                                                      "nothing sensible to describe."))
+    """Three-sentence passage; the main clause after an opening phrase is missing."""
+    row = rng.choice(_MODIFIERS)
+    mod, right, *_, pred, lead, close, _owned = row
+    correct = (f"{right} {pred}", f"Correct. '{mod[:-1]}' describes {right}, which follows it directly.")
+    pool = _mod_wrong(row, f"{{}} {pred}")
     text = f"{lead} {mod} ___. {close}" if not (difficulty == "easy" and rng.random() < 0.5) else f"{lead} {mod} ___."
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="modifiers",
-                 explanation=("Read the opening phrase and ask who or what it describes; that noun "
+    return build(rng, fill(text, conv_stem(rng)), correct, pool[3:] if difficulty != "easy" and rng.random() < 0.7 else [], pool=pool, subskill="modifiers",
+                 explanation=(f"Read the opening phrase and ask who or what it describes: {right}. That noun "
                               "must be the subject that comes right after the comma."),
                  tags=["conventions", "modifiers", "passage"], est=55)
 
@@ -2335,50 +2330,83 @@ _TRANS_BANK = {
     "emphasis": ["Indeed", "In fact", "Above all"],
 }
 _TRANS_ITEMS = [
+    # contrast: the second idea goes against the first, and is no result, example or further point of the same kind
     ("The new policy promised faster service.", "wait times grew longer in the first month.", "contrast"),
-    ("Sea otters eat large numbers of sea urchins.", "kelp forests thrive where otters are present.", "cause"),
-    ("The biography is meticulously researched.", "it is written in lively, accessible prose.", "addition"),
-    ("Some metals expand significantly when heated.", "bridges are built with expansion joints.", "cause"),
-    ("Many songbirds navigate using the stars.", "some species also sense the Earth's magnetic field.", "addition"),
     ("The committee expected the plan to save money.", "costs rose in the first quarter.", "contrast"),
-    ("The recipe calls for very ripe bananas.", "the loaf turns out moist and naturally sweet.", "cause"),
-    ("Renewable energy use has grown quickly.", "wind power capacity tripled in a decade.", "example"),
-    ("The museum lacked space for its collection.", "it opened a second gallery downtown.", "cause"),
-    ("The team practiced the play for weeks.", "they executed it perfectly in the final.", "cause"),
     ("Most planets in the system are rocky.", "the outermost one is a gas giant.", "contrast"),
-    ("The volunteers cleared the trail of debris.", "they repaired the wooden footbridge.", "sequence"),
     ("The argument seemed convincing at first.", "it rested on a single, untested assumption.", "contrast"),
-    ("Bees are vital pollinators for many crops.", "their populations have declined sharply.", "contrast"),
+    ("Bees are vital pollinators for many crops.", "farmers have done little to protect them.", "contrast"),
     ("The startup struggled to find customers early on.", "it became profitable within three years.", "contrast"),
-    ("The novel explores themes of memory.", "it examines how stories shape identity.", "addition"),
-    ("The drought reduced the harvest.", "food prices climbed across the region.", "cause"),
     ("Glass can be recycled almost indefinitely.", "recycling rates remain surprisingly low.", "contrast"),
-    ("The professor outlined the theory in the first half of the lecture.", "she spent the second half demonstrating it with a simple experiment.", "sequence"),
-    ("The bridge was closed for repairs.", "commuters had to take a long detour.", "cause"),
-    ("Many readers found the ending abrupt.", "the author defended it as intentional.", "contrast"),
-    ("The city installed hundreds of new bike lanes.", "cycling rose by nearly forty percent.", "cause"),
-    ("The data supported the first hypothesis.", "it cast doubt on the second.", "contrast"),
     ("The species looks fragile.", "it survives in some of the harshest deserts.", "contrast"),
-    ("The factory switched to solar power.", "its emissions fell dramatically.", "cause"),
-    ("The lecture covered the basics of the method.", "the class moved to the lab to try it out.", "sequence"),
-    ("The trail offers stunning views.", "it passes three historic landmarks.", "addition"),
     ("Critics praised the film's visuals.", "they found the plot thin.", "contrast"),
-    ("The report identified several risks.", "it also listed the agencies responsible for each one.", "addition"),
     ("The bakery doubled its staff.", "lines at the counter grew even longer.", "contrast"),
-    ("The heat wave bleached most of the reef's coral.", "dive shops that depended on the reef lost much of their business.", "cause"),
-    ("The app is simple to use.", "it is free for students.", "addition"),
-    ("The river rose above its banks.", "nearby roads were closed for days.", "cause"),
     ("The theory explained the early results.", "it failed to predict the later ones.", "contrast"),
-    ("The farmers sowed the wheat in early spring.", "they harvested it in late summer.", "sequence"),
-    ("The lecture was dense and technical.", "the audience followed it closely.", "contrast"),
-    ("The vaccine reached remote villages.", "infection rates there dropped sharply.", "cause"),
-    ("The museum is free to enter.", "it relies entirely on donations.", "cause"),
-    ("The hikers underestimated the trail.", "they reached the peak hours late.", "cause"),
-    ("The author writes for adults.", "her latest book delights children too.", "contrast"),
-    ("The factory cut its water use.", "it also lowered its electricity bills.", "addition"),
+    ("The lecture was long and technical.", "nobody in the audience left early.", "contrast"),
+    ("The author writes for adults.", "her latest book delights children.", "contrast"),
     ("The plan looked promising on paper.", "it collapsed at the first real test.", "contrast"),
+    ("The tunnel shortens the drive by an hour.", "most trucks keep using the mountain road.", "contrast"),
+    ("The robot's arm jammed in the first round.", "the team finished in the top ten.", "contrast"),
+    ("The lighthouse was automated decades ago.", "its lens is cleaned by hand every spring.", "contrast"),
+    ("The orchestra rehearsed the finale a dozen times.", "the performance ran long.", "contrast"),
+    ("The mill employed half the town in the 1950s.", "it closed in 1983.", "contrast"),
+    ("The new filter removes nearly all the sediment.", "the water tastes faintly of iron.", "contrast"),
+    # cause: the second idea follows from the first
+    ("Sea otters eat large numbers of sea urchins.", "kelp forests thrive where otters are present.", "cause"),
+    ("Some metals expand significantly when heated.", "bridges are built with expansion joints.", "cause"),
+    ("The recipe calls for very ripe bananas.", "the loaf turns out moist and naturally sweet.", "cause"),
+    ("The museum lacked space for its collection.", "it opened a second gallery downtown.", "cause"),
+    ("The team practiced the play for weeks.", "they carried it out perfectly in the final.", "cause"),
+    ("The drought reduced the harvest.", "food prices climbed across the region.", "cause"),
+    ("The bridge was closed for repairs.", "commuters had to take a long detour.", "cause"),
+    ("The city installed hundreds of new bike lanes.", "cycling rose by nearly forty percent.", "cause"),
+    ("The factory switched to solar power.", "its emissions fell dramatically.", "cause"),
+    ("The heat wave bleached most of the reef's coral.", "dive shops that depended on the reef lost much of their business.", "cause"),
+    ("The river rose above its banks.", "nearby roads were closed for days.", "cause"),
+    ("The vaccine reached remote villages.", "infection rates there dropped sharply.", "cause"),
+    ("The hikers underestimated the trail.", "they reached the peak hours late.", "cause"),
+    ("The clinic added evening hours in March.", "fewer patients now visit the emergency room.", "cause"),
+    ("The bakery's rye loaf sold out by noon.", "the owners doubled the batch the next day.", "cause"),
+    ("The archive's letters were scanned last year.", "researchers in three countries have already cited them.", "cause"),
+    ("The telescope's mirror was replaced in 2021.", "it can now detect far fainter galaxies.", "cause"),
+    ("The ferry company added a third boat.", "weekend crossings carry twice as many bicycles.", "cause"),
+    # addition: a second fact that points the same way, true at the same time as the first
+    ("The new alloy weighs half as much as steel.", "it does not rust.", "addition"),
+    ("The app is simple to use.", "it is free for students.", "addition"),
+    ("The factory pays the highest wages in the county.", "it gives its workers free lunches.", "addition"),
+    ("The old theater has a leaking roof.", "its wiring is unsafe.", "addition"),
+    ("The path is too steep for wheelchairs.", "it is covered with loose gravel.", "addition"),
+    ("The glacier has lost a mile of its length since 1950.", "it is two hundred feet thinner than it was.", "addition"),
+    ("The library lends out musical instruments.", "it offers free lessons on most of them.", "addition"),
+    ("The witness could not describe the car.", "she was unsure of the date.", "addition"),
+    ("The apartment is close to the station.", "its rent is the lowest on the street.", "addition"),
+    ("The beetle's shell is hard enough to turn a needle.", "its colors warn birds that it is poisonous.", "addition"),
+    # example: one case of the general statement before it
+    ("Renewable energy use has grown quickly.", "wind power capacity has tripled in a decade.", "example"),
+    ("Many desert plants store water in their stems.", "the barrel cactus holds it in thick, spongy tissue.", "example"),
+    ("Kite festivals draw crowds in many coastal towns.", "the one in Harlan fills every hotel.", "example"),
+    ("Some animals change color with the season.", "the snowshoe hare turns white in winter.", "example"),
+    ("Many everyday words began as names of places.", "'jeans' comes from the French name for Genoa.", "example"),
+    ("Several of the town's street names recall its old trades.", "Tanner Street once held four leather workshops.", "example"),
+    ("The museum's visitors ask surprising questions.", "one asked whether the mammoth had been friendly.", "example"),
+    ("The new rules changed small details of daily life.", "shops could no longer open before nine.", "example"),
+    # sequence: the next event in a story
+    ("The volunteers cleared the trail of debris.", "they repaired the wooden footbridge.", "sequence"),
+    ("The professor outlined the theory in the first half of the lecture.", "she spent the second half demonstrating it with a simple experiment.", "sequence"),
+    ("The lecture covered the basics of the method.", "the class moved to the lab to try it out.", "sequence"),
+    ("The farmers sowed the wheat in early spring.", "they harvested it in late summer.", "sequence"),
     ("The choir warmed up backstage.", "they walked out to perform.", "sequence"),
+    ("The choir auditioned new members in September.", "it added a second rehearsal night.", "sequence"),
+    ("The potter centered the clay on the wheel.", "she opened a hole in the middle with her thumbs.", "sequence"),
+    ("The surveyors measured the valley floor.", "they climbed the ridge to fix the last two points.", "sequence"),
 ]
+
+
+def _trans_item(rng, items, at=2):
+    """One item, its relation (field ``at``) drawn first: with contrasts in half the items, a word
+    of contrast was the best guess whatever the sentences said."""
+    rel = rng.choice(sorted({x[at] for x in items}))
+    return rng.choice([x for x in items if x[at] == rel])
 # Relations whose transitions are safe WRONG answers for an item keyed to the
 # given relation. Neighboring relations are left out on purpose: a "cause"
 # item usually also reads as a time sequence ("The drought withered the corn.
@@ -2397,6 +2425,13 @@ _TRANS_REL_NAMES = {
     "contrast": "a contrast", "cause": "a cause-and-effect relationship",
     "addition": "an additional, similar idea", "example": "an example",
     "sequence": "a sequence of events", "emphasis": "emphasis",
+}
+
+
+_TRANS_LINK = {
+    "contrast": "goes against what the first one leads the reader to expect", "cause": "tells what followed from the first one",
+    "addition": "adds another fact that points the same way", "example": "gives one case of what the first one says in general",
+    "sequence": "tells what happened next",
 }
 _TRANS_STEMS = [
     "Which transition best fits the relationship between the two ideas?",
@@ -2452,28 +2487,26 @@ def _draw_transitions(rng, rel, difficulty, used, fmt, n):
 @family(fill_in=True)
 def trans_blank(rng, difficulty):
     """'<S1>. ___, <S2>' with single-word/phrase transitions."""
-    s1, s2, rel = rng.choice(_TRANS_ITEMS)
+    s1, s2, rel = _trans_item(rng, _TRANS_ITEMS)
     word = rng.choice(_TRANS_BANK[rel])
     used = {word.lower()}
     ds = _trans_distractors(rng, rel, difficulty, used, right=word)
-    correct = (word, f"Correct. The link between the ideas is {_TRANS_REL_NAMES[rel]}.")
+    correct = (word, f"Correct. The second sentence {_TRANS_LINK[rel]}, and '{word}' signals that.")
     text = f"{s1} ___, {s2}"
     return build(rng, fill(text, rng.choice(_TRANS_STEMS)), correct, ds,
                  subskill="logical_transitions", qtype="multiple_choice",
-                 explanation=(f"The second idea expresses {_TRANS_REL_NAMES[rel]} relative to the "
-                              f"first, so a {rel}-signaling transition is needed."),
+                 explanation=f"Read both sentences without the transition. The second one {_TRANS_LINK[rel]}, so the word must signal {_TRANS_REL_NAMES[rel]}.",
                  tags=["expression", "transitions"], est=50)
 
 
 @family(fill_in=True)
 def trans_opener(rng, difficulty):
     """Options carry their comma ('However,'); blank opens the second sentence."""
-    s1, s2, rel = rng.choice(_TRANS_ITEMS)
+    s1, s2, rel = _trans_item(rng, _TRANS_ITEMS)
     word = rng.choice(_TRANS_BANK[rel])
     used = {word.lower()}
     ds = _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: f"{w},", right=word)
-    correct = (f"{word},", f"Correct. '{word}' signals {_TRANS_REL_NAMES[rel]}, which is how the "
-                           "second sentence relates to the first.")
+    correct = (f"{word},", f"Correct. The second part {_TRANS_LINK[rel]}, and '{word}' signals that.")
     if difficulty != "easy":
         # semicolon version: options are lowercase
         ds = [(low(t), r) for t, r in ds]
@@ -2481,181 +2514,144 @@ def trans_opener(rng, difficulty):
         text = f"{s1[:-1]}; ___ {s2}"
     else:
         text = f"{s1} ___ {s2}"
-    return build(rng, fill(text, rng.choice(_TRANS_STEMS)), correct, ds,
+    return build(rng, fill(text, rng.choice(_TRANS_STEMS[:2])), correct, ds,
                  subskill="logical_transitions", qtype="multiple_choice",
-                 explanation=(f"Decide how the second sentence relates to the first "
-                              f"({_TRANS_REL_NAMES[rel]}), then pick the transition that signals it."),
+                 explanation=f"Read the two parts without the transition. The second one {_TRANS_LINK[rel]}, so the word must signal {_TRANS_REL_NAMES[rel]}.",
                  tags=["expression", "transitions", "opener"], est=50)
 
 
 @family(fill_in=False)
 def trans_sentence_options(rng, difficulty):
     """Whole-sentence options: the same second sentence with different transitions."""
-    s1, s2, rel = rng.choice(_TRANS_ITEMS)
+    s1, s2, rel = _trans_item(rng, _TRANS_ITEMS)
     word = rng.choice(_TRANS_BANK[rel])
     used = {word.lower()}
     ds = _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: f"{w}, {s2}")
-    correct = (f"{word}, {s2}", f"Correct. '{word}' expresses {_TRANS_REL_NAMES[rel]}, matching "
-                                "the logic of the two ideas.")
+    correct = (f"{word}, {s2}", f"Correct. The sentence {_TRANS_LINK[rel]}, and '{word}' signals that.")
     prompt = (f"{s1}\n\nWhich choice most logically follows the sentence above?")
     return build(rng, prompt, correct, ds, subskill="logical_transitions", qtype="multiple_choice",
-                 explanation=(f"The idea that follows stands in {_TRANS_REL_NAMES[rel]} to the "
-                              "first sentence, so only that transition fits."),
+                 explanation=f"The next sentence {_TRANS_LINK[rel]}, so only a word that signals {_TRANS_REL_NAMES[rel]} fits.",
                  tags=["expression", "transitions", "sentence-options"], est=55)
 
 
 # (lead, s1, s2, relation, close) coherent 3-4 sentence passages
 _TRANS_PASS = [
     ("For decades, the harbor town relied on a single cannery.", "The cannery closed in 2003.",
-     "the town had to find a new way to make a living.", "cause",
-     "Today its old warehouses hold cafés and repair shops."),
+     "the town had to find a new way to make a living.", "cause", "Today its old warehouses hold cafés and repair shops."),
     ("Desert tortoises spend most of the year underground.", "Their burrows stay cool even in July.",
-     "dozens of other species shelter in the burrows during the hottest months.", "cause",
-     "Biologists call the tortoise an engineer of its ecosystem."),
+     "many other animals shelter in the burrows during the hottest months.", "cause", "Biologists call the tortoise an engineer of its ecosystem."),
     ("The school's garden began as a single raised bed.", "Students added a bed each spring.",
-     "the garden now supplies the cafeteria with salad greens.", "cause",
-     "A greenhouse is planned for next year."),
-    ("Early radio operators had to learn Morse code.", "The code is slow by modern standards.",
-     "it can be sent with almost any equipment, even a flashlight.", "contrast",
-     "Amateur operators still practice it today."),
-    ("The city's oldest bridge was built for horse carts.", "Engineers reinforced it twice last century.",
-     "heavy trucks are banned from crossing it.", "contrast",
-     "A second bridge now carries most freight."),
-    ("Amara's grandmother kept bees behind the house.", "Amara helped with the harvest each August.",
-     "she started a hive of her own at fourteen.", "sequence",
-     "She now sells honey at the Saturday market."),
+     "the garden now supplies the cafeteria with salad greens.", "cause", "A greenhouse is planned for next year."),
     ("Lichens grow on bare rock where little else survives.", "They release acids that slowly break the rock apart.",
-     "they help create the first thin layer of soil on new ground.", "cause",
-     "Mosses and grasses follow within a few decades."),
-    ("The library's photograph archive was nearly lost in a flood.", "Volunteers dried each print by hand.",
-     "they scanned every image so the collection could be viewed online.", "sequence",
-     "The digital archive now receives thousands of visits a month."),
+     "they help create the first thin layer of soil on new ground.", "cause", "Mosses and grasses follow within a few decades."),
     ("Many migrating birds travel at night.", "Bright city lights can draw them off course.",
-     "several cities now dim their skylines during peak migration.", "cause",
-     "Early counts suggest fewer collisions."),
-    ("The clock tower's mechanism dates from 1884.", "Its worn gears must be wound by hand twice a week.",
-     "the old mechanism keeps time to within a few seconds a month.", "contrast",
-     "A volunteer has climbed the stairs to wind it for thirty years."),
-    ("The new stadium was designed to use less water.", "Rain is collected from the roof.",
-     "the field is irrigated with recycled water from the concession stands.", "addition",
-     "Water use has fallen by half since the stadium opened."),
+     "several cities now dim their skylines during peak migration.", "cause", "Volunteers count the birds that pass."),
     ("Vanilla comes from the pod of an orchid.", "Outside its native range, the orchid has no natural pollinator.",
-     "farmers must pollinate each flower by hand.", "cause",
-     "This is one reason real vanilla is so expensive."),
-    ("Sourdough bread needs no packaged yeast.", "Wild yeast and bacteria live in the baker's starter.",
-     "the dough rises slowly and takes on a tangy flavor.", "cause",
-     "Some bakeries have kept the same starter alive for decades."),
-    ("Venice was built on wooden posts driven into mud.", "Wood usually rots within a few years in wet ground.",
-     "the posts have held for centuries because the mud keeps oxygen away from them.", "contrast",
-     "Many are now as hard as stone."),
-    ("The first bicycles had no pedals.", "Riders pushed themselves along with their feet.",
-     "inventors attached cranks to the front wheel so that riders could keep their feet off the ground.", "sequence",
-     "The chain drive arrived a few decades after that."),
+     "farmers must pollinate each flower by hand.", "cause", "This is one reason real vanilla is so expensive."),
     ("Octopuses have no bones.", "Their bodies can squeeze through any gap wider than their beaks.",
-     "aquarium keepers must seal even the smallest openings in a tank.", "cause",
-     "Escapes still happen from time to time."),
+     "aquarium keepers must seal even the smallest openings in a tank.", "cause", "Escapes still happen from time to time."),
+    ("Early radio operators had to learn Morse code.", "The code is slow by modern standards.",
+     "it can be sent with almost any equipment, even a flashlight.", "contrast", "Amateur operators still practice it today."),
+    ("The city's oldest bridge was built for horse carts.", "Engineers reinforced it twice last century.",
+     "heavy trucks are banned from crossing it.", "contrast", "A second bridge now carries most freight."),
+    ("The clock tower's mechanism dates from 1884.", "Its worn gears must be wound by hand twice a week.",
+     "the old mechanism keeps time to within a few seconds a month.", "contrast", "A volunteer has climbed the stairs to wind it for thirty years."),
+    ("Venice was built on wooden posts driven into mud.", "Wood left in damp ground usually rots.",
+     "the posts have held for centuries because the mud keeps air away from them.", "contrast", "Engineers still study them."),
     ("The town's weekly newspaper lost half its advertisers in two years.", "The owner expected to close it by spring.",
-     "a group of readers bought the paper and now runs it as a nonprofit.", "contrast",
-     "It has since hired two reporters."),
-    ("Bamboo is technically a grass.", "It can grow nearly a meter in a single day.",
-     "its stalks are strong enough to be used as scaffolding on tall buildings.", "addition",
-     "Builders in several countries still rely on it."),
-    ("Sea turtle hatchlings find the ocean by heading toward the brightest horizon.",
-     "Streetlights near a beach can outshine the moonlit water.",
-     "hatchlings on lit beaches often crawl inland instead of toward the waves.", "cause",
-     "Some coastal towns now switch to dim red bulbs in nesting season."),
-    ("Honey found in ancient tombs is still safe to eat.", "Honey contains very little water and is slightly acidic.",
-     "bacteria that would spoil other foods cannot grow in it.", "cause",
-     "A sealed jar can last for thousands of years."),
+     "a group of readers bought the paper and now runs it as a nonprofit.", "contrast", "It has since hired two reporters."),
     ("The old mill stopped grinding grain in 1950.", "For years its owners planned to tear it down.",
-     "the building now houses a library and a small theater.", "contrast",
-     "Its water wheel still turns on festival days."),
-    ("Rosa wanted to learn woodworking.", "She spent a winter building a simple bench from scrap pine.",
-     "she moved on to a rocking chair that took her most of a year.", "sequence",
-     "Both pieces now sit on her porch."),
+     "the building now houses a library and a small theater.", "contrast", "Its water wheel still turns on festival days."),
     ("The desert looks empty at noon.", "Most of its animals wait out the heat in burrows.",
-     "the same ground is busy with foxes, owls, and mice after dark.", "contrast",
-     "Researchers do much of their fieldwork at night."),
-    ("The orchestra's summer series is free.", "Concerts are held outdoors in the city park.",
-     "audiences are welcome to bring picnics and blankets.", "addition",
-     "The series draws thousands each July."),
+     "the same ground is busy with foxes, owls, and mice after dark.", "contrast", "Researchers do much of their fieldwork at night."),
+    ("Amara's grandmother kept bees behind the house.", "Amara helped with the harvest each August.",
+     "she started a hive of her own at fourteen.", "sequence", "She now sells honey at the Saturday market."),
+    ("The library's photograph archive was nearly lost in a flood.", "Volunteers dried each print by hand.",
+     "they scanned every image so the collection could be viewed online.", "sequence", "The digital archive now receives thousands of visits a month."),
+    ("Rosa wanted to learn woodworking.", "She spent a winter building a simple bench from scrap pine.",
+     "she moved on to a rocking chair that took her most of a year.", "sequence", "Both pieces now sit on her porch."),
+    ("The road over the pass was built in stages.", "The first crew cut down the trees in the spring of 1931.",
+     "a second crew blasted a shelf into the cliff.", "sequence", "The first cars crossed two years later."),
+    ("The new stadium was designed to save water.", "The field is planted with grass that needs little rain.",
+     "every faucet in the building shuts itself off.", "addition", "Water use is half that of the old stadium."),
+    ("The abbey's cheese is hard to copy.", "The milk comes from a single herd that grazes on the hill.",
+     "the cellar walls carry a mold found nowhere else in the valley.", "addition", "Several dairies have tried and given up."),
+    ("The committee had two objections to the site.", "The soil was too soft for a tall building.",
+     "the only road to it floods every spring.", "addition", "A second site was chosen in May."),
+    ("Bamboo is a grass, but builders treat it like timber.", "Its stalks bear heavy loads without breaking.",
+     "a new crop is ready to cut within a few years.", "addition", "Whole scaffolds are made of it."),
+    ("Some tools have hardly changed since ancient times.", "Their shape was right from the beginning.",
+     "a modern sewing needle looks much like one made of bone thousands of years ago.", "example", "Only the material is different."),
+    ("The town's old buildings have found new uses.", "Few of them stand empty.",
+     "the former fire station is now a school of dance.", "example", "Its brass pole is still in place."),
+    ("Weather can change the course of a battle.", "Generals have often planned for everything except rain.",
+     "deep mud slowed the French knights at Agincourt in 1415.", "example", "The smaller English army won the day."),
 ]
 
 
 @family(fill_in=True, small_space=True)
 def trans_passage(rng, difficulty):
     """Multi-sentence passage with the transition blank in the middle."""
-    lead, s1, s2, rel, close = rng.choice(_TRANS_PASS)
+    lead, s1, s2, rel, close = _trans_item(rng, _TRANS_PASS, at=3)
     word = rng.choice(_TRANS_BANK[rel])
     used = {word.lower()}
     ds = _trans_distractors(rng, rel, difficulty, used, right=word)
-    correct = (word, f"Correct. The sentence after the blank expresses {_TRANS_REL_NAMES[rel]} "
-                     "relative to the one before it.")
+    correct = (word, f"Correct. The sentence after the blank {_TRANS_LINK[rel]}, and '{word}' signals that.")
     text = f"{lead} {s1} ___, {s2}" if difficulty == "easy" else f"{lead} {s1} ___, {s2} {close}"
     return build(rng, fill(text, rng.choice(_TRANS_STEMS)), correct, ds,
                  subskill="logical_transitions", qtype="multiple_choice",
-                 explanation=(f"Read the sentences on either side of the blank: the second gives "
-                              f"{_TRANS_REL_NAMES[rel]} relative to the first."),
+                 explanation=(f"Compare the sentences on either side of the blank. The second one {_TRANS_LINK[rel]}, so the word must signal "
+                              f"{_TRANS_REL_NAMES[rel]}."),
                  tags=["expression", "transitions", "passage"], est=60)
 
 
-_TRANS_STEPS = [
-    ("To press flowers,", "lay the blooms between sheets of paper.", "set a heavy book on top for two weeks.",
-     "mount the dried flowers on card stock."),
-    ("To calibrate the telescope,", "point it at a bright star.", "adjust the focus until the star is a sharp point.",
-     "lock the mount in place."),
-    ("Before a performance,", "the choir warms up with scales.", "it rehearses the opening number once.",
-     "the singers file onto the stage."),
-    ("To make the dye,", "boil the onion skins for an hour.", "strain out the skins and add the wool.",
-     "rinse the wool in cold water."),
-    ("When the alarm sounds,", "the crew secures the hatches.", "it checks the radio.",
-     "it reports to the bridge."),
-    ("To reset the router,", "unplug it for thirty seconds.", "plug it back in and wait for the lights.",
-     "reconnect each device."),
-    ("Each spring,", "the farmers plow the lower field.", "they plant barley along the river.",
-     "they repair the fences before the cattle return."),
-    ("To build the kite,", "cut two thin spars from bamboo.", "tie them into a cross and stretch paper over the frame.",
-     "attach the line and a long tail."),
-    ("To test the sample,", "the technician heats it to two hundred degrees.", "she measures how much mass it loses.",
-     "she records the result in the log."),
-    ("At the start of each shift,", "the baker feeds the sourdough starter.", "she mixes the first batch of dough.",
-     "she lights the ovens."),
+# (opening of a process, a step, what comes next, how the two are linked, last sentence)
+_TRANS_PROCESS = [
+    ("To press flowers, lay the blooms between sheets of paper.", "set a heavy book on top for two weeks.", "sequence", "Finally, mount the dried flowers on card stock."),
+    ("To aim the telescope, point it at a bright star.", "adjust the focus until the star is a sharp point.", "sequence", "Finally, lock the mount in place."),
+    ("Before a performance, the choir warms up with scales.", "it sings the opening number once.", "sequence", "Finally, the singers file onto the stage."),
+    ("To make the dye, boil the onion skins for an hour.", "strain out the skins and add the wool.", "sequence", "Finally, rinse the wool in cold water."),
+    ("When the alarm sounds, the crew secures the hatches.", "it checks the radio.", "sequence", "Finally, it reports to the bridge."),
+    ("To reset the router, unplug it for thirty seconds.", "plug it back in and wait for the lights.", "sequence", "Finally, reconnect each device."),
+    ("To build the kite, cut two thin spars from bamboo.", "tie them into a cross and stretch paper over the frame.", "sequence", "Finally, attach the line and a long tail."),
+    ("At the start of each shift, the baker feeds the sourdough starter.", "she mixes the first batch of dough.", "sequence", "Finally, she lights the ovens."),
+    ("The dough must rest in a cold room overnight.", "it rises slowly and gains more flavor.", "cause", "It is shaped at dawn and baked by six."),
+    ("The kiln stays shut for a full day after the fire goes out.", "the pots cool slowly and do not crack.", "cause", "They are lifted out with bare hands the next evening."),
+    ("The seeds are soaked in warm water before planting.", "their hard shells soften, and the shoots break through sooner.", "cause", "The first leaves appear in about a week."),
+    ("The printer locks each line of type tightly in a frame.", "the letters cannot shift under the press.", "cause", "A single frame can print a thousand sheets."),
+    ("The cheese is turned by hand every morning.", "it dries evenly on both sides.", "cause", "After sixty days it is ready to sell."),
+    ("The nets are dyed dark green.", "the fish do not see them in deep water.", "cause", "The dye has to be renewed every spring."),
+    ("Most cooks salt the water for pasta.", "this one adds no salt at all.", "contrast", "The sauce, she says, has enough for both."),
+    ("The manual says to let the glue dry overnight.", "it holds firmly after an hour.", "contrast", "The old carpenters never waited."),
+    ("The first coat of paint looks thin and streaky.", "it is the one that makes the others last.", "contrast", "A good painter never skips it."),
+    ("The recipe calls for a hot oven.", "the loaves brown better at a low heat.", "contrast", "Bake them for an hour and a half."),
+    ("Every step of the work can now be done by machine.", "the workshop still cuts each spoon by hand.", "contrast", "Two carvers finish about thirty a day."),
+    ("The guide tells beginners to follow the marked route.", "nearly all of them leave it before the first hour is up.", "contrast", "The rangers keep extra lamps at the hut."),
 ]
-_SEQ_WORDS = ["Next", "Then", "After that", "Afterward"]
-_SEQ_FINAL = ["Finally", "Lastly"]
 
 
 @family(fill_in=True, small_space=True)
 def trans_sequence(rng, difficulty):
-    """Steps of a process: the middle step needs a sequence transition."""
-    lead, a, b, c = rng.choice(_TRANS_STEPS)
-    fin = rng.choice(_SEQ_FINAL)
-    word = rng.choice(_SEQ_WORDS)
-    correct = (word, f"Correct. '{word}' marks the next step in the sequence of actions.")
-    notes = {"However": "'However' signals a contrast, but this is simply the next step.",
-             "Still": "'Still' signals a contrast, but this is simply the next step.",
-             "Yet": "'Yet' signals a contrast, but this is simply the next step.",
-             "Even so": "'Even so' signals a contrast, but this is simply the next step.",
-             "Thus": "'Thus' signals a result, but this step is not caused by the one before it.",
-             "Hence": "'Hence' signals a result, but this step is not caused by the one before it.",
-             "Consequently": "The second step is not a result of the first; it just follows it.",
-             "For example": "The step is not an example of the previous one.",
-             "That is": "'That is' introduces a restatement, but this is a new action.",
-             "In other words": "The step restates nothing; it adds a new action.",
-             "In conclusion": "The passage continues after this step; it is not the conclusion.",
-             "In short": "'In short' introduces a summary, but the passage is still listing steps.",
-             "Previously": "'Previously' points backward in time, but this step comes after the first.",
-             "Earlier": "'Earlier' points backward in time, but this step comes after the first.",
-             "Likewise": "'Likewise' signals a similar idea, not the next step in a process.",
-             "Instead": "'Instead' would mean that this step replaces the first one."}
-    pool = {"easy": ["However", "For example", "In conclusion", "Still", "Yet", "Thus", "In short"],
-            "medium": ["Consequently", "However", "In other words", "Thus", "Instead", "That is"],
-            "hard": ["Previously", "Likewise", "Consequently", "Earlier", "Even so", "Hence", "Thus"]}[difficulty]
-    text = f"{lead} {a} ___, {b} {fin}, {c}"
-    return build(rng, fill(text, rng.choice(_TRANS_STEMS)), correct, [], pool=[(w, notes[w]) for w in pool],
-                 subskill="logical_transitions", qtype="multiple_choice",
-                 explanation=(f"The passage lists steps in order (ending with '{fin}'), so the middle "
-                              "step takes a sequence transition."),
+    """How something is done: is the second statement the next step, a result, or a surprise?"""
+    a, b, rel, close = _trans_item(rng, _TRANS_PROCESS)
+    words = {"sequence": ["Next", "Then", "After that", "Afterward"], "cause": ["As a result", "Thus", "Consequently", "For this reason"],
+             "contrast": ["However", "Still", "Even so", "Nevertheless"]}
+    others = {"sequence": ["contrast", "cause"], "cause": ["contrast"], "contrast": ["cause", "sequence"]}[rel]
+    link = {"sequence": "names the next step", "cause": "tells what the step brings about", "contrast": "goes against what the first one leads the reader to expect"}
+    word = rng.choice(words[rel])
+    notes = [(w, f"'{w}' signals {_TRANS_REL_NAMES[r]}, but the second sentence {link[rel]}.") for r in others for w in words[r]]
+    extra = {"For example": "'For example' would make this one case of the sentence before, and it is not.",
+             "In other words": "'In other words' promises the same idea again, and this is a new one.",
+             "Instead": "'Instead' would mean that this happens in place of the first step.",
+             "Meanwhile": "'Meanwhile' would make two things happen side by side, and nothing in the text says so."}
+    if rel != "sequence":
+        del extra["Instead"]
+    pool = notes + [(w, n) for w, n in extra.items() if not (difficulty == "easy" and w == "Meanwhile")]
+    must = [rng.choice(notes)]
+    text = f"{a} ___, {b} {close}"
+    return build(rng, fill(text, rng.choice(_TRANS_STEMS[1:])), (word, f"Correct. The second sentence {link[rel]}, and '{word}' signals that."), must,
+                 pool=[p for p in pool if p[0] != must[0][0]], subskill="logical_transitions", qtype="multiple_choice",
+                 explanation=(f"Ask what the second sentence does. Here it {link[rel]}, so the word must signal {_TRANS_REL_NAMES[rel]}."),
                  tags=["expression", "transitions", "sequence"], est=50)
 
 
@@ -3115,76 +3111,66 @@ def punct_title_name(rng, difficulty):
 # =========================================================================== #
 # v2.1 ADDITIONS — PRONOUNS
 # =========================================================================== #
+# (first clause, rest of the second one, point of view). The verbs after the blank fit every
+# person, so agreement does not give the answer away.
 _SHIFT = [
     ("If one wants to master the cello,", "must practice every day", "one"),
-    ("When you reach the summit,", "can see three states", "you"),
     ("If one reads the manual carefully,", "will find the answer on the first page", "one"),
-    ("When you plant tomatoes too early,", "risk losing them to frost", "you"),
-    ("Once one has tasted the rye loaf,", "rarely goes back to white bread", "one"),
-    ("When you enter the archive,", "must sign the register", "you"),
-    ("When one volunteers at the shelter,", "learns patience quickly", "one"),
-    ("If you want the best seats,", "should arrive an hour early", "you"),
+    ("Once one has tasted the rye loaf,", "will not go back to white bread", "one"),
+    ("When one volunteers at the shelter,", "must learn patience quickly", "one"),
     ("If one studies the tide tables,", "can predict the best time to launch", "one"),
-    ("When you taste the rye loaf,", "understand why the line is so long", "you"),
-    ("Once one has learned the knots,", "never forgets them", "one"),
+    ("Once one has learned the knots,", "will never forget them", "one"),
+    ("When you reach the summit,", "can see three states", "you"),
+    ("When you plant tomatoes too early,", "might lose them to frost", "you"),
+    ("When you enter the archive,", "must sign the register", "you"),
+    ("If you want the best seats,", "should arrive an hour early", "you"),
+    ("When you taste the rye loaf,", "will see why the line is so long", "you"),
     ("When we crossed the pass,", "could see the whole valley", "we"),
     ("Because we had missed the last ferry,", "spent the night on the island", "we"),
     ("When we opened the trunk,", "found a stack of old letters", "we"),
-    ("If we leave before dawn,", "will reach the reef by noon", "we"),
     ("Although we had studied the map,", "took the wrong turn twice", "we"),
     ("Once we had learned the song,", "sang it at every campfire", "we"),
     ("When visitors arrive after noon,", "will find the gates locked", "they"),
-    ("If students miss the deadline,", "forfeit the deposit", "they"),
+    ("If students miss the deadline,", "will forfeit the deposit", "they"),
     ("Once the hikers reach the ridge,", "can see the whole valley", "they"),
     ("If travelers miss the last ferry,", "must stay the night on the island", "they"),
-    ("When new members sign the book,", "receive a key to the workshop", "they"),
-    ("If divers stay down too long,", "run short of air", "they"),
+    ("When new members sign the book,", "will receive a key to the workshop", "they"),
+    ("When I drive through the valley,", "can smell the orchards for miles", "I"),
+    ("Because I had planned ahead,", "lost no time during the storm", "I"),
+    ("Once I had learned to sail,", "went out in every kind of weather", "I"),
+    ("If I miss the early train,", "must wait two hours for the next one", "I"),
     ("If a visitor arrives after closing,", "will find the gates locked", "he or she"),
-    ("Once a person learns to sail,", "never forgets the feel of the wind", "he or she"),
+    ("Once a person has learned to sail,", "will never forget the feel of the wind", "he or she"),
 ]
 # Never offer "they" beside "he or she": singular "they" is standard for "a visitor", so
 # both would be right. Nor "one" beside "he or she", "we" or "they", where a general "one"
-# can be defended. "I" is the shortest option there is and an unmistakable shift.
-_SHIFT_WRONG = {"one": ["you", "I", "we", "people"], "you": ["one", "I", "we", "he or she", "people"],
-                "we": ["you", "I", "they", "people"], "they": ["you", "I", "we", "a person"],
-                "he or she": ["you", "I", "we", "people"]}
+# can be defended, nor "they" beside "one".
+_SHIFT_WRONG = {"one": ["you", "I", "we"], "you": ["one", "I", "we", "they"], "we": ["you", "I", "they"], "they": ["you", "I", "we"],
+                "I": ["you", "we", "one", "they"], "he or she": ["you", "I", "we"]}
 
 
 @family(fill_in=True)
 def pron_shift(rng, difficulty):
-    """Keep the point of view consistent (one / you / we / they)."""
+    """Keep the point of view consistent (one / you / we / they / I)."""
     lead, pred, right = rng.choice(_SHIFT)
-    rationale = {"you": "Shifting to 'you' changes the point of view set in the first clause.",
-                 "one": "Shifting to 'one' changes the point of view set in the first clause.",
-                 "they": "'they' brings in other people; the first clause is about 'we'.",
-                 "we": "'we' brings in the writer, who is not part of the first clause.",
-                 "I": "'I' shifts to the first person singular, a point of view the first clause does not use.",
-                 "people": "'people' starts over with a new, general noun instead of keeping the point of view "
-                           "of the first clause.",
-                 "a person": "'a person' is singular and general, but the first clause is about a plural group.",
-                 "he or she": "'he or she' changes the point of view: the first clause speaks to 'you'."}
-    if right in ("he or she", "they"):
-        correct = (right, "Correct. The first clause is in the third person "
-                          f"{'singular' if right == 'he or she' else 'plural'}, so the second clause keeps that "
-                          "point of view.")
-    else:
-        correct = (right, f"Correct. The first clause uses '{right}', so the second clause keeps the same "
-                          "point of view.")
-    pool = [(w, rationale[w]) for w in _SHIFT_WRONG[right]]
+    who = {"he or she": "one unnamed person", "they": "a group of other people"}.get(right, f"'{right}'")
+    note = {"you": "'you' turns to the reader", "one": "'one' speaks of people in general", "they": "'they' brings in other people",
+            "we": "'we' brings in the writer and others", "I": "'I' brings in the writer alone"}
+    pool = [(w, f"{note[w]}, but the first part of the sentence is about {who}.") for w in _SHIFT_WRONG[right]]
     text = f"{lead} ___ {pred}."
-    story = right == "we" and " had " in f"{lead} " or lead.startswith(("When we crossed", "When we opened"))
+    past = " had " in f"{lead} " or lead.startswith(("When we crossed", "When we opened"))
     if difficulty != "easy":
-        text = rng.choice(["It happened last summer. ", "The story is told often. ", "The trip began badly. "] if story else
-                          ["The guidebook has a section on this. ", "Ask anyone who has done it. ",
-                           "The advice is old but sound. "]) + text
+        text = rng.choice(["It happened last summer. ", "The story is told often. ", "The trip began badly. "] if past else
+                          ["The guidebook has a section on this. ", "The advice is old but sound. ", "The poster by the door says it well. "]) + text
     if difficulty == "hard":
-        text = text + " " + rng.choice(["Nobody minded.", "There is a photograph of that day.",
-                                        "The whole trip took a week."] if story else
-                                       ["It happens every year.", "The lesson is quickly learned.",
-                                        "Most people find this out the hard way."])
-    return build(rng, fill(text, conv_stem(rng)), correct, [], pool=pool, subskill="pronouns",
-                 explanation=("A sentence keeps one point of view: if it begins with 'one', 'you', 'we' or a "
-                              "third-person noun, it does not switch partway through."),
+        text = text + " " + rng.choice(["Nobody minded.", "There is a photograph of that day.", "The whole trip took a week."] if past else
+                                       ["It happens every year.", "The lesson is quickly learned.", "Most people find this out the hard way."])
+    stem = rng.choice(["Which choice keeps the point of view of the first part of the sentence?",
+                       "Which choice completes the sentence without a shift in point of view?"])
+    return build(rng, fill(text, stem), (right, f"Correct. The first part is about {who}, and '{right}' keeps that point of view."), [], pool=pool,
+                 subskill="pronouns",
+                 explanation=(f"A sentence keeps one point of view. This one begins with {who}, so the second part uses '{right}' and does not "
+                              "turn to someone else halfway."),
                  tags=["conventions", "pronouns", "shift"])
 
 
@@ -3214,203 +3200,102 @@ _VAGUE = [
      "brought shoppers back"),
     ("The guide forgot the map and took the wrong fork", "mistakes", "mistakes", True, "added four miles to the hike"),
 ]
-# Form 2. (sentence with two nouns, clause after the blank, the noun meant, sentence that settles it)
+# (sentence with two nouns, clause after the blank, the noun meant, the other one, sentence that settles it)
 _VAGUE_TWO = [
-    ("The truck clipped the gate on its way into the yard, and", "had to be replaced", "the gate",
-     "The truck had only a scratch."),
-    ("The kite struck the lantern as it fell, and", "was torn beyond repair", "the kite",
-     "The lantern was not even dented."),
-    ("When the canoe hit the dock,", "cracked along one side", "the canoe", "The dock showed no mark at all."),
-    ("The ladder fell against the window, but", "did not break", "the window", "The ladder lost two rungs."),
-    ("The new pump was joined to the old pipe, and by morning", "was leaking", "the old pipe",
-     "The pump itself was dry."),
-    ("The clock stood beside the mirror until", "was sold", "the clock", "The mirror is still in the hall."),
-    ("The ferry passed the tanker just before", "ran aground", "the tanker", "The ferry docked on time."),
-    ("The letter was tucked inside the atlas, so", "was found first", "the atlas",
-     "The letter slipped out a week later."),
-    ("The piano arrived on the same truck as the stage curtain, but", "was too wide for the door",
-     "the piano", "The curtain was hung that night."),
-    ("The bridge replaced a wooden crossing, and", "washed out twice in its first ten years", "the wooden crossing",
-     "The bridge has never closed."),
-]
-# Form 3. (source, verb, plural?, rest of the sentence)
-_VAGUE_SOURCE = [
-    ("report", "states", "that the bridge is safe for another decade"),
-    ("letter", "explains", "why the family left the valley in 1911"),
-    ("guidebook", "claims", "that the trail takes three hours"),
-    ("weather map", "shows", "that the front will pass by noon"),
-    ("manual", "recommends", "that the filter be changed twice a year"),
-    ("newspaper", "reports", "that the mill will reopen in the spring"),
-    ("map legend", "explains", "what the dotted lines mean"),
-    ("ship's log", "records", "that the crew saw land on the ninth day"),
-    ("park brochure", "warns", "that the lower falls are closed in winter"),
-    ("exhibit label", "says", "that the vase was mended in 1850"),
+    ("The truck clipped the gate on its way into the yard, and", "had to be replaced", "the gate", "the truck", "The truck had only a scratch."),
+    ("The kite struck the lantern as it fell, and", "was torn beyond repair", "the kite", "the lantern", "The lantern was not even dented."),
+    ("When the canoe hit the dock,", "cracked along one side", "the canoe", "the dock", "The dock showed no mark at all."),
+    ("The ladder fell against the window, but", "did not break", "the window", "the ladder", "The ladder lost two rungs."),
+    ("The new pump was joined to the old pipe, and by morning", "was leaking", "the old pipe", "the new pump", "The pump itself was dry."),
+    ("The clock stood beside the mirror until", "was sold", "the clock", "the mirror", "The mirror is still in the hall."),
+    ("The ferry passed the tanker just before", "ran aground", "the tanker", "the ferry", "The ferry docked on time."),
+    ("The letter had been hidden inside the atlas, so", "was found first", "the atlas", "the letter", "The letter slipped out a week later."),
+    ("The piano arrived on the same truck as the stage curtain, but", "was too wide for the door", "the piano", "the curtain", "The curtain was hung that night."),
+    ("The bridge replaced a wooden crossing, and", "washed out twice in its first ten years", "the crossing", "the bridge", "The bridge has never closed."),
+    ("The sculpture stood next to the fountain until", "had to be moved indoors", "the sculpture", "the fountain", "The fountain still runs all summer."),
+    ("The seedling was planted beside the old oak, but", "blew down in the first storm", "the oak", "the seedling", "The seedling is now thirty feet tall."),
 ]
 
 
 @family(fill_in=True)
 def pron_vague(rng, difficulty):
-    """A pronoun needs one clear noun. Three forms: sum up two events with a noun phrase
-    that fits the grammar; name which of two things is meant; name a source without an
-    extra pronoun. No option begins with a broad 'which', which many editors accept."""
-    form = rng.choices([1, 2, 3], weights=[4, 3, 3] if difficulty == "hard" else [5, 3, 2])[0]
+    """A pronoun needs one clear noun. Two forms: sum up two events with a noun that fits the
+    grammar of the sentence; name which of two things is meant. No option begins with a broad
+    'which', which many editors accept."""
     stem = conv_stem(rng)
-    lead_ins = ["Last winter, ", "In 2019, ", "That spring, "]
-    if form == 1:
+    if rng.random() < 0.55:
         lead, phrase, noun, plural, tail = rng.choice(_VAGUE)
         it, this = ("they", "these") if plural else ("it", "this")
-        correct = (f"{phrase} that {tail}", f"Correct. '{cap(phrase)}' names the idea, and 'that' ties the rest to it, so "
-                                            "the sentence keeps one main clause.")
-        ds = [(f"{phrase} {tail}", "The noun is there, but without 'that' this is a second complete sentence joined "
-                                   "by a comma: a comma splice.")]
-        pool = [(f"{it} {tail}", f"'{it}' has no one noun to refer to, and the comma joins two sentences."),
-                (f"{this} {tail}", f"'{this}' has no one noun to refer to, and the comma joins two sentences."),
-                (f"{this} {noun} {tail}", "The noun is clear, but this is a complete sentence, so the comma before it "
-                                          "makes a splice."),
-                (f"{phrase} that {it} {tail}", f"'that' is already the subject of the verb; '{it}' is one too many."),
-                (f"and {phrase} that {tail}", "After 'and' the reader expects a second main clause, but this part has "
-                                              "no main verb.")]
-        text = f"{lead}, ___."
+        full = rng.random() < 0.5          # a new clause after a semicolon, or a phrase after a comma
+        named, clause = f"{phrase} that {tail}", f"{this} {noun} {tail}"
+        text = f"{lead}{';' if full else ','} ___."
         if difficulty != "easy":
-            text = rng.choice(lead_ins) + low(text)
+            text = rng.choice(["Last winter, ", "In 2019, ", "That spring, "]) + low(text)
         if difficulty == "hard":
-            text = text + " " + rng.choice(["Nobody had predicted it.", "The town still talks about that year.",
-                                            "A reporter wrote about it in May."])
-        expl = ("A pronoun must point to one noun. When it would have to stand for a whole idea, name the idea with a "
-                "noun phrase, and attach that phrase to the sentence without making a comma splice.")
-    elif form == 2:
-        lead, clause, meant, settle = rng.choice(_VAGUE_TWO)
-        stem = rng.choice(["Which choice makes the sentence clearest?",
-                           "Which choice leaves no doubt about what the sentence means?"])
-        correct = (meant, f"Correct. The sentence names two things, so repeating '{meant}' shows which one is meant.")
-        vague = "This could be either of the two things just named."
-        pool = [("it", vague), ("that", vague), ("that one", vague), ("this one", vague),
-                ("one of them", "This does not say which of the two is meant."),
-                ("one or the other", "This does not say which of the two is meant."),
-                ("something there", "This is vaguer still: it does not say that either of the two things is meant.")]
-        ds = []
+            text = text + " " + rng.choice(["Nobody had predicted it.", "The town still talks about that year.", "A reporter wrote about it in May."])
+        if full:
+            correct = (clause, f"Correct. '{cap(this)} {noun}' names the idea, and the words form a full clause after the semicolon.")
+            ds = [(named, "After a semicolon there must be a full clause; this is only a noun with a description."),
+                  (f"{it} {tail}", f"'{it}' has no one noun to refer to: it could be either event, or both."),
+                  (f"{this} {tail}", f"'{this}' alone does not say what is meant; it needs a noun after it.")]
+        else:
+            correct = (named, f"Correct. '{cap(phrase)}' names the idea, and 'that' ties the rest to it, so the sentence keeps one main clause.")
+            ds = [(clause, "The noun is clear, but this is a full sentence, so the comma before it makes a splice."),
+                  (f"{it} {tail}", f"'{it}' has no one noun to refer to, and the comma joins two sentences."),
+                  (f"{this} {tail}", f"'{this}' has no one noun to refer to, and the comma joins two sentences.")]
+        expl = ("When a pronoun would have to stand for a whole idea, name the idea with a noun. Then look at the mark before the blank: a "
+                "semicolon needs a full clause after it, and a comma must not have one.")
+        if full:
+            stem = "Which choice completes the text with a clear reference and in keeping with the conventions of Standard English?"
+    else:
+        lead, clause, meant, other, settle = rng.choice(_VAGUE_TWO)
+        stem = rng.choice(["Which choice leaves no doubt about what the text means?", "Which choice makes the meaning of the text clear?"])
+        correct = (meant, f"Correct. Two things have been named, and the last sentence shows that {meant} is meant.")
+        ds = [(other, "This is clear, but it goes against the last sentence."), ("it", f"'it' could be {meant} or {other}."),
+              (rng.choice(["that one", "one of them"]), "This still does not say which of the two is meant.")]
         text = f"{lead} ___ {clause}. {settle}"
         if difficulty == "hard":
-            text = text + " " + rng.choice(["That was in March.", "A neighbor saw it happen.",
-                                            "The whole street heard about it."])
-        expl = "When two nouns could be the one a pronoun stands for, repeat the noun that is meant."
-    else:
-        source, verb, rest = rng.choice(_VAGUE_SOURCE)
-        base = {"says": "say", "claims": "claim"}.get(verb, verb[:-1])
-        correct = (f"The {source} {verb}", f"Correct. '{cap(source)}' is the subject, so no extra pronoun is needed.")
-        ds = [(f"The {source}, it {verb}", f"'it' repeats the subject: '{source}' and 'it' are the same thing.")]
-        pool = [(f"In the {source}, they {base}", "'they' has no noun to refer to; nobody has been named."),
-                (f"In the {source} {verb}", f"The verb has no subject: '{source}' is inside the phrase after 'In'."),
-                (f"The {source} it {verb}", "'it' is one subject too many, and the sentence has no main verb."),
-                (f"It {verb}", "'It' has no noun to refer to, so the reader cannot tell what the source is."),
-                (f"They {base}", "'They' has no noun to refer to, so the reader cannot tell who is meant.")]
-        text = f"___ {rest}."
-        if difficulty != "easy":
-            text = text + " " + rng.choice(["Two readers wrote in to disagree.", "Few people noticed.",
-                                            "A second source says the same."])
-        expl = "Make the source the subject of the verb. A pronoun beside it repeats the subject or points to nothing."
-    return build(rng, fill(text, stem), correct, ds, pool=pool, subskill="pronouns",
-                 explanation=expl,
+            text = rng.choice(["The report is brief. ", "The guide tells it this way. ", "Here is how it went. "]) + text
+        expl = "When two nouns could be the one a pronoun stands for, repeat the noun that is meant. The rest of the text says which one that is."
+    return build(rng, fill(text, stem), correct, ds, subskill="pronouns", explanation=expl,
                  tags=["conventions", "pronouns", "vague-reference"], est=50)
 
 
 _REFL_COMP = [
-    ("The director gave the award to {N} and ___", "object"),
-    ("The invitation was meant for {N} and ___", "object"),
-    ("The coach chose {N} and ___ to lead the drills", "object"),
-    ("Please return the keys to {N} or ___", "object"),
-    ("{N} and ___ will present the plan on Monday", "subject"),
-    ("Neither {N} nor ___ expected the storm", "subject"),
+    ("The director gave the award to {N} and ___", "object", "The director gave the award to {x}"),
+    ("The invitation was meant for {N} and ___", "object", "The invitation was meant for {x}"),
+    ("The coach chose {N} and ___ to lead the drills", "object", "The coach chose {x}"),
+    ("Please return the keys to {N} or ___", "object", "Please return the keys to {x}"),
+    ("The tickets were reserved for {N} and ___", "object", "The tickets were reserved for {x}"),
+    ("Questions about the trip can go to {N} or ___", "object", "Questions can go to {x}"),
+    ("{N} and ___ will present the plan on Monday", "subject", "{X} will present the plan"),
+    ("Neither {N} nor ___ expected the storm", "subject", "{X} did not expect the storm"),
+    ("Only {N} and ___ knew where the spare key was", "subject", "{X} knew where the key was"),
+    ("Last year {N} and ___ painted the whole fence", "subject", "{X} painted the whole fence"),
 ]
 
 
 @family(fill_in=True)
 def pron_reflexive_compound(rng, difficulty):
-    """Reflexives misused in compound subjects and objects (him/her/us/them, not -self)."""
-    frame, role = rng.choice(_REFL_COMP)
-    key = rng.choice(["he", "she", "we", "they"])
-    subj, obj, poss, refl = _PRON_SETS[key]
-    name = rng.choice(NAMES)
-    text = frame.format(N=name) + "."
-    if role == "object":
-        correct = (obj, f"Correct. The pronoun is an object, so '{obj}' is needed; a reflexive is wrong "
-                        "because the subject is someone else.")
-        ds = [(refl, f"'{refl}' is reflexive; it needs '{subj}' as the subject of the same clause."),
-              (subj, f"'{subj}' is subjective case, but the pronoun is an object here."),
-              (poss if poss != obj else ("hers" if key == "she" else poss),
-               "A possessive cannot be the object here.")]
-        if poss == obj:
-            ds[2] = ("hers", "A possessive cannot be the object here.")
-    else:
-        correct = (subj, f"Correct. The pronoun is part of the subject, so the subjective '{subj}' is needed.")
-        ds = [(refl, "A reflexive pronoun can never be a subject."),
-              (obj, f"'{obj}' is objective case, but the pronoun is part of the subject."),
-              (poss if poss != obj else ("hers" if key == "she" else poss), "A possessive cannot be the subject.")]
-        if poss == obj:
-            ds[2] = ("hers", "A possessive cannot be the subject.")
-    if difficulty != "easy":
-        text = rng.choice(["In the end, ", "To nobody's surprise, ", "As planned, "]) + soft_low(text)
+    """'Myself' and 'himself' are not careful words for 'me' and 'he' beside another name."""
+    frame, role, tested = rng.choice(_REFL_COMP)
+    key = rng.choice(["I", "he", "she", "we", "they"])
+    form = _PRON_SETS[key][role == "object"]
+    correct, ds = _case_options(key, role, tested.format(x=form, X=cap(form)))
+    text = frame.format(N=rng.choice(NAMES)) + "."
+    if difficulty != "easy" and not text.startswith(("Please", "Questions", "Last")):
+        text = rng.choice(["In the end, ", "To nobody's surprise, ", "As far as I know, "]) + soft_low(text)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["No one objected.", "The announcement came on Friday.",
-                                        "The decision was final."])
+        text = text + " " + rng.choice(["The list is on the door.", "The announcement came on Friday.", "The notice explains the rest."])
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
-                 explanation=("A reflexive pronoun ('himself', 'ourselves') is used only when the subject "
-                              "acts on itself; in a compound subject or object, use the plain subjective or "
-                              "objective form."),
+                 explanation=("A form in -self is right only when the subject of the clause acts on itself. Leave out the other name and listen: "
+                              f"'{tested.format(x=form, X=cap(form))}'."),
                  tags=["conventions", "pronouns", "reflexive-compound"])
 
 
 # =========================================================================== #
 # v2.1 ADDITIONS — MODIFIERS
 # =========================================================================== #
-_MODIFIERS.extend([
-    ("Soaked by the sudden downpour,", "the hikers", "the trail", "the map", "the afternoon",
-     "took shelter under a ledge", "The forecast had promised sun.", "The rain stopped within an hour."),
-    ("Restored by local volunteers,", "the carousel", "the children", "the riders", "the summer",
-     "reopened in June", "The carousel had sat idle for a decade.", "Lines formed on the first day."),
-    ("Known for her patience,", "the teacher", "the lesson", "the classroom", "the bell",
-     "waited for every hand to go down", "The class was unusually restless.", "The quiet lasted the rest of the hour."),
-    ("Forged from a single piece of iron,", "the gate", "the blacksmith", "the garden", "the century",
-     "has never needed repair", "The estate dates from the 1700s.", "It still swings without a sound."),
-    ("Tired of the long commute,", "Samir", "the train", "the office", "the schedule",
-     "moved closer to the city", "The trip took ninety minutes each way.", "He now walks to work."),
-    ("Praised by every critic,", "the novel", "the author", "the readers", "the prize",
-     "sold out its first printing in a week", "The publisher had printed only a few thousand copies.", "A second printing followed."),
-    ("Left in the sun all afternoon,", "the chocolate", "the picnic", "the children", "the basket",
-     "melted into a puddle", "Nobody had thought to pack a cooler.", "The sandwiches survived."),
-    ("Written in haste,", "the letter", "the clerk", "the office", "the deadline",
-     "contained three spelling errors", "The deadline fell on a Friday.", "The errors were caught the next morning."),
-    ("Warned about the ice,", "the drivers", "the road", "the bridge", "the night",
-     "slowed to a crawl", "A cold front had arrived at dusk.", "No accidents were reported."),
-    ("Fed twice a day,", "the goats", "the hay", "the barn", "the winter",
-     "grew fat by spring", "The hay came from the upper field.", "The kids were born in April."),
-    ("Carved from a single log,", "the canoe", "the carver", "the river", "the village",
-     "weighs less than fifty pounds", "The log came from a fallen cedar.", "It has crossed the lake many times."),
-    ("Alarmed by the smoke,", "the neighbors", "the fire", "the kitchen", "the alarm",
-     "called the fire department", "The smoke turned out to be burnt toast.", "Everyone laughed about it later."),
-    ("Delayed by fog,", "the ferries", "the lighthouse", "the harbor", "the gulls",
-     "ran two hours late", "A thick fog settled over the bay at dawn.", "The last boat left after dark."),
-    ("Hoping to attract younger readers,", "the magazine", "the readers", "the cover", "the newsstand",
-     "redesigned its cover", "Sales had slipped for three years.", "Subscriptions rose that fall."),
-    ("Perched on the cliff,", "the lighthouse", "the sailors", "the waves", "the storm",
-     "can be seen for twenty miles", "The cliff rises three hundred feet above the surf.", "Its lamp still turns each night."),
-    ("Weakened by years of flooding,", "the old pier", "the fishermen", "the tide", "the forecast",
-     "was finally torn down", "The pier had stood since 1902.", "A new one opened the next summer."),
-    ("Grateful for the rain,", "the farmers", "the fields", "the crops", "the forecast",
-     "postponed the irrigation", "The spring had been the driest in decades.", "The barley recovered within weeks."),
-    ("Stacked to the ceiling,", "the boxes", "the movers", "the hallway", "the afternoon",
-     "blocked the only window", "The archive had run out of shelf space.", "Volunteers sorted them over the winter."),
-    ("Famous for its sourdough,", "the bakery", "the customers", "the street", "the morning",
-     "sells out by ten", "The shop has stood on Elm Street since 1962.", "Regulars arrive before the doors open."),
-    ("Nervous before the audition,", "Chloe", "the violin", "the judges", "the hall",
-     "practiced the opening bars one more time", "The audition was held in the old concert hall.", "She won the seat."),
-    ("Hidden by tall grass,", "the stone marker", "the hikers", "the ranger", "the summer",
-     "went unnoticed for years", "The marker dates from the first survey of the valley.", "A ranger found it last July."),
-    ("Rebuilt after the fire,", "the barn", "the farmer", "the horses", "the winter",
-     "now has a metal roof", "Lightning struck the old barn in August.", "The horses moved back in by spring."),
-    ("Impressed by the design,", "the judges", "the bridge", "the drawings", "the ceremony",
-     "awarded first prize to the students", "The competition drew entries from six schools.", "The bridge will be built next year."),
-])
 # The first sentence fixes the meaning; each wrong option moves the limiting word so that the
 # second sentence says something else, or breaks the word order. "Only" directly before the
 # verb ("Maya only answered three") is never offered: it is standard English in edited prose
@@ -3504,6 +3389,84 @@ _ONLY = [
 ]
 
 
+# The same second sentences after a first sentence that means something else, so that no
+# wording is right in itself.
+_ONLY.extend([
+    ("Nobody on the team except Maya answered three questions.", "In other words, ___ questions.",
+     "only Maya answered three",
+     [("Maya answered only three", "This says that she answered three questions and no more."),
+      ("only three answered", "This says that three people answered questions."),
+      ("Maya answered almost three", "This says that she answered fewer than three."),
+      ("the only Maya answered three", "This says that there is just one person named Maya.")]),
+    ("On Saturdays every other place in town is closed, but the museum is open.", "That is, ___ Saturdays.",
+     "only the museum opens on",
+     [("the museum opens only on", "This says that the museum is closed on every other day."),
+      ("the only museum opens on", "This says that there is just one museum."),
+      ("only museums open on", "This speaks of museums in general, not of this one."),
+      ("the museum almost opens on", "This says that the museum does not quite open.")]),
+    ("No boat but the ferry crosses to the island.", "That is, ___ to the island.",
+     "only the ferry crosses",
+     [("the ferry crosses only", "This says that the ferry goes nowhere else."),
+      ("the only ferry crosses", "This says that there is just one ferry."),
+      ("only ferries cross", "This speaks of ferries in general, not of this one."),
+      ("the ferry almost crosses", "This says that the ferry does not quite get there.")]),
+    ("Two of the bridges carry trucks and nothing else.", "In other words, ___ to trucks.",
+     "two bridges are open only",
+     [("only two bridges are open", "This says that trucks may cross no other bridge, which the first sentence does not say."),
+      ("the only two bridges are open", "This says that there are just two bridges in all."),
+      ("almost two bridges are open", "This says that fewer than two bridges are open."),
+      ("only bridges are open", "This says that nothing but bridges is open to trucks.")]),
+    ("Of all the lab's funds, the budget is the one that covers equipment.", "Put simply, ___ equipment.",
+     "only the budget covers",
+     [("the budget covers only", "This says that the budget pays for nothing except equipment."),
+      ("the only budget covers", "This says that there is just one budget."),
+      ("only budgets cover", "This speaks of budgets in general, not of this one."),
+      ("the budget nearly covers", "This says that the money falls a little short.")]),
+    ("Nobody in the class but Theo has read the first chapter.", "In other words, ___ the first chapter.",
+     "only Theo has read",
+     [("Theo has read only", "This says that Theo has read the first chapter and no more."),
+      ("Theo has not read", "This contradicts the first sentence."),
+      ("the only Theo has read", "This says that there is just one person named Theo."),
+      ("Theo has read all but", "This says that he has read everything except the first chapter.")]),
+    ("Every Friday, rye bread is the one thing that the bakery sells.", "That is, ___ Fridays.",
+     "the bakery sells only rye bread on",
+     [("the bakery sells rye bread only on", "This says that the bakery sells rye bread on no other day."),
+      ("only the bakery sells rye bread on", "This says that no other shop sells rye bread on Fridays."),
+      ("the only bakery sells rye bread on", "This says that there is just one bakery."),
+      ("the bakery sells the only rye on", "This says that no other shop has rye on Fridays.")]),
+    ("Two divers reached the lower deck and went no farther.", "Put another way, ___ the lower deck.",
+     "two divers reached only",
+     [("only two divers reached", "This says that no third diver got there; the first sentence says how far the two went."),
+      ("the only two divers reached", "This says that there were just two divers in all."),
+      ("two divers almost reached", "This says that the two divers did not quite get there."),
+      ("only divers reached", "This says that nobody but divers got there.")]),
+    ("Staff may use the telescope but none of the other instruments.", "In other words, ___ staff.",
+     "only the telescope can be used by",
+     [("the telescope can be used only by", "This says that nobody except staff can use the telescope."),
+      ("the only telescope can be used by", "This says that there is just one telescope."),
+      ("only telescopes can be used by", "This speaks of telescopes in general, not of this one."),
+      ("the telescope can be used by all but", "This says that everyone except the staff can use it.")]),
+    ("Every hall in the county was full that night, with one or two exceptions.", "In other words, ___ full.",
+     "almost every hall was",
+     [("the hall was almost", "This speaks of one hall with a few empty seats."),
+      ("the almost hall was", "'almost' cannot describe the noun 'hall'."),
+      ("the hall was not at all", "This says the opposite, and only of one hall."),
+      ("no hall was", "This says the opposite: that every hall had empty seats.")]),
+    ("In May the orchestra plays the symphony and nothing else.", "In short, ___ in May.",
+     "the orchestra plays only the symphony",
+     [("the orchestra plays the symphony only", "This says that it plays the symphony in no other month."),
+      ("only the orchestra plays the symphony", "This says that no other group plays the symphony in May."),
+      ("the only orchestra plays the symphony", "This says that there is just one orchestra."),
+      ("only orchestras play the symphony", "This says that no other kind of group plays it.")]),
+    ("Nobody but the ranger checks the north trail.", "That is, ___ the north trail.",
+     "only the ranger checks",
+     [("the ranger checks only", "This says that the ranger checks no other trail."),
+      ("the only ranger checks", "This says that there is just one ranger."),
+      ("only rangers check", "This speaks of rangers in general, not of this one."),
+      ("the ranger almost checks", "This says that the ranger stops short of checking it.")]),
+])
+
+
 @family(fill_in=True, small_space=True)
 def mod_only(rng, difficulty):
     """Place 'only'/'almost' next to the word it limits (meaning fixed by a context sentence)."""
@@ -3522,71 +3485,69 @@ def mod_only(rng, difficulty):
                  tags=["conventions", "modifiers", "only-placement"], est=50)
 
 
+# Each row: three clauses with different subjects, the opening phrase that fits each of them, and
+# a fourth clause that fits none. "To protect the seedlings, the beds were covered" is left out:
+# careful writers accept a purpose with a passive clause.
 _PASSIVE_DANGLE = [
-    ("Having finished the exam,", "the students handed in their papers",
-     "the papers were handed in by the students", "the papers were collected",
-     "their papers having been handed in"),
-    ("After reviewing the evidence,", "the jury reached a verdict",
-     "a verdict was reached by the jury", "a verdict was announced",
-     "the verdict was reached"),
-    ("To reach the summit before noon,", "the climbers left camp at four",
-     "camp was left at four by the climbers", "an early start was needed",
-     "the camp was abandoned at four"),
-    ("While repairing the roof,", "the carpenter found a wasp nest",
-     "a wasp nest was found by the carpenter", "a wasp nest was discovered",
-     "there was a wasp nest found"),
-    ("Hoping to save money,", "the family canceled the trip",
-     "the trip was canceled by the family", "the trip was called off",
-     "the cancellation of the trip was decided"),
-    ("Before entering the archive,", "visitors must sign the register",
-     "the register must be signed by visitors", "the register must be signed",
-     "signing the register is required"),
-    ("Using a borrowed telescope,", "Hana spotted the comet first",
-     "the comet was spotted first by Hana", "the comet was seen first",
-     "the first sighting of the comet was Hana's"),
-    ("After tasting the sauce,", "the chef added more salt",
-     "more salt was added by the chef", "more salt was needed",
-     "the sauce was given more salt"),
-    ("Upon hearing the alarm,", "the crew secured the hatches",
-     "the hatches were secured by the crew", "the hatches were closed",
-     "securing the hatches was done by the crew"),
-    ("While walking the dog,", "Omar noticed the broken streetlight",
-     "the broken streetlight was noticed by Omar", "the streetlight was found broken",
-     "the broken streetlight came to Omar's attention"),
-    ("After checking the tide tables,", "the captain delayed the crossing",
-     "the crossing was delayed by the captain", "the crossing was postponed",
-     "a delay of the crossing was decided"),
-    ("Having mapped the caves,", "the divers published their survey",
-     "the survey was published by the divers", "the survey was released",
-     "the publication of the survey followed"),
-    ("To protect the seedlings,", "the gardeners covered the beds",
-     "the beds were covered by the gardeners", "the beds were covered",
-     "covers were placed on the beds"),
-    ("While tuning the organ,", "the technician found a cracked pipe",
-     "a cracked pipe was found by the technician", "a cracked pipe was discovered",
-     "there was a cracked pipe found"),
+    ("the students handed in their papers", "the papers were handed in by the students", "the classroom was locked for the night",
+     "Having finished the exam,", "Written in pencil,", "Empty at last,", "it was time to go home"),
+    ("the jury agreed on a verdict", "the verdict was met with silence", "the courtroom was hot all afternoon",
+     "After reviewing the evidence,", "Read aloud by the clerk,", "Packed with reporters,", "there was nothing left to discuss"),
+    ("the climbers left camp at four", "the camp was left at four by the climbers", "the last slope took three hours to climb",
+     "Hoping to reach the summit before noon,", "Pitched beside a frozen lake,", "Steep and covered with loose rock,", "an early start was needed"),
+    ("the carpenter found a wasp nest", "a wasp nest was found by the carpenter", "the shingles had to be replaced",
+     "While repairing the roof,", "No bigger than a walnut,", "Nailed down in 1950,", "there was a sudden buzzing sound"),
+    ("the family canceled the trip", "the trip was canceled by the family", "the tickets were sold to a neighbor",
+     "Hoping to save money,", "Planned for the first week of June,", "Printed on blue card,", "it was better to stay home"),
+    ("visitors must sign the register", "the register must be signed by visitors", "the maps may be touched only with gloves",
+     "Before entering the archive,", "Kept on a stand by the door,", "Drawn by hand in 1740,", "a signature is required"),
+    ("Hana spotted the comet first", "the comet was spotted first by Hana", "the old telescope showed every crater on the moon",
+     "Using a borrowed telescope,", "Visible for only three nights,", "Dented but still sharp,", "there was a faint light in the east"),
+    ("the chef added more pepper", "more pepper was added by the chef", "the sauce thickened slowly",
+     "After tasting the sauce,", "Ground by hand that morning,", "Simmering over a low flame,", "there was something missing"),
+    ("the crew secured the hatches", "the hatches were secured by the crew", "the alarm woke the whole harbor",
+     "Upon hearing the alarm,", "Swinging open in the wind,", "Sounding for ten minutes without a pause,", "there was a rush to the deck"),
+    ("Omar noticed the broken streetlight", "the broken streetlight was noticed by Omar", "the dog pulled at its leash",
+     "While walking home,", "Flickering since the storm,", "Wagging its tail,", "it was dark on the corner"),
+    ("the captain delayed the crossing", "the crossing was delayed by the captain", "the tide covered the lower dock",
+     "After checking the tide tables,", "Scheduled for six o'clock,", "Rising faster than usual,", "there was an hour to wait"),
+    ("the divers published their survey", "the survey was published by the divers", "the caves can be reached only in August",
+     "Having mapped the caves,", "Printed on waterproof paper,", "Flooded for most of the year,", "it was time to share the results"),
+    ("the gardeners covered the seedlings", "the seedlings were covered by the gardeners", "the cloth kept the beds warm",
+     "Worried about the frost,", "Sprouted indoors in March,", "Woven from old sheets,", "there was no time to lose"),
+    ("the technician found a damaged pipe", "a damaged pipe was found by the technician", "the organ still fills the hall with sound",
+     "While tuning the organ,", "No longer than a pencil,", "Played every Sunday since 1820,", "there was a low hum"),
 ]
 
 
 @family(fill_in=True, small_space=True)
 def mod_passive_dangle(rng, difficulty):
-    """Passive main clauses leave an opening modifier dangling; options are whole clauses."""
-    opening, right, w_by, w_agentless, w_other = rng.choice(_PASSIVE_DANGLE)
-    doer = right.split()[0] if not right.startswith("the ") else " ".join(right.split()[:2])
-    correct = (right, f"Correct. '{doer}' is the one who {opening.strip(',').lower()}, and it sits right after the modifier.")
-    ds = [(w_by, "The passive puts the wrong noun next to the modifier, so the phrase dangles."),
-          (w_agentless, "With no doer named, the opening phrase has nothing it can logically describe."),
-          (w_other, "This rewording still fails to place the doer of the opening action next to the phrase.")]
+    """The opening phrase decides which clause can follow: active, passive, or about something else."""
+    row = rng.choice(_PASSIVE_DANGLE)
+    clauses, opens, filler = row[:3], row[3:6], row[6]
+    k = rng.choice([0, 0, 1, 2]) if difficulty == "easy" else rng.randrange(3)
+    def subject(c):
+        words = c.split()
+        for n in range(1, 5):
+            if n < len(words) and words[n] in ("handed", "were", "was", "agreed", "left", "took", "found", "had", "canceled", "must", "may", "spotted",
+                                               "showed", "added", "thickened", "secured", "woke", "noticed", "pulled", "delayed", "covered", "published",
+                                               "can", "kept", "still"):
+                return " ".join(words[:n])
+        return words[0]
+    opening, right = opens[k], clauses[k]
+    phrase = low(opening.strip(","))
     text = f"{opening} ___."
     if difficulty != "easy":
         text = rng.choice(["The rest of the story is short. ", "Here is what happened next. ",
-                           "The sequence was simple. "]) + text
+                           "The account in the logbook is brief. "]) + text
     if difficulty == "hard":
-        text = text + " " + rng.choice(["No one was surprised.", "The rest followed quickly.",
-                                        "It was over in minutes."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="modifiers",
-                 explanation=("Rewriting the main clause in the passive moves the doer away from the opening "
-                              "phrase, which then dangles; keep the doer as the subject."),
+        text = text + " " + rng.choice(["No one was surprised.", "The rest followed quickly.", "Nobody has forgotten that day."])
+    ds = [(c, f"The subject here is '{subject(c)}', and '{phrase}' cannot describe it.") for i, c in enumerate(clauses) if i != k]
+    ds.append((filler, f"This does not name {subject(right)}, so the opening phrase has nothing to describe."))
+    return build(rng, fill(text, conv_stem(rng)), (right, f"Correct. '{cap(phrase)}' describes {subject(right)}, which comes right after the phrase."), ds,
+                 subskill="modifiers",
+                 explanation=(f"Ask who or what the opening phrase describes: {subject(right)}. The clause must begin with that noun, whether its verb is "
+                              "active or passive."),
                  tags=["conventions", "modifiers", "passive-dangling"], est=55)
 
 
@@ -3638,24 +3599,6 @@ def mod_squinting(rng, difficulty):
 # =========================================================================== #
 # v2.1 ADDITIONS — TRANSITIONS
 # =========================================================================== #
-_TRANS_ITEMS.extend([
-    ("The clinic added evening hours in March.", "fewer patients now visit the emergency room.", "cause"),
-    ("The tunnel shortens the drive by an hour.", "most trucks keep using the mountain road.", "contrast"),
-    ("The robot's arm jammed in the first round.", "the team finished in the top ten.", "contrast"),
-    ("The lighthouse was automated decades ago.", "its lens is cleaned by hand every spring.", "contrast"),
-    ("The bakery's rye loaf sold out by noon.", "the owners doubled the batch the next day.", "cause"),
-    ("The archive's letters were scanned last year.", "researchers in three countries have already cited them.", "cause"),
-    ("The marsh lost half its area after 1990.", "bird counts have risen since the grasses were replanted.", "contrast"),
-    ("The telescope's mirror was replaced in 2021.", "its resolution doubled.", "cause"),
-    ("Many desert plants store water in their stems.", "the barrel cactus can hold a gallon.", "example"),
-    ("The orchestra rehearsed the finale a dozen times.", "the performance ran long.", "contrast"),
-    ("The choir auditioned new members in September.", "it added a second rehearsal night.", "sequence"),
-    ("Kite festivals draw crowds in many coastal towns.", "the one in Harlan fills every hotel.", "example"),
-    ("The ferry company added a third boat.", "weekend crossings carry twice as many bicycles.", "cause"),
-    ("The mill employed half the town in the 1950s.", "it closed in 1983.", "contrast"),
-    ("The new filter removes nearly all the sediment.", "the water tastes faintly of iron.", "contrast"),
-    ("The glacier has retreated a mile since 1950.", "it has thinned by nearly two hundred feet.", "addition"),
-])
 
 # (paragraph 1, paragraph 2 without its opening transition, relation)
 _TRANS_PARA = [
@@ -3694,8 +3637,8 @@ _TRANS_PARA = [
      "receives thousands of visits a month.", "sequence"),
     ("The new stadium was designed to use as little water as possible. Rain is collected from the roof and "
      "stored in tanks beneath the stands.",
-     "the field is irrigated with recycled water from the concession stands. Water use has fallen by half "
-     "since the stadium opened.", "addition"),
+     "every faucet in the building shuts itself off. Water use is half what it was in the old stadium, "
+     "and the lawns stay green in August.", "addition"),
     ("Many migrating birds travel at night, navigating by the stars. Bright city lights can draw them off "
      "course and into windows.",
      "several cities now dim their skylines during peak migration. Early counts suggest far fewer "
@@ -3740,21 +3683,44 @@ _TRANS_PARA = [
 ]
 
 
+_TRANS_PARA.extend([
+    ("The old theater needs a new roof before winter. Buckets stand in the aisles, and three rows of seats have been "
+     "roped off since the last storm.",
+     "its wiring dates from 1931 and trips whenever the stage lights are at full strength. The owners have asked the "
+     "city for a loan.", "addition"),
+    ("The island's only school has eleven students and one teacher. She covers every subject from algebra to art, and "
+     "she plans each lesson for five different ages.",
+     "she drives the boat that brings four of the children to class. In rough weather they study at her kitchen table.",
+     "addition"),
+    ("Small design choices can decide whether a public space is used. People avoid a square that makes them feel "
+     "watched or out of place.",
+     "the benches in Mill Square once faced a parking lot, and they stood empty for years. Turned toward the river, they "
+     "are now full by noon.", "example"),
+    ("The town's habits still follow the old mill's timetable, although the mill closed forty years ago.",
+     "shops on Main Street open at seven, the hour when the first shift used to end. Visitors find the streets busy "
+     "long before breakfast.", "example"),
+    ("Folk songs change a little every time they are sung. A forgotten word is replaced, or a verse is added for a "
+     "new audience.",
+     "one ballad about a shipwreck exists in at least nine versions along this coast. In some of them the captain "
+     "survives.", "example"),
+])
+
+
 @family(fill_in=True, small_space=True)
 def trans_paragraph(rng, difficulty):
     """Transition opening a second paragraph."""
-    p1, p2, rel = rng.choice(_TRANS_PARA)
+    p1, p2, rel = _trans_item(rng, _TRANS_PARA)
     word = rng.choice(_TRANS_BANK[rel])
     used = {word.lower()}
     ds = _trans_distractors(rng, rel, difficulty, used, right=word)
-    correct = (word, f"Correct. The second paragraph stands in {_TRANS_REL_NAMES[rel]} to the first.")
+    correct = (word, f"Correct. The second paragraph {_TRANS_LINK[rel]}, and '{word}' signals that.")
     text = f"{p1}\n\n___, {p2}"
     stem = rng.choice(["Which transition most logically begins the second paragraph?",
                        "Which choice completes the text with the most logical transition?"])
     # keep the stem as the final paragraph: the paragraph break inside the text is fine
     return build(rng, fill(text, stem), correct, ds, subskill="logical_transitions", qtype="multiple_choice",
-                 explanation=(f"Compare the main idea of each paragraph: the second expresses "
-                              f"{_TRANS_REL_NAMES[rel]} relative to the first."),
+                 explanation=(f"Sum up each paragraph in a few words and compare. The second one {_TRANS_LINK[rel]}, so the word must signal "
+                              f"{_TRANS_REL_NAMES[rel]}."),
                  tags=["expression", "transitions", "paragraph"], est=70)
 
 
@@ -3779,24 +3745,19 @@ _DELETE_TEXT = "DELETE it"
 @family(fill_in=False, small_space=True)
 def trans_delete(rng, difficulty):
     """Decide whether a bracketed transition should be kept, replaced, or deleted."""
-    delete_case = rng.random() < 0.35      # "DELETE it" is offered every time; it should not be right half the time
-    if delete_case:
+    if rng.random() < 0.47:
         s1, s2 = rng.choice(_TRANS_DELETE)
         shown = rng.choice(["Therefore", "However", "Consequently"] if difficulty == "easy"
                            else ["Therefore", "However", "As a result", "Consequently", "Nevertheless"])
-        # Only relations a plain continuation clearly lacks: an addition word
-        # ("Moreover"), a sequence word ("Next") or an example marker ("For instance,
-        # a tapestry hangs...") could arguably stay.
-        others = [w for r in ("contrast", "cause") for w in _TRANS_BANK[r] if w != shown]
-        correct = (_DELETE_TEXT, "Correct. The second sentence simply adds a detail; no cause, contrast, or "
-                                 "example is being signaled, so any transition word is misleading.")
+        # Only relations a plain continuation clearly lacks: an addition word ("Moreover") or a
+        # sequence word ("Next") could arguably stay.
+        correct = (_DELETE_TEXT, "Correct. The second sentence simply adds a detail of the description; no link needs to be named.")
         ds = []
-        for w in others:
-            rel = [r for r in _TRANS_BANK if w in _TRANS_BANK[r]][0]
+        for rel in ("contrast", "cause", "example"):
+            w = rng.choice([w for w in _TRANS_BANK[rel] if w not in (shown, "Specifically")])
             ds.append((f"{w},", f"'{w}' signals {_TRANS_REL_NAMES[rel]}, a relationship the two sentences do not have."))
-        ds = by_length(rng, _DELETE_TEXT, [], ds)
-        expl = ("Transitions must signal a real relationship between ideas; when the second sentence merely "
-                "continues the description, no transition is needed.")
+        expl = ("A transition must name a real relationship between two ideas. The second sentence only goes on with the "
+                "description, so no transition is needed.")
     else:
         # Keep-a-transition items use contrasts only: dropping the connector
         # from a cause/addition/example pair still reads acceptably, which made
@@ -3806,76 +3767,83 @@ def trans_delete(rng, difficulty):
         shown = rng.choice([w for r in _TRANS_DISTRACTOR_RELS[rel] for w in _TRANS_BANK[r]])
         used = {word.lower(), shown.lower()}
         ds = _trans_distractors(rng, rel, difficulty, used, fmt=lambda w: f"{w},", n=2, right=word, beside=[_DELETE_TEXT])
-        ds.append((_DELETE_TEXT, f"Deleting the transition hides the {_TRANS_REL_NAMES[rel]} between the sentences."))
-        correct = (f"{word},", f"Correct. The second sentence expresses {_TRANS_REL_NAMES[rel]}, which '{word}' signals.")
-        expl = (f"The second sentence stands in {_TRANS_REL_NAMES[rel]} to the first, so a transition that "
-                "signals that relationship should be kept.")
+        ds.append((_DELETE_TEXT, "Without a transition the reader meets a surprise with no warning: the second sentence goes against the first."))
+        correct = (f"{word},", f"Correct. The second sentence goes against what the first one leads the reader to expect, and '{word}' signals that.")
+        expl = ("The second sentence goes against what the first one leads the reader to expect. The bracketed word signals something else, so "
+                "it must be replaced by a word of contrast.")
     prompt = (f"{s1} [{shown},] {low(s2)}\n\nThe writer is considering the bracketed transition. "
               "Which choice is best?")
     return build(rng, prompt, correct, ds, subskill="logical_transitions", qtype="multiple_choice",
                  explanation=expl, tags=["expression", "transitions", "delete"], est=55)
 
 
+# (clause A, clause B that goes against it, a noun phrase for A)
 _CONCESSION = [
-    ("the trail is short", "it climbs nearly two thousand feet"),
-    ("the museum is free", "few people in the neighborhood have visited it"),
-    ("the recipe looks simple", "the sauce took three attempts to get right"),
-    ("the novel received glowing reviews", "sales were disappointing"),
-    ("the team lost its first six games", "it finished with a winning record"),
-    ("the lighthouse was automated in 1987", "a keeper still lives on the island"),
-    ("the glacier has retreated a mile", "it still fills the head of the valley"),
-    ("the forecast called for clear skies", "a thunderstorm rolled in by noon"),
-    ("the bakery doubled its staff", "the lines grew even longer"),
-    ("the tunnel shortens the drive by an hour", "most trucks still use the mountain road"),
+    ("the trail is short", "it climbs nearly two thousand feet", "the trail's short length"),
+    ("the museum is free", "few people in the neighborhood have visited it", "the museum's free admission"),
+    ("the recipe looks simple", "the sauce took three attempts to get right", "the recipe's simple look"),
+    ("the novel received glowing reviews", "its sales were disappointing", "the novel's glowing reviews"),
+    ("the team lost its first six games", "it finished with a winning record", "the team's six early losses"),
+    ("the lighthouse has been automated", "a keeper still lives on the island", "the lighthouse's automatic lamp"),
+    ("the glacier has retreated a mile", "it still fills the head of the valley", "the glacier's long retreat"),
+    ("the forecast called for clear skies", "a thunderstorm rolled in by noon", "the forecast of clear skies"),
+    ("the bakery doubled its staff", "the lines grew even longer", "the bakery's larger staff"),
+    ("the tunnel shortens the drive by an hour", "most trucks still use the mountain road", "the tunnel's advantages"),
+    ("the bridge is a century old", "it needs no repairs", "the bridge's great age"),
+    ("the plant grows in full shade", "it flowers all summer", "the plant's shady location"),
+]
+
+
+# (clause A, clause B that follows from it)
+_BECAUSE = [
+    ("the trail is steep", "most hikers carry poles"), ("the museum is free", "school groups visit it every week"),
+    ("the novel received glowing reviews", "the first printing sold out"), ("the ferry stops running at six", "islanders shop in the morning"),
+    ("the glacier feeds the river", "the water stays cold all summer"), ("the bakery doubled its staff", "the lines are shorter now"),
+    ("the bridge is a century old", "engineers inspect it twice a year"), ("the well ran dry", "the village pipes its water from the lake"),
+    ("the soil is sandy", "the farmers grow carrots"), ("the hall has poor lighting", "the painters work near the windows"),
 ]
 
 
 @family(fill_in=True)
 def trans_concession(rng, difficulty):
-    """Concession (although/even though) vs. contrast adverbs (however) and wrong logic."""
-    a, b = rng.choice(_CONCESSION)
-    hard = difficulty == "hard"
-    adverb = "it cannot introduce a dependent clause joined with a comma."
-    phrase = "must be followed by a noun phrase, not a full clause."
-    if difficulty == "easy" or rng.random() < 0.5:
-        word = rng.choice(["Although", "Even though", "Though", "While"])
-        correct = (word, f"Correct. '{word}' concedes the first point and lets the main clause contrast with it.")
-        ds = [("However", f"'However' is a conjunctive adverb; {adverb}")]
-        pool = [("Because", "'Because' claims a cause-and-effect link that the ideas do not have."),
-                ("In spite of", f"'In spite of' {phrase}"),
-                ("But", "'But' joins two main clauses; at the start it leaves the sentence as two clauses held "
-                        "together by a comma."),
-                ("Yet", "'Yet' joins two main clauses; at the start it leaves the sentence as two clauses held "
-                        "together by a comma.")]
-        if hard:
-            # every choice signals contrast; only the grammar separates them
-            pool = [("Despite", f"'Despite' {phrase}"),
-                    ("Nevertheless", f"'Nevertheless' is an adverb; {adverb}"),
-                    ("Even so", f"'Even so' is an adverb phrase; {adverb}"),
-                    ("In spite of", f"'In spite of' {phrase}"), pool[2], pool[3]]
+    """although / however / despite / because: the grammar after the blank and the logic of the
+    two ideas decide together. The same four kinds of word are offered every time."""
+    kind = rng.choice({"easy": ["clause", "clause", "because"], "medium": ["clause", "adverb", "phrase", "because"],
+                       "hard": ["clause", "adverb", "phrase", "because"]}[difficulty])
+    words = {"clause": ["Although", "Even though"] if difficulty != "hard" else ["Although", "Even though", "Though"],
+             "adverb": ["However"] if difficulty != "hard" else ["However", "Nevertheless", "Even so"],
+             "phrase": ["Despite"] if difficulty != "hard" else ["Despite", "In spite of"],
+             "because": ["Because"] if difficulty != "hard" else ["Because", "Since"]}
+    w = {k: rng.choice(v) for k, v in words.items()}
+    if kind == "because":
+        a, b = rng.choice(_BECAUSE)
         text = f"___ {a}, {b}."
-        expl = "A concession clause begins with a subordinator such as 'although'; 'however' cannot do that job."
+        why = {"clause": f"'{w['clause']}' announces a surprise, but the second idea follows from the first.",
+               "adverb": f"'{w['adverb']}' is an adverb; it cannot tie this clause to the next one.",
+               "phrase": f"'{w['phrase']}' must be followed by a noun phrase, not a full clause."}
+        right_why = f"Correct. '{w[kind]}' gives the reason, and the second clause is the result."
+        expl = "The blank must turn the first clause into a dependent one, and the second idea is the result of the first: the word is one of reason."
     else:
-        # "still" would stand beside the "still" that some of the second clauses already have
-        word = rng.choice(["however", "nevertheless", "even so"] + ([] if " still " in f" {b} " else ["still"]))
-        correct = (word, f"Correct. After a semicolon, the adverb '{word}' signals the contrast between two "
-                         "independent clauses.")
-        ds = [("although", "'although' makes the second clause dependent, which cannot follow a semicolon.")]
-        pool = [("therefore", "'therefore' signals a result, but the second idea contrasts with the first."),
-                ("for example", "'for example' signals an illustration, not a contrast."),
-                ("thus", "'thus' signals a result, but the second idea contrasts with the first."),
-                ("in other words", "'in other words' signals a restatement, not a contrast.")]
-        if hard:
-            pool = [("despite", "'despite' needs a noun phrase after it; it cannot join two clauses."),
-                    ("whereas", "'whereas' makes the second clause dependent, which cannot follow a semicolon."),
-                    ("even though", "'even though' makes the second clause dependent, which cannot follow a semicolon."),
-                    ("in spite of", "'in spite of' needs a noun phrase after it; it cannot join two clauses."),
-                    ("but", "'but' joins two clauses by itself; it does not take a comma after it.")]
-        text = f"{cap(a)}; ___, {b}."
-        expl = ("Two independent clauses joined by a semicolon take a contrast adverb; a subordinator like "
-                "'although' cannot follow a semicolon.")
-    return build(rng, fill(text, rng.choice(_TRANS_STEMS)), correct, ds, pool=pool, subskill="logical_transitions",
-                 qtype="multiple_choice", explanation=expl,
+        a, b, phrase = rng.choice(_CONCESSION)
+        text = {"clause": f"___ {a}, {b}.", "adverb": f"{cap(a)}; ___, {b}.", "phrase": f"___ {phrase}, {b}."}[kind]
+        why = {"clause": {"adverb": f"'{w['clause']}' makes the second clause dependent, and a semicolon cannot come before a dependent clause.",
+                          "phrase": f"'{w['clause']}' must be followed by a clause, with a verb of its own."}.get(kind),
+               "adverb": {"clause": f"'{w['adverb']}' is an adverb; it cannot tie this clause to the next one.",
+                          "phrase": f"'{w['adverb']}' is an adverb; it cannot be followed by a noun phrase like this."}.get(kind),
+               "phrase": {"clause": f"'{w['phrase']}' must be followed by a noun phrase, not a full clause.",
+                          "adverb": f"'{w['phrase']}' needs a noun phrase after it; it cannot join two clauses."}.get(kind),
+               "because": f"'{w['because']}' would make the first idea the reason for the second, but the second goes against it."}
+        right_why = {"clause": f"Correct. '{w['clause']}' concedes the first point and lets the main clause go against it.",
+                     "adverb": f"Correct. After a semicolon, the adverb '{w['adverb'].lower()}' signals the contrast between two full clauses.",
+                     "phrase": f"Correct. '{w['phrase']}' is followed by a noun phrase and signals the contrast."}[kind]
+        expl = {"clause": "The words after the blank are a full clause that must be made dependent, and the second idea goes against the first.",
+                "adverb": "A semicolon stands before the blank, so a full clause must follow it; an adverb of contrast fits, a conjunction does not.",
+                "phrase": "The words after the blank are only a noun phrase, so a preposition is needed, one that signals contrast."}[kind]
+    case = low if kind == "adverb" else (lambda t: t)
+    stem = rng.choice(["Which choice completes the sentence logically and in keeping with the conventions of Standard English?",
+                       "Which choice makes a logical link and fits the grammar of the sentence?"])
+    return build(rng, fill(text, stem), (case(w[kind]), right_why), [(case(w[k]), why[k]) for k in words if k != kind],
+                 subskill="logical_transitions", qtype="multiple_choice", explanation=expl,
                  tags=["expression", "transitions", "concession"], est=50)
 
 
@@ -3894,64 +3862,64 @@ _TRANS_SIGNALS = {
     "For example": "an example", "For instance": "an example", "Specifically": "a specific case",
     "However": "a contrast", "Nevertheless": "a contrast",
 }
+# (text before the blank, text after it, best transition, words that cannot fit)
 _TRANS_NUANCED = [
     ("The café stopped printing paper menus.", "customers scan a code at the table to see the day's dishes.",
-     "Instead", ["Similarly", "For example", "Nevertheless"]),
-    ("Honeybees dance to tell hive mates where flowers are.",
-     "some ants lay scent trails that lead nest mates to food.",
-     "Similarly", ["Instead", "As a result", "In other words"]),
+     "Instead", ["Similarly", "Granted", "Otherwise", "For example"]),
+    ("Honeybees dance to tell hive mates where flowers are.", "some ants lay scent trails that lead nest mates to food.",
+     "Similarly", ["Instead", "As a result", "In other words", "Otherwise", "To that end"]),
     ("The drug lowered blood pressure in only 3 of the 200 patients.", "it had almost no effect.",
-     "In other words", ["However", "Similarly", "Instead"]),
+     "In other words", ["However", "Similarly", "Instead", "To that end", "Alternatively"]),
     ("The orchestra tuned on stage.", "ushers led the last few guests to their seats.",
-     "Meanwhile", ["Therefore", "In other words", "For instance"]),
+     "Meanwhile", ["Therefore", "In other words", "For instance", "Otherwise", "Granted"]),
     ("Seal the jar tightly before storing the sauce.", "air will reach the sauce and it will spoil within days.",
-     "Otherwise", ["Likewise", "For example", "Meanwhile"]),
+     "Otherwise", ["Likewise", "For example", "Meanwhile", "In other words", "To that end"]),
     ("The council wants fewer cars downtown.", "it has cut bus fares in half and added forty bike racks.",
-     "To that end", ["Nevertheless", "Similarly", "In other words"]),
+     "To that end", ["Nevertheless", "Similarly", "In other words", "Otherwise", "Granted"]),
     ("The first reviewers found the novel slow.", "its opening chapter spends forty pages on a single dinner.",
-     "Indeed", ["However", "Instead", "Otherwise"]),
+     "Indeed", ["However", "Instead", "Otherwise", "Alternatively", "To that end"]),
     ("The team could ship the bridge sections by rail.", "it could float them down the river on barges.",
-     "Alternatively", ["Consequently", "In other words", "Indeed"]),
+     "Alternatively", ["Consequently", "In other words", "For example", "To that end"]),
     ("The study's critics have a point.", "the experiment used only twelve volunteers. Even so, its results "
-     "were striking enough to justify a larger trial.", "Granted", ["Therefore", "Instead", "Similarly"]),
+     "were striking enough to justify a larger trial.", "Granted", ["Therefore", "Instead", "Similarly", "Otherwise", "Alternatively"]),
     ("The museum's attendance fell for five straight years, its roof leaked, and two curators resigned.",
-     "the institution was in trouble.", "In short", ["Instead", "Meanwhile", "For example"]),
-    ("A hummingbird's heart can beat more than a thousand times a minute.",
-     "the bird must eat about every fifteen minutes to fuel its body.",
-     "Accordingly", ["Likewise", "Instead", "In other words"]),
-    ("The trail guide lists several hazards.",
-     "it warns that the river crossing at mile four is impassable after heavy rain.",
-     "Specifically", ["Instead", "Similarly", "Otherwise"]),
-    ("The author never visited the islands she describes.",
-     "she relied on sailors' letters and a single borrowed map.",
-     "Instead", ["Likewise", "For example", "Meanwhile"]),
-    ("Octopuses can open jars and solve simple mazes.",
-     "crows have been seen bending wire into hooks to reach food.",
-     "Likewise", ["Instead", "As a result", "In other words"]),
-    ("The city's old water pipes lose a fifth of what they carry.",
-     "one of every five gallons never reaches a faucet.", "That is", ["However", "Likewise", "Instead"]),
+     "the institution was in trouble.", "In short", ["Instead", "Meanwhile", "For example", "Alternatively", "To that end"]),
+    ("A hummingbird burns energy faster than almost any other animal.", "it must feed many times an hour.",
+     "Accordingly", ["Likewise", "Instead", "In other words", "Otherwise", "Alternatively"]),
+    ("The trail guide lists several hazards.", "it warns that the river crossing at mile four is impassable after heavy rain.",
+     "Specifically", ["Instead", "Similarly", "Otherwise", "Alternatively", "Meanwhile"]),
+    ("The author never visited the islands she describes.", "she relied on sailors' letters and a single borrowed map.",
+     "Instead", ["Likewise", "For example", "Meanwhile", "Otherwise", "Granted"]),
+    ("Octopuses can open jars and solve simple mazes.", "crows have been seen bending wire into hooks to reach food.",
+     "Likewise", ["Instead", "As a result", "In other words", "Otherwise", "To that end"]),
+    ("The city's old water pipes lose a fifth of what they carry.", "one of every five gallons never reaches a faucet.",
+     "That is", ["However", "Likewise", "Instead", "Alternatively", "To that end"]),
     ("Tickets must be claimed before noon on Friday.", "the seats will be released to the public.",
-     "Otherwise", ["Similarly", "In other words", "For instance"]),
-    ("The crew spent the morning repairing the mast.",
-     "the cook was below deck salting the last of the fish.",
-     "Meanwhile", ["As a result", "In other words", "For example"]),
+     "Otherwise", ["Similarly", "In other words", "For instance", "To that end", "Granted"]),
+    ("The crew spent the morning repairing the mast.", "the cook was below deck salting the last of the fish.",
+     "Meanwhile", ["As a result", "In other words", "For example", "Otherwise", "To that end"]),
     ("The committee did not reject the proposal.", "it asked the authors to return with a clearer budget.",
-     "Rather", ["Likewise", "For example", "Meanwhile"]),
-    ("The startup hopes to double its sales next year.",
-     "it has hired six new sales representatives and opened an office in Denver.",
-     "To that end", ["However", "Likewise", "In other words"]),
+     "Rather", ["Likewise", "For example", "Meanwhile", "Otherwise", "Granted"]),
+    ("The startup hopes to double its sales next year.", "it has hired six new sales representatives and opened an office in Denver.",
+     "To that end", ["However", "Likewise", "In other words", "Otherwise", "Alternatively"]),
     ("The bridge is narrow, its surface is cracked, and it floods every spring.", "it needs to be replaced.",
-     "In short", ["Meanwhile", "For instance", "Instead"]),
-    ("Critics say the tax would burden small shops.",
-     "shops with fewer than ten employees would pay nothing under the bill's current wording.",
-     "In fact", ["Similarly", "Therefore", "For example"]),
-    ("The garden's tomatoes ripened three weeks early this year.",
-     "its peppers were ready for picking by mid-July rather than August.",
-     "Likewise", ["Instead", "In other words", "Otherwise"]),
+     "In short", ["Meanwhile", "For instance", "Instead", "Alternatively", "Likewise"]),
+    ("Critics say the tax would burden small shops.", "shops with fewer than ten employees would pay nothing under the bill's current wording.",
+     "In fact", ["Similarly", "Therefore", "For example", "Otherwise", "To that end"]),
+    ("The garden's tomatoes ripened three weeks early this year.", "its peppers were ready for picking by mid-July rather than August.",
+     "Likewise", ["Instead", "In other words", "Otherwise", "Alternatively", "To that end"]),
     ("The hikers could wait at the hut for the storm to pass.", "they could turn back and try again tomorrow.",
-     "Alternatively", ["Consequently", "In other words", "For example"]),
+     "Alternatively", ["Consequently", "In other words", "For example", "To that end"]),
     ("Only one seed in a thousand grows into a mature tree.", "almost every seed the tree drops is lost.",
-     "Put differently", ["However", "Instead", "Likewise"]),
+     "Put differently", ["However", "Instead", "Likewise", "Alternatively", "To that end"]),
+    ("The new line will not please everyone.", "it skips two villages that had stations a century ago. Still, it will cut the journey to the coast by half.",
+     "Granted", ["Therefore", "Instead", "Similarly", "Otherwise", "To that end"]),
+    ("The last bus leaves the square at ten o'clock.", "the theater ends every play by nine forty-five.",
+     "Accordingly", ["In other words", "Otherwise", "For example", "Alternatively", "Granted"]),
+    ("The bridge was built to last fifty years.", "it has now carried traffic for ninety.",
+     "However", ["Likewise", "In other words", "To that end", "Otherwise", "For example"]),
+    ("The village is hard to reach in winter.", "the only road is closed by snow for up to ten weeks.",
+     "Indeed", ["However", "Instead", "Otherwise", "Alternatively", "To that end"]),
 ]
 
 
@@ -3961,8 +3929,8 @@ def trans_nuanced(rng, difficulty):
     before, after, word, wrong = rng.choice(_TRANS_NUANCED)
     link = _TRANS_SIGNALS[word]
     correct = (word, f"Correct. The second idea is {link}, which '{word}' signals.")
-    ds = [(w, f"'{w}' signals {_TRANS_SIGNALS[w]}, but the second idea is {link}.") for w in wrong]
-    return build(rng, fill(f"{before} ___, {after}", rng.choice(_TRANS_STEMS[1:])), correct, ds,
+    pool = [(w, f"'{w}' signals {_TRANS_SIGNALS[w]}, but the second idea is {link}.") for w in wrong]
+    return build(rng, fill(f"{before} ___, {after}", rng.choice(_TRANS_STEMS[1:])), correct, [], pool=pool,
                  subskill="logical_transitions", qtype="multiple_choice",
                  explanation=(f"Ask what the second idea does to the first. Here it is {link}, so only "
                               f"'{word}' fits."),
