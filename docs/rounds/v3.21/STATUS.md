@@ -67,7 +67,7 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/physics` | AP Physics 1 | working: 236 reviews logged, 43 topics listed |
 | `v321/chem` | AP Chemistry | working: 0 reviews logged, 91 topics listed |
 | `v321/bio` | AP Biology | working: 282 reviews logged, 113 topics listed |
-| `v321/apes` | AP Environmental Science | working: 386 reviews logged, 102 topics listed |
+| `v321/apes` | AP Environmental Science | finished and merged; its new questions wait for a blind reader |
 | `v321/csp` | AP Computer Science Principles | finished and merged; 159 pieces wait for a blind reader |
 | `v321/macro` | AP Macroeconomics | working: 275 reviews logged, 131 topics listed |
 | `v321/micro` | AP Microeconomics | working: 0 reviews logged, 131 topics listed |
@@ -89,4 +89,4 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/actsci` | ACT Science | working: 86 reviews logged, 26 topics listed |
 | `v321/acteng` | ACT English and Reading | working: 47 reviews logged, 66 topics listed |
 | `v321/blind-eng` | blind reader: Language, PSAT pairs | finished and merged |
-| `v321/blind-lit` | blind reader: Literature | working |
+| `v321/blind-lit` | blind reader: Literature | finished and merged, 630 of 630 |
