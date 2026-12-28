@@ -34,6 +34,10 @@ const _apExams = [
   'aplit',
 ];
 
+/// The courses whose exam has five answer choices (FIVE_CHOICES in
+/// tools/content_gen/ap_exams.py); the others have four.
+const _fiveChoices = {'aphug', 'apmacro', 'apmicro'};
+
 void main() {
   group('AP score scale', () {
     const scoring = ExamScoring(ScoringSpec(scale: ScoreScale.ap5));
@@ -91,13 +95,15 @@ void main() {
         expect(plan.adaptive.enabled, isFalse);
       });
 
-      test('every lesson has four-choice questions and a mini-lesson', () {
+      test('every lesson has questions with all their choices, and a '
+          'mini-lesson', () {
+        final choices = _fiveChoices.contains(id) ? 5 : 4;
         for (final lesson in bundle.lessons) {
           final qs = bundle.questionsFor(lesson);
           expect(qs.length, greaterThanOrEqualTo(8), reason: lesson.id);
           expect(lesson.teachingCard.screens.length, greaterThanOrEqualTo(2));
           for (final q in qs) {
-            expect(q.choices, hasLength(4), reason: q.id);
+            expect(q.choices, hasLength(choices), reason: q.id);
             expect(q.correct, isNotNull, reason: q.id);
           }
         }
@@ -296,6 +302,35 @@ void main() {
         expect(essay.every((q) => q.stimulus != null), isTrue);
       }
       expect(module.map((q) => q.passageSetId).toSet(), hasLength(5));
+      int of(String genre) => [
+        for (var i = 0; i < 50; i += 10)
+          if (module[i].tags.contains('genre:$genre')) i,
+      ].length;
+      expect(of('narrative'), inInclusiveRange(1, 2));
+      expect(of('argument'), inInclusiveRange(1, 2));
+      expect(of('informative'), inInclusiveRange(2, 3));
+    }
+  });
+
+  test('the ACT Reading section is one passage set of each genre', () {
+    final bundle = realBundle('act');
+    for (final seed in [1, 2, 3]) {
+      final module = TestAssembler(
+        bundle.questions,
+        bundle.exam.timedTest,
+        Random(seed),
+      ).buildModule(2);
+      expect(module, hasLength(36));
+      for (final (i, genre) in [
+        'literary',
+        'social',
+        'humanities',
+        'natural',
+      ].indexed) {
+        final set = module.sublist(i * 9, i * 9 + 9);
+        expect(set.map((q) => q.passageSetId).toSet(), hasLength(1));
+        expect(set.every((q) => q.tags.contains('genre:$genre')), isTrue);
+      }
     }
   });
 
@@ -342,11 +377,11 @@ void main() {
       'questions and keep every unit near its share', () {
     // How many of each kind, in the order they are shown.
     const counts = {
-      'apbio': [27, 6],
+      'apbio': [20, 6],
       'apchem': [20, 8],
-      'appsych': [24],
+      'appsych': [15],
       'apgov': [18],
-      'aphug': [18],
+      'aphug': [12],
       'apphysics1': [14, 6],
       'apmicro': [18],
       'apmacro': [18],

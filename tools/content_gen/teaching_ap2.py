@@ -18,7 +18,7 @@ TEACHING_AP2 = {
         "Which summary numbers to use depends on the shape.",
         ["Shape: symmetric, skewed right (long tail to the right), skewed left, uniform, bimodal.",
          "Skew pulls the mean toward the tail; the median resists it.",
-         "IQR = Q3 − Q1. A value is an outlier if it is more than 1.5 × IQR beyond a quartile.",
+         "IQR = Q3 − Q1. A value is an outlier if it is more than 1.5 × IQR beyond a quartile. Another common rule: more than 2 standard deviations from the mean.",
          "Skewed data or outliers: use the median and IQR. Symmetric data: the mean and standard deviation."],
         "Five-number summary 12, 20, 26, 32, 50: IQR = 12, so the upper fence is 32 + 18 = 50 and the lower fence is 20 − 18 = 2. "
         "No value is an outlier.",
@@ -28,7 +28,7 @@ TEACHING_AP2 = {
           "add the heights from the left until you reach the middle value.",
           "Dot plot: each dot is one value. Count dots in order to find the median and the quartiles.",
           "Box plot: the box runs from Q1 to Q3 with a line at the median, and the whiskers reach the smallest and largest "
-          "values. Each of its four parts holds about 25% of the values, however long it is."])),
+          "values that are not outliers. Outliers are marked one by one. Each of its four parts holds about 25% of the values, however long it is."])),
     "stat_standardizing": card(
         "z-Scores, Percentiles & Transformations",
         "A z-score says how many standard deviations a value lies from the mean, which lets you compare values from "
@@ -87,7 +87,7 @@ TEACHING_AP2 = {
         ["Check: two outcomes, independent trials, fixed number n, same probability p.",
          "P(X = k) = C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ.",
          "Mean = np; standard deviation = √(np(1 − p)).",
-         "The shape is close to normal when np and n(1 − p) are both at least 10."],
+         "In context: over many sets of n trials the count averages np, and it typically misses np by about one standard deviation."],
         "Four free throws at p = 0.5: P(exactly 2) = C(4, 2)(0.5)²(0.5)² = 6 × 0.0625 = 0.375."),
     "stat_sampling_dist": card(
         "Sampling Distributions",

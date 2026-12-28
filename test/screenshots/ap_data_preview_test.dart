@@ -55,7 +55,7 @@ const _ids = {
   },
   'appsych': {
     'practice_schedules': 'appsych-psy-psy-memory-medium-d0004',
-    'signal_detection': 'appsych-psy-psy-perception-medium-d0001',
+    'threshold_curve': 'appsych-psy-psy-brain-medium-d0003',
     'hypnogram': 'appsych-psy-psy-brain-medium-d0001',
     'action_potential': 'appsych-psy-psy-neurons-medium-d0001',
     'normal_scores': 'appsych-psy-psy-intelligence-medium-d0001',
@@ -71,9 +71,9 @@ const _ids = {
   },
   'aphug': {
     'diffusion_table': 'aphug-hug-hug-culture-medium-d0001',
-    'scale_and_density': 'aphug-hug-hug-thinking-medium-d0001',
+    'scale_and_density': 'aphug-hug-hug-population-medium-d0001',
     'bid_rent': 'aphug-hug-hug-agriculture-medium-d0001',
-    'age_structure': 'aphug-hug-hug-population-medium-d0007',
+    'age_structure': 'aphug-hug-hug-population-medium-d0011',
     'development_table': 'aphug-hug-hug-development-medium-d0001',
   },
   'apphysics1': {

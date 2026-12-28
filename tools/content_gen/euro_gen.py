@@ -12,6 +12,7 @@ in wrong_euro.
 from __future__ import annotations
 
 from .ap_core import Item, passage, text
+from .notes_euro import NOTES, note  # noqa: F401  (NOTES is read by review_units)
 from .teaching_ap import card
 from .wrong_euro import WRONG
 
@@ -87,16 +88,17 @@ def _topic(skill, unit, title, intro, block):
     assert len(rows) >= 8, skill
     TOPICS[skill] = (unit, title, rows)
     TITLES[skill] = title
-    note = lambda e: f"{_cap(e[0])}{f' ({e[1]})' if e[1] else ''}: {e[2]}"
+    brief = lambda e: f"{_cap(e[0])}{_when(e)}: {e[2]}"
     first = rows[0]
-    CARDS[skill] = card(title, intro, [note(e) for e in rows[:4]],
+    CARDS[skill] = card(title, intro, [brief(e) for e in rows[:4]],
                         f"Cause and effect: {first[3].rstrip('.')} → {first[0]} → {first[4].rstrip('.')}.",
                         ("More developments to know", "Place each in time and connect it to what came before and after.",
-                         [note(e) for e in rows[4:8]]))
+                         [brief(e) for e in rows[4:8]]))
 
 
 def _when(e):
-    return f" ({e[1]})" if e[1] else ""
+    """The year in brackets, unless the name already gives it ("the revolutions of 1848")."""
+    return f" ({e[1]})" if e[1] and str(e[1]) not in e[0] else ""
 
 
 def _names(rng, skill, entry, near):
@@ -116,17 +118,29 @@ def _names(rng, skill, entry, near):
     return names[:4]
 
 
-# Why an authored wrong answer is wrong, by kind (see wrong_answers).
-_NOT = {"d": "That changes a key fact: compare it with the description in the explanation.",
-        "c": "That is not what brought it about.",
-        "e": "That is not what followed from it."}
-
-
 def _wrong(rng, entry, kind):
-    """The three wrong answers written for this development, in random order."""
+    """The three wrong answers written for this development, in random order, each with its own note."""
     opts = list(WRONG[entry[0]][kind])
     rng.shuffle(opts)
-    return [(w, _NOT[kind]) for w in opts]
+    return [(w, note(entry[0], kind, w)) for w in opts]
+
+
+def _about(name):
+    """What a development was, as the note on its name offered as a wrong answer."""
+    e = next(e for _, _, es in TOPICS.values() for e in es if e[0] == name)
+    return f"{_cap(name)}{_when(e)}: {e[2]}"
+
+
+def _apart(e, right, first):
+    """How far a dated development lies from the one asked for."""
+    n = abs(e[1] - right[1])
+    return f"{_cap(e[0])} came in {e[1]}, {n} year{'s' if n != 1 else ''} {'later' if first else 'earlier'} than {right[0]}."
+
+
+def _misplaced(order):
+    """The first pair of neighbors that a wrong sequence has the wrong way round."""
+    a, b = next((a, b) for a, b in zip(order, order[1:]) if a[1] > b[1])
+    return f"{_cap(b[0])} ({b[1]}) came before {a[0]} ({a[1]})."
 
 
 def _make(skill):
@@ -141,7 +155,7 @@ def _make(skill):
                         sub="identification", tags=tags + ["identification"], why=f"{_cap(e[0])}{_when(e)}: {e[2]}")
         wrong = _names(rng, skill, e, near=(d != "easy"))
         return text(rng, f"{e[2]} Which development does this describe?", _cap(e[0]),
-                    [(_cap(w), "That is a different development of the same era.") for w in wrong],
+                    [(_cap(w), _about(w)) for w in wrong],
                     sub="identification", tags=tags + ["identification"], why=f"The description fits {e[0]}{_when(e)}.")
 
     def eu_effect(rng, d):
@@ -175,16 +189,16 @@ def _make(skill):
         if d == "hard":
             order = lambda es: " → ".join(_cap(e[0]) for e in es)
             a, b, c = picks
-            wrong = [order(x) for x in ([b, a, c], [a, c, b], [c, b, a], [b, c, a], [c, a, b])]
+            wrong = [(order(x), _misplaced(x)) for x in ([b, a, c], [a, c, b], [c, b, a], [b, c, a], [c, a, b])]
             rng.shuffle(wrong)
             return text(rng, "Which sequence places these developments in the correct chronological order, from earliest "
-                             "to latest?", order(picks), [(w, "Check which development came first.") for w in wrong[:4]],
+                             "to latest?", order(picks), wrong[:4],
                         sub="chronology", tags=tags + ["chronology"], why=f"In order: {listing}.")
         right = picks[0] if first else picks[-1]
         shown = sorted(picks, key=lambda e: e[0])
         return text(rng, f"Which of these developments occurred {'earliest' if first else 'latest'}? "
                          + "; ".join(_cap(e[0]) for e in shown) + ".", _cap(right[0]),
-                    [(_cap(e[0]), "Place each development in sequence.") for e in picks if e is not right],
+                    [(_cap(e[0]), _apart(e, right, first)) for e in picks if e is not right],
                     sub="chronology", tags=tags + ["chronology"], why=f"In order: {listing}.")
 
     for fn in (eu_identify, eu_effect, eu_cause, eu_chronology):
@@ -431,7 +445,7 @@ SOURCES = dict([
          "Louis XIV is supposed to have said that he was the state, and historians once took him at his word. The "
          "record of his government suggests something more modest. France had no single law code, no uniform "
          "taxes and no police worth the name. Royal orders were carried out by officials who had bought their "
-         "posts and could not be dismissed, and in the provinces the king's intendants got results chiefly by "
+         "posts and could hand them on like property, and in the provinces the king's intendants got results chiefly by "
          "bargaining with the nobles and town councils whose cooperation they needed. Versailles was not a cage "
          "for the aristocracy so much as a marketplace where pensions, commands and church livings were traded "
          "for loyalty. Louis ruled with his elites far more than he ruled over them.",
@@ -441,12 +455,12 @@ SOURCES = dict([
            ("It was run by an elected assembly of nobles and townsmen", "No elected assembly is mentioned."),
            ("It collapsed because the nobles refused to attend court", "The passage has nobles seeking favors at court.")],
           "The final sentence states the thesis: Louis ruled with his elites."),
-         ("The author's description of offices that were bought and could not be taken away refers to the practice known as",
+         ("The author's description of posts that were bought and handed on like property refers to the practice known as",
           "venality of office",
           [("mercantilism", "That is a policy about trade and bullion."),
            ("enlightened absolutism", "That names reforming monarchs of the next century."),
            ("the intendant system", "Intendants were appointed and could be recalled by the crown.")],
-          "The sale of offices, or venality, created officials the king could not easily remove."),
+          "The sale of offices, or venality, raised money for the crown and made a public post a kind of private property."),
          ("Which fact would most weaken the author's argument?",
           "Provincial nobles who opposed royal tax edicts were routinely overruled and ignored",
           [("Nobles at Versailles competed for the honor of handing the king his shirt as he dressed", "That fits a court where favor was traded for loyalty."),
@@ -572,7 +586,7 @@ SOURCES = dict([
           [("It was so severe that Germany was left permanently unable to recover or to threaten its neighbors", "The author calls Germany the strongest economy on the continent."),
            ("It was fair, and Germans accepted it without complaint", "The author says Germany was left humiliated."),
            ("It failed because Germany paid every mark of reparations", "The passage says only a fraction was paid.")],
-          "The author rejects the 'too harsh' view and names the combination of humiliation and strength."),
+          "The author denies that the treaty was simply too harsh and names the combination of humiliation and strength."),
          ("The treaty the author compares with Versailles in the second sentence is",
           "the Treaty of Brest-Litovsk",
           [("the Treaty of Saint-Germain-en-Laye", "That was the Allies' 1919 peace with Austria, not a German treaty."),
@@ -633,7 +647,7 @@ SOURCES = dict([
            ("the Warsaw Pact", "That was the Soviet bloc's military alliance."),
            ("Comecon", "That was the Soviet bloc's economic organization.")],
           "The Schuman Plan of 1950 led to the Coal and Steel Community of six states."),
-         ("Which later development best illustrates the 'limit' mentioned in the final sentence?",
+         ("Which later development best illustrates the \"limit\" mentioned in the final sentence?",
           "Voters in several member states rejected treaties that deepened the union",
           [("Spain, Portugal and Greece all applied to join the Community after their dictatorships fell", "New members joining shows its attraction."),
            ("Members removed passport checks at shared borders", "That is an example of deeper integration."),

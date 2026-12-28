@@ -76,18 +76,19 @@ def table_rows() -> dict:
                 "term": term, "definition": meaning, "situations": [one, two], "group": group,
                 "wrong definitions": list(concept_gen.WRONG.get(short, {}).get(term, ())),
                 "near-miss situations": list(concept_gen.NEAR.get(short, {}).get(term, ()))})
-    def event(skill, row, wrong):
+    def event(skill, row, wrong, notes=None):
         name, year, what, cause, effect, group = row[:6]
         out[f"fact:{skill}/{slug(name)}"] = (skill, name, {
             "development": name, "year": year, "description": what, "cause": cause, "effect": effect, "group": group,
-            "wrong": {k: list(v) for k, v in wrong.get(name, {}).items()}})
+            "wrong": {k: list(v) for k, v in wrong.get(name, {}).items()},
+            **({"notes on the wrong": {k: list(v) for k, v in notes[name].items()}} if notes else {})})
     for skill, _period, _title, entries in apush_gen.topics():
         for row in entries:
-            event(skill, row, apush_gen.WRONG)
+            event(skill, row, apush_gen.WRONG, {row[0]: apush_gen.NOTES[apush_gen.slug(row[0])]})
     for mod in (world_gen, euro_gen):
         for skill, (_unit, _title, rows) in mod.TOPICS.items():
             for row in rows:
-                event(skill, row, mod.WRONG)
+                event(skill, row, mod.WRONG, getattr(mod, "NOTES", None))
     return out
 
 

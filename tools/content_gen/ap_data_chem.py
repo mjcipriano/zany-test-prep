@@ -15,8 +15,19 @@ from .ap_data import ask, both_ways, course
 SUBS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 
 
+def two_by_two(verdicts, reasons, note_v, note_r):
+    """Two verdicts with two reasons, the right one of each first. ``note_v`` says why the other verdict is
+    wrong, ``note_r`` why the other reason is."""
+    v0, r0 = verdicts[0], reasons[0]
+    return both_ways(verdicts, reasons, v0, r0, lambda v, r: " ".join(n for n, bad in ((note_v, v != v0), (note_r, r != r0)) if bad))
+
+
 def _ask(rng, prompt, right, wrong, why, stim, **kw):
     return ask(rng, prompt, right, wrong, why, stim, tags=["chemistry"], **kw)
+
+
+def _raise(error):
+    raise error
 
 
 def gas_samples(rng, d):
@@ -71,19 +82,20 @@ def speed_curves(rng, d):
     lines = [F.fn(n, f(v), 0, 1800, n=48, **s) for (n, v), s in zip(sorted([(lab[0], va), (lab[1], vb)]), ({}, {"style": "dashed"}))]
     stim = F.stimulus(F.graph(cap, "Speed (m/s)", "Number of particles", (0, 1800, 300), F.axis(0, 110, ticks=[(0, "0")]), lines=lines, legend=True))
     if d == "easy":
-        right, wrong = both_ways([lab[1], lab[0]], ["its particles have the higher average speed", "its peak is taller"], lab[1], "its particles have the higher average speed", lambda v, r: "Temperature sets the average kinetic energy. Look at where the curve sits along the axis, not at its height.")
+        right, wrong = two_by_two([lab[1], lab[0]], ["its particles have the higher average speed", "its peak is taller"], f"{lab[0]} sits at lower speeds, so that sample is cooler.", "The height of the peak only shows how many particles share the most common speed. Look at where the curve sits along the axis.")
         return _ask(rng, "Both curves are for equal amounts of the same gas. Which one is for the hotter sample?", right, wrong, f"{lab[1]} is shifted toward higher speeds. Its peak is lower only because the same number of particles is spread over a wider range.", stim)
     if d == "medium":
-        right = f"{lab[0]} is {g1}, because heavier particles are slower on average"
-        return _ask(rng, "The two samples are at the same temperature and hold equal numbers of particles. Which statement is correct?", right, [
-            (f"{lab[1]} is {g1}, because heavier particles have more kinetic energy", "At the same temperature the average kinetic energies are equal."),
-            (f"{lab[0]} is {g2}, because lighter particles have less kinetic energy", "At the same temperature the average kinetic energies are equal."),
-            (f"{lab[1]} is {g1}, because its peak is lower and there are fewer particles", "The samples hold equal numbers of particles.")],
+        ask1 = rng.random() < 0.5                              # name the curve of the heavier gas, or of the lighter one
+        gas, mine, other = (g1, lab[0], lab[1]) if ask1 else (g2, lab[1], lab[0])
+        kind, pace, more = ("heavier", "slower", "more") if ask1 else ("lighter", "faster", "less")
+        right, wrong = two_by_two([f"{mine} is {gas}", f"{other} is {gas}"], [f"{kind} particles are {pace} on average", f"{kind} particles have {more} kinetic energy"],
+                                  f"{other} has its peak at the {'higher' if ask1 else 'lower'} speed, so it belongs to the {'lighter' if ask1 else 'heavier'} gas.", "At the same temperature the average kinetic energies are equal.")
+        return _ask(rng, "The two samples are at the same temperature and hold equal numbers of particles. Which statement is correct?", right, wrong,
                     f"Average kinetic energy depends only on temperature, so the particles with more mass have the lower speeds. {g1} ({m1} g/mol) is heavier than {g2} ({m2} g/mol).", stim)
     if two_t:
-        right, wrong = both_ways([lab[1], lab[0]], ["more of its molecules are beyond the energy a reaction needs", "its molecules all have the same energy"], lab[1], "more of its molecules are beyond the energy a reaction needs", lambda v, r: "Only molecules in the far right tail have enough energy to react. Compare the tails.")
+        right, wrong = two_by_two([lab[1], lab[0]], ["more of its molecules are beyond the energy a reaction needs", "more of its molecules share the most common speed"], f"Only molecules in the far right tail have enough energy to react, and the tail of {lab[0]} is the smaller one.", "Molecules at the most common speed have too little energy to react here. The far right tail decides.")
         return _ask(rng, "A reaction of this gas has a high activation energy. In which sample is it faster?", right, wrong, f"The tail of {lab[1]} at high speeds holds far more molecules, and only fast molecules can get over the energy barrier.", stim)
-    right, wrong = both_ways(["The average kinetic energies are equal", "The average kinetic energies differ"], ["the samples are at the same temperature", "the curves peak at different speeds"], "The average kinetic energies are equal", "the samples are at the same temperature", lambda v, r: "Kinetic energy depends on mass as well as speed. Which single property fixes its average?")
+    right, wrong = two_by_two(["The average kinetic energies are equal", "The average kinetic energies differ"], ["the samples are at the same temperature", "the curves peak at different speeds"], "Temperature alone fixes the average kinetic energy, and both samples are at 300 K.", "Speed is only half of the story: kinetic energy depends on mass as well.")
     return _ask(rng, "How do the average kinetic energies of the particles in the two samples compare?", right, wrong, "Average kinetic energy depends on temperature alone. The lighter particles make up for their smaller mass with higher speed.", stim)
 
 
@@ -110,7 +122,7 @@ def mass_spectra(rng, d):
     x = rng.choice([v for v in (10, 20, 30, 40, 60, 70, 80, 90)])
     avg = (ms[0] * x + ms[1] * (100 - x)) / 100
     stim = table("Isotopes of element X", ["", "Mass (amu)"], [["Lighter isotope", ms[0]], ["Heavier isotope", ms[1]], ["Average atomic mass", dec(avg, 1)]])
-    return _ask(rng, "Element X has only these two isotopes. What percent of its atoms are the lighter isotope?", f"{x}%", [(f"{100 - x}%", "That is the heavier isotope."), ("50%", "The average would then lie midway between the two masses."), (f"{x + 5}%", "Check the algebra."), (f"{x - 5}%", "Check the algebra."), (f"{dec((avg - ms[0]) * 10, 0)}%", "Divide the distance from the average by the gap between the masses.")],
+    return _ask(rng, "Element X has only these two isotopes. What percent of its atoms are the lighter isotope?", f"{x}%", [(f"{100 - x}%", "That is the heavier isotope."), ("50%", "The average would then lie midway between the two masses."), (f"{x + 5}%", f"The average would then be {dec((ms[0] * (x + 5) + ms[1] * (95 - x)) / 100, 2)} amu."), (f"{x - 5}%", f"The average would then be {dec((ms[0] * (x - 5) + ms[1] * (105 - x)) / 100, 2)} amu."), (f"{dec((avg - ms[0]) * 10, 0)}%", "Divide the distance from the average by the gap between the masses.")],
                 f"Let x be the fraction of the lighter isotope: {ms[0]}x + {ms[1]}(1 − x) = {dec(avg, 1)}, so x = {x / 100:.2f}. The average lies nearer the more common isotope.", stim, rank=False)
 
 
@@ -136,7 +148,7 @@ def photoelectron(rng, d):
         return _ask(rng, "Which element gives this spectrum?", _EL[z], [(_EL[q], f"It has {q} electrons; the peaks here add up to {z}.") for q in near], f"The peaks hold {' + '.join(str(n) for _, n in peaks)} = {z} electrons in a neutral atom, which is {_EL[z]}.", stim)
     if z + 1 not in _EL or z in (10, 18):
         raise Degenerate
-    right, wrong = both_ways(["It would be at a higher energy", "It would be at a lower energy"], ["the nucleus has one more proton", "the atom has one more electron"], "It would be at a higher energy", "the nucleus has one more proton", lambda v, r: "Binding energy measures how strongly the nucleus holds an electron.") if rng.random() < 0.5 else (None, None)
+    right, wrong = two_by_two(["It would be at a higher energy", "It would be at a lower energy"], ["the nucleus has one more proton", "the atom has one more electron"], "One more proton holds the 1s electrons more tightly, so more energy is needed to remove one.", "The added electron goes into an outer sublevel and hardly affects the 1s electrons.") if rng.random() < 0.5 else (None, None)
     if right:
         return _ask(rng, "How would peak 1 differ in the spectrum of the next element in the periodic table?", right, wrong, "Each added proton pulls the 1s electrons more strongly, so more energy is needed to remove them.", stim)
     val = peaks[-1]
@@ -187,7 +199,10 @@ def titrations(rng, d):
         return _ask(rng, "What was the original concentration of the acid?", f(ca), [(f(cb), "The volumes of acid and base are not equal.") if abs(ca - cb) > 1e-9 else (f(cb * 2), "Check the moles of base."), (f(cb * va / veq), "Divide the moles of base by the volume of the acid."), (f(ca / 2), "Use the volume at the equivalence point, not halfway to it."), (f(ca * 2), "The acid gives up one proton, so the moles are equal."), (f(cb * veq / (va + veq)), "The question asks for the acid before any base was added.")],
                     f"At the equivalence point moles of base equal moles of acid: ({cb:.2f} M)({veq:.0f} mL) ÷ {va:.0f} mL = {f(ca)}.", stim, rank=False)
     a, b = "the pH is above 7 at the equivalence point", "the pH is 7 at the equivalence point"
-    right, wrong = both_ways(["The acid is weak", "The acid is strong"], [a, b], "The acid is weak" if weak else "The acid is strong", a if weak else b, lambda v, r: "Read the pH in the middle of the steep rise, and ask what ions are in solution there.")
+    verdicts, reasons = ["The acid is weak", "The acid is strong"], [a, b]
+    if not weak:
+        verdicts, reasons = verdicts[::-1], reasons[::-1]
+    right, wrong = two_by_two(verdicts, reasons, "The conjugate base of a weak acid makes the solution basic at the equivalence point; that of a strong acid does not.", f"In the middle of the steep rise the pH is about {dec(peq, 1)}.")
     return _ask(rng, "What does the curve show about the acid?", right, wrong, (f"At {veq:.0f} mL only the salt remains, and the pH is about {dec(peq, 1)}. The conjugate base of a weak acid reacts with water to make OH⁻." if weak else "At the equivalence point the pH is 7: neither ion of the salt reacts with water, so the acid was strong. The steep rise also begins from a very low pH."), stim)
 
 
@@ -220,7 +235,11 @@ def energy_profiles(rng, d):
     if rng.random() < 0.5:
         return _ask(rng, "By how much does the catalyst lower the activation energy of the reverse reaction?", u(cut), [(u(ea_r - cut), "That is the reverse activation energy with the catalyst."), (u(ea_r), "That is the reverse activation energy without it."), (u(cut * 2), "The catalyst lowers one peak, and by the same amount in both directions."), (u(ea_f - cut), "That is the forward activation energy with the catalyst."), ("0 kJ/mol", "The peak is lower for the reverse reaction as well.")],
                     f"The peak drops from {top} to {top - cut} kJ/mol. Both directions pass over the same peak, so both barriers fall by {cut}.", stim, rank=False)
-    right, wrong = both_ways(["K stays the same", "K becomes larger"], ["the catalyst does not change ΔH or ΔS", "the catalyst speeds up only the forward reaction"], "K stays the same", "the catalyst does not change ΔH or ΔS", lambda v, r: "Compare the two ends of the curves, which set K, with the peak, which sets the rate.")
+    if rng.random() < 0.5:
+        right, wrong = two_by_two(["ΔH stays the same", f"ΔH becomes {'smaller' if dh > 0 else 'larger'} in size"], ["both ends of the curve are where they were", "the peak of the curve is lower"], f"ΔH is products minus reactants, {p} − {r} = {f(dh)} on both curves.",
+                                  "The height of the peak sets the activation energy, not ΔH.")
+        return _ask(rng, "What effect does the catalyst have on ΔH for the reaction?", right, wrong, f"ΔH is the energy of the products minus that of the reactants, {f(dh)}, with or without the catalyst. Only the activation energy changes.", stim)
+    right, wrong = two_by_two(["K stays the same", "K becomes larger"], ["the catalyst does not change ΔH or ΔS", "the catalyst speeds up only the forward reaction"], "The two ends of the curves are the same, and they set K.", "Both directions pass over the same, lower peak, so both are faster.")
     return _ask(rng, "What effect does the catalyst have on the equilibrium constant, K, at the same temperature?", right, wrong, "The reactants and products are at the same energies on both curves. A catalyst speeds the forward and reverse reactions equally; equilibrium is reached sooner but is not moved.", stim)
 
 
@@ -249,7 +268,10 @@ def decay_curves(rng, d):
     names = ["Zero order", "First order", "Second order"]
     why = ["[A] falls by equal amounts in equal times", "ln [A] falls by equal amounts in equal times", "1/[A] rises by equal amounts in equal times"]
     rights = [f"{a}, because {b}" for a, b in zip(names, why)]
-    return _ask(rng, "What is the order of the reaction in A?", rights[order], [(o, "Go down that column and compare the change from row to row. It is not constant.") for i, o in enumerate(rights) if i != order] + [("It has no order, because [A] never becomes zero", "Order describes how the rate depends on concentration.")],
+    column = [[round(v, 3) for v in vals], [round(math.log(v), 2) for v in vals], [round(1 / v, 2) for v in vals]]
+    uneven = lambda c: f"That column changes by {dec(abs(c[1] - c[0]), 3)} in the first 10 s and by {dec(abs(c[2] - c[1]), 3)} in the next, which is not the same."
+    return _ask(rng, "What is the order of the reaction in A?", rights[order], [(o, uneven(column[i])) for i, o in enumerate(rights) if i != order] + [("Second order, because the rate falls as [A] falls", "The rate falls with [A] in first and second order alike. The straight-line plot tells them apart.") if order == 1 else
+                                            ("First order, because [A] falls as time passes", "[A] falls in a reaction of any order. In first order it is ln [A] that falls evenly.")],
                 f"The column that changes by the same amount in every 10 s gives the straight-line plot: {why[order]}.", stim)
 
 
@@ -264,7 +286,7 @@ def heating_curves(rng, d):
     q[5] = q[4] + 2
     temps = [lo, mp, mp, bp, bp, hi]
     stim = F.stimulus(F.graph("Heating one mole of a substance", "Heat added (kJ)", "Temperature (°C)", (0, 40, 5), (-80, 140, 20), lines=[F.line("", list(zip(q, temps)), label_at="none")],
-                              alt="The temperature rises from " + ", then ".join([f"{lo}°C to {mp}°C between {q[0]} and {q[1]} kJ", f"stays at {mp}°C until {q[2]} kJ", f"rises to {bp}°C at {q[3]} kJ", f"stays at {bp}°C until {q[4]} kJ", f"rises to {hi}°C at {q[5]} kJ"]) + "."))
+                              alt="The temperature rises from " + ", then ".join([f"{lo}°C to {mp}°C between {q[0]} and {q[1]} kJ", f"stays at {mp}°C until {q[2]} kJ", f"rises to {bp}°C at {q[3]} kJ", f"stays at {bp}°C until {q[4]} kJ", f"rises to {hi}°C at {q[5]} kJ"]).replace("-", "−") + "."))
     if d == "easy":
         what, val, other = rng.choice([("melting point", mp, bp), ("boiling point", bp, mp)])
         g = lambda v: f"{v}°C".replace("-", "−")
@@ -273,10 +295,19 @@ def heating_curves(rng, d):
         what, val, other = rng.choice([("enthalpy of fusion", fus, vap), ("enthalpy of vaporization", vap, fus)])
         k = lambda v: f"{v} kJ/mol"
         return _ask(rng, f"What is the {what} of the substance?", k(val), [(k(other), "That is the other change of state."), (k(liq), "That is the heat that warms the liquid."), (k(q[2] if val == fus else q[4]), "That is all of the heat added so far; subtract the heat at the start of the flat part."), (k(fus + vap), "Take one flat part, not both.")], f"The {'lower' if val == fus and what.endswith('fusion') else 'upper'} flat part runs from {q[1] if what.endswith('fusion') else q[3]} to {q[2] if what.endswith('fusion') else q[4]} kJ, and the sample is one mole: {k(val)}.", stim, rank=False)
+    if rng.random() < 0.6:
+        k = lambda v: f"{v} kJ"
+        if rng.random() < 0.5:
+            return _ask(rng, f"How much heat does it take to turn one mole of the solid at {mp}°C into gas at {bp}°C?".replace("-", "−"), k(fus + liq + vap),
+                        [(k(q[4]), f"That includes the {q[1]} kJ that warmed the solid to its melting point."), (k(fus + vap), "The liquid also has to be warmed between the two changes of state."), (k(vap), "That is for boiling alone."),
+                         (k(liq + vap), "The solid has to melt first."), (k(q[5]), "That is all of the heat added in the experiment.")], f"From the start of the lower flat part to the end of the upper one: {q[4]} − {q[1]} = {fus + liq + vap} kJ. That is {fus} to melt it, {liq} to warm the liquid and {vap} to boil it.", stim, rank=False)
+        return _ask(rng, "Which takes more heat: melting the sample or warming the liquid from its melting point to its boiling point?", f"{'Warming the liquid' if liq > fus else 'Melting the sample'}, by {k(abs(liq - fus))}",
+                    [(f"{'Melting the sample' if liq > fus else 'Warming the liquid'}, by {k(abs(liq - fus))}", f"Melting takes {fus} kJ and warming the liquid takes {liq} kJ."), (f"Warming the liquid, by {k(q[3] - fus)}", f"Warming the liquid starts at {q[2]} kJ, not at 0, so it takes {liq} kJ."),
+                     (f"Melting the sample, by {k(q[1])}", f"The first {q[1]} kJ warmed the solid. Melting takes the {fus} kJ after that.")], f"The lower flat part is {q[2]} − {q[1]} = {fus} kJ long. The liquid is warmed from {q[2]} to {q[3]} kJ, which is {liq} kJ.", stim, rank=False) if liq != fus else _raise(Degenerate)
     if rng.random() < 0.5:
         return _ask(rng, "Why is the upper flat part so much longer than the lower one?", "Boiling must separate the particles almost completely; melting only loosens them", [("Boiling breaks the bonds inside the molecules; melting leaves them whole", "Neither change of state breaks the bonds inside molecules."), ("Boiling happens at a higher temperature, and hotter samples take in heat more slowly", "The length shows an amount of heat, not a time."), ("Boiling raises the kinetic energy of the particles; melting does not raise it", "The temperature is constant in both, so the average kinetic energy does not change.")],
                     f"Vaporizing takes {vap} kJ/mol and melting {fus}. In a liquid the particles still touch and attract one another; in a gas they are far apart.", stim)
-    right, wrong = both_ways(["The potential energy of the particles increases", "The kinetic energy of the particles increases"], ["the temperature is constant while heat is added", "the temperature rises while heat is added"], "The potential energy of the particles increases", "the temperature is constant while heat is added", lambda v, r: "Temperature measures average kinetic energy. Read what it does along the flat part.")
+    right, wrong = two_by_two(["The potential energy of the particles increases", "The kinetic energy of the particles increases"], ["the temperature is constant while heat is added", "the temperature rises while heat is added"], "Average kinetic energy goes with temperature, which does not change here.", "The line is flat, so the temperature is constant.")
     return _ask(rng, "What happens along a flat part of the curve?", right, wrong, "The heat goes into pulling particles apart against their attractions, which raises potential energy. The average kinetic energy, and so the temperature, stays the same.", stim)
 
 
@@ -302,8 +333,12 @@ def particle_boxes(rng, d):
             if xa and xb == 0 and xa < 1:
                 raise Degenerate
             lim, ex = (B, A) if xa else (A, B)
-            right, wrong = both_ways([A, B], [f"it runs out while some {ex} is left", f"it runs out while some {lim} is left"], lim, f"it runs out while some {ex} is left", lambda v, r: "Count the particles, then divide each count by its coefficient. The smaller result belongs to the limiting reactant.")
-            return _ask(rng, intro + "Which is the limiting reactant?", right, wrong, f"There are {na} {A} and {nb} {B}. The reaction can run {k} times, which uses {ra * k} {A} and {rb * k} {B}.", stim)
+            many = next(c for c in (na if lim == A else nb, nb if lim == A else na) if c != k)
+            coef = {A: ra, B: rb}
+            say = lambda x, n: f"{x}, because the reaction can run {n} times before the {x} is gone"
+            each = f"Each run uses {ra} {A} and {rb} {B}, so {na} {A} and {nb} {B} are enough for {k} runs and leave {xa or xb} {ex}."
+            return _ask(rng, intro + "Which is the limiting reactant?", say(lim, k), [(say(ex, k), f"After {k} runs some {ex} is left. It is the {lim} that is gone."), (say(lim, many), each), (say(ex, many), each)],
+                        f"There are {na} {A} and {nb} {B}. The reaction can run {k} times, which uses {ra * k} {A} and {rb * k} {B}. The {lim} runs out and {xa or xb} {ex} is left.", stim)
         left = f"{rp * k} {P} and {xa or xb} {A if xa else B}"
         wr = [(f"{rp * k} {P} only", "One reactant is in excess; some of it is left."), (f"{rp * k} {P} and {xa or xb} {B if xa else A}", "That is the limiting reactant, which is used up."), (f"{k} {P} and {xa or xb} {A if xa else B}", f"Each time the reaction runs it makes {rp} {P}."), (f"{na + nb} {P}", "Particles are not turned into product one for one.")]
         return _ask(rng, intro + "What will the box hold afterward?", left, wr, f"With {na} {A} and {nb} {B} the reaction runs {k} times: it makes {rp * k} {P} and leaves {xa or xb} {A if xa else B}.", stim)
@@ -316,7 +351,10 @@ def particle_boxes(rng, d):
         raise Degenerate
     stim = F.stimulus(F.particles([("A mixture at one moment", {"X": na, "Y": nb})], seed=rng.randrange(1000)))
     fwd = Q < K
-    right, wrong = both_ways(["More Y will form", "More X will form"], ["Q is less than K", "Q is greater than K"], "More Y will form" if fwd else "More X will form", "Q is less than K" if fwd else "Q is greater than K", lambda v, r: "Count the particles and work out Q = [Y]/[X], then compare it with K.")
+    verdicts, reasons = ["More Y will form", "More X will form"], ["Q is less than K", "Q is greater than K"]
+    if not fwd:
+        verdicts, reasons = verdicts[::-1], reasons[::-1]
+    right, wrong = two_by_two(verdicts, reasons, f"When Q is {'less' if fwd else 'greater'} than K, the reaction makes more {'product, Y' if fwd else 'reactant, X'}, until Q equals K.", f"Q = [Y]/[X] = {nb} ÷ {na} = {dec(Q)}, and K is {K}.")
     return _ask(rng, f"For the reaction X ⇌ Y, K = {K} at this temperature. The box shows the mixture at one moment. What will happen next?", right, wrong, f"Q = {nb} ÷ {na} = {dec(Q)}, which is {'less' if fwd else 'greater'} than {K}, so the reaction runs {'forward' if fwd else 'in reverse'}.", stim)
 
 
@@ -335,7 +373,7 @@ def weak_bases(rng, d):
     if d == "easy":
         q, k = rng.choice([("strongest base", min(range(4), key=lambda j: bases[j][1])), ("strongest conjugate acid", max(range(4), key=lambda j: bases[j][1]))])
         opts = [b[0] for b in bases]
-        return _ask(rng, "Which is the strongest of these bases?" if q == "strongest base" else "Which of these bases has the strongest conjugate acid?", opts[k], [(o, "The larger the Kb, the stronger the base, and the weaker its conjugate acid.") for o in opts if o != opts[k]],
+        return _ask(rng, "Which is the strongest of these bases?" if q == "strongest base" else "Which of these bases has the strongest conjugate acid?", opts[k], [(o, f"Its Kb, {kb(ms[j], bases[j][1])}, is {'smaller' if q == 'strongest base' else 'larger'} than that of {opts[k]}, so {'it is the weaker base' if q == 'strongest base' else 'it is the stronger base and its conjugate acid is weaker'}.") for j, o in enumerate(opts) if j != k],
                     f"{opts[k]} has the {'largest' if q == 'strongest base' else 'smallest'} Kb." + ("" if q == "strongest base" else " For a conjugate pair, Ka × Kb = Kw, so the weakest base has the strongest conjugate acid."), stim)
     if d == "medium":
         a = round(10 / m, 3)
@@ -355,8 +393,13 @@ def weak_bases(rng, d):
                 f"[OH⁻] ≈ √(Kb × C) = √(10⁻{sup(e)} × {'0.10' if c == 0.10 else '1.0'}) = 10⁻{sup(int(poh))} M, so pOH = {poh:.1f} and pH = {14 - poh:.1f}.", stim, rank=False)
 
 
+# Heat of burning one mole to CO₂(g) and H₂O(l), worked out from enthalpies of formation (docs/fact-checks/v321-apchem.md).
+FUELS = [("methane", "CH₄", 16.0, -890), ("ethane", "C₂H₆", 30.1, -1560), ("propane", "C₃H₈", 44.1, -2220), ("butane", "C₄H₁₀", 58.1, -2878), ("hydrogen", "H₂", 2.0, -286),
+         ("acetylene", "C₂H₂", 26.0, -1300), ("ethylene", "C₂H₄", 28.1, -1411), ("methanol", "CH₃OH", 32.0, -727), ("ethanol", "C₂H₅OH", 46.1, -1367), ("carbon", "C", 12.0, -394)]
+
+
 def reaction_heat(rng, d):
-    rxns = [("combustion of methane, CH₄", "CH₄", 16.0, -890), ("combustion of propane, C₃H₈", "C₃H₈", 44.1, -2220), ("combustion of ethanol, C₂H₅OH", "C₂H₅OH", 46.1, -1370), ("decomposition of CaCO₃", "CaCO₃", 100.1, 178), ("combustion of carbon, C", "C", 12.0, -394)]
+    rxns = [("combustion of methane, CH₄", "CH₄", 16.0, -890), ("combustion of propane, C₃H₈", "C₃H₈", 44.1, -2220), ("combustion of ethanol, C₂H₅OH", "C₂H₅OH", 46.1, -1367), ("decomposition of CaCO₃", "CaCO₃", 100.1, 178), ("combustion of carbon, C", "C", 12.0, -394)]
     pick = rng.sample(rxns, 4)
     stim = table("Enthalpy changes (kJ per mole of the substance named)", ["Reaction", "ΔH°"], [[a[0].upper() + a[1:], f"{v:+,}".replace("-", "−")] for a, _, _, v in pick])
     i = rng.randrange(4)
@@ -374,10 +417,10 @@ def reaction_heat(rng, d):
         q = g / M * abs(h)
         k = lambda x: f"{x:,.0f} kJ"
         return _ask(rng, f"The molar mass of {f} is {M} g/mol. How much heat is {'released' if h < 0 else 'absorbed'} when {g:.0f} g of it reacts?", k(q), [(k(g * abs(h)), "Change grams to moles first."), (k(abs(h)), "That is for one mole, not for this mass."), (k(M / g * abs(h)), "Moles are grams divided by molar mass."), (k(abs(h) / M), "That is for one gram.")], f"{g:.0f} g ÷ {M} g/mol is about {g / M:.3g} mol, and each mole {'releases' if h < 0 else 'absorbs'} {abs(h):,} kJ: about {k(q)}.", stim, rank=False)
-    fuels = [(a, b, m, v, abs(v) / m) for a, b, m, v in pick if v < 0]
-    if len(fuels) < 4:
+    fuels = [(a, b, m, v, abs(v) / m) for a, b, m, v in rng.sample(FUELS, 4)]
+    ranked = sorted((x[4] for x in fuels), reverse=True)
+    if min(a / b for a, b in zip(ranked, ranked[1:])) < 1.04:       # too close to call from the rounded values shown
         raise Degenerate
-    best = max(fuels, key=lambda x: x[4])
     stim = table("Molar mass (g/mol) and heat released by burning (kJ/mol)", ["Fuel", "g/mol", "kJ/mol"], [[b, m, f"{-v:,}"] for _, b, m, v, _ in fuels])
     order = sorted(fuels, key=lambda x: -x[4])
     which = rng.choice([0, -1])
@@ -409,5 +452,5 @@ def photons(rng, d):
                 f"The {'larger' if q else 'smaller'} the drop, the {'more' if q else 'less'} energy the photon carries and the {'shorter' if q else 'longer'} its wavelength: {(min if q else max)(ws)} nm.", stim)
 
 
-course("apchem", ("gases", gas_samples, 5), ("gases", speed_curves, 5), ("moles_formulas", mass_spectra, 5), ("atomic_structure_trends", photoelectron, 5), ("solutions_spectroscopy", photons, 4), ("stoichiometry", particle_boxes, 5),
+course("apchem", ("gases", gas_samples, 5), ("gases", speed_curves, 5), ("moles_formulas", mass_spectra, 5), ("atomic_structure_trends", photoelectron, 5), ("solutions_spectroscopy", photons, 4), ("stoichiometry", particle_boxes, {"easy": 5, "medium": 5}), ("equilibrium_constants", particle_boxes, {"hard": 5}),
        ("rate_laws", decay_curves, 4), ("mechanisms_energy", energy_profiles, 5), ("calorimetry", heating_curves, 5), ("enthalpy", reaction_heat, 4), ("ph_weak_acids", weak_bases, 5), ("buffers_titrations", titrations, 5))

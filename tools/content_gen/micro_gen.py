@@ -9,7 +9,7 @@ from .econ_graphs import (mg_equilibrium, mg_externality, mg_firm, mg_labor, mg_
                           mg_monopoly_cost, mg_payoff, mg_ppc, mg_shift, mg_tax)
 from .teaching_ap import card
 from .concept_gen import topic
-from .macro_gen import BASICS, BASICS_INTRO, BASICS_OVERLAP, ec_advantage, money, n, nq, spread
+from .macro_gen import BASICS, BASICS_INTRO, BASICS_OVERLAP, ec_advantage, money, mq as nq, n, spread
 
 TAGS = ["microeconomics"]
 
@@ -72,8 +72,8 @@ def _signed(x, places=2):
 
 
 def cash(x):
-    """$45 or $37.50"""
-    return f"${int(x):,}" if x == int(x) else f"${x:,.2f}"
+    """$45 or $37.50; half a cent rounds up"""
+    return f"${int(x):,}" if x == int(x) else f"${int(x * 100 + 0.5 + 1e-9) / 100:,.2f}"
 
 
 # --------------------------------------------------------------------------- calculations
@@ -94,8 +94,10 @@ def mi_elasticity(rng, d):
     good = rng.choice(_PRODUCTS)
     if d == "easy":
         dp = rng.choice([5, 10, 20, 25])
-        e = rng.choice([0.2, 0.4, 0.5, 0.8, 1.5, 2, 3, 4])
+        e = rng.choice([0.2, 0.25, 0.4, 0.5, 0.75, 0.8, 1.25, 1.5, 1.75, 2, 2.5, 3, 4])
         dq = dp * e
+        if round(dq, 1) != dq or dq > 80:
+            raise Degenerate("the percent change must print exactly")
         kind, other = ("elastic", "inelastic") if e > 1 else ("inelastic", "elastic")
         return nq(rng, f"When the price of {good} rises {dp}%, the quantity demanded falls {n(dq, 1)}%. What is the price "
                        f"elasticity of demand (in absolute value), and how is demand described?", f"{n(e)}; {kind}",
@@ -123,10 +125,10 @@ def mi_elasticity(rng, d):
                   why=f"%ΔQ = {n(e)} × {dp}% = {n(dq, 1)}%. Demand is {'inelastic' if e < 1 else 'elastic'}, so the "
                       f"{'price' if e < 1 else 'quantity'} change dominates and revenue {rev}.")
     if rng.random() < 0.5:
-        di, ei = rng.choice([5, 10, 20]), rng.choice([-2, -0.5, 0.2, 0.5, 1.5, 2])
+        di, ei = rng.choice([5, 10, 20]), rng.choice([-2, -0.5, 0.2, 0.5, 1.5, 2, -1.5, -0.2])
         dq = ei * di
         kind, other = ("a normal good", "an inferior good") if ei > 0 else ("an inferior good", "a normal good")
-        return nq(rng, f"When consumers' incomes rise {di}%, the quantity of {good} demanded {'rises' if dq > 0 else 'falls'} "
+        return nq(rng, f"When consumers' incomes rise {di}%, the quantity of good X demanded {'rises' if dq > 0 else 'falls'} "
                        f"{n(abs(dq), 1)}%. What is the income elasticity of demand, and what kind of good is this?",
                   f"{_signed(ei)}; {kind}",
                   [(f"{_signed(ei)}; {other}", "A positive income elasticity marks a normal good; a negative one, an inferior good."),
@@ -135,11 +137,10 @@ def mi_elasticity(rng, d):
                    (f"{_signed(1 / ei)}; {other}", "Divide the percent change in quantity by the percent change in income.")],
                   sub="elasticity", tags=TAGS + ["income_elasticity"],
                   why=f"{_signed(dq, 1)}% ÷ {di}% = {_signed(ei)}. The sign is {'positive' if ei > 0 else 'negative'}, so this is {kind}.")
-    other_good = rng.choice([g for g in _PRODUCTS if g != good])
-    dp, ec = rng.choice([10, 20]), rng.choice([-2, -0.5, -0.4, 0.25, 0.5, 1.5])
+    dp, ec = rng.choice([5, 10, 20]), rng.choice([-2, -0.5, -0.4, 0.25, 0.5, 1.5, -1.5, 0.4, 2])      # the names of real goods would give the kind away
     dq = ec * dp
     kind, other = ("substitutes", "complements") if ec > 0 else ("complements", "substitutes")
-    return nq(rng, f"When the price of {other_good} rises {dp}%, the quantity of {good} demanded {'rises' if dq > 0 else 'falls'} "
+    return nq(rng, f"When the price of good X rises {dp}%, the quantity of good Y demanded {'rises' if dq > 0 else 'falls'} "
                    f"{n(abs(dq), 1)}%. What is the cross-price elasticity of demand, and how are the two goods related?",
               f"{_signed(ec)}; {kind}",
               [(f"{_signed(ec)}; {other}", "A positive cross-price elasticity marks substitutes; a negative one, complements."),
@@ -157,15 +158,18 @@ def mi_utility(rng, d):
                        ("pens", "notebooks"), ("coffees", "bagels")])
     if d == "easy":
         price = rng.choice([2, 4, 5, 8, 10])
-        per = rng.choice([3, 4, 6, 7, 9, 12, 15])
+        per = rng.choice([3, 4, 6, 7, 7.5, 9, 12, 12.5, 15, 17.5])
         mu = per * price
+        if mu != int(mu):
+            raise Degenerate("utils come whole")
+        mu = int(mu)
         return nq(rng, f"The next {a[:-1]} would give a consumer {mu} utils of satisfaction and costs ${price}. What is its "
-                       f"marginal utility per dollar?", f"{per} utils per dollar",
+                       f"marginal utility per dollar?", f"{per:g} utils per dollar",
                   [(f"{mu * price} utils per dollar", "Divide marginal utility by price; do not multiply."),
                    (f"{n(price / mu, 2)} utils per dollar", "Divide marginal utility by price, not price by marginal utility."),
                    (f"{mu - price} utils per dollar", "Divide marginal utility by price; do not subtract."),
                    (f"{mu} utils per dollar", "That is marginal utility; divide it by the price.")],
-                  sub="consumer_choice", tags=TAGS + ["utility"], why=f"{mu} ÷ ${price} = {per} utils per dollar.")
+                  sub="consumer_choice", tags=TAGS + ["utility"], why=f"{mu} ÷ ${price} = {per:g} utils per dollar.")
     if d == "medium":
         pa, ra = rng.choice([(2, 12), (3, 10), (4, 9), (5, 8), (2, 15)])
         pb, rb = rng.choice([(6, 5), (8, 6), (10, 4), (12, 7), (9, 6)])
@@ -184,18 +188,20 @@ def mi_utility(rng, d):
                   f"and gives {first[2]} utils; the next {second[0][:-1]} costs ${second[1]} and gives {second[2]} utils. "
                   f"To get the most satisfaction from the budget, what should the consumer do?")
         more_a = f"Buy more {a} and fewer {b}, since {a} give {ra} utils per dollar and {b} give {rb}"
-        more_b = f"Buy more {b} and fewer {a}, since {b} give {mub} utils a unit and {a} give {mua}"
+        more_b = f"Buy more {b} and fewer {a}, since the next {b[:-1]} gives {mub} utils and the next {a[:-1]} gives only {mua}"
         same = "Keep the present mix, since each good gives the same utils per dollar"
-        swap = f"Buy more {b} and fewer {a}, since {b} cost more and must be worth more"
+        swap = f"Buy more {b} and fewer {a}, since {b} cost more, and a good that costs more must be worth more"
+        halves = ("Spend the same amount on each good, since that balances the budget",
+                  "What should be equal is the utils that the last dollar brings, not the dollars spent on each good.")
         if equal:
             return nq(rng, prompt, same,
                       [(more_b, "Compare utils per dollar, not utils per unit."), (swap, "A higher price does not mean more satisfaction per dollar."),
-                       (f"Buy more {a} and fewer {b}, since {a} cost less", "The cheaper good is the better buy only if it gives more utils per dollar.")],
+                       (f"Buy more {a} and fewer {b}, since {a} cost less", "The cheaper good is the better buy only if it gives more utils per dollar."), halves],
                       sub="consumer_choice", tags=TAGS + ["utility"],
                       why=f"{mua} ÷ {pa} = {ra} and {mub} ÷ {pb} = {rb} utils per dollar. They are equal, so no change can help.")
         return nq(rng, prompt, more_a,
                   [(more_b, "Compare utils per dollar, not utils per unit."), (same, f"{ra} and {rb} utils per dollar are not equal."),
-                   (swap, "A higher price does not mean more satisfaction per dollar.")],
+                   (swap, "A higher price does not mean more satisfaction per dollar."), halves],
                   sub="consumer_choice", tags=TAGS + ["utility"],
                   why=f"{mua} ÷ {pa} = {ra} utils per dollar for {a}; {mub} ÷ {pb} = {rb} for {b}. Spend more where a dollar buys more utility.")
     pa, per = rng.choice([2, 4, 5, 8]), rng.choice([4, 5, 6, 8, 10])
@@ -228,7 +234,7 @@ def mi_surplus(rng, d):
                  (money(len(buyers) * price), "That is what the buyers spend, not their surplus."),
                  (money(wtp[0] - price) if len(buyers) > 1 else money(wtp[0]), "Add the surplus of every buyer."),
                  (money(sum(wtp)), "That is what all four are willing to pay; count only buyers, and subtract what they pay.")]
-        if len({w for w, _ in wrong} - {money(cs)}) < 3:        # one buyer whose surplus equals the price
+        if len({w for w, _ in wrong} - {money(cs)}) < 4:        # one buyer whose surplus equals the price
             return mi_surplus(rng, d)
         return nq(rng, f"Four people are each willing to pay at most ${wtp[0]}, ${wtp[1]}, ${wtp[2]} and ${wtp[3]} for {item}. "
                        f"If the price is ${price}, what is the total consumer surplus?", money(cs), wrong,
@@ -236,18 +242,25 @@ def mi_surplus(rng, d):
                   why="Buyers are those willing to pay at least the price. Surplus = " +
                       " + ".join(f"({w} − {price})" for w in buyers) + f" = {money(cs)}.")
     tax = rng.choice([2, 3, 4, 5, 6, 10])
+    if d == "medium":
+        tax = rng.choice([3, 4, 5, 6, 10])                  # $2 can only be split evenly
     buyer = rng.choice([x for x in range(1, tax) if x != tax - x] or [1])
     p0 = rng.choice([10, 12, 20, 25, 40])
     q0 = rng.choice([500, 800, 1000, 1200, 2000])
     q1 = q0 - rng.choice([x for x in (100, 200, 300, 400) if 2 * x != q0])
     if d == "medium":
+        mine, theirs = tax - buyer, buyer                   # the sellers' share and the buyers'
+        part, slip = rng.choice([(mine * q1, "Revenue is the whole tax per unit times the quantity sold, not the sellers' part of it."),
+                                 (tax * q0, "Revenue counts the units sold after the tax, not before.")])
+        if mine == theirs:
+            raise Degenerate("the two shares must differ")
         return nq(rng, f"A ${tax} per-unit tax on a good raises the price buyers pay from ${p0} to ${p0 + buyer}, and {q1:,} "
-                       f"units are sold with the tax. How much of the tax do sellers bear per unit, and how much revenue "
+                       f"units are sold with the tax, down from {q0:,}. How much of the tax do sellers bear per unit, and how much revenue "
                        f"does the tax raise?", f"${tax - buyer} per unit; {money(tax * q1)}",
-                  [(f"${buyer} per unit; {money(tax * q1)}", "That is the buyers' share; sellers bear the rest of the tax."),
-                   (f"${tax - buyer} per unit; {money((tax - buyer) * q1)}", "Revenue is the whole tax per unit times the quantity sold."),
-                   (f"${tax} per unit; {money(tax * q1)}", "Buyers pay part of the tax through the higher price."),
-                   (f"${tax - buyer} per unit; {money(tax * q0)}", "Use the quantity sold after the tax, not before.")],
+                  [(f"${theirs} per unit; {money(tax * q1)}", f"${theirs} is the buyers' share: the rise in the price they pay. Sellers bear the rest of the tax."),
+                   (f"${mine} per unit; {money(part)}", slip),
+                   (f"${theirs} per unit; {money(part)}", f"${theirs} is the buyers' share. {slip}"),
+                   (f"${tax} per unit; {money(theirs * q1)}", f"Buyers bear part of the tax through the higher price, and revenue is the whole ${tax} on each unit sold.")],
                   sub="taxes", tags=TAGS + ["tax_incidence"],
                   why=f"Buyers pay ${buyer} more, so sellers bear ${tax} − ${buyer} = ${tax - buyer}. Revenue = ${tax} × {q1:,} = {money(tax * q1)}.")
     dwl = tax * (q0 - q1) / 2
@@ -264,24 +277,24 @@ def mi_surplus(rng, d):
 @retrying
 def mi_costs(rng, d):
     """Average and marginal cost, profit and the shutdown decision."""
-    thing = rng.choice(["chairs", "lamps", "backpacks", "candles", "bicycles", "mugs", "T-shirts"])
+    thing = rng.choice(["chairs", "lamps", "backpacks", "candles", "mugs", "T-shirts"])
     q = rng.choice([50, 100, 200, 400])
-    fc = rng.choice([1000, 2000, 4000, 6000])
+    fc = q * rng.choice([5, 8, 10, 12, 15, 20, 30])         # so that no mug costs $88 to make
     avc = rng.choice([x for x in (5, 8, 10, 15, 20) if x * q != fc])
     tc = fc + avc * q
     if d == "easy":
         ask, right, why = rng.choice([
-            ("average variable cost", avc, f"Variable cost = {tc:,} − {fc:,} = {tc - fc:,}. {tc - fc:,} ÷ {q} = ${n(avc)}."),
-            ("average total cost", tc / q, f"{tc:,} ÷ {q} = ${n(tc / q)}."),
-            ("average fixed cost", fc / q, f"{fc:,} ÷ {q} = ${n(fc / q)}.")])
+            ("average variable cost", avc, f"Variable cost = {tc:,} − {fc:,} = {tc - fc:,}. {tc - fc:,} ÷ {q} = {cash(avc)}."),
+            ("average total cost", tc / q, f"{tc:,} ÷ {q} = {cash(tc / q)}."),
+            ("average fixed cost", fc / q, f"{fc:,} ÷ {q} = {cash(fc / q)}.")])
         vals = {"average variable cost": avc, "average total cost": tc / q, "average fixed cost": fc / q}
         notes = {"average variable cost": "That is average variable cost.", "average total cost": "That is average total cost.",
                  "average fixed cost": "That is average fixed cost."}
         return nq(rng, f"A firm produces {q} {thing} at a total cost of ${tc:,}, of which ${fc:,} is fixed cost. What is its {ask}?",
-                  f"${n(right)}",
-                  [(f"${n(v)}", notes[k]) for k, v in vals.items() if k != ask] +
-                  [(f"${n(tc - fc if ask != 'average fixed cost' else fc)}", "Divide by the number of units to get an average."),
-                   (f"${n(right * 2)}", "Divide the right cost by the quantity produced.")],
+                  cash(right),
+                  [(cash(v), notes[k]) for k, v in vals.items() if k != ask] +
+                  [(cash(tc - fc if ask != 'average fixed cost' else fc), "Divide by the number of units to get an average."),
+                   (cash(right * 2), "Divide the right cost by the quantity produced.")],
                   sub="costs", tags=TAGS + ["average_cost"], why=why)
     if d == "medium":
         if rng.random() < 0.5:
@@ -289,18 +302,18 @@ def mi_costs(rng, d):
             tc2 = tc + mc * k
             return nq(rng, f"A firm's total cost is ${tc:,} when it makes {q} {thing} and ${tc2:,} when it makes {q + k}. What is "
                            f"the marginal cost of each of the additional {thing}?", f"${n(mc)}",
-                      [(f"${n(tc2 / (q + k))}", "That is average total cost at the higher output."),
+                      [(cash(tc2 / (q + k)), "That is average total cost at the higher output."),
                        (f"${n(tc2 - tc)}", f"That is the added cost of all {k} units; divide by {k}."),
-                       (f"${n(tc / q)}", "That is average total cost at the lower output."),
-                       (f"${n((tc2 - tc) / (q + k))}", "Divide the change in cost by the change in output, not by total output."),
-                       (f"${n((tc2 - tc) / q)}", "Divide the change in cost by the change in output, not by the original output.")],
+                       (cash(tc / q), "That is average total cost at the lower output."),
+                       (cash((tc2 - tc) / (q + k)), "Divide the change in cost by the change in output, not by total output."),
+                       (cash((tc2 - tc) / q), "Divide the change in cost by the change in output, not by the original output.")],
                       sub="costs", tags=TAGS + ["marginal_cost"],
                       why=f"Change in cost ÷ change in output = ({tc2:,} − {tc:,}) ÷ {k} = ${n(mc)}.")
         atc = tc / q
         price = atc + rng.choice([-6, -3, 4, 5, 10])
         profit = (price - atc) * q
         word = "profit" if profit > 0 else "loss"
-        return nq(rng, f"A firm sells {q} {thing} at ${n(price)} each. Its average total cost at that output is ${n(atc)}. What "
+        return nq(rng, f"A firm sells {q} {thing} at {cash(price)} each. Its average total cost at that output is {cash(atc)}. What "
                        f"is its economic profit or loss?", f"a {word} of {money(abs(profit))}",
                   [(f"a {'loss' if word == 'profit' else 'profit'} of {money(abs(profit))}", "Compare price with average total cost to see the sign."),
                    (f"a profit of {money(price * q)}", "That is total revenue; subtract total cost."),
@@ -316,9 +329,10 @@ def mi_costs(rng, d):
         price = avc + (atc - avc) * rng.choice([0.2, 0.4, 0.6, 0.8])
     else:
         price = avc - rng.choice([1, 2, 3])
-    prompt = (f"A perfectly competitive firm's best output is {q} {thing}. At that output its average total cost is ${n(atc)} "
-              f"and its average variable cost is ${n(avc)}. The market price is ${n(price)}. What should the firm do in the "
-              f"short run?")
+    prompt = (f"The market price is {cash(price)}. A perfectly competitive firm's marginal cost reaches that price at {q} {thing}. At that "
+              f"output its average total cost is {cash(atc)} and its average variable cost is {cash(avc)}. What should the firm do in "
+              f"the short run?")
+    nothing = (f"Shut down, and lose nothing", "Fixed cost must be paid in the short run even with no output.")
     loss = (atc - price) * q
     stay = f"Produce, and take a loss of {money(abs(loss))}, which is less than its fixed cost of {money(fc)}"
     shut = f"Shut down, and lose only its fixed cost of {money(fc)}"
@@ -327,23 +341,23 @@ def mi_costs(rng, d):
         return nq(rng, prompt, gain,
                   [(f"Produce, and earn an economic profit of {money((price - avc) * q)}", "Profit per unit is price minus average total cost, not average variable cost."),
                    (shut, "Price is above average total cost, so the firm earns a profit by producing."),
-                   (f"Produce, and take a loss of {money(abs(loss))}", "Price is above average total cost, so there is a profit, not a loss.")],
+                   (f"Produce, and take a loss of {money(abs(loss))}", "Price is above average total cost, so there is a profit, not a loss."), nothing],
                   sub="costs", tags=TAGS + ["shutdown"],
-                  why=f"Price (${n(price)}) is above ATC (${n(atc)}). Profit = ({n(price)} − {n(atc)}) × {q} = {money(abs(loss))}.")
+                  why=f"Price ({cash(price)}) is above ATC ({cash(atc)}). Profit = ({n(price)} − {n(atc)}) × {q} = {money(abs(loss))}.")
     if case == "operate":
         return nq(rng, prompt, stay,
                   [(shut, f"Shutting down would lose {money(fc)}, more than the loss from producing."),
                    (f"Produce, and earn an economic profit of {money((price - avc) * q)}", "Price is below average total cost, so the firm is losing money."),
-                   (f"Shut down, and lose {money(abs(loss))}", "A firm that shuts down still owes its fixed cost.")],
+                   (f"Shut down, and lose {money(abs(loss))}", f"That is the loss from producing. A firm that shuts down still owes its whole fixed cost, {money(fc)}."), nothing],
                   sub="costs", tags=TAGS + ["shutdown"],
-                  why=f"Price is below ATC but above AVC (${n(avc)}). Producing loses ({n(atc)} − {n(price)}) × {q} = {money(abs(loss))}; "
+                  why=f"Price is below ATC but above AVC ({cash(avc)}). Producing loses ({n(atc)} − {n(price)}) × {q} = {money(abs(loss))}; "
                       f"shutting down would lose the fixed cost, {money(fc)}.")
     return nq(rng, prompt, shut,
               [(f"Produce, and take a loss of {money(abs(loss))}, which is less than its fixed cost of {money(fc)}", f"That loss is larger than the fixed cost of {money(fc)}."),
-               (f"Produce, and take a loss of {money((avc - price) * q)}", "Loss from producing is (ATC − price) × quantity."),
-               (f"Shut down, and lose nothing", "Fixed cost must be paid in the short run even with no output.")],
+               (f"Produce, and take a loss of {money((avc - price) * q)}", "Loss from producing is (ATC − price) × quantity."), nothing,
+               (f"Shut down, and lose {money(abs(loss))}", "That is the loss from producing. A firm that makes nothing pays no variable cost.")],
               sub="costs", tags=TAGS + ["shutdown"],
-              why=f"Price (${n(price)}) is below AVC (${n(avc)}), so each unit made adds to the loss. Producing would lose "
+              why=f"Price ({cash(price)}) is below AVC ({cash(avc)}), so each unit made adds to the loss. Producing would lose "
                   f"{money(abs(loss))}; shutting down loses only the fixed cost, {money(fc)}.")
 
 
@@ -359,7 +373,7 @@ def mi_mrp(rng, d):
                   f"{money(mp * price)} a day",
                   [(f"{money(mp)} a day", "Multiply the added output by the price of the product."),
                    (f"{money(price)} a day", "That is the price of one unit; multiply by the worker's added output."),
-                   (f"${n(price / mp, 2)} a day", "Multiply marginal product by price; do not divide."),
+                   (f"{cash(price / mp)} a day", "Multiply marginal product by price; do not divide."),
                    (f"{money(mp + price)} a day", "Multiply; do not add.")],
                   sub="factor_markets", tags=TAGS + ["mrp"], why=f"MRP = marginal product × price = {mp} × ${price} = {money(mp * price)}.")
     if d == "medium":
@@ -396,9 +410,9 @@ def mi_mrp(rng, d):
                    f"machine-hour added {mpk} units of output. The last hour of labor added {mpl} units. What is the wage?",
               f"${pl} an hour",
               [(f"${pk} an hour", "Output per dollar is equal across inputs; the prices need not be."),
-               (f"${n(pk * mpk / mpl, 2)} an hour", "Divide labor's marginal product by the machine's output per dollar."),
+               (f"{cash(pk * mpk / mpl)} an hour", "Divide labor's marginal product by the machine's output per dollar."),
                (f"${per} an hour", "That is the output per dollar, not the wage."),
-               (f"${n(mpl / pk, 2)} an hour", "Divide labor's marginal product by the output per dollar that machines give.")],
+               (f"{cash(mpl / pk)} an hour", "Divide labor's marginal product by the output per dollar that machines give.")],
               sub="factor_markets", tags=TAGS + ["least_cost"],
               why=f"Machines give {mpk} ÷ {pk} = {per} units per dollar. Labor must give the same, so the wage is {mpl} ÷ {per} = ${pl}.")
 
@@ -432,7 +446,7 @@ perfectly inelastic demand | demand for which the quantity demanded does not cha
 perfectly elastic demand | demand for which buyers will purchase any quantity at one price and nothing at any higher price | A wheat farmer who asks a cent more than the market price sells nothing at all. | A graph shows a horizontal demand curve. | elasticity
 unit elastic demand | demand for which the percentage change in quantity equals the percentage change in price | A shop raises its price 5%, sells 5% fewer units, and takes in almost exactly what it did before. | A 2% price cut raises the quantity sold by 2%, and total revenue barely moves. | elasticity
 total revenue test | a method of judging elasticity by whether a price change moves total revenue in the same or the opposite direction | A theater cuts prices, takes in more money overall, and concludes that its customers are sensitive to price. | A firm raises its price, sees its receipts rise, and infers that buyers respond weakly to price. | elasticity
-income elasticity of demand | a measure of how strongly the quantity demanded responds to a change in consumers' incomes | Researchers find that a 10% rise in income raises spending on air travel by 15%. | A negative value of a measure shows that people buy less of a good as they grow richer. | elasticity
+income elasticity of demand | a measure of how strongly the quantity demanded responds to a change in consumers' incomes | Researchers find that a 10% rise in income raises the number of flights people take by 15%. | A negative value of a measure shows that people buy less of a good as they grow richer. | elasticity
 cross-price elasticity of demand | a measure of how strongly the quantity demanded of one good responds to a change in the price of another | A 10% rise in the price of coffee raises tea sales by 4%. | A negative value of a measure shows that two goods are used together. | elasticity
 price elasticity of supply | a measure of how strongly the quantity supplied responds to a change in price | When rents rise 20%, the number of apartments offered rises only 2% in the first year. | A bakery with idle ovens can raise output quickly when bread prices rise. | elasticity
 utility | the satisfaction a consumer gets from consuming a good or service | A hiker gets more enjoyment from a cold drink than from a warm one. | Economists assign numbers to the pleasure a consumer gets from pizza. | choice

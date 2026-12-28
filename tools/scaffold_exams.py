@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from content_gen import ap_data, exam_plans, registry  # noqa: E402,F401  (exam_plans must load before ap_exams)
+from content_gen import ap_core, ap_data, exam_plans, registry, topics  # noqa: E402,F401  (exam_plans must load before ap_exams)
 from content_gen.ap_exams import COURSES  # noqa: E402
 from generate_content import load_families  # noqa: E402
 
@@ -42,6 +42,22 @@ def subskills(families: dict, skill: str) -> list[str]:
     return sorted(found)
 
 
+def topic_subskills(exam_id: str, skill: str) -> set[str]:
+    """The labels of a skill's questions by topic (content_gen/topics.py): each hand-written question has
+    its own, and a computed family's are found by drawing."""
+    found = {sub for mod in topics.modules() for s in getattr(mod, "SETS", {}).get(exam_id, ()) for sk, sub, *_ in s["questions"] if sk == skill}
+    rng = random.Random(11)
+    for exam, sk, fn, count in topics.families():
+        if (exam, sk) == (exam_id, skill):
+            for diff in (count if isinstance(count, dict) else registry.DIFFICULTIES):
+                for _ in range(12):
+                    try:
+                        found.add(ap_core.retrying(fn)(rng, diff).get("subskill"))
+                    except ap_core.Degenerate:
+                        continue
+    return found - {None}
+
+
 def main() -> None:
     wanted = set(sys.argv[1:])
     families = load_families()
@@ -57,7 +73,7 @@ def main() -> None:
                 "id": course.domain[0], "name": course.domain[1],
                 "sections": [{
                     "id": sid, "name": name,
-                    "skills": [{"id": s, "name": plan.skill_titles[s], "subskills": subskills(families, s)}
+                    "skills": [{"id": s, "name": plan.skill_titles[s], "subskills": sorted({*subskills(families, s), *topic_subskills(course.id, s)})}
                                for s in skill_ids],
                 } for sid, name, skill_ids in course.units],
             }],

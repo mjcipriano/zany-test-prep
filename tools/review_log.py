@@ -291,6 +291,13 @@ def cmd_carry(args):
     print(f"carried {len(new)} reviews over")
 
 
+def split_pattern(pattern: str) -> tuple:
+    """A piece named in a coverage list, and the questions of it that are meant: "set:essay-bakery#3,10"
+    means the third and the tenth, in the order in which `sheet` prints them; no "#" means all."""
+    unit, _, numbers = pattern.partition("#")
+    return unit, {int(n) for n in numbers.split(",")} if numbers else set()
+
+
 def coverage(exam: str):
     """[(topic, questions)] for the official topics in content/coverage/<name>.json. Where one set tests
     several of them, "questions" in that file gives the code of each of its questions."""
@@ -298,9 +305,13 @@ def coverage(exam: str):
     units = index(plan["exam"])["units"]
     coded = {u: codes.split() for u, codes in plan.get("questions", {}).items()}
     for topic in plan["topics"]:
-        hit = {u for u in units for p in topic.get("units", ()) if fnmatch.fnmatch(u, p)}
-        yield topic, sum(coded[u].count(topic["code"]) if u in coded else units[u]["n"]
-                         for u in hit if not u.startswith(("card:", "task:")))
+        hit = collections.defaultdict(set)     # unit -> the numbers of its questions
+        for unit, numbers in map(split_pattern, topic.get("units", ())):
+            for u in units:
+                if fnmatch.fnmatch(u, unit) and not u.startswith(("card:", "task:")):
+                    codes = coded.get(u, [topic["code"]] * units[u]["n"])
+                    hit[u] |= numbers or {n for n, code in enumerate(codes, 1) if code == topic["code"]}
+        yield topic, sum(map(len, hit.values()))
 
 
 def cmd_coverage(args):
