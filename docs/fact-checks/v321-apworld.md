@@ -123,7 +123,7 @@ Notes on single texts:
 | caracas-1989 | took office February 2, terms announced February 16, riots February 27; 277 dead by the official count | W: Caracazo | confirmed |
 | two-ways-to-say-no | about 40,000 marchers; Weibo opened August 14, 2009; Facebook blocked in China in 2009 | W: 1999 Seattle WTO protests; W: Weibo; W: Censorship of Facebook | confirmed |
 
-Not looked up, and so resting on the writer's knowledge: how long letters took to reach India; what the marchers in Seattle wore and which trade rulings they named; China as the main backer of the Khmer Rouge; and the general statements in the explanations that say why a
+Not looked up, and so resting on the writer's knowledge: that letters to India once took months and a telegram less than a day; what the marchers in Seattle wore and which trade rulings they named; China as the main backer of the Khmer Rouge; and the general statements in the explanations that say why a
 wrong answer fails.
 
 ## The 1,332 notes on wrong answers

@@ -785,7 +785,7 @@ SETS = {"apworld": [
     {"id": "was-industry-a-gain", "difficulty": "hard",                                         # 5.10
      "source": several("Did Industry Make Life Better?", [
          text("Historian A",
-              "Compare 1750 with 1900. A British worker in 1900 earned more, even after prices are allowed for, wore cotton that could be washed, and ate bread made of wheat from Canada. A letter that had taken half a year to reach India could be answered by telegraph within a day. No earlier century had done as much for ordinary people.",
+              "Compare 1750 with 1900. A British worker in 1900 earned more, even after prices are allowed for, wore cotton that could be washed, and ate bread made of wheat from Canada. A letter to India had once taken months. In 1900 a telegram could arrive within a day. No earlier century had done as much for ordinary people.",
               f"A historian's argument about industry between 1750 and 1900. {HISTORIAN}"),
          text("Historian B",
               "Ask when, and ask where. For the first two generations wages hardly moved, and people in the mill towns died younger than people in the villages. Things improved after about 1850, once there were unions, factory laws and sewers. And most of the world did not live in Britain. In 1900 the greater part of humanity still farmed with muscle, human and animal, as in 1750.",
