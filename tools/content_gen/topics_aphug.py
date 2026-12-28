@@ -280,7 +280,7 @@ def pyramid(rng, d):
             raise Degenerate
         place = "a town" if k in ("campus", "retired") else "a country"
         stim = _pyramid("Kellin" if place == "a town" else "Country K", m, f)
-        reasons = {"workers": "Foreign men came to work on building sites and in oil fields", "campus": "A large university draws students from other places", "notch": "Few babies were born, and many died, during a war some forty years ago",
+        reasons = {"workers": "Foreign men came to work on building sites and in oil fields", "campus": "A large university draws students from other places", "notch": "Few babies were born, and many died, during a war some forty-five years ago",
                    "retired": "Older people move there for the climate, and the young leave for work", "nurses": "Women from abroad came to work in homes and hospitals"}
         where = {"workers": "That would lengthen the male bars at ages 20 to 49.", "campus": "That would lengthen the bars for ages 20 to 29 on both sides.", "notch": "That would shorten one pair of bars, for ages 40 to 49.",
                  "retired": "That would give the longest bars to the oldest groups.", "nurses": "That would lengthen the female bars, not the male ones."}
@@ -489,11 +489,14 @@ def rural_map(rng, d):
     stim = _rural(rng, kind)
     lot = kind in ("long lots", "township and range", "metes and bounds")
     pool = [k for k in RURAL if k != kind]
-    looks = {"clustered": "its houses stand together with open fields around them", "dispersed": "its houses stand far apart, each on its own land", "linear": "its houses form a line along a road or a river",
+    looks = {"clustered": "the houses stand together with open fields around them", "dispersed": "the houses stand far apart, each on its own land", "linear": "the houses form a line along a road or a river",
              "long lots": "narrow farms run back from a river", "township and range": "property lines form a grid of squares", "metes and bounds": "irregular borders follow streams and landmarks"}
     if d == "easy":
+        same = [k for k in pool if (k in ("long lots", "township and range", "metes and bounds")) == lot]
+        more = [("Enclosure", "That was the fencing of shared fields into private ones. It is not a way of surveying."), ("Von Thünen's rings", "Those are zones of farming around a market, not property lines."), ("Terracing", "That is the cutting of steps into a slope to make level fields.")] if lot else \
+               [("A squatter settlement", "That is made up of homes built without permission, mostly in fast-growing cities."), ("An edge city", "That is a cluster of offices and stores near a highway."), ("A primate city", "That is a city far larger than any other in its country.")]
         return hug(rng, "Which survey system divided this land?" if lot else "Which rural settlement pattern does the map show?", RURAL[kind][0],
-                   [(RURAL[k][0], f"In that {'system' if k in ('long lots', 'township and range', 'metes and bounds') else 'pattern'} {looks[k]}.") for k in rng.sample(pool, 4)],
+                   [(RURAL[k][0], f"In that {'system' if lot else 'pattern'} {looks[k]}.") for k in same] + rng.sample(more, 2),
                    f"The map shows that {looks[kind]}.", stim)
     col = 1 if d == "medium" else 2
     prompt = {1: "Which best explains the pattern on the map?", 2: "Which is a likely result of the pattern on the map?"}[col]
@@ -641,7 +644,7 @@ def big_cities(rng, d):
         b.append(round(x * g, 1))
     if len(set(a)) < 5 or len(set(b)) < 5 or any(abs(v - 10) < 0.5 or abs(v - 20) < 0.8 for v in a + b):
         raise Degenerate
-    stim = table("Five large cities: population (millions) and the part of the world economy to which the country belongs", ["City", "2000", "2025", "Country"], [[n, x, y, {"core": "Core", "semiperiphery": "Semi", "periphery": "Periphery"}[k]] for n, x, y, k in zip(CITIES, a, b, kinds)])
+    stim = table("Five large cities: population (millions) and the part of the world economy to which the country belongs (semi: semiperiphery)", ["City", "2000", "2025", "Country"], [[n, x, y, {"core": "Core", "semiperiphery": "Semi", "periphery": "Periphery"}[k]] for n, x, y, k in zip(CITIES, a, b, kinds)])
     if d == "easy":
         new = [i for i in FIVE if a[i] < 10 < b[i]]
         if len(new) != 1:
@@ -775,12 +778,17 @@ def _city(kind):
     return F.stimulus(F.diagram(els, height=220, caption="A model of a city", alt="A small circle marked Old city lies in the middle of a wide ring of suburbs. A highway circles the city, and along it stand five clusters marked Mall, Offices, Airport, Mall and Offices."))
 
 
-CITY = {   # name; the idea behind it; what it leaves out or where it came from
-    "concentric zone": ("Burgess's concentric zone model", "A city grows outward from one center, and newcomers push each group into the next ring", "It was drawn from Chicago in the 1920s, before most families had cars, and it ignores hills, rivers and rail lines"),
-    "sector": ("Hoyt's sector model", "Land uses spread outward along rail lines and avenues, so each keeps to its own side of the city", "It still gives the city a single center, though many cities now have several"),
-    "multiple nuclei": ("Harris and Ullman's multiple nuclei model", "Activities gather around several centers, each near what it needs and away from what harms it", "It names the centers but does not predict where in a given city each one will stand"),
-    "Latin American": ("The Griffin-Ford model of a Latin American city", "A strip of shops and services runs out from the center, with the homes of the rich beside it and the poorest homes at the edge", "It was made for one region, so it fits cities in the United States, where the rich often live at the edge, poorly"),
-    "galactic": ("The galactic city model", "Highways let offices and stores move to clusters at the edge, tied to the old center by roads", "It assumes that nearly everyone has a car, so it fits poorly where most people ride buses or walk"),
+CITY = {   # name; the idea behind it; a limit that no other of the five shares; a city that it fits
+    "concentric zone": ("Burgess's concentric zone model", "A city grows outward from one center, and newcomers push each group into the next ring", "Its rings come from Chicago in the 1920s and take no account of hills, rivers or rail lines",
+                        "On flat land in the 1920s, each wave of newcomers settles by the factories and moves farther out as it earns more"),
+    "sector": ("Hoyt's sector model", "Land uses spread outward along rail lines and avenues, so each keeps to its own side of the city", "Its wedges follow rail lines and avenues, which matter less in a city built around highways",
+               "Factories followed one railroad to the edge of the city, and the rich followed an avenue on the other side of it"),
+    "multiple nuclei": ("Harris and Ullman's multiple nuclei model", "Activities gather around several centers, each near what it needs and away from what harms it", "It says that there are several centers but does not predict where each one will stand",
+                       "A port, a university and an airport have each drawn their own offices and homes, miles apart from one another"),
+    "Latin American": ("The Griffin-Ford model of a Latin American city", "A strip of shops and services runs out from the center, with the homes of the rich beside it and the poorest homes at the edge", "It was made for one region and fits cities whose richest families live at the edge poorly",
+                      "The rich live along one grand avenue from the old plaza to a new mall, and the newest and poorest homes are on the outskirts"),
+    "galactic": ("The galactic city model", "Highways let offices and stores move to clusters at the edge, tied to the old center by roads", "It assumes that nearly everyone has a car, so it fits poorly where most people ride buses",
+                 "Offices and malls have left the old downtown for the exits of a ring highway, and few people work in the center"),
 }
 
 
@@ -791,7 +799,9 @@ def city_model(rng, d):
     col = {"easy": 0, "medium": 1, "hard": 2}[d]
     look = {"concentric zone": "shows rings around a single center", "sector": "shows wedges running out from the center", "multiple nuclei": "shows several separate centers", "Latin American": "shows a spine with an elite sector, and rings whose housing gets poorer toward the edge", "galactic": "shows clusters along a highway around the old city"}
     prompt = {"easy": "Which model of a city's layout does the drawing show?", "medium": "Which idea does this model express?", "hard": "Which is a limitation of the model shown?"}[d]
-    wrong = [(CITY[j][col], (f"That model {look[j]}." if d == "easy" else f"That is the idea of another model, which {look[j]}." if d == "medium" else f"That is a limit of another model, which {look[j]}.")) for j in CITY if j != k]
+    if d == "hard" and rng.random() < 0.5:
+        col, prompt = 3, "Which city does the model shown describe best?"
+    wrong = [(CITY[j][col], (f"That model {look[j]}." if d == "easy" else f"That is {['', 'the idea', 'a limit', 'a city for'][col]} of another model, which {look[j]}.").replace("a city for of", "a city for")) for j in CITY if j != k]
     return hug(rng, prompt, CITY[k][col], wrong, f"The drawing {look[k]}: {CITY[k][0][0].lower() + CITY[k][0][1:] if CITY[k][0].startswith('The') else CITY[k][0]}." + ("" if d == "easy" else f" {CITY[k][col]}."), stim)
 
 

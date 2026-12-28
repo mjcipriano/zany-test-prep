@@ -3,7 +3,7 @@
 Three kinds of test, as for the physics, statistics and environmental
 science figures:
 
-* stress: every family, every tier, 300 draws: four distinct choices, a
+* stress: every family, every tier, 300 draws: distinct choices, a
   figure the validator accepts, more than one right answer over the draws,
   and no two different questions that the validator's near-duplicate check
   would confuse;
@@ -34,9 +34,19 @@ FAMILIES = audit.families()
 Mismatch = physics_audit.Mismatch
 
 
+HISTORY = {"mf_union_1861", "mf_eu_growth"}                 # shown in courses with four choices; Human Geography has five
+
+
+def choices(fn):
+    return 4 if registry.family_name(fn) in HISTORY else 5
+
+
 def draws(fn, tier, n, seed):
-    util.set_option_count(4)
-    return helpers.sample_family(fn, tier, n, seed=seed)
+    util.set_option_count(choices(fn))
+    try:
+        return helpers.sample_family(fn, tier, n, seed=seed)
+    finally:
+        util.set_option_count(4)
 
 
 def right(body):
@@ -46,7 +56,7 @@ def right(body):
 class StressTests(unittest.TestCase):
     DRAWS = 300
 
-    def test_every_draw_has_four_choices_a_valid_figure_the_right_answer_and_no_clash(self):
+    def test_every_draw_has_all_its_choices_a_valid_figure_the_right_answer_and_no_clash(self):
         for name, fn in FAMILIES.items():
             for tier in TIERS:
                 with self.subTest(family=name, tier=tier):
@@ -54,7 +64,7 @@ class StressTests(unittest.TestCase):
                     for body in draws(fn, tier, self.DRAWS, seed=17):
                         helpers.assert_valid_body(self, body, f"{name}/{tier}")
                         texts = [c["text"] for c in body["choices"]]
-                        self.assertEqual(len(set(texts)), 4, texts)
+                        self.assertEqual(len(set(texts)), choices(fn), texts)
                         fig = body["stimulus"]["figure"]
                         self.assertEqual(figures.validate(fig), [])
                         self.assertEqual(fig["kind"], "diagram")
@@ -115,15 +125,15 @@ class StressTests(unittest.TestCase):
                     longest += (len(r) == max(lens)) / lens.count(max(lens))
                     shortest += (len(r) == min(lens)) / lens.count(min(lens))
                     parsed = [physics_audit._number(t) for t in texts]
-                    if None not in parsed and len({u for _, u in parsed}) == 1 and len({v for v, _ in parsed}) == 4:
+                    if None not in parsed and len({u for _, u in parsed}) == 1 and len({v for v, _ in parsed}) == len(texts):
                         vals = [v for v, _ in parsed]
                         numeric += 1
                         low += physics_audit._number(r)[0] == min(vals)
                         high += physics_audit._number(r)[0] == max(vals)
         self.assertLess(longest / total, 0.33)
         self.assertLess(shortest / total, 0.33)
-        self.assertLess(abs(low / numeric - 0.25), 0.08)
-        self.assertLess(abs(high / numeric - 0.25), 0.08)
+        self.assertLess(abs(low / numeric - 0.20), 0.08)           # one in five: the numeric families are Human Geography's
+        self.assertLess(abs(high / numeric - 0.20), 0.08)
 
     def test_a_count_of_provinces_is_offered_among_counts_that_could_be(self):
         # six provinces: no option below 0 or above 6, and none that is not a whole number

@@ -236,7 +236,7 @@ CONCEPT_CARDS["hug_thinking"]["screens"].append({
         "Dot distribution map: each dot stands for a fixed number. Count the dots and multiply; clusters show where the thing is concentrated.",
         "Graduated symbol map: a bigger symbol means a bigger total at that place. Isoline map: each line joins places with the same value.",
         "Cartogram: each place is drawn at a size that matches its value, so shapes and positions are distorted.",
-        "Scale bar: measure the distance on the map against the bar. A straight path across a grid is a hypotenuse, shorter than the path along the grid lines.",
+        "Scale bar: measure the distance on the map against the bar. It grows or shrinks with a copy of the map; a printed ratio such as 1 : 50,000 does not.",
     ]})
 
 CONCEPT_CARDS["hug_governance"]["screens"].append({

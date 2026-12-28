@@ -196,7 +196,7 @@ def rules(i):
         return lambda o: bool(re.match(r"How do longtime|Why did some families|What do people like|Do neighbors still", o))
     if i.caption == "A model of a city":
         kind = next(k for k, sign in (("concentric zone", "concentric rings"), ("sector", "divided into sectors"), ("multiple nuclei", "Five separate circles"), ("Latin American", "a strip of shops|A strip of shops"), ("galactic", "A highway circles")) if re.search(sign, alt))
-        return topics_aphug.CITY[kind][0 if "Which model" in p else 1 if "Which idea" in p else 2]
+        return topics_aphug.CITY[kind][0 if "Which model" in p else 1 if "Which idea" in p else 2 if "limitation" in p else 3]
     # ---- income, work, trade
     if "What is the gross national income of" in p:
         g, a, b = map(num, by[re.search(r"of (Country \w)\?", p)[1]])

@@ -368,7 +368,7 @@ def _town_map(rng, pair):
 
 @family
 def mf_scale(rng, d):
-    """A map with a grid and a scale bar: a direction; a distance along the grid; a straight-line distance across it."""
+    """A map with a grid and a scale bar: a direction; a distance along the grid; the scale as a ratio, of the map or of a copy."""
     tags = ["map_scale"]
     km = lambda v: f"{n_(v)} km"
     if d == "easy":
@@ -411,20 +411,20 @@ def mf_scale(rng, d):
                    sub="maps", tags=tags + ["ratio"], est=120,
                    why=f"The scale bar shows that one grid square stands for {unit} km, and a square is {k} cm wide, so 1 cm stands for "
                        f"{n_(Fraction(unit, k))} km. One kilometer is 100,000 cm, so 1 cm on the map is {int(cm):,} cm on the ground: 1 : {int(cm):,}.")
-    a, b, c = rng.choice([(3, 4, 5), (4, 3, 5)])
-    sx, sy = rng.choice([1, -1]), rng.choice([1, -1])
-    names, spots, unit, fig = _town_map(rng, (a * sx, b * sy))
-    v = c * unit
-    wrong = [((a + b) * unit, "That is the distance along the grid lines. A straight path cuts across the squares."),
-             (max(a, b) * unit, "That is only the longer of the two legs. Use both, with the Pythagorean theorem."),
-             (min(a, b) * unit, "That is only the shorter of the two legs."), (c, "That is the number of squares along the straight path. Multiply by the distance each stands for."),
-             ((c + 1) * unit, "Use the Pythagorean theorem on the two legs."), (a * b * unit, "Square the two legs, add them, and take the square root."),
-             (2 * v, f"The whole scale bar is {2 * unit} km, but one grid square is {unit} km.")]
-    return ask(rng, fig, f"Each square of the map's grid is {unit} km on a side, as the scale bar shows. A straight road runs "
-                         f"from {names[0]} to {names[1]}, across the grid. How long is the road?", km(v), [(km(w), note) for w, note in wrong if w != v],
-               sub="maps", tags=tags + ["distance", "diagonal"], est=120,
-               why=f"The towns are {a} squares apart east to west and {b} squares apart north to south. The straight path is the "
-                   f"hypotenuse: √({a}² + {b}²) = {c} squares, and {c} × {unit} km = {km(v)}.")
+    w1, w2 = rng.choice([(1, 2), (1, 4), (1, 5), (2, 1), (4, 1), (5, 1), (2, 4), (4, 2)])      # cm to a square, on the map and on the copy
+    names, spots, unit, fig = _town_map(rng, (rng.choice([2, 3, 4]), rng.choice([-1, 1, 2])))
+    first, cm = unit * 100000 // w1, unit * 100000 // w2
+    ratio = lambda v: f"1 : {int(v):,}"
+    wrong = [(first, f"One centimeter on the copy stands for {'less' if w2 > w1 else 'more'} ground than before, so the ratio must change."),
+             (first * w2 // w1, f"That turns the change around. Each square is {'wider' if w2 > w1 else 'narrower'}, so one centimeter covers {'less' if w2 > w1 else 'more'} ground."),
+             (cm * 10, "There are 100,000 centimeters in a kilometer, not a million."), (cm // 10, "There are 100,000 centimeters in a kilometer, not 10,000."),
+             (unit * 100000 * w2 * w1, "Divide the ground distance by the width of a square; do not multiply."), (cm * 2, "Check how many kilometers one centimeter stands for on the copy.")]
+    return ask(rng, fig, f"On the printed map each grid square is {w1} cm wide, which makes its scale {ratio(first)}. On a copy of the map each square is {w2} cm wide. "
+                         "What is the scale of the copy?", ratio(cm), [(ratio(w), note) for w, note in wrong if w != cm and w >= 10],
+               sub="maps", tags=tags + ["ratio", "copy"], est=110,
+               why=f"On the copy {w2} cm stand for {unit} km, so 1 cm stands for {n_(Fraction(unit, w2))} km, or {int(cm):,} cm: 1 : {int(cm):,}. "
+                   f"{'Enlarging a map gives it a larger scale, with a smaller number after the colon' if w2 > w1 else 'Shrinking a map gives it a smaller scale, with a larger number after the colon'}. "
+                   "The scale bar changes size with the map, so it stays right.")
 
 
 # --------------------------------------------------------------------------- kinds of thematic map

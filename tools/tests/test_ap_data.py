@@ -20,9 +20,10 @@ import yaml
 
 from tools.tests import helpers
 from content_gen import ap_data, free_response
+from content_gen.ap_exams import FIVE_CHOICES
 
 EXAMS = helpers.ROOT / "content" / "exams"
-COURSES = {"apbio": 27, "apchem": 20, "appsych": 24, "apgov": 18, "aphug": 18}   # and how many a practice test takes
+COURSES = {"apbio": 27, "apchem": 20, "appsych": 24, "apgov": 18, "aphug": 12}   # and how many a practice test takes
 
 
 def num(s):
@@ -673,7 +674,7 @@ def geography(i):
         return top(i.col(1), max if "most developed" in p else min)
     if m := i.find(r"stage of the demographic transition is (Country \w)"):
         b, d = map(num, i.by[m[0]])
-        return "Stage 5" if d > b else "Stage 2" if b >= 35 and d < 15 else "Stage 3" if b >= 17 else "Stage 4" if b < 15 else None
+        return "Stage 5" if d > b else "Stage 1" if d >= 30 else "Stage 2" if b >= 35 and d < 15 else "Stage 3" if b >= 17 else "Stage 4" if b < 15 else None
     if "Which is most likely a" in p and "Primary" in i.heads:
         return top(i.col(1 if "farm" in p else 2 if "factories" in p else 3))
     if "Weber" in p or "lowest possible daily cost" in p:
@@ -743,13 +744,14 @@ class OrderTests(unittest.TestCase):
 
 
 class ShapeTests(unittest.TestCase):
-    def test_every_question_has_data_and_four_options(self):
+    def test_every_question_has_data_and_all_its_options(self):
         for exam in COURSES:
+            choices = 5 if exam in FIVE_CHOICES else 4
             for q in questions(exam):
                 with self.subTest(question=q["question_id"]):
                     self.assertIn(q["stimulus"]["type"], ("table", "figure", "set"))
                     texts = [c["text"] for c in q["choices"]]
-                    self.assertEqual(len(set(texts)), 4, texts)
+                    self.assertEqual(len(set(texts)), choices, texts)
                     self.assertEqual(q["subskill"], ap_data.SUB)
 
     def test_tables_fit_a_phone(self):
