@@ -422,13 +422,14 @@ def ty_extraneous(rng, d):
                   sub="radical_equations", tags=["nonlinear", "radical", "extraneous"], est=125)
 
 
-_GROW = (("the number of fish in a lake", "years", "year"), ("the value, in dollars, of an investment", "years", "year"), ("the number of members of a club", "months", "month"),
-         ("the number of downloads of an app", "weeks", "week"), ("the population of a town", "years", "year"), ("the number of bacteria in a dish", "hours", "hour"))
-_FALL = (("the value, in dollars, of a car", "years", "year"), ("the mass, in grams, of a sample", "hours", "hour"), ("the number of trees in an orchard", "years", "year"),
-         ("the amount of medicine, in milligrams, in a patient's body", "hours", "hour"), ("the number of subscribers to a newsletter", "months", "month"))
-
-
+# what is measured, the unit of time, the percents per unit that are believable, the first values that are
 _STARTS = (120, 150, 200, 250, 320, 400, 480, 500, 640, 750, 800, 900, 1200, 1500, 2400, 3000)
+_GROW = (("the number of fish in a lake", "years", "year", (3, 29), _STARTS), ("the value, in dollars, of an investment", "years", "year", (2, 12), _STARTS[7:]),
+         ("the number of members of a club", "months", "month", (2, 14), _STARTS[:12]), ("the number of downloads of an app", "weeks", "week", (5, 45), _STARTS),
+         ("the population of a town", "years", "year", (2, 6), (1800, 2400, 3000, 4500, 6400, 7500, 8200)), ("the number of bacteria in a dish", "hours", "hour", (12, 48), _STARTS))
+_FALL = (("the value, in dollars, of a car", "years", "year", (7, 24), (9000, 12000, 15000, 18000, 24000, 30000)), ("the mass, in grams, of a sample", "hours", "hour", (2, 45), _STARTS[:12]),
+         ("the number of trees in an orchard", "years", "year", (2, 9), _STARTS[:12]), ("the amount of medicine, in milligrams, in a patient's body", "hours", "hour", (8, 42), _STARTS[:11]),
+         ("the number of subscribers to a newsletter", "months", "month", (2, 13), _STARTS[3:]))
 
 
 def _again(what):
@@ -439,9 +440,9 @@ def _again(what):
 @redraw
 def ty_growth_rate(rng, d):
     """The percent change read from the factor of an exponential function."""
-    start, up = rng.choice(_STARTS), rng.random() < 0.5
-    what, unit, one = rng.choice(_GROW if up else _FALL)
-    r = rng.choice([v for v in range(2, 45) if v % 10])
+    up = rng.random() < 0.5
+    what, unit, one, (low, high), starts = rng.choice(_GROW if up else _FALL)
+    start, r = rng.choice(starts), rng.choice([v for v in range(low, high + 1) if v % 10])
     base = decimal(F(100 + r if up else 100 - r, 100))
     prompt = (f"The function f(t) = {start}({base})^t gives {what} t {unit} after it was first measured. "
               f"By what percent does {_again(what)} {'increase' if up else 'decrease'} each {one}?")
@@ -491,8 +492,8 @@ def ty_growth_periods(rng, d):
 @redraw
 def ty_growth_exponent(rng, d):
     """The time in which an exponential function grows by its stated percent."""
-    start, (what, unit, one) = rng.choice(_STARTS), rng.choice(_GROW)
-    r = rng.choice((4, 5, 8, 10, 12, 15, 20, 25, 30, 40, 50))
+    what, unit, one, (_, high), starts = rng.choice(_GROW)
+    start, r = rng.choice(starts), rng.choice([v for v in (4, 5, 8, 10, 12, 15, 20, 25, 30, 40, 50) if v <= high * 3 // 2])
     base = decimal(F(100 + r, 100))
     if rng.random() < 0.5:
         n = rng.choice((2, 3, 4, 5, 6, 8, 10, 12))
@@ -529,6 +530,11 @@ def _in(when):
 
 
 _DID = {"visitors": "came", "bicycles": "were rented", "books": "were checked out", "trees": "were planted", "meals": "were served", "cars": "were repaired"}
+
+
+def _counts(things, head):
+    """What a table of a setting shows: "how many books were checked out in each of five weeks"."""
+    return f"how many {things} {_DID[things]} {'on' if head == 'Day' else 'in'} each of five {head.lower()}s"
 
 
 def _values(rng):
@@ -587,7 +593,7 @@ def ty_table_percent(rng, d):
         need(new.denominator == 1)
         vals[j] = int(new)
         need(len(set(vals)) == 5 and vals[j] <= 2 * top)
-        prompt = (f"The table shows the number of {things} for five {head.lower()}s. By what percent did the number {'increase' if up else 'decrease'} "
+        prompt = (f"The table shows {_counts(things, head)}. By what percent did the number {'increase' if up else 'decrease'} "
                   f"from {whens[i]} to {whens[j]}?")
         diff = abs(vals[j] - base)
         why = f"The change is {diff:,}. Divide by the first value: {diff:,}/{base:,} = {decimal(F(pct, 100))}, which is {pct}%. Type {pct}."
@@ -617,7 +623,7 @@ def ty_table_mean(rng, d):
     if d != "hard":
         hide = rng.randrange(5)
         rest = total - vals[hide]
-        prompt = f"The table shows the number of {things} for five {head.lower()}s, with one value missing. The mean of the five values is {mean:,}. What is the missing value?"
+        prompt = f"The table shows {_counts(things, head)}, with one value missing. The mean of the five values is {mean:,}. What is the missing value?"
         why = f"The five values add up to 5 · {mean:,} = {total:,}. The four known values add up to {rest:,}. The missing value is {total:,} − {rest:,} = {vals[hide]:,}."
         wrong = [(mean, "This is the mean of the five values, not the missing value."), (F(rest, 4), "This is the mean of the four known values."), (rest, "This is the sum of the four known values.")]
         return answer(prompt, vals[hide], why, wrong, sub="tables", tags=["data", "table", "mean"], est=95, stim=_shown(title, head, whens, vals, hide=(hide,)))
@@ -654,25 +660,28 @@ def ty_mean_table(rng, d):
                       [(sum(vals), f"This is the sum. Divide it by {n}."), (sorted(vals)[n // 2] if n % 2 else F(sorted(vals)[n // 2] + sorted(vals)[n // 2 - 1], 2), "This is the median, the middle value."), (F(sum(vals), n - 1), f"There are {n} values, not {n - 1}.")],
                       sub="mean_median_mode", tags=["data", "mean"], est=75)
     if d == "medium":
-        unit, one, head = rng.choice((("siblings", "student", "Number of siblings"), ("goals", "game", "Goals scored"), ("books", "reader", "Books read"), ("pets", "household", "Number of pets"), ("trips", "rider", "Trips taken")))
+        unit, one, head, shows = rng.choice((("siblings", "student", "Number of siblings", "how many siblings each of {n} students has"), ("goals", "game", "Goals scored", "how many goals were scored in each of {n} games"),
+                                             ("books", "reader", "Books read", "how many books each of {n} readers finished in a month"), ("pets", "household", "Number of pets", "how many pets each of {n} households has"),
+                                             ("trips", "rider", "Trips taken", "how many trips each of {n} bus riders took in a week")))
         base = rng.randint(0, 2)
         xs, ns = [base + i for i in range(5)], [rng.randint(1, 9) for _ in range(5)]
         n, total = sum(ns), sum(v * c for v, c in zip(xs, ns))
         mean = F(total, n)
         need(n in (10, 16, 20, 25) and len(decimal(mean) or "123456") <= 4 and mean != xs[2])
-        prompt = f"The table shows the results of a survey of {n} {one}s. What is the mean number of {unit} per {one}?"
+        prompt = f"The table shows {shows.format(n=n)}. What is the mean number of {unit} per {one}?"
         return answer(prompt, mean, f"Multiply each number of {unit} by its frequency and add: {' + '.join(f'{v}·{c}' for v, c in zip(xs, ns))} = {total}. Divide by {n}: {total}/{n} = {decimal(mean)}.",
                       [(F(sum(xs), 5), "This is the mean of the five numbers in the first column. Count each one as often as it occurs."), (F(total, 5), f"Divide by the {n} {one}s, not by the 5 rows."), (total, f"This is the total number of {unit}. Divide by {n}.")],
                       sub="mean_median_mode", tags=["data", "mean", "table"], est=100, written=decimal(mean),
-                      stim=_table("Survey results", [head, "Frequency"], [[v, c] for v, c in zip(xs, ns)]))
+                      stim=_table(f"{unit.capitalize()} per {one}", [head, "Frequency"], [[v, c] for v, c in zip(xs, ns)]))
     n1, n2 = rng.randrange(8, 32, 2), rng.randrange(8, 42, 2)
     m1, m2 = rng.randint(60, 95), rng.randint(60, 95)
     both = F(n1 * m1 + n2 * m2, n1 + n2)
     need(n1 != n2 and abs(m1 - m2) > 2 and len(decimal(both) or "123456") <= 4)
-    who = rng.choice(("students in the morning class", "runners in the first group", "players on one team", "people in the first survey"))
-    second = {"students in the morning class": "students in the afternoon class", "runners in the first group": "runners in the second group", "players on one team": "players on the other team", "people in the first survey": "people in the second survey"}[who]
+    who, second = rng.choice((("students in the morning class", "students in the afternoon class"), ("players on one team", "players on the other team"),
+                              ("students in the first group", "students in the second group"), ("contestants in the morning round", "contestants in the afternoon round")))
+    everyone = who.split()[0]
     if rng.random() < 0.5:
-        prompt = f"The mean score of the {n1} {who} is {m1}. The mean score of the {n2} {second} is {m2}. What is the mean score of all {n1 + n2} people?"
+        prompt = f"The mean score of the {n1} {who} is {m1}. The mean score of the {n2} {second} is {m2}. What is the mean score of all {n1 + n2} {everyone}?"
         why = f"The scores add up to {n1} · {m1} + {n2} · {m2} = {n1 * m1 + n2 * m2:,}. Divide by {n1 + n2}: {decimal(both)}."
         return answer(prompt, both, why, [(F(m1 + m2, 2), "The two groups are not the same size, so the two means do not count equally."), (F(n2 * m1 + n1 * m2, n1 + n2), "Each mean goes with its own group: the sizes are switched here.")],
                       sub="mean_median_mode", tags=["data", "mean"], est=115, written=decimal(both))
@@ -724,7 +733,7 @@ def ty_two_way(rng, d):
     blank = [["?", "?", row[0]], [n[1][0], n[1][1], row[1]], ["?", "?", total]]
     prompt = f"The table is missing four values. If one {one} in the “{group}” column is chosen at random, the probability that the {one} {did1} is {sh(p)}. How many {one}s in the “{group}” column {_plural(did1)}?"
     q = 1 - p
-    why = f"In the “{group}” column, {n[1][k]} {one}s {_plural(did2)}, and they are 1 − {sh(p)} = {sh(q)} of the column. So the column has {n[1][k]} ÷ {sh(q)} = {col[k]} {one}s, and {col[k]} − {n[1][k]} = {n[0][k]} of them {_plural(did1)}."
+    why = f"In the “{group}” column, {n[1][k]} {one}s {_plural(did2)}, and they are 1 − {sh(p)} = {sh(q)} of the column. So the column has {n[1][k]} ÷ ({sh(q)}) = {col[k]} {one}s, and {col[k]} − {n[1][k]} = {n[0][k]} of them {_plural(did1)}."
     wrong = [(col[k], "This is the total for the column."), (row[0] * p, f"The probability is a part of the “{group}” column, not of the “{r1}” row."), (n[1][k] * p, f"The {n[1][k]} in the column are the other part, {sh(q)} of it.")]
     return answer(prompt, n[0][k], why, wrong, sub="conditional_probability", tags=["data", "table", "probability"], est=125, stim=grid(blank))
 
@@ -737,16 +746,21 @@ def _plural(did):
     return did
 
 
-_ASKED = (("students at a large high school", "students", "prefer a later start time", "prefer the present start time"), ("residents of a county", "residents", "support building a new park", "oppose building a new park"),
-          ("subscribers to a streaming service", "subscribers", "watch on a phone", "watch on a television"), ("customers of a bakery", "customers", "buy bread every week", "buy bread less often"),
-          ("members of a gym chain", "members", "exercise in the morning", "exercise in the evening"), ("employees of a hospital system", "employees", "drive to work", "take the bus to work"))
+# who is asked, in general and in short; what some of them do and the others; how many there may be
+_ASKED = (("students at a large high school", "students", "prefer a later start time", "prefer the present start time", (900, 3600)),
+          ("residents of a town", "residents", "support building a new park", "oppose building a new park", (2000, 9900)),
+          ("subscribers to a magazine", "subscribers", "read it on a phone", "read it in print", (1500, 9900)),
+          ("customers of a bakery", "customers", "buy bread every week", "buy bread less often", (800, 3000)),
+          ("members of a gym chain", "members", "exercise in the morning", "exercise later in the day", (2500, 9900)),
+          ("employees of a hospital system", "employees", "drive to work", "come to work without a car", (1200, 9900)))
 
 
 @redraw
 def ty_sample(rng, d):
     """Scale a random sample up to its population, or back down."""
-    who, short, yes, no = rng.choice(_ASKED)
-    size, pop = rng.choice((40, 50, 60, 80, 100, 120, 150, 200, 250)), rng.randrange(800, 9900, 100)
+    who, short, yes, no, (least, most) = rng.choice(_ASKED)
+    size, pop = rng.choice((40, 50, 60, 80, 100, 120, 150, 200, 250)), rng.randrange(least, most + 1, 100)
+    need(size * 5 <= pop)
     got = rng.randint(size // 10, size * 9 // 10)
     est = F(got * pop, size)
     need(est.denominator == 1 and got * 2 != size)
@@ -775,8 +789,8 @@ def ty_sample(rng, d):
 @redraw
 def ty_sample_percent(rng, d):
     """The same from the percent of the sample, for those who do or, at medium, do not."""
-    who, short, yes, no = rng.choice(_ASKED)
-    pct, pop = rng.choice([v for v in range(4, 97) if v % 10 and v != 50]), rng.randrange(600, 9900, 50)
+    who, short, yes, no, (least, most) = rng.choice(_ASKED)
+    pct, pop = rng.choice([v for v in range(4, 97) if v % 10 and v != 50]), rng.randrange(least, most + 1, 50)
     est = F(pct * pop, 100)
     need(est.denominator == 1)
     rest = pop - est
@@ -793,8 +807,9 @@ def ty_sample_percent(rng, d):
 @redraw
 def ty_sample_total(rng, d):
     """The size of the population from a sample and an estimate."""
-    who, short, yes, no = rng.choice(_ASKED)
-    size, pop = rng.choice((40, 50, 60, 80, 100, 120, 150, 200, 250)), rng.randrange(800, 9900, 100)
+    who, short, yes, no, (least, most) = rng.choice(_ASKED)
+    size, pop = rng.choice((40, 50, 60, 80, 100, 120, 150, 200, 250)), rng.randrange(least, most + 1, 100)
+    need(size * 5 <= pop)
     got = rng.randint(size // 10, size * 9 // 10)
     est = F(got * pop, size)
     need(est.denominator == 1 and got * 2 != size)
