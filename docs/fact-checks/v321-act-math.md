@@ -30,4 +30,10 @@ edits of this round and 3,075 after them, no key wrong.
 | Statement | Where | Checked |
 |---|---|---|
 | Decibels; liter and centimeters; yards, inches, ounces, quarts; Fahrenheit | `hard_act.py` | in `hard-act.md`, by an earlier review; the pages were not opened again |
-| pH, earthquake magnitude, decibels; the distance of stars and the speed of light | `lg_word`, `np_scientific` | from memory; the formula is given in the question |
+| pH is −log of the hydrogen ion concentration in moles per liter (for dilute solutions, closely) | `lg_word` | https://en.wikipedia.org/wiki/PH — gives pH ≈ −log₁₀([H⁺]/M). Read 2026-12-28 |
+| An earthquake's magnitude is a logarithm of the height of the recorded wave; one step is a factor of 10 | `lg_word` | https://en.wikipedia.org/wiki/Richter_scale — log₁₀(A/A₀), and each whole number is a tenfold amplitude. The question says "on one scale". Read 2026-12-28 |
+| Light travels about 3 × 10⁵ kilometers per second | `np_scientific` | https://en.wikipedia.org/wiki/Speed_of_light — exactly 299,792,458 m/s. Read 2026-12-28 |
+| A star can be 1.2 × 10¹⁴ kilometers or more from Earth | `np_scientific` | https://en.wikipedia.org/wiki/Proxima_Centauri — the nearest, 4.25 light-years, about 4 × 10¹³ kilometers. Read 2026-12-28 |
+
+The grain and data-center questions of `np_scientific` name no country or company. Their sizes are invented, and
+were not compared with a source.
