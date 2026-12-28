@@ -366,7 +366,7 @@ def sn_prob(rng, d):
 
 def sn_inverse(rng, d):
     """Finding a value from a percentile."""
-    mu, sigma = rng.choice([70, 100, 500, 1200]), rng.choice([6, 10, 15, 100])
+    mu, sigma = rng.choice([(70, 6), (70, 10), (100, 10), (100, 12), (500, 40), (500, 100), (1200, 100)])          # no negative weights or scores
     pct, z = rng.choice([(90, 1.28), (95, 1.645), (80, 0.84), (97.5, 1.96), (75, 0.67)])
     if d != "easy" and rng.random() < 0.5:
         pct, z = 100 - pct, -z
@@ -742,13 +742,13 @@ def bi_prob(rng, d):
                   [(1 - none, "That is the probability of at least 1. Take away P(X = 1) as well."), (none + one, "That is the probability of at most 1."),
                    (1 - none - one - b_(n, p, 2), "That leaves out exactly 2, and “at least 2” includes it."), (b_(n, p, 2), "That is the probability of exactly 2.")],
                   places=3, prob=True, sub="binomial", tags=["binomial", "complement"],
-                  why=f"P(X ≥ 2) = 1 − P(X = 0) − P(X = 1) = 1 − ({q}){sup(n)} − {n}({p})({q}){sup(n - 1)} = 1 − {dec(none, 4)} − {dec(one, 4)} = {dec(ans, 3)}.")
+                  why=f"P(X ≥ 2) = 1 − P(X = 0) − P(X = 1) = 1 − ({q}){sup(n)} − {n}({p})({q}){sup(n - 1)} = 1 − {dec(none, 5)} − {dec(one, 5)} = {dec(ans, 3)}.")
     ans = every + but
     return nq(rng, f"{lead}, what is the probability that at least {n - 1} {verb}?", ans,
               [(every, f"That is the probability that all {n} do. Add P(X = {n - 1})."), (but, f"That is the probability of exactly {n - 1}. Add P(X = {n})."),
                (1 - ans, f"That is the probability of fewer than {n - 1}."), (p ** (n - 1), "That leaves out where the one failure falls and how likely it is.")],
               places=3, prob=True, sub="binomial", tags=["binomial", "complement"],
-              why=f"P(X ≥ {n - 1}) = P(X = {n - 1}) + P(X = {n}) = {n}({p}){sup(n - 1)}({q}) + ({p}){sup(n)} = {dec(but, 4)} + {dec(every, 4)} = {dec(ans, 3)}.")
+              why=f"P(X ≥ {n - 1}) = P(X = {n - 1}) + P(X = {n}) = {n}({p}){sup(n - 1)}({q}) + ({p}){sup(n)} = {dec(but, 5)} + {dec(every, 5)} = {dec(ans, 3)}.")
 
 
 def b_(n, p, k):
@@ -1492,14 +1492,14 @@ def tm_interval(rng, d):
     if d == "medium":
         return nq(rng, base + f"What is the margin of error of a 95% confidence interval for the population mean? (t* = {t} for {n - 1} degrees of freedom)",
                   t * se, [(se, "Multiply by t*."), (t * s, "Use the standard error, s/√n."), (1.96 * se, "Use the t critical value given.")],
-                  places=3, sub="t_intervals", tags=["margin_of_error"], why=f"t*·s/√n = ({t})({dec(se, 3)}) = {dec(t * se, 3)}.")
+                  places=3, sub="t_intervals", tags=["margin_of_error"], why=f"t*·s/√n = {t} × {s}/√{n} = {dec(t * se, 3)}.")
     me = t * se
     return text(rng, base + f"Which is the 95% confidence interval for the population mean? (t* = {t})", f"{dec(xbar - me, 2)} to {dec(xbar + me, 2)}",
                 [(f"{dec(xbar - se, 2)} to {dec(xbar + se, 2)}", "Multiply the standard error by t*."),
                  (f"{dec(xbar - t * s, 2)} to {dec(xbar + t * s, 2)}", "Use the standard error s/√n, not s."),
                  (f"{dec(xbar - 2 * me, 2)} to {dec(xbar + 2 * me, 2)}", "Add and subtract one margin of error.")],
                 sub="t_intervals", tags=T + ["interval"],
-                why=f"Margin of error: t*·SE = ({t})({dec(se, 3)}) = {dec(me, 3)}. The interval is {xbar} ± {dec(me, 2)}.")
+                why=f"Margin of error: t*·s/√n = {t} × {s}/√{n} = {dec(me, 3)}. The interval is {xbar} ± {dec(me, 2)}.")
 
 
 _T_IDEAS = [

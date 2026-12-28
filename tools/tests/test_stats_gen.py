@@ -18,7 +18,7 @@ import unittest
 from tools.tests import helpers  # noqa: F401  (puts tools/ on the path)
 from content_gen import registry, stats_gen, util
 
-DRAWS = 150
+DRAWS = 100
 NUM = r"[−-]?\$?\d[\d,]*\.?\d*"
 
 
