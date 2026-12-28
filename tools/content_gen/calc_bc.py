@@ -122,7 +122,7 @@ def bi_improper(rng, d):
         if a == 1 and p > 2:
             wrong.append((m(F(k)), f"That is the function at x = 1. The antiderivative divides by {p - 1}."))
         return text(rng, prompt, m(val), [wrong[0], *rng.sample(wrong[1:], len(wrong) - 1)], sub="improper_integrals", tags=["improper"],
-                    why=f"An antiderivative of {k}x{sup(-p)} is −{m(F(k, p - 1)) if F(k, p - 1).denominator == 1 else f'({m(F(k, p - 1))})'}x{sup(1 - p)}. It tends to 0 as x approaches ∞, and at x = {a} it is −{m(val)}, so the value is {m(val)}.")
+                    why=f"An antiderivative of {coef(k, 'x' + sup(-p))} is {coef(-F(k, p - 1), 'x' + sup(1 - p)) if F(k, p - 1).denominator == 1 else f'−({m(F(k, p - 1))})x{sup(1 - p)}'}. It tends to 0 as x approaches ∞, and at x = {a} it is −{m(val)}, so the value is {m(val)}.")
     if d == "medium":
         if rng.random() < 0.5:
             k, j = rng.randint(2, 9), rng.choice([1, 1, 2, 3, 5])
