@@ -904,7 +904,7 @@ transfer payment :: a payment from a household to a firm in exchange for a good 
 liquidity :: the rate of return that an asset pays its holder each year | the total value of the assets that a person or firm owns
 stock :: a certificate of debt that pays its holder a fixed rate of interest | the goods that a firm holds in its warehouse
 rate of return :: the price at which an asset can be sold today | the interest rate that the central bank charges
-present value :: the amount that a sum of money held today will grow to at a future date | the current market price of a share
+opportunity cost of holding money :: the loss in what a dollar can buy when the price level rises | the fee that a bank charges each month to keep a checking account open
 financial intermediary :: a government agency that insures deposits against the failure of a bank | a firm that sells goods on credit
 bank assets :: the things a bank owes to others, chiefly the deposits of its customers | the profits a bank pays to its owners
 bank liabilities :: the things a bank owns or is owed, such as reserves and loans | the fines a bank pays to regulators

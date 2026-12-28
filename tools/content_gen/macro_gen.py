@@ -8,7 +8,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 from .ap_core import Degenerate, by_rank, dec, retrying, table_of, text
-from .econ_graphs import ag_adas, ag_forex, ag_loanable, ag_money, ag_phillips, ag_reserves, mg_ppc, spread
+from .econ_graphs import ag_adas, ag_forex, ag_loanable, ag_money, ag_phillips, ag_reserves, mg_ppc, spread, worked
 from .teaching_ap import card
 from .concept_gen import topic
 
@@ -32,7 +32,8 @@ OVERLAPS = {
                 "government purchases; income approach ~ circular flow; transfer payment ~ government purchases; "
                 "consumption ~ final good; final good ~ intermediate good"),
     "mac_assets": ("bank assets ~ bank liabilities; national saving ~ private saving, public saving; "
-                   "monetary base ~ M2; rate of return ~ present value; liquidity ~ M2; "
+                   "monetary base ~ M2; rate of return ~ opportunity cost of holding money; "
+                   "liquidity ~ M2, opportunity cost of holding money; "
                    "financial intermediary ~ bank assets, bank liabilities"),
     "mac_adas": ("cost-push inflation ~ stagflation, short-run aggregate supply; "
                  "demand-pull inflation ~ inflationary gap, aggregate demand; "
@@ -85,8 +86,9 @@ def _t(skill, title, intro, block, extra=()):
                  overlap=OVERLAPS.get(skill, ""))
 
 
-def nq(rng, prompt, right, wrong, *, sub, why, tags=()):
-    """Multiple choice from a right answer and wrong ones; duplicates dropped."""
+def nq(rng, prompt, right, wrong, *, sub, why, tags=(), redo=False):
+    """Multiple choice from a right answer and wrong ones; duplicates dropped. With ``redo`` the
+    note on an option that by_rank had to add gives the working (econ_graphs.worked)."""
     seen, opts = {right}, []
     for w, note in wrong:
         if w not in seen:
@@ -94,7 +96,13 @@ def nq(rng, prompt, right, wrong, *, sub, why, tags=()):
             opts.append((w, note))
     if len(opts) < 3:
         raise Degenerate(prompt, right, wrong)
-    return text(rng, prompt, right, by_rank(rng, right, opts), sub=sub, why=why, tags=list(tags))
+    picks = by_rank(rng, right, opts)
+    return text(rng, prompt, right, worked(picks, why) if redo else picks, sub=sub, why=why, tags=list(tags))
+
+
+def mq(*args, **kw):
+    """nq for the calculations of this course."""
+    return nq(*args, redo=True, **kw)
 
 
 def money(x, places=0):
@@ -214,42 +222,56 @@ def ma_gdp(rng, d):
         c, i, g = rng.choice([600, 700, 800, 900, 1200]), rng.choice([150, 200, 250, 300]), rng.choice([200, 250, 300, 400])
         x, m = rng.choice([100, 150, 200]), rng.choice([120, 180, 250, 300])
         gdp = c + i + g + x - m
-        return nq(rng, f"In a country, consumption is ${c} billion, investment is ${i} billion, government purchases are "
+        return mq(rng, f"In a country, consumption is ${c} billion, investment is ${i} billion, government purchases are "
                        f"${g} billion, exports are ${x} billion and imports are ${m} billion. What is its GDP?",
                   f"${gdp:,} billion",
                   [(f"${c + i + g + x + m:,} billion", "Imports are subtracted, not added."),
                    (f"${c + i + g:,} billion", "Add net exports: exports minus imports."),
                    (f"${c + i + g + x:,} billion", "Subtract imports as well."),
-                   (f"${c + i + g - x + m:,} billion", "Net exports are exports minus imports, not the reverse.")],
+                   (f"${c + i + g - x + m:,} billion", "Net exports are exports minus imports, not the reverse."),
+                   (f"${c + i + g - m:,} billion", "That leaves out exports, which are made in the country and count."),
+                   (f"${c + g + x - m:,} billion", "That leaves out investment, which is spending on final goods too."),
+                   (f"${c + i + g + m:,} billion", "Exports are added and imports subtracted, not the other way round."),
+                   (f"${c + i + x - m:,} billion", "That leaves out what the government buys.")],
                   sub="gdp", tags=["gdp"], why=f"GDP = C + I + G + (X − M) = {c} + {i} + {g} + ({x} − {m}) = ${gdp:,} billion.")
     if d == "medium":
         real, defl = rng.choice([200, 400, 500, 800, 1000]), rng.choice([105, 110, 120, 125, 150])
         nom = real * defl / 100
         if rng.random() < 0.5:
-            return nq(rng, f"A country's nominal GDP is ${n(nom)} billion and its GDP deflator is {defl}. What is its real GDP?",
+            return mq(rng, f"A country's nominal GDP is ${n(nom)} billion and its GDP deflator is {defl}. What is its real GDP?",
                       f"${n(real)} billion",
                       [(f"${n(nom * defl / 100)} billion", "Divide nominal GDP by the deflator; do not multiply."),
-                       (f"${n(nom - (defl - 100))} billion", "Divide by the deflator over 100; do not subtract points."),
-                       (f"${n(nom)} billion", "Nominal GDP must be adjusted for the price level."),
+                       (f"${n(nom)} billion", "That is nominal GDP. Take out the rise in prices."),
+                       (f"${n(nom * (200 - defl) / 100)} billion", f"That takes {defl - 100}% off nominal GDP. Prices rose {defl - 100}% from the smaller base-year amount, so divide by {defl / 100:g} instead."),
+                       (f"${n(nom - real)} billion", "That is the part of nominal GDP that comes from higher prices."),
+                       (f"${n(nom - (defl - 100))} billion", "The deflator counts index points, not billions of dollars: divide, do not subtract."),
+                       (f"${n(nom + defl - 100)} billion", "The deflator counts index points, not billions of dollars: divide, do not add."),
                        (f"${n(nom / defl)} billion", "Multiply by 100 after dividing by the deflator.")],
                       sub="real_gdp", tags=["real_gdp"], why=f"Real GDP = nominal ÷ deflator × 100 = {n(nom)} ÷ {defl} × 100 = ${n(real)} billion.")
-        return nq(rng, f"A country's nominal GDP is ${n(nom)} billion and its real GDP is ${n(real)} billion. What is its GDP deflator?",
+        return mq(rng, f"A country's nominal GDP is ${n(nom)} billion and its real GDP is ${n(real)} billion. What is its GDP deflator?",
                   f"{defl}",
                   [(f"{n(real / nom * 100, 1)}", "Divide nominal GDP by real GDP, not the reverse."),
+                   (f"{n(100 + nom - real)}", "That adds the difference in dollars to 100. The deflator is a ratio times 100."),
                    (f"{defl - 100}", "That is the percent by which prices have risen since the base year, not the index."),
                    (f"{n(nom - real)}", "The deflator is a ratio times 100, not a difference in dollars."),
-                   (f"{n(defl / 100, 2)}", "Multiply the ratio by 100.")],
+                   (f"{n(nom)}", "That is nominal GDP in billions of dollars. Divide it by real GDP."),
+                   (f"{n(defl / 100, 2)}", "Multiply the ratio by 100."),
+                   (f"{n(real)}", "That is real GDP in billions of dollars. Divide nominal GDP by it.")],
                   sub="real_gdp", tags=["deflator"], why=f"Deflator = nominal ÷ real × 100 = {n(nom)} ÷ {n(real)} × 100 = {defl}.")
     real1, g, defl2 = rng.choice([200, 400, 500, 800]), rng.choice([2, 3, 4, 5, 6, 8, 10]), rng.choice([105, 110, 120, 125])
     real2 = real1 * (100 + g) / 100
     nom2 = real2 * defl2 / 100
     nomg = (nom2 - real1) / real1 * 100
-    return nq(rng, f"In the base year a country's nominal GDP was ${real1} billion. The next year its nominal GDP was "
+    rise = n(real2 - real1)
+    return mq(rng, f"In the base year a country's nominal GDP was ${real1} billion. The next year its nominal GDP was "
                    f"${n(nom2)} billion and its GDP deflator was {defl2}. By what percent did real GDP grow?", f"{g}%",
               [(f"{n(nomg, 1)}%", "That is the growth of nominal GDP; remove the effect of higher prices first."),
                (f"{defl2 - 100}%", "That is the rise in the price level, not in output."),
+               (f"{n(nomg / (defl2 - 100), 1)}%", "That divides the growth of nominal GDP by the rise in prices. Turn nominal GDP into real GDP first."),
+               (f"{n(g / (100 + g) * 100, 1)}%", "That divides by this year's real GDP. Growth is measured from the year before."),
                (f"{n(nomg + defl2 - 100, 1)}%", "Price increases are removed from nominal growth, not added to it."),
-               (f"{n(g / 2, 1)}%", "Compare real GDP in the two years.")],
+               (f"{rise}%", f"Real GDP rose by ${rise} billion. Divide that by ${real1} billion to get a percent."),
+               (f"{n(g / 2, 1)}%", f"Real GDP rose by ${rise} billion, which is a larger share of ${real1} billion than that.")],
               sub="real_gdp", tags=["real_growth"],
               why=f"Real GDP in the second year = {n(nom2)} ÷ {defl2} × 100 = ${n(real2)} billion. In the base year real and "
                   f"nominal GDP are equal, ${real1} billion. Growth = ({n(real2)} − {real1}) ÷ {real1} = {g}%.")
@@ -265,32 +287,56 @@ def ma_labor(rng, d):
              f"adults who are neither working nor looking. ")
     rate = u / lf * 100
     if d == "easy":
-        return nq(rng, setup + "What is the unemployment rate?", f"{n(rate, 1)}%",
+        return mq(rng, setup + "What is the unemployment rate?", f"{n(rate, 1)}%",
                   [(f"{n(u / (lf + out) * 100, 1)}%", "Divide by the labor force, not the whole adult population."),
                    (f"{n(u / e * 100, 1)}%", "Divide by the labor force (employed plus unemployed), not by the employed alone."),
                    (f"{n((u + out) / (lf + out) * 100, 1)}%", "People who are not looking for work are not counted as unemployed."),
-                   (f"{n(100 - rate, 1)}%", "That is the share of the labor force that is employed.")],
+                   (f"{n(u / (e + out) * 100, 1)}%", "The labor force is the employed plus the unemployed. People who are not looking are left out."),
+                   (f"{n(100 - rate, 1)}%", "That is the share of the labor force that is employed."),
+                   (f"{u}%", "That is the number of unemployed in millions. Divide it by the labor force.")],
                   sub="unemployment", tags=["unemployment_rate"],
                   why=f"Labor force = {e} + {u} = {lf} million. Unemployment rate = {u} ÷ {lf} = {n(rate, 1)}%.")
     if d == "medium":
         part = lf / (lf + out) * 100
-        return nq(rng, setup + "What is the labor force participation rate?", f"{n(part, 1)}%",
+        return mq(rng, setup + "What is the labor force participation rate?", f"{n(part, 1)}%",
                   [(f"{n(e / (lf + out) * 100, 1)}%", "The labor force includes the unemployed who are looking for work."),
                    (f"{n(e / lf * 100, 1)}%", "That is the share of the labor force that has a job."),
+                   (f"{n(lf / (e + out) * 100, 1)}%", "The adult population includes the unemployed as well."),
                    (f"{n(out / (lf + out) * 100, 1)}%", "That is the share of adults outside the labor force."),
-                   (f"{n(rate, 1)}%", "That is the unemployment rate.")],
+                   (f"{n((e + out) / (lf + out) * 100, 1)}%", "Add the employed and the unemployed, not the employed and those who are not looking."),
+                   (f"{n(rate, 1)}%", "That is the unemployment rate."),
+                   (f"{n(u / (lf + out) * 100, 1)}%", "That counts only the unemployed. The employed are in the labor force too.")],
                   sub="unemployment", tags=["participation"],
                   why=f"Labor force = {lf} million; adult population = {lf + out} million. Participation = {lf} ÷ {lf + out} = {n(part, 1)}%.")
-    quit_ = rng.choice([x for x in (2, 3, 4, 5, 6, 10) if x < u])
-    new = (u - quit_) / (lf - quit_) * 100
-    return nq(rng, setup + f"If {quit_} million of the unemployed give up looking for work, what happens to the unemployment rate?",
-              f"It falls from {n(rate, 1)}% to about {n(new, 1)}%",
-              [(f"It stays at {n(rate, 1)}%, because no one found a job", "People who stop looking leave the labor force and are no longer counted as unemployed."),
-               (f"It rises from {n(rate, 1)}% to about {n((u + quit_) / lf * 100, 1)}%", "Discouraged workers are removed from the count of the unemployed, not added to it."),
-               (f"It falls from {n(rate, 1)}% to about {n((u - quit_) / (lf + out) * 100, 1)}%", "Divide by the labor force, not the adult population.")],
+
+    def say(to):
+        old, new = n(rate, 1), n(to, 1)
+        if old == new:
+            raise Degenerate("the change does not show at one decimal place")
+        return f"It {'rises' if to > rate else 'falls'} from {old}% to about {new}%"
+    if rng.random() < 0.5:
+        quit_ = rng.choice([x for x in (2, 3, 4, 5, 6, 10) if x < u])
+        new = (u - quit_) / (lf - quit_) * 100
+        return nq(rng, setup + f"If {quit_} million of the unemployed give up looking for work, what happens to the unemployment rate?",
+                  say(new),
+                  [(f"It stays at {n(rate, 1)}%, because no one found a job", "People who stop looking leave the labor force and are no longer counted as unemployed."),
+                   (say((u + quit_) / lf * 100), "Discouraged workers are removed from the count of the unemployed, not added to it."),
+                   (say((u - quit_) / (lf + out) * 100), "Divide by the labor force, not the adult population."),
+                   (say(u / (lf - quit_) * 100), "They leave the unemployed as well as the labor force, so both numbers fall.")],
+                  sub="unemployment", tags=["discouraged_workers"],
+                  why=f"Unemployed = {u} − {quit_} = {u - quit_} million; labor force = {lf} − {quit_} = {lf - quit_} million. "
+                      f"Rate = {u - quit_} ÷ {lf - quit_} = {n(new, 1)}%, although no one found work.")
+    back = rng.choice([x for x in (2, 3, 4, 5, 6, 10) if x < u and x * 5 <= out])
+    new = (u + back) / (lf + back) * 100
+    return nq(rng, setup + f"If {back} million of the adults who were not looking begin to look for work, and none of them has found "
+                           "any yet, what happens to the unemployment rate?", say(new),
+              [(f"It stays at {n(rate, 1)}%, because no one lost a job", "People who begin to look are counted as unemployed until they find work."),
+               (say(u / (lf + back) * 100), "They join the unemployed as well as the labor force, so both numbers rise."),
+               (say((u - back) / (lf - back) * 100), "That is what would happen if they had stopped looking."),
+               (say((u + back) / e * 100), "Divide by the labor force, not by the employed alone.")],
               sub="unemployment", tags=["discouraged_workers"],
-              why=f"Unemployed = {u} − {quit_} = {u - quit_} million; labor force = {lf} − {quit_} = {lf - quit_} million. "
-                  f"Rate = {u - quit_} ÷ {lf - quit_} = {n(new, 1)}%, although no one found work.")
+              why=f"Unemployed = {u} + {back} = {u + back} million; labor force = {lf} + {back} = {lf + back} million. "
+                  f"Rate = {u + back} ÷ {lf + back} = {n(new, 1)}%, although no one lost a job.")
 
 
 @retrying
@@ -300,33 +346,40 @@ def ma_prices(rng, d):
         base, now = rng.choice([(b, b * (100 + p) // 100) for b in (160, 200, 250, 300, 400, 500, 800)
                                 for p in (5, 10, 15, 20, 25, 30) if b * p % 100 == 0])
         cpi = now / base * 100
-        return nq(rng, f"A market basket cost ${base} in the base year and costs ${now} this year. What is this year's "
+        return mq(rng, f"A market basket cost ${base} in the base year and costs ${now} this year. What is this year's "
                        f"consumer price index?", f"{n(cpi, 1)}",
                   [(f"{n(base / now * 100, 1)}", "Divide this year's cost by the base-year cost, not the reverse."),
+                   (f"{100 + now - base}", "That adds the rise in dollars to 100. The index is a ratio times 100."),
                    (f"{n(cpi - 100, 1)}", "That is the percent rise in prices; the index itself is 100 plus that."),
+                   (f"{now}", "That is the cost of the basket in dollars. Divide it by the base-year cost."),
                    (f"{now - base}", "The index is a ratio times 100, not a difference in dollars."),
+                   (f"{base}", "That is the base-year cost in dollars. In the base year the index is 100."),
                    (f"{n(now / base, 2)}", "Multiply the ratio by 100.")],
                   sub="price_indices", tags=["cpi"], why=f"CPI = {now} ÷ {base} × 100 = {n(cpi, 1)}.")
     if d == "medium":
         c1, c2 = rng.choice([(c, c * (100 + p) // 100) for c in (110, 120, 125, 150, 160, 180, 200, 250)
                              for p in (2, 4, 5, 6, 8, 10) if c * p % 100 == 0])
         infl = (c2 - c1) / c1 * 100
-        return nq(rng, f"The consumer price index was {c1} last year and is {c2} this year. What was the rate of inflation?",
+        return mq(rng, f"The consumer price index was {c1} last year and is {c2} this year. What was the rate of inflation?",
                   f"{n(infl, 1)}%",
                   [(f"{c2 - c1}%", "Divide the change in the index by last year's index."),
                    (f"{n((c2 - c1) / c2 * 100, 1)}%", "Divide by last year's index, not this year's."),
                    (f"{c2 - 100}%", "That is the rise since the base year, not since last year."),
+                   (f"{n(infl / 100, 2)}%", "That is the change as a decimal. Multiply by 100 to get a percent."),
+                   (f"{c1 - 100}%", "That is the rise from the base year to last year."),
                    (f"{n(c2 / c1 * 100, 1)}%", "That is this year's index as a percent of last year's; subtract 100.")],
                   sub="price_indices", tags=["inflation_rate"], why=f"({c2} − {c1}) ÷ {c1} = {n(infl / 100, 3)}, or {n(infl, 1)}%.")
     wage, cpi = rng.choice([(w, c) for w in (33000, 36000, 39000, 44000, 45000, 48000, 52000, 60000, 66000, 75000, 78000, 90000)
                             for c in (110, 120, 125, 130, 150) if w * 100 % c == 0])
     real = wage * 100 / cpi
-    return nq(rng, f"A worker earns ${wage:,} this year, when the consumer price index is {cpi} (base year = 100). What is "
+    return mq(rng, f"A worker earns ${wage:,} this year, when the consumer price index is {cpi} (base year = 100). What is "
                    f"the worker's income measured in base-year dollars?", f"${n(real)}",
               [(f"${n(wage * cpi / 100)}", "Divide by the index over 100; multiplying moves in the wrong direction."),
                (f"${n(wage - wage * (cpi - 100) / 100)}", "Divide by the price index; subtracting the percent rise overstates the loss."),
                (f"${wage:,}", "That is nominal income, in this year's dollars."),
-               (f"${n(wage - (cpi - 100) * 100)}", "Divide nominal income by the index over 100.")],
+               (f"${n(wage - real)}", "That is the part of this year's income that makes up for higher prices, not the income that is left."),
+               (f"${n(wage + (cpi - 100) * 100)}", "Divide nominal income by the index over 100. Points of the index are not hundreds of dollars."),
+               (f"${n(wage / cpi)}", "Multiply by 100 after dividing by the index.")],
               sub="price_indices", tags=["real_income"], why=f"Real income = nominal ÷ CPI × 100 = {wage:,} ÷ {cpi} × 100 = ${n(real)}.")
 
 
@@ -336,69 +389,83 @@ def ma_multiplier(rng, d):
     mpc = rng.choice([0.6, 0.75, 0.8, 0.9, 0.95])
     mult = 1 / (1 - mpc)
     taxm = mpc / (1 - mpc)
+    both = "That adds the spending multiplier and the tax multiplier together. Use only the one the question asks about."
     if d == "easy":
         pick = rng.random()
+        mps = round(1 - mpc, 2)
         if pick < 0.33:
-            return nq(rng, f"If the marginal propensity to consume is {dec(mpc)}, what is the size of the tax multiplier?", f"{n(taxm, 1)}",
+            return mq(rng, f"If the marginal propensity to consume is {dec(mpc)}, what is the size of the tax multiplier?", f"{n(taxm, 1)}",
                       [(f"{n(mult, 1)}", "That is the spending multiplier; the tax multiplier is MPC ÷ (1 − MPC)."),
                        (f"{n(1 / mpc, 2)}", "Divide the MPC by the marginal propensity to save."),
                        (f"{dec(mpc)}", "That is the marginal propensity to consume itself."),
-                       (f"{n(taxm + 2, 1)}", "The tax multiplier is one less than the spending multiplier, not one more.")],
+                       (f"{n(taxm + 2, 1)}", "The tax multiplier is one less than the spending multiplier, not one more."),
+                       (f"{dec(mps)}", "That is the marginal propensity to save. Divide the MPC by it."),
+                       (f"{n(mult + taxm, 1)}", both)],
                       sub="multipliers", tags=["tax_multiplier"], why=f"{dec(mpc)} ÷ (1 − {dec(mpc)}) = {dec(mpc)} ÷ {dec(1 - mpc)} = {n(taxm, 1)}.")
         if pick < 0.66:
-            return nq(rng, f"If the marginal propensity to consume is {dec(mpc)}, what is the spending multiplier?", f"{n(mult, 1)}",
+            return mq(rng, f"If the marginal propensity to consume is {dec(mpc)}, what is the spending multiplier?", f"{n(mult, 1)}",
                       [(f"{n(1 / mpc, 2)}", "Divide 1 by the marginal propensity to save, not by the MPC."),
+                       (f"{n(mult + 1, 1)}", "The spending multiplier is one more than the tax multiplier, not two more."),
                        (f"{n(taxm, 1)}", "That is the size of the tax multiplier."),
+                       (f"{n(mult + taxm, 1)}", both),
                        (f"{n(1 - mpc, 2)}", "That is the marginal propensity to save; take its reciprocal."),
-                       (f"{n(mult + 1, 1)}", "The multiplier is 1 ÷ (1 − MPC).")],
+                       (f"{dec(mpc)}", "That is the marginal propensity to consume, not the multiplier.")],
                       sub="multipliers", tags=["spending_multiplier"], why=f"1 ÷ (1 − {dec(mpc)}) = 1 ÷ {dec(1 - mpc)} = {n(mult, 1)}.")
-        mps = round(1 - mpc, 2)
-        return nq(rng, f"Households save {dec(mps * 100, 0)} cents of each additional dollar of income. What is the spending multiplier?",
+        return mq(rng, f"Households save {dec(mps * 100, 0)} cents of each additional dollar of income. What is the spending multiplier?",
                   f"{n(mult, 1)}",
                   [(f"{n(1 / mpc, 2)}", "Divide 1 by the share saved, not by the share spent."),
+                   (f"{n(mult + 1, 1)}", "The spending multiplier is one more than the tax multiplier, not two more."),
                    (f"{n(taxm, 1)}", "That is the size of the tax multiplier."),
+                   (f"{n(mult + taxm, 1)}", both),
                    (f"{dec(mps)}", "That is the marginal propensity to save; take its reciprocal."),
                    (f"{dec(mpc)}", "That is the marginal propensity to consume, not the multiplier.")],
                   sub="multipliers", tags=["spending_multiplier"], why=f"MPS = {dec(mps)}, so the multiplier is 1 ÷ {dec(mps)} = {n(mult, 1)}.")
     amt = rng.choice([10, 20, 40, 50, 100])
     if d == "medium":
         if rng.random() < 0.5:
-            return nq(rng, f"The marginal propensity to consume is {dec(mpc)}. If government purchases rise by ${amt} billion, "
+            return mq(rng, f"The marginal propensity to consume is {dec(mpc)}. If government purchases rise by ${amt} billion, "
                            f"what is the largest possible increase in real GDP?", f"${n(amt * mult)} billion",
                       [(f"${n(amt * taxm)} billion", "That uses the tax multiplier; purchases use 1 ÷ (1 − MPC)."),
+                       (f"${n(amt * (mult + taxm))} billion", "That adds the effect of a tax cut of the same size, and taxes have not changed."),
                        (f"${amt} billion", "The initial spending is re-spent in later rounds."),
+                       (f"${n(amt * (mult + 1))} billion", "The multiplier already counts the first round of spending. Do not add it again."),
                        (f"${n(amt * mpc)} billion", "That is only the second round of spending."),
                        (f"${n(amt / mpc, 1)} billion", "Divide by the marginal propensity to save, not by the MPC.")],
                       sub="multipliers", tags=["spending_multiplier"],
                       why=f"Multiplier = 1 ÷ (1 − {dec(mpc)}) = {n(mult, 1)}. {amt} × {n(mult, 1)} = ${n(amt * mult)} billion.")
-        return nq(rng, f"The marginal propensity to consume is {dec(mpc)}. If taxes are cut by ${amt} billion, what is the "
+        return mq(rng, f"The marginal propensity to consume is {dec(mpc)}. If taxes are cut by ${amt} billion, what is the "
                        f"largest possible increase in real GDP?", f"${n(amt * taxm)} billion",
                   [(f"${n(amt * mult)} billion", "That uses the spending multiplier; part of a tax cut is saved, not spent."),
                    (f"${amt} billion", "The spending that the tax cut sets off is re-spent in later rounds."),
                    (f"${n(amt * mpc)} billion", "That is only the first round of new spending."),
-                   (f"${n(amt * (mult + 1))} billion", "The tax multiplier is MPC ÷ (1 − MPC).")],
+                   (f"${n(amt * (mult + 1))} billion", "The tax multiplier is one less than the spending multiplier, not one more."),
+                   (f"${n(amt * (mult + taxm))} billion", "That adds the effect of a rise in purchases of the same size, and purchases have not changed."),
+                   (f"${n(amt * (1 - mpc))} billion", "That is the part of the tax cut that households save.")],
                   sub="multipliers", tags=["tax_multiplier"],
                   why=f"Tax multiplier = {dec(mpc)} ÷ (1 − {dec(mpc)}) = {n(taxm, 1)}. {amt} × {n(taxm, 1)} = ${n(amt * taxm)} billion.")
     gap = rng.choice([100, 200, 300, 400, 600])
     kind = rng.choice(["spend", "tax", "balanced"])
     if kind != "balanced" and abs(round(gap / (mult if kind == "spend" else taxm), 1) - gap / (mult if kind == "spend" else taxm)) > 1e-6:
         raise Degenerate("the answer has no exact value to one decimal place")
+    added = f"${n(gap / (mult + taxm), 1)} billion"
     if kind == "spend":
-        return nq(rng, f"An economy is ${gap} billion below full-employment output, and the marginal propensity to consume "
+        return mq(rng, f"An economy is ${gap} billion below full-employment output, and the marginal propensity to consume "
                        f"is {dec(mpc)}. What is the smallest increase in government purchases that could close the gap?", f"${n(gap / mult, 1)} billion",
                   [(f"${n(gap / taxm, 1)} billion", "That is the tax cut needed; purchases have a larger multiplier."),
+                   (added, both),
                    (f"${gap} billion", "The multiplier means less than the full gap needs to be spent."),
-                   (f"${n(gap * mpc, 1)} billion", "Divide the gap by the multiplier."),
-                   (f"${n(gap * (1 - mpc) / 2, 1)} billion", "Divide the gap by the multiplier, 1 ÷ (1 − MPC).")],
+                   (f"${n(gap / (mult + 1), 1)} billion", f"That divides by {n(mult + 1, 1)}. The multiplier is {n(mult, 1)}, and it already counts the first round."),
+                   (f"${n(gap * mpc, 1)} billion", "That multiplies the gap by the MPC. Divide it by the multiplier.")],
                   sub="multipliers", tags=["gap"],
                   why=f"Multiplier = {n(mult, 1)}. Needed spending = {gap} ÷ {n(mult, 1)} = ${n(gap / mult, 1)} billion.")
     if kind == "tax":
-        return nq(rng, f"An economy is ${gap} billion below full-employment output, and the marginal propensity to consume "
+        return mq(rng, f"An economy is ${gap} billion below full-employment output, and the marginal propensity to consume "
                        f"is {dec(mpc)}. What is the smallest tax cut that could close the gap?", f"${n(gap / taxm, 1)} billion",
                   [(f"${n(gap / mult, 1)} billion", "That is the increase in purchases needed; a tax cut must be larger, since part of it is saved."),
                    (f"${gap} billion", "The multiplier means less than the full gap is needed."),
-                   (f"${n(gap * mpc, 1)} billion", "Divide the gap by the tax multiplier."),
-                   (f"${n(gap / (mult + 1), 1)} billion", "The tax multiplier is MPC ÷ (1 − MPC).")],
+                   (f"${n(gap * mpc, 1)} billion", "That multiplies the gap by the MPC. Divide it by the tax multiplier."),
+                   (added, both),
+                   (f"${n(gap / (mult + 1), 1)} billion", "The tax multiplier is one less than the spending multiplier, not one more.")],
                   sub="multipliers", tags=["gap"],
                   why=f"Tax multiplier = {n(taxm, 1)}. Needed tax cut = {gap} ÷ {n(taxm, 1)} = ${n(gap / taxm, 1)} billion.")
     return nq(rng, f"The marginal propensity to consume is {dec(mpc)}. The government raises its purchases by ${amt} billion "
@@ -420,39 +487,46 @@ def ma_banking(rng, d):
     mult = 1 / rr
     pct = dec(rr * 100, 0)
     if d == "easy":
-        return nq(rng, f"The reserve requirement is {pct}%, and banks hold no excess reserves. What is the money multiplier?", f"{n(mult)}",
+        return mq(rng, f"The reserve requirement is {pct}%, and banks hold no excess reserves. What is the money multiplier?", f"{n(mult)}",
                   [(f"{n(1 / (1 - rr), 2)}", "Divide 1 by the reserve requirement, not by 1 minus it."),
+                   (f"{dec(100 - rr * 100, 0)}", "That is the percent of a deposit that a bank may lend."),
                    (f"{dec(rr)}", "That is the reserve requirement as a decimal; take its reciprocal."),
-                   (f"{n(mult - 1)}", "The multiplier is 1 ÷ the reserve requirement."),
-                   (f"{n(mult * 10)}", "Write the percent as a decimal before dividing.")],
+                   (f"{n(mult * 10)}", "Write the percent as a decimal before dividing."),
+                   (f"{n(mult - 1)}", "That counts the loans made from each dollar of reserves and leaves out the first deposit."),
+                   (pct, "That is the reserve requirement itself. Divide 1 by it, written as a decimal.")],
                   sub="money_creation", tags=["money_multiplier"], why=f"1 ÷ {dec(rr)} = {n(mult)}.")
     dep = rng.choice([1000, 2000, 5000, 10000, 20000])
     if d == "medium":
-        return nq(rng, f"A customer deposits ${dep:,} in cash in a bank that has no excess reserves. The reserve requirement "
+        return mq(rng, f"A customer deposits ${dep:,} in cash in a bank that has no excess reserves. The reserve requirement "
                        f"is {pct}%. By how much can this one bank increase its loans?", f"${n(dep * (1 - rr))}",
                   [(f"${n(dep * rr)}", "That is the amount the bank must hold, not the amount it can lend."),
                    (f"${dep:,}", "Part of the deposit must be kept as required reserves."),
+                   (f"${n(dep * (1 - rr) ** 2)}", "That is what a second bank could lend once the first loan is deposited there."),
                    (f"${n(dep * mult)}", "That is the most the whole banking system's deposits can become; one bank lends only its excess reserves."),
-                   (f"${n(dep * (1 - rr) * mult)}", "That is the lending of the whole banking system, not of this bank.")],
+                   (f"${n(dep * (1 - 2 * rr))}", "Required reserves are taken out once, not twice."),
+                   (f"${n(dep * (1 - rr) * mult)}", "That is the lending of the whole banking system, not of this bank."),
+                   (f"${n(dep * (1 + rr))}", "Required reserves are taken out of the deposit, not added to it.")],
                   sub="money_creation", tags=["excess_reserves"],
                   why=f"Required reserves = {pct}% × {dep:,} = ${n(dep * rr)}. Excess reserves, which can be lent, = ${n(dep * (1 - rr))}.")
     if rng.random() < 0.5:
-        return nq(rng, f"The central bank buys ${dep:,} of bonds from a commercial bank. The reserve requirement is {pct}% and "
+        return mq(rng, f"The central bank buys ${dep:,} of bonds from a commercial bank. The reserve requirement is {pct}% and "
                        f"banks hold no excess reserves. What is the largest possible increase in the money supply?",
                   f"${n(dep * mult)}",
                   [(f"${n(dep * (1 - rr) * mult)}", "The whole purchase becomes excess reserves, because no new deposit was created."),
+                   (f"${n(dep * (mult + 1))}", "The multiplier already counts the first loan. Do not add the purchase again."),
                    (f"${dep:,}", "The new reserves are lent and redeposited many times over."),
                    (f"${n(dep * (1 - rr))}", "That is one round of lending; the money multiplier covers all rounds."),
                    (f"${n(dep * rr)}", "Multiply the new reserves by the money multiplier.")],
                   sub="money_creation", tags=["open_market"],
                   why=f"All ${dep:,} is excess reserves. Money multiplier = {n(mult)}. {dep:,} × {n(mult)} = ${n(dep * mult)}.")
-    return nq(rng, f"A customer deposits ${dep:,} in cash that had been kept at home. The reserve requirement is {pct}% and "
+    return mq(rng, f"A customer deposits ${dep:,} in cash that had been kept at home. The reserve requirement is {pct}% and "
                    f"banks hold no excess reserves. What is the largest possible increase in the money supply?",
               f"${n(dep * (1 - rr) * mult)}",
               [(f"${n(dep * mult)}", "The cash was already part of the money supply; only the new loans add to it."),
                (f"${dep:,}", "Moving cash into a deposit does not itself change the money supply; new loans do."),
                (f"${n(dep * (1 - rr))}", "That is the first bank's lending; the multiplier covers all rounds."),
-               (f"${n(dep * rr * mult)}", "Multiply the excess reserves, not the required reserves, by the multiplier.")],
+               (f"${n(dep * (mult + 1))}", "The cash was already money, so neither it nor the first deposit is new money. Count only the new loans."),
+               (f"${n(dep * rr)}", "That is what the first bank must keep as required reserves.")],
               sub="money_creation", tags=["cash_deposit"],
               why=f"Excess reserves = ${n(dep * (1 - rr))}. Multiplied by {n(mult)}, new loans and deposits total ${n(dep * (1 - rr) * mult)}.")
 
@@ -466,37 +540,44 @@ def ma_fisher(rng, d):
         real = rng.choice([2, 3, 4, 5, 6, 8])
         nom = real + infl
         pc = lambda x: f"{dec(x, 1)}%"
+        gain = f"Savers have {nom}% more dollars, and prices are {infl}% higher, so they can buy about {real}% more."
         picks = spread(rng, real, pc(real), [
             (nom + infl, pc(nom + infl), "Subtract inflation from the nominal rate; do not add it."),
             (infl, pc(infl), "That is the inflation rate."),
             (nom, pc(nom), "That is the nominal rate; adjust it for inflation."),
             (nom / infl, pc(nom / infl), "Subtract the inflation rate; do not divide by it."),
             (abs(real - infl), pc(abs(real - infl)), "Subtract the inflation rate once, not twice."),
-            (real / 2, pc(real / 2), "That is half the answer: subtract the inflation rate from the nominal rate."),
-            (nom * 2, pc(nom * 2), "Subtract inflation from the nominal rate.")])
+            (nom * infl, pc(nom * infl), "Subtract the inflation rate; do not multiply by it."),
+            (real / 2, pc(real / 2), gain), (nom * 2, pc(nom * 2), gain), (real / 4, pc(real / 4), gain)])
         return text(rng, f"A bank pays {nom}% interest on savings in a year when prices rise {infl}%. What is the real interest rate?",
                     pc(real), picks, sub="interest_rates", tags=["fisher"],
                     why=f"Real rate = nominal − inflation = {nom} − {infl} = {real}%.")
     if d == "medium":
-        return nq(rng, f"A lender wants a real return of {real}% and expects prices to rise {infl}% over the year. What "
+        return mq(rng, f"A lender wants a real return of {real}% and expects prices to rise {infl}% over the year. What "
                        f"nominal interest rate should the lender charge?", f"{nom}%",
-                  [(f"{abs(real - infl)}%" if real != infl else "0%", "Add expected inflation to the real rate; do not subtract."),
-                   (f"{real}%", "That would leave nothing to make up for rising prices."),
-                   (f"{real * infl}%" if real * infl != nom else f"{nom + 1}%", "Add the two rates; do not multiply them."),
-                   (f"{infl}%" if infl != real else f"{nom + 2}%", "That covers inflation only and gives no real return."),
-                   (f"{nom + real}%", "Add expected inflation to the real rate once.")],
+                  [(f"{real}%", "That would leave nothing to make up for rising prices."),
+                   (f"{infl}%", "That covers inflation only and gives no real return."),
+                   (f"{nom + real}%", "Add expected inflation to the real rate once: here the real return is counted twice."),
+                   (f"{nom + infl}%", "Add expected inflation to the real rate once: here inflation is counted twice."),
+                   (f"{abs(real - infl)}%", "Add expected inflation to the real rate; do not subtract."),
+                   (f"{real * infl}%", "Add the two rates; do not multiply them.")],
                   sub="interest_rates", tags=["fisher"], why=f"Nominal rate = real rate + expected inflation = {real} + {infl} = {nom}%.")
-    actual = infl + rng.choice([2, 3, 4])
+    more = rng.random() < 0.5
+    actual = infl + rng.choice([2, 3, 4]) if more else infl - rng.choice([1, 2, 3])
+    if actual < 1:
+        raise Degenerate("prices would not rise")
+    pc = lambda v: f"{v}%".replace("-", "−")
+    winner, loser = ("borrower", "lender") if more else ("lender", "borrower")
     return nq(rng, f"A bank lends at a fixed {nom}% for a year, expecting inflation of {infl}%. Inflation turns out to be "
                    f"{actual}%. What real interest rate did the bank earn, and who gained from the surprise?",
-              f"{nom - actual}%; the borrower gained".replace("-", "−"),
-              [(f"{nom - actual}%; the lender gained".replace("-", "−"), "The lender is repaid in dollars that buy less than expected."),
-               (f"{real}%; neither gained", "The real rate depends on actual, not expected, inflation."),
-               (f"{nom + actual}%; the lender gained", "Subtract actual inflation from the nominal rate."),
-               (f"{real}%; the borrower gained", "The real rate actually earned is the nominal rate minus actual inflation.")],
+              f"{pc(nom - actual)}; the {winner} gained",
+              [(f"{pc(nom - actual)}; the {loser} gained", f"The loan is repaid in dollars that buy {'less' if more else 'more'} than the bank expected."),
+               (f"{pc(real)}; neither gained", "The real rate depends on actual, not expected, inflation."),
+               (f"{pc(nom + actual)}; the {loser} gained", "Subtract actual inflation from the nominal rate."),
+               (f"{pc(real)}; the {winner} gained", "The real rate actually earned is the nominal rate minus actual inflation.")],
               sub="interest_rates", tags=["unexpected_inflation"],
-              why=f"Real rate earned = {nom} − {actual} = {str(nom - actual).replace('-', '−')}%, below the {real}% expected. Unexpected inflation "
-                  f"helps borrowers and hurts lenders.")
+              why=f"Real rate earned = {nom} − {actual} = {pc(nom - actual)}, {'below' if more else 'above'} the {real}% expected. Inflation "
+                  + ("above what was expected helps borrowers and hurts lenders." if more else "below what was expected helps lenders and hurts borrowers."))
 
 
 @retrying
@@ -505,28 +586,34 @@ def ma_velocity(rng, d):
     m, v = rng.choice([2, 4, 5, 8, 10]), rng.choice([2, 3, 4, 5, 6])
     gdp = m * v
     if d == "easy":
-        return nq(rng, f"An economy's nominal GDP is ${gdp} trillion and its money supply is ${m} trillion. What is the "
+        return mq(rng, f"An economy's nominal GDP is ${gdp} trillion and its money supply is ${m} trillion. What is the "
                        f"velocity of money?", f"{v}",
                   [(f"{gdp * m}", "Divide nominal GDP by the money supply; do not multiply."),
                    (f"{n(m / gdp, 2)}", "Divide nominal GDP by the money supply, not the reverse."),
                    (f"{gdp - m}", "Velocity is a ratio, not a difference."),
-                   (f"{gdp + m}", "Velocity is nominal GDP divided by the money supply.")],
+                   (f"{m}", "That is the money supply in trillions of dollars, not how often each dollar is spent."),
+                   (f"{gdp}", "That is nominal GDP. Divide it by the money supply."),
+                   (f"{gdp + m}", "Velocity is a ratio, not a sum.")],
                   sub="quantity_theory", tags=["velocity"], why=f"MV = PQ, so V = PQ ÷ M = {gdp} ÷ {m} = {v}.")
     if d == "medium":
-        return nq(rng, f"An economy's money supply is ${m} trillion and each dollar is spent {v} times a year on final goods "
+        return mq(rng, f"An economy's money supply is ${m} trillion and each dollar is spent {v} times a year on final goods "
                        f"and services. What is nominal GDP?", f"${gdp} trillion",
-                  [(f"${n(m / v, 2)} trillion", "Multiply the money supply by velocity."),
+                  [(f"${n(m / v, 2)} trillion", "Multiply the money supply by velocity; do not divide."),
+                   (f"${gdp * v} trillion", "Multiply by velocity once."),
                    (f"${m + v} trillion", "Multiply; do not add."),
+                   (f"${m * (v + 1)} trillion", f"Each dollar is spent {v} times in all, and the first time is one of the {v}."),
                    (f"${m} trillion", "Each dollar is spent more than once in the year."),
-                   (f"${gdp * v} trillion", "Multiply by velocity once.")],
+                   (f"${gdp * m} trillion", "Multiply the money supply by velocity, not by itself as well.")],
                   sub="quantity_theory", tags=["velocity"], why=f"PQ = MV = {m} × {v} = ${gdp} trillion.")
     mg, qg = rng.choice([(m_, q_) for m_ in range(5, 16) for q_ in (2, 3, 4, 5) if m_ - q_ >= 2 and m_ - q_ != q_])
-    return nq(rng, f"The money supply grows {mg}% in a year, real output grows {qg}%, and velocity does not change. According "
+    return mq(rng, f"The money supply grows {mg}% in a year, real output grows {qg}%, and velocity does not change. According "
                    f"to the quantity theory of money, about how fast does the price level rise?", f"{mg - qg}%",
               [(f"{mg + qg}%", "Growth in output absorbs part of the new money; subtract it."),
                (f"{mg}%", "Prices rise by less than the money supply when output is also growing."),
                (f"{qg}%", "That is the growth of output, not of prices."),
-               (f"{n(mg / qg, 1)}%", "Subtract output growth from money growth; do not divide.")],
+               ("0%", "Prices would be steady only if output grew as fast as the money supply."),
+               (f"{mg * qg}%", "Subtract output growth from money growth; do not multiply."),
+               (f"{mg + 2 * qg}%", "Growth in output slows the rise in prices; it does not add to it.")],
               sub="quantity_theory", tags=["quantity_theory"],
               why=f"With velocity constant, %ΔM ≈ %ΔP + %ΔQ, so %ΔP ≈ {mg} − {qg} = {mg - qg}%.")
 
@@ -536,47 +623,51 @@ def ma_exchange(rng, d):
     """Exchange rates and the price of traded goods."""
     cur, rate = rng.choice([("euro", 1.10), ("euro", 1.25), ("pound", 1.30), ("pound", 1.20), ("Swiss franc", 1.15),
                             ("Canadian dollar", 0.75), ("Australian dollar", 0.70)])
+    a_cur = f"{'an' if cur[0] == 'A' else 'a'} {cur}"
     price = rng.choice([40, 60, 80, 200, 500, 1200])
     if d == "easy":
         usd = price * rate
-        return nq(rng, f"One {cur} costs ${rate:.2f}. What is the U.S. dollar price of a good that sells for {price:,} {cur}s?",
+        return mq(rng, f"One {cur} costs ${rate:.2f}. What is the U.S. dollar price of a good that sells for {price:,} {cur}s?",
                   f"${usd:,.2f}",
-                  [(f"${price / rate:,.2f}", f"Multiply by the dollar price of a {cur}; do not divide."),
+                  [(f"${price / rate:,.2f}", f"Multiply by the dollar price of {a_cur}; do not divide."),
+                   (f"${price * (1 + rate):,.2f}", f"That adds the {price:,} {cur}s to their own value in dollars."),
                    (f"${price:,.2f}", "The two currencies are not worth the same."),
-                   (f"${price * (rate + 1):,.2f}" if rate < 1 else f"${price * (rate - 1):,.2f}", f"Multiply the price by the dollar cost of one {cur}."),
-                   (f"${price + rate:,.2f}", "Multiply; do not add.")],
+                   (f"${price * rate * rate:,.2f}", "That converts twice. Multiply by the exchange rate once."),
+                   (f"${price * abs(rate - 1):,.2f}", "That is only the difference between the two prices."),
+                   (f"${price + rate:,.2f}", "Multiply; do not add."), (f"${price - rate:,.2f}", "Multiply; do not subtract.")],
                   sub="exchange_rates", tags=["conversion"], why=f"{price:,} × ${rate:.2f} = ${usd:,.2f}.")
     if d == "medium":
         usd = rng.choice([55, 110, 220, 330, 660, 1100])
-        return nq(rng, f"One {cur} costs ${rate:.2f}. About how many {cur}s does a traveler get for ${usd:,}?",
-                  f"{usd / rate:,.2f}",
-                  [(f"{usd * rate:,.2f}", f"Divide by the dollar price of a {cur}; do not multiply."),
-                   (f"{usd:,.2f}", "The two currencies are not worth the same."),
-                   (f"{usd / (rate + 1):,.2f}" if rate < 1 else f"{usd * (2 - rate):,.2f}", f"Divide the dollars by the dollar cost of one {cur}."),
-                   (f"{usd - rate:,.2f}", "Divide; do not subtract.")],
-                  sub="exchange_rates", tags=["conversion"], why=f"${usd:,} ÷ ${rate:.2f} = {usd / rate:,.2f} {cur}s.")
+        say = lambda x: f"{x:,.0f} {cur}s"
+        gap = round(abs(rate - 1) * 100)
+        return mq(rng, f"One {cur} costs ${rate:.2f}. To the nearest whole {cur}, how much does a traveler get for ${usd:,}?",
+                  say(usd / rate),
+                  [(say(usd * rate), f"Divide by the dollar price of {a_cur}; do not multiply."),
+                   (say(usd), "The two currencies are not worth the same."),
+                   (say(usd / rate ** 2), "That converts twice. Divide by the exchange rate once."),
+                   (say(usd * (2 - rate)), f"That {'takes' if rate > 1 else 'adds'} {gap}% {'off' if rate > 1 else 'to'} the number of dollars. Divide by {rate:.2f} instead."),
+                   (say(usd * (1 + rate)), "That adds the dollars to a wrong conversion. Divide by the exchange rate once."),
+                   (say(usd / (1 + rate)), f"Divide by {rate:.2f}, the price of {a_cur}, not by 1 more than that."),
+                   (say(usd * rate * rate), f"Divide by the dollar price of {a_cur} once; do not multiply by it.")],
+                  sub="exchange_rates", tags=["conversion"], why=f"${usd:,} ÷ ${rate:.2f} = {usd / rate:,.2f}, which rounds to {usd / rate:,.0f} {cur}s.")
     up = rng.random() < 0.5
     pct = rng.choice([10, 20, 25])
     new = rate * (100 + pct) / 100 if up else rate * (100 - pct) / 100
     if abs(new - 1) < 0.005 or abs(new - rate) < 0.005:     # at $1.00 multiplying and dividing give the same price
-        return ma_exchange(rng, d)
+        raise Degenerate("the two currencies are at par")
     if abs(round(new, 3) - new) > 1e-9:                     # the prompt shows three decimal places: use no rate that needs more
         raise Degenerate("the new rate cannot be shown exactly")
     shown = f"{new:.3f}"[:-1] if f"{new:.3f}".endswith("0") else f"{new:.3f}"
-    return nq(rng, f"The price of one {cur} moves from ${rate:.2f} to ${shown}. Which statement is correct?",
-              (f"The U.S. dollar has depreciated, and a good priced at {price:,} {cur}s now costs Americans ${price * new:,.2f}" if up else
-               f"The U.S. dollar has appreciated, and a good priced at {price:,} {cur}s now costs Americans ${price * new:,.2f}"),
-              [((f"The U.S. dollar has appreciated, and a good priced at {price:,} {cur}s now costs Americans ${price * new:,.2f}" if up else
-                 f"The U.S. dollar has depreciated, and a good priced at {price:,} {cur}s now costs Americans ${price * new:,.2f}"),
-                f"When a {cur} costs more dollars, the dollar has lost value; when it costs fewer, the dollar has gained."),
-               ((f"The U.S. dollar has depreciated, and a good priced at {price:,} {cur}s now costs Americans ${price / new:,.2f}" if up else
-                 f"The U.S. dollar has appreciated, and a good priced at {price:,} {cur}s now costs Americans ${price / new:,.2f}"),
-                f"Multiply the foreign price by the dollar cost of one {cur}."),
-               ((f"The U.S. dollar has appreciated, and a good priced at {price:,} {cur}s now costs Americans ${price * rate:,.2f}" if up else
-                 f"The U.S. dollar has depreciated, and a good priced at {price:,} {cur}s now costs Americans ${price * rate:,.2f}"),
-                "Use the new exchange rate, and check which currency gained value.")],
+    word, other = ("depreciated", "appreciated") if up else ("appreciated", "depreciated")
+    say = lambda w, x: f"The U.S. dollar has {w}, and a good priced at {price:,} {cur}s now costs Americans ${x:,.2f}"
+    value = f"When {a_cur} costs more dollars, the dollar has lost value; when it costs fewer, the dollar has gained."
+    return nq(rng, f"The price of one {cur} moves from ${rate:.2f} to ${shown}. Which statement is correct?", say(word, price * new),
+              [(say(other, price * new), value),
+               (say(word, price / new), f"Multiply the foreign price by the dollar cost of one {cur}."),
+               (say(other, price * rate), f"Use the new exchange rate. {value}"),
+               (say(word, price * rate), "That is the price in dollars at the old exchange rate.")],
               sub="exchange_rates", tags=["appreciation"],
-              why=f"A {cur} now costs {'more' if up else 'fewer'} dollars, so the U.S. dollar has {'depreciated' if up else 'appreciated'}. "
+              why=f"{a_cur[0].upper()}{a_cur[1:]} now costs {'more' if up else 'fewer'} dollars, so the U.S. dollar has {word}. "
                   f"{price:,} × ${shown} = ${price * new:,.2f}.")
 
 
@@ -590,7 +681,7 @@ TOPICS = [
     _t("mac_basics", "Basic Economic Concepts", BASICS_INTRO, BASICS, extra=[ma_advantage, mg_ppc]),
     _t("mac_gdp", "Counting Output",
        "Gross domestic product counts what a country produces in a year, once and only once. Learn what is counted, "
-       "what is left out, and the two ways of adding it up.", """
+       "what is left out, and the three ways of adding it up.", """
 final good | a good or service sold to its end user | A family buys a loaf of bread to eat. | A new car is sold to a household. | goods
 intermediate good | a good used up in producing another good | A bakery buys flour to make bread. | A carmaker buys tires to put on new cars. | goods
 value added | the value of a firm's output minus the value of the inputs it bought from other firms | A miller buys wheat for $2 and sells flour for $5, contributing $3. | Summing each stage's contribution avoids counting the wheat twice. | goods
@@ -612,7 +703,7 @@ nominal GDP | the value of a country's final output measured in the prices of th
 real GDP | the value of a country's final output measured in constant base-year prices | After adjusting for higher prices, economists find that production grew only 1%. | Output for 2024 is valued at 2015 prices so that it can be compared across years. | output
 business cycle | the recurring pattern of expansion and contraction in an economy's output | Output grows for six years, peaks, shrinks for a year, hits a trough and begins growing again. | A chart of national output over decades shows alternating booms and recessions around a rising trend. | output
 GDP deflator | a price index for all final goods and services, found by dividing output at current prices by output at base-year prices and multiplying by 100 | Output at current prices is $220 billion and at base-year prices $200 billion, giving an index of 110. | An index covers the prices of everything produced in the country, including machinery and government services. | prices
-consumer price index | a measure of the average price of a fixed basket of goods and services bought by a typical household | A basket of groceries, rent and gasoline that cost $400 in the base year costs $440 now, for an index of 110. | Social Security payments are raised each year in line with an index of household living costs. | prices
+consumer price index | a measure of the average price of a fixed basket of goods and services bought by a typical household | A basket of groceries, rent and gasoline that cost $400 in the base year costs $440 now, for an index of 110. | Social Security payments are adjusted each year in line with an index of household living costs. | prices
 inflation | a sustained rise in the general level of prices | Prices across the economy rise an average of 6% in a year, and a dollar buys less. | A haircut, a loaf of bread and a month's rent all cost more than they did a year ago. | prices
 labor force | all people aged 16 and over who are either employed or actively looking for work | A count includes workers and job seekers but leaves out retirees and full-time students who are not looking. | A town has 900 people working and 100 searching for jobs, a total of 1,000. | labor
 unemployment rate | the percentage of the labor force that is without a job and actively looking for one | Of 1,000 people working or seeking work, 50 are job seekers, giving 5%. | A monthly report says that 4.1% of those working or looking for work have no job. | labor
@@ -654,7 +745,7 @@ marginal propensity to save | the fraction of an additional dollar of income tha
 spending multiplier | the ratio of the total change in real GDP to the initial change in purchases that caused it | A $10 billion highway program ends up raising output by $50 billion as the money is spent again and again. | Each dollar of new investment raises total income by four dollars. | multipliers
 tax multiplier | the ratio of the total change in real GDP to the change in tax collections that caused it | A $10 billion tax cut raises output by $40 billion, less than the same amount of government purchases would. | Because households save part of a rebate, its effect on output is smaller than that of direct spending. | multipliers
 budget deficit | the amount by which a government's spending exceeds its revenue in one year | A government collects $4 trillion and spends $5 trillion in a year. | To cover this year's gap between outlays and receipts, the Treasury sells $1 trillion in bonds. | debt
-national debt | the total amount a government owes from all its past borrowing | A country's accumulated borrowing reaches $30 trillion. | Each year's shortfall adds to a running total owed to bondholders. | debt
+national debt | the total amount a government owes from all its past borrowing | All that a government has borrowed over the years and not repaid comes to $30 trillion. | Each year's shortfall adds to a running total owed to bondholders. | debt
 crowding out | the reduction in private investment caused by government borrowing that raises interest rates | Heavy Treasury borrowing pushes interest rates up, and firms cancel plans for new factories. | A stimulus paid for by borrowing is partly offset because businesses invest less. | debt
 """, extra=[ma_multiplier]),
     _t("mac_money", "Money, Banking & Interest Rates",
@@ -671,7 +762,7 @@ excess reserves | the funds a bank holds beyond the legal minimum, which it is f
 money multiplier | the maximum amount of money the banking system can create from each dollar of reserves, equal to one divided by the reserve ratio | With a 10% reserve ratio, $1,000 of new reserves can support up to $10,000 of deposits. | A loan is deposited in a second bank, which lends most of it again, and so on through the system. | banking
 bond | a certificate of debt that pays its holder interest and returns the principal at maturity | An investor lends a corporation $1,000 for ten years and receives interest payments each year. | When interest rates rise, the market price of a previously issued fixed-interest security falls. | assets
 nominal interest rate | the stated rate of interest on a loan, not adjusted for inflation | A savings account advertises 5% a year. | A loan contract specifies that the borrower will pay 7% a year. | assets
-real interest rate | the rate of interest adjusted for inflation | A saver earning 5% finds her purchasing power grew only 2% because prices rose 3%. | Borrowers gain when prices rise faster than expected, since they repay less purchasing power than they borrowed. | assets
+real interest rate | the rate of interest adjusted for inflation | A saver earning 5% finds her purchasing power grew only 2% because prices rose 3%. | Borrowers gain when prices rise faster than expected, since they repay less purchasing power than their lenders counted on. | assets
 """, extra=[ma_banking, ma_fisher, ag_money]),
     _t("mac_assets", "Financial Assets & Saving",
        "Savers choose among assets by how safe, how liquid and how rewarding they are, and banks stand between savers "
@@ -679,7 +770,7 @@ real interest rate | the rate of interest adjusted for inflation | A saver earni
 liquidity | the ease with which an asset can be converted into cash without loss of value | Money in a checking account can be spent today; a house may take months to sell. | An investor prefers assets she can sell quickly at their full price. | assets
 stock | a share of ownership in a corporation | An investor buys 100 shares and becomes a part owner of a company. | A holder of equity receives dividends when the firm earns profits. | assets
 rate of return | the gain from an asset as a percentage of what was paid for it | A $1,000 investment that pays $60 in a year earns 6%. | Savers compare what different assets pay per dollar invested. | assets
-present value | the amount that a future sum of money is worth today | With interest at 5%, $105 to be received in a year is worth $100 now. | A firm discounts a project's future earnings to decide whether it is worth its cost today. | assets
+opportunity cost of holding money | the interest given up by keeping wealth as cash instead of in assets that pay a return | With savings accounts paying 5%, a family that keeps $2,000 in a drawer goes without $100 a year. | When the return on bonds climbs, people carry less cash in their wallets. | assets
 financial intermediary | an institution that channels funds from savers to borrowers | A credit union accepts deposits and lends them to home buyers. | A pension fund collects workers' savings and buys corporate bonds. | banks
 bank assets | the things a bank owns or is owed, such as reserves, loans and securities | On one side of a balance sheet appear a lender's reserves and the loans it has made. | A lender lists the mortgages owed to it and its holdings of Treasury bonds. | banks
 bank liabilities | the things a bank owes, chiefly its customers' deposits | On one side of a balance sheet appear the checking balances of a lender's customers. | A lender records what it must pay out to depositors on demand. | banks
