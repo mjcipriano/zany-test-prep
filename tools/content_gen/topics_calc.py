@@ -114,7 +114,7 @@ def instant_rate(rng, d):
                  (float(2 * k * a + step), "The averages level off. Each change is about a tenth of the one before."),
                  (round(float(sum(avg) / 4), 2), "Do not average the averages. Look at what they approach."), (float(k * a), "The averages in the table do not come near this value.")]
         return val(rng, f"{what}. The table gives its average velocity, in {unit} per {per}, over shorter and shorter intervals of time. What is the best estimate of the velocity of the {name}, in {unit} per {per}, at t = {a}?",
-                   float(2 * k * a), wrong, f"As the interval that {'ends' if left else 'begins'} at t = {a} shrinks, the average velocity gets closer and closer to {n_(2 * k * a)}. That limit is the velocity at the instant t = {a}.",
+                   float(2 * k * a), wrong, f"As the interval that {'ends' if left else 'begins'} at t = {a} shrinks, the average velocity gets closer and closer to one number. That limit is the velocity at the instant t = {a}. Here it is {n_(2 * k * a)}.",
                    table("Average velocity", ["Interval (s)", "Average"], rows))
     if d == "medium":
         what, L, name, per = rng.choice(_CHANGING)
@@ -1330,7 +1330,7 @@ def disc_line(rng, d):
         curve = "x = y²" if vert else "y = x²"
         return val(rng, f"The region enclosed by the graph of {curve} and the line {y} = {c} is revolved about the line {y} = {c}. What is the volume of the solid?", _pival(ans),
                    [(_pival(ans / 2), f"The region runs from {x} = −{a} to {x} = {a}."), (_pival(F(8 * a ** 5, 5)), f"That is for revolution about the {'y' if vert else 'x'}-axis, where the solid has a hole."), (_pival(F(4 * a ** 3, 3)), "Square the radius before integrating."), (_pival(F(2 * a ** 5, 5)), f"The radius is {c} − {x}², not {x}²."), (_pival(2 * a ** 5 - F(2 * a ** 5, 5)), f"({c} − {x}²)² is not {c * c} − {x}⁴: it has a middle term."), (_pival(2 * ans), "The area of a disc is πr², with no factor of 2.")],
-                   f"The radius of a disc is {c} − {x}². The volume is π times {the(f'({c} − {x}²)²', -a, a, x)}. Expanding gives {c * c} − {2 * c}{x}² + {x}⁴, and the integral is {frac(ans)}.", est=130)
+                   f"The radius of a disc is {c} − {x}². The volume is π times {the(f'({c} − {x}²)²', -a, a, x)}. Expanding gives {c * c} − {2 * c}{x}² + {x}⁴, and the integral is {frac(ans)}. So the volume is {_pival(ans)[1]}.", est=130)
     kind = rng.choice(["line_curve", "vertical"])
     if kind == "vertical":
         L = c
@@ -1626,7 +1626,7 @@ def polar_derivative(rng, d):
         q = f"{A} {'+' if s > 0 else '−'} {_kt(A, 'cos θ')}"
         return say(rng, f"For 0 < θ < π, at which value of θ is the line tangent to the polar curve r = {q} horizontal?", ans,
                    [("θ = 2π/3" if s > 0 else "θ = π/3", "There dx/dθ, not dy/dθ, is 0, so the tangent is vertical." ), ("θ = π/2", f"There r = {A}, and dy/dθ = {n_(-s * A)}, not 0."), ("θ = π/4", f"dy/dθ is 0 where 2cos²θ {'+' if s > 0 else '−'} cos θ − 1 = 0."), ("θ = π/6", f"dy/dθ is 0 where 2cos²θ {'+' if s > 0 else '−'} cos θ − 1 = 0.")],
-                   f"y = r sin θ, so dy/dθ = {_kt(-s * A, 'sin²θ')} + ({q}) cos θ. With sin²θ = 1 − cos²θ this is {coef(s * A, '') if A > 1 or s < 0 else ''}(2cos²θ {'+' if s > 0 else '−'} cos θ − 1), which is 0 when cos θ = {'1/2' if s > 0 else '−1/2'} or cos θ = {'−1' if s > 0 else '1'}. Between 0 and π that leaves {ans}.", est=140)
+                   f"y = r sin θ, so dy/dθ = {_kt(-s * A, 'sin²θ')} + ({q}) cos θ. With sin²θ = 1 − cos²θ this is {coef(s * A, '') if A > 1 or s < 0 else ''}(2cos²θ {'+' if s > 0 else '−'} cos θ − 1), which is 0 when cos θ = {'1/2' if s > 0 else '−1/2'} or cos θ = {'−1, at θ = π' if s > 0 else '1, at θ = 0'}. Strictly between 0 and π that leaves {ans}.", est=140)
     a, b = rng.randint(1, 4), rng.randint(5, 9)
     th = rng.choice([("π/3", F(1, 2)), ("2π/3", F(-1, 2)), ("π", F(-1))])
     r0 = a + b * th[1]

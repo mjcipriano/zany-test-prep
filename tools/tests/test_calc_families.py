@@ -1010,7 +1010,7 @@ def _(q, d):
         n = 3000
         truth = sum(math.dist((x, f(x)), (x + (b - a) / n, f(x + (b - a) / n))) for x in (a + (b - a) * i / n for i in range(n)))
         num_ = lambda o: quad(fn(trig(re.search(r"of (.*) dx", o).group(1))), a, b)
-        return where(lambda o: close(num_(o), truth, 1e-4))(q)
+        return where(lambda o: close(num_(o), truth, 5e-6))(q)
     if d == "medium":
         f, a, b = re.search(r"y = (.*) from x = (\S+) to x = (\S+)\?", q.p).groups()
         f, a, b, n = fn(f), N(a), N(b), 4000

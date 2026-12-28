@@ -33,10 +33,10 @@ def lim_one_sided(rng, d):
             wrong = [(m(val), f"That is f({m(a)}). The value at the point does not decide the limit."), (DNE, f"Both one-sided limits are {m(left)}. They agree, so the limit exists."),
                      (m(F(left + val, 2)), f"The value f({m(a)}) plays no part, so there is nothing to average.") if rng.random() < 0.5 else (m(a), "That is the value that x approaches.")]
             return text(rng, prompt, m(left), wrong, sub="one_sided_limits", tags=["limits", "one-sided"],
-                        why=f"The one-sided limits agree, so the limit is their common value, {m(left)}. The value f({m(a)}) = {m(val)} plays no part.")
+                        why=f"The value f({m(a)}) = {m(val)} plays no part. The two one-sided limits agree, so the limit is their common value, {m(left)}.")
         wrong = [(m(val), f"That is f({m(a)}). The value at the point does not decide the limit."), (m(left), "That is only the limit from the left."), (m(right), "That is only the limit from the right."), (m(F(left + right, 2)), "One-sided limits are compared, not averaged.")]
         return text(rng, prompt, DNE, [w for i, w in enumerate(wrong) if i != rng.choice([0, 3])], sub="one_sided_limits", tags=["limits", "one-sided"],
-                    why=f"The one-sided limits, {m(left)} and {m(right)}, differ, so the two-sided limit does not exist. The value of f at the point plays no part.")
+                    why=f"The value of f at the point plays no part. The one-sided limits, {m(left)} and {m(right)}, differ, so the two-sided limit does not exist.")
     k = nz(rng, -6, 6)
     a = rng.randint(1, 6)
     if d == "medium":

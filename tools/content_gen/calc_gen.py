@@ -853,6 +853,8 @@ def ch_exp_log(rng, d):
     """Chain rule with exponentials and logarithms."""
     k, a = rng.randint(2, 9 if d == "easy" else 5), rng.randint(1, 4)
     if d == "easy":
+        if k * a > 15:
+            raise Degenerate                                         # e³⁶ is no fun to look at
         return text(rng, f"If f(x) = e^({k}x), what is f′({a})?", f"{k}{ep(k * a)}",
                     [(f"{ep(k * a)}", f"Multiply by the derivative of the exponent, {k}."), *rng.sample([
                      (f"{k * a}{ep(k * a)}", f"The derivative of {k}x is {k}, not {k}x.") if a > 1 else (f"{k * k}{ep(k)}", f"The factor {k} comes out once."),
@@ -1602,7 +1604,7 @@ def de_separable(rng, d):
                     rng.sample([(f"y = {ekx(k)} + {y0 - 1}", f"It gives y(0) = {y0}, but its derivative is {coef(k, ekx(k))}, not {coef(k, 'y')}. The constant is a factor."),
                      (f"y = {y0}{ekx(-k)}", f"Its derivative is {m(-k)} times y. Check the sign of the exponent." if abs(k) > 1 else f"Its derivative is {'−y' if k > 0 else 'y'}. Check the sign of the exponent."),
                      (f"y = {coef(k, 'x')} + {y0}" if k > 0 else f"y = {y0} − {coef(-k, 'x')}", f"Its derivative is the constant {m(k)}, not {coef(k, 'y')}."),
-                     (f"y = {ekx(k)}", f"It gives y(0) = 1, not {y0}.")], 4),
+                     (f"y = {ekx(k)}", f"At x = 0 this is 1, not {y0}.")], 4),
                     sub="separable", tags=["differential-equations", "exponential"],
                     why=f"Separating gives ln|y| = {coef(k, 'x')} + C, so y = C{ekx(k)}, and y(0) = {y0} gives C = {y0}.")
     x0, y0 = rng.choice([(0, 3), (0, 4), (0, 2), (3, 4), (4, 3), (0, 5), (1, 2), (2, 1), (1, 3)])
