@@ -70,14 +70,25 @@ QT_MC = "multiple_choice"
 #   series                    -- [{name, unit, desc, short, shape, fn}] (1 or 2)
 #   dec                       -- decimals to round values to
 #   params(rng)               -- draws the value-function parameters
-#   method                    -- procedure text with a {c} slot for a condition
+#   method                    -- procedure text
 #   controlled, unrelated     -- phrases for variable-identification items
 #   cond / null_cond          -- a second experimental condition (optional):
-#       var, labels (2), phrases (2), factor=(lo,hi), offset=(lo,hi) or
+#       var, labels (2), phrases (a sentence on Experiment 1; what Experiment 2 was
+#       "repeated ..." with), factor=(lo,hi), offset=(lo,hi) or
 #       pmod(p, rng) -> p2, numeric (bool), mid (phrase for a value between)
 #   zero_ok                   -- the x = 0 row is a genuine control
+#   loose                     -- which of ``controlled`` the method leaves open, so that a
+#                                sentence saying they changed contradicts nothing
+#   rep                       -- how measurements were repeated, as "they ..." and "why did they ..."
+#   seen                      -- x was observed or was time; nobody "set" it
 def _S(**kw):
     return kw
+
+
+def _strong_acid_ph(x, ve):
+    """pH of 25 mL of a strong acid after x mL of a base as concentrated (0.1 mol/L); ve mL neutralize it."""
+    d = 0.1 * (ve - x) / (25 + x)
+    return -math.log10((d + math.sqrt(d * d + 4e-14)) / 2)
 
 
 def _quad_peak(base, k, xp):
@@ -92,41 +103,46 @@ SCENARIOS = [
        x_desc="the length of the string", x_short="string length",
        y=("Period", "s"), y_desc="the period of the pendulum", y_short="period",
        shape="inc", dec=2,
-       params=lambda r: {"g": r.uniform(9.5, 10.3)},
+       params=lambda r: {"g": r.uniform(9.65, 9.98)},
        fn=lambda x, p: 2 * math.pi * math.sqrt(x / 100.0 / p["g"]),
-       method=("Students hung a metal bob from a string {c}, pulled the bob 10° to "
+       method=("Students hung a metal bob from a string, pulled the bob 10° to "
                "one side, and released it. They timed 10 complete swings with a "
                "stopwatch and divided by 10 to find the period. The procedure was "
                "repeated for several string lengths."),
        controlled=["the angle from which the bob was released", "the mass of the bob",
-                   "the type of string"],
+                   "the type of string"], loose=(1, 2),
+       rep=("timed 10 complete swings and divided by 10, rather than timing a single swing",
+            "time 10 complete swings and divide by 10 rather than time a single swing"),
        unrelated="the color of the bob",
        cond=dict(var="the medium the bob swung through", labels=("air", "water"),
-                 phrases=("with the bob swinging in air",
+                 phrases=("The bob swung in air.",
                           "with the bob swinging in a tank of water"),
-                 factor=(1.12, 1.25)),
+                 factor=(1.09, 1.14)),
        null_cond=dict(var="the mass of the bob", labels=("50 g bob", "100 g bob"),
-                      phrases=("using a 50 g bob", "using a 100 g bob"))),
+                      phrases=("The bob had a mass of 50 g.",
+                          "with a 100 g bob"))),
     _S(id="fertilizer", title="Fertilizer and Plant Growth",
        summary="Average height of bean seedlings after 4 weeks at several fertilizer concentrations.",
-       x=("Fertilizer concentration", "g/L"), xs=[0, 5, 10, 15, 20, 25],
+       x=("Fertilizer concentration", "g/L"), xs=[0, 1, 2, 3, 4, 5],
        x_desc="the fertilizer concentration", x_short="fertilizer concentration",
        y=("Seedling height", "cm"), y_desc="the height of the seedlings",
        y_short="seedling height", shape="peak", dec=1,
-       params=lambda r: {"base": r.uniform(10, 16), "k": r.uniform(0.9, 1.5),
-                         "xp": r.choice([12, 13, 16, 17, 18])},
+       params=lambda r: {"base": r.uniform(10, 16), "k": r.uniform(4.5, 7.5),
+                         "xp": r.choice([2.4, 2.6, 3.2, 3.4])},
        fn=lambda x, p: _quad_peak(p["base"], p["k"], p["xp"])(x),
        method=("Students planted bean seeds in identical pots of potting soil and "
-               "watered each pot with 100 mL of fertilizer solution every other day "
-               "{c}. After 4 weeks they measured the height of each seedling. Each "
+               "watered each pot with 100 mL of fertilizer solution every other day"
+               ". After 4 weeks they measured the height of each seedling. Each "
                "concentration was tested with five pots, and the average height was "
                "recorded."),
        controlled=["the volume of solution given to each pot", "the type of soil",
-                   "the kind of seed"],
+                   "the hours of light each day"], loose=(1, 2),
+       rep=("tested each concentration with five pots and recorded the average height",
+            "test each concentration with five pots and record the average height"),
        unrelated="the color of the pots", zero_ok=True,
        cond=dict(var="the hours of light per day", labels=("6 h of light", "10 h of light"),
-                 phrases=("under 6 hours of lamp light per day",
-                          "under 10 hours of lamp light per day"),
+                 phrases=("The plants got 6 hours of lamp light per day.",
+                          "with 10 hours of lamp light per day"),
                  factor=(1.15, 1.30), numeric=True, mid="8 hours of light per day")),
     _S(id="solubility", title="Solubility and Temperature",
        summary="Mass of a salt that dissolves in 100 g of water at several temperatures.",
@@ -138,33 +154,36 @@ SCENARIOS = [
                          "c": r.uniform(0.012, 0.02)},
        fn=lambda x, p: p["a"] + p["b"] * x + p["c"] * x * x,
        method=("Students heated 100 g of distilled water to a set temperature in a "
-               "beaker {c} and added the salt one gram at a time, stirring after each "
+               "beaker and added the salt one gram at a time, stirring after each "
                "addition, until no more would dissolve. They recorded the total mass "
                "dissolved at each temperature."),
        controlled=["the mass of water", "the purity of the water",
-                   "the time allowed for dissolving"],
+                   "the time allowed for dissolving",
+                   "the size of the salt crystals"], loose=(2, 3),
        unrelated="the shape of the beaker",
        cond=dict(var="the salt used", labels=("Salt A", "Salt B"),
-                 phrases=("using Salt A", "using Salt B"), factor=(0.55, 0.75)),
+                 phrases=("The salt was Salt A.",
+                          "with Salt B"), factor=(0.55, 0.75)),
        null_cond=dict(var="the stirring rate", labels=("stirred slowly", "stirred rapidly"),
-                      phrases=("stirring slowly", "stirring rapidly"))),
+                      phrases=("They stirred slowly.",
+                          "with rapid stirring"))),
     _S(id="catalyst", title="Catalyst and Reaction Time",
        summary="Time for a reaction to finish with several masses of catalyst.",
-       x=("Mass of catalyst", "mg"), xs=[0, 2, 4, 6, 8, 10],
+       x=("Mass of catalyst", "g"), xs=[0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
        x_desc="the mass of catalyst", x_short="catalyst mass",
        y=("Reaction time", "s"), y_desc="the time for the reaction to finish",
        y_short="reaction time", shape="dec", dec=0,
-       params=lambda r: {"t0": r.uniform(150, 300), "ti": r.uniform(12, 30),
-                         "k": r.uniform(2.5, 4.0)},
-       fn=lambda x, p: p["ti"] + (p["t0"] - p["ti"]) * math.exp(-x / p["k"]),
+       params=lambda r: {"ti": r.uniform(8, 20), "A": r.uniform(15, 30)},
+       fn=lambda x, p: p["ti"] + p["A"] / x,
        method=("Students mixed 50 mL of hydrogen peroxide solution from a single "
-               "bottle with a measured mass of powdered catalyst {c} and timed how "
+               "bottle with a measured mass of powdered catalyst and timed how "
                "long it took for the bubbling to stop."),
        controlled=["the volume of hydrogen peroxide", "the concentration of the "
-                   "hydrogen peroxide", "the size of the flask"],
-       unrelated="the brand of the stopwatch", zero_ok=True,
-       cond=dict(var="the temperature of the solution", labels=("20°C", "30°C"),
-                 phrases=("in a water bath at 20°C", "in a water bath at 30°C"),
+                   "hydrogen peroxide", "the size of the flask",
+                   "the temperature of the solution"], loose=(2, 3),
+       unrelated="the brand of the stopwatch",        cond=dict(var="the temperature of the solution", labels=("20°C", "30°C"),
+                 phrases=("The flask stood in a water bath at 20°C.",
+                          "in a water bath at 30°C"),
                  factor=(0.5, 0.7), numeric=True, mid="a water bath at 25°C")),
     _S(id="antibiotic", title="Antibiotic Dose and Bacterial Growth",
        summary="Number of bacterial colonies on plates with several antibiotic concentrations.",
@@ -175,15 +194,18 @@ SCENARIOS = [
        params=lambda r: {"n0": r.uniform(240, 400), "k": r.uniform(5, 8)},
        fn=lambda x, p: p["n0"] * math.exp(-x / p["k"]),
        method=("Students spread 0.1 mL of a bacterial culture onto agar plates "
-               "containing a known concentration of an antibiotic {c}. After 24 "
+               "containing a known concentration of an antibiotic. After 24 "
                "hours they counted the colonies on each plate. Three plates were "
                "prepared for each concentration and the average count was recorded."),
        controlled=["the volume of culture spread on each plate", "the type of agar",
-                   "the incubation time"],
+                   "the incubation time",
+                   "the temperature of incubation"], loose=(1, 3),
+       rep=("prepared three plates for each concentration and recorded the average count",
+            "prepare three plates for each concentration and record the average count"),
        unrelated="the color of the plate lids", zero_ok=True,
        cond=dict(var="the incubation temperature", labels=("30°C", "37°C"),
-                 phrases=("and incubated the plates at 30°C",
-                          "and incubated the plates at 37°C"),
+                 phrases=("The plates were kept at 30°C.",
+                          "with the plates kept at 37°C"),
                  factor=(1.3, 1.6), numeric=True, mid="an incubation temperature of 34°C")),
     _S(id="braking", title="Speed and Stopping Distance",
        summary="Distance needed for a car to stop from several speeds.",
@@ -191,20 +213,24 @@ SCENARIOS = [
        x_desc="the speed of the car", x_short="speed",
        y=("Stopping distance", "m"), y_desc="the stopping distance",
        y_short="stopping distance", shape="inc", dec=1,
-       params=lambda r: {"a": r.uniform(0.2, 0.3), "b": r.uniform(0.005, 0.008)},
+       params=lambda r: {"a": r.uniform(0.2, 0.3), "b": r.uniform(0.0049, 0.0062)},
        fn=lambda x, p: p["a"] * x + p["b"] * x * x,
        method=("On a closed test track, a driver brought the same car to each test "
-               "speed {c}, then braked as hard as possible when a signal light "
+               "speed, then braked as hard as possible when a signal light "
                "flashed. The distance from the signal to the stopping point was "
                "measured. Each speed was tested three times and the average "
                "distance recorded."),
        controlled=["the car and its tires", "the load carried by the car",
-                   "the braking method"],
+                   "the braking method",
+                   "the condition of the road surface"], loose=(1, 3),
+       rep=("tested each speed three times and recorded the average distance",
+            "test each speed three times and record the average distance"),
        unrelated="the color of the car",
        cond=dict(var="the condition of the road surface",
                  labels=("dry pavement", "wet pavement"),
-                 phrases=("on dry pavement", "on pavement sprayed with water"),
-                 factor=(1.3, 1.6))),
+                 phrases=("The pavement was dry.",
+                          "on pavement sprayed with water"),
+                 pmod=lambda p, r: {**p, "b": p["b"] * r.uniform(1.4, 1.7)})),
     _S(id="boiling", title="Altitude and Boiling Point",
        summary="Boiling point of water measured at several altitudes.",
        x=("Altitude", "m"), xs=[0, 500, 1000, 1500, 2000, 2500, 3000],
@@ -214,19 +240,20 @@ SCENARIOS = [
        params=lambda r: {"s": r.uniform(0.0031, 0.0036)},
        fn=lambda x, p: 100 - p["s"] * x,
        method=("A team carried the same kettle, thermometer, and a measured volume "
-               "of distilled water to stations at several altitudes {c}. At each "
+               "of distilled water to stations at several altitudes. At each "
                "station the water was heated until it boiled steadily and the "
                "temperature was recorded."),
        controlled=["the kettle and thermometer", "the purity of the water",
-                   "the heating method"],
+                   "the heating method"], loose=(2,),
        unrelated="the time of day",
        cond=dict(var="the amount of salt dissolved in the water",
                  labels=("pure water", "salt water"),
-                 phrases=("using pure water",
-                          "using water with 30 g of salt dissolved in it"),
-                 factor=(1.0, 1.0), offset=(0.4, 0.9)),
+                 phrases=("Nothing was dissolved in the water.",
+                          "with 30 g of salt dissolved in each liter of water"),
+                 factor=(1.0, 1.0), offset=(0.45, 0.6)),
        null_cond=dict(var="the volume of water", labels=("500 mL", "1000 mL"),
-                      phrases=("using 500 mL of water", "using 1000 mL of water"))),
+                      phrases=("They used 500 mL of water.",
+                          "with 1000 mL of water"))),
     _S(id="spring", title="Spring Stretch",
        summary="Stretch of a spring when several masses are hung from it.",
        x=("Mass", "g"), xs=[50, 100, 150, 200, 250, 300],
@@ -235,16 +262,16 @@ SCENARIOS = [
        shape="inc", dec=1,
        params=lambda r: {"k": r.uniform(0.03, 0.06)},
        fn=lambda x, p: p["k"] * x,
-       method=("Students hung a spring from a stand {c} and measured its unstretched "
+       method=("Students hung a spring from a stand and measured its unstretched "
                "length. They hung a mass from the spring, waited for it to stop "
                "moving, and measured the new length. The stretch is the difference "
                "between the two lengths. Masses were added in steps."),
        controlled=["the way the length was measured", "the ruler used",
-                   "the time allowed for the mass to stop moving"],
+                   "the time allowed for the mass to stop moving"], loose=(0, 1),
        unrelated="the color of the spring",
        cond=dict(var="the spring used", labels=("Spring A", "Spring B"),
-                 phrases=("using Spring A, made of thin wire",
-                          "using Spring B, made of thicker wire"),
+                 phrases=("The spring was Spring A, made of thin wire.",
+                          "with Spring B, made of thicker wire"),
                  factor=(0.45, 0.65))),
     _S(id="sound", title="Distance and Sound Intensity",
        summary="Sound intensity measured at several distances from a speaker.",
@@ -255,16 +282,18 @@ SCENARIOS = [
        params=lambda r: {"P": r.uniform(80, 130)},
        fn=lambda x, p: p["P"] / (x * x),
        method=("In an open field, students placed a speaker playing a steady tone "
-               "{c} and used a sound meter to measure the intensity at several "
+               "and used a sound meter to measure the intensity at several "
                "distances along a straight line from the speaker. Readings were "
                "taken at the same height above the ground."),
        controlled=["the height of the sound meter", "the tone played",
-                   "the location of the test"],
+                   "the location of the test",
+                   "the power sent to the speaker"], loose=(1, 3),
        unrelated="the brand of the speaker",
-       cond=dict(var="the volume setting of the speaker",
-                 labels=("full volume", "half volume"),
-                 phrases=("at its full volume setting", "at half its full volume setting"),
-                 factor=(0.4, 0.6))),
+       cond=dict(var="the power sent to the speaker",
+                 labels=("full power", "half power"),
+                 phrases=("The speaker ran at full power.",
+                          "with the speaker at half power"),
+                 factor=(0.49, 0.51))),
     _S(id="enzyme", title="Enzyme Activity and pH",
        summary="Activity of an enzyme in solutions of several pH values.",
        x=("pH", "pH"), xs=[3, 4, 5, 6, 7, 8, 9],
@@ -275,15 +304,19 @@ SCENARIOS = [
                          "p0": r.choice([5.7, 6.3, 6.7, 7.3])},
        fn=lambda x, p: p["A"] * math.exp(-((x - p["p0"]) ** 2) / (2 * p["w"] ** 2)),
        method=("Students added 1 mL of enzyme solution to tubes containing a "
-               "substrate solution buffered to a set pH {c}. They measured how much "
+               "substrate solution buffered to a set pH. They measured how much "
                "product formed in 5 minutes to find the activity. Each pH was tested "
-               "in triplicate."),
+               "three times, and the average was recorded."),
        controlled=["the volume of enzyme solution", "the concentration of the substrate",
-                   "the reaction time"],
+                   "the reaction time",
+                   "the temperature of the tubes"], loose=(1, 3),
+       rep=("tested each pH three times and recorded the average",
+            "test each pH three times and record the average"),
        unrelated="the color of the test-tube rack",
        cond=dict(var="the temperature of the tubes", labels=("25°C", "35°C"),
-                 phrases=("and kept the tubes at 25°C", "and kept the tubes at 35°C"),
-                 factor=(1.3, 1.6), numeric=True, mid="a temperature of 30°C")),
+                 phrases=("The tubes were kept at 25°C.",
+                          "with the tubes kept at 35°C"),
+                 factor=(1.6, 2.0), numeric=True, mid="a temperature of 30°C")),
     _S(id="frogs", title="Two Frog Species",
        summary="Counts of two frog species in a pond in the years after bullfrogs first appeared there.",
        x=("Year", ""), xs_fn=lambda p: [p["y0"] + i for i in range(7)],
@@ -298,7 +331,7 @@ SCENARIOS = [
        params=lambda r: {"y0": r.randint(2009, 2018), "A0": r.randint(150, 220),
                          "a": r.randint(12, 20), "B0": r.randint(20, 60), "b": r.randint(14, 24)},
        method=("Each June, volunteers walked the shore of a pond and counted every "
-               "leopard frog and every bullfrog they saw or heard during two hours {c}."),
+               "leopard frog and every bullfrog they saw or heard during two hours."),
        controlled=["the month of the survey", "the length of the survey",
                    "the survey route"],
        unrelated="the age of the volunteers"),
@@ -311,13 +344,15 @@ SCENARIOS = [
        params=lambda r: {"V0": r.uniform(1.50, 1.62), "a": r.uniform(0.015, 0.03),
                          "b": r.uniform(0.003, 0.005)},
        fn=lambda x, p: p["V0"] - p["a"] * x - p["b"] * x * x,
-       method=("Students connected a fresh AA battery to a small lamp {c} and "
+       method=("Students connected a fresh AA battery to a small lamp and "
                "measured the battery's voltage with a voltmeter at regular intervals "
                "while the lamp stayed on."),
-       controlled=["the lamp used", "the type of battery", "the voltmeter"],
+       controlled=["the lamp used", "the type of battery", "the voltmeter",
+                   "the temperature of the room"], loose=(2, 3), seen=True,
        unrelated="the color of the wires",
        cond=dict(var="the temperature of the room", labels=("20°C", "0°C"),
-                 phrases=("in a room at 20°C", "in a cold room at 0°C"),
+                 phrases=("The room was at 20°C.",
+                          "in a cold room at 0°C"),
                  factor=(0.86, 0.94), numeric=True, mid="a room temperature of 10°C")),
     _S(id="erosion", title="Slope and Soil Erosion",
        summary="Mass of soil washed from trays set at several slope angles.",
@@ -325,17 +360,19 @@ SCENARIOS = [
        x_desc="the slope angle of the tray", x_short="slope angle",
        y=("Soil eroded", "g"), y_desc="the mass of soil eroded", y_short="soil eroded",
        shape="inc", dec=0,
-       params=lambda r: {"a": r.uniform(4, 8), "b": r.uniform(0.3, 0.6)},
+       params=lambda r: {"a": r.uniform(2, 4), "b": r.uniform(0.15, 0.3)},
        fn=lambda x, p: p["a"] * x + p["b"] * x * x,
        method=("Students filled identical trays with 5 kg of the same soil, tilted "
                "each tray to a set angle, and sprinkled water evenly over it from a "
-               "watering can {c}. They collected the soil that washed out of the "
+               "watering can. They collected the soil that washed out of the "
                "tray, dried it, and found its mass."),
        controlled=["the type of soil", "the mass of soil in each tray",
-                   "the height from which the water was poured"],
+                   "the height from which the water was poured",
+                   "the volume of water sprinkled"], loose=(2, 3),
        unrelated="the color of the trays",
        cond=dict(var="the volume of water sprinkled", labels=("2 L of water", "4 L of water"),
-                 phrases=("using 2 L of water", "using 4 L of water"),
+                 phrases=("They used 2 L of water on each tray.",
+                          "with 4 L of water on each tray"),
                  factor=(1.6, 2.0), numeric=True, mid="3 L of water")),
     _S(id="photosynthesis", title="Light and Photosynthesis",
        summary="Rate of photosynthesis of a water plant at several light intensities.",
@@ -345,18 +382,19 @@ SCENARIOS = [
        y_short="photosynthesis rate", shape="inc", dec=1,
        params=lambda r: {"Pm": r.uniform(25, 40), "K": r.uniform(80, 150)},
        fn=lambda x, p: p["Pm"] * x / (p["K"] + x),
-       method=("Students placed a sprig of pondweed in a test tube of water {c} and "
+       method=("Students placed a sprig of pondweed in a test tube of water and "
                "set a lamp at distances giving several light intensities. They "
-               "counted the oxygen bubbles released in one minute at each intensity, "
-               "repeating each count three times."),
+               "counted the oxygen bubbles released in one minute at each intensity "
+               "three times, and recorded the average."),
        controlled=["the temperature of the water", "the size of the pondweed sprig",
-                   "the counting time"],
+                   "the counting time"], loose=(0, 1),
+       rep=("made each count three times and recorded the average",
+            "make each count three times and record the average"),
        unrelated="the brand of the lamp",
        cond=dict(var="the concentration of dissolved carbon dioxide",
                  labels=("low CO₂", "high CO₂"),
-                 phrases=("in water with 0.5 g/L of sodium bicarbonate added as a "
-                          "source of carbon dioxide",
-                          "in water with 2.0 g/L of sodium bicarbonate added"),
+                 phrases=("The water held 0.5 g/L of sodium bicarbonate, a source of carbon dioxide (low CO₂).",
+                          "with 2.0 g/L of sodium bicarbonate in the water (high CO₂)"),
                  factor=(1.3, 1.6), numeric=True,
                  mid="a sodium bicarbonate concentration of 1.2 g/L")),
     _S(id="tire", title="Temperature and Tire Pressure",
@@ -366,17 +404,17 @@ SCENARIOS = [
        y=("Pressure", "kPa"), y_desc="the tire pressure", y_short="pressure",
        shape="inc", dec=1,
        params=lambda r: {"P0": r.uniform(200, 240)},
-       fn=lambda x, p: p["P0"] * (x + 273.15) / 293.15,
-       method=("A sealed bicycle tire was placed in a chamber {c} whose temperature "
+       fn=lambda x, p: (p["P0"] + 101.3) * (x + 273.15) / 293.15 - 101.3,
+       method=("A sealed bicycle tire was placed in a chamber whose temperature "
                "could be set. At each temperature the tire was left for 30 minutes "
-               "and its pressure was then read with a gauge."),
+               "and its pressure was then read with a tire gauge."),
        controlled=["the time the tire was left at each temperature", "the gauge used",
-                   "the tire's volume"],
+                   "the tire's volume"], loose=(1,),
        unrelated="the color of the tire",
        cond=dict(var="the tire used", labels=("Tire A", "Tire B"),
-                 phrases=("using Tire A", "using Tire B, inflated to a higher starting "
-                          "pressure"),
-                 factor=(1.2, 1.5))),
+                 phrases=("The tire was Tire A.",
+                          "with Tire B, inflated to a higher starting pressure"),
+                 pmod=lambda p, r: {**p, "P0": p["P0"] * r.uniform(1.2, 1.4)})),
     _S(id="lake", title="Lake Temperature and Depth",
        summary="Water temperature of a lake measured at several depths.",
        x=("Depth", "m"), xs=[0, 2, 4, 6, 8, 10, 12],
@@ -384,16 +422,17 @@ SCENARIOS = [
        y=("Water temperature", "°C"), y_desc="the water temperature",
        y_short="temperature", shape="dec", dec=1,
        params=lambda r: {"Ts": r.uniform(22, 26), "Td": r.uniform(6, 9),
-                         "k": r.uniform(3, 5)},
+                         "k": r.uniform(3.6, 5)},
        fn=lambda x, p: p["Td"] + (p["Ts"] - p["Td"]) * math.exp(-x / p["k"]),
-       method=("From a boat anchored over the deepest part of a lake {c}, students "
+       method=("From a boat anchored over the deepest part of a lake, students "
                "lowered a thermometer probe on a marked cable and recorded the water "
                "temperature at several depths. All readings were taken within one "
                "hour at midday."),
-       controlled=["the location of the boat", "the probe used", "the time of day"],
+       controlled=["the location of the boat", "the probe used", "the time of day"], loose=(), seen=True,
        unrelated="the color of the boat",
        cond=dict(var="the month of the measurements", labels=("July", "September"),
-                 phrases=("in July", "in September"), factor=(0.80, 0.90))),
+                 phrases=("The readings were taken in July.",
+                          "in September"), pmod=lambda p, r: {**p, "Ts": p["Ts"] - r.uniform(3.5, 5.0)})),
     _S(id="seeds", title="Seed Soaking and Germination",
        summary="Percent of radish seeds that sprouted after soaking for several lengths of time.",
        x=("Soaking time", "h"), xs=[0, 4, 8, 12, 16, 20, 24],
@@ -405,13 +444,15 @@ SCENARIOS = [
        fn=lambda x, p: p["base"] + p["A"] * math.exp(-((x - p["xp"]) / p["w"]) ** 2),
        method=("Students soaked batches of 50 radish seeds in water for a set number "
                "of hours, then placed each batch on damp paper towels in a covered "
-               "tray {c}. After 5 days they counted the seeds that had sprouted and "
+               "tray. After 2 days they counted the seeds that had sprouted and "
                "converted the count to a percent."),
        controlled=["the number of seeds in each batch", "the kind of seed",
-                   "the number of days allowed for sprouting"],
+                   "the time allowed for sprouting",
+                   "the amount of light on the trays"], loose=(3,),
        unrelated="the brand of paper towel", zero_ok=True,
        cond=dict(var="the temperature of the tray", labels=("15°C", "25°C"),
-                 phrases=("and kept the trays at 15°C", "and kept the trays at 25°C"),
+                 phrases=("The trays were kept at 15°C.",
+                          "with the trays kept at 25°C"),
                  factor=(1.2, 1.4), numeric=True, mid="a tray temperature of 20°C")),
     _S(id="cooling", title="Cooling Curve",
        summary="Temperature of hot water in an open cup at several times after pouring.",
@@ -420,17 +461,18 @@ SCENARIOS = [
        y=("Water temperature", "°C"), y_desc="the temperature of the water",
        y_short="water temperature", shape="dec", dec=1,
        params=lambda r: {"Tr": r.uniform(20, 23), "T0": r.uniform(85, 92),
-                         "k": r.uniform(12, 20)},
+                         "k": r.uniform(18, 28)},
        fn=lambda x, p: p["Tr"] + (p["T0"] - p["Tr"]) * math.exp(-x / p["k"]),
-       method=("Students poured hot water into a cup {c} and recorded the water's "
+       method=("Students poured hot water into a cup and recorded the water's "
                "temperature with a digital thermometer every five minutes. The cup "
                "sat on a table in a room at a constant temperature."),
        controlled=["the starting temperature of the water", "the room temperature",
-                   "the thermometer"],
+                   "the thermometer"], loose=(), seen=True,
        unrelated="the color of the cup",
        cond=dict(var="the type of cup", labels=("ceramic cup", "foam cup"),
-                 phrases=("using a ceramic cup", "using an insulated foam cup"),
-                 pmod=lambda p, r: {**p, "k": p["k"] * r.uniform(1.5, 1.9)})),
+                 phrases=("The cup was ceramic.",
+                          "with an insulated foam cup"),
+                 pmod=lambda p, r: {**p, "k": p["k"] * r.uniform(1.3, 1.6)})),
     _S(id="insulation", title="Insulation and Heat Loss",
        summary="Rate of heat loss from a heated box wrapped in several thicknesses of foam.",
        x=("Foam thickness", "cm"), xs=[0, 2, 4, 6, 8, 10],
@@ -441,12 +483,13 @@ SCENARIOS = [
        fn=lambda x, p: p["Q0"] / (1 + x / p["k"]),
        method=("Students wrapped a metal box containing an electric heater in foam "
                "sheets of a set total thickness. They adjusted the heater power until "
-               "the inside temperature held steady {c} in a 20°C room and recorded "
+               "the inside temperature held steady in a 20°C room and recorded "
                "that power as the rate of heat loss."),
-       controlled=["the room temperature", "the size of the box", "the type of foam"],
+       controlled=["the room temperature", "the size of the box", "the type of foam"], loose=(2,),
        unrelated="the color of the foam", zero_ok=True,
        cond=dict(var="the inside temperature", labels=("60°C inside", "80°C inside"),
-                 phrases=("at 60°C", "at 80°C"), factor=(1.4, 1.6), numeric=True,
+                 phrases=("The inside temperature was 60°C.",
+                          "with an inside temperature of 80°C"), factor=(1.47, 1.53), numeric=True,
                  mid="an inside temperature of 70°C")),
     _S(id="fuel", title="Speed and Fuel Efficiency",
        summary="Fuel efficiency of a car driven at several steady speeds.",
@@ -458,14 +501,15 @@ SCENARIOS = [
                          "xp": r.choice([68, 72, 78, 82])},
        fn=lambda x, p: p["E"] - p["c"] * (x - p["xp"]) ** 2,
        method=("A test driver drove the same car around a flat track at a steady "
-               "speed {c} for 20 km and measured the fuel used. Fuel efficiency was "
+               "speed for 20 km and measured the fuel used. Fuel efficiency was "
                "calculated as kilometers traveled per liter of fuel."),
-       controlled=["the car used", "the distance driven", "the track"],
+       controlled=["the car used", "the distance driven", "the track",
+                   "the load in the car"], loose=(3,),
        unrelated="the radio station playing in the car",
        cond=dict(var="the load in the car", labels=("driver only", "driver plus 300 kg"),
-                 phrases=("with only the driver aboard",
-                          "with the driver and 300 kg of sandbags aboard"),
-                 factor=(0.80, 0.90))),
+                 phrases=("Only the driver was aboard.",
+                          "with 300 kg of sandbags added to the car"),
+                 factor=(0.90, 0.95))),
     _S(id="energy", title="Electricity Sources",
        summary="Percent of a region's electricity generated from coal and from solar power each year.",
        x=("Year", ""), xs_fn=lambda p: [p["y0"] + i for i in range(7)],
@@ -480,7 +524,7 @@ SCENARIOS = [
        params=lambda r: {"y0": r.randint(2010, 2018), "C0": r.randint(55, 70),
                          "a": r.randint(4, 7), "S0": r.randint(5, 12), "b": r.randint(4, 7)},
        method=("A regional utility reported the percent of its electricity that came "
-               "from coal and from solar power in each year {c}."),
+               "from coal and from solar power in each year."),
        controlled=["the region reported on", "the reporting method", "the units used"],
        unrelated="the name of the utility"),
     _S(id="plot", title="Native and Invasive Plants",
@@ -497,27 +541,29 @@ SCENARIOS = [
        params=lambda r: {"y0": r.randint(2008, 2017), "G0": r.randint(90, 140),
                          "g": r.randint(8, 14), "K0": r.randint(5, 25), "k": r.randint(9, 16)},
        method=("Each July, ecologists counted every stem of native grass and every stem of "
-               "knapweed inside the same marked 1 m² plot {c}."),
+               "knapweed inside the same marked 1 m² plot."),
        controlled=["the location of the plot", "the month of the count", "the size of the plot"],
        unrelated="the number of ecologists on the team"),
     # ---- second batch of scenarios (v2.1 bank growth) ----------------------
     _S(id="titration", title="Acid Concentration and Titration",
        summary="Volume of base solution needed to neutralize 25 mL of acid at several acid concentrations.",
-       x=("Acid concentration", "mol/L"), xs=[0.05, 0.10, 0.15, 0.20, 0.25, 0.30],
+       x=("Acid concentration", "mol/L"), xs=[0.05, 0.10, 0.15, 0.20, 0.25, 0.30], xdec=2,
        x_desc="the concentration of the acid", x_short="acid concentration",
        y=("Volume of base", "mL"), y_desc="the volume of base needed", y_short="base volume",
        shape="inc", dec=1,
-       params=lambda r: {"k": 25.0 / r.uniform(0.10, 0.20)},
+       params=lambda r: {"k": 25.0 / r.uniform(0.16, 0.30)},
        fn=lambda x, p: p["k"] * x,
        method=("Students placed 25 mL of an acid solution of known concentration in a flask with "
-               "a few drops of indicator {c} and added base solution from a burette, swirling, "
+               "a few drops of indicator and added base solution from a burette, swirling, "
                "until the indicator changed color. They recorded the volume of base added."),
        controlled=["the volume of acid in the flask", "the indicator used",
-                   "the rate at which base was added"],
+                   "the rate at which base was added",
+                   "the concentration of the base"], loose=(1, 2, 3),
        unrelated="the color of the flask",
-       cond=dict(var="the concentration of the base", labels=("0.10 M base", "0.20 M base"),
-                 phrases=("using a 0.10 M base solution", "using a 0.20 M base solution"),
-                 factor=(0.5, 0.5), numeric=True, mid="a 0.15 M base solution")),
+       cond=dict(var="the concentration of the base", labels=("Base 1", "Base 2"),
+                 phrases=("The base was Base 1.",
+                          "with Base 2, which is twice as concentrated"),
+                 factor=(0.5, 0.5))),
     _S(id="decay", title="Radioactive Decay",
        summary="Counts per minute recorded from a radioactive sample at several times.",
        x=("Time", "min"), xs=[0, 10, 20, 30, 40, 50, 60],
@@ -526,14 +572,15 @@ SCENARIOS = [
        shape="dec", dec=0,
        params=lambda r: {"N0": r.uniform(1600, 4000), "T": r.uniform(14, 26)},
        fn=lambda x, p: p["N0"] * 2 ** (-x / p["T"]),
-       method=("Students placed a detector 5 cm from a small radioactive sample {c} and recorded "
+       method=("Students placed a detector 5 cm from a small radioactive sample and recorded "
                "the number of counts in one minute at regular intervals. Background counts "
                "measured with no sample present were subtracted from every reading."),
        controlled=["the distance between the detector and the sample", "the counting time",
-                   "the detector used"],
+                   "the detector used"], loose=(), seen=True,
        unrelated="the color of the sample holder", zero_ok=False,
        cond=dict(var="the sample used", labels=("Sample A", "Sample B"),
-                 phrases=("using Sample A", "using Sample B, a larger piece of the same material"),
+                 phrases=("This sample was Sample A.",
+                          "with Sample B, a larger piece of the same material"),
                  factor=(1.6, 2.4))),
     _S(id="projectile", title="Launch Angle and Range",
        summary="Horizontal distance traveled by a ball launched at several angles.",
@@ -541,17 +588,20 @@ SCENARIOS = [
        x_desc="the launch angle", x_short="launch angle",
        y=("Range", "m"), y_desc="the horizontal distance the ball traveled", y_short="range",
        shape="peak", dec=1,
-       params=lambda r: {"A": r.uniform(18, 40), "c": r.uniform(0.15, 0.35)},
+       params=lambda r: {"A": r.uniform(6, 12), "c": r.uniform(0.05, 0.15)},
        fn=lambda x, p: p["A"] * math.sin(math.radians(2 * x)) * (1 - p["c"] * math.sin(math.radians(x))),
        method=("Students used a spring launcher to fire the same ball at a set angle above the "
-               "horizontal {c}, always with the spring compressed by the same amount. They "
+               "horizontal. They "
                "measured the horizontal distance from the launcher to the landing point. Each "
                "angle was fired three times and the average distance recorded."),
-       controlled=["the compression of the spring", "the ball used", "the launch height"],
+       controlled=["the compression of the spring", "the ball used", "the launch height"], loose=(0, 2),
+       rep=("fired the ball three times at each angle and recorded the average distance",
+            "fire the ball three times at each angle and record the average distance"),
        unrelated="the color of the ball",
-       cond=dict(var="the ball used", labels=("foam ball", "rubber ball"),
-                 phrases=("using a light foam ball", "using a denser rubber ball of the same size"),
-                 factor=(1.2, 1.5))),
+       cond=dict(var="the compression of the spring", labels=("4 cm compression", "5 cm compression"),
+                 phrases=("The spring was compressed 4 cm.",
+                          "with the spring compressed 5 cm"),
+                 factor=(1.45, 1.55), numeric=True, mid="the spring compressed 4.5 cm")),
     _S(id="ohm", title="Current and Voltage",
        summary="Voltage across a resistor at several currents.",
        x=("Current", "A"), xs=[0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
@@ -560,13 +610,14 @@ SCENARIOS = [
        shape="inc", dec=1,
        params=lambda r: {"R": r.uniform(12, 40)},
        fn=lambda x, p: p["R"] * x,
-       method=("Students connected a resistor {c} to a variable power supply and an ammeter. "
+       method=("Students connected a resistor to a variable power supply and an ammeter. "
                "They adjusted the supply to set the current to each test value and read the "
                "voltage across the resistor with a voltmeter."),
-       controlled=["the resistor used", "the temperature of the circuit", "the meters used"],
+       controlled=["the resistor used", "the temperature of the circuit", "the meters used"], loose=(1, 2),
        unrelated="the color of the connecting wires",
        cond=dict(var="the resistor used", labels=("Resistor 1", "Resistor 2"),
-                 phrases=("using Resistor 1", "using Resistor 2"), factor=(1.5, 2.5))),
+                 phrases=("The resistor was Resistor 1.",
+                          "with Resistor 2"), factor=(1.5, 2.5))),
     _S(id="river", title="Rainfall and River Flow",
        summary="Flow rate of a river measured the day after several amounts of rain.",
        x=("Rainfall", "mm"), xs=[10, 20, 30, 40, 50, 60],
@@ -575,15 +626,16 @@ SCENARIOS = [
        shape="inc", dec=1,
        params=lambda r: {"a": r.uniform(4, 9), "b": r.uniform(0.15, 0.3), "c": r.uniform(0.004, 0.008)},
        fn=lambda x, p: p["a"] + p["b"] * x + p["c"] * x * x,
-       method=("Hydrologists measured the flow rate of a river at a gauging station {c} the "
+       method=("Hydrologists measured the flow rate of a river at a gauging station the "
                "morning after rainfall events of several sizes. Rainfall was recorded at a "
                "weather station in the river's drainage basin."),
        controlled=["the location of the gauging station", "the time of day of the measurement",
-                   "the method of measuring flow"],
+                   "the method of measuring flow",
+                   "the season of the measurements"], loose=(2, 3), seen=True,
        unrelated="the name of the river",
        cond=dict(var="the season", labels=("summer", "winter"),
-                 phrases=("during the summer, when the soil was dry",
-                          "during the winter, when the soil was already wet"),
+                 phrases=("The measurements were made in summer, when the soil was dry.",
+                          "in winter, when the soil was already wet"),
                  factor=(1.3, 1.7))),
     _S(id="birdsong", title="Body Size and Song Pitch",
        summary="Average pitch of the song of several songbird species of different body mass.",
@@ -593,14 +645,15 @@ SCENARIOS = [
        shape="dec", dec=2,
        params=lambda r: {"k": r.uniform(9, 16)},
        fn=lambda x, p: p["k"] / x ** 0.4,
-       method=("Researchers recorded the songs of male birds of six species {c} and measured "
+       method=("Researchers recorded the songs of male birds of several species and measured "
                "the average pitch of each species' song. Body mass was taken as the average "
                "for adult males of the species."),
        controlled=["the recording equipment", "the time of day of the recordings",
-                   "the distance from the bird to the microphone"],
+                   "the distance from the bird to the microphone"], loose=(0, 1, 2), seen=True,
        unrelated="the color of the birds' feathers",
        cond=dict(var="the habitat", labels=("open grassland", "dense forest"),
-                 phrases=("living in open grassland", "living in dense forest"),
+                 phrases=("These species live in open grassland.",
+                          "with species of the same body masses that live in dense forest"),
                  factor=(0.70, 0.85))),
     _S(id="glacier", title="Glacier Length Over Time",
        summary="Length of a mountain glacier measured each summer.",
@@ -612,9 +665,9 @@ SCENARIOS = [
                          "a": r.uniform(0.04, 0.09), "b": r.uniform(0.002, 0.004)},
        fn=lambda x, p: p["L0"] - p["a"] * (x - p["y0"]) - p["b"] * (x - p["y0"]) ** 2,
        method=("Every second summer, surveyors measured the length of a mountain glacier from "
-               "a fixed marker to the end of the ice {c}."),
+               "a fixed marker to the end of the ice."),
        controlled=["the marker used as the starting point", "the season of the survey",
-                   "the surveying method"],
+                   "the surveying method"], loose=(), seen=True,
        unrelated="the number of surveyors"),
     _S(id="salinity", title="Ocean Salinity and Depth",
        summary="Salinity of seawater measured at several depths at one station.",
@@ -624,33 +677,33 @@ SCENARIOS = [
        shape="inc", dec=2,
        params=lambda r: {"S0": r.uniform(32.0, 33.5), "Sm": r.uniform(34.6, 35.4), "k": r.uniform(150, 260)},
        fn=lambda x, p: p["Sm"] - (p["Sm"] - p["S0"]) * math.exp(-x / p["k"]),
-       method=("From a research ship {c}, scientists lowered a probe that measures salinity on a "
+       method=("From a research ship, scientists lowered a probe that measures salinity on a "
                "cable and recorded the salinity at several depths. All readings were taken "
                "within one hour."),
-       controlled=["the location of the ship", "the probe used", "the time of day"],
+       controlled=["the location of the ship", "the probe used", "the time of day"], loose=(), seen=True,
        unrelated="the color of the ship",
        cond=dict(var="the distance from a river mouth", labels=("near river mouth", "open ocean"),
-                 phrases=("anchored 5 km from the mouth of a large river",
-                          "anchored 200 km offshore"),
-                 factor=(1.0, 1.0), offset=(0.8, 1.6))),
+                 phrases=("The ship was anchored 40 km from the mouth of a large river.",
+                          "with the ship anchored 400 km offshore"),
+                 pmod=lambda p, r: {**p, "S0": p["S0"] + r.uniform(0.4, 0.6) * (p["Sm"] - p["S0"])})),
     _S(id="glucose", title="Blood Glucose After a Meal",
        summary="Blood glucose of a volunteer at several times after eating a meal.",
        x=("Time after meal", "min"), xs=[15, 30, 45, 60, 90, 120, 150],
        x_desc="the time after the meal", x_short="time",
        y=("Blood glucose", "mg/dL"), y_desc="the blood glucose level", y_short="blood glucose",
        shape="peak", dec=0,
-       params=lambda r: {"base": r.uniform(80, 95), "A": r.uniform(50, 80),
+       params=lambda r: {"base": r.uniform(80, 95), "A": r.uniform(40, 65),
                          "tp": r.choice([35, 40, 50, 55])},
        fn=lambda x, p: p["base"] + p["A"] * (x / p["tp"]) * math.exp(1 - x / p["tp"]),
-       method=("A volunteer ate a measured meal {c} after fasting overnight. A small blood sample "
+       method=("A volunteer ate a measured meal after fasting overnight. A small blood sample "
                "was taken at set times afterward and its glucose concentration measured with "
                "a glucose meter."),
        controlled=["the length of the overnight fast", "the glucose meter used",
-                   "the volunteer's activity after the meal"],
+                   "the volunteer's activity after the meal"], loose=(), seen=True,
        unrelated="the color of the plate",
        cond=dict(var="the type of meal", labels=("sugary drink", "whole-grain meal"),
-                 phrases=("consisting of a sugary drink",
-                          "consisting of whole-grain bread with the same number of calories"),
+                 phrases=("The meal was a sugary drink.",
+                          "with a meal of whole-grain bread that had the same number of calories"),
                  pmod=lambda p, r: {**p, "A": p["A"] * r.uniform(0.45, 0.65)})),
     _S(id="seismic", title="Earthquake Distance and Shaking",
        summary="Maximum ground motion recorded by seismographs at several distances from an earthquake.",
@@ -661,13 +714,14 @@ SCENARIOS = [
        params=lambda r: {"A": r.uniform(900, 2200)},
        fn=lambda x, p: p["A"] / x ** 1.5,
        method=("Seismologists compared the maximum ground motion recorded by identical seismographs "
-               "at several distances from the epicenter of an earthquake {c}. All stations stood "
+               "at several distances from the epicenter of an earthquake. All stations stood "
                "on the same type of bedrock."),
        controlled=["the type of seismograph", "the type of bedrock beneath each station",
-                   "the earthquake being recorded"],
+                   "the earthquake being recorded"], loose=(), seen=True,
        unrelated="the color of the station buildings",
        cond=dict(var="the earthquake recorded", labels=("Quake 1", "Quake 2"),
-                 phrases=("for Quake 1", "for Quake 2, a larger earthquake at the same location"),
+                 phrases=("This earthquake was Quake 1.",
+                          "for Quake 2, a larger earthquake at the same location"),
                  factor=(2.5, 3.5))),
     _S(id="yeast", title="Sugar and Yeast Fermentation",
        summary="Volume of carbon dioxide produced in 30 minutes by yeast given several amounts of sugar.",
@@ -678,12 +732,17 @@ SCENARIOS = [
        params=lambda r: {"Vm": r.uniform(60, 110), "K": r.uniform(2.5, 5)},
        fn=lambda x, p: p["Vm"] * x / (p["K"] + x),
        method=("Students mixed 5 g of dry yeast with 100 mL of warm water and a measured mass of "
-               "sugar in a bottle {c}. A balloon over the bottle's mouth collected the gas, and "
-               "after 30 minutes the volume of carbon dioxide was measured."),
-       controlled=["the mass of yeast", "the volume of water", "the fermentation time"],
+               "sugar in a bottle. A balloon over the bottle's mouth collected the gas, and "
+               "after 30 minutes the volume of carbon dioxide was measured. Each mass of sugar was "
+               "tested in three bottles, and the average volume was recorded."),
+       controlled=["the mass of yeast", "the volume of water", "the fermentation time",
+                   "the brand of yeast"], loose=(3,),
+       rep=("tested each mass of sugar in three bottles and recorded the average volume",
+            "test each mass of sugar in three bottles and record the average volume"),
        unrelated="the color of the balloon", zero_ok=True,
        cond=dict(var="the water temperature", labels=("25°C", "35°C"),
-                 phrases=("at a water temperature of 25°C", "at a water temperature of 35°C"),
+                 phrases=("The water was at 25°C.",
+                          "with the water at 35°C"),
                  factor=(1.4, 1.8), numeric=True, mid="a water temperature of 30°C")),
     _S(id="mayfly", title="Dissolved Oxygen and Mayflies",
        summary="Number of mayfly nymphs found in stream samples with several dissolved-oxygen levels.",
@@ -693,48 +752,52 @@ SCENARIOS = [
        shape="inc", dec=0,
        params=lambda r: {"a": r.uniform(1, 4), "b": r.uniform(0.6, 1.4)},
        fn=lambda x, p: p["a"] * x + p["b"] * x * x,
-       method=("Ecologists sampled streams with a range of dissolved-oxygen levels {c}, scooping "
+       method=("Ecologists sampled streams with a range of dissolved-oxygen levels, scooping "
                "the same area of streambed with a net at each site and counting the mayfly "
                "nymphs collected."),
-       controlled=["the area of streambed sampled", "the type of net", "the season of sampling"],
+       controlled=["the area of streambed sampled", "the type of net", "the season of sampling",
+                   "the type of streambed"], loose=(1, 2, 3), seen=True,
        unrelated="the names of the streams",
        cond=dict(var="the streambed type", labels=("gravel bed", "sand bed"),
-                 phrases=("at sites with gravel streambeds", "at sites with sandy streambeds"),
+                 phrases=("These sites had gravel streambeds.",
+                          "at sites with sandy streambeds"),
                  factor=(0.45, 0.65))),
     _S(id="turbine", title="Wind Speed and Turbine Power",
-       summary="Electrical power produced by a small wind turbine at several wind speeds.",
+       summary="Electrical power produced by a wind turbine at several wind speeds.",
        x=("Wind speed", "m/s"), xs=[3, 4, 5, 6, 7, 8],
        x_desc="the wind speed", x_short="wind speed",
        y=("Power output", "W"), y_desc="the power output of the turbine", y_short="power output",
        shape="inc", dec=0,
-       params=lambda r: {"k": r.uniform(0.8, 1.6)},
+       params=lambda r: {"k": r.uniform(0.80, 1.12)},
        fn=lambda x, p: p["k"] * x ** 3,
-       method=("Engineers mounted a small wind turbine {c} in a wind tunnel and measured its "
+       method=("Engineers mounted a wind turbine in a large wind tunnel and measured its "
                "electrical power output at several steady wind speeds. The turbine faced "
                "directly into the wind in every trial."),
        controlled=["the direction the turbine faced", "the electrical load connected",
-                   "the air temperature in the tunnel"],
+                   "the air temperature in the tunnel"], loose=(1, 2),
        unrelated="the color of the blades",
        cond=dict(var="the blade length", labels=("short blades", "long blades"),
-                 phrases=("fitted with 0.5 m blades", "fitted with 0.7 m blades"),
-                 factor=(1.7, 2.1), numeric=True, mid="0.6 m blades")),
+                 phrases=("The blades were 1.2 m long (the short blades).",
+                          "with blades 1.7 m long (the long blades)"),
+                 factor=(1.95, 2.05), numeric=True, mid="1.45 m blades")),
     _S(id="bread", title="Proofing Temperature and Dough Rise",
        summary="Height of bread dough after rising for one hour at several temperatures.",
        x=("Temperature", "°C"), xs=[15, 20, 25, 30, 35, 40, 45],
        x_desc="the proofing temperature", x_short="temperature",
        y=("Dough height", "cm"), y_desc="the height of the dough", y_short="dough height",
        shape="peak", dec=1,
-       params=lambda r: {"base": r.uniform(3, 5), "A": r.uniform(4, 7), "w": r.uniform(7, 10),
-                         "xp": r.choice([28, 31, 33, 36])},
+       params=lambda r: {"base": r.uniform(3, 5), "A": r.uniform(4, 7), "w": r.uniform(10, 13),
+                         "xp": r.choice([31, 33, 34, 36])},
        fn=lambda x, p: p["base"] + p["A"] * math.exp(-((x - p["xp"]) / p["w"]) ** 2),
-       method=("Students prepared identical batches of bread dough {c} and placed each batch in a "
+       method=("Students prepared identical batches of bread dough and placed each batch in a "
                "measuring cylinder in an oven set to a fixed temperature. After one hour they "
                "recorded the height of the dough."),
        controlled=["the recipe for the dough", "the mass of dough in each cylinder",
-                   "the rising time"],
+                   "the rising time"], loose=(1,),
        unrelated="the brand of the oven",
        cond=dict(var="the amount of sugar in the dough", labels=("no added sugar", "10 g of sugar"),
-                 phrases=("with no sugar added", "with 10 g of sugar added to each batch"),
+                 phrases=("The dough had no added sugar.",
+                          "with 10 g of sugar added to each batch"),
                  factor=(1.15, 1.30), numeric=True, mid="5 g of sugar added to each batch")),
     _S(id="heartrate", title="Exercise Intensity and Heart Rate",
        summary="Heart rate of a volunteer walking or running on a treadmill at several speeds.",
@@ -742,17 +805,18 @@ SCENARIOS = [
        x_desc="the treadmill speed", x_short="speed",
        y=("Heart rate", "beats/min"), y_desc="the heart rate", y_short="heart rate",
        shape="inc", dec=0,
-       params=lambda r: {"h0": r.uniform(60, 75), "a": r.uniform(7, 11)},
+       params=lambda r: {"h0": r.uniform(60, 75), "a": r.uniform(7, 9.5)},
        fn=lambda x, p: p["h0"] + p["a"] * x,
-       method=("A volunteer {c} walked or ran on a treadmill at a set speed for 5 minutes, and "
+       method=("A volunteer walked or ran on a treadmill at a set speed for 5 minutes, and "
                "the heart rate at the end of the 5 minutes was recorded from a chest monitor. "
                "The volunteer rested until the heart rate returned to normal before the next trial."),
        controlled=["the duration of each trial", "the rest period between trials",
-                   "the incline of the treadmill"],
+                   "the incline of the treadmill",
+                   "the temperature of the room"], loose=(2, 3),
        unrelated="the color of the volunteer's shoes",
        cond=dict(var="the volunteer's training", labels=("before training", "after training"),
-                 phrases=("before beginning a training program",
-                          "after eight weeks of a running program"),
+                 phrases=("The volunteer had not yet begun a training program.",
+                          "after the volunteer had finished eight weeks of a running program"),
                  factor=(0.84, 0.92))),
     _S(id="oxygen", title="Water Temperature and Dissolved Oxygen",
        summary="Amount of oxygen that dissolves in water at several temperatures.",
@@ -760,15 +824,17 @@ SCENARIOS = [
        x_desc="the temperature of the water", x_short="water temperature",
        y=("Dissolved oxygen", "mg/L"), y_desc="the dissolved oxygen concentration",
        y_short="dissolved oxygen", shape="dec", dec=1,
-       params=lambda r: {"a": r.uniform(13.8, 15.2), "b": r.uniform(0.38, 0.45), "c": r.uniform(0.006, 0.009)},
-       fn=lambda x, p: p["a"] - p["b"] * x + p["c"] * x * x,
-       method=("Students bubbled air through a beaker of water {c} held at a set temperature "
+       params=lambda r: {"u": r.uniform(0.96, 1.01)},
+       fn=lambda x, p: p["u"] * {5: 12.77, 10: 11.29, 15: 10.08, 20: 9.09, 25: 8.26, 30: 7.56}[x],
+       method=("Students bubbled air through a beaker of water held at a set temperature "
                "until no more oxygen would dissolve, then measured the dissolved oxygen with "
                "an oxygen probe."),
-       controlled=["the volume of water", "the air pressure in the room", "the probe used"],
+       controlled=["the volume of water", "the air pressure in the room", "the probe used",
+                   "the salt content of the water"], loose=(0, 1, 3),
        unrelated="the shape of the beaker",
        cond=dict(var="the salt content of the water", labels=("fresh water", "sea water"),
-                 phrases=("using fresh water", "using sea water"), factor=(0.78, 0.86))),
+                 phrases=("The water was fresh water.",
+                          "with sea water"), factor=(0.79, 0.83))),
     _S(id="cricket", title="Temperature and Cricket Chirps",
        summary="Number of chirps per minute made by a cricket at several air temperatures.",
        x=("Air temperature", "°C"), xs=[15, 18, 21, 24, 27, 30],
@@ -777,34 +843,266 @@ SCENARIOS = [
        shape="inc", dec=0,
        params=lambda r: {"a": r.uniform(6, 8), "b": r.uniform(-45, -25)},
        fn=lambda x, p: p["a"] * x + p["b"],
-       method=("Students kept a cricket in a ventilated container inside a chamber {c} whose "
+       method=("Students kept a cricket in a ventilated container inside a chamber whose "
                "temperature could be set. After the cricket had been at each temperature for "
-               "20 minutes, they counted its chirps for one minute."),
+               "20 minutes, they counted its chirps for one minute. They made three counts at each "
+               "temperature and recorded the average."),
        controlled=["the cricket used", "the time allowed at each temperature",
-                   "the lighting in the chamber"],
+                   "the lighting in the chamber",
+                   "the humidity in the chamber"], loose=(2, 3),
+       rep=("made three counts at each temperature and recorded the average",
+            "make three counts at each temperature and record the average"),
        unrelated="the color of the container",
        cond=dict(var="the cricket species", labels=("Species A", "Species B"),
-                 phrases=("using a cricket of Species A", "using a cricket of Species B"),
+                 phrases=("The cricket was of Species A.",
+                          "with a cricket of Species B"),
                  factor=(1.2, 1.5))),
     _S(id="tread", title="Distance Driven and Tire Wear",
        summary="Tread depth of a car tire after several distances driven.",
-       x=("Distance driven", "km"), xs=[0, 10000, 20000, 30000, 40000, 50000],
+       x=("Distance driven", "thousand km"), xs=[0, 10, 20, 30, 40, 50],
        x_desc="the distance driven", x_short="distance driven",
        y=("Tread depth", "mm"), y_desc="the tread depth", y_short="tread depth",
        shape="dec", dec=1,
-       params=lambda r: {"d0": r.uniform(7.5, 9.0), "a": r.uniform(0.00008, 0.00012)},
+       params=lambda r: {"d0": r.uniform(7.5, 9.0), "a": r.uniform(0.08, 0.12)},
        fn=lambda x, p: p["d0"] - p["a"] * x,
-       method=("A testing company fitted new tires of one model to the same car {c} and measured "
+       method=("A testing company fitted new tires of one model to the same car and measured "
                "the tread depth with a gauge after each 10,000 km of driving on a fixed route."),
-       controlled=["the car used", "the driving route", "the gauge used"],
+       controlled=["the car used", "the driving route", "the gauge used",
+                   "the load carried by the car"], loose=(3,), seen=True,
        unrelated="the color of the car",
        cond=dict(var="the road surface", labels=("paved roads", "gravel roads"),
-                 phrases=("on paved roads", "on gravel roads"),
+                 phrases=("The route followed paved roads.",
+                          "on a route of gravel roads"),
                  pmod=lambda p, r: {**p, "a": p["a"] * r.uniform(1.6, 2.2)})),
+    # ---- third batch (v3.21): doubling that halves or quadruples, and S-shaped curves -------
+    _S(id="syringe", title="Volume and Pressure of a Gas",
+       summary="Pressure of the air in a closed syringe at several volumes.",
+       x=("Volume", "mL"), xs=[10, 20, 30, 40, 50, 60],
+       x_desc="the volume of the air", x_short="volume",
+       y=("Pressure", "kPa"), y_desc="the pressure of the air", y_short="pressure",
+       shape="dec", dec=0,
+       params=lambda r: {"k": r.uniform(99.5, 102.5) * r.choice([50, 55, 60])},
+       fn=lambda x, p: p["k"] / x,
+       method=("Students closed the end of a large syringe with a pressure sensor, trapping "
+               "air inside. They pushed the plunger to a set volume, waited one minute, and read "
+               "the pressure of the air."),
+       controlled=["the amount of air in the syringe", "the sensor used",
+                   "the temperature of the air", "the time allowed before each reading"], loose=(2,),
+       unrelated="the color of the plunger",
+       cond=dict(var="the temperature of the air", labels=("20°C", "80°C"),
+                 phrases=("The syringe was in a water bath at 20°C.",
+                          "in a water bath at 80°C"),
+                 factor=(1.20, 1.21), numeric=True, mid="a water bath at 50°C")),
+    _S(id="freefall", title="Falling Distance and Time",
+       summary="Distance a steel ball had fallen at several times after it was released.",
+       x=("Time", "s"), xs=[0.1, 0.2, 0.3, 0.4, 0.5, 0.6],
+       x_desc="the time since release", x_short="time",
+       y=("Distance fallen", "cm"), y_desc="the distance the ball had fallen", y_short="distance",
+       shape="inc", dec=1,
+       params=lambda r: {"g": r.uniform(970, 992)},
+       fn=lambda x, p: 0.5 * p["g"] * x * x,
+       method=("Students released a steel ball from rest beside a tall ruler and filmed the "
+               "fall. From the video they found how far the ball had fallen at several times."),
+       controlled=["the ball used", "the ruler used", "the camera used"], loose=(), seen=True,
+       unrelated="the color of the ruler",
+       null_cond=dict(var="the mass of the ball", labels=("50 g ball", "200 g ball"),
+                      phrases=("The ball had a mass of 50 g.",
+                          "with a ball of mass 200 g"))),
+    _S(id="titcurve", title="Adding Base to an Acid",
+       summary="pH of an acid solution after several volumes of base had been added.",
+       x=("Volume of base", "mL"), xs=[16, 18, 20, 22, 24, 26, 28, 30, 32],
+       x_desc="the volume of base added", x_short="volume of base",
+       y=("Solution pH", ""), y_desc="the pH of the solution", y_short="solution pH",
+       shape="inc", dec=1,
+       params=lambda r: {"ve": r.choice([19, 21, 23, 25, 27, 29]) + r.uniform(-0.3, 0.3)},
+       fn=lambda x, p: _strong_acid_ph(x, p["ve"]),
+       method=("Students put 25 mL of an acid solution in a flask and added a base solution "
+               "from a burette, 2 mL at a time. After each addition they swirled the flask and "
+               "read the pH with a meter."),
+       controlled=["the volume of acid in the flask", "the concentration of the base",
+                   "the pH meter used", "the temperature of the solution"], loose=(3,), seen=True,
+       unrelated="the color of the flask"),
+    _S(id="paramecium", title="Growth of a Population",
+       summary="Number of Paramecium in 1 mL of a culture on several days.",
+       x=("Time", "days"), xs=[0, 2, 4, 6, 8, 10, 12, 14],
+       x_desc="the time since the culture was started", x_short="time",
+       y=("Paramecium counted", ""), y_desc="the number of Paramecium counted", y_short="Paramecium count",
+       shape="inc", dec=0,
+       params=lambda r: {"K": r.uniform(180, 420), "r": r.uniform(0.75, 1.0), "m": r.uniform(4.6, 7.4)},
+       fn=lambda x, p: p["K"] / (1 + math.exp(-p["r"] * (x - p["m"]))),
+       method=("Students put a few Paramecium, a one-celled pond organism, in a flask of water "
+               "and added the same small amount of bacteria as food every day. On every second day "
+               "they stirred the flask and counted the Paramecium in a 1 mL sample."),
+       controlled=["the amount of food added each day", "the volume of the sample",
+                   "the temperature of the culture"], loose=(2,), seen=True,
+       unrelated="the shape of the flask"),
 ]
 
 
+# Results that stay level, or fall and then rise. They are used only where the direction of a
+# trend is asked (dr_direction, tr_figure_trend, ed_hypothesis_support): without them "stayed
+# about the same" and "decreased, then increased" were offered and never right.
+def _level(value, unit):
+    """A constant with the scatter of a last digit: no two readings in a row trend."""
+    return lambda r: {"v": value(r), "j": [r.choice([-1, 0, 1]) * unit for _ in range(10)]}
+
+
+SHAPE_SCENARIOS = [
+    _S(id="bobmass", title="Bob Mass and Period",
+       summary="Period of a pendulum 1.00 m long with bobs of several masses.",
+       x=("Mass of bob", "g"), xs=[50, 100, 150, 200, 250, 300],
+       x_desc="the mass of the bob", x_short="bob mass",
+       y=("Period", "s"), y_desc="the period of the pendulum", y_short="period",
+       shape="flat", dec=2, params=_level(lambda r: r.choice([2.00, 2.01, 2.02]), 0.01),
+       fn=lambda x, p: p["v"] + p["j"][int(x) // 50],
+       method=("Students hung bobs of several masses, one at a time, from the same 1.00 m string"
+               ", pulled each bob 10° to one side, and released it. They timed 10 complete "
+               "swings and divided by 10 to find the period."),
+       controlled=["the length of the string", "the angle from which the bob was released",
+                   "the number of swings timed"], loose=(),
+       unrelated="the color of the bob",
+       cond=dict(var="the length of the string", labels=("1.00 m string", "0.50 m string"),
+                 phrases=("", "with a 0.50 m string"), factor=(0.707, 0.707))),
+    _S(id="fallmass", title="Mass and Falling Time",
+       summary="Time for steel balls of several masses to fall 2.00 m.",
+       x=("Mass of ball", "g"), xs=[20, 40, 60, 80, 100, 120],
+       x_desc="the mass of the ball", x_short="ball mass",
+       y=("Falling time", "s"), y_desc="the time the ball took to fall", y_short="falling time",
+       shape="flat", dec=2, params=_level(lambda r: r.choice([0.63, 0.64, 0.65]), 0.01),
+       fn=lambda x, p: p["v"] + p["j"][int(x) // 20],
+       method=("Students dropped steel balls of several masses from a height of 2.00 m. A "
+               "light gate started a timer as each ball was released, and a pad on the floor "
+               "stopped it."),
+       controlled=["the height of the drop", "the material of the balls", "the timer used"], loose=(),
+       unrelated="the color of the pad",
+       cond=dict(var="the height of the drop", labels=("2.00 m drop", "1.00 m drop"),
+                 phrases=("", "from a height of 1.00 m"), factor=(0.707, 0.707))),
+    _S(id="watervolume", title="Volume and Boiling Point",
+       summary="Boiling point of several volumes of water at sea level.",
+       x=("Volume of water", "mL"), xs=[200, 400, 600, 800, 1000, 1200],
+       x_desc="the volume of water", x_short="volume",
+       y=("Boiling point", "°C"), y_desc="the boiling point of the water", y_short="boiling point",
+       shape="flat", dec=1, params=_level(lambda r: r.choice([99.8, 99.9, 100.0]), 0.1),
+       fn=lambda x, p: p["v"] + p["j"][int(x) // 200],
+       method=("At sea level, students heated several volumes of distilled water in the same "
+               "kettle until the water boiled steadily, then recorded its temperature."),
+       controlled=["the kettle", "the purity of the water", "the place where the water was heated"],
+       loose=(), unrelated="the color of the kettle",
+       cond=dict(var="the altitude", labels=("sea level", "2000 m"),
+                 phrases=("", "at an altitude of 2000 m"), offset=(-6.8, -6.4))),
+    _S(id="density", title="Volume and Density of a Metal",
+       summary="Density of aluminum blocks of several volumes.",
+       x=("Volume of block", "cm³"), xs=[10, 20, 30, 40, 50, 60],
+       x_desc="the volume of the block", x_short="block volume",
+       y=("Density", "g/cm³"), y_desc="the density of the block", y_short="density",
+       shape="flat", dec=2, params=_level(lambda r: r.choice([2.69, 2.70, 2.71]), 0.01),
+       fn=lambda x, p: p["v"] + p["j"][int(x) // 10],
+       method=("Students cut blocks of several volumes from one bar of pure aluminum, found "
+               "the mass of each block on a balance, and divided the mass by the volume."),
+       controlled=["the metal", "the balance used", "the temperature of the blocks"], loose=(2,),
+       unrelated="the shape of the blocks",
+       cond=dict(var="the metal", labels=("aluminum", "iron"),
+                 phrases=("", "with blocks cut from a bar of pure iron"), offset=(5.17, 5.17))),
+    _S(id="airplane", title="Airspeed and Drag",
+       summary="Total drag on a small airplane in level flight at several airspeeds.",
+       x=("Airspeed", "km/h"), xs=[80, 100, 120, 140, 160, 180, 200],
+       x_desc="the airspeed", x_short="airspeed",
+       y=("Drag", "N"), y_desc="the drag on the airplane", y_short="drag",
+       shape="valley", dec=0,
+       params=lambda r: {"D": r.uniform(850, 1200), "v": r.choice([112, 115, 124, 128, 135])},
+       fn=lambda x, p: p["D"] / 2 * ((x / p["v"]) ** 2 + (p["v"] / x) ** 2),
+       method=("A test pilot flew a small airplane in steady, level flight at several "
+               "airspeeds. At each speed the drag was found from the thrust of the propeller, "
+               "which equals the drag when the speed is steady."),
+       controlled=["the weight of the airplane", "the altitude of the flight",
+                   "the position of the flaps"], loose=(0, 1, 2),
+       unrelated="the color of the airplane"),
+    _S(id="starch", title="Temperature and Starch Digestion",
+       summary="Time for the enzyme amylase to break down a sample of starch at several temperatures.",
+       x=("Temperature", "°C"), xs=[15, 20, 25, 30, 35, 40, 45, 50, 55],
+       x_desc="the temperature of the mixture", x_short="temperature",
+       y=("Time", "min"), y_desc="the time to break down the starch", y_short="digestion time",
+       shape="valley", dec=1,
+       params=lambda r: {"t": r.uniform(2.5, 4.5), "xp": r.choice([36, 37, 38, 39]), "w": r.uniform(17, 21)},
+       fn=lambda x, p: p["t"] * math.exp(((x - p["xp"]) / p["w"]) ** 2),
+       method=("Students mixed 5 mL of amylase solution with 5 mL of starch solution in a tube "
+               "kept at a set temperature. Every 30 seconds they tested a drop with iodine, which "
+               "turns dark blue in starch, and recorded when the color no longer appeared."),
+       controlled=["the volume of amylase solution", "the volume of starch solution",
+                   "the pH of the mixture"], loose=(2,),
+       unrelated="the color of the tube rack"),
+    _S(id="fuelused", title="Speed and Fuel Used",
+       summary="Fuel used by a car per 100 km at several steady speeds.",
+       x=("Speed", "km/h"), xs=[40, 50, 60, 70, 80, 90, 100],
+       x_desc="the steady speed of the car", x_short="speed",
+       y=("Fuel used", "L"), y_desc="the fuel used per 100 km", y_short="fuel use",
+       shape="valley", dec=1,
+       params=lambda r: {"E": r.uniform(14, 18), "c": r.uniform(0.003, 0.005), "xp": r.choice([68, 72])},
+       fn=lambda x, p: 100 / (p["E"] - p["c"] * (x - p["xp"]) ** 2),
+       method=("A test driver drove the same car around a flat track at a steady speed and "
+               "measured the fuel used. The result was converted to liters per 100 km."),
+       controlled=["the car used", "the track", "the load in the car"], loose=(2,),
+       unrelated="the radio station playing in the car"),
+]
+
+
+# How a sentence names each condition: "the heart rate before training". The labels ("before
+# training", "dry pavement") are for the headers; "higher for before training" does not read.
+WHEN = {
+    "pendulum": ("in air", "in water"),
+    "fertilizer": ("under 6 hours of light a day", "under 10 hours of light a day"),
+    "solubility": ("for Salt A", "for Salt B"),
+    "catalyst": ("at 20°C", "at 30°C"),
+    "antibiotic": ("on plates kept at 30°C", "on plates kept at 37°C"),
+    "braking": ("on dry pavement", "on wet pavement"),
+    "boiling": ("without salt", "with salt"),
+    "spring": ("for Spring A", "for Spring B"),
+    "sound": ("at full power", "at half power"),
+    "enzyme": ("at 25°C", "at 35°C"),
+    "battery": ("in the room at 20°C", "in the room at 0°C"),
+    "erosion": ("with 2 L of water", "with 4 L of water"),
+    "photosynthesis": ("with low CO₂", "with high CO₂"),
+    "tire": ("for Tire A", "for Tire B"),
+    "lake": ("in July", "in September"),
+    "seeds": ("in trays at 15°C", "in trays at 25°C"),
+    "cooling": ("in the ceramic cup", "in the foam cup"),
+    "insulation": ("with 60°C inside", "with 80°C inside"),
+    "fuel": ("with only the driver", "with 300 kg added"),
+    "titration": ("with Base 1", "with Base 2"),
+    "decay": ("for Sample A", "for Sample B"),
+    "projectile": ("with 4 cm of compression", "with 5 cm of compression"),
+    "ohm": ("for Resistor 1", "for Resistor 2"),
+    "river": ("in summer", "in winter"),
+    "birdsong": ("in open grassland", "in dense forest"),
+    "salinity": ("near the river mouth", "in the open ocean"),
+    "glucose": ("after the sugary drink", "after the whole-grain meal"),
+    "seismic": ("in Quake 1", "in Quake 2"),
+    "yeast": ("in water at 25°C", "in water at 35°C"),
+    "mayfly": ("on gravel", "on sand"),
+    "turbine": ("with the short blades", "with the long blades"),
+    "bread": ("with no added sugar", "with 10 g of sugar"),
+    "heartrate": ("before training", "after training"),
+    "oxygen": ("in fresh water", "in sea water"),
+    "cricket": ("for Species A", "for Species B"),
+    "tread": ("on paved roads", "on gravel roads"),
+    "syringe": ("at 20°C", "at 80°C"),
+    "bobmass": ("with the 1.00 m string", "with the 0.50 m string"),
+    "fallmass": ("from 2.00 m", "from 1.00 m"),
+    "watervolume": ("at sea level", "at 2000 m"),
+    "density": ("for aluminum", "for iron"),
+}
+WHEN_NULL = {
+    "pendulum": ("with the 50 g bob", "with the 100 g bob"),
+    "solubility": ("with slow stirring", "with rapid stirring"),
+    "boiling": ("with 500 mL of water", "with 1000 mL of water"),
+    "freefall": ("for the 50 g ball", "for the 200 g ball"),
+}
+
+
 def _normalise(scen):
+    for key, when in (("cond", WHEN), ("null_cond", WHEN_NULL)):
+        if scen.get(key):
+            scen[key]["when"] = when[scen["id"]]
     if "series" not in scen:
         name, unit = scen["y"]
         scen["series"] = [dict(name=name, unit=unit, desc=scen["y_desc"],
@@ -814,11 +1112,14 @@ def _normalise(scen):
         s.setdefault("fn", scen.get("fn"))
     scen.setdefault("shape", "mixed")   # two-series scenarios: no single shape
     scen.setdefault("zero_ok", False)
+    scen.setdefault("seen", False)
+    scen.setdefault("loose", ())
     return scen
 
 
 SCENARIOS = [_normalise(s) for s in SCENARIOS]
-SCENARIO_BY_ID = {s["id"]: s for s in SCENARIOS}
+SHAPE_SCENARIOS = [_normalise(s) for s in SHAPE_SCENARIOS]
+SCENARIO_BY_ID = {s["id"]: s for s in SCENARIOS + SHAPE_SCENARIOS}
 
 
 # --------------------------------------------------------------------------- #
@@ -837,7 +1138,7 @@ def _vu(text, unit):
     """Value with its unit, e.g. '1.27 s', '35%', '20°', 'pH 7', '2017'."""
     if not unit:
         return str(text)
-    if unit in ("%", "°"):
+    if unit in ("%", "°", "°C"):
         return f"{text}{unit}"
     if unit == "pH":
         return f"pH {text}"
@@ -851,8 +1152,7 @@ def _xat(ds, xstr):
         return f"in {xstr}"
     if xu == "pH":
         return f"at pH {xstr}"
-    art = "an" if scen["x_short"][0] in "aeiou" else "a"
-    return f"at {art} {scen['x_short']} of {_vu(xstr, xu)}"
+    return f"at {_an(scen['x_short'])} of {_vu(xstr, xu)}"
 
 
 def _xstep(ds, step):
@@ -860,6 +1160,24 @@ def _xstep(ds, step):
     if ds["scen"]["x_short"] == "year":
         return f"{_xstr(step)} year" + ("" if step == 1 else "s")
     return _vu(_xstr(step), ds["xunit"])
+
+
+def _minus(col, i, j):
+    """The difference between two rows as it is worked out, larger value first: "1.79 − 1.27"."""
+    hi, lo = sorted((col["strs"][i], col["strs"][j]), key=float, reverse=True)
+    return f"{hi} − {lo}"
+
+
+def _an(word):
+    return ("an " if word[0] in "aeiou" else "a ") + word
+
+
+_PLURAL = {"the hours of light each day", "the kettle and thermometer", "the car and its tires", "the meters used"}
+
+
+def _v(phrase, verb):
+    """The verb that goes with one of the ``controlled`` phrases: "the meters used were"."""
+    return {"was": "were", "has": "have", "does": "do"}.get(verb, verb.removesuffix("s")) if phrase in _PLURAL else verb
 
 
 def _neg(text):
@@ -902,7 +1220,26 @@ def _shape_ok(vals, shape) -> bool:
         if i == 0 or i == len(vals) - 1:
             return False
         return _strict(vals[:i + 1], True) and _strict(vals[i:], False)
+    if shape == "valley":
+        return _shape_ok([-v for v in vals], "peak")
+    if shape == "flat":
+        # the last digit wanders: up and down at least twice, so that no rise, fall or turn can be read into it
+        turns = [b > a for a, b in zip(vals, vals[1:]) if b != a]
+        return sum(p != q for p, q in zip(turns, turns[1:])) >= 2
     return False
+
+
+# "Twice as hot" and "40% warmer" mean nothing in degrees Celsius or in pH units, whose zeros
+# are not "none". Ratios, percents and doubling are asked of the other quantities only.
+_NO_RATIO = {"boiling", "lake", "cooling", "titcurve", "watervolume"}
+
+
+def _ratio_ok(scen):
+    return scen["id"] not in _NO_RATIO
+
+
+def _doubling_ok(scen):
+    return _ratio_ok(scen) and scen["x"][1] not in ("°C", "pH", "") and scen["x_short"] != "year"
 
 
 def _pick_scenario(rng, pred=None):
@@ -933,7 +1270,7 @@ def build(rng, scen, *, cond=None, n=None):
                 break
             cols.append(dict(name=ser["name"], unit=ser["unit"], desc=ser["desc"],
                              short=ser["short"], shape=ser["shape"], vals=vals,
-                             strs=[_fmt(v, dec) for v in vals], label=None))
+                             strs=[_fmt(v, dec) for v in vals], label=None, when=None))
         if not ok:
             continue
         cinfo = None
@@ -955,10 +1292,10 @@ def build(rng, scen, *, cond=None, n=None):
                 unit = 10 ** (-dec)
                 if any(abs(a - b) < unit * 0.999 for a, b in zip(base["vals"], vals2)):
                     continue
-            base["label"] = c["labels"][0]
+            base["label"], base["when"] = c["labels"][0], c["when"][0]
             cols.append(dict(name=base["name"], unit=base["unit"], desc=base["desc"],
                              short=base["short"], shape=base["shape"], vals=vals2,
-                             strs=[_fmt(v, dec) for v in vals2], label=c["labels"][1]))
+                             strs=[_fmt(v, dec) for v in vals2], label=c["labels"][1], when=c["when"][1]))
             cinfo = dict(c)
             cinfo["kind"] = cond
         for col in cols:
@@ -967,7 +1304,8 @@ def build(rng, scen, *, cond=None, n=None):
                 col["header"] += f", {col['label']}"
         xname, xunit = scen["x"]
         xheader = f"{xname} ({xunit})" if xunit and xunit != "pH" else xname
-        return dict(scen=scen, xs=xs, xstrs=[_xstr(x) for x in xs], cols=cols,
+        xdec = scen.get("xdec")
+        return dict(scen=scen, xs=xs, xstrs=[_xstr(x) if xdec is None else _fmt(x, xdec) for x in xs], cols=cols,
                     dec=dec, xunit=xunit, xheader=xheader,
                     cond=cinfo, p=p)
     return None
@@ -1009,9 +1347,9 @@ def figure_stimulus(ds, col=0, with_line=False):
     return {"type": "figure", "title": scen["title"], "figure": fig}
 
 
-def _method_text(scen, cond_phrase):
-    t = scen["method"].format(c=cond_phrase)
-    return t.replace("  ", " ").replace(" ,", ",").replace(" .", ".")
+def _method_text(scen, cond_sentence):
+    """The procedure, and after it the sentence that states the condition of Experiment 1."""
+    return f"{scen['method']} {cond_sentence}".strip()
 
 
 def experiment_passage(ds, two=False):
@@ -1064,8 +1402,56 @@ def _num_and_unit(text):
     return (float(m.group(1).replace("−", "-")), m.group(2)) if m else None
 
 
+def _value(text):
+    """The number an option states ("1.27 s", "pH 7", "+35%"), or None if it is not one number."""
+    m = re.match(r"^(?:pH )?([+−-]?\d+(?:\.\d+)?)(?!.*\d)", text.strip())
+    return float(m.group(1).replace("−", "-")) if m else None
+
+
+def _spread(rng, right, wrong, n=3):
+    """``n`` wrong numeric options, chosen so that the right one is as likely to be the
+    smallest or the largest of the four as one in between.
+
+    ``wrong`` holds (text, note) pairs, best mistakes first; every one is a mistake the
+    family can explain. Returns None if fewer than ``n`` differ from the right answer.
+    """
+    r = _value(right)
+    below, above, seen = [], [], {r}
+    for text, note in wrong:
+        v = _value(text)
+        if v is None or v in seen:
+            continue
+        seen.add(v)
+        (below if v < r else above).append((text, note))
+    feasible = [k for k in range(n + 1) if k <= len(below) and n - k <= len(above)]
+    if not feasible:
+        return None
+    target = rng.randrange(n + 1)
+    k = min(feasible, key=lambda k: (abs(k - target), k))
+    return below[:k] + above[:n - k]
+
+
+def _by_length(rng, right, pool, n=3):
+    """``n`` wrong options out of a longer pool, chosen so that the right one is as often the
+    longest or the shortest of the four as one in between."""
+    pool = list(pool)
+    rng.shuffle(pool)
+    below = [p for p in pool if len(p[0]) < len(right)]
+    above = [p for p in pool if len(p[0]) >= len(right)]
+    feasible = [k for k in range(n + 1) if k <= len(below) and n - k <= len(above)]
+    if not feasible:
+        return None
+    target = rng.randrange(n + 1)
+    k = min(feasible, key=lambda k: (abs(k - target), k))
+    return below[:k] + above[:n - k]
+
+
 def _emit(rng, prompt, correct, distractors, *, subskill, explanation, qtype,
           est, tags, stimulus, verify=None):
+    def tidy(text):                         # "17.9 °C" and "56 %", from a number and its unit
+        return re.sub(r"(\d) (?=[%°])", r"\1", text)
+    correct, distractors = tuple(map(tidy, correct)), [tuple(map(tidy, d)) for d in distractors]
+    explanation = tidy(explanation)
     texts = [correct[0]] + [d[0] for d in distractors]
     if len(set(t.strip() for t in texts)) != len(texts) or len(distractors) < 3:
         return None
@@ -1108,7 +1494,8 @@ def _cap_first(s):
 
 
 def _direction_word(shape):
-    return {"inc": "increased", "dec": "decreased", "peak": "increased, then decreased"}[shape]
+    return {"inc": "increased", "dec": "decreased", "peak": "increased, then decreased",
+            "valley": "decreased, then increased", "flat": "stayed about the same"}[shape]
 
 
 # --------------------------------------------------------------------------- #
@@ -1130,62 +1517,84 @@ def dr_lookup_value(rng, difficulty):
     n = len(ds["xs"])
     i = rng.randrange(n)
     x, xu, yu = ds["xstrs"][i], ds["xunit"], col["unit"]
-    where = f" for {col['label']}" if col["label"] else ""
+    where = f" {col['when']}" if col["label"] else ""
     desc = col["desc"]
     prompt = rng.choice([
         f"According to Table 1, when {scen['x_desc']} was {_xv(ds, x)}, {desc}{where} was:",
         f"Based on Table 1, {desc} recorded {_xat(ds, x)}{where} was:",
         f"In Table 1, which of the following is {desc}{where} {_xat(ds, x)}?",
     ])
-    correct = (_vu(col["strs"][i], yu),
-               f"Correct. Find the row for {_vu(x, xu)} and read across to the "
-               f"{col['header']} column.")
-    distractors = []
-    nb = [j for j in (i - 1, i + 1) if 0 <= j < n]
-    if len(nb) == 2:
-        avg = (col["vals"][nb[0]] + col["vals"][nb[1]]) / 2
-    # On a linear column the neighbors' average IS the right value (98.0 vs
-    # 98): only offer it as a distractor when it differs.
-    if len(nb) == 2 and abs(avg - col["vals"][i]) > 1e-9:
-        distractors.append((_vu(f"{avg:.{ds['dec'] + 1}f}", yu),
-                            f"This averages the rows above and below ({_vu(ds['xstrs'][nb[0]], xu)} and "
-                            f"{_vu(ds['xstrs'][nb[1]], xu)}) instead of reading the row for {_vu(x, xu)}."))
-    elif len(nb) == 1:
-        j = nb[0]
-        avg = (col["vals"][i] + col["vals"][j]) / 2
-        distractors.append((_vu(f"{avg:.{ds['dec'] + 1}f}", yu),
-                            f"This averages the row for {_vu(x, xu)} with its neighbor at "
-                            f"{_vu(ds['xstrs'][j], xu)} instead of reading the row itself."))
-    if i > 0:
-        distractors.append((_vu(col["strs"][i - 1], yu),
-                            f"This is the value in the row above, for {_vu(ds['xstrs'][i - 1], xu)}."))
-    if i < n - 1:
-        distractors.append((_vu(col["strs"][i + 1], yu),
-                            f"This is the value in the row below, for {_vu(ds['xstrs'][i + 1], xu)}."))
+    right = _vu(col["strs"][i], yu)
+    wrong = []
     if len(cols) > 1:
         other = cols[1 - ci]
-        distractors.append((_vu(other["strs"][i], other["unit"]),
-                            f"This value comes from the {other['header']} column, not the "
-                            f"column asked about."))
-    for j in (i - 2, i + 2, i - 3, i + 3):
-        if 0 <= j < n and len(distractors) < 3:
-            distractors.append((_vu(col["strs"][j], yu),
-                                f"This is the value for {_vu(ds['xstrs'][j], xu)}, a different row."))
+        wrong.append((_vu(other["strs"][i], other["unit"]),
+                      f"This value comes from the {other['header']} column, not the column asked about."))
+    for j in sorted((j for j in range(n) if j != i), key=lambda j: abs(j - i)):
+        side = {-1: "in the row above, ", 1: "in the row below, "}.get(j - i, "")
+        wrong.append((_vu(col["strs"][j], yu), f"This is the value {side}for {_vu(ds['xstrs'][j], xu)}."))
+    distractors = _spread(rng, right, wrong)
+    if distractors is None:
+        return None
+    correct = (right, f"Correct. Find the row for {_vu(x, xu)} and read across to the "
+                      f"{col['header']} column.")
     expl = (f"Locate {_vu(x, xu)} in the {ds['xheader']} column, then read the "
-            f"{col['header']} entry in that row: {_vu(col['strs'][i], yu)}.")
+            f"{col['header']} entry in that row: {right}.")
     return _emit(rng, prompt, correct, distractors, subskill="table_lookup",
                  explanation=expl, qtype=QT_TABLE, est=40, tags=DR_TAGS + ["lookup"],
                  stimulus=table_stimulus(ds),
                  verify=_spec("lookup", x=x, col=ci + 1))
 
 
+def _pick_shape(rng):
+    """A scenario and the series whose direction is asked, every shape often enough that no
+    description of a trend can be ruled out unread."""
+    shape = rng.choice(["inc", "inc", "dec", "dec", "peak", "valley", "flat"])
+    pool = [(s, i) for s in SCENARIOS + SHAPE_SCENARIOS for i, ser in enumerate(s["series"]) if ser["shape"] == shape]
+    return rng.choice(pool)
+
+
+_DIRECTION_WHY = {
+    "inc": "Every value is greater than the one before it; none falls.",
+    "dec": "Every value is less than the one before it; none rises.",
+    "peak": "The values rise to a highest one partway along and then fall.",
+    "valley": "The values fall to a lowest one partway along and then rise.",
+    "flat": "The values differ only in the last digit, up and down with no trend.",
+}
+
+
+def _direction_note(shape, offered, ds, col):
+    """Why the description ``offered`` does not fit values of the shape ``shape``."""
+    turn = {"peak": max, "valley": min}.get(shape)
+    if turn:
+        k = col["vals"].index(turn(col["vals"]))
+        at = _at(ds, ds["xstrs"][k])
+        first, then = ("rise", "fall") if shape == "peak" else ("fall", "rise")
+        if offered == {"peak": "inc", "valley": "dec"}[shape]:
+            return f"The values {first} only until {at}; after that they {then}."
+        if offered == {"peak": "dec", "valley": "inc"}[shape]:
+            return f"The values {then} only after {at}; before that they {first}."
+        if offered == "flat":
+            return f"The values change clearly: they {first} until {at} and then {then}."
+        return f"The order is reversed: the values {first} first and {then} afterward."
+    if shape == "flat":
+        lo, hi = min(col["vals"]), max(col["vals"])
+        return (f"The values stay between {_fmt(lo, ds['dec'])} and {_fmt(hi, ds['dec'])} and go back and forth; "
+                "such small differences are not a trend.")
+    words = {"inc": "rise", "dec": "fall"}
+    if offered == "flat":
+        return f"The values go from {col['strs'][0]} to {col['strs'][-1]}; they did not stay the same."
+    if offered in words:
+        return f"The values {words[shape]} from {col['strs'][0]} to {col['strs'][-1]}, the opposite direction."
+    return f"The values {words[shape]} at every step; they never turn around."
+
+
 @_retry
 def dr_direction(rng, difficulty):
-    scen = _pick_scenario(rng)
-    ds = build(rng, scen, n=_n_rows(rng, difficulty))
+    scen, ci = _pick_shape(rng)
+    ds = build(rng, scen, n=max(5, _n_rows(rng, difficulty)))
     if ds is None:
         return None
-    ci = rng.randrange(len(ds["cols"]))
     col = ds["cols"][ci]
     shape = col["shape"]
     x0, x1 = _vu(ds["xstrs"][0], ds["xunit"]), _vu(ds["xstrs"][-1], ds["xunit"])
@@ -1200,34 +1609,14 @@ def dr_direction(rng, difficulty):
         "dec": "decreased only",
         "peak": "increased, then decreased",
         "valley": "decreased, then increased",
-        "flat": "remained the same",
+        "flat": "stayed about the same",
     }
-    rats = {
-        "inc": "Every value is larger than the one above it; the values never fall.",
-        "dec": "Every value is smaller than the one above it; the values never rise.",
-        "peak": "The values rise to a maximum and then fall, which the table does not show.",
-        "valley": "The values would have to fall and then rise, which the table does not show.",
-        "flat": "The values change from row to row, so they did not remain the same.",
-    }
-    if shape == "inc":
-        rats["peak"] = "The values keep rising to the last row; they never turn downward."
-    if shape == "dec":
-        rats["valley"] = "The values keep falling to the last row; they never turn upward."
-    if shape == "peak":
-        imax = max(range(len(col["vals"])), key=lambda j: col["vals"][j])
-        rats["inc"] = (f"The values rise only up to {_vu(ds['xstrs'][imax], ds['xunit'])}; "
-                       f"after that they fall.")
-        rats["dec"] = (f"The values fall only after {_vu(ds['xstrs'][imax], ds['xunit'])}; "
-                       f"before that they rise.")
-    correct = (texts[shape], "Correct. " + {
-        "inc": "Reading down the column, each value is greater than the one before it.",
-        "dec": "Reading down the column, each value is less than the one before it.",
-        "peak": "The values rise to a maximum partway down the column and then fall.",
-    }[shape])
+    correct = (texts[shape], "Correct. " + _DIRECTION_WHY[shape])
     others = [k for k in texts if k != shape]
     rng.shuffle(others)
-    distractors = [(texts[k], rats[k]) for k in others[:3]]
-    expl = f"Compare each value with the one above it: {col['desc']} {_direction_word(shape)}."
+    distractors = [(texts[k], _direction_note(shape, k, ds, col)) for k in others[:3]]
+    expl = (f"Compare each value with the one above it: {', '.join(col['strs'])}. "
+            f"{_cap_first(col['desc'])} {texts[shape].replace(' only', '')}.")
     return _emit(rng, prompt, correct, distractors, subskill="trend_direction",
                  explanation=expl, qtype=QT_TABLE, est=45, tags=DR_TAGS + ["direction"],
                  stimulus=table_stimulus(ds),
@@ -1236,14 +1625,17 @@ def dr_direction(rng, difficulty):
 
 @_retry
 def dr_extreme(rng, difficulty):
-    scen = _pick_scenario(rng)
+    # In a table that only rises or falls the extremes are the first and last rows, so half
+    # of the draws come from results with a turning point.
+    turning = [s for s in SCENARIOS + SHAPE_SCENARIOS if s["shape"] in ("peak", "valley")]
+    scen = rng.choice(turning) if rng.random() < 0.6 else _pick_scenario(rng)
     ds = build(rng, scen, n=_n_rows(rng, difficulty))
     if ds is None:
         return None
     ci = rng.randrange(len(ds["cols"]))
     col = ds["cols"][ci]
     vals = col["vals"]
-    want_max = rng.random() < 0.5
+    want_max = {"peak": rng.random() < 0.85, "valley": rng.random() < 0.15}.get(col["shape"], rng.random() < 0.5)
     key = max if want_max else min
     target = key(vals)
     if vals.count(target) != 1:
@@ -1257,23 +1649,19 @@ def dr_extreme(rng, difficulty):
         f"was {col['desc']} {word}?",
         f"For which value of {scen['x_short']} in Table 1 was {col['desc']} the {word}?",
     ])
-    correct = (_vu(ds["xstrs"][i], xu),
+    right = _vu(ds["xstrs"][i], xu)
+    correct = (right,
                f"Correct. The {word} value in the {col['header']} column is "
-               f"{_vu(col['strs'][i], col['unit'])}, in the row for {_vu(ds['xstrs'][i], xu)}.")
+               f"{_vu(col['strs'][i], col['unit'])}, in the row for {right}.")
     opp = vals.index((min if want_max else max)(vals))
-    others = [j for j in range(len(vals)) if j not in (i, opp)]
-    t1, t2 = others[0], others[-1]
-    distractors = [(_vu(ds["xstrs"][opp], xu),
-                    f"This is where {col['desc']} was {'least' if want_max else 'greatest'}, "
-                    f"the opposite extreme."),
-                   (f"{_vu(ds['xstrs'][t1], xu)} and {_vu(ds['xstrs'][t2], xu)}, which are tied",
-                    f"The values there ({col['strs'][t1]} and {col['strs'][t2]}) are neither equal nor "
-                    f"the {word}.")]
-    for j in sorted(range(len(vals)), key=lambda j: abs(j - i)):
-        if j not in (i, opp) and len(distractors) < 3:
-            distractors.append((_vu(ds["xstrs"][j], xu),
-                                f"The value here, {_vu(col['strs'][j], col['unit'])}, is not the "
-                                f"{word} in the column."))
+    wrong = [(_vu(ds["xstrs"][opp], xu),
+              f"This is where {col['desc']} was {'least' if want_max else 'greatest'}, the opposite extreme.")]
+    for j in sorted((j for j in range(len(vals)) if j not in (i, opp)), key=lambda j: abs(j - i)):
+        wrong.append((_vu(ds["xstrs"][j], xu),
+                      f"The value here, {_vu(col['strs'][j], col['unit'])}, is not the {word} in the column."))
+    distractors = _spread(rng, right, wrong)
+    if distractors is None:
+        return None
     expl = (f"Scan the {col['header']} column for the {word} value, "
             f"{_vu(col['strs'][i], col['unit'])}, and read the {scen['x_short']} in that row.")
     return _emit(rng, prompt, correct, distractors, subskill="extreme_value",
@@ -1300,7 +1688,7 @@ def dr_inverse_lookup(rng, difficulty):
         f"{' pH' if ds['xunit'] == 'pH' else ''}:",
         f"In Table 1, a value of {v} for {col['desc']} corresponds to which "
         f"{scen['x_short']}?",
-        f"Based on Table 1, which {scen['x_short']} produced a {col['short']} of {v}?",
+        f"Based on Table 1, {'in' if scen['x_short'] == 'year' else 'at'} which {scen['x_short']} was {col['desc']} {v}?",
     ])
     correct = (_vu(ds["xstrs"][i], xu),
                f"Correct. Find {v} in the {col['header']} column and read the "
@@ -1339,22 +1727,19 @@ def dr_figure_read(rng, difficulty):
         f"closest to:",
         f"Based on Figure 1, {col['desc']} {_xat(ds, x)} was approximately:",
     ])
-    correct = (_vu(col["strs"][i], yu),
+    right = _vu(col["strs"][i], yu)
+    correct = (right,
                f"Correct. The point plotted at {_vu(x, xu)} on the horizontal axis sits at "
-               f"about {_vu(col['strs'][i], yu)} on the vertical axis.")
-    distractors = []
-    j0 = i - 1 if i > 0 else i + 1
-    mid = (vals[i] + vals[j0]) / 2
-    distractors.append((_vu(f"{mid:.{ds['dec'] + 1}f}", yu),
-                        f"This is halfway between the point at {_vu(x, xu)} and its neighbor at "
-                        f"{_vu(ds['xstrs'][j0], xu)}, not the height of the point itself."))
-    for j in sorted(range(n), key=lambda j: abs(j - i)):
-        if j != i and len(distractors) < 3:
-            distractors.append((_vu(col["strs"][j], yu),
-                                f"This is the height of the point at {_vu(ds['xstrs'][j], xu)}, "
-                                f"a different position on the horizontal axis."))
+               f"about {right} on the vertical axis.")
+    wrong = [(_vu(col["strs"][j], yu),
+              f"This is the height of the point at {_vu(ds['xstrs'][j], xu)}, "
+              f"a different position on the horizontal axis.")
+             for j in sorted((j for j in range(n) if j != i), key=lambda j: abs(j - i))]
+    distractors = _spread(rng, right, wrong)
+    if distractors is None:
+        return None
     expl = (f"Find {_vu(x, xu)} on the horizontal axis, move up to the plotted point, and read "
-            f"its height on the vertical axis: about {_vu(col['strs'][i], yu)}.")
+            f"its height on the vertical axis: about {right}.")
     return _emit(rng, prompt, correct, distractors, subskill="figure_reading",
                  explanation=expl, qtype=QT_MC, est=45, tags=DR_TAGS + ["figure"],
                  stimulus=figure_stimulus(ds), verify=_spec("fig_lookup", x=x))
@@ -1378,36 +1763,33 @@ def dr_difference(rng, difficulty):
         return None
     xi, xj = _vu(ds["xstrs"][i], xu), _vu(ds["xstrs"][j], xu)
     ai, aj = _at(ds, ds["xstrs"][i]), _at(ds, ds["xstrs"][j])
+    more = "increase" if col["vals"][j] > col["vals"][i] else "decrease"
     prompt = rng.choice([
         f"According to Table 1, the difference between {col['desc']} {aj} and {ai} is:",
-        f"Based on Table 1, by how much did {col['desc']} change as {scen['x_desc']} went "
+        f"Based on Table 1, by how much did {col['desc']} {more} as {scen['x_desc']} went "
         f"from {xi} to {xj}?",
-        f"In Table 1, how much {'greater' if col['vals'][j] > col['vals'][i] else 'less'} was "
+        f"In Table 1, how much {'greater' if more == 'increase' else 'less'} was "
         f"{col['desc']} {aj} than {ai}?",
     ])
-    correct = (_vu(_fmt(d, dec), yu),
-               f"Correct. |{col['strs'][j]} − {col['strs'][i]}| = {_fmt(d, dec)}.")
-    distractors = [(_vu("−" + _fmt(d, dec), yu),
-                    "This subtracts in the wrong order; the amount of the difference is positive.")]
-    cands = []
-    if j + 1 < n:
-        cands.append((j + 1, i, f"This uses the row for {_vu(ds['xstrs'][j + 1], xu)} instead of {xj}."))
-    if i - 1 >= 0:
-        cands.append((j, i - 1, f"This uses the row for {_vu(ds['xstrs'][i - 1], xu)} instead of {xi}."))
-    if j - 1 > i:
-        cands.append((j - 1, i, f"This uses the row for {_vu(ds['xstrs'][j - 1], xu)} instead of {xj}."))
-    if i + 1 < j:
-        cands.append((j, i + 1, f"This uses the row for {_vu(ds['xstrs'][i + 1], xu)} instead of {xi}."))
-    for a, b, why in cands:
-        dd = round(abs(col["vals"][a] - col["vals"][b]), dec)
-        if dd != d and dd != 0:
-            distractors.append((_vu(_fmt(dd, dec), yu), why))
-    distractors.append((_vu(col["strs"][j], yu),
-                        f"This is the value at {xj} itself, not the difference between the two rows."))
-    s = round(col["vals"][j] + col["vals"][i], dec)
-    distractors.append((_vu(_fmt(s, dec), yu), "This adds the two values instead of subtracting them."))
+    right = _vu(_fmt(d, dec), yu)
+    correct = (right, f"Correct. {_minus(col, i, j)} = {_fmt(d, dec)}.")
+    wrong = []
+    # No option carries a minus sign: "by how much" has a positive answer, and the sign alone would rule it out.
+    for a, b, used, meant in ((j + 1, i, j + 1, xj), (j, i - 1, i - 1, xi), (j - 1, i, j - 1, xj), (j, i + 1, i + 1, xi)):
+        if 0 <= a < n and 0 <= b < n and a != b:
+            dd = round(abs(col["vals"][a] - col["vals"][b]), dec)
+            if dd > 0:
+                wrong.append((_vu(_fmt(dd, dec), yu),
+                              f"This uses the row for {_vu(ds['xstrs'][used], xu)} instead of {meant}."))
+    wrong += [(_vu(col["strs"][k], yu), f"This is the value at {at} itself, not the difference between the two rows.")
+              for k, at in ((j, xj), (i, xi)) if col["vals"][k] > 0]
+    wrong.append((_vu(_fmt(round(col["vals"][j] + col["vals"][i], dec), dec), yu),
+                  "This adds the two values instead of subtracting them."))
+    distractors = _spread(rng, right, wrong)
+    if distractors is None:
+        return None
     expl = (f"Read {col['desc']} {aj} ({col['strs'][j]}) and {ai} ({col['strs'][i]}); "
-            f"the difference is {_fmt(d, dec)} {yu}.".strip())
+            f"the difference is {_fmt(d, dec)} {yu}.".replace(" .", "."))
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=DR_TAGS + ["difference"],
                  stimulus=table_stimulus(ds),
@@ -1416,7 +1798,7 @@ def dr_difference(rng, difficulty):
 
 @_retry
 def dr_ratio(rng, difficulty):
-    scen = _pick_scenario(rng)
+    scen = _pick_scenario(rng, _ratio_ok)
     ds = build(rng, scen, n=_n_rows(rng, difficulty))
     if ds is None:
         return None
@@ -1439,22 +1821,24 @@ def dr_ratio(rng, difficulty):
         f"{col['desc']} {ai}?",
         f"Based on Table 1, the ratio of {col['desc']} {aj} to that {ai} is closest to:",
     ])
-    correct = (f"{r:.1f}", f"Correct. {col['strs'][j]} ÷ {col['strs'][i]} ≈ {r:.1f}.")
-    inv = f"{vi / vj:.{max(2, len(f'{r:.1f}') - 1)}f}"
-    distractors = [(inv, f"This divides the smaller value by the larger one "
-                                  f"({col['strs'][i]} ÷ {col['strs'][j]}); the question asks the reverse.")]
-    diff = round(vj - vi, ds["dec"])
-    distractors.append((_fmt(diff, ds["dec"]),
-                        "This is the difference between the two values, not their ratio."))
+    right = f"{r:.1f}"
+    correct = (right, f"Correct. {col['strs'][j]} ÷ {col['strs'][i]} ≈ {r:.1f}.")
+    wrong = []
     for k in (j + 1, j - 1, i + 1, i - 1):
         if 0 <= k < n and k not in (i, j) and col["vals"][k] > 0:
-            rr = round(max(col["vals"][k], vi) / min(col["vals"][k], vi), 1) if k != i else None
-            if rr and rr >= 1.1:
-                distractors.append((f"{rr:.1f}",
-                                    f"This uses the row for {_vu(ds['xstrs'][k], xu)} instead of "
-                                    f"one of the rows asked about."))
-                break
-    distractors.append((f"{round(r * 2, 1):.1f}", "This doubles the ratio; recompute the quotient."))
+            top, low = (col["vals"][k], vi) if k in (j - 1, j + 1) else (vj, col["vals"][k])
+            if top / low >= 1.1:
+                wrong.append((f"{top / low:.1f}",
+                              f"This uses the row for {_vu(ds['xstrs'][k], xu)} instead of one of the rows asked about."))
+    wrong += [(f"{vi / vj:.{max(2, len(right) - 1)}f}",
+               f"This divides the smaller value by the larger one ({col['strs'][i]} ÷ {col['strs'][j]}); "
+               "the question asks the reverse."),
+              (_fmt(round(vj - vi, ds["dec"]), ds["dec"]), "This is the difference between the two values, not their ratio."),
+              (f"{round(r - 1, 1):.1f}", "This compares the increase, not the larger value, with the smaller value; the ratio is 1 more."),
+              (f"{round(r * 2, 1):.1f}", "This is twice the ratio; divide the two values again.")]
+    distractors = _spread(rng, right, [w for w in wrong if abs(_value(w[0]) - vj / vi) > 0.08 * r])
+    if distractors is None:
+        return None
     expl = (f"Divide the larger value by the smaller: {col['strs'][j]} ÷ {col['strs'][i]} "
             f"≈ {r:.1f}, so the value {aj} is about {r:.1f} times that {ai}.")
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
@@ -1464,9 +1848,11 @@ def dr_ratio(rng, difficulty):
 
 
 def _statements(ds, ci):
-    """Candidate (text, truth, rationale_if_false) statements about one column."""
+    """Candidate statements about one column: (text, truth, note, tag). The note gives the facts
+    of the table, so it serves a true and a false statement alike; two statements with the same
+    tag compare the same two entries, and are not offered together."""
     scen, col = ds["scen"], ds["cols"][ci]
-    xs, xu, yu = ds["xstrs"], ds["xunit"], col["unit"]
+    xs, yu = ds["xstrs"], col["unit"]
     vals, strs = col["vals"], col["strs"]
     n = len(vals)
     desc = _cap_first(col["desc"])
@@ -1476,33 +1862,25 @@ def _statements(ds, ci):
     at = [_at(ds, x) for x in xs]
     for i in range(n):
         out.append((f"{desc} was greatest {at[i]}.", i == imax,
-                    f"The greatest value, {_vu(strs[imax], yu)}, is {at[imax]}."))
+                    f"The greatest value, {_vu(strs[imax], yu)}, is {at[imax]}.", ("max", i)))
         out.append((f"{desc} was least {at[i]}.", i == imin,
-                    f"The least value, {_vu(strs[imin], yu)}, is {at[imin]}."))
+                    f"The least value, {_vu(strs[imin], yu)}, is {at[imin]}.", ("min", i)))
     for a in range(n):
         for b in range(n):
             if a == b:
                 continue
-            out.append((f"{desc} was greater {at[a]} than {at[b]}.",
-                        vals[a] > vals[b],
-                        f"The table lists {_vu(strs[a], yu)} {at[a]} and "
-                        f"{_vu(strs[b], yu)} {at[b]}."))
-            if vals[b] > 0:
-                out.append((f"{desc} {at[a]} was more than twice its value {at[b]}.",
-                            vals[a] > 2 * vals[b],
+            pair = ("pair", min(a, b), max(a, b))
+            out.append((f"{desc} was greater {at[a]} than {at[b]}.", vals[a] > vals[b],
+                        f"The table lists {_vu(strs[a], yu)} {at[a]} and {_vu(strs[b], yu)} {at[b]}.", pair))
+            if vals[b] > 0 and _ratio_ok(scen):
+                out.append((f"{desc} {at[a]} was more than twice its value {at[b]}.", vals[a] > 2 * vals[b],
                             f"Twice {_vu(strs[b], yu)} is {_vu(_fmt(2 * vals[b], ds['dec']), yu)}, "
-                            f"and the value {at[a]} is {_vu(strs[a], yu)}."))
-    up = _strict(vals, True)
-    down = _strict(vals, False)
-    out.append((f"{desc} increased with every increase in {scen['x_short']}.", up,
-                "Reading down the column, the values do not rise at every step."))
-    out.append((f"{desc} decreased with every increase in {scen['x_short']}.", down,
-                "Reading down the column, the values do not fall at every step."))
-    if col["shape"] == "peak":
-        out.append((f"{desc} rose to a maximum and then fell.", True, ""))
-    else:
-        out.append((f"{desc} rose to a maximum and then fell.", False,
-                    "The values never reverse direction within the table."))
+                            f"and the value {at[a]} is {_vu(strs[a], yu)}.", pair))
+    step = scen["x_short"]
+    shape = col["shape"]
+    out.append((f"{desc} increased with every increase in {step}.", _strict(vals, True), _DIRECTION_WHY[shape], ("way", 0)))
+    out.append((f"{desc} decreased with every increase in {step}.", _strict(vals, False), _DIRECTION_WHY[shape], ("way", 0)))
+    out.append((f"{desc} rose to a maximum and then fell.", shape == "peak", _DIRECTION_WHY[shape], ("way", 0)))
     return out
 
 
@@ -1518,23 +1896,23 @@ def _statement_kind(text):
 
 
 def _pick_statements(rng, cands, n_false=3):
+    """One true statement and ``n_false`` false ones. The form of each is drawn first ("was
+    greatest", "more than twice"), so that no form is right, or wrong, more often than others."""
     trues = [c for c in cands if c[1]]
     falses = [c for c in cands if not c[1]]
     if not trues or len(falses) < n_false:
         return None
-    kinds = sorted({_statement_kind(c[0]) for c in trues})
-    kind = rng.choice(kinds)
+    kind = rng.choice(sorted({_statement_kind(c[0]) for c in trues}))
     t = rng.choice([c for c in trues if _statement_kind(c[0]) == kind])
-    rng.shuffle(falses)
-    chosen, seen = [], {t[0]}
-    for f in falses:
-        if f[0] not in seen:
-            chosen.append(f)
-            seen.add(f[0])
-        if len(chosen) == n_false:
-            break
-    if len(chosen) < n_false:
-        return None
+    chosen, tags = [], {t[3]}
+    while len(chosen) < n_false:
+        left = [f for f in falses if f[3] not in tags]
+        if not left:
+            return None
+        kind = rng.choice(sorted({_statement_kind(f[0]) for f in left}))
+        f = rng.choice([f for f in left if _statement_kind(f[0]) == kind])
+        chosen.append(f)
+        tags.add(f[3])
     return t, chosen
 
 
@@ -1554,9 +1932,9 @@ def dr_consistent_statement(rng, difficulty):
         "Which statement about the results in Table 1 is supported by the data?",
         "Based on Table 1, which of the following statements is true?",
     ])
-    correct = (t[0], "Correct. Checking the listed values confirms this statement.")
+    correct = (t[0], "Correct. " + t[2])
     distractors = [(f[0], f[2]) for f in falses]
-    expl = f"Test each statement against the table: only \"{t[0]}\" matches the listed values."
+    expl = f"Test each statement against the table. Only \"{t[0]}\" holds: {t[2][0].lower() + t[2][1:]}"
     return _emit(rng, prompt, correct, distractors, subskill="consistent_statement",
                  explanation=expl, qtype=QT_TABLE, est=70, tags=DR_TAGS + ["statement"],
                  stimulus=table_stimulus(ds))
@@ -1576,32 +1954,29 @@ def dr_condition_compare(rng, difficulty):
     hi = a if a["vals"][i] > b["vals"][i] else b
     lo = b if hi is a else a
     x = _vu(ds["xstrs"][i], xu)
+    # Two conditions by two amounts: every part of an option appears twice, so counting parts gives nothing away.
+    others = [(j, dj) for j in range(n) if j != i
+              for dj in [round(abs(a["vals"][j] - b["vals"][j]), dec)] if dj not in (d, 0)]
+    if not others:
+        return None
+    j, dj = min(others, key=lambda p: (abs(p[0] - i), rng.random()))
+    xj = _vu(ds["xstrs"][j], xu)
     prompt = rng.choice([
         f"According to Table 1, {_xat(ds, ds['xstrs'][i])}, {a['desc']} was greater under "
         f"which condition, and by how much?",
         f"Based on Table 1, when {scen['x_desc']} was {_xv(ds, ds['xstrs'][i])}, which condition gave the greater "
         f"{a['short']}, and what was the difference between the two conditions?",
     ])
-    correct = (f"{_cap_first(hi['label'])}, by {_vu(_fmt(d, dec), yu)}",
+    def option(col, gap):
+        return f"{_cap_first(col['label'])}, by {_vu(_fmt(gap, dec), yu)}"
+    correct = (option(hi, d),
                f"Correct. At {x}: {hi['label']} {hi['strs'][i]} versus {lo['label']} "
                f"{lo['strs'][i]}, a difference of {_fmt(d, dec)}.")
-    distractors = [(f"{_cap_first(lo['label'])}, by {_vu(_fmt(d, dec), yu)}",
-                    f"The difference is right, but {lo['label']} gave the smaller value at {x}."),
-                   (f"Neither; both conditions gave the same {a['short']} at {x}",
-                    f"The two columns differ at {x}: {hi['strs'][i]} versus {lo['strs'][i]}.")]
-    for j in (i + 1, i - 1, i + 2, i - 2):
-        if 0 <= j < n:
-            dj = round(abs(a["vals"][j] - b["vals"][j]), dec)
-            if dj != d and dj != 0:
-                distractors.append((f"{_cap_first(hi['label'])}, by {_vu(_fmt(dj, dec), yu)}",
-                                    f"This is the difference in the row for "
-                                    f"{_vu(ds['xstrs'][j], xu)}, not for {x}."))
-                distractors.append((f"{_cap_first(lo['label'])}, by {_vu(_fmt(dj, dec), yu)}",
-                                    f"Wrong condition, and the difference comes from the row for "
-                                    f"{_vu(ds['xstrs'][j], xu)}."))
-                break
+    distractors = [(option(lo, d), f"The difference is right, but {lo['label']} gave the smaller value at {x}."),
+                   (option(hi, dj), f"The condition is right, but this is the difference at {xj}, not at {x}."),
+                   (option(lo, dj), f"At {x} {lo['label']} gave the smaller value, and this is the difference at {xj}.")]
     expl = (f"In the {x} row, compare the two condition columns: {hi['strs'][i]} ({hi['label']}) "
-            f"minus {lo['strs'][i]} ({lo['label']}) = {_fmt(d, dec)} {yu}.".strip())
+            f"minus {lo['strs'][i]} ({lo['label']}) = {_fmt(d, dec)} {yu}.".replace(" .", "."))
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=65, tags=DR_TAGS + ["conditions"],
                  stimulus=table_stimulus(ds),
@@ -1627,7 +2002,8 @@ def dr_count_above(rng, difficulty):
     if thr in vals:
         return None
     above = rng.random() < 0.5
-    count = sum(1 for v in vals if (v > thr if above else v < thr))
+    hits = [s for s, v in zip(col["strs"], vals) if (v > thr if above else v < thr)]
+    count = len(hits)
     word = "greater" if above else "less"
     thr_s = _vu(f"{thr:.{ds['dec'] + 1}f}".rstrip("0").rstrip("."), col["unit"])
     prompt = rng.choice([
@@ -1635,18 +2011,19 @@ def dr_count_above(rng, difficulty):
         f"{col['desc']} {word} than {thr_s}?",
         f"In how many rows of Table 1 is {col['desc']} {word} than {thr_s}?",
     ])
-    if count == 0:
+    listed = ", ".join(hits)
+    correct = (str(count), f"Correct. {_count(count, 'entries').capitalize()} in the {col['header']} column "
+                           f"{'is' if count == 1 else 'are'} {word} than {thr_s}: {listed}.")
+    wrong = [(str(c), f"This counts the entries {'less' if above else 'greater'} than {thr_s} instead."
+              if c == n - count else
+              f"This is the number of rows in the table; not every entry is {word} than {thr_s}." if c == n else
+              f"Only {listed} {'is' if count == 1 else 'are'} {word} than {thr_s}: {count}, not.")
+             for c in sorted(range(1, n + 1), key=lambda c: (c != n - count, abs(c - count))) if c != count]
+    distractors = _spread(rng, str(count), wrong)
+    if distractors is None:
         return None
-    correct = (str(count), f"Correct. Exactly {_count(count, 'entries')} in the {col['header']} column {'is' if count == 1 else 'are'} "
-                           f"{word} than {thr_s}.")
-    distractors = []
-    for c in (count + 1, count - 1, n - count, count + 2, n):
-        if 1 <= c <= n and c != count and str(c) not in [d[0] for d in distractors]:
-            why = (f"This counts the entries {'less' if above else 'greater'} than {thr_s} instead."
-                   if c == n - count else "Recount the column carefully; this is off by one or more.")
-            distractors.append((str(c), why))
-    expl = (f"Compare each entry in the {col['header']} column with {thr_s}; {count} of the "
-            f"{n} entries {'is' if count == 1 else 'are'} {word} than it.")
+    expl = (f"Compare each entry in the {col['header']} column with {thr_s}. {count} of the "
+            f"{n} {'is' if count == 1 else 'are'} {word}: {listed}.")
     return _emit(rng, prompt, correct, distractors, subskill="consistent_statement",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=DR_TAGS + ["count"],
                  stimulus=table_stimulus(ds),
@@ -1660,46 +2037,37 @@ def _cond_statements(ds):
     n = len(xs)
     desc = _cap_first(a["desc"])
     out = []
-    b_higher_all = all(vb > va for va, vb in zip(a["vals"], b["vals"]))
-    a_higher_all = all(va > vb for va, vb in zip(a["vals"], b["vals"]))
-    out.append((f"At every {scen['x_short']} tested, {a['desc']} was higher for {b['label']} than "
-                f"for {a['label']}.", b_higher_all,
-                f"Compare the two columns row by row; {b['label']} is not higher in every row."))
-    out.append((f"At every {scen['x_short']} tested, {a['desc']} was higher for {a['label']} than "
-                f"for {b['label']}.", a_higher_all,
-                f"Compare the two columns row by row; {a['label']} is not higher in every row."))
-    diffs = [abs(va - vb) for va, vb in zip(a["vals"], b["vals"])]
-    imax = max(range(n), key=lambda j: diffs[j])
-    imin = min(range(n), key=lambda j: diffs[j])
-    unique_max = diffs.count(diffs[imax]) == 1
-    unique_min = diffs.count(diffs[imin]) == 1
-    for i in range(n):
-        out.append((f"The difference between the two conditions was greatest at {_vu(xs[i], xu)}.",
-                    unique_max and i == imax,
-                    f"The largest gap between the columns is at {_vu(xs[imax], xu)} "
-                    f"({_vu(_fmt(diffs[imax], ds['dec']), yu)})."))
-        out.append((f"The difference between the two conditions was smallest at {_vu(xs[i], xu)}.",
-                    unique_min and i == imin,
-                    f"The smallest gap between the columns is at {_vu(xs[imin], xu)} "
-                    f"({_vu(_fmt(diffs[imin], ds['dec']), yu)})."))
-    for col, other in ((a, b), (b, a)):
+    for hi, lo in ((a, b), (b, a)):
+        rows = [f"{hi['strs'][i]} and {lo['strs'][i]} at {_vu(xs[i], xu)}" for i in (0, n - 1)]
+        out.append((f"At every {scen['x_short']} tested, {a['desc']} was higher {hi['when']} than {lo['when']}.",
+                    all(p > q for p, q in zip(hi["vals"], lo["vals"])),
+                    f"Compare the columns row by row ({hi['label']}, then {lo['label']}): {rows[0]}, and so on to {rows[1]}.",
+                    ("every", 0)))
+    diffs = [round(abs(va - vb), ds["dec"]) for va, vb in zip(a["vals"], b["vals"])]
+    for word, extreme in (("greatest", max), ("smallest", min)):
+        k = diffs.index(extreme(diffs))
+        if diffs.count(diffs[k]) > 1:
+            continue
+        for i in range(n):
+            out.append((f"The difference between the two conditions was {word} at {_vu(xs[i], xu)}.", i == k,
+                        f"The {word} gap between the columns, {_vu(_fmt(diffs[k], ds['dec']), yu)}, is at {_vu(xs[k], xu)}.",
+                        (word, i)))
+    for p, (col, other) in enumerate(((a, b), (b, a))):
         for i in range(n):
             for j in range(n):
                 if i == j:
                     continue
-                out.append((f"{desc} for {col['label']} at {_vu(xs[i], xu)} was greater than "
-                            f"{a['desc']} for {other['label']} at {_vu(xs[j], xu)}.",
+                out.append((f"{desc} {col['when']} at {_vu(xs[i], xu)} was greater than "
+                            f"{a['desc']} {other['when']} at {_vu(xs[j], xu)}.",
                             col["vals"][i] > other["vals"][j],
                             f"The table lists {_vu(col['strs'][i], yu)} ({col['label']}, "
                             f"{_vu(xs[i], xu)}) and {_vu(other['strs'][j], yu)} ({other['label']}, "
-                            f"{_vu(xs[j], xu)})."))
+                            f"{_vu(xs[j], xu)}).", ("pair", *((i, j) if p == 0 else (j, i)))))
     shape = a["shape"]
-    both_word = _direction_word(shape)
-    out.append((f"Under both conditions, {a['desc']} {both_word} as {scen['x_short']} increased.",
-                True, ""))
-    opp = {"inc": "decreased", "dec": "increased", "peak": "decreased, then increased"}[shape]
-    out.append((f"Under both conditions, {a['desc']} {opp} as {scen['x_short']} increased.",
-                False, f"Under both conditions the values {both_word}, not {opp}."))
+    way = {"inc": "increased", "dec": "decreased", "peak": "increased, then decreased", "valley": "decreased, then increased"}
+    for k, text in way.items():
+        out.append((f"Under both conditions, {a['desc']} {text} as {scen['x_short']} increased.", k == shape,
+                    f"In each column {_DIRECTION_WHY[shape][0].lower() + _DIRECTION_WHY[shape][1:]}", ("way", 0)))
     return out
 
 
@@ -1718,17 +2086,43 @@ def dr_condition_statement(rng, difficulty):
         "Based on Table 1, which statement comparing the two conditions is accurate?",
         "Which conclusion about the two conditions is consistent with the data in Table 1?",
     ])
-    correct = (t[0], "Correct. Checking both condition columns confirms this statement.")
+    correct = (t[0], "Correct. " + t[2])
     distractors = [(f[0], f[2]) for f in falses]
-    expl = (f"Compare the two condition columns row by row. Only \"{t[0]}\" survives that check.")
+    expl = f"Test each statement against both condition columns. Only one holds: {t[2][0].lower() + t[2][1:]}"
     return _emit(rng, prompt, correct, distractors, subskill="consistent_statement",
                  explanation=expl, qtype=QT_TABLE, est=80, tags=DR_TAGS + ["conditions", "statement"],
                  stimulus=table_stimulus(ds))
 
 
+def _percent_wrong(ds, col, i, j, pct):
+    """Wrong percent changes from row i to row j, as (percent, note). A fall can be no more
+    than 100%, so nothing larger is offered for one."""
+    vi, vj = col["vals"][i], col["vals"][j]
+    xu, n = ds["xunit"], len(col["vals"])
+    out = [(abs(vj - vi) / vj * 100 if vj else 0, f"This divides the change by the final value ({col['strs'][j]}) "
+                                                 f"instead of the starting value ({col['strs'][i]})."),
+           (vj / vi * 100, "This is the final value as a percent of the starting value, not the percent change.")]
+    for k in (j - 1, j + 1):
+        if i < k < n:
+            out.append((abs(col["vals"][k] - vi) / vi * 100,
+                        f"This uses the row for {_vu(ds['xstrs'][k], xu)} instead of {_vu(ds['xstrs'][j], xu)}."))
+    if i + 1 < j and col["vals"][i + 1] > 0:
+        out.append((abs(vj - col["vals"][i + 1]) / col["vals"][i + 1] * 100,
+                    f"This starts from the row for {_vu(ds['xstrs'][i + 1], xu)} instead of {_vu(ds['xstrs'][i], xu)}."))
+    out += [(abs(pct) / 2, "This is half the percent change; divide the whole change by the starting value."),
+            (abs(pct) * 2, "This is twice the percent change; divide the change by the starting value once.")]
+    keep = []
+    for v, why in out:
+        v = round(v)
+        if v >= 1 and (pct > 0 or v < 100) and abs(v - abs(pct)) >= max(3, 0.06 * abs(pct)) \
+                and all(abs(v - w) >= 2 for w, _ in keep):
+            keep.append((v, why))
+    return keep
+
+
 @_retry
 def dr_percent_change(rng, difficulty):
-    scen = _pick_scenario(rng)
+    scen = _pick_scenario(rng, _ratio_ok)
     ds = build(rng, scen, n=_n_rows(rng, difficulty))
     if ds is None:
         return None
@@ -1736,45 +2130,31 @@ def dr_percent_change(rng, difficulty):
     col = ds["cols"][ci]
     n = len(ds["xs"])
     i = rng.choice([0, 0, 1])
-    j = rng.choice([n - 1, n - 1, n - 2])
+    j = rng.choice([n - 1, n - 2, n - 2])
     if j <= i:
         return None
     vi, vj = col["vals"][i], col["vals"][j]
     if vi <= 0 or vj <= 0:
         return None
     pct = round((vj - vi) / vi * 100)
-    if abs(pct) < 8:
-        return None
-    wrong_base = round((vj - vi) / vj * 100)
-    if abs(wrong_base) > 250:
-        wrong_base = round((col["vals"][j - 1] - vi) / vi * 100)   # off-by-one row instead
-    half = round(pct / 2)
-    dbl = pct * 2
-    if len({pct, wrong_base, half, dbl}) < 4:
+    if not 8 <= abs(pct) <= 900:
         return None
     xu = ds["xunit"]
     xi, xj = _vu(ds["xstrs"][i], xu), _vu(ds["xstrs"][j], xu)
     word = "increase" if pct > 0 else "decrease"
     prompt = rng.choice([
         f"According to Table 1, the percent {word} in {col['desc']} from {xi} to {xj} is closest to:",
-        f"Based on Table 1, by approximately what percent did {col['desc']} change between "
+        f"Based on Table 1, by approximately what percent did {col['desc']} {word} between "
         f"{xi} and {xj}?",
     ])
-    sign = "" if prompt.startswith("According") else ("+" if pct > 0 else "−")
-    def ps(v):
-        return f"{sign}{abs(v)}%" if sign else f"{abs(v)}%"
-    correct = (ps(pct), f"Correct. ({col['strs'][j]} − {col['strs'][i]}) ÷ {col['strs'][i]} × 100 "
-                        f"≈ {abs(pct)}% {word}.")
-    distractors = [
-        (ps(wrong_base), f"This divides by the final value ({col['strs'][j]}) instead of the "
-                         f"starting value ({col['strs'][i]})." if abs(round((vj - vi) / vj * 100)) <= 250
-         else f"This uses the row for {_vu(ds['xstrs'][j - 1], xu)} instead of {xj}."),
-        # percents only (an absolute change is a true "amount" too; see tr_percent_across_table)
-        (ps(half), "This is half the actual percent change; recheck the arithmetic."),
-        (ps(dbl), "This is double the actual percent change; recheck the arithmetic."),
-    ]
-    expl = (f"Percent change = (final − initial) ÷ initial × 100 = ({col['strs'][j]} − "
-            f"{col['strs'][i]}) ÷ {col['strs'][i]} × 100 ≈ {abs(pct)}% {word}.")
+    right = f"{abs(pct)}%"
+    correct = (right, f"Correct. The change is {_minus(col, i, j)} = {_fmt(abs(vj - vi), ds['dec'])}, and "
+                      f"{_fmt(abs(vj - vi), ds['dec'])} ÷ {col['strs'][i]} × 100 ≈ {abs(pct)}.")
+    distractors = _spread(rng, right, [(f"{v}%", why) for v, why in _percent_wrong(ds, col, i, j, pct)])
+    if distractors is None:
+        return None
+    expl = (f"Percent change = change ÷ starting value × 100 = ({_minus(col, i, j)}) ÷ "
+            f"{col['strs'][i]} × 100 ≈ {abs(pct)}, {'an increase' if pct > 0 else 'a decrease'} of about {abs(pct)}%.")
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=75, tags=DR_TAGS + ["percent"],
                  stimulus=table_stimulus(ds),
@@ -1798,33 +2178,35 @@ def dr_cross_condition_lookup(rng, difficulty):
         return None
     delta = rng.choice([-1, 1]) * unit * rng.randint(1, max(1, int(min(gaps) / unit / 3)))
     target = round(src["vals"][i] + delta, ds["dec"])
-    if target in src["vals"]:
+    if target in src["vals"] or target <= 0:
         return None
     ts = _vu(_fmt(target, ds["dec"]), src["unit"])
     xu, yu = ds["xunit"], a["unit"]
     prompt = rng.choice([
-        f"Consider the {scen['x_short']} in Table 1 at which {a['desc']} for {src['label']} was "
-        f"closest to {ts}. At that {scen['x_short']}, {a['desc']} for {dst['label']} was:",
-        f"In Table 1, find the row in which {a['desc']} for {src['label']} is nearest {ts}. What "
-        f"was {a['desc']} for {dst['label']} in that row?",
+        f"Consider the {scen['x_short']} in Table 1 at which {a['desc']} {src['when']} was "
+        f"closest to {ts}. At that {scen['x_short']}, {a['desc']} {dst['when']} was:",
+        f"In Table 1, find the row in which {a['desc']} {src['when']} is nearest {ts}. What "
+        f"was {a['desc']} {dst['when']} in that row?",
     ])
-    correct = (_vu(dst["strs"][i], yu),
+    right = _vu(dst["strs"][i], yu)
+    correct = (right,
                f"Correct. The {src['label']} value closest to {ts} is {src['strs'][i]}, at "
                f"{_vu(ds['xstrs'][i], xu)}; the {dst['label']} entry in that row is {dst['strs'][i]}.")
-    distractors = [(_vu(src["strs"][i], yu),
-                    f"This is the {src['label']} value in that row; the question asks for "
-                    f"the {dst['label']} value."),
-                   (_vu(f"{(src['vals'][i] + dst['vals'][i]) / 2:.{ds['dec'] + 1}f}", yu),
-                    f"This averages the two conditions in that row instead of reading the "
-                    f"{dst['label']} value.")]
-    for j in sorted(range(n), key=lambda j: abs(j - i)):
-        if j != i and len(distractors) < 3:
-            distractors.append((_vu(dst["strs"][j], yu),
-                                f"This is the {dst['label']} value for {_vu(ds['xstrs'][j], xu)}, "
-                                f"a different row."))
+    near = min(range(n), key=lambda j: abs(dst["vals"][j] - target))
+    wrong = [(_vu(src["strs"][i], yu),
+              f"This is the {src['label']} value in that row; the question asks for the {dst['label']} value.")]
+    if near != i:
+        wrong.append((_vu(src["strs"][near], yu),
+                      f"This finds {ts} in the {dst['label']} column and reads the {src['label']} column, the wrong way around."))
+    for j in sorted((j for j in range(n) if j != i), key=lambda j: abs(j - i)):
+        wrong.append((_vu(dst["strs"][j], yu),
+                      f"This is the {dst['label']} value for {_vu(ds['xstrs'][j], xu)}, a different row."))
+    distractors = _spread(rng, right, wrong)
+    if distractors is None:
+        return None
     expl = (f"First locate the {src['label']} entry nearest {ts}: {src['strs'][i]} at "
             f"{_vu(ds['xstrs'][i], xu)}. Then read the {dst['label']} column in that row: "
-            f"{_vu(dst['strs'][i], yu)}.")
+            f"{right}.")
     return _emit(rng, prompt, correct, distractors, subskill="table_lookup",
                  explanation=expl, qtype=QT_TABLE, est=80, tags=DR_TAGS + ["conditions", "lookup"],
                  stimulus=table_stimulus(ds),
@@ -1844,7 +2226,7 @@ def dr_average(rng, difficulty):
     i = rng.randrange(n - 2)
     seg = col["vals"][i:i + 3]
     dec = ds["dec"]
-    avg = round(sum(seg) / 3, dec)
+    avg = _half_up(sum(seg) / 3, dec)
     xu, yu = ds["xunit"], col["unit"]
     xi, xk = _vu(ds["xstrs"][i], xu), _vu(ds["xstrs"][i + 2], xu)
     prompt = rng.choice([
@@ -1853,33 +2235,42 @@ def dr_average(rng, difficulty):
         f"Based on Table 1, what is the approximate mean of {col['desc']} over the rows from "
         f"{xi} through {xk}?",
     ])
-    correct = (_vu(_fmt(avg, dec), yu),
-               f"Correct. ({' + '.join(col['strs'][i:i + 3])}) ÷ 3 ≈ {_fmt(avg, dec)}.")
-    distractors = [(_vu(f"{(seg[0] + seg[2]) / 2:.{dec + 1}f}", yu),
-                    "This averages only the first and last of the three values.")]
-    if i + 3 < n:
-        a2 = round(sum(col["vals"][i + 1:i + 4]) / 3, dec)
-        distractors.append((_vu(_fmt(a2, dec), yu),
-                            f"This averages the rows from {_vu(ds['xstrs'][i + 1], xu)} to "
-                            f"{_vu(ds['xstrs'][i + 3], xu)} instead."))
-    if i - 1 >= 0:
-        a3 = round(sum(col["vals"][i - 1:i + 2]) / 3, dec)
-        distractors.append((_vu(_fmt(a3, dec), yu),
-                            f"This averages the rows from {_vu(ds['xstrs'][i - 1], xu)} to "
-                            f"{_vu(ds['xstrs'][i + 1], xu)} instead."))
-    tot = round(sum(seg), dec)
-    distractors.append((_vu(_fmt(tot, dec), yu), "This is the sum of the three values, not their mean."))
+    right = _vu(_fmt(avg, dec), yu)
+    correct = (right, f"Correct. ({' + '.join(col['strs'][i:i + 3])}) ÷ 3 ≈ {_fmt(avg, dec)}.")
+    wrong = [(_vu(_fmt(_half_up((seg[0] + seg[2]) / 2, dec), dec), yu),
+              "This averages only the first and last of the three values."),
+             (_vu(col["strs"][i + 1], yu), "This is the middle one of the three values, not their mean.")]
+    for k in (i + 1, i - 1):
+        if 0 <= k and k + 3 <= n:
+            wrong.append((_vu(_fmt(_half_up(sum(col["vals"][k:k + 3]) / 3, dec), dec), yu),
+                          f"This averages the rows from {_vu(ds['xstrs'][k], xu)} to {_vu(ds['xstrs'][k + 2], xu)} instead."))
+    wrong += [(_vu(_fmt(_half_up(sum(col["vals"]) / n, dec), dec), yu), f"This averages all {n} rows of the table."),
+              (_vu(_fmt(_half_up(sum(seg) / 2, dec), dec), yu), "This divides the sum of three values by 2."),
+              (_vu(_fmt(round(sum(seg), dec), dec), yu), "This is the sum of the three values, not their mean.")]
+    unit = 10 ** -dec                       # "closest to": no option may be a rounding away
+    far = [w for w in wrong if abs(_value(w[0]) - sum(seg) / 3) >= max(2 * unit, 0.03 * avg)]
+    distractors = _spread(rng, right, far)
+    if distractors is None:
+        return None
     expl = (f"Add the three entries ({', '.join(col['strs'][i:i + 3])}) and divide by 3: "
-            f"about {_vu(_fmt(avg, dec), yu)}.")
+            f"about {right}.")
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=75, tags=DR_TAGS + ["average"],
                  stimulus=table_stimulus(ds),
                  verify=_spec("avg3", x1=ds["xstrs"][i], col=ci + 1))
 
 
+def _step_scenario(rng):
+    """A scenario for "where was the biggest change": a third of the draws are S-shaped curves, whose
+    steepest part is in the middle; elsewhere it is nearly always the first or the last step."""
+    s_shaped = [SCENARIO_BY_ID[k] for k in ("titcurve", "paramecium")]
+    return rng.choice(s_shaped) if rng.random() < 0.35 else \
+        _pick_scenario(rng, lambda s: len(s["series"]) == 1 and s["shape"] != "peak")
+
+
 @_retry
 def dr_figure_biggest_step(rng, difficulty):
-    scen = _pick_scenario(rng, lambda s: len(s["series"]) == 1 and s["shape"] != "peak")
+    scen = _step_scenario(rng)
     ds = build(rng, scen, n=_n_rows(rng, difficulty))
     if ds is None:
         return None
@@ -1887,7 +2278,7 @@ def dr_figure_biggest_step(rng, difficulty):
     vals = col["vals"]
     steps = [abs(b - a) for a, b in zip(vals, vals[1:])]
     m = max(steps)
-    if steps.count(m) != 1 or sorted(steps)[-1] - sorted(steps)[-2] < 0.15 * m:
+    if len(steps) < 4 or steps.count(m) != 1 or sorted(steps)[-1] - sorted(steps)[-2] < 0.15 * m:
         return None
     k = steps.index(m)
     xu = ds["xunit"]
@@ -1902,12 +2293,9 @@ def dr_figure_biggest_step(rng, difficulty):
         return f"{_vu(ds['xstrs'][j], xu)} and {_vu(ds['xstrs'][j + 1], xu)}"
     correct = (pair(k), f"Correct. The points at {pair(k)} are the farthest apart vertically "
                         f"({_fmt(m, ds['dec'])} {col['unit']}).".replace(" )", ")"))
-    distractors = [("The points are evenly spaced vertically, so no interval stands out",
-                    f"The vertical gaps range from {_fmt(min(steps), ds['dec'])} to {_fmt(m, ds['dec'])}.")]
-    for j in sorted(range(len(steps)), key=lambda j: -steps[j]):
-        if j != k and len(distractors) < 3:
-            distractors.append((pair(j), f"The vertical change between these points is only "
-                                         f"{_fmt(steps[j], ds['dec'])}, less than {_fmt(m, ds['dec'])}."))
+    distractors = [(pair(j), f"The vertical change between these points is only "
+                             f"{_fmt(steps[j], ds['dec'])}, less than {_fmt(m, ds['dec'])}.")
+                   for j in sorted(range(len(steps)), key=lambda j: -steps[j]) if j != k][:3]
     expl = (f"Compare the vertical gaps between neighboring points; the gap between {pair(k)} "
             f"is the largest.")
     return _emit(rng, prompt, correct, distractors, subskill="figure_reading",
@@ -1928,21 +2316,19 @@ _SHAPE_TEXT = {
     "dec_slow": "decreased, but by smaller and smaller amounts",
     "dec_acc": "decreased, by larger and larger amounts",
     "peak": "increased to a maximum and then decreased",
+    "valley": "decreased to a minimum and then increased",
 }
 
 
 def _classify(vals, dec):
-    """Shape + pacing of a monotone column from its rounded values."""
+    """Shape + pacing of a column from its rounded values."""
     diffs = [b - a for a, b in zip(vals, vals[1:])]
     if all(d > 0 for d in diffs):
         base = "inc"
     elif all(d < 0 for d in diffs):
         base = "dec"
     else:
-        i = max(range(len(vals)), key=lambda j: vals[j])
-        if 0 < i < len(vals) - 1 and _strict(vals[:i + 1], True) and _strict(vals[i:], False):
-            return "peak"
-        return None
+        return next((k for k in ("peak", "valley") if _shape_ok(vals, k)), None)
     m = [abs(d) for d in diffs]
     unit = 10 ** (-dec)
     mean = sum(m) / len(m)
@@ -1955,9 +2341,43 @@ def _classify(vals, dec):
     return None
 
 
+def _shape_scenario(rng):
+    """A scenario with one series for the questions on the shape of a trend, valleys included."""
+    turning = [s for s in SCENARIOS + SHAPE_SCENARIOS if s["shape"] in ("peak", "valley")]
+    return rng.choice(turning) if rng.random() < 0.2 else _pick_scenario(rng, lambda s: s["shape"] != "peak")
+
+
+def _shape_distractors(rng, texts, kind):
+    """Three other shapes: the two other paces of the same direction when there are two, else one,
+    and then any of the rest, a turning point among them."""
+    base = kind.split("_")[0]
+    same = [k for k in texts if k != kind and k.startswith(base + "_")]
+    rest = [k for k in texts if k != kind and k not in same]
+    rng.shuffle(same)
+    rng.shuffle(rest)
+    if base in ("peak", "valley"):
+        return rest[:3]
+    k = rng.choice([1, 2])
+    return (same[:k] + rest)[:3]
+
+
+def _shape_note(kind, offered, dtxt):
+    base, want = kind.split("_")[0], offered.split("_")[0]
+    if base in ("peak", "valley"):
+        up, down = ("rise", "fall") if base == "peak" else ("fall", "rise")
+        return (f"The order is reversed: the values {up} first and {down} afterward." if want in ("peak", "valley") else
+                f"The values {up} and then {down}; they do not keep going one way.")
+    if want in ("peak", "valley"):
+        return "The values never turn around within the table."
+    if want != base:
+        return f"The values {'rise' if base == 'inc' else 'fall'} down the column, the opposite direction."
+    pace = {"const": "about the same size", "slow": "steadily smaller", "acc": "steadily larger"}[offered.split("_")[1]]
+    return f"The changes from row to row ({dtxt}) are not {pace}."
+
+
 @_retry
 def tr_trend_shape(rng, difficulty):
-    scen = _pick_scenario(rng)
+    scen = _shape_scenario(rng)
     ds = build(rng, scen, n=_n_rows(rng, difficulty) if difficulty != "easy" else 5)
     if ds is None:
         return None
@@ -1975,39 +2395,51 @@ def tr_trend_shape(rng, difficulty):
         f"{_range_phrase(scen)}?",
     ])
     texts = {k: v.format(x=scen["x_short"]) for k, v in _SHAPE_TEXT.items()}
-    why = {
-        "inc_const": "The increases from row to row are not all about the same size.",
-        "inc_slow": "The increases do not get steadily smaller down the column.",
-        "inc_acc": "The increases do not get steadily larger down the column.",
-        "dec_const": "The decreases from row to row are not all about the same size.",
-        "dec_slow": "The decreases do not get steadily smaller down the column.",
-        "dec_acc": "The decreases do not get steadily larger down the column.",
-        "peak": "The values never reverse direction within the table.",
-    }
-    base = kind.split("_")[0]
-    if base == "inc":
-        for k in ("dec_const", "dec_slow", "dec_acc"):
-            why[k] = "The values rise down the column; they never decrease."
-    elif base == "dec":
-        for k in ("inc_const", "inc_slow", "inc_acc"):
-            why[k] = "The values fall down the column; they never increase."
     diffs = [round(b - a, ds["dec"]) for a, b in zip(col["vals"], col["vals"][1:])]
-    dtxt = ", ".join(_fmt(abs(d), ds["dec"]) for d in diffs)
-    correct = (texts[kind], f"Correct. The row-to-row changes are {dtxt}, which fits this description.")
-    pool = [k for k in texts if k != kind]
-    # Always include the opposite direction and the two other pacings of the same direction.
-    same = [k for k in pool if k.startswith(base)] if base != "peak" else []
-    opp = [k for k in pool if not k.startswith(base) and k != "peak"]
-    rng.shuffle(same)
-    rng.shuffle(opp)
-    keys = (same[:2] + opp[:1]) if base != "peak" else opp[:3]
-    distractors = [(texts[k], why[k]) for k in keys]
+    turning = kind in ("peak", "valley")
+    dtxt = ", ".join(("+" if d > 0 else "−") * turning + _fmt(abs(d), ds["dec"]) for d in diffs)
+    correct = (texts[kind], f"Correct. The changes from row to row are {dtxt}, which fits this description.")
+    distractors = [(texts[k], _shape_note(kind, k, dtxt)) for k in _shape_distractors(rng, texts, kind)]
     expl = (f"Compute the change between consecutive rows ({dtxt}). "
             f"{_cap_first(col['desc'])} {texts[kind]}.")
     return _emit(rng, prompt, correct, distractors, subskill="trend_shape",
                  explanation=expl, qtype=QT_TABLE, est=60, tags=TR_TAGS + ["shape"],
                  stimulus=table_stimulus(ds),
                  verify=_spec("shape", col=ci + 1, expect=kind))
+
+
+def _zone_options(rng, ds, col, z):
+    """Options for a value that was not measured: the zones "less than the least value", between
+    each two neighbors, and "greater than the greatest". ``z`` is the right zone, counted from the
+    least. The same four kinds of option serve questions between rows and beyond them, so that
+    neither "between" nor "greater than" is right by its form.
+    Returns (right text, [(wrong text, note), ...])."""
+    vals, strs, xu, yu = sorted(col["vals"]), sorted(col["strs"], key=float), ds["xunit"], col["unit"]
+    n = len(vals)
+    if len(set(vals)) != n:
+        return None
+    xof = dict(zip(col["strs"], ds["xstrs"]))
+    def text(k):
+        if k == 0:
+            return f"less than {_vu(strs[0], yu)}"
+        if k == n:
+            return f"greater than {_vu(strs[-1], yu)}"
+        return f"between {_vu(strs[k - 1], yu)} and {_vu(strs[k], yu)}"
+    def note(k):
+        if k in (0, n):
+            return f"This is {'below' if k == 0 else 'above'} every value in the table; the trend does not lead there."
+        x1, x2 = sorted((xof[strs[k - 1]], xof[strs[k]]), key=float)
+        return f"These are the values {_at(ds, x1)} and {_at(ds, x2)}; {_pointer(ds)} is not between them."
+    near = [k for k in (z - 1, z + 1) if 0 <= k <= n]
+    far = [k for k in range(n + 1) if k != z and k not in near]
+    rng.shuffle(near)
+    rng.shuffle(far)
+    keys = (near + far)[:3]
+    return text(z), [(text(k), note(k)) for k in keys]
+
+
+def _pointer(ds):
+    return "the year asked about" if ds["scen"]["x_short"] == "year" else f"the {ds['scen']['x_short']} asked about"
 
 
 @_retry
@@ -2022,43 +2454,25 @@ def tr_interpolate_range(rng, difficulty):
         return None
     n = len(ds["xs"])
     i = rng.randrange(n - 1)
-    xa, xb = ds["xs"][i], ds["xs"][i + 1]
-    xm = (xa + xb) / 2
-    if not float(xm).is_integer():
-        xm = round(xm, 3)
+    xm = round((ds["xs"][i] + ds["xs"][i + 1]) / 2, 3)
     xu, yu = ds["xunit"], col["unit"]
-    lo, hi = sorted([col["vals"][i], col["vals"][i + 1]])
-    lo_s, hi_s = _fmt(lo, ds["dec"]), _fmt(hi, ds["dec"])
+    lo_s, hi_s = sorted([col["strs"][i], col["strs"][i + 1]], key=float)
     prompt = rng.choice([
         f"Based on the trend in Table 1, if {scen['x_desc']} had been {_xv(ds, _xstr(xm))}, "
         f"{col['desc']} would most likely have been:",
-        f"Suppose a trial had been run {_xat(ds, _xstr(xm))}. Based on Table 1, {col['desc']} "
+        f"Suppose a measurement had been made {_xat(ds, _xstr(xm))}. Based on Table 1, {col['desc']} "
         f"would most likely have been:",
     ])
-    def between(a, b):
-        return f"between {_vu(a, yu)} and {_vu(b, yu)}"
-    correct = (between(lo_s, hi_s),
+    zones = _zone_options(rng, ds, col, i + 1 if col["shape"] == "inc" else n - 1 - i)
+    if zones is None:
+        return None
+    right, distractors = zones
+    correct = (right,
                f"Correct. {_vu(_xstr(xm), xu)} lies between {_vu(ds['xstrs'][i], xu)} and "
-               f"{_vu(ds['xstrs'][i + 1], xu)}, whose values are {lo_s} and {hi_s}.")
-    distractors = []
-    vmin, vmax = min(col["vals"]), max(col["vals"])
-    distractors.append((f"below every listed value, less than {_vu(_fmt(vmin, ds['dec']), yu)}",
-                        "This is below every value in the table; the trend has no reason to jump there."))
-    distractors.append((f"above every listed value, greater than {_vu(_fmt(vmax, ds['dec']), yu)}",
-                        "This is above every value in the table; the trend has no reason to jump there."))
-    if i + 2 < n:
-        a2, b2 = sorted([col["vals"][i + 1], col["vals"][i + 2]])
-        distractors.append((between(_fmt(a2, ds["dec"]), _fmt(b2, ds["dec"])),
-                            f"This is the interval for {scen['x_short']} between "
-                            f"{_vu(ds['xstrs'][i + 1], xu)} and {_vu(ds['xstrs'][i + 2], xu)}."))
-    elif i - 1 >= 0:
-        a2, b2 = sorted([col["vals"][i - 1], col["vals"][i]])
-        distractors.append((between(_fmt(a2, ds["dec"]), _fmt(b2, ds["dec"])),
-                            f"This is the interval for {scen['x_short']} between "
-                            f"{_vu(ds['xstrs'][i - 1], xu)} and {_vu(ds['xstrs'][i], xu)}."))
+               f"{_vu(ds['xstrs'][i + 1], xu)}, whose values are {col['strs'][i]} and {col['strs'][i + 1]}.")
     expl = (f"{_vu(_xstr(xm), xu)} falls between the rows for {_vu(ds['xstrs'][i], xu)} and "
             f"{_vu(ds['xstrs'][i + 1], xu)}; since the values change steadily, the result should "
-            f"fall between {lo_s} and {hi_s} {yu}.".strip())
+            f"fall between {lo_s} and {hi_s} {yu}.".replace(" .", "."))
     return _emit(rng, prompt, correct, distractors, subskill="interpolation",
                  explanation=expl, qtype=QT_TABLE, est=60, tags=TR_TAGS + ["interpolate"],
                  stimulus=table_stimulus(ds),
@@ -2076,83 +2490,75 @@ def tr_beyond_direction(rng, difficulty):
     if col["shape"] == "peak":
         return None
     n = len(ds["xs"])
-    step = ds["xs"][1] - ds["xs"][0]
-    xn = ds["xs"][-1] + step
+    # One step past either end of the table, if that is a value the experiment could have used.
+    before = ds["xs"][0] - (ds["xs"][1] - ds["xs"][0])
+    back = rng.random() < 0.4 and before > 0 and scen["x_short"] != "year"
+    xn = round(before if back else 2 * ds["xs"][-1] - ds["xs"][-2], 4)
+    end = 0 if back else n - 1
     xu, yu = ds["xunit"], col["unit"]
-    v = col["strs"]
-    up = col["shape"] == "inc"
+    up = (col["shape"] == "inc") != back                      # does the trend lead to larger values?
+    if not up and col["vals"][end] - abs(col["vals"][end] - col["vals"][1 if back else -2]) * 0.2 <= 0:
+        return None                                            # nothing below zero can be measured
     prompt = rng.choice([
-        f"If the trend in Table 1 continued, {col['desc']} {_xat(ds, _xstr(xn))} would most "
-        f"likely be:",
-        f"Based on Table 1, if a trial were run {_xat(ds, _xstr(xn))}, {col['desc']} would most "
+        f"Assume that the trend in Table 1 holds outside the range shown. {_cap_first(col['desc'])} {_xat(ds, _xstr(xn))} "
+        f"would most likely be:",
+        f"Based on Table 1, if a measurement were made {_xat(ds, _xstr(xn))}, {col['desc']} would most "
         f"likely be:",
     ])
-    last, prev, first = _vu(v[-1], yu), _vu(v[-2], yu), _vu(v[0], yu)
-    if up:
-        correct = (f"greater than {last}",
-                   f"Correct. The values rise with every row, so the next value should exceed the last one, {last}.")
-        distractors = [
-            (f"between {prev} and {last}", "This would require the trend to reverse and fall back below the last value."),
-            (f"between {first} and {prev}", "These are values from earlier rows; the trend has already moved past them."),
-            (f"less than {first}", "This is below the very first value; the data rise, not fall."),
-        ]
-    else:
-        correct = (f"less than {last}",
-                   f"Correct. The values fall with every row, so the next value should be below the last one, {last}.")
-        distractors = [
-            (f"between {last} and {prev}", "This would require the trend to reverse and climb back above the last value."),
-            (f"between {prev} and {first}", "These are values from earlier rows; the trend has already moved past them."),
-            (f"greater than {first}", "This is above the very first value; the data fall, not rise."),
-        ]
-    expl = (f"Every step in {scen['x_short']} {'raised' if up else 'lowered'} {col['desc']}, so one "
-            f"more step beyond {_vu(ds['xstrs'][-1], xu)} should give a value "
-            f"{'greater' if up else 'less'} than {last}.")
+    zones = _zone_options(rng, ds, col, n if up else 0)
+    if zones is None:
+        return None
+    right, distractors = zones
+    edge = _vu(col["strs"][end], yu)
+    correct = (right, f"Correct. {_vu(_xstr(xn), xu)} is past the {'first' if back else 'last'} row, and the values "
+                      f"{'rise' if up else 'fall'} toward it, so the result should be {'greater' if up else 'less'} than {edge}.")
+    expl = (f"{_vu(_xstr(xn), xu)} is {'below' if back else 'beyond'} every {scen['x_short']} in the table. Toward that end "
+            f"{col['desc']} {'rises' if up else 'falls'} at every step, so the next value should be "
+            f"{'greater' if up else 'less'} than {edge}.")
     return _emit(rng, prompt, correct, distractors, subskill="extrapolation",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=TR_TAGS + ["extrapolate"],
                  stimulus=table_stimulus(ds),
-                 verify=_spec("beyond", col=ci + 1, expect="gt" if up else "lt"))
+                 verify=_spec("beyond", x=_xstr(xn), col=ci + 1, expect="gt" if up else "lt"))
 
 
 @_retry
 def tr_figure_trend(rng, difficulty):
-    scen = _pick_scenario(rng, lambda s: len(s["series"]) == 1)
-    ds = build(rng, scen, n=_n_rows(rng, difficulty))
+    scen, _ci = _pick_shape(rng)
+    if len(scen["series"]) != 1:
+        return None
+    ds = build(rng, scen, n=max(5, _n_rows(rng, difficulty)))
     if ds is None:
         return None
     col = ds["cols"][0]
     shape = col["shape"]
     prompt = rng.choice([
         f"Which of the following best describes the relationship between {scen['x_short']} and "
-        f"{col['short']} shown in Figure 1?",
+        f"{col['short']} shown in Figure 1? As {scen['x_short']} increases, {col['short']}:",
         f"According to Figure 1, as {scen['x_desc']} increases, {col['desc']}:",
     ])
     texts = {
-        "inc": "increases",
-        "dec": "decreases",
+        "inc": "increases only",
+        "dec": "decreases only",
         "peak": "increases, then decreases",
         "valley": "decreases, then increases",
         "flat": "stays about the same",
     }
     why = {
-        "inc": "The points would have to climb from left to right; they do not.",
-        "dec": "The points would have to fall from left to right; they do not.",
-        "peak": "The points would have to rise and then fall; they do not reverse.",
-        "valley": "The points would have to fall and then rise; they do not.",
-        "flat": "The points change height clearly from left to right.",
+        "inc": "each point is higher than the one to its left",
+        "dec": "each point is lower than the one to its left",
+        "peak": "the points climb to a highest one and then come down",
+        "valley": "the points come down to a lowest one and then climb",
+        "flat": "the points stay at nearly one height, with no rise or fall that lasts",
     }
-    if shape == "inc":
-        why["peak"] = "The points keep climbing to the rightmost one; they never turn down."
-    if shape == "dec":
-        why["valley"] = "The points keep falling to the rightmost one; they never turn up."
-    correct = (texts[shape], "Correct. Reading the points from left to right shows this pattern.")
+    correct = (texts[shape], f"Correct. From left to right, {why[shape]}.")
     others = [k for k in texts if k != shape]
     rng.shuffle(others)
-    distractors = [(texts[k], why[k]) for k in others[:3]]
+    distractors = [(texts[k], f"This would need a graph in which {why[k]}. Here {why[shape]}.") for k in others[:3]]
     expl = (f"Follow the points from left (small {scen['x_short']}) to right (large "
-            f"{scen['x_short']}): {col['desc']} {texts[shape]}.")
+            f"{scen['x_short']}): {why[shape]}.")
     return _emit(rng, prompt, correct, distractors, subskill="trend_shape",
                  explanation=expl, qtype=QT_MC, est=45, tags=TR_TAGS + ["figure"],
-                 stimulus=figure_stimulus(ds, with_line=(shape != "peak")),
+                 stimulus=figure_stimulus(ds, with_line=(shape in ("inc", "dec"))),
                  verify=_spec("fig_trend", expect=shape))
 
 
@@ -2238,9 +2644,9 @@ def tr_x_for_target(rng, difficulty):
         return None
     ci = rng.randrange(len(ds["cols"]))
     col = ds["cols"][ci]
-    if col["shape"] == "peak":
-        return None
     n = len(ds["xs"])
+    if col["shape"] == "peak" or n < 5:
+        return None
     i = rng.randrange(n - 1)
     va, vb = col["vals"][i], col["vals"][i + 1]
     dec = ds["dec"]
@@ -2251,20 +2657,17 @@ def tr_x_for_target(rng, difficulty):
     ts = _vu(_fmt(target, dec), yu)
     prompt = rng.choice([
         f"Based on Table 1, {col['desc']} would most likely have equaled {ts} "
-        f"{'in a year' if scen['x_short'] == 'year' else 'at a ' + scen['x_short']} between:",
-        f"According to the data in Table 1, at which of the following {scen['x_short']} ranges "
+        f"{'in a year' if scen['x_short'] == 'year' else 'at ' + _an(scen['x_short'])} between:",
+        f"According to the data in Table 1, between which of the following values of {scen['x_short']} "
         f"would {col['desc']} most likely have been {ts}?",
     ])
     def pair(j):
         return f"{_vu(ds['xstrs'][j], xu)} and {_vu(ds['xstrs'][j + 1], xu)}"
     correct = (pair(i), f"Correct. {ts} lies between {col['strs'][i]} (at {_vu(ds['xstrs'][i], xu)}) "
                         f"and {col['strs'][i + 1]} (at {_vu(ds['xstrs'][i + 1], xu)}).")
-    distractors = [(f"beyond {_vu(ds['xstrs'][-1], xu)}, outside the range tested",
-                    f"{ts} is already bracketed by two listed rows, so no extrapolation is needed.")]
-    for j in sorted(range(n - 1), key=lambda j: abs(j - i)):
-        if j != i and len(distractors) < 3:
-            distractors.append((pair(j), f"Over this range the values run from {col['strs'][j]} to "
-                                         f"{col['strs'][j + 1]}, which does not include {ts}."))
+    distractors = [(pair(j), f"Over this range the values run from {col['strs'][j]} to "
+                             f"{col['strs'][j + 1]}, which does not include {ts}.")
+                   for j in sorted(range(n - 1), key=lambda j: (abs(j - i), j)) if j != i][:3]
     expl = (f"Find the two consecutive rows whose values bracket {ts}: {col['strs'][i]} and "
             f"{col['strs'][i + 1]}, at {pair(i)}.")
     return _emit(rng, prompt, correct, distractors, subskill="interpolation",
@@ -2304,35 +2707,38 @@ def _bucket(r):
 
 @_retry
 def tr_doubling(rng, difficulty):
-    scen = _pick_scenario(rng, lambda s: len(s["series"]) == 1 and s["shape"] != "peak"
-                          and s["x_short"] != "year" and s["xs"][0] > 0)
-    ds = build(rng, scen, n=_n_rows(rng, difficulty))
-    if ds is None:
-        return None
-    col = ds["cols"][0]
-    xs = ds["xs"]
-    pairs = [(i, xs.index(2 * x)) for i, x in enumerate(xs) if 2 * x in xs]
-    if not pairs:
+    # The result is drawn first: left to the scenarios, "quadrupled" and "half" were offered and never right.
+    want = rng.choice(list(_BUCKETS))
+    for _ in range(120):
+        scen = _pick_scenario(rng, lambda s: len(s["series"]) == 1 and s["shape"] != "peak" and _doubling_ok(s))
+        ds = build(rng, scen, n=_n_rows(rng, difficulty))
+        if ds is None:
+            continue
+        col = ds["cols"][0]
+        xs = ds["xs"]
+        pairs = [(i, k) for i, x in enumerate(xs) for k, y in enumerate(xs) if abs(y - 2 * x) < 1e-9 and col["vals"][i] > 0]
+        pairs = [p for p in pairs if _bucket(col["vals"][p[1]] / col["vals"][p[0]]) == want]
+        if pairs:
+            break
+    else:
         return None
     i, j = rng.choice(pairs)
-    if col["vals"][i] <= 0:
-        return None
     r = col["vals"][j] / col["vals"][i]
-    b = _bucket(r)
-    if b is None:
-        return None
+    b = want
     xu = ds["xunit"]
     prompt = rng.choice([
         f"According to Table 1, when {scen['x_desc']} doubled from {_vu(ds['xstrs'][i], xu)} to "
         f"{_vu(ds['xstrs'][j], xu)}, {col['desc']}:",
-        f"Based on Table 1, doubling {scen['x_desc']} from {_vu(ds['xstrs'][i], xu)} to "
-        f"{_vu(ds['xstrs'][j], xu)} caused {col['desc']} to have:",
+        f"Based on Table 1, when {scen['x_desc']} went from {_vu(ds['xstrs'][i], xu)} to twice that, "
+        f"{_vu(ds['xstrs'][j], xu)}, {col['desc']}:",
     ])
     correct = (_BUCKETS[b], f"Correct. {col['strs'][j]} ÷ {col['strs'][i]} ≈ {r:.2f}.")
     others = [k for k in _BUCKETS if k != b]
     rng.shuffle(others)
-    distractors = [(_BUCKETS[k], f"The ratio of the two values is {r:.2f}, which does not match "
-                                 f"this description.") for k in others[:3]]
+    meaning = {"double": "2", "quad": "4", "half": "0.5", "quarter": "0.25", "inc_lt2": "between 1 and 2",
+               "inc_gt2": "between 2 and 4", "dec_lt_half": "between 0.5 and 1"}
+    distractors = [(_BUCKETS[k], f"That would be a ratio of {'' if 'between' in meaning[k] else 'about '}{meaning[k]}; "
+                                 f"here {col['strs'][j]} ÷ {col['strs'][i]} ≈ {r:.2f}.") for k in others[:3]]
     expl = (f"Divide the value at {_vu(ds['xstrs'][j], xu)} by the value at {_vu(ds['xstrs'][i], xu)}: "
             f"{col['strs'][j]} ÷ {col['strs'][i]} ≈ {r:.2f}, so {col['desc']} {_BUCKETS[b]}.")
     return _emit(rng, prompt, correct, distractors, subskill="proportional_reasoning",
@@ -2343,7 +2749,7 @@ def tr_doubling(rng, difficulty):
 
 @_retry
 def tr_biggest_step(rng, difficulty):
-    scen = _pick_scenario(rng)
+    scen = _step_scenario(rng) if rng.random() < 0.7 else _pick_scenario(rng, lambda s: s["shape"] == "peak")
     ds = build(rng, scen, n=_n_rows(rng, difficulty))
     if ds is None:
         return None
@@ -2352,7 +2758,7 @@ def tr_biggest_step(rng, difficulty):
     vals = col["vals"]
     steps = [abs(b - a) for a, b in zip(vals, vals[1:])]
     m = max(steps)
-    if steps.count(m) != 1 or sorted(steps)[-1] - sorted(steps)[-2] < 1.5 * 10 ** (-ds["dec"]):
+    if len(steps) < 4 or steps.count(m) != 1 or sorted(steps)[-1] - sorted(steps)[-2] < 1.5 * 10 ** (-ds["dec"]):
         return None
     k = steps.index(m)
     xu, yu = ds["xunit"], col["unit"]
@@ -2366,12 +2772,8 @@ def tr_biggest_step(rng, difficulty):
         return f"{_vu(ds['xstrs'][j], xu)} and {_vu(ds['xstrs'][j + 1], xu)}"
     correct = (pair(k), f"Correct. The change here is {_vu(_fmt(m, ds['dec']), yu)}, larger than any "
                         f"other consecutive change.")
-    distractors = [("The change was the same between every pair of rows",
-                    f"The consecutive changes range from {_fmt(min(steps), ds['dec'])} to "
-                    f"{_fmt(m, ds['dec'])}; they are not equal.")]
-    for j in sorted(range(len(steps)), key=lambda j: -steps[j]):
-        if j != k and len(distractors) < 3:
-            distractors.append((pair(j), f"The change here is only {_vu(_fmt(steps[j], ds['dec']), yu)}."))
+    distractors = [(pair(j), f"The change here is only {_vu(_fmt(steps[j], ds['dec']), yu)}.")
+                   for j in sorted(range(len(steps)), key=lambda j: -steps[j]) if j != k][:3]
     expl = (f"Subtract each value from the next: the changes are "
             f"{', '.join(_fmt(s, ds['dec']) for s in steps)}. The largest, {_fmt(m, ds['dec'])}, "
             f"is between {pair(k)}.")
@@ -2391,11 +2793,11 @@ def tr_extrapolate_value(rng, difficulty):
     if col["shape"] == "peak":
         return None
     xs, vals, dec = ds["xs"], col["vals"], ds["dec"]
-    step = xs[-1] - xs[-2]
-    d = vals[-1] - vals[-2]
+    step = round(xs[-1] - xs[-2], 4)
+    d = round(vals[-1] - vals[-2], dec)
     if abs(d) < 3 * 10 ** (-dec):
         return None
-    xn = xs[-1] + step
+    xn = round(xs[-1] + step, 4)
     pred = round(vals[-1] + d, dec)
     if pred < 0:
         return None
@@ -2408,25 +2810,28 @@ def tr_extrapolate_value(rng, difficulty):
         f"{_xat(ds, _xstr(xn))} would be closest to:",
     ])
     ds_ = _neg(_fmt(d, dec))
-    correct = (_vu(_fmt(pred, dec), yu),
+    right = _vu(_fmt(pred, dec), yu)
+    correct = (right,
                f"Correct. The last change was {ds_}; adding it again to {col['strs'][-1]} "
                f"gives {_fmt(pred, dec)}.")
-    lo_s, hi_s = sorted([col["strs"][-2], col["strs"][-1]], key=float)
-    distractors = [
-        (f"between {_vu(lo_s, yu)} and {_vu(hi_s, yu)}",
-         "This stays inside the measured range, but the trend carries the next value beyond the last row."),
-        (_vu(col["strs"][-1], yu), "This assumes no further change, but the trend continues."),
-        (_vu(_fmt(round(vals[-1] + d / 2, dec), dec), yu),
-         "This adds only half of the last change; the step size is the same as before."),
-        (_vu(_fmt(round(vals[-1] + 2 * d, dec), dec), yu),
-         "This adds twice the last change; one more step should add it once."),
-    ]
-    rev = round(vals[-1] - d, dec)
-    distractors.append((_vu(_fmt(rev, dec), yu), "This extrapolates in the wrong direction (back toward "
-                                                 "earlier values)."))
+    first, mean = vals[1] - vals[0], (vals[-1] - vals[0]) / (len(vals) - 1)
+    more, less = (2, 0) if d > 0 else (0, 2)
+    cands = [(vals[-1] + first, f"This adds the first change in the table ({_neg(_fmt(first, dec))}), not the last one."),
+             (vals[-1] + d / 2, "This adds only half of the last change; one whole step remains to be taken."),
+             (vals[-1] + 2 * d, "This adds the last change twice; one more step adds it once."),
+             (vals[-1] + mean, f"This adds the average change over the whole table, not the change between {last2}."),
+             (vals[-1], "This assumes no further change, but the trend continues."),
+             (vals[-1] + 1.5 * d, "This adds one and a half times the last change; one more step adds it once."),
+             (vals[-1] - d, f"This goes back a step, to the value at {_vu(ds['xstrs'][-2], xu)}.")]
+    # "closest to": nothing within a third of a step of the right answer
+    wrong = [(_vu(_fmt(round(v, dec), dec), yu), why) for v, why in cands
+             if v >= 0 and abs(v - pred) >= 0.3 * abs(d) and len(xs) > 0]
+    distractors = _spread(rng, right, wrong)
+    if distractors is None:
+        return None
     expl = (f"The change between {last2} is {col['strs'][-1]} − {col['strs'][-2]} = {ds_}. "
-            f"One more step of {_xstep(ds, step)} adds the same change: {col['strs'][-1]} + "
-            f"({ds_}) = {_vu(_fmt(pred, dec), yu)}.")
+            f"One more step of {_xstep(ds, step)} adds the same change: {col['strs'][-1]} "
+            f"{'+' if d > 0 else '−'} {_fmt(abs(d), dec)} = {right}.")
     return _emit(rng, prompt, correct, distractors, subskill="extrapolation",
                  explanation=expl, qtype=QT_TABLE, est=80, tags=TR_TAGS + ["extrapolate"],
                  stimulus=table_stimulus(ds),
@@ -2454,24 +2859,24 @@ def tr_crossing(rng, difficulty):
             f"{b['desc'].replace('the number of ', '')} in which {scen['x_short']}?"
             if scen["id"] == "frogs" else
             f"According to Table 1, {b['desc']} first exceeded {a['desc']} in which {scen['x_short']}?",
-            f"Based on Table 1, in which {scen['x_short']} was {b['short']} first greater than "
-            f"{a['short']}?",
+            f"Based on Table 1, in which {scen['x_short']} was the {b['short']} first greater than "
+            f"the {a['short']}?",
         ])
         correct = (_vu(ds["xstrs"][k], xu),
-                   f"Correct. In {ds['xstrs'][k]}, {b['name']} ({b['strs'][k]}) exceeds {a['name']} "
-                   f"({a['strs'][k]}) for the first time; the row before has {b['strs'][k - 1]} versus "
+                   f"Correct. In {ds['xstrs'][k]} the {b['short']} ({b['strs'][k]}) exceeds the {a['short']} "
+                   f"({a['strs'][k]}) for the first time; the row before has {b['strs'][k - 1]} and "
                    f"{a['strs'][k - 1]}.")
         distractors = []
         for j in sorted(range(n), key=lambda j: abs(j - k)):
-            if j != k and len(distractors) < 3:
+            if j != k:
                 if j < k:
-                    why = (f"In {ds['xstrs'][j]}, {b['name']} ({b['strs'][j]}) was still below "
-                           f"{a['name']} ({a['strs'][j]}).")
+                    why = (f"In {ds['xstrs'][j]} the {b['short']} ({b['strs'][j]}) was still below "
+                           f"the {a['short']} ({a['strs'][j]}).")
                 else:
-                    why = (f"{b['name']} already exceeded {a['name']} before {ds['xstrs'][j]}.")
+                    why = (f"The {b['short']} had already passed the {a['short']} in {ds['xstrs'][k]}.")
                 distractors.append((_vu(ds["xstrs"][j], xu), why))
         expl = (f"Compare the two columns row by row; {ds['xstrs'][k]} is the first row where the "
-                f"{b['name']} value is larger than the {a['name']} value.")
+                f"{b['short']} is larger than the {a['short']}.")
         verify = _spec("first_exceed")
     else:
         gaps = [abs(a["vals"][i] - b["vals"][i]) for i in range(n)]
@@ -2480,7 +2885,7 @@ def tr_crossing(rng, difficulty):
             return None
         c = gaps.index(m)
         prompt = rng.choice([
-            f"According to Table 1, in which {scen['x_short']} were {a['short']} and {b['short']} "
+            f"According to Table 1, in which {scen['x_short']} were the {a['short']} and the {b['short']} "
             f"most nearly equal?",
             f"Based on Table 1, the two values in the table were closest to each other in which "
             f"{scen['x_short']}?",
@@ -2490,13 +2895,16 @@ def tr_crossing(rng, difficulty):
                    f"a gap of only {_fmt(m, ds['dec'])}.")
         distractors = []
         for j in sorted(range(n), key=lambda j: gaps[j]):
-            if j != c and len(distractors) < 3:
+            if j != c:
                 distractors.append((_vu(ds["xstrs"][j], xu),
                                     f"In {ds['xstrs'][j]} the gap is {_fmt(gaps[j], ds['dec'])}, "
                                     f"larger than in {ds['xstrs'][c]}."))
         expl = (f"Find the difference between the two columns in each row; the smallest difference, "
                 f"{_fmt(m, ds['dec'])}, is in {ds['xstrs'][c]}.")
         verify = _spec("closest_pair")
+    distractors = _spread(rng, correct[0], distractors)
+    if distractors is None:
+        return None
     return _emit(rng, prompt, correct, distractors, subskill="series_crossing",
                  explanation=expl, qtype=QT_TABLE, est=75, tags=TR_TAGS + ["crossing"],
                  stimulus=table_stimulus(ds), verify=verify)
@@ -2513,7 +2921,7 @@ def tr_reach_threshold(rng, difficulty):
     if col["shape"] == "peak":
         return None
     xs, vals, dec = ds["xs"], col["vals"], ds["dec"]
-    step = xs[-1] - xs[-2]
+    step = round(xs[-1] - xs[-2], 4)
     d = round(vals[-1] - vals[-2], dec)
     if abs(d) < 3 * 10 ** (-dec):
         return None
@@ -2521,7 +2929,8 @@ def tr_reach_threshold(rng, difficulty):
     target = round(vals[-1] + k * d, dec)
     if target < 0:
         return None
-    xk = xs[-1] + k * step
+    def x_after(steps):
+        return _vu(_xstr(round(xs[-1] + steps * step, 4)), ds["xunit"])
     xu, yu = ds["xunit"], col["unit"]
     ts = _vu(_fmt(target, dec), yu)
     word = "reach" if d > 0 else "fall to"
@@ -2535,22 +2944,21 @@ def tr_reach_threshold(rng, difficulty):
         f"{col['desc']} {word} {ts}?",
     ])
     ds_ = _neg(_fmt(d, dec))
-    correct = (_vu(_xstr(xk), xu),
+    right = x_after(k)
+    correct = (right,
                f"Correct. Each step of {_xstep(ds, step)} changes the value by {ds_}; "
                f"{k} more steps are needed to go from {col['strs'][-1]} to {_fmt(target, dec)}.")
-    distractors = [(f"It would never {word} {ts} if the trend continued",
-                    f"Continuing the change of {ds_} per step reaches {_fmt(target, dec)} after {k} steps.")]
-    for kk in (k - 1, k + 1, 2 * k, k + 2):
-        xx = xs[-1] + kk * step
-        if kk >= 1 and _xstr(xx) != _xstr(xk) and len(distractors) < 3:
-            vk = round(vals[-1] + kk * d, dec)
-            why = (f"After {kk} step{'s' if kk != 1 else ''} the value would be {_fmt(vk, dec)}, "
-                   f"not {_fmt(target, dec)}." if vk >= 0 else
-                   f"After {kk} steps the trend would already have passed {_fmt(target, dec)}.")
-            distractors.append((_vu(_xstr(xx), xu), why))
-    expl = (f"The last change is {ds_} per {_xstep(ds, step)}. From {col['strs'][-1]}, "
-            f"reaching {_fmt(target, dec)} takes ({_fmt(target, dec)} − {col['strs'][-1]}) ÷ "
-            f"({ds_}) = {k} steps, so {scen['x_short']} ≈ {_vu(_xstr(xk), xu)}.")
+    wrong = []
+    for kk in sorted((kk for kk in range(0, 2 * k + 1) if kk != k), key=lambda kk: abs(kk - k)):
+        vk = round(vals[-1] + kk * d, dec)
+        wrong.append((x_after(kk), f"This is the last row of the table, where the value is still {col['strs'][-1]}." if kk == 0 else
+                      f"After {kk} step{'s' if kk != 1 else ''} the value would be {_fmt(vk, dec)}, not {_fmt(target, dec)}." if vk >= 0 else
+                      f"After {kk} steps the trend would already have passed {_fmt(target, dec)}."))
+    distractors = _spread(rng, right, wrong)
+    if distractors is None:
+        return None
+    expl = (f"The last change is {ds_} per {_xstep(ds, step)}. From {col['strs'][-1]} to {_fmt(target, dec)} is a change of "
+            f"{_neg(_fmt(target - vals[-1], dec))}, which takes {k} steps: {scen['x_short']} ≈ {right}.")
     return _emit(rng, prompt, correct, distractors, subskill="extrapolation",
                  explanation=expl, qtype=QT_TABLE, est=90, tags=TR_TAGS + ["threshold"],
                  stimulus=table_stimulus(ds),
@@ -2572,6 +2980,13 @@ def tr_condition_trend_compare(rng, difficulty):
     big, small = (a, b) if da > db else (b, a)
     dbig, dsmall = max(da, db), min(da, db)
     gap = round(dbig - dsmall, dec)
+    # two conditions by two amounts, like dr_condition_compare
+    end = round(abs(a["vals"][-1] - b["vals"][-1]), dec)
+    other = rng.choice([(dbig, f"{_fmt(dbig, dec)} is the total change for {big['label']}, not how much more it changed"),
+                        (dsmall, f"{_fmt(dsmall, dec)} is the total change for {small['label']}, not the difference between the two changes"),
+                        (end, f"{_fmt(end, dec)} is the gap between the two last values, not between the two changes")])
+    if other[0] in (gap, 0):
+        return None
     word = "increase" if a["shape"] == "inc" else "decrease"
     x0, x1 = _vu(ds["xstrs"][0], xu), _vu(ds["xstrs"][-1], xu)
     prompt = rng.choice([
@@ -2583,25 +2998,19 @@ def tr_condition_trend_compare(rng, difficulty):
         f"in Table 1. Which condition showed the larger {word}, and by how much did its {word} "
         f"exceed the other condition's?",
     ])
-    correct = (f"{_cap_first(big['label'])}, by {_vu(_fmt(gap, dec), yu)}",
-               f"Correct. {big['label']}: {_fmt(dbig, dec)}; {small['label']}: {_fmt(dsmall, dec)}; "
+    def option(col, v):
+        return f"{_cap_first(col['label'])}, by {_vu(_fmt(v, dec), yu)}"
+    correct = (option(big, gap),
+               f"Correct. {_cap_first(big['label'])}: {_fmt(dbig, dec)}; {small['label']}: {_fmt(dsmall, dec)}; "
                f"the difference is {_fmt(gap, dec)}.")
     distractors = [
-        (f"Neither; both conditions changed by the same total amount",
-         f"The totals differ: {_fmt(dbig, dec)} for {big['label']} versus {_fmt(dsmall, dec)} for "
-         f"{small['label']}."),
-        (f"{_cap_first(small['label'])}, by {_vu(_fmt(gap, dec), yu)}",
-         f"The amount is right, but the larger overall change was for {big['label']}."),
-        (f"{_cap_first(big['label'])}, by {_vu(_fmt(dbig, dec), yu)}",
-         f"{_fmt(dbig, dec)} is the total change for {big['label']}, not the difference between "
-         f"the two conditions."),
-        (f"{_cap_first(small['label'])}, by {_vu(_fmt(dsmall, dec), yu)}",
-         f"{_fmt(dsmall, dec)} is the total change for {small['label']}, and that condition "
-         f"showed the smaller change."),
+        (option(small, gap), f"The amount is right, but the larger overall change was for {big['label']}."),
+        (option(big, other[0]), f"The condition is right, but {other[1]}."),
+        (option(small, other[0]), f"{_cap_first(big['label'])} showed the larger change, and {other[1]}."),
     ]
-    expl = (f"Total change for {a['label']}: |{a['strs'][-1]} − {a['strs'][0]}| = {_fmt(da, dec)}; "
-            f"for {b['label']}: |{b['strs'][-1]} − {b['strs'][0]}| = {_fmt(db, dec)}. "
-            f"{_cap_first(big['label'])} is larger by {_fmt(gap, dec)} {yu}.".strip())
+    expl = (f"Total change for {a['label']}: {_minus(a, 0, -1)} = {_fmt(da, dec)}; "
+            f"for {b['label']}: {_minus(b, 0, -1)} = {_fmt(db, dec)}. "
+            f"{_cap_first(big['label'])} is larger by {_fmt(gap, dec)} {yu}.".replace(" .", "."))
     return _emit(rng, prompt, correct, distractors, subskill="trend_shape",
                  explanation=expl, qtype=QT_TABLE, est=85, tags=TR_TAGS + ["conditions"],
                  stimulus=table_stimulus(ds), verify=_spec("condtrend"))
@@ -2624,25 +3033,22 @@ def _ed_dataset(rng, difficulty, *, need_cond=False, pred=None, cond="cond"):
     return build(rng, scen, cond=cond if need_cond else None, n=_n_rows(rng, difficulty))
 
 
-def _var_options(scen, correct_key, ctrl_index=0):
-    opts = {
-        "x": scen["x_desc"],
-        "y": scen["series"][0]["desc"],
-        "ctrl": scen["controlled"][ctrl_index],
-        "unrelated": scen["unrelated"],
+def _var_options(rng, scen, right):
+    """The variable asked for beside the other one and two that were kept the same. The old
+    fourth option ("the color of the wires") was never right and could be struck out unread."""
+    x, y = scen["x_desc"], scen["series"][0]["desc"]
+    held = rng.sample(scen["controlled"], 2)
+    notes = {
+        x: (f"{_cap_first(x)} is what differs from one row of the results to the next (the independent variable)."
+            if scen["seen"] else
+            f"{_cap_first(x)} was the variable the experimenters deliberately changed (the independent variable)."),
+        y: f"{_cap_first(y)} was measured as the outcome (the dependent variable).",
+        **{c: f"{_cap_first(c)} {_v(c, 'was')} not one of the variables in the results; it had to be kept the same "
+              "(a controlled variable)." for c in held},
     }
-    why = {
-        "x": f"{_cap_first(scen['x_desc'])} was the variable the experimenters deliberately changed "
-             f"(the independent variable).",
-        "y": f"{_cap_first(scen['series'][0]['desc'])} was measured as the outcome (the dependent variable).",
-        "ctrl": f"{_cap_first(scen['controlled'][ctrl_index])} was kept the same in every trial "
-                f"(a controlled variable).",
-        "unrelated": f"{_cap_first(scen['unrelated'])} is not part of the procedure and plays no "
-                     f"role in the experiment.",
-    }
-    correct = (_cap_first(opts[correct_key]), "Correct. " + why[correct_key])
-    distractors = [(_cap_first(opts[k]), why[k]) for k in opts if k != correct_key]
-    return correct, distractors
+    key = {"x": x, "y": y}[right]
+    return ((_cap_first(key), "Correct. " + notes[key]),
+            [(_cap_first(k), why) for k, why in notes.items() if k != key])
 
 
 @_retry
@@ -2652,13 +3058,20 @@ def ed_independent_variable(rng, difficulty):
         return None
     scen = ds["scen"]
     prompt = rng.choice([
+        "In Experiment 1, which of the following was the independent variable?",
+        "Which of the following was the independent variable, the one that the results of Experiment 1 "
+        "are arranged by?",
+    ] if scen["seen"] else [
         "In Experiment 1, which of the following was the independent variable (the variable the "
         "experimenters deliberately changed)?",
         "Which variable did the experimenters intentionally vary from trial to trial in Experiment 1?",
         "In Experiment 1, which factor was deliberately set to different values by the experimenters?",
     ])
-    correct, distractors = _var_options(scen, "x", rng.randrange(len(scen["controlled"])))
-    expl = (f"The procedure changes {scen['x_desc']} from trial to trial and records "
+    correct, distractors = _var_options(rng, scen, "x")
+    expl = (f"{_cap_first(scen['x_desc'])} differs from one row of results to the next, and "
+            f"{scen['series'][0]['desc']} was measured each time, so {scen['x_desc']} is the independent variable."
+            if scen["seen"] else
+            f"The procedure changes {scen['x_desc']} from trial to trial and records "
             f"{scen['series'][0]['desc']} in response, so {scen['x_desc']} is the independent variable.")
     return _emit(rng, prompt, correct, distractors, subskill="identify_variables",
                  explanation=expl, qtype=QT_TABLE, est=50, tags=ED_TAGS + ["variables"],
@@ -2677,9 +3090,9 @@ def ed_dependent_variable(rng, difficulty):
         "Which quantity was measured as the result of each trial in Experiment 1?",
         "In Experiment 1, the experimenters recorded which of the following as the outcome of each trial?",
     ])
-    correct, distractors = _var_options(scen, "y", rng.randrange(len(scen["controlled"])))
-    expl = (f"{_cap_first(scen['series'][0]['desc'])} is what the experimenters measured after "
-            f"setting {scen['x_desc']}, so it is the dependent variable.")
+    correct, distractors = _var_options(rng, scen, "y")
+    expl = (f"{_cap_first(scen['series'][0]['desc'])} is what the experimenters measured at each value of "
+            f"{scen['x_desc']}, so it is the dependent variable.")
     return _emit(rng, prompt, correct, distractors, subskill="identify_variables",
                  explanation=expl, qtype=QT_PASSAGE, est=50, tags=ED_TAGS + ["variables"],
                  stimulus=experiment_passage(ds))
@@ -2691,15 +3104,26 @@ def ed_controlled_variable(rng, difficulty):
     if ds is None:
         return None
     scen = ds["scen"]
+    x, y = scen["x_desc"], scen["series"][0]["desc"]
     prompt = rng.choice([
-        "Which of the following was most likely held constant across all trials of Experiment 1?",
-        "In Experiment 1, which of the following is a controlled variable, kept the same in every trial?",
-        "To make the trials of Experiment 1 comparable, the experimenters most likely kept which of "
-        "the following the same?",
+        "Which of the following lists only variables that were kept the same in every trial of Experiment 1?",
+        "Which two variables did the experimenters need to keep the same in every trial of Experiment 1?",
+        "To make the trials of Experiment 1 comparable, the experimenters most likely held which two "
+        "variables constant?",
     ])
-    correct, distractors = _var_options(scen, "ctrl", rng.randrange(len(scen["controlled"])))
-    expl = (f"Only {scen['x_desc']} was varied and only {scen['series'][0]['desc']} was measured; "
-            f"{correct[0].lower()} was kept the same so it could not affect the results.")
+    c1, c2, c3 = rng.sample(scen["controlled"], 3)
+    def pair(p, q):
+        return _cap_first(f"{p} and {q}") if rng.random() < 0.5 else _cap_first(f"{q} and {p}")
+    moved = ("differs from row to row in the results" if scen["seen"] else "was changed on purpose from trial to trial")
+    correct = (pair(c1, c2), f"Correct. Neither is in the table of results. If {c1} or {c2} had changed, it could have "
+                             f"affected {y}.")
+    distractors = [
+        (pair(c3, x), f"{_cap_first(x)} {moved}; it is the independent variable."),
+        (pair(rng.choice([c1, c2]), y), f"{_cap_first(y)} is what was measured, and it changed from row to row."),
+        (pair(x, y), f"These are the two variables in the results: {x} {moved}, and {y} was measured."),
+    ]
+    expl = (f"{_cap_first(x)} and {y} are the two variables in the results. Everything else that could affect {y}, "
+            f"such as {c1} and {c2}, has to stay the same.")
     return _emit(rng, prompt, correct, distractors, subskill="identify_variables",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=ED_TAGS + ["variables"],
                  stimulus=experiment_table(ds))
@@ -2711,26 +3135,38 @@ def ed_control_purpose(rng, difficulty):
     if ds is None or ds["xs"][0] != 0:
         return None
     scen = ds["scen"]
-    ser = scen["series"][0]
-    xu = ds["xunit"]
+    y = scen["series"][0]["desc"]
+    xs = scen["x_short"]
+    zero = _vu("0", ds["xunit"])
     prompt = rng.choice([
         f"Why did the experimenters most likely include a trial {_xat(ds, '0')}?",
         f"The trial {_xat(ds, '0')} was most likely included in Experiment 1 in order to:",
     ])
-    correct = (f"Serve as a control against which the other trials could be compared",
-               "Correct. A zero trial shows what happens with none of the treatment, so the effect "
-               "of each nonzero amount can be judged against it.")
-    distractors = [
-        (f"Produce the largest possible value of {ser['desc']} in the experiment",
-         f"The {_vu('0', xu)} row is a baseline, not an attempt to obtain a maximum."),
-        (f"Check that the instrument used to measure {ser['desc']} was properly calibrated",
-         "Nothing in the procedure uses the zero trial to calibrate an instrument."),
-        (f"Determine whether {scen['controlled'][0]} has any effect on {ser['desc']}",
-         f"{_cap_first(scen['controlled'][0])} was held constant, so no trial can test its effect."),
+    correct = (rng.choice([
+        f"Measure {y} without the treatment, as a baseline for the other trials",
+        f"Learn what {y} is when no treatment is given",
+        f"Give the other trials something to be compared with"]),
+        "Correct. The trial at zero shows what happens with none of the treatment, so the effect "
+        "of each larger amount can be judged against it.")
+    held = scen["controlled"][0]
+    pool = [
+        (f"Find the {xs} at which {y} would be the greatest that is possible",
+         f"One trial at {zero} cannot find a greatest value; that takes trials over the whole range."),
+        (f"Learn whether {held} {_v(held, 'has')} an effect on {y}",
+         f"{_cap_first(held)} {_v(held, 'was')} the same in every trial, so no trial shows its effect."),
+        (f"Check that {y} was measured correctly",
+         "A measurement is checked by repeating it, not by leaving out the treatment."),
+        (f"Reduce the random error in the other trials",
+         "Random error is reduced by repeating a trial and averaging, not by adding a different one."),
+        (f"Show that {held} {_v(held, 'was')} kept the same in every trial",
+         "One more trial cannot show that; it depends on how the experiment was carried out."),
     ]
-    expl = (f"A trial with {scen['x_short']} of zero serves as the control: it establishes the "
-            f"baseline value of {ser['desc']} against which the other trials are compared.")
-    return _emit(rng, prompt, correct, distractors, subskill="control_purpose",
+    wrong = _by_length(rng, correct[0], pool)
+    if wrong is None:
+        return None
+    expl = (f"A trial with {'a' if xs[0] not in 'aeiou' else 'an'} {xs} of zero serves as the control: it gives "
+            f"the baseline value of {y} against which the other trials are compared.")
+    return _emit(rng, prompt, correct, wrong, subskill="control_purpose",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=ED_TAGS + ["control"],
                  stimulus=experiment_table(ds))
 
@@ -2741,27 +3177,31 @@ def ed_experiment_difference(rng, difficulty):
     if ds is None:
         return None
     scen, c = ds["scen"], ds["cond"]
-    ser = scen["series"][0]
+    x, y = scen["x_desc"], scen["series"][0]["desc"]
     prompt = rng.choice([
         "Experiment 2 differed from Experiment 1 in which of the following ways?",
         "Which of the following best describes how the procedure of Experiment 2 differed from that "
         "of Experiment 1?",
-        "The only intentional difference between Experiments 1 and 2 was:",
+        "The only intentional difference between Experiments 1 and 2 was that:",
     ])
-    correct = (f"{_cap_first(c['var'])} was {c['labels'][0]} in Experiment 1 and "
-               f"{c['labels'][1]} in Experiment 2",
+    held = rng.choice([v for v in scen["controlled"] if v != c["var"]])
+    first, second = c["labels"]
+    correct = (f"{_cap_first(c['var'])}: {first} in Experiment 1, {second} in Experiment 2",
                "Correct. The description of Experiment 2 says the procedure was repeated with only "
                "this condition changed.")
     distractors = [
-        (f"{_cap_first(scen['x_desc'])} was held constant in Experiment 2 but varied in Experiment 1",
-         f"Both experiments tested the same set of values of {scen['x_short']}."),
-        (f"A different quantity was measured in Experiment 2 in place of {ser['desc']}",
-         f"Both experiments measured {ser['desc']}."),
-        (f"{_cap_first(scen['controlled'][0])} was varied in Experiment 2 but held constant in "
-         f"Experiment 1",
-         f"{_cap_first(scen['controlled'][0])} was kept the same in both experiments; only "
-         f"{c['var']} changed."),
+        (f"{_cap_first(c['var'])}: {second} in Experiment 1, {first} in Experiment 2",
+         "These are the right conditions, but the two experiments are the wrong way around."),
+        (f"{_cap_first(x)}: varied in Experiment 1, held constant in Experiment 2",
+         f"Both experiments used the same {len(ds['xs'])} values of {scen['x_short']}."),
+        rng.choice([
+            (f"{_cap_first(held)}: held constant in Experiment 1, varied in Experiment 2",
+             f"Everything but {c['var']} was unchanged, {held} included."),
+            (f"{_cap_first(y)}: recorded in Experiment 1, ignored in Experiment 2",
+             f"Both experiments measured {y}."),
+        ]),
     ]
+    prompt = prompt.replace("was that:", "was in:")
     expl = (f"Experiment 2 repeated Experiment 1 {c['phrases'][1]}; everything else, including the "
             f"values of {scen['x_short']} and the quantity measured, stayed the same.")
     return _emit(rng, prompt, correct, distractors, subskill="experiment_comparison",
@@ -2769,53 +3209,43 @@ def ed_experiment_difference(rng, difficulty):
                  stimulus=experiment_table(ds, two=True))
 
 
-def _hypothesis_texts(scen, shape):
+def _hypothesis_texts(scen):
     x, y = scen["x_short"], scen["series"][0]["short"]
     return {
-        "inc": f"Increasing {x} increases {y}.",
-        "dec": f"Increasing {x} decreases {y}.",
-        "peak": f"{_cap_first(y)} is greatest at an intermediate {x} and lower at both higher and "
-                f"lower values.",
-        "none": f"{_cap_first(x)} has no effect on {y}.",
+        "inc": f"As {x} increases, {y} increases.",
+        "dec": f"As {x} increases, {y} decreases.",
+        "peak": f"{_cap_first(y)} is greatest at an intermediate {x}.",
+        "valley": f"{_cap_first(y)} is least at an intermediate {x}.",
+        "flat": f"Changing {x} has little or no effect on {y}.",
     }
 
 
 @_retry
 def ed_hypothesis_support(rng, difficulty):
-    ds = _ed_dataset(rng, difficulty)
+    shape = rng.choice(["inc", "inc", "dec", "dec", "peak", "valley", "flat"])
+    pool = [s for s in SCENARIOS + SHAPE_SCENARIOS
+            if len(s["series"]) == 1 and s["x_short"] != "year" and s["shape"] == shape]
+    scen = rng.choice(pool)
+    ds = build(rng, scen, n=max(5, _n_rows(rng, difficulty)))
     if ds is None:
         return None
-    scen = ds["scen"]
     col = ds["cols"][0]
-    shape = col["shape"]
-    texts = _hypothesis_texts(scen, shape)
+    texts = _hypothesis_texts(scen)
     prompt = rng.choice([
         "Which of the following hypotheses is best supported by the results of Experiment 1?",
         "The results of Experiment 1 are most consistent with which hypothesis?",
         "Based on Experiment 1, which conclusion is best supported?",
     ])
-    correct = (texts[shape], "Correct. " + {
-        "inc": "Every increase in the independent variable produced a larger measured value.",
-        "dec": "Every increase in the independent variable produced a smaller measured value.",
-        "peak": "The measured value rises to a maximum partway through the range and then falls.",
-    }[shape])
-    why = {
-        "inc": "The results do not rise with every increase in the independent variable.",
-        "dec": "The results do not fall with every increase in the independent variable.",
-        "peak": "The results never reverse direction, so there is no intermediate maximum.",
-        "none": "The measured values change clearly from trial to trial, so there is an effect.",
-    }
-    if shape == "peak":
-        why["inc"] = "The results rise only over the first part of the range, then fall."
-        why["dec"] = "The results fall only over the last part of the range, after rising."
-    distractors = [(texts[k], why[k]) for k in texts if k != shape]
-    ctrl = scen["controlled"][0]
-    distractors.append((f"{_cap_first(ctrl)} determines {col['short']}.",
-                        f"{_cap_first(ctrl)} was held constant, so the experiment says nothing "
-                        f"about its effect."))
-    rng.shuffle(distractors)
-    expl = (f"Reading the results in order of {scen['x_short']}, {col['desc']} "
-            f"{_direction_word(shape)}, which supports: \"{texts[shape]}\"")
+    correct = (texts[shape], f"Correct. In order of {scen['x_short']}, {_lower_first(_DIRECTION_WHY[shape])}")
+    distractors = [(texts[k], _direction_note(shape, k, ds, col)) for k in texts if k != shape]
+    ctrl = rng.choice(scen["controlled"])
+    distractors.append((f"{_cap_first(ctrl)} {_v(ctrl, 'has')} more effect on {col['short']} than {scen['x_short']} does.",
+                        f"{_cap_first(ctrl)} {_v(ctrl, 'was')} not varied, so the experiment gives no evidence about that."))
+    distractors = _by_length(rng, texts[shape], distractors)
+    if distractors is None:
+        return None
+    expl = (f"Read the results in order of {scen['x_short']}: {', '.join(col['strs'])}. {_DIRECTION_WHY[shape]} "
+            f"That supports: \"{texts[shape]}\"")
     return _emit(rng, prompt, correct, distractors, subskill="hypothesis_support",
                  explanation=expl, qtype=QT_PASSAGE, est=70, tags=ED_TAGS + ["hypothesis"],
                  stimulus=experiment_passage(ds), verify=_spec("trend", col=1, expect=shape))
@@ -2823,40 +3253,41 @@ def ed_hypothesis_support(rng, difficulty):
 
 @_retry
 def ed_replication_purpose(rng, difficulty):
-    ds = _ed_dataset(rng, difficulty, pred=lambda s: "repeat" in s["method"] or "three" in s["method"]
-                     or "average" in s["method"] or "triplicate" in s["method"] or "10 complete" in s["method"])
+    ds = _ed_dataset(rng, difficulty, pred=lambda s: s.get("rep"))
     if ds is None:
         return None
     scen = ds["scen"]
-    ser = scen["series"][0]
-    m = scen["method"]
-    if "10 complete swings" in m:
-        act = "timed 10 complete swings and divided by 10, rather than timing a single swing"
-        base = "time 10 complete swings and divide by 10 rather than time a single swing"
-    elif "triplicate" in m:
-        act = "tested each condition in triplicate"
-        base = "test each condition in triplicate"
-    else:
-        act = "repeated each measurement several times and recorded the average"
-        base = "repeat each measurement several times and record the average"
+    x, y = scen["x_short"], scen["series"][0]["desc"]
+    act, base = scen["rep"]
     prompt = rng.choice([
         f"In Experiment 1, the experimenters {act}. The most likely reason was to:",
         f"Why did the experimenters most likely {base} in Experiment 1?",
     ])
-    correct = ("Reduce the effect of random error in individual measurements",
-               "Correct. Averaging repeated measurements cancels out much of the random variation "
-               "in any single measurement.")
-    distractors = [
-        (f"Increase the range of {scen['x_short']} that could be tested",
-         f"Repeating a measurement does not change which values of {scen['x_short']} are tested."),
-        (f"Remove the need to keep {scen['controlled'][0]} the same",
-         "Repetition does not substitute for controlling variables; controls are still needed."),
-        (f"Make {ser['desc']} change more in response to {scen['x_short']}",
+    correct = (rng.choice([
+        "Reduce the effect of random error in single measurements",
+        "Keep one unusual measurement from having a large effect on the recorded value",
+        f"Record a value for {y} that is more reliable than a single measurement"]),
+        "Correct. Random errors fall on both sides of the true value, so combining several "
+        "measurements cancels much of the error.")
+    held = rng.choice(scen["controlled"])
+    pool = [
+        (f"Test a wider range of values of {x}",
+         f"Repeating a measurement does not change which values of {x} are tested."),
+        (f"Make it unnecessary to keep {held} the same in every trial",
+         "Repeating does not replace controlling the other variables."),
+        (f"Make {y} change by a larger amount from one {x} to the next",
          "Repeating a measurement cannot change the size of the real effect."),
+        (f"Show whether {held} {_v(held, 'has')} an effect on {y}",
+         f"That would need trials in which {held} differed; the repeats were all alike."),
+        ("Correct an instrument that always reads too high",
+         "An error that is the same every time stays in the average; repeating does not remove it."),
     ]
-    expl = ("Any single measurement contains random error; repeating and averaging makes the "
+    wrong = _by_length(rng, correct[0], pool)
+    if wrong is None:
+        return None
+    expl = ("Any single measurement contains random error; repeating it and averaging makes the "
             "recorded value more reliable.")
-    return _emit(rng, prompt, correct, distractors, subskill="control_purpose",
+    return _emit(rng, prompt, correct, wrong, subskill="control_purpose",
                  explanation=expl, qtype=QT_PASSAGE, est=55, tags=ED_TAGS + ["method"],
                  stimulus=experiment_passage(ds))
 
@@ -2869,47 +3300,44 @@ def ed_predict_trial(rng, difficulty):
     scen = ds["scen"]
     col = ds["cols"][0]
     n = len(ds["xs"])
-    i = rng.randrange(n - 1)
-    xa, xb = ds["xs"][i], ds["xs"][i + 1]
-    xm = (xa + xb) / 2
-    xm_s = _xstr(xm) if float(xm).is_integer() else f"{xm:g}"
+    xs = ds["xs"]
     xu, yu = ds["xunit"], col["unit"]
-    lo, hi = sorted([col["vals"][i], col["vals"][i + 1]])
-    lo_s, hi_s = _fmt(lo, ds["dec"]), _fmt(hi, ds["dec"])
-    prompt = rng.choice([
-        f"Suppose the experimenters had run one more trial in Experiment 1 {_xat(ds, xm_s)}. "
-        f"Based on the results, {col['desc']} in that trial would most likely have been:",
-        f"If Experiment 1 were extended with a trial at {_vu(xm_s, xu)}, {col['desc']} would most "
-        f"likely have been:",
-    ])
-    def between(a, b):
-        return f"between {_vu(a, yu)} and {_vu(b, yu)}"
-    correct = (between(lo_s, hi_s),
-               f"Correct. {_vu(xm_s, xu)} is between the tested values {_vu(ds['xstrs'][i], xu)} and "
-               f"{_vu(ds['xstrs'][i + 1], xu)}, whose results were {lo_s} and {hi_s}.")
-    vmin, vmax = _fmt(min(col["vals"]), ds["dec"]), _fmt(max(col["vals"]), ds["dec"])
-    distractors = [
-        (f"below every result obtained, less than {_vu(vmin, yu)}",
-         "This is below every result; the trend gives no reason to expect it."),
-        (f"above every result obtained, greater than {_vu(vmax, yu)}",
-         "This is above every result; the trend gives no reason to expect it."),
-    ]
-    if i + 2 < n:
-        a2, b2 = sorted([col["vals"][i + 1], col["vals"][i + 2]])
-        distractors.append((between(_fmt(a2, ds["dec"]), _fmt(b2, ds["dec"])),
-                            f"This interval belongs to {scen['x_short']} between "
-                            f"{_vu(ds['xstrs'][i + 1], xu)} and {_vu(ds['xstrs'][i + 2], xu)}."))
+    up = col["shape"] == "inc"
+    beyond = rng.random() < 0.35                       # a trial past the last one, or between two
+    if beyond:
+        i = n - 1
+        xm = round(2 * xs[-1] - xs[-2], 4)
+        if not up and col["vals"][-1] - 0.2 * (col["vals"][-2] - col["vals"][-1]) <= 0:
+            return None
+        zone = n if up else 0
     else:
-        a2, b2 = sorted([col["vals"][i - 1], col["vals"][i]])
-        distractors.append((between(_fmt(a2, ds["dec"]), _fmt(b2, ds["dec"])),
-                            f"This interval belongs to {scen['x_short']} between "
-                            f"{_vu(ds['xstrs'][i - 1], xu)} and {_vu(ds['xstrs'][i], xu)}."))
-    expl = (f"The results change steadily with {scen['x_short']}, so a trial at {_vu(xm_s, xu)} "
-            f"should give a value between those of its neighbors, {lo_s} and {hi_s} {yu}.".strip())
+        i = rng.randrange(n - 1)
+        xm = round((xs[i] + xs[i + 1]) / 2, 4)
+        zone = i + 1 if up else n - 1 - i
+    xm_s = _xstr(xm)
+    prompt = rng.choice([
+        f"Suppose the experimenters had made one more measurement in Experiment 1 {_xat(ds, xm_s)}. "
+        f"Based on the results, {col['desc']} would most likely have been:",
+        f"If Experiment 1 were extended with a measurement at {_vu(xm_s, xu)}, {col['desc']} would most "
+        f"likely be:",
+    ])
+    zones = _zone_options(rng, ds, col, zone)
+    if zones is None:
+        return None
+    right, distractors = zones
+    if beyond:
+        why = (f"{_vu(xm_s, xu)} is beyond the last trial, {_vu(ds['xstrs'][-1], xu)}. The results "
+               f"{'rise' if up else 'fall'} at every step, so the next should be {right}.")
+    else:
+        why = (f"{_vu(xm_s, xu)} is between the tested values {_vu(ds['xstrs'][i], xu)} and "
+               f"{_vu(ds['xstrs'][i + 1], xu)}, whose results were {col['strs'][i]} and {col['strs'][i + 1]}.")
+    correct = (right, "Correct. " + why)
+    expl = (why if beyond else why + " The results change steadily, so the new one should fall between them.")
     return _emit(rng, prompt, correct, distractors, subskill="predict_result",
                  explanation=expl, qtype=QT_PASSAGE, est=65, tags=ED_TAGS + ["predict"],
                  stimulus=experiment_passage(ds),
-                 verify=_spec("interp_range", x=xm_s, col=1))
+                 verify=_spec("beyond", x=xm_s, col=1, expect="gt" if up else "lt") if beyond else
+                 _spec("interp_range", x=xm_s, col=1))
 
 
 @_retry
@@ -2918,31 +3346,34 @@ def ed_design_change(rng, difficulty):
     if ds is None:
         return None
     scen = ds["scen"]
-    ser = scen["series"][0]
-    k = rng.randrange(len(scen["controlled"]))
-    ctrl = scen["controlled"][k]
+    x, y = scen["x_desc"], scen["series"][0]["desc"]
+    ctrl, other = rng.sample(scen["controlled"], 2)
     prompt = rng.choice([
-        f"Suppose the experimenters wanted to test whether {ctrl} affects {ser['desc']}. Which "
+        f"Suppose the experimenters wanted to test whether {ctrl} {_v(ctrl, 'affects')} {y}. Which "
         f"change to the procedure of Experiment 1 would best test this?",
-        f"To determine whether {ctrl} influences {ser['desc']}, the experimenters should most "
+        f"To determine whether {ctrl} {_v(ctrl, 'influences')} {y}, the experimenters should most "
         f"likely:",
         f"Which modification of Experiment 1 would allow the experimenters to test the effect of "
-        f"{ctrl} on {ser['desc']}?",
+        f"{ctrl} on {y}?",
     ])
-    correct = (f"Vary {ctrl} while holding {scen['x_desc']} and all other conditions constant",
+    correct = (rng.choice([f"Vary {ctrl} while holding {x} and all other conditions constant",
+                           f"Vary {ctrl} and hold {x} and the rest constant"]),
                "Correct. To test a new factor, change only that factor and hold everything else, "
                "including the original independent variable, constant.")
     distractors = [
-        (f"Vary both {ctrl} and {scen['x_desc']} at the same time in each trial, measuring "
-         f"{ser['desc']}",
-         "Changing two factors at once makes it impossible to tell which one caused any change."),
-        (f"Repeat Experiment 1 exactly as before, but with a larger number of values of "
-         f"{scen['x_desc']}",
-         f"This gives more detail about {scen['x_short']} but never changes {ctrl}."),
-        (f"Measure {ctrl} in each trial of Experiment 1 instead of measuring {ser['desc']}",
-         f"Measuring {ctrl} does not test its effect; it must be deliberately varied."),
+        (rng.choice([f"Vary {x} while holding {ctrl} and all other conditions constant",
+                     f"Vary {x} and hold {ctrl} and the rest constant"]),
+         f"This is Experiment 1 as it was done; {ctrl} never changes, so its effect cannot show."),
+        (f"Vary {ctrl} and {x} together and hold the rest constant",
+         "With two factors changing at once, no one could tell which of them caused a change."),
+        rng.choice([
+            (f"Vary {other} while holding {ctrl}, {x} and all other conditions constant",
+             f"This tests the effect of {other}, not of {ctrl}."),
+            (f"Hold {ctrl} and {x} constant and repeat the same trial",
+             f"Repeating one trial shows how reliable it is; {ctrl} never changes."),
+        ]),
     ]
-    expl = (f"A fair test of {ctrl} changes it alone. {_cap_first(scen['x_desc'])}, which was the "
+    expl = (f"A fair test of {ctrl} changes it alone. {_cap_first(x)}, which was the "
             f"variable in Experiment 1, must now be held fixed.")
     return _emit(rng, prompt, correct, distractors, subskill="design_change",
                  explanation=expl, qtype=QT_TABLE, est=75, tags=ED_TAGS + ["design"],
@@ -2951,62 +3382,80 @@ def ed_design_change(rng, difficulty):
 
 @_retry
 def ed_results_support_claim(rng, difficulty):
-    use_null = rng.random() < 0.4
-    ds = _ed_dataset(rng, difficulty, need_cond=True, cond="null" if use_null else "cond")
+    level_run = rng.random() < 0.25
+    use_null = not level_run and rng.random() < 0.45
+    ds = (build(rng, rng.choice([s for s in SHAPE_SCENARIOS if s["shape"] == "flat"]), cond="cond", n=5) if level_run else
+          _ed_dataset(rng, difficulty, need_cond=True, cond="null" if use_null else "cond"))
     if ds is None:
         return None
     scen, c = ds["scen"], ds["cond"]
     a, b = ds["cols"]
-    shape = a["shape"]
-    dirw = _direction_word(shape)
+    dirw = _direction_word(a["shape"])
+    y, xs = a["desc"], scen["x_short"]
+    hi, lo = (b, a) if use_null or b["vals"][0] > a["vals"][0] else (a, b)
+    if not use_null and not all(p > q for p, q in zip(hi["vals"], lo["vals"])):
+        return None
+    about_x = rng.random() < (0.7 if level_run else 0.3)   # the claim may be about the other variable
+    claim = scen["x_desc"] if about_x else c["var"]
     prompt = rng.choice([
-        f"A student claims that {c['var']} affects {a['desc']}. Do the results of Experiments 1 and 2 "
+        f"A student claims that {claim} affects {y}. Do the results of Experiments 1 and 2 "
         f"support this claim?",
-        f"Based on Experiments 1 and 2, is the claim that {c['var']} affects {a['desc']} supported?",
+        f"Based on Experiments 1 and 2, is the claim that {claim} affects {y} supported?",
     ])
-    if use_null:
-        correct = (f"No; at every {scen['x_short']} tested, the two experiments gave the same "
-                   f"{a['short']}",
-                   "Correct. Changing the condition left every result unchanged, so the results "
-                   "give no sign that it matters.")
-        distractors = [
-            (f"Yes; {a['desc']} {dirw} as {scen['x_short']} increased in both experiments",
-             f"That trend concerns {scen['x_short']}, not {c['var']}, and appears identically in both "
-             f"experiments."),
-            (f"Yes; {a['desc']} was higher for {c['labels'][1]} than for {c['labels'][0]} at every "
-             f"{scen['x_short']}",
-             "The two columns are identical, so neither condition gave higher values."),
-            (f"No; {a['desc']} did not change with {scen['x_short']} in either experiment",
-             f"{_cap_first(a['desc'])} did change with {scen['x_short']}; the point is that the "
-             f"condition made no difference."),
-        ]
+    gap = f"at every {xs} tested, {y} was higher {hi['when']} than {lo['when']}"
+    same = f"at every {xs} tested, {y} was the same in both experiments"
+    trend = f"in both experiments, {y} {dirw} as {xs} increased"
+    level = f"in both experiments, {y} stayed about the same as {xs} increased"
+    if level_run:
+        trend = f"in both experiments, {y} increased as {xs} increased"
+    row = _vu(ds["xstrs"][0], ds["xunit"])
+    fact = f"at {row}, for example, the values were {a['strs'][0]} and {b['strs'][0]}"
+    n_trend = f"That is true, but it shows the effect of {xs}, which was varied inside each experiment, not of {c['var']}."
+    n_gap = f"That is true, but it shows the effect of {c['var']}, not of {xs}."
+    n_level = f"{_cap_first(y)} did change: from {a['strs'][0]} to {a['strs'][-1]} in Experiment 1."
+    if level_run:
+        n_trend = f"The values go up and down by a last digit and end where they began: {', '.join(a['strs'])} in Experiment 1."
+    if level_run and about_x:
+        correct = (f"No; {level}", f"Correct. In each experiment only the last digit of {y} wanders, with no trend.")
+        distractors = [(f"Yes; {trend}", n_trend),
+                       (f"Yes; {gap}", n_gap),
+                       (f"No; {same}", f"The two experiments gave different values: {fact}.")]
+        expl = (f"Look down the results of each experiment: as {xs} increased, {y} stayed about the same, so the "
+                f"results do not support the claim.")
+        verify = _spec("trend_both", expect="flat")
+    elif about_x:
+        correct = (f"Yes; {trend}", f"Correct. {_cap_first(xs)} was varied inside each experiment, and {y} changed with it.")
+        distractors = [(f"No; {level}", n_level),
+                       (f"Yes; {same}" if use_null else f"Yes; {gap}",
+                        f"That is true, but it is about {c['var']}; it does not show an effect of {xs}." if use_null else n_gap),
+                       (f"No; {gap}" if use_null else f"No; {same}",
+                        f"The two experiments gave the same values: {fact}." if use_null else f"The two experiments gave different values: {fact}.")]
+        expl = (f"Look down the results of each experiment: {y} {dirw} as {xs} increased, while everything else "
+                f"stayed the same. That supports a claim about {xs}.")
+        verify = _spec("trend_both", expect=a["shape"])
+    elif use_null:
+        correct = (f"No; {same}", "Correct. Changing the condition left every result unchanged, so the results "
+                                  "give no sign that it matters.")
+        distractors = [(f"Yes; {trend}", n_trend),
+                       (f"Yes; {gap}", f"The two experiments gave the same values: {fact}."),
+                       rng.choice([(f"No; {trend}", f"The answer is no, but not for this reason: this shows the effect of {xs}, "
+                                                    f"not whether {c['var']} matters."),
+                                   (f"No; {level}", n_level)])]
         expl = (f"Experiments 1 and 2 differ only in {c['var']}, and every value is the same in both, "
                 f"so the results do not support the claim.")
         verify = _spec("cond_same")
     else:
-        b_higher = all(vb > va for va, vb in zip(a["vals"], b["vals"]))
-        a_higher = all(va > vb for va, vb in zip(a["vals"], b["vals"]))
-        if not (b_higher or a_higher):
-            return None
-        hi_lab, lo_lab = (c["labels"][1], c["labels"][0]) if b_higher else (c["labels"][0], c["labels"][1])
-        correct = (f"Yes; at every {scen['x_short']} tested, {a['desc']} was higher for {hi_lab} "
-                   f"than for {lo_lab}",
-                   "Correct. The two experiments differ only in this condition, and the results "
-                   "differ consistently between them.")
-        distractors = [
-            (f"Yes; {a['desc']} {dirw} as {scen['x_short']} increased in both Experiment 1 and "
-             f"Experiment 2",
-             f"That trend concerns {scen['x_short']}, not {c['var']}; it would appear even if the "
-             f"condition had no effect."),
-            (f"No; {a['desc']} {dirw} as {scen['x_short']} increased in both experiments",
-             f"A shared trend with {scen['x_short']} says nothing about whether {c['var']} matters; "
-             f"the two columns differ at every row."),
-            (f"No; the two experiments gave the same {a['short']} at every {scen['x_short']} tested",
-             f"The columns differ at every {scen['x_short']}; compare them row by row."),
-        ]
-        expl = (f"Because the experiments differ only in {c['var']}, the consistent gap between the "
-                f"two sets of results (higher for {hi_lab}) shows that the condition affects {a['desc']}.")
-        verify = _spec("cond_all", higher=2 if b_higher else 1)
+        correct = (f"Yes; {gap}", "Correct. The two experiments differ only in this condition, and the results "
+                                  "differ in the same direction in every row.")
+        distractors = [(f"No; {same}", f"The two experiments gave different values: {fact}."),
+                       (f"Yes; {trend}", n_trend),
+                       (f"No; {level}", f"That is true, but it is about {xs}; the claim is about {c['var']}.") if level_run else
+                       rng.choice([(f"No; {trend}", f"A trend with {xs} in both experiments does not show whether {c['var']} "
+                                                    "matters; the values differ between the experiments."),
+                                   (f"No; {level}", n_level)])]
+        expl = (f"Because the experiments differ only in {c['var']}, the gap between the "
+                f"two sets of results (higher {hi['when']} in every row) shows that it affects {y}.")
+        verify = _spec("cond_all", higher=2 if hi is b else 1)
     return _emit(rng, prompt, correct, distractors, subskill="hypothesis_support",
                  explanation=expl, qtype=QT_TABLE, est=85, tags=ED_TAGS + ["comparison", "claim"],
                  stimulus=experiment_table(ds, two=True), verify=verify)
@@ -3018,31 +3467,46 @@ def ed_which_experiments(rng, difficulty):
     if ds is None:
         return None
     scen, c = ds["scen"], ds["cond"]
-    ser = scen["series"][0]
+    x, y, xs = scen["x_desc"], scen["series"][0]["desc"], scen["x_short"]
+    w1, w2 = c["when"]
+    held = rng.choice([v for v in scen["controlled"] if v != c["var"]])
+    # What is asked decides which experiments answer it, so each of the four is right in turn.
+    ask = rng.choice(["both", "both", "one", "two", "neither"])
+    want = {"both": f"whether {c['var']} affects {y}",
+            "one": f"how {y} {w1} changes with {xs}",
+            "two": f"how {y} {w2} changes with {xs}",
+            "neither": f"whether {held} {_v(held, 'affects')} {y}"}[ask]
     prompt = rng.choice([
-        f"Which experiment(s) provide the information needed to determine whether {c['var']} "
-        f"affects {ser['desc']}?",
-        f"To decide whether {c['var']} has an effect on {ser['desc']}, a student should compare the "
-        f"results of:",
+        f"Which results provide the information needed to determine {want}?",
+        f"To find out {want}, a student needs the results of:",
     ])
-    correct = (f"Experiments 1 and 2 together, because they differ only in {c['var']}",
-               "Correct. Only by comparing results obtained under the two conditions, with "
-               "everything else the same, can the effect of that condition be isolated.")
-    distractors = [
-        (f"Experiment 1 alone, because it tested the full range of {scen['x_desc']} under one "
-         f"condition",
-         f"Experiment 1 used a single setting of {c['var']}, so by itself it cannot reveal its effect."),
-        (f"Experiment 2 alone, because it was the only experiment performed {c['phrases'][1]}",
-         f"Experiment 2 also used only one setting of {c['var']}; a comparison is required."),
-        (f"Neither experiment, because {scen['x_desc']} was varied in both of them",
-         f"Varying {scen['x_short']} in both experiments is what makes them comparable row by row; "
-         f"the comparison across experiments is exactly what is needed."),
-    ]
-    expl = (f"Each experiment holds {c['var']} fixed at one setting; the two settings differ between "
-            f"experiments, so comparing Experiments 1 and 2 isolates its effect.")
+    texts = {"one": "Experiment 1, and no others", "two": "Experiment 2, and no others",
+             "both": "both Experiment 1 and Experiment 2", "neither": "an experiment that was not done"}
+    alone = f"each used a single setting of {c['var']}"
+    notes = {
+        "both": {"one": f"Experiment 1 used a single setting of {c['var']}, so by itself it cannot show an effect.",
+                 "two": f"Experiment 2 used a single setting of {c['var']}, so by itself it cannot show an effect.",
+                 "neither": f"The two experiments differ only in {c['var']}; comparing them is the test."},
+        "one": {"two": f"Experiment 2 measured {y} {w2}, which is not the condition asked about.",
+                "both": f"Experiment 2 measured {y} {w2}; it adds nothing about the condition asked about.",
+                "neither": f"Experiment 1 measured {y} {w1} at {len(ds['xs'])} values of {xs}, which is what is asked."},
+        "two": {"one": f"Experiment 1 measured {y} {w1}, which is not the condition asked about.",
+                "both": f"Experiment 1 measured {y} {w1}; it adds nothing about the condition asked about.",
+                "neither": f"Experiment 2 measured {y} {w2} at {len(ds['xs'])} values of {xs}, which is what is asked."},
+        "neither": {"one": f"Experiment 1 kept {held} the same in every trial.",
+                    "two": f"Experiment 2 kept {held} the same in every trial.",
+                    "both": f"The experiments differ in {c['var']}, not in {held}."},
+    }[ask]
+    why = {"both": f"The experiments differ only in {c['var']}, and {alone}; comparing them shows its effect.",
+           "one": f"Experiment 1 measured {y} {w1} at {len(ds['xs'])} values of {xs}, so its results alone answer the question.",
+           "two": f"Experiment 2 measured {y} {w2} at {len(ds['xs'])} values of {xs}, so its results alone answer the question.",
+           "neither": f"{_cap_first(held)} {_v(held, 'was')} the same in every trial of both experiments, so neither can show its effect; "
+                      f"a new experiment would have to vary it."}[ask]
+    correct = (_cap_first(texts[ask]), "Correct. " + why)
+    distractors = [(_cap_first(texts[k]), why_not) for k, why_not in notes.items()]
     return _emit(rng, prompt, correct, distractors, subskill="experiment_comparison",
-                 explanation=expl, qtype=QT_PASSAGE, est=70, tags=ED_TAGS + ["comparison"],
-                 stimulus=experiment_passage(ds, two=True))
+                 explanation=why, qtype=QT_PASSAGE, est=70, tags=ED_TAGS + ["comparison"],
+                 stimulus=experiment_passage(ds, two=True), verify=_spec("which", ask=ask))
 
 
 @_retry
@@ -3055,9 +3519,6 @@ def ed_predict_between_conditions(rng, difficulty):
     n = len(ds["xs"])
     i = rng.randrange(n)
     xu, yu = ds["xunit"], a["unit"]
-    lo, hi = sorted([a["vals"][i], b["vals"][i]])
-    dec = ds["dec"]
-    lo_s, hi_s = _fmt(lo, dec), _fmt(hi, dec)
     x = _vu(ds["xstrs"][i], xu)
     prompt = rng.choice([
         f"Suppose Experiment 1 were repeated with {c['mid']}, a setting between those used in "
@@ -3066,25 +3527,33 @@ def ed_predict_between_conditions(rng, difficulty):
         f"If a third experiment used {c['mid']} and all other conditions of Experiments 1 and 2, "
         f"{a['desc']} at {x} would most likely be:",
     ])
+    def bounds(j):
+        return sorted([a["strs"][j], b["strs"][j]], key=float)
     def between(p, q):
         return f"between {_vu(p, yu)} and {_vu(q, yu)}"
+    lo_s, hi_s = bounds(i)
     correct = (between(lo_s, hi_s),
                f"Correct. At {x}, Experiment 1 gave {a['strs'][i]} and Experiment 2 gave {b['strs'][i]}; "
                f"an intermediate setting should give an intermediate result.")
-    distractors = [
-        (f"below both experiments' results, less than {_vu(lo_s, yu)}",
-         "This is below both experiments' results at this row; an intermediate setting should "
-         "not fall outside them."),
-        (f"above both experiments' results, greater than {_vu(hi_s, yu)}",
-         "This is above both experiments' results at this row; an intermediate setting should "
-         "not fall outside them."),
-    ]
+    others = [(between(*bounds(j)), f"These are the results of the two experiments at {_vu(ds['xstrs'][j], xu)}, not at {x}.")
+              for j in range(n) if j != i]
     j = i + 1 if i + 1 < n else i - 1
-    lo2, hi2 = sorted([a["vals"][j], b["vals"][j]])
-    distractors.append((between(_fmt(lo2, dec), _fmt(hi2, dec)),
-                        f"These are the results for {_vu(ds['xstrs'][j], xu)}, not {x}."))
+    e1 = sorted([a["strs"][i], a["strs"][j]], key=float)
+    others += [(between(*e1), f"Both of these results come from Experiment 1, at {x} and at {_vu(ds['xstrs'][j], xu)}; "
+                              "the new setting lies between the two experiments.")] if len(set(e1)) == 2 else []
+    rng.shuffle(others)
+    outside = [(f"less than {_vu(lo_s, yu)}", f"At {x} both experiments gave at least {lo_s}; a setting between theirs should not fall below."),
+               (f"greater than {_vu(hi_s, yu)}", f"At {x} neither experiment gave more than {hi_s}; a setting between theirs should not rise above.")]
+    seen, pool = {correct[0]}, []
+    for text, note in others:
+        if text not in seen:
+            seen.add(text)
+            pool.append((text, note))
+    if len(pool) < 2:
+        return None
+    distractors = pool[:2] + [rng.choice(outside)]
     expl = (f"The two experiments bracket the new setting, so the result at {x} should lie between "
-            f"{lo_s} and {hi_s} {yu}.".strip())
+            f"{lo_s} and {hi_s} {yu}.".replace(" .", "."))
     return _emit(rng, prompt, correct, distractors, subskill="predict_result",
                  explanation=expl, qtype=QT_TABLE, est=85, tags=ED_TAGS + ["predict", "conditions"],
                  stimulus=experiment_table(ds, two=True),
@@ -3122,7 +3591,7 @@ def _per_unit(ds):
         return "per year"
     if xu == "pH":
         return "per pH unit"
-    return f"per {xu}"
+    return f"per {xu.removesuffix('s') if xu == 'days' else xu}"
 
 
 @_retry
@@ -3134,24 +3603,34 @@ def dr_unit_convert(rng, difficulty):
     col = ds["cols"][0]
     i = rng.randrange(len(ds["xs"]))
     v = col["vals"][i]
+    if v <= 0:
+        return None
     new_unit, mult = rng.choice(_CONVERSIONS[col["unit"]])
     conv = v * mult
-    x, xu, yu = ds["xstrs"][i], ds["xunit"], col["unit"]
+    x, yu = ds["xstrs"][i], col["unit"]
     prompt = rng.choice([
         f"According to Table 1, {col['desc']} {_at(ds, x)}, expressed in {new_unit}, was:",
         f"Based on Table 1, what was {col['desc']} {_at(ds, x)} when converted to {new_unit}?",
     ])
-    correct = (f"{_plain(conv)} {new_unit}",
-               f"Correct. {col['strs'][i]} {yu} × {_plain(mult)} = {_plain(conv)} {new_unit}.")
-    distractors = [
-        (f"{col['strs'][i]} {new_unit}", f"This keeps the number from the table but changes only the "
-                                         f"unit label; {yu} must be converted to {new_unit}."),
-        (f"{_plain(v / mult)} {new_unit}", "This converts in the wrong direction (divides instead of "
-                                           "multiplying, or the reverse)."),
-        (f"{_plain(conv * 10)} {new_unit}", "This is off by a factor of 10; recheck the conversion factor."),
+    right = f"{_plain(conv)} {new_unit}"
+    big, small = (new_unit, yu) if mult < 1 else (yu, new_unit)
+    fact = f"1 {big} = {_plain(max(mult, 1 / mult))} {small}"
+    correct = (right, f"Correct. {fact}, so {col['strs'][i]} {yu} is {right}.")
+    wrong = [
+        (f"{_plain(v / mult)} {new_unit}", f"This converts the wrong way: {fact}, so the number must get "
+                                           f"{'larger' if mult > 1 else 'smaller'}, not {'smaller' if mult > 1 else 'larger'}."),
+        (f"{col['strs'][i]} {new_unit}", f"This keeps the number from the table and changes only the unit; "
+                                         f"{yu} must be converted to {new_unit}."),
+        (f"{_plain(conv * 10)} {new_unit}", f"This is ten times too large; {fact}."),
+        (f"{_plain(conv / 10)} {new_unit}", f"This is ten times too small; {fact}."),
+        (f"{_plain(conv * 100)} {new_unit}", f"This is a hundred times too large; {fact}."),
+        (f"{_plain(conv / 100)} {new_unit}", f"This is a hundred times too small; {fact}."),
     ]
-    expl = (f"Read {col['strs'][i]} {yu} from the table, then convert: 1 {yu} = {_plain(mult)} "
-            f"{new_unit}, so {col['strs'][i]} × {_plain(mult)} = {_plain(conv)} {new_unit}.")
+    # an amount that rounds away at the printed precision is no option
+    distractors = _spread(rng, right, [w for w in wrong if _value(w[0]) and _value(w[0]) >= 1e-4])
+    if distractors is None:
+        return None
+    expl = f"Read {col['strs'][i]} {yu} from the table, then convert: {fact}, so the value is {right}."
     return _emit(rng, prompt, correct, distractors, subskill="table_lookup",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=DR_TAGS + ["units"],
                  stimulus=table_stimulus(ds),
@@ -3166,12 +3645,13 @@ _GRAPH_TEXT = {
     "dec_slow": "a curve falling from left to right that flattens out",
     "dec_acc": "a curve falling from left to right that becomes steeper and steeper",
     "peak": "a curve that rises to a high point and then falls",
+    "valley": "a curve that falls to a low point and then rises",
 }
 
 
 @_retry
 def dr_graph_shape(rng, difficulty):
-    scen = _pick_scenario(rng)
+    scen = _shape_scenario(rng)
     ds = build(rng, scen, n=_n_rows(rng, difficulty))
     if ds is None:
         return None
@@ -3189,21 +3669,8 @@ def dr_graph_shape(rng, difficulty):
     ])
     diffs = [round(b - a, ds["dec"]) for a, b in zip(col["vals"], col["vals"][1:])]
     dtxt = ", ".join(_neg(_fmt(d, ds["dec"])) for d in diffs)
-    correct = (_GRAPH_TEXT[kind], f"Correct. The row-to-row changes ({dtxt}) give exactly this shape.")
-    base = kind.split("_")[0]
-    why = {k: ("The values would have to fall; they rise." if k.startswith("dec") and base == "inc" else
-               "The values would have to rise; they fall." if k.startswith("inc") and base == "dec" else
-               "The values never reverse direction." if k == "peak" else
-               "The sizes of the row-to-row changes do not fit this shape.")
-           for k in _GRAPH_TEXT}
-    if base == "peak":
-        why = {k: "The values rise and then fall, so the graph must turn over." for k in _GRAPH_TEXT}
-    same = [k for k in _GRAPH_TEXT if k != kind and k.startswith(base)]
-    opp = [k for k in _GRAPH_TEXT if k != kind and not k.startswith(base) and k != "peak"]
-    rng.shuffle(same)
-    rng.shuffle(opp)
-    keys = (same[:2] + opp[:1]) if base != "peak" else opp[:3]
-    distractors = [(_GRAPH_TEXT[k], why[k]) for k in keys]
+    correct = (_GRAPH_TEXT[kind], f"Correct. The changes from row to row ({dtxt}) give exactly this shape.")
+    distractors = [(_GRAPH_TEXT[k], _shape_note(kind, k, dtxt)) for k in _shape_distractors(rng, _GRAPH_TEXT, kind)]
     expl = (f"The changes between consecutive rows are {dtxt}; plotted, {col['desc']} forms "
             f"{_GRAPH_TEXT[kind]}.")
     return _emit(rng, prompt, correct, distractors, subskill="figure_reading",
@@ -3230,26 +3697,35 @@ def dr_two_condition_count(rng, difficulty):
     op_a, op_b = rng.choice(["gt", "lt"]), rng.choice(["gt", "lt"])
     def test(v, t, op):
         return v > t if op == "gt" else v < t
-    count = sum(1 for i in range(n) if test(a["vals"][i], ta, op_a) and test(b["vals"][i], tb, op_b))
-    only_a = sum(1 for i in range(n) if test(a["vals"][i], ta, op_a))
-    if count == 0 or count == n or only_a == count:
+    ok_a = [test(v, ta, op_a) for v in a["vals"]]
+    ok_b = [test(v, tb, op_b) for v in b["vals"]]
+    rows = [i for i in range(n) if ok_a[i] and ok_b[i]]
+    count, only_a, only_b = len(rows), sum(ok_a), sum(ok_b)
+    if count == 0 or only_a == count or only_b == count:      # each condition must matter
+        return None
+    if count == 1 and rng.random() < 0.6:
         return None
     w = {"gt": "greater than", "lt": "less than"}
     ta_s, tb_s = _vu(_plain(ta), yu), _vu(_plain(tb), yu)
     prompt = rng.choice([
         f"For how many of the values of {scen['x_short']} in Table 1 was {a['desc']} {w[op_a]} "
-        f"{ta_s} for {a['label']} AND {w[op_b]} {tb_s} for {b['label']}?",
+        f"{ta_s} {a['when']} AND {w[op_b]} {tb_s} {b['when']}?",
         f"In how many rows of Table 1 is the {a['label']} value {w[op_a]} {ta_s} while the "
         f"{b['label']} value is {w[op_b]} {tb_s}?",
     ])
-    correct = (str(count), f"Correct. Exactly {_count(count, 'rows')} {'satisfies' if count == 1 else 'satisfy'} both conditions at once.")
-    distractors = [(str(only_a), f"This counts rows meeting only the {a['label']} condition "
-                                 f"({w[op_a]} {ta_s}), ignoring the second condition.")]
-    for c in (count + 1, count - 1, n - count, n):
-        if 1 <= c <= n and str(c) not in [d[0] for d in distractors] + [str(count)]:
-            distractors.append((str(c), "Check each row against both conditions; this count is wrong."))
+    where = ", ".join(_vu(ds["xstrs"][i], ds["xunit"]) for i in rows)
+    correct = (str(count), f"Correct. {_count(count, 'rows').capitalize()} {'meets' if count == 1 else 'meet'} both conditions: {where}.")
+    either = sum(p or q for p, q in zip(ok_a, ok_b))
+    notes = {only_a: f"This counts the rows that meet the {a['label']} condition ({w[op_a]} {ta_s}) and ignores the other.",
+             only_b: f"This counts the rows that meet the {b['label']} condition ({w[op_b]} {tb_s}) and ignores the other."}
+    notes.setdefault(either, "This counts the rows that meet at least one of the conditions, not both.")
+    wrong = [(str(c), notes.get(c, f"Only {_count(count, 'rows')} ({where}) {'meets' if count == 1 else 'meet'} both conditions, not."))
+             for c in sorted(range(1, n + 1), key=lambda c: (c not in notes, abs(c - count))) if c != count]
+    distractors = _spread(rng, str(count), wrong)
+    if distractors is None:
+        return None
     expl = (f"Go row by row: a row counts only if its {a['label']} value is {w[op_a]} {ta_s} and its "
-            f"{b['label']} value is {w[op_b]} {tb_s}. {_count(count, 'rows')} {'passes' if count == 1 else 'pass'} both tests.")
+            f"{b['label']} value is {w[op_b]} {tb_s}. That is true at {where}: {_count(count, 'rows')}.")
     return _emit(rng, prompt, correct, distractors, subskill="consistent_statement",
                  explanation=expl, qtype=QT_TABLE, est=75, tags=DR_TAGS + ["conditions", "count"],
                  stimulus=table_stimulus(ds),
@@ -3271,28 +3747,33 @@ def dr_condition_average(rng, difficulty):
     worked = _fmt(avg, dec)
     if abs(exact - avg) > 1e-9:
         worked = f"{exact:.{dec + 1}f}, or about {worked}"
-    x = ds["xstrs"][i]
+    x = _vu(ds["xstrs"][i], xu)
     prompt = rng.choice([
         f"According to Table 1, the average of the two conditions' values of {a['desc']} "
-        f"{_at(ds, x)} is closest to:",
-        f"Based on Table 1, {_at(ds, x)}, the mean of {a['desc']} for {a['label']} and for "
-        f"{b['label']} is approximately:",
+        f"{_at(ds, ds['xstrs'][i])} is closest to:",
+        f"Based on Table 1, {_at(ds, ds['xstrs'][i])}, the mean of {a['desc']} {a['when']} and "
+        f"{b['when']} is approximately:",
     ])
-    correct = (_vu(_fmt(avg, dec), yu),
-               f"Correct. ({a['strs'][i]} + {b['strs'][i]}) ÷ 2 = {worked}.")
-    tot = round(a["vals"][i] + b["vals"][i], dec)
-    j = i + 1 if i + 1 < n else i - 1
-    avg2 = (a["vals"][j] + b["vals"][j]) / 2
-    distractors = [(_vu(f"{avg2:.{dec + 1}f}", yu),
-                    f"This averages the row for {_vu(ds['xstrs'][j], xu)} instead of {x}."),
-                   (_vu(_fmt(tot, dec), yu), "This is the sum of the two values, not their average."),
-                   (_vu(a["strs"][i], yu), f"This is the {a['label']} value alone."),
-                   (_vu(b["strs"][i], yu), f"This is the {b['label']} value alone.")]
+    right = _vu(_fmt(avg, dec), yu)
+    correct = (right, f"Correct. ({a['strs'][i]} + {b['strs'][i]}) ÷ 2 = {worked}.")
+    wrong = [(_vu(_fmt(round(abs(a["vals"][i] - b["vals"][i]), dec), dec), yu),
+              "This is the difference between the two values, not their average."),
+             (_vu(_fmt(round(a["vals"][i] + b["vals"][i], dec), dec), yu), "This is the sum of the two values, not their average."),
+             (_vu(a["strs"][i], yu), f"This is the {a['label']} value alone."),
+             (_vu(b["strs"][i], yu), f"This is the {b['label']} value alone.")]
+    for j in (i + 1, i - 1):
+        if 0 <= j < n:
+            wrong.append((_vu(_fmt(_half_up((a["vals"][j] + b["vals"][j]) / 2, dec), dec), yu),
+                          f"This averages the row for {_vu(ds['xstrs'][j], xu)} instead of {x}."))
+    unit = 10 ** -dec
+    distractors = _spread(rng, right, [p for p in wrong if abs(_value(p[0]) - exact) >= 1.5 * unit])
+    if distractors is None:
+        return None
     expl = (f"Add the two values in the {x} row ({a['strs'][i]} and {b['strs'][i]}) and divide by 2: "
-            f"{worked} {yu}.".strip())
+            f"{worked} {yu}.".replace(" .", "."))
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=65, tags=DR_TAGS + ["conditions", "average"],
-                 stimulus=table_stimulus(ds), verify=_spec("condavg", x=x))
+                 stimulus=table_stimulus(ds), verify=_spec("condavg", x=ds["xstrs"][i]))
 
 
 @_retry
@@ -3309,25 +3790,24 @@ def dr_condition_gap_extreme(rng, difficulty):
     if gaps.count(target) != 1:
         return None
     k = gaps.index(target)
+    if k in (0, n - 1) and rng.random() < 0.5:
+        return None                               # the ends of the table are the answer often enough
     xu, yu = ds["xunit"], a["unit"]
     word = "greatest" if want_max else "smallest"
     prompt = rng.choice([
-        f"According to Table 1, the difference between {a['desc']} for {a['label']} and for "
-        f"{b['label']} was {word} at which {scen['x_short']}?",
+        f"According to Table 1, the difference between {a['desc']} {a['when']} and "
+        f"{b['when']} was {word} at which {scen['x_short']}?",
         f"At which {scen['x_short']} in Table 1 do the two conditions differ by the {word} amount?",
     ])
-    correct = (_vu(ds["xstrs"][k], xu),
-               f"Correct. Here the gap is {_vu(_fmt(target, ds['dec']), yu)}, the {word} in the table.")
-    distractors = [(f"The gap is the same at every {scen['x_short']}",
-                    f"The gaps range from {_fmt(min(gaps), ds['dec'])} to {_fmt(max(gaps), ds['dec'])}; "
-                    f"they are not equal.")]
-    for j in sorted(range(n), key=lambda j: (-gaps[j] if want_max else gaps[j])):
-        if j != k and len(distractors) < 3:
-            distractors.append((_vu(ds["xstrs"][j], xu),
-                                f"The gap here is {_vu(_fmt(gaps[j], ds['dec']), yu)}, which is not the "
-                                f"{word}."))
+    right = _vu(ds["xstrs"][k], xu)
+    correct = (right, f"Correct. Here the gap is {_vu(_fmt(target, ds['dec']), yu)}, the {word} in the table.")
+    wrong = [(_vu(ds["xstrs"][j], xu), f"The gap here is {_vu(_fmt(gaps[j], ds['dec']), yu)}, not the {word}.")
+             for j in sorted((j for j in range(n) if j != k), key=lambda j: (-gaps[j] if want_max else gaps[j]))]
+    distractors = _spread(rng, right, wrong)
+    if distractors is None:
+        return None
     expl = (f"Subtract the two condition columns in each row: {', '.join(_fmt(g, ds['dec']) for g in gaps)}. "
-            f"The {word} difference is at {_vu(ds['xstrs'][k], xu)}.")
+            f"The {word} difference is at {right}.")
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=75, tags=DR_TAGS + ["conditions", "extreme"],
                  stimulus=table_stimulus(ds),
@@ -3348,33 +3828,29 @@ def dr_max_minus_min(rng, difficulty):
     if d <= 0:
         return None
     prompt = rng.choice([
-        f"According to Table 1, the greatest value of {a['desc']} for {hi_col['label']} exceeds the "
-        f"least value for {lo_col['label']} by:",
-        f"Based on Table 1, what is the difference between the largest {a['short']} recorded for "
-        f"{hi_col['label']} and the smallest recorded for {lo_col['label']}?",
+        f"According to Table 1, the greatest value of {a['desc']} {hi_col['when']} exceeds the "
+        f"least value {lo_col['when']} by:",
+        f"Based on Table 1, what is the difference between the largest {a['short']} recorded "
+        f"{hi_col['when']} and the smallest recorded {lo_col['when']}?",
     ])
-    correct = (_vu(_fmt(d, dec), yu), f"Correct. {_fmt(hi, dec)} − {_fmt(lo, dec)} = {_fmt(d, dec)}.")
+    right = _vu(_fmt(d, dec), yu)
+    correct = (right, f"Correct. {_fmt(hi, dec)} − {_fmt(lo, dec)} = {_fmt(d, dec)}.")
     cands = [
-        (round((hi + lo) / 2, dec + 1), "This averages the two values instead of subtracting them."),
-        (round(max(hi_col["vals"]) - min(hi_col["vals"]), dec),
-         f"This is the range within the {hi_col['label']} column alone."),
-        (round(max(lo_col["vals"]) - min(lo_col["vals"]), dec),
-         f"This is the range within the {lo_col['label']} column alone."),
-        (round(abs(max(lo_col["vals"]) - min(hi_col["vals"])), dec),
-         "This swaps the two conditions (greatest of the wrong column minus least of the other)."),
-        (round(abs(hi - max(lo_col["vals"])), dec),
-         f"This subtracts the greatest {lo_col['label']} value, not the least."),
-        (round(abs(min(hi_col["vals"]) - lo), dec),
-         f"This uses the least {hi_col['label']} value instead of the greatest."),
+        (max(lo_col["vals"]) - min(hi_col["vals"]),
+         f"This swaps the two conditions: the greatest {lo_col['label']} value minus the least {hi_col['label']} value."),
+        (max(hi_col["vals"]) - min(hi_col["vals"]), f"This uses the {hi_col['label']} column for both values."),
+        (max(lo_col["vals"]) - min(lo_col["vals"]), f"This uses the {lo_col['label']} column for both values."),
+        (hi - max(lo_col["vals"]), f"This subtracts the greatest {lo_col['label']} value, not the least."),
+        (min(hi_col["vals"]) - lo, f"This uses the least {hi_col['label']} value instead of the greatest."),
+        (hi, f"This is the greatest {hi_col['label']} value; the least {lo_col['label']} value has not been subtracted."),
+        (lo, f"This is the least {lo_col['label']} value; it still has to be subtracted from the greatest {hi_col['label']} value."),
+        (hi + lo, "This adds the two values instead of subtracting them."),
     ]
-    distractors, seen = [], {_fmt(d, dec)}
-    for v, why in cands:
-        t = _fmt(v, dec + 1) if "averages" in why else _fmt(v, dec)
-        if v > 0 and t not in seen:
-            seen.add(t)
-            distractors.append((_vu(t, yu), why))
+    distractors = _spread(rng, right, [(_vu(_fmt(round(v, dec), dec), yu), why) for v, why in cands if v > 0.5 * 10 ** -dec])
+    if distractors is None:
+        return None
     expl = (f"Greatest {hi_col['label']} value: {_fmt(hi, dec)}. Least {lo_col['label']} value: "
-            f"{_fmt(lo, dec)}. Difference: {_fmt(d, dec)} {yu}.".strip())
+            f"{_fmt(lo, dec)}. Difference: {_fmt(d, dec)} {yu}.".replace(" .", "."))
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=80, tags=DR_TAGS + ["conditions", "extreme"],
                  stimulus=table_stimulus(ds),
@@ -3389,11 +3865,11 @@ def tr_rate_of_change(rng, difficulty):
         return None
     ci = rng.randrange(len(ds["cols"]))
     col = ds["cols"][ci]
-    n = len(ds["xs"])
+    xs, vals, n = ds["xs"], col["vals"], len(ds["xs"])
     i = rng.randrange(n - 1)
     j = i + rng.choice([1, 1, 2]) if i + 2 < n else i + 1
-    dx = ds["xs"][j] - ds["xs"][i]
-    dy = col["vals"][j] - col["vals"][i]
+    dx = round(xs[j] - xs[i], 4)
+    dy = round(vals[j] - vals[i], ds["dec"])
     if dy == 0:
         return None
     rate = dy / dx
@@ -3409,19 +3885,31 @@ def tr_rate_of_change(rng, difficulty):
         f"{scen['x_short']} went from {xi} to {xj}?",
     ])
     def opt(v):
-        return f"{v} {yu} {per}".replace("  ", " ") if yu else f"{v} {per}"
-    correct = (opt(rs), f"Correct. Change in {col['short']} ÷ change in {scen['x_short']} = "
-                        f"{_neg(_fmt(abs(dy), ds['dec']))} ÷ {_xstr(dx)} ≈ {rs}.")
-    distractors = [
-        (f"{_sig(abs(dy))} {yu} over the whole interval".replace("  ", " "),
-         f"This is the total change in {col['short']}, not divided by the change in {scen['x_short']}."),
-        (opt(_sig(abs(rate) * 2)), "This is twice the rate; recheck the division."),
-        (opt(_sig(abs(rate) / 2)), "This is half the rate; recheck the division."),
-    ]
-    if abs(rate) > 0:
-        distractors.append((opt(_sig(dx / abs(dy))), "This divides the change in x by the change in y, "
-                                                     "the inverse of a rate."))
-    expl = (f"Rate = Δ{col['short']} ÷ Δ{scen['x_short']} = ({col['strs'][j]} − {col['strs'][i]}) ÷ "
+        return f"{_sig(abs(v))} {yu} {per}".replace("  ", " ")
+    right = opt(rate)
+    correct = (right, f"Correct. Change in {col['short']} ÷ change in {scen['x_short']} = "
+                      f"{_fmt(abs(dy), ds['dec'])} ÷ {_xstr(dx)} ≈ {rs}.")
+    wrong = []
+    if abs(dx - 1) > 1e-9:
+        wrong.append((opt(dy), f"This is the whole change in {col['short']}; it still has to be divided by the change "
+                               f"in {scen['x_short']}, {_xstr(dx)}."))
+        wrong.append((opt(dx / dy), f"This divides the change in {scen['x_short']} by the change in {col['short']}, "
+                                    "which is upside down."))
+    wrong.append((opt(vals[j] / xs[j]) if xs[j] and _doubling_ok(scen) else "", f"This divides the value at {xj} by {xj}. A rate compares two changes, "
+                                                         "not two single values."))
+    for p, q in ((i - 1, i), (j, j + 1)):
+        if 0 <= p and q < n:
+            wrong.append((opt((vals[q] - vals[p]) / (xs[q] - xs[p])),
+                          f"This is the rate between {_vu(ds['xstrs'][p], ds['xunit'])} and {_vu(ds['xstrs'][q], ds['xunit'])}."))
+    wrong += [(opt(rate / 2), f"This is half the rate; divide the change, {_fmt(abs(dy), ds['dec'])}, by {_xstr(dx)}."),
+              (opt(rate * 2), f"This is twice the rate; divide the change, {_fmt(abs(dy), ds['dec'])}, by {_xstr(dx)}.")]
+    # years and values that share no zero give a senseless "value over x"; near-equal rates are not offered
+    keep = [w for w in wrong if w[0] and _value(w[0]) and abs(_value(w[0]) - abs(rate)) > 0.08 * abs(rate)
+            and not (scen["x_short"] == "year" and "single values" in w[1])]
+    distractors = _spread(rng, right, keep)
+    if distractors is None:
+        return None
+    expl = (f"Rate = change in {col['short']} ÷ change in {scen['x_short']} = ({col['strs'][j]} − {col['strs'][i]}) ÷ "
             f"({ds['xstrs'][j]} − {ds['xstrs'][i]}) ≈ {'−' if dy < 0 else ''}{rs} {yu} {per}."
             .replace("  ", " ") + (" The minus sign means a decrease." if dy < 0 else ""))
     return _emit(rng, prompt, correct, distractors, subskill="trend_shape",
@@ -3433,7 +3921,7 @@ def tr_rate_of_change(rng, difficulty):
 @_retry
 def tr_peak_x(rng, difficulty):
     scen = _pick_scenario(rng, lambda s: s["shape"] == "peak")
-    ds = build(rng, scen, n=_n_rows(rng, difficulty))
+    ds = build(rng, scen, n=max(5, _n_rows(rng, difficulty)))
     if ds is None:
         return None
     col = ds["cols"][0]
@@ -3448,17 +3936,17 @@ def tr_peak_x(rng, difficulty):
         f"At which {scen['x_short']} in Table 1 did {col['desc']} reach its maximum before beginning "
         f"to decline?",
     ])
-    correct = (_vu(ds["xstrs"][k], xu),
+    right = _vu(ds["xstrs"][k], xu)
+    correct = (right,
                f"Correct. {_cap_first(col['desc'])} rises to {_vu(col['strs'][k], col['unit'])} here "
                f"and falls in the next row.")
-    distractors = [("The trend never reversed within the range tested",
-                    f"The values rise to {col['strs'][k]} and then fall, so the trend does reverse.")]
-    for j in sorted(range(len(vals)), key=lambda j: abs(j - k)):
-        if j != k and len(distractors) < 3:
-            side = "still rising" if j < k else "already falling"
-            distractors.append((_vu(ds["xstrs"][j], xu),
-                                f"At this {scen['x_short']} the values were {side}, not at the turning point."))
-    expl = (f"The values rise down the column until {_vu(ds['xstrs'][k], xu)} "
+    wrong = [(_vu(ds["xstrs"][j], xu), f"Here the value is {col['strs'][j]}, and it is still rising." if j < k else
+              f"Here the value is {col['strs'][j]}; it has already begun to fall.")
+             for j in sorted((j for j in range(len(vals)) if j != k), key=lambda j: abs(j - k))]
+    distractors = _spread(rng, right, wrong)
+    if distractors is None:
+        return None
+    expl = (f"The values rise down the column until {right} "
             f"({col['strs'][k]}) and fall after it, so that is where the trend reverses.")
     return _emit(rng, prompt, correct, distractors, subskill="trend_shape",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=TR_TAGS + ["peak"],
@@ -3467,7 +3955,7 @@ def tr_peak_x(rng, difficulty):
 
 @_retry
 def tr_percent_across_table(rng, difficulty):
-    scen = _pick_scenario(rng, lambda s: s["shape"] != "peak")
+    scen = _pick_scenario(rng, lambda s: s["shape"] != "peak" and _ratio_ok(s))
     ds = build(rng, scen, n=_n_rows(rng, difficulty))
     if ds is None:
         return None
@@ -3479,7 +3967,7 @@ def tr_percent_across_table(rng, difficulty):
     if vi <= 0:
         return None
     pct = round((vj - vi) / vi * 100)
-    if abs(pct) < 10:
+    if not 10 <= abs(pct) <= 900:
         return None
     x0, x1 = _vu(ds["xstrs"][0], ds["xunit"]), _vu(ds["xstrs"][-1], ds["xunit"])
     word = "increased" if pct > 0 else "decreased"
@@ -3489,21 +3977,15 @@ def tr_percent_across_table(rng, difficulty):
         f"According to Table 1, from the first row to the last, {col['desc']} {word} by about what "
         f"percent of its starting value?",
     ])
-    wrong_base = round(abs(vj - vi) / vj * 100) if vj > 0 else abs(pct) * 3
-    cands = {abs(pct) * 2: "This is double the actual percent change.",
-             wrong_base: f"This divides the change by the final value ({col['strs'][-1]}) instead of "
-                         f"the starting value ({col['strs'][0]}).",
-             round(abs(pct) / 2): "This is half the actual percent change."}
     # Every option is a percent: an absolute-change option ("0.50 V") is also a true
     # statement of how much the value fell, which made two answers defensible.
-    ratio = round(vj / vi * 100)
-    cands.setdefault(ratio, f"This is the final value as a percent of the starting value, not the "
-                            f"percent change.")
-    distractors = [(f"{v}%", why) for v, why in cands.items() if v != abs(pct) and v > 0]
-    correct = (f"{abs(pct)}%", f"Correct. |{col['strs'][-1]} − {col['strs'][0]}| ÷ {col['strs'][0]} × 100 "
-                               f"≈ {abs(pct)}%.")
-    expl = (f"Percent change = (last − first) ÷ first × 100 = ({col['strs'][-1]} − {col['strs'][0]}) ÷ "
-            f"{col['strs'][0]} × 100 ≈ {abs(pct)}% {word.replace('ed', 'e')}.")
+    right = f"{abs(pct)}%"
+    distractors = _spread(rng, right, [(f"{v}%", why) for v, why in _percent_wrong(ds, col, 0, len(col["vals"]) - 1, pct)])
+    if distractors is None:
+        return None
+    correct = (right, f"Correct. ({_minus(col, 0, -1)}) ÷ {col['strs'][0]} × 100 ≈ {abs(pct)}.")
+    expl = (f"Percent change = change ÷ first value × 100 = ({_minus(col, 0, -1)}) ÷ "
+            f"{col['strs'][0]} × 100 ≈ {abs(pct)}, {'an increase' if pct > 0 else 'a decrease'} of about {abs(pct)}%.")
     return _emit(rng, prompt, correct, distractors, subskill="trend_shape",
                  explanation=expl, qtype=QT_TABLE, est=75, tags=TR_TAGS + ["percent"],
                  stimulus=table_stimulus(ds),
@@ -3521,15 +4003,17 @@ def tr_compare_slopes(rng, difficulty):
     n = len(ds["xs"])
     i = rng.randrange(n - 1)
     j = min(n - 1, i + rng.choice([1, 2]))
-    da, db = abs(a["vals"][j] - a["vals"][i]), abs(b["vals"][j] - b["vals"][i])
-    if da == 0 or db == 0:
+    dec = ds["dec"]
+    da, db = (round(abs(c["vals"][j] - c["vals"][i]), dec) for c in (a, b))
+    if min(da, db) < 3 * 10 ** -dec:
         return None
     num, den = (a, b) if da > db else (b, a)
-    r = round(max(da, db) / min(da, db), 1)
+    top, low = max(da, db), min(da, db)
+    r = round(top / low, 1)
     if r < 1.3 or r > 15:
         return None
     def name(c):
-        return f"{c['desc']} for {c['label']}" if c["label"] else c["desc"]
+        return f"{c['desc']} {c['when']}" if c["label"] else c["desc"]
     xi, xj = _vu(ds["xstrs"][i], ds["xunit"]), _vu(ds["xstrs"][j], ds["xunit"])
     prompt = rng.choice([
         f"Between {xi} and {xj}, the rate of change of {name(num)} was approximately how many "
@@ -3537,16 +4021,28 @@ def tr_compare_slopes(rng, difficulty):
         f"According to Table 1, over the interval from {xi} to {xj}, {name(num)} changed about how "
         f"many times as fast as {name(den)}?",
     ])
-    correct = (f"{r:.1f}", f"Correct. Both rates share the same Δ{scen['x_short']}, so compare the "
-                           f"changes: {_fmt(max(da, db), ds['dec'])} ÷ {_fmt(min(da, db), ds['dec'])} ≈ {r:.1f}.")
-    inv = f"{min(da, db) / max(da, db):.{max(2, len(f'{r:.1f}') - 1)}f}"
-    distractors = [(inv, "This is the inverse ratio (slower rate divided by faster rate)."),
-                   (f"{round(r * 2, 1):.1f}", "This doubles the ratio; recheck the division."),
-                   (f"{_fmt(round(max(da, db) - min(da, db), ds['dec']), ds['dec'])}",
-                    "This is the difference between the two changes, not their ratio.")]
+    right = f"{r:.1f}"
+    correct = (right, f"Correct. Both changes happen over the same {scen['x_short']} interval, so compare the "
+                      f"changes: {_fmt(top, dec)} ÷ {_fmt(low, dec)} ≈ {right}.")
+    wrong = []
+    for k, at in ((j, xj), (i, xi)):
+        if num["vals"][k] > 0 and den["vals"][k] > 0:
+            wrong.append((num["vals"][k] / den["vals"][k], f"This divides the two values at {at}. A rate compares changes, not values."))
+    for p, q in ((i - 1, i), (j, j + 1)):
+        if 0 <= p and q < n and den["vals"][q] != den["vals"][p]:
+            wrong.append((abs(num["vals"][q] - num["vals"][p]) / abs(den["vals"][q] - den["vals"][p]),
+                          f"This compares the changes between {_vu(ds['xstrs'][p], ds['xunit'])} and {_vu(ds['xstrs'][q], ds['xunit'])}."))
+    wrong += [(low / top, "This is the ratio upside down, the slower change divided by the faster one."),
+              (top - low, "This is the difference between the two changes, not their ratio."),
+              (r + 1, "This is 1 too many: it adds the slower change to the faster one before dividing."),
+              (r - 1, "This is how much faster, as a multiple of the slower rate; the ratio itself is 1 more.")]
+    distractors = _spread(rng, right, [(f"{v:.1f}" if v >= 0.1 else f"{v:.2f}", why) for v, why in wrong
+                                       if 0.05 <= v < 1000 and abs(v - top / low) > 0.1 * r])
+    if distractors is None:
+        return None
     expl = (f"Over the same change in {scen['x_short']}, {name(num)} changed by "
-            f"{_fmt(max(da, db), ds['dec'])} and {name(den)} by {_fmt(min(da, db), ds['dec'])}; "
-            f"the ratio of the rates is about {r:.1f}.")
+            f"{_fmt(top, dec)} and {name(den)} by {_fmt(low, dec)}; "
+            f"the ratio of the rates is about {right}.")
     return _emit(rng, prompt, correct, distractors, subskill="series_crossing",
                  explanation=expl, qtype=QT_TABLE, est=80, tags=TR_TAGS + ["slopes"],
                  stimulus=table_stimulus(ds),
@@ -3564,38 +4060,49 @@ def tr_rate_compare_intervals(rng, difficulty):
     xs, vals, dec = ds["xs"], col["vals"], ds["dec"]
     n = len(xs)
     # two non-overlapping consecutive-row intervals
+    rates = [abs(vals[p + 1] - vals[p]) / (xs[p + 1] - xs[p]) for p in range(n - 1)]
     i, k = sorted(rng.sample(range(n - 1), 2))
-    if k == i + 0:
+    big, small = (i, k) if rates[i] > rates[k] else (k, i)
+    if abs(vals[small + 1] - vals[small]) < 3 * 10 ** -dec:
         return None
-    r1 = abs(vals[i + 1] - vals[i]) / (xs[i + 1] - xs[i])
-    r2 = abs(vals[k + 1] - vals[k]) / (xs[k + 1] - xs[k])
-    if r1 == 0 or r2 == 0:
-        return None
-    big, small = ((i, r1), (k, r2)) if r1 > r2 else ((k, r2), (i, r1))
-    ratio = round(big[1] / small[1], 1)
+    exact = rates[big] / rates[small]
+    ratio = round(exact, 1)
     if ratio < 1.5 or ratio > 20:
         return None
     xu = ds["xunit"]
     def iv(p):
         return f"{_vu(ds['xstrs'][p], xu)} to {_vu(ds['xstrs'][p + 1], xu)}"
+    def iv2(p):
+        return f"{_vu(ds['xstrs'][p], xu)} and {_vu(ds['xstrs'][p + 1], xu)}"
     prompt = rng.choice([
-        f"According to Table 1, the rate of change of {col['desc']} from {iv(big[0])} was "
-        f"approximately how many times its rate of change from {iv(small[0])}?",
+        f"According to Table 1, the rate of change of {col['desc']} from {iv(big)} was "
+        f"approximately how many times its rate of change from {iv(small)}?",
         f"Compare the two intervals in Table 1. {_cap_first(col['desc'])} changed about how many "
-        f"times as fast between {iv(big[0])} as between {iv(small[0])}?",
+        f"times as fast between {iv2(big)} as between {iv2(small)}?",
     ])
-    correct = (f"{ratio:.1f}", f"Correct. {_sig(big[1])} ÷ {_sig(small[1])} ≈ {ratio:.1f}.")
-    inv = f"{small[1] / big[1]:.{max(2, len(f'{ratio:.1f}') - 1)}f}"
-    distractors = [(inv, "This is the inverse ratio (slower interval over faster)."),
-                   (f"{round(ratio * 2, 1):.1f}", "This doubles the ratio; recheck the division."),
-                   (f"{_fmt(round(abs(vals[big[0] + 1] - vals[big[0]]), dec), dec)}",
-                    f"This is the change in {col['short']} over the faster interval, not a ratio of rates.")]
-    expl = (f"Rate over {iv(big[0])}: {_sig(big[1])} {col['unit']} {_per_unit(ds)}; over {iv(small[0])}: "
-            f"{_sig(small[1])}. Dividing gives about {ratio:.1f}.".replace("  ", " "))
+    right = f"{ratio:.1f}"
+    correct = (right, f"Correct. {_sig(rates[big])} ÷ {_sig(rates[small])} ≈ {right}.")
+    wrong = []
+    for p in sorted((p for p in range(n - 1) if p not in (big, small)), key=lambda p: abs(p - big)):
+        if rates[p] > 0:
+            wrong.append((rates[big] / rates[p], f"This compares the first interval with the one from {iv(p)}."))
+            wrong.append((rates[p] / rates[small], f"This uses the interval from {iv(p)} in place of the faster one."))
+    if vals[big] > 0 and vals[small] > 0 and vals[big + 1] > 0 and vals[small + 1] > 0:
+        ends = max(vals[big + 1], vals[small + 1]) / min(vals[big + 1], vals[small + 1])
+        wrong.append((ends, "This divides two values from the table, not two rates of change."))
+    wrong += [(1 / exact, "This is the ratio upside down, the slower interval over the faster one."),
+              (ratio - 1, "This is how much faster, as a multiple of the slower rate; the ratio itself is 1 more."),
+              (ratio * 2, "This is twice the ratio; divide the faster rate by the slower one.")]
+    distractors = _spread(rng, right, [(f"{v:.1f}" if v >= 0.1 else f"{v:.2f}", why) for v, why in wrong
+                                       if 0.05 <= v < 1000 and abs(v - exact) > 0.1 * ratio])
+    if distractors is None:
+        return None
+    expl = (f"Rate from {iv(big)}: {_sig(rates[big])} {col['unit']} {_per_unit(ds)}; from {iv(small)}: "
+            f"{_sig(rates[small])}. Dividing gives about {right}.".replace("  ", " "))
     return _emit(rng, prompt, correct, distractors, subskill="trend_shape",
                  explanation=expl, qtype=QT_TABLE, est=90, tags=TR_TAGS + ["rate", "intervals"],
                  stimulus=table_stimulus(ds),
-                 verify=_spec("ratecmp", a=ds["xstrs"][big[0]], b=ds["xstrs"][small[0]], col=1))
+                 verify=_spec("ratecmp", a=ds["xstrs"][big], b=ds["xstrs"][small], col=1))
 
 
 @_retry
@@ -3605,7 +4112,6 @@ def tr_extrapolate_crossing(rng, difficulty):
     if ds is None:
         return None
     a, b = ds["cols"]
-    n = len(ds["xs"])
     if not all(p > q for p, q in zip(a["vals"], b["vals"])):
         return None
     xs = ds["xs"]
@@ -3618,7 +4124,7 @@ def tr_extrapolate_crossing(rng, difficulty):
         k += 1
         if k > 12:
             return None
-    if k < 2:
+    if k < 2 or a["vals"][-1] + k * da < 0:
         return None
     xk = xs[-1] + k * step
     xu = ds["xunit"]
@@ -3626,24 +4132,28 @@ def tr_extrapolate_crossing(rng, difficulty):
         f"Suppose both trends in Table 1 continue at the same rates as between the last two rows. "
         f"{_cap_first(b['desc'])} would first exceed {a['desc']} in which {scen['x_short']}?",
         f"If the changes shown in the last two rows of Table 1 continue each {scen['x_short']}, "
-        f"{b['short']} will first be greater than {a['short']} in:",
+        f"the {b['short']} will first be greater than the {a['short']} in:",
     ])
-    correct = (_vu(_xstr(xk), xu),
-               f"Correct. Each step {a['name']} changes by {_neg(_fmt(da, ds['dec']))} and {b['name']} by "
-               f"{_neg(_fmt(db, ds['dec']))}; after {k} steps {b['name']} is ahead for the first time.")
-    distractors = [(f"{_cap_first(b['short'])} would never exceed {a['short']}",
-                    f"{b['name']} gains on {a['name']} every step, so it must eventually pass it.")]
-    for kk in (k - 1, k + 1, 2 * k, k + 2):
-        xx = xs[-1] + kk * step
-        if kk >= 1 and _xstr(xx) != _xstr(xk) and len(distractors) < 3:
-            va, vb = a["vals"][-1] + kk * da, b["vals"][-1] + kk * db
-            why = (f"After {kk} step{'s' if kk != 1 else ''}: {a['name']} ≈ {_fmt(va, ds['dec'])}, "
-                   f"{b['name']} ≈ {_fmt(vb, ds['dec'])}; " +
-                   ("the crossing has already happened." if kk > k else f"{b['name']} is still behind."))
-            distractors.append((_vu(_xstr(xx), xu), why))
-    expl = (f"Continue both columns: {a['name']} {a['strs'][-1]} → … (changing {_neg(_fmt(da, ds['dec']))} "
-            f"per step) and {b['name']} {b['strs'][-1]} → … (changing {_neg(_fmt(db, ds['dec']))} per step). "
-            f"{b['name']} first passes {a['name']} after {k} steps, in {_vu(_xstr(xk), xu)}.")
+    right = _vu(_xstr(xk), xu)
+    correct = (right,
+               f"Correct. Each year the {a['short']} changes by {_neg(_fmt(da, ds['dec']))} and the {b['short']} by "
+               f"{_neg(_fmt(db, ds['dec']))}; after {k} years the {b['short']} is ahead for the first time.")
+    wrong = []
+    for kk in sorted((kk for kk in range(0, k + 4) if kk != k), key=lambda kk: abs(kk - k)):
+        va, vb = a["vals"][-1] + kk * da, b["vals"][-1] + kk * db
+        if va < 0:
+            wrong.append((_vu(_xstr(xs[-1] + kk * step), xu), f"By then the {b['short']} would have been ahead since {right}."))
+            continue
+        wrong.append((_vu(_xstr(xs[-1] + kk * step), xu),
+                      f"In {_xstr(xs[-1] + kk * step)} the {a['short']} is {_fmt(va, ds['dec'])} and the {b['short']} {_fmt(vb, ds['dec'])}; " +
+                      (f"the {b['short']} was already ahead in {right}." if kk > k else f"the {b['short']} is still behind."
+                       if vb < va else "the two are equal, so neither is ahead.")))
+    distractors = _spread(rng, right, wrong)
+    if distractors is None:
+        return None
+    expl = (f"Continue both columns from the last row: the {a['short']} from {a['strs'][-1]}, changing by {_neg(_fmt(da, ds['dec']))} "
+            f"a year, and the {b['short']} from {b['strs'][-1]}, changing by {_neg(_fmt(db, ds['dec']))} a year. "
+            f"The {b['short']} first passes the {a['short']} after {k} years, in {right}.")
     return _emit(rng, prompt, correct, distractors, subskill="series_crossing",
                  explanation=expl, qtype=QT_TABLE, est=95, tags=TR_TAGS + ["crossing", "extrapolate"],
                  stimulus=table_stimulus(ds), verify=_spec("extrap_cross"))
@@ -3666,16 +4176,14 @@ def ed_dependent_unit(rng, difficulty):
         f"In Experiment 1, {ser['desc']} was recorded in which of the following units?",
         f"According to the description of Experiment 1, the dependent variable was measured in:",
     ])
-    correct = (yu, f"Correct. The column for {ser['name']} is labeled in {yu}.")
-    distractors = [(xu, f"{xu} is the unit of {scen['x_desc']}, the independent variable.")]
+    correct = (yu, f"Correct. The column for {_lower_first(ser['name'])} is labeled in {yu}.")
+    distractors = [("degrees" if xu == "°" else xu, f"This is the unit of {scen['x_desc']}, the independent variable.")]
     pool = [u for u in _UNIT_POOL if u not in (xu, yu)]
     rng.shuffle(pool)
-    longest = max(pool, key=len)
-    pool.remove(longest)
-    for u in (longest, pool[0]):
-        distractors.append((u, f"{u} does not appear anywhere in the experiment's results."))
-    expl = (f"The results list {ser['desc']} with the unit {yu}; {xu} belongs to {scen['x_short']}, "
-            f"the variable the experimenters set.")
+    for u in pool[:2]:
+        distractors.append((u, f"No column of the results is labeled in {u}."))
+    expl = (f"The results list {ser['desc']} with the unit {yu}. The other unit, {xu}, belongs to {scen['x_short']}, "
+            f"the independent variable.")
     return _emit(rng, prompt, correct, distractors, subskill="identify_variables",
                  explanation=expl, qtype=QT_TABLE, est=40, tags=ED_TAGS + ["units"],
                  stimulus=experiment_table(ds), verify=_spec("unit", col=1))
@@ -3687,29 +4195,37 @@ def ed_control_trial(rng, difficulty):
     if ds is None or ds["xs"][0] != 0:
         return None
     scen = ds["scen"]
-    ser = scen["series"][0]
-    xu = ds["xunit"]
-    prompt = rng.choice([
-        "Which trial in Experiment 1 served as the control?",
-        "In Experiment 1, which of the following trials was the control trial?",
-        f"To judge the effect of {scen['x_desc']}, the experimenters compared each trial with a "
-        f"control. Which trial was the control?",
-    ])
-    correct = (f"The trial at {_vu('0', xu)}, which received none of the treatment being tested",
-               "Correct. The trial with none of the treatment shows the baseline that every other "
-               "trial is compared against.")
-    distractors = [
-        (f"The trial at the greatest {scen['x_short']}, {_vu(ds['xstrs'][-1], xu)}, which received "
-         f"the most treatment",
-         "The largest dose is a test condition, not the baseline."),
-        (f"The trial that produced the greatest {ser['short']}",
-         "A control is defined by its treatment (none), not by the size of its result."),
-        (f"The trial at {_vu(ds['xstrs'][len(ds['xs']) // 2], xu)}, in the middle of the tested "
-         f"range of {scen['x_short']}",
-         "A middle value still applies the treatment; it is not a baseline."),
-    ]
-    expl = (f"A control receives none of the treatment: here, the trial with {scen['x_short']} of "
-            f"{_vu('0', xu)}.")
+    y, xs, xu = scen["series"][0]["desc"], scen["x_short"], ds["xunit"]
+    zero = _vu("0", xu)
+    others = [_vu(x, xu) for x in ds["xstrs"][1:]]
+    # The option once written "the trial that produced the greatest colony count" was the control
+    # itself wherever the treatment lowers the result, so trials are named by their treatment only.
+    if rng.random() < 0.5:
+        prompt = rng.choice([
+            "Which trial in Experiment 1 served as the control?",
+            f"To judge the effect of {scen['x_desc']}, the experimenters compared each trial with a "
+            f"control. Which trial was the control?",
+        ])
+        top = others[-1]
+        picks = [top] + rng.sample(others[:-1], 2)
+        correct = (f"The trial at {zero}", "Correct. It got none of the treatment, so it shows the baseline that every other "
+                                           "trial is compared with.")
+        distractors = [(f"The trial at {t}", "The largest amount is still an amount of the treatment, not its absence." if t == top else
+                        f"This trial got {t} of the treatment; a control gets none.") for t in picks]
+    else:
+        prompt = rng.choice([
+            f"If the trial at {zero} had been left out of Experiment 1, the experimenters would not have known:",
+            f"The trial at {zero} was the control of Experiment 1. Without it, the results would not have shown:",
+        ])
+        a, b = others[0], others[-1]
+        correct = (f"what {y} is when none of the treatment is given",
+                   f"Correct. Only the trial at {zero} got none of the treatment; the others show its effect only by comparison.")
+        distractors = [
+            (f"how much {y} differs between {a} and {b}", f"The trials at {a} and {b} show that without the control."),
+            (f"which of the trials got the largest amount of the treatment", f"That trial, at {b}, was set by the experimenters."),
+            (f"whether {y} changes from one amount of the treatment to another", f"The {len(others)} other trials show that by themselves."),
+        ]
+    expl = (f"A control gets none of the treatment: here, the trial with {'an' if xs[0] in 'aeiou' else 'a'} {xs} of {zero}.")
     return _emit(rng, prompt, correct, distractors, subskill="control_purpose",
                  explanation=expl, qtype=QT_TABLE, est=45, tags=ED_TAGS + ["control"],
                  stimulus=experiment_table(ds), verify=_spec("control_zero"))
@@ -3721,110 +4237,154 @@ def ed_why_range(rng, difficulty):
     if ds is None:
         return None
     scen = ds["scen"]
-    ser = scen["series"][0]
+    y, xs = scen["series"][0]["desc"], scen["x_short"]
     n = len(ds["xs"])
+    x0, x1 = _vu(ds["xstrs"][0], ds["xunit"]), _vu(ds["xstrs"][-1], ds["xunit"])
     prompt = rng.choice([
-        f"The experimenters tested {n} different values of {scen['x_desc']} rather than just two. "
+        f"The results of Experiment 1 cover {n} values of {scen['x_desc']}, not just {x0} and {x1}. "
         f"The most likely reason was to:",
-        f"Why did the experimenters most likely measure {ser['desc']} at {n} values of "
-        f"{scen['x_short']} spread across a range, instead of at only the lowest and highest values?",
+        f"Why did the experimenters most likely measure {y} at {n} values of "
+        f"{xs}, instead of only at {x0} and {x1}?",
     ])
-    correct = (f"Show how {ser['desc']} changes across the whole range, not just at its two ends",
-               "Correct. Two points can only show a difference; several points show the shape of "
-               "the relationship.")
-    distractors = [
-        (f"Keep {ser['desc']} the same from one trial to the next so that the trials could be compared",
-         "The dependent variable is measured, not held constant; it is expected to change."),
-        (f"Remove the need to hold {scen['controlled'][0]} constant during the trials",
-         "Testing more values does not replace controlling other variables."),
-        (f"Make each individual measurement of {ser['desc']} more precise than it would otherwise be",
-         "The precision of a single measurement depends on the instrument and repetition, not on "
-         "how many values of the independent variable are tested."),
+    correct = (rng.choice([
+        f"Show the pattern in {y} across the range",
+        f"Learn whether {y} changes direction along the way",
+        f"See how {y} changes on the way from {x0} to {x1}"]),
+        "Correct. Two points can show only a difference; several points show the shape of "
+        "the relationship.")
+    held = rng.choice(scen["controlled"])
+    pool = [
+        (f"Keep {y} about the same from one trial to the next",
+         f"{_cap_first(y)} is measured, not held constant; it is expected to change."),
+        (f"Make up for differences in {held} among the trials",
+         "More values do not make up for a variable that was not controlled."),
+        (f"Make each measurement of {y} more precise",
+         f"The precision of one measurement depends on the instrument, not on how many values of {xs} are used."),
+        (f"Find out how {held} {_v(held, 'affects')} {y}",
+         f"{_cap_first(held)} had to stay the same; its effect cannot show."),
+        (f"Allow the trials at {x0} and {x1} to be left out",
+         "The two ends are part of the pattern; there is no reason to drop them."),
     ]
-    expl = (f"Measuring at several values of {scen['x_short']} lets the experimenters see the "
+    wrong = _by_length(rng, correct[0], pool)
+    if wrong is None:
+        return None
+    expl = (f"Measuring at several values of {xs} lets the experimenters see the "
             f"pattern of the relationship, not just whether the two ends differ.")
-    return _emit(rng, prompt, correct, distractors, subskill="design_change",
+    return _emit(rng, prompt, correct, wrong, subskill="design_change",
                  explanation=expl, qtype=QT_PASSAGE, est=60, tags=ED_TAGS + ["design"],
                  stimulus=experiment_passage(ds))
 
 
 @_retry
 def ed_reliability(rng, difficulty):
-    ds = _ed_dataset(rng, difficulty)
+    ds = _ed_dataset(rng, difficulty, pred=lambda s: not s["seen"])
     if ds is None:
         return None
     scen = ds["scen"]
-    ser = scen["series"][0]
-    counts = ser["unit"] in ("colonies", "nymphs", "%", "")
+    y, xs = scen["series"][0]["desc"], scen["x_short"]
     prompt = rng.choice([
         "Which of the following changes to Experiment 1 would most improve the reliability of its results?",
-        f"If the experimenters wanted their measurements of {ser['desc']} to be more reliable, they "
+        f"If the experimenters wanted their measurements of {y} to be more reliable, they "
         f"should most likely:",
     ])
-    if counts:
-        correct = (f"Count several more samples at each {scen['x_short']} and average the counts",
-                   "Correct. A larger sample reduces the effect of chance variation among individual samples.")
-    else:
-        correct = (f"Repeat each trial several more times at each {scen['x_short']} and average the results",
-                   "Correct. Averaging more repeated trials reduces the effect of random error.")
-    distractors = [
-        (f"Test fewer values of {scen['x_short']} so that each individual trial can be done more quickly",
-         "Fewer values give less information and do nothing to reduce random error."),
-        (f"Allow {scen['controlled'][0]} to vary freely from one trial to the next",
-         "Letting a controlled variable vary adds a confounding factor and makes results less reliable."),
-        (f"Record {ser['desc']} to fewer decimal places to simplify the table",
-         "Rounding discards information; it cannot make the results more trustworthy."),
+    held = rng.choice(scen["controlled"])
+    more = rng.choice(["twice", "three times"])
+    reps = "more" if scen.get("rep") else "several"
+    correct = (rng.choice([
+        f"Carry out {reps} trials at each {xs} and average the results",
+        f"Average the results of {reps} trials at each {xs}, with {held} the same in all of them",
+        f"Repeat the whole experiment and average the two results for each {xs}"]),
+        "Correct. Averaging repeated trials reduces the effect of random error.")
+    pool = [
+        (f"Use {more} as many values of {xs} and make one quick measurement at each",
+         "More values show the pattern in more detail, but each result still rests on one measurement."),
+        (f"Let {held} differ from one trial to the next",
+         "Letting a controlled variable change adds a second possible cause, so the results are less reliable."),
+        (f"Record {y} to one more decimal place than the instrument shows",
+         "Digits the instrument does not show carry no information."),
+        (f"Test only the lowest and the highest {xs} and leave out those between",
+         "This gives less information, and each result still rests on as few measurements as before."),
+        (f"Change the {xs} and {held} together to save time",
+         f"No one could tell whether the {xs} or {held} caused a change."),
     ]
-    expl = ("Reliability improves when random variation is averaged out by more repetitions or "
-            "larger samples, while everything else is held constant.")
-    return _emit(rng, prompt, correct, distractors, subskill="design_change",
+    wrong = _by_length(rng, correct[0], pool)
+    if wrong is None:
+        return None
+    expl = ("Reliability improves when random variation is averaged out by repeating the measurements, "
+            "while everything else is held constant.")
+    return _emit(rng, prompt, correct, wrong, subskill="design_change",
                  explanation=expl, qtype=QT_PASSAGE, est=60, tags=ED_TAGS + ["reliability"],
                  stimulus=experiment_passage(ds))
 
 
 @_retry
 def ed_procedure_flaw(rng, difficulty):
-    ds = _ed_dataset(rng, difficulty)
+    ds = _ed_dataset(rng, difficulty, pred=lambda s: s["loose"])
     if ds is None:
         return None
     scen = ds["scen"]
     ser = scen["series"][0]
-    k = rng.randrange(len(scen["controlled"]))
-    ctrl = scen["controlled"][k]
+    # Only a condition that the method does not already fix: "the same car", then "the car was different".
+    ctrl = scen["controlled"][rng.choice(scen["loose"])]
     stim = experiment_passage(ds)
     flaw = rng.choice([
-        f" Because of limited equipment, {ctrl} was different for each trial.",
-        f" The experimenters did not keep {ctrl} the same from one trial to the next.",
+        f" Because of limited equipment, {ctrl} {_v(ctrl, 'was')} not the same in every trial.",
+        f" The experimenters noted that {ctrl} differed from one trial to the next.",
+        f" The experimenters made no attempt to keep {ctrl} the same from one trial to the next.",
     ])
-    text = stim["text"]
-    head, results = text.split("\nResults", 1)
+    head, results = stim["text"].split("\nResults", 1)
     stim["text"] = head + flaw + "\nResults" + results
     prompt = rng.choice([
         "Which of the following is the most serious flaw in the procedure of Experiment 1?",
         "The design of Experiment 1 has a weakness. Which statement best describes it?",
     ])
-    correct = (f"{_cap_first(ctrl)} " + rng.choice([
-                   "was not kept the same in every trial",
-                   f"changed between trials, confounding the effect of {scen['x_desc']}"]),
-               "Correct. A second factor that changes along with the independent variable "
-               "confounds the results.")
-    distractors = [
-        (f"{_cap_first(scen['x_desc'])} was " + rng.choice([
-            "changed from trial to trial",
-            "deliberately changed from trial to trial instead of being held constant throughout"]),
-         "Changing the independent variable is the point of the experiment, not a flaw."),
-        (f"{_cap_first(ser['desc'])} was measured in every trial" + rng.choice([
-            "", " rather than only in the final trial of the series"]),
-         "The dependent variable must be measured in every trial."),
-        (f"Only one value of {scen['x_desc']} was tested" + rng.choice([
-            "", ", so no trend could possibly be identified"]),
-         f"The results list {len(ds['xs'])} different values of {scen['x_short']}."),
+    held = rng.choice([c for c in scen["controlled"] if c != ctrl])
+    x, y, n = scen["x_desc"], ser["desc"], len(ds["xs"])
+    correct = (rng.choice([
+        f"{_cap_first(ctrl)} changed from trial to trial",
+        f"{_cap_first(ctrl)} {_v(ctrl, 'was')} not kept the same"]),
+        "Correct. When a second factor changes along with the independent variable, "
+        "the results cannot show which of the two caused them.")
+    pool = [
+        (f"{_cap_first(x)} changed from trial to trial",
+         "This is the independent variable; comparing its values is the point of the experiment."),
+        (f"{_cap_first(y)} was measured in all {n} trials", "The dependent variable has to be measured in every trial."),
+        (f"{_cap_first(held)} {_v(held, 'was')} kept the same in all {n} trials",
+         "Keeping other conditions the same is a strength of the design, not a flaw."),
+        (f"{_cap_first(y)} was not kept the same",
+         "The dependent variable is expected to change; that is what the experiment looks for."),
     ]
+    wrong = _by_length(rng, correct[0], pool)
+    if wrong is None:
+        return None
     expl = (f"Good design changes only {scen['x_short']}. Because {ctrl} also changed, any difference in "
             f"{ser['short']} could be due to either factor.")
-    return _emit(rng, prompt, correct, distractors, subskill="design_change",
+    return _emit(rng, prompt, correct, wrong, subskill="design_change",
                  explanation=expl, qtype=QT_PASSAGE, est=80, tags=ED_TAGS + ["flaw"],
                  stimulus=stim)
+
+
+def _supported(ds):
+    """True statements about one table in several forms, some with a "not": (text, note)."""
+    scen, col = ds["scen"], ds["cols"][0]
+    vals, strs, yu, dec = col["vals"], col["strs"], col["unit"], ds["dec"]
+    y, n = _cap_first(col["desc"]), len(vals)
+    at = [_at(ds, x) for x in ds["xstrs"]]
+    out = [(t[0], t[2], _statement_kind(t[0])) for t in _statements(ds, 0) if t[1]]
+    top, low = strs[vals.index(max(vals))], strs[vals.index(min(vals))]
+    out.append((f"{y} was never more than {_vu(top, yu)} in the trials that were run.", f"{_vu(top, yu)} is the greatest result listed.", "never"))
+    if min(vals) > 0:
+        out.append((f"{y} did not fall below {_vu(low, yu)} in any of the trials.", f"{_vu(low, yu)} is the least result listed.", "never"))
+    for a in range(n):
+        for b in range(n):
+            if vals[a] < vals[b] <= 2 * vals[a] - 2 * 10 ** -dec and _ratio_ok(scen):
+                out.append((f"{y} {at[b]} was not twice as great as {at[a]}.",
+                            f"Twice {strs[a]} is {_fmt(2 * vals[a], dec)}, and the value {at[b]} is {strs[b]}.", "not twice"))
+    steps = [round(q - p, dec) for p, q in zip(vals, vals[1:])]
+    if max(map(abs, steps)) - min(map(abs, steps)) > 2 * 10 ** -dec:
+        out.append((f"{y} did not change by the same amount between each two neighboring values of {scen['x_short']}.",
+                    f"The changes are {', '.join(_neg(_fmt(d, dec)) for d in steps)}.", "not equal"))
+    return out
 
 
 @_retry
@@ -3834,40 +4394,40 @@ def ed_unsupported_conclusion(rng, difficulty):
         return None
     scen = ds["scen"]
     col = ds["cols"][0]
-    trues = [c for c in _statements(ds, 0) if c[1] and len(c[0]) >= 56]
-    rng.shuffle(trues)
-    seen, supported = set(), []
-    for t in trues:
-        if t[0] not in seen:
-            supported.append(t)
-            seen.add(t[0])
-        if len(supported) == 3:
-            break
-    if len(supported) < 3:
-        return None
+    # Three statements the table bears out, each of another form.
+    pool = _supported(ds)
+    kinds = sorted({k for _, _, k in pool})
+    y, x, xs = col["desc"], scen["x_desc"], scen["x_short"]
     xmax = _vu(ds["xstrs"][-1], ds["xunit"])
-    shape = col["shape"]
-    ctrl = rng.choice(scen["controlled"])
+    held = rng.choice(scen["controlled"])
+    # A conclusion the trials cannot bear out. "Not" is no clue: the statements above have it as
+    # often (in v3.20 the right answer was the only option with one in three questions of four).
+    fixed = f"{_cap_first(held)} {_v(held, 'was')} not varied, so the experiment gives no evidence about its effect."
     options = [
-        (f"{_cap_first(col['desc'])} would keep {'increasing' if shape == 'inc' else 'decreasing' if shape == 'dec' else 'rising and falling'} "
-         f"beyond {xmax}.",
-         f"No trials were run beyond {xmax}, so the results cannot show what happens there."),
-        (f"{_cap_first(ctrl)} has no effect on {col['desc']}.",
-         f"{_cap_first(ctrl)} was held constant, so the experiment provides no evidence about its effect."),
+        (f"{_cap_first(held)} {_v(held, 'affects')} {y} less than {x} does.", fixed),
+        (f"{_cap_first(held)} {_v(held, 'does')} not affect {y}.", fixed),
+        (f"{y[0].upper() + y[1:]} would have been different if {held} had been changed.", fixed),
     ]
-    if scen.get("cond"):
-        options.append((f"{_cap_first(scen['cond']['var'])} does not affect {col['desc']}.",
-                        f"{_cap_first(scen['cond']['var'])} was not varied in Experiment 1, so nothing "
-                        f"can be concluded about it."))
-    unsupported = rng.choice(options)
+    if col["shape"] in ("inc", "dec"):
+        way = "increase" if col["shape"] == "inc" else "decrease"
+        options.append((f"{_cap_first(y)} would {way} without limit at values of {xs} beyond {xmax}.",
+                        f"No trials were run beyond {xmax}, so the results cannot show what happens there."))
+    if scen.get("cond") and scen["cond"]["var"] not in scen["controlled"]:
+        var = scen["cond"]["var"]
+        options.append((f"{_cap_first(var)} has as much effect on {y} as {x} has.",
+                        f"{_cap_first(var)} was not varied in Experiment 1, so nothing can be concluded about it."))
+    text, why = rng.choice(options)
     prompt = rng.choice([
         "Which of the following conclusions is NOT supported by the results of Experiment 1?",
         "Based on Experiment 1 alone, which of the following statements goes beyond what the data can support?",
     ])
-    correct = (unsupported[0], "Correct. " + unsupported[1])
-    distractors = [(t[0], "This statement is directly supported by the listed results.") for t in supported]
-    expl = (f"Three of the statements can be checked against the table and hold. \"{unsupported[0]}\" "
-            f"cannot: {unsupported[1][0].lower() + unsupported[1][1:]}")
+    correct = (text, "Correct. " + why)
+    distractors = _by_length(rng, text, [(t, f"The results support this. {note}") for t, note, _ in
+                                         [rng.choice([p for p in pool if p[2] == k]) for k in kinds]])
+    if distractors is None:
+        return None
+    expl = (f"Three of the statements can be checked against the table and hold. \"{text}\" "
+            f"cannot: {why[0].lower() + why[1:]}")
     return _emit(rng, prompt, correct, distractors, subskill="hypothesis_support",
                  explanation=expl, qtype=QT_TABLE, est=85, tags=ED_TAGS + ["conclusion"],
                  stimulus=experiment_table(ds), verify=_spec("unsupported"))
