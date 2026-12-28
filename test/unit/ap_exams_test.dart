@@ -34,6 +34,10 @@ const _apExams = [
   'aplit',
 ];
 
+/// The courses whose exam has five answer choices (FIVE_CHOICES in
+/// tools/content_gen/ap_exams.py); the others have four.
+const _fiveChoices = {'aphug', 'apmacro', 'apmicro'};
+
 void main() {
   group('AP score scale', () {
     const scoring = ExamScoring(ScoringSpec(scale: ScoreScale.ap5));
@@ -91,13 +95,15 @@ void main() {
         expect(plan.adaptive.enabled, isFalse);
       });
 
-      test('every lesson has four-choice questions and a mini-lesson', () {
+      test('every lesson has questions with all their choices, and a '
+          'mini-lesson', () {
+        final choices = _fiveChoices.contains(id) ? 5 : 4;
         for (final lesson in bundle.lessons) {
           final qs = bundle.questionsFor(lesson);
           expect(qs.length, greaterThanOrEqualTo(8), reason: lesson.id);
           expect(lesson.teachingCard.screens.length, greaterThanOrEqualTo(2));
           for (final q in qs) {
-            expect(q.choices, hasLength(4), reason: q.id);
+            expect(q.choices, hasLength(choices), reason: q.id);
             expect(q.correct, isNotNull, reason: q.id);
           }
         }

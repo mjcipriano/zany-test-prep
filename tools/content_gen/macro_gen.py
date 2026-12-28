@@ -191,7 +191,7 @@ def ec_advantage(rng, d, tags=("basics",)):
             return nq(rng, setup + "Which statement about comparative advantage is correct?", none,
                       [(say(a, b), "The opportunity cost of each good is the same for both producers."),
                        (say(b, a), "The opportunity cost of each good is the same for both producers."),
-                       (both(a)[0], f"{a} can make more of both, which is an absolute advantage. Its opportunity costs are no lower."), both(b)],
+                       (both(a)[0], f"{a} can make more of both, which is an absolute advantage. {a}'s opportunity costs are no lower."), both(b)],
                       sub="comparative_advantage", tags=tags,
                       why=f"{cost}. The costs are equal, so neither gives up less, and no trade would leave both better off.")
         low, high = (a, b) if ca < cb else (b, a)            # low: comparative advantage in good 2

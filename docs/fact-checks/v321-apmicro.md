@@ -57,12 +57,22 @@ curve and calculating a Gini coefficient (6.5). None of these is asked.
 | With clear rights and cheap bargaining the outcome is efficient whoever holds the right; many parties make bargaining costly | Coase theorem | agrees |
 | A worker in the 22% bracket | Income tax in the United States: 22% is one of the federal rates | holds |
 
+Each of the other terms in the review log names the page that was opened for it: for most of them the first paragraph of
+the Wikipedia article was compared with our definition on 28 December 2026.
+
 ## Not confirmed on a page
 
 - "The price of insulin rises by half, and patients buy almost the same amount" is an illustration, not a finding.
-- That under a quota with free licenses the holders receive what a tariff would raise is standard theory. The description
-  says only that quotas change price and surplus.
+- Four statements rest on the summary of a web search; no page was opened. (1) and (2) A regulated monopoly's "socially
+  optimal price" is P = MC and its "fair-return price" is P = ATC. (3) The world price is the price of a good in the
+  international market. (4) The holders of free import licenses receive what an equal tariff would raise.
 - Compensating differential and economic rent are taught here but are not in the course description. They are harmless.
+
+## Fifth answer choices for the concept questions
+
+Each of the 128 terms has a fourth wrong definition and a fourth near miss of its own (`wrong_more_mic.py`), so no
+option of a Micro concept question is the right answer to another one. They were written from the reviewer's own
+knowledge of how each term is misread; no source exists for a wrong answer.
 
 ## Faults found in this round
 
