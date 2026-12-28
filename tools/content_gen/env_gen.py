@@ -634,7 +634,7 @@ for _skill, _screen in {
                 ["On a graph of temperature against altitude, the inversion is the stretch where temperature rises with height.",
                  "Pollutants released at the ground are trapped below the inversion layer."]),
     "env_pollution": ("Biomagnification",
-                      "A toxin that is stored in fat and not broken down becomes more concentrated at each step up a food chain.",
+                      "A toxin that the body stores and cannot break down (DDT in fat, methylmercury in muscle) becomes more concentrated at each step up a food chain.",
                       ["The factor at one step is the higher concentration divided by the lower one.",
                        "Factors multiply along the chain: steps of 10, 5 and 20 make 1,000 in all.",
                        "If every step multiplies by the same factor, a middle level is the bottom value times that factor, "

@@ -97,6 +97,9 @@ _ROLE = {1: "Producer", 2: "Primary consumer", 3: "Secondary consumer", 4: "Tert
 _ROLES = {1: "producers", 2: "primary consumers", 3: "secondary consumers", 4: "tertiary consumers", 5: "quaternary consumers"}
 
 
+_ONE = {"pondweed", "kelp", "phytoplankton", "zooplankton", "mesquite", "herring", "abalone"}      # names that take "is"
+
+
 def _web(rng):
     place, caption, rows, flows = rng.choice(_WEBS)
     flows = [tuple(f.strip().split(">")) for f in flows.split(",")]
@@ -111,7 +114,11 @@ def _web(rng):
         return levels[o]
     for o in orgs:
         level(o)
-    return place, F.food_web(rows, flows, caption=caption), orgs, prey, eaters, levels
+    fig = F.food_web(rows, flows, caption=caption)
+    for o in orgs:
+        if o not in _ONE:
+            fig["alt"] = fig["alt"].replace(f"{o} is eaten by", f"{o} are eaten by")
+    return place, fig, orgs, prey, eaters, levels
 
 
 def _chain(o, prey):
