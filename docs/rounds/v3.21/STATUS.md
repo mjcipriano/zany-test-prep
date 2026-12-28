@@ -89,4 +89,4 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/actsci` | ACT Science | working: 86 reviews logged, 26 topics listed |
 | `v321/acteng` | ACT English and Reading | working: 47 reviews logged, 66 topics listed |
 | `v321/blind-eng` | blind reader: Language, PSAT pairs | finished and merged |
-| `v321/blind-lit` | blind reader: Literature | finished and merged |
+| `v321/blind-lit` | blind reader: Literature | working |
