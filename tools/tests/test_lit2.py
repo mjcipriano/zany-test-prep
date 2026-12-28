@@ -28,6 +28,11 @@ def _flat(s):
     return " ".join(s.replace(" / ", " ").split()).lower()
 
 
+def _options(wrong):
+    """The wrong options of a question without their notes."""
+    return [w for w, _ in wrong]
+
+
 def _author(stim):
     return re.match(r"[^,(]+", stim["title"].split(" · ", 1)[1]).group(0).strip()
 
@@ -85,20 +90,20 @@ class SetTests(unittest.TestCase):
     def test_sets_are_complete(self):
         for tier, kind, stim, questions in SETS:
             self.assertEqual(len(questions), 12, stim["title"])
-            self.assertEqual(collections.Counter(q[0] for q in questions), {k: 4 for k in lit_reading2.KEYS[kind]})
+            self.assertEqual(collections.Counter(q[0][:2] for q in questions), {k: 4 for k in lit_reading2.KEYS[kind]})
             self.assertEqual(len({q[1] for q in questions}), 12, stim["title"])
             for _, prompt, right, wrong, why in questions:
                 self.assertEqual(len(wrong), 3, prompt)
-                self.assertEqual(len({right, *wrong}), 4, prompt)
+                self.assertEqual(len({right, *_options(wrong)}), 4, prompt)
                 self.assertTrue(why.strip(), prompt)
 
     def test_every_quotation_occurs_in_its_text(self):
         # stricter than the first list's test: every quoted string, of any length, in the prompt,
-        # the explanation and all four choices; " / " marks a line break in a poem
+        # the explanation, all four choices and their notes; " / " marks a line break in a poem
         for _, _, stim, questions in SETS:
             body = _flat(stim["text"])
             for _, prompt, right, wrong, why in questions:
-                for field in (prompt, right, why, *wrong):
+                for field in (prompt, right, why, *(part for pair in wrong for part in pair)):
                     for quoted in re.findall(r"“([^”]*)”", field):
                         part = _flat(quoted)
                         self.assertTrue(part in body or part.rstrip(",.;:!?") in body, f"{stim['title']}: {quoted}")
@@ -126,20 +131,20 @@ class SetTests(unittest.TestCase):
 
     def test_length_does_not_point_to_the_answer(self):
         questions = [q for _, _, _, qs in SETS for q in qs]
-        longest = sum(len(q[2]) > max(map(len, q[3])) for q in questions) / len(questions)
-        shortest = sum(len(q[2]) < min(map(len, q[3])) for q in questions) / len(questions)
+        longest = sum(len(q[2]) > max(map(len, _options(q[3]))) for q in questions) / len(questions)
+        shortest = sum(len(q[2]) < min(map(len, _options(q[3]))) for q in questions) / len(questions)
         self.assertLess(longest, 0.30)
         self.assertLess(shortest, 0.30)
         for _, _, stim, qs in SETS:       # and no single set leans on it
-            self.assertLessEqual(sum(len(q[2]) > max(map(len, q[3])) for q in qs), 4, stim["title"])
-            self.assertLessEqual(sum(len(q[2]) < min(map(len, q[3])) for q in qs), 4, stim["title"])
+            self.assertLessEqual(sum(len(q[2]) > max(map(len, _options(q[3]))) for q in qs), 4, stim["title"])
+            self.assertLessEqual(sum(len(q[2]) < min(map(len, _options(q[3]))) for q in qs), 4, stim["title"])
 
     def test_no_choice_is_another_question_s_right_answer(self):
         rights = collections.Counter(q[2] for _, _, _, qs in list(lit_reading.SETS) + list(SETS) for q in qs)
         for _, _, stim, qs in SETS:
             for _, prompt, right, wrong, _ in qs:
                 self.assertEqual(rights[right], 1, right)
-                for w in wrong:
+                for w in _options(wrong):
                     self.assertFalse(w in rights, f"{stim['title']}: {w}")
 
 
@@ -179,7 +184,7 @@ class CourseTests(unittest.TestCase):
         self.assertEqual(len(names), 12 * len(lit_gen.SETS))
         for n, (_, kind, _, questions) in enumerate(lit_reading.SETS, 1):
             for k, q in enumerate(questions, 1):
-                self.assertIn(f"lt_{kind[:2]}{n}_{q[0]}{k}", names)
+                self.assertIn(f"lt_{kind[:2]}{n}_{q[0][:2]}{k}", names)
 
 
 if __name__ == "__main__":

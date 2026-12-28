@@ -209,10 +209,10 @@ def approval(rng, d):
     stim = F.stimulus(F.line_graph("Approval of a president over two years", "Quarter in office", "Approve (%)", (1, 8, 1), (20, 80, 10), [("Approval", list(zip(q, vals)))]))
     steps = [b - a for a, b in zip(vals, vals[1:])]
     if d == "easy":
-        if vals.count(min(vals)) > 1:
+        if sorted(vals)[1] - min(vals) < 2:                   # one point apart cannot be read off the graph
             raise Degenerate
         lo = vals.index(min(vals)) + 1
-        if lo == 8 and rng.random() < 0.8:                    # approval drifts down; do not let the end always be the answer
+        if lo == 8 and rng.random() < 0.93:                    # approval drifts down; do not let the end always be the answer
             raise Degenerate
         return _gov(rng, "In which quarter was approval lowest?", f"Quarter {lo}", [(f"Quarter {i}", f"Approval was about {vals[i - 1]}% then, above {min(vals)}%.") for i in q if i != lo], f"The lowest point of the line, about {min(vals)}%, is at quarter {lo}.", stim)
     if d == "medium":
@@ -226,7 +226,7 @@ def approval(rng, d):
               ("Approval was below 50% in at least one quarter", min(vals) < 50), ("Approval never rose from one quarter to the next", max(steps) <= 0), ("Approval was at its highest in quarter 1", vals[0] == max(vals)), ("Approval rose in every quarter after the first", all(s > 0 for s in steps))]
     true = [c for c, t in claims if t]
     false = [c for c, t in claims if not t]
-    if not true or net == 0 or min(vals) == 50:
+    if not true or abs(net) < 3 or abs(min(vals) - 50) < 3 or abs(max(vals[1:]) - vals[0]) < 2:   # too close to read
         raise Degenerate
     right = rng.choice(true)
     return _gov(rng, "Which statement does the graph support?", right, [(c, "Check this against the line, point by point.") for c in rng.sample(false, 3)], f"Approval ran {', '.join(map(str, vals))}.", stim)
@@ -269,9 +269,12 @@ def grants(rng, d):
     up = rng.random() < 0.5
     c = sorted(rng.sample([30, 40, 50, 60, 70, 80], 3), reverse=up)
     b = sorted(rng.sample([10, 20, 30, 40, 50, 60], 3), reverse=not up)
+    if d == "medium":                     # any of the three years can be the extreme one
+        order = rng.sample(range(3), 3)
+        c, b = [c[i] for i in order], [b[i] for i in order]
     stim = F.stimulus(F.bar_chart("Federal grants to a state ($ millions)", "", "$ millions", yrs, [("Categorical", c), ("Block", b)], y=(0, 100, 20), show_values=True))
     if d == "easy":
-        i = rng.randrange(3)
+        i = rng.choice([i for i in range(3) if c[i] != b[i]])
         return _gov(rng, f"How much did the state receive in all in {yrs[i]}?", f"${c[i] + b[i]} million", [(f"${c[i]} million", "Add the block grants."), (f"${b[i]} million", "Add the categorical grants."), (f"${abs(c[i] - b[i])} million", "Add the two kinds; do not subtract."), (f"${c[(i + 1) % 3] + b[(i + 1) % 3]} million", "That is another year.")], f"{c[i]} + {b[i]} = {c[i] + b[i]}.", stim)
     share = [y / (x + y) for x, y in zip(c, b)]
     if d == "medium":

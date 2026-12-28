@@ -139,8 +139,9 @@ SCREENS = {
                         ["Test the boundary: at 18, is the condition > 18 or ≥ 18?", "Test lists of negative numbers when a program starts from 0.", "A test shows an error only if the program's answer differs from the right one."]),
     "csp_tracing": ("Conditions that mean the same", "Two conditions are the same if they agree for every combination of true and false.",
                     ["NOT(a AND b) is the same as (NOT a) OR (NOT b).", "NOT(a OR b) is the same as (NOT a) AND (NOT b).", "NOT(n > 5) is the same as n ≤ 5."]),
-    "csp_algorithms": ("Steps at the same time", "Independent steps can run at the same time on several processors.",
-                       ["One processor: add up the steps.", "Two processors: the time is the longer of the two loads.", "A step that must come first cannot be shared; it is added to the rest."]),
+    "csp_internet": ("Steps at the same time", "Independent steps can run at the same time on several processors.",
+                     ["One processor: add up the steps.", "Two processors: the time is the longer of the two loads.", "A step that must come first cannot be shared; it is added to the rest.",
+                      "Speedup: the time on one processor ÷ the time when the work is shared."]),
 }
 
 

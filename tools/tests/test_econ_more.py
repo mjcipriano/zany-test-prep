@@ -20,8 +20,11 @@ TIERS = helpers.DIFFICULTIES
 
 
 def draws(fn, tier, n, seed):
-    util.set_option_count(4)
-    return helpers.sample_family(fn, tier, n, seed=seed)
+    util.set_option_count(5)                                  # AP Microeconomics has five answer choices
+    try:
+        return helpers.sample_family(fn, tier, n, seed=seed)
+    finally:
+        util.set_option_count(4)
 
 
 def right(body):
@@ -91,8 +94,6 @@ class PayoffTests(unittest.TestCase):
         cells, (fa, fb), acts = self.game(body)
         p = body["prompt"]
         low = list(acts)                                   # a choice is named in the prompt as the table names it
-        a_dominant = any(all(cells[i][j][0] > cells[1 - i][j][0] for j in (0, 1)) for i in (0, 1))
-        b_dominant = any(all(cells[i][j][1] > cells[i][1 - j][1] for i in (0, 1)) for j in (0, 1))
         nash = [(i, j) for i in (0, 1) for j in (0, 1)
                 if cells[i][j][0] > cells[1 - i][j][0] and cells[i][j][1] > cells[i][1 - j][1]]
         if tier == "easy":
@@ -100,10 +101,14 @@ class PayoffTests(unittest.TestCase):
             i, j, k = low.index(m.group(1)), low.index(m.group(2)), (fa, fb).index(m.group(3))
             return self.only(body, lambda t: dollars(t) == cells[i][j][k] * 1000)
         if tier == "medium":
-            want = {(True, True): "Both firms", (True, False): f"Only {fa}", (False, True): f"Only {fb}", (False, False): "Neither firm"}
-            return self.only(body, lambda t: t == want[(a_dominant, b_dominant)])
-        self.assertEqual(len(nash), 1, "one Nash equilibrium")
+            best_a = next((acts[i] for i in (0, 1) if all(cells[i][j][0] > cells[1 - i][j][0] for j in (0, 1))), "none")
+            best_b = next((acts[j] for j in (0, 1) if all(cells[i][j][1] > cells[i][1 - j][1] for i in (0, 1))), "none")
+            return self.only(body, lambda t: t == f"{fa}: {best_a}; {fb}: {best_b}")
+        self.assertIn(len(nash), (1, 2), "a Nash equilibrium")
         i, j = nash[0]
+        if len(nash) == 2:
+            self.assertIn("Which outcome", p)
+            return self.only(body, lambda t: t.startswith("Two outcomes: the firms make " + ("the same choice" if i == j else "different choices")))
         if "Which outcome" in p:
             return self.only(body, lambda t: t == f"{fa}: {low[i]}; {fb}: {low[j]}")
         most = max(sum(cells[x][y]) for x in (0, 1) for y in (0, 1))
@@ -114,14 +119,41 @@ class PayoffTests(unittest.TestCase):
             answers = set()
             for body in draws(econ_graphs.mg_payoff, tier, 300, seed=7):
                 self.assertEqual(body["stimulus"]["type"], "table")
-                self.assertEqual(len({c["text"] for c in body["choices"]}), 4)
+                self.assertEqual(len({c["text"] for c in body["choices"]}), 5)
                 self.check(body, tier)
                 answers.add(right(body))
             self.assertGreaterEqual(len(answers), 4, tier)
 
     def test_every_answer_about_dominant_strategies_comes_up(self):
-        seen = {right(b).split()[0] for b in draws(econ_graphs.mg_payoff, "medium", 300, seed=3)}
-        self.assertEqual(seen, {"Both", "Only", "Neither"})
+        seen = {tuple(part.endswith(": none") for part in right(b).split("; ")) for b in draws(econ_graphs.mg_payoff, "medium", 300, seed=3)}
+        self.assertEqual(seen, {(True, True), (True, False), (False, True), (False, False)})
+
+    def test_a_game_with_two_equilibria_comes_up(self):
+        rows = [right(b) for b in draws(econ_graphs.mg_payoff, "hard", 300, seed=3) if "Which outcome" in b["prompt"]]
+        self.assertTrue(0.08 < sum(r.startswith("Two outcomes") for r in rows) / len(rows) < 0.45)
+
+
+class FiveChoiceTests(unittest.TestCase):
+    """Every computed family of the course with five choices: five different ones, each wrong one with
+    a note of its own kind, and none of the notes that say only "work it out again"."""
+
+    def families(self):
+        found = {}
+        for by_tier in micro_gen.FAMILIES.values():
+            for fns in by_tier.values():
+                for fn in fns:
+                    if fn.__module__.endswith(("micro_gen", "econ_graphs")) and registry.family_name(fn) != "mg_ppc":   # shared, tested with Macroeconomics
+                        found[registry.family_name(fn)] = fn
+        return found
+
+    def test_five_different_options_and_notes(self):
+        for name, fn in self.families().items():
+            for tier in TIERS:
+                for body in draws(fn, tier, 60, seed=17):
+                    self.assertEqual(len({c["text"] for c in body["choices"]}), 5, (name, tier, body["prompt"]))
+                    notes = [c.get("rationale") or (body.get("distractor_rationales") or {}).get(c["id"]) for c in body["choices"]]
+                    self.assertTrue(all(notes), (name, body["prompt"]))
+                    self.assertNotIn("Recheck the arithmetic step by step.", notes, (name, tier, body["prompt"]))
 
 
 class RegistrationTests(unittest.TestCase):

@@ -26,7 +26,8 @@ from fractions import Fraction
 
 from . import figures as F
 from .ap_core import Degenerate, retrying
-from .physics_figures import ask, mixed, n_  # noqa: F401  (mixed is used by env_gen)
+from .env_data import _n as _w, explain
+from .physics_figures import ask as _ask_figure, mixed, n_  # noqa: F401  (mixed is used by env_gen)
 
 FIGURE_FAMILIES = []
 
@@ -48,6 +49,11 @@ def family(kind):
         FIGURE_FAMILIES.append(run)
         return run
     return deco
+
+
+def ask(*args, check=None, **kw):
+    body = _ask_figure(*args, **kw)
+    return explain(body, check) if check else body
 
 
 def _q(name) -> str:
@@ -91,6 +97,9 @@ _ROLE = {1: "Producer", 2: "Primary consumer", 3: "Secondary consumer", 4: "Tert
 _ROLES = {1: "producers", 2: "primary consumers", 3: "secondary consumers", 4: "tertiary consumers", 5: "quaternary consumers"}
 
 
+_ONE = {"pondweed", "kelp", "phytoplankton", "zooplankton", "mesquite", "herring", "abalone"}      # names that take "is"
+
+
 def _web(rng):
     place, caption, rows, flows = rng.choice(_WEBS)
     flows = [tuple(f.strip().split(">")) for f in flows.split(",")]
@@ -105,7 +114,11 @@ def _web(rng):
         return levels[o]
     for o in orgs:
         level(o)
-    return place, F.food_web(rows, flows, caption=caption), orgs, prey, eaters, levels
+    fig = F.food_web(rows, flows, caption=caption)
+    for o in orgs:
+        if o not in _ONE:
+            fig["alt"] = fig["alt"].replace(f"{o} is eaten by", f"{o} are eaten by")
+    return place, fig, orgs, prey, eaters, levels
 
 
 def _chain(o, prey):
@@ -127,22 +140,21 @@ def ef_food_web(rng, d):
         if form == "producer":
             right = rng.choice([o for o in orgs if not prey[o]])
             return ask(rng, fig, f"{intro} Which of these organisms is a producer?", right.capitalize(),
-                       [(o.capitalize(), f"Arrows lead into {_q(o)}, so it eats something; a producer makes its own food.")
+                       [(o.capitalize(), f"Arrows lead into {_q(o)}, so this animal eats something. A producer makes its own food.")
                         for o in orgs if prey[o]], sub="energy_flow", tags=tags + ["producers"],
-                       why=f"No arrow leads into {_q(right)}: nothing in the web is eaten by it, so it makes its own food by "
-                           f"photosynthesis.")
+                       why=f"No arrow leads into {_q(right)}: it eats nothing in the web. It makes its own food by photosynthesis.")
         if form == "eats":
             x = rng.choice([o for o in orgs if eaters[o]])
             right = rng.choice(eaters[x])
             return ask(rng, fig, f"{intro} According to the food web, which of these eats {_q(x)}?", right.capitalize(),
-                       [(o.capitalize(), f"The arrow between them runs from {_q(o)} to {_q(x)}: {_q(x)} eats {_q(o)}." if o in prey[x]
+                       [(o.capitalize(), f"The arrow between them runs from {_q(o)} to {_q(x)}: {_q(x)} eat {_q(o)}, not the other way around." if o in prey[x]
                          else f"No arrow runs from {_q(x)} to {_q(o)}.") for o in orgs if o != x and o not in eaters[x]],
                        sub="energy_flow", tags=tags + ["reading"],
                        why=f"An arrow runs from {_q(x)} to {_q(right)}, and arrows point from what is eaten to what eats it.")
         x = rng.choice([o for o in orgs if prey[o]])
         right = rng.choice(prey[x])
         return ask(rng, fig, f"{intro} According to the food web, which of these is eaten by {_q(x)}?", right.capitalize(),
-                   [(o.capitalize(), f"The arrow between them runs from {_q(x)} to {_q(o)}: {_q(o)} eats {_q(x)}." if o in eaters[x]
+                   [(o.capitalize(), f"The arrow between them runs from {_q(x)} to {_q(o)}: {_q(o)} eat {_q(x)}, not the other way around." if o in eaters[x]
                      else f"No arrow runs from {_q(o)} to {_q(x)}.") for o in orgs if o != x and o not in prey[x]],
                    sub="energy_flow", tags=tags + ["reading"],
                    why=f"An arrow runs from {_q(right)} to {_q(x)}, and arrows point from what is eaten to what eats it.")
@@ -185,8 +197,8 @@ def ef_food_web(rng, d):
         safe = [o for o in orgs if o != x and x not in _chain(o, prey)]
         return ask(rng, fig, f"{intro} Suppose that nearly all of the {_q(x)} die off. Which population is most likely to fall "
                              f"first as a direct result?", right.capitalize(),
-                   [(o.capitalize(), f"{x.capitalize()} eat {_q(o)}, so with fewer of them it would more likely grow." if o in prey[x]
-                     else f"Nothing that {_q(o)} eats depends on {_q(x)}.") for o in safe],
+                   [(o.capitalize(), f"{x.capitalize()} eat {_q(o)}, so with fewer {x} this population would more likely grow." if o in prey[x]
+                     else f"Follow the arrows into {_q(o)}: none of its food depends on {_q(x)}.") for o in safe],
                    sub="energy_flow", tags=tags + ["disturbance"], est=100,
                    why=f"In this web {_q(right)} eat only {_q(x)}, so they lose their whole food supply at once.")
     x = rng.choice([o for o in orgs if len(levels[o]) == 1 and 2 <= max(levels[o]) <= 4])
@@ -202,7 +214,8 @@ def ef_food_web(rng, d):
                 (kj(got * 100), "Count the steps from the producers again."), (kj(got // 100), "Count the steps from the producers again.")],
                sub="energy_flow", tags=tags + ["ten_percent"], est=100,
                why=f"{x.capitalize()} are {_ROLES[k]}, {k - 1} step{'s' if k > 2 else ''} above the producers. Keeping "
-                   f"about 10% at each step leaves {kj(got)}.")
+                   f"about 10% at each step leaves {kj(got)}.",
+               check=lambda v: f"{_w(v)} kJ would be {_w(100 * v / e, 4)}% of the producers' energy. {k - 1} step{'s' if k > 2 else ''} of 10% leave{'' if k > 2 else 's'} {_w(100 / 10 ** (k - 1), 2)}%.")
 
 
 # --------------------------------------------------------------------------- pyramids of energy
@@ -232,7 +245,9 @@ def ef_energy_pyramid(rng, d):
                     (kj(v / 2), "Each level differs from the next by a factor of ten, not two."),
                     (kj(v * 9), "Ninety percent is what is lost at a step, not what is stored."), (kj(v * 100), "That is two levels down.")],
                    sub="energy_flow", tags=tags + ["ten_percent"],
-                   why=f"Each level stores about 10% of the level below it and ten times the level above it: {kj(v)}.")
+                   why=f"Each level stores about 10% of the level below it and ten times the level above it: {kj(v)}.",
+                   check=lambda w: (f"The level below stores {kj(vals[hide + 1])}, and 10% of that is {kj(v)}, not {_w(w)} kJ." if hide < 3 else
+                                    f"The level above stores {kj(vals[2])}, and ten times that is {kj(v)}, not {_w(w)} kJ."))
     for _ in range(200):
         base = rng.choice([10000, 20000, 40000, 50000, 80000])
         effs = [rng.choice([5, 8, 10, 12, 15, 20]) for _ in range(3)]
@@ -257,7 +272,8 @@ def ef_energy_pyramid(rng, d):
                   (Fraction(e, 10), "Divide the upper level's energy by the lower level's, then multiply by 100."), (e * 2, "Divide the upper level's energy by the lower level's.")]
         return ask(rng, fig, f"{intro} What percent of the energy stored by the {names[i]} is passed on to the {names[i + 1]}?", pc(e),
                    [(pc(v), note) for v, note in wrong if 0 < v < 100], sub="productivity", tags=tags + ["efficiency"],
-                   why=f"{kj(vals[i + 1])} ÷ {kj(vals[i])} × 100 = {e}%.")
+                   why=f"{kj(vals[i + 1])} ÷ {kj(vals[i])} × 100 = {e}%.",
+                   check=lambda v: f"{_w(v)}% of {kj(vals[i])} is {_w(float(vals[i]) * v / 100, 1)} kJ. The {names[i + 1]} store {kj(vals[i + 1])}.")
     k = rng.choice([2, 3])
     share = Fraction(100 * vals[k], vals[0])
     if (share * 1000).denominator != 1:
@@ -267,7 +283,8 @@ def ef_energy_pyramid(rng, d):
              (share / 10, "Divide by the producers' energy and multiply by 100."), (Fraction(sum(effs[:k]), k), "Averaging the steps does not give the share that survives all of them.")]
     return ask(rng, fig, f"{intro} What percent of the energy stored by the producers reaches the {names[k]}?", pc(share),
                [(pc(v), note) for v, note in wrong if v != share and v < 100], sub="productivity", tags=tags + ["efficiency"], est=100,
-               why=f"{kj(vals[k])} ÷ {kj(vals[0])} × 100 = {n_(share)}%.")
+               why=f"{kj(vals[k])} ÷ {kj(vals[0])} × 100 = {n_(share)}%.",
+               check=lambda v: f"{_w(v, 3)}% of {kj(vals[0])} is {_w(float(vals[0]) * v / 100, 1)} kJ. The {names[k]} store {kj(vals[k])}.")
 
 
 # --------------------------------------------------------------------------- the water, carbon and nitrogen cycles
@@ -312,7 +329,7 @@ def _cycle_fig(name, labels):
 
 @family("diagram")
 def ef_cycle(rng, d):
-    """A matter cycle: find a named process among lettered arrows; name an unlabelled arrow; match a case to its arrow."""
+    """A matter cycle: find a named process among lettered arrows; name an unlabeled arrow; match a case to its arrow."""
     tags = ["matter_cycles"]
     if d == "medium":
         name = rng.choice(["water", "carbon", "nitrogen", "nitrogen"])
@@ -327,7 +344,7 @@ def ef_cycle(rng, d):
         else:
             labels = {x[2]: "X", shown[2]: shown[2]}
         fig = _cycle_fig(name, labels)
-        return ask(rng, fig, f"The diagram shows the {name} cycle with most of its arrows unlabelled. Which process does the arrow "
+        return ask(rng, fig, f"The diagram shows the {name} cycle with most of its arrows unlabeled. Which process does the arrow "
                              f"marked X represent?", x[2].capitalize(),
                    [(f[2].capitalize(), f"{f[2].capitalize()} moves {name} from “{f[0].lower()}” to "
                                         f"“{f[1].lower()}”, another arrow of the diagram.") for f in hidden],
@@ -512,7 +529,8 @@ def ef_survivorship(rng, d):
                   (f"{10000 * at // 100:,}", "The vertical scale is not evenly spaced: each grid line is ten times the one below.")]
         return ask(rng, fig, f"{intro} For the population of curve {letter}, about how many individuals are still alive at {at}% of "
                              f"the longest life span?", show(y), wrong, sub="survivorship", tags=tags + ["reading"],
-                   why=f"At {at}% on the horizontal axis, curve {letter} is at the grid line for {show(y)}.")
+                   why=f"At {at}% on the horizontal axis, curve {letter} is at the grid line for {show(y)}.",
+                   check=lambda v: f"At {at}% of the life span, curve {letter} crosses the grid line for {show(y)}, not a point for {_w(v)}.")
     wrong = [(_DEATHS[k], f"That describes a type {k} curve.") for k in _DEATHS if k != kind] + [_DEATH_TRAP]
     return ask(rng, fig, f"{intro} Which statement describes how deaths are spread over the life span in the population of curve "
                          f"{letter}?", _DEATHS[kind], wrong, sub="survivorship", tags=tags + ["death_rate"], est=100,
@@ -574,7 +592,8 @@ def ef_transition(rng, d):
         wrong = [(gap, "That is the increase per 1,000 people. Divide by 10 for a percent."), (Fraction(b[i], 10), "Subtract the death rate from the birth rate first."),
                  (Fraction(b[i] + dth[i], 10), "Subtract the death rate; do not add it."), (Fraction(dth[i], 10), "That uses the death rate alone."),
                  (r * 2, "Natural increase is births minus deaths, per 1,000, divided by 10."), (r / 2, "Natural increase is births minus deaths, per 1,000, divided by 10."),
-                 (Fraction(gap, 100), "Per 1,000 to percent is a division by 10, not by 100.")]
+                 (Fraction(gap, 100), "Per 1,000 to percent is a division by 10, not by 100."),
+                 (Fraction(gap, 1000), f"{n_(Fraction(gap, 1000))} is the rate as a decimal. Multiply by 100 for a percent.")]
         return ask(rng, fig, f"{intro} What is the country's rate of natural increase at the {_WHEN[i]}?", pc(r),
                    [(pc(v), note) for v, note in wrong if v > 0], sub="demographic_transition", tags=tags + ["natural_increase"],
                    why=f"At the {_WHEN[i]} the birth rate is {b[i]} and the death rate {dth[i]} per 1,000: an increase of {gap} per "
@@ -592,7 +611,8 @@ def ef_transition(rng, d):
                          f"take to double? Use the rule of 70.", yr(years), [(yr(v), note) for v, note in wrong if v != years and (v * 2).denominator == 1],
                sub="demographic_transition", tags=tags + ["doubling_time"], est=110,
                why=f"At the {_WHEN[i]} the birth rate is {b[i]} and the death rate {dth[i]} per 1,000, so the population grows by "
-                   f"{n_(Fraction(gap, 10))}% a year. 70 ÷ {n_(Fraction(gap, 10))} = {n_(years)} years.")
+                   f"{n_(Fraction(gap, 10))}% a year. 70 ÷ {n_(Fraction(gap, 10))} = {n_(years)} years.",
+               check=lambda v: f"Doubling in {_w(v, 1)} years goes with growth of about {_w(70 / v, 1)}% a year. Here it is {n_(Fraction(gap, 10))}%.")
 
 
 # --------------------------------------------------------------------------- a temperature inversion
@@ -618,7 +638,7 @@ def ef_inversion(rng, d):
                   alt=("Temperature by altitude: " + ", ".join(f"{t}°C at {z:,} m" for t, z in pts) + ", joined by straight lines. "
                        f"Horizontal axis: temperature, {lo} to {hi}°C. Vertical axis: altitude, 0 to 1,000 m."))
     tags = ["thermal_inversion"]
-    intro = f"The graph shows the air temperature at different altitudes above {city} one winter morning."
+    intro = f"The graph shows the air temperature at different altitudes above {city} one calm, clear morning."
     deg = lambda v: f"{n_(v)}°C"
     if d == "easy":
         spots = {0: t0, base: t1, top: t2, 1000: t3}
@@ -629,7 +649,7 @@ def ef_inversion(rng, d):
         z = rng.choice(sorted(spots))
         v = spots[z]
         wrong = [(u, "Find the altitude on the vertical axis, read across to the line, then down to the temperature.")
-                 for u in sorted(set(spots.values()) | {v - 1, v + 1, v + 2, v - 2}) if u != v]
+                 for u in sorted(set(spots.values()) | {v + k for k in (-3, -2, -1, 1, 2, 3)}) if u != v]
         return ask(rng, fig, f"{intro} What is the air temperature at an altitude of {z:,} m?", deg(v),
                    [(deg(u), note) for u, note in wrong], sub="thermal_inversion", tags=tags + ["reading"],
                    why=f"At {z:,} m on the vertical axis, the line is at {deg(v)}.")
@@ -650,11 +670,13 @@ def ef_inversion(rng, d):
     if rng.random() < 0.5:
         wrong = [(t0 - t1, "That is how much the air cools below the inversion."), (t2 - t3, "That is how much the air cools above the inversion."),
                  (abs(t0 - t2), "Compare the top of the inversion with its base, not with the ground."), (rise + 1, "Read both ends of the warming stretch of the line."),
-                 (rise - 1, "Read both ends of the warming stretch of the line."), (rise * 2, "Read both ends of the warming stretch of the line.")]
+                 (rise - 1, "Read both ends of the warming stretch of the line."), (rise + 2, "Read both ends of the warming stretch of the line."),
+                 (rise + 3, "Read both ends of the warming stretch of the line.")]
         return ask(rng, fig, f"{intro} In the inversion layer the air grows warmer with height. How much warmer is the air at the top "
                              f"of the inversion layer than at its base?", deg(rise), [(deg(v), note) for v, note in wrong if v > 0],
                    sub="thermal_inversion", tags=tags + ["measuring"], est=100,
-                   why=f"The inversion runs from {base:,} m ({deg(t1)}) to {top:,} m ({deg(t2)}): {deg(t2)} − {deg(t1)} = {deg(rise)}.")
+                   why=f"The inversion runs from {base:,} m ({deg(t1)}) to {top:,} m ({deg(t2)}): {deg(t2)} − {deg(t1)} = {deg(rise)}.",
+                   check=lambda v: f"The base is at {deg(t1)}. A rise of {_w(v)}°C would bring the top to {_w(t1 + v)}°C, and the line reaches {deg(t2)}.")
     rate = Fraction(rise * 100, top - base)
     if (rate * 2).denominator != 1 or rate == 1:
         raise Degenerate("an untidy rate, or the rate at which the air cools elsewhere")
@@ -669,7 +691,8 @@ def ef_inversion(rng, d):
                [(per(v), note) for v, note in wrong if v != rate and (v * 100).denominator == 1], sub="thermal_inversion",
                tags=tags + ["measuring"], est=110,
                why=f"The temperature rises {deg(rise)} between {base:,} m and {top:,} m, a layer {top - base} m thick: "
-                   f"{rise} ÷ {(top - base) // 100} = {n_(rate)}°C per 100 m.")
+                   f"{rise} ÷ {(top - base) // 100} = {n_(rate)}°C per 100 m.",
+               check=lambda v: f"At {_w(v)}°C for each 100 m, a layer {top - base} m thick would warm by {_w(v * (top - base) / 100)}°C. It warms by {rise}°C.")
 
 
 # --------------------------------------------------------------------------- biomagnification
@@ -680,6 +703,9 @@ _CHAINS = [("DDT", "a lake", ["Ospreys", "Trout", "Minnows", "Zooplankton"]),
            ("PCBs", "a large lake", ["Herring gulls", "Lake trout", "Smelt", "Zooplankton"]),
            ("DDT", "an estuary", ["Cormorants", "Needlefish", "Silversides", "Zooplankton"]),
            ("methylmercury", "a reservoir", ["Bald eagles", "Bass", "Shiners", "Zooplankton"])]
+# Why each stays in the body: DDT and PCBs dissolve in fat; methylmercury binds to protein, most of it in muscle.
+_KEPT = {"DDT": "DDT dissolves in body fat and is hardly broken down", "PCBs": "PCBs dissolve in body fat and are hardly broken down",
+         "methylmercury": "Methylmercury binds to protein in muscle and leaves the body very slowly"}
 
 
 @family("diagram")
@@ -728,12 +754,15 @@ def ef_biomagnification(rng, d):
                   (fs[i] * 2, "Divide the higher concentration by the lower one.")]
         return ask(rng, fig, f"{intro} How many times as concentrated is the {toxin} in {up[i + 1].lower()} as in {up[i].lower()}?",
                    times(fs[i]), [(times(v), note) for v, note in wrong if v != fs[i]], sub="toxics", tags=tags + ["one_step"],
-                   why=f"{ppm(vals[i + 1])} ÷ {ppm(vals[i])} = {fs[i]}.")
+                   why=f"{ppm(vals[i + 1])} ÷ {ppm(vals[i])} = {fs[i]}.",
+                   check=lambda v: f"{_w(v)} × {ppm(vals[i])} = {_w(v * float(vals[i]), 4)} ppm. The pyramid shows {ppm(vals[i + 1])}.")
     total = fs[0] * fs[1] * fs[2]
     wrong = [(sum(fs), "The factors of the three steps multiply; they do not add."), (fs[2], f"That is the last step alone, from {up[2].lower()} to {up[3].lower()}."),
              (fs[0] * fs[1], f"That is the factor from {up[0].lower()} to {up[2].lower()}."), (fs[1] * fs[2], f"That is the factor from {up[1].lower()} to {up[3].lower()}."),
-             (total * 10, "Divide the top concentration by the bottom one."), (Fraction(total, 10), "Divide the top concentration by the bottom one.")]
+             (total * fs[0], f"That counts the step from {up[0].lower()} to {up[1].lower()} twice."),
+             (total * fs[1], f"That counts the step from {up[1].lower()} to {up[2].lower()} twice."), (total * fs[2], f"That counts the step from {up[2].lower()} to {up[3].lower()} twice."),
+             (Fraction(total, 10), "Divide the top concentration by the bottom one.")]
     return ask(rng, fig, f"{intro} How many times as concentrated is the {toxin} in {up[3].lower()} as in {up[0].lower()}?",
                times(total), [(times(v), note) for v, note in wrong if v != total], sub="toxics", tags=tags + ["whole_chain"],
-               why=f"{ppm(vals[3])} ÷ {ppm(vals[0])} = {n_(total)}. The toxin is stored in fat and passed on, so each consumer "
+               why=f"{ppm(vals[3])} ÷ {ppm(vals[0])} = {n_(total)}. {_KEPT[toxin]}, so each consumer "
                    f"carries what was in everything it ate.")

@@ -648,6 +648,14 @@ def csp_procedures(n, body):
 
 
 def csp_algorithms(n, _):
+    size, grown = n
+    looks = lambda k: next(b for b in itertools.count(1) if 2 ** b > k)      # halve until nothing is left
+    a, b = looks(size), looks(grown)
+    times = grown // size
+    return {1: [size], 2: [a - 1, 2 ** (a - 1), size, 2 ** a, a], 3: [times, grown], 4: [a, b - a, b], "check": [b, 2 ** b, grown, b - 1, 2 ** (b - 1)]}
+
+
+def csp_two_processors(n, _):
     first, *rest = n
     best = min(max(sum(x for x, side in zip(rest, sides) if side), sum(x for x, side in zip(rest, sides) if not side))
                for sides in itertools.product((0, 1), repeat=len(rest)))
@@ -725,7 +733,7 @@ SOLVE = {
     "mic_imperfect": {1: mic_imperfect, 2: mic_monopolist}, "mic_factors": {1: mic_factors}, "mic_failure": {1: mic_failure}, "mic_policy": {1: mic_policy},
     "csp_development": {1: csp_development}, "csp_binary": {1: csp_binary}, "csp_data": {1: csp_data}, "csp_programming": {1: csp_programming},
     "csp_tracing": {1: csp_tracing}, "csp_control": {1: csp_control}, "csp_lists": {1: csp_lists}, "csp_procedures": {1: csp_procedures},
-    "csp_algorithms": {1: csp_algorithms}, "csp_robot": {1: csp_robot}, "csp_internet": {1: csp_internet}, "csp_impact": {1: csp_impact},
+    "csp_algorithms": {1: csp_algorithms}, "csp_robot": {1: csp_robot}, "csp_internet": {1: csp_internet, 2: csp_two_processors}, "csp_impact": {1: csp_impact},
     "csp_safety": {1: None}, "csp_reading": {1: csp_reading},
 }
 
