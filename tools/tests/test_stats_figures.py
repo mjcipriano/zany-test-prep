@@ -180,9 +180,11 @@ class RegistrationTests(unittest.TestCase):
         for file in sorted(path.rglob("*.json")):
             data = json.loads(file.read_text(encoding="utf-8"))
             for q in (data if isinstance(data, list) else data.get("questions", [data])):
+                if "by-topic" in q.get("tags", ()):          # the topic modules are dealt apart and draw their own graphs
+                    continue
                 row = by_skill.setdefault(q["skill"], [0, 0])
                 row[0] += 1
-                row[1] += any(t == f"fig:{name}" for t in q.get("tags", ()) for name in FAMILIES)      # the topic modules draw their own graphs
+                row[1] += (q.get("stimulus") or {}).get("type") == "figure"
         with_figures = {k: v for k, v in by_skill.items() if v[1]}
         self.assertEqual(len(with_figures), 6)
         for skill, (n, figs) in with_figures.items():
