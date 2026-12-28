@@ -18,7 +18,7 @@ from fractions import Fraction
 
 from . import util
 from .ap_core import Degenerate, retrying, sub, sup
-from .math_gen import NAMES, _dispatch, _lin, _m, _pm, _poly_str, _pyth_triple, _radical_value
+from .math_gen import NAMES, _dispatch, _lin, _m, _pm, _poly_str, _pyth_triple, _radical_value, _table
 from .util import (bracket as _br, count as _count, joined as _joined, mc, num_str, ordinal as _ordinal,
                    pad_numeric_distractors, plugged as _plugged, shifted as _sh, shuffle_with_correct, term as _t)
 
@@ -2864,6 +2864,512 @@ def cx_quadratic(rng, d):
         (pair(2 * p, qi), f"The real part has to be divided by 2 as well."),
         (pair(p, f"{q * q}i") if q > 1 else None, f"The square of x {_pm(-p)} is −{q * q}, so take the square root of {q * q}.")],
         f"Complete the square: (x {_pm(-p)})² = {p * p} − {c} = −{q * q}. So x {_pm(-p)} = ±{qi}, and {pair(p, qi)}.", sub=sub_, tags=tags, est=105, qtype="multi_step_math")
+
+
+# --------------------------------------------------------------------------- #
+# Topics of ACT's own list that no other module asks. They are dealt to the ACT only
+# (topics_act.py), not through FAMILIES.
+# --------------------------------------------------------------------------- #
+def _square_free(n):
+    return all(n % (k * k) for k in range(2, math.isqrt(n) + 1))
+
+
+@retrying
+def rn_irrational(rng, d):
+    """Rational and irrational numbers: tell them apart (easy), find one between two integers (medium), what
+    sums and products can be (hard)."""
+    tags, sub_ = ["number", "irrational"], "rational_irrational"
+    root = lambda n: f"√{n}"
+    if d == "easy":
+        k, j = rng.randint(4, 13), rng.randint(2, 9)
+        p, q = rng.choice([(1, 3), (2, 3), (5, 6), (7, 9), (4, 11), (22, 7), (13, 7), (8, 3), (17, 9)])
+        n = rng.choice([v for v in range(5, 120) if math.isqrt(v) ** 2 != v])
+        whole = lambda t: f"{t} is {{v}}, which can be written as a fraction of two integers."
+        a, b = rng.choice([(4, 9), (9, 16), (1, 25), (25, 36), (16, 49), (9, 64), (4, 81)])
+        rational = [(root(k * k), whole(root(k * k)).format(v=k)), (f"{p}/{q}", "That is a fraction of two integers, so it is rational, although its decimal never ends."),
+                    (f"√({a}/{b})", whole(f"√({a}/{b})").format(v=f"{math.isqrt(a)}/{math.isqrt(b)}")), (f"−{j}.{rng.randint(1, 9)}", "A decimal that ends can be written as a fraction of two integers."),
+                    (f"0.{j}{j}{j}…", f"A decimal that repeats can be written as a fraction. This one is {F(j, 9)}."), (f"∛{j ** 3}", whole(f"∛{j ** 3}").format(v=j)), (f"−{root(j * j)}", whole(f"−{root(j * j)}").format(v=f"−{j}"))]
+        irrational = [(root(n), n), (f"√{n}/{j}", n), (f"{j} + √{n}", n), ("π", 0), (f"{j}π", 0), (f"−√{n}", n)]
+        if rng.random() < 0.6:
+            text, m_ = rng.choice(irrational)
+            why = (f"{m_} is not the square of a whole number or of a fraction, so √{m_} is irrational" + ("." if text in (root(m_), f"−√{m_}") else f", and so is {text}.")) if m_ else "π cannot be written as a fraction of two integers" + ("." if text == "π" else f", and {j} times π cannot either.")
+            return _texts(rng, "Which of the following numbers is irrational?", text, rng.sample(rational, 5), why + " The other three numbers can all be written as fractions of two integers.", sub=sub_, tags=tags, est=55)
+        text, why = rng.choice(rational)
+        return _texts(rng, "Which of the following numbers is rational?", text, [(t, (f"{v} is not the square of a whole number or of a fraction, so √{v} is irrational" + ("." if t in (root(v), f"−√{v}") else f", and so is {t}.")) if v else "π is irrational, and so is every product of π and a whole number other than 0.") for t, v in irrational if t != "π"],
+                      why.replace("That is", f"{text} is") if why.startswith("That is") else why.replace("This one is", f"{text} is"), sub=sub_, tags=tags, est=60)
+    if d == "medium":
+        k = rng.randint(3, 12)
+        inside = [v for v in range(k * k + 1, (k + 1) ** 2)]
+        n = rng.choice(inside)
+        low, high = rng.choice([v for v in range(k * k - 2 * k, k * k)]), rng.choice([v for v in range((k + 1) ** 2 + 1, (k + 1) ** 2 + 2 * k + 4)])
+        _need(low > 3, math.isqrt(low) ** 2 != low, math.isqrt(high) ** 2 != high)
+        side = lambda v: f"{v} is {'less than' if v < k * k else 'greater than'} {k * k if v < k * k else (k + 1) ** 2}, so √{v} is {'less than ' + str(k) if v < k * k else 'greater than ' + str(k + 1)}."
+        frac = rng.choice([F(1, 3), F(2, 3), F(1, 7), F(5, 9)])
+        return _texts(rng, f"Which of the following is an irrational number between {k} and {k + 1}?", root(n), [
+            (root(low), side(low)), (root(high), side(high)), (f"{k}.{rng.randint(1, 9)}", f"That number lies between {k} and {k + 1}, but a decimal that ends is rational."),
+            (f"{k * frac.denominator + frac.numerator}/{frac.denominator}", f"That number lies between {k} and {k + 1}, but a fraction of two integers is rational."),
+            (f"√{4 * k * k + 4 * k + 1}/2" if k <= 9 else None, f"√{4 * k * k + 4 * k + 1} is {2 * k + 1}, so this is {2 * k + 1}/2, a rational number.")],
+            f"{k} = √{k * k} and {k + 1} = √{(k + 1) ** 2}. {n} lies between {k * k} and {(k + 1) ** 2}, so √{n} lies between {k} and {k + 1}. {n} is not a square, so √{n} is irrational.", sub=sub_, tags=tags, est=75)
+    if rng.random() < 0.4:
+        s = rng.choice([2, 3, 5, 6, 7, 10])
+        k, j = rng.randint(1, 4), rng.randint(2, 6)
+        a, n = s * k * k, s * j * j
+        _need(a != n, a > 1, n <= 200)
+        near = [v for v in range(2, n + 30) if v != n and math.isqrt(a * v) ** 2 != a * v]
+        trap = [v for v in (a + 1, 2 * n, n + a, j * j, n - 1, n + 1, 2 * a, k * k * 4) if v in near and v > 1]
+        _need(len(set(trap)) >= 3)
+        return _nums(rng, f"For which of the following values of n is √{a} · √n a rational number?", n, [(v, f"√{a} · √{v} = √{a * v}, and {a * v} is not a square.") for v in dict.fromkeys(trap)],
+                     f"√{a} · √{n} = √{a * n} = {math.isqrt(a * n)}, a whole number. The product is rational only when {a} · n is a square.", sub=sub_, tags=tags, est=90, qtype="multi_step_math")
+    always = [("r + s", "Subtracting r from it"), ("rs", "Dividing it by r"), ("s − r", "Adding r to it"), ("s/r", "Multiplying it by r"), ("r/s", "Dividing r by it")]      # how s comes back
+    never = [("s + t", "With s = √2 and t = −√2 this is 0."), ("st", "With s = √2 and t = √8 this is √16 = 4."), ("s²", "With s = √3 this is 3."), ("s/t", "With s = √8 and t = √2 this is √4 = 2."), ("s² + t²", "With s = √2 and t = √3 this is 5."), ("s − t", "With s = 1 + √2 and t = √2 this is 1."), ("r²", "The square of a rational number is always rational.")]
+    must = rng.random() < 0.5
+    pool, other = (always, never) if must else (never[:-1], always)
+    right = rng.choice(pool)
+    lead = "The number r is rational and not 0, and the numbers s and t are irrational. Which of the following "
+    if must:
+        return _texts(rng, lead + "must be irrational?", right[0], [(t, f"That can be rational. {why}" if t != "r²" else why) for t, why in never],
+                      f"{right[1]} gives s back. If {right[0]} were rational, that would make s rational, because sums, differences, products, and quotients of rational numbers are rational. But s is irrational, so {right[0]} must be irrational.", sub=sub_, tags=tags, est=90, qtype="multi_step_math")
+    return _texts(rng, lead + "could be a rational number?", right[0], [(t, f"{back} gives s back, so if {t} were rational, s would be rational too. It is always irrational.") for t, back in always],
+                  f"One example is enough. {right[1]} In each of the other three, one irrational number is combined with one rational number other than 0, and the result is always irrational.", sub=sub_, tags=tags, est=90, qtype="multi_step_math")
+
+
+_CONGRUENT = {"SSS": "side-side-side", "SAS": "side-angle-side", "ASA": "angle-side-angle", "AAS": "angle-angle-side"}
+
+
+@retrying
+def ge_congruent(rng, d):
+    """Congruent triangles: the reason (easy), what is enough (medium), corresponding parts with an unknown (hard)."""
+    tags, sub_ = ["geometry", "congruence"], "proof_reasoning"
+    names = rng.choice([("ABC", "DEF"), ("PQR", "XYZ"), ("JKL", "MNO"), ("GHK", "RST")])
+    one, two = names
+    mate = dict(zip(one, two))
+    a, b, c = rng.sample(one, 3)
+    side = lambda p, q, f=lambda v: v: "".join(sorted((p, q), key=one.index)) + " = " + "".join(mate[v] for v in sorted((p, q), key=one.index))
+    ang = lambda p: f"angle {p} = angle {mate[p]}"
+    if d == "easy":
+        rule = rng.choice(list(_CONGRUENT))
+        facts = {"SSS": [side(a, b), side(b, c), side(a, c)], "SAS": [side(a, b), ang(b), side(b, c)], "ASA": [ang(a), side(a, b), ang(b)], "AAS": [ang(a), ang(b), side(b, c)]}[rule]
+        rng.shuffle(facts)
+        count = {"SSS": "three pairs of equal sides", "SAS": "two pairs of equal sides and the pair of equal angles between them", "ASA": "two pairs of equal angles and the pair of equal sides between them", "AAS": "two pairs of equal angles and a pair of equal sides that is not between them"}
+        option = lambda r: f"{_CONGRUENT[r].capitalize()} ({r})"
+        return _texts(rng, f"In triangles {one} and {two}, {facts[0]}, {facts[1]}, and {facts[2]}. Which rule shows directly from these facts that the two triangles are congruent?", option(rule),
+                      [(option(r), f"That rule needs {count[r]}. The facts give {count[rule]}.") for r in _CONGRUENT if r != rule],
+                      f"The facts give {count[rule]}. That is the {_CONGRUENT[rule]} rule.", sub=sub_, tags=tags, est=60)
+    if d == "medium":
+        lead = f"In triangles {one} and {two}, {side(a, b)} and {ang(a)}."
+        enough = [(side(a, c), "Then two pairs of sides and the angles between them are equal (SAS)."), (ang(b), "Then two pairs of angles and the sides between them are equal (ASA)."), (ang(c), "Then two pairs of angles and one pair of sides are equal (AAS).")]
+        swap = lambda p, q, r, s: "".join(sorted((p, q), key=one.index)) + " = " + "".join(sorted((mate[r], mate[s]), key=two.index))
+        ssa = side(b, c)
+        if rng.random() < 0.5:
+            return _texts(rng, f"{lead} Which of the following additional facts is NOT enough to prove that the triangles are congruent?", ssa, [(t, "This is enough. " + w) for t, w in enough],
+                          f"With {ssa}, two pairs of sides are equal, but the equal angles are not between them. Two triangles of different shapes can have these three parts, so the fact is not enough.", sub=sub_, tags=tags, est=90)
+        right, why = rng.choice(enough)
+        return _texts(rng, f"{lead} Which of the following additional facts is enough to prove that the triangles are congruent?", right, [
+            (ssa, "Then the equal angles are not between the two pairs of equal sides. Two triangles of different shapes can have these parts."),
+            (swap(a, c, b, c), "These two sides are not in matching places, so the fact does not fit any of the rules."),
+            (f"angle {b} = angle {mate[c]}", "These two angles are not in matching places, so the fact does not fit any of the rules."),
+            (swap(b, c, a, c), "These two sides are not in matching places, so the fact does not fit any of the rules.")],
+            f"{why} So the triangles are congruent.", sub=sub_, tags=tags, est=90)
+    sides = rng.choice([(9, 10, 11), (8, 11, 13), (12, 14, 17), (7, 9, 12), (10, 13, 15), (11, 15, 18), (13, 14, 20), (16, 18, 21)])
+    x = rng.randint(3, 9)
+    order = [(0, 1), (1, 2), (0, 2)]
+    rng.shuffle(order)
+    length = dict(zip(order, sides))
+    k, j = rng.randint(1, 3), rng.randint(1, 3)
+    label = lambda tri, pq: "".join(tri[i] for i in pq)
+    first, second, third = order
+    c1 = length[first] - k * x
+    c2 = length[second] - j * x
+    _need(c1, c2, abs(c1) <= 15, abs(c2) <= 15, (k, c1) != (j, c2))
+    e1, e2 = _joined(_t(k, "x"), c1), _joined(_t(j, "x"), c2)
+    total = sum(sides)
+    given = f"{label(two, first)} = {length[first]}"
+    wrong_x = F(length[first] - c2, j)
+    return _nums(rng, f"Triangle {one} is congruent to triangle {two}, with the vertices named in matching order. The side lengths are {label(one, first)} = {e1}, {label(one, second)} = {e2}, {given}, and {label(two, third)} = {length[third]}. What is the perimeter of triangle {one}?", total, [
+        (length[first] + length[second], f"That leaves out {label(one, third)}, which is equal to {label(two, third)}."), (x, "That is the value of x."), (length[second], f"That is {label(one, second)} alone."),
+        (k * wrong_x + c1 + length[first] + length[third] if wrong_x > 0 and k * wrong_x + c1 > 0 else None, f"{label(one, second)} and {label(two, first)} are not matching sides. {label(two, first)} matches {label(one, first)}."), (2 * total, "That is the perimeter of both triangles together."),
+        (length[first] + length[second] + 2 * length[third], f"{label(one, third)} and {label(two, third)} are the same length, but only one of them belongs to this triangle."), (total - length[first] + x if total - length[first] + x != total else None, f"The side {label(one, first)} is {e1}, not x.")],
+        f"Matching sides are equal, so {e1} = {length[first]} and x = {x}. Then {label(one, second)} = {_joined(f'{j} · {x}' if j > 1 else str(x), c2)} = {length[second]}, and {label(one, third)} = {label(two, third)} = {length[third]}. The perimeter is {length[first]} + {length[second]} + {length[third]} = {total}.", sub=sub_, tags=tags, est=115, qtype="multi_step_math")
+
+
+# statement, its counterexample, and things that are not counterexamples (note)
+_COUNTER = [
+    ("Every quadrilateral with four equal sides is a square.", "A rhombus with angles of 60°, 120°, 60°, and 120°", [("A rectangle with sides of 3, 5, 3, and 5", "Its four sides are not equal, so the statement says nothing about it."), ("A square with sides of length 4", "It is a square, so it agrees with the statement."), ("A trapezoid with sides of 4, 4, 4, and 8", "Its four sides are not equal, so the statement says nothing about it."), ("An equilateral triangle with sides of length 4", "It is not a quadrilateral, so the statement says nothing about it.")],
+     "It has four equal sides, because it is a rhombus, but its angles are not right angles, so it is not a square."),
+    ("If two rectangles have the same area, then they are congruent.", "A 2-by-6 rectangle and a 3-by-4 rectangle", [("A 2-by-5 rectangle and a 5-by-2 rectangle", "Their areas are equal, but they are congruent too, so they agree with the statement."), ("A 2-by-6 rectangle and a 2-by-7 rectangle", "Their areas, 12 and 14, are different, so the statement says nothing about them."), ("A 3-by-5 rectangle and a 4-by-4 square", "Their areas, 15 and 16, are different, so the statement says nothing about them."), ("Two 3-by-4 rectangles", "They have the same area and are congruent, so they agree with the statement.")],
+     "Both have an area of 12, but one cannot be placed exactly on the other."),
+    ("If two triangles have three pairs of equal angles, then they are congruent.", "Equilateral triangles with sides of 3 and 5", [("Two equilateral triangles with sides of 5", "They are congruent, so they agree with the statement."), ("A right triangle and an equilateral triangle", "Their angles are not equal in pairs, so the statement says nothing about them."), ("Triangles with sides of 3, 4, 5 and 5, 12, 13", "Their acute angles are different, so the statement says nothing about them."), ("Two triangles with sides of 3, 4, and 5", "They are congruent, so they agree with the statement.")],
+     "All six angles measure 60°, so there are three pairs of equal angles, but the triangles have different sizes."),
+    ("If the diagonals of a quadrilateral are equal in length, then it is a rectangle.", "An isosceles trapezoid with one pair of parallel sides", [("A square with diagonals of length 6", "A square is a rectangle, so it agrees with the statement."), ("A rhombus with diagonals of lengths 6 and 8", "Its diagonals are not equal, so the statement says nothing about it."), ("A 3-by-4 rectangle, with diagonals of length 5", "It is a rectangle, so it agrees with the statement."), ("A parallelogram with diagonals of lengths 5 and 9", "Its diagonals are not equal, so the statement says nothing about it.")],
+     "The diagonals of an isosceles trapezoid are equal in length, but it is not a rectangle, because it has only one pair of parallel sides."),
+    ("If an integer is divisible by 2 and by 4, then it is divisible by 8.", "12", [("16", "16 is divisible by 2, by 4, and by 8, so it agrees with the statement."), ("6", "6 is not divisible by 4, so the statement says nothing about it."), ("24", "24 is divisible by 2, by 4, and by 8, so it agrees with the statement."), ("10", "10 is not divisible by 4, so the statement says nothing about it.")],
+     "12 is divisible by 2 and by 4, but 12 ÷ 8 is not a whole number."),
+    ("If two angles are supplementary, then one of them is obtuse.", "Two right angles", [("Angles of 100° and 80°", "They are supplementary, and one is obtuse, so they agree with the statement."), ("Angles of 40° and 50°", "They add up to 90°, not 180°, so the statement says nothing about them."), ("Angles of 91° and 89°", "They are supplementary, and one is obtuse, so they agree with the statement."), ("Angles of 60° and 100°", "They add up to 160°, not 180°, so the statement says nothing about them.")],
+     "Two angles of 90° add up to 180°, and neither is greater than 90°."),
+    ("For every real number x, x² is greater than x.", "x = 1/2", [("x = 2", "Here x² is 4, which is greater than 2, so it agrees with the statement."), ("x = −1", "Here x² is 1, which is greater than −1, so it agrees with the statement."), ("x = −1/2", "Here x² is 1/4, which is greater than −1/2, so it agrees with the statement."), ("x = 3/2", "Here x² is 9/4, which is greater than 3/2, so it agrees with the statement.")],
+     "The square of 1/2 is 1/4, which is less than 1/2."),
+    ("If two sides of a triangle measure 5 and 8, then the third side is longer than 5.", "A triangle with sides of 4, 5, and 8", [("A triangle with sides of 5, 8, and 10", "Its third side, 10, is longer than 5, so it agrees with the statement."), ("Sides of 2, 5, and 8", "2 + 5 is less than 8, so there is no such triangle."), ("A triangle with sides of 5, 6, and 8", "Its third side, 6, is longer than 5, so it agrees with the statement."), ("A triangle with sides of 4, 5, and 7", "It has no side of 8, so the statement says nothing about it.")],
+     "4 + 5 is greater than 8, so this triangle exists, and its third side, 4, is not longer than 5."),
+]
+# true conditionals: (if, not-if, then, not-then, why the converse fails)
+_IF_THEN = [
+    ("a quadrilateral is a square", "a quadrilateral is not a square", "it is a rectangle", "it is not a rectangle", "a 3-by-5 rectangle", ("a quadrilateral is a rectangle", "a quadrilateral is not a rectangle", "it is a square", "it is not a square")),
+    ("a quadrilateral is a rhombus", "a quadrilateral is not a rhombus", "it is a parallelogram", "it is not a parallelogram", "a 3-by-5 rectangle", ("a quadrilateral is a parallelogram", "a quadrilateral is not a parallelogram", "it is a rhombus", "it is not a rhombus")),
+    ("a triangle is equilateral", "a triangle is not equilateral", "it is isosceles", "it is not isosceles", "a triangle with sides of 5, 5, and 8", ("a triangle is isosceles", "a triangle is not isosceles", "it is equilateral", "it is not equilateral")),
+    ("two triangles are congruent", "two triangles are not congruent", "they have the same area", "they do not have the same area", "triangles with bases of 4 and 6 and heights of 6 and 4", ("two triangles have the same area", "two triangles do not have the same area", "they are congruent", "they are not congruent")),
+    ("an integer is a multiple of 6", "an integer is not a multiple of 6", "it is even", "it is odd", "the integer 8", ("an integer is even", "an integer is odd", "it is a multiple of 6", "it is not a multiple of 6")),
+    ("an integer ends in 0", "an integer does not end in 0", "it is a multiple of 5", "it is not a multiple of 5", "the integer 15", ("an integer is a multiple of 5", "an integer is not a multiple of 5", "it ends in 0", "it does not end in 0")),
+    ("a triangle has a right angle", "a triangle has no right angle", "it has no obtuse angle", "it has an obtuse angle", "an equilateral triangle", ("a triangle has no obtuse angle", "a triangle has an obtuse angle", "it has a right angle", "it has no right angle")),
+    ("a real number is greater than 3", "a real number is not greater than 3", "its square is greater than 9", "its square is not greater than 9", "the number −4", ("the square of a real number is greater than 9", "the square of a real number is not greater than 9", "the number is greater than 3", "the number is not greater than 3")),
+]
+
+
+@retrying
+def ge_reasoning(rng, d):
+    """Counterexamples (easy), what follows from a conditional (medium), naming a figure from its coordinates (hard)."""
+    tags, sub_ = ["geometry", "reasoning"], "proof_reasoning"
+    if d == "easy":
+        claim, right, wrong, why = rng.choice(_COUNTER)
+        return _texts(rng, f"Consider the statement “{claim}” Which of the following shows that the statement is false?", right, wrong, f"A counterexample meets the condition of the statement but not its conclusion. {why}", sub=sub_, tags=tags, est=70)
+    if d == "medium":
+        p, not_p, q, not_q, example, turned = rng.choice(_IF_THEN)
+        q_first, not_q_first, p_then, not_p_then = turned
+        return _texts(rng, f"This statement is true: “If {p}, then {q}.” Which of the following statements must therefore be true?", f"If {not_q_first}, then {not_p_then}.", [
+            (f"If {q_first}, then {p_then}.", f"That turns the statement around. It fails for {example}."), (f"If {not_p}, then {not_q}.", f"The statement says nothing about that case. This one fails for {example}."),
+            (f"If {p}, then {not_q}.", "That contradicts the statement."), (f"If {not_q_first}, then {p_then}.", "That contradicts the statement: everything that meets its condition meets its conclusion.")],
+            f"Whatever meets the condition must meet the conclusion. So if the conclusion is false for something, the condition must be false for it too. A statement cannot simply be turned around: “If {q_first}, then {p_then}” fails for {example}.", sub=sub_, tags=tags, est=85)
+    x, y = rng.randint(-5, 3), rng.randint(-5, 3)
+    kind = rng.choice(["square", "rectangle", "rhombus", "parallelogram", "trapezoid"])
+    u = (_nz(rng, 1, 5), _nz(rng, 1, 5))
+    if kind == "square":
+        v = (-u[1], u[0])
+    elif kind == "rectangle":
+        k = rng.choice([2, 3])
+        u = (rng.randint(1, 3), rng.randint(1, 3))
+        v = (-k * u[1], k * u[0])
+    elif kind == "rhombus":
+        a, b = rng.sample([1, 2, 3, 4, 5, 6], 2)
+        u, v = (a, b), (-a, b)
+        if rng.random() < 0.5:
+            u, v = (b, a), (b, -a)
+    else:
+        v = (_nz(rng, -5, 5), _nz(rng, 1, 5))
+        dot, cross = u[0] * v[0] + u[1] * v[1], u[0] * v[1] - u[1] * v[0]
+        _need(cross > 0, dot, u[0] ** 2 + u[1] ** 2 != v[0] ** 2 + v[1] ** 2)
+    A, B = (x, y), (x + u[0], y + u[1])
+    D = (x + v[0], y + v[1])
+    C = (B[0] + v[0], B[1] + v[1])
+    if kind == "trapezoid":
+        k = rng.choice([2, 3])
+        B = (x + k * u[0], y + k * u[1])
+        side = (C[0] - B[0], C[1] - B[1])
+        _need(side[0] * v[1] != side[1] * v[0], side[0] ** 2 + side[1] ** 2 != v[0] ** 2 + v[1] ** 2)
+    _need(max(abs(t) for q in (A, B, C, D) for t in q) <= 12)
+    vec = lambda p, q: (q[0] - p[0], q[1] - p[1])
+    size = lambda w: _root(w[0] ** 2 + w[1] ** 2)
+    slope = lambda w: "no slope (vertical)" if w[0] == 0 else _m(F(w[1], w[0]))
+    names = {"square": "A square", "rectangle": "A rectangle that is not a square", "rhombus": "A rhombus that is not a square", "parallelogram": "A parallelogram that is neither a rectangle nor a rhombus", "trapezoid": "A trapezoid with only one pair of parallel sides"}
+    sides = [vec(A, B), vec(B, C), vec(C, D), vec(D, A)]
+    fact = f"The sides AB, BC, CD, and DA have slopes {_and(slope(w) for w in sides)}, and their lengths are {_and(size(w) for w in sides)}."
+    both = kind != "trapezoid"
+    equal = kind in ("square", "rhombus")
+    right_angle = kind in ("square", "rectangle")
+    note = {"square": "A square has four equal sides and right angles. " + ("Here AB and BC have different lengths." if not equal else "Here AB and BC are not perpendicular."),
+            "rectangle": ("AB and BC are not perpendicular: their slopes do not multiply to −1." if not right_angle else "All four sides are equal, so the rectangle is a square.") if both else "Only one pair of opposite sides is parallel.",
+            "rhombus": ("AB and BC have different lengths." if not equal else "AB and BC are perpendicular, so the rhombus is a square.") if both else "Only one pair of opposite sides is parallel.",
+            "parallelogram": ("AB and BC are perpendicular, so it is a rectangle too." if right_angle else "All four sides are equal, so it is a rhombus too.") if both else "Only one pair of opposite sides is parallel.",
+            "trapezoid": "Both pairs of opposite sides are parallel."}
+    if kind == "trapezoid":
+        note.update({k: f"A {k} has two pairs of parallel sides. Here BC and DA are not parallel." for k in ("square", "rectangle", "rhombus", "parallelogram")})
+    end = {"square": "Neighboring sides are perpendicular, and all four sides are equal.", "rectangle": "Neighboring sides are perpendicular, but they have different lengths.", "rhombus": "All four sides are equal, but neighboring sides are not perpendicular.",
+           "parallelogram": "Opposite sides are parallel, but neighboring sides are neither perpendicular nor equal.", "trapezoid": "Only AB and CD are parallel."}[kind]
+    return _texts(rng, f"In the standard (x, y) coordinate plane, quadrilateral ABCD has vertices A{_pt(*A)}, B{_pt(*B)}, C{_pt(*C)}, and D{_pt(*D)}. Which of the following describes ABCD best?", names[kind], [(names[k], note[k]) for k in names if k != kind],
+                  f"{fact} {end}", sub=sub_, tags=tags, est=125, qtype="multi_step_math")
+
+
+# what is built, the steps, why it works, the fact that must hold
+_BUILD = {
+    "bisector": ("the perpendicular bisector of segment {A}{B}", "With the compass open to more than half the length of segment {A}{B}, arcs with the same radius are drawn from {A} and from {B}. They cross at two points, {P} and {Q}, one on each side of the segment. Line {P}{Q} is drawn.",
+                 "{P} and {Q} are each the same distance from {A} as from {B}.", "Line {P}{Q} crosses segment {A}{B} at its midpoint."),
+    "angle": ("the bisector of angle {A}", "An angle has its vertex at {A}. An arc drawn from {A} crosses the two sides of the angle at {P} and {Q}. Arcs with the same radius drawn from {P} and from {Q} cross at a point {B} inside the angle. Ray {A}{B} is drawn.",
+              "Triangles {A}{P}{B} and {A}{Q}{B} have three pairs of equal sides.", "Point {B} is the same distance from both sides of angle {A}."),
+    "equilateral": ("an equilateral triangle with side {A}{B}", "With the compass open to exactly the length of segment {A}{B}, one arc is drawn from {A} and one from {B}. They cross at {P}. Segments {A}{P} and {B}{P} are drawn.",
+                    "{A}{P} and {B}{P} are radii of arcs whose radius is {A}{B}.", "Angle {A}{P}{B} measures 60°."),
+    "perpendicular": ("the line through {A} perpendicular to the given line", "Point {A} is on a line. An arc drawn from {A} crosses the line at {P} and {Q}, on both sides of {A}. Arcs with the same, larger radius drawn from {P} and from {Q} cross at {B}. Line {A}{B} is drawn.",
+                      "{A} and {B} are each the same distance from {P} as from {Q}.", "Angle {P}{A}{B} is a right angle."),
+}
+
+
+@retrying
+def ge_construct(rng, d):
+    """Compass and straightedge: what is built (easy), what must be true (medium), why it works (hard)."""
+    tags, sub_ = ["geometry", "construction"], "proof_reasoning"
+    letters = dict(zip("ABPQ", rng.choice(["ABPQ", "JKMN", "RSTV", "CDEF", "GHXY"])))
+    say = lambda t: t.format(**letters)
+    kind = rng.choice(list(_BUILD))
+    what, steps, why, fact = map(say, _BUILD[kind])
+    lead = f"A student uses a compass and a straightedge. {steps}"
+    L = letters
+    if d == "easy":
+        extra = {"bisector": say("a line parallel to segment {A}{B}"), "angle": say("a ray that makes a right angle with one side of angle {A}"), "equilateral": say("a right triangle with side {A}{B}"), "perpendicular": say("a line through {A} parallel to the given line")}
+        others = {k: say(v[0]) for k, v in _BUILD.items() if k != kind and not (kind == "bisector" and k == "perpendicular")}
+        notes = {"bisector": say("That line crosses a segment at a right angle in its middle. It is found with equal arcs from the two ends of the segment."), "angle": "That needs an angle to start from: the first arc is drawn from its vertex.", "equilateral": say("For that, the compass is opened to the length of one side, and two arcs are enough."), "perpendicular": "That needs a line and a point on it to start from."}
+        wrong = [(t[0].upper() + t[1:], notes[k]) for k, t in others.items()] + [(extra[kind][0].upper() + extra[kind][1:], {"bisector": say("Points {P} and {Q} are on opposite sides of the segment, so line {P}{Q} crosses it."), "angle": "Nothing in the steps depends on a right angle. They work the same way for both sides of the angle.", "equilateral": "The three sides are radii of the same length, so the triangle has three equal angles, not a right angle.", "perpendicular": say("Point {B} is not on the given line, and {A} is, so the new line crosses it.")}[kind])]
+        return _texts(rng, f"{lead} What has been constructed?", what[0].upper() + what[1:], wrong, f"{why} That makes the result {what}.", sub=sub_, tags=tags, est=80)
+    must = {"bisector": [(say("Segment {A}{P} is equal in length to segment {A}{B}."), "That is true only if the compass was opened to exactly the length of the segment."), (say("Segment {P}{Q} is equal in length to segment {A}{B}."), "The length of {P}{Q} depends on how far the compass was opened.".format(**L)), (say("Triangle {A}{B}{P} is a right triangle."), "Its angle at {P} depends on how far the compass was opened.".format(**L)), (say("Segment {A}{B} crosses segment {P}{Q} at an angle of 60°."), "They are perpendicular.")],
+            "angle": [(say("Segment {A}{P} is equal in length to segment {P}{B}."), "The two arcs do not have to have the same radius."), (say("Angle {P}{A}{Q} is a right angle."), "The steps work for an angle of any size."), (say("Triangle {A}{P}{Q} is equilateral."), say("{A}{P} and {A}{Q} are equal, but {P}{Q} depends on the size of the angle.")), (say("Segment {P}{Q} is parallel to ray {A}{B}."), say("Ray {A}{B} crosses segment {P}{Q} at its midpoint."))],
+            "equilateral": [(say("Angle {A}{P}{B} is a right angle."), "All three sides are equal, so all three angles are equal, and 180° ÷ 3 is 60°."), (say("Point {P} is the midpoint of segment {A}{B}."), say("{P} is not on the segment at all.")), (say("Segment {A}{P} is longer than segment {A}{B}."), "They are radii of the same length."), (say("Angle {A}{P}{B} measures 45°."), "All three sides are equal, so all three angles are equal, and 180° ÷ 3 is 60°.")],
+            "perpendicular": [(say("Segment {A}{P} is equal in length to segment {A}{B}."), say("The length of {A}{B} depends on the radius of the arcs that cross at {B}.")), (say("Triangle {P}{Q}{B} is a right triangle."), say("The right angles are at {A}, not at a corner of this triangle.")), (say("Triangle {P}{Q}{B} is equilateral."), say("{P}{B} and {Q}{B} are equal, but {P}{Q} depends on the radius of the first arc.")), (say("Angle {P}{B}{Q} is a right angle."), "That angle depends on the two radii that were chosen.")]}[kind]
+    if d == "medium":
+        return _texts(rng, f"{lead} Which of the following must be true?", fact, must, f"{why} That makes the result {what}. {fact}", sub=sub_, tags=tags, est=100)
+    reasons = {k: say(v[2]) for k, v in _BUILD.items()}
+    false = {"bisector": [(say("{P}{Q} and {A}{B} have the same length."), "They do not have to be equal, and equal lengths would not prove it."), (say("{A} and {B} are each the same distance from {P} as from {A}."), say("{A} is at distance 0 from itself. Compare the distances from {A} and from {B}."))],
+             "angle": [(say("{A}{P} and {P}{B} have the same length."), "The two arcs do not have to have the same radius."), (say("Triangles {A}{P}{B} and {A}{Q}{B} have three pairs of equal angles."), "That is true, but equal angles alone do not show that triangles are congruent, and the angles are what has to be proved.")],
+             "equilateral": [(say("{A}{P} and {B}{P} are equal, whatever the radius of the arcs is."), "That shows only that two sides are equal. The third side matters too."), (say("Angles {A} and {B} are the base angles of an isosceles triangle."), "That shows only that two angles are equal.")],
+             "perpendicular": [(say("{A}{P} and {A}{B} have the same length."), "They do not have to be equal, and it would not prove the claim."), (say("{A} is on the given line and {B} is not."), "That is true of many lines through the point. It does not show a right angle.")]}[kind]
+    drawn = {"bisector": say("Line {P}{Q} was drawn with a straightedge."), "angle": say("Ray {A}{B} was drawn with a straightedge."), "equilateral": say("The three sides were drawn with a straightedge."), "perpendicular": say("Line {A}{B} was drawn with a straightedge.")}[kind]
+    long = {"bisector": say("The compass was opened to more than half the length of {A}{B}."), "angle": say("{B} was chosen inside the angle and not on one of its sides."), "equilateral": say("The arcs from {A} and from {B} cross above the segment."), "perpendicular": say("The second radius is larger than the first one.")}[kind]
+    return _texts(rng, f"{lead} Which fact is the reason that the result is {what}?", reasons[kind], [*false, (drawn, "Any two points can be joined by a straight line. That does not show where the line goes."), (long, "That only makes sure that the arcs cross where they are needed. It does not give the result.")],
+                  {"bisector": say("Every point that is the same distance from {A} as from {B} lies on the perpendicular bisector of {A}{B}, and two points fix a line."), "angle": say("Triangles with three pairs of equal sides are congruent, so angles {P}{A}{B} and {Q}{A}{B} are equal."), "equilateral": say("So {A}{P}, {B}{P}, and {A}{B} all have the same length, which makes the triangle equilateral."), "perpendicular": say("Every point that is the same distance from {P} as from {Q} lies on the perpendicular bisector of {P}{Q}, and two points fix a line.")}[kind], sub=sub_, tags=tags, est=110, qtype="multi_step_math")
+
+
+ge_reasoning.small_space = ge_construct.small_space = True
+
+
+@retrying
+def cg_conics(rng, d):
+    """Ellipses, parabolas and hyperbolas: which curve (easy), axes and turning points (medium), equations (hard)."""
+    tags, sub_ = ["coordinate", "conics"], "conics"
+    a, b = rng.sample([2, 3, 4, 5, 6, 7, 8, 9], 2)
+    if d == "easy":
+        kind = rng.choice(["circle", "ellipse", "parabola", "hyperbola"])
+        r2, k = rng.choice([4, 9, 16, 25, 36, 49]), rng.randint(2, 9)
+        h = _nz(rng, -6, 6)
+        x = f"({_sh(-h)})²" if rng.random() < 0.5 else "x²"
+        eq = {"circle": rng.choice([f"{x} + y² = {r2}", f"{k}x² + {k}y² = {k * r2}"]), "ellipse": rng.choice([f"{x}/{a * a} + y²/{b * b} = 1", f"{b}x² + {a}y² = {a * b}"]),
+              "parabola": rng.choice([f"{x} + y = {r2}", f"y² = {4 * k}x", f"x² − {k}y = 0"]), "hyperbola": rng.choice([f"{x}/{a * a} − y²/{b * b} = 1", f"y² − {k}x² = {r2}"])}[kind]
+        name = {"circle": "A circle", "ellipse": "An ellipse that is not a circle", "parabola": "A parabola", "hyperbola": "A hyperbola"}
+        why = {"circle": "x² and y² both occur, with the same positive coefficient", "ellipse": "x² and y² both occur, with different coefficients of the same sign", "parabola": "only one of the two letters is squared", "hyperbola": "x² and y² both occur, with coefficients of opposite signs"}
+        return _texts(rng, f"{_IN}what kind of curve is the graph of the equation {eq}?", name[kind], [(name[k_], f"In the equation of {'an' if k_ == 'ellipse' else 'a'} {k_}, {why[k_]}. Here {why[kind]}.") for k_ in name if k_ != kind],
+                      f"Look at the squared letters: {why[kind]}. That makes the curve {'an' if kind == 'ellipse' else 'a'} {kind}.", sub=sub_, tags=tags, est=60)
+    h, k = _nz(rng, -7, 7), _nz(rng, -7, 7)
+    X, Y = f"({_sh(-h)})²", f"({_sh(-k, 'y')})²"
+    if d == "medium":
+        if rng.random() < 0.55:
+            long = 2 * max(a, b)
+            ask, val = rng.choice([("longer", long), ("shorter", 2 * min(a, b))])
+            return _nums(rng, f"An ellipse in the standard (x, y) coordinate plane has the equation {X}/{a * a} + {Y}/{b * b} = 1. How long is the {ask} axis of the ellipse?", val, [
+                (F(val, 2), "That is the distance from the center to an end of the axis. The axis goes that far in both directions."), (2 * (a + b) - val, f"That is the {'shorter' if ask == 'longer' else 'longer'} axis."),
+                ((val // 2) ** 2, f"That is the number under a square. The distance from the center is its square root, {val // 2}."), (2 * (val // 2) ** 2, f"The distance from the center is √{(val // 2) ** 2} = {val // 2}, not {(val // 2) ** 2}."), (a + b, "That adds half of each axis.")],
+                f"From the center the ellipse reaches √{a * a} = {a} units to the left and right, and √{b * b} = {b} units up and down. The axes are {2 * a} and {2 * b} units long, and the {ask} one is {val}.", sub=sub_, tags=tags, est=85)
+        c = rng.choice([1, 2, 3, -1, -2, -3])
+        side = rng.random() < 0.5                      # opens to the side: x = c(y − k)² + h
+        eq = f"x = {_t(c, Y)} {_pm(h)}" if side else f"y = {_t(c, X)} {_pm(k)}"
+        _need(abs(h) != abs(k))
+        return _texts(rng, f"{_IN}a parabola has the equation {eq}. What are the coordinates of its vertex?", _pt(h, k), [
+            (_pt(k, h), "The two coordinates have changed places." + (f" The number added at the end, {_m(h)}, is the x-coordinate, because the equation gives x." if side else f" The number added at the end, {_m(k)}, is the y-coordinate, because the equation gives y.")),
+            (_pt(h, -k) if side else _pt(-h, k), f"The square is 0 at {f'y = {_m(k)}, not at y = {_m(-k)}' if side else f'x = {_m(h)}, not at x = {_m(-h)}'}."), (_pt(-h, -k), "Both signs are reversed."), (_pt(-h, k) if side else _pt(h, -k), f"The number added at the end is {_m(h if side else k)}, with its own sign.")],
+            f"The square is never less than 0, and it is 0 when {f'y = {_m(k)}' if side else f'x = {_m(h)}'}. There {f'x = {_m(h)}' if side else f'y = {_m(k)}'}, so the vertex is {_pt(h, k)}." + (" The parabola opens to the " + ("right" if c > 0 else "left") + "." if side else f" The parabola opens {'up' if c > 0 else 'down'}ward."), sub=sub_, tags=tags, est=80)
+    if rng.random() < 0.55:
+        ends = [(h - a, k), (h + a, k)], [(h, k - b), (h, k + b)]
+        eq = lambda H, K, p, q, s="+": f"({_sh(-H)})²/{p} {s} ({_sh(-K, 'y')})²/{q} = 1"
+        return _texts(rng, f"{_IN}the axes of an ellipse are the segment from {_pt(*ends[0][0])} to {_pt(*ends[0][1])} and the segment from {_pt(*ends[1][0])} to {_pt(*ends[1][1])}. Which of the following is an equation of the ellipse?", eq(h, k, a * a, b * b), [
+            (eq(h, k, b * b, a * a), "The two numbers under the squares have changed places. Under the x-part goes the square of the horizontal distance from the center."), (eq(-h, -k, a * a, b * b), f"The signs are reversed: that ellipse has its center at {_pt(-h, -k)}."),
+            (eq(h, k, 4 * a * a, 4 * b * b), "Use half of each axis, the distance from the center, not the whole axis."), (eq(h, k, a, b), "The distances from the center have to be squared."), (eq(h, k, a * a, b * b, "−"), "With a minus sign the curve is a hyperbola, not an ellipse.")],
+            f"The axes meet at their midpoints, so the center is {_pt(h, k)}. From there the ellipse reaches {a} units horizontally and {b} units vertically, so the equation is {eq(h, k, a * a, b * b)}.", sub=sub_, tags=tags, est=110, qtype="multi_step_math")
+    upright = rng.random() < 0.5                       # y²/b² − x²/a² = 1
+    eq = f"y²/{b * b} − x²/{a * a} = 1" if upright else f"x²/{a * a} − y²/{b * b} = 1"
+    s = F(b, a)
+    line = lambda v: f"y = ±{_m(v)}x" if v.denominator == 1 else f"y = ±({_m(v)})x"
+    return _texts(rng, f"{_IN}the hyperbola {eq} comes closer and closer to two lines as it moves away from the origin. Which of the following gives the two lines?", line(s), [
+        (line(1 / s), f"That is upside down. y² = ({b * b}/{a * a})x² gives y = ±({b}/{a})x."), (line(s * s) if s * s != 1 / s else None, f"Take the square root of {b * b}/{a * a}."), (line(1 / (s * s)), f"That is upside down, and the square root has not been taken."), (f"x = ±{a}" if not upright else f"y = ±{b}", f"The curve touches those lines at its two turning points. It does not come closer to them farther out.")],
+        f"Far from the origin the 1 hardly matters, so the curve is close to y²/{b * b} = x²/{a * a}. That gives y = ±({b}/{a})x" + (f", or {line(s)}." if math.gcd(a, b) > 1 or s.denominator == 1 else "."), sub=sub_, tags=tags, est=110, qtype="multi_step_math")
+
+
+@retrying
+def q_inequality(rng, d):
+    """Quadratic inequalities: from the factors (easy), from the standard form (medium), in a situation or counted (hard)."""
+    tags, sub_ = ["quadratics", "inequality"], "quadratic_inequalities"
+    p, q = sorted(rng.sample([v for v in range(-9, 10) if v], 2))
+    _need(p + q, q - p >= 2)
+    between = lambda lo, hi, eq: f"{_m(lo)} {'≤' if eq else '<'} x {'≤' if eq else '<'} {_m(hi)}"
+    outside = lambda lo, hi, eq: f"x {'≤' if eq else '<'} {_m(lo)} or x {'≥' if eq else '>'} {_m(hi)}"
+    eq, less = rng.random() < 0.4, rng.random() < 0.5
+    sign = {(True, True): "≤", (True, False): "<", (False, True): "≥", (False, False): ">"}[(less, eq)]
+    form = (between if less else outside), (outside if less else between)
+    if d != "hard":
+        quad = f"({_sh(-p)})({_sh(-q)})" if d == "easy" else _poly_str([1, -(p + q), p * q])
+        test = (p + q) // 2 if p < (p + q) // 2 < q else p + 1
+        at = (test - p) * (test - q)
+        lo, hi = sorted((-p, -q))
+        return _texts(rng, f"Which of the following gives all the solutions to the inequality {quad} {sign} 0?", form[0](p, q, eq), [
+            (form[1](p, q, eq), f"Test a number between {_m(p)} and {_m(q)}: at x = {_m(test)} the left side is {_m(at)}, which is {'less' if at < 0 else 'greater'} than 0."), (form[0](lo, hi, eq) if (lo, hi) != (p, q) else None, f"The signs are reversed. The left side is 0 at x = {_m(p)} and at x = {_m(q)}."),
+            (f"x {sign} {_m(p)}", "The product changes its sign at two values of x, so one end is not enough."), (f"x {sign} {_m(q)}", "The product changes its sign at two values of x, so one end is not enough."), (form[1](lo, hi, eq) if (lo, hi) != (p, q) else None, "The signs of the two ends are reversed, and the wrong side of them has been chosen.")],
+            (f"Factor the left side: ({_sh(-p)})({_sh(-q)}). " if d == "medium" else "") + f"The left side is 0 at x = {_m(p)} and at x = {_m(q)}. Between them one factor is positive and the other negative, so the product is less than 0; outside them it is greater than 0. The solutions are {form[0](p, q, eq)}.", sub=sub_, tags=tags, est=75 if d == "easy" else 95)
+    if rng.random() < 0.5:
+        r = rng.choice([v for v in range(5, 90) if math.isqrt(v) ** 2 != v]) if rng.random() < 0.6 else rng.randint(3, 9) ** 2
+        h = _nz(rng, -6, 6)
+        square = math.isqrt(r) ** 2 == r
+        top = math.isqrt(r)
+        val = 2 * top + 1 - (2 if square and not eq else 0)
+        return _nums(rng, f"How many integers x satisfy the inequality ({_sh(-h)})² {'≤' if eq else '<'} {r}?", val, [
+            (top - (1 if square and not eq else 0), f"{_sh(-h)} can also be negative or 0."), (val - 1, f"{_sh(-h)} can also be 0."), (val + 2 if square and not eq else val - 2, f"At {_sh(-h)} = {top} and −{top} the square is {top * top}, which is {'not less than' if square and not eq else 'equal to' if square else 'less than'} {r}." ),
+            (r, f"The square is compared with {r}, so {_sh(-h)} is compared with √{r}."), (2 * r + 1 if eq else 2 * r - 1, f"The square is compared with {r}, so {_sh(-h)} is compared with √{r}."), (2 * top + 2 if val != 2 * top + 2 else None, "Count the integers from the lower end to the upper end again: 0 is counted once.")],
+            f"The square is {'at most' if eq else 'less than'} {r} when {_sh(-h)} is an integer from −{(val - 1) // 2} to {(val - 1) // 2}. That is {val} integers, and each gives one value of x.", sub=sub_, tags=tags, est=100, qtype="multi_step_math")
+    t1, t2 = rng.choice([(1, 2), (1, 3), (1, 4), (2, 3), (F(1, 2), F(5, 2)), (F(1, 2), F(3, 2)), (F(1, 2), F(7, 2)), (F(1, 4), F(5, 4)), (F(1, 2), 3)])
+    start = rng.choice([0, 2, 4, 5, 6])
+    speed, level = 16 * (t1 + t2), 16 * t1 * t2 + start
+    _need(F(speed).denominator == 1, F(level).denominator == 1)
+    val = F(t2 - t1)
+    peak = F(speed) / 32
+    end = 2 * peak
+    return _nums(rng, f"A ball is thrown straight up. After t seconds its height, in feet, is −16t² + {speed}t{f' + {start}' if start else ''}. For how many seconds is the ball more than {level} feet high?", val, [
+        (F(t2), f"That is the time at which it comes back down to {level} feet. It is not that high from the start."), (F(t1), f"That is the time it takes to reach {level} feet on the way up."), (peak, "That is the time it takes to reach its greatest height."), (F(t1 + t2), "Subtract the two times to find how long it is above that height; do not add them."), (val / 2, "That counts only the way up or only the way down."), (end - val if end - val != val else None, "That is how long it is below that height, from the throw until it is back where it started.")],
+        f"Set the height equal to {level}: −16t² + {speed}t{f' + {start}' if start else ''} = {level}, or t² − {_t(F(speed, 16), 't') if F(speed, 16).denominator == 1 else f'({F(speed, 16)})t'} + {F(t1) * t2} = 0. The solutions are t = {F(t1)} and t = {F(t2)}. Between these times the ball is higher, for {F(t2)} − {F(t1)} = {val} seconds.", sub=sub_, tags=[*tags, "word-problem"], est=120, qtype="multi_step_math")
+
+
+@retrying
+def fn_domain_inverse(rng, d):
+    """A function in two pieces (easy), inverses (medium), domains of compositions and vertical asymptotes (hard)."""
+    tags = ["functions"]
+    if d == "easy":
+        cut, m1, m2 = rng.randint(-3, 5), _nz(rng, -5, 6), _nz(rng, -5, 6)
+        b1, b2 = _nz(rng, -9, 9), _nz(rng, -9, 9)
+        _need(m1 != m2, b1 != b2)
+        x = cut + rng.choice([-3, -2, -1, 0, 0, 1, 2, 3])
+        low = lambda t: m1 * t + b1
+        high = lambda t: m2 * t + b2
+        mine, other = (low, high) if x < cut else (high, low)
+        val = mine(x)
+        _need(val != other(x))
+        rule = _lin(m1, b1) if x < cut else _lin(m2, b2)
+        coeffs = [m1, b1] if x < cut else [m2, b2]
+        return _nums(rng, f"The function f is defined by f(x) = {_lin(m1, b1)} for x < {_m(cut)} and f(x) = {_lin(m2, b2)} for x ≥ {_m(cut)}. What is the value of f({_m(x)})?", val, [
+            (other(x), f"{_m(x)} is {'less than' if x < cut else 'equal to' if x == cut else 'greater than'} {_m(cut)}, so the {'first' if x < cut else 'second'} rule applies."), (low(x) + high(x), "Only one of the two rules applies to each x. They are not added."), (mine(cut) if x != cut else None, f"That puts {_m(cut)} in for x. Use x = {_m(x)}."),
+            (coeffs[0] * x - coeffs[1], f"The {_m(coeffs[1])} has the wrong sign."), (coeffs[0] * x, f"That leaves out the {_m(coeffs[1])}."), (coeffs[0] * (x + coeffs[1]), f"Multiply before adding {_m(coeffs[1])}.")],
+            f"{_m(x)} {'<' if x < cut else '≥'} {_m(cut)}, so the {'first' if x < cut else 'second'} rule applies: f({_m(x)}) = {_plugged(coeffs, x)} = {_m(val)}.", sub="piecewise", tags=[*tags, "piecewise"], est=65, signed=True)
+    if d == "medium":
+        a, b, c = rng.randint(2, 9), _nz(rng, -9, 9), rng.choice([1, 1, 2, 3, 4, 5])
+        _need(math.gcd(a, c) == 1)
+        f_ = _lin(a, b) if c == 1 else f"({_lin(a, b)})/{c}"
+        top = "x" if c == 1 else f"{c}x"
+        right = f"({_joined(top, -b)})/{a}"
+        if rng.random() < 0.6:
+            return _texts(rng, f"If f(x) = {f_}, which of the following is f⁻¹(x), the inverse of f?", right, [
+                (f"({_joined(top, b)})/{a}", f"To undo {'adding' if b > 0 else 'subtracting'} {abs(b)}, {'subtract' if b > 0 else 'add'} {abs(b)}."), (f"{c}/({_lin(a, b)})" if c > 1 else f"1/({_lin(a, b)})", "That is 1 divided by f(x). The inverse undoes f; it is not the reciprocal of f."),
+                (f"{_joined(top + f'/{a}', -b)}" if c == 1 else f"{c}x/{a} {_pm(-b)}", f"The {abs(b)} has to be {'subtracted' if b > 0 else 'added'} before dividing by {a}."), (f"{_joined(_t(-a, 'x'), -b)}" + ("" if c == 1 else f", divided by {c}") if c == 1 else None, "That is the opposite of f(x). The inverse undoes f."), (f"{a}({_joined(top, -b)})", f"To undo multiplying by {a}, divide by {a}.")],
+                f"Write y = {f_} and solve for x. " + (f"Multiply by {c}: {c}y = {_lin(a, b)}. " if c > 1 else "") + f"{'Subtract' if b > 0 else 'Add'} {abs(b)} and divide by {a}: x = ({_joined('y' if c == 1 else f'{c}y', -b)})/{a}. So f⁻¹(x) = {right}.", sub="inverse_functions", tags=[*tags, "inverse"], est=85)
+        x = _nz(rng, -6, 9)
+        y = F(a * x + b, c)
+        _need(y.denominator == 1, y != x)
+        y = int(y)
+        return _nums(rng, f"If f(x) = {f_}, what is the value of f⁻¹({_m(y)})?", x, [
+            (F(a * y + b, c), f"That is f({_m(y)}). The inverse goes the other way: which input gives {_m(y)}?"), (F(c * y + b, a), f"To undo {'adding' if b > 0 else 'subtracting'} {abs(b)}, {'subtract' if b > 0 else 'add'} {abs(b)}."), (F(1, y) if y else None, "The inverse of a function is not the reciprocal."), (c * y - b, f"One step is left: divide by {a}."), (-x, "The sign is reversed."), (F(c, a * y + b) if a * y + b else None, "The inverse of a function is not the reciprocal.")],
+            f"f⁻¹({_m(y)}) is the input that f takes to {_m(y)}. Solve {f_} = {_m(y)}: " + (f"{_lin(a, b)} = {_m(c * y)}, " if c > 1 else "") + f"{_t(a, 'x')} = {_m(c * y - b)}, so x = {_m(x)}.", sub="inverse_functions", tags=[*tags, "inverse"], est=80, signed=True)
+    if rng.random() < 0.5:
+        a, x0 = rng.choice([-5, -4, -3, -2, 2, 3, 4, 5]), _nz(rng, -8, 8)
+        b = -a * x0
+        ok = f"x {'≥' if a > 0 else '≤'} {_m(x0)}"
+        flip = f"x {'≤' if a > 0 else '≥'} {_m(x0)}"
+        inner = _lin(a, b) if a > 0 else _joined(_m(b), _t(a, "x"))
+        return _texts(rng, f"If f(x) = √x and g(x) = {inner}, which of the following is the domain of f(g(x))?", ok, [
+            (flip, f"There {inner} is less than 0, and a negative number has no real square root."), ("x ≥ 0", f"That is the domain of f alone. Here the number under the root is {inner}."), (f"x {'≥' if a > 0 else '≤'} {_m(-x0)}", f"{inner} is 0 at x = {_m(x0)}, not at x = {_m(-x0)}."), ("All real numbers", "That is the domain of g alone. The square root needs a number that is not negative."), (f"x {'>' if a > 0 else '<'} {_m(x0)}", f"At x = {_m(x0)} the root is √0 = 0, so that value is allowed.")],
+            f"f(g(x)) = √({inner}). The number under the root must not be negative: {inner} ≥ 0. " + (f"So {_t(a, 'x')} ≥ {_m(-b)} and {ok}." if a > 0 else f"So {_m(b)} ≥ {_t(-a, 'x')} and {ok}."), sub="domain_range", tags=[*tags, "domain"], est=95, qtype="multi_step_math")
+    p, q, r = rng.sample([v for v in range(-7, 8) if v], 3)
+    if rng.random() < 0.5:                             # one factor cancels
+        top, low = f"({_sh(-p)})({_sh(-r)})", _poly_str([1, -(p + q), p * q])
+        val, hole = q, p
+        why = f"{low} = ({_sh(-p)})({_sh(-q)}). The factor {_sh(-p)} is on the top and on the bottom, so at x = {_m(p)} the graph has only a gap. The bottom is also 0 at x = {_m(q)}, where the top is not 0, so x = {_m(q)} is the asymptote."
+        wrong = [(p, f"The factor {_sh(-p)} is on the top too, so the graph has only a gap at x = {_m(p)}."), (r, "There the top is 0, so the graph crosses the x-axis."), (-q, f"The bottom is 0 at x = {_m(q)}, not at x = {_m(-q)}."), (1, "That is the height that the graph comes close to far from the origin, y = 1."), (-p, f"The bottom is 0 at x = {_m(p)} and at x = {_m(q)}.")]
+        return _nums(rng, f"{_IN}the graph of y = ({top})/({low}) has one vertical asymptote, the line x = c. What is the value of c?", val, wrong, why, sub="asymptotes", tags=[*tags, "asymptote"], est=110, qtype="multi_step_math", signed=True)
+    k, a, b = rng.randint(2, 6), _nz(rng, -9, 9), _nz(rng, -9, 9)
+    m_ = rng.choice([1, 1, 2, 3])
+    val = F(k, m_)
+    _need(k * b != -a * m_ and F(-b, m_) != F(-a, k), val.denominator == 1)
+    line = f"({_lin(k, a)})/({_lin(m_, b)})"
+    return _nums(rng, f"{_IN}the graph of y = {line} has a horizontal asymptote, the line y = c. What is the value of c?", val, [
+        (F(-b, m_), "That is the vertical asymptote: there the bottom is 0."), (F(a, b), "That is the value of y at x = 0."), (0, "That would be right if x were only on the bottom."), (F(-a, k), "That is where the graph crosses the x-axis."), (F(m_, k), "That is upside down."), (k if m_ > 1 else None, f"Divide by the coefficient of x on the bottom, {m_}, too.")],
+        f"When x is very large, the {_m(a)} and the {_m(b)} hardly matter, and y is close to {_t(k, 'x')}/{_t(m_, 'x')} = {val}. So the graph comes closer and closer to the line y = {val}.", sub="asymptotes", tags=[*tags, "asymptote"], est=95, qtype="multi_step_math", signed=True)
+
+
+@retrying
+def md_model(rng, d):
+    """Mathematical models: where one makes sense (easy), which one fits best (medium), how to improve one (hard)."""
+    tags, sub_ = ["modeling"], "modeling"
+    if d == "easy":
+        kind = rng.randrange(3)
+        if kind == 0:
+            start, rate = rng.choice([(12, F(1, 2)), (10, F(1, 2)), (9, F(3, 4)), (8, F(1, 2)), (15, F(3, 4)), (12, F(3, 4)), (6, F(1, 2)), (10, F(5, 4))])
+            x, lead = "hours", f"A candle is {start} inches tall when it is lit. Its height, in inches, after t hours is modeled by {start} − {_n(float(rate))}t."
+        elif kind == 1:
+            rate, n = rng.choice([4, 5, 6, 8, 10, 12, 15]), rng.randint(8, 30)
+            start, lead = rate * n, f"A tank holds {rate * n} gallons of water when its drain is opened. The amount of water, in gallons, after t minutes is modeled by {rate * n} − {rate}t."
+            x = "minutes"
+        else:
+            rate, n = rng.choice([2, 3, 4, 5]), rng.randint(10, 30)
+            start, lead = rate * n, f"A phone has {rate * n}% of its charge left at noon. The charge, in percent, t hours later is modeled by {rate * n} − {rate}t."
+            x = "hours"
+            _need(40 <= start <= 100)
+        end = F(start) / rate
+        _need(end.denominator == 1, end != start)
+        e = _n(end)
+        return _texts(rng, f"{lead} For which values of t does the model make sense?", f"0 ≤ t ≤ {e}", [
+            ("All real numbers t", f"For t greater than {e} the model gives a number below 0, and t cannot be negative either."), (f"0 ≤ t ≤ {_n(start)}", f"That is the starting amount. The model reaches 0 at t = {e}."), (f"t ≥ 0", f"After {e} {x} the model gives a number below 0."), (f"t ≤ {e}", f"A negative t would be a time before the start."), (f"0 ≤ t ≤ {_n(float(rate))}", f"That is the change in one {x[:-1]}, not the time at which nothing is left.")],
+            f"Time starts at t = 0. The amount cannot be less than 0, and {_n(start)} − {_n(float(rate))}t is 0 at t = {_n(start)} ÷ {_n(float(rate))} = {e}. So the model makes sense for 0 ≤ t ≤ {e}.", sub=sub_, tags=tags, est=75)
+    if d == "medium":
+        x = [0, 1, 2, 3]
+        if rng.random() < 0.5:
+            a, b = rng.randint(8, 40), rng.randint(4, 12)
+            true, kind = (lambda t: a + b * t), "linear"
+        else:
+            a, b = rng.choice([5, 10, 20, 30, 40]), rng.choice([2, 3, F(3, 2)])
+            true, kind = (lambda t: a * b ** t), "growing"
+        wiggle = [0, *(rng.choice([-1, 0, 1]) for _ in range(3))]
+        data = [round(float(true(t))) + w for t, w in zip(x, wiggle)]
+        step, ratio = data[1] - data[0], F(data[1], data[0])
+        near = lambda v: _n(float(round(v, 1)))
+        options = {f"y = {_joined(_t(b, 'x'), a)}" if kind == "linear" else f"y = {a}({_n(float(b))})ˣ": true}
+        add = lambda text, f: options.setdefault(text, f)
+        if kind == "linear":
+            r = round(float((a + b) / a), 1)
+            _need(r > 1)
+            add(f"y = {a}({_n(r)})ˣ", lambda t: a * r ** t)
+            add(f"y = {_joined(_t(a, 'x'), b)}", lambda t: a * t + b)
+            add(f"y = {_joined(_t(b, 'x²'), a)}", lambda t: b * t * t + a)
+        else:
+            s = int(a * (b - 1))
+            _need(s)
+            add(f"y = {_joined(_t(s, 'x'), a)}", lambda t: s * t + a)
+            add(f"y = {_n(float(b))}({a})ˣ" if a < 15 else f"y = {a}({_n(float(b + 1))})ˣ", (lambda t: b * a ** t) if a < 15 else (lambda t: a * (b + 1) ** t))
+            add(f"y = {_joined(_t(s, 'x²'), a)}", lambda t: s * t * t + a)
+        off = {k: sum(abs(float(f(t)) - v) for t, v in zip(x, data)) for k, f in options.items()}
+        right = next(iter(options))
+        _need(len(options) == 4, all(v > off[right] + 6 for k, v in off.items() if k != right), len(set(data)) == 4)
+        things = rng.choice(["fish in a pond", "members of a club", "visitors to a website, in thousands,"])
+        worst = lambda f: max(x, key=lambda t: abs(float(f(t)) - data[t]))
+        return _texts(rng, f"The table shows the number y of {things} x years after a count began. Which of the following equations is the best model for the data?", right,
+                      [(k, f"At x = {worst(f)} this gives {_n(float(round(float(f(worst(f))), 1)))}, but the table has {data[worst(f)]}.") for k, f in options.items() if k != right],
+                      f"Compare each equation with every row. {right} gives {_and(_n(float(round(float(true(t)), 1))) for t in x)}, close to {_and(data)} in the table." + (" The numbers grow by about the same amount each year, so a line fits." if kind == "linear" else f" Each number is about {_n(float(b))} times the one before, so the growth is exponential."),
+                      sub=sub_, tags=tags, est=100, stim=_table("Counts, year by year", ["Year x", "Number y"], list(zip(x, data))))
+    m1, c = rng.randint(3, 12), rng.randint(10, 60)
+    x = [2, 4, 6, 8]
+    form = rng.choice(["level", "slope", "slope"])
+    e = rng.choice([-3, -2, 2, 3, 4]) if form == "slope" else rng.choice([-9, -8, -6, -5, 5, 6, 8, 9])
+    _need(form == "level" or m1 + e > 0, m1 + e != m1 - e)
+    seen = [m1 * t + c + (e if form == "level" else e * t) for t in x]
+    _need(min(seen) > 0)
+    model = lambda m, k: f"y = {_joined(_t(m, 'x'), k)}"
+    fix = model(m1, c + e) if form == "level" else model(m1 + e, c)
+    gives = [m1 * t + c for t in x]
+    wrong = [(model(m1, c + e) if form == "slope" else model(m1 + e, c), f"That {'moves every prediction by the same amount' if form == 'slope' else 'changes the predictions by more and more'}, but the errors {'grow with x' if form == 'slope' else 'are all the same size'}."),
+             (model(m1 - e, c) if form == "slope" else model(m1, c - e), "That moves the predictions the wrong way."),
+             (model(m1 + e * 2, c) if form == "slope" else model(m1, c + 2 * e), f"At x = {x[0]} that gives {(m1 + 2 * e) * x[0] + c if form == 'slope' else m1 * x[0] + c + 2 * e}, but {seen[0]} was measured."),
+             (model(m1, c + e * x[0]), f"That fits only the first row: at x = {x[-1]} it gives {m1 * x[-1] + c + e * x[0]}, not {seen[-1]}." if form == "slope" else None)]
+    kept = [(t, note) for t, note in wrong if note]
+    kept.append((model(c, m1), "The two numbers in the equation have changed places."))
+    return _texts(rng, f"A gardener models the height y of a vine, in centimeters, after x weeks by {model(m1, c)}. The table compares the model with the heights that were measured. Which equation is an improved model that fits all four measurements?", fix, kept,
+                  f"The measured heights differ from the model by {_and(_m(s - g) for s, g in zip(seen, gives))}. " + (f"The difference is always {_m(e)}, so the constant has to {'rise' if e > 0 else 'fall'} by {abs(e)}: {fix}." if form == "level" else f"The difference is {_m(e)} times x, so the coefficient of x has to {'rise' if e > 0 else 'fall'} by {abs(e)}: {fix}."),
+                  sub=sub_, tags=tags, est=115, qtype="multi_step_math", stim=_table("Height of a vine (cm)", ["Week", "Model", "Measured"], list(zip(x, gives, seen))))
 
 
 # --------------------------------------------------------------------------- #
