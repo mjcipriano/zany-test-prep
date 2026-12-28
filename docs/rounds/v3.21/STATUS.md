@@ -64,7 +64,7 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/calc` | AP Calculus AB, BC | working: 0 reviews logged, 192 topics listed |
 | `v321/precalc` | AP Precalculus | working: 0 reviews logged, 53 topics listed |
 | `v321/stats` | AP Statistics | working: 0 reviews logged, 22 topics listed |
-| `v321/physics` | AP Physics 1 | working: 236 reviews logged, 43 topics listed |
+| `v321/physics` | AP Physics 1 | merged; three pieces being re-read with the newer index; its new questions wait for a blind reader |
 | `v321/chem` | AP Chemistry | working: 0 reviews logged, 91 topics listed |
 | `v321/bio` | AP Biology | finished and merged; 77 pieces wait for a blind reader |
 | `v321/apes` | AP Environmental Science | finished and merged; its new questions wait for a blind reader |
