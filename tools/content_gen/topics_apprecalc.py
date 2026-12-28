@@ -1731,6 +1731,19 @@ SCREENS = {
     "polar_functions": [
         ("Complex numbers and rates of r", "The number a + bi is the point (a, b), or (r cos θ) + (r sin θ)i. The average rate of change of r is the change in r divided by the change in θ, with the sign of r kept.",
          ["2√3 + 2i: r = √(12 + 4) = 4 and θ = π/6.", "r negative with θ in Quadrant II: the point is in Quadrant IV.", "r from −2 to −5: r decreases, but the point moves away from the pole."])],
+    "rational_asymptotes": [
+        ("What happens for large x", "For large x, positive or negative, only the leading terms count. Divide the leading term on top by the leading term below: what is left shows the end behavior.",
+         ["(6x² + 5)/(2x² − x): 6x²/(2x²) = 3, so y = 3 is a horizontal asymptote.", "(4x + 1)/(x² + 9): 4x/x² = 4/x, so y = 0 is a horizontal asymptote.", "(2x³ + 1)/(x − 4): 2x³/x = 2x². The graph ends like a parabola and has no asymptote that is a line."]),
+        ("Slant asymptotes", "If the degree on top is exactly one more than below, divide. The quotient is a line, and it is the slant asymptote. The remainder divided by the denominator shows on which side of the line the graph runs.",
+         ["(2x² + 3x + 4)/(x + 1) = 2x + 1 + 3/(x + 1): the slant asymptote is y = 2x + 1.", "For large positive x the part 3/(x + 1) is positive, so the graph is just above the line."])],
+    "unit_circle_trig": [
+        ("Angles and turns", "An angle in standard position starts on the positive x-axis. Positive angles turn counterclockwise, negative ones clockwise. In radians the angle is the length of the arc divided by the radius.",
+         ["An arc of 6 on a circle of radius 4: 6/4 = 1.5 radians.", "Angles that differ by 2π, 4π, … share a terminal ray: 17π/4 − 4π = π/4.", "One radian is a little less than 60°."]),
+        ("The tangent is a slope", "The terminal ray of θ goes from (0, 0) through (cos θ, sin θ). Its slope is sin θ divided by cos θ, and that is tan θ. Every point (x, y) on the ray gives the same quotient y/x.",
+         ["The ray through (−3, 6) has tan θ = 6/(−3) = −2.", "tan(π/4) = 1, tan(π/3) = √3 and tan(π/6) = √3/3.", "At θ = π/2 the ray is vertical, and tan θ is not defined."])],
+    "trig_identities": [
+        ("Rewriting an expression", "Write everything with sine and cosine first. Then look for sin²θ + cos²θ, or for the pattern of a sum or double-angle identity. Read the identities in both directions.",
+         ["cos 2θ = cos²θ − sin²θ = 2cos²θ − 1 = 1 − 2sin²θ.", "sin x + cos x · cot x = (sin²x + cos²x)/sin x = csc x.", "cos(π/4) cos(π/12) − sin(π/4) sin(π/12) = cos(π/3) = 1/2.", "cos(α + β) has a minus sign between the products, and cos(α − β) has a plus sign."])],
 }
 
 

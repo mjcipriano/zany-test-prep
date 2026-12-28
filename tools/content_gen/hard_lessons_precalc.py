@@ -422,7 +422,7 @@ HARD = {
                "sign. Last, keep the angles in the interval.",
                ["An inequality: solve the equation, then test one angle between the solutions.",
                 "sin(kx) = c: solve for kx on an interval k times as long, then divide by k.",
-                "arcsin and arctan give angles from −π/2 to π/2; arccos gives angles from 0 to π."]),
+                "arcsin gives angles from −π/2 to π/2, arctan angles between these two; arccos gives angles from 0 to π."]),
         screen("Example: how long above a level?",
                "The question asks for a time, not for an angle. Find which part of one turn satisfies the inequality, then take "
                "the same part of the period.",

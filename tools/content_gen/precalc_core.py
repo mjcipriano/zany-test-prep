@@ -1107,7 +1107,7 @@ TEACHING = {
                  "where a linear function gives equal amounts."),
         "key_points": ["b > 1: growth. 0 < b < 1: decay. The graph has no turning point and no point of inflection.",
                        "a > 0: concave up. a < 0: concave down.",
-                       "At one end f(x) approaches 0; at the other it grows without bound.",
+                       "At one end f(x) approaches 0. At the other it goes to ∞ or, if a < 0, to −∞.",
                        "Two points fix a·bˣ, just as two points fix a line."],
         "worked_example": "f(1) = 6 and f(3) = 54: two steps multiply by 9, so b = 3. One step back from x = 1: a = 6/3 = 2. So f(x) = 2·3ˣ.",
         "screens": [

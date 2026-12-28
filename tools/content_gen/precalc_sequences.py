@@ -12,7 +12,6 @@ again, another way, in tools/tests/test_precalc_sequences.py."""
 from __future__ import annotations
 
 from .ap_core import Degenerate, F, dec, m, num, retrying, sub, sup, table, text
-from .math_act import sq_arithmetic_term, sq_geometric_term, sq_geometric_word, sq_pattern, sq_which_term
 from .util import count, joined, minus, one, term, units
 
 NEITHER = "Neither arithmetic nor geometric"
@@ -531,10 +530,105 @@ def sn_first_beyond(rng, d):
     return text(rng, body, f"Term {val}", [(f"Term {w}", note) for w, note in wrong], sub="term_from_others", tags=["sequences", "arithmetic" if "arithmetic" in body else "geometric"], est=130, why=why)
 
 
+def _numbers(rng, right, wrong, fmt=_n):
+    """Three wrong numbers from ``wrong`` [(value, note), ...], as many below as above the right one on average."""
+    notes = {}
+    for v, note in wrong:
+        if v is not None and v != right:
+            notes.setdefault(F(v), note)
+    return [(fmt(v), note) for v, note in _around(rng, right, notes)]
+
+
+@retrying
+def sn_term(rng, d):
+    """A term from the first terms (easy), from another term and the step (medium), from two other terms (hard)."""
+    arithmetic = rng.random() < 0.5
+    if arithmetic:
+        s, a = rng.choice([v for v in range(-9, 13) if abs(v) > 1]), rng.randint(4, 60)
+        f = lambda n: a + s * n
+    else:
+        s = rng.choice([F(2), F(3), F(1, 2), F(3, 2), F(2, 3), F(1, 3), F(4)])
+        a = rng.randint(1, 9) * (s.denominator ** rng.randint(2, 5) if s.denominator > 1 else 1)
+        f = lambda n: a * s ** n
+    kind, step = ("arithmetic", "common difference") if arithmetic else ("geometric", "common ratio")
+    nice = lambda v: F(v).denominator == 1 or F(v).denominator <= 9
+    if d == "easy":
+        n = rng.randint(5, 14) if arithmetic else rng.randint(5, 7)
+        _need(all(F(f(k)).denominator == 1 for k in range(4)), nice(f(n)), abs(f(n)) < 100000)
+        listed = ", ".join(_n(f(k)) for k in range(4))
+        wrong = [(f(n - 1), f"That is the term for n = {n - 1}. The first number in the list belongs to n = 0, not to n = 1."), (f(n + 1), f"That is the term for n = {n + 1}, one step too far."),
+                 (f(3) + (f(1) - a) * (n - 3) if not arithmetic else a * (n + 1), "That adds the first change in every step. A geometric sequence multiplies." if not arithmetic else f"The first term is not added in every step. The common difference {_n(s)} is."),
+                 (a - s * n if arithmetic else None, f"The terms go {'up' if s > 0 else 'down'} by {abs(s)} in each step."), (s * n if arithmetic else None, f"Add {_n(a)}, the term for n = 0."), (f(n - 2), f"That is the term for n = {n - 2}."), (f(n + 2), f"That is the term for n = {n + 2}.")]
+        steps = f"{_n(a)} {'+' if s > 0 else '−'} {n}·{abs(s)}" if arithmetic else f"{_n(a)}·{_pow(s)}{sup(n)}"
+        prompt = f"The sequence {listed}, … is {kind}, and its terms belong to n = 0, 1, 2, 3, …. What is the term for n = {n}?"
+        why = f"The {step} is {_n(s)}. From n = 0 to n = {n} there are {n} steps: {steps} = {_n(f(n))}."
+    else:
+        i = rng.randint(2, 7)
+        gap = rng.randint(3, 9) if d == "hard" else rng.randint(6, 20) if arithmetic else rng.randint(3, 6)
+        j = i + gap
+        if d == "hard" and not arithmetic:
+            j = i + rng.choice([2, 3]) if s != 4 else i + 2
+        n = j + (rng.randint(4, 20) if arithmetic else rng.randint(1, 3)) if d == "hard" else j
+        g = (lambda k: a + s * (k - i)) if arithmetic else (lambda k: a * s ** (k - i))          # a is term i
+        _need(F(g(i)).denominator == 1, F(g(j)).denominator == 1 or d != "hard", nice(g(n)), abs(g(n)) < 100000, g(j) != 0, g(n) != 0)
+        k = n - i
+        wrong = [(g(n + i - (0 if d == "hard" else 1)), f"That goes on from {_n(a)} as if it were term {0 if d == 'hard' else 1}. It is term {i}, so there are {k} steps to term {n}."), (g(n - 1), f"That is term {n - 1}, one step too few."), (g(n + 1), f"That is term {n + 1}, one step too far."), (g(n - 2), f"That is term {n - 2}, two steps too few."), (g(n + 2), f"That is term {n + 2}, two steps too far."),
+                 (a - s * k if arithmetic else None, f"The common difference is {_n(s)}, so the terms go {'up' if s > 0 else 'down'}."), (s * k if arithmetic else None, f"Add {_n(a)}, which is term {i}."),
+                 (a + s * k if not arithmetic and F(s).denominator == 1 else None, f"In a geometric sequence each step multiplies by {_n(s)}. It does not add {_n(s)}."),
+                 (g(j) + F(g(j) - a, j - i) * (n - j) if d == "hard" and not arithmetic else None, "That adds the same amount in every step. A geometric sequence multiplies.")]
+        if d == "medium":
+            prompt = f"In {'an' if arithmetic else 'a'} {kind} sequence, term {i} is {_n(a)} and the {step} is {_n(s)}. What is term {n}?"
+            lead = ""
+        else:
+            prompt = f"In {'an' if arithmetic else 'a geometric'} {'arithmetic ' if arithmetic else ''}sequence{'' if arithmetic else ' of positive numbers'}, term {i} is {_n(a)} and term {j} is {_n(g(j))}. What is term {n}?"
+            lead = f"From term {i} to term {j} there are {j - i} steps, so d = ({_n(g(j))} − {m(a) if a >= 0 else f'({m(a)})'})/{j - i} = {_n(s)}. " if arithmetic else f"From term {i} to term {j} there are {j - i} steps, so r{sup(j - i)} = {_div(g(j), a)} and r = {_n(s)}. "
+        why = lead + f"From term {i} to term {n} there are {k} steps: " + (f"{_n(a)} {'+' if s > 0 else '−'} {k}·{abs(s)}" if arithmetic else f"{_n(a)}·{_pow(s)}{sup(k)}") + f" = {_n(g(n))}."
+        f = g
+    return text(rng, prompt, _n(f(n)), _numbers(rng, f(n), wrong), sub="term_from_others", tags=["sequences", kind], est={"easy": 50, "medium": 70, "hard": 110}[d], why=why)
+
+
+@retrying
+def sn_which(rng, d):
+    """Which term has a given value."""
+    arithmetic = rng.random() < 0.55
+    if arithmetic:
+        s, a = rng.choice([v for v in range(-9, 13) if abs(v) > 1]), rng.randint(3, 80)
+        n = rng.randint(6, 25)
+        f = lambda k: a + s * k
+    else:
+        s, a, n = rng.choice([2, 3, 4, 5]), rng.randint(2, 9), rng.randint(3, 8)
+        f = lambda k: a * s ** k
+        _need(a != s)
+    v = f(n)
+    _need(abs(v) < 20000, v != a)
+    kind, step = ("arithmetic", "common difference") if arithmetic else ("geometric", "common ratio")
+    count_ = f"({_n(v)} − {_n(a)})/{_n(s) if s > 0 else f'({_n(s)})'} = {n} steps" if arithmetic else f"{_n(v)}/{a} = {_n(F(v, a))} = {s}{sup(n)}, which is {n} steps"
+    if d == "easy":
+        rule = f"aₙ = {_n(a)} {'+' if s > 0 else '−'} {abs(s)}n" if arithmetic else f"gₙ = {a}·{s}ⁿ"
+        L = "aₙ" if arithmetic else "gₙ"
+        wrong = [(n + 1, f"For n = {n + 1} the formula gives {_n(f(n + 1))}, not {_n(v)}."), (n - 1, f"For n = {n - 1} the formula gives {_n(f(n - 1))}, not {_n(v)}."), (n + 2, f"For n = {n + 2} the formula gives {_n(f(n + 2))}, not {_n(v)}."), (n - 3, f"For n = {n - 3} the formula gives {_n(f(n - 3))}, not {_n(v)}.") if n > 3 else (None, ""), (n - 2, f"For n = {n - 2} the formula gives {_n(f(n - 2))}, not {_n(v)}."), (n + 3, f"For n = {n + 3} the formula gives {_n(f(n + 3))}, not {_n(v)}.")]
+        return text(rng, f"A sequence is given by {rule}. For which n is {L} = {_n(v)}?", str(n), _numbers(rng, n, wrong), sub="term_from_others", tags=["sequences", kind], est=50,
+                    why=f"{'Subtract ' + _n(a) + ' and divide by ' + _n(s) if arithmetic else 'Divide by ' + str(a) + ' and find the power of ' + str(s)}: {count_[:count_.rindex(',')] if not arithmetic else count_.replace(' steps', '')}, so n = {n}.")
+    i = rng.randint(2, 6)
+    t = i + n
+    wrong = [(n, f"{n} is the number of steps from term {i}. Add {i} to it."), (t - 1, f"Term {t - 1} is {_n(f(n - 1))}, not {_n(v)}."), (t + 1, f"Term {t + 1} is {_n(f(n + 1))}, not {_n(v)}."), (n + 1, f"That counts as if {_n(a)} were term 1. It is term {i}."), (t + 2, f"Term {t + 2} is {_n(f(n + 2))}, not {_n(v)}."), (t + 3, f"Term {t + 3} is {_n(f(n + 3))}, not {_n(v)}.")]
+    if d == "medium":
+        prompt, lead = f"In {'an' if arithmetic else 'a'} {kind} sequence, term {i} is {_n(a)} and the {step} is {_n(s)}. Which term is {_n(v)}?", ""
+    else:
+        gap = rng.randint(3, 6) if arithmetic else 2 if s > 3 else rng.choice([2, 3])
+        _need(gap < n, n < 8 or arithmetic)
+        w = f(gap)
+        prompt = f"In {'an arithmetic sequence' if arithmetic else 'a geometric sequence of positive numbers'}, term {i} is {_n(a)} and term {i + gap} is {_n(w)}. Which term is {_n(v)}?"
+        lead = f"In {gap} steps the terms change by {_n(w - a)}, so d = {_n(s)}. " if arithmetic else f"In {gap} steps the terms are multiplied by {_n(F(w, a))}, so r = {s}. "
+        wrong.append((t - 2, f"Term {t - 2} is {_n(f(n - 2))}, not {_n(v)}."))
+    return text(rng, prompt, f"Term {t}", _numbers(rng, t, wrong, fmt=lambda x: f"Term {x}"), sub="term_from_others", tags=["sequences", kind], est=80 if d == "medium" else 120,
+                why=f"{lead}From {_n(a)} to {_n(v)}: {count_}. Term {i} + {n} = term {t}.".replace(f"Term {i} + {n} = term {t}", f"{i} + {n} = {t}, so it is term {t}"))
+
+
 FAMILIES = {"sequences_as_functions": {
-    "easy": [sn_kind, sq_arithmetic_term, sn_change, sq_geometric_term, sq_pattern, sq_which_term, sq_geometric_word],
-    "medium": [sn_table, sq_arithmetic_term, sn_formula, sq_geometric_term, sn_is_a_term, sq_pattern, sn_percent, sn_between, sq_which_term],
-    "hard": [sn_table, sn_built, sn_first_beyond, sq_arithmetic_term, sn_model, sn_differences, sn_overtake, sq_geometric_term, sn_between],
+    "easy": [sn_kind, sn_term, sn_change, sn_which, sn_formula, sn_is_a_term],
+    "medium": [sn_table, sn_term, sn_formula, sn_which, sn_is_a_term, sn_percent, sn_between],
+    "hard": [sn_table, sn_built, sn_first_beyond, sn_term, sn_model, sn_differences, sn_overtake, sn_which, sn_between],
 }}
 
 
