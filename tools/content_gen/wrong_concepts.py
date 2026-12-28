@@ -308,24 +308,24 @@ popular sovereignty :: the principle that a monarch's authority comes from God |
 social contract :: the idea that people keep all their natural freedoms and owe no obedience to any government they form | the idea that rulers receive their power by inheritance and that subjects owe them loyalty in return for order
 limited government :: the principle that government may do anything the Constitution does not specifically forbid | the principle that the national government has fewer powers than the governments of the states
 republicanism :: the principle that citizens vote directly on every law | the principle that power belongs to the states rather than the people
-participatory democracy :: a model of democracy in which citizens leave decisions to a few experts | a model of democracy in which organized groups bargain on citizens' behalf
-pluralist democracy :: a model of democracy in which citizens vote directly on most laws | a model of democracy in which one dominant group sets policy
-elite democracy :: a model of democracy in which all citizens take part directly in making most decisions | a model of democracy in which competing interest groups share influence so that none dominates
-Federalist No. 10 :: the essay arguing that each branch must have the means to resist the others | the essay arguing that a strong single executive is needed for good government
-Brutus No. 1 :: the essay arguing that a large republic would control the effects of faction | the Anti-Federalist essay arguing that the national government would be too weak to defend the states
-Federalist No. 51 :: the essay arguing that the judiciary is the weakest branch and needs life tenure | the essay arguing that a large republic makes it hard for any one faction to gain control
+participatory democracy :: a model of democracy in which citizens elect leaders and then leave every decision to them until the next election | a model of democracy in which every citizen is required by law to hold public office for a time
+pluralist democracy :: a model of democracy in which the majority's view becomes law and smaller groups have little say | a model of democracy in which many small parties share seats in proportion to their votes
+elite democracy :: a model of democracy in which only citizens who pass a test of knowledge are allowed by law to vote | a model of democracy in which the upper house is filled by families who inherit their seats
+Federalist No. 10 :: the essay arguing that a small republic controls the dangers of faction better than a large one | the essay arguing that a strong single executive is needed for good government
+Brutus No. 1 :: the Anti-Federalist essay arguing that a large republic is safe so long as a bill of rights is added | the Anti-Federalist essay arguing that the national government would be too weak to defend the states
+Federalist No. 51 :: the essay arguing that the judiciary is the weakest branch and needs life tenure | the essay arguing that the executive must be stronger than the legislature so that it can control the government
 Articles of Confederation :: the first national framework, which created a strong president and federal courts | the document that listed the colonies' grievances and declared their independence
-separation of powers :: the division of power between the national government and the governments of the fifty states | the rule that no person may serve in Congress or as president for more than a fixed number of terms
-checks and balances :: the assignment of lawmaking to Congress alone | the division of authority between nation and states
-federalism :: the division of the national government into three separate branches | the concentration of all governing power in one central government
+separation of powers :: the rule that each branch must approve the actions of the other two before they take effect | the rule that no person may serve in Congress or as president for more than a fixed number of terms
+checks and balances :: the rule that each branch must do its own work without any part in the work of the others | the requirement that both major parties be represented in every branch
+federalism :: the right of each state to ignore any national law that its legislature rejects | the concentration of all governing power in one central government
 enumerated powers :: powers that are not listed but are needed to carry out listed ones | powers that the Constitution denies to the national government
-reserved powers :: powers that the Constitution gives only to Congress | powers that belong to the president in wartime
+reserved powers :: powers that the national government holds back for use in an emergency | powers that belong to the president in wartime
 concurrent powers :: powers denied to both levels of government | powers that states hold but the nation lacks
 necessary and proper clause :: the clause that reserves to the states all powers not given to Congress | the clause that requires states to honor one another's laws and court rulings
-supremacy clause :: the clause that lets Congress make laws needed to carry out its powers | the clause that gives states the final say when laws conflict
+supremacy clause :: the clause that gives Congress the final say when it disagrees with the president or the courts | the clause that gives states the final say when laws conflict
 commerce clause :: the clause that gives Congress power to tax and to borrow money | the clause that bars states from making treaties with other nations
-categorical grant :: federal money given to states to spend as they choose, with no conditions | a federal loan that a state must repay with interest
-block grant :: federal money given to states for one narrow project, with strict rules | federal money paid directly to individual citizens
+categorical grant :: federal money paid to a state only in years when its own tax revenue falls | a federal loan that a state must repay with interest
+block grant :: federal money that a state receives only if it raises the same sum from its own taxes | federal money paid directly to individual citizens
 unfunded mandate :: a federal grant that states may accept or refuse without any penalty | a state law that the federal government must pay to carry out
 McCulloch v. Maryland :: the decision that established the Supreme Court's power to strike down acts of Congress | the decision that let states tax federal agencies operating within their borders
 United States v. Lopez :: the decision that expanded Congress's commerce power to cover any activity that might affect the economy | the decision that struck down a state law because it conflicted with a federal law regulating guns
@@ -336,15 +336,15 @@ conference committee :: a temporary committee of one chamber created to investig
 House Rules Committee :: the committee that writes all tax bills | the committee that investigates members accused of misconduct
 discharge petition :: a petition signed by voters to remove a member of Congress from office | a motion in the Senate to end debate and move to a vote
 pork-barrel legislation :: spending that is required by existing law, such as Social Security | a bill with unrelated amendments attached to help it pass
-logrolling :: delaying a bill by long debate | adding local projects to a bill
+logrolling :: changing one's vote on a bill after pressure from party leaders | attaching an unrelated amendment to a bill that is sure to pass
 trustee model :: the view that a representative should follow the party's leaders on every vote, whatever voters think | the view that a representative should act as constituents wish on some issues and use judgment on others
-delegate model :: the view that a representative should follow his or her own conscience | the view that a representative should vote with the president
+delegate model :: the view that a representative should vote as party leaders ask, so that the party keeps its promises | the view that a representative should support any president of the same party
 oversight :: presidential review of bills before they are signed into law | judicial review of whether a law is constitutional
 power of the purse :: the president's authority to refuse to spend money | the Treasury's authority to print currency
 Baker v. Carr :: the decision that federal courts may not hear disputes over how legislative districts are drawn, since they are political | the decision that states may set limits on the number of terms their members of Congress serve
 Shaw v. Reno :: the decision that legislative districts must be roughly equal in population | the decision that race may never be considered at all when districts are drawn
 veto :: the president's formal rejection of a bill, which Congress cannot override under any circumstances | the president's power to cancel individual spending items in a bill while signing the rest into law
-pocket veto :: the president's rejection of a bill by returning it to Congress with a list of objections | the president's approval of a bill by leaving it unsigned for ten days while Congress is in session
+pocket veto :: the president's rejection of one part of a bill while signing the rest into law | the president's approval of a bill by leaving it unsigned for ten days while Congress is in session
 executive order :: a presidential directive that must be approved by two-thirds of the Senate | a law passed by Congress that the president must carry out
 executive agreement :: a formal treaty that takes effect only after two-thirds of the Senate votes to ratify it | an agreement between the president and congressional leaders on the federal budget
 signing statement :: a president's written explanation of why a bill is being returned to Congress unsigned | a president's order directing agencies how to act, issued without any action by Congress
@@ -361,9 +361,9 @@ Federalist No. 78 :: the essay arguing that the executive must be a single perso
 stare decisis :: the practice of overturning rulings when the Court's membership changes | the power to refuse to hear a case
 precedent :: a law passed by Congress that overrides a court's ruling | a written argument submitted by someone not party to a case
 judicial activism :: the view that judges should interpret the Constitution only by its meaning when it was written | the view that judges should be chosen by election rather than by appointment
-judicial restraint :: the view that courts should strike down any law that judges consider unwise or outdated | the view that courts may not review acts of the president
-original jurisdiction :: the authority to review a lower court's ruling | the authority to interpret the Constitution's original meaning
-appellate jurisdiction :: the authority of a court to hold the first trial in a case | the authority of a court to advise Congress on bills
+judicial restraint :: the view that courts should set policy whenever the elected branches fail to act | the view that courts may not review acts of the president
+original jurisdiction :: the authority to hear only cases that involve the federal government or its officials | the authority to interpret the Constitution's original meaning
+appellate jurisdiction :: the authority of a court to hold a second trial, with a new jury, when the loser asks for one | the authority of a court to advise Congress on bills
 writ of certiorari :: an order requiring that a prisoner be brought before a judge | a brief filed by an outside group in support of one side
 life tenure :: the provision that judges serve one long fixed term | the provision that judges may be removed by the president
 majority opinion :: a statement by a judge who agrees with the outcome but for different reasons | a statement by judges who disagree with the outcome
@@ -384,40 +384,40 @@ equal protection clause :: the Fifth Amendment clause that requires the federal 
 due process clause :: the clause that guarantees a speedy and public trial by jury in criminal cases | the clause that bars government from punishing an act that was legal when committed
 Brown v. Board of Education :: the decision that upheld separate facilities so long as they were equal | the decision that ordered busing to integrate schools
 Civil Rights Act of 1964 :: the law that banned discrimination in the sale and rental of housing | the amendment that abolished poll taxes in federal elections
-Voting Rights Act of 1965 :: the law that banned discrimination in hotels, restaurants and hiring and cut federal funds to programs that discriminated | the constitutional amendment that barred the states from denying the right to vote on account of race or color
+Voting Rights Act of 1965 :: the law that moved control of all state and local elections to a single federal agency | the constitutional amendment that barred the states from denying the right to vote on account of race or color
 Title IX :: the section of the 1964 law that bans job discrimination on the basis of race and sex | the 1990 law that bans discrimination against people with disabilities
 Letter from Birmingham Jail :: the speech in which Martin Luther King Jr. described his dream of racial equality at the Lincoln Memorial | the document in which civil rights leaders urged patience and asked protesters to wait for the courts
 civil disobedience :: the use of violence to resist a government considered illegitimate | the refusal to vote in protest at the candidates on offer
 affirmative action :: policies that forbid any consideration of race or sex in hiring | laws that punish employers who discriminate
-de jure segregation :: separation that arises from private choices | separation that courts have ordered ended
-de facto segregation :: separation of groups that is written into law and enforced by the government | separation of groups that ended when the courts struck down segregation laws
+de jure segregation :: separation of groups that is found only in private clubs and businesses | separation of groups that courts have ordered ended
+de facto segregation :: separation of groups that a state law permits but does not require | separation of groups that ended when the courts struck down segregation laws
 Nineteenth Amendment :: the amendment that provided for the direct election of senators | the amendment that guaranteed equal pay for women
 political socialization :: the process by which parties choose their candidates | the movement of voters from one party to another
-liberal ideology :: the belief that government should leave the economy alone but enforce traditional values in personal life | the belief that government should own the major industries and plan the economy in place of private markets
-conservative ideology :: the belief that government should expand social programs and regulate business more closely | the belief that government should stay out of the economy and out of all questions of personal morality
-libertarian ideology :: the belief that government should regulate the economy closely but leave personal choices free | the belief that government should guide both the economy and personal conduct
+liberal ideology :: the belief that government should leave the economy alone but enforce traditional values in personal life | the belief that the government should own the major industries and plan the economy in place of private markets
+conservative ideology :: the belief that the president should have more power than Congress in both foreign and domestic policy | the belief that laws, taxes and customs should stay exactly as they are, whatever the voters in any state decide
+libertarian ideology :: the belief that the majority, acting through government, may decide both how people trade and how they live | the belief that government should be run by experts who stand apart from party politics
 Keynesian economics :: the view that government should balance its budget every year, even in a recession | the view that controlling the money supply is the key to a stable economy
-supply-side economics :: the view that government spending is the best cure for unemployment | the view that higher taxes on the wealthy speed economic growth
+supply-side economics :: the view that the central bank should create more money whenever output falls | the view that higher taxes on the wealthy speed economic growth
 fiscal policy :: the government's rules on what businesses may produce and sell | the government's agreements on tariffs with other countries
 monetary policy :: the regulation of banks' lending practices by state governments | the setting of the minimum wage and price controls by federal agencies
 random sample :: a sample made up of the people who choose to respond to a survey | a sample chosen to include only likely voters
 sampling error :: the mistake made when a poll's questions are worded in a way that pushes respondents toward an answer | the difference between what people tell pollsters they will do and what they actually do on election day
 tracking poll :: a poll taken once, just after an election | a poll designed to spread negative claims
 exit poll :: a survey of voters taken a week before an election | a survey of people who chose not to vote
-rational-choice voting :: voting for the same party in every election out of habit | voting on the basis of a candidate's personality
+rational-choice voting :: voting only after studying every candidate's record and qualifications in detail | voting on the basis of a candidate's personality
 retrospective voting :: voting on the basis of one's parents' party loyalty | voting on the basis of advice from interest groups
 prospective voting :: voting on the basis of which candidate leads in the polls | voting on the basis of one's long-standing party identification
-party-line voting :: voting for candidates of different parties on one ballot | voting only in presidential elections
+straight-ticket voting :: voting for candidates of different parties on one ballot | voting only in presidential elections
 political efficacy :: a citizen's knowledge of how government works | a citizen's loyalty to one political party
-voter turnout :: the share of citizens registered to vote | the number of votes the winner receives
+voter turnout :: the share of citizens registered to vote | the change in a party's share of the vote from one election to the next
 Fifteenth Amendment :: the amendment that gave women the right to vote | the amendment that abolished slavery
-Twenty-Sixth Amendment :: the amendment that banned poll taxes | the amendment that limited presidents to two terms
-Twenty-Fourth Amendment :: the amendment that lowered the voting age | the amendment that gave electoral votes to the District of Columbia
+Twenty-Sixth Amendment :: the amendment that gave the vote to everyone in the armed forces, whatever their age | the amendment that limited presidents to two terms
+Twenty-Fourth Amendment :: the amendment that banned literacy tests as a condition of voting | the amendment that gave electoral votes to the District of Columbia
 linkage institution :: an agency that carries out federal law | a court that settles disputes between states
 voter registration :: the requirement that citizens show identification at the polls | the requirement that citizens vote or pay a fine
 political party :: an organization that seeks to influence policy without running candidates | a committee that raises money for candidates
-closed primary :: a primary election in which any voter may take part | a general election between two parties' nominees
-open primary :: a primary election in which only voters registered with a party may take part in that party's contest | a single primary in which all candidates appear on one ballot and the top two advance, whatever their party
+closed primary :: a primary election held in private, with the results announced at the party's convention | a general election between two parties' nominees
+open primary :: a primary election in which any citizen may run, whether or not a party approves | a single primary in which all candidates appear on one ballot and the top two advance, whatever their party
 caucus :: a statewide election held by secret ballot | a convention at which a party adopts its platform
 Electoral College :: the body that counts the national popular vote | the group of party leaders who pick nominees
 winner-take-all :: the rule by which a state's electoral votes are divided in proportion to each candidate's share of the vote | the rule by which the candidate with the most votes nationwide wins the presidency
