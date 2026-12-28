@@ -1406,7 +1406,7 @@ def _perfect_item(rng, difficulty, main):
 
     Each of the three families that call this leads with its own case and takes the others
     as contrasts, so that the form a family is named for is not always its answer."""
-    kind = main if rng.random() < 0.45 else rng.choice([k for k in ("earlier", "perfect", "by then", "present") if k != main])
+    kind = main if rng.random() < (0.36 if main == "by then" else 0.45) else rng.choice([k for k in ("earlier", "perfect", "by then", "present") if k != main])
     row = rng.choice({"earlier": _VT_SEQ, "perfect": _VT_SINCE, "by then": _FUT_PERF, "present": _VT_HABIT}[kind])
     cue, subj, forms, rest = row[:4]
     name = rng.choice(NAMES)

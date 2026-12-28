@@ -3108,7 +3108,7 @@ def punct_dash_paren(rng, difficulty):
     rather than wrong ("The oldest trees, two oaks, an elm, and a beech, predate the
     village"). See docs/fact-checks/v320-grammar.md."""
     head, inner, pred = rng.choice(_DASH_PAREN)
-    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [" —", ")"], rng.choice(["open", "close"]))
+    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [" —"] * 2 + [")"] * 3, rng.choice(["open", "close"]))
     if difficulty == "hard":
         text = text + " " + rng.choice(["The story is well known locally.", "Few people remember the details.",
                                         "A short article explains why."])
@@ -3142,7 +3142,7 @@ def punct_title_name(rng, difficulty):
     name that is added to a full phrase ("A marine biologist from Maine, Lena Marsh, ...")."""
     title, phrase, rest = rng.choice(_TITLES)
     name = f"{rng.choice(NAMES)} {rng.choice(_LAST_NAMES)}"
-    kind = "phrase" if rng.random() < 0.42 else "title"
+    kind = "phrase" if rng.random() < 0.4 else "title"
     lead = title if kind == "title" else phrase
     if difficulty != "easy":
         lead = f"{rng.choice(['According to the program,', 'In the last chapter,', 'That same year,'])} {low(lead)}"
@@ -3870,7 +3870,7 @@ def trans_concession(rng, difficulty):
     two ideas decide together. The same four kinds of word are offered every time."""
     kind = rng.choice({"easy": ["clause", "because"], "medium": ["clause", "adverb", "phrase", "because"],
                        "hard": ["clause", "adverb", "phrase", "because"]}[difficulty])
-    words = {"clause": ["Although", "Even though"] if difficulty != "hard" else ["Although", "Even though", "Though"],
+    words = {"clause": ["Although", "Though"] if difficulty != "hard" else ["Although", "Even though", "Though"],
              "adverb": ["However"] if difficulty != "hard" else ["However", "Nevertheless", "Even so"],
              "phrase": ["Despite"] if difficulty != "hard" else ["Despite", "In spite of"],
              "because": ["Because"] if difficulty != "hard" else ["Because", "Since"]}
