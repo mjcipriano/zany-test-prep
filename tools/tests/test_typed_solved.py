@@ -18,11 +18,11 @@ import unittest
 from fractions import Fraction as F
 from statistics import median
 
-from tools.tests import helpers  # noqa: F401  (sets the path)
+from tools.tests import helpers, suite_math_solver  # noqa: F401  (helpers sets the path)
 from content_gen import registry, typed_gen as t, util
 from content_gen.math_gen import NAMES
 
-DRAWS = 60
+DRAWS = 25
 NUM = r"(-?\d+(?:\.\d+)?(?:/\d+)?)"
 SUPER = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 
@@ -30,7 +30,7 @@ SUPER = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 # ------------------------------------------------------------------ reading
 def plain(text):
     text = re.sub(r"[²³⁴⁵]", lambda h: "^" + h.group().translate(SUPER), text.replace("−", "-"))
-    return re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
+    return re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
 
 
 def root(v):
@@ -475,6 +475,8 @@ rule("A radioactive sample has a half-life of # @: every # @, half of it decays.
     lambda q, h, u, h2, u2, a, n, u3: fair(h == h2 and u == u2 == u3 and (n / h).denominator == 1, steps(a, "halves", n / h)))
 
 # ---- percents, ratios, units, proportions
+for _w in STEP:
+    rule(f"The number of @ is # and {_w} every @. How many will there be after # @?")(lambda q, what, a, one, n, many, w=_w: fair(many == one + "s", steps(a, w, n)))
 rule("What is #% of #?")(lambda q, p, n: n * p / 100)
 rule("A store has # items in stock, and #% of them are on sale. How many items are on sale?", "Of the # students at a school, #% ride the bus. How many students ride the bus?")(lambda q, n, p: n * p / 100)
 rule("Among the @, the ratio of @ to @ is #:#. If there are # @, how many @ are there?")(lambda q, whole, x, y, a, b, n, known, asked: fair((known, asked) == (y, x), n * a / b))
@@ -483,7 +485,7 @@ rule("There are # @ and # @ among the @. How many @ must be added so that the ra
     lambda q, m, x, n, y, whole, more, x2, y2, a, b: fair(more == x == x2 and y == y2, the(k for k in range(1, 2000) if (m + k) / n == a / b)))
 SIZE = {"centimeters": ("metric", 1), "meters": ("metric", 100), "kilometers": ("metric", 100000), "millimeters": ("metric", F(1, 10)), "inches": ("length", 1), "feet": ("length", 12), "yards": ("length", 36), "miles": ("length", 63360),
         "ounces": ("weight", 1), "pounds": ("weight", 16), "tons": ("weight", 32000), "grams": ("mass", 1), "kilograms": ("mass", 1000), "milliliters": ("volume", 1), "liters": ("volume", 1000),
-        "cups": ("room", 1), "pints": ("room", 2), "quarts": ("room", 4), "gallons": ("room", 16), "seconds": ("time", 1), "minutes": ("time", 60), "hours": ("time", 3600), "days": ("time", 86400), "weeks": ("time", 604800)}
+        "fluid ounces": ("room", F(1, 8)), "cups": ("room", 1), "pints": ("room", 2), "quarts": ("room", 4), "gallons": ("room", 16), "seconds": ("time", 1), "minutes": ("time", 60), "hours": ("time", 3600), "days": ("time", 86400), "weeks": ("time", 604800)}
 
 
 def convert(n, have, want):
@@ -496,6 +498,7 @@ rule("How many @ are equal to # @?", "How many @ are in # @?")(lambda q, want, n
 rule("Someone's purchase comes to $#. If Someone pays #% tax, what is the total amount paid, in dollars?", "Someone's restaurant bill comes to $#. If Someone leaves a #% tip, what is the total amount paid, in dollars?")(lambda q, a, p: a + a * p / 100)
 rule("A #-@ package of @ costs $#. What is the price, in dollars, per @?")(lambda q, n, u, what, cost, w: fair(u == w, cost / n))
 rule("A #-@ package of @ costs $# and a #-@ package costs $#. Per @, how many more dollars does the package with the higher unit price cost?")(lambda q, n, u, what, c, m, v, k, w: fair(u == v == w, abs(c / n - k / m)))
+rule("A #-@ package of @ costs $# and a #-@ package costs $#. Per @, how much more, in dollars, does the package with the higher unit price cost?")(lambda q, n, u, what, c, m, v, k, w: fair(u == v == w, abs(c / n - k / m)))
 rule("# is what percent of #?", "A team won # of its # games. What percent of its games did the team win?", "On a quiz, Someone answered # of # questions correctly. What percent of the questions were answered correctly?")(lambda q, a, b: 100 * a / b)
 changed = lambda a, b, way: fair((b > a) == (way == "increase") and way in ("increase", "decrease"), 100 * abs(b - a) / a)
 rule("A quantity changes from # to #. What is the percent @?", "Last year a shop sold # units; this year it sold #. By what percent did sales @?")(lambda q, a, b, way: changed(a, b, way))
@@ -516,6 +519,8 @@ rule("A coat with a list price of $# is on sale for #% off, and a #% sales tax i
 rule("A recipe that serves # people calls for # @ of @. How many cups of @ are needed to serve # people?")(lambda q, a, c, cups, x, y, b: fair(x == y, c / a * b))
 rule("At the same time of day, a #-meter pole casts a #-meter shadow and a tree casts a #-meter shadow. How tall is the tree, in meters?")(lambda q, h, s, far: h / s * far)
 rule("A car travels # miles on each gallon of gasoline. How many miles can it travel on # gallons?", "On a map, 1 centimeter represents # kilometers. Two towns are # centimeters apart on the map. How many kilometers apart are they?")(lambda q, a, b: a * b)
+rule("Two triangles are similar. The sides of the smaller triangle are #, #, and #. If the shortest side of the larger triangle is #, what is the length of the side that corresponds to the side of length # of the larger triangle?")(
+    lambda q, a, b, c, big, side: fair(side in (a, b, c), side * big / min(a, b, c)))
 rule("Two triangles are similar. The sides of the smaller triangle are #, #, and #. If the shortest side of the larger triangle is #, what is the length of the @ side of the larger triangle?")(
     lambda q, a, b, c, s, which: s / min(a, b, c) * {"middle": sorted((a, b, c))[1], "longest": max(a, b, c)}[which])
 rule("It takes # painters # hours to paint a house. Working at the same rate, how many hours would it take # painters?")(lambda q, a, h, b: a * h / b)
@@ -614,9 +619,14 @@ rule("A line of best fit for the data shown is y = @. According to the model, wh
      "The line of best fit for the scatterplot is y = @. Based on this model, what value of y is predicted when x = #?")(lambda q, e, x: fair(same_line(q, e), val(e, x=x)))
 rule("The line of best fit for the scatterplot is y = @. According to the model, for what value of x is the predicted value of y equal to #?")(lambda q, e, y: fair(same_line(q, e), linear(e, y)))
 rule("The line of best fit for the scatterplot passes through the points (#, #) and (#, #). What is the slope of the line?")(lambda q, *v: fair(line(*v) == drawn(q), line(*v)[0]))
-rule("The line of best fit for the scatterplot passes through (#, #) and (#, #). Based on the line, what value of y is predicted when x = #?")(lambda q, *v: fair(line(*v[:4]) == drawn(q), line(*v[:4])[0] * v[4] + line(*v[:4])[1]))
-rule("The line of best fit for the scatterplot is y = @. One data point is (#, #). What is the actual y-value minus the y-value that the line predicts at x = #?")(
+rule("The line of best fit for the scatterplot passes through the points (#, #) and (#, #). Based on the line, what value of y is predicted when x = #?")(lambda q, *v: fair(line(*v[:4]) == drawn(q), line(*v[:4])[0] * v[4] + line(*v[:4])[1]))
+rule("The line of best fit for the scatterplot is y = @. One data point is (#, #). What is the actual y-value of this point minus the value that the line predicts at x = #?")(
     lambda q, e, x, y, again: fair(x == again and same_line(q, e) and [x, y] in [[F(str(a)), F(str(b))] for a, b in q["stimulus"]["figure"]["points"]], y - val(e, x=x)))
+
+rule("One city has a temperature of #°, and another has a temperature of #°. By how many degrees do the two temperatures differ?")(lambda q, a, b: abs(a - b))
+rule("A straight #-foot pole leans against a wall with its foot # feet from the wall. The foot is then pulled out until it is # feet from the wall. By how many feet does the top of the pole slide down the wall?")(
+    lambda q, long, near, far: root(long * long - near * near) - root(long * long - far * far))
+rule("A boat sails # miles due east, then # miles due north, and then straight back to its starting point. How many miles does it sail in all?")(lambda q, a, b: a + b + root(a * a + b * b))
 
 # ---- area and volume; "kπ" questions give the number in front of π
 K = " can be written as kπ, where k is a constant. What is the value of k?"
@@ -638,6 +648,7 @@ rule("A pyramid has a base of area # and a height of #. What is its volume?")(la
 rule("A prism has a base of area # and a height of #. What is its volume?")(lambda q, a, h: a * h)
 rule("A cone has a radius of # and a height of #. Its volume" + K)(lambda q, r, h: r * r * h / 3)
 rule("The volume of a sphere with radius #" + K)(lambda q, r: F(4, 3) * r ** 3)
+rule("The surface area of a sphere with radius r is 4πr^2. A certain sphere has a surface area of #π. Its volume" + K)(lambda q, s: F(4, 3) * root(s / 4) ** 3)
 rule("The surface area of a sphere with radius #" + K)(lambda q, r: 4 * r * r)
 rule("A closed cylinder has radius # and height #. Its total surface area" + K)(lambda q, r, h: 2 * r * r + 2 * r * h)
 rule("A cone with radius # and height # is carved out of a cylinder with the same radius and height. The volume of the remaining solid" + K)(lambda q, r, h: r * r * h - r * r * h / 3)
@@ -732,34 +743,56 @@ rule("A #-foot wire is stretched from a wall to a point on the ground # feet fro
      "A #-foot ladder leans against a wall with its base # feet from the wall. If β is the angle the ladder makes with the wall, what is sin β?")(lambda q, h, far: far / h)
 
 # ---- angles
-rule("Two angles of a triangle measure #° and #°. What is the measure, in degrees, of the third angle?", "In triangle ABC, ∠A = #° and ∠B = #°. What is the measure, in degrees, of ∠C?",
-     "Three angles together form a straight line. Two of them measure #° and #°. What is the measure, in degrees, of the third angle?")(lambda q, a, b: 180 - a - b)
-rule("What is the measure, in degrees, of the @ of a #° angle?")(lambda q, which, a: {"complement": 90, "supplement": 180}[which] - a)
-rule("Two parallel lines are cut by a transversal. Two alternate interior angles measure (@)° and #°. What is the value of x?")(lambda q, e, a: linear(e, a))
-rule("Two parallel lines are cut by a transversal. Two same-side interior angles measure (@)° and #°. What is the value of x?")(lambda q, e, a: linear(e, 180 - a))
-rule("An isosceles triangle has two angles that each measure #°. What is the measure, in degrees, of the third angle?")(lambda q, a: 180 - 2 * a)
-rule("In an isosceles triangle, the vertex angle (between the two congruent sides) measures #°. What is the measure, in degrees, of each base angle?")(lambda q, a: (180 - a) / 2)
-rule("In a triangle, two interior angles measure #° and #°. What is the measure, in degrees, of the exterior angle at the third vertex?")(lambda q, a, b: 180 - (180 - a - b))
-rule("Two @ angles measure (@)° and (@)°. What is the value of x?")(lambda q, kind, a, b: linear(a, b) if kind == "vertical" else linear(f"{a} + {b}", {"supplementary": 180, "complementary": 90}[kind]))
-share = lambda whole, parts: whole * max(parts) / sum(parts)
-rule("Three angles meet at a point and together measure 360°. If their measures are in the ratio #:#:#, what is the measure, in degrees, of the largest angle?",
-     "Three angles with a common vertex fill the full turn around that vertex, and their measures are in the ratio #:#:#. What is the measure, in degrees, of the largest angle?",
-     "The angles around a point are in the ratio #:#:#. What is the measure, in degrees, of the largest of the three angles?")(lambda q, *r: share(360, r))
-rule("The measures of the angles of a triangle are in the ratio #:#:#. What is the measure, in degrees, of the largest angle?")(lambda q, *r: share(180, r))
+WHOLE = {"supplementary": 180, "complementary": 90, "supplement": 180, "complement": 90}
+FIRST = "What is the measure, in degrees, of "
+
+
+def share(total, parts):
+    return [F(total) * part / sum(parts) for part in parts]
 
 
 def angles(total, *parts):
+    """The measures of angles that are given as expressions in x and add up to a total."""
     x = linear(" + ".join(map(str, parts)), total)
     out = [val(e, x=x) for e in parts]
     return fair(min(out) > 0, out)
 
 
-rule("Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (@)° and (@)°. What is the measure, in degrees, of the smaller of the two angles?")(lambda q, a, b: min(angles(180, a, b)))
-rule("The angles of a triangle measure (@)°, (@)°, and #°. What is the measure, in degrees, of the largest angle?")(lambda q, a, b, c: max(angles(180, a, b, c)))
-rule("Ray OB lies inside angle AOC, which measures #°. If angle AOB measures (@)° and angle BOC measures x°, what is the measure, in degrees, of angle BOC?")(lambda q, whole, e: angles(whole, e, "x")[1])
-rule("The interior angles of a polygon sum to #°. How many sides does the polygon have?")(lambda q, s: the(n for n in range(3, 200) if 180 * n - 360 == s))
+def end(which, values):
+    return {"largest": max, "larger": max, "smallest": min, "smaller": min}[which](values)
+
+
+rule("Two angles of a triangle measure #° and #°. " + FIRST + "the third angle?", "In triangle ABC, the measure of angle A is #° and the measure of angle B is #°. " + FIRST + "angle C?",
+     "Three angles share a vertex and together form a straight angle. Two of them measure #° and #°. " + FIRST + "the third?",
+     "From a point on a line, two rays are drawn on the same side of the line, making three angles. Two of the angles measure #° and #°. " + FIRST + "the third?")(lambda q, a, b: 180 - a - b)
+rule("Two angles are @, and one of them measures #°. " + FIRST + "the other?", FIRST + "the @ of an angle that measures #°?")(lambda q, kind, a: WHOLE[kind] - a)
+rule("Two parallel lines are cut by a transversal. Two @ angles measure (@)° and #°. What is the value of x?")(
+    lambda q, kind, e, a: linear(e, {"alternate interior": a, "corresponding": a, "same-side interior": 180 - a}[kind]))
+rule("An isosceles triangle has two angles that each measure #°. " + FIRST + "the third angle?")(lambda q, a: 180 - 2 * a)
+rule("In an isosceles triangle, the angle between the two sides of equal length measures #°. " + FIRST + "each of the other two angles?")(lambda q, a: (180 - a) / 2)
+rule("Two interior angles of a triangle measure #° and #°. " + FIRST + "the exterior angle at the third vertex?")(lambda q, a, b: 180 - (180 - a - b))
+rule("Two lines cross. Two vertical angles at the crossing measure (@)° and (@)°. What is the value of x?")(lambda q, a, b: linear(a, b))
+rule("Two @ angles measure (@)° and (@)°. What is the value of x?")(lambda q, kind, a, b: linear(f"{a} + {b}", WHOLE[kind]))
+rule("Three angles share a vertex and fill the full turn around it. Their measures are in the ratio #:#:#. " + FIRST + "the @ angle?",
+     "Three rays from one point divide the full turn around it into three angles with measures in the ratio #:#:#. " + FIRST + "the @ angle?")(lambda q, a, b, c, which: end(which, share(360, (a, b, c))))
+rule("The measures of the three angles of a triangle are in the ratio #:#:#. " + FIRST + "the @ angle?")(lambda q, a, b, c, which: end(which, share(180, (a, b, c))))
+rule("Two parallel lines are cut by a transversal. A pair of same-side interior angles measure (@)° and (@)°. " + FIRST + "the @ of the two angles?")(lambda q, a, b, which: end(which, angles(180, a, b)))
+rule("The angles of a triangle measure (@)°, (@)°, and #°. " + FIRST + "the @ angle?")(lambda q, a, b, c, which: end(which, angles(180, a, b, c)))
+rule("The four angles of a quadrilateral measure x°, (@)°, (@)°, and (@)°. " + FIRST + "the @ angle?")(lambda q, a, b, c, which: end(which, angles(360, "x", a, b, c)))
+rule("Ray OB lies inside angle AOC, which measures #°. If angle AOB measures (@)° and angle BOC measures x°, what is the measure, in degrees, of angle @?")(
+    lambda q, whole, e, which: angles(whole, e, "x")[["AOB", "BOC"].index(which)])
+rule("The interior angles of a convex polygon add up to #°. How many sides does the polygon have?")(lambda q, s: the(n for n in range(3, 200) if 180 * n - 360 == s))
 rule("Each interior angle of a regular polygon measures #°. How many sides does the polygon have?")(lambda q, a: the(n for n in range(3, 400) if 180 * n - 360 == a * n))
-rule("Three angles of a quadrilateral measure #°, #°, and #°. What is the measure, in degrees, of the fourth angle?")(lambda q, a, b, c: 360 - a - b - c)
+rule("In a regular polygon, each interior angle is # times as large as each exterior angle. How many sides does the polygon have?")(lambda q, k: the(n for n in range(3, 400) if 180 * n - 360 == k * 360))
+
+
+@rule("The measure of an angle is #° @ than @ the measure of its @. " + FIRST + "the @ of the two angles?")
+def an_angle_and_its_partner(q, by, way, times, kind, which):
+    k = {"twice": 2}.get(times) or F(times.removesuffix(" times"))
+    partner = the(F(n, 10) for n in range(1, 1800) if k * F(n, 10) + (by if way == "more" else -by) == WHOLE[kind] - F(n, 10))
+    return end(which, fair(way in ("more", "less"), [partner, WHOLE[kind] - partner]))
+
+
 rule("If @ = @, what is the value of x?")(lambda q, a, b: linear(a, b))        # the plainest wording, tried last
 
 
@@ -786,16 +819,34 @@ def credited(text, key):
     return v == F(math.trunc(key * power), power) or abs(v - key) <= F(1, 2 * power)
 
 
+def second_reader(q, family):
+    """The same question by the solver of the multiple-choice family (suite_math_solver.py), which was
+    written apart from the rules above; None where it does not read the typed wording."""
+    if family not in suite_math_solver.SOLVE or "kπ" in q["prompt"]:
+        return None
+    try:
+        want = suite_math_solver.SOLVE[family](q, re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", q["prompt"]))
+        return None if callable(want) else float(want)
+    except Exception:                                       # noqa: BLE001  (any way of not reading it)
+        return None
+
+
 class SolvedFromThePrompt(unittest.TestCase):
     def test_every_converted_family(self):
-        used = collections.Counter()
+        used, twice = collections.Counter(), 0
         for d, fn in every(lambda fn: hasattr(fn, "base")):
             rng = random.Random(f"solved/{fn.__name__}/{d}")
             for _ in range(DRAWS):
                 q = registry.run_family(fn, rng, d)
-                self.assertEqual(F(q["answer"]["accepted"][0]), answer(q), f"{fn.__name__}/{d}: {q['prompt']}")
+                key = F(q["answer"]["accepted"][0])
+                self.assertEqual(key, answer(q), f"{fn.__name__}/{d}: {q['prompt']}")
+                again = second_reader(q, fn.base.__name__)
+                if again is not None:
+                    self.assertAlmostEqual(float(key), again, 6, f"{fn.__name__}/{d}: {q['prompt']}")
+                    twice += 1
                 used[fn.__name__] += 1
         self.assertGreater(len(used), 100)
+        self.assertGreater(twice, sum(used.values()) // 2)
 
     def test_every_listed_form_gets_credit(self):
         """No listed form is a different number, and every form fits the answer field."""

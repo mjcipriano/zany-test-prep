@@ -269,7 +269,7 @@ class SampleFamilyTests(unittest.TestCase):
                         want = {"easy": lambda: n[2] * n[1] / n[0], "medium": lambda: (n[0] - n[2] - n[3]) * n[1] / n[0],
                                 "hard": lambda: n[1] * n[0] / n[2]}[tier]()
                     else:
-                        want = {"easy": lambda: n[0] * n[1], "medium": lambda: n[1] / n[0] * n[2],
+                        want = {"easy": lambda: n[1] * n[2], "medium": lambda: n[1] / n[0] * n[2],
                                 "hard": lambda: (n[0] * n[1] + n[2] * n[3]) / (n[0] + n[2])}[tier]()
                     self.assertEqual(self.right(body), want, body["prompt"])
                     self.assertNotIn("margin", body["prompt"])

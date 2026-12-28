@@ -34,6 +34,7 @@ def av_equal(rng, d):
     if form == "cylinders":
         r, k, low = rng.randint(2, 9), rng.choice((2, 3, 4)), rng.randint(2, 12)
         R, tall = r * k, low * k * k
+        need(tall <= 90)
         (r1, h1), (r2, h2) = rng.sample([(r, tall), (R, low)], 2)
         return number(rng, f"Two right circular cylinders have the same volume. One has a radius of {r1} centimeters and a height of {h1} centimeters. The other has a radius of {r2} centimeters. What is its height, in centimeters?", h2,
                       [(F(r1 * h1, r2), "The volume depends on the square of the radius."), (F(r2 * h1, r1), "The volume depends on the square of the radius, and a wider cylinder is shorter."), (F(r2 * r2 * h1, r1 * r1), "The ratio is upside down: a wider cylinder of the same volume is shorter."), (h1, "The radii are different, so the heights are too."), (F(2 * r1 * h1, r2), "The radius is squared, not doubled."), (F(r1 ** 3 * h1, r2 ** 3), "The volume uses the square of the radius, not the cube."), (r1 + h1 - r2, "The dimensions are multiplied, so what is added to one is not simply taken from the other.")],
@@ -41,9 +42,9 @@ def av_equal(rng, d):
     if form == "cone":
         r, R, h = rng.randint(3, 12), rng.randint(3, 12), rng.randrange(6, 40, 3)
         val = F(r * r * h, 3 * R * R)
-        need(val.denominator == 1 and r != R)
+        need(val.denominator == 1 and r != R and val <= 40)
         cone = r * r * h // 3
-        return number(rng, f"A cone-shaped cup with a radius of {r} inches and a height of {h} inches is full of water. All the water is poured into an empty right circular cylinder with a radius of {R} inches, and none overflows. How many inches deep is the water in the cylinder?", val,
+        return number(rng, f"A cone-shaped container with a radius of {r} inches and a height of {h} inches is full of water. All the water is poured into an empty right circular cylinder with a radius of {R} inches, and none overflows. How many inches deep is the water in the cylinder?", val,
                       [(3 * val, "The volume of a cone is one third of the base area times the height."), (F(r * h, 3 * R), "The volumes depend on the squares of the radii."), (F(h, 3), "This would be right if the two radii were equal."), (F(R * R * h, 3 * r * r), "The ratio of the radii is upside down."), (F(3 * val, 2), "The volume of a cone is one third, not half, of the base area times the height."), (F(r * h, R), "The volumes depend on the squares of the radii, and a cone holds one third.")],
                       f"The cone holds (1/3)π × {r * r} × {h}, or {cone}π cubic inches. In the cylinder the same water fills {R * R}π times the depth, so the depth is {cone}/{R * R} = {show(val)}.", pos=True)
     r, R = rng.randint(2, 6), rng.randint(4, 12)
