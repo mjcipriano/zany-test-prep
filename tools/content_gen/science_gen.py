@@ -709,7 +709,7 @@ SCENARIOS = [
        summary="Maximum ground motion recorded by seismographs at several distances from an earthquake.",
        x=("Distance from epicenter", "km"), xs=[50, 100, 150, 200, 250, 300],
        x_desc="the distance from the epicenter", x_short="distance",
-       y=("Ground motion", "mm"), y_desc="the maximum ground motion", y_short="ground motion",
+       y=("Ground motion", "mm"), y_desc="the ground motion recorded", y_short="ground motion",
        shape="dec", dec=2,
        params=lambda r: {"A": r.uniform(900, 2200)},
        fn=lambda x, p: p["A"] / x ** 1.5,
@@ -1684,8 +1684,7 @@ def dr_inverse_lookup(rng, difficulty):
     xu, yu = ds["xunit"], col["unit"]
     v = _vu(col["strs"][i], yu)
     prompt = rng.choice([
-        f"According to Table 1, {col['desc']} was {v} when {scen['x_desc']} was"
-        f"{' pH' if ds['xunit'] == 'pH' else ''}:",
+        f"According to Table 1, {col['desc']} was {v} when {scen['x_desc']} was:",
         f"In Table 1, a value of {v} for {col['desc']} corresponds to which "
         f"{scen['x_short']}?",
         f"Based on Table 1, {'in' if scen['x_short'] == 'year' else 'at'} which {scen['x_short']} was {col['desc']} {v}?",
@@ -2334,9 +2333,11 @@ def _classify(vals, dec):
     mean = sum(m) / len(m)
     if max(m) - min(m) <= max(0.12 * mean, 1.5 * unit):
         return base + "_const"
-    if all(b < a for a, b in zip(m, m[1:])) and m[-1] <= 0.8 * m[0]:
+    # Changes of 0.9, 0.8 and 0.7 plot as a line that is all but straight; ask for a clear bend.
+    bent = abs(m[-1] - m[0]) >= 2.5 * unit and min(m[0], m[-1]) <= 0.75 * max(m[0], m[-1])
+    if bent and all(b < a for a, b in zip(m, m[1:])):
         return base + "_slow"
-    if all(b > a for a, b in zip(m, m[1:])) and m[-1] >= 1.25 * m[0]:
+    if bent and all(b > a for a, b in zip(m, m[1:])):
         return base + "_acc"
     return None
 
@@ -2580,7 +2581,7 @@ def tr_interpolate_value(rng, difficulty):
     xm_s = _xstr(xm) if float(xm).is_integer() else f"{xm:g}"
     va, vb = col["vals"][i], col["vals"][i + 1]
     dec = ds["dec"]
-    est_v = round(va + frac * (vb - va), dec)
+    est_v = _half_up(va + frac * (vb - va), dec)
     unit = 10 ** (-dec)
     if abs(est_v - va) < 2 * unit or abs(est_v - vb) < 2 * unit:
         return None
