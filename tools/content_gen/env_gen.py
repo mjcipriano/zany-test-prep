@@ -4,7 +4,7 @@ from __future__ import annotations
 from .ap_core import Degenerate, by_rank, dec, retrying, table_of, text
 from . import env_data
 from .concept_gen import CARDS as CONCEPT_CARDS, topic
-from .env_data import ed_age, ed_dose, ed_energy, ed_population, ed_trend, ed_water
+from .env_data import ed_age, ed_dose, ed_energy, ed_population, ed_trend, ed_water, explain
 from . import env_figures as _ef
 from .teaching_ap import card
 from .util import units
@@ -64,7 +64,7 @@ def _t(skill, title, intro, block, extra=()):
                  overlap=OVERLAPS.get(skill, ""))
 
 
-def _nq(rng, prompt, right, wrong, *, sub, why, tags=()):
+def _nq(rng, prompt, right, wrong, *, sub, why, tags=(), check=None):
     seen, opts = {right}, []
     for w, note in wrong:
         if w not in seen:
@@ -72,7 +72,8 @@ def _nq(rng, prompt, right, wrong, *, sub, why, tags=()):
             opts.append((w, note))
     if len(opts) < 3:
         raise Degenerate(prompt, right, wrong)
-    return text(rng, prompt, right, by_rank(rng, right, opts), sub=sub, why=why, tags=TAGS + list(tags))
+    body = text(rng, prompt, right, by_rank(rng, right, opts), sub=sub, why=why, tags=TAGS + list(tags))
+    return explain(body, check) if check else body
 
 
 def _n(x, places=2):
@@ -103,7 +104,8 @@ def ev_trophic(rng, d):
                     (f"{e * 9 // 10:,} kJ", "That is the energy lost, not the energy passed on."),
                     (f"{e:,} kJ", "Most of the energy is lost as heat at each step."),
                     (f"{e // 2:,} kJ", "About one tenth, not one half, is passed on.")],
-                   sub="energy_flow", tags=["trophic"], why=f"About 10% moves up one level: 0.10 × {e:,} = {e // 10:,} kJ.")
+                   sub="energy_flow", tags=["trophic"], why=f"About 10% moves up one level: 0.10 × {e:,} = {e // 10:,} kJ.",
+                   check=lambda v: f"{_n(v)} kJ would be {_n(100 * v / e, 1)}% of the producers' energy. The rule says about 10%.")
     if d == "medium":
         e = rng.choice([200000, 400000, 500000, 600000, 800000, 1000000])
         up = rng.choice([2, 3])
@@ -116,7 +118,8 @@ def ev_trophic(rng, d):
                         (f"{e * up // 10:,} kJ", "Take 10% at each step; do not multiply 10% by the number of steps."),
                         (f"{e // 10 // up:,} kJ", "Take 10% at each step; do not divide by the number of steps.")],
                        sub="energy_flow", tags=["trophic"],
-                       why=f"Each step keeps about 10%, so {up} steps keep {dec(100 / 10 ** up, 1)}%: {got:,} kJ.")
+                       why=f"Each step keeps about 10%, so {up} steps keep {dec(100 / 10 ** up, 1)}%: {got:,} kJ.",
+                       check=lambda v: f"{_n(v)} kJ would be {_n(100 * v / e, 3)}% of the producers' energy. After {up} steps of 10%, {dec(100 / 10 ** up, 1)}% is left.")
         return _nq(rng, f"The {levels[up]} in a {place} store {got:,} kJ. Using the 10% rule, about how much energy did "
                         f"the producers store?", f"{e:,} kJ",
                    [(f"{e // 10:,} kJ", "That is one level short of the producers."),
@@ -124,7 +127,8 @@ def ev_trophic(rng, d):
                     (f"{got * 10 * up:,} kJ", "Multiply by 10 at each step; do not multiply 10 by the number of steps."),
                     (f"{got // 10:,} kJ", "Energy is larger, not smaller, lower in the chain.")],
                    sub="energy_flow", tags=["trophic"],
-                   why=f"Going down the chain, multiply by 10 at each of {up} steps: {got:,} × {10 ** up:,} = {e:,} kJ.")
+                   why=f"Going down the chain, multiply by 10 at each of {up} steps: {got:,} × {10 ** up:,} = {e:,} kJ.",
+                   check=lambda v: f"From {_n(v)} kJ, {up} steps of 10% would leave {_n(v / 10 ** up)} kJ for the {levels[up]}, not {got:,}.")
     # Net productivity typical of the place (kcal/m² per year), and respiration at 44% to 67% of
     # gross productivity: at Silver Springs, Florida, plants respired about 63% of what they fixed.
     place, typical = rng.choice([("grassland", (2000, 2400, 2500)), ("prairie", (2000, 2400, 2500)),
@@ -142,15 +146,19 @@ def ev_trophic(rng, d):
                     (f"{resp // 10:,} kcal/m² per year", "Respiration is energy the plants have already used."),
                     (f"{(gpp + resp) // 10:,} kcal/m² per year", "Respiration is subtracted from gross productivity, not added.")],
                    sub="productivity", tags=["npp"],
-                   why=f"NPP = GPP − respiration = {gpp:,} − {resp:,} = {npp:,}. About 10% of that, {npp // 10:,}, moves up.")
+                   why=f"NPP = GPP − respiration = {gpp:,} − {resp:,} = {npp:,}. About 10% of that, {npp // 10:,}, moves up.",
+                   check=lambda v: f"Net productivity is {npp:,}. {_n(v)} would be {_n(100 * v / npp, 1)}% of it, and the rule says about 10%.")
+    too_small = "Gross productivity is larger than net; add respiration."
     return _nq(rng, f"A {place} has a net primary productivity of {npp:,} kcal/m² per year. Its producers use {resp:,} "
                     f"kcal/m² per year in respiration. What is its gross primary productivity?", f"{gpp:,} kcal/m² per year",
-               [(f"{npp - resp:,} kcal/m² per year" if npp > resp else f"{npp // 2:,} kcal/m² per year",
-                 "Gross productivity is larger than net; add respiration."),
+               [(f"{npp - resp:,} kcal/m² per year", too_small) if npp > resp else
+                (f"{npp // 2:,} kcal/m² per year", f"That is less than the net productivity, {npp:,}. Gross productivity is always larger: add respiration."),
                 (f"{npp:,} kcal/m² per year", "That is net productivity; gross also includes what the plants respire."),
                 (f"{npp * 10:,} kcal/m² per year", "The 10% rule is about transfer between levels, not about respiration."),
                 (f"{resp:,} kcal/m² per year", "That is respiration alone.")],
-               sub="productivity", tags=["npp"], why=f"GPP = NPP + respiration = {npp:,} + {resp:,} = {gpp:,}.")
+               sub="productivity", tags=["npp"], why=f"GPP = NPP + respiration = {npp:,} + {resp:,} = {gpp:,}.",
+               check=lambda v: (f"Take away respiration, and {_n(v)} would leave {_n(v - resp)} of net productivity, not {npp:,}." if v > resp else
+                                f"The plants use {resp:,} in respiration alone, so they must fix more than {_n(v)}."))
 
 
 @retrying
@@ -166,7 +174,8 @@ def ev_growth(rng, d):
                     (f"{dec(t * 2, 0)} years", "That is the time to grow fourfold."),
                     (f"{dec(70 * r, 0)} years", "Divide 70 by the rate; do not multiply."),
                     (f"{dec(t / 2, 1)} years", "Divide 70 by the growth rate.")],
-                   sub="population_math", tags=["rule_of_70"], why=f"Doubling time ≈ 70 ÷ {dec(r, 1)} = {t} years.")
+                   sub="population_math", tags=["rule_of_70"], why=f"Doubling time ≈ 70 ÷ {dec(r, 1)} = {t} years.",
+                   check=lambda v: f"Doubling in {_n(v, 1)} years goes with growth of 70 ÷ {_n(v, 1)} = {_n(70 / v, 1)}% a year, not {dec(r, 1)}%.")
     cdr = rng.choice([5, 6, 7, 8, 9, 10, 12])
     if d == "medium":
         diff = rng.choice([4, 8, 10, 12, 15, 18, 20, 24, 25, 30])
@@ -178,7 +187,8 @@ def ev_growth(rng, d):
                     (f"{dec(cbr / 10, 1)}%", "Subtract the death rate before converting to a percent."),
                     (f"{dec(diff / 100, 2)}%", "Divide the difference per 1,000 by 10, not by 100.")],
                    sub="population_math", tags=["growth_rate"],
-                   why=f"({cbr} − {cdr}) per 1,000 = {diff} per 1,000 = {dec(diff / 10, 1)} per 100, or {dec(diff / 10, 1)}%.")
+                   why=f"({cbr} − {cdr}) per 1,000 = {diff} per 1,000 = {dec(diff / 10, 1)} per 100, or {dec(diff / 10, 1)}%.",
+                   check=lambda v: f"{_n(v)}% means {_n(10 * v, 1)} more people for every 1,000. Births less deaths are {diff} for every 1,000.")
     diff, t = rng.choice([(7, 100), (10, 70), (14, 50), (20, 35), (28, 25), (35, 20)])
     cbr = cdr + diff
     return _nq(rng, f"{country} has a crude birth rate of {cbr} per 1,000 and a crude death rate of {cdr} per 1,000, with "
@@ -188,7 +198,8 @@ def ev_growth(rng, d):
                 (f"{dec(100 / (diff / 10), 0)} years", "The rule uses 70, not 100."),
                 (f"{t * 2} years", "That is the time to grow fourfold.")],
                sub="population_math", tags=["rule_of_70", "growth_rate"],
-               why=f"Growth rate = ({cbr} − {cdr}) ÷ 10 = {dec(diff / 10, 1)}%. Doubling time ≈ 70 ÷ {dec(diff / 10, 1)} = {t} years.")
+               why=f"Growth rate = ({cbr} − {cdr}) ÷ 10 = {dec(diff / 10, 1)}%. Doubling time ≈ 70 ÷ {dec(diff / 10, 1)} = {t} years.",
+               check=lambda v: f"Doubling in {_n(v, 1)} years goes with growth of about {_n(70 / v, 1)}% a year. Here it is {dec(diff / 10, 1)}%.")
 
 
 @retrying
@@ -209,7 +220,8 @@ def ev_energy_calc(rng, d):
                     (f"{_n(watts * days / 1000)} kWh", "Multiply by the hours per day as well."),
                     (f"{_n(kwh / 10)} kWh", "There are 1,000 watts in a kilowatt, not 10,000.")],
                    sub="energy_math", tags=["kwh"],
-                   why=f"{_n(watts / 1000)} kW × {hours} h × {days} days = {_n(kwh)} kWh.")
+                   why=f"{_n(watts / 1000)} kW × {hours} h × {days} days = {_n(kwh)} kWh.",
+                   check=lambda v: f"{_n(v)} kWh in {days} days would be {_n(v / days, 3)} kWh a day. It uses {_n(watts / 1000)} × {hours} = {_n(watts * hours / 1000)} kWh a day.")
     if d == "medium":
         old, new = rng.choice([(60, 10), (100, 15), (75, 15), (100, 20), (150, 25), (60, 12)])
         hours = rng.choice([1000, 2000, 5000, 10000])
@@ -225,7 +237,8 @@ def ev_energy_calc(rng, d):
                     (f"${cost * 10:,.2f}", "Check the conversion from watts to kilowatts.")],
                    sub="energy_math", tags=["kwh", "cost"],
                    why=f"Power saved = {old - new} W = {_n((old - new) / 1000, 3)} kW. Energy saved = {_n(saved)} kWh. "
-                       f"At ${cents / 100:.2f} per kWh that is ${cost:,.2f}.")
+                       f"At ${cents / 100:.2f} per kWh that is ${cost:,.2f}.",
+                   check=lambda v: f"At ${cents / 100:.2f} per kWh, ${v:,.2f} pays for {_n(v * 100 / cents, 1)} kWh. The LED saves {_n(saved)} kWh.")
     plant, line, device, what = rng.choice([(40, 90, 10, "an incandescent bulb"), (35, 90, 40, "a fluorescent lamp"),
                                             (50, 90, 80, "an electric motor"), (32, 95, 75, "an electric stove"),
                                             (40, 95, 50, "an LED lamp"), (33, 90, 90, "an electric car's motor")])
@@ -241,7 +254,8 @@ def ev_energy_calc(rng, d):
                     (f"{dec(plant * (100 - line) * device / 10000, 1)}%", f"{line}% of the electricity survives transmission; "
                                                                            f"{100 - line}% is what is lost.")],
                    sub="energy_math", tags=["efficiency"],
-                   why=f"{plant / 100:.2f} × {line / 100:.2f} × {device / 100:.2f} = {overall / 100:.3f}, or {dec(overall, 1)}%.")
+                   why=f"{plant / 100:.2f} × {line / 100:.2f} × {device / 100:.2f} = {overall / 100:.3f}, or {dec(overall, 1)}%.",
+                   check=lambda v: f"Follow 100 units of fuel energy: {plant} become electricity, {_n(plant * line / 100, 1)} arrive, and {_n(overall, 1)} do useful work, not {_n(v, 1)}.")
     out = rng.choice([200, 300, 400, 500, 600, 800])
     eff = rng.choice([25, 40, 50, 20])
     need = out * 100 // eff
@@ -278,7 +292,8 @@ def ev_halflife(rng, d):
                     else (f"{dec(start * 0.75, 1)} g", "One half-life leaves half of the sample, not three quarters."),
                     ("0 g", "Half of what is left decays in each half-life, so some always remains.")],
                    sub="half_life", tags=["half_life"],
-                   why=f"{_span(hl * n, unit)} is {n} half-li{'fe' if n == 1 else 'ves'}: {start} g ÷ {2 ** n} = {dec(left, 1)} g.")
+                   why=f"{_span(hl * n, unit)} is {n} half-li{'fe' if n == 1 else 'ves'}: {start} g ÷ {2 ** n} = {dec(left, 1)} g.",
+                   check=lambda v: f"{_n(v, 1)} g would be {_n(100 * v / start, 1)}% of the sample. After {n} half-li{'fe' if n == 1 else 'ves'}, {_n(100 / 2 ** n, 1)}% is left.")
     if d == "medium":
         n = rng.choice([2, 3, 4])
         frac = {2: "one quarter", 3: "one eighth", 4: "one sixteenth"}[n]
@@ -289,7 +304,8 @@ def ev_halflife(rng, d):
                     (f"{_span(hl * (n + 1), unit)}", "That is one half-life too many."),
                     (f"{_n(hl / 2 ** n, 2)} {units(hl / 2 ** n, unit)}", "Multiply the half-life by the number of halvings.")],
                    sub="half_life", tags=["half_life"],
-                   why=f"{frac.capitalize()} is (1/2)^{n}, so {n} half-lives: {n} × {hl:,} = {_span(hl * n, unit)}.")
+                   why=f"{frac.capitalize()} is (1/2)^{n}, so {n} half-lives: {n} × {hl:,} = {_span(hl * n, unit)}.",
+                   check=lambda v: f"{_n(v)} {units(v, unit)} would be {_n(v / hl, 1)} half-lives. It takes {n} halvings to get down to {frac}.")
     n = rng.choice([3, 4, 5])
     pct = 100 / 2 ** n
     form = rng.randrange(3)
@@ -301,7 +317,8 @@ def ev_halflife(rng, d):
                     (f"{dec(100 - 100 / (2 * n), 3)}%", "Halve the remainder each time; do not divide by twice the count."),
                     ("100%", "Half of what is left decays each time, so some always remains.")],
                    sub="half_life", tags=["half_life"],
-                   why=f"{n} half-lives leave (1/2)^{n} = {dec(pct, 3)}%, so {dec(100 - pct, 3)}% has decayed.")
+                   why=f"{n} half-lives leave (1/2)^{n} = {dec(pct, 3)}%, so {dec(100 - pct, 3)}% has decayed.",
+                   check=lambda v: f"If {_n(v, 3)}% had decayed, {_n(100 - v, 3)}% would be left. After {n} half-lives {dec(pct, 3)}% is left.")
     if form == 1:
         return _nq(rng, f"{iso.capitalize()} has a half-life of about {_span(hl, unit)}. What percent of a sample remains "
                         f"after {_span(hl * n, unit)}?", f"{dec(pct, 3)}%",
@@ -310,7 +327,8 @@ def ev_halflife(rng, d):
                     (f"{dec(100 / (2 * n), 3)}%", "Halve the remainder each time; do not divide by twice the count."),
                     (f"{dec(100 / 2 ** (n + 1), 3)}%", "That is one half-life too many.")],
                    sub="half_life", tags=["half_life"],
-                   why=f"{n} half-lives leave (1/2)^{n} of the sample: 100% ÷ {2 ** n} = {dec(pct, 3)}%.")
+                   why=f"{n} half-lives leave (1/2)^{n} of the sample: 100% ÷ {2 ** n} = {dec(pct, 3)}%.",
+                   check=lambda v: f"Halve 100% once for each of the {n} half-lives. That gives {dec(pct, 3)}%, not {_n(v, 3)}%.")
     left = start / 2 ** n
     return _nq(rng, f"After {_span(hl * n, unit)} in storage, a sealed drum of waste will still hold {dec(left, 2)} g of {iso}, whose "
                     f"half-life is about {_span(hl, unit)}. About how much {iso} is in the drum when it is sealed?", f"{start} g",
@@ -319,7 +337,8 @@ def ev_halflife(rng, d):
                 (f"{start * 2} g", "That is one half-life too many."),
                 (f"{dec(left * n, 2)} g", "Double the amount once for each half-life.")],
                sub="half_life", tags=["half_life"],
-               why=f"{_span(hl * n, unit)} is {n} half-lives. Working back, {dec(left, 2)} g × {2 ** n} = {start} g.")
+               why=f"{_span(hl * n, unit)} is {n} half-lives. Working back, {dec(left, 2)} g × {2 ** n} = {start} g.",
+               check=lambda v: f"From {_n(v)} g, {n} halvings would leave {_n(v / 2 ** n)} g, not {dec(left, 2)}.")
 
 
 @retrying
@@ -345,7 +364,8 @@ def ev_percent(rng, d):
                     (f"{dec(min(a, b) / max(a, b) * 100, 1)}%", "That is one value as a percent of the other, not the change."),
                     (f"{dec(max(a, b) / min(a, b) * 100, 1)}%", "That is one value as a percent of the other, not the change.")],
                    sub="percent_change", tags=["percent_change"],
-                   why=f"Change ÷ original = {_n(abs(b - a))} ÷ {a:,} = {dec(abs(change) / 100, 3)}, a {dec(abs(change), 1)}% {word}.")
+                   why=f"Change ÷ original = {_n(abs(b - a))} ÷ {a:,} = {dec(abs(change) / 100, 3)}, a {dec(abs(change), 1)}% {word}.",
+                   check=lambda v: f"{_n(v, 1)}% of {a:,} is {_n(a * v / 100, 1)}. The change is {_n(abs(b - a))}.")
     pct = rng.choice([10, 20, 25, 40, 50, 60, 75])
     up = b > a                  # each quantity moves the way it does in the easy tier: CO2 rises, a glacier shrinks
     factor = (100 + pct) / 100 if up else (100 - pct) / 100
@@ -358,7 +378,8 @@ def ev_percent(rng, d):
                     (f"{_n(a * pct / 100)} {unit}", "That is the size of the change, not the new value."),
                     (f"{_n(a / other, 1)} {unit}", "Multiply the starting value by one plus or minus the percent as a decimal."),
                     (f"{_n(a * factor * factor)} {unit}", "Apply the percent once, to the starting value.")],
-                   sub="percent_change", tags=["percent_change"], why=f"{a:,} × {dec(factor)} = {_n(end)} {unit}.")
+                   sub="percent_change", tags=["percent_change"], why=f"{a:,} × {dec(factor)} = {_n(end)} {unit}.",
+                   check=lambda v: f"From {a:,} to {_n(v)} is a change of {_n(100 * abs(v - a) / a, 1)}%, not of {pct}%.")
     wrong = [(f"{_n(end * other, 1)} {unit}", "Undo the change by dividing; a percent of the new value is not the same as a percent of the old one."),
              (f"{_n(end * pct / 100, 1)} {unit}", "That is a percent of the new value, not the original value."),
              (f"{_n(end / other, 1)} {unit}", "Check the direction of the change."),
@@ -368,7 +389,8 @@ def ev_percent(rng, d):
     return _nq(rng, f"{subject} has {'risen' if up else 'fallen'} by {pct}% and now stands at {_n(end)} {unit}. What was the "
                     f"original value?", f"{a:,} {unit}", wrong,
                sub="percent_change", tags=["percent_change"],
-               why=f"Original × {dec(factor)} = {_n(end)}, so original = {_n(end)} ÷ {dec(factor)} = {a:,} {unit}.")
+               why=f"Original × {dec(factor)} = {_n(end)}, so original = {_n(end)} ÷ {dec(factor)} = {a:,} {unit}.",
+               check=lambda v: f"Starting from {_n(v)}, a {'rise' if up else 'fall'} of {pct}% would give {_n(v * factor, 1)} {unit}, not {_n(end)}.")
 
 
 # --------------------------------------------------------------------------- concept tables

@@ -26,7 +26,8 @@ from fractions import Fraction
 
 from . import figures as F
 from .ap_core import Degenerate, retrying
-from .physics_figures import ask, mixed, n_  # noqa: F401  (mixed is used by env_gen)
+from .env_data import _n as _w, explain
+from .physics_figures import ask as _ask_figure, mixed, n_  # noqa: F401  (mixed is used by env_gen)
 
 FIGURE_FAMILIES = []
 
@@ -48,6 +49,11 @@ def family(kind):
         FIGURE_FAMILIES.append(run)
         return run
     return deco
+
+
+def ask(*args, check=None, **kw):
+    body = _ask_figure(*args, **kw)
+    return explain(body, check) if check else body
 
 
 def _q(name) -> str:
@@ -201,7 +207,8 @@ def ef_food_web(rng, d):
                 (kj(got * 100), "Count the steps from the producers again."), (kj(got // 100), "Count the steps from the producers again.")],
                sub="energy_flow", tags=tags + ["ten_percent"], est=100,
                why=f"{x.capitalize()} are {_ROLES[k]}, {k - 1} step{'s' if k > 2 else ''} above the producers. Keeping "
-                   f"about 10% at each step leaves {kj(got)}.")
+                   f"about 10% at each step leaves {kj(got)}.",
+               check=lambda v: f"{_w(v)} kJ would be {_w(100 * v / e, 4)}% of the producers' energy. {k - 1} step{'s' if k > 2 else ''} of 10% leave{'' if k > 2 else 's'} {_w(100 / 10 ** (k - 1), 2)}%.")
 
 
 # --------------------------------------------------------------------------- pyramids of energy
@@ -231,7 +238,9 @@ def ef_energy_pyramid(rng, d):
                     (kj(v / 2), "Each level differs from the next by a factor of ten, not two."),
                     (kj(v * 9), "Ninety percent is what is lost at a step, not what is stored."), (kj(v * 100), "That is two levels down.")],
                    sub="energy_flow", tags=tags + ["ten_percent"],
-                   why=f"Each level stores about 10% of the level below it and ten times the level above it: {kj(v)}.")
+                   why=f"Each level stores about 10% of the level below it and ten times the level above it: {kj(v)}.",
+                   check=lambda w: (f"The level below stores {kj(vals[hide + 1])}, and 10% of that is {kj(v)}, not {_w(w)} kJ." if hide < 3 else
+                                    f"The level above stores {kj(vals[2])}, and ten times that is {kj(v)}, not {_w(w)} kJ."))
     for _ in range(200):
         base = rng.choice([10000, 20000, 40000, 50000, 80000])
         effs = [rng.choice([5, 8, 10, 12, 15, 20]) for _ in range(3)]
@@ -256,7 +265,8 @@ def ef_energy_pyramid(rng, d):
                   (Fraction(e, 10), "Divide the upper level's energy by the lower level's, then multiply by 100."), (e * 2, "Divide the upper level's energy by the lower level's.")]
         return ask(rng, fig, f"{intro} What percent of the energy stored by the {names[i]} is passed on to the {names[i + 1]}?", pc(e),
                    [(pc(v), note) for v, note in wrong if 0 < v < 100], sub="productivity", tags=tags + ["efficiency"],
-                   why=f"{kj(vals[i + 1])} ÷ {kj(vals[i])} × 100 = {e}%.")
+                   why=f"{kj(vals[i + 1])} ÷ {kj(vals[i])} × 100 = {e}%.",
+                   check=lambda v: f"{_w(v)}% of {kj(vals[i])} is {_w(float(vals[i]) * v / 100, 1)} kJ. The {names[i + 1]} store {kj(vals[i + 1])}.")
     k = rng.choice([2, 3])
     share = Fraction(100 * vals[k], vals[0])
     if (share * 1000).denominator != 1:
@@ -266,7 +276,8 @@ def ef_energy_pyramid(rng, d):
              (share / 10, "Divide by the producers' energy and multiply by 100."), (Fraction(sum(effs[:k]), k), "Averaging the steps does not give the share that survives all of them.")]
     return ask(rng, fig, f"{intro} What percent of the energy stored by the producers reaches the {names[k]}?", pc(share),
                [(pc(v), note) for v, note in wrong if v != share and v < 100], sub="productivity", tags=tags + ["efficiency"], est=100,
-               why=f"{kj(vals[k])} ÷ {kj(vals[0])} × 100 = {n_(share)}%.")
+               why=f"{kj(vals[k])} ÷ {kj(vals[0])} × 100 = {n_(share)}%.",
+               check=lambda v: f"{_w(v, 3)}% of {kj(vals[0])} is {_w(float(vals[0]) * v / 100, 1)} kJ. The {names[k]} store {kj(vals[k])}.")
 
 
 # --------------------------------------------------------------------------- the water, carbon and nitrogen cycles
@@ -511,7 +522,8 @@ def ef_survivorship(rng, d):
                   (f"{10000 * at // 100:,}", "The vertical scale is not evenly spaced: each grid line is ten times the one below.")]
         return ask(rng, fig, f"{intro} For the population of curve {letter}, about how many individuals are still alive at {at}% of "
                              f"the longest life span?", show(y), wrong, sub="survivorship", tags=tags + ["reading"],
-                   why=f"At {at}% on the horizontal axis, curve {letter} is at the grid line for {show(y)}.")
+                   why=f"At {at}% on the horizontal axis, curve {letter} is at the grid line for {show(y)}.",
+                   check=lambda v: f"At {at}% of the life span, curve {letter} crosses the grid line for {show(y)}, not a point for {_w(v)}.")
     wrong = [(_DEATHS[k], f"That describes a type {k} curve.") for k in _DEATHS if k != kind] + [_DEATH_TRAP]
     return ask(rng, fig, f"{intro} Which statement describes how deaths are spread over the life span in the population of curve "
                          f"{letter}?", _DEATHS[kind], wrong, sub="survivorship", tags=tags + ["death_rate"], est=100,
@@ -592,7 +604,8 @@ def ef_transition(rng, d):
                          f"take to double? Use the rule of 70.", yr(years), [(yr(v), note) for v, note in wrong if v != years and (v * 2).denominator == 1],
                sub="demographic_transition", tags=tags + ["doubling_time"], est=110,
                why=f"At the {_WHEN[i]} the birth rate is {b[i]} and the death rate {dth[i]} per 1,000, so the population grows by "
-                   f"{n_(Fraction(gap, 10))}% a year. 70 ÷ {n_(Fraction(gap, 10))} = {n_(years)} years.")
+                   f"{n_(Fraction(gap, 10))}% a year. 70 ÷ {n_(Fraction(gap, 10))} = {n_(years)} years.",
+               check=lambda v: f"Doubling in {_w(v, 1)} years goes with growth of about {_w(70 / v, 1)}% a year. Here it is {n_(Fraction(gap, 10))}%.")
 
 
 # --------------------------------------------------------------------------- a temperature inversion
@@ -655,7 +668,8 @@ def ef_inversion(rng, d):
         return ask(rng, fig, f"{intro} In the inversion layer the air grows warmer with height. How much warmer is the air at the top "
                              f"of the inversion layer than at its base?", deg(rise), [(deg(v), note) for v, note in wrong if v > 0],
                    sub="thermal_inversion", tags=tags + ["measuring"], est=100,
-                   why=f"The inversion runs from {base:,} m ({deg(t1)}) to {top:,} m ({deg(t2)}): {deg(t2)} − {deg(t1)} = {deg(rise)}.")
+                   why=f"The inversion runs from {base:,} m ({deg(t1)}) to {top:,} m ({deg(t2)}): {deg(t2)} − {deg(t1)} = {deg(rise)}.",
+                   check=lambda v: f"The base is at {deg(t1)}. A rise of {_w(v)}°C would bring the top to {_w(t1 + v)}°C, and the line reaches {deg(t2)}.")
     rate = Fraction(rise * 100, top - base)
     if (rate * 2).denominator != 1 or rate == 1:
         raise Degenerate("an untidy rate, or the rate at which the air cools elsewhere")
@@ -670,7 +684,8 @@ def ef_inversion(rng, d):
                [(per(v), note) for v, note in wrong if v != rate and (v * 100).denominator == 1], sub="thermal_inversion",
                tags=tags + ["measuring"], est=110,
                why=f"The temperature rises {deg(rise)} between {base:,} m and {top:,} m, a layer {top - base} m thick: "
-                   f"{rise} ÷ {(top - base) // 100} = {n_(rate)}°C per 100 m.")
+                   f"{rise} ÷ {(top - base) // 100} = {n_(rate)}°C per 100 m.",
+               check=lambda v: f"At {_w(v)}°C for each 100 m, a layer {top - base} m thick would warm by {_w(v * (top - base) / 100)}°C. It warms by {rise}°C.")
 
 
 # --------------------------------------------------------------------------- biomagnification
@@ -732,7 +747,8 @@ def ef_biomagnification(rng, d):
                   (fs[i] * 2, "Divide the higher concentration by the lower one.")]
         return ask(rng, fig, f"{intro} How many times as concentrated is the {toxin} in {up[i + 1].lower()} as in {up[i].lower()}?",
                    times(fs[i]), [(times(v), note) for v, note in wrong if v != fs[i]], sub="toxics", tags=tags + ["one_step"],
-                   why=f"{ppm(vals[i + 1])} ÷ {ppm(vals[i])} = {fs[i]}.")
+                   why=f"{ppm(vals[i + 1])} ÷ {ppm(vals[i])} = {fs[i]}.",
+                   check=lambda v: f"{_w(v)} × {ppm(vals[i])} = {_w(v * float(vals[i]), 4)} ppm. The pyramid shows {ppm(vals[i + 1])}.")
     total = fs[0] * fs[1] * fs[2]
     wrong = [(sum(fs), "The factors of the three steps multiply; they do not add."), (fs[2], f"That is the last step alone, from {up[2].lower()} to {up[3].lower()}."),
              (fs[0] * fs[1], f"That is the factor from {up[0].lower()} to {up[2].lower()}."), (fs[1] * fs[2], f"That is the factor from {up[1].lower()} to {up[3].lower()}."),

@@ -1184,7 +1184,7 @@ def _ask(rng, prompt, right, wrong, why, sub, stim=None, est=95):
 
 
 def _t(v):
-    return f"{dec(v, 2)} tons" if v < 1000 else f"{round(v):,} tons"
+    return "1 ton" if v == 1 else f"{dec(v, 2)} tons" if v < 1000 else f"{round(v):,} tons"
 
 
 @retrying
@@ -1246,26 +1246,31 @@ def en_fuel_economy(rng, d):
         ans = old - new
         return _ask(rng, f"A family drives {miles:,} miles a year. It trades a car that gets {a} miles per gallon for one that gets {b}. How much gasoline does it save in a year?", _gal(ans),
                     [(_gal(new), "That is what the new car uses."), (_gal(old), "That is what the old car used."), (_gal(miles / (b - a)), "Find the fuel for each car first. Mileages cannot be subtracted before dividing."),
-                     (_gal(old + new), "Subtract the two amounts; do not add them."), (_gal(ans * 1.5), "Divide the miles by each mileage, and take the difference."), (_gal(ans / 2), "Divide the miles by each mileage, and take the difference.")],
+                     (_gal(old + new), "Subtract the two amounts; do not add them."), (_gal(ans * 1.5), "Divide the miles by each mileage, and take the difference."), (_gal(ans / 12), "That is the saving in one month."),
+                     (_gal(ans / 2), "Divide the miles by each mileage, and take the difference."), (_gal(miles / (a + b)), "Adding the mileages describes neither car.")],
                     f"Old car: {miles:,} ÷ {a} = {_gal(old)}. New car: {miles:,} ÷ {b} = {_gal(new)}. Saved: {_gal(ans)}.", "energy_math", est=110)
-    pairs = [((15, 20), (30, 40)), ((20, 25), (40, 50)), ((20, 30), (40, 60)), ((12, 15), (30, 40)), ((15, 20), (25, 30)), ((20, 25), (30, 50))]
-    (a, b), (c, e) = rng.choice(pairs)
+    # in the first row the thirstier car has more to save, in the second the larger jump wins
+    pairs = rng.choice([[((15, 20), (30, 40)), ((20, 25), (40, 50)), ((20, 30), (40, 60)), ((12, 15), (30, 40)), ((15, 20), (25, 30))],
+                        [((20, 25), (30, 50)), ((20, 25), (30, 60)), ((15, 20), (20, 40)), ((24, 30), (30, 60)), ((12, 15), (20, 50))]])
+    pair = list(rng.choice(pairs))
+    rng.shuffle(pair)
+    (a, b), (c, e) = pair
     s1, s2 = miles / a - miles / b, miles / c - miles / e
     if any(v != int(v) for v in (miles / a, miles / b, miles / c, miles / e)) or abs(s1 - s2) < 1:
         return en_fuel_economy(rng, d)
-    label = {1: f"Car 1, from {a} to {b} miles per gallon", 2: f"Car 2, from {c} to {e} miles per gallon"}
     best, other = (1, 2) if s1 > s2 else (2, 1)
     big, small = max(s1, s2), min(s1, s2)
     say = lambda k, v: f"Car {k}, which would save {_gal(v)} a year"
-    gain = {1: b - a, 2: e - c}
+    start = {1: a, 2: c}
+    lesson = (f"Car {best} burns more fuel to begin with, so it has more to save, although its mileage does not rise as far." if start[best] < start[other]
+              else f"Car {best} burns less fuel to begin with, but here its jump in mileage is large enough to make up for that.")
     prompt = (f"A family has two cars and drives each one {miles:,} miles a year. It can replace one of them. The new car would raise Car 1 from {a} to {b} "
               f"miles per gallon, or Car 2 from {c} to {e}. Which replacement saves more gasoline?")
-    wrong = [(say(other, small), f"The other car would save {_gal(big)}. A larger number of miles per gallon does not have to mean more gallons saved."),
+    wrong = [(say(other, small), f"Car {best} would save {_gal(big)}. Find the gallons for each car before you compare."),
              (say(other, big), f"Car {other} would save {_gal(small)}. Divide the miles by each mileage and subtract."),
              (say(best, small), f"The car is right, but it would save {_gal(big)}.")]
     return choose(rng, prompt, say(best, big), wrong, sub="energy_math", est=130, tags=["environmental_science", "by-topic"],
-                  why=f"Car 1: {miles:,} ÷ {a} − {miles:,} ÷ {b} = {_gal(s1)}. Car 2: {miles:,} ÷ {c} − {miles:,} ÷ {e} = {_gal(s2)}. "
-                      f"A car that burns more fuel to begin with has more to save, even if its mileage rises by {'less' if gain[best] < gain[other] else 'the same or more'}.")
+                  why=f"Car 1: {miles:,} ÷ {a} − {miles:,} ÷ {b} = {_gal(s1)}. Car 2: {miles:,} ÷ {c} − {miles:,} ÷ {e} = {_gal(s2)}. {lesson}")
 
 
 en_fuel_economy.sub = "energy_math"
@@ -1287,10 +1292,10 @@ def tx_dose_curve(rng, d):
     mg = lambda v: f"{v:g} mg/kg"
     p50, q50 = x(_ED50[p]), x(_ED50[q])
     if d == "easy":
-        pts = [(a, b) for a, b in _SHAPES[p] if 0 < b < 100 and b != dict(_SHAPES[q]).get(a)]
+        pts = [(a, b) for a, b in _SHAPES[p] if 20 <= b < 100 and b != dict(_SHAPES[q]).get(a)]
         a, b = rng.choice(pts)
         return _ask(rng, f"According to the graph, about what percent of the fish died at a dose of {mg(x(a))} of Chemical P?", f"{b}%",
-                    [(f"{100 - b}%", "That is the share that survived."), *((f"{v}%", "Find the dose on the horizontal axis, go up to the curve for Chemical P, and read across.") for v in (b + 10, b - 10, b + 20, b - 20, b + 30, b - 30) if 0 < v < 100)],
+                    [(f"{100 - b}%", "That is the share that survived."), *((f"{v}%", "Find the dose on the horizontal axis, go up to the curve for Chemical P, and read across.") for v in (b + 10, b - 10, b + 20, b - 20, b + 30, b - 30) if 0 <= v <= 100)],
                     f"Above {mg(x(a))} the curve for Chemical P is at {b}%.", "toxicity_data", stim=stim)
     if d == "medium":
         low, high = ("P", "Q") if p50 < q50 else ("Q", "P")
