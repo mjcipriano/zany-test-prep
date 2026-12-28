@@ -526,7 +526,7 @@ def city_ranks(rng, d):
         if i == prim:
             rows.append([t, round(t * rng.uniform(0.10, 0.18) / 10) * 10, round(t * rng.uniform(0.07, 0.09) / 10) * 10])
         else:
-            rows.append([t, near(2), near(3)])
+            rows.append([t, round(t / 2 * rng.uniform(1.02, 1.12) / 10) * 10, near(3)])       # never more than twice: that would be a primate city
     if d == "medium":
         stim = table("Populations of the three largest cities (thousands)", ["", "First", "Second", "Third"], [[n, *(f"{v:,}" for v in r)] for n, r in zip(countries, rows)])
         return _hug(rng, "Which country has a primate city?", countries[prim], [(c, f"Its largest city is only about {dec(r[0] / r[1], 1)} times the size of its second.") for j, (c, r) in enumerate(zip(countries, rows)) if j != prim],
@@ -605,18 +605,19 @@ def job_sectors(rng, d):
                     f"The secondary sector, manufacturing, went from {r1[1]}% to {r2[1]}% of workers.", stim)
     raw, out = rng.choice([(10, 2), (8, 3), (6, 1), (2, 6), (1, 5), (3, 8)])
     km = rng.choice([100, 200])
-    stim = table("Moving one day's materials and products", ["", "Tons"], [["Ore, from the mine", raw], ["Finished goods, to the market", out]])
     losing = raw > out
+    src, stuff, made = ("mine", "ore", "metal") if losing else ("supplier", "syrup", "soft drinks")      # the drinks are mostly water, which is found everywhere
+    stim = table("Moving one day's materials and products", ["", "Tons"], [[f"{stuff.capitalize()}, from the {src}", raw], [f"{made.capitalize()}, to the market", out]])
     if rng.random() < 0.4:
         cost = lambda x: raw * x + out * (km - x)
         best = 0 if losing else km
         val = cost(best)
-        return _hug(rng, f"The mine and the market are {km} km apart, and moving one ton one kilometer costs $1. What is the lowest possible daily cost of transport for a factory at the mine, at the market or halfway between?", f"${val:,}", [(f"${cost(km - best):,}", "That is the cost at the other end."), (f"${cost(km // 2):,}", "That is the cost halfway between."), (f"${(raw + out) * km:,}", "Only one of the two loads must travel the whole way."), (f"${abs(raw - out) * km:,}", "Add up the ton-kilometers; do not subtract them.")],
-                    f"At the {'mine' if losing else 'market'} only the {'goods' if losing else 'ore'} must be moved: {count(min(raw, out), 'tons')} × {km} km = ${val:,}.", stim)
+        return _hug(rng, f"The {src} and the market are {km} km apart, and moving one ton one kilometer costs $1. What is the lowest possible daily cost of transport for a factory at the {src}, at the market or halfway between?", f"${val:,}", [(f"${cost(km - best):,}", "That is the cost at the other end."), (f"${cost(km // 2):,}", "That is the cost halfway between."), (f"${(raw + out) * km:,}", "Only one of the two loads must travel the whole way."), (f"${abs(raw - out) * km:,}", "Add up the ton-kilometers; do not subtract them.")],
+                    f"At the {'mine' if losing else 'market'} only the {made if losing else stuff} must be moved: {count(min(raw, out), 'tons')} × {km} km = ${val:,}.", stim)
     a, b = "the product weighs less than the material it is made from", "the product weighs more than the material it is made from"
-    right, wrong = both_ways(["Near the mine", "Near the market"], [a, b], "Near the mine" if losing else "Near the market", a if losing else b, lambda v, r: _half(v, r, "Near the mine" if losing else "Near the market", a if losing else b, f"{count(raw, 'tons')} of ore {'makes' if raw == 1 else 'make'} {count(out, 'tons')} of goods", "a site near the mine" if losing else "a site near the market"))
+    right, wrong = both_ways([f"Near the {src}", "Near the market"], [a, b], f"Near the {src}" if losing else "Near the market", a if losing else b, lambda v, r: _half(v, r, "Near the mine" if losing else "Near the market", a if losing else b, f"{count(raw, 'tons')} of {stuff} {'makes' if raw == 1 else 'make'} {count(out, 'tons')} of {made}", "a site near the mine" if losing else "a site near the market"))
     wrong.append(("Halfway between them, because the two loads then travel the same distance", "Equal distances do not make the cost least when one load is heavier than the other."))
-    return _hug(rng, "By Weber's least cost theory, where should the factory be built?", right, wrong, ("This is a bulk-reducing industry: it costs less to ship the lighter goods than the heavy ore." if losing else "This is a bulk-gaining industry: the heavier goods should travel as short a way as possible."), stim)
+    return _hug(rng, "By Weber's least cost theory, where should the factory be built?", right, wrong, ("This is a bulk-reducing industry: it costs less to ship the light metal than the heavy ore." if losing else "This is a bulk-gaining industry: water is added at the factory, so the heavy drinks should travel as short a way as possible."), stim)
 
 
 def scale_and_density(rng, d):
