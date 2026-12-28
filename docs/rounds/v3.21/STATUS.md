@@ -70,7 +70,7 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/apes` | AP Environmental Science | finished and merged; its new questions wait for a blind reader |
 | `v321/csp` | AP Computer Science Principles | finished and merged; 159 pieces wait for a blind reader |
 | `v321/macro` | AP Macroeconomics | finished and merged; its new questions wait for a blind reader |
-| `v321/micro` | AP Microeconomics | working: 0 reviews logged, 131 topics listed |
+| `v321/micro` | AP Microeconomics | finished and merged; 91 pieces wait for a blind reader |
 | `v321/gov` | AP Government | finished and merged; 246 pieces wait for a blind reader |
 | `v321/psych` | AP Psychology | working: 496 reviews logged, 97 topics listed |
 | `v321/hug` | AP Human Geography | working: 0 reviews logged, 90 topics listed |
