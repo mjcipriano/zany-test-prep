@@ -21,7 +21,7 @@ import importlib
 from .wrong_concepts import WRONG
 
 NEAR: dict[str, dict[str, tuple[str, ...]]] = {}
-COURSES = ("env", "mac", "mic", "csp", "lit")
+COURSES = ("env", "mac", "mic", "csp", "lit", "stat")
 
 
 def read(key: str, block: str) -> None:
