@@ -44,7 +44,7 @@ def amount(rng, prompt, val, unit, wrong, why, *, sub, stim=None, est=90, exact=
     is as likely to be the smallest option as the largest; where the slips of a family all lie on one
     side of it, twice or half of the answer stands in for the other side (``pads=False`` where that would be absurd)."""
     val = float(val)
-    u_ = lambda v, unit: f"{n_(v)}%" if unit == "%" else _u(v, unit)
+    u_ = lambda v, unit: f"{n_(v)}%" if unit == "%" else "1 day" if unit == "days" and v == 1 else _u(v, unit)
     if exact and abs(r3(val) - val) > 1e-9:
         raise Degenerate("an answer with too many figures")
     seen, near, sides = {u_(r3(val), unit)}, [val], ([], [])
@@ -309,7 +309,7 @@ def balance_point(rng, d):
     return ask(rng, f"A {ms[0]} kg object lies on the x-axis at x = {a} m, and a {ms[1]} kg object on the y-axis at y = {b} m. Where must a {m3} kg object be placed so that the center of mass of the three is at the origin?", pair(x3, y3),
                [(pair(-x3, -y3), "On that side it would pull the center of mass farther from the origin."), (pair(y3, x3), "The two coordinates are switched."), (pair(-a, -b), f"That would balance objects of equal mass. This one has {m3} kg."),
                 (pair(Fr(-m3 * a, ms[0]), Fr(-m3 * b, ms[1])), "The ratio of the masses is upside down: a heavier object goes closer to the origin.")],
-               f"Each sum of mass times coordinate must be zero. {ms[0]}({a}) + {m3}x = 0 gives x = {n_(x3)} m, and {ms[1]}({b}) + {m3}y = 0 gives y = {n_(y3)} m.", sub="center_of_mass", est=120)
+               f"Each sum of mass times coordinate must be zero. {ms[0]}({a}) + {m3 if m3 != 1 else ''}x = 0 gives x = {n_(x3)} m, and {ms[1]}({b}) + {m3 if m3 != 1 else ''}y = 0 gives y = {n_(y3)} m.", sub="center_of_mass", est=120)
 
 
 def hung_by_ropes(rng, d):
@@ -518,9 +518,9 @@ def moons_of_one_planet(rng, d):
         a, b = rng.choice([(1, 4), (4, 1), (1, 9), (9, 1)])
         ta, tb = T0 * round(a ** 1.5), T0 * round(b ** 1.5)
         k = Fr(b, a)
-        return amount(rng, f"Two moons go round the same planet in circles. Moon {names[0]} has an orbit of radius {r0 * a:,} thousand km and a period of {n_(ta)} days. The orbit of Moon {names[1]} has a radius of {r0 * b:,} thousand km. What is the period of Moon {names[1]}?", tb, "days",
+        return amount(rng, f"Two moons go round the same planet in circles. Moon {names[0]} has an orbit of radius {r0 * a:,} thousand km and a period of {n_(ta)} day{"s" if ta != 1 else ""}. The orbit of Moon {names[1]} has a radius of {r0 * b:,} thousand km. What is the period of Moon {names[1]}?", tb, "days",
                       [(r3(ta * k), "The period is not proportional to the radius: T² goes as r³."), (r3(ta * float(k) ** 2), "T² goes as r³, so T goes as r to the power 3/2, not as r²."), (r3(ta * float(k) ** 0.5), "That takes the root of r alone. T² goes as r³."), (r3(ta * float(k) ** 3), "That is T² going as r³ with the root left out."), (ta, "The period depends on the radius of the orbit.")],
-                      f"T² is proportional to r³. The radius is {k if k > 1 else f'1/{1 / k}'} {'times' if k > 1 else 'of'} that of the first orbit, so T is multiplied by {k if k > 1 else f'(1/{1 / k})'}^(3/2), which is {round(float(k) ** 1.5) if k > 1 else f'1/{round(float(1 / k) ** 1.5)}'}: {n_(tb)} days.", sub="orbits", est=100)
+                      f"T² is proportional to r³. The radius is {k if k > 1 else f'1/{1 / k}'} {'times' if k > 1 else 'of'} that of the first orbit, so T is multiplied by {k if k > 1 else f'(1/{1 / k})'}^(3/2), which is {round(float(k) ** 1.5) if k > 1 else f'1/{round(float(1 / k) ** 1.5)}'}: {n_(tb)} day{'s' if tb != 1 else ''}.", sub="orbits", est=100)
     order = rng.sample(ks, 4)
     T = {k: T0 * round(k ** 1.5) for k in ks}
     odd = rng.choice(ks[1:]) if rng.random() < 0.9 else 1
@@ -776,7 +776,7 @@ def two_directions(rng, d):
         way, back = rng.choice([("north", "south"), ("south", "north")])
         return amount(rng, f"On an air table, a {m1} kg puck moves east at {v1} m/s and hits a {m2} kg puck at rest, off center. Afterward the {m1} kg puck has a {way}ward velocity component of {vy} m/s, besides its eastward one. How large is the {back}ward velocity component of the {m2} kg puck?", u2, "m/s",
                       [(vy, "The two momenta are equal and opposite, not the two velocities. The masses differ."), (Fr(m2 * vy, m1), "The ratio of the masses is upside down: the heavier puck gets the smaller velocity."), (m1 * vy, "That is the momentum. Divide it by the mass of the second puck."), (Fr(m1 * v1, m2), "That uses the eastward momentum. North and south are separate from it."), (0, f"There was no momentum north or south before, so the two parts must cancel.")],
-                      f"Before the hit there is no momentum north or south, so afterward the two parts cancel: {m1}({vy}) = {m2}u, and u = {n_(u2)} m/s.", sub="two_dimensional_collisions", est=100)
+                      f"Before the hit there is no momentum north or south, so afterward the two parts cancel: {m1}({vy}) = {m2 if m2 != 1 else ''}u, and u = {n_(u2)} m/s.", sub="two_dimensional_collisions", est=100)
     if d == "medium":
         a, b, c = rng.choice([(3, 4, 5), (4, 3, 5), (6, 8, 10), (5, 12, 13), (12, 5, 13), (8, 6, 10), (9, 12, 15), (12, 9, 15), (8, 15, 17)])
         k = rng.choice([1, 2, 3, 4])

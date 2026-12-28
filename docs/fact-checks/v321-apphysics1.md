@@ -20,7 +20,7 @@ What the course leaves out, and what was changed or avoided because of it:
 | Tension in a rope with mass only in words (2.3) | `hanging-chain` |
 | Collisions in two dimensions: set the equations up, do not solve a pair of them (4.3) | `two_directions` asks for the equations, or for one unknown, or for two pieces that stick |
 | At most five particles for a center of mass or a rotational inertia (2.1, 5.4) | `balance_point` has three, `four-axes` has a rod with no number |
-| Rolling while slipping only in words (6.5) | The five questions on slipping have no numbers |
+| Rolling while slipping only in words (6.5) | The questions written by hand have no numbers. `slipping_graph` only has the student read where v and Rω meet; numbers are used after that, when it rolls |
 | g is about 10 N/kg (2.6.B.2) | As before, every question says which value to use |
 
 ## Facts about the world in the questions
