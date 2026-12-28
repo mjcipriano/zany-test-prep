@@ -153,7 +153,7 @@ def dtm_graph(rng, d):
     slide = lambda start, hi, lo, steps, y: hi if y <= start else lo if y >= start + 25 * steps else round(hi - (hi - lo) * (y - start) / (25 * steps))
     birth = [slide(fall_b, b0, b1, steps_b, y) for y in years]
     death = [slide(fall_d, d0, d1, steps_d, y) for y in years]
-    if d == "hard" and fall_b + 75 > 1975:
+    if d == "medium" and fall_b + 75 > 2000 or d == "hard" and fall_b + 75 > 1975:      # the change must end inside the graph
         raise Degenerate
     stim = F.stimulus(F.line_graph("Birth rate and death rate of one country", "Year", "Per 1,000 people", (1800, 2000, 50), (0, 50, 10),
                                    [("Births", list(zip(years, birth))), ("Deaths", list(zip(years, death)))]))
@@ -723,7 +723,7 @@ def tract_census(rng, d):
         w = lambda v: round(v * rng.uniform(0.95, 1.05) / 10) * 10 if v > 500 else round(v * rng.uniform(0.95, 1.05), 1) if name.startswith("People") else max(1, v + rng.choice([-1, 0, 1]))
         rows.append([name, w(x), w(y)])
     y1, y2 = rng.choice([("2000", "2020"), ("1990", "2010"), ("2010", "2020")])
-    stim = table("One neighborhood in two censuses", ["", y1, y2], [[n, f"{a:,}" if a > 500 else a, f"{b:,}" if b > 500 else b] for n, a, b in rows])
+    stim = table("One neighborhood in two censuses", ["", str(y1), str(y2)], [[n, f"{a:,}" if a > 500 else a, f"{b:,}" if b > 500 else b] for n, a, b in rows])
     if d == "easy":
         i = rng.randrange(5)
         n, a, b = rows[i]
@@ -838,7 +838,7 @@ def women_work(rng, d):
     b = [rng.randint(56, 68), rng.randint(74, 82), rng.randint(18, 30)]
     if d != "hard":
         rows = [["Women in paid work (%)", a[0], b[0]], ["Women's pay (% of men's)", a[1], b[1]], ["Seats held by women (%)", a[2], b[2]]]
-        stim = table("Women in one country whose income per person tripled", ["", y1, y2], rows)
+        stim = table("Women in one country whose income per person tripled", ["", str(y1), str(y2)], rows)
         if d == "easy":
             i = rng.randrange(3)
             gap = b[i] - a[i]
@@ -851,7 +851,7 @@ def women_work(rng, d):
         if case == "work":
             b[0] = a[0] + rng.randint(-3, 2)
         rows = [["Women in paid work (%)", a[0], b[0]], ["Women's pay (% of men's)", a[1], b[1]], ["Seats held by women (%)", a[2], b[2]]]
-        stim = table("Women in one country whose income per person tripled", ["", y1, y2], rows)
+        stim = table("Women in one country whose income per person tripled", ["", str(y1), str(y2)], rows)
         work, pay, seats = f"Women in paid work went from {a[0]}% to {b[0]}%.", f"Women's pay went from {a[1]}% to {b[1]}% of men's.", f"Women's share of the seats went from {a[2]}% to {b[2]}%."
         say = {"pay": "More women earned wages, though they were still paid less than men", "seats": "Women gained ground at work but hardly any in parliament", "work": "Women's pay and seats rose, but few more of them had paid work"}
         note = {"pay": work + " The first half of this is wrong.", "seats": seats + " That is more than hardly any." if case == "pay" else work + " That is no gain at work.", "work": work + " That is many more." if case != "work" else ""}
@@ -997,3 +997,131 @@ COURSE = {"aphug": [
     ("hug_development", gdp_gni, 4), ("hug_development", women_work, 4),
     ("hug_industry", comparative_costs, 4), ("hug_industry", freight_costs, 4), ("hug_industry", multiplier_jobs, 3),
 ]}
+
+
+# =================================================================== lesson screens for what the concept tables leave out
+
+SCREENS = {
+    "hug_thinking": [
+        ("Where the data come from", "Some data are numbers (quantitative), and some are words and pictures (qualitative). For any source, ask who gathered it, how, and what it would miss.",
+         ["Census: a count of everyone in a country, often every ten years. People who are hard to reach are missed.",
+          "Geographic information system (GIS): lays one map layer over another, such as flood zones over roads.",
+          "Remote sensing: pictures and readings from satellites and aircraft. Satellite navigation, such as GPS, only tells you where you are.",
+          "Fieldwork: interviews, observation, letters. Best for what people think and why.",
+          "Scale of analysis: global, regional, national or local. The same data can show another pattern at another scale."]),
+        ("Flat maps, free choices", "A globe cannot be laid flat without stretching, so every projection distorts shape, area, distance or direction. Geographers also disagree about how far nature decides the way people live.",
+         ["Mercator: true directions, but lands near the poles look far too large. Gall–Peters: true areas, stretched shapes. Robinson: a compromise.",
+          "Reference map: where things are. Thematic map: one subject, such as income.",
+          "Environmental determinism: the environment decides. Possibilism: it sets limits, and people choose within them.",
+          "Sustainable use: no faster than nature can replace what is taken."]),
+    ],
+    "hug_population": [
+        ("Three densities, two transitions", "Pick the density that answers the question. And learn why death rates fall as well as when they do.",
+         ["Arithmetic density: people ÷ all land.", "Physiological density: people ÷ farmland. It shows pressure on the food supply.",
+          "Agricultural density: farmers ÷ farmland. A low figure often means that machines do the work.",
+          "Demographic transition: death rates fall first, birth rates later. In between, the population grows fast.",
+          "Epidemiological transition: infections give way to heart disease and cancer as the main causes of death."]),
+        ("Fewer births, longer lives", "Family size depends above all on the choices open to women. As births fall and lives lengthen, a population ages.",
+         ["More schooling, paid work, health care and contraception for women: fewer births.",
+          "Aging: fewer workers for each retired person, and more demand for pensions and care.",
+          "Malthus: people outgrow their food. Neo-Malthusians add water, soil and fuel. Boserup replied that pressure makes people farm more intensively.",
+          "Pyramids move: in ten years each ten-year bar climbs one step."]),
+    ],
+    "hug_migration": [
+        ("Ravenstein's patterns", "In the 1880s Ernst Ravenstein looked for patterns in census data. Many still hold, and some have changed.",
+         ["Most migrants move a short distance. Those who go far head for large centers of trade and industry.",
+          "People often move by steps, and each stream has a smaller counterstream.",
+          "In his data women moved more than men over short distances, and men more over long ones. With schooling and paid work, more women now go far.",
+          "Intervening opportunity: something good on the way that ends the trip early. Intervening obstacle: a barrier."]),
+        ("Who is moving, and by whose choice?", "Ask two things: was there a choice, and was a border crossed?",
+         ["Asylum seeker: has asked another country for protection and is waiting for an answer. Refugee: protection is recognized.",
+          "Internally displaced person: forced to flee, but still inside the country.",
+          "Transnational migrant: keeps up a life in two countries.",
+          "Effects at the origin: money comes in, but young workers are gone. At the destination: more workers, new customs."]),
+    ],
+    "hug_culture": [
+        ("Culture in a connected world", "Colonial rule and trade once carried culture by ship. Media and the internet now do it in seconds, which pulls cultures together and sometimes apart.",
+         ["Time-space convergence: distance takes less and less time to cross.", "Cultural convergence: habits become more alike, as when small languages give way to large ones.",
+          "Cultural divergence: a group uses its own ways, or new media, to stay distinct.", "Placemaking: shaping a public space so that people feel tied to it.",
+          "Multiculturalism: several cultures live side by side and keep their traditions. Assimilation: one is absorbed."]),
+    ],
+    "hug_language_religion": [
+        ("Where faiths and languages began", "Religions and language families have hearths. How each spread explains where it is found today.",
+         ["South Asia: Hinduism, Buddhism, Sikhism. Southwest Asia: Judaism, Christianity, Islam.",
+          "Universalizing (Christianity, Islam, Buddhism, Sikhism): open to all, spread by expansion and relocation.",
+          "Ethnic (Hinduism, Judaism): found near the hearth or where followers moved.",
+          "Indo-European is the family of English, Spanish, Russian, Persian and Hindi. Matching basic words are the evidence.",
+          "Toponyms record who settled a place, long after they have gone."]),
+    ],
+    "hug_political": [
+        ("Drawing the line", "Some labels describe a border's shape and others its history. Making a border takes four steps.",
+         ["Geometric: a straight line or an arc. Consequent: drawn to fit a cultural divide.",
+          "Define it in words, delimit it on a map, demarcate it with posts or walls, administer it.",
+          "At sea: full control to 12 nautical miles, rights to fish and oil to 200. Ships may still pass.",
+          "Coasts less than 400 miles apart: the median line, halfway between, is the usual answer.",
+          "After each census, voting districts are redrawn. Drawn to favor a party, that is gerrymandering."]),
+        ("Between nation and state", "Not every people has a state, and not every region is ruled in the same way.",
+         ["Multistate nation: one people, several states, as in Korea.", "Autonomous region: governs many of its own affairs but is not sovereign. Native American reservations are semiautonomous.",
+          "Self-determination: the idea that a people may choose its own government.", "Territoriality: the tie of a people to its land, and the effort to control it."]),
+    ],
+    "hug_governance": [
+        ("Coming apart, working together", "The same forces can be read at several scales. Ask who gains power, and who loses it.",
+         ["Devolution is more likely with physical barriers, a separate language, or a region much richer or poorer than the rest.",
+          "Ethnonationalism unites one group and can divide a state. A failed state no longer controls its land.",
+          "The internet helps separatists, democratic movements and governments alike.",
+          "States join organizations for trade, defense and shared problems such as pollution, and give up some freedom of action."]),
+    ],
+    "hug_agriculture": [
+        ("How farming spread and changed", "Farming began in several hearths and spread with people. Three revolutions changed how much it yields.",
+         ["Hearths: the Fertile Crescent (wheat), the Indus Valley, Southeast Asia, Central America (maize).",
+          "Columbian Exchange: maize, potatoes and cassava went east across the Atlantic; wheat, sugar, horses and cattle went west.",
+          "Second agricultural revolution: crop rotation, better tools, enclosure. More food, and workers free for factories.",
+          "Settlements: clustered, dispersed or linear. Surveys: long lots along a river, a grid (township and range), landmarks (metes and bounds)."]),
+        ("The cost of modern farming", "Large farms spread their costs over more output. The price of food leaves some costs out.",
+         ["Economies of scale: large farms replace small ones. A commodity chain links farm, factory and store.",
+          "One crop everywhere: cheap to grow, easy to lose to one pest or one fall in price.",
+          "Irrigation in a dry land without drains: salt builds up in the soil.",
+          "Food desert: low incomes and no fresh food nearby. Community-supported agriculture: members pay early and share the risk.",
+          "Women do much of the world's farm work, often with less land and credit than men."]),
+    ],
+    "hug_urban": [
+        ("Cities large, powerful and new", "Size is not power, and the edge of a city can work like a center.",
+         ["Megacity: over 10 million people. Metacity: over 20 million. Many are in the periphery and semiperiphery.",
+          "World city: a center of finance, business and media, whatever its size.",
+          "Edge city: offices and stores by a highway. Boomburb: a large, fast-growing city of suburbs. Exurb: scattered homes beyond the suburbs.",
+          "Latin American model: a spine of shops with rich homes along it, the poorest at the edge. Galactic model: clusters along a ring highway.",
+          "Bid rent: the use that can pay most for a place gets it."]),
+        ("City problems, city plans", "Most plans help some people and cost others. Look for both.",
+         ["Blockbusting: scaring owners into selling. Redlining: refusing loans to a neighborhood. Both left lasting gaps in wealth.",
+          "Squatter settlements grow where housing lags behind. Secure land tenure leads people to build better.",
+          "Infill, mixed use, transit-oriented development and growth boundaries fight sprawl. They can raise prices.",
+          "Inclusionary zoning keeps some homes affordable. Brownfields are old industrial sites to be cleaned and reused.",
+          "Census data show how many and how much. Interviews show what people think."]),
+    ],
+    "hug_development": [
+        ("What the numbers leave out", "Every measure of development hides something. The exam likes to ask what.",
+         ["GDP: output inside the country. GNI: income of its people and firms, wherever they earn it.",
+          "Per capita figures are averages. They do not show how income is shared.",
+          "Informal work is hard to count, so official income can be too low.",
+          "Fertility, infant deaths, literacy and access to health care show how people live."]),
+        ("Women, loans and limits", "Women's roles change as economies grow, but growth alone does not bring equality.",
+         ["More women work for pay, yet on average they earn less and hold fewer top jobs.",
+          "Microloans help women start businesses. A loan does not create customers.",
+          "The UN's Sustainable Development Goals (2015) join income, health, equality and the environment.",
+          "Critics of IMF loans say that the conditions limit a country's choices and hurt the poor."]),
+    ],
+    "hug_industry": [
+        ("From the first mills to containers", "Industry began in Britain, where coal, water power, workers and money came together. It spread to places with similar advantages.",
+         ["Farm changes fed the towns and freed workers. New classes of owners and workers took shape.",
+          "Factories needed raw materials and markets overseas, which helped to drive colonialism.",
+          "Break-of-bulk point: a port or rail yard where goods change from one carrier to another.",
+          "Containers cut the cost of loading, so factories can stand far from their markets.",
+          "Quinary sector: top decision makers in business, government and research."]),
+        ("Trade and the new economy", "Countries trade because each has what others lack or can make at a lower cost.",
+         ["Complementarity: one sells what the other needs. Tariff: a tax on imports, good for home producers, bad for buyers.",
+          "OPEC: oil exporters. Mercosur: a South American trade bloc. WTO: rules for world trade.",
+          "Export-processing zone: parts come in and goods go out without duty. Design stays in the core, sewing moves out.",
+          "Post-Fordism: small batches, outside suppliers, just-in-time delivery.",
+          "Multiplier effect: each new factory job brings others. A growth pole is a plan built on that."]),
+    ],
+}

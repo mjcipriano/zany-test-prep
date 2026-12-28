@@ -247,7 +247,8 @@ CONCEPT_CARDS["hug_governance"]["screens"].append({
         "European Union: 27 states that share a single market. Norway, Switzerland, Türkiye and the United Kingdom (which left in 2020) are outside it.",
         "NATO: a military alliance of 32 states in Europe and North America. Norway, Türkiye and the United Kingdom are in it; Austria, Ireland and Switzerland are not.",
         "ASEAN: the states of Southeast Asia, eleven since Timor-Leste joined in 2025.",
-        "African Union: all 55 states of Africa. Arctic Council: the eight states with land in the Arctic.",
+        "African Union: 55 members, all of Africa. One is the Sahrawi Republic, whose land, Western Sahara, Morocco claims.",
+        "Arctic Council: the eight states with land in the Arctic. United Nations: nearly every state in the world.",
     ]})
 
 FAMILIES = table_of(*TOPICS)

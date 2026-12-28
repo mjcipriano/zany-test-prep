@@ -23,11 +23,11 @@ CONCEPT_COURSES = [
      "51 ask you to define concepts and apply them to situations; the last 24 give you a study, a table or a graph. "
      "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("hug_gen", "aphug", "AP Human Geo", "AP Human Geography", "People, places & patterns", 20261216,
-     ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60, {"quotas": [{"tag": "data-question", "count": 18}]})],
-     "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes. The first 42 ask you to define "
-     "concepts, apply them to places and situations and read maps; the last 18 use tables and graphs. The real exam "
-     "also uses photographs and satellite images, and the College Board's sample questions have five choices, where these "
-     "have four. Free-response tasks are practiced separately, from the home screen.\n", {}),
+     ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60, {"sets": [{"tag": "by-topic", "count": 4, "size": 3}], "quotas": [{"tag": "data-question", "count": 12}]})],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 60 minutes, five choices each. The first 12 come "
+     "in four sets of three, each on a table, a graph or a short text. The next 36 ask you to define concepts, apply them to "
+     "places and situations and read maps, and the last 12 use tables and figures. The real exam also uses photographs and "
+     "satellite images. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
      ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"quotas": [{"tag": "data-question", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first 37 ask you to define "

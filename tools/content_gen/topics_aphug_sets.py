@@ -60,14 +60,14 @@ three("harlow-bus", "easy",
       (T, APP, "Which of Ortiz's sources is an example of remote sensing?",
        "The image that showed the new housing estate", "Remote sensing collects information about a place from a distance, by satellite or aircraft. The image of the east side was taken that way.",
        ("The count of households without a car", "That comes from a census, for which households are asked questions."), ("The answers of the people at the gate", "That is fieldwork: she went there and spoke with them."),
-       ("The list of clinics, schools and stores", "The text does not say that it was made from the air. It is a layer of the town's own map."), ("The number of streets wide enough for a bus", "That is a layer of the town's own map.")),
+       ("The list of clinics, schools and stores", "The text does not say that it was made from the air. It is a layer of the town's own map."), ("The town's own layer of streets wide enough for a bus", "That is a layer of the town's own map.")),
       (T, APP, "What did the geographic information system let Ortiz do with her three layers?",
        "See how several kinds of data fit together in the same places", "A geographic information system stores, combines and displays data tied to places. Laying one layer over another shows where need, streets and services meet.",
        ("Learn why people on the east side travel as they do", "She learned that by asking them."), ("Take new pictures of the town whenever she wanted", "Satellites and aircraft take pictures. The system stores and compares data."),
        ("Correct the mistakes in the census without leaving her desk", "She found the gap only with a newer image and a visit."), ("Count the households that had moved in since the census", "The layers were older than the estate. The gate told her that.")),
       (T, APP, "What does Ortiz's last remark show about geographic data?",
        "Data gathered in the field can bring older figures up to date", "The census was correct when it was taken, but the estate is newer. Her visit filled the gap.",
-       ("A census is of no use when a town plans a bus route", "She began with it, and it showed need in the older blocks."), ("Numbers are always more reliable than what people say", "Here the people at the gate were closer to the truth than the older count."),
+       ("A census is of no use when a town plans a bus route", "She began with it, and it showed need in the older blocks."), ("Numbers are always more reliable than what people at a gate say", "Here the people at the gate were closer to the truth than the older count."),
        ("Satellite images cannot show where people have built", "The image is what drew her to the new estate."), ("Interviews should replace maps in the work of planners", "She used both, and each supplied what the other lacked.")))
 
 three("three-scales", "hard",
@@ -104,7 +104,7 @@ three("two-views-valley", "medium",
 one("thematic-map", "easy", T, DEF, "Which of these is a thematic map?",
     "A map that shades each state by its share of farm workers", "A thematic map shows one subject, such as farm work, language or rainfall. A reference map shows where things are.",
     ("A page of a road atlas with highways, towns and rivers", "That is a reference map, made for finding places."), ("A map of a national park with its trails and campsites", "That is a reference map, made for finding the way."),
-    ("A wall map of a continent with its borders and capitals", "That is a reference map."), ("A street map of a city with its squares and museums", "That is a reference map."))
+    ("A wall map of a continent with its borders and capitals", "That is a reference map, which shows where countries and cities lie."), ("A street map of a city with its squares, its parks and its museums", "That is a reference map, made for finding places in the city."))
 
 one("clustered-shops", "easy", T, APP, "Of the 52 coffee shops in a city, 41 stand within six blocks of the university. Which term best describes the pattern?",
     "Clustered", "The shops are bunched in one part of the city. Geographers ask why: here, students are steady customers.",
@@ -153,10 +153,10 @@ three("school-and-births", "medium",
       (P, DATA, "Which relationship does the table show?",
        "Where more girls attend secondary school, women have fewer children", "From A to D the share of girls in school rises from 28% to 96% while births per woman fall from 5.4 to 1.5.",
        ("Where more infants die, women have fewer children", "Country A has the most infant deaths and the most births."), ("Where more girls attend school, more infants die", "Infant deaths fall from 61 to 3 as schooling rises."),
-       ("Where women have more children, more girls attend school", "It is the other way around: A has the most births and the least schooling."), ("Births per woman are about the same at every level of schooling", "They run from 5.4 down to 1.5.")),
+       ("Where women have more children, more of their girls attend secondary school", "It is the other way around: A has the most births and the least schooling."), ("Births per woman are about the same at every level of schooling", "They run from 5.4 down to 1.5.")),
       (P, APP, "Which is the best reason why births per woman tend to fall once fewer infants die?",
        "Parents no longer need extra births to be sure that some children live", "Where many infants die, parents have more children than they hope to raise. When survival becomes likely, they can choose a smaller family.",
-       ("Fewer women reach the age at which they can have children", "More girls survive, so more of them reach that age."), ("Governments stop counting births once infants survive", "Births are counted either way. The numbers in the table are lower because women have fewer children."),
+       ("Fewer women reach the age at which they can have children", "More girls survive, so more of them reach that age."), ("Governments stop counting births so carefully once most infants survive their first year", "Births are counted either way. The numbers in the table are lower because women have fewer children."),
        ("Healthy children leave home sooner, so houses stand empty", "That would not lead couples to have fewer children."), ("Families grow richer and can therefore afford more children", "Richer families can afford more, yet births fall as incomes rise.")),
       (P, APP, "Country A wants slower population growth. Which plan do the data of the other countries support most strongly?",
        "Build secondary schools for girls and clinics for mothers", "Countries B, C and D, with more schooling and healthier infants, have far fewer births per woman. Educated women tend to marry later and to have paid work and more say in family size.",
@@ -188,7 +188,7 @@ three("two-journeys", "medium",
       (M, APP, "Which kind of migration does Joaquín's story show?",
        "Step migration from the countryside to larger and larger cities", "He moved from a village to a town, then to a state capital and then to the national capital. Each move was a stage.",
        ("Chain migration in which relatives follow one another", "The text names no relative who went before him or came after him."), ("Transhumance between two homes in different seasons", "He did not move back and forth with herds or seasons."),
-       ("Forced migration caused by the loss of his family's land", "He left for a job, and the family still has its farm."), ("International migration through a series of countries", "All of his moves were inside one country.")),
+       ("Forced migration caused by the loss of his family's farm in the village", "He left for a job, and the family still has its farm."), ("International migration through a series of countries", "All of his moves were inside one country.")),
       (M, APP, "Which pair of effects on the village does the second story show?",
        "Money comes in, but there are fewer family hands for the farm", "The money that he sends home paid for the roof. With their son gone, the parents have to hire help for the harvest.",
        ("Money comes in, and more people arrive to work on the farms", "One neighbor is hired. The story does not say that anyone moved to the village."), ("Money goes out, because the parents must support their son", "He supports them. The money comes from him."),
@@ -207,7 +207,7 @@ one("human-factor", "easy", P, APP, "Which is a human factor, rather than a phys
 one("aquifer-town", "hard", P, APP, "A desert town of 40,000 draws all of its water from one aquifer, which refills enough to supply about 40,000 people. The town plans houses for 30,000 more. Which statement applies the idea of carrying capacity correctly?",
     "The town can grow without harm only if it uses less water or finds more", "Carrying capacity depends on how a resource is used as well as on how much there is. With more people at the same rate of use, the aquifer would run down.",
     ("The town can grow as planned, because 70,000 people is a small city", "Size alone decides nothing. The question is how many people the water can support."), ("The town cannot grow at all, because carrying capacity never changes", "New sources, recycling or lower use can raise it."),
-    ("The town can grow as planned, because the aquifer refills every year", "It refills enough for 40,000 at the present rate of use, not for 70,000."), ("The town must shrink, because it has reached its carrying capacity", "At 40,000 its use matches what the aquifer gains, so it can stay as it is."))
+    ("The town can grow as planned, because the aquifer fills up again in every year", "It refills enough for 40,000 at the present rate of use, not for 70,000."), ("The town must shrink, because it has reached its carrying capacity", "At 40,000 its use matches what the aquifer gains, so it can stay as it is."))
 
 one("boserup", "hard", P, APP, "The population of a hill district doubled in two generations. Over the same years its farmers built terraces, spread manure and began to harvest twice a year. Whose view does this support best?",
     "Boserup's view that growing numbers push people to farm more intensively", "Ester Boserup argued that population pressure drives people to find ways to grow more food on the same land.",
@@ -247,7 +247,7 @@ one("stopped-halfway", "medium", M, APP, "A family sets out for the capital, 600
 one("salt-fields-push", "easy", M, APP, "Which is an environmental push factor?",
     "Sea water creeps into the rice fields of a delta and ruins the harvest", "A push factor drives people away from home. Here the cause is a change in the environment.",
     ("A mild climate draws retired people to a town by the sea", "That is environmental, but it attracts people: a pull factor."), ("A new government jails people who speak against it", "That is a political push factor."),
-    ("A factory in the city pays three times what a farm worker earns", "That is an economic pull factor."), ("A family joins relatives who settled abroad ten years earlier", "That is a social pull factor."))
+    ("A factory in the city pays three times what a farm worker earns", "That is an economic pull factor."), ("A family joins an aunt and three cousins who settled abroad ten years earlier", "That is a social pull factor."))
 
 one("two-lives", "easy", M, APP, "Teresa lives and works in one country. In the country where she was born she votes, owns a shop with her brother and spends two months of every year. Which term fits her best?",
     "A transnational migrant", "Transnational migrants keep up homes, work or politics in two countries at once. Cheap travel and communication make this easier.",
@@ -270,7 +270,7 @@ three("six-religions", "medium",
       (L, APP, "Judaism is an ethnic religion, yet Jewish communities have lived on several continents for centuries. Which process best explains this?",
        "Relocation diffusion, as families moved or were driven out and kept their faith", "Ethnic religions seldom seek converts, so they spread mainly when their followers move. The scattering of a people in this way is called a diaspora.",
        ("Contagious diffusion, as neighbors took up the faith from one another", "Few outsiders joined. The faith traveled with families."), ("Hierarchical diffusion, as kings made it the faith of their empires", "That happened with some universalizing religions, not as the main path of this one."),
-       ("Stimulus diffusion, as other peoples changed it to suit their own customs", "The communities kept their own faith and law."), ("Expansion diffusion, as missionaries preached it on every continent", "Judaism does not generally send out missionaries.")),
+       ("Stimulus diffusion, as other peoples changed the faith to suit their own older customs", "The communities kept their own faith and law."), ("Expansion diffusion, as missionaries preached it on every continent", "Judaism does not generally send out missionaries.")),
       (L, APP, "Most Buddhists today live in East and Southeast Asia, not in the region where the religion began. What best explains this?",
        "Traders and monks carried it abroad, and it later declined at home", "Buddhism spread along trade routes to China, Japan and Southeast Asia. In the Indian subcontinent it lost ground in later centuries.",
        ("It began in China, and the table names the wrong hearth", "It began on the plain of the Ganges, in South Asia."), ("Its followers were not allowed to convert people of other nations", "It is a universalizing religion, open to all."),
@@ -289,7 +289,7 @@ three("counting-words", "hard",
       (L, APP, "Languages of the Indo-European family were spoken from Ireland to India long before modern empires. Which process best explains this?",
        "Speakers spread out from a hearth, and their speech changed in each new land", "Most scholars place the hearth on the grasslands north of the Black and Caspian seas. As groups moved apart, one language became many.",
        ("One government ruled the whole area and made its language the law", "No state ever ruled from Ireland to India."), ("Peoples with no contact happened to choose similar words", "Chance cannot explain matches in so many basic words."),
-       ("Merchants carried a trade language that everyone then adopted", "That would give a lingua franca, not a family with hundreds of languages."), ("Printed books spread a standard language from city to city", "The spread took place thousands of years before printing.")))
+       ("Merchants carried a trade language, which everyone from Ireland to India then adopted", "That would give a lingua franca, not a family with hundreds of languages."), ("Printed books spread a standard language from city to city", "The spread took place thousands of years before printing.")))
 
 three("quay-street", "medium",
       text("Quay Street", "Rope makers built Quay Street in the 1820s, and its houses are still long and narrow, because rope has to be laid out straight. In the 1920s families from the Greek islands moved in. They painted the doors blue and opened bakeries. Since the 1980s most new shopkeepers have come from Vietnam, and in the smell of the street bread now competes with broth.\n\n"
@@ -371,7 +371,7 @@ one("many-in-one", "medium", C, APP, "A city pays for the festivals of all its l
 one("xian-mosque", "hard", C, APP, "The Great Mosque of Xi'an, in China, has courtyards and curved roofs like those of Chinese temples, and a tower shaped like a pagoda. Inside, worshippers face Mecca. What does the building show about diffusion?",
     "A faith that spreads can take on the forms of the place that adopts it", "Islam reached China along trade routes. The belief stayed the same, but the building follows local style. The cultural landscape shows both.",
     ("A faith stays the same only where its buildings look the same", "The worship is that of other mosques, though the building is not."), ("Chinese builders invented the religion that is practiced in it", "Islam began in Southwest Asia. The building style is Chinese."),
-    ("Buildings show climate and materials but say nothing about belief", "This one shows both its place and its faith."), ("The people of Xi'an gave up their own culture when Islam arrived", "The Chinese style of the mosque shows the opposite."))
+    ("Buildings show climate and materials but say nothing about belief", "This one shows both its place and its faith."), ("The people of Xi'an gave up their own culture and arts when Islam arrived there", "The Chinese style of the mosque shows the opposite."))
 
 one("empire-tongues", "easy", L, APP, "Most people in Brazil speak Portuguese, most people in Mexico speak Spanish, and French is an official language of Senegal. What best explains this pattern?",
     "European colonial rule", "Each language is that of the country that once ruled there. Colonialism spread languages, religions and laws across oceans.",
@@ -399,7 +399,7 @@ three("three-lines", "medium",
       (S, APP, "Why would a geographer still study Border C?",
        "It left traces in the landscape, and perhaps in how people live", "A relic boundary no longer divides states, but its walls, roads and habits can last. Areas once divided often still differ in wealth, buildings or votes.",
        ("It still marks the limit of the sovereignty of two states", "Both sides have belonged to one state for ninety years."), ("It shows where the next war between the states will be fought", "There is only one state here now."),
-       ("It proves that the two sides always spoke different languages", "The text says nothing about language."), ("It is the only kind of border that can be seen on the ground", "Many borders in use have fences, posts or walls.")))
+       ("It proves that the two sides always spoke different languages", "The text says nothing about language."), ("It is the only kind of border that can still be seen on the ground today", "Many borders in use have fences, posts or walls.")))
 
 three("sund", "hard",
       text("The island of Sund", "Sund has its own flag, parliament and language, and its schools teach in Sundish. The kingdom to which it belongs controls its army and its foreign policy and pays a third of its budget.\n\n"
@@ -415,7 +415,7 @@ three("sund", "hard",
       (G, APP, "Which statement best describes the effect of the video channel and of the kingdom's offer?",
        "The channel helps the movement grow, and the offer tries to weaken it", "Cheap communication lets a small party reach people without the state's own media. By sharing more power and money, a state hopes to take away the reasons for leaving.",
        ("Both strengthen the unity of the kingdom, since both reach voters", "The channel calls for independence, which is a centrifugal force."), ("The channel weakens the movement, and the offer grants independence", "The channel spreads its message, and the offer leaves Sund in the kingdom."),
-       ("Both are steps by which the kingdom takes back control of the island", "The offer gives the island more income of its own, not less."), ("The channel is a form of gerrymandering, and the offer is a tariff", "No districts are drawn and no import is taxed.")))
+       ("Both are steps by which the kingdom takes back control of the island", "The offer gives the island more income of its own, not less."), ("The channel is a form of gerrymandering, and the offer is a tariff on the island's fish", "No districts are drawn and no import is taxed.")))
 
 three("veldia", "hard",
       table("The five regions of Veldia, an invented state: share of the people, share of the country's output, and main language", ["Region", "People", "Output", "Language"], [["Nor", "16%", "27%", "Its own"], ["Este", "22%", "20%", "Veldian"], ["Sur", "30%", "18%", "Veldian"], ["Oeste", "8%", "8%", "Veldian"], ["Centro", "24%", "27%", "Veldian"]]),
@@ -446,7 +446,7 @@ three("river-tamm", "medium",
       (S, APP, "What does this case suggest about rivers as boundaries?",
        "They are easy to see but can shift, so agreements should allow for that", "Rivers make clear lines on a map and in the landscape. Because they move, many treaties say what happens when the channel changes.",
        ("They are the only boundaries that peoples accept without a treaty", "This one needed a treaty and still led to a quarrel."), ("They always separate peoples who speak different languages", "Rivers often join people, who trade across them and settle on both banks."),
-       ("They should never be used, because water cannot be marked on a map", "The line was drawn on a map without trouble."), ("They are geometric, since the middle of a river can be measured", "A geometric boundary is a straight line or an arc.")))
+       ("They should never be used, because water cannot be marked on a map", "The line was drawn on a map without trouble."), ("They are geometric, since the middle of a river can be measured with great precision", "A geometric boundary is a straight line or an arc.")))
 
 one("two-koreas", "easy", S, APP, "North Koreans and South Koreans share a language and most of a history, but they live in two states. Which term fits the Korean people best?",
     "A multistate nation", "A nation whose people form the main population of more than one state is a multistate nation. A multinational state is the reverse: one state with several nations.",
@@ -463,15 +463,15 @@ one("herders-marks", "medium", G, APP, "Herding families carve the same sign on 
     ("Neocolonialism", "That is the influence of a powerful state over the economy of a poorer one."), ("Devolution", "That is the transfer of power from a central government to regions."),
     ("Supranationalism", "That is cooperation between states that share some of their powers."), ("Ethnic cleansing", "That is the removal of a whole people from a territory."))
 
-one("berlin-map", "hard", S, APP, "At the Berlin Conference of 1884 and 1885 European states and the United States agreed on rules for claiming land in Africa. No African government took part. Which result can still be seen in Africa?",
+one("berlin-map", "hard", S, APP, "At the Berlin Conference of 1884 and 1885 the states of Europe and the United States met to agree on rules for claiming land in Africa. No African ruler was invited. Which result can still be seen in Africa?",
     "Borders that split some peoples and join others with little in common", "Outsiders set the rules and divided the land among themselves. The states that became independent in the twentieth century mostly kept those superimposed borders.",
     ("Borders that follow the lines between languages almost exactly", "The people who drew them paid little attention to languages."), ("A single government that rules most of the continent", "The continent was divided among several powers and is now home to more than fifty states."),
-    ("Borders that were drawn before anyone had settled in the region", "People had lived there for thousands of years."), ("A lack of any borders between the former colonies", "The colonial borders became state borders."))
+    ("Borders that were drawn long before anyone had settled in the regions they cross", "People had lived there for thousands of years."), ("A lack of any borders between the former colonies", "The colonial borders became state borders."))
 
 one("korean-dmz", "medium", S, APP, "The border zone between North and South Korea is about four kilometers wide. It was set up in 1953, when the fighting in the Korean War stopped. What does it show about boundaries?",
     "Some are created by a military agreement, not by a cultural divide", "The people on both sides are Korean. The line lies near the place where two armies stopped, and the zone keeps them apart.",
     ("Most follow the line between two peoples with different languages", "Both sides speak Korean."), ("They lose their function once the fighting has stopped", "This one has been guarded ever since."),
-    ("They are always agreed on before people settle in a region", "People had lived there for thousands of years."), ("They mark the end of a state's exclusive economic zone", "That zone is in the sea."))
+    ("They are always agreed on by both sides before people settle in a region", "People had lived there for thousands of years."), ("They mark the end of a state's exclusive economic zone", "That zone is in the sea."))
 
 one("two-new-seats", "medium", S, APP, "After a census a growing U.S. state gains two seats in the House of Representatives. What must the state do before the next election?",
     "Redraw its districts so that each has about the same number of people", "This is redistricting. It follows every ten-year census. When lines are drawn to favor one party, it becomes gerrymandering.",
@@ -495,7 +495,7 @@ one("smoke-and-trade", "medium", G, APP, "Why might several neighboring states c
 
 one("un-order", "hard", G, APP, "A state is a member of the United Nations. When the Security Council bans the sale of weapons to one of the state's trading partners, the state has to stop its sales. What does the case show?",
     "Membership in a supranational organization can limit a state's sovereignty", "By joining, the state agreed to follow such decisions. It kept its government and its borders but gave up part of its freedom to act.",
-    ("Membership in the United Nations ends a state's sovereignty", "The state still governs itself. Only some of its choices are limited."), ("The Security Council governs the state as if it were a colony", "The council made one decision about weapons. It does not rule the state."),
+    ("Membership in the United Nations ends a state's sovereignty", "The state still governs itself. Only some of its choices are limited."), ("The Security Council now governs the state's trade and army as if it were a colony", "The council made one decision about weapons. It does not rule the state."),
     ("The state has become a federal state within a larger country", "The United Nations is an organization of states, not a country."), ("Trade between states is a centrifugal force within each of them", "The case is about outside limits, not about divisions inside a state."))
 
 one("no-longer-governs", "easy", G, APP, "A government can no longer collect taxes, run courts or control most of its territory, where armed groups now make the rules. Which term describes the country?",
@@ -515,10 +515,10 @@ three("crop-hearths", "medium",
       (A, DATA, "Which crops in the table crossed the Atlantic from the Americas to the Old World in the Columbian Exchange?",
        "Maize, potatoes and cassava", "Their hearths are in Mexico and South America, and they became important in Africa and Europe. Wheat and sugarcane went the other way.",
        ("Wheat and sugarcane", "They came from the Old World to the Americas."), ("Wheat, maize and potatoes", "Wheat has its hearth in Southwest Asia."),
-       ("Potatoes, cassava and sugarcane", "Sugarcane came from Asia and the Pacific."), ("Maize and sugarcane", "Sugarcane came from Asia and the Pacific.")),
+       ("Potatoes, cassava and sugarcane", "Sugarcane came from Asia and the Pacific."), ("Maize and sugarcane", "Maize did, but sugarcane went from the Old World to the Americas.")),
       (A, APP, "In the two centuries after 1700 the population of Europe grew quickly. How did the potato contribute?",
        "It fed more people from each field than the grain that many had relied on", "Potatoes give much food energy from little land and grow in poor, cool soils. Better and steadier food supplies helped numbers to grow.",
-       ("It could be sold in the Americas, which paid for European factories", "It came from the Americas. Europe did not need to sell it there."), ("It allowed farmers to leave the soil unplanted for several years", "It was planted on land that would otherwise have lain idle."),
+       ("It could be sold at a high price in the Americas, which paid for European factories", "It came from the Americas. Europe did not need to sell it there."), ("It allowed farmers to leave the soil unplanted for several years", "It was planted on land that would otherwise have lain idle."),
        ("It replaced meat, so that all pastures could be turned into cities", "It was food for ordinary people, not a reason to build on pastures."), ("It drew people to Europe from the Andes, where it was first grown", "The crop moved. The people of the Andes did not follow it.")),
       (A, APP, "Cassava is a staple food in much of tropical Africa, but it did not become one in northern Europe. What is the best explanation?",
        "It needs a warm climate, so the physical environment limits where it spreads", "Crops travel with people, but they take root only where the climate suits them. Cassava is a plant of the tropics and does not survive hard frost.",
@@ -526,7 +526,7 @@ three("crop-hearths", "medium",
        ("African farmers kept the plant secret from traders of other countries", "It came to Africa from South America on European ships."), ("It yields far less food than wheat wherever the two are grown", "In the tropics it often does better than wheat, and it stands drought well.")))
 
 three("ashcombe", "medium",
-      table("Ashcombe, an invented English parish, in two years", ["", "1740", "1840"], [["Farm workers per 100 hectares", 18, 10], ["Wheat harvest (tons per hectare)", 1.1, 1.9], ["Children who died before age five (%)", 31, 24], ["People who left for the towns", 6, 212]]),
+      table("Ashcombe, an invented English parish: workers and wheat per hectare of farmland, and people who left for the towns in the ten years before", ["", "1740", "1840"], [["Workers per 100 ha", 18, 10], ["Wheat (tons per ha)", 1.1, 1.9], ["Left for the towns", 6, 212]]),
       (A, DATA, "What happened to the wheat grown by each farm worker, if the area of wheat stayed the same?",
        "It roughly tripled, since fewer workers grew more on the same land", "The harvest rose from 1.1 to 1.9 tons per hectare, and the workers fell from 18 to 10. Output per worker went up by 1.9/1.1 × 18/10, or about 3 times.",
        ("It fell, since there were fewer workers to bring in the harvest", "The harvest grew although there were fewer workers."), ("It stayed the same, since both numbers changed by about half", "One went up and the other went down, so the effects add to each other."),
@@ -534,14 +534,14 @@ three("ashcombe", "medium",
       (A, APP, "Which changes of the second agricultural revolution best explain the first two rows?",
        "Clover and turnips in place of fallow, better plows and enclosed fields", "Rotation with fodder crops kept the soil fertile, better tools saved labor, and enclosure let owners work the land in larger blocks.",
        ("Genetically modified seeds, tractors and chemical pesticides", "Those belong to the twentieth century."), ("The first planting of wild grasses and the taming of sheep and goats", "Those belong to the first agricultural revolution, some ten thousand years ago."),
-       ("High-yield rice, pumps and loans from international banks", "Those belong to the Green Revolution."), ("The burning of forest plots, which were left after a few harvests", "That is shifting cultivation.")),
+       ("High-yield rice, pumps and loans from international banks", "Those belong to the Green Revolution."), ("The burning of forest plots, which were left to grow back after a few harvests", "That is shifting cultivation.")),
       (A, APP, "How did changes like those in Ashcombe help the Industrial Revolution?",
        "They fed more people and freed workers for the new factories", "More food from fewer hands meant that towns could be fed and that people without farm work moved to them. The last row shows the movement.",
        ("They raised the price of food, so that only factory owners could eat", "Larger harvests tend to lower the price of food."), ("They drew workers out of the towns and back to the land", "The last row shows the opposite."),
        ("They ended farming in England, so the land could be used for mills", "Farming went on and produced more than before."), ("They made each farm need more hands, which kept wages low", "Farms needed fewer hands.")))
 
 three("two-farms-rice", "hard",
-      table("Two farms in one district before and after new rice seeds arrived", ["", "Large farm", "Small farm"], [["Harvest before (t/ha)", 2.0, 2.0], ["Harvest after (t/ha)", 4.8, 3.0], ["Money for fertilizer", "Savings", "Loan"], ["Water", "Own pump", "Canal turn"]]),
+      table("Two farms in one district before and after new rice seeds arrived: harvest, how each pays for fertilizer, and where its water comes from", ["", "Large farm", "Small farm"], [["Tons/ha before", 2.0, 2.0], ["Tons/ha after", 4.8, 3.0], ["Pays with", "Savings", "A loan"], ["Water from", "Own pump", "Canal"]]),
       (A, DATA, "Which statement about the new seeds does the table support?",
        "Both farms harvest more, but the gap between them has grown", "The large farm went from 2.0 to 4.8 tons per hectare and the small one from 2.0 to 3.0. They were equal before.",
        ("Only the large farm gained, and the small farm harvests less than before", "The small farm went up from 2.0 to 3.0."), ("Both farms gained the same amount, since they used the same seeds", "One gained 2.8 tons per hectare and the other 1.0."),
@@ -553,7 +553,7 @@ three("two-farms-rice", "hard",
       (A, APP, "Thirty years later the wells of the district are deeper and fish have vanished from the canal. Which judgment of the Green Revolution fits all of this evidence best?",
        "It raised the food supply but at a cost to equality and the environment", "Harvests rose, the gap between farms widened, and pumping and chemicals harmed the water. A fair judgment names all three.",
        ("It failed, since farmers would have harvested more with the old seeds", "Both farms harvest more than before."), ("It succeeded in full, since more food makes up for every other effect", "That leaves out the falling wells, the fish and the small farm's debt."),
-       ("It had no lasting effect, since the district still grows the same crop", "Harvests, incomes and the water all changed."), ("It harmed the environment, but it did nothing for the food supply", "The table shows larger harvests.")))
+       ("It had no lasting effect, since the district still grows the same crop as before", "Harvests, incomes and the water all changed."), ("It harmed the environment, but it did nothing for the food supply", "The table shows larger harvests.")))
 
 three("price-of-coffee", "medium",
       table("Where the money goes: a $12 bag of coffee sold in a rich country (invented figures)", ["Step", "Where", "Share"], [["Growing", "Periphery", "$1.20"], ["Exporting", "Periphery", "$0.90"], ["Shipping", "At sea", "$0.60"], ["Roasting, brand", "Core", "$4.80"], ["Store", "Core", "$4.50"]]),
@@ -580,10 +580,10 @@ three("salt-crust", "hard",
       (A, APP, "What does the engineer mean by “half a system”?",
        "The project brought water in but built nothing to carry salty water away", "Good irrigation needs drainage as well. The project saved money at the start, and the farmers are paying for it now.",
        ("The project watered only half of the plain and left the rest dry", "The trouble is not land without water. It is watered land that has turned salty."), ("The canals were dug by half as many workers as the plan called for", "The text does not speak of workers."),
-       ("The farmers paid only half of what the water had cost the state", "She is speaking of what was not built, not of the price of water."), ("The river carries only half as much water as it did forty years ago", "The text says nothing of that.")),
+       ("The farmers paid only half of what the canals and the water had cost the state", "She is speaking of what was not built, not of the price of water."), ("The river carries only half as much water as it did forty years ago", "The text says nothing of that.")),
       (A, APP, "Which lesson about sustainability does the case teach best?",
        "A practice that raises harvests at first may lower them in the long run", "The first ten years looked like a success. The damage took longer to show, and it is costly to repair.",
-       ("Irrigation should never be used in a dry climate", "With drainage it can work for a long time. The fault was in how it was done."), ("Cotton is the only crop that can harm the soil of a dry plain", "Any crop watered in this way would leave salt behind."),
+       ("Irrigation should never be used in a dry climate", "With drainage it can work for a long time. The fault was in how it was done."), ("Cotton is the only crop that can harm the soil of a dry plain in the long run", "Any crop watered in this way would leave salt behind."),
        ("New technology always repairs the damage done by old technology", "The drains may never be built, because they cost so much."), ("Farmers at the upper end of a canal should pay for those below", "The text does not say who should pay.")))
 
 three("thursday-box", "medium",
@@ -606,7 +606,7 @@ three("who-owns-land", "hard",
       table("Women in the farming of three countries (%)", ["", "Workers", "Owners", "Loans"], [["Country A", 61, 14, 9], ["Country B", 43, 21, 17], ["Country C", 24, 26, 25]]),
       (A, DATA, "The columns give women's share of farm workers, of landowners and of farm loans. In which way does Country A differ most from Country C?",
        "Women do most of the farm work there but own little of the land", "In Country A women are 61% of the workers, 14% of the owners and get 9% of the loans. In Country C the three figures are close to one another.",
-       ("Women own more of the land there but do less of the farm work", "Women own 14% in Country A and 26% in Country C."), ("Women get as many of the loans there as men do", "They get 9%."),
+       ("Women own more of the land there but do less of the farm work", "Women own 14% in Country A and 26% in Country C."), ("Women get as many of the loans there as men do", "They get only 9% of the loans."),
        ("More women work on farms there because more of them own land", "They own less land than in the other two countries."), ("Fewer women live in the countryside there than in the other two", "The table does not say where people live.")),
       (A, APP, "Country A grows mostly food for the family, and Country C mostly wheat for sale on large farms with machines. What does this suggest?",
        "Women's part in farm work depends on the kind of farming", "Where families grow their own food by hand, women often do much of the planting, weeding and processing. On large mechanized farms few people of either sex are needed, and men hold most of the paid jobs.",
@@ -624,7 +624,7 @@ one("olive-climate", "easy", A, APP, "A coast has hot, dry summers and mild, wet
 
 one("first-farmers", "easy", A, DEF, "Which region was an early hearth of farming, where wheat and barley were among the first crops?",
     "The Fertile Crescent of Southwest Asia", "People there began to grow wheat and barley and to keep sheep and goats some ten thousand years ago. Farming also began on its own in several other parts of the world.",
-    ("The Great Plains of North America", "Wheat came there from the Old World after 1492."), ("The Pampas of South America", "Wheat and cattle came there from Europe."),
+    ("The Great Plains of North America", "Wheat came there from the Old World after 1492."), ("The Pampas, the grasslands of South America", "Wheat and cattle came there from Europe."),
     ("The coast of Australia", "Wheat came there with British settlers."), ("The plains of Northern Europe", "Farming spread there from Southwest Asia."))
 
 one("horses-plains", "medium", A, APP, "By the 1700s many peoples of the North American plains hunted buffalo on horseback. In 1491 there had been no horses in the Americas. Which concept explains the change?",
@@ -644,13 +644,13 @@ one("greenhouse-rent", "hard", A, APP, "Just outside a city, growers heat greenh
 
 one("far-vineyard", "hard", A, APP, "A valley famous for its wine lies 900 kilometers from the nearest large city, between ranches and forests. Why does it not fit von Thünen's rings?",
     "Its soil, climate and name let it sell at a price that covers the distance", "Von Thünen assumed the same land everywhere and let the cost of transport decide. Regions of specialty farming depend on special conditions and a reputation, so they can be far from the market.",
-    ("Wine is too cheap for its makers to pay the rent near a city", "The wine is famous and sells at a high price."), ("Wine spoils faster than milk and has to be made far from people", "Wine keeps well. Milk is the one that spoils."),
+    ("Wine is so cheap that its makers cannot pay for good land near a large city", "The wine is famous and sells at a high price."), ("Wine spoils faster than milk and has to be made far from people", "Wine keeps well. Milk is the one that spoils."),
     ("The model says that vineyards belong in the ring farthest out", "The model puts ranching farthest out and does not deal with vineyards."), ("The model applies only to countries that have no large cities", "It is built around a city."))
 
 one("closed-canal", "medium", A, APP, "Drought lowers the water in a canal, and half as many grain ships can pass. Within a month bread costs more in a country on another continent. What does this show?",
     "Food is part of a global supply chain that depends on infrastructure", "Many countries eat what others grow. A canal, a port or a trade rule far away can change what people pay for food.",
     ("Each country now grows the food that its own people eat", "Then the canal would not matter."), ("The price of food depends on the cost of farmland alone", "Here the farmland did not change. The transport did."),
-    ("Countries that import grain are in the core of the world economy", "Countries of every kind import grain."), ("Droughts affect only the country in which they happen", "Here the effect crossed an ocean."))
+    ("Countries that import grain are in the core of the world economy", "Countries of every kind import grain."), ("Droughts affect only the farmers and the prices of the country in which they happen", "Here the effect crossed an ocean."))
 
 one("shorter-fallow", "hard", A, APP, "In a forest district families used to farm a plot for three years and then leave it for twenty. The population has grown, and plots now rest for only six years. What is most likely to happen?",
     "Harvests shrink, because the soil has too little time to recover", "Shifting cultivation works while there are few people and much land. When plots are used again too soon, the soil loses its fertility and the forest does not come back.",
@@ -665,7 +665,7 @@ one("terraces", "medium", A, APP, "Farmers in a steep, rainy land have cut its h
 one("gm-debate", "hard", A, APP, "One farmer plants maize whose genes were changed so that insects do not eat it. Her neighbor plants a dozen older kinds. Which argument could a critic of the first farmer fairly make?",
     "If most farms plant one kind, a new pest could threaten the whole crop", "Critics worry about the loss of variety and about dependence on seed companies. Supporters point to larger harvests and less insecticide. Both kinds of claim can be tested with evidence.",
     ("Such crops always give smaller harvests than the older kinds", "Studies have found larger harvests on average, not smaller ones."), ("Such crops need more insecticide, since insects prefer them", "This maize was made to resist insects, so it needs less."),
-    ("Such crops can be grown only by hand and on very small plots", "They are grown on large farms with machines."), ("Such crops were first grown during the first agricultural revolution", "Changing genes in a laboratory began in the twentieth century."))
+    ("Such crops can be grown only by hand and on very small plots", "They are grown on large farms with machines."), ("Such crops were first grown in the Fertile Crescent during the first agricultural revolution", "Changing genes in a laboratory began in the twentieth century."))
 
 one("shrimp-ponds", "medium", A, APP, "A coastal village cuts down its mangrove swamp and digs ponds in which it raises shrimp for export. Which statement describes both sides of this change?",
     "It earns more money, but it loses the trees that shelter fish and break storms", "Aquaculture can supply food and income where wild fish are becoming scarce. It can also pollute water and destroy habitats, so its costs have to be counted too.",
@@ -688,16 +688,16 @@ three("four-cities", "medium",
       table("Four cities: people (millions), head offices of large international firms, and flights abroad each day", ["City", "People", "Offices", "Flights"], [["Port Ada", 21, 12, 90], ["Linden", 9, 188, 640], ["Maro", 14, 25, 160], ["Kesk", 2, 31, 210]]),
       (U, DATA, "Which city stands highest in the world urban hierarchy?",
        "Linden, because the most decisions and connections come together there", "World cities are ranked by their part in finance, business and communication, not by their size. Linden has fewer people than Port Ada but fifteen times as many head offices.",
-       ("Port Ada, because more people live there than in the other three", "Size makes it a metacity. It does not make it a center of the world economy."), ("Maro, because it is second in population and third in flights", "It is well behind Linden in offices and in flights."),
-       ("Kesk, because it has the most offices for its size", "For its size it is well connected, but in all it has far fewer offices than Linden."), ("None of them, because no city leads in all three columns", "Offices and flights measure what makes a world city, and Linden leads in both.")),
+       ("Port Ada, because more people live there than in the other three", "Size makes it a metacity, not a center of the world economy."), ("Maro, because it is second in population and third in flights", "It is well behind Linden in offices and in flights."),
+       ("Kesk, because it has the most offices and flights for the number of its people", "For its size it is well connected, but in all it has far fewer offices than Linden."), ("None of them, because no city leads in all three columns", "Offices and flights measure what makes a world city, and Linden leads in both.")),
       (U, APP, "What does Port Ada's row show?",
        "A city can be very large and still have little power over the world economy", "Port Ada has more than 20 million people, few head offices and few flights. Many of today's largest cities are in countries of the periphery and semiperiphery.",
-       ("A city cannot have more than 20 million people without many head offices", "Port Ada has 21 million people and only 12 offices."), ("A city's flights abroad rise and fall with the number of its people", "Kesk has 2 million people and more than twice as many flights."),
+       ("A city cannot have more than 20 million people without many head offices", "Port Ada has 21 million people and only 12 offices."), ("A city's flights abroad and its head offices rise and fall with the number of its people", "Kesk has 2 million people and more than twice as many flights."),
        ("A city with few head offices must be losing population", "The table does not say how the population is changing."), ("A city's population is the best measure of its place in the hierarchy", "The table shows why it is a poor measure.")),
       (U, APP, "A failure of the computer network closes the banks of Linden for three days. Which effect best shows how cities are linked?",
        "Companies on three continents cannot pay their suppliers", "World cities pass on the money and information that others need. A break in one of them spreads through the whole network.",
-       ("Shops in Linden sell less, because people have no cash", "That is an effect inside the city. It does not show links with other cities."), ("People in Linden read about the failure in the local newspaper", "That stays inside the city."),
-       ("The population of Port Ada stops growing for three days", "Nothing links the two."), ("The mayor of Linden asks the city's engineers for a report", "That stays inside the city.")))
+       ("Shops in Linden sell less, because people have no cash", "That is an effect inside the city. It does not show links with other cities."), ("People in Linden read about the failure in the local newspaper", "That is local news. It does not show what other cities need from Linden."),
+       ("The population of Port Ada stops growing for three days", "Nothing links the two."), ("The mayor of Linden asks the city's engineers for a report", "That is a matter for the city itself.")))
 
 _LAND = F.stimulus(F.graph("What different users would pay for land in one city", "Kilometers from the center", "Rent", (0, 12, 2), (0, 100, 20),
                            lines=[F.line("Stores and offices", [(0, 100), (5, 0)]), F.line("Apartments", [(0, 60), (10, 0)], style="dashed"), F.line("Houses with yards", [(0, 30), (12, 6)], style="dotted")], legend=True))
@@ -709,7 +709,7 @@ three("urban-bid-rent", "hard", _LAND,
        ("All three in equal shares, because all can pay something there", "The highest bid takes the land."), ("None of them, because the land there is worth nothing", "All three lines are above zero there.")),
       (U, APP, "Why is the line for stores and offices the steepest?",
        "They lose customers and contacts quickly as they move away from the center", "Stores and offices live from being easy to reach for as many people as possible. Every kilometer away costs them more than it costs a family.",
-       ("They need more land than the other users, so they must move outward", "They use land intensively, often in tall buildings."), ("They are not allowed to build beyond the first five kilometers", "The graph shows what they would pay, not what the law allows."),
+       ("They need more land for each customer than the other users, so they must move outward", "They use land intensively, often in tall buildings."), ("They are not allowed to build beyond the first five kilometers", "The graph shows what they would pay, not what the law allows."),
        ("They pay higher taxes at the center than they do at the edge", "The line shows rent, which they pay because the center is worth more to them."), ("They can move to any place at no cost, unlike families in apartments", "If place did not matter to them, their line would be flat.")),
       (U, APP, "A highway ring opens ten kilometers from the center, and a mall is built at an interchange. How would the real pattern of rents differ from the graph?",
        "Rents would rise again around the interchange", "Bid-rent curves assume that the center is the easiest place to reach. A highway makes some places at the edge just as easy to reach, so a second peak forms there.",
@@ -720,7 +720,7 @@ three("growth-line", "hard",
       table("Two cities over twenty years; Elder drew an urban growth boundary, Sparrow did not (change in %)", ["", "Elder", "Sparrow"], [["Population", 30, 31], ["Built-up area", 9, 52], ["Farmland nearby", -2, -23], ["House prices", 96, 47]]),
       (U, DATA, "What does the comparison suggest that the boundary did?",
        "It held the city's growth inside a smaller area", "Both cities gained about 30% more people, but Elder's built-up area grew by 9% and Sparrow's by 52%.",
-       ("It kept people from moving to Elder", "Elder grew as fast as Sparrow."), ("It made Elder spread out faster than Sparrow", "Elder's built-up area grew far less."),
+       ("It kept people from moving to Elder", "Elder grew as fast as Sparrow."), ("It made Elder spread over farmland faster than Sparrow", "Elder's built-up area grew far less."),
        ("It lowered the price of a house in Elder", "Prices there rose by 96%."), ("It turned farmland around Elder into parks", "The table shows only that little farmland was lost.")),
       (U, APP, "Which criticism of the boundary does the table support?",
        "Families with low incomes may be priced out of Elder", "With less land to build on, prices rose twice as fast as in Sparrow. Other causes are possible, but this is the drawback that critics point to.",
@@ -729,10 +729,10 @@ three("growth-line", "hard",
       (U, APP, "Elder wants to keep its boundary and make housing more affordable. Which policy fits both aims best?",
        "Allow more homes per hectare inside the line, some at limited rents", "More homes on the same land raise the supply without sprawl, and a share of cheaper homes helps families with low incomes.",
        ("Move the boundary outward whenever a builder asks for it", "That would give up the first aim."), ("Forbid apartment buildings so that every family has a yard", "Fewer homes inside the line would push prices up."),
-       ("Close the bus lines so that fewer people move to the city", "That would hurt those who have no car and add no homes."), ("Buy farmland beyond the line and build a new suburb on it", "That would be the sprawl that the boundary is meant to prevent.")))
+       ("Close the bus lines so that fewer people move to the city", "That would hurt those who have no car and add no homes."), ("Buy cheap farmland beyond the line and build a new suburb of single houses on it", "That would be the sprawl that the boundary is meant to prevent.")))
 
 three("pipes-and-buses", "medium",
-      table("Four districts of one city", ["District", "Income", "Bus every", "Piped water"], [["Hillcrest", "$61,000", "6 min", "100%"], ["Old Town", "$38,000", "8 min", "99%"], ["Lakeside", "$22,000", "35 min", "81%"], ["Tanneries", "$9,000", "None", "34%"]]),
+      table("Four districts of one city: income per household, minutes between buses, and homes with piped water", ["District", "Income", "Buses", "Water"], [["Hillcrest", "$61,000", "6", "100%"], ["Old Town", "$38,000", "8", "99%"], ["Lakeside", "$22,000", "35", "81%"], ["Tanneries", "$9,000", "None", "34%"]]),
       (U, DATA, "Which pattern does the table show?",
        "The poorer the district, the worse its public services", "From Hillcrest to Tanneries income falls, buses become rarer and fewer homes have piped water.",
        ("The poorest district has the best public transport, since few own cars", "Tanneries has no bus at all."), ("Services are the same in all districts, since one city provides them", "Piped water runs from 100% down to 34%."),
@@ -755,12 +755,12 @@ three("elm-street", "hard",
        ("Urban renewal", "That is the clearing and rebuilding of a district by the city."), ("Infill development", "That is building on empty lots inside the city.")),
       (U, APP, "What does the clerk's map stand for in this story?",
        "Redlining, which cut whole neighborhoods off from ordinary loans", "Lenders marked districts as risky, often because of who lived there. A family could be turned down for its address, whatever it earned.",
-       ("Zoning, which kept factories away from houses", "Zoning sets how land may be used. The map decided who could borrow."), ("Gerrymandering, which moved voters into other districts", "The map is a bank's, not a map of electoral districts."),
+       ("Zoning, which kept factories, warehouses and stores away from streets of houses", "Zoning sets how land may be used. The map decided who could borrow."), ("Gerrymandering, which moved voters into other districts", "The map is a bank's, not a map of electoral districts."),
        ("A township survey, which divided the land into squares", "The red line marked risk in the eyes of lenders, not property."), ("A growth boundary, which stopped building beyond the line", "The street was already built up.")),
       (U, APP, "Which long-term effect of these two practices is most likely?",
        "Black families built up less wealth, and the city stayed segregated", "A house is the main form of savings for many families. High prices, risky contracts and denied loans kept those savings from growing, and white owners had moved away.",
        ("White families who sold early made large profits on Elm Street", "They sold at low prices. The agent made the profit."), ("Neighborhoods became more mixed, since every group could buy", "White owners left as Black families arrived."),
-       ("Banks lost money, because Black families did not repay their loans", "The banks did not lend to them."), ("House prices across the country fell to the level of 1958", "Nothing suggests an effect of that kind.")))
+       ("Banks lost money, because Black families had borrowed and could not repay their loans", "The banks did not lend to them."), ("House prices across the country fell to the level of 1958", "Nothing suggests an effect of that kind.")))
 
 three("hill-settlement", "medium",
       text("Above the ravine", "Rosa Quispe's first house on the hill was made of cardboard and straw mats. That was in the week when four hundred families moved onto the empty land above the ravine, in a city that had grown by a million people in ten years. Today her house is brick, with a shop in the front room. Water still comes by truck.\n\n"
@@ -801,7 +801,7 @@ one("boomburb", "hard", U, CMP, "Mesa Vista has 260,000 people and has grown by 
 one("heart-surgeon", "medium", U, APP, "Every small town in a region has a bakery. Only one city has a heart surgeon. Which idea from central place theory explains this?",
     "A heart surgeon needs far more people nearby to have enough patients", "The number of customers that a service needs is its threshold. Bread has a low threshold, so bakeries are everywhere. Services with a high threshold are found only in large places.",
     ("People will travel farther for bread than for an operation", "It is the other way around. The distance people will travel is called the range."), ("Heart surgeons need cheap land, which is found only in cities", "Land costs more in cities."),
-    ("Small towns have laws that keep surgeons from working there", "The theory explains the pattern without any law."), ("A bakery needs more customers than a surgeon does to stay open", "Few people need surgery, so a surgeon must draw on a much larger population."))
+    ("Small towns have laws that keep surgeons and other specialists from working there", "The theory explains the pattern without any law."), ("A bakery needs more customers than a surgeon does to stay open", "Few people need surgery, so a surgeon must draw on a much larger population."))
 
 one("infill", "easy", U, APP, "A city lets builders put townhouses on empty lots and old parking lots near its center. What is this called?",
     "Infill", "Infill uses gaps inside the built-up area. Pipes, streets and buses are already there, and no farmland is lost.",
@@ -811,7 +811,7 @@ one("infill", "easy", U, APP, "A city lets builders put townhouses on empty lots
 one("big-houses-divided", "hard", U, APP, "In 1900 the rich lived in large houses near the factories. By 1950 they had moved to the suburbs, and each house held six families. Today young professionals buy the same houses and turn them back into single homes. What does the story of the houses show?",
     "Neighborhoods pass through cycles as groups with different incomes move", "First the houses passed to poorer tenants, and later richer buyers returned. Buildings last longer than the pattern of use for which they were made.",
     ("Neighborhoods keep the same residents as long as the buildings stand", "The residents changed twice."), ("Neighborhoods near a city's center always become poorer with time", "The last step shows the opposite."),
-    ("Neighborhoods change only when the city tears down old housing", "The houses were never torn down."), ("Neighborhoods with large houses attract no one but the rich", "For decades each house held six families."))
+    ("Neighborhoods change only when the city tears down old housing and builds something new", "The houses were never torn down."), ("Neighborhoods with large houses attract no one but the rich", "For decades each house held six families."))
 
 one("corner-store-law", "easy", U, APP, "A town changes its zoning so that stores, offices and apartments may stand on the same street, close enough to walk between them. Which principle is it following?",
     "Mixed land use", "When homes, stores and jobs share a street, people can walk instead of driving. It is a common part of smart growth and New Urbanism.",
@@ -831,7 +831,7 @@ one("new-town-critics", "hard", U, APP, "A New Urbanist development has front po
 one("thirty-eight-towns", "medium", U, APP, "A metropolitan area is made up of 38 towns, and each has its own bus company, police force and building rules. Which problem is most likely?",
     "No one can plan transportation or housing for the region as a whole", "This is the fragmentation of government. Traffic, pollution and housing costs cross town lines, but no single body can deal with them.",
     ("The central government controls every detail of local life", "Power here is split among 38 towns."), ("The towns cannot collect taxes, because they are too small", "The story does not say so. Small towns do collect taxes."),
-    ("The region has too few police officers to patrol its streets", "It has 38 police forces. The difficulty is to make them work together."), ("The towns must merge into one city whenever one of them grows", "They may cooperate or merge, but nothing forces them to."))
+    ("The region has too few police officers to patrol its streets", "It has 38 police forces. The difficulty is to make them work together."), ("The towns must merge into one large city whenever one of them grows past the others", "They may cooperate or merge, but nothing forces them to."))
 
 one("one-in-eight", "easy", U, APP, "A city rules that in every new building with more than 40 apartments, one in eight must be rented at a price that a family with a low income can pay. What is this policy called?",
     "Inclusionary zoning", "It includes homes for people with lower incomes in new private buildings, so that the district does not become a place for the rich alone.",
@@ -855,7 +855,7 @@ one("footprint-tower", "hard", U, APP, "People in a dense, rich city drive littl
 
 one("commute-table", "medium", U, DATA, "Which conclusion do the figures support?",
     "The farther out a zone lies, the more of its people depend on cars", "Density falls from 95 to 12 people per hectare, and the share who drive rises from 24% to 93%. Where homes are far apart, buses find too few riders.",
-    ("The densest zone has the longest trips to work", "Its average trip is 19 minutes, the shortest."), ("People in the outer zone drive because their trips are short", "Their trips are the longest, at 47 minutes."),
+    ("The densest zone has the longest trips to work", "Its average trip is 19 minutes, the shortest."), ("People in the outer zone drive because their trips to work are shorter than others", "Their trips are the longest, at 47 minutes."),
     ("Density has no link with the way people travel to work", "The two change together from zone to zone."), ("More people live in the outer zone than in the inner one", "The table gives density, not the number of people."),
     source=table("Three zones of one city: people per hectare, workers who drive (%) and average trip to work (minutes)", ["Zone", "Density", "Drive", "Trip"], [["Inner", 95, "24%", 19], ["Middle", 41, "66%", 31], ["Outer", 12, "93%", 47]]))
 
@@ -871,7 +871,7 @@ three("mill-valley", "easy",
       (I, APP, "What does the second paragraph show about industry and the wider world?",
        "Factories needed raw materials from overseas, often from colonies", "The search for raw materials and for markets was one of the forces behind colonialism and imperialism.",
        ("Factories used only what could be grown or dug near the town", "The coal was near, but the cotton was not."), ("Factories bought their cotton from the farms on which their workers grew up", "The workers came from English farms, and the cotton from other continents."),
-       ("Factories brought industry to India and the Caribbean at the same time", "Those places supplied raw cotton. The mills stood in England."), ("Factories ended trade between Britain and other continents", "Trade grew.")),
+       ("Factories brought industry to India and the Caribbean at the same time", "Those places supplied raw cotton. The mills stood in England."), ("Factories ended trade between Britain and other continents", "Trade grew: cotton came in and cloth went out.")),
       (I, APP, "How did industry change society in Calderbrook?",
        "It drew farm families into wage work and set owners apart from workers", "The town grew from ninety to eleven thousand people. A class of factory workers and a class of owners took shape, and they lived in different places.",
        ("It sent people back to the land, since the mills needed few hands", "Eleven thousand people came to live there."), ("It made all the families equal, since everyone worked in the mills", "Three families owned the mills and lived above the smoke."),
@@ -882,11 +882,11 @@ three("two-countries-hdi", "hard",
       (D, DATA, "On the Human Development Index, Quill ranks above Peral. How is that possible?",
        "The index also counts health and schooling, in which Quill is ahead", "The Human Development Index combines life expectancy, education and income. Peral is ahead in income only.",
        ("The index leaves out income, in which Peral is ahead", "Income is one of its three parts."), ("The index counts only the income of the poorest families", "It uses the average income of the country."),
-       ("The index ranks countries by the size of their population", "It measures health, education and income."), ("The index must be wrong, since richer countries always rank higher", "Income is only a part of development.")),
+       ("The index ranks countries by the size of their population and their economy", "It measures health, education and income."), ("The index must be wrong, since richer countries always rank higher", "Income is only a part of development.")),
       (D, APP, "Why is income per person a poor guide to how most people live in Peral?",
        "The richest tenth of the people receive more than half of the income", "An average says nothing about how income is shared. If one tenth gets 52%, most people earn far less than $58,000.",
        ("The average leaves out the richest tenth of the people", "It includes them. That is why it is so high."), ("People in Peral live longer than people in Quill", "They live nine years less, and that says nothing about how income is shared."),
-       ("Income per person counts only what is sold to other countries", "It counts income from all work and property."), ("Peral has more people, so its income is divided among more of them", "Income per person already allows for the number of people.")),
+       ("Income per person counts only the income from what is sold to other countries", "It counts income from all work and property."), ("Peral has more people, so its income is divided among more of them", "Income per person already allows for the number of people.")),
       (D, APP, "Half of the workers in Quill are street vendors, day laborers and family farmers who keep no accounts. How does this affect the figure for its income?",
        "The true income is probably higher than the table shows", "Work in the informal economy is hard to count, so official figures for GDP and income tend to be too low where it is large.",
        ("The true income is probably lower than the table shows", "Work that is left out makes the official figure too small, not too large."), ("The figure is exact, since informal work produces nothing of value", "The food, goods and services are real, though they are not recorded."),
@@ -898,7 +898,7 @@ three("loan-group", "medium",
       (D, APP, "What makes this lending possible for women without property?",
        "The group's promise takes the place of security for the loan", "Ordinary banks ask for property that they can take if a loan is not repaid. In microfinance, trust and pressure within the group do that work.",
        ("The government repays the loans of all the women who fail", "The other members cover a missed payment."), ("The loans are gifts that never have to be repaid", "Mariam is still paying hers back."),
-       ("The bank takes the women's houses if they cannot pay", "No one was asked for property."), ("The women all sell the same product at a fixed price", "One sells juice and another cloth.")),
+       ("The bank takes the women's houses and shops if they cannot pay", "No one was asked for property."), ("The women all sell the same product at a fixed price", "One sells juice and another cloth.")),
       (D, APP, "Which effect of Awa's loan do supporters of microfinance hope for?",
        "Her income lets her daughters stay in school longer", "Supporters expect that money in the hands of women goes into health and education, and so improves the standard of living over time.",
        ("Her business puts the other women of the group out of work", "They sell other things, and the group shares its risk."), ("Her loan makes her leave the village for a job in the city", "She runs a business where she lives."),
@@ -906,7 +906,7 @@ three("loan-group", "medium",
       (D, APP, "Which limit of microfinance does Mariam's story show?",
        "A loan helps only if there are customers for what is sold", "Credit removes one barrier. It does not create a market, and a business that fails leaves a debt behind.",
        ("A loan is given only to women who already own a shop", "The women had no property to offer."), ("A loan of $150 is too small to buy anything of use", "Awa bought a freezer and built a business on it."),
-       ("A loan is of no use to women who have daughters", "Awa has daughters, and her loan helped them."), ("A loan from a group never has to be paid back", "She is still paying hers back.")))
+       ("A loan is of no use to women who have young children to look after", "Awa has daughters, and her loan helped them."), ("A loan from a group never has to be paid back", "She is still paying hers back.")))
 
 three("four-economists", "hard",
       text("Four views of Tamar", "Tamar exports copper and imports machines. After sixty years of independence, its income per person has hardly risen.\n\n**Speaker 1.** “It has not yet saved and invested enough. When it builds its own industry, it will take off as others did.”\n\n**Speaker 2.** “Its poverty and the wealth of its customers are two sides of one trade. The rules were set to keep it that way.”\n\n"
@@ -918,7 +918,7 @@ three("four-economists", "hard",
       (D, APP, "Which fact about Tamar would be hardest for Speaker 1 to explain?",
        "It has invested heavily in industry for decades and is still poor", "Rostow expected heavy investment to lead to steady growth. A country that has invested and not taken off speaks against a single path for all.",
        ("It had a traditional farming society before independence", "That is Rostow's first stage."), ("Its people have saved very little in all of the sixty years", "That is exactly the reason that Speaker 1 gives."),
-       ("Its neighbor built factories and now has a much higher income", "That fits the idea of a take-off."), ("Its government has only recently begun to build roads and ports", "That fits the stage of preparing for take-off.")),
+       ("Its neighbor built factories with foreign loans and now has a much higher income", "That fits the idea of a take-off."), ("Its government has only recently begun to build roads and ports", "That fits the stage of preparing for take-off.")),
       (D, CMP, "On which point do Speakers 2 and 3 agree, against Speaker 1?",
        "Tamar's poverty cannot be understood by looking at Tamar alone", "Dependency theory and world-systems theory both see development as part of a system. What happens in one country depends on its ties with others.",
        ("Tamar will grow rich if it follows the example of older industrial countries", "That is the view of Speaker 1."), ("Tamar can never change its place in the world economy", "Speaker 3 says that some countries have moved up."),
@@ -953,7 +953,7 @@ three("forest-choice", "medium",
       (D, APP, "Which reason for choosing the lodges rests on the idea of sustainable development?",
        "The forest that earns money today will still be there for the next generation", "Sustainable development meets present needs without making it harder for later generations to meet theirs.",
        ("The lodges bring in more money in the first year than the mine does", "The table does not say so, and the idea is about the long run."), ("The lodges can be built and closed again within ten years", "That is about speed, not about what is left for later."),
-       ("The mine would need workers with more schooling than the lodges", "That is about skills, not about what is left for later."), ("The mine would sell its metal to several countries at once", "That is about markets, not about what is left for later.")))
+       ("The mine would need workers with more schooling than the lodges", "That is about skills, not about what is left for later."), ("The mine would sell its metal to several countries at once, so it does not depend on one buyer", "That is about markets, not about what is left for later.")))
 
 one("hospital-director", "easy", I, DEF, "In which sector of the economy do the heads of large companies, universities and governments work, whose decisions affect many others?",
     "Quinary", "The quinary sector is the part of the economy made up of the highest level of decision making. It is often treated as the top of the quaternary sector.",
@@ -962,12 +962,12 @@ one("hospital-director", "easy", I, DEF, "In which sector of the economy do the 
 
 one("container-port", "medium", I, APP, "In 1955 it took a hundred dockworkers several days to unload a ship, sack by sack and crate by crate. Today a few crane operators lift its containers onto trucks in a day. Which effect on world industry followed?",
     "Factories could move far from their customers, since shipping cost so little", "When the cost of moving goods between ship, train and truck fell, low wages far away came to matter more than nearness to the market.",
-    ("Factories moved closer to their customers, since shipping cost more", "Shipping became much cheaper."), ("Ports hired far more dockworkers than before to load the containers", "They needed far fewer."),
+    ("Factories moved closer to their customers, since shipping cost more", "Shipping became much cheaper."), ("Ports hired far more dockworkers than before to load the containers onto trucks and trains", "They needed far fewer."),
     ("Most goods began to be sent by air, since ships had become too slow", "Containers made sea transport faster and cheaper, and most goods go by sea."), ("Countries stopped trading, since each could make its own goods at home", "Trade between countries grew."))
 
 one("call-center", "medium", I, APP, "Firms in London and New York send their customer calls to offices in a country where many people speak English and wages are lower. What does this show about services?",
     "Some service jobs can move abroad once distance hardly affects their cost", "Manufacturing moved first. With cheap communication, services that need no face-to-face contact can move as well.",
-    ("Service jobs always stay in the city where the customers live", "The callers are on another continent."), ("Services belong to the secondary sector once they are moved abroad", "They remain services wherever they are done."),
+    ("Service jobs always stay in the city where the customers live", "The callers are on another continent."), ("Services belong to the secondary sector once a firm has moved them to another country", "They remain services wherever they are done."),
     ("Countries of the periphery have no workers in the tertiary sector", "Here is an example of such work."), ("Firms move abroad only in order to be close to raw materials", "Phone calls need no raw materials."))
 
 one("steel-tariff", "medium", I, APP, "A country puts a 25% tax on imported steel. Who is most likely to gain and who to lose inside the country?",
@@ -993,7 +993,7 @@ one("imf-terms", "hard", D, APP, "A country cannot pay its foreign debts. The In
 one("growth-pole", "hard", I, APP, "A government puts a large car plant in a poor region, hoping that suppliers, training schools and stores will follow. Which idea is it relying on?",
     "A growth pole, from which development spreads to the area around it", "A leading industry attracts related firms and creates a multiplier effect. The plan can fail if suppliers and profits stay elsewhere.",
     ("A choke point, where the movement of goods can be stopped", "That is a narrow passage on a trade route."), ("A primate city, which is far larger than the next city in rank", "A car plant does not make a primate city."),
-    ("Deindustrialization, in which factories leave an old region", "This is the arrival of a factory."), ("Distance decay, by which contact weakens with distance", "That describes how contact falls off. It is not a plan for growth."))
+    ("Deindustrialization, in which factories leave an old region for places with lower wages", "This is the arrival of a factory."), ("Distance decay, by which contact weakens with distance", "That describes how contact falls off. It is not a plan for growth."))
 
 one("small-batches", "medium", I, CMP, "A plant of the 1950s made 800,000 identical cars a year on one long line. A plant today makes 30 models to order, buys most parts from other firms and moves its workers from task to task. How do geographers describe the change?",
     "From Fordist to post-Fordist production", "Fordism is mass production of standard goods in one large plant. Post-Fordism is flexible: smaller batches, outside suppliers and workers with several skills.",
@@ -1013,7 +1013,7 @@ one("sdg-bus", "easy", D, APP, "The United Nations adopted 17 Sustainable Develo
 one("factory-river", "hard", D, APP, "A country lets factories release waste into its rivers, because it wants to grow quickly and clean up later. Which argument for sustainable development answers this plan best?",
     "Some damage, such as lost species or poisoned wells, cannot be undone later", "The plan assumes that a richer country can buy back what it has lost. Where harm is permanent or very costly, prevention is cheaper than repair.",
     ("Growth is always harmful, so the country should close its factories", "Sustainable development seeks growth that can last. It does not reject growth."), ("Pollution stops at the border, so only one country has to deal with it", "Rivers carry waste into other countries."),
-    ("Factories earn more when they have to pay for clean technology", "Clean technology often costs a firm more, at least at first."), ("Only rich countries need clean rivers, since poor ones use wells", "Everyone needs clean water, and dirty rivers seep into wells."))
+    ("Factories always earn more in the end when the law makes them pay for clean technology", "Clean technology often costs a firm more, at least at first."), ("Only rich countries need clean rivers, since poor ones use wells", "Everyone needs clean water, and dirty rivers seep into wells."))
 
 one("literacy-gap", "medium", D, DATA, "Which conclusion do the figures support best?",
     "Oil income has not reached the schools and clinics of Country B", "Country B earns three times as much per person as Country A, but fewer of its adults can read and more of its infants die. Social measures can tell a different story from income.",
@@ -1024,4 +1024,134 @@ one("literacy-gap", "medium", D, DATA, "Which conclusion do the figures support 
 one("wage-gap-jobs", "medium", D, APP, "In a country where half of all workers are women, women earn 22% less than men on average. Most nurses and child-care workers are women, and most engineers and managers are men. What does this suggest?",
     "Equal numbers at work do not mean equal pay or equal opportunity", "Women are in the workforce, but many are in lower-paid occupations, and fewer reach the top. Counting workers alone would hide this.",
     ("Women earn less because fewer of them than men have jobs", "Half of all workers are women."), ("The gap will close as soon as more women begin to work", "They are already half of the workforce."),
-    ("Men and women are paid the same, since both work full time", "Women earn 22% less on average."), ("Development has given women the same opportunities as men", "The occupations are still divided, and so is the pay."))
+    ("Men and women are paid the same, since both work full time", "Women earn 22% less on average."), ("Development has given women the same opportunities at work and in politics as men", "The occupations are still divided, and so is the pay."))
+
+# =================================================================== a second round for the thinnest topics
+
+one("dikes-or-boats", "medium", T, APP, "Two peoples live on the same kind of low, flooded coast. One built dikes and drained the land for cattle. The other raised its houses on stilts and lives from fishing. Which view does this comparison support?",
+    "Possibilism, since the same environment allowed different ways of life", "If the environment alone decided, the two coasts would look alike. Culture, technology and choice made the difference.",
+    ("Environmental determinism, since both peoples had to deal with floods", "Both met the same limit, but they answered it differently. Determinism would expect the same result."), ("Malthusian theory, since low coasts cannot feed a large population", "Nothing is said about the size of the population or a lack of food."),
+    ("Distance decay, since the two coasts are far apart and have no contact", "The question is how nature and culture relate, not how contact weakens."), ("Cultural relativism, since neither people judges the other's customs", "That is an attitude toward other cultures. The comparison is about how people use land."))
+
+one("forest-harvest", "easy", T, APP, "A village cuts only as many trees each year as grow back in a year. Which term describes this use of a natural resource?",
+    "Sustainable", "What is taken is replaced, so the same use can go on for later generations.",
+    ("Extensive", "That describes farming with little labor or capital for each hectare."), ("Nonrenewable", "That describes resources such as coal, which are not replaced in a human lifetime."),
+    ("Perceptual", "That describes a region that exists in people's minds."), ("Stimulus", "That is a kind of diffusion."))
+
+one("scale-by-rows", "easy", T, DATA, "At which scale of analysis are the data grouped?",
+    "National", "Each row is a whole country. The table cannot show differences between regions or cities inside them.",
+    ("Local", "Then each row would be a city, a county or a neighborhood."), ("Regional", "Then each row would be a group of countries or a part of a country."),
+    ("Global", "Then there would be one figure for the whole world."), ("Personal", "Then each row would be a single person."),
+    source=table("Share of people who live in cities (%)", ["", "1980", "2020"], [["Country A", 21, 38], ["Country B", 44, 71], ["Country C", 76, 84]]))
+
+one("map-by-state", "medium", T, APP, "A map colored by state shows that most of a country votes for the Blue Party. A map colored by county shows blue cities in a sea of red. Both use the same votes. What explains the difference?",
+    "The states' totals hide the split between city and countryside", "Grouping the same data in smaller areas brings out a pattern that the larger areas average away. Neither map is wrong.",
+    ("One of the two maps must have used votes from another year", "Both use the same votes. Only the units differ."), ("The map by county is more accurate, since red covers more land", "Land does not vote. The areas in red may have few people."),
+    ("The map by state has a larger map scale than the map by county", "The difference lies in how the data are grouped, not in the scale of the drawing."), ("People in cities changed their votes after the first map was made", "Nothing says so. The votes are the same."))
+
+one("rich-country-poor-county", "hard", T, APP, "At the national scale, countries with higher incomes have lower birth rates. A student concludes that in any town the richer families must have fewer children than the poorer ones. What is wrong with this reasoning?",
+    "A pattern among countries need not hold among families in one town", "What is true at one scale of analysis may not be true at another. To know about families, the student needs data on families.",
+    ("Birth rates cannot be compared from one country to the next", "They can. A rate per 1,000 people is made for such comparisons."), ("Countries with higher incomes in fact have higher birth rates", "The pattern stated for countries is a real one."),
+    ("Families in a town all have about the same income and size", "They differ. The student has no data about how."), ("Data for countries are always less exact than data for towns", "The trouble is the change of scale, not the quality of the figures."))
+
+one("rice-both-ways", "medium", A, APP, "Farming began on its own in the Fertile Crescent, in the Indus Valley, in Southeast Asia and in Central America. What did these places have in common?",
+    "Wild plants that could be tamed, in a climate where they grew well", "Each hearth had its own useful wild plants, such as wheat in one and maize in another. People there learned to plant them, and the idea and the seeds spread outward.",
+    ("Contact with one another, through which farming was passed on", "They began on their own. The hearths in the Americas had no contact with the others."), ("The same wild grasses, from which all of the world's crops descend", "Each hearth tamed different plants."),
+    ("Large cities, whose people needed a steady supply of food", "Cities came after farming, not before it."), ("Iron plows, without which the first fields could not be worked", "Iron came thousands of years later."))
+
+one("tomato-sauce", "easy", A, APP, "Tomatoes come from the Americas, and coffee from Africa. Today tomatoes are at the heart of Italian cooking, and Brazil grows more coffee than any other country. What do these facts show?",
+    "Crops can become important far from the place where they were first grown", "Trade, migration and colonial rule carried plants to new lands with a suitable climate, where they became part of the local economy and culture.",
+    ("Crops grow best in the place where they were first grown", "Coffee and tomatoes both did well far from home."), ("Countries grow only the crops that their own ancestors tamed", "Neither Italy nor Brazil did."),
+    ("Crops spread only when the people who tamed them move away", "Traders and colonists carried them as well."), ("Cooking is the one part of culture that does not change over time", "Italian cooking changed when the tomato arrived."))
+
+one("clover-field", "medium", A, APP, "In 1700 an English farmer left a third of his land bare each year to rest it. His grandson plants clover there, which feeds cattle and returns nitrogen to the soil. To which change does this belong?",
+    "The second agricultural revolution", "New crop rotations replaced the bare fallow. The same land gave more food, more fodder and more manure.",
+    ("The first agricultural revolution", "That was the first taming of plants and animals, thousands of years before."), ("The Green Revolution", "That spread high-yield seeds and chemical fertilizer in the twentieth century."),
+    ("The Columbian Exchange", "That moved plants and animals across the Atlantic. Clover was an Old World plant."), ("The demographic transition", "That is a change in birth and death rates."))
+
+one("fewer-farmers", "easy", A, APP, "Between 1750 and 1850 English farms produced much more food with a smaller share of the country's workers. Which result was most important for the growth of industry?",
+    "People who were no longer needed on farms could work in factories", "Better harvests fed the growing towns, and farm workers without work went there to find it.",
+    ("Factories had to close in summer so that workers could help with the harvest", "Farms needed fewer hands than before."), ("Food became so expensive that people had to grow their own in the towns", "More food tends to make it cheaper."),
+    ("Farmers bought up the factories in order to turn them into barns", "Nothing of the kind happened on a large scale."), ("Families stayed on the land, because farm wages were higher than any other", "Many left the land for the towns."))
+
+one("diet-and-death", "hard", A, APP, "Death rates in northwestern Europe began to fall in the 1700s, before doctors could cure most diseases. How do geographers link this fall to changes in farming?",
+    "More regular harvests and better diets left people stronger", "Well-fed people resist infection better, and fewer die in years of bad harvest. The early part of the demographic transition owes much to food.",
+    ("Farmers began to move to towns, where the air and water were cleaner", "Early industrial towns were crowded and dirty."), ("Farms began to use chemicals that killed the germs in people's food", "Such chemicals came much later."),
+    ("Families began to have fewer children, so there were fewer deaths", "Birth rates fell later than death rates."), ("Machines did all of the farm work, so people no longer caught diseases", "Most work was still done by hand and with animals."))
+
+one("seed-and-plow", "medium", A, APP, "In a dry farming region, women save seed, plant and weed. The government's advisers speak only with the men, who own the land. A new kind of millet is offered, and few fields are planted with it. Which explanation is best?",
+    "The advisers left out the people who choose and plant the seed", "Programs that overlook who does the work often fail. Knowing the roles of women in farming is part of understanding a farming system.",
+    ("Women in the region refuse any change to their customs", "No one asked them, so the case does not show that."), ("Men in the region cannot understand what the advisers say", "The advisers spoke with them. The men do not do the planting."),
+    ("Millet cannot be grown in a dry region without irrigation", "Millet is a crop of dry lands."), ("The new seed was too expensive for anyone but large companies", "The story says nothing about its price."))
+
+one("market-women", "medium", A, APP, "In one West African town women run most of the food stalls, set the prices and hire the trucks that bring yams from the villages. What does this add to the usual picture of women in agriculture?",
+    "Women also take part in the distribution and sale of food", "Women's roles run through the whole food system, from planting and processing to trade. They vary from place to place.",
+    ("Women take part in farming only as unpaid workers in the fields", "These women run businesses."), ("Women own most of the farmland in the villages near the town", "The case is about stalls and trucks, not about land."),
+    ("Women's work in food is the same in every part of the world", "It varies a great deal."), ("Women trade only goods that are made for export", "They sell yams to the people of the town."))
+
+one("combine-crew", "hard", A, APP, "In 1950 most families of a wheat district worked their own farms, and women made up 40% of the farm labor. By 2010 a few companies farmed the land with combines, and women made up 15%. What best explains the change?",
+    "Machines replaced family labor, and most of the paid jobs went to men", "The role of women depends on the kind of production. When family farms give way to large commercial ones, fewer hands are needed, and custom and hiring often favor men.",
+    ("Women moved into farm management, which is not counted as farm labor", "Nothing in the story shows that. A few companies run the farms."), ("Wheat needs more labor than other crops, which suits larger families", "With combines it needs very little labor."),
+    ("Women's share fell because the number of women in the country fell", "The story is about farm work, not about the population."), ("The law gave every family more land, so women no longer had to work", "The land passed to a few companies."))
+
+one("market-crossing", "easy", U, APP, "Two caravan routes met at a spring in a dry plain. Merchants built inns there, then a wall, and in time a city. Which factors explain where the city grew?",
+    "Its site beside water and its situation at a crossing of routes", "The spring is part of the site, the physical place. The crossing is part of the situation, the links with other places.",
+    ("Its situation beside water and its site at a crossing of routes", "The two terms are the wrong way around."), ("Its size beside the towns of the plain and its rank among them", "There was no city there to have a size or a rank."),
+    ("Its distance from the sea and its height above the plain", "Neither is mentioned."), ("Its government and the laws that it made for merchants", "They came after the inns and the wall."))
+
+one("steam-streetcar-car", "hard", U, DATA, "Which statement about the growth of this city does the table support?",
+    "Each new form of transport let people live farther from the center", "At about an hour's travel, people can live 3 miles away on foot, 10 by streetcar and 30 by car. The edge of the city moved outward each time.",
+    ("Each new form of transport brought people closer to the center", "The edge moved from 3 to 30 miles."), ("The city grew outward only after the arrival of the automobile", "It had grown from 3 to 10 miles before that."),
+    ("The city's population grew ten times as large as it had been", "The table gives distance, not population."), ("Travel to the center took longer after each change", "The time stayed close to an hour."),
+    source=table("One invented U.S. city: main way to travel, distance from the center to the edge (miles), and time for that trip (minutes)", ["", "Edge", "Time"], [["On foot, 1870", 3, 60], ["Streetcar, 1910", 10, 55], ["Automobile, 1980", 30, 60]]))
+
+one("law-firm-branches", "medium", U, APP, "One law firm has offices in 24 cities. Contracts from 19 of them are checked in Singapore before they are signed. What does Singapore's role in the firm show about world cities?",
+    "They direct work that is carried out in many other places", "World cities house the people who make decisions and provide advanced services. Smaller centers depend on them.",
+    ("They grow because factories need cheap land close to a port", "Checking contracts is a service. It needs skills and connections, not cheap land."), ("They have to be the capital of a large and populous country", "Singapore is a small state."),
+    ("They deal mainly with firms and people of their own country", "The contracts come from 19 other cities."), ("They lose their importance as soon as work can be sent by computer", "The work is sent by computer, and it goes to Singapore."))
+
+one("film-week", "easy", U, APP, "Fashion shows in Paris, stock prices set in New York and films financed in Los Angeles affect people on every continent. What do geographers call cities with this kind of reach?",
+    "World cities", "World cities, or global cities, stand at the top of the urban hierarchy. Their influence comes from finance, business, media and culture.",
+    ("Primate cities", "Those dominate one country. New York and Los Angeles are in the same one."), ("Edge cities", "Those are clusters of offices and stores on the fringe of a metropolitan area."),
+    ("Boomburbs", "Those are large, fast-growing cities that are still suburban."), ("Colonial cities", "Those were built or rebuilt by a ruling power. That is not the source of this reach."))
+
+one("cable-landing", "hard", U, APP, "Two cities in the same poor region each have 6 million people. One has an airport with flights to 60 countries, a stock exchange and the landing point of undersea cables. Which is most likely true of that city ten years later?",
+    "It has drawn more foreign firms and links the region with the world", "Networks build on themselves. A city that is already well connected attracts the firms that need connections, and they bring still more.",
+    ("It has fallen behind, because firms prefer cities with fewer links", "Firms that trade across borders look for good links."), ("It has stopped growing, because its links let people work from elsewhere", "Well-connected cities tend to draw people and jobs."),
+    ("It has become the same as the other, because both began with 6 million", "Size was equal, but connections were not."), ("It has cut its ties with the region, because its trade is with other continents", "Such cities pass goods, money and news on to the region around them."))
+
+one("bridge-east-bank", "medium", U, APP, "For fifty years a city's only bridges led to the west bank. In 2012 it opened a bridge and a train line to the east bank. By 2022 there were twice as many businesses on the east bank. What does this show?",
+    "Where a city puts its infrastructure helps to decide where it develops", "Transport changes how easy a place is to reach. Firms and builders follow, so choices about bridges and rail lines shape a city for decades.",
+    ("A city's businesses move only when land on one side becomes full", "Nothing says that the west bank was full. The change followed the bridge."), ("A city's growth depends on its climate and soil, not on what it builds", "Both banks have the same climate."),
+    ("A city's center always moves toward the side with more people", "The bridge came first, and the businesses followed."), ("A city's trains matter only to people who have no car", "They mattered to the whole of the east bank."))
+
+one("sewers-votes", "hard", U, APP, "A city mends pipes within a day in districts where many people vote, and after nine days in districts where few do. The pipes are of the same age. What does this suggest?",
+    "Local politics can shape the quality of infrastructure", "Who has a voice in the city's decisions affects where money and repair crews go. Unequal services are often a political question as much as a technical one.",
+    ("Older pipes always take longer to mend than newer ones", "The pipes are of the same age."), ("People who do not vote use less water than people who do", "Nothing in the story shows that, and use would not explain nine days."),
+    ("Infrastructure breaks down more often where people vote", "The story is about the time that repairs take."), ("Repair crews cannot reach districts where few people vote", "The crews do come, only later."))
+
+one("power-cuts", "easy", U, APP, "In a fast-growing city the electricity fails for several hours a day. Which effect on the city's economy is most likely?",
+    "Factories buy their own generators or choose another city", "Reliable power, water and roads are part of what firms look for. Poor infrastructure raises their costs and slows development.",
+    ("Firms move in, because power cuts keep wages high", "Power cuts add to costs and offer nothing to a firm."), ("Workers earn more, because they work only when there is light", "Shorter working hours mean less output."),
+    ("The city stops growing at once, because no one can live there", "Many cities have grown in spite of poor services."), ("Nothing changes, because factories need only labor and land", "They need power as well."))
+
+one("greenbelt-jump", "hard", U, APP, "A city is ringed by a greenbelt where nothing may be built. Its population keeps growing, and new housing appears in towns just beyond the belt, whose residents drive through it to work. Which conclusion is fair?",
+    "The belt saved open land but moved some of the growth beyond it", "A greenbelt limits building in one ring. If the city does not also allow more homes inside, growth can jump over the belt and lengthen trips to work.",
+    ("The belt stopped the growth of the city and of the towns around it", "The population keeps growing, and so do the towns."), ("The belt has failed, since houses have been built on the land inside it", "The new housing is beyond the belt, not on it."),
+    ("The belt shortened trips to work, since people now live closer to jobs", "They drive through the belt, so their trips are longer."), ("The belt lowered the price of homes, since it made less land available", "Less land for building tends to raise prices."))
+
+one("coal-and-canals", "medium", I, APP, "Early factories in Britain clustered near coalfields. By 1900 many new factories in the same country stood near large cities instead. Which change best explains the shift?",
+    "Railroads and electric power made it less necessary to be near coal", "While coal was hard to move, power tied factories to it. Once power and goods could travel, nearness to workers and customers counted for more.",
+    ("Coal had run out, so factories had to go back to water wheels", "Coal was still mined on a large scale in 1900."), ("Cities had begun to mine coal under their own streets", "The power was brought to them."),
+    ("Factories no longer needed workers, so they could stand anywhere", "They needed many workers, and cities had them."), ("Governments had forbidden factories to use coal for power", "Coal still made much of the power, some of it as electricity."))
+
+one("spread-of-mills", "easy", I, APP, "Industrialization began in Britain in the 1700s. By the 1840s it had reached Belgium, parts of Germany and France, and the northeastern United States. What did these places share?",
+    "Coal or water power, money to invest, and trade links", "Industry spread first to places with conditions like Britain's. Regions without them, or under colonial rule, industrialized much later or not in this period.",
+    ("The same king, whose laws required factories to be built", "They were ruled by different governments."), ("Colonies that already had factories older than Britain's", "The factories in Britain came first."),
+    ("A tropical climate, in which cotton could be grown", "None of these places grows cotton. They imported it."), ("Few people, so that machines had to do all the work", "They had growing populations, who worked in the factories."))
+
+one("mill-town-table", "medium", I, DATA, "Which conclusion about the town does the table support?",
+    "Its people moved from farm work into factories as the town grew", "The share in farming fell from 71% to 9% while the share in factories rose from 8% to 62%, and the population grew sixteen times as large.",
+    ("Its people left the town when the factories were opened", "The population rose from 2,100 to 34,000."), ("Its farms grew more food because more people worked on them", "The table gives shares of workers, not harvests, and the share in farming fell."),
+    ("Its service jobs disappeared once the factories had come", "They rose from 21% to 29% of workers."), ("Its people had fewer children after the factories had come", "The table says nothing about births."),
+    source=table("One English town during the Industrial Revolution (invented figures)", ["", "1780", "1850"], [["People", "2,100", "34,000"], ["In farming", "71%", "9%"], ["In factories", "8%", "62%"], ["In services", "21%", "29%"]]))

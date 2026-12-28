@@ -641,5 +641,5 @@ def hug_districts(rng, d):
 
 course("apgov", ("gov_foundations", amendments, 5), ("gov_federalism", grants, 5), ("gov_congress", congress_math, 6), ("gov_congress", districts, 5), ("gov_presidency", approval, 5), ("gov_judiciary", court_votes, 5),
        ("gov_ideology", polls, 6), ("gov_participation", turnout, 6), ("gov_elections", electoral_votes, 6))
-course("aphug", ("hug_thinking", scale_and_density, 4), ("hug_population", vital_rates, 6), ("hug_population", age_structure, 4), ("hug_migration", migration_flows, 5), ("hug_culture", diffusion_table, 5), ("hug_language_religion", languages, 5),
+course("aphug", ("hug_population", scale_and_density, 4), ("hug_population", vital_rates, 6), ("hug_population", age_structure, 4), ("hug_migration", migration_flows, 5), ("hug_culture", diffusion_table, 5), ("hug_language_religion", languages, 5),
        ("hug_political", hug_districts, 5), ("hug_agriculture", bid_rent, 5), ("hug_urban", city_ranks, 5), ("hug_development", development_table, 5), ("hug_industry", job_sectors, 5))
