@@ -26,7 +26,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_gen import registry, util, passages, rw_gen, short_texts, short_texts2  # noqa: E402
 from content_gen import act_essays, act_science_sets, ap_data, free_response, hard_lessons  # noqa: E402
-from content_gen import psat_math, suite_math, suite_split, teaching_psat, topics  # noqa: E402
+from content_gen import psat_math, suite_math, suite_split, teaching_psat, teaching_suite, topics  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
 from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
 
@@ -119,8 +119,11 @@ class Builder:
     def __init__(self, plan: ExamPlan, families: dict, teaching: dict):
         self.plan = plan
         self.families = families
-        self.teaching = {**teaching, **teaching_psat.CARDS.get(plan.exam_id, {})}
+        suite = teaching_suite.cards(plan.exam_id) if plan.suite else {}
+        self.teaching = {**teaching, **suite, **teaching_psat.CARDS.get(plan.exam_id, {})}
         self.hard_screens = self.in_scope(hard_lessons.load(plan.exam_id))
+        if plan.suite:                      # written for each test of the suite, so nothing is left out of them here
+            self.hard_screens |= teaching_suite.hard(plan.exam_id)
         self.rng = random.Random(plan.seed)
         self.skill_index = load_skill_index(plan.exam_id)
         self.seen = set()
