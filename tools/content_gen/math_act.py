@@ -1,21 +1,28 @@
-"""ACT-only Math skills: number properties, coordinate geometry, angles and
-polygons, sequences, logarithms and complex numbers.
+"""ACT Math skills beyond the SAT's: number properties, coordinate geometry, angles and
+polygons, sequences, logarithms and complex numbers, and a few topics of ACT's own list
+(docs/fact-checks/v321-act-math.md) that no other module asks.
 
-Same ``FAMILIES`` contract as math_gen.py. The ACT has no grid-ins, so every
-family here is multiple choice; supply 4 distractors so items work with
-``util.OPTION_COUNT`` = 5 (ACT) as well as 4.
-
-Subskill ids used by each skill (the exam plan lists them in skills.yaml):
+Same ``FAMILIES`` contract as math_gen.py. The ACT has no typed answers, so every family here
+is multiple choice. ``_nums`` and ``_texts`` pick three wrong answers from those a family lists
+and spread the place of the right one, by size or by length. Every wrong answer is the result
+of a mistake that its note names; none is a filler, and a draw with fewer than three is made
+again. The angle families are also drawn by the SAT and the PSATs, the sequence and logarithm
+families by AP Precalculus.
 """
 from __future__ import annotations
 
+import itertools
 import math
 import random
 from fractions import Fraction
 
-from .math_gen import (_numeric_mc, _text_mc, _lin, _m, _pm, _ordinal, _dispatch,
-                       _pyth_triple, _table, _poly_str, NAMES)
-from .util import bracket as _br, count as _count, joined as _joined, num_str, plugged as _plugged, shifted as _sh, term as _t
+from . import util
+from .ap_core import Degenerate, retrying, sub, sup
+from .math_gen import NAMES, _dispatch, _lin, _m, _pm, _poly_str, _pyth_triple, _radical_value
+from .util import (bracket as _br, count as _count, factor as _factor, joined as _joined, mc, num_str, ordinal as _ordinal,
+                   pad_numeric_distractors, plugged as _plugged, shifted as _sh, shuffle_with_correct, term as _t)
+
+F = Fraction
 
 SUBSKILLS = {
     "number_properties": ["factors_multiples", "primes", "integer_reasoning",
@@ -30,9 +37,125 @@ SUBSKILLS = {
 _PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
 
 
-def _distinct(correct, ds, k=3):
-    """True when ``ds`` holds at least ``k`` distractor texts different from ``correct``."""
-    return len({str(t) for t, _ in ds if str(t) != str(correct)}) >= k
+# --------------------------------------------------------------------------- #
+# Building a question
+# --------------------------------------------------------------------------- #
+def _need(*conditions):
+    """Draw again unless every condition holds."""
+    if not all(conditions):
+        raise Degenerate("draw again")
+
+
+def _n(v):
+    """A number as an option prints it: "1,250", "−3/4", "0.45"."""
+    if isinstance(v, float):
+        v = F(str(round(v, 6)))
+        s = f"{float(v):,.6f}".rstrip("0").rstrip(".")
+        return s.replace("-", "−")
+    v = F(v)
+    return (f"{v.numerator:,}" if v.denominator == 1 else f"{v.numerator}/{v.denominator}").replace("-", "−")
+
+
+def _spread(rng, right, wrong, key, count):
+    """``count`` of ``wrong``, best first, with the place of the right answer (by ``key``) spread
+    evenly. Ties count for either side."""
+    below = [w for w in wrong if key(w) < right]
+    above = [w for w in wrong if key(w) > right]
+    level = [w for w in wrong if key(w) == right]
+    target = rng.randrange(count + 1)
+    ways = [(b, a) for b in range(count + 1) for a in range(count + 1) if b <= len(below) and a <= len(above) and 0 <= count - a - b <= len(level)]
+    b, a = min(ways, key=lambda w: (abs(w[0] - target) + abs(w[1] - count + target), w))
+    return below[:b] + above[:a] + level[:count - a - b]
+
+
+def _item(rng, prompt, right, picked, why, *, sub, tags, est, qtype, verify, stim=None):
+    options, place, notes = shuffle_with_correct(rng, (right, "Correct."), picked)
+    return mc(prompt, options, place, notes, subskill=sub, explanation=why, qtype=qtype, est=est, tags=list(tags),
+              stimulus=stim, verify=verify or right)
+
+
+def _nums(rng, prompt, val, wrong, why, *, sub, tags, est=75, fmt=_n, signed=False, zero=False, qtype="multiple_choice",
+          verify=None, stim=None):
+    """A question whose options are numbers. ``wrong`` holds ``(value, note)`` pairs. Left out are values that
+    repeat another or rule themselves out: below zero, unless ``signed``; zero, unless ``zero``; with an unwieldy
+    denominator; and a second fraction beside a whole answer."""
+    kept, taken, shown = [], [val], {fmt(val)}
+    whole, broken = F(val).denominator == 1, 0
+    for v, note in wrong:
+        if v is None or (not signed and v < 0) or (v == 0 and not (zero or signed)):
+            continue
+        if isinstance(v, F) and v.denominator > 1:
+            if v.denominator > max(12, 2 * F(val).denominator) or (whole and broken):
+                continue
+        if fmt(v) in shown or any(abs(float(v) - float(t)) < 1e-9 for t in taken):
+            continue
+        broken += F(v).denominator > 1
+        taken.append(v)
+        shown.add(fmt(v))
+        kept.append((v, note))
+    need = util.OPTION_COUNT - 1
+    if len(kept) < 3:
+        raise Degenerate("too few different wrong answers")
+    picked = [(fmt(v), note) for v, note in _spread(rng, val, kept, lambda w: w[0], min(need, len(kept)))]
+    if need == 4 and len(picked) < 4:                 # five options are no longer used by any exam
+        picked = pad_numeric_distractors(rng, val, picked, need, fmt)
+    return _item(rng, prompt, fmt(val), picked, why, sub=sub, tags=tags, est=est, qtype=qtype, verify=verify, stim=stim)
+
+
+def _texts(rng, prompt, right, wrong, why, *, sub, tags, est=75, qtype="multiple_choice", verify=None, stim=None):
+    """A question whose options are expressions or statements; the length of the right one is spread."""
+    kept, seen = [], {right, _radical_value(right)} - {None}
+    for w, note in wrong:
+        if w is None or w in seen or _radical_value(w) in seen:
+            continue
+        seen |= {w, _radical_value(w)} - {None}
+        kept.append((w, note))
+    if len(kept) < 3:
+        raise Degenerate("too few different wrong answers")
+    picked = _spread(rng, len(right), kept, lambda w: len(w[0]), min(util.OPTION_COUNT - 1, len(kept)))
+    return _item(rng, prompt, right, picked, why, sub=sub, tags=tags, est=est, qtype=qtype, verify=verify, stim=stim)
+
+
+def _always(rng, prompt, pool, cases, ok, say, why, *, names="n", sub, tags, est=80):
+    """"Which must be ...?" ``pool`` holds ``(text, function, reason)``. The right answer meets ``ok`` in every
+    case. The note of a wrong one shows the first case in which it fails, worked out here."""
+    names = names.split()
+    kept, seen = [], set()
+    for text, f, reason in pool:
+        if text not in seen:
+            seen.add(text)
+            kept.append((text, f, reason))
+    fits = [p for p in kept if all(ok(p[1](*c)) for c in cases)]
+    right, _f, reason = rng.choice(fits)
+    wrong = []
+    for text, f, _r in kept:
+        bad = next((c for c in cases if not ok(f(*c))), None)
+        if bad is not None:
+            at = " and ".join(f"{name} = {_m(v)}" for name, v in zip(names, bad))
+            wrong.append((text, f"For {at} this is {_n(f(*bad))}, which is {say(f(*bad))}."))
+    rng.shuffle(wrong)
+    return _texts(rng, prompt, right, wrong, why.format(right=right, reason=reason), sub=sub, tags=tags, est=est)
+
+
+def _nz(rng, lo, hi, *but):
+    """An integer from lo to hi, not zero and none of ``but``."""
+    return rng.choice([v for v in range(lo, hi + 1) if v and v not in but])
+
+
+def _pt(x, y):
+    return f"({_m(x)}, {_m(y)})"
+
+
+def _ln(base):
+    """"log₂", and "log" for base 10."""
+    return "log" if base == 10 else f"log{sub(base)}"
+
+
+def _root(square):
+    """√square in simplest form: "5", "√13", "2√5"."""
+    k = max(d for d in range(1, math.isqrt(square) + 1) if square % (d * d) == 0)
+    rest = square // (k * k)
+    return str(k) if rest == 1 else f"{k if k > 1 else ''}√{rest}"
 
 
 def _factors(n):
@@ -51,9 +174,25 @@ def _prime_factors(n):
     return out
 
 
-# --------------------------------------------------------------------------- #
-# number_properties
-# --------------------------------------------------------------------------- #
+def _powered(primes):
+    """"2³ · 5" from [2, 2, 2, 5]."""
+    return " · ".join(f"{p}{sup(k) if (k := primes.count(p)) > 1 else ''}" for p in sorted(set(primes)))
+
+
+def _and(items):
+    items = [str(i) for i in items]
+    return items[0] if len(items) == 1 else " and ".join(items) if len(items) == 2 else ", ".join(items[:-1]) + ", and " + items[-1]
+
+
+from .math_gen import _numeric_mc, _text_mc
+
+
+def _distinct(correct, ds, k=3):
+    """True when ``ds`` holds at least ``k`` distractor texts different from ``correct``."""
+    return len({str(t) for t, _ in ds if str(t) != str(correct)}) >= k
+
+
+
 def np_gcf_lcm(rng, d):
     """GCF / LCM (easy numeric, medium word, hard with three numbers)."""
     if d == "easy":
@@ -111,6 +250,7 @@ def np_gcf_lcm(rng, d):
                        tags=["number", "gcf-lcm"], est=70 if d == "easy" else 85, verify=f"val={val}")
 
 
+
 def np_primes_factors(rng, d):
     """Prime factorization, counting factors, largest prime factor."""
     if d == "easy":
@@ -157,6 +297,7 @@ def np_primes_factors(rng, d):
         sub = "primes"
     return _numeric_mc(rng, prompt, val, ds, subskill=sub, explanation=expl,
                        tags=["number", "factors"], est=75 if d != "hard" else 90, verify=f"val={val}")
+
 
 
 def np_parity(rng, d):
@@ -211,8 +352,6 @@ def np_parity(rng, d):
                     tags=["number", "parity"], est=80, verify=correct)
 
 
-np_parity.small_space = True
-
 
 def np_order_ops(rng, d):
     """Order of operations / integer arithmetic."""
@@ -242,6 +381,7 @@ def np_order_ops(rng, d):
               (Fraction(a * 2 * b - c * e, a), "(−{0})² is {0}·{0}, not 2·{0}.".format(a)), (Fraction(num, a) + 1, "Arithmetic slip.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="order_of_operations", explanation=expl,
                        tags=["number", "order-of-operations"], est=65 if d == "easy" else 80, verify=f"val={num_str(val)}")
+
 
 
 def np_scientific(rng, d):
@@ -319,6 +459,7 @@ def np_scientific(rng, d):
                     tags=["number", "scientific-notation"], est=90, verify=correct)
 
 
+
 def np_fdp(rng, d):
     """Fraction / decimal / percent conversions and comparisons."""
     if d == "easy":
@@ -386,6 +527,7 @@ def np_fdp(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="fraction_decimal_percent", explanation=expl, tags=["number", "fractions"], est=80, verify=f"{a}{op}{b}={val}")
 
 
+
 def np_divisibility(rng, d):
     """Remainders and divisibility reasoning."""
     if d == "easy":
@@ -417,12 +559,6 @@ def np_divisibility(rng, d):
     expl = f"A number is divisible by {k} when {rule}: {g} = {k} × {g // k}."
     return _text_mc(rng, prompt, str(g), ds, subskill="integer_reasoning", explanation=expl, tags=["number", "divisibility"], est=80, verify=f"{g}/{k}")
 
-
-# --------------------------------------------------------------------------- #
-# coordinate_geometry
-# --------------------------------------------------------------------------- #
-def _pt(x, y):
-    return f"({_m(x)}, {_m(y)})"
 
 
 def cg_distance(rng, d):
@@ -460,6 +596,7 @@ def cg_distance(rng, d):
           (f"√{dx * dx + dy * dy + 1}", "Recompute the sum of the squared differences."),
           (f"{k + 1}√{sq}" if sq > 1 else f"√{k * k + 2}", "Simplify the radical carefully: √{0} = {1}.".format(dx * dx + dy * dy, correct))]
     return _text_mc(rng, prompt, correct, ds, subskill="distance_midpoint", explanation=expl, tags=["coordinate", "distance", "radical"], est=90, verify=correct)
+
 
 
 def cg_midpoint(rng, d):
@@ -501,6 +638,7 @@ def cg_midpoint(rng, d):
     return _text_mc(rng, prompt, correct, ds, subskill="distance_midpoint", explanation=expl, tags=["coordinate", "midpoint"], est=75, verify=correct)
 
 
+
 def cg_circle(rng, d):
     """Circle equation: center/radius (easy), write the equation (medium), general form (hard)."""
     h = rng.choice([v for v in range(-9, 10) if v])
@@ -539,6 +677,7 @@ def cg_circle(rng, d):
     ds = [(_pt(-h, -k), "The center coordinates are half the x- and y-coefficients with the opposite sign."), (_pt(-2 * h, -2 * k), "Halve the coefficients of x and y."), (_pt(2 * h, 2 * k), "Halve the coefficients and flip their signs."), (_pt(h, -k), "Check the sign of the y-coordinate.")]
     expl = f"Group and complete the square: {eq}; the center is {correct}."
     return _text_mc(rng, prompt, correct, ds, subskill="circle_equation", explanation=expl, tags=["coordinate", "circle"], est=100, qtype="multi_step_math", verify=correct)
+
 
 
 def cg_lines(rng, d):
@@ -591,6 +730,7 @@ def cg_lines(rng, d):
     return _text_mc(rng, prompt, correct, ds, subskill="parallel_perpendicular", explanation=expl, tags=["coordinate", "line", rel], est=95, verify=correct)
 
 
+
 def cg_point_on_line(rng, d):
     """Is a point on a line / find a missing coordinate / intercepts & collinearity."""
     m = rng.choice([v for v in range(-6, 7) if v])
@@ -634,197 +774,7 @@ def cg_point_on_line(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="points_on_lines", explanation=expl, tags=["coordinate", "collinear"], est=95, qtype="multi_step_math", verify=f"k={y3}")
 
 
-# --------------------------------------------------------------------------- #
-# angles_polygons
-# --------------------------------------------------------------------------- #
-def ap_transversal(rng, d):
-    """Angle pairs formed by parallel lines and a transversal."""
-    a = rng.randint(31, 149)
-    if a == 90:
-        a = 85
-    if d == "easy":
-        rel = rng.choice([("corresponding", a), ("alternate interior", a), ("same-side interior", 180 - a), ("vertical", a), ("alternate exterior", a)])
-        prompt = f"Two parallel lines are cut by a transversal. One angle measures {a}°. What is the measure of its {rel[0]} angle?"
-        val = rel[1]
-        expl = (f"{rel[0].capitalize()} angles are congruent, so it is {a}°." if rel[1] == a else f"Same-side interior angles are supplementary: 180 − {a} = {180 - a}°.")
-        ds = [(180 - a if rel[1] == a else a, "Congruent or supplementary? {0} angles are {1}.".format(rel[0], "congruent" if rel[1] == a else "supplementary")), (90 - a if a < 90 else a - 90, "Supplementary angles sum to 180°, not 90°."), (360 - a, "Angles around a point sum to 360°, but this pair doesn't."), (val + 10, "Arithmetic slip.")]
-    elif d == "medium":
-        k, c = rng.randint(2, 5), rng.randint(1, 30)
-        x = rng.randint(10, 40)
-        angle = k * x + c
-        other = angle if rng.random() < 0.5 else 180 - angle
-        rel = "alternate interior" if other == angle else "same-side interior"
-        if other <= 0 or other >= 180:
-            return ap_transversal(rng, d)
-        prompt = f"Two parallel lines are cut by a transversal. Two {rel} angles measure ({k}x + {c})° and {other}°. What is the value of x?"
-        val = x
-        expl = (f"{rel.capitalize()} angles are congruent: {k}x + {c} = {other} → x = {x}." if rel == "alternate interior"
-                else f"Same-side interior angles are supplementary: {k}x + {c} + {other} = 180 → {k}x = {180 - other - c} → x = {x}.")
-        ds = [(Fraction(180 - other - c, k) if rel == "alternate interior" else Fraction(other - c, k), "Check whether the pair is congruent or supplementary."), (angle, "That is the angle measure, not x."), (Fraction(other, k), "Subtract {0} before dividing by {1}.".format(c, k)), (x + 2, "Arithmetic slip.")]
-    else:
-        # angle x, find an angle after two parallel-line steps: with exterior angle sum
-        k1, k2 = rng.randint(2, 4), rng.randint(2, 4)
-        x = rng.randint(10, 35)
-        c1 = rng.randint(1, 20)
-        a1 = k1 * x + c1
-        c2 = 180 - a1 - k2 * x
-        if c2 <= 0:
-            return ap_transversal(rng, d)
-        prompt = (f"Two parallel lines are cut by a transversal. A pair of same-side interior angles measure "
-                  f"({k1}x + {c1})° and ({k2}x + {c2})°. What is the measure of the smaller of the two angles?")
-        val = min(a1, 180 - a1)
-        expl = f"They are supplementary: {k1 + k2}x + {c1 + c2} = 180 → x = {x}. The angles are {a1}° and {180 - a1}°; the smaller is {val}°."
-        ds = [(x, "That is x, not an angle measure."), (max(a1, 180 - a1), "That is the larger angle."), (Fraction(180 - c1 - c2, k1 + k2) * k1 + c1 if False else (a1 + 180 - a1) // 2, "The two angles are not equal here."), (abs(a1 - (180 - a1)), "That is the difference of the two angles.")]
-    return _numeric_mc(rng, prompt, val, ds, subskill="parallel_lines", explanation=expl, tags=["geometry", "angles", "parallel"], est=75 if d == "easy" else 90, verify=f"val={val}")
 
-
-def ap_triangle(rng, d):
-    """Triangle angle sum, isosceles, exterior angles."""
-    if d == "easy":
-        a, b = rng.randint(20, 80), rng.randint(20, 80)
-        c = 180 - a - b
-        if c < 15:
-            return ap_triangle(rng, d)
-        prompt = rng.choice([f"Two angles of a triangle measure {a}° and {b}°. What is the measure of the third angle?",
-                             f"In triangle ABC, ∠A = {a}° and ∠B = {b}°. What is the measure of ∠C?"])
-        val = c
-        expl = f"The angles of a triangle sum to 180°: 180 − {a} − {b} = {c}°."
-        ds = [(360 - a - b, "A triangle's angles sum to 180°, not 360°."), (90 - abs(a - b) if 90 - abs(a - b) > 0 and 90 - abs(a - b) != c else a + b, "Subtract both from 180."), (a + b, "That is the sum of the two given angles (equal to the exterior angle at C)."), (c + 10, "Arithmetic slip.")]
-    elif d == "medium":
-        kind = rng.choice(["iso_base", "iso_vertex", "exterior"])
-        if kind == "iso_base":
-            v = rng.choice(range(20, 140, 2))
-            base = (180 - v) // 2
-            prompt = f"In an isosceles triangle, the vertex angle (between the two congruent sides) measures {v}°. What is the measure of each base angle?"
-            val = base
-            expl = f"The base angles are congruent: (180 − {v})/2 = {base}°."
-            ds = [(180 - v, "That is the sum of both base angles; halve it."), (v, "The base angles are not equal to the vertex angle here."), ((180 - v) // 2 + v // 2 if (180 - v) // 2 + v // 2 != base else base + 5, "Subtract the vertex angle from 180, then halve."), (90 - v // 2 + 1 if 90 - v // 2 + 1 != base else base + 3, "Arithmetic slip.")]
-        elif kind == "iso_vertex":
-            base = rng.randint(20, 85)
-            v = 180 - 2 * base
-            prompt = f"An isosceles triangle has two angles that each measure {base}°. What is the measure of the third angle?"
-            val = v
-            expl = f"180 − 2·{base} = {v}°."
-            ds = [(180 - base, "Both congruent angles must be subtracted."), (base, "The third angle is different unless the triangle is equilateral."), (90 - base if 90 - base > 0 else 2 * base, "Subtract from 180, not 90."), (v + 10, "Arithmetic slip.")]
-        else:
-            a, b = rng.randint(25, 80), rng.randint(25, 80)
-            prompt = f"In a triangle, two interior angles measure {a}° and {b}°. What is the measure of the exterior angle at the third vertex?"
-            val = a + b
-            expl = f"An exterior angle equals the sum of the two remote interior angles: {a} + {b} = {a + b}°."
-            ds = [(180 - a - b, "That is the third interior angle, not the exterior angle."), (360 - a - b, "Use 180° − interior, or the sum of the remote interior angles."), (abs(a - b) if a != b else a + b + 10, "Add the remote interior angles."), (a + b + 10, "Arithmetic slip.")]
-    else:
-        # angles in ratio or algebraic
-        if rng.random() < 0.5:
-            p, q, r = rng.choice([(1, 2, 3), (2, 3, 4), (3, 4, 5), (1, 1, 2), (2, 2, 5), (1, 3, 5), (3, 5, 7), (4, 5, 6), (2, 7, 9), (1, 4, 7)])
-            k = 180 // (p + q + r)
-            if k * (p + q + r) != 180:
-                return ap_triangle(rng, d)
-            prompt = f"The measures of the angles of a triangle are in the ratio {p}:{q}:{r}. What is the measure of the largest angle?"
-            val = r * k
-            expl = f"Let the angles be {_t(p, 'x')}, {_t(q, 'x')}, {_t(r, 'x')}: {p + q + r}x = 180 → x = {k}; largest = {r}·{k} = {val}°."
-            ds = [(k, "That is x, the common factor."), (p * k, "That is the smallest angle."), (q * k, "That is the middle angle."), (r * 360 // (p + q + r), "The angle sum is 180°, not 360°.")]
-        else:
-            x = rng.randint(10, 40)
-            k1, k2 = rng.randint(1, 4), rng.randint(1, 4)
-            c1, c2 = rng.randint(1, 30), rng.randint(1, 30)
-            third = 180 - (k1 * x + c1) - (k2 * x + c2)
-            if third < 15:
-                return ap_triangle(rng, d)
-            prompt = f"The angles of a triangle measure ({_t(k1, 'x')} + {c1})°, ({_t(k2, 'x')} + {c2})°, and {third}°. What is the measure of the largest angle?"
-            angles = [k1 * x + c1, k2 * x + c2, third]
-            val = max(angles)
-            expl = f"{k1 + k2}x + {c1 + c2} + {third} = 180 → x = {x}. The angles are {angles[0]}°, {angles[1]}°, {angles[2]}°; the largest is {val}°."
-            ds = [(x, "That is x, not an angle."), (min(angles), "That is the smallest angle."), (sorted(angles)[1] if sorted(angles)[1] != val else val - 5, "That is the middle angle."), (val + 5, "Arithmetic slip.")]
-    return _numeric_mc(rng, prompt, val, ds, subskill="triangle_angles", explanation=expl, tags=["geometry", "angles", "triangle"], est=70 if d == "easy" else 90, verify=f"val={val}")
-
-
-def ap_polygon(rng, d):
-    """Polygon interior-angle sums, regular polygon angles, sides from an angle."""
-    names = {3: "triangle", 4: "quadrilateral", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon", 10: "decagon", 12: "dodecagon"}
-    if d == "easy":
-        n = rng.choice([4, 5, 6, 7, 8, 9, 10, 12])
-        val = 180 * (n - 2)
-        prompt = rng.choice([f"What is the sum of the interior angle measures of a {names[n]}?",
-                             f"What is the sum of the interior angles, in degrees, of a polygon with {n} sides?"])
-        expl = f"Sum = 180(n − 2) = 180·({n} − 2) = {val}°."
-        ds = [(180 * n, "Use n − 2, not n."), (360, "360° is the sum of the exterior angles of any polygon."), (180 * (n - 1), "Use n − 2."), (val + 180, "Arithmetic slip.")]
-    elif d == "medium":
-        n = rng.choice([5, 6, 8, 9, 10, 12, 15, 18, 20])
-        if rng.random() < 0.5:
-            val = 180 * (n - 2) // n
-            prompt = f"What is the measure of each interior angle of a regular {names.get(n, str(n) + '-sided polygon')}?"
-            expl = f"Each interior angle = 180(n − 2)/n = 180·{n - 2}/{n} = {val}°."
-            ds = [(360 // n, "That is each exterior angle."), (180 * (n - 2), "Divide the sum by the number of angles."), (180 - 360 // n + 10 if 180 - 360 // n + 10 != val else val + 5, "Arithmetic slip."), (180 // n if 180 % n == 0 else 90, "Use the interior-angle sum 180(n − 2).")]
-        else:
-            val = 360 // n
-            prompt = f"What is the measure of each exterior angle of a regular polygon with {n} sides?"
-            expl = f"Exterior angles sum to 360°, so each is 360/{n} = {val}°."
-            ds = [(180 * (n - 2) // n, "That is each interior angle."), (180 // n if 180 % n == 0 else 180 - 360 // n, "Exterior angles sum to 360°."), (360 // (n - 2) if 360 % (n - 2) == 0 else val + 6, "Divide by n, not n − 2."), (val + 5, "Arithmetic slip.")]
-    else:
-        n = rng.choice([5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36])
-        if rng.random() < 0.5:
-            ia = 180 * (n - 2) // n
-            prompt = f"Each interior angle of a regular polygon measures {ia}°. How many sides does the polygon have?"
-            val = n
-            expl = f"Each exterior angle is 180 − {ia} = {180 - ia}°, and 360/{180 - ia} = {n} sides."
-            ds = [(180 - ia, "That is the exterior angle, not the number of sides."), (n - 2, "Recheck: 360 ÷ exterior angle gives n directly."), (n + 2, "Arithmetic slip."), (ia // 10 if ia // 10 not in (n,) else n + 1, "Use the exterior angle 180 − {0}.".format(ia))]
-        else:
-            total = 180 * (n - 2)
-            prompt = f"The interior angles of a polygon sum to {total}°. How many sides does the polygon have?"
-            val = n
-            expl = f"180(n − 2) = {total} → n − 2 = {total // 180} → n = {n}."
-            ds = [(n - 2, "That is n − 2; add 2."), (total // 180 + 1, "Add 2 to {0}.".format(total // 180)), (n + 2, "Arithmetic slip."), (total // 360 if total // 360 != n else n + 3, "Divide by 180, not 360.")]
-    return _numeric_mc(rng, prompt, val, ds, subskill="polygon_angles", explanation=expl, tags=["geometry", "angles", "polygon"], est=70 if d == "easy" else 85, verify=f"val={val}")
-
-
-ap_polygon.small_space = True
-
-
-def ap_pairs(rng, d):
-    """Complementary/supplementary/vertical angle pairs with algebra (easy/medium); quadrilateral (hard)."""
-    if d == "easy":
-        a = rng.randint(10, 80)
-        kind = rng.choice(["complement", "supplement"])
-        val = 90 - a if kind == "complement" else 180 - a
-        prompt = f"What is the measure of the {kind} of a {a}° angle?"
-        expl = f"{kind.capitalize()}ary angles sum to {90 if kind == 'complement' else 180}°: {90 if kind == 'complement' else 180} − {a} = {val}°."
-        ds = [(180 - a if kind == "complement" else 90 - a if a < 90 else 270 - a, "Complementary = 90°, supplementary = 180°."), (a, "The {0} is a different angle.".format(kind)), (360 - a, "Not a full turn."), (val + 10, "Arithmetic slip.")]
-    elif d == "medium":
-        x = rng.randint(5, 40)
-        k1, k2 = rng.randint(1, 5), rng.randint(1, 5)
-        c1 = rng.randint(1, 30)
-        kind = rng.choice(["supplementary", "complementary", "vertical"])
-        if kind == "vertical":
-            c2 = (k1 - k2) * x + c1
-            if c2 <= 0 or k1 == k2:
-                return ap_pairs(rng, d)
-            prompt = f"Two vertical angles measure ({_t(k1, 'x')} + {c1})° and ({_t(k2, 'x')} + {c2})°. What is the value of x?"
-            expl = f"Vertical angles are congruent: {_t(k1, 'x')} + {c1} = {_t(k2, 'x')} + {c2} → x = {x}."
-            ds = [(Fraction(180 - c1 - c2, k1 + k2), "Vertical angles are equal, not supplementary."), (k1 * x + c1, "That is the angle measure, not x."), (Fraction(c2 - c1, k1 + k2), "Subtract the x-coefficients; don't add."), (x + 3, "Arithmetic slip.")]
-        else:
-            total = 180 if kind == "supplementary" else 90
-            c2 = total - (k1 + k2) * x - c1
-            if c2 <= 0:
-                return ap_pairs(rng, d)
-            prompt = f"Two {kind} angles measure ({_t(k1, 'x')} + {c1})° and ({_t(k2, 'x')} + {c2})°. What is the value of x?"
-            expl = f"{kind.capitalize()} angles sum to {total}°: {k1 + k2}x + {c1 + c2} = {total} → x = {x}."
-            ds = [(Fraction(c2 - c1, k1 - k2) if k1 != k2 and (c2 - c1) % (k1 - k2) == 0 else x + 7, "The angles are not equal; they sum to {0}°.".format(total)), (k1 * x + c1, "That is one angle's measure, not x."), (Fraction((360 if total == 180 else 180) - c1 - c2, k1 + k2), "The pair sums to {0}°.".format(total)), (x - 2, "Arithmetic slip.")]
-        val = x
-    else:
-        a, b, c = rng.randint(50, 130), rng.randint(50, 130), rng.randint(30, 110)
-        dd = 360 - a - b - c
-        if dd < 20 or dd > 160:
-            return ap_pairs(rng, d)
-        prompt = f"Three angles of a quadrilateral measure {a}°, {b}°, and {c}°. What is the measure of the fourth angle?"
-        val = dd
-        expl = f"A quadrilateral's angles sum to 360°: 360 − {a} − {b} − {c} = {dd}°."
-        ds = [(180 - (a + b + c - 180) if 0 < 180 - (a + b + c - 180) != dd else dd + 20, "The sum for a quadrilateral is 360°, not 180°."), (a + b + c, "Subtract that sum from 360."), (dd + 10, "Arithmetic slip."), ((a + b + c) // 3 if (a + b + c) // 3 != dd else dd - 10, "The fourth angle isn't the average of the others.")]
-    return _numeric_mc(rng, prompt, val, ds, subskill="triangle_angles" if d == "hard" else "parallel_lines", explanation=expl, tags=["geometry", "angles", "pairs"], est=65 if d == "easy" else 85, verify=f"val={val}")
-
-
-# --------------------------------------------------------------------------- #
-# sequences
-# --------------------------------------------------------------------------- #
 def sq_arithmetic_term(rng, d):
     """nth term of an arithmetic sequence (list -> formula -> two given terms)."""
     a1 = rng.randint(-20, 30)
@@ -852,6 +802,7 @@ def sq_arithmetic_term(rng, d):
         expl = f"d = ({_m(aq)} − ({_m(ap_)}))/({q} − {p}) = {_m(dd)}; a₁ = {_m(ap_)} − {p - 1}·({_m(dd)}) = {_m(a1)}; a_{n} = {_m(a1)} + {n - 1}·({_m(dd)}) = {_m(val)}."
         ds = [(ap_ + (n - p) * dd + dd, f"From the {_ordinal(p)} term the number of steps is n − {p} = {_m(n - p)}."), (a1 + n * dd, "Use n − 1 steps from the first term."), (ap_ + (n - p) * (aq - ap_), "Divide the difference of terms by the number of steps between them to get d."), (val + dd, "Arithmetic slip.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="arithmetic", explanation=expl, tags=["sequences", "arithmetic"], est=75 if d == "easy" else 95, verify=f"a1={a1},d={dd},val={val}")
+
 
 
 def sq_geometric_term(rng, d):
@@ -903,6 +854,7 @@ def sq_geometric_term(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill=sub, explanation=expl, tags=["sequences", "geometric"], est=80 if d == "easy" else 100, verify=f"a1={num_str(a1)},r={num_str(r)},val={num_str(val)}")
 
 
+
 def sq_sum(rng, d):
     """Sum of the first n terms (arithmetic), finite geometric sum (hard)."""
     if d != "hard":
@@ -930,9 +882,11 @@ def sq_sum(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="series", explanation=expl, tags=["sequences", "series", "geometric"], est=105, qtype="multi_step_math", verify=f"S={num_str(val)}")
 
 
+
 def _mult(k):
     """The multiplier of a recursive rule: '3·', '' for 1, '−' for −1."""
     return "" if k == 1 else "−" if k == -1 else _m(k) + "·"
+
 
 
 def sq_recursive(rng, d):
@@ -989,6 +943,7 @@ def sq_recursive(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="recursive", explanation=expl, tags=["sequences", "recursive"], est=80 if d == "easy" else 90, verify=f"val={val}")
 
 
+
 def sq_which_term(rng, d):
     """Which term equals a value / common difference from two terms / word context."""
     a1 = rng.randint(-10, 40)
@@ -1023,9 +978,7 @@ def sq_which_term(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill=sub, explanation=expl, tags=["sequences", "arithmetic"], est=80 if d != "hard" else 95, verify=f"val={val}")
 
 
-# --------------------------------------------------------------------------- #
-# logarithms
-# --------------------------------------------------------------------------- #
+
 def lg_evaluate(rng, d):
     """Evaluate log_b(x): integer (easy), fractional/negative (medium), expression (hard)."""
     if d == "easy":
@@ -1075,6 +1028,7 @@ def lg_evaluate(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="evaluate", explanation=expl, tags=["logarithms", "evaluate"], est=70 if d == "easy" else 85, verify=f"val={num_str(val)}")
 
 
+
 def lg_convert(rng, d):
     """Convert between exponential and logarithmic forms (text options)."""
     b = rng.choice([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
@@ -1112,6 +1066,7 @@ def lg_convert(rng, d):
             ds = [(f"y = {k}^{b}", "The log's base is the base of the power."), (f"y = {b}·{k}", "A logarithm is an exponent."), (f"y = {k}/{b}", "Rewrite as a power: y = {0}^{1}.".format(b, k)), (f"y = {b}^(1/{k})", "The exponent is {0}, not 1/{0}.".format(k))]
             expl = f"log_{b}(y) = {k} means {b}^{k} = y."
     return _text_mc(rng, prompt, correct, ds, subskill="convert_forms", explanation=expl, tags=["logarithms", "convert"], est=70 if d != "hard" else 85, verify=correct)
+
 
 
 def lg_properties(rng, d):
@@ -1183,6 +1138,7 @@ def lg_properties(rng, d):
         ds = [(f"{L}({p}^{k}·{q}/{p})" if False else f"{L}({p}^{k}{q}) − {L}({p})" if False else f"{L}({p}^{k} + {q} − {p})", "Sums of logs become products, not sums of arguments."), (f"{L}({p}^{k}·{q})", "The −log({0}) term divides by {0}, lowering the exponent.".format(p)), (f"{L}({p}^{k - 1} + {q})", "Adding logs multiplies the arguments."), (f"{k - 1}·{L}({p}{q})" if k > 2 else f"2·{L}({p}{q})", "Only {0} carries the exponent {1}.".format(p, k - 1))]
         expl = f"Combine: {k}·log p − log p = {f'{k - 1}·log p = log(p^{k - 1})' if k > 2 else 'log p'}; adding log q gives {correct}."
     return _text_mc(rng, prompt, correct, ds, subskill="properties", explanation=expl, tags=["logarithms", "properties"], est=90, verify=correct)
+
 
 
 def lg_solve(rng, d):
@@ -1260,9 +1216,7 @@ def lg_solve(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill=sub, explanation=expl, tags=["logarithms", "solve"], est=70 if d == "easy" else 90, verify=f"x={num_str(val)}")
 
 
-# --------------------------------------------------------------------------- #
-# complex_numbers
-# --------------------------------------------------------------------------- #
+
 def _cx(a, b):
     """Render a + bi."""
     if b == 0:
@@ -1271,6 +1225,7 @@ def _cx(a, b):
     if a == 0:
         return bi
     return f"{_m(a)} {'+' if b > 0 else '−'} {bi.lstrip('−')}"
+
 
 
 def cx_powers(rng, d):
@@ -1303,6 +1258,7 @@ def cx_powers(rng, d):
     return _text_mc(rng, prompt, val, ds, subskill="powers_of_i", explanation=expl, tags=["complex", "powers-of-i"], est=65 if d == "easy" else 75, verify=f"i^{n}={val}")
 
 
+
 def cx_add_sub(rng, d):
     """Add / subtract complex numbers (easy/medium); simplify √ of negatives (hard)."""
     a, b = rng.choice([v for v in range(-9, 10) if v]), rng.choice([v for v in range(-9, 10) if v])
@@ -1332,6 +1288,7 @@ def cx_add_sub(rng, d):
     return _text_mc(rng, prompt, correct, ds, subskill="arithmetic", explanation=expl, tags=["complex", "add-subtract"], est=70, verify=correct)
 
 
+
 def cx_multiply(rng, d):
     """Multiply complex numbers; squares; i² = −1."""
     a, b = rng.choice([v for v in range(-7, 8) if v]), rng.choice([v for v in range(-7, 8) if v])
@@ -1356,6 +1313,7 @@ def cx_multiply(rng, d):
         ds = [(_cx(a * a + b * b, 2 * a * b), "i² = −1, so b² is subtracted."), (_cx(a * a, b * b), "(a + bi)² = a² + 2abi + b²i², not a² + b²."), (_cx(a * a - b * b, a * b) if a * b != im else _cx(re + 1, im), "The middle term is 2abi."), (_cx(a * a + b * b, 0) if a * a + b * b != re or im else _cx(re, -im), "Squaring is not multiplying by the conjugate.")]
         expl = f"({_cx(a, b)})² = {_joined(_m(a * a), _t(2 * a * b, 'i'), _t(b * b, 'i²'))} = {correct}."
     return _text_mc(rng, prompt, correct, ds, subskill="arithmetic", explanation=expl, tags=["complex", "multiply"], est=75 if d == "easy" else 90, verify=correct)
+
 
 
 def cx_conjugate_modulus(rng, d):
@@ -1397,55 +1355,7 @@ def cx_conjugate_modulus(rng, d):
     return _text_mc(rng, prompt, correct, ds, subskill="conjugate_modulus", explanation=expl, tags=["complex", "divide"], est=105, qtype="multi_step_math", verify=correct)
 
 
-# --------------------------------------------------------------------------- #
-# Family registry
-# --------------------------------------------------------------------------- #
-FAMILIES = {
-    "number_properties": {
-        "easy": [np_gcf_lcm, np_primes_factors, np_parity, np_order_ops, np_scientific, np_fdp, np_divisibility],
-        "medium": [np_gcf_lcm, np_primes_factors, np_parity, np_order_ops, np_scientific, np_fdp, np_divisibility],
-        "hard": [np_gcf_lcm, np_primes_factors, np_parity, np_order_ops, np_scientific, np_fdp, np_divisibility],
-    },
-    "coordinate_geometry": {
-        "easy": [cg_distance, cg_midpoint, cg_circle, cg_lines, cg_point_on_line],
-        "medium": [cg_distance, cg_midpoint, cg_circle, cg_lines, cg_point_on_line],
-        "hard": [cg_distance, cg_midpoint, cg_circle, cg_lines, cg_point_on_line],
-    },
-    "angles_polygons": {
-        "easy": [ap_transversal, ap_triangle, ap_polygon, ap_pairs],
-        "medium": [ap_transversal, ap_triangle, ap_polygon, ap_pairs],
-        "hard": [ap_transversal, ap_triangle, ap_polygon, ap_pairs],
-    },
-    "sequences": {
-        "easy": [sq_arithmetic_term, sq_geometric_term, sq_sum, sq_recursive, sq_which_term],
-        "medium": [sq_arithmetic_term, sq_geometric_term, sq_sum, sq_recursive, sq_which_term],
-        "hard": [sq_arithmetic_term, sq_geometric_term, sq_sum, sq_recursive, sq_which_term],
-    },
-    "logarithms": {
-        "easy": [lg_evaluate, lg_convert, lg_properties, lg_solve],
-        "medium": [lg_evaluate, lg_convert, lg_properties, lg_solve],
-        "hard": [lg_evaluate, lg_convert, lg_properties, lg_solve],
-    },
-    "complex_numbers": {
-        "easy": [cx_powers, cx_add_sub, cx_multiply, cx_conjugate_modulus],
-        "medium": [cx_powers, cx_add_sub, cx_multiply, cx_conjugate_modulus],
-        "hard": [cx_powers, cx_add_sub, cx_multiply, cx_conjugate_modulus],
-    },
-}
 
-# Convenience dispatchers (one per skill), mirroring the legacy SAT entry points.
-number_properties = _dispatch(FAMILIES, "number_properties")
-coordinate_geometry = _dispatch(FAMILIES, "coordinate_geometry")
-angles_polygons = _dispatch(FAMILIES, "angles_polygons")
-sequences = _dispatch(FAMILIES, "sequences")
-logarithms = _dispatch(FAMILIES, "logarithms")
-complex_numbers = _dispatch(FAMILIES, "complex_numbers")
-
-
-# =========================================================================== #
-# Bank-growth families (v2.1)
-# =========================================================================== #
-# ---- number_properties ------------------------------------------------------ #
 def np_counting(rng, d):
     """Count multiples in a range; sum of consecutive integers; digit problems."""
     if d == "easy":
@@ -1472,6 +1382,7 @@ def np_counting(rng, d):
         expl = f"The multiples are {mults[0]}, {mults[1]}, …, {mults[-1]} ({len(mults)} terms); sum = {len(mults)}·({mults[0]} + {mults[-1]})/2 = {val}."
         ds = [(len(mults), "That is how many multiples there are, not their sum."), (val + k, "Check the last multiple."), (val - mults[0], "Include the first multiple."), (len(mults) * (mults[0] + mults[-1]), "Divide by 2 after multiplying by the count.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="integer_reasoning", explanation=expl, tags=["number", "counting"], est=75 if d == "easy" else 90, verify=f"val={val}")
+
 
 
 def np_fraction_word(rng, d):
@@ -1511,7 +1422,7 @@ def np_fraction_word(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="fraction_decimal_percent", explanation=expl, tags=["number", "fractions", "word-problem"], est=80 if d != "hard" else 100, qtype="multi_step_math" if d != "easy" else "multiple_choice", verify=f"val={val}")
 
 
-# ---- coordinate_geometry ---------------------------------------------------- #
+
 def cg_parallel_distance(rng, d):
     """Distance between parallel lines (horizontal/vertical, then slanted with 3-4-5 slopes)."""
     if d == "easy":
@@ -1538,6 +1449,7 @@ def cg_parallel_distance(rng, d):
         expl = f"Distance = |b₁ − b₂|/√(1 + m²) = {gap}/√(1 + ({num_str(m)})²) = {gap}/({c}/{q}) = {val}."
         ds = [(gap, "That is the vertical gap; divide by √(1 + m²)."), (Fraction(gap, c), "√(1 + m²) = {0}/{1}, not {0}.".format(c, q)), (k * p, "Use the denominator of the slope, not the numerator, after simplifying."), (val + k, "Arithmetic slip.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="parallel_perpendicular", explanation=expl, tags=["coordinate", "distance", "parallel"], est=70 if d == "easy" else 100, verify=f"val={val}")
+
 
 
 def cg_area_coords(rng, d):
@@ -1571,6 +1483,7 @@ def cg_area_coords(rng, d):
         expl = f"Use the shoelace formula: ½|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = ½·{twice} = {val}."
         ds = [(twice, "Take half of the shoelace sum."), ((x2 - x1) * (y3 - y1) // 2 if (x2 - x1) * (y3 - y1) // 2 != val else val + 2, "The triangle is not a right triangle with those legs."), (val + 1, "Arithmetic slip."), ((x2 - x1) * (y3 - y1), "The enclosing box is larger than the triangle.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="distance_midpoint", explanation=expl, tags=["coordinate", "area"], est=80 if d != "hard" else 105, verify=f"area={val}")
+
 
 
 def cg_transform(rng, d):
@@ -1611,72 +1524,7 @@ def cg_transform(rng, d):
     return _text_mc(rng, prompt, correct, ds, subskill="points_on_lines", explanation=expl, tags=["coordinate", "transformation"], est=70 if d != "hard" else 85, verify=correct)
 
 
-# ---- angles_polygons ---------------------------------------------------------- #
-def ap_diagonals(rng, d):
-    """Number of diagonals of a polygon and related counting."""
-    names = {4: "quadrilateral", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon", 10: "decagon", 12: "dodecagon"}
-    if d == "easy":
-        n = rng.choice([5, 6, 7, 8])
-        val = n * (n - 3) // 2
-        prompt = rng.choice([f"How many diagonals does a {names[n]} have?", f"How many diagonals can be drawn in a convex polygon with {n} sides?"])
-        expl = f"Each of the {n} vertices connects to {n - 3} others by a diagonal; each diagonal is counted twice: {n}·{n - 3}/2 = {val}."
-        ds = [(n * (n - 3), "Each diagonal joins two vertices, so divide by 2."), (n - 3, "That is the number of diagonals from one vertex."), (n * (n - 1) // 2, "That counts the sides as well as the diagonals."), (val + n, "Arithmetic slip.")]
-    elif d == "medium":
-        n = rng.choice([9, 10, 11, 12, 14, 15, 16, 18, 20])
-        val = n * (n - 3) // 2
-        prompt = f"How many diagonals does a convex polygon with {n} sides have?"
-        expl = f"Diagonals = n(n − 3)/2 = {n}·{n - 3}/2 = {val}."
-        ds = [(n * (n - 3), "Divide by 2."), (n * (n - 1) // 2 - n + n, "Subtract the {0} sides from the number of segments joining vertices.".format(n)) if False else (n * (n - 1) // 2, "That counts sides too; subtract {0}.".format(n)), (n - 3, "That is the diagonals from a single vertex."), (val - n, "Arithmetic slip.")]
-    else:
-        n = rng.choice([6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
-        val = n
-        prompt = f"A convex polygon has {n * (n - 3) // 2} diagonals. How many sides does it have?"
-        expl = f"Solve n(n − 3)/2 = {n * (n - 3) // 2}: n² − 3n − {n * (n - 3)} = 0 → (n − {n})(n + {n - 3}) = 0 → n = {n}."
-        ds = [(n - 3, "That is n − 3, the diagonals per vertex."), (n + 1, "Check: {0}·{1}/2 ≠ {2}.".format(n + 1, n - 2, n * (n - 3) // 2)), (n * (n - 3) // 2 // 2 if n * (n - 3) // 4 != n else n + 2, "Solve n(n − 3)/2 = diagonals; don't halve the count."), (n - 1, "Check: {0}·{1}/2 ≠ {2}.".format(n - 1, n - 4, n * (n - 3) // 2))]
-    return _numeric_mc(rng, prompt, val, ds, subskill="polygon_angles", explanation=expl, tags=["geometry", "polygon", "diagonals"], est=70 if d != "hard" else 95, verify=f"n={n}")
 
-
-ap_diagonals.small_space = True
-
-
-def ap_angle_chase(rng, d):
-    """Angles around a point / on a line in ratios; bisectors."""
-    if d == "easy":
-        a = rng.randint(20, 150)
-        b = rng.randint(20, 180 - a - 10)
-        c = 180 - a - b
-        prompt = f"Three angles together form a straight line. Two of them measure {a}° and {b}°. What is the measure of the third angle?"
-        val = c
-        expl = f"Angles on a straight line sum to 180°: 180 − {a} − {b} = {c}°."
-        ds = [(360 - a - b, "A straight angle is 180°, not 360°."), (a + b, "Subtract from 180."), (abs(a - b) if abs(a - b) != c else c + 10, "Subtract both from 180."), (c + 5, "Arithmetic slip.")]
-    elif d == "medium":
-        triples = [(p, q, r) for p in range(1, 12) for q in range(p, 14) for r in range(q + 1, 20)
-                   if 360 % (p + q + r) == 0 and math.gcd(math.gcd(p, q), r) == 1 and p + q + r <= 36]
-        p, q, r = rng.choice(triples)
-        k = 360 // (p + q + r)
-        prompt = rng.choice([f"Three angles with a common vertex fill the full turn around that vertex, and their measures are in the ratio {p}:{q}:{r}. What is the measure of the largest angle?",
-                             f"Three angles meet at a point and together measure 360°. If their measures are in the ratio {p}:{q}:{r}, what is the measure of the largest angle?",
-                             f"The angles around a point are in the ratio {p}:{q}:{r}. What is the measure, in degrees, of the largest of the three angles?"])
-        val = r * k
-        expl = f"{p + q + r}x = 360 → x = {k}; largest = {r}·{k} = {val}°."
-        ds = [(p * k, "That is the smallest angle."), (q * k, "That is the middle angle."), (r * 180 // (p + q + r), "Angles around a point sum to 360°, not 180°."), (k, "That is x, the common factor.")]
-    else:
-        a = rng.randint(30, 150)
-        x = rng.randint(10, 40)
-        k = rng.randint(2, 4)
-        # AOB + BOC = (kx + c) + x = a, so c = a − (k + 1)x. (The old c = a − kx
-        # left x off BOC: the keyed x did not solve the stated equation.)
-        c = a - (k + 1) * x
-        if c <= 0:
-            return ap_angle_chase(rng, d)
-        prompt = f"Ray OB lies inside angle AOC, which measures {a}°. If angle AOB measures ({k}x + {c})° and angle BOC measures x°, what is the measure of angle BOC?"
-        val = x
-        expl = f"({k}x + {c}) + x = {a} → {k + 1}x = {a - c} → x = {x}; angle BOC = {x}°."
-        ds = [(k * x + c, "That is angle AOB."), (Fraction(a - c, k), "Both angles contain x; the coefficient is {0}.".format(k + 1)), (a - c, "That is {0}x; divide by {0} to find x.".format(k + 1)), (x + 2, "Arithmetic slip.")]
-    return _numeric_mc(rng, prompt, val, ds, subskill="parallel_lines" if d != "hard" else "triangle_angles", explanation=expl, tags=["geometry", "angles", "chase"], est=70 if d == "easy" else 90, verify=f"val={val}")
-
-
-# ---- sequences -------------------------------------------------------------- #
 def sq_geometric_word(rng, d):
     """Geometric sequences and series in context."""
     name = rng.choice(NAMES)
@@ -1711,6 +1559,7 @@ def sq_geometric_word(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="series" if d != "easy" else "geometric", explanation=expl, tags=["sequences", "geometric", "word-problem"], est=85 if d == "easy" else 100, verify=f"val={num_str(val)}")
 
 
+
 def sq_pattern(rng, d):
     """Figure/toothpick patterns and explicit formulas."""
     a, dd = rng.randint(3, 10), rng.randint(2, 6)
@@ -1739,7 +1588,7 @@ def sq_pattern(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="arithmetic" if d == "easy" else "series", explanation=expl, tags=["sequences", "pattern"], est=80 if d == "easy" else 100, verify=f"val={val}")
 
 
-# ---- logarithms ------------------------------------------------------------- #
+
 def lg_word(rng, d):
     """Logarithms in context: pH, decibels, Richter scale."""
     if d == "easy":
@@ -1785,6 +1634,7 @@ def lg_word(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="evaluate", explanation=expl, tags=["logarithms", "word-problem"], est=80 if d == "easy" else 95, verify=f"val={val}")
 
 
+
 def lg_natural(rng, d):
     """Natural logs and e: ln(e^k), e^(ln k), solving e^x = c (expressions)."""
     k = rng.randint(2, 40)
@@ -1817,7 +1667,7 @@ def lg_natural(rng, d):
     return _text_mc(rng, prompt, correct, ds, subskill="solve_exponential", explanation=expl, tags=["logarithms", "natural"], est=90, verify=correct)
 
 
-# ---- complex_numbers ---------------------------------------------------------- #
+
 def cx_conj_product(rng, d):
     """(a + bi)(a − bi), |z|², and the real/imaginary parts of products."""
     a, b = rng.choice([v for v in range(-9, 10) if v]), rng.choice([v for v in range(-9, 10) if v])
@@ -1852,6 +1702,7 @@ def cx_conj_product(rng, d):
     return _numeric_mc(rng, prompt, val, ds, subskill="conjugate_modulus", explanation=expl, tags=["complex", "conjugate"], est=75 if d != "hard" else 90, verify=f"a={a},b={b},val={val}")
 
 
+
 def cx_quadratic(rng, d):
     """Complex solutions of quadratics."""
     if d == "easy":
@@ -1883,14 +1734,384 @@ def cx_quadratic(rng, d):
     return _text_mc(rng, prompt, correct, ds, subskill="arithmetic", explanation=expl, tags=["complex", "quadratic"], est=80 if d != "hard" else 100, verify=correct)
 
 
-_NEW_ACT = {
-    "number_properties": [np_counting, np_fraction_word],
-    "coordinate_geometry": [cg_parallel_distance, cg_area_coords, cg_transform],
-    "angles_polygons": [ap_diagonals, ap_angle_chase],
-    "sequences": [sq_geometric_word, sq_pattern],
-    "logarithms": [lg_word, lg_natural],
-    "complex_numbers": [cx_conj_product, cx_quadratic],
+np_parity.small_space = True
+
+
+# --------------------------------------------------------------------------- #
+# angles_polygons (also drawn by the SAT and the PSATs, and typed there: typed_gen.py)
+# --------------------------------------------------------------------------- #
+@retrying
+def ap_transversal(rng, d):
+    """Angle pairs formed by parallel lines and a transversal."""
+    if d == "easy":
+        a = _nz(rng, 31, 149, 90, 60, 120)
+        name, equal = rng.choice([("corresponding", True), ("alternate interior", True), ("alternate exterior", True), ("same-side interior", False), ("same-side exterior", False)])
+        val = a if equal else 180 - a
+        prompt = rng.choice([f"Two parallel lines are cut by a transversal. One of a pair of {name} angles measures {a}°. What is the measure, in degrees, of the other angle of the pair?",
+                             f"A transversal crosses two parallel lines. If one angle measures {a}°, what is the measure, in degrees, of its {name} angle?"])
+        why = (f"When the lines are parallel, {name} angles have equal measures, so the other angle is {a}° too." if equal else
+               f"When the lines are parallel, {name} angles are supplementary: 180° − {a}° = {val}°.")
+        return _nums(rng, prompt, val, [
+            (180 - val, f"The two angles are {'equal, not supplementary' if equal else 'supplementary, not equal'}: they lie {'at matching places' if name == 'corresponding' else 'on opposite sides of the transversal' if equal else 'on the same side of the transversal'}."),
+            (abs(90 - a), "That measures from a right angle. No right angle is given."),
+            (360 - a, "That is what is left of a full turn around one point. These angles are at two different points."),
+            (F(val, 2), "Nothing here cuts an angle in half.")], why, sub="parallel_lines", tags=["geometry", "angles", "parallel"], est=60)
+    if d == "medium":
+        k, c, x = rng.randint(2, 6), rng.randint(3, 40), rng.randint(8, 32)
+        angle = k * x + c
+        _need(20 <= angle <= 160, angle != 90)
+        name, equal = rng.choice([("alternate interior", True), ("corresponding", True), ("same-side interior", False)])
+        other = angle if equal else 180 - angle
+        why = (f"The angles are equal: {k}x + {c} = {other}. So {k}x = {other - c} and x = {x}." if equal else
+               f"The angles are supplementary: ({k}x + {c}) + {other} = 180. So {k}x = {180 - other - c} and x = {x}.")
+        return _nums(rng, f"Two parallel lines are cut by a transversal. Two {name} angles measure ({k}x + {c})° and {other}°. What is the value of x?", x, [
+            (F((180 - other if equal else other) - c, k), f"{name.capitalize()} angles are {'equal; they do not have to add up to 180°' if equal else 'supplementary; they are not equal'}."),
+            (angle, f"That is the measure of the angle ({k}x + {c})°, not x."),
+            (F(other if equal else 180 - other, k), f"Take {c} away before dividing by {k}."),
+            (k * x, f"That is {k}x. Divide by {k}."),
+            (F((other if equal else 180 - other) + c, k), f"{c} is added to {k}x, so subtract it from the other side.")],
+            why, sub="parallel_lines", tags=["geometry", "angles", "parallel"], est=80)
+    k1, k2, x, c1 = rng.randint(2, 6), rng.randint(2, 6), rng.randint(8, 32), _nz(rng, -20, 40)
+    a1 = k1 * x + c1
+    c2 = 180 - a1 - k2 * x
+    _need(k1 != k2, c2, abs(c2) <= 60, 25 <= a1 <= 155, a1 != 90)
+    small, large = sorted((a1, 180 - a1))
+    ask, val = rng.choice([("smaller", small), ("larger", large)])
+    even = F(c2 - c1, k1 - k2)                      # the x that makes the two expressions equal
+    total = _joined(f"{k1 + k2}x", c1 + c2)
+    return _nums(rng, f"Two parallel lines are cut by a transversal. A pair of same-side interior angles measure ({_joined(f'{k1}x', c1)})° and ({_joined(f'{k2}x', c2)})°. What is the measure, in degrees, of the {ask} of the two angles?", val, [
+        (x, "That is the value of x, not the measure of an angle."),
+        (large if ask == "smaller" else small, f"That is the {'larger' if ask == 'smaller' else 'smaller'} of the two angles."),
+        (k1 * even + c1 if 0 < k1 * even + c1 < 180 else None, "Same-side interior angles are supplementary. That sets the two expressions equal."),
+        (large - small, "That is the difference of the two angles."),
+        (90, "The two angles add up to 180°, but they are not equal.")],
+        f"Same-side interior angles are supplementary, so {total} = 180 and x = {x}. The angles measure {a1}° and {180 - a1}°, and the {ask} is {val}°.",
+        sub="parallel_lines", tags=["geometry", "angles", "parallel"], est=95, qtype="multi_step_math")
+
+
+@retrying
+def ap_triangle(rng, d):
+    """Triangle angle sum, isosceles, exterior angles."""
+    tags = ["geometry", "angles", "triangle"]
+    if d == "easy":
+        a, b = rng.randint(20, 95), rng.randint(20, 80)
+        c = 180 - a - b
+        _need(c >= 15, a != b)
+        prompt = rng.choice([f"Two angles of a triangle measure {a}° and {b}°. What is the measure, in degrees, of the third angle?",
+                             f"In triangle ABC, the measure of angle A is {a}° and the measure of angle B is {b}°. What is the measure, in degrees, of angle C?"])
+        return _nums(rng, prompt, c, [
+            (a + b, "That is the sum of the two given angles. Subtract it from 180°."),
+            (360 - a - b, "The angles of a triangle add up to 180°, not 360°."),
+            (180 - max(a, b), f"Subtract both given angles, not only the {max(a, b)}° angle."),
+            (90 - min(a, b), "That treats the triangle as a right triangle, which is not given."),
+            (abs(a - b), "Subtract both angles from 180°, not one from the other.")],
+            f"The angles of a triangle add up to 180°, so the third one is 180° − {a}° − {b}° = {c}°.", sub="triangle_angles", tags=tags, est=60)
+    if d == "medium":
+        kind = rng.choice(["base", "vertex", "exterior"])
+        if kind == "base":
+            v = _nz(rng, 20, 140, 60)
+            _need(v % 2 == 0)
+            base = (180 - v) // 2
+            return _nums(rng, f"In an isosceles triangle, the angle between the two sides of equal length measures {v}°. What is the measure, in degrees, of each of the other two angles?", base, [
+                (180 - v, "That is both base angles together. Halve it."),
+                (v, "The two equal angles are the ones across from the equal sides, not the one between them."),
+                (F(v, 2), f"Subtract {v}° from 180° before halving."),
+                (F(360 - v, 2), "The angles of a triangle add up to 180°, not 360°."),
+                (90 - v if v < 90 else None, "That makes the angles add up to 90°, as the two acute angles of a right triangle do.")],
+                f"The other two angles are equal, and they add up to 180° − {v}° = {180 - v}°. Each is {180 - v}° ÷ 2 = {base}°.", sub="triangle_angles", tags=tags, est=75)
+        if kind == "vertex":
+            b = _nz(rng, 20, 85, 45, 60)
+            return _nums(rng, f"An isosceles triangle has two angles that each measure {b}°. What is the measure, in degrees, of the third angle?", 180 - 2 * b, [
+                (180 - b, f"There are two angles of {b}°. Subtract both."),
+                (2 * b, f"That is the sum of the two {b}° angles. Subtract it from 180°."),
+                (F(180 - b, 2), f"That would be the size of two equal angles if only one angle were {b}°."),
+                (b, "Three equal angles would each measure 60°."),
+                (360 - 2 * b, "The angles of a triangle add up to 180°, not 360°.")],
+                f"The angles add up to 180°, so the third one is 180° − 2 · {b}° = {180 - 2 * b}°.", sub="triangle_angles", tags=tags, est=70)
+        a, b = rng.randint(25, 80), rng.randint(25, 80)
+        _need(a != b, a + b != 90)
+        return _nums(rng, f"Two interior angles of a triangle measure {a}° and {b}°. What is the measure, in degrees, of the exterior angle at the third vertex?", a + b, [
+            (180 - a - b, "That is the interior angle at the third vertex. The exterior angle and it add up to 180°."),
+            (360 - a - b, "That is what is left of a full turn, not of a straight line."),
+            (180 - a, f"That is the exterior angle at the {a}° vertex."),
+            (180 - b, f"That is the exterior angle at the {b}° vertex.")],
+            f"The third interior angle is 180° − {a}° − {b}° = {180 - a - b}°. The exterior angle makes a straight line with it: 180° − {180 - a - b}° = {a + b}°, which is the sum of the other two interior angles.",
+            sub="triangle_angles", tags=tags, est=80)
+    if rng.random() < 0.5:
+        p, q, r = rng.choice([(1, 2, 3), (2, 3, 4), (3, 4, 5), (2, 2, 5), (1, 3, 5), (3, 5, 7), (4, 5, 6), (2, 7, 9), (1, 4, 7), (1, 3, 8), (3, 7, 10), (2, 5, 8), (1, 5, 6), (4, 7, 9), (2, 3, 5)])
+        k = 180 // (p + q + r)
+        ask, val = rng.choice([("largest", r * k), ("smallest", p * k)])
+        return _nums(rng, f"The measures of the three angles of a triangle are in the ratio {p}:{q}:{r}. What is the measure, in degrees, of the {ask} angle?", val, [
+            (k, f"That is one part of the ratio. The {ask} angle has {r if ask == 'largest' else p} parts."),
+            (p * k if ask == "largest" else r * k, f"That is the {'smallest' if ask == 'largest' else 'largest'} angle."),
+            (q * k, "That is one of the other angles."),
+            (2 * val if 2 * val < 180 else None, "The angles of a triangle add up to 180°, not 360°."),
+            (F(180, 3), "The angles are in a ratio, so they are not all equal.")],
+            f"Let the angles be {_t(p, 'x')}, {_t(q, 'x')}, and {_t(r, 'x')} degrees. They add up to {p + q + r}x = 180, so x = {k}. The {ask} is {r if ask == 'largest' else p} · {k} = {val}°.",
+            sub="triangle_angles", tags=tags, est=90, qtype="multi_step_math")
+    x, k1, k2 = rng.randint(10, 40), rng.randint(1, 5), rng.randint(1, 5)
+    c1, c2 = _nz(rng, -20, 30), _nz(rng, -20, 30)
+    angles = [k1 * x + c1, k2 * x + c2]
+    third = 180 - sum(angles)
+    _need(third >= 15, min(angles) >= 15, len({*angles, third}) == 3, k1 + k2 >= 3)
+    angles.append(third)
+    val = max(angles)
+    return _nums(rng, f"The angles of a triangle measure ({_joined(_t(k1, 'x'), c1)})°, ({_joined(_t(k2, 'x'), c2)})°, and {third}°. What is the measure, in degrees, of the largest angle?", val, [
+        (x, "That is the value of x, not the measure of an angle."),
+        (min(angles), "That is the smallest angle."),
+        (sorted(angles)[1], "That is the angle in the middle."),
+        (third if val != third else angles[0], "Work out all three angles before choosing the largest."),
+        (180 - third, f"That is the other two angles together.")],
+        f"The angles add up to 180°: {_joined(f'{k1 + k2}x', c1 + c2)} + {third} = 180, so x = {x}. They measure {angles[0]}°, {angles[1]}°, and {third}°, and the largest is {val}°.",
+        sub="triangle_angles", tags=tags, est=95, qtype="multi_step_math")
+
+
+_POLYGON = {4: "quadrilateral", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon", 10: "decagon", 12: "dodecagon"}
+
+
+@retrying
+def ap_polygon(rng, d):
+    """Polygon interior-angle sums, regular polygon angles, sides from an angle."""
+    tags = ["geometry", "angles", "polygon"]
+    if d == "easy":
+        n = rng.choice([4, 5, 6, 7, 8, 9, 10, 12])
+        val = 180 * (n - 2)
+        prompt = rng.choice([f"What is the sum, in degrees, of the interior angles of a {_POLYGON[n]}?",
+                             f"What is the sum, in degrees, of the interior angles of a convex polygon with {n} sides?"])
+        return _nums(rng, prompt, val, [
+            (180 * n, f"Diagonals from one vertex cut the polygon into {n - 2} triangles, not {n}."),
+            (360, "That is the sum of the exterior angles, one at each vertex, of any convex polygon."),
+            (180 * (n - 1), f"Diagonals from one vertex cut the polygon into {n - 2} triangles, not {n - 1}."),
+            (180 * (n - 3), f"{n - 3} is the number of diagonals from one vertex. They make {_count(n - 2, 'triangles')}."),
+            (90 * n, "That would be right if every angle were a right angle.")],
+            f"Diagonals from one vertex cut the polygon into {n} − 2 = {_count(n - 2, 'triangles')}, each with an angle sum of 180°: 180° · {n - 2} = {_n(val)}°.", sub="polygon_angles", tags=tags, est=65)
+    if d == "medium":
+        n = rng.choice([5, 6, 8, 9, 10, 12, 15, 18, 20])
+        inside, outside = 180 - 360 // n, 360 // n
+        shape = f"regular {_POLYGON[n]}" if n in _POLYGON and rng.random() < 0.7 else f"regular polygon with {n} sides"
+        if rng.random() < 0.5:
+            return _nums(rng, f"What is the measure, in degrees, of each interior angle of a {shape}?", inside, [
+                (outside, "That is each exterior angle."),
+                (180 * (n - 2), f"That is the sum of all {n} interior angles. Divide by {n}."),
+                (F(180 * (n - 2), n - 2), f"The angles are shared by {n} vertices, not by {n - 2} triangles."),
+                (F(180 * (n - 1), n), f"The sum of the angles is 180° · ({n} − 2), not 180° · ({n} − 1)."),
+                (F(180, n), "An angle sum of 180° belongs to a triangle.")],
+                f"The interior angles add up to 180° · ({n} − 2) = {_n(180 * (n - 2))}°. The {n} angles are equal, so each is {_n(180 * (n - 2))}° ÷ {n} = {inside}°.", sub="polygon_angles", tags=tags, est=80)
+        return _nums(rng, f"What is the measure, in degrees, of each exterior angle of a {shape}?", outside, [
+            (inside, "That is each interior angle."),
+            (F(180, n), "The exterior angles, one at each vertex, add up to 360°, not 180°."),
+            (F(360, n - 2), f"There are {n} exterior angles, not {n - 2}."),
+            (360 - inside, "The exterior angle makes a straight line, not a full turn, with the interior angle."),
+            (2 * outside, "Count one exterior angle at each vertex, not two.")],
+            f"The exterior angles, one at each vertex, add up to 360°. The {n} of them are equal, so each is 360° ÷ {n} = {outside}°.", sub="polygon_angles", tags=tags, est=75)
+    n = rng.choice([5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36])
+    form = rng.randrange(3)
+    if form == 0:
+        out = 360 // n
+        return _nums(rng, f"Each interior angle of a regular polygon measures {180 - out}°. How many sides does the polygon have?", n, [
+            (out, "That is the measure of each exterior angle, not the number of sides."),
+            (n - 2, f"360 ÷ {out} is the number of sides already. Do not subtract 2."),
+            (n + 2, f"360 ÷ {out} is the number of sides already. Do not add 2."),
+            (F(180, out), "The exterior angles add up to 360°, not 180°."),
+            (F(360, 180 - out), "Divide 360° by an exterior angle, not by an interior angle.")],
+            f"Each exterior angle is 180° − {180 - out}° = {out}°. The exterior angles add up to 360°, so there are 360 ÷ {out} = {n} sides.", sub="polygon_angles", tags=tags, est=90, qtype="multi_step_math")
+    if form == 1:
+        total = 180 * (n - 2)
+        return _nums(rng, f"The interior angles of a convex polygon add up to {_n(total)}°. How many sides does the polygon have?", n, [
+            (n - 2, f"That is the number of triangles, {_n(total)} ÷ 180. The polygon has 2 more sides."),
+            (n - 1, "The number of sides is 2 more than the number of triangles, not 1 more."),
+            (n - 4, "Add 2 to the number of triangles; do not subtract it."),
+            (F(total, 360), "Each triangle in the polygon has an angle sum of 180°, not 360°."),
+            (n + 2, "Add 2 to the number of triangles only once.")],
+            f"If the polygon has n sides, 180(n − 2) = {_n(total)}. So n − 2 = {n - 2} and n = {n}.", sub="polygon_angles", tags=tags, est=85, qtype="multi_step_math")
+    n = rng.choice([5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36])
+    out = 360 // n
+    ratio = F(180 - out, out)
+    _need(ratio.denominator == 1, ratio > 1)
+    return _nums(rng, f"In a regular polygon, each interior angle is {_n(ratio)} times as large as each exterior angle. How many sides does the polygon have?", n, [
+        (out, "That is the measure of each exterior angle, not the number of sides."),
+        (2 * ratio, f"An interior angle and its exterior angle make {ratio + 1} equal parts of 180°, not {ratio}."),
+        (ratio + 1, "That is the number of equal parts in 180°. The exterior angles add up to 360°."),
+        (180 - out, "That is the measure of each interior angle."),
+        (n + 2, f"360 ÷ {out} is the number of sides already. Do not add 2.")],
+        f"The two angles add up to 180°. If the exterior angle is e, then {_n(ratio)}e + e = 180 and e = {out}. The exterior angles add up to 360°, so there are 360 ÷ {out} = {n} sides.", sub="polygon_angles", tags=tags, est=95, qtype="multi_step_math")
+
+
+ap_polygon.small_space = True
+
+
+@retrying
+def ap_pairs(rng, d):
+    """Complementary, supplementary and vertical angles (hard: from a description, or in a quadrilateral)."""
+    tags = ["geometry", "angles", "pairs"]
+    if d == "easy":
+        kind, total, other = rng.choice([("complement", 90, 180), ("supplement", 180, 90)])
+        a = _nz(rng, 8, 82, 45) if total == 90 else _nz(rng, 12, 168, 90)
+        val = total - a
+        prompt = rng.choice([f"What is the measure, in degrees, of the {kind} of an angle that measures {a}°?",
+                             f"Two angles are {kind}ary, and one of them measures {a}°. What is the measure, in degrees, of the other?"])
+        return _nums(rng, prompt, val, [
+            (other - a, f"That makes the two angles add up to {other}°. {kind.capitalize()}ary angles add up to {total}°."),
+            (a - 90 if a > 90 else None, "That takes 90° away from the angle. Take the angle away from 180°."),
+            (a, f"{kind.capitalize()}ary angles have a fixed sum. They are not equal."),
+            (360 - a, "That is what is left of a full turn."),
+            (total + a, f"Subtract the given angle from {total}°; do not add it."),
+            (F(val, 2), f"The other angle is all of what is left of {total}°, not half of it.")],
+            f"{kind.capitalize()}ary angles add up to {total}°: {total}° − {a}° = {val}°.", sub="parallel_lines", tags=tags, est=55)
+    if d == "medium":
+        x, k1, k2 = rng.randint(5, 40), rng.randint(1, 6), rng.randint(1, 6)
+        c1 = _nz(rng, -15, 30)
+        kind = rng.choice(["supplementary", "complementary", "vertical"])
+        _need(k1 != k2, k1 * x + c1 >= 10)
+        one = f"({_joined(_t(k1, 'x'), c1)})°"
+        if kind == "vertical":
+            c2 = (k1 - k2) * x + c1
+            _need(c2, abs(c2) <= 90, k1 * x + c1 <= 170)
+            return _nums(rng, f"Two lines cross. Two vertical angles at the crossing measure {one} and ({_joined(_t(k2, 'x'), c2)})°. What is the value of x?", x, [
+                (F(180 - c1 - c2, k1 + k2), "Vertical angles are equal. They do not have to add up to 180°."),
+                (k1 * x + c1, "That is the measure of each angle, not x."),
+                (F(c2 - c1, k1 + k2), "Subtract one x-term from the other to bring them together; do not add them."),
+                (F(c2 + c1, k1 - k2), "Subtract the constants to bring them together; do not add them."),
+                (abs(c2 - c1), f"That is {abs(k1 - k2)}x. Divide by {abs(k1 - k2)}." if abs(k1 - k2) > 1 else None)],
+                f"Vertical angles are equal: {_joined(_t(k1, 'x'), c1)} = {_joined(_t(k2, 'x'), c2)}. So {_t(abs(k1 - k2), 'x')} = {abs(c2 - c1)}" + (f" and x = {x}." if abs(k1 - k2) > 1 else "."), sub="parallel_lines", tags=tags, est=80)
+        total = 180 if kind == "supplementary" else 90
+        c2 = total - (k1 + k2) * x - c1
+        _need(c2, -30 <= c2 <= 80, k2 * x + c2 >= 10)
+        return _nums(rng, f"Two {kind} angles measure {one} and ({_joined(_t(k2, 'x'), c2)})°. What is the value of x?", x, [
+            (F(c2 - c1, k1 - k2), f"{kind.capitalize()} angles add up to {total}°. They do not have to be equal."),
+            (k1 * x + c1, "That is the measure of one of the angles, not x."),
+            (F(270 - total - c1 - c2, k1 + k2), f"{kind.capitalize()} angles add up to {total}°, not {270 - total}°."),
+            (F(total + c1 + c2, k1 + k2) if c1 + c2 else None, f"Moving {_m(c1 + c2)} to the other side changes its sign."),
+            (k2 * x + c2, "That is the measure of the other angle, not x."),
+            (F(total, k1 + k2) if c1 + c2 else None, "The constants count too.")],
+            f"{kind.capitalize()} angles add up to {total}°: {_joined(f'{k1 + k2}x', c1 + c2)} = {total}. So {k1 + k2}x = {total - c1 - c2} and x = {x}.", sub="parallel_lines", tags=tags, est=80)
+    if rng.random() < 0.5:
+        kind, total = rng.choice([("complement", 90), ("supplement", 180)])
+        k, small = rng.choice([2, 3, 4, 5]), rng.randint(10, 60)
+        big = total - small
+        c = big - k * small
+        _need(c, abs(c) <= 40, big > small)
+        ask, val = rng.choice([("larger", big), ("smaller", small)])
+        rule = f"{abs(c)}° {'more' if c > 0 else 'less'} than {'twice' if k == 2 else f'{k} times'}"
+        return _nums(rng, f"The measure of an angle is {rule} the measure of its {kind}. What is the measure, in degrees, of the {ask} of the two angles?", val, [
+            (small if ask == "larger" else big, f"That is the {'smaller' if ask == 'larger' else 'larger'} of the two angles."),
+            (F(total, k + 1) if ask == "smaller" else total - F(total, k + 1), f"That leaves out the {abs(c)}°."),
+            (F(total + c, k + 1) if ask == "smaller" else total - F(total + c, k + 1), f"The {abs(c)}° is on the wrong side of the equation."),
+            (F(270 - total - c, k + 1) if ask == "smaller" else k * F(270 - total - c, k + 1) + c, f"An angle and its {kind} add up to {total}°, not {270 - total}°."),
+            (F(total - c, k), f"The two angles together are {k + 1}x, not {k}x.")],
+            f"Let the {kind} measure x°. Then x + ({_joined(f'{k}x', c)}) = {total}, so {k + 1}x = {total - c} and x = {small}. The angles measure {small}° and {big}°, and the {ask} is {val}°.",
+            sub="triangle_angles", tags=tags, est=95, qtype="multi_step_math")
+    ks = [1, *(rng.randint(1, 4) for _ in range(3))]
+    x = rng.randint(18, 80)
+    cs = [0, _nz(rng, -20, 40), _nz(rng, -20, 40)]
+    cs.append(360 - sum(ks) * x - sum(cs))
+    angles = [k * x + c for k, c in zip(ks, cs)]
+    _need(all(25 <= a <= 170 for a in angles), len(set(angles)) == 4, abs(cs[3]) <= 60, cs[3], sum(ks) > 4)
+    val = max(angles)
+    shown = _and(f"({_joined(_t(k, 'x'), c)})°" if c else f"{_t(k, 'x')}°" for k, c in zip(ks, cs))
+    return _nums(rng, f"The four angles of a quadrilateral measure {shown}. What is the measure, in degrees, of the largest angle?", val, [
+        (x, "That is the value of x, which is also the first angle, not the largest."),
+        (sorted(angles)[2], "That is the second largest angle."),
+        (F(180 - sum(cs), sum(ks)) if sum(cs) < 180 else None, "The angles of a quadrilateral add up to 360°, not 180°, and that is x, not an angle."),
+        (max(k * F(360, sum(ks)) + c for k, c in zip(ks, cs)) if sum(cs) else None, "The constants count when the four measures are added."),
+        (180 - val if val != 90 else None, "The largest angle does not have to have a supplement among the others.")],
+        f"The angles of a quadrilateral add up to 360°: {_joined(f'{sum(ks)}x', sum(cs))} = 360, so x = {x}. The angles measure {_and(f'{a}°' for a in angles)}, and the largest is {val}°.",
+        sub="triangle_angles", tags=tags, est=100, qtype="multi_step_math")
+
+
+@retrying
+def ap_diagonals(rng, d):
+    """Number of diagonals of a polygon and related counting."""
+    tags = ["geometry", "polygon", "diagonals"]
+    count = lambda n: n * (n - 3) // 2
+    if d == "hard":
+        n = rng.choice([6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
+        return _nums(rng, f"A convex polygon has exactly {count(n)} diagonals. How many sides does it have?", n, [
+            (n - 3, "That is the number of diagonals from one vertex."),
+            (n + 1, f"A polygon with {n + 1} sides has {n + 1} · {n - 2} ÷ 2 = {count(n + 1)} diagonals."),
+            (n - 1, f"A polygon with {n - 1} sides has {n - 1} · {n - 4} ÷ 2 = {count(n - 1)} diagonals."),
+            (count(n) - n, "Counting the sides twice does not give the number of sides."),
+            (F(count(n), 2), "Each diagonal joins two vertices, but halving the number of diagonals does not give the number of vertices.")],
+            f"A polygon with n sides has n(n − 3)/2 diagonals. So n(n − 3) = {2 * count(n)}, or n² − 3n − {2 * count(n)} = 0, which factors as (n − {n})(n + {n - 3}) = 0. The number of sides is {n}.",
+            sub="polygon_angles", tags=tags, est=95, qtype="multi_step_math")
+    n = rng.choice([5, 6, 7, 8]) if d == "easy" else rng.choice([9, 10, 11, 12, 14, 15, 16, 18, 20])
+    shape = f"a {_POLYGON[n]}" if n in _POLYGON and rng.random() < 0.6 else f"a convex polygon with {n} sides"
+    prompt = rng.choice([f"How many diagonals does {shape} have?", f"A diagonal joins two vertices that are not next to each other. How many diagonals can be drawn in {shape}?"])
+    return _nums(rng, prompt, count(n), [
+        (n * (n - 3), "That counts each diagonal twice, once from each end."),
+        (n - 3, "That is the number of diagonals from one vertex only."),
+        (n * (n - 1) // 2, f"That counts the {n} sides as well as the diagonals."),
+        (n * (n - 2) // 2 if n % 2 == 0 else n * (n - 2), f"A vertex has no diagonal to itself or to either neighbor, so each one has {n - 3} diagonals, not {n - 2}."),
+        (n, "That is the number of sides.")],
+        f"From each of the {n} vertices, diagonals go to {n} − 3 = {n - 3} others. That counts every diagonal twice: {n} · {n - 3} ÷ 2 = {count(n)}.", sub="polygon_angles", tags=tags, est=70 if d == "easy" else 80)
+
+
+ap_diagonals.small_space = True
+
+
+@retrying
+def ap_angle_chase(rng, d):
+    """Angles on a line (easy), around a point in a ratio (medium), split by a ray (hard)."""
+    tags = ["geometry", "angles", "chase"]
+    if d == "easy":
+        a, b = rng.randint(20, 120), rng.randint(20, 120)
+        c = 180 - a - b
+        _need(c >= 12, a != b)
+        prompt = rng.choice([f"Three angles share a vertex and together form a straight angle. Two of them measure {a}° and {b}°. What is the measure, in degrees, of the third?",
+                             f"From a point on a line, two rays are drawn on the same side of the line, making three angles. Two of the angles measure {a}° and {b}°. What is the measure, in degrees, of the third?"])
+        return _nums(rng, prompt, c, [
+            (360 - a - b, "Angles that make up a straight line add up to 180°, not 360°."),
+            (a + b, "That is the two given angles together. Subtract that from 180°."),
+            (180 - max(a, b), f"Subtract both given angles, not only the {max(a, b)}° angle."),
+            (abs(a - b), "Subtract both angles from 180°, not one from the other."),
+            (180 - min(a, b), f"Subtract both given angles, not only the {min(a, b)}° angle.")],
+            f"The three angles add up to 180°, so the third is 180° − {a}° − {b}° = {c}°.", sub="parallel_lines", tags=tags, est=60)
+    if d == "medium":
+        ratios = [(p, q, r) for p in range(1, 12) for q in range(p, 14) for r in range(q + 1, 20)
+                  if 360 % (p + q + r) == 0 and math.gcd(p, q, r) == 1 and 6 <= p + q + r <= 36 and r * 360 // (p + q + r) < 180]
+        p, q, r = rng.choice(ratios)
+        k = 360 // (p + q + r)
+        prompt = rng.choice([f"Three angles share a vertex and fill the full turn around it. Their measures are in the ratio {p}:{q}:{r}. What is the measure, in degrees, of the largest angle?",
+                             f"Three rays from one point divide the full turn around it into three angles with measures in the ratio {p}:{q}:{r}. What is the measure, in degrees, of the largest angle?"])
+        return _nums(rng, prompt, r * k, [
+            (F(r * k, 2), "Angles around a point add up to 360°, not 180°."),
+            (p * k, "That is the smallest angle." if p != q else "That is one of the two smaller angles."),
+            (q * k, "That is the angle in the middle."),
+            (k, f"That is one part of the ratio. The largest angle has {r} parts."),
+            (120, "The angles are in a ratio, so they are not all equal."),
+            (360 - r * k, "That is the other two angles together.")],
+            f"The ratio has {p} + {q} + {r} = {p + q + r} parts, which make 360°, so one part is 360° ÷ {p + q + r} = {k}°. The largest angle is {r} · {k}° = {r * k}°.", sub="parallel_lines", tags=tags, est=80)
+    a, x, k = rng.randint(50, 160), rng.randint(10, 40), rng.randint(2, 5)
+    c = a - (k + 1) * x
+    _need(2 <= c <= 50, a != 90)
+    ask, val = rng.choice([("BOC", x), ("AOB", a - x)])
+    return _nums(rng, f"Ray OB lies inside angle AOC, which measures {a}°. If angle AOB measures ({k}x + {c})° and angle BOC measures x°, what is the measure, in degrees, of angle {ask}?", val, [
+        (a - val, f"That is angle {'AOB' if ask == 'BOC' else 'BOC'}, the other part."),
+        (F(a - c, k) if ask == "BOC" else a - F(a - c, k), f"Angle BOC adds another x, so the two angles together contain {k + 1}x."),
+        (a - c if ask == "BOC" else k * x, f"That is {k + 1}x. Divide by {k + 1}." if ask == "BOC" else f"That is {k}x. Angle AOB is {c}° more."),
+        (F(a + c, k + 1) if ask == "BOC" else a - F(a + c, k + 1), f"The {c} has to be subtracted from {a}, not added."),
+        (F(a, 2), "Ray OB does not have to cut the angle in half.")],
+        f"The two parts add up to the whole angle: ({k}x + {c}) + x = {a}. So {k + 1}x = {a - c} and x = {x}." + (f" Angle BOC measures {x}°." if ask == "BOC" else f" Angle AOB measures {k} · {x} + {c} = {a - x}°."),
+        sub="triangle_angles", tags=tags, est=90, qtype="multi_step_math")
+
+
+# --------------------------------------------------------------------------- #
+# Family registry
+# --------------------------------------------------------------------------- #
+_ALL = {
+    "number_properties": [np_gcf_lcm, np_primes_factors, np_parity, np_order_ops, np_scientific, np_fdp, np_divisibility, np_counting, np_fraction_word],
+    "coordinate_geometry": [cg_distance, cg_midpoint, cg_circle, cg_lines, cg_point_on_line, cg_parallel_distance, cg_area_coords, cg_transform],
+    "angles_polygons": [ap_transversal, ap_triangle, ap_polygon, ap_pairs, ap_diagonals, ap_angle_chase],
+    "sequences": [sq_arithmetic_term, sq_geometric_term, sq_sum, sq_recursive, sq_which_term, sq_geometric_word, sq_pattern],
+    "logarithms": [lg_evaluate, lg_convert, lg_properties, lg_solve, lg_word, lg_natural],
+    "complex_numbers": [cx_powers, cx_add_sub, cx_multiply, cx_conjugate_modulus, cx_conj_product, cx_quadratic],
 }
-for _skill, _fns in _NEW_ACT.items():
-    for _d in ("easy", "medium", "hard"):
-        FAMILIES[_skill][_d].extend(_fns)
+FAMILIES = {skill: {d: list(fns) for d in ("easy", "medium", "hard")} for skill, fns in _ALL.items()}
+
+# One question of a skill, from any of its families (as in math_gen.py).
+number_properties = _dispatch(FAMILIES, "number_properties")
+coordinate_geometry = _dispatch(FAMILIES, "coordinate_geometry")
+angles_polygons = _dispatch(FAMILIES, "angles_polygons")
+sequences = _dispatch(FAMILIES, "sequences")
+logarithms = _dispatch(FAMILIES, "logarithms")
+complex_numbers = _dispatch(FAMILIES, "complex_numbers")
