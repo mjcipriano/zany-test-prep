@@ -2692,7 +2692,7 @@ def ball_from_braking_cart(rng, d):
     way = rng.random() < 0.7
     verb = "brakes" if way else "speeds up"
     return num(rng, f"A cart rolls along a level track at {u0} m/s. A tube on it shoots a ball straight up, as seen from the cart, at {vy} m/s. At the same moment the cart {verb} at {a} m/s². There is no air resistance. How far from the tube is the ball when it comes back down to the same height?{G10}", gap,
-               [(0, f"That would hold if the cart kept its speed. It {verb}, and the ball does not."), (u0 * t, "That is how far the ball travels along the track. The cart moves too."), (a * t * t, "The gap is ½at²."), (abs(u0 * t - (gap if way else -gap)), "That is how far the cart travels."), (0.5 * a * (t / 2) ** 2, "The ball goes up and comes down; that is only the time to the top."), (a * t, "That is the change in the cart's speed, not a distance."), (gap * 1.6, None)],
+               [(0, f"That would hold if the cart kept its speed. It {verb}, and the ball does not."), (u0 * t, "That is how far the ball travels along the track. The cart moves too."), (a * t * t, "The gap is ½at²."), (abs(u0 * t - (gap if way else -gap)), "That is how far the cart travels."), (0.5 * a * (t / 2) ** 2, f"That is the gap after {t / 2:g} s, when the ball is at the top of its path. It still has to come down."), (a * t, "That is the change in the cart's speed, not a distance."), (gap * 1.6, None)],
                f"The ball is in the air for 2({vy}) ÷ 10 = {t:g} s and keeps the horizontal velocity of {u0} m/s. In that time the cart covers ½({a})({t:g})² = {gap:g} m {'less' if way else 'more'} than the ball, whatever the speed of the cart was at first.", None, u("m"), check=lambda v: f"A gap of {n3(v)} m takes √(2 × {n3(v)}/{a}) = {n3(math.sqrt(2 * v / a))} s to open. The ball is in the air for {t:g} s.", **PHY)
 
 
@@ -2813,7 +2813,7 @@ def pull_and_acceleration(rng, d):
                    f"From the first row to the last, the pull rises {Ps[-1] - Ps[0]:g} N and the acceleration {a(Ps[-1]) - a(Ps[0]):g} m/s², so m = {m} kg. In the first row, {Ps[0]:g} − f = {m}({a(Ps[0]):g}), so f = {fr:g} N. μ = {fr:g} ÷ {m * 10} = {f(mu)}.", stim, f, gap=0.06, est=140, check=lambda v: f"With μ = {f(v)}, friction on this {m} kg block would be {n3(v * m * 10)} N. The table puts the acceleration at zero at a pull of {fr:g} N.", **PHY)
     return num(rng, f"A block slides along a level surface, pulled by a horizontal force. The table shows its acceleration for different pulls. What pull would keep it moving at a constant velocity?", fr,
                [(Ps[0], "The block is still speeding up at that pull."), (0.001, "Without a pull, friction would slow the block."), (Ps[0] / 2, "The acceleration is not proportional to the pull, because friction does not change."), (Ps[1] - Ps[0], "That is the difference between two pulls in the table."), (m, "That is the mass of the block, in kilograms."), (Ps[0] - a(Ps[0]), "The acceleration has to be multiplied by the mass."), (fr * 1.4 if fr * 1.4 < Ps[0] * 0.95 else None, None)],
-               f"The mass is {Ps[-1] - Ps[0]:g} ÷ {a(Ps[-1]) - a(Ps[0]):g} = {m} kg. In the first row, {Ps[0]:g} − f = {m}({a(Ps[0]):g}), so friction is {fr:g} N. A pull equal to that gives zero acceleration.", stim, lambda v: "0 N" if v < 0.01 else u("N")(v), est=130, check=lambda v: f"At {n3(v)} N the acceleration would be ({n3(v)} − {fr:g}) ÷ {m} = {n3((v - fr) / m)} m/s², not zero.", **PHY)
+               f"From the first row to the last, the pull rises {Ps[-1] - Ps[0]:g} N and the acceleration {a(Ps[-1]) - a(Ps[0]):g} m/s², so m = {m} kg. In the first row, {Ps[0]:g} − f = {m}({a(Ps[0]):g}), so friction is {fr:g} N. A pull equal to that gives zero acceleration.", stim, lambda v: "0 N" if v < 0.01 else u("N")(v), est=130, check=lambda v: f"At {n3(v)} N the acceleration would be ({n3(v)} − {fr:g}) ÷ {m} = {n3((v - fr) / m)} m/s², not zero.", **PHY)
 
 
 def banked_turn(rng, d):
@@ -2940,7 +2940,7 @@ def kinetic_energy_graph(rng, d):
     W = fr * x2
     return num(rng, f"{base} How much energy was lost to friction altogether?", W,
                [(K1, "Friction also acted while the child was pulling."), (fr * x1, "That is only the first part."), (pull * x1 + fr * x2, "The work done by the child is where the energy came from; it is not a second loss."), (K1 - k0, "That is the gain in kinetic energy over the first part."), (W * 1.5, None), (W / 2, None), (K1 + k0, None)],
-               f"Friction is the slope of the second part, {K1}/{x2 - x1:.0f} = {fr} N. Over all {x2:.0f} m it takes {W:.0f} J: the {k0} J at the start and the {pull * x1} J of work done by the child.", stim, u("J"), check=lambda v: f"{n3(v)} J over {x2:.0f} m would mean friction of {n3(v / x2)} N. The second part of the graph falls by {fr} J in each meter.", **PHY)
+               f"Friction is the slope of the second part, {K1}/{x2 - x1:.0f} = {fr} N. Over all {x2:.0f} m it takes {W:.0f} J: " + (f"the {k0} J at the start and the {pull * x1} J of work done by the child." if k0 else "all of the work that the child did."), stim, u("J"), check=lambda v: f"{n3(v)} J over {x2:.0f} m would mean friction of {n3(v / x2)} N. The second part of the graph falls by {fr} J in each meter.", **PHY)
 
 
 def spring_patch_ramp(rng, d):
@@ -3103,7 +3103,7 @@ def corner_crash(rng, d):
     ratio = rng.choice([(1, 1, "at 45° to both roads"), (4, 3, "with 4 m of travel north for every 3 m east"), (3, 4, "with 3 m of travel north for every 4 m east"), (2, 1, "with 2 m of travel north for every 1 m east"), (1, 2, "with 1 m of travel north for every 2 m east")])
     n, e, words_ = ratio
     v2 = m1 * v1 * n / e / m2
-    if abs(v2 - round(v2)) > 1e-9 or not 4 <= v2 <= 40:
+    if abs(v2 - round(v2)) > 1e-9 or not 4 <= v2 <= 28:
         raise Degenerate
     return num(rng, f"A {m1:,} kg car going east at {v1} m/s and a {m2:,} kg truck going north collide at a crossing and lock together. They slide off {words_}. How fast was the truck moving?", v2,
                [(v1 * n / e if m1 != m2 else None, "The momenta are in that ratio, not the speeds."), (m1 * v1 * e / n / m2 if n != e else None, "The ratio is upside down: north is the truck's direction."), (m2 * v1 * n / e / m1 if m1 != m2 else None, "The heavier vehicle needs less speed for the same momentum."), (v1, "Equal speeds do not give equal momenta here." if m1 != m2 else "Equal speeds would send them off at 45°."), (m1 * v1 / (m1 + m2), "That is the eastward velocity after the crash."), (v2 * 1.41421, None), (v2 / 2, None), (v2 * 1.7, None)],
@@ -3116,7 +3116,7 @@ def bounce_back(rng, d):
     va, vb = rng.choice([(1, 1), (2, 2), (2, 4), (1, 3), (1, 5), (3, 3), (2, 1), (3, 1), (4, 1), (1, 2), (4, 2), (3, 2)])
     k = Fr(v + va, vb)                                      # mB/mA
     before, after = Fr(v * v), Fr(va * va) + k * vb * vb
-    if after > before or k == 1:
+    if after > before or k == 1 or k.denominator not in (1, 2, 5):       # a ratio that a short decimal gives exactly
         raise Degenerate
     el = after == before
     s_ = rng.choice([1, 2])
@@ -3328,7 +3328,7 @@ def ends_of_an_orbit(rng, d):
                    [(0.5 * m * v1 ** 2, "The probe is still moving at the farthest point."), (0.5 * m * v2 ** 2, "That is the kinetic energy left at the farthest point."), (0.5 * m * (v1 - v2) ** 2, "Square each speed first, then subtract."), (0.5 * m * (v1 ** 2 - (v1 / math.sqrt(k)) ** 2), "Angular momentum mvr is the same at both points, so the speed goes as 1/r."), (m * (v1 ** 2 - v2 ** 2), "Kinetic energy is ½mv²."), (dK * 1.4, None)],
                    f"No outside torque acts about the star, so mvr is conserved: v = {v1}/{k} = {v2} km/s at the farthest point. The kinetic energy falls by ½({m})({v1}² − {v2}²) = {dK:,.0f} MJ, and the potential energy rises by the same amount.", None, f, check=lambda v: f"That is more than all of the kinetic energy at the closest point, {n3(0.5 * m * v1 ** 2)} MJ." if v > 0.5 * m * v1 ** 2 else f"That would leave {n3(0.5 * m * v1 ** 2 - v)} MJ of kinetic energy at the farthest point. Angular momentum gives a speed of {v2} km/s there, which is {n3(0.5 * m * v2 ** 2)} MJ.", **PHY)
     return grid(rng, f"A probe orbits a star in an ellipse. At its closest it is {r1} million km from the star's center and moves at {v1} km/s. What is its speed at its farthest point, {r1 * k} million km away, and why?",
-                (f"{v2} km/s", f"{v1 / math.sqrt(k):.1f} km/s"), ("the star's pull exerts no torque about the star", "the star's pull does no work on the probe"),
+                (f"{v2} km/s", f"{v1 / math.sqrt(k):.3g} km/s"), ("the star's pull exerts no torque about the star", "the star's pull does no work on the probe"),
                 "The speed goes as 1/r at these two points: mvr is the same.", "The pull does work: it slows the probe on its way out.",
                 f"The pull points straight at the star, so its torque about the star is zero, and mvr stays the same. v = {v1}({r1}/{r1 * k}) = {v2} km/s.", **PHY)
 
@@ -3552,6 +3552,7 @@ def fountain(rng, d):
                    [(v / k, "The area goes as the square of the diameter."), (v, "That is the speed in the nozzle."), (v * k ** 2, "The water is slower in the wider pipe."), (20 * h / k ** 2 if abs(20 * h - v) > 0.5 else None, "Take the square root: v² = 2gh."), (math.sqrt(10 * h) / k ** 2, "From ½v² = gh, v² = 2gh."), (V * 2, None), (V / 2, None)],
                    f"To rise {h:g} m the water leaves at √(2 × 10 × {h:g}) = {v:g} m/s. The pipe has {k}² = {k * k} times the area, so the water there moves at {v:g} ÷ {k * k} = {f(V)}.", None, f, check=lambda w: f"At {f(w)} in the pipe, the water would leave the nozzle {k * k} times as fast, at {n3(w * k * k)} m/s, and rise {n3((w * k * k) ** 2 / 20)} m, not {h:g} m.", **PHY)
     k2 = rng.choice([2, 3])
+    h = rng.choice([0.5, 0.8, 1.2, 1.5, 2] if k2 == 2 else [0.1, 0.2, 0.25, 0.3, 0.4])      # 81 times 0.4 m is 32 m
     from fractions import Fraction as Fr
     r_ = {2: "half", 3: "one third of"}[k2]
     g = lambda x: f"{x:g} times as high"
