@@ -22,10 +22,11 @@ def dec(x, places=2):
     return ap_core.dec(x + math.copysign(10.0 ** -(places + 6), x), places).replace("-", "−")
 
 
-def spread(rng, val, wrong, fmt, lo=None, hi=None):
+def spread(rng, val, wrong, fmt, lo=None, hi=None, step=1):
     """Three wrong answers for a number, chosen so that the right one is as likely to be the smallest
     option as the largest. ``wrong`` holds (value, note) pairs. Where a side has too few of them, a slip
-    of a factor or of the decimal point fills it now and then. Nothing is offered outside ``lo`` to ``hi``."""
+    of a factor or of the decimal point fills it now and then. Nothing is offered outside ``lo`` to ``hi``, and a
+    filler is a multiple of ``step``: nobody can read 51% off a chart marked in tens."""
     right = fmt(val)
     whole = "." not in right
     sides, seen = ([], []), {right}
@@ -49,12 +50,12 @@ def spread(rng, val, wrong, fmt, lo=None, hi=None):
         for f, note in ((2, "That is twice the answer: check each step."), (0.5, "That is half the answer: check each step."), (0.1, "That is ten times too small: check the decimal point."),
                         (1.5, "That is too large: check each step."), (0.75, "That is too small: check each step."), (0.25, "That is a quarter of the answer: check each step."), (3, "That is three times the answer: check each step."), (1.25, "That is a little too large: check the last step.")):
             v = val * f
-            if not whole or abs(v - round(v)) < 1e-9:
+            if not whole or abs(v / step - round(v / step)) < 1e-9:
                 add(v, note, 3)
         if whole:
             for k in (1, -1, 2, -2, 3, -3):
-                if lo is not None or val + k > 0 or val <= 0:
-                    add(val + k, "That is close, but not what the numbers give: check the last step.", 3)
+                if lo is not None or val + k * step > 0 or val <= 0:
+                    add(val + k * step, "That is close, but not what the numbers give: check the last step.", 3)
         own = [k for k in range(4) if k <= len(sides[0]) and 3 - k <= len(sides[1])]
     if not own:
         raise ap_core.Degenerate(f"too few wrong answers for {right}")

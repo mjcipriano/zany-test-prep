@@ -105,7 +105,7 @@ def stems(q, col=1):
     out = []
     for r in q.rows:
         stem = int(r[1 if len(r) == 3 else 0])
-        cell = r[{1: 1, "left": 0, "right": 2}[col]]
+        cell = r[{1: 1, "left": 0, "right": 2}[col]].replace("\u2007", "").strip()
         if re.fullmatch(r"[\d ]+", cell):
             out += [10 * stem + int(x) for x in cell.split()]
     return sorted(out)
