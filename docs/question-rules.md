@@ -199,6 +199,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - A wrong option in a draft question is a sentence a careful student might really write: on the
   topic, true, and failing for one reason that its note can state. An insult to the reader or a
   fact about something else is thrown out at sight (blind reading of December 2026).
+- Every wrong option has a note of its own, about this option in this text. Until v3.21 the short AP Lang sets
+  shared eight notes ("The passage does not support that reading ...") among 540 options, which teaches nothing.
+- A claim that a draft's evidence is said to support says no more than the evidence does. "One of the cheapest ways to
+  protect people from heat" was keyed for two temperatures that say nothing about cost.
 - Drafts by different students sound different. Nine drafts with the same plan (a relative, one
   poll, a fair concession, a short last line) read as one practised columnist.
 - A sentence offered to replace or join another in a draft is read with the sentence after it:
@@ -302,6 +306,9 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   imitates no named writer. In a hard AP Literature set, one wrong option of each question
   is a reading that is partly true, and its note says which part; a line number is checked
   against the line (`tools/tests/test_lit3.py`).
+- Every AP Literature reading question carries the code of its skill in the course description ("pm4.C"),
+  and `content/coverage/aplit.json` counts them. The exam does not ask for the name of a form, a meter or a
+  rhyme scheme, so no question does: ask what the pattern does for the poem (`tools/tests/test_lit_skills.py`).
 
 ## 8. Teaching
 

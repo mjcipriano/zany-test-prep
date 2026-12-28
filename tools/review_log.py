@@ -292,12 +292,15 @@ def cmd_carry(args):
 
 
 def coverage(exam: str):
-    """[(topic, questions)] for the official topics in content/coverage/<name>.json."""
+    """[(topic, questions)] for the official topics in content/coverage/<name>.json. Where one set tests
+    several of them, "questions" in that file gives the code of each of its questions."""
     plan = json.loads((COVERAGE / f"{exam}.json").read_text(encoding="utf-8"))
     units = index(plan["exam"])["units"]
+    coded = {u: codes.split() for u, codes in plan.get("questions", {}).items()}
     for topic in plan["topics"]:
         hit = {u for u in units for p in topic.get("units", ()) if fnmatch.fnmatch(u, p)}
-        yield topic, sum(units[u]["n"] for u in hit if not u.startswith(("card:", "task:")))
+        yield topic, sum(coded[u].count(topic["code"]) if u in coded else units[u]["n"]
+                         for u in hit if not u.startswith(("card:", "task:")))
 
 
 def cmd_coverage(args):
@@ -412,7 +415,7 @@ def main():
         p = sub.add_parser(name)
         p.set_defaults(run=globals()[f"cmd_{name}"])
         if name in ("index", "status", "coverage"):
-            p.add_argument("--exam", nargs="*", default=None)
+            p.add_argument("--exam", nargs="*", action="extend", default=None)
         if name in ("todo", "sheet", "blind"):
             p.add_argument("--exam", nargs=1, required=True)
             p.add_argument("--kind", choices=["fact", "form", "family", "set", "pool", "card", "task"])
