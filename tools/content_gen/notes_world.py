@@ -455,7 +455,7 @@ e: The profit went to Leopold and the companies | Belgium took it over in 1908 a
 # the Battle of Adwa
 d: That was Isandlwana in 1879 | Italy did that in 1935 and 1936 | Ethiopia did beat Egypt in the 1870s, but Adwa was fought against Italy
 c: Italy moved south from its colony of Eritrea into Ethiopia | Britain did not try to take Ethiopia | The canal was under British control and was not the issue
-e: Italy had to recognize Ethiopia's independence | Egypt was under British occupation, and Italy had lost the battle | Ethiopia kept its land and its emperor. Its neighbors became colonies
+e: Italy had to recognize Ethiopia's independence | Egypt was under British occupation, and Italy had lost the battle | Ethiopia kept its independence and its emperor. Its neighbors became colonies
 
 # the Spanish-American War
 d: Spain lost and gave up nearly all of its empire | That was the war of 1846 to 1848 | That was in 1867
@@ -465,7 +465,7 @@ e: Spain lost Cuba, Puerto Rico, Guam and the Philippines | Cuba became independ
 # the South African War
 d: That was in 1879, against an African kingdom | That was during World War I | Those frontier wars went on from the 1700s
 c: The Zulu kingdom had been broken up in 1879 | The canal had opened thirty years before | Britain had ended slavery in the 1830s
-e: Both lost their independence in 1902 | The land and the mines went to Britain. Germany had helped the Boers with words only | Africans were kept from power until 1994
+e: Both lost their independence in 1902 | The land and the mines went to Britain. Germany stayed out of the war | Africans were kept from power until 1994
 
 # the spread of Social Darwinism
 d: It was used to argue the opposite | That is Darwin's own theory about nature, not about nations | Missionaries often spoke this way, but on religious grounds
@@ -652,7 +652,7 @@ e: It was split between two alliances | Soviet troops stayed in East Germany | A
 # the Chinese Communist Revolution
 d: That was in 1911 and 1912 | That was in the late 1920s. Chiang lost the war that ended in 1949 | That was the Cultural Revolution of 1966
 c: Peasants were for the Communists, and landlords were against them | The United States helped the Nationalists | Japan lost that war, but its invasion had weakened the Nationalists
-e: It became a communist state allied with Moscow | The Nationalists fled to Taiwan and have never given it up | They lost it and moved their government to Taiwan
+e: It became a communist state allied with Moscow | The Nationalists fled to Taiwan, which the People's Republic has never ruled | They lost it and moved their government to Taiwan
 
 # the Korean War
 d: That was the Vietnam War | That was from 1910 to 1945 | The North attacked, and it was China that sent an army
@@ -700,12 +700,12 @@ e: Millions fled, and hundreds of thousands were killed | Both states became ind
 # the creation of Israel
 d: The United Nations had planned two states. Only one was declared | Syria had been a French mandate, but Palestine was a British one | That was in 1956
 c: The Ottomans had limited Jewish settlement | They opposed the plan and sent armies when the state was declared | That came eight years later, in 1956
-e: War broke out the next day | The first to do so was Egypt, in 1979 | Britain had just left. The British flag came down on the day the state was declared
+e: War broke out the next day | The first to do so was Egypt, in 1979 | Britain had just left and had handed the question to the United Nations
 
 # the Mau Mau uprising
 d: That was from 1954 to 1962 | Kenya was a British colony. The Germans ruled its neighbor to the south | That was at Sharpeville in 1960
 c: Settlers kept the best land, and that was the main grievance | There was no such plan. The revolt was about land and rule | That caused some friction, but the revolt was about land and rule
-e: Britain gave up Kenya in 1963 | Jomo Kenyatta, whom the British had jailed, became its leader | The two stayed separate countries, a continent's length apart
+e: Britain gave up Kenya in 1963 | Jomo Kenyatta, whom the British had jailed, became its leader | The two stayed separate countries, more than a thousand miles apart
 
 # the Battle of Dien Bien Phu
 d: American troops came in the 1960s. This was against the French | The French garrison was surrounded and surrendered in May 1954 | That was another war against France
@@ -720,7 +720,7 @@ e: Both had to withdraw under pressure from Washington and Moscow | Nasser becam
 # the independence of Ghana
 d: That was Algeria, five years later | Portugal's colonies became free in the 1970s | That was Rhodesia in 1965
 c: The movement used strikes, boycotts and elections | There was no such order. Britain and the Gold Coast's leaders agreed on it | Britain was among the winners, but it was short of money
-e: They were encouraged. Seventeen states followed in 1960 | Britain began to leave its other African colonies, starting with Nigeria in 1960 | Ghana became a republic in 1960
+e: They were encouraged. Seventeen states followed in 1960 | Britain began to leave its other African colonies, Nigeria among the first, in 1960 | Ghana became a republic in 1960
 
 # the independence of Algeria
 d: That is closer to Ghana. Algeria was French | That was Angola in 1975 | That was the Congo in 1960

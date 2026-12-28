@@ -68,3 +68,78 @@ Notes on single texts:
 | longer-lives | UN World Population Prospects | Wikipedia, "Demographics of Africa", "Demographics of China", "Demographics of the world" |
 | five-states-compared, three-networks | summaries of our own | the rows rest on `fact-world.md`, "Mali Empire" (governors, vassal kings, tolls on gold, copper and salt) and "Aztec Empire" |
 
+## Claims in the new sets
+
+"W:" is the English Wikipedia page of that name, read as wikitext on December 28, 2026. "Search" means that only the summary of a web search was seen.
+
+| Set | Claim | Page | Result |
+|---|---|---|---|
+| java-odoric | Majapahit from 1293; Hindu and Buddhist court; vassal kings; Kublai's fleet of 1293 beaten by Raden Wijaya | W: Majapahit; W: Mongol invasion of Java | confirmed |
+| mexica-tribute | about 900 to 1,300 Spanish foot soldiers and 50,000 or more allies at the siege | W: Fall of Tenochtitlan | confirmed; "fewer than a thousand" is the lower count |
+| lalibela-churches | eleven churches of about 1200; "a second Jerusalem"; Ethiopia Christian since Ezana (300s); its bishop came from Alexandria | W: Rock-Hewn Churches, Lalibela; W: Ezana of Axum; W: Ethiopian Empire | confirmed |
+| golden-bull-1356 | ban on leagues aimed at town alliances; Hanseatic League a network of guilds and towns | W: Golden Bull of 1356; W: Hanseatic League | confirmed |
+| laborers-after-the-plague | wages up, serfdom nearly gone in the west by the 1400s | W: Consequences of the Black Death | confirmed |
+| five-states-compared | Mali: governors and vassal states; tolls on gold, copper and salt | W: Mali Empire | confirmed; the other rows in `fact-world.md` |
+| paper-money-of-the-khan | overissue, inflation, notes nearly worthless by 1368 | search (a study by Guan, Palma and Wu, and its summaries) | confirmed, search only |
+| paper-money-of-the-khan | bills of exchange among Italian merchants; Persia's paper money under Gaykhatu | W: Bill of exchange; W: Gaykhatu | confirmed |
+| a-night-at-the-inn | inns a day's journey apart; routes round the desert meet at Kashgar; paper made at Samarkand | W: Caravanserai; W: Silk Road; W: Samarkand | confirmed |
+| crops-that-traveled | Champa rice, two harvests, given out by officials under Zhenzong (997–1022) | W: Champa rice | confirmed; "1012" and "Yangzi" cut because the page does not give them |
+| crops-that-traveled | lemons and sour oranges brought by Arabs; bananas in Africa | W: Citrus; W: Banana | confirmed |
+| past-cape-bojador | rounded in 1434 by Gil Eanes; the turn out to sea; Elmina 1482; chronicle drafted about 1453 | W: Cape Bojador; W: Volta do mar; W: Elmina Castle; W: Gomes Eanes de Zurara | confirmed |
+| the-king-of-kongo | 1483; Afonso from 1509; letter of 1526; board of inspectors; São Tomé | W: Kingdom of Kongo; W: Afonso I of Kongo | confirmed |
+| who-ran-the-indian-ocean | Omani siege and capture of Fort Jesus, 1696–1698; Muscat 1650; Banda, about 14,000 of 15,000 dead, enslaved or fled | W: Fort Jesus; W: Muscat; W: Dutch conquest of the Banda Islands | confirmed |
+| njinga-of-ndongo | 1622, 1624, Matamba 1631, Dutch 1641, peace 1656; refugees from slavery; the chair ("a popular story") | W: Nzinga of Ndongo and Matamba | confirmed; the passage says "the story goes" |
+| montagu-on-ottoman-women | published 1763, a year after her death; wife's property under coverture | W: Lady Mary Wortley Montagu; W: Coverture | confirmed |
+| useful-subjects | expulsion of 1492, Bayezid II, a press in 1493; Jews moved to Constantinople after 1453; the queue and massacres of those who refused; Ming hair rules | W: Alhambra Decree; W: History of the Jews in the Ottoman Empire; W: Queue (hairstyle) | confirmed |
+| rights-of-women | Talleyrand; Gouges executed 1793; Mott and Stanton in London, 1840; French women's vote 1944 | W: A Vindication of the Rights of Woman; W: Olympe de Gouges; W: Seneca Falls Convention; W: Women's suffrage; clubs closed in 1793: `hist-eu.md` | confirmed |
+| rousseau-on-force | only the general will may make laws | W: The Social Contract | confirmed |
+| egypt-under-muhammad-ali | textile industry, state monopolies, end of monopolies after the treaty of Balta Liman | W: Muhammad Ali of Egypt | confirmed |
+| the-invisible-hand | Corn Laws 1815 to 1846; Navigation Acts repealed 1849 | W: Corn Laws; W: Navigation Acts | confirmed |
+| a-cake-of-soap | Lever Brothers 1884–85; vegetable oils; Congo concession 1911, forced labor; act of 1855; bank of 1865 | W: Lever Brothers; W: Huileries du Congo Belge; W: Limited liability; W: HSBC | confirmed |
+| two-households | 60,000 copies in the first year | W: Isabella Beeton | confirmed |
+| largest-city | cholera and the sewers of the 1860s | W: Great Stink | confirmed |
+| was-industry-a-gain | wages up only 15% from the 1780s to the 1850s; life expectancy rose from the 1870s; half the world urban in 2007 | W: Industrial Revolution; W: Urbanization | confirmed |
+| argentina-owned-from-abroad | British railroads; crisis of 1890; refrigerated beef; Italian and Spanish migrants | W: Rail transport in Argentina; W: Baring crisis; W: Economic history of Argentina | confirmed |
+| all-out-production | more than 1,500 large factories moved east in 1941 | W: Evacuation in the Soviet Union | confirmed |
+| cities-from-the-air | Guernica 1937; Rotterdam 1940; Hamburg 35,000 to 40,000; Tokyo more than 90,000; Chongqing from 1938 | W: Bombing of Guernica; W: German bombing of Rotterdam; W: Bombing of Hamburg in World War II; W: Bombing of Tokyo (10 March 1945); W: Bombing of Chongqing | confirmed |
+| cities-from-the-air | share of civilians among the dead | W: World War I casualties; W: World War II casualties | first draft said that most of the dead of World War I were soldiers; the counts vary, so it now says "half or more by most counts" |
+| two-famines | 3.5 to 5 million; quotas, blacklists, exports; Cambodia 1975 to 1979, about 2 million, a quarter; the Cham | W: Holodomor; W: Cambodian genocide; W: Khmer Rouge | confirmed |
+| atlantic-charter | Churchill in 1941: meant for countries under Nazi rule | W: Atlantic Charter | confirmed |
+| building-an-economy | land reform, canal, Aswan 1960–1970; Arusha 1967; forced villages 1973–1975; literacy 17% to 63% | W: Gamal Abdel Nasser; W: Aswan High Dam; W: Julius Nyerere; W: Ujamaa | confirmed |
+| from-empire-to-britain | right of Commonwealth citizens to settle until 1962 | W: Commonwealth Immigrants Act 1962 | confirmed |
+| land-to-the-tiller | China done by 1952, then cooperatives; Kerala 1969; Iran 1963 | W: Chinese Land Reform; W: Land reform in Kerala; W: White Revolution | confirmed |
+| soul-force | Sharpeville, 69 killed; Mandela's 27 years; sabotage from 1961 | W: Nelson Mandela; W: Umkhonto we Sizwe | confirmed |
+| order-they-said | Franco 1939–1975, languages; Amin 1971, ninety days in 1972, shops handed to supporters; Pinochet about 3,000 dead | W: Francisco Franco; W: Idi Amin; W: Augusto Pinochet | confirmed |
+| after-september-11 | founded 1988; Shining Path from 1980 | W: Al-Qaeda; W: Shining Path | confirmed |
+| one-rivalry-two-wars | Angola 1975–2002, Cuban and South African troops; contras paid and trained by the United States, election of 1990 | W: Angolan Civil War; W: Nicaraguan Revolution; W: Contras | confirmed |
+| children-per-woman | Iran's change of policy in 1989, free services | W: Family planning in Iran | confirmed |
+| influenza-in-the-pacific | the Talune; quarantine under Governor Poyer; the Mau, nonviolent | W: SS Talune; W: American Samoa; W: Mau movement | confirmed; Tonga had a queen by November 1918 (its king died that April), corrected |
+| diseases-left-behind | smallpox gone 1980; streptomycin 1946; more than a million tuberculosis deaths a year; Haiti's cholera, about 10,000 dead | W: Smallpox; W: Tuberculosis; W: Haiti cholera outbreak | confirmed |
+| diseases-left-behind | Soviet vaccine and American experts in the smallpox campaign | search (Manela; OSU Origins; Center for Global Development) | confirmed, search only |
+| forest-cleared | cattle about 80% of clearing; soybeans | W: Deforestation of the Amazon rainforest | confirmed |
+| trees-and-power | 1977; more than 51 million trees; Uhuru Park tower 1989; jailed; Nobel Prize 2004 | W: Wangari Maathai; W: Green Belt Movement | confirmed |
+| olympic-teams | satellite broadcast in 1964 | W: 1964 Summer Olympics | confirmed |
+| songs-that-traveled | Awaara in the Soviet Union 1954, its song known in the Soviet Union, Turkey and China; Marley at Zimbabwe's independence | W: Awaara; W: Bob Marley; versions in other languages: search | confirmed |
+| caracas-1989 | took office February 2, terms announced February 16, riots February 27; 277 dead by the official count | W: Caracazo | confirmed |
+| two-ways-to-say-no | about 40,000 marchers; Weibo opened August 14, 2009; Facebook blocked in China in 2009 | W: 1999 Seattle WTO protests; W: Weibo; W: Censorship of Facebook | confirmed |
+
+Not looked up, and so resting on the writer's knowledge: how long letters took to reach India; what the marchers in Seattle wore and which trade rulings they named; China as the main backer of the Khmer Rouge; and the general statements in the explanations that say why a
+wrong answer fails.
+
+## The 1,332 notes on wrong answers
+
+Every wrong answer in `wrong_world.py` has a note that says what is true instead. 317 of the 1,332 wrong answers were replaced at the same time: most were reversals of the right answer
+that nobody would choose, and the right answer had been the second longest of the four in two questions out of three. Its place by length is now spread evenly (test:
+`test_the_length_rank_of_the_right_answer_is_spread`).
+
+How the notes were checked: the descriptions, causes and effects they lean on are the confirmed rows of `fact-world.md`. A script then looked for the year and the names of each note
+together on the saved Wikipedia pages (see `vn3` below). Notes without a year or a name, and those the script did not match, rest on the writer's knowledge. The log says so row by row.
+
+## Older open points, now checked
+
+`hist-world.md` and `v320-hist-world.md` ended with lists of facts that no page had been opened for. These were found on Wikipedia pages today: Edict of Nantes, Henry VIII as head of the church,
+William of Orange, the Armada, Tordesillas, the king's execution in 1793, Guadalupe Hidalgo, the Monroe Doctrine, the Zimmermann telegram, New Deal jobs and banks, the Nuremberg Laws, the
+Luddites, the Chartists, Menelik at Adwa, abolition in Brazil in 1888, the unification of Hawaii by 1810, Philippine independence in 1946, the Indian naval mutiny, Chernobyl, Bhopal, the date of the
+WTO, the embargo of 1973, Muhammad Ali's mills, the Safavids to 1722, Goa in 1510, Akbar's house of worship of 1575, Talikota in 1565, the twelve years of the Pueblo Revolt, King Philip's War, abolition in
+Suriname and the British Empire, the Treaty of Amiens, the Concordat, the coastal evacuation of the 1660s, the Uganda Railway, British railroads in Argentina, Japan's leaving the League, the Algerian war, the
+Great Leap Forward, the Cambodian massacres, the withdrawal from Afghanistan in 1989 and the crown's patronage of the church in Spanish America.
