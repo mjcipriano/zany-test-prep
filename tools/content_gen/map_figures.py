@@ -172,8 +172,8 @@ def mf_choropleth(rng, d):
         notes = {sum(v == k for v in levels): f"That counts only the class “{labels[k]}”; the class above it counts too.",
                  sum(v >= 1 for v in levels): f"That includes the class “{labels[1]}”, which is below {cuts[1]}.",
                  6 - count: f"That counts the provinces below {cuts[k - 1]}."}
-        below = rng.choice([b for b in range(4) if count - b >= 0 and count + 3 - b <= 6])   # the options are four counts in a row
-        wrong = [(n_(v), notes.get(v, "Use the key: count the provinces in every class that is at or above the value.")) for v in range(count - below, count - below + 4) if v != count]
+        below = rng.choice([b for b in range(5) if count - b >= 0 and count + 4 - b <= 6])   # the options are five counts in a row
+        wrong = [(n_(v), notes.get(v, "Use the key: count the provinces in every class that is at or above the value.")) for v in range(count - below, count - below + 5) if v != count]
         return text(rng, f"{intro} In how many provinces is the value {cuts[k - 1]} or more?", n_(count), wrong, sub="maps",
                     tags=tags + ["counting"], stim=F.stimulus(fig),
                     why=(f"Only the class “{labels[2]}” is {cuts[1]} or more." if k == 2 else
@@ -664,7 +664,7 @@ def _real_map(region, members, letters=(), what="Members"):
 def _lettered(rng, names):
     names = list(names)
     rng.shuffle(names)
-    return list(zip("ABCD", names))
+    return list(zip("ABCDE", names))
 
 
 @real
@@ -689,8 +689,8 @@ def mf_org_map(rng, d):
         name, short, region, members, _, _ = _ORGS[key]
         small = {"Switzerland", "Serbia", "Austria", "Ireland", "Iceland"}     # a letter all but covers these: not for a question read off the shading
         ins, outs = labeled(region, members - small), labeled(region, set(_anchored(region)) - members - small)
-        want_member = rng.random() < 0.5 and len(outs) >= 3         # NATO leaves only two large states of Europe outside it
-        picks = [rng.choice(ins)] + rng.sample(outs, 3) if want_member else rng.sample(ins, 3) + [rng.choice(outs)]
+        want_member = rng.random() < 0.5 and len(outs) >= 4         # NATO leaves only two large states of Europe outside it
+        picks = [rng.choice(ins)] + rng.sample(outs, 4) if want_member else rng.sample(ins, 4) + [rng.choice(outs)]
         letters = _lettered(rng, picks)
         fig = _real_map(region, members, letters)
         right = next(l for l, n in letters if (n in members) == want_member)
@@ -705,7 +705,7 @@ def mf_org_map(rng, d):
             key = rng.choice(["EU", "NATO"])
             other = "NATO" if key == "EU" else "EU"
             fig = _real_map("europe", _ORGS[key][3])
-            extra = rng.sample(_OTHER_ORGS + [(_ORGS["ASEAN"][0], _ORGS["ASEAN"][5]), (_ORGS["AU"][0], _ORGS["AU"][5])], 2)
+            extra = rng.sample(_OTHER_ORGS + [(_ORGS["ASEAN"][0], _ORGS["ASEAN"][5]), (_ORGS["AU"][0], _ORGS["AU"][5])], 3)
             return ask(rng, fig, "Two organizations named in this course have most of their members in Europe, and the map shades the "
                                  "members of one of them. Which organization is it?", _ORGS[key][0],
                        [(_ORGS[other][0], _ORGS[other][5] + ": compare them with the map.")] + [(n, note + ".") for n, note in extra],
@@ -721,21 +721,21 @@ def mf_org_map(rng, d):
             return ask(rng, fig, "The shaded states are the members of one organization. Which description fits that organization?", kind,
                        wrong, sub="maps", tags=tags + ["purpose"], est=110, why=f"The map shades the members of {short}. {kind}: that is {short}.")
         members = EU
-        picks = ["United Kingdom"] + rng.sample(["Norway", "Switzerland", "Türkiye", "Ukraine", "Belarus", "Serbia"], 3)
+        picks = ["United Kingdom"] + rng.sample(["Norway", "Switzerland", "Türkiye", "Ukraine", "Belarus", "Serbia"], 4)
         letters = _lettered(rng, picks)
         fig = _real_map("europe", members, letters)
         right = next(l for l, n in letters if n == "United Kingdom")
         return ask(rng, fig, f"The map shades the members of the European Union in {_AS_OF}. Which lettered state was a member until 2020?",
                    right, [(l, f"{l} marks {n}, which has never been a member of the European Union.") for l, n in letters if l != right],
                    sub="maps", tags=tags + ["left"], est=110,
-                   why=f"{right} marks the United Kingdom, which left the European Union at the end of January 2020. The other three "
+                   why=f"{right} marks the United Kingdom, which left the European Union at the end of January 2020. The other four "
                        "lettered states have never been members.")
     neither = ["Switzerland", "Ukraine", "Belarus", "Serbia"]
     if rng.random() < 0.5:
         shown, asked, one = "EU", "NATO", rng.choice(["Norway", "United Kingdom", "Türkiye"])
     else:
         shown, asked, one = "NATO", "EU", rng.choice(["Austria", "Ireland"])
-    letters = _lettered(rng, [one] + rng.sample(neither, 3))
+    letters = _lettered(rng, [one] + rng.sample(neither, 4))
     fig = _real_map("europe", _ORGS[shown][3], letters, what="Members" if shown == "EU" else "Members (in Europe)")
     right = next(l for l, n in letters if n == one)
     return ask(rng, fig, f"The map shades the {'members of the European Union' if shown == 'EU' else 'European members of NATO'} in {_AS_OF}. "
