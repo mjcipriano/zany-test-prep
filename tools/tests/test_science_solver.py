@@ -366,7 +366,7 @@ def zone(p):
 
 def bounds(o):
     n = nums(o.split("pH ")[-1] if o.startswith("pH") else o)
-    return (-math.inf, n[0]) if o.startswith("less") else (n[0], math.inf) if o.startswith("greater") else (n[0], n[1])
+    return (-math.inf, n[0]) if o.startswith("below") else (n[0], math.inf) if o.startswith("above") else (n[0], n[1])
 
 
 def interpolate(p):

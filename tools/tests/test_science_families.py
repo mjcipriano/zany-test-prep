@@ -321,7 +321,7 @@ class ScienceCorrectnessTests(unittest.TestCase):
         elif kind == "beyond":
             back = float(kw["x"]) < float(xs[0])           # past the first row or past the last one
             self.assertEqual(_direction(vals), "inc" if (kw["expect"] == "gt") != back else "dec", where)
-            self.assertTrue(correct.startswith("greater" if kw["expect"] == "gt" else "less"), where)
+            self.assertTrue(correct.startswith("above" if kw["expect"] == "gt" else "below"), where)
             self.assertAlmostEqual(_num(correct), vals[0 if back else -1], places=6, msg=where)
         elif kind == "interp":
             x = float(kw["x"])

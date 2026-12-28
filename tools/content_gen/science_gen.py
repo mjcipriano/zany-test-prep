@@ -706,7 +706,7 @@ SCENARIOS = [
        summary="Maximum ground motion recorded by seismographs at several distances from an earthquake.",
        x=("Distance from epicenter", "km"), xs=[50, 100, 150, 200, 250, 300],
        x_desc="the distance from the epicenter", x_short="distance",
-       y=("Ground motion", "mm"), y_desc="the ground motion recorded", y_short="ground motion",
+       y=("Ground motion", "mm"), y_desc="the ground motion", y_short="ground motion",
        shape="dec", dec=2,
        params=lambda r: {"A": r.uniform(900, 2200)},
        fn=lambda x, p: p["A"] / x ** 1.5,
@@ -2418,16 +2418,16 @@ def _zone_options(rng, ds, col, z):
     xof = dict(zip(col["strs"], ds["xstrs"]))
     def text(k):
         if k == 0:
-            return f"less than {_vu(strs[0], yu)}"
+            return f"below {_vu(strs[0], yu)}"
         if k == n:
-            return f"greater than {_vu(strs[-1], yu)}"
+            return f"above {_vu(strs[-1], yu)}"
         return f"between {_vu(strs[k - 1], yu)} and {_vu(strs[k], yu)}"
     def note(k):
         if k in (0, n):
             return f"This is {'below' if k == 0 else 'above'} every value in the table; the trend does not lead there."
         x1, x2 = sorted((xof[strs[k - 1]], xof[strs[k]]), key=float)
         return f"These are the values {_at(ds, x1)} and {_at(ds, x2)}; {_pointer(ds)} is not between them."
-    near = [k for k in (z - 1, z + 1) if 0 <= k <= n]
+    near = [k for k in (z - 1, z + 1) if 0 <= k <= n] + ([n - z] if z in (0, n) else [])
     far = [k for k in range(n + 1) if k != z and k not in near]
     rng.shuffle(near)
     rng.shuffle(far)
@@ -2478,6 +2478,8 @@ def tr_interpolate_range(rng, difficulty):
 
 @_retry
 def tr_beyond_direction(rng, difficulty):
+    if rng.random() < 0.3:                                     # so that "between" is not wrong by its form
+        return tr_interpolate_range.__wrapped__(rng, difficulty)
     scen = _pick_scenario(rng, lambda s: s["shape"] != "peak" or len(s["series"]) > 1)
     ds = build(rng, scen, n=_n_rows(rng, difficulty))
     if ds is None:
@@ -2508,10 +2510,10 @@ def tr_beyond_direction(rng, difficulty):
     right, distractors = zones
     edge = _vu(col["strs"][end], yu)
     correct = (right, f"Correct. {_vu(_xstr(xn), xu)} is past the {'first' if back else 'last'} row, and the values "
-                      f"{'rise' if up else 'fall'} toward it, so the result should be {'greater' if up else 'less'} than {edge}.")
+                      f"{'rise' if up else 'fall'} toward it, so the result should be {'above' if up else 'below'} {edge}.")
     expl = (f"{_vu(_xstr(xn), xu)} is {'below' if back else 'beyond'} every {scen['x_short']} in the table. Toward that end "
             f"{col['desc']} {'rises' if up else 'falls'} at every step, so the next value should be "
-            f"{'greater' if up else 'less'} than {edge}.")
+            f"{'above' if up else 'below'} {edge}.")
     return _emit(rng, prompt, correct, distractors, subskill="extrapolation",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=TR_TAGS + ["extrapolate"],
                  stimulus=table_stimulus(ds),
@@ -3539,8 +3541,8 @@ def ed_predict_between_conditions(rng, difficulty):
     others += [(between(*e1), f"Both of these results come from Experiment 1, at {x} and at {_vu(ds['xstrs'][j], xu)}; "
                               "the new setting lies between the two experiments.")] if len(set(e1)) == 2 else []
     rng.shuffle(others)
-    outside = [(f"less than {_vu(lo_s, yu)}", f"At {x} both experiments gave at least {lo_s}; a setting between theirs should not fall below."),
-               (f"greater than {_vu(hi_s, yu)}", f"At {x} neither experiment gave more than {hi_s}; a setting between theirs should not rise above.")]
+    outside = [(f"below {_vu(lo_s, yu)}", f"At {x} both experiments gave at least {lo_s}; a setting between theirs should not fall below."),
+               (f"above {_vu(hi_s, yu)}", f"At {x} neither experiment gave more than {hi_s}; a setting between theirs should not rise above.")]
     seen, pool = {correct[0]}, []
     for text, note in others:
         if text not in seen:
