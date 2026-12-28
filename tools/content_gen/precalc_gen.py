@@ -11,6 +11,7 @@ import math
 from .ap_core import Degenerate, F, coef, m, nz, num, pi, pick, poly, retrying, root, sg, sup, table, table_of, text
 from .calc_bc import pp_convert
 from .calc_gen import _ev
+from .precalc_core import spread
 from .util import bracket, count, factor, factors, joined, shifted, term
 
 
@@ -29,7 +30,7 @@ def rc_average(rng, d):
         k = nz(rng, 2, 12)
         a, b = rng.choice([(1, 3), (1, 4), (2, 4), (2, 6), (3, 6), (4, 6), (1, 6)])
         val = F(F(k, b) - F(k, a), b - a)
-        return num(rng, f"What is the average rate of change of f(x) = {k}/x on the interval [{a}, {b}]?", val,
+        return spread(rng, f"What is the average rate of change of f(x) = {k}/x on the interval [{a}, {b}]?", val,
                    [(-val, "f decreases on the interval, so the rate is negative."), (F(k, b) - F(k, a), "Divide by the length of the interval."),
                     (F(-k, a * a), f"That is the rate of change at the point x = {a}, not over the interval."), (F(F(k, a) + F(k, b), 2), "That is the average of two outputs, not a rate.")],
                    sub="average_rate", tags=["rate-of-change"],
@@ -37,7 +38,7 @@ def rc_average(rng, d):
     c = pick(rng, d, [[nz(rng, -3, 3), nz(rng, -5, 5), rng.randint(-6, 6)]],
              [[nz(rng, -2, 2), 0, nz(rng, -5, 5), rng.randint(-6, 6)]], None)
     val = F(_ev(c, b) - _ev(c, a), b - a)
-    return num(rng, f"What is the average rate of change of f(x) = {poly(c)} on the interval [{m(a)}, {m(b)}]?", val,
+    return spread(rng, f"What is the average rate of change of f(x) = {poly(c)} on the interval [{m(a)}, {m(b)}]?", val,
                [(_ev(c, b) - _ev(c, a), "Divide the change in f by the change in x."), (F(_ev(c, b) + _ev(c, a), 2), "That is the average of two outputs, not a rate."),
                 (-val, "Subtract in the same order on top and bottom.") if val else (1, f"f({m(a)}) and f({m(b)}) are equal, so the change in f is 0."),
                 (F(_ev(c, b), b) if b and F(_ev(c, b), b) != val else _ev(c, b), "Use the change in f and the change in x, not the values at one point."),
@@ -67,7 +68,7 @@ def rc_function_type(rng, d):
     if d == "hard":
         ask = "second differences" if kind == "quadratic" else "ratios of successive outputs"
         val = ys[2] - 2 * ys[1] + ys[0] if kind == "quadratic" else ys[1] // ys[0]
-        return num(rng, f"The table gives values of f at equally spaced inputs. What is the constant value of "
+        return spread(rng, f"The table gives values of f at equally spaced inputs. What is the constant value of "
                         f"the {ask} of f?", val,
                    [(ys[1] - ys[0], "That is the first of the first differences, which are not constant."), (F(val, 2) if kind == "quadratic" else val * val, "That is the coefficient of x². Each second difference is twice as large." if kind == "quadratic" else "That is the ratio of two outputs that are two steps apart."),
                     (-val if kind == "quadratic" else F(1, val), "Subtract the earlier difference from the later one." if kind == "quadratic" else "Divide each output by the one before it, not by the one after it."),
@@ -160,7 +161,7 @@ def rc_context(rng, d):
         raise Degenerate
     y1 = y0 + r * dt
     if d == "easy":
-        return num(rng, f"{ctx} was {y0} {u} at the end of {t} {t0} and {y1} {u} at the end of {t} {t0 + dt}. What was the average rate "
+        return spread(rng, f"{ctx} was {y0} {u} at the end of {t} {t0} and {y1} {u} at the end of {t} {t0 + dt}. What was the average rate "
                         f"of change, in {u} per {t}?", r,
                    [(y1 - y0, f"That is the whole change. Divide by the number of {t}s, {dt}."), (-r, "Subtract the earlier value from the later one."),
                     (F(y1, t0 + dt), "Use the change in the quantity, not the quantity itself."), (F(y1 - y0, t0 + dt), f"The interval is {dt} {t}s long, not {t0 + dt}.")],
@@ -168,7 +169,7 @@ def rc_context(rng, d):
     extra = rng.randint(1, 4)
     if d == "medium":
         val = y1 + r * extra
-        return num(rng, f"{ctx} was {y0} {u} at the end of {t} {t0} and {y1} {u} at the end of {t} {t0 + dt}. If the average rate of "
+        return spread(rng, f"{ctx} was {y0} {u} at the end of {t} {t0} and {y1} {u} at the end of {t} {t0 + dt}. If the average rate of "
                         f"change over that interval continues, what is the predicted {q} at the end of {t} {t0 + dt + extra}?",
                    val, [(y1 + r, f"That is one {t} later. The prediction is for {extra} {t}s later.") if extra > 1 else (y1 + 2 * r, f"That is two {t}s later. The prediction is for one {t} later."),
                          (y1 + (y1 - y0), f"That adds the change for {dt} {t}s. Work out the change for one {t} first."),
@@ -196,19 +197,19 @@ def rf_asymptote(rng, d):
     while b == -a or b == -c:
         b = nz(rng, -7, 7)
     if d == "easy":
-        return num(rng, f"What is the vertical asymptote of the graph of f(x) = (x {sg(b)}) / (x {sg(-c)})? "
+        return spread(rng, f"What is the vertical asymptote of the graph of f(x) = (x {sg(b)}) / (x {sg(-c)})? "
                         f"Give the value of x.", c,
-                   [(-b, "That is the zero of the function."), (-c, f"The denominator is 0 when x {sg(-c)} = 0, which gives x = {m(c)}."), (1, "That is the horizontal asymptote, y = 1.")],
+                   [(-b, "That is the zero of the function."), (-c, f"The denominator is 0 when x {sg(-c)} = 0, which gives x = {m(c)}."), (1, "That is the horizontal asymptote, y = 1."), (b, f"The numerator is 0 at x = {m(-b)}, and that is a zero of the function."), (F(b, -c), "That is f(0).")],
                    sub="asymptotes_holes", tags=["rational", "asymptote"],
                    why=f"The denominator is zero at x = {m(c)} and the numerator is not, so x = {m(c)} is a vertical asymptote.")
     f = f"((x {sg(-a)})(x {sg(b)})) / ((x {sg(-a)})(x {sg(-c)}))"
     if d == "medium":
-        return num(rng, f"The graph of f(x) = {f} has a hole. What is the x-coordinate of the hole?", a,
-                   [(c, "There only the denominator is zero: a vertical asymptote."), (-b, "That is a zero of the function."), (-a, f"The common factor is 0 when x {sg(-a)} = 0, which gives x = {m(a)}.")],
+        return spread(rng, f"The graph of f(x) = {f} has a hole. What is the x-coordinate of the hole?", a,
+                   [(c, "There only the denominator is zero: a vertical asymptote."), (-b, "That is a zero of the function."), (-a, f"The common factor is 0 when x {sg(-a)} = 0, which gives x = {m(a)}."), (b, "The hole comes from the factor that is on top and on the bottom."), (-c, "The hole comes from the factor that is on top and on the bottom.")],
                    sub="asymptotes_holes", tags=["rational", "hole"],
                    why=f"The factor (x {sg(-a)}) appears on top and bottom with the same multiplicity, so the graph has a hole at x = {m(a)}.")
     val = F(a + b, a - c)
-    return num(rng, f"The graph of f(x) = {f} has a hole. What is the y-coordinate of the hole?", val,
+    return spread(rng, f"The graph of f(x) = {f} has a hole. What is the y-coordinate of the hole?", val,
                [(0, f"The hole is not a zero. Cancel the common factor and put x = {m(a)} into what is left."), (a, "That is the hole's x-coordinate."),
                 (F(a - c, a + b) if a + b else 1, "Keep the numerator's factor on top.")],
                sub="asymptotes_holes", tags=["rational", "hole"],
@@ -238,25 +239,25 @@ def rf_end_behavior(rng, d):
         val, b1, b2 = F(p, q), nz(rng, -9, 9), nz(rng, -9, 9)
         if p * b2 == q * b1:                    # top and bottom proportional: a constant function with a hole
             raise Degenerate
-        return num(rng, f"What is the horizontal asymptote of f(x) = ({poly([p, b1])}) / "
+        return spread(rng, f"What is the horizontal asymptote of f(x) = ({poly([p, b1])}) / "
                         f"({poly([q, b2])})? Give the value of y.", val,
                    [(0, "The degrees are equal, so the asymptote is the ratio of leading coefficients."), (F(q, p), "Put the numerator's leading coefficient on top."),
-                    (1, "The leading coefficients are not equal.")],
+                    (1, "The leading coefficients are not equal."), (F(b1, b2), "That is f(0). The asymptote is about x of large size."), (-val, "Check the sign of the quotient."), (p, "Divide by the leading coefficient of the denominator.")],
                    sub="end_behavior", tags=["rational", "asymptote"],
                    why=f"Numerator and denominator have the same degree, so the asymptote is the quotient of the leading coefficients: y = {m(val)}.")
     kind = rng.choice(["zero", "slant"])
     if kind == "zero":
-        fx, ans = f"({poly([p, 1])}) / ({poly([q, 0, 1])})", "The line y = 0 is a horizontal asymptote."
+        fx, ans = f"({poly([p, 1])}) / ({poly([q, 0, 1])})", "The line y = 0 is a horizontal asymptote, and there is no slant asymptote."
         why = "The denominator has the higher degree, so the outputs approach 0."
     else:
         if p == -q * q:                         # (2x + 1) divides 1 − 4x²: a line with a hole, and no asymptote
             raise Degenerate
-        fx, ans = f"({poly([p, 0, 1])}) / ({poly([q, 1])})", "The graph has a slant asymptote and no horizontal asymptote."
+        fx, ans = f"({poly([p, 0, 1])}) / ({poly([q, 1])})", "The graph has a slant asymptote, and there is no horizontal asymptote."
         why = "The numerator's degree is exactly one more than the denominator's, so the quotient behaves like a line."
-    opts = [("The line y = 0 is a horizontal asymptote.", "That needs a denominator of higher degree. Here the numerator has the higher degree."),
-            ("The graph has a slant asymptote and no horizontal asymptote.", "That needs a numerator whose degree is one more than the denominator's. Here it is one less."),
-            (f"The line y = {m(F(p, q))} is a horizontal asymptote.", f"The quotient of the leading coefficients is the asymptote only when the degrees are equal. Here they are {1 if kind == 'zero' else 2} and {2 if kind == 'zero' else 1}."),
-            ("The function increases or decreases without bound the way x² does.", f"For inputs of large size the leading terms decide: their quotient is {'a number over x' if kind == 'zero' else 'a number times x'}, not a number times x²."),]
+    opts = [("The line y = 0 is a horizontal asymptote, and there is no slant asymptote.", "That needs a denominator of higher degree. Here the numerator has the higher degree."),
+            ("The graph has a slant asymptote, and there is no horizontal asymptote.", "That needs a numerator whose degree is one more than the denominator's. Here it is one less."),
+            (f"The line y = {m(F(p, q))} is a horizontal asymptote, and there is no slant asymptote.", f"The quotient of the leading coefficients is the asymptote only when the degrees are equal. Here they are {1 if kind == 'zero' else 2} and {2 if kind == 'zero' else 1}."),
+            ("There is no asymptote: at both ends the function behaves like a multiple of x².", f"For inputs of large size the leading terms decide: their quotient is {'a number over x' if kind == 'zero' else 'a number times x'}, not a number times x²."),]
     return text(rng, f"Which describes the end behavior of f(x) = {fx}?", ans,
                 [o for o in opts if o[0] != ans],
                 sub="end_behavior", tags=["rational", "end-behavior"], why=why)
@@ -282,15 +283,15 @@ def rf_zeros(rng, d):
             fx = f"(x {sg(-a)})²(x {sg(-b)})³"
             touch = a
         other = b if touch == a else a
-        return num(rng, f"At which zero does the graph of p(x) = {fx} touch the x-axis without crossing it?", touch,
+        return spread(rng, f"At which zero does the graph of p(x) = {fx} touch the x-axis without crossing it?", touch,
                    [(other, "There the multiplicity is odd, so the graph crosses."), (-touch, "Solve the factor for x."), (0, "0 is not a zero of p.")],
                    sub="zeros", tags=["polynomial", "multiplicity"],
                    why=f"The factor (x {sg(-touch)}) has even multiplicity, so the graph touches and turns at x = {m(touch)}.")
     n = rng.randint(1, 3)
-    return num(rng, f"A polynomial p has real zeros at x = {m(a)} (multiplicity {j}) and x = {m(b)} (multiplicity "
+    return spread(rng, f"A polynomial p has real zeros at x = {m(a)} (multiplicity {j}) and x = {m(b)} (multiplicity "
                     f"{k}), and {n} pair{'s' if n > 1 else ''} of non-real complex zeros. What is the degree of p?",
                j + k + 2 * n,
-               [(j + k + n, "Each pair of complex zeros counts as two."), (j + k, "Include the non-real zeros."), (2 + 2 * n, "Count each zero with its multiplicity.")],
+               [(j + k + n, "Each pair of complex zeros counts as two."), (j + k, "Include the non-real zeros."), (2 + 2 * n, "Count each zero with its multiplicity."), (j * k + 2 * n, "The multiplicities are added, not multiplied."), (j + k + 4 * n, "Each pair is two zeros, not four."), (j + k + 2 * n + 1, "Every zero has been counted already.")],
                sub="zeros", tags=["polynomial", "degree"],
                why=f"Counting multiplicity: {j} + {k} + {2 * n} = {j + k + 2 * n}.")
 
@@ -303,6 +304,7 @@ def rf_inequality(rng, d):
         ans = f"x < {m(a)} or x > {m(b)}" if gt else f"{m(a)} < x < {m(b)}"
         return text(rng, f"What is the solution of {factors(-a, -b)} {'>' if gt else '<'} 0?", ans,
                     [(f"{m(a)} < x < {m(b)}" if gt else f"x < {m(a)} or x > {m(b)}", "Test a value between the zeros to find the sign there."),
+                     *([(f"x < {m(-b)} or x > {m(-a)}" if gt else f"{m(-b)} < x < {m(-a)}", f"The factor {factor(-a if a else -b)} is 0 at x = {m(a if a else b)}, not at x = {m(-a if a else -b)}.")] if a + b else []),
                      (f"x > {m(b)}", "The product is also positive when both factors are negative." if gt else "Both factors are positive there."),
                      (f"x < {m(a)}", "Check the sign of the product on each interval."), (f"x > {m(a)}", "The sign changes at each zero.")],
                     sub="inequalities", tags=["polynomial", "inequality"],
@@ -333,8 +335,8 @@ def rf_domain_intercept(rng, d):
     k = nz(rng, 1, 5)
     if d == "easy":
         val = F(k * -a, -c)
-        return num(rng, f"What is the y-intercept of the graph of f(x) = {k}(x {sg(-a)}) / (x {sg(-c)})?".replace("1(", "("), val,
-                   [(a, "That is the x-intercept."), (c, "That is the vertical asymptote."), (k, "That is the horizontal asymptote.")],
+        return spread(rng, f"What is the y-intercept of the graph of f(x) = {k}(x {sg(-a)}) / (x {sg(-c)})?".replace("1(", "("), val,
+                   [(-val, "Check the signs at x = 0."), (F(a, c) if k > 1 else F(c, a), f"The factor {k} is missing." if k > 1 else "That is the quotient turned over."), (F(k * c, a), "That is the quotient turned over: the numerator goes on top."), (a, "That is the x-intercept."), (c, "That is the vertical asymptote."), (k, "That is the horizontal asymptote.")],
                    sub="graph_features", tags=["rational"], why=f"f(0) = {k}({m(-a)})/{bracket(-c)} = {m(val)}.")
     if d == "medium":
         return text(rng, f"What is the domain of f(x) = (x {sg(-a)}) / ((x {sg(-b)})(x {sg(-c)}))?",
@@ -365,7 +367,7 @@ def fc_compose(rng, d):
     f, g = [nz(rng, -3, 4), rng.randint(-5, 5)], [nz(rng, -2, 3), 0, rng.randint(-4, 4)]
     if d == "easy":
         val = _ev(f, _ev(g, a))
-        return num(rng, f"If f(x) = {poly(f)} and g(x) = {poly(g)}, what is f(g({m(a)}))?", val,
+        return spread(rng, f"If f(x) = {poly(f)} and g(x) = {poly(g)}, what is f(g({m(a)}))?", val,
                    [(_ev(g, _ev(f, a)), f"That is g(f({m(a)})); work from the inside out."), (_ev(f, a) * _ev(g, a), f"That is f({m(a)}) times g({m(a)}). Composition is not multiplication."),
                     (_ev(f, a) + _ev(g, a), f"That is f({m(a)}) plus g({m(a)}). Put g's output into f."), (_ev(f, a), f"That is f({m(a)}). The input of f is g({m(a)})."), (_ev(g, a), f"That is g({m(a)}). Now put it into f.")],
                    sub="composition", tags=["composition"],
@@ -376,7 +378,7 @@ def fc_compose(rng, d):
         x = rng.choice(xs)
         val = fv[gv[x - 1] - 1]
         stim = table("Values of f and g", ["x", "f(x)", "g(x)"], [[i, fv[i - 1], gv[i - 1]] for i in xs])
-        return num(rng, f"Using the table, what is f(g({x}))?", val,
+        return spread(rng, f"Using the table, what is f(g({x}))?", val,
                    [(v, f"That is g({x}). Now find f({v})." if v == gv[x - 1] else f"That is f({x}). The inside function, g, comes first." if v == fv[x - 1] else
                      f"That is g(f({x})). The inside function here is g." if v == gv[fv[x - 1] - 1] else f"That is f({fv.index(v) + 1}), but g({x}) = {gv[x - 1]}.") for v in xs if v != val],
                    sub="composition", tags=["composition", "table"], stim=stim,
@@ -384,7 +386,7 @@ def fc_compose(rng, d):
     p, q, r = nz(rng, 2, 4), nz(rng, -5, 5), nz(rng, -4, 4)
     return text(rng, f"If f(x) = x² {sg(r)} and g(x) = {poly([p, q])}, which expression is f(g(x))?",
                 poly([p * p, 2 * p * q, q * q + r]),
-                [(poly([p, 0, p * r + q]), "That is g(f(x))."), (poly([p * p, 0, q * q + r]), "Squaring a binomial produces a middle term."),
+                [(poly([p * p, p * q, q * q + r]), f"The middle term is twice the product of {coef(p, 'x')} and {m(q)}.") if rng.random() < 0.7 else (poly([p * p, -2 * p * q, q * q + r]), "Check the sign of the middle term."), (poly([p, 0, p * r + q]), "That is g(f(x))."), (poly([p * p, 0, q * q + r]), "Squaring a binomial produces a middle term."),
                  (poly([p, q, r]), "Square the whole expression for g."), (poly([p * p, 2 * p * q, q * q]), "Add the constant after squaring.")],
                 sub="composition", tags=["composition"],
                 why=f"f(g(x)) = ({poly([p, q])})² {sg(r)} = {poly([p * p, 2 * p * q, q * q + r])}.")
@@ -404,10 +406,10 @@ def fc_inverse(rng, d):
         c = [1, 0, 0, b]
         x = rng.randint(-2, 3)
         out = _ev(c, x)
-        return num(rng, f"If f(x) = x³ {sg(b)}, what is f⁻¹({m(out)})?", x,
+        return spread(rng, f"If f(x) = x³ {sg(b)}, what is f⁻¹({m(out)})?", x,
                    [(_ev(c, out), f"That is f({m(out)}). f⁻¹ asks which input gives the output {m(out)}.") if abs(out) < 6 else (F(out - b, 3), "That divides by 3. Undo a cube with a cube root."),
                     (out - b, f"That is x³. Take its cube root.") if x not in (0, 1) else (out + b, f"To undo {sg(b)}, {'subtract' if b > 0 else 'add'} {abs(b)}. Then take the cube root."),
-                    (-x, "Check the sign of the cube root.") if x else (1, f"f(1) = {m(1 + b)}, not {m(out)}."), (out, "That is the output of f, which is the input of f⁻¹.")],
+                    (-x, "Check the sign of the cube root.") if x else (1, f"f(1) = {m(1 + b)}, not {m(out)}."), (out, "That is the output of f, which is the input of f⁻¹."), (x + 1, f"f({m(x + 1)}) = {m(_ev(c, x + 1))}, not {m(out)}."), (x - 1, f"f({m(x - 1)}) = {m(_ev(c, x - 1))}, not {m(out)}.")],
                    sub="inverses", tags=["inverse"],
                    why=f"Solve x³ {sg(b)} = {m(out)}: x³ = {m(out - b)}, so x = {m(x)}.")
     c = nz(rng, -5, 5)
@@ -430,7 +432,7 @@ def fc_exp_log(rng, d):
     lg = f"log{str(b).translate(str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉'))}"
     if d == "easy":
         n = rng.randint(1, 4)
-        return num(rng, f"If f(x) = {b}ˣ, what is f⁻¹({b ** n})?", n,
+        return spread(rng, f"If f(x) = {b}ˣ, what is f⁻¹({b ** n})?", n,
                    [(b ** n, "f⁻¹ returns the exponent, not the power."), (b, "That is the base."), (n + 1, f"{b}{sup(n + 1)} = {b ** (n + 1)}. Count the factors of the base."), (b ** (n - 1) if n > 1 else 0, f"That is {b ** n} ÷ {b}. f⁻¹ asks for an exponent." if n > 1 else f"{b}{sup(0)} = 1, not {b}.")],
                    sub="exponential_log_inverses", tags=["inverse", "logarithm"],
                    why=f"f⁻¹(x) = {lg}(x), and {b}{sup(n)} = {b ** n}, so the value is {n}.")
@@ -445,7 +447,7 @@ def fc_exp_log(rng, d):
                 f"Its graph has a horizontal asymptote at y = {m(h)}.",
                 [(f"Its graph has a vertical asymptote at x = {m(h)}.", "That is the asymptote of f. The inverse swaps x and y."),
                  (f"Its graph has a horizontal asymptote at y = {m(k)}.", f"The {m(k)} shifts the graph of f up or down. The asymptote comes from x = {m(h)}."),
-                 ("Its graph has no asymptotes.", "The inverse is an exponential function, which has a horizontal asymptote."),
+                 ("Its graph has no asymptotes, because it is defined for all x.", "The inverse is an exponential function, which has a horizontal asymptote."),
                  (f"Its domain is x > {m(h)}.", "That is the domain of f; it becomes the range of the inverse.")],
                 sub="exponential_log_inverses", tags=["inverse", "asymptote"],
                 why=f"Reflecting across y = x swaps coordinates, so the vertical asymptote x = {m(h)} becomes the horizontal asymptote y = {m(h)}.")
@@ -490,9 +492,9 @@ def fc_inverse_table(rng, d):
     i = rng.randrange(5)
     stim = _vals(xs, ys)
     if d == "easy":
-        return num(rng, f"The table gives values of an invertible function f. What is f⁻¹({m(ys[i])})?", xs[i],
-                   [(ys[i], "f⁻¹ returns the input whose output is the given value."), (xs[(i + 1) % 5], "Find the column whose output is the given value."),
-                    (F(1, ys[i]) if ys[i] else 1, "An inverse function is not a reciprocal.")],
+        return spread(rng, f"The table gives values of an invertible function f. What is f⁻¹({m(ys[i])})?", xs[i],
+                   [(ys[i], "f⁻¹ returns the input whose output is the given value."), *([(ys[xs.index(ys[i])], f"That is f({m(ys[i])}). f⁻¹ asks which input gives {m(ys[i])}.")] if ys[i] in xs else []),
+                    *[(xs[k], f"f({m(xs[k])}) = {m(ys[k])}, not {m(ys[i])}.") for k in rng.sample(range(5), 5) if k != i]],
                    sub="inverses", tags=["inverse", "table"], stim=stim, why=f"f({m(xs[i])}) = {m(ys[i])}, so f⁻¹({m(ys[i])}) = {m(xs[i])}.")
     if d == "medium":
         # f sends xs[j] to xs[i] and xs[i] to another value, so undoing f twice leads from that value back to xs[j]
@@ -501,9 +503,9 @@ def fc_inverse_table(rng, d):
         ys2[j] = xs[i]
         if len(set(ys2)) < 5 or ys2[i] in (xs[i], xs[j]):
             raise Degenerate
-        return num(rng, f"The table gives values of an invertible function f. What is f⁻¹(f⁻¹({m(ys2[i])}))?", xs[j],
+        return spread(rng, f"The table gives values of an invertible function f. What is f⁻¹(f⁻¹({m(ys2[i])}))?", xs[j],
                    [(xs[i], f"That is f⁻¹({m(ys2[i])}). Apply the inverse a second time."), (ys2[i], "f⁻¹ undoes f. Undoing it twice does not lead back to the start."), (ys2[j], f"That is f({m(xs[j])}). Read the table from output to input.")]
-                   + [(xs[k], f"f({m(xs[k])}) = {m(ys2[k])}, not {m(xs[i])}.") for k in range(5) if k not in (i, j)][:2],
+                   + [(xs[k], f"f({m(xs[k])}) = {m(ys2[k])}, not {m(xs[i])}.") for k in rng.sample(range(5), 5) if k not in (i, j)],
                    sub="inverses", tags=["inverse", "table"], stim=_vals(xs, ys2),
                    why=f"f({m(xs[i])}) = {m(ys2[i])}, so f⁻¹({m(ys2[i])}) = {m(xs[i])}. f({m(xs[j])}) = {m(xs[i])}, so f⁻¹({m(xs[i])}) = {m(xs[j])}.")
     ys3 = list(ys)
@@ -622,12 +624,12 @@ def tf_radians(rng, d):
                      (pi(r * th * 2), "Arc length is rθ."), (pi(r * th / 2), "Arc length is rθ, with no factor of 1/2."), (pi(r * th + r), "Multiply; do not add the radius.")],
                     sub="radians", tags=["trig", "arc-length"], why=f"s = rθ = {r}·{pi(th)} = {pi(r * th)}.")
     k = rng.choice([1, 2, -1])
-    base = rng.choice([F(1, 6), F(1, 4), F(1, 3), F(2, 3), F(3, 4), F(5, 6)])
+    base = rng.choice([F(1, 6), F(1, 4), F(1, 3), F(2, 3), F(3, 4), F(5, 6), F(7, 6), F(5, 4), F(4, 3), F(5, 3), F(7, 4), F(11, 6)])
     ang = base + 2 * k
     return text(rng, f"Which angle in the interval [0, 2π) is coterminal with {pi(ang)}?", pi(base),
-                [(pi(base + 1), "Coterminal angles differ by multiples of 2π, not π."), (pi(2 - base), "Add or subtract full turns of 2π."),
-                 (pi(1 - base) if base != F(1, 2) else pi(F(3, 2)), "Add or subtract full turns of 2π."), (pi(base / 2), "Do not halve the angle.")],
-                sub="radians", tags=["trig", "coterminal"], why=f"{pi(ang)} − ({pi(2 * k)}) = {pi(base)}.")
+                [(pi((base + 1) % 2), "This angle is half a turn away. Coterminal angles differ by full turns, multiples of 2π."), (pi(2 - base), f"That is coterminal with {pi(-ang)}, the opposite of the angle."),
+                 (pi((1 - base) % 2), "This angle has the same sine, but its terminal ray is on the other side of the vertical axis."), (pi(base / 2), "Do not halve the angle.")],
+                sub="radians", tags=["trig", "coterminal"], why=f"{pi(ang)} {'−' if k > 0 else '+'} {pi(2 * abs(k))} = {pi(base)}.")
 
 
 def tf_triangle_laws(rng, d):
@@ -638,7 +640,7 @@ def tf_triangle_laws(rng, d):
         val = a * ratio
         return num(rng, f"In triangle ABC, angle A measures {A}°, angle B measures {B}°, and side a (opposite A) "
                         f"has length {a}. What is the length of side b?", val,
-                   [(a, "The sides are proportional to the sines of the opposite angles."), (a * ratio * 2, "Use a/sin A = b/sin B."), (F(a) / ratio if ratio != 2 else F(a, 2), "Check which side is opposite the larger angle.")],
+                   [(a, "The sides are proportional to the sines of the opposite angles."), (a * 3 if ratio == 2 else F(a, 3), "The sides are proportional to the sines of the angles, not to the angles."), (a * ratio * ratio, "Use a/sin A = b/sin B once."), (F(a) / ratio, "Check which side is opposite the larger angle.")],
                    sub="triangle_laws", tags=["trig", "law-of-sines"], why=f"a/sin A = b/sin B with {name}: b = {m(val)}.")
     if d == "medium":
         a, b, c = rng.choice([(3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19)])
@@ -675,7 +677,7 @@ def te_solve(rng, d):
     k = rng.choice([2, 3, 4])
     if d == "medium":
         c = rng.choice(["1/2", "−1/2", "√2/2", "√3/2"])
-        return num(rng, f"How many solutions does {fn if fn != 'tan' else 'sin'}({k}x) = {c} have in the interval [0, 2π)?", 2 * k,
+        return spread(rng, f"How many solutions does {fn if fn != 'tan' else 'sin'}({k}x) = {c} have in the interval [0, 2π)?", 2 * k,
                    [(2, f"The graph completes {k} cycles on the interval."), (k, "Each cycle contributes two solutions."), (4 * k, "Each cycle contributes two solutions, not four."), (2 * k + 2, "Count two per cycle.")],
                    sub="trig_equations", tags=["trig", "equations"],
                    why=f"The function completes {k} cycles on [0, 2π) and reaches the value twice per cycle: {2 * k} solutions.")
@@ -720,6 +722,11 @@ def te_inverse(rng, d):
         return f"The {'tangent' if fn == 'tan' else 'sine' if fn == 'sin' else 'cosine'} of {o} is a different number." if at(o) is not None else "The tangent of this angle is not defined."
     options = [o for o in pool if o != right]
     rng.shuffle(options)
+    if d == "easy":
+        options = [o for o in options if at(o) == at(right)] + [o for o in options if o in ("π/6", "π/4", "π/3", "π/2", "π")] + options
+        options = list(dict.fromkeys(options))
+        return text(rng, f"What is the value of {e}?", right, [(o, note(o)) for o in options[:3]], sub="inverse_trig", tags=["trig", "inverse"],
+                    why=f"arc{fn} gives only angles {limits}. The angle there with the required {'tangent' if fn == 'tan' else 'sine' if fn == 'sin' else 'cosine'} is {right}.")
     options.sort(key=lambda o: 0 if at(o) == at(right) else 1 if at(o) is not None and at(o) == -at(right) else 2)     # first an angle out of range, then a wrong sign
     return text(rng, f"What is the value of {e}?", right,
                 [(o, note(o)) for o in options[:2] + rng.sample(options[2:], 3)],
@@ -737,13 +744,18 @@ def te_pythagorean(rng, d):
     cs = 1 if quad in ("I", "IV") else -1
     if d == "hard":
         val = F(ss * p, cs * q)
-        return num(rng, f"If cos θ = {m(F(cs * q, h))} and θ is in Quadrant {quad}, what is tan θ?", val,
+        return spread(rng, f"If cos θ = {m(F(cs * q, h))} and θ is in Quadrant {quad}, what is tan θ?", val,
                    [(-val, f"Check the sign of tangent in Quadrant {quad}."), (F(cs * q, ss * p), "tan θ = sin θ / cos θ."), (F(ss * p, h), "That is sin θ.")],
                    sub="identities", tags=["trig", "identities"],
                    why=f"sin²θ = 1 − cos²θ gives sin θ = {m(F(ss * p, h))} in Quadrant {quad}; tan θ = sin θ/cos θ = {m(val)}.")
+    if rng.random() < 0.5:
+        val = F(ss * p, h)
+        return spread(rng, f"If cos θ = {m(F(cs * q, h))} and θ is in Quadrant {quad}, what is sin θ?", val,
+                   [(-val, f"Check the sign of sine in Quadrant {quad}."), (ss * F(h - q, h), "Use sin²θ + cos²θ = 1, not sin θ + cos θ = 1."), (ss * F(p, q), "That is a ratio of the legs, not sine."), (F(cs * q, h), "That is cos θ."), (F(ss * h, p), "That is the reciprocal of the sine.")],
+                   sub="identities", tags=["trig", "identities"], why=f"sin²θ = 1 − ({q}/{h})² = ({p}/{h})², and sine is {'positive' if ss > 0 else 'negative'} in Quadrant {quad}.")
     val = F(cs * q, h)
-    return num(rng, f"If sin θ = {m(F(ss * p, h))} and θ is in Quadrant {quad}, what is cos θ?", val,
-               [(-val, f"Check the sign of cosine in Quadrant {quad}."), (F(h - p, h), "Use sin²θ + cos²θ = 1, not sin θ + cos θ = 1."), (F(q, p), "That is a ratio of the legs, not cosine.")],
+    return spread(rng, f"If sin θ = {m(F(ss * p, h))} and θ is in Quadrant {quad}, what is cos θ?", val,
+               [(-val, f"Check the sign of cosine in Quadrant {quad}."), (cs * F(h - p, h), "Use sin²θ + cos²θ = 1, not sin θ + cos θ = 1."), (cs * F(q, p), "That is a ratio of the legs, not cosine."), (F(ss * p, h), "That is sin θ."), (F(cs * h, q), "That is the reciprocal of the cosine.")],
                sub="identities", tags=["trig", "identities"],
                why=f"cos²θ = 1 − ({p}/{h})² = ({q}/{h})², and cosine is {'positive' if cs > 0 else 'negative'} in Quadrant {quad}.")
 
@@ -765,14 +777,24 @@ def te_identities(rng, d):
     p, q, h = rng.choice([(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (9, 40, 41)])
     if rng.random() < 0.5:
         p, q = q, p
+    if d == "medium" and rng.random() < 0.5:
+        val = F(q * q - p * p, h * h)
+        return spread(rng, f"If sin θ = {p}/{h} and cos θ = {q}/{h}, what is cos(2θ)?", val,
+                   [(F(2 * q, h) if 2 * q < h else F(q, h), "cos(2θ) is not 2·cos θ." if 2 * q < h else "That is cos θ."), (-val, "cos(2θ) = cos²θ − sin²θ, in this order."), (F(2 * p * q, h * h), "That is sin(2θ)."), (1, "That is cos²θ + sin²θ. The two squares are subtracted."), (F(q * q, h * h), "That is cos²θ only."), (F(p * p, h * h), "That is sin²θ only.")],
+                   sub="identities", tags=["trig", "double-angle"], why=f"cos(2θ) = cos²θ − sin²θ = {q * q}/{h * h} − {p * p}/{h * h} = {m(val)}.")
     if d == "medium":
         val = F(2 * p * q, h * h)
-        return num(rng, f"If sin θ = {p}/{h} and cos θ = {q}/{h}, what is sin(2θ)?", val,
-                   [(F(2 * p, h), "sin(2θ) is not 2·sin θ."), (F(p * q, h * h), "The identity has a factor of 2."), (F(q * q - p * p, h * h), "That is cos(2θ).")],
+        return spread(rng, f"If sin θ = {p}/{h} and cos θ = {q}/{h}, what is sin(2θ)?", val,
+                   [(F(2 * p, h) if 2 * p < h else F(p, h), "sin(2θ) is not 2·sin θ." if 2 * p < h else "That is sin θ."), (F(p * q, h * h), "The identity has a factor of 2."), (F(q * q - p * p, h * h), "That is cos(2θ)."), (F(2 * p * p, h * h) if 2 * p * p < h * h else F(q, h), "One factor is the sine and the other the cosine." if 2 * p * p < h * h else "That is cos θ."), (1, "That is sin²θ + cos²θ.")],
                    sub="identities", tags=["trig", "double-angle"], why=f"sin(2θ) = 2 sin θ cos θ = 2({p}/{h})({q}/{h}) = {m(val)}.")
+    if rng.random() < 0.5:
+        val = F(2 * p * p - h * h, h * h)
+        return spread(rng, f"If cos θ = {p}/{h}, what is cos(2θ)?", val,
+                   [(F(2 * p, h) if 2 * p < h else F(p, h), "cos(2θ) is not 2·cos θ." if 2 * p < h else "That is cos θ."), (-val, "cos(2θ) = 2cos²θ − 1."), (F(2 * p * p, h * h) if 2 * p * p < h * h else F(p * p, h * h), "Subtract 1 as well." if 2 * p * p < h * h else "That is cos²θ."), (F(p * p - h * h, h * h), "The square has a factor of 2."), (F(q * q, h * h), "That is sin²θ.")],
+                   sub="identities", tags=["trig", "double-angle"], why=f"cos(2θ) = 2cos²θ − 1 = 2({p * p}/{h * h}) − 1 = {m(val)}.")
     val = F(h * h - 2 * p * p, h * h)
-    return num(rng, f"If sin θ = {p}/{h}, what is cos(2θ)?", val,
-               [(F(2 * q, h), "cos(2θ) is not 2·cos θ."), (-val, "cos(2θ) = 1 − 2sin²θ."), (F(q * q, h * h), "That is cos²θ.")],
+    return spread(rng, f"If sin θ = {p}/{h}, what is cos(2θ)?", val,
+               [(F(2 * q, h) if 2 * q < h else F(q, h), "cos(2θ) is not 2·cos θ." if 2 * q < h else "That is the size of cos θ."), (-val, "cos(2θ) = 1 − 2sin²θ."), (F(q * q, h * h), "That is cos²θ."), (F(h * h - 4 * p * p, h * h) if 4 * p * p < 2 * h * h else F(p * p, h * h), "Square sin θ, then double it. The 2 is not squared." if 4 * p * p < 2 * h * h else "That is sin²θ.")],
                sub="identities", tags=["trig", "double-angle"], why=f"cos(2θ) = 1 − 2sin²θ = 1 − 2({p * p}/{h * h}) = {m(val)}.")
 
 
@@ -825,12 +847,12 @@ def pf_rose(rng, d):
     a, n = rng.randint(2, 9), rng.randint(2, 7)
     fn = rng.choice(["cos", "sin"])
     if d == "easy":
-        return num(rng, f"What is the greatest distance from the origin of a point on the polar curve r = {a}{fn}({n}θ)?", a,
+        return spread(rng, f"What is the greatest distance from the origin of a point on the polar curve r = {a}{fn}({n}θ)?", a,
                    [(n, "That value controls the number of petals."), (a * n, "The number in front of θ is inside the cosine or sine. It does not multiply r.".replace("cosine or sine", {"cos": "cosine", "sin": "sine"}[fn])), (2 * a, "That is the distance between the tips of two petals on one line, at most."), (a + n, f"{a} multiplies the {'cosine' if fn == 'cos' else 'sine'} and {n} multiplies θ. They do not add.")],
                    sub="polar_graphs", tags=["polar", "rose"], why=f"|{fn}({n}θ)| ≤ 1, so |r| ≤ {a}.")
     if d == "medium":
         val = n if n % 2 else 2 * n
-        return num(rng, f"How many petals does the graph of the polar curve r = {a}{fn}({n}θ) have?", val,
+        return spread(rng, f"How many petals does the graph of the polar curve r = {a}{fn}({n}θ) have?", val,
                    [(2 * n if n % 2 else n, "For odd n there are n petals; for even n there are 2n."), (a, "That is the length of a petal.")]
                    + [(v, f"A rose has {v} petals when the number in front of θ is {v if v % 2 else v // 2}.") for v in rng.sample([3, 4, 5, 7, 8, 12], 6) if v != val],
                    sub="polar_graphs", tags=["polar", "rose"],
@@ -838,7 +860,7 @@ def pf_rose(rng, d):
     a, b = rng.sample(range(1, 9), 2)
     if rng.random() < 0.25:
         a = b
-    kinds = {"loop": "It has a small loop inside a larger one, because r is negative for some values of θ.", "clear": "It goes around the pole without reaching it, because r is never 0.",
+    kinds = {"loop": "It has a small loop inside a larger one, because r is negative for some values of θ.", "clear": "It goes all the way around the pole without reaching it, because r is never 0.",
              "touch": "It reaches the pole once in each turn, because r is 0 at one angle and positive at the others.", "circle": "It is a circle centered at the pole, because r has the same value for every θ."}
     right = "loop" if a < b else "clear" if a > b else "touch"
     facts = {"loop": f"The least value of r is {a} − {b} = {m(a - b)}, so r is never negative.", "clear": f"r = {a} − {b} = {m(a - b)} at one angle, so the curve does reach the pole.",
@@ -856,13 +878,13 @@ def pf_value(rng, d):
     if d == "easy":
         fn, v = rng.choice([("sin", s), ("cos", c)])
         val = a + b * v
-        return num(rng, f"For the polar function r = {a} + {coef(b, fn + ' θ')}, what is r when θ = {th}?", val,
-                   [(w, f"That is r where {fn} θ = {n}. At θ = {th}, {fn} θ = {m(v)}.") for w, n in ((a + b, "1"), (a - b, "−1"), (a, "0")) if w != val] + [(b, f"Add the constant {a} as well.")],
+        return spread(rng, f"For the polar function r = {a} + {coef(b, fn + ' θ')}, what is r when θ = {th}?", val,
+                   [(w, f"That is r where {fn} θ = {n}. At θ = {th}, {fn} θ = {m(v)}.") for w, n in ((a + b, "1"), (a - b, "−1"), (a, "0")) if w != val] + [(b * v if v else b, f"Add the constant {a} as well."), (a * b, "The two numbers are not multiplied."), (-val, "Check the sign.")],
                    sub="polar_graphs", tags=["polar"], why=f"{fn}({th}) = {m(v)}, so r = {a} + {b}·{bracket(v)} = {m(val)}.")
     if d == "medium":
         val = abs(a - b) if a != b else a + b
         ask = "least" if a != b else "greatest"
-        return num(rng, f"For the polar curve r = {a} + {coef(b, 'cos θ')}, what is the {ask} distance from the origin "
+        return spread(rng, f"For the polar curve r = {a} + {coef(b, 'cos θ')}, what is the {ask} distance from the origin "
                         f"among the points where θ = 0 and θ = π?", val,
                    [(a + b, "That is the distance at θ = 0, the greater of the two.") if ask == "least" else (0, "That is the distance at θ = π, the smaller of the two."), (a, "That is r where cos θ = 0, at neither of the two angles."), (b, f"That is the coefficient of cos θ. Add {a} to {b}·cos θ."), (a - b, "A distance is |r|, which is not negative.")],
                    sub="polar_graphs", tags=["polar", "distance"],
@@ -913,10 +935,10 @@ def pf_points(rng, d):
 
 # The other topic-level skills that use these families are assembled in
 # precalc_topics; trig_functions stays here because the ACT uses it too.
-from . import precalc_graphs as _pg  # noqa: E402  (graph-reading families; they come last in a list)
+from . import precalc_graphs as _pg, topics_apprecalc as _t  # noqa: E402  (the graph-reading families, pg_, come last in a list)
 
 FAMILIES = table_of(
-    ("rates_of_change", [rc_average, rc_function_type, rc_concavity, rc_compare, rc_context, _pg.pg_avg_rate, _pg.pg_piecewise]),
+    ("rates_of_change", [rc_average, _t.vt_story, rc_function_type, rc_concavity, _t.rp_point, rc_compare, rc_context, _t.rq_rates, _pg.pg_avg_rate, _pg.pg_piecewise]),
     ("trig_functions", [tf_unit_circle, tf_sinusoid, tf_model, tf_radians, tf_triangle_laws]),
-    ("polar_functions", [pp_convert, pf_rose, pf_value, pf_points, _pg.pg_polar]),
+    ("polar_functions", [pp_convert, pf_rose, _t.pz_complex, pf_value, pf_points, _t.pr_rate, _t.pd_quadrant, _pg.pg_polar]),
 )

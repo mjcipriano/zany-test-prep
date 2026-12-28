@@ -1,9 +1,10 @@
 """Further AP Precalculus families and the course's topic-level skills."""
 from __future__ import annotations
 
-from .ap_core import F, coef, m, nz, num, pi, poly, sg, sup, table, table_of, text
-from . import precalc_gen as _p, precalc_graphs as _pg
+from .ap_core import F, coef, m, nz, pi, poly, sg, sup, table, table_of, text
+from . import precalc_core as _core, precalc_gen as _p, precalc_graphs as _pg, topics_apprecalc as _t
 from .calc_topics import lim_vertical
+from .precalc_core import spread
 from .util import joined
 
 
@@ -38,7 +39,7 @@ def pm_model_select(rng, d):
              if kind == "quadratic" else
              [(ys[4] + (ys[4] - ys[3]), "The outputs grow by a constant ratio, not a constant difference."),
               (ys[4] + base, "Multiply by the common ratio."), (ys[4] * base * base, "Multiply by the ratio once.")])
-    return num(rng, "Assuming the pattern in the table continues, what is f(5)?", nxt, wrong, stim=stim,
+    return spread(rng, "Assuming the pattern in the table continues, what is f(5)?", nxt, wrong, stim=stim,
                sub="model_selection", tags=["functions", "models"], qtype="data_interpretation",
                why=reason + f" Continuing the pattern gives f(5) = {m(nxt)}.")
 
@@ -88,10 +89,10 @@ def pm_end_behavior(rng, d):
     re, im, k = nz(rng, -5, 5), rng.randint(1, 6), rng.randint(1, 3)
     reals = rng.sample(range(-6, 7), k)
     deg = 2 + k
-    return num(rng, f"A polynomial with real coefficients has zeros {m(re)} + {coef(im, 'i')} and "
+    return spread(rng, f"A polynomial with real coefficients has zeros {m(re)} + {coef(im, 'i')} and "
                     f"{', '.join(m(r) for r in reals)}. What is the least possible degree of the polynomial?", deg,
                [(deg - 1, "Non-real zeros of a real polynomial come in conjugate pairs."), (deg + 1, "Only the non-real zero brings a partner."),
-                (2 * (k + 1), "Real zeros do not need partners.")],
+                (2 * (k + 1), "Real zeros do not need partners."), (k, "That counts only the real zeros."), (2, "That counts only the non-real zero and its conjugate."), (deg + 2, "No zero is forced beyond the ones named and the conjugate.")],
                sub="complex_zeros", tags=["polynomials", "zeros", "complex"], fmt=lambda v: str(int(v)),
                why=f"The conjugate {m(re)} − {coef(im, 'i')} must also be a zero. With {k} real zero{'s' if k > 1 else ''}, the "
                    f"degree is at least {deg}.")
@@ -104,26 +105,28 @@ def xm_equations(rng, d):
     b = rng.choice([2, 3, 5])
     if d == "easy":
         k, c = rng.randint(2, 4), nz(rng, -4, 4)
-        return num(rng, f"What value of x satisfies {b}^(x {sg(c)}) = {b ** k}?", k - c,
+        return spread(rng, f"What value of x satisfies {b}^(x {sg(c)}) = {b ** k}?", k - c,
                    [(k + c, "Subtract, do not add, when isolating x."), (k, "Account for the constant in the exponent."),
                     (b ** k - c, "Write " + str(b ** k) + " as a power of " + str(b) + " first.")],
                    sub="exponential_equations", tags=["exponential", "equations"],
                    why=f"{b ** k} = {b}{sup(k)}, so x {sg(c)} = {k} and x = {m(k - c)}.")
     if d == "medium":
         k, c = rng.randint(1, 3), nz(rng, -6, 6)
-        return num(rng, f"What value of x satisfies log{''.join(chr(0x2080 + int(ch)) for ch in str(b))}(x {sg(c)}) = {k}?",
+        return spread(rng, f"What value of x satisfies log{''.join(chr(0x2080 + int(ch)) for ch in str(b))}(x {sg(c)}) = {k}?",
                    b ** k - c,
                    [(b * k - c, "A logarithm equation converts to a power, not a product."), (b ** k + c, "Subtract the constant after converting."),
-                    (k ** b - c, "The base of the logarithm is the base of the power.")],
+                    (k ** b - c, "The base of the logarithm is the base of the power."), (b ** k, f"That is x {sg(c)}. {'Subtract' if c > 0 else 'Add'} {abs(c)}."), (b ** (k + 1) - c, f"That goes with the value {k + 1} of the logarithm."), (F(b) ** (k - 1) - c, f"That goes with the value {k - 1} of the logarithm."), (k - c, "The logarithm has to be undone first.")],
                    sub="logarithmic_equations", tags=["logarithms", "equations"],
                    why=f"Rewrite in exponential form: x {sg(c)} = {b}{sup(k)} = {b ** k}, so x = {m(b ** k - c)}.")
-    base, x0, a, k = rng.choice([(2, 4, 2, 3), (2, 8, 4, 5), (2, 4, 3, 2), (2, 8, 6, 4), (2, 2, 1, 1), (2, 8, 7, 3),
-                                 (2, 16, 12, 6), (3, 9, 6, 3), (3, 3, 2, 1), (3, 9, 8, 2)])
+    base, k = rng.choice([(2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (3, 1), (3, 2), (3, 3), (4, 2), (5, 1), (5, 2), (6, 1), (6, 2), (10, 1), (10, 2)])
+    T = base ** k
+    small = rng.choice([v for v in range(1, T) if T % v == 0 and v * v < T])       # x(x − a) = T for x = T/small
+    x0, a = T // small, T // small - small
     lg = "log" + "".join(chr(0x2080 + int(ch)) for ch in str(base))
-    return num(rng, f"What value of x satisfies {lg}(x) + {lg}(x − {a}) = {k}?", x0,
+    return spread(rng, f"What value of x satisfies {lg}(x) + {lg}(x − {a}) = {k}?", x0,
                [(a - x0, "A logarithm needs a positive input, so the negative root is rejected."),
                 (F(base ** k + a, 2), "The logs combine into a product, x(x − " + str(a) + "), not a sum."),
-                (base ** k, "Combine the logarithms before converting.")],
+                (base ** k, "Combine the logarithms before converting."), (small, f"x(x − {a}) is {small * (small - a):,} for this number, not {T}.".replace("-", "−")), (x0 + a, "Factor the quadratic equation and check the signs."), (x0 + 1, "Check it in the original equation.")],
                sub="logarithmic_equations", tags=["logarithms", "equations"],
                why=f"{lg}(x(x − {a})) = {k} gives x² − {coef(a, 'x')} − {base ** k} = 0, so x = {x0} or x = {m(a - x0)}. Only "
                    f"x = {x0} makes both logarithms defined.")
@@ -134,14 +137,13 @@ def xm_growth(rng, d):
     if d == "easy":
         a0, t, n = rng.choice([50, 100, 200, 300, 500]), rng.choice([2, 3, 4, 5, 10]), rng.randint(2, 4)
         halving = rng.random() < 0.4
-        val = F(a0, 2 ** n) if halving else a0 * 2 ** n
-        return num(rng, f"A quantity starts at {a0} and {'halves' if halving else 'doubles'} every {t} hours. What is "
+        after = lambda k: F(a0, 2 ** k) if halving else a0 * 2 ** k
+        val, periods = after(n), f"Count the periods: {t * n} ÷ {t} = {n}."
+        wrong = [(0, "Each period takes away half of what is left, not half of the starting amount.")] if halving else [
+            (a0 * 2 * n, f"{n} periods make a factor of 2{sup(n)}, not 2·{n}."), (a0 * (n + 1), f"That adds {a0} in every period. Doubling adds as much as is there already.")]
+        return spread(rng, f"A quantity starts at {a0} and {'halves' if halving else 'doubles'} every {t} hours. What is "
                         f"its value after {t * n} hours?", val,
-                   [(F(a0, 2 * n) if halving else a0 * 2 * n, f"{n} periods make a factor of {'(1/2)' if halving else '2'}{sup(n)}, not {f'1/{2 * n}' if halving else f'2·{n}'}."),
-                    (0, "Each period takes away half of what is left, not half of the starting amount.") if halving and n == 2 else (a0 * (n + 1), f"That adds {a0} in every period. Doubling adds as much as is there already.") if not halving else (F(a0, 2 * n), "The factors multiply."),
-                    (F(a0, 2) if halving else a0 * 2, "More than one period has passed."),
-                    (F(a0, 2 ** (n + 1)) if halving else a0 * 2 ** (n + 1), "That is one period too many. Count the periods: " + str(t * n) + " ÷ " + str(t) + "."),
-                    (F(a0, 2 ** (n - 1)) if halving else a0 * 2 ** (n - 1), "That is one period too few. Count the periods: " + str(t * n) + " ÷ " + str(t) + ".")],
+                   [(after(n + 1), "That is one period too many. " + periods), (after(n - 1), "That is one period too few. " + periods), *wrong, (after(1), "That is the value after one period. " + periods)],
                    sub="exponential_models", tags=["exponential", "models"], fmt=lambda v: f"{float(v):.10g}",
                    why=f"{t * n} hours is {n} periods, so the value is {a0}·{'(1/2)' if halving else '2'}{sup(n)} = {float(val):.10g}.")
     if d == "medium":
@@ -158,7 +160,7 @@ def xm_growth(rng, d):
                     sub="exponential_models", tags=["exponential", "models", "percent"],
                     why=f"The base {base} is 1 {'+' if grow else '−'} {pct / 100:g}, so the value changes by {pct}% per year.")
     h, n = rng.choice([3, 5, 6, 8, 12, 20]), rng.randint(2, 5)
-    return num(rng, f"A sample decays according to A(t) = A₀(1/2)^(t/{h}), with t in days. After how many days is "
+    return spread(rng, f"A sample decays according to A(t) = A₀(1/2)^(t/{h}), with t in days. After how many days is "
                     f"1/{2 ** n} of the original sample left?", h * n,
                [(h * 2 ** n, "The number of half-lives is the exponent, " + str(n) + ", not " + str(2 ** n) + "."), (h, "That is one half-life."),
                 (F(h, n), "Multiply the half-life by the number of half-lives.")],
@@ -175,7 +177,7 @@ def xm_semilog(rng, d):
         right = "log y against x" if geometric else "y against x"
         return text(rng, f"For x = 0, 1, 2 and 3, the values of y are {', '.join(str(v) for v in ys)}. Which plot of "
                          f"these data is a straight line?", right,
-                    [(o, n) for o, n in (("log y against x", f"The quotients of neighboring y-values are not equal, so log y does not rise by equal steps."),
+                    [(o, n) for o, n in (("y against log x", "That is a line when equal factors of x, not equal steps, add equal amounts to y."), ("log y against x", f"The quotients of neighboring y-values are not equal, so log y does not rise by equal steps."),
                                          ("y against x", f"y rises by {ys[1] - ys[0]}, then by {ys[2] - ys[1]}: not by equal steps."),
                                          ("y against x²", f"From x² = 0 to 1 y rises by {ys[1] - ys[0]}, and from 1 to 4 by {ys[2] - ys[1]}. The slope is not constant."),
                                          ("y² against x", f"y² is {ys[0] ** 2}, {ys[1] ** 2} and {ys[2] ** 2} for the first three points: not equal steps.")) if o != right],
@@ -203,14 +205,14 @@ def xm_semilog(rng, d):
                               (1, 0.5, 4), (3, 1, 1), (2, 0.25, 8), (0, 0.5, 6)])
     line = f"log₁₀ y = {joined(c, coef(slope, 'x'))}"
     if d == "medium":
-        return num(rng, f"Data on a semi-log plot follow the line {line}. What is the value of y when x = 0?", 10 ** c,
+        return spread(rng, f"Data on a semi-log plot follow the line {line}. What is the value of y when x = 0?", 10 ** c,
                    [(c if c > 1 else 5, "That is log₁₀ y; convert back to y." if c > 1 else "y = 10 raised to the power " + str(c) + "."),
                     (10 ** (c + 1), "At x = 0 the slope term contributes nothing."), (10 * c if c > 1 else 11, f"y is 10 raised to the power {c}, not 10 times {c}." if c > 1 else "y is 10 raised to the power 1, and nothing is added."),
                     (10 ** (c + 2), f"The power of 10 is {c}, the value of the line at x = 0.")],
                    sub="semi_log", tags=["exponential", "semi-log"],
                    why=f"At x = 0, log₁₀ y = {c}, so y = 10{sup(c)} = {10 ** c}.")
     factor = round(10 ** (slope * k))
-    return num(rng, f"Data on a semi-log plot follow the line {line}. By what factor is y multiplied when x increases "
+    return spread(rng, f"Data on a semi-log plot follow the line {line}. By what factor is y multiplied when x increases "
                     f"by {k}?", factor,
                [(slope * k if slope * k != factor else 2, "That is the change in log₁₀ y; convert it to a factor."),
                 (factor * 10, "Only the slope term changes; the constant does not matter."),
@@ -269,9 +271,9 @@ def te_count(rng, d):
     if d == "easy":
         fn = rng.choice(["sin", "cos"])
         c, n = rng.choice([("1/2", 2), ("−1/2", 2), ("1", 1), ("−1", 1), ("2", 0), ("√3/2", 2), ("−√2/2", 2), ("0", 2), ("3/2", 0), ("1/3", 2), ("−3/4", 2)])
-        return num(rng, f"How many solutions does {fn} x = {c} have on the interval 0 ≤ x < 2π?", n,
-                   [(n + 1, "Picture where the horizontal line y = " + c + " meets one full cycle of the graph."), (4 if n != 4 else 3, "One full cycle gives at most two solutions."),
-                    (1 if n != 1 else 2, "Check whether " + c + " is a maximum or minimum value, an in-between value, or out of range.")],
+        return spread(rng, f"How many solutions does {fn} x = {c} have on the interval 0 ≤ x < 2π?", n,
+                   [(v, {0: f"{c} is between −1 and 1, so the graph reaches it.", 1: "One solution in a cycle is right only for the values 1 and −1." if n == 2 else f"{c} is greater than 1, so the graph never reaches it.",
+                         2: f"{c} is {'greater than 1, so the graph never reaches it' if n == 0 else 'reached only once in a cycle, at the top or the bottom of the wave'}.", 3: "In one full cycle the graph meets a horizontal line at most twice.", 4: "In one full cycle the graph meets a horizontal line at most twice."}[v]) for v in range(5) if v != n],
                    sub="trig_equation_solutions", tags=["trig", "equations"], fmt=fmt,
                    why=f"Values strictly between −1 and 1 are reached twice per cycle, ±1 once, and values outside "
                        f"[−1, 1] never: {n} solution{'s' if n != 1 else ''}.")
@@ -279,7 +281,7 @@ def te_count(rng, d):
         k = rng.randint(2, 5)
         fn = rng.choice(["sin", "cos"])
         c, per = rng.choice([("1/2", 2), ("−1/2", 2), ("1", 1), ("−1", 1), ("√3/2", 2), ("0", 2)])
-        return num(rng, f"How many solutions does {fn}({k}x) = {c} have on the interval 0 ≤ x < 2π?", per * k,
+        return spread(rng, f"How many solutions does {fn}({k}x) = {c} have on the interval 0 ≤ x < 2π?", per * k,
                    [(per, "The graph completes " + str(k) + " cycles on this interval."), (per * k * 2, "Count the solutions in one cycle, then multiply by the number of cycles."),
                     (k, "Each cycle contributes " + str(per) + " solution" + ("s" if per > 1 else "") + ".") if per > 1 else (2 * k, "±1 is reached only once in each cycle, at the top or the bottom of the wave."),
                     (per * k + 1, f"The interval stops before 2π, so a solution at 0 is not counted again at 2π."), (per * (k - 1), f"{fn}({k}x) goes through {k} full cycles, not {k - 1}.")],
@@ -287,8 +289,8 @@ def te_count(rng, d):
                    why=f"{fn}({k}x) completes {k} cycles on [0, 2π), each with {per} solution{'s' if per > 1 else ''}: {per * k}.")
     (f1, n1, w1), (f2, n2, w2) = rng.sample(SIN_FACTORS, 2)
     total = n1 + n2
-    return num(rng, f"How many solutions does {f1}{f2} = 0 have on the interval 0 ≤ x < 2π?".replace(")sin x", ")·sin x"), total,
-               [(v, f"{w1[0].upper()}{w1[1:]}, and {w2}. Add the two counts.") for v in (range(total + 2) if total < 3 else range(total - 2, total + 3)) if v != total],
+    return spread(rng, f"How many solutions does {f1}{f2} = 0 have on the interval 0 ≤ x < 2π?".replace(")sin x", ")·sin x"), total,
+               [(v, f"Here {w1}, and {w2}. Add the two counts.") for v in (range(total + 2) if total < 3 else range(total - 2, total + 3)) if v != total],
                sub="trig_equation_solutions", tags=["trig", "equations", "factoring"], fmt=fmt,
                why=f"Set each factor to zero: {w1}, and {w2}. Together that is {total}.")
 
@@ -346,15 +348,17 @@ def uc_circle_point(rng, d):
 
 # The pg_ families (precalc_graphs) show a graph to read; they come last in
 # each list, so a lesson deals them after the families that were there before.
-FAMILIES = table_of(
-    ("function_models", [_p.fc_transform, pm_model_select, pm_end_behavior, _pg.pg_transform, _pg.pg_poly_zeros]),
+# polynomial_functions, exponential_functions and logarithmic_functions are what the skills ``polynomials``,
+# ``exponential`` and ``logarithms`` draw from in this course (``Course.sources`` in ap_exams.py).
+FAMILIES = {**_core.FAMILIES, **table_of(
+    ("function_models", [_p.fc_transform, pm_model_select, pm_end_behavior, _t.mo_inverse, _t.mo_piecewise, _t.mo_domain, _pg.pg_transform, _pg.pg_poly_zeros]),
     ("rational_asymptotes", [_p.rf_asymptote, _p.rf_end_behavior, _p.rf_domain_intercept, _pg.pg_rational_asym]),
     ("rational_zeros", [_p.rf_zeros, _p.rf_inequality, lim_vertical, _pg.pg_rational_holes]),
-    ("function_composition_inverses", [_p.fc_compose, _p.fc_inverse, _p.fc_inverse_table, _pg.pg_exp_log]),
-    ("exp_log_models", [_p.fc_exp_log, xm_equations, xm_growth, xm_semilog, _pg.pg_model_fit, _pg.pg_semilog]),
+    ("function_composition_inverses", [_p.fc_compose, _p.fc_inverse, _t.cp_graph, _p.fc_inverse_table, _t.cp_decompose, _t.iv_restrict, _pg.pg_exp_log]),
+    ("exp_log_models", [_p.fc_exp_log, xm_equations, xm_growth, _t.mv_errors, xm_semilog, _t.iv_exp_log, _pg.pg_model_fit, _pg.pg_semilog]),
     # The laws of sines and cosines are in Unit 4 (4.8.D.2), which the exam does not assess.
-    ("unit_circle_trig", [_p.tf_unit_circle, _p.tf_radians, uc_circle_point]),
-    ("sinusoidal_functions", [_p.tf_sinusoid, _p.tf_model, ts_tangent, _pg.pg_sinusoid, _pg.pg_tangent]),
-    ("inverse_trig_equations", [_p.te_solve, _p.te_inverse, te_count]),
-    ("trig_identities", [_p.te_pythagorean, _p.te_identities, _p.te_sum]),
-)
+    ("unit_circle_trig", [_p.tf_unit_circle, _p.tf_radians, uc_circle_point, _t.uc_slope, _t.uc_radian]),
+    ("sinusoidal_functions", [_t.pd_period, _p.tf_sinusoid, _t.sg_circle, _p.tf_model, _t.ss_shift, _t.sf_frequency, ts_tangent, _t.rc_reciprocal, _pg.pg_sinusoid, _pg.pg_tangent]),
+    ("inverse_trig_equations", [_p.te_solve, _p.te_inverse, te_count, _t.ti_inequality, _t.iv_trig, _t.te_general]),
+    ("trig_identities", [_p.te_pythagorean, _p.te_identities, _p.te_sum, _t.ti_rewrite]),
+)}

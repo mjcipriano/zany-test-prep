@@ -572,3 +572,8 @@ TEACHING = {"sequences_as_functions": {
          "worked_example": "Term 2 is 10 and term 6 is 34. Arithmetic: d = (34 − 10)/4 = 6.\nTerm 1 is 5 and term 4 is 40. Geometric: r³ = 40/5 = 8, so r = 2."},
     ],
 }}
+
+# The lessons of precalc_core.py are found through this module (generate_content.load_teaching).
+from .precalc_core import TEACHING as _CORE  # noqa: E402
+
+TEACHING.update(_CORE)
