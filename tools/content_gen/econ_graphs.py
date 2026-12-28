@@ -429,7 +429,7 @@ def ag_adas(rng, d):
                     [(pair(pl, full), "Short-run equilibrium is where AD crosses SRAS, not where LRAS stands."),
                      (pair(ad0 - 0.2 * full, full), "That is where AD crosses LRAS."),
                      (pair(as0 + 0.2 * full, full), "That is where SRAS crosses LRAS."),
-                     (pair(pl + 20, y - 100), "That point is on AD but not on SRAS.")],
+                     (pair(pl + 20, y - 100), "That point is on AD but not on SRAS."), (pair(pl + 20, y + 100), "That point is on SRAS but not on AD.")],
                     sub="ad_as", why=f"AD and SRAS cross at a price level of {pl:g} and real GDP of ${y:g} billion.")
     if d == "medium":
         say = lambda k, out, size: (f"Real GDP is ${out:g} billion, and there is {'a' if k[0] == 'r' else 'an'} {k} gap "

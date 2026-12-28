@@ -2,8 +2,8 @@
 course had little or nothing on. The description is "AP Macroeconomics Course and Exam
 Description, effective Fall 2026"; the codes in the comments are its essential knowledge.
 
-First the computed families, then the written questions (in topics_apmacro_sets.py), then the
-lesson screens. Every wrong option is the result of a slip a student really makes, and its note
+The computed families and the lesson screens are here; the written questions are in
+topics_apmacro_sets.py, which topics.py finds by itself. Every wrong option is the result of a slip a student really makes, and its note
 names the slip."""
 from __future__ import annotations
 
@@ -11,7 +11,6 @@ from . import figures as F
 from .ap_core import Degenerate, retrying, table
 from .ap_reason_econ import CHAINS, DOWN, UP, chains, exact, tell
 from .econ_graphs import _seg, graph, mg_equilibrium, mg_shift
-from .topics_apmacro_sets import SETS  # noqa: F401  (read by topics.build_sets)
 
 
 def bn(v):
