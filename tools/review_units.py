@@ -84,7 +84,7 @@ def table_rows() -> dict:
             **({"notes on the wrong": {k: list(v) for k, v in notes[name].items()}} if notes else {})})
     for skill, _period, _title, entries in apush_gen.topics():
         for row in entries:
-            event(skill, row, apush_gen.WRONG)
+            event(skill, row, apush_gen.WRONG, {row[0]: apush_gen.NOTES[apush_gen.slug(row[0])]})
     for mod in (world_gen, euro_gen):
         for skill, (_unit, _title, rows) in mod.TOPICS.items():
             for row in rows:

@@ -281,8 +281,8 @@ TEACHING = {
                 "body": ("Command-of-evidence questions hand you a claim and ask which "
                          "detail best backs it up. Your job isn't to pick the most "
                          "interesting fact — it's to pick the one that actually proves "
-                         "that specific claim. (The SAT also has a data version that asks "
-                         "you to read a graph or table; the skill is the same.)"),
+                         "that specific claim. (Some questions give the "
+                         "evidence in a graph or table; the skill is the same.)"),
                 "key_points": ["You're matching evidence to one exact claim.",
                                "'Best supports' means most directly proves it."],
             },
@@ -649,13 +649,14 @@ TEACHING = {
             },
             {
                 "title": "Try the moves",
-                "body": ("'Due to the fact that of scheduling, the meeting was postponed "
-                         "until a later time' is padded twice over. 'The meeting was "
-                         "postponed' keeps the whole meaning with none of the filler — "
-                         "'postponed' already means 'put off until later.'"),
-                "worked_example": ("Cut 'due to the fact that' and 'until a later time' "
-                                   "(redundant with 'postponed') -> 'The meeting was "
-                                   "postponed.'"),
+                "body": ("'Due to the fact that it was snowing, the meeting was postponed "
+                         "until a later time' is padded twice over. 'Because it was snowing, "
+                         "the meeting was postponed' keeps the whole meaning: 'because' does "
+                         "the work of five words, and 'postponed' already means 'put off "
+                         "until later.' 'The meeting was postponed' is shorter still, but it "
+                         "drops the reason."),
+                "worked_example": ("'Due to the fact that' -> 'because'; 'postponed until a "
+                                   "later time' -> 'postponed.' Keep the snow."),
             },
         ],
     },

@@ -18,11 +18,15 @@ import unittest
 
 import yaml
 
-from tools.tests import helpers, test_topics_apbio
-from content_gen import ap_data, free_response
+from tools.tests import helpers, test_chem_families, test_topics_apbio
+from tools.tests.test_hard_science import the_option
+from tools.tests.test_topics_appsych import schedule
+from content_gen import ap_data, exam_plans, free_response  # noqa: F401  (exam_plans loads before ap_exams)
+from content_gen.ap_exams import FIVE_CHOICES
 
 EXAMS = helpers.ROOT / "content" / "exams"
-COURSES = {"apbio": 20, "apchem": 20, "appsych": 24, "apgov": 18, "aphug": 18}   # and how many a practice test takes
+COURSES = {"apbio": 20, "apchem": 20, "appsych": 15, "apgov": 18, "aphug": 12}   # and how many a practice test takes;
+# Biology and Human Geography deal four sets of three before them, Psychology five (their topics_*.py)
 
 
 def num(s):
@@ -264,6 +268,11 @@ def power(s):
 
 def chemistry(i):
     p, R = i.prompt, 0.0821
+    family = next((t.split(":", 1)[1] for t in i.q.get("tags", []) if t.startswith("family:")), "")
+    if family in test_chem_families.S:                    # topics_apchem.py: solved in test_chem_families.py
+        body = test_chem_families.Q(i.q)
+        hits = the_option(body, test_chem_families.S[family](body, i.q["difficulty"]))
+        return hits[0] if len(hits) == 1 else "no single option fits"
     if "most moles of gas" in p:
         return "Flask " + top({r[0]: num(r[-3]) * num(r[-2]) / num(r[-1]) for r in i.rows})
     if m := i.find(r"moles of gas are in Flask (\d)"):
@@ -278,6 +287,12 @@ def chemistry(i):
         peak = lambda n: max(i.fig["lines"][n]["points"], key=lambda q: q[1])[0]
         why = "its particles have the higher average speed" if "hotter" in p else "more of its molecules are beyond the energy a reaction needs"
         return f"Curve {1 if peak(0) > peak(1) else 2}, because {why}"
+    if i.caption.startswith("Speeds of particles") and "Which statement" in p:
+        peak = lambda n: max(i.fig["lines"][n]["points"], key=lambda q: q[1])[0]
+        mass = {"Ar": 40, "Ne": 20, "CO₂": 44, "CH₄": 16, "O₂": 32, "Kr": 84, "N₂": 28}
+        g = sorted(re.search(r"particles of (\S+) and (\S+) at", i.caption).groups(), key=mass.get)
+        slow = 1 if peak(0) < peak(1) else 2
+        return lambda o: o in (f"Curve {slow} is {g[1]}, because heavier particles are slower on average", f"Curve {3 - slow} is {g[0]}, because lighter particles are faster on average")
     if "average atomic mass of element X" in p:
         b = next(iter(i.bars().values()))
         return sum(num(k) * v for k, v in b.items()) / sum(b.values())
@@ -314,7 +329,7 @@ def chemistry(i):
         ca, cp = int(ca or 1), int(cp or 1)
         n = min(a / ca, b)
         if "limiting" in p:
-            return f"{A}, because it runs out while some {B}" if a / ca < b else f"{B}, because it runs out while some {A}"
+            return f"{A if a / ca < b else B}, because the reaction can run {int(n)} times"
         assert n == int(n)
         left = [f"{int(x)} {y}" for x, y in ((a - n * ca, A), (b - n, B)) if x]
         return " and ".join([f"{int(n * cp)} {P}"] + left) if left else None
@@ -335,6 +350,8 @@ def chemistry(i):
     if i.caption.startswith("Energy along"):
         ln = i.fig["lines"][0]["points"]
         r, top_, pr = ln[0][1], max(q[1] for q in ln), ln[-1][1]
+        if "have on ΔH" in p:
+            return "ΔH stays the same, because both ends" if pr == i.fig["lines"][1]["points"][-1][1] else None
         if "ΔH for" in p:
             return pr - r
         if "What is the activation energy" in p:
@@ -350,13 +367,18 @@ def chemistry(i):
             return abs(h) * k
         exact = f"{abs(h) * k:,.1f}".removesuffix(".0")       # a number of moles gives an exact figure: 0.2 × 178 = 35.6
         return f"{exact} kJ {'released' if h < 0 else 'absorbed'}"
-    if "flat part" in p or "the substance?" in p:
+    if "flat part" in p or "the substance?" in p or i.caption.startswith("Heating one mole"):
         m = re.search(r"stays at (\S+)°C until (\d+) kJ, then rises to (\S+)°C at (\d+) kJ, then stays at \S+°C until (\d+) kJ", i.fig["alt"])
         lo, a1, hi, b0, b1 = map(num, m.groups())
         a0 = num(re.search(r"between 0 and (\d+) kJ", i.fig["alt"])[1])
         for words, v in (("melting point", lo), ("boiling point", hi), ("enthalpy of fusion", a1 - a0), ("enthalpy of vaporization", b1 - b0)):
             if words in p:
                 return v
+        if "into gas" in p:
+            return b1 - a0
+        if "Which takes more heat" in p:
+            melt, warm = a1 - a0, b0 - a1
+            return f"{'Melting the sample' if melt > warm else 'Warming the liquid'}, by {abs(melt - warm):g} kJ"
         return None
     if "heat per gram" in p:
         return top({r[0]: num(r[2]) / num(r[1]) for r in i.rows}, max if "most" in p else min)
@@ -411,13 +433,58 @@ def psychology(i):
         if "coefficient" in p:
             return min(i.options, key=lambda o: abs(num(o) - r))
         return "A person's place" if abs(r) < 0.3 else "People high on one measure tend to be high" if r > 0 else "People high on one measure tend to be low"
-    if m := i.find(r"How many (hits|misses|false alarms|correct rejections) did Observer (\w)"):
-        n = int(re.search(r"on (\d+) trials", i.caption)[1])
-        hit, fa = map(num, i.by[m[1]])
-        return {"hits": hit, "misses": n - hit, "false alarms": fa, "correct rejections": n - fa}[m[0]]
-    if m := i.find(r"What was the (hit|false alarm) rate of Observer (\w)"):
-        n = int(re.search(r"on (\d+) trials", i.caption)[1])
-        return 100 * num(i.by[m[1]][0 if m[0] == "hit" else 1]) / n
+    if i.caption.startswith("How often"):
+        cross = {ln["label"]: next(x for x, y in ln["points"] if y >= 50) for ln in i.fig["lines"]}
+        if m := i.find(r"^At (\d+) "):
+            y = height(i.line(), int(m[0]))
+            return "More than half" if y > 50 else "Less than half" if y < 50 else "About half"
+        if "What is this person's absolute threshold" in p:
+            return cross["Detected"]
+        if "How far apart" in p:
+            return abs(cross[min(cross)] - cross[max(cross)])
+        return f"{min(cross, key=cross.get)} is more sensitive, because that person's threshold is lower"
+    if i.caption.startswith("Share of"):
+        good = {k: int(re.search(r"(\d+)%", k)[1]) for k in (i.by if "Description" in i.heads else [i.rows[0][1]])}
+        if "How many percentage points more" in p:
+            a, b = i.col(1).values()
+            return a - b
+        if "Which wording" in p:
+            (said, g), = good.items()
+            words = lambda s: re.sub(r"\d+%", "", s.strip("“”"))
+            return lambda o: int(re.search(r"(\d+)%", o)[1]) == 100 - g and words(o) != words(said)
+        same = sum(good.values()) == 100
+        return f"{'Yes' if same else 'No'}, because the two descriptions give {'the same' if same else 'different'} facts"
+    if i.caption.startswith(("Pecks of one", "Lever presses")):
+        kinds = [schedule(ln["points"]) for ln in i.fig["lines"]]
+        if len(kinds) == 2:
+            return f"Rat A: {kinds[0].lower()}; Rat B: {kinds[1].lower()}"
+        return kinds[0] if "Which schedule" in p else None
+    if i.caption.startswith("Recall of") and i.fig:
+        y = {q[0]: q[1] for q in i.line()}
+        if m := i.find(r"forgotten after (\d)"):
+            return 100 - y[int(m[0])]
+        if m := i.find(r"There were (\d+) items"):
+            return int(m[0]) * (y[1] - y[7]) / 100 if abs(num(i.right) - int(m[0]) * (y[1] - y[7]) / 100) <= 1 else -1
+        return "More was lost on the first day" if "fits the curve" in p else None
+    if i.caption.startswith("Results of an early"):
+        iq = {n: 100 * num(m) / num(c) for n, (c, m) in i.by.items()}
+        if m := i.find(r"What is (\w+)'s IQ"):
+            return iq[m[0]]
+        if "highest IQ" in p:
+            return f"{top(iq)}, with {max(iq.values()):.0f}"
+        age, mental = map(int, i.find(r"a person of (\d+) has a “mental age” of (\d+)"))
+        return f"{mental * 100 // age}; the formula does not work for adults"
+    if i.caption.startswith("Four experiments"):
+        size = {k: num(v[0]) for k, v in i.by.items()}
+        if "largest effect" in p:
+            return top(size)
+        if m := i.find(r"effect size for “(.+?)”"):
+            return "Small" if size[m[0]] <= 0.2 else "Large" if size[m[0]] >= 0.8 else "Medium"
+        real = {k for k, v in i.by.items() if v[1].startswith("<") or num(v[1].replace(".", "0.", 1)) < 0.05}
+        if "Which result" in p:
+            return next(k for k in real if (size[k] <= 0.2) == ("effect is small" in p))
+        k = i.find(r"result for “(.+?)”")[0]
+        return f"{'unlikely to be chance alone' if k in real else 'could easily be chance'}, and it is {'small' if size[k] <= 0.2 else 'large'}"
     if i.caption.startswith("Smallest noticeable"):
         f = {num(r[1]) / num(r[0]) for r in i.rows}
         assert max(f) - min(f) < 1e-9
@@ -441,7 +508,7 @@ def psychology(i):
     if m := i.find(r"How much (?:lower|higher) is the bar for (\S+) than the bar for (\S+)\?"):
         b = next(iter(i.bars().values()))
         return abs(b[m[0]] - b[m[1]])
-    if m := i.find(r"score for (\w+) mean"):
+    if m := i.find(r"score for ([\w ]+) mean"):
         return f"scored higher than about {i.by[m[0].capitalize()][0]}% of people"
     if "chance" not in p and "chose which group" in p or "coin toss" in p:
         chance = "coin toss" in p
@@ -467,8 +534,10 @@ def psychology(i):
         rest = i.line()[0][1]
         top_ = max(q[1] for q in i.line())
         return f"An impulse with a peak of about +{top_} mV" if rest + int(m[1]) >= -int(m[0]) else "No impulse, because threshold is not reached"
-    if m := i.find(r"point (\w)\?"):
-        return {"A": "The neuron is at rest", "B": "Sodium ions are rushing into", "C": "Potassium ions are flowing out"}.get(m[0])
+    if m := i.find(r"what point (\w) shows"):
+        x, y = next((q["x"], q["y"]) for q in i.fig["points"] if q["label"] == m[0])
+        rest = i.line()[0][1]
+        return "Depolarization" if height(i.line(), x + 0.05) > height(i.line(), x - 0.05) + 5 else "The refractory period" if y < rest else "The resting potential"
     if "do the rates for" in p:
         a, b = map(num, i.by[re.search(r"Disorder \w", p)[0]])
         return "Genes play a large part in it, because identical twins share it far" if a - b >= 20 else "Genes play a small part in it, because both kinds" if a - b <= 6 else None
@@ -677,7 +746,7 @@ def geography(i):
         return top(i.col(1), max if "most developed" in p else min)
     if m := i.find(r"stage of the demographic transition is (Country \w)"):
         b, d = map(num, i.by[m[0]])
-        return "Stage 5" if d > b else "Stage 2" if b >= 35 and d < 15 else "Stage 3" if b >= 17 else "Stage 4" if b < 15 else None
+        return "Stage 5" if d > b else "Stage 1" if d >= 30 else "Stage 2" if b >= 35 and d < 15 else "Stage 3" if b >= 17 else "Stage 4" if b < 15 else None
     if "Which is most likely a" in p and "Primary" in i.heads:
         return top(i.col(1 if "farm" in p else 2 if "factories" in p else 3))
     if "Weber" in p or "lowest possible daily cost" in p:
@@ -689,6 +758,8 @@ def geography(i):
     if "Which process does the table show" in p:
         (_, a, _), (_, b, _) = (map(num, r[1:]) for r in i.rows)
         return "Industrialization" if b > a else "Deindustrialization"
+    from tools.tests.test_topics_aphug import rules             # the question types written by topic
+    return rules(i)
 
 
 def height(points, x):
@@ -745,13 +816,14 @@ class OrderTests(unittest.TestCase):
 
 
 class ShapeTests(unittest.TestCase):
-    def test_every_question_has_data_and_four_options(self):
+    def test_every_question_has_data_and_all_its_options(self):
         for exam in COURSES:
+            choices = 5 if exam in FIVE_CHOICES else 4
             for q in questions(exam):
                 with self.subTest(question=q["question_id"]):
                     self.assertIn(q["stimulus"]["type"], ("table", "figure", "set"))
                     texts = [c["text"] for c in q["choices"]]
-                    self.assertEqual(len(set(texts)), 4, texts)
+                    self.assertEqual(len(set(texts)), choices, texts)
                     self.assertEqual(q["subskill"], ap_data.SUB)
 
     def test_tables_fit_a_phone(self):

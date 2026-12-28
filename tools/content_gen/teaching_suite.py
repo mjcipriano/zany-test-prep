@@ -796,7 +796,7 @@ HARD = {
           ["sin A = 5/13: sides 5k, 12k, 13k.", "The given length tells you k."],
           "tan A = 3/4, and the hypotenuse is 35. What is the area?\n1. Sides 3k, 4k, 5k with 5k = 35, so k = 7\n2. Legs 21 and 28\n3. ½ · 21 · 28 = 294"),
         S("Same size, other sign",
-          "Outside the first quarter, find the angle to the x-axis. It gives the size of the sine and the cosine; the place on the unit "
+          "Outside the first quadrant, find the angle to the x-axis. It gives the size of the sine and the cosine; the place on the unit "
           "circle gives the sign.",
           ["Left of the y-axis: cosine negative.", "Below the x-axis: sine negative."],
           "cos(4π/3)\n1. 4π/3 = 240°, which is 60° past 180°\n2. cos 60° = 1/2\n3. The point lies on the left, so cos(4π/3) = −1/2.", PSATS),

@@ -132,7 +132,7 @@ SYMBOL = {"the initial speed": "v", "the size of the acceleration": "a", "the he
           "the speed of the truck": "v", "the mass of the truck": "m", "the compression of the spring": "x", "the mass of the marble": "m", "the spring constant": "k", "the speed of the ball": "v", "the time taken to stop it": "t", "the mass of the clay": "m",
           "the speed of the clay": "v", "the mass of the block": "M", "the weight": "W", "the distance of the weight from the pivot": "d", "the distance of the push from the pivot": "L", "the distance of each mass from the center": "r", "the torque": "T", "each mass": "m",
           "the angular speed": "ω", "the rotational inertia": "I", "the radius of the orbit": "r", "the mass of the planet": "M", "the mass of the satellite": "", "the amplitude": "A", "the length of the string": "L", "the mass of the bob": "", "the mass of the stone": "",
-          "the mass of the crate": "", "the volume of the block": "V", "the density of the liquid": "ρ", "the depth of the block": "", "the depth": "h", "the size of the sensor": "", "the diameter of the pipe at that point": "d", "the volume of water passing each second": "Q"}
+          "the mass of the crate": "", "the volume of the block": "V", "the density of the liquid": "ρ", "the depth of the block": "", "the depth": "h", "the size of the sensor": "", "the diameter of the pipe at P": "d", "the volume of water passing each second": "Q"}
 
 
 class PhysicsTests(unittest.TestCase):

@@ -25,7 +25,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_gen import registry, util, passages, rw_gen, short_texts, short_texts2  # noqa: E402
-from content_gen import act_essays, act_science_sets, ap_data, free_response, hard_lessons  # noqa: E402
+from content_gen import act_essays, act_science_sets, ap_data, free_response, hard_lessons, passages_long  # noqa: E402
 from content_gen import psat_math, suite_math, suite_split, teaching_psat, teaching_suite, topics  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
 from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
@@ -176,10 +176,24 @@ class Builder:
         """The SAT's side of the split (suite_split.py). Its lessons must hold only its own
         passages; its bank leaves the others out and keeps the ids of the rest."""
         own = {p["text"] for p in passages.PASSAGES if suite_split.passage_owner(p["id"]) == "sat"}
-        for key, items in self.reading.items():
-            for body in items:
-                if body["stimulus"]["text"] not in own:
-                    raise RuntimeError(f"a {key} lesson of the SAT has a passage of another test: {body['stimulus']['title']}")
+        for spec in self.plan.skills:
+            if spec.kind != "reading":
+                continue
+            # The lessons take fixed places in the order of difficulty. When an edit of a few words
+            # has moved another test's passage into one, the nearest passage of the SAT's own from
+            # the same tier takes that place.
+            stack, bank = self.reading[spec.source], self.reading_bank[spec.skill]
+            tiers = [tier for tier, (_, n) in enumerate(spec.tiers) for _ in range(n)][::-1]
+            for i, (tier, body) in enumerate(zip(tiers, stack)):
+                if body["stimulus"]["text"] in own:
+                    continue
+                level = passages._passage_complexity(body["stimulus"])
+                spare = [k for k, b in enumerate(bank[tier]) if b["stimulus"]["text"] in own]
+                if not spare:
+                    raise RuntimeError(f"a {spec.source} lesson of the SAT has a passage of another test: "
+                                       f"{body['stimulus']['title']}")
+                k = min(spare, key=lambda k: abs(passages._passage_complexity(bank[tier][k]["stimulus"]) - level))
+                stack[i], bank[tier][k] = bank[tier][k], body
         for tiers in self.reading_bank.values():
             for tier, items in tiers.items():
                 tiers[tier] = [b if b["stimulus"]["text"] in own else None for b in items]
@@ -347,6 +361,7 @@ class Builder:
                     # the SAT suite's own question forms, taught by name (the ACT shares the card)
                     added.append(short_texts2.SCREENS[spec.skill])
                 for wanted, screens in ((self.plan.english_essays, act_essays.SCREENS),
+                                        (self.plan.long_passage_sets, passages_long.SCREENS),
                                         (self.plan.science_sets, act_science_sets.SCREENS)):
                     if wanted and spec.skill in screens:
                         # how the ACT asks its questions beside an essay or a passage set

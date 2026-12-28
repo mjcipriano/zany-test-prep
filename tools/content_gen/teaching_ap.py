@@ -473,7 +473,7 @@ TEACHING_AP = {
         ("Photoelectron spectra", "Each peak in a photoelectron spectrum is one subshell. Its position shows how "
          "tightly those electrons are held, and its height shows how many electrons the subshell contains.",
          ["Add the electrons in all peaks to identify the element.",
-          "Peaks at higher binding energy are closer to the nucleus."])),
+          "Electrons in a peak at higher binding energy are closer to the nucleus."])),
     "bonding_structure": card(
         "Bonding & Molecular Structure",
         "Atoms bond by transferring electrons (ionic), sharing them (covalent) or pooling them (metallic). A Lewis "
@@ -613,7 +613,7 @@ TEACHING_AP = {
         ("Titrations", "At the equivalence point, moles of acid equal moles of base. Strong acid with strong base "
          "gives pH 7; a weak acid with a strong base gives pH above 7. Halfway to equivalence in a weak-acid "
          "titration, pH = pKa.",
-         ["MₐVₐ = M_bV_b for one-to-one reactions.", "Pick an indicator that changes near the equivalence-point pH."])),
+         ["For one-to-one reactions, M × V of the acid = M × V of the base.", "Pick an indicator that changes near the equivalence-point pH."])),
     "thermodynamics_electrochemistry": card(
         "Thermodynamics & Electrochemistry",
         "A process is thermodynamically favorable when ΔG = ΔH − TΔS is negative. Entropy rises when matter becomes "
@@ -773,8 +773,8 @@ TEACHING_AP = {
          "The Cold War ended with the fall of the Berlin Wall and the breakup of the Soviet Union.",
          "Globalization and technology changed work; trade deals such as NAFTA were contested.",
          "The September 11 attacks led to wars in Afghanistan and Iraq and to new security laws."],
-        "The 1981 tax cuts lowered rates, but with higher defense spending the federal deficit grew: an effect the "
-        "exam often asks about.",
+        "The 1981 tax cuts lowered rates, but with higher defense spending the federal deficit grew. A "
+        "question may ask for either the aim of the law or its effect.",
         ("Debating government's role", "From welfare reform in 1996 to the Affordable Care Act in 2010, both parties "
          "argued over how much the federal government should do.",
          ["Conservatives distrusted programs begun under the New Deal and Great Society.", "Many of those programs nonetheless endured."]),
@@ -1139,7 +1139,7 @@ TEACHING_AP = {
         "Colonial Society & Conflict",
         "As the colonies grew, they fought Native nations for land, turned to enslaved African labor and developed a "
         "culture that was both more British and more self-governing.",
-        ["Wars over land: the Pequot War, King Philip's War; the Pueblo Revolt drove out the Spanish for a decade.",
+        ["Wars over land: the Pequot War, King Philip's War; the Pueblo Revolt drove out the Spanish for twelve years.",
          "Bacon's Rebellion (1676) pushed planters from indentured servants toward enslaved Africans.",
          "The Middle Colonies were the most diverse, in religion and in national origin.",
          "The First Great Awakening and the Zenger trial encouraged colonists to question authority."],
@@ -1266,7 +1266,7 @@ TEACHING_AP = {
          "Montgomery, Little Rock, the sit-ins and the March on Washington built pressure for federal action.",
          "The Civil Rights Act (1964) and the Voting Rights Act (1965).",
          "The Great Society: Medicare, aid to education, immigration reform; later, environmental and women's movements."],
-        "The Voting Rights Act (1965) banned literacy tests and sent federal examiners to the South; Black voter "
+        "The Voting Rights Act (1965) suspended literacy tests and sent federal examiners to the South; Black voter "
         "registration there rose dramatically."),
 }
 

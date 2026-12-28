@@ -276,14 +276,14 @@ COMPLETIONS = [
      "The readers were slower as well as more accurate, so the extra time is a second possible cause."),
     ("hard", "Ships' Logs",
      "Historians of climate use old ships' logbooks, in which officers recorded the wind several times a day. A "
-     "critic objects that officers of different navies described the wind in different terms. But each navy "
-     "trained its officers to use a fixed vocabulary, and tables survive showing what each term meant in practice. "
-     "The differences between navies are therefore ______",
+     "critic objects that officers of different navies described the wind in different terms. But within "
+     "each navy the officers kept to a small set of terms, and by comparing thousands of entries historians have "
+     "worked out how strong a wind each term stood for. The differences between navies are therefore ______",
      "a difficulty that can be removed by translating each navy's terms into a common scale.",
-     [("proof that logbooks of this kind cannot be used to study the climate of the past.", "The surviving tables make the terms usable, so the objection does not rule the logbooks out."),
+     [("proof that logbooks of this kind cannot be used to study the climate of the past.", "The strength behind each term is now known, so the objection does not rule the logbooks out."),
       ("evidence that the winds were stronger in the waters where some navies sailed.", "The differences are in vocabulary, not in the winds."),
       ("a sign that officers recorded the wind far less often than is believed.", "The objection concerns the terms used, not how often entries were made.")],
-     "Fixed vocabularies and surviving tables mean that each navy's terms can be converted and compared."),
+     "Because each navy's terms were few and their meanings are known, they can be converted and compared."),
     ("hard", "The Broadside",
      "Two scholars, working separately, each dated an unsigned broadside by its typeface, and each concluded that it "
      "was printed in the 1640s. A third scholar notes that printers often went on using old type for decades. If "

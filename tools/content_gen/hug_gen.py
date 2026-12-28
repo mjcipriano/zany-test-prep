@@ -9,22 +9,34 @@ from . import map_figures as _mf
 # Pairs of concepts too close to be offered against each other (one is a kind
 # of the other, or a situation showing one fairly shows both).
 OVERLAPS = {
-    "hug_thinking": "relative location ~ situation",
+    "hug_thinking": ("relative location ~ situation; formal region ~ choropleth map; "      # a map shades the counties where ...
+                     "functional region ~ distance decay"),                                  # a radio station's listeners
     "hug_population": "Malthusian theory ~ carrying capacity",
-    "hug_migration": "forced migration ~ refugee, internally displaced person",
-    "hug_culture": "cultural landscape ~ sequent occupance",
+    "hug_migration": ("forced migration ~ refugee, internally displaced person; "
+                      "push factor ~ forced migration, refugee, internally displaced person; "   # war and flood push people out
+                      "pull factor ~ brain drain, chain migration; remittances ~ guest worker"),
+    "hug_culture": ("cultural landscape ~ sequent occupance, placelessness; "
+                    "stimulus diffusion ~ syncretism, acculturation"),                       # a burger chain's Indian menu
     "hug_language_religion": "lingua franca ~ pidgin",
-    "hug_political": "state ~ sovereignty, nation-state, multinational state; nation ~ stateless nation",
-    "hug_governance": "centrifugal force ~ balkanization, devolution",
+    "hug_political": ("state ~ sovereignty, nation-state, multinational state; "
+                      "nation ~ stateless nation, nation-state"),                            # "nearly everyone in Japan ..."
+    # the course description uses "devolution" for states that break up as well
+    "hug_governance": "devolution ~ centrifugal force, balkanization, federal state; centrifugal force ~ balkanization",
     "hug_agriculture": ("commercial agriculture ~ plantation agriculture, agribusiness, extensive agriculture, "
                         "intensive agriculture; "
                         "subsistence agriculture ~ shifting cultivation, intensive agriculture, extensive agriculture; "
                         "intensive agriculture ~ von Thünen model; "
-                        "extensive agriculture ~ shifting cultivation; "
+                        "extensive agriculture ~ shifting cultivation, von Thünen model, plantation agriculture; "
+                        "desertification ~ intensive agriculture, extensive agriculture; "
                         "plantation agriculture ~ intensive agriculture, agribusiness"),
-    "hug_urban": "suburbanization ~ urban sprawl, edge city",
-    "hug_development": "dependency theory ~ world-systems theory, commodity dependence; sustainable development ~ ecotourism",
-    "hug_industry": "least-cost theory ~ bulk-reducing industry, bulk-gaining industry, agglomeration",
+    "hug_urban": "suburbanization ~ urban sprawl, edge city; edge city ~ multiple nuclei model",
+    "hug_development": ("dependency theory ~ world-systems theory, commodity dependence; "
+                        "world-systems theory ~ commodity dependence; sustainable development ~ ecotourism"),
+    # "hundreds of technology companies in one valley" shows a sector as well as a cluster
+    "hug_industry": ("least-cost theory ~ bulk-reducing industry, bulk-gaining industry, agglomeration; "
+                     "quaternary sector ~ agglomeration; primary sector ~ bulk-reducing industry; "
+                     "secondary sector ~ bulk-reducing industry, bulk-gaining industry, agglomeration; "
+                     "outsourcing ~ deindustrialization, tertiary sector"),
 }
 
 
@@ -138,7 +150,7 @@ sovereignty | a state's authority to govern its territory without outside interf
 superimposed boundary | a boundary drawn by outside powers without regard to existing cultural patterns | European diplomats drew straight lines across Africa that split ethnic groups. | Colonial rulers divide a territory with a ruler on a map. | boundaries
 relic boundary | a boundary that no longer functions but can still be seen in the landscape | Stretches of a wall still stand where a city was once divided. | An ancient frontier wall crosses farmland far inside a modern country. | boundaries
 antecedent boundary | a boundary established before the area was heavily settled | A border was fixed along a line of latitude through nearly empty land. | Two powers agree on a line across a wilderness that settlers reach only later. | boundaries
-subsequent boundary | a boundary drawn after settlement to reflect cultural differences | A border is negotiated to separate two long-established language groups. | A line is redrawn after a war to follow the division between two peoples. | boundaries
+subsequent boundary | a boundary drawn after an area has been settled, as its peoples and states take shape | The border between two kingdoms shifted for centuries as towns and farms grew up on both sides of it. | Two states that had each grown outward from an old city agreed on a line through the farmland where they met. | boundaries
 gerrymandering | drawing electoral district boundaries to give one party an advantage | Legislators draw a district with a winding shape to pack opponents' voters into it. | A map splits a city's voters among several districts so that they are outnumbered in each. | concepts
 exclusive economic zone | the area up to 200 nautical miles from a coast in which a state has rights to marine resources | A country claims the fish and oil found within 200 nautical miles of its shore. | Two neighbors dispute who may drill beneath waters far off their coasts. | concepts
 """),
@@ -236,7 +248,7 @@ CONCEPT_CARDS["hug_thinking"]["screens"].append({
         "Dot distribution map: each dot stands for a fixed number. Count the dots and multiply; clusters show where the thing is concentrated.",
         "Graduated symbol map: a bigger symbol means a bigger total at that place. Isoline map: each line joins places with the same value.",
         "Cartogram: each place is drawn at a size that matches its value, so shapes and positions are distorted.",
-        "Scale bar: measure the distance on the map against the bar. A straight path across a grid is a hypotenuse, shorter than the path along the grid lines.",
+        "Scale bar: measure the distance on the map against the bar. It grows or shrinks with a copy of the map; a printed ratio such as 1 : 50,000 does not.",
     ]})
 
 CONCEPT_CARDS["hug_governance"]["screens"].append({
@@ -247,7 +259,8 @@ CONCEPT_CARDS["hug_governance"]["screens"].append({
         "European Union: 27 states that share a single market. Norway, Switzerland, Türkiye and the United Kingdom (which left in 2020) are outside it.",
         "NATO: a military alliance of 32 states in Europe and North America. Norway, Türkiye and the United Kingdom are in it; Austria, Ireland and Switzerland are not.",
         "ASEAN: the states of Southeast Asia, eleven since Timor-Leste joined in 2025.",
-        "African Union: all 55 states of Africa. Arctic Council: the eight states with land in the Arctic.",
+        "African Union: 55 members, all of Africa. One is the Sahrawi Republic, whose land, Western Sahara, Morocco claims.",
+        "Arctic Council: the eight states with land in the Arctic. United Nations: nearly every state in the world.",
     ]})
 
 FAMILIES = table_of(*TOPICS)

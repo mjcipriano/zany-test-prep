@@ -103,7 +103,8 @@ def families():
 
 def draws(fn, tier, n):
     rng = random.Random(zlib.crc32(f"numbers/{fn.__name__}/{tier}".encode()))
-    return [registry.run_family(fn, rng, tier) for _ in range(n)]
+    bodies = [registry.run_family(fn, rng, tier) for _ in range(n)]
+    return [{**b, "prompt": helpers.plain_numbers(b["prompt"])} for b in bodies]
 
 
 class SweepTests(unittest.TestCase):
@@ -111,7 +112,7 @@ class SweepTests(unittest.TestCase):
         hits, wrong = collections.Counter(), {}
         for fn, tier in families():
             for body in draws(fn, tier, DRAWS):
-                prompt = re.sub(r"(?<=\d),(?=\d{3}\b)", "", body["prompt"])
+                prompt = body["prompt"]
                 prompt = re.sub("(?<=10)[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+", lambda m: "^" + m.group(0).translate(RAISED), prompt)
                 for i, (pattern, check) in enumerate(RULES):
                     for found in pattern.finditer(prompt):
@@ -148,7 +149,7 @@ class ReachableTotalTests(unittest.TestCase):
             for count in self.solve(n, p1, p2, total):
                 self.assertTrue(count.denominator == 1 and count > 0, b["prompt"])
             right = next(c["text"] for c in b["choices"] if c["id"] == b["correct_choice"])
-            self.assertEqual(right, f"p + h = {n}; {p1}p + {p2}h = {total}")
+            self.assertEqual(helpers.plain_numbers(right), f"p + h = {n}; {p1}p + {p2}h = {total}")
 
     def test_the_ride(self):
         for tier in ("medium", "hard"):

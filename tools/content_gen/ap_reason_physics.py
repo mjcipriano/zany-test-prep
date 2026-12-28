@@ -29,7 +29,7 @@ LAWS = {
     "energy_conservation": [("A compressed spring launches a marble straight up from rest, with no energy lost.", "the greatest height the marble reaches above its starting point", "h = kx²/(2mg)", {"the compression of the spring": 2, "the mass of the marble": -1, "the spring constant": 1})],
     "impulse_momentum": [("A thrown ball is brought to rest by a catcher's glove.", "the average force on the ball", "F = mv/Δt", {"the speed of the ball": 1, "the time taken to stop it": -1, "the mass of the ball": 1})],
     "collisions": [("A lump of clay slides on frictionless ice and sticks to a much heavier block at rest. Treat the total mass as the mass of the block alone.", "the speed of the block afterward", "V ≈ mv/M", {"the mass of the clay": 1, "the speed of the clay": 1, "the mass of the block": -1})],
-    "torque_equilibrium": [("A light, level rod is pivoted at its center. A weight hangs on the left side, and a downward push at the right end holds the rod level.", "the push that is needed", "F = Wd/L", {"the weight": 1, "the distance of the weight from the pivot": 1, "the distance of the push from the pivot": -1})],
+    "torque_equilibrium": [("A light, level rod is pivoted at its center. A weight hangs on the left side, and a downward push on the right side holds the rod level.", "the push that is needed", "F = Wd/L", {"the weight": 1, "the distance of the weight from the pivot": 1, "the distance of the push from the pivot": -1})],
     "rotational_dynamics": [("Two small, equal masses are fixed to the ends of a very light rod, which is turned about its center by a constant torque.", "the angular acceleration", "α = τ/(2mr²)", {"the distance of each mass from the center": -2, "the torque": 1, "each mass": -1})],
     "rotational_energy": [("A flywheel spins about a fixed axis.", "its rotational kinetic energy", "K = ½Iω²", {"the angular speed": 2, "the rotational inertia": 1})],
     "angular_momentum_orbits": [("A satellite moves in a circular orbit around a planet.", "the orbital speed of the satellite", "v = √(GM/r)", {"the radius of the orbit": -HALF, "the mass of the planet": HALF, "the mass of the satellite": 0})],
@@ -39,7 +39,7 @@ LAWS = {
                    ("A block oscillates on a horizontal spring without friction.", "the greatest speed of the block", "v = A√(k/m)", {"the amplitude": 1, "the mass of the block": -HALF, "the spring constant": HALF})],
     "pressure_buoyancy": [("A block is held completely under the surface of a liquid.", "the buoyant force on the block", "F = ρVg", {"the volume of the block": 1, "the density of the liquid": 1, "the depth of the block": 0}),
                           ("A small sensor hangs in a tank of still liquid that is open to the air.", "the gauge pressure at the sensor", "P = ρgh", {"the depth": 1, "the density of the liquid": 1, "the size of the sensor": 0})],
-    "fluid_flow": [("Water fills a pipe and flows through it steadily.", "the speed of the water at a point along the pipe", "v = Q/(πd²/4)", {"the diameter of the pipe at that point": -2, "the volume of water passing each second": 1})],
+    "fluid_flow": [("Water fills a pipe and flows steadily past a point P in it.", "the speed of the water at P", "v = Q/(πd²/4)", {"the diameter of the pipe at P": -2, "the volume of water passing each second": 1})],
 }
 CHANGES = {2: "doubled", 3: "tripled", 4: "made four times as large", Fraction(1, 2): "halved", Fraction(1, 3): "cut to one third", Fraction(1, 4): "cut to one fourth"}
 

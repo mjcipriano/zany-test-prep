@@ -1056,7 +1056,7 @@ def sp_interpret(rng, d):
               (f"For each increase of {_count(1, unit)} in the {yl.split(' (')[0]}, x increases by about {abs(m)}.", "This reverses the roles of x and y.")]
         expl = f"The slope {_m(m)} is the predicted change in y ({yl}) per unit of x ({xl})."
         verify = f"slope={m}"
-    return _text_mc(rng, prompt, correct, ds, subskill="model_interpret", explanation=expl,
+    return _text_mc(rng, prompt, correct, ds, subskill="model_interpret", explanation=expl, years=("2010",),
                     qtype="data_interpretation", est=85, tags=["data", "scatterplot"], verify=verify, stimulus=fig)
 
 
@@ -1187,7 +1187,7 @@ def sp_association(rng, d):
               (f"It cannot be made, because x = {k} does not appear among the data points.", "The equation gives a value of y for any x.")]
         expl = where + (" The model can be used there with some confidence." if inside else " Nothing in the data shows that the trend goes on that far.")
         verify = f"{'inside' if inside else 'outside'} x={k}"
-    return _text_mc(rng, prompt, correct, ds, subskill="model_interpret", explanation=expl,
+    return _text_mc(rng, prompt, correct, ds, subskill="model_interpret", explanation=expl, years=("2010",),
                     qtype="data_interpretation", est=85, tags=["data", "scatterplot", "association"], verify=verify, stimulus=fig)
 
 

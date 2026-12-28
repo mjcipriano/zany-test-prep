@@ -184,7 +184,7 @@ class CorrectnessTests(unittest.TestCase):
 
     def test_wp_fee_rate_easy(self):
         for b in helpers.sample_family(math_extra.wp_fee_rate, "easy", 40, seed=6):
-            fee, rate, total = map(int, re.findall(r"\$(\d+)", b["prompt"]))
+            fee, rate, total = map(int, re.findall(r"\$(\d+)", helpers.plain_numbers(b["prompt"])))
             self.assertEqual(fee + rate * int(self._correct_text(b)), total)
 
     def test_sys_solve_satisfies_both_equations(self):
@@ -245,7 +245,7 @@ class CorrectnessTests(unittest.TestCase):
 
     def test_wp_interest_easy(self):
         for b in helpers.sample_family(math_extra.wp_interest, "easy", 30, seed=16):
-            P = int(re.search(r"\$(\d+)", b["prompt"]).group(1))
+            P = int(re.search(r"\$(\d+)", helpers.plain_numbers(b["prompt"])).group(1))
             r = int(re.search(r"(\d+)% simple", b["prompt"]).group(1))
             t = int(re.search(r"after (\d+) year", b["prompt"]).group(1))
             self.assertEqual(Fraction(P * r * t, 100), _num(self._correct_text(b)))

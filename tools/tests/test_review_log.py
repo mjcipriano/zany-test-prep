@@ -74,7 +74,11 @@ class ShippedTests(unittest.TestCase):
             for topic in plan["topics"]:
                 self.assertTrue(topic.get("not_tested") or topic["units"], (path.name, topic["code"]))
                 for pattern in topic["units"]:
-                    self.assertTrue(any(review_log.fnmatch.fnmatch(u, pattern) for u in units), (path.name, topic["code"], pattern))
+                    unit, numbers = review_log.split_pattern(pattern)
+                    named = [u for u in units if review_log.fnmatch.fnmatch(u, unit)]
+                    self.assertTrue(named, (path.name, topic["code"], pattern))
+                    for u in named:
+                        self.assertLessEqual(max(numbers, default=0), units[u]["n"], (path.name, topic["code"], pattern))
             for unit, given in plan.get("questions", {}).items():          # a code for every question of the set
                 self.assertEqual(len(given.split()), units[unit]["n"], (path.name, unit))
                 self.assertLessEqual(set(given.split()), set(codes), (path.name, unit))
