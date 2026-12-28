@@ -18,6 +18,7 @@ from __future__ import annotations
 import importlib
 from pathlib import Path
 
+from . import util
 from .ap_core import Degenerate, by_rank, numeric_values, retrying, text
 
 TAG = "data-question"
@@ -43,7 +44,8 @@ def ask(rng, prompt, right, wrong, why, stim=None, *, tags=(), est=90, rank=True
         raise Degenerate("too few different wrong answers")
     values = numeric_values([right, *(w for w, _ in kept)])
     if values is None or not rank:
-        kept = kept if len(kept) == 3 else rng.sample(kept, 3)
+        n = util.OPTION_COUNT - 1
+        kept = kept if len(kept) <= n else rng.sample(kept, n)
     else:
         if len(set(values)) < len(values):
             raise Degenerate("two options are equal")

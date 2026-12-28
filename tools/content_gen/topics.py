@@ -57,7 +57,7 @@ def screens(exam_id, skill):
     return out
 
 
-def build_sets(exam_id):
+def build_sets(exam_id, choices=4):
     """The hand-written sets of a course, options in their final order. A set of two or more
     questions carries the tag by which the app keeps them together."""
     out, seen = [], set()
@@ -74,7 +74,7 @@ def build_sets(exam_id):
                 tags.append("source-set")
             questions = []
             for skill, sub, prompt, right, wrong, why in s["questions"]:
-                rows = list(wrong)
+                rows = list(wrong[:choices - 1])
                 rng.shuffle(rows)
                 place = rng.randrange(len(rows) + 1)
                 rows.insert(place, (right, "Correct. " + why))
