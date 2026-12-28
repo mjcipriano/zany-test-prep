@@ -29,6 +29,8 @@ MIN_PAIRED = 2
 MAX_LONGEST_SHARE = 0.25
 QUOTE = re.compile(r"“([^”]+)”")
 PARA_REF = re.compile(r"paragraph (\d+)(?: of Passage ([AB]))?")
+# kinds that ACT files under Integration of Knowledge and Ideas ("Argument" and "Visual and Quantitative Information")
+INTEGRATION = {"claim", "reasoning", "fact_opinion", "persuasion", "graphic", "graphic_text"}
 PLACEHOLDER = re.compile(r"\bTODO\b|\bTBD\b|\bFIXME\b|lorem ipsum|\bxxx+\b|\bplaceholder\b", re.I)
 
 
@@ -71,19 +73,38 @@ class SetCompositionTests(unittest.TestCase):
             self.assertEqual(diffs, {"easy", "medium", "hard"}, genre)
 
     def test_every_set_has_nine_questions_covering_the_core_skills(self):
+        """Nine questions over at least four of the five reading skills, and three or more on
+        both texts in a paired set. The kinds are ACT's question forms (KINDS)."""
+        core = {"main_idea", "command_of_evidence", "inferences", "words_in_context", "text_structure_purpose"}
         for pset in all_sets():
             kinds = [q[0] for q in pset["questions"]]
             self.assertEqual(len(kinds), passages_long.QUESTIONS_PER_SET, pset["id"])
             for k in kinds:
                 self.assertIn(k, KINDS, f"{pset['id']}: unknown kind {k}")
-            for need in ("main_idea", "detail", "vocab"):
-                self.assertIn(need, kinds, f"{pset['id']} lacks {need}")
-            self.assertTrue({"inference", "view"} & set(kinds), pset["id"])
-            self.assertTrue({"function", "structure"} & set(kinds), pset["id"])
+            skills = collections.Counter(KINDS[k][0] for k in kinds)
+            self.assertGreaterEqual(len(core & set(skills)), 4, (pset["id"], dict(skills)))
+            self.assertLessEqual(max(skills.values()), 5, (pset["id"], dict(skills)))
             if passages_long.is_paired(pset):
-                self.assertGreaterEqual(kinds.count("comparison"), 3, pset["id"])
+                self.assertGreaterEqual(skills["cross_text_connections"], 3, pset["id"])
             else:
-                self.assertNotIn("comparison", kinds, pset["id"])
+                self.assertNotIn("cross_text_connections", skills, pset["id"])
+            if any(k.startswith("graphic") for k in kinds):
+                self.assertTrue(pset.get("tables"), pset["id"])
+
+    def test_the_reading_blueprint(self):
+        """Over all sets each reporting category has its official share (act.org, read 28 December
+        2026: Key Ideas 44-52%, Craft and Structure 26-33%, Integration 19-26%). ACT counts arguments
+        and questions on a graph or table as Integration, though the app files them under evidence."""
+        share = collections.Counter()
+        for pset in all_sets():
+            for q in pset["questions"]:
+                skill, _sub, tag = KINDS[q[0]]
+                share["integration" if skill == "cross_text_connections" or q[0] in INTEGRATION else
+                      "craft" if skill in ("words_in_context", "text_structure_purpose") else "key"] += 1
+        total = sum(share.values())
+        self.assertTrue(0.44 <= share["key"] / total <= 0.52, dict(share))
+        self.assertTrue(0.26 <= share["craft"] / total <= 0.33, dict(share))
+        self.assertTrue(0.19 <= share["integration"] / total <= 0.26, dict(share))
 
     def test_ids_titles_and_texts_are_unique(self):
         ids = [p["id"] for p in all_sets()]
@@ -166,6 +187,18 @@ class QuestionTests(unittest.TestCase):
                 quoted = quoted.rstrip(",.;:")  # US style puts punctuation inside quotes
                 self.assertIn(_norm(quoted), haystack, f"{where}: “{quoted}” not in cited text")
 
+    def test_quotations_in_options_and_notes_are_verbatim(self):
+        """What a note or an option puts between quotation marks is in the passage, the prompt or an option."""
+        for pset, where, (_kind, prompt, options, _ci, rats, expl) in _questions():
+            text = _norm(" ".join([*_paragraphs(pset), prompt, *options])).replace("“", "").replace("”", "")
+            for said in [*options, *rats, expl]:
+                for num, which in PARA_REF.findall(said):
+                    self.assertLessEqual(int(num), len(_paragraphs(pset, which or None)), f"{where}: {said}")
+                for quoted in QUOTE.findall(said):
+                    for piece in re.split(r"\s*(?:…|\.\.\.)\s*", quoted):
+                        piece = _norm(piece.strip(",.;:?!—")).replace("‘", "").replace("’", "").strip("',. ")
+                        self.assertIn(piece, text, f"{where}: “{quoted}”")
+
     def test_key_is_not_systematically_the_longest_option(self):
         hits = total = 0
         for _pset, _where, q in _questions():
@@ -200,8 +233,16 @@ class BuilderTests(unittest.TestCase):
                     self.assertEqual(stim["text"].count("\n\n"), len(src["paragraphs_a"]) - 1)
                     self.assertEqual(stim["text_b"].count("\n\n"), len(src["paragraphs_b"]) - 1)
                 else:
-                    self.assertEqual(stim["type"], "passage")
-                    self.assertEqual(stim["text"].count("\n\n"), len(src["paragraphs"]) - 1)
+                    if src.get("tables"):
+                        self.assertEqual([p["type"] for p in stim["parts"]], ["passage"] + ["table"] * len(src["tables"]))
+                        self.assertEqual({len(r) for t in stim["parts"][1:] for r in t["table"]["rows"]} -
+                                         {len(t["table"]["headers"]) for t in stim["parts"][1:]}, set())
+                        self.assertEqual(stim["type"], "set")
+                        text = stim["parts"][0]["text"]
+                    else:
+                        self.assertEqual(stim["type"], "passage")
+                        text = stim["text"]
+                    self.assertEqual(text.count("\n\n"), len(src["paragraphs"]) - 1)
                 self.assertTrue(stim["title"].startswith(passages_long.GENRE_LABELS[src["genre"]]))
                 # The shuffle keeps the key's text and rationale together.
                 key = next(c for c in body["choices"] if c["id"] == body["correct_choice"])
