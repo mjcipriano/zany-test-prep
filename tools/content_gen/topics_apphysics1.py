@@ -518,12 +518,13 @@ _WAY = {0: "right", 90: "up", 180: "left", 270: "down", 37: "up and to the right
 
 def four_diagrams(cases):
     """Four free-body diagrams, numbered 1 to 4, each on a dot."""
-    els, words = [], []
+    els, words = [F.segment((150, 4), (150, 286), stroke="muted", line_width=1), F.segment((4, 145), (296, 145), stroke="muted", line_width=1)], []
     for i, arrows in enumerate(cases):
-        cx, cy = 75 + 150 * (i % 2), 78 + 138 * (i // 2)
-        els += [F.text(cx, cy - 66, f"Diagram {i + 1}", size="s", weight="bold")]
-        els += [F.force((cx, cy), a, n, lab) for a, n, lab in arrows]
-        els += [F.circle(cx, cy, 4, fill="ink", solid=True)]
+        cx, cy = 80 + 150 * (i % 2), 76 + 145 * (i // 2)
+        els += [F.text(cx - 76, cy - 64, f"Diagram {i + 1}", anchor="start", size="s", weight="bold")]
+        beside = len({a for a, _, _ in arrows}) < len(arrows)                 # two forces the same way are drawn side by side
+        els += [F.force((cx + (7 - 14 * k if beside else 0), cy), a, n, lab) for k, (a, n, lab) in enumerate(arrows)]
+        els += [F.circle(cx, cy, 9 if beside else 4, fill="ink", solid=True)]
         sizes = sorted({n for _, n, _ in arrows}, reverse=True)
         if len(arrows) == 1:
             said = f"{arrows[0][2]} {_WAY[arrows[0][0]]}, and no other arrow"
@@ -533,7 +534,7 @@ def four_diagrams(cases):
             rank = {n: "longest" if n == sizes[0] else "shortest" if n == sizes[-1] else "in between" for n in sizes}
             said = "; ".join(f"{lab} {_WAY[a]} ({rank[n]})" for a, n, lab in arrows)
         words.append(f"Diagram {i + 1}: {said}")
-    return _shown(F.diagram(els, alt=". ".join(words) + ". All arrows start on a dot, and longer arrows mean greater forces.", height=282))
+    return _shown(F.diagram(els, alt=". ".join(words) + ". All arrows start on a dot, and longer arrows mean greater forces.", height=290))
 
 
 L, S, XS = 46, 32, 20

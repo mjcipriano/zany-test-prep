@@ -387,7 +387,7 @@ def _(q):
     dots = [(e["cx"], e["cy"]) for e in els if e["type"] == "circle"]
     good = []
     for i, dot in enumerate(dots):
-        arrows = [e for e in els if e["type"] == "force" and tuple(e["from"]) == dot]
+        arrows = [e for e in els if e["type"] == "force" and e["from"][1] == dot[1] and abs(e["from"][0] - dot[0]) < 9]
         x = sum(e["length"] * math.cos(math.radians(e["angle"])) for e in arrows)
         y = sum(e["length"] * math.sin(math.radians(e["angle"])) for e in arrows)
         way = tuple(0 if abs(v) < 4 else 1 if v > 0 else -1 for v in (x, y))
