@@ -2016,8 +2016,8 @@ def dr_count_above(rng, difficulty):
     distractors = _spread(rng, str(count), wrong)
     if distractors is None:
         return None
-    expl = (f"Compare each entry in the {col['header']} column with {thr_s}. {count} of the "
-            f"{n} {'is' if count == 1 else 'are'} {word}: {listed}.")
+    expl = (f"Compare each entry in the {col['header']} column with {thr_s}. {listed} {'is' if count == 1 else 'are'} "
+            f"{word}, so the count is {count}.")
     return _emit(rng, prompt, correct, distractors, subskill="consistent_statement",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=DR_TAGS + ["count"],
                  stimulus=table_stimulus(ds),
