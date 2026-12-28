@@ -412,9 +412,9 @@ SCENARIOS = [
        controlled=["the time the tire was left at each temperature", "the gauge used",
                    "the tire's volume"], loose=(1,),
        unrelated="the color of the tire",
-       cond=dict(var="the tire used", labels=("Tire A", "Tire B"),
-                 phrases=("The tire was Tire A.",
-                          "with Tire B, inflated to a higher starting pressure"),
+       cond=dict(var="the amount of air in the tire", labels=("less air", "more air"),
+                 phrases=("The tire had been pumped up a little (less air).",
+                          "with the same tire pumped up further (more air)"),
                  pmod=lambda p, r: {**p, "P0": p["P0"] * r.uniform(1.2, 1.4)})),
     _S(id="lake", title="Lake Temperature and Depth",
        summary="Water temperature of a lake measured at several depths.",
@@ -1044,7 +1044,7 @@ SHAPE_SCENARIOS = [
 
 
 # How a sentence names each condition: "the heart rate before training". The labels ("before
-# training", "dry pavement") are for the headers; "higher for before training" does not read.
+# training", "dry pavement") are for the headers; "greater for before training" does not read.
 WHEN = {
     "pendulum": ("in air", "in water"),
     "fertilizer": ("under 6 hours of light a day", "under 10 hours of light a day"),
@@ -1059,7 +1059,7 @@ WHEN = {
     "battery": ("in the room at 20°C", "in the room at 0°C"),
     "erosion": ("with 2 L of water", "with 4 L of water"),
     "photosynthesis": ("with low CO₂", "with high CO₂"),
-    "tire": ("for Tire A", "for Tire B"),
+    "tire": ("with less air", "with more air"),
     "lake": ("in July", "in September"),
     "seeds": ("in trays at 15°C", "in trays at 25°C"),
     "cooling": ("in the ceramic cup", "in the foam cup"),
@@ -1882,9 +1882,8 @@ def _statements(ds, ci):
 def _statement_kind(text):
     """Coarse form of a generated statement, used to pick keys evenly across forms
     so the long comparative form is not the key disproportionately often."""
-    for key in ("was greatest", "was least", "more than twice", "was greater", "every increase",
-                "rose to a maximum", "difference between the two conditions", "At every",
-                "Under both conditions"):
+    for key in ("At every", "Under both conditions", "difference between the two conditions", "was greatest", "was least",
+                "more than twice", "was greater", "every increase", "rose to a maximum"):
         if key in text:
             return key
     return "other"
@@ -2034,7 +2033,7 @@ def _cond_statements(ds):
     out = []
     for hi, lo in ((a, b), (b, a)):
         rows = [f"{hi['strs'][i]} and {lo['strs'][i]} at {_vu(xs[i], xu)}" for i in (0, n - 1)]
-        out.append((f"At every {scen['x_short']} tested, {a['desc']} was higher {hi['when']} than {lo['when']}.",
+        out.append((f"At every {scen['x_short']} tested, {a['desc']} was greater {hi['when']} than {lo['when']}.",
                     all(p > q for p, q in zip(hi["vals"], lo["vals"])),
                     f"Compare the columns row by row ({hi['label']}, then {lo['label']}): {rows[0]}, and so on to {rows[1]}.",
                     ("every", 0)))
@@ -3401,7 +3400,7 @@ def ed_results_support_claim(rng, difficulty):
         f"support this claim?",
         f"Based on Experiments 1 and 2, is the claim that {claim} affects {y} supported?",
     ])
-    gap = f"at every {xs} tested, {y} was higher {hi['when']} than {lo['when']}"
+    gap = f"at every {xs} tested, {y} was greater {hi['when']} than {lo['when']}"
     same = f"at every {xs} tested, {y} was the same in both experiments"
     trend = f"in both experiments, {y} {dirw} as {xs} increased"
     level = f"in both experiments, {y} stayed about the same as {xs} increased"
@@ -3453,7 +3452,7 @@ def ed_results_support_claim(rng, difficulty):
                                                     "matters; the values differ between the experiments."),
                                    (f"No; {level}", n_level)])]
         expl = (f"Because the experiments differ only in {c['var']}, the gap between the "
-                f"two sets of results (higher {hi['when']} in every row) shows that it affects {y}.")
+                f"two sets of results (greater {hi['when']} in every row) shows that it affects {y}.")
         verify = _spec("cond_all", higher=2 if hi is b else 1)
     return _emit(rng, prompt, correct, distractors, subskill="hypothesis_support",
                  explanation=expl, qtype=QT_TABLE, est=85, tags=ED_TAGS + ["comparison", "claim"],

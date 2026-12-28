@@ -378,7 +378,7 @@ class ScienceCorrectnessTests(unittest.TestCase):
             self.assertTrue(all((y > x) if hi == 2 else (x > y) for x, y in zip(a, b)), where)
             self.assertTrue(correct.startswith("Yes;"), where)
             when = next(s for s in sg.SCENARIOS + sg.SHAPE_SCENARIOS if s["title"] == stim["title"])["cond"]["when"]
-            self.assertIn(f"higher {when[hi - 1]} than", correct, where)
+            self.assertIn(f"greater {when[hi - 1]} than", correct, where)
         elif kind == "trend_both":
             self.assertEqual([_direction(c) for c in cols], [kw["expect"]] * 2, where)
             self.assertTrue(correct.startswith("No; in both" if kw["expect"] == "flat" else "Yes; in both"), where)
@@ -542,7 +542,7 @@ class ScienceCorrectnessTests(unittest.TestCase):
             if x in xs:
                 target = (max if m.group(1) == "greatest" else min)(gaps)
                 return gaps.count(target) == 1 and gaps[xs.index(x)] == target
-        m = re.search(r"^At every .* was higher (.+?) than (.+?)\.$", text)
+        m = re.search(r"^At every .* was greater (.+?) than (.+?)\.$", text)
         if m and len(cols) == 2 and m.group(1) in whens and m.group(2) in whens:
             hi, lo = col_for(m.group(1)), col_for(m.group(2))
             return all(a > b for a, b in zip(hi, lo))
