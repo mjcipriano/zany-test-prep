@@ -1110,6 +1110,8 @@ def li_model(rng, d):
         if f == p:
             f += 4
         B = f + p * rng.randint(4, 20) + rng.randint(0, p - 1)
+        if (B - f) // p == (B - p) // f:                     # with fee and price swapped the same numbers would do
+            return li_model(rng, d)
         item = rng.choice(["ride tickets", "raffle tickets", "food tickets", "game tokens"])
         prompt = (f"{name} has ${B} to spend at a fair that charges ${f} for entry plus "
                   f"${p} for each of the {item}. Which inequality represents the number of "
