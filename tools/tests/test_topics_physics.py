@@ -563,11 +563,11 @@ SAID = {4: "four times", 9: "nine times", 16: "sixteen times", 2: "twice", 3: "t
 rule(r"car's speed becomes (twice|three times|four times) as great")(lambda q, k: f"{SAID[FACTOR[k] ** 2]} as large")
 rule(r"spring is stretched (twice|three times|four times) as far")(lambda q, k: f"{SAID[FACTOR[k] ** 2]} as large")
 rule(r"initial speed is (doubled|tripled|quadrupled), how does the stopping distance")(lambda q, k: f"It becomes {SAID[FACTOR[k] ** 2]} as long")
-rule(r"new circular orbit with # times the radius\. How does its new orbital speed")(lambda q, k: f"1/{math.isqrt(int(k))} as large")
+rule(r"new circular orbit with # times the radius\. How does its new orbital speed")(lambda q, k: f"1/{math.isqrt(int(f(k)))} as large")
 rule(r"in a circle with # times the radius\. What is the second moon's period")(lambda q, k: f"{round(f(k) ** 1.5)}T")
-rule(r"distance between their centers is (multiplied|divided) by #")(lambda q, w, k: f"1/{int(k) ** 2} as large" if w[0] == "m" else f"{SAID[int(k) ** 2]} as large")
-rule(r"pipe whose diameter (narrows|widens) to (?:1/)?#")(lambda q, w, k: f"It becomes {SAID[int(k) ** 2]} as fast" if w[0] == "n" else f"It becomes 1/{int(k) ** 2} as fast")
-rule(r"carts of mass m and #m are pushed apart")(lambda q, k: f"The lighter cart has {SAID[int(k)]} as much kinetic energy")
+rule(r"distance between their centers is (multiplied|divided) by #")(lambda q, w, k: f"1/{int(f(k)) ** 2} as large" if w[0] == "m" else f"{SAID[int(f(k)) ** 2]} as large")
+rule(r"pipe whose diameter (narrows|widens) to (?:1/)?#")(lambda q, w, k: f"It becomes {SAID[int(f(k)) ** 2]} as fast" if w[0] == "n" else f"It becomes 1/{int(f(k)) ** 2} as fast")
+rule(r"carts of mass m and #m are pushed apart")(lambda q, k: f"The lighter cart has {SAID[int(f(k))]} as much kinetic energy")
 
 # Questions whose answer is a choice of words with no number to work out: read by hand (content/reviews/log).
 WORDS = re.compile(r"What happens to the velocity of the system's center of mass|what does the slope|What does the area|which change|What happens to|How do their speeds|In what order|Which reaches|"
