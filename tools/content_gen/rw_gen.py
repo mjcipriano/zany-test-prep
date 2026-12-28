@@ -1442,6 +1442,57 @@ def punct_its(rng, difficulty):
                  explanation=expl, tags=["conventions", "punctuation", "its-its"])
 
 
+# Four look-alikes at a time, and each of the eight is right in five sentences. The official list for
+# "Genitives and Plurals" names the pairs: its, their, your; it's, they're, you're; there.
+_THERE = {
+    "their": ["The gulls guard ___ nests on the cliff", "Both sisters signed ___ names in the guest book", "The players hung ___ jerseys on the fence",
+              "The neighbors share ___ tools with anyone who asks", "The actors learned ___ lines in a week"],
+    "there": ["The path ends at a lake, and swimmers meet ___ at dawn", "The old mill burned down, and a school now stands ___",
+              "The town has a small harbor, and three ferries dock ___", "Take the stairs to the roof; the beehives are kept ___",
+              "The cellar is cool all year, so the cheese is stored ___"],
+    "they're": ["The apples can wait, but ___ sweetest in October", "Ask the twins for help, since ___ the fastest typists in the office",
+                "The caves are closed because ___ full of sleeping bats", "Two of the windows rattle when ___ left unlocked",
+                "The musicians practice at noon, when ___ least likely to wake the baby"],
+    "there's": ["Bring a coat, because ___ always a cold wind on the pass", "The baker says that ___ no secret in the recipe",
+                "At the end of the lane ___ a stone bridge", "Nobody knows whether ___ a second key",
+                "If ___ enough snow, the slope opens in November"]}
+_YOUR = {
+    "you": ["The guide will meet ___ at the gate at nine", "A letter came for ___ this morning", "The nurse will call ___ when the results are in",
+            "This map shows ___ the shortest way to the river", "The bus drops ___ at the door of the museum"],
+    "your": ["Bring ___ own lamp to the cave", "Please leave ___ boots by the door", "Write ___ name on the first page",
+             "A photograph of ___ street hangs in the library", "Hold ___ ticket up to the light to see the mark"],
+    "yours": ["The blue umbrella is mine, so the green one must be ___", "Our boat is blue, and ___ is red", "My answer was wrong, but ___ was right",
+              "If my key does not fit, try ___", "This seat is taken, and that one is ___"],
+    "you're": ["Call the front desk if ___ running late", "Take the early train when ___ in a hurry", "The coach thinks that ___ ready for the final",
+               "Stay with the group when ___ on the ice", "Wear gloves while ___ handling the old letters"]}
+_THERE_WHY = {
+    "their": "'their' shows that people or things own what follows", "there": "'there' names a place",
+    "they're": "'they're' stands for 'they are'", "there's": "'there's' stands for 'there is'",
+    "you": "'you' names the person, as a subject or an object", "your": "'your' shows ownership and stands before a noun",
+    "yours": "'yours' shows ownership and stands alone, without a noun after it", "you're": "'you're' stands for 'you are'"}
+
+
+@family(fill_in=True)
+def punct_there_your(rng, difficulty):
+    """their, there, they're, there's; you, your, yours, you're: owner, place, person or contraction."""
+    rows = rng.choice([_THERE, _YOUR])
+    want = rng.choice(list(rows))
+    text = rng.choice(rows[want]) + "."
+    if difficulty != "easy":
+        text = rng.choice(["The leaflet is short. ", "The last page has some advice. ", "One line stands out. "]) + text
+    if difficulty == "hard":
+        text += " " + rng.choice(["Most people learn this the first time.", "Everything else is on the website.", "The rest is up to the weather."])
+    need = {"their": "The sentence needs a word that shows who owns the thing named next", "there": "The sentence needs a word for a place",
+            "they're": "The sentence needs a subject and a verb, 'they are'", "there's": "The sentence needs 'there is'",
+            "you": "The sentence needs the person, and nothing is owned", "your": "The sentence needs a word that shows ownership before a noun",
+            "yours": "Something is owned, but no noun follows, so the word must stand alone", "you're": "The sentence needs a subject and a verb, 'you are'"}[want]
+    return build(rng, fill(text, conv_stem(rng)), (want, f"Correct. {need}: {_THERE_WHY[want]}."),
+                 [(w, f"{_THERE_WHY[w]}. {need}.") for w in rows if w != want], subskill="punctuation",
+                 explanation=(f"{need}. Test a word with an apostrophe by reading it in full: 'they are', 'there is', 'you are'. "
+                              f"Here the right word is '{want}': {_THERE_WHY[want]}."),
+                 tags=["conventions", "punctuation", "its-its"])
+
+
 def _marks(rng, left, right, good, why, right_why):
     """Four options that differ only in the mark between two words: comma, semicolon, colon, none."""
     a, b = left.split()[-1], right.split()[0]
@@ -4021,11 +4072,11 @@ FAMILIES = {
     # v3.21. No list of the SAT suite or of the ACT names them, and no question of eight official
     # practice tests asks them (docs/fact-checks/v321-satrw.md).
     "punctuation": {
-        "easy": [punct_possessive, punct_its, punct_series, punct_no_comma, punct_nonrestrictive,
+        "easy": [punct_possessive, punct_its, punct_there_your, punct_series, punct_no_comma, punct_nonrestrictive,
                  punct_two_nouns, punct_title_name, punct_semicolon_list],
-        "medium": [punct_possessive, punct_its, punct_nonrestrictive, punct_series, punct_passage, punct_paired,
+        "medium": [punct_possessive, punct_its, punct_there_your, punct_nonrestrictive, punct_series, punct_passage, punct_paired,
                    punct_two_nouns, punct_title_name, punct_semicolon_list, punct_dash_paren, punct_no_comma],
-        "hard": [punct_possessive, punct_its, punct_nonrestrictive, punct_paired, punct_passage, punct_no_comma, punct_series,
+        "hard": [punct_possessive, punct_its, punct_there_your, punct_nonrestrictive, punct_paired, punct_passage, punct_no_comma, punct_series,
                  punct_two_nouns, punct_title_name, punct_semicolon_list, punct_dash_paren],
     },
     "pronouns": {
