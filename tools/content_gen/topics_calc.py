@@ -19,7 +19,7 @@ from .ap_core import Degenerate, coef, ep, m, nz, pi, poly, sg, sup, table
 from .ap_data import ask as _ask
 from .calc_graphs import n_
 from .hard_calc import br, frac, par, surd, times_pi, val as _val, xm
-from .util import bracket, joined, term
+from .util import bracket, joined, term, units
 
 TAG = "by-topic"
 
@@ -55,6 +55,12 @@ def val(rng, prompt, value, wrong, why, stim=None, fmt=n_, est=90):
 def only(*rows):
     """The wrong options that are not equal to the right one: ``(keep, text, note)``."""
     return [(t, n) for keep, t, n in rows if keep]
+
+
+def lead(q, sym):
+    """A number times a power: 'x²', '3x²', '(2/3)x²'."""
+    q = F(q)
+    return coef(int(q), sym) if q.denominator == 1 else f"{'−' if q < 0 else ''}({abs(q)}){sym}"
 
 
 def over(expr, a, b, var="x"):
@@ -133,9 +139,9 @@ def instant_rate(rng, d):
     s = rng.choice([1, -1])
     form = f"{A} {'+' if s > 0 else '−'} {B}h"
     return say(rng, f"{what}. For every h ≠ 0 close to 0, its average velocity from t = {a} to t = {a} + h is {form} {unit} per {per}. What can be said about its velocity at t = {a}?",
-               f"It is {A} {unit} per {per}, because {form} approaches {A} as h approaches 0.",
+               f"It is {A} {units(A, unit)} per {per}, because {form} approaches {A} as h approaches 0.",
                [(f"It cannot be found, because the average velocity is 0/0 when h = 0.", "The velocity at an instant is a limit. The value at h = 0 is never used."),
-                (f"It is {A + s * B} {unit} per {per}, because the next second is from h = 0 to h = 1.", f"That is the average velocity over a whole {per}, not the velocity at t = {a}."),
+                (f"It is {A + s * B} {units(A + s * B, unit)} per {per}, because the next second is from h = 0 to h = 1.", f"That is the average velocity over a whole {per}, not the velocity at t = {a}."),
                 (f"It is 0 {unit} per {per}, because the {name} covers no distance in a single instant.", "Velocity at an instant is what average velocities approach, not a distance."),
                 (f"It is {form} {unit} per {per}, and so it depends on the value chosen for h.", "That is the average velocity. The velocity at an instant is one number, its limit.")],
                f"The average velocity over an interval that shrinks to the instant t = {a} approaches {A}. That limit is the velocity at t = {a}.", est=80)
@@ -949,7 +955,7 @@ def divide_or_square(rng, d):
             L = lambda A, k, g: (float(A) + k * math.log(float(g)), (f"{n_(A)} " if A else "") + (("+ " if k > 0 else "− ") if A else ("" if k > 0 else "−")) + ("" if abs(k) == 1 else f"{abs(k)} ") + ln(g))
             return val(rng, f"What is the value of {the(f'({poly(num)})/(x + {c})', 0, b)}?", L(whole, r, ratio),
                        [(L(whole, -r, ratio), "Check the sign of the remainder in the division."), (L(whole, r, b + c), f"Subtract ln {c}, the value at x = 0." if c > 1 else "Check the value at x = 0."), (L(2 * whole - q0 * b, r, ratio), f"The antiderivative of {q1}x is {coef(q1 // 2, 'x²')}."), (L(whole, r + q0 * c, ratio), "The remainder is not the constant term of the numerator."), ((float(whole), n_(whole)), "The remainder contributes a logarithm."), (L(F(q1, 2) * b * b + num[1] * b, r, ratio), "The first step of the division changes the next coefficient as well.")],
-                       f"Long division gives {poly([q1, q0])} {'+' if r > 0 else '−'} {abs(r)}/(x + {c}). An antiderivative is {poly([q1 // 2, q0, 0])} {'+' if r > 0 else '−'} {'' if abs(r) == 1 else abs(r)} ln|x + {c}|. From 0 to {b} it changes by {L(whole, r, ratio)[1]}.", est=120)
+                       f"Long division gives {poly([q1, q0])} {'+' if r > 0 else '−'} {abs(r)}/(x + {c}). An antiderivative is {poly([q1 // 2, q0, 0])} {'+' if r > 0 else '−'} {'' if abs(r) == 1 else f'{abs(r)} '}ln|x + {c}|. From 0 to {b} it changes by {L(whole, r, ratio)[1]}.", est=120)
         a, h, k = rng.randint(1, 5), nz(rng, -5, 5), rng.randint(1, 6)
         q = [1, -2 * h, h * h + a * a]
         lo, hi, ang = rng.choice([(h, h + a, F(1, 4)), (h - a, h, F(1, 4)), (h - a, h + a, F(1, 2))])
@@ -1079,7 +1085,7 @@ def separable_general(rng, d):
         a = rng.randint(2, 8)
         T = coef(a, "x²") if a > 1 else "x²"
         return say(rng, f"What is the general solution, for y > 0, of dy/dx = {a}x/y?", f"y = √({T} + C)",
-                   [(f"y = √({T}) + C", "Take the root last. The constant is under it."), (f"y = {T} + C", "Integrating y dy gives y²/2, not y."), (f"y = √({coef(2 * a, 'x²')} + C)", f"y²/2 = {n_(F(a, 2)) if a % 2 == 0 else f'({a}/2)'}x² + C₁. Multiply by 2: the term becomes {T}."), (f"y = Ce^({ 'x²' if a == 2 else coef(F(a, 2), 'x²') if a % 2 == 0 else f'{a}x²/2'})", f"That solves dy/dx = {a}xy.")],
+                   [(f"y = √({T}) + C", "Take the root last. The constant is under it."), (f"y = {T} + C", "Integrating y dy gives y²/2, not y."), (f"y = √({coef(2 * a, 'x²')} + C)", f"y²/2 = {lead(F(a, 2), 'x²')} + C₁. Multiply by 2: the term becomes {T}."), (f"y = Ce^({ 'x²' if a == 2 else coef(F(a, 2), 'x²') if a % 2 == 0 else f'{a}x²/2'})", f"That solves dy/dx = {a}xy.")],
                    f"Separate: y dy = {a}x dx. Integrating gives y²/2 = {'' if a == 2 else (str(a // 2) if a % 2 == 0 else f'({a}/2)')}x² + C₁. Multiplying by 2 and writing C for 2C₁ gives y² = {T} + C, and y > 0 chooses the positive root.", est=110)
     b, a = rng.randint(1, 9), rng.randint(2, 6)
     s = rng.choice([1, -1])
@@ -1518,7 +1524,7 @@ def parametric_second_more(rng, d):
             dt = F(4 * c3 * t0, p)
             return val(rng, f"A curve is given by x = {coef(p, 't²')} and y = {y} for t ≠ 0. What is d²y/dx² at t = {n_(t0)}?", ans,
                        [(dt, "That is the derivative of dy/dx with respect to t. Divide by dx/dt."), (F(12 * c3 * t0 * t0 + 2 * c1, 2 * p), "The second derivative of y is not divided by the second derivative of x."), (first, "That is dy/dx."), (dt * 2 * p * t0, "Divide by dx/dt, do not multiply."), (-ans, "Check the signs of the derivatives."), (F(12 * c3 * t0 * t0 + 2 * c1, (2 * p * t0) ** 2), "dy/dx is differentiated after it has been simplified. Squaring dx/dt under y″ is not enough.")],
-                       f"dy/dx = (dy/dt)/(dx/dt) = {frac(F(2 * c3, p))}t²{'' if c1 == 0 else f' {sg(F(c1, p))}' if F(c1, p).denominator == 1 else (' + ' if c1 > 0 else ' − ') + m(abs(F(c1, p)))}. Its derivative with respect to t is {frac(F(4 * c3, p))}t. Dividing by dx/dt = {2 * p}t gives {frac(ans)} for every t.", fmt=frac, est=120)
+                       f"dy/dx = (dy/dt)/(dx/dt) = {lead(F(2 * c3, p), 't²')}{'' if c1 == 0 else f' {sg(F(c1, p))}' if F(c1, p).denominator == 1 else (' + ' if c1 > 0 else ' − ') + m(abs(F(c1, p)))}. Its derivative with respect to t is {lead(F(4 * c3, p), 't')}. Dividing by dx/dt = {2 * p}t gives {frac(ans)} for every t.", fmt=frac, est=120)
         if kind == "exp":
             k = rng.randint(2, 4)
             # x = e^t, y = e^{kt} + p t? : dy/dx = k e^{(k-1)t}; d2 = k(k-1) e^{(k-2)t}
@@ -1708,7 +1714,7 @@ def partial_sums(rng, d):
         S = lambda n: F(p * n + r, q * n + q + 1)
         n = rng.randint(2, 4)
         return val(rng, f"The nth partial sum of the series ∑ aₙ, summed from n = 1 to ∞, is Sₙ = {fm}. What is the value of a{chr(0x2080 + n)}?", S(n) - S(n - 1),
-                   [(S(n), f"That is the sum of the first {n} terms."), (S(n - 1) - S(n), "Subtract the earlier partial sum from the later one."), (L, "That is the sum of the whole series."), (S(n + 1) - S(n), f"That is a{chr(0x2080 + n + 1)}."), (S(n - 1), f"That is the sum of the first {n - 1} terms."), (L - S(n), f"That is the sum of the terms after the first {n}.")],
+                   [(S(n), f"That is the sum of the first {n} terms."), (S(n - 1) - S(n), "Subtract the earlier partial sum from the later one."), (L, "That is the sum of the whole series."), (S(n + 1) - S(n), f"That is a{chr(0x2080 + n + 1)}."), (S(n - 1), "That is the first term alone." if n == 2 else f"That is the sum of the first {n - 1} terms."), (L - S(n), f"That is the sum of the terms after the first {n}.")],
                    f"The nth term is what is added to the partial sum before it: a{chr(0x2080 + n)} = S{chr(0x2080 + n)} − S{chr(0x2080 + n - 1)} = {frac(S(n))} − {frac(S(n - 1))} = {frac(S(n) - S(n - 1))}.", fmt=frac)
     if d == "medium":
         k = rng.choice([1, 2, 3])
@@ -1813,7 +1819,7 @@ def comparison_tests(rng, d):
                        [(0, "The numerator and the denominator of the ratio have the same degree."), (1, "The coefficients of the highest powers do not cancel."), (F(e, a), "The ratio is upside down."), (F(a, e + c), "The constant in the denominator plays no part when n is large."), (a, f"Divide by the coefficient {e} as well."), (F(a, c), "The highest powers decide, not the constant.")],
                        f"The ratio is {coef(a, 'n' + sup(q))}/({e}n{sup(q)} + {c}), which approaches {frac(L)}. That is a positive number, so the two series do the same: both {'diverge' if q == 2 else 'converge'}.", fmt=frac)
         g = rng.choice([(f"∑ 1/(2ⁿ + {c})", f"1/(2ⁿ + {c}) < 1/2ⁿ, and ∑ 1/2ⁿ converges.", [(f"1/(2ⁿ + {c}) < 1/n, and ∑ 1/n diverges.", "Being smaller than a divergent series shows nothing."), (f"1/(2ⁿ + {c}) > 1/2ⁿ, and ∑ 1/2ⁿ converges.", "The larger denominator makes the fraction smaller."), (f"1/(2ⁿ + {c}) approaches 0 as n approaches ∞.", "Terms that approach 0 are not enough.")], "converges"),
-                        (f"∑ 1/(n² + {c}√n)", f"1/(n² + {c}√n) < 1/n², and ∑ 1/n² converges.", [(f"1/(n² + {c}√n) < 1/√n, and ∑ 1/√n diverges.", "Being smaller than a divergent series shows nothing."), (f"1/(n² + {c}√n) > 1/n², and ∑ 1/n² converges.", "The larger denominator makes the fraction smaller."), (f"1/(n² + {c}√n) approaches 0 as n approaches ∞.", "Terms that approach 0 are not enough.")], "converges"),
+                        (f"∑ 1/(n² + {coef(c, '√n')})", f"1/(n² + {coef(c, '√n')}) < 1/n², and ∑ 1/n² converges.", [(f"1/(n² + {coef(c, '√n')}) < 1/√n, and ∑ 1/√n diverges.", "Being smaller than a divergent series shows nothing."), (f"1/(n² + {coef(c, '√n')}) > 1/n², and ∑ 1/n² converges.", "The larger denominator makes the fraction smaller."), (f"1/(n² + {coef(c, '√n')}) approaches 0 as n approaches ∞.", "Terms that approach 0 are not enough.")], "converges"),
                         (f"∑ (n + {c})/n²", f"(n + {c})/n² > 1/n, and ∑ 1/n diverges.", [(f"(n + {c})/n² > 1/n², and ∑ 1/n² converges.", "Being larger than a convergent series shows nothing."), (f"(n + {c})/n² < 1/n, and ∑ 1/n diverges.", f"n + {c} is greater than n, so the fraction is greater than n/n² = 1/n."), (f"(n + {c})/n² does not approach 0 as n approaches ∞.", "The terms do approach 0: the denominator has the higher degree.")], "diverges"),
                         (f"∑ (3 + sin n)/n", f"(3 + sin n)/n ≥ 2/n, and ∑ 2/n diverges.", [(f"(3 + sin n)/n ≤ 4/n, and ∑ 4/n diverges.", "Being smaller than a divergent series shows nothing."), ("(3 + sin n)/n ≥ 1/n², and ∑ 1/n² converges.", "Being larger than a convergent series shows nothing."), ("sin n has no limit as n approaches ∞.", "The terms still approach 0. That sin n has no limit decides nothing.")], "diverges")])
         return say(rng, f"Which fact shows that the series {g[0]}, summed from n = 1 to ∞, {g[3]}?", g[1], g[2], f"For the comparison test, terms smaller than those of a convergent series give convergence, and terms larger than those of a divergent series give divergence. Here {g[1][0].lower() + g[1][1:] if g[1][0].isalpha() else g[1]}", est=110)
@@ -2094,7 +2100,7 @@ def power_series_calculus(rng, d):
         # f' = Σ, coefficient of x^n in f given f'(x) = 1/(1 − kx): k^{n-1}/n
         return val(rng, f"The function f satisfies f(0) = {c} and f′(x) = 1/(1 − {k}x) for |x| < 1/{k}. What is the coefficient of x{sup(n)} in the Maclaurin series for f?", F(k ** (n - 1), n),
                    [(k ** n, f"That is the coefficient of x{sup(n)} in the series for f′."), (k ** (n - 1), f"Integrating x{sup(n - 1)} divides by {n}." if n > 2 else "Integrating x divides by 2."), (F(k ** n, n + 1), f"That is the coefficient of x{sup(n + 1)}."), (F(k ** (n - 1), math.factorial(n)), "Integrating divides by the new exponent, not by its factorial.") if n > 2 else (F(k ** n, 2), "The power of k belongs to the series for f′, one degree lower."), (F(k ** n, n), f"The term comes from ({k}x){sup(n - 1) if n > 2 else ''}, with {'one' if n == 2 else n - 1} factor{'s' if n > 2 else ''} of {k}."), (c, "That is the constant term.")],
-                   f"f′(x) = 1 + {k}x + ({k}x)² + …, so the term in x{sup(n - 1) if n > 2 else ''} is {k ** (n - 1)}x{sup(n - 1) if n > 2 else ''}. Integrating it gives {F(k ** (n - 1), n) if F(k ** (n - 1), n).denominator == 1 else f'({F(k ** (n - 1), n)})'}x{sup(n)}.", fmt=frac, est=110)
+                   f"f′(x) = 1 + {k}x + ({k}x)² + …, so the term in x{sup(n - 1) if n > 2 else ''} is {k ** (n - 1)}x{sup(n - 1) if n > 2 else ''}. Integrating it gives {lead(F(k ** (n - 1), n), 'x' + sup(n))}.", fmt=frac, est=110)
     kind = rng.choice(["sum", "sum2", "integral", "radius"])
     if kind in ("sum", "sum2"):
         r = rng.choice([F(1, 2), F(1, 3), F(1, 4), F(2, 3)])

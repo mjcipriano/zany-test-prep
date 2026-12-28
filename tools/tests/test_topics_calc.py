@@ -115,7 +115,7 @@ def _(q, d):
         return [min(errs)[1]]
     form, a = re.search(r"to t = \d+ \+ h is (.*?) (?:meters|feet) per second", q.p).group(1), 0
     v = ev(form, h=0.0)
-    return [o for o in q.o if (hit := re.match(r"It is ([\d.]+) (?:meters|feet) per second", o)) and N(hit.group(1)) == v]
+    return [o for o in q.o if (hit := re.match(r"It is ([\d.]+) (?:meters?|feet|foot) per second", o)) and N(hit.group(1)) == v]
 
 
 def pieces(cells):

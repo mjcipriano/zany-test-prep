@@ -509,7 +509,7 @@ def dv_table_rules(rng, d):
         val = k * fp + j * gp
         return num(rng, f"Using the table, if h(x) = {joined(term(k, 'f(x)'), term(j, 'g(x)'))}, what is h′({a})?", val,
                    [(k * f + j * g, f"That is h({a}). Use f′({a}) and g′({a})."),
-                    (fp + gp, "The constant multiples stay."), (k * fp - j * gp, "Check the sign of the second term."), (k * fp, f"The term with g has a derivative too: {m(j)}·g′({a})."), (k * fp + gp if j != 1 else fp + j * gp, "Both functions keep their constant multiples."), (k * fp + j * g, f"In the second term use g′({a}), not g({a}).")],
+                    (fp + gp, "The constant multiples stay."), (k * fp - j * gp, "Check the sign of the second term."), (k * fp, f"The term with g has a derivative too: {coef(j, f'g′({a})')}."), (k * fp + gp if j != 1 else fp + j * gp, "Both functions keep their constant multiples."), (k * fp + j * g, f"In the second term use g′({a}), not g({a}).")],
                    sub="derivative_rules", tags=["derivative", "table"], stim=stim,
                    why=f"h′ = {joined(term(k, 'f′'), term(j, 'g′'))} = {joined(term(k, f'({m(fp)})'), term(j, f'({m(gp)})'))} = {m(val)}.")
     if d == "medium":
