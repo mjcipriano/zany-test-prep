@@ -491,7 +491,7 @@ CASES = [
     trio("case-baker-reynolds", "medium",
          text("Reynolds v. Sims (1964)",
               "In Baker v. Carr (1962) the Supreme Court wrote that “the mere fact that the suit seeks protection of a political right does not mean it presents a political "
-              "question.” Two years later voters in Birmingham, Alabama, sued because their state had not redrawn the districts for its legislature for decades. Cities had grown, "
+              "question.” Two years later it decided a case brought by voters in Birmingham, Alabama. Their state had not redrawn the districts for its legislature for decades. Cities had grown, "
               "but a few people in a country district could still elect as many lawmakers as many people in a city. The Court ruled for the voters. Seats in both houses of a state "
               "legislature must be divided by population, so that districts are roughly equal in size.",
               OURS),
@@ -631,7 +631,7 @@ CASES = [
            ("The country had just given women the right to vote", "This has no link to the draft, and the amendment was not ratified until 1920.")],
           "The Court said that words that might be allowed in ordinary times could be punished when they hindered a nation at war."),
          (LI, "How did Brandenburg change the protection of speech?",
-          "It protects even calls to break the law, unless they are likely to cause lawless acts right away",
+          "It protects even calls to break the law, unless they are meant and likely to cause crimes at once",
           [("It takes away protection from any group that has used violence at some time in its history", "The Court ruled for a Klan leader. It looked at the words and their likely effect, not at the group's past."),
            ("It lets states limit speech during a war but allows no limits of any kind once peace returns", "The new test applies at all times, and it still allows some speech to be punished."),
            ("It protects speech about government but leaves speech about other people without protection", "The test does not turn on the subject of the speech.")],
@@ -651,7 +651,7 @@ CASES = [
               "presumption against its constitutional validity.”",
               f"New York Times Co. v. United States, 1971; the account of Near v. Minnesota is a summary written for this app, 2026"),
          (LI, "Which principle do the two cases share?",
-          "Government may almost never stop a paper from publishing in advance",
+          "Government may almost never stop a story before a paper has printed it",
           [("Government may never punish a paper for anything that it has printed", "The cases are about stopping publication beforehand. A paper can still be held responsible afterward, for example for libel."),
            ("Government may stop a paper only if its articles insult a public official", "Near protected a paper that did this. The Court would not let the insult justify a ban."),
            ("Government may stop a paper only if judges agree that its stories are false", "Neither case made truth the test for a ban in advance.")],
