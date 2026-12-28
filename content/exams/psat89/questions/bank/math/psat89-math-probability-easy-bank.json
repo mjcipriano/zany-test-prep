@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "In a group of 40 students, 22 play a sport, 33 play an instrument, and 17 do both. If one of the students who play a sport is chosen at random, what is the probability that this person also plays an instrument?",
+    "prompt": "In a group of 60 customers, 21 bought coffee, 40 bought a pastry, and 15 do both. If one of the customers who bought coffee is chosen at random, what is the probability that this person also bought a pastry?",
     "choices": [
       {
         "id": "A",
-        "text": "17/40",
-        "rationale": "Condition on the group who play a sport, not everyone."
-      },
-      {
-        "id": "B",
-        "text": "17/33",
-        "rationale": "Condition on those who play a sport, not those who play an instrument."
-      },
-      {
-        "id": "C",
-        "text": "11/20",
+        "text": "7/20",
         "rationale": "That is the probability of the condition itself."
       },
       {
+        "id": "B",
+        "text": "1/4",
+        "rationale": "Condition on the group who bought coffee, not everyone."
+      },
+      {
+        "id": "C",
+        "text": "3/8",
+        "rationale": "Condition on those who bought coffee, not those who bought a pastry."
+      },
+      {
         "id": "D",
-        "text": "17/22",
+        "text": "5/7",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Restrict to the 22 who play a sport; 17 of them also play an instrument: 17/22.",
+    "explanation": "Restrict to the 21 who bought coffee; 15 of them also bought a pastry: 5/7.",
     "estimated_time_seconds": 95,
     "tags": [
       "probability",
@@ -43,7 +43,7 @@
       "word-problem",
       "family:pb_conditional_words"
     ],
-    "answer_verification": "total=40,a=22,b=33,both=17"
+    "answer_verification": "total=60,a=21,b=40,both=15"
   },
   {
     "question_id": "psat89-math-probability-easy-b0002",
@@ -56,42 +56,72 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "simple_probability",
-    "prompt": "A bag contains 9 purple, 9 black, and 10 yellow beads. If one of the beads is chosen at random, what is the probability that it is purple?",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 142 responses. If one response is chosen at random, what is the probability that it is from the Morning group?",
     "answer": {
       "type": "numeric",
-      "value": 0.32142857142857145,
+      "value": 0.5,
       "accepted": [
-        "9/28"
+        "1/2",
+        "0.5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.47368421052631576,
-          "note": "Use the total count in the denominator, not the rest."
+          "value": 1,
+          "note": "Divide by the grand total, not the other row."
         },
         {
-          "value": 0.35714285714285715,
-          "note": "Recount the favorable outcomes."
+          "value": 0.44366197183098594,
+          "note": "That is the probability of the Prefers tea column."
         },
         {
-          "value": 0.3333333333333333,
-          "note": "The colors are not equally likely; use the counts."
-        },
-        {
-          "value": 0.6785714285714286,
-          "note": "This is the probability of NOT drawing that color."
+          "value": 0.22535211267605634,
+          "note": "That uses only one cell (32), not the whole row."
         }
       ]
     },
-    "explanation": "9 of the 28 beads are purple: 9/28.",
-    "estimated_time_seconds": 75,
+    "explanation": "The Morning row totals 71 of 142: 1/2.",
+    "estimated_time_seconds": 90,
     "tags": [
       "probability",
+      "table",
       "grid-in",
-      "family:ty_pb_single"
+      "family:ty_pb_table"
     ],
-    "answer_verification": "P=9/28"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey results",
+        "headers": [
+          "",
+          "Prefers tea",
+          "Prefers coffee",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Morning",
+            "32",
+            "39",
+            "71"
+          ],
+          [
+            "Afternoon",
+            "31",
+            "40",
+            "71"
+          ],
+          [
+            "Total",
+            "63",
+            "79",
+            "142"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=1/2"
   },
   {
     "question_id": "psat89-math-probability-easy-b0003",
@@ -105,40 +135,387 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A jar holds 29 tickets numbered 1 through 29. If one ticket is drawn at random, what is the probability its number is at most 13?",
+    "prompt": "A bag contains 11 blue, 4 red, and 3 orange beads. If one of the beads is chosen at random, what is the probability that it is orange?",
     "choices": [
       {
         "id": "A",
-        "text": "13/29",
+        "text": "1/6",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "16/29",
-        "rationale": "That is the probability of a number greater than 13."
+        "text": "1/5",
+        "rationale": "Use the total count in the denominator, not the rest."
       },
       {
         "id": "C",
-        "text": "13/28",
-        "rationale": "There are 29 tickets in all."
+        "text": "2/9",
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
-        "text": "12/29",
-        "rationale": "'At most 13' includes 13."
+        "text": "5/6",
+        "rationale": "This is the probability of NOT drawing that color."
       }
     ],
     "correct_choice": "A",
-    "explanation": "13 of the 29 tickets have numbers from 1 to 13: 13/29 = 13/29.",
+    "explanation": "3 of the 18 beads are orange: 3/18 = 1/6.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "probability",
+      "family:pb_single"
+    ],
+    "answer_verification": "P=1/6"
+  },
+  {
+    "question_id": "psat89-math-probability-easy-b0004",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "simple_probability",
+    "prompt": "In a group of 50 students, 12 play a sport, 35 play an instrument, and 8 do both. If one of the students who play a sport is chosen at random, what is the probability that this person also plays an instrument?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8/35",
+        "rationale": "Condition on those who play a sport, not those who play an instrument."
+      },
+      {
+        "id": "B",
+        "text": "2/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "6/25",
+        "rationale": "That is the probability of the condition itself."
+      },
+      {
+        "id": "D",
+        "text": "4/25",
+        "rationale": "Condition on the group who play a sport, not everyone."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Restrict to the 12 who play a sport; 8 of them also play an instrument: 2/3.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "probability",
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
+    ],
+    "answer_verification": "total=50,a=12,b=35,both=8"
+  },
+  {
+    "question_id": "psat89-math-probability-easy-b0005",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A jar holds 11 tickets numbered 1 through 11. If one ticket is drawn at random, what is the probability its number is at most 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9/11",
+        "rationale": "That is the probability of a number greater than 2."
+      },
+      {
+        "id": "B",
+        "text": "1/5",
+        "rationale": "There are 11 tickets in all."
+      },
+      {
+        "id": "C",
+        "text": "2/11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1/11",
+        "rationale": "'At most 2' includes 2."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "2 of the 11 tickets have numbers from 1 to 2: 2/11 = 2/11.",
     "estimated_time_seconds": 70,
     "tags": [
       "probability",
       "family:pb_compound"
     ],
-    "answer_verification": "P=13/29"
+    "answer_verification": "P=2/11"
   },
   {
-    "question_id": "psat89-math-probability-easy-b0004",
+    "question_id": "psat89-math-probability-easy-b0006",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A survey found that 5% of a town's residents use public transit. If 250 residents are selected at random, about how many would be expected to use public transit?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "237",
+        "rationale": "That is the expected number who do NOT use transit."
+      },
+      {
+        "id": "B",
+        "text": "1250",
+        "rationale": "Divide by 100 when using a percent."
+      },
+      {
+        "id": "C",
+        "text": "13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Multiply the percent by the sample size."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Expected count = probability × sample size = 5/100 × 250 = 12.5, or about 13.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "probability",
+      "expected",
+      "family:pb_expected"
+    ],
+    "answer_verification": "val=13"
+  },
+  {
+    "question_id": "psat89-math-probability-easy-b0007",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "simple_probability",
+    "prompt": "A spinner has 12 equal sections numbered 1 through 12. What is the probability that the spinner lands on a number less than or equal to 1?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.08333333333333333,
+      "accepted": [
+        "1/12"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.16666666666666666,
+          "note": "Recount the sections from 1 to 1."
+        },
+        {
+          "value": 0.09090909090909091,
+          "note": "The spinner has 12 sections."
+        },
+        {
+          "value": 0,
+          "note": "'Less than or equal to' includes 1 itself."
+        },
+        {
+          "value": 0.9166666666666666,
+          "note": "That is the probability of a number greater than 1."
+        }
+      ]
+    },
+    "explanation": "1 of the 12 equal sections qualify: 1/12.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "probability",
+      "grid-in",
+      "family:ty_pb_compound"
+    ],
+    "answer_verification": "P=1/12"
+  },
+  {
+    "question_id": "psat89-math-probability-easy-b0008",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "simple_probability",
+    "prompt": "In a group of 40 students, 28 play a sport, 28 play an instrument, and 26 do both. If one of the students who play a sport is chosen at random, what is the probability that this person also plays an instrument?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13/14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "13/20",
+        "rationale": "Condition on the group who play a sport, not everyone."
+      },
+      {
+        "id": "C",
+        "text": "1/14",
+        "rationale": "That is the probability of NOT doing the second thing."
+      },
+      {
+        "id": "D",
+        "text": "7/10",
+        "rationale": "That is the probability of the condition itself."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Restrict to the 28 who play a sport; 26 of them also play an instrument: 13/14.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "probability",
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
+    ],
+    "answer_verification": "total=40,a=28,b=28,both=26"
+  },
+  {
+    "question_id": "psat89-math-probability-easy-b0009",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A jar holds 30 tickets numbered 1 through 30. If one ticket is drawn at random, what is the probability its number is at most 22?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11/15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "22/29",
+        "rationale": "There are 30 tickets in all."
+      },
+      {
+        "id": "C",
+        "text": "7/10",
+        "rationale": "'At most 22' includes 22."
+      },
+      {
+        "id": "D",
+        "text": "4/15",
+        "rationale": "That is the probability of a number greater than 22."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "22 of the 30 tickets have numbers from 1 to 22: 22/30 = 11/15.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "probability",
+      "family:pb_compound"
+    ],
+    "answer_verification": "P=11/15"
+  },
+  {
+    "question_id": "psat89-math-probability-easy-b0010",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "simple_probability",
+    "prompt": "A bag contains 2 white, 9 yellow, and 7 blue tokens. If one of the tokens is chosen at random, what is the probability that it is blue?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.3888888888888889,
+      "accepted": [
+        "7/18"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "7/18 = 7/18.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "probability",
+      "grid-in",
+      "family:pb_gridin"
+    ],
+    "answer_verification": "val=7/18"
+  },
+  {
+    "question_id": "psat89-math-probability-easy-b0011",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A bag contains 2 purple, 5 blue, and 4 black balls. If one of the balls is chosen at random, what is the probability that it is blue?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6/11",
+        "rationale": "This is the probability of NOT drawing that color."
+      },
+      {
+        "id": "B",
+        "text": "5/11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1/3",
+        "rationale": "The colors are not equally likely; use the counts."
+      },
+      {
+        "id": "D",
+        "text": "5/6",
+        "rationale": "Use the total count in the denominator, not the rest."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "5 of the 11 balls are blue: 5/11 = 5/11.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "probability",
+      "family:pb_single"
+    ],
+    "answer_verification": "P=5/11"
+  },
+  {
+    "question_id": "psat89-math-probability-easy-b0012",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -153,8 +530,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "1/2",
-        "rationale": "There are 5 sections in all."
+        "text": "3/5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
@@ -163,16 +540,16 @@
       },
       {
         "id": "C",
-        "text": "2/5",
-        "rationale": "That is the probability of an unshaded section."
+        "text": "1/2",
+        "rationale": "There are 5 sections in all."
       },
       {
         "id": "D",
-        "text": "3/5",
-        "rationale": "Correct."
+        "text": "2/5",
+        "rationale": "That is the probability of an unshaded section."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "A",
     "explanation": "3 of 5 equal sections: 3/5.",
     "estimated_time_seconds": 75,
     "tags": [
@@ -183,53 +560,7 @@
     "answer_verification": "P=3/5"
   },
   {
-    "question_id": "psat89-math-probability-easy-b0005",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "simple_probability",
-    "prompt": "In a group of 50 customers, 32 bought coffee, 25 bought a pastry, and 19 do both. If one of the customers who bought coffee is chosen at random, what is the probability that this person also bought a pastry?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "19/32",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "16/25",
-        "rationale": "That is the probability of the condition itself."
-      },
-      {
-        "id": "C",
-        "text": "19/25",
-        "rationale": "Condition on those who bought coffee, not those who bought a pastry."
-      },
-      {
-        "id": "D",
-        "text": "19/50",
-        "rationale": "Condition on the group who bought coffee, not everyone."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Restrict to the 32 who bought coffee; 19 of them also bought a pastry: 19/32.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
-    ],
-    "answer_verification": "total=50,a=32,b=25,both=19"
-  },
-  {
-    "question_id": "psat89-math-probability-easy-b0006",
+    "question_id": "psat89-math-probability-easy-b0013",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -240,36 +571,159 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 90 responses. If one response is chosen at random, what is the probability that it is from the Morning group?",
+    "prompt": "The table summarizes 108 responses. If one response is chosen at random, what is the probability that it is from the Morning group?",
     "choices": [
       {
         "id": "A",
-        "text": "4/5",
-        "rationale": "Correct."
+        "text": "25/108",
+        "rationale": "That uses only one cell (25), not the whole row."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Divide by the grand total, not the other row."
+        "text": "5/9",
+        "rationale": "That is the probability of the Afternoon row."
       },
       {
         "id": "C",
-        "text": "29/90",
-        "rationale": "That uses only one cell (29), not the whole row."
+        "text": "4/5",
+        "rationale": "Divide by the grand total, not the other row."
       },
       {
         "id": "D",
-        "text": "1/5",
-        "rationale": "That is the probability of the Afternoon row."
+        "text": "4/9",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The Morning row totals 72 of 90: 4/5.",
+    "correct_choice": "D",
+    "explanation": "The Morning row totals 48 of 108: 4/9.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "table",
       "family:pb_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey results",
+        "headers": [
+          "",
+          "Passed",
+          "Failed",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Morning",
+            "25",
+            "23",
+            "48"
+          ],
+          [
+            "Afternoon",
+            "35",
+            "25",
+            "60"
+          ],
+          [
+            "Total",
+            "60",
+            "48",
+            "108"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=4/9"
+  },
+  {
+    "question_id": "psat89-math-probability-easy-b0014",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A survey found that 18% of a town's residents use public transit. If 300 residents are selected at random, about how many would be expected to use public transit?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "54",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "246",
+        "rationale": "That is the expected number who do NOT use transit."
+      },
+      {
+        "id": "C",
+        "text": "5400",
+        "rationale": "Divide by 100 when using a percent."
+      },
+      {
+        "id": "D",
+        "text": "18",
+        "rationale": "Multiply the percent by the sample size."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Expected count = probability × sample size = 18/100 × 300 = 54.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "probability",
+      "expected",
+      "family:pb_expected"
+    ],
+    "answer_verification": "val=54"
+  },
+  {
+    "question_id": "psat89-math-probability-easy-b0015",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 120 responses. If one response is chosen at random, what is the probability that it is from the Online group?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.5,
+      "accepted": [
+        "1/2",
+        "0.5"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1,
+          "note": "Divide by the grand total, not the other row."
+        },
+        {
+          "value": 0.3,
+          "note": "That uses only one cell (36), not the whole row."
+        },
+        {
+          "value": 0.6333333333333333,
+          "note": "That is the probability of the Yes column."
+        }
+      ]
+    },
+    "explanation": "The Online row totals 60 of 120: 1/2.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "table",
+      "grid-in",
+      "family:ty_pb_table"
     ],
     "stimulus": {
       "type": "table",
@@ -283,398 +737,27 @@
         ],
         "rows": [
           [
-            "Morning",
-            "29",
-            "43",
-            "72"
+            "Online",
+            "36",
+            "24",
+            "60"
           ],
           [
-            "Afternoon",
-            "10",
-            "8",
-            "18"
+            "In store",
+            "40",
+            "20",
+            "60"
           ],
           [
             "Total",
-            "39",
-            "51",
-            "90"
+            "76",
+            "44",
+            "120"
           ]
         ]
       }
     },
-    "answer_verification": "P=4/5"
-  },
-  {
-    "question_id": "psat89-math-probability-easy-b0007",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "simple_probability",
-    "prompt": "A bag contains 4 black, 11 green, and 7 orange balls. If one of the balls is chosen at random, what is the probability that it is green?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.5,
-      "accepted": [
-        "1/2",
-        "0.5"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "11/22 = 1/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "probability",
-      "grid-in",
-      "family:pb_gridin"
-    ],
-    "answer_verification": "val=1/2"
-  },
-  {
-    "question_id": "psat89-math-probability-easy-b0008",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A bag contains 7 yellow, 10 blue, and 3 orange balls. If one of the balls is chosen at random, what is the probability that it is blue?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Use the total count in the denominator, not the rest."
-      },
-      {
-        "id": "B",
-        "text": "11/20",
-        "rationale": "Recount the favorable outcomes."
-      },
-      {
-        "id": "C",
-        "text": "1/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1/3",
-        "rationale": "The colors are not equally likely; use the counts."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "10 of the 20 balls are blue: 10/20 = 1/2.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "probability",
-      "family:pb_single"
-    ],
     "answer_verification": "P=1/2"
-  },
-  {
-    "question_id": "psat89-math-probability-easy-b0009",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A spinner has 11 equal sections numbered 1 through 11. What is the probability that the spinner lands on a number less than or equal to 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3/11",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2/11",
-        "rationale": "'Less than or equal to' includes 3 itself."
-      },
-      {
-        "id": "C",
-        "text": "3/10",
-        "rationale": "The spinner has 11 sections."
-      },
-      {
-        "id": "D",
-        "text": "8/11",
-        "rationale": "That is the probability of a number greater than 3."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "3 of the 11 equal sections qualify: 3/11 = 3/11.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "probability",
-      "family:pb_compound"
-    ],
-    "answer_verification": "P=3/11"
-  },
-  {
-    "question_id": "psat89-math-probability-easy-b0010",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "simple_probability",
-    "prompt": "A bag contains 10 red, 5 purple, and 11 yellow balls. If one of the balls is chosen at random, what is the probability that it is purple?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.19230769230769232,
-      "accepted": [
-        "5/26"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "5/26 = 5/26.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "probability",
-      "grid-in",
-      "family:pb_gridin"
-    ],
-    "answer_verification": "val=5/26"
-  },
-  {
-    "question_id": "psat89-math-probability-easy-b0011",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A spinner has 8 equal sections numbered 1 through 8. What is the probability that the spinner lands on a number less than or equal to 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/8",
-        "rationale": "Recount the sections from 1 to 4."
-      },
-      {
-        "id": "B",
-        "text": "4/7",
-        "rationale": "The spinner has 8 sections."
-      },
-      {
-        "id": "C",
-        "text": "3/8",
-        "rationale": "'Less than or equal to' includes 4 itself."
-      },
-      {
-        "id": "D",
-        "text": "1/2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "4 of the 8 equal sections qualify: 4/8 = 1/2.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "probability",
-      "family:pb_compound"
-    ],
-    "answer_verification": "P=1/2"
-  },
-  {
-    "question_id": "psat89-math-probability-easy-b0012",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A bag contains 13 orange, 13 white, and 13 red tokens. If one of the tokens is chosen at random, what is the probability that it is white?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1/2",
-        "rationale": "Use the total count in the denominator, not the rest."
-      },
-      {
-        "id": "C",
-        "text": "2/3",
-        "rationale": "This is the probability of NOT drawing that color."
-      },
-      {
-        "id": "D",
-        "text": "14/39",
-        "rationale": "Recount the favorable outcomes."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "13 of the 39 tokens are white: 13/39 = 1/3.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "probability",
-      "family:pb_single"
-    ],
-    "answer_verification": "P=1/3"
-  },
-  {
-    "question_id": "psat89-math-probability-easy-b0013",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A jar holds 18 tickets numbered 1 through 18. If one ticket is drawn at random, what is the probability its number is at most 14?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "13/18",
-        "rationale": "'At most 14' includes 14."
-      },
-      {
-        "id": "B",
-        "text": "7/9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2/9",
-        "rationale": "That is the probability of a number greater than 14."
-      },
-      {
-        "id": "D",
-        "text": "14/17",
-        "rationale": "There are 18 tickets in all."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "14 of the 18 tickets have numbers from 1 to 14: 14/18 = 7/9.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "probability",
-      "family:pb_compound"
-    ],
-    "answer_verification": "P=7/9"
-  },
-  {
-    "question_id": "psat89-math-probability-easy-b0014",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "simple_probability",
-    "prompt": "In a group of 100 employees, 33 work remotely, 45 have a company laptop, and 2 do both. If one of the employees who work remotely is chosen at random, what is the probability that this person also has a company laptop?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/50",
-        "rationale": "Condition on the group who work remotely, not everyone."
-      },
-      {
-        "id": "B",
-        "text": "33/100",
-        "rationale": "That is the probability of the condition itself."
-      },
-      {
-        "id": "C",
-        "text": "2/33",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "2/45",
-        "rationale": "Condition on those who work remotely, not those who have a company laptop."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Restrict to the 33 who work remotely; 2 of them also have a company laptop: 2/33.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
-    ],
-    "answer_verification": "total=100,a=33,b=45,both=2"
-  },
-  {
-    "question_id": "psat89-math-probability-easy-b0015",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "simple_probability",
-    "prompt": "A jar holds 27 tickets numbered 1 through 27. If one ticket is drawn at random, what is the probability its number is at most 14?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.5185185185185185,
-      "accepted": [
-        "14/27"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 0.48148148148148145,
-          "note": "That is the probability of a number greater than 14."
-        },
-        {
-          "value": 0.5555555555555556,
-          "note": "Recount: the numbers 1 through 14."
-        },
-        {
-          "value": 0.5384615384615384,
-          "note": "There are 27 tickets in all."
-        }
-      ]
-    },
-    "explanation": "14 of the 27 tickets have numbers from 1 to 14: 14/27.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "probability",
-      "grid-in",
-      "family:ty_pb_compound"
-    ],
-    "answer_verification": "P=14/27"
   },
   {
     "question_id": "psat89-math-probability-easy-b0016",
@@ -686,39 +769,41 @@
     "lesson_id": "psat89-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "A jar holds 25 tickets numbered 1 through 25. If one ticket is drawn at random, what is the probability its number is at most 4?",
+    "prompt": "In a group of 80 customers, 48 bought coffee, 32 bought a pastry, and 14 do both. If one of the customers who bought coffee is chosen at random, what is the probability that this person also bought a pastry?",
     "choices": [
       {
         "id": "A",
-        "text": "1/6",
-        "rationale": "There are 25 tickets in all."
+        "text": "7/16",
+        "rationale": "Condition on those who bought coffee, not those who bought a pastry."
       },
       {
         "id": "B",
-        "text": "4/25",
-        "rationale": "Correct."
+        "text": "3/5",
+        "rationale": "That is the probability of the condition itself."
       },
       {
         "id": "C",
-        "text": "3/25",
-        "rationale": "'At most 4' includes 4."
+        "text": "7/24",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "21/25",
-        "rationale": "That is the probability of a number greater than 4."
+        "text": "7/40",
+        "rationale": "Condition on the group who bought coffee, not everyone."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "4 of the 25 tickets have numbers from 1 to 4: 4/25 = 4/25.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "C",
+    "explanation": "Restrict to the 48 who bought coffee; 14 of them also bought a pastry: 7/24.",
+    "estimated_time_seconds": 95,
     "tags": [
       "probability",
-      "family:pb_compound"
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
     ],
-    "answer_verification": "P=4/25"
+    "answer_verification": "total=80,a=48,b=32,both=14"
   },
   {
     "question_id": "psat89-math-probability-easy-b0017",
@@ -732,38 +817,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A survey found that 15% of a town's residents use public transit. If 200 residents are selected at random, about how many would be expected to use public transit?",
+    "prompt": "A spinner is divided into 12 equal sections, 8 of which are shaded. What is the probability that the spinner lands on a shaded section?",
     "choices": [
       {
         "id": "A",
-        "text": "170",
-        "rationale": "That is the expected number who do NOT use transit."
+        "text": "2",
+        "rationale": "Divide by the total number of sections."
       },
       {
         "id": "B",
-        "text": "3000",
-        "rationale": "Divide by 100 when using a percent."
-      },
-      {
-        "id": "C",
-        "text": "30",
+        "text": "2/3",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "8/13",
+        "rationale": "There are 12 sections in all."
+      },
+      {
         "id": "D",
-        "text": "15",
-        "rationale": "Multiply the percent by the sample size."
+        "text": "1/3",
+        "rationale": "That is the probability of an unshaded section."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Expected count = probability × sample size = 15/100 × 200 = 30.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "8 of 12 equal sections: 2/3.",
+    "estimated_time_seconds": 75,
     "tags": [
       "probability",
-      "expected",
-      "family:pb_expected"
+      "geometric",
+      "family:pb_geometric"
     ],
-    "answer_verification": "val=30"
+    "answer_verification": "P=2/3"
   },
   {
     "question_id": "psat89-math-probability-easy-b0018",
@@ -777,41 +862,41 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 13 green, 14 purple, and 11 orange beads. If one of the beads is chosen at random, what is the probability that it is green?",
+    "prompt": "A bag contains 8 purple, 13 green, and 5 orange chips. If one of the chips is chosen at random, what is the probability that it is purple?",
     "answer": {
       "type": "numeric",
-      "value": 0.34210526315789475,
+      "value": 0.3076923076923077,
       "accepted": [
-        "13/38"
+        "4/13"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.3333333333333333,
-          "note": "The colors are not equally likely; use the counts."
-        },
-        {
-          "value": 0.6578947368421053,
+          "value": 0.6923076923076923,
           "note": "This is the probability of NOT drawing that color."
         },
         {
-          "value": 0.52,
+          "value": 0.4444444444444444,
           "note": "Use the total count in the denominator, not the rest."
         },
         {
-          "value": 0.3684210526315789,
+          "value": 0.34615384615384615,
           "note": "Recount the favorable outcomes."
+        },
+        {
+          "value": 0.3333333333333333,
+          "note": "The colors are not equally likely; use the counts."
         }
       ]
     },
-    "explanation": "13 of the 38 beads are green: 13/38.",
+    "explanation": "8 of the 26 chips are purple: 8/26 = 4/13.",
     "estimated_time_seconds": 75,
     "tags": [
       "probability",
       "grid-in",
       "family:ty_pb_single"
     ],
-    "answer_verification": "P=13/38"
+    "answer_verification": "P=4/13"
   },
   {
     "question_id": "psat89-math-probability-easy-b0019",
@@ -825,37 +910,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A survey found that 45% of a town's residents use public transit. If 500 residents are selected at random, about how many would be expected to use public transit?",
+    "prompt": "A survey found that 22% of a town's residents use public transit. If 500 residents are selected at random, about how many would be expected to use public transit?",
     "choices": [
       {
         "id": "A",
-        "text": "22500",
-        "rationale": "Divide by 100 when using a percent."
-      },
-      {
-        "id": "B",
-        "text": "45",
+        "text": "22",
         "rationale": "Multiply the percent by the sample size."
       },
       {
+        "id": "B",
+        "text": "390",
+        "rationale": "That is the expected number who do NOT use transit."
+      },
+      {
         "id": "C",
-        "text": "225",
+        "text": "110",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "275",
-        "rationale": "That is the expected number who do NOT use transit."
+        "text": "11000",
+        "rationale": "Divide by 100 when using a percent."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Expected count = probability × sample size = 45/100 × 500 = 225.",
+    "explanation": "Expected count = probability × sample size = 22/100 × 500 = 110.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "expected",
       "family:pb_expected"
     ],
-    "answer_verification": "val=225"
+    "answer_verification": "val=110"
   }
 ]

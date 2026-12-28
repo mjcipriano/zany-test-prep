@@ -1012,6 +1012,12 @@ _QE_CATS = [
 ]
 
 
+def _metric(name):
+    """A measure inside a sentence: "the recycling rate", but "water use"."""
+    low = name.lower()
+    return f"the {low}" if low in ("recycling rate", "average commute") else low
+
+
 def _poss(name):
     return name + ("'" if name.endswith("s") else "'s")
 
@@ -1068,7 +1074,7 @@ def qe_trend(rng, difficulty):
     big = max_step + rng.choice([10, 15, 20])
     midi = n // 2
     mid_year, mid_val = years[midi], vals[midi]
-    claim = (f"A researcher claims that {metric.lower()} in {place} {verb} steadily from "
+    claim = (f"A researcher claims that {_metric(metric)} in {place} {verb} steadily from "
              f"{years[0]} to {years[-1]}.")
     correct_text = rng.choice([
         f"From {years[0]} to {years[-1]}, the value {dir_verb} every year, from {first} to {last} {unit}.",
@@ -1219,52 +1225,75 @@ def qe_compare_two(rng, difficulty):
                   "difference changes over time.", pool=ds)
 
 
+def _qe_moves(who, a, b, unit, y1, y2):
+    """The same change said four ways, so that wording never separates true from false."""
+    went, cmp_ = ("rose", "higher") if b > a else ("fell", "lower")
+    by = f"{abs(b - a)} {_gap_unit(unit)}"
+    return [f"{who} {went} by {by} over the period.",
+            f"{who} {went} from {a} to {b} {unit}.",
+            f"For {who}, the {y2} figure ({b} {unit}) is {cmp_} than the {y1} figure ({a} {unit}).",
+            f"{who} {went} from {a} to {b} {unit} between {y1} and {y2}, a change of {by}."]
+
+
 @family(fill_in=False)
 def qe_undermine(rng, difficulty):
-    """Which data point most directly weakens a sweeping claim?"""
+    """Which data point most directly weakens a sweeping claim?
+
+    At least one wrong option goes against the claim too, but misreads the table: with the
+    exception as the only option that fell, all questions could be answered without the table.
+    """
     label, plural, cats, measure, unit = rng.choice(_QE_CATS)
     k = {"easy": 3, "medium": 4, "hard": 5}[difficulty]
     names = rng.sample(cats, k)
     y1, y2 = 2019 + rng.randint(0, 2), 2022 + rng.randint(0, 2)
-    rows = []
-    for nm in names:
-        v1 = rng.randint(20, 70)
-        v2 = v1 + rng.randint(3, 15)
-        rows.append([nm, v1, v2])
+    rising = rng.random() < 0.6
+    sign = 1 if rising else -1
+    # different sizes, so that "only 3, while Oak changed by 12" can be said of two of them
+    moves = rng.sample(range(3, 16), k)
     odd = rng.randrange(k)
-    # smaller than the others' gains together, so that "the average rose" is true of the table
-    gains = sum(r[2] - r[1] for i, r in enumerate(rows) if i != odd)
-    drop = rng.randint(2, min(9, gains - 1))
-    rows[odd][2] = rows[odd][1] - drop
-    claim = f"A columnist claims that the {measure} improved for every {label.lower()} between {y1} and {y2}."
+    # smaller than the others together, so that the average moves the way the claim says
+    back = rng.randint(2, min(9, sum(moves) - moves[odd] - 1))
+    rows = []
+    for i, nm in enumerate(names):
+        v1 = rng.randint(20, 70) if rising else rng.randint(30, 80)
+        rows.append([nm, v1, v1 + sign * moves[i] if i != odd else v1 - sign * back])
     o = rows[odd]
-    correct_text = rng.choice([
-        f"{o[0]} fell from {o[1]} to {o[2]} {unit}, so not every {label.lower()} improved.",
-        f"For {o[0]}, the {y2} figure ({o[2]} {unit}) is lower than the {y1} figure ({o[1]} {unit}).",
-        f"{o[0]} declined by {drop} {_gap_unit(unit)} over the period.",
-    ])
-    correct = (correct_text, "Correct. One category moved the opposite way, which directly contradicts "
-                             "the claim that every category improved.")
+    claimed, went, against = ("improved", "rose", "fell") if rising else ("declined", "fell", "rose")
+    claim = f"A columnist claims that the {measure} {claimed} for every {label.lower()} between {y1} and {y2}."
+    correct = (rng.choice(_qe_moves(*o, unit, y1, y2)),
+               f"Correct. {o[0]} went from {o[1]} to {o[2]} {unit}, the opposite way, so the {measure} did not "
+               f"{'improve' if rising else 'decline'} for every {label.lower()}.")
     others = [r for i, r in enumerate(rows) if i != odd]
-    r1 = others[0]
-    r2 = others[1] if len(others) > 1 else others[0]
-    supports = "This supports the claim rather than weakening it."
-    average = "An average can rise even when one category falls; it does not test the word 'every'."
-    ds = [(f"{r1[0]} rose from {r1[1]} to {r1[2]} {unit} between {y1} and {y2}, the pattern the columnist describes.",
-           supports, "rose"),
-          (f"{r1[0]} rose from {r1[1]} to {r1[2]} {unit}.", supports, "rose"),
-          (f"{r2[0]} improved by {r2[2] - r2[1]} {_gap_unit(unit)}, one of the gains the columnist points to.",
-           "This is consistent with the claim; it does not undermine it.", "gain"),
-          (f"{r2[0]} gained {r2[2] - r2[1]} {_gap_unit(unit)}.", "This is consistent with the claim; it does not undermine it.", "gain"),
-          (f"The average across all {plural} was higher in {y2} than in {y1}, as the columnist suggests.", average, "average"),
-          (f"The average for all {k} {plural} rose.", average, "average")]
+    rng.shuffle(others)
+
+    def misread(r):
+        truth = f"the table shows that {r[0]} {went} from {r[1]} to {r[2]} {unit}."
+        return ([(s, f"This reads the two years backward: {truth}", r[0]) for s in _qe_moves(r[0], r[2], r[1], unit, y1, y2)]
+                + [(s, f"This gives {_poss(o[0])} change to {r[0]}: {truth}", r[0])
+                   for s in _qe_moves(r[0], o[1], o[2], unit, y1, y2)])
+
+    must = [rng.choice(misread(others[0]))]
+    pool = []
+    for r in others[1:]:
+        agrees = f"True, but {r[0]} moved the way the columnist says. This supports the claim."
+        pool += rng.sample(misread(r), 4) + [(s, agrees, r[0]) for s in _qe_moves(*r, unit, y1, y2)]
+    small, large = sorted(others[:2], key=lambda r: abs(r[2] - r[1]))
+    pool.append((f"{small[0]} {went} by only {abs(small[2] - small[1])} {_gap_unit(unit)}, while {large[0]} {went} by "
+                 f"{abs(large[2] - large[1])}.",
+                 f"True, but both of them {went}. A smaller change in the same direction does not go against the claim.", "size"))
+    s1, s2 = sum(r[1] for r in rows), sum(r[2] for r in rows)
+    true_avg = "True, but an average can move one way while one category moves the other; it does not test the word 'every'."
+    false_avg = f"The average {went}: the {k} figures add up to {s1} in {y1} and to {s2} in {y2}."
+    for moved, cmp_, why in ((went, "higher" if rising else "lower", true_avg), (against, "lower" if rising else "higher", false_avg)):
+        pool += [(f"The average for all {k} {plural} {moved}.", why, "average"),
+                 (f"The average across all {k} {plural} was {cmp_} in {y2} than it had been in {y1}.", why, "average")]
     prompt = (f"{claim}\n\n" + rng.choice([
         "Which choice uses data from the table to most directly challenge the columnist's claim?",
         "Which finding from the table most effectively undermines the claim?"]))
-    return _qe_mc(rng, prompt, correct, [],
+    return _qe_mc(rng, prompt, correct, must,
                   _qe_table(f"{cap(measure)} ({unit})", [label, str(y1), str(y2)], rows),
-                  "A claim about 'every' category is disproved by a single category that moved "
-                  "the other way; find the row whose value fell.", pool=ds)
+                  "A claim about 'every' category is disproved by a single category that moved the other way. "
+                  "Check each choice against its row: some of them do not match the table.", pool=pool)
 
 
 @family(fill_in=False)
@@ -1790,50 +1819,75 @@ def qe_percent_change(rng, difficulty):
                   "Percent change = (new − old) ÷ old × 100; compute it from the table's starting value.")
 
 
+def _qe_steps(y, a, b, unit):
+    """The change into year ``y``, from ``a`` to ``b``, said three ways."""
+    went, cmp_ = ("rose", "higher") if b > a else ("fell", "lower")
+    return [f"From {y - 1} to {y} the value {went} by {abs(b - a)} {_gap_unit(unit)}.",
+            f"In {y} the value {went} to {b} {unit} from {a} {unit} the year before.",
+            f"The figure for {y} ({b} {unit}) is {cmp_} than the figure for {y - 1} ({a} {unit})."]
+
+
 @family(fill_in=False)
 def qe_contradict_year(rng, difficulty):
-    """Which year's data contradicts a 'rose every year' claim?"""
+    """Which year's data contradicts a 'rose every year' claim?
+
+    As in ``qe_undermine``, at least one wrong option also goes against the claim and
+    misreads the table.
+    """
     metric, place, unit, verb = rng.choice(_QE_TOPICS)
     rising = verb in ("rose", "increased", "grew", "climbed")
     n = {"easy": 4, "medium": 5, "hard": 6}[difficulty]
     y0 = 2016 + rng.randint(0, 3)
     years = [y0 + i for i in range(n)]
-    start = rng.randint(40, 120) if unit != "percent" else rng.randint(10, 35)
-    steps = [rng.choice([4, 6, 8, 10]) if unit != "percent" else rng.choice([2, 3, 4, 5]) for _ in range(n - 1)]
-    vals = [start]
-    for st in steps:
-        vals.append(vals[-1] + st)
-    if not rising:
-        vals = vals[::-1]
-    dip = rng.randrange(1, n)  # index of the year that reverses
-    rev = rng.choice([2, 3, 5])
-    vals[dip] = vals[dip - 1] - rev if rising else vals[dip - 1] + rev
-    # restore monotone after the dip relative to the dip value
-    for j in range(dip + 1, n):
-        vals[j] = max(vals[j], vals[j - 1] + 2) if rising else min(vals[j], vals[j - 1] - 2)
+    while True:
+        start = rng.randint(40, 120) if unit != "percent" else rng.randint(12, 35)
+        vals = [start]
+        for _ in range(n - 1):
+            vals.append(vals[-1] + (rng.choice([4, 6, 8, 10]) if unit != "percent" else rng.choice([2, 3, 4, 5])))
+        if not rising:
+            vals = vals[::-1]
+        dip = rng.randrange(1, n)  # index of the year that reverses
+        rev = rng.choice([2, 3, 5])
+        vals[dip] = vals[dip - 1] - rev if rising else vals[dip - 1] + rev
+        # restore monotone after the dip relative to the dip value
+        for j in range(dip + 1, n):
+            vals[j] = max(vals[j], vals[j - 1] + 2) if rising else min(vals[j], vals[j - 1] - 2)
+        others = [i for i in range(1, n) if i != dip]
+        size = {i: abs(vals[i] - vals[i - 1]) for i in others}
+        # the whole period agrees with the claim, and two of the other years differ in size
+        if (vals[-1] > vals[0]) == rising and vals[-1] != vals[0] and len(set(size.values())) > 1:
+            break
     rows = [[y, v] for y, v in zip(years, vals)]
-    dir_word = "rose" if rising else "fell"
-    opp = "fell" if rising else "rose"
-    claim = f"A report claims that {metric.lower()} in {place} {dir_word} every single year from {years[0]} to {years[-1]}."
-    correct_text = rng.choice([
-        f"In {years[dip]} the value {opp} to {vals[dip]} {unit} from {vals[dip - 1]} {unit} the year before.",
-        f"The figure for {years[dip]} ({vals[dip]} {unit}) is {'lower' if rising else 'higher'} than the figure for {years[dip - 1]} ({vals[dip - 1]} {unit}).",
-    ])
-    correct = (correct_text, f"Correct. {years[dip]} breaks the pattern: the value {opp} that year.")
-    others = [i for i in range(1, n) if i != dip]
-    o1 = others[0]
-    o2 = others[-1]
-    ds = [(f"In {years[o1]} the value {dir_word} to {vals[o1]} {unit} from {vals[o1 - 1]} {unit}.",
-           "This year follows the claimed pattern, so it does not contradict the report."),
-          (f"The figure for {years[o2]} ({vals[o2]} {unit}) is {'higher' if rising else 'lower'} than the figure for {years[o2 - 1]} ({vals[o2 - 1]} {unit}).",
-           "This year follows the claimed pattern."),
-          (f"Over the whole period the value {dir_word} from {vals[0]} to {vals[-1]} {unit}.",
-           "The overall change is consistent with the claim; only a single year's reversal contradicts 'every year'.")]
+    went, against = ("rose", "fell") if rising else ("fell", "rose")
+    claim = f"A report claims that {_metric(metric)} in {place} {went} every single year from {years[0]} to {years[-1]}."
+    correct = (rng.choice(_qe_steps(years[dip], vals[dip - 1], vals[dip], unit)),
+               f"Correct. {years[dip]} breaks the pattern: the value {against} that year, from {vals[dip - 1]} to {vals[dip]} {unit}.")
+    rng.shuffle(others)
+
+    def misread(i):
+        truth = f"the table shows that the value {went} from {vals[i - 1]} in {years[i - 1]} to {vals[i]} in {years[i]}."
+        return ([(s, f"This reads the two years backward: {truth}", i) for s in _qe_steps(years[i], vals[i], vals[i - 1], unit)]
+                + [(s, f"This is the change of {years[dip]}, not of {years[i]}: {truth}", i)
+                   for s in _qe_steps(years[i], vals[dip - 1], vals[dip], unit)])
+
+    must = [rng.choice(misread(others[0]))]
+    pool = []
+    for i in others[1:]:
+        pool += rng.sample(misread(i), 3) + [(s, f"True, but the value {went} in {years[i]}, as the report says.", i)
+                                             for s in _qe_steps(years[i], vals[i - 1], vals[i], unit)]
+    small, large = min(others, key=size.get), max(others, key=size.get)
+    pool += [(f"The value {went} by only {size[small]} {_gap_unit(unit)} in {years[small]}, compared with {size[large]} in {years[large]}.",
+              f"True, but the value {went} in both years. A smaller change in the same direction does not contradict the report.", "size"),
+             (f"Over the whole period the value {went} from {vals[0]} to {vals[-1]} {unit}.",
+              "True, but the overall change agrees with the report; only a single year's reversal contradicts 'every year'.", "whole"),
+             (f"Over the whole period the value {against} from {vals[-1]} to {vals[0]} {unit}.",
+              f"This reads the table backward: the value was {vals[0]} in {years[0]} and {vals[-1]} in {years[-1]}.", "whole")]
     prompt = (f"{claim}\n\n" + rng.choice(["Which choice uses data from the table to identify the year that contradicts the report?",
                                            "Which finding from the table most directly contradicts the claim?"]))
-    return _qe_mc(rng, prompt, correct, ds,
+    return _qe_mc(rng, prompt, correct, must,
                   _qe_table(f"{metric} in {place} ({unit})", ["Year", metric], rows),
-                  "A claim about 'every year' is refuted by any single year that moves the other way.")
+                  "A claim about 'every year' is refuted by any single year that moves the other way. Check each choice "
+                  "against its two rows: some of them do not match the table.", pool=pool)
 
 
 @family(fill_in=False)

@@ -10,39 +10,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multi_step_math",
-    "subskill": "percent_change",
-    "prompt": "A coat with a list price of $45 is on sale for 25% off, and a 10% sales tax is applied to the sale price. What is the final cost, in dollars?",
+    "subskill": "unit_rate",
+    "prompt": "There are 63 red marbles and 147 blue marbles among the marbles in a jar. How many red marbles must be added so that the ratio of red marbles to blue marbles becomes 83:147?",
     "choices": [
       {
         "id": "A",
-        "text": "$33.75",
-        "rationale": "That is the sale price before tax."
-      },
-      {
-        "id": "B",
-        "text": "$37.12",
+        "text": "20",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "23",
+        "rationale": "Arithmetic slip; recompute the new count minus the old."
+      },
+      {
         "id": "C",
-        "text": "$30.38",
-        "rationale": "Tax is added, not subtracted."
+        "text": "13",
+        "rationale": "Keep blue marbles fixed and solve for the new red marbles count."
       },
       {
         "id": "D",
-        "text": "$36",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "83",
+        "rationale": "That is the new total of red marbles, not the number added."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Sale price: 45 × 3/4 = 135/4; with tax × 11/10: 297/8.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "The blue marbles stay at 147, so red marbles must become 83·(147/147) = 83; that is 83 − 63 = 20 more.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "percent",
-      "money",
-      "family:rp_tax_tip"
+      "ratio",
+      "family:rp_ratio"
     ],
-    "answer_verification": "val=297/8"
+    "answer_verification": "add=20"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0002",
@@ -56,44 +55,23 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "percent_change",
-    "prompt": "A jacket priced at $210 is marked down 50%, and a week later the sale price is reduced by an additional 10%. What is the final price, in dollars?",
+    "prompt": "After a 50% discount, an item costs $200. What was the original price, in dollars?",
     "answer": {
       "type": "numeric",
-      "value": 94.5,
+      "value": 400,
       "accepted": [
-        "94.50",
-        "189/2",
-        "94.5"
+        "400"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 126,
-          "note": "That is the total of the two percents applied to the original, not a price."
-        },
-        {
-          "value": 105,
-          "note": "That is the price after only the first markdown."
-        },
-        {
-          "value": 189,
-          "note": "Apply both discounts, in order."
-        },
-        {
-          "value": 84,
-          "note": "Successive discounts don't simply add; apply the second to the reduced price."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "First markdown: 210·(1 − 50/100) = 105. Second: 105·(1 − 10/100) = 94.5.",
-    "estimated_time_seconds": 95,
+    "explanation": "200 = original × (1 − 50/100), so original = 200/0.5 = 400.",
+    "estimated_time_seconds": 75,
     "tags": [
       "percent",
-      "successive",
       "grid-in",
-      "family:ty_rp_percent_of"
+      "family:rp_gridin"
     ],
-    "answer_verification": "final=189/2"
+    "answer_verification": "val=400"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0003",
@@ -106,39 +84,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multi_step_math",
-    "subskill": "percent_change",
-    "prompt": "A coat with a list price of $180 is on sale for 15% off, and a 5% sales tax is applied to the sale price. What is the final cost, in dollars?",
+    "subskill": "unit_rate",
+    "prompt": "There are 108 fiction books and 27 nonfiction books among the books in a library room. How many fiction books must be added so that the ratio of fiction books to nonfiction books becomes 118:27?",
     "choices": [
       {
         "id": "A",
-        "text": "$189",
-        "rationale": "Apply the discount first."
-      },
-      {
-        "id": "B",
-        "text": "$160.65",
+        "text": "10",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "118",
+        "rationale": "That is the new total of fiction books, not the number added."
+      },
+      {
         "id": "C",
-        "text": "$153",
-        "rationale": "That is the sale price before tax."
+        "text": "9",
+        "rationale": "Keep nonfiction books fixed and solve for the new fiction books count."
       },
       {
         "id": "D",
-        "text": "$162",
-        "rationale": "Apply the tax to the sale price; percents don't simply combine."
+        "text": "14",
+        "rationale": "Arithmetic slip; recompute the new count minus the old."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Sale price: 180 × 17/20 = 153; with tax × 21/20: 3213/20.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "The nonfiction books stay at 27, so fiction books must become 118·(27/27) = 118; that is 118 − 108 = 10 more.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "percent",
-      "money",
-      "family:rp_tax_tip"
+      "ratio",
+      "family:rp_ratio"
     ],
-    "answer_verification": "val=3213/20"
+    "answer_verification": "add=10"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0004",
@@ -151,38 +128,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multi_step_math",
-    "subskill": "unit_rate",
-    "prompt": "There are 35 cats and 15 dogs among the animals at a shelter. How many cats must be added so that the ratio of cats to dogs becomes 11:3?",
+    "subskill": "percent_change",
+    "prompt": "A coat with a list price of $200 is on sale for 15% off, and a 6% sales tax is applied to the sale price. What is the final cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "Correct."
+        "text": "$178.40",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "55",
-        "rationale": "That is the new total of cats, not the number added."
+        "text": "$180.20",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "11",
-        "rationale": "Scale the ratio to the actual count of dogs first."
+        "text": "$159.80",
+        "rationale": "Tax is added, not subtracted."
       },
       {
         "id": "D",
-        "text": "27",
-        "rationale": "Arithmetic slip; recompute the new count minus the old."
+        "text": "$170",
+        "rationale": "That is the sale price before tax."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The dogs stay at 15, so cats must become 11·(15/3) = 55; that is 55 − 35 = 20 more.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "B",
+    "explanation": "Sale price: 200 × 17/20 = 170; with tax × 53/50: 901/5.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "ratio",
-      "family:rp_ratio"
+      "percent",
+      "money",
+      "family:rp_tax_tip"
     ],
-    "answer_verification": "add=20"
+    "answer_verification": "val=901/5"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0005",
@@ -194,40 +172,40 @@
     "lesson_id": "psat-math-ratios-percentages-units-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "percent_change",
-    "prompt": "After a 75% decrease, a quantity is 100. What was the original value?",
+    "prompt": "A coat with a list price of $170 is on sale for 25% off, and an 8% sales tax is applied to the sale price. What is the final cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "175",
-        "rationale": "Divide by the factor; don't apply the opposite percent to the new value."
+        "text": "$183.60",
+        "rationale": "Apply the discount first."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "This applies the decrease to the new value instead of reversing it."
+        "text": "$141.10",
+        "rationale": "Apply the tax to the sale price; percents don't simply combine."
       },
       {
         "id": "C",
-        "text": "400",
+        "text": "$137.70",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "100",
-        "rationale": "This is the value after the change, not the original."
+        "text": "$127.50",
+        "rationale": "That is the sale price before tax."
       }
     ],
     "correct_choice": "C",
-    "explanation": "new = original × (1 − 75/100), so original = 100 ÷ (1 − 75/100) = 400.",
-    "estimated_time_seconds": 90,
+    "explanation": "Sale price: 170 × 3/4 = 255/2; with tax × 27/25: 1377/10.",
+    "estimated_time_seconds": 95,
     "tags": [
       "percent",
-      "reverse",
-      "family:rp_percent_change"
+      "money",
+      "family:rp_tax_tip"
     ],
-    "answer_verification": "val=400"
+    "answer_verification": "val=1377/10"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0006",
@@ -239,40 +217,39 @@
     "lesson_id": "psat-math-ratios-percentages-units-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "percent_change",
-    "prompt": "A jacket priced at $360 is marked down 25%, and a week later the sale price is reduced by an additional 20%. What is the final price, in dollars?",
+    "question_type": "multiple_choice",
+    "subskill": "unit_rate",
+    "prompt": "A machine fills 83 bottles per minute. At this rate, how many bottles does it fill in 9 hours and 30 minutes?",
     "choices": [
       {
         "id": "A",
-        "text": "$216",
+        "text": "47310",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "$288",
-        "rationale": "Apply both discounts, in order."
+        "text": "47340",
+        "rationale": "Multiply the rate by the whole number of minutes."
       },
       {
         "id": "C",
-        "text": "$270",
-        "rationale": "That is the price after only the first markdown."
+        "text": "3237",
+        "rationale": "Convert the time entirely to minutes before multiplying."
       },
       {
         "id": "D",
-        "text": "$198",
-        "rationale": "Successive discounts don't simply add; apply the second to the reduced price."
+        "text": "44820",
+        "rationale": "Include the extra 30 minutes."
       }
     ],
     "correct_choice": "A",
-    "explanation": "First markdown: 360·(1 − 25/100) = 270. Second: 270·(1 − 20/100) = 216.",
-    "estimated_time_seconds": 95,
+    "explanation": "9 h 30 min = 570 minutes; 83 × 570 = 47310 bottles.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "percent",
-      "successive",
-      "family:rp_percent_of"
+      "units",
+      "family:rp_units"
     ],
-    "answer_verification": "final=216"
+    "answer_verification": "val=47310"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0007",
@@ -286,38 +263,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "percent_change",
-    "prompt": "A coat is on sale for $270, which is 50% less than its original price. What was the original price, in dollars?",
+    "prompt": "A coat with a list price of $180 is on sale for 25% off, and a 10% sales tax is applied to the sale price. What is the final cost, in dollars?",
     "answer": {
       "type": "numeric",
-      "value": 540,
+      "value": 148.5,
       "accepted": [
-        "540"
+        "148.5",
+        "297/2"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 270,
-          "note": "This is the value after the change, not the original."
+          "value": 198,
+          "note": "Apply the discount first."
+        },
+        {
+          "value": 121.5,
+          "note": "Tax is added, not subtracted."
         },
         {
           "value": 135,
-          "note": "This applies the decrease to the new value instead of reversing it."
+          "note": "That is the sale price before tax."
         },
         {
-          "value": 405,
-          "note": "Divide by the factor; don't apply the opposite percent to the new value."
+          "value": 153,
+          "note": "Apply the tax to the sale price; percents don't simply combine."
         }
       ]
     },
-    "explanation": "new = original × (1 − 50/100), so original = 270 ÷ (1 − 50/100) = 540.",
-    "estimated_time_seconds": 90,
+    "explanation": "Sale price: 180 × 0.75 = 135; with tax × 1.1: 148.5.",
+    "estimated_time_seconds": 95,
     "tags": [
       "percent",
-      "reverse",
+      "money",
       "grid-in",
-      "family:ty_rp_percent_change"
+      "family:ty_rp_tax_tip"
     ],
-    "answer_verification": "val=540"
+    "answer_verification": "val=297/2"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0008",
@@ -330,39 +312,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multi_step_math",
-    "subskill": "percent_change",
-    "prompt": "A coat with a list price of $80 is on sale for 10% off, and an 8% sales tax is applied to the sale price. What is the final cost, in dollars?",
+    "subskill": "unit_rate",
+    "prompt": "A 24-ounce package of coffee costs $32.16 and a 40-ounce package costs $51.20. Per ounce, how many more dollars does the package with the higher unit price cost?",
     "choices": [
       {
         "id": "A",
-        "text": "$78.40",
-        "rationale": "Apply the tax to the sale price; percents don't simply combine."
+        "text": "$1.28",
+        "rationale": "That is one unit price, not the difference."
       },
       {
         "id": "B",
-        "text": "$72",
-        "rationale": "That is the sale price before tax."
+        "text": "$1.34",
+        "rationale": "That is one unit price, not the difference."
       },
       {
         "id": "C",
-        "text": "$86.40",
-        "rationale": "Apply the discount first."
+        "text": "$19.04",
+        "rationale": "Compare prices per ounce, not package prices."
       },
       {
         "id": "D",
-        "text": "$77.76",
+        "text": "$0.06",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Sale price: 80 × 9/10 = 72; with tax × 27/25: 1944/25.",
-    "estimated_time_seconds": 95,
+    "explanation": "Unit prices: $1.34 and $1.28; the difference is $0.06.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "percent",
-      "money",
-      "family:rp_tax_tip"
+      "ratio",
+      "unit-price",
+      "family:rp_best_deal"
     ],
-    "answer_verification": "val=1944/25"
+    "answer_verification": "diff=3/50"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0009",
@@ -374,40 +356,39 @@
     "lesson_id": "psat-math-ratios-percentages-units-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "percent_change",
-    "prompt": "A jacket priced at $210 is marked down 10%, and a week later the sale price is reduced by an additional 20%. What is the final price, in dollars?",
+    "question_type": "multiple_choice",
+    "subskill": "unit_rate",
+    "prompt": "A car travels at 86 miles per hour. How many feet does it travel in one second? (1 mile = 5,280 feet.) Round to the nearest tenth.",
     "choices": [
       {
         "id": "A",
-        "text": "$168",
-        "rationale": "Apply both discounts, in order."
-      },
-      {
-        "id": "B",
-        "text": "$147",
-        "rationale": "Successive discounts don't simply add; apply the second to the reduced price."
-      },
-      {
-        "id": "C",
-        "text": "$151.20",
+        "text": "126.1",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0.02",
+        "rationale": "Convert miles to feet as well."
+      },
+      {
+        "id": "C",
+        "text": "58.6",
+        "rationale": "Multiply by feet per mile and divide by seconds per hour."
+      },
+      {
         "id": "D",
-        "text": "$189",
-        "rationale": "That is the price after only the first markdown."
+        "text": "7568",
+        "rationale": "Divide by 3600 seconds per hour, not 60."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "First markdown: 210·(1 − 10/100) = 189. Second: 189·(1 − 20/100) = 151.2.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "86 mi/h × 5280 ft/mi ÷ 3600 s/h = 126.1 ft/s.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "percent",
-      "successive",
-      "family:rp_percent_of"
+      "units",
+      "family:rp_units"
     ],
-    "answer_verification": "final=756/5"
+    "answer_verification": "val=126.1"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0010",
@@ -421,39 +402,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "percent_change",
-    "prompt": "A jacket priced at $210 is marked down 25%, and a week later the sale price is reduced by an additional 50%. What is the final price, in dollars?",
+    "prompt": "A coat with a list price of $85 is on sale for 30% off, and a 10% sales tax is applied to the sale price. What is the final cost, in dollars?",
     "answer": {
       "type": "numeric",
-      "value": 78.75,
+      "value": 65.45,
       "accepted": [
-        "78.75",
-        "315/4"
+        "65.45"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 157.5,
-          "note": "That is the price after only the first markdown."
+          "value": 59.5,
+          "note": "That is the sale price before tax."
         },
         {
-          "value": 52.5,
-          "note": "Successive discounts don't simply add; apply the second to the reduced price."
+          "value": 53.55,
+          "note": "Tax is added, not subtracted."
         },
         {
-          "value": 105,
-          "note": "Apply both discounts, in order."
+          "value": 68,
+          "note": "Apply the tax to the sale price; percents don't simply combine."
+        },
+        {
+          "value": 93.5,
+          "note": "Apply the discount first."
         }
       ]
     },
-    "explanation": "First markdown: 210·(1 − 25/100) = 157.5. Second: 157.5·(1 − 50/100) = 78.75.",
+    "explanation": "Sale price: 85 × 0.7 = 59.5; with tax × 1.1: 65.45.",
     "estimated_time_seconds": 95,
     "tags": [
       "percent",
-      "successive",
+      "money",
       "grid-in",
-      "family:ty_rp_percent_of"
+      "family:ty_rp_tax_tip"
     ],
-    "answer_verification": "final=315/4"
+    "answer_verification": "val=1309/20"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0011",
@@ -467,38 +451,38 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "percent_change",
-    "prompt": "A coat with a list price of $195 is on sale for 20% off, and an 8% sales tax is applied to the sale price. What is the final cost, in dollars?",
+    "prompt": "A coat with a list price of $95 is on sale for 10% off, and an 8% sales tax is applied to the sale price. What is the final cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "$168.48",
+        "text": "$92.34",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "$171.60",
-        "rationale": "Apply the tax to the sale price; percents don't simply combine."
-      },
-      {
-        "id": "C",
-        "text": "$156",
+        "text": "$85.50",
         "rationale": "That is the sale price before tax."
       },
       {
+        "id": "C",
+        "text": "$93.10",
+        "rationale": "Apply the tax to the sale price; percents don't simply combine."
+      },
+      {
         "id": "D",
-        "text": "$210.60",
+        "text": "$102.60",
         "rationale": "Apply the discount first."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Sale price: 195 × 4/5 = 156; with tax × 27/25: 4212/25.",
+    "explanation": "Sale price: 95 × 9/10 = 171/2; with tax × 27/25: 4617/50.",
     "estimated_time_seconds": 95,
     "tags": [
       "percent",
       "money",
       "family:rp_tax_tip"
     ],
-    "answer_verification": "val=4212/25"
+    "answer_verification": "val=4617/50"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0012",
@@ -510,40 +494,40 @@
     "lesson_id": "psat-math-ratios-percentages-units-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "percent_change",
-    "prompt": "After a 10% decrease, a quantity is 450. What was the original value?",
+    "question_type": "multi_step_math",
+    "subskill": "unit_rate",
+    "prompt": "A 6-liter package of juice costs $7.98 and a 2-liter package costs $2.42. Per liter, how many more dollars does the package with the higher unit price cost?",
     "choices": [
       {
         "id": "A",
-        "text": "495",
-        "rationale": "Divide by the factor; don't apply the opposite percent to the new value."
+        "text": "$1.33",
+        "rationale": "That is one unit price, not the difference."
       },
       {
         "id": "B",
-        "text": "500",
-        "rationale": "Correct."
+        "text": "$5.56",
+        "rationale": "Compare prices per liter, not package prices."
       },
       {
         "id": "C",
-        "text": "405",
-        "rationale": "This applies the decrease to the new value instead of reversing it."
+        "text": "$0.12",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "450",
-        "rationale": "This is the value after the change, not the original."
+        "text": "$1.21",
+        "rationale": "That is one unit price, not the difference."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "new = original × (1 − 10/100), so original = 450 ÷ (1 − 10/100) = 500.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Unit prices: $1.33 and $1.21; the difference is $0.12.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "percent",
-      "reverse",
-      "family:rp_percent_change"
+      "ratio",
+      "unit-price",
+      "family:rp_best_deal"
     ],
-    "answer_verification": "val=500"
+    "answer_verification": "diff=3/25"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0013",
@@ -555,39 +539,40 @@
     "lesson_id": "psat-math-ratios-percentages-units-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "unit_rate",
-    "prompt": "A car travels at 67 miles per hour. How many feet does it travel in one second? (1 mile = 5,280 feet.) Round to the nearest tenth.",
+    "question_type": "multi_step_math",
+    "subskill": "percent_change",
+    "prompt": "A coat with a list price of $20 is on sale for 10% off, and a 6% sales tax is applied to the sale price. What is the final cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "45.7",
-        "rationale": "Multiply by feet per mile and divide by seconds per hour."
+        "text": "$21.20",
+        "rationale": "Apply the discount first."
       },
       {
         "id": "B",
-        "text": "0.02",
-        "rationale": "Convert miles to feet as well."
+        "text": "$18",
+        "rationale": "That is the sale price before tax."
       },
       {
         "id": "C",
-        "text": "98.3",
-        "rationale": "Correct."
+        "text": "$19.20",
+        "rationale": "Apply the tax to the sale price; percents don't simply combine."
       },
       {
         "id": "D",
-        "text": "5896",
-        "rationale": "Divide by 3600 seconds per hour, not 60."
+        "text": "$19.08",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "67 mi/h × 5280 ft/mi ÷ 3600 s/h = 98.3 ft/s.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Sale price: 20 × 9/10 = 18; with tax × 53/50: 477/25.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "units",
-      "family:rp_units"
+      "percent",
+      "money",
+      "family:rp_tax_tip"
     ],
-    "answer_verification": "val=98.3"
+    "answer_verification": "val=477/25"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0014",
@@ -601,37 +586,38 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "unit_rate",
-    "prompt": "There are 12 fiction books and 16 nonfiction books among the books in a library room. How many fiction books must be added so that the ratio of fiction books to nonfiction books becomes 5:2?",
+    "prompt": "A 3-pound package of rice costs $5.13 and a 15-pound package costs $28.35. Per pound, how many more dollars does the package with the higher unit price cost?",
     "choices": [
       {
         "id": "A",
-        "text": "40",
-        "rationale": "That is the new total of fiction books, not the number added."
-      },
-      {
-        "id": "B",
-        "text": "28",
+        "text": "$0.18",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "$23.22",
+        "rationale": "Compare prices per pound, not package prices."
+      },
+      {
         "id": "C",
-        "text": "5",
-        "rationale": "Scale the ratio to the actual count of nonfiction books first."
+        "text": "$1.71",
+        "rationale": "That is one unit price, not the difference."
       },
       {
         "id": "D",
-        "text": "31",
-        "rationale": "Arithmetic slip; recompute the new count minus the old."
+        "text": "$1.89",
+        "rationale": "That is one unit price, not the difference."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The nonfiction books stay at 16, so fiction books must become 5·(16/2) = 40; that is 40 − 12 = 28 more.",
+    "correct_choice": "A",
+    "explanation": "Unit prices: $1.71 and $1.89; the difference is $0.18.",
     "estimated_time_seconds": 100,
     "tags": [
       "ratio",
-      "family:rp_ratio"
+      "unit-price",
+      "family:rp_best_deal"
     ],
-    "answer_verification": "add=28"
+    "answer_verification": "diff=9/50"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0015",
@@ -644,38 +630,24 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "unit_rate",
-    "prompt": "There are 75 red marbles and 105 blue marbles among the marbles in a jar. How many red marbles must be added so that the ratio of red marbles to blue marbles becomes 37:35?",
+    "subskill": "percent_change",
+    "prompt": "After a 60% discount, an item costs $168. What was the original price, in dollars?",
     "answer": {
       "type": "numeric",
-      "value": 36,
+      "value": 420,
       "accepted": [
-        "36"
+        "420"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 29,
-          "note": "Keep blue marbles fixed and solve for the new red marbles count."
-        },
-        {
-          "value": 37,
-          "note": "Scale the ratio to the actual count of blue marbles first."
-        },
-        {
-          "value": 111,
-          "note": "That is the new total of red marbles, not the number added."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "The blue marbles stay at 105, so red marbles must become 37·(105/35) = 111; that is 111 − 75 = 36 more.",
-    "estimated_time_seconds": 100,
+    "explanation": "168 = original × (1 − 60/100), so original = 168/0.4 = 420.",
+    "estimated_time_seconds": 75,
     "tags": [
-      "ratio",
+      "percent",
       "grid-in",
-      "family:ty_rp_ratio"
+      "family:rp_gridin"
     ],
-    "answer_verification": "add=36"
+    "answer_verification": "val=420"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0016",
@@ -689,38 +661,38 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "unit_rate",
-    "prompt": "A 10-ounce package of trail mix costs $7.90 and a 16-ounce package costs $12.16. Per ounce, how many more dollars does the package with the higher unit price cost?",
+    "prompt": "A 32-ounce package of trail mix costs $26.88 and a 16-ounce package costs $12.48. Per ounce, how many more dollars does the package with the higher unit price cost?",
     "choices": [
       {
         "id": "A",
-        "text": "$0.03",
-        "rationale": "Correct."
+        "text": "$14.40",
+        "rationale": "Compare prices per ounce, not package prices."
       },
       {
         "id": "B",
-        "text": "$0.79",
+        "text": "$0.84",
         "rationale": "That is one unit price, not the difference."
       },
       {
         "id": "C",
-        "text": "$0.76",
+        "text": "$0.78",
         "rationale": "That is one unit price, not the difference."
       },
       {
         "id": "D",
-        "text": "$4.26",
-        "rationale": "Compare prices per ounce, not package prices."
+        "text": "$0.06",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Unit prices: $0.79 and $0.76; the difference is $0.03.",
+    "correct_choice": "D",
+    "explanation": "Unit prices: $0.84 and $0.78; the difference is $0.06.",
     "estimated_time_seconds": 100,
     "tags": [
       "ratio",
       "unit-price",
       "family:rp_best_deal"
     ],
-    "answer_verification": "diff=3/100"
+    "answer_verification": "diff=3/50"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0017",
@@ -732,40 +704,40 @@
     "lesson_id": "psat-math-ratios-percentages-units-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "percent_change",
-    "prompt": "After a 20% decrease, a quantity is 288. What was the original value?",
+    "prompt": "A coat with a list price of $50 is on sale for 40% off, and a 6% sales tax is applied to the sale price. What is the final cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "345",
-        "rationale": "Divide by the factor; don't apply the opposite percent to the new value."
+        "text": "$30",
+        "rationale": "That is the sale price before tax."
       },
       {
         "id": "B",
-        "text": "360",
+        "text": "$31.80",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "288",
-        "rationale": "This is the value after the change, not the original."
+        "text": "$53",
+        "rationale": "Apply the discount first."
       },
       {
         "id": "D",
-        "text": "231",
-        "rationale": "This applies the decrease to the new value instead of reversing it."
+        "text": "$33",
+        "rationale": "Apply the tax to the sale price; percents don't simply combine."
       }
     ],
     "correct_choice": "B",
-    "explanation": "new = original × (1 − 20/100), so original = 288 ÷ (1 − 20/100) = 360.",
-    "estimated_time_seconds": 90,
+    "explanation": "Sale price: 50 × 3/5 = 30; with tax × 53/50: 159/5.",
+    "estimated_time_seconds": 95,
     "tags": [
       "percent",
-      "reverse",
-      "family:rp_percent_change"
+      "money",
+      "family:rp_tax_tip"
     ],
-    "answer_verification": "val=360"
+    "answer_verification": "val=159/5"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-hard-b0018",
@@ -778,42 +750,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "percent_change",
-    "prompt": "A coat with a list price of $65 is on sale for 10% off, and a 6% sales tax is applied to the sale price. What is the final cost, in dollars?",
+    "subskill": "unit_rate",
+    "prompt": "An 18-ounce package of cereal costs $6.48 and a 24-ounce package costs $12.96. Per ounce, how many more dollars does the package with the higher unit price cost?",
     "answer": {
       "type": "numeric",
-      "value": 62.01,
+      "value": 0.18,
       "accepted": [
-        "62.01"
+        "0.18",
+        "9/50"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 54.99,
-          "note": "Tax is added, not subtracted."
+          "value": 6.48,
+          "note": "Compare prices per ounce, not package prices."
         },
         {
-          "value": 58.5,
-          "note": "That is the sale price before tax."
+          "value": 0.36,
+          "note": "That is one unit price, not the difference."
         },
         {
-          "value": 62.4,
-          "note": "Apply the tax to the sale price; percents don't simply combine."
-        },
-        {
-          "value": 68.9,
-          "note": "Apply the discount first."
+          "value": 0.54,
+          "note": "That is one unit price, not the difference."
         }
       ]
     },
-    "explanation": "Sale price: 65 × 0.9 = 58.5; with tax × 1.06: 62.01.",
-    "estimated_time_seconds": 95,
+    "explanation": "Unit prices: $0.36 and $0.54; the difference is $0.18.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "percent",
-      "money",
+      "ratio",
+      "unit-price",
       "grid-in",
-      "family:ty_rp_tax_tip"
+      "family:ty_rp_best_deal"
     ],
-    "answer_verification": "val=6201/100"
+    "answer_verification": "diff=9/50"
   }
 ]

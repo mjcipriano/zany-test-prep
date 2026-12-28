@@ -29,7 +29,19 @@ docs/release.md). If a check fails, nothing is published. Never push tags by han
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.20.0)
+## Latest state (v3.20.1)
+
+Branch `fix/table-questions`, 28 December 2026. One fault, found while old branches were being
+looked through. The SAT and PSAT questions that ask which fact in a table goes against a claim
+(`qe_undermine`, `qe_contradict_year`) could all be answered without the table: in 559 of 559 the
+right answer was the only option that moved against the claim. Now at least one wrong option does so
+too and misreads the table, and columnists claim falls as well as rises.
+`tools/tests/test_table_claims.py` reads every option back against the table. The best simple rule
+for guessing scores about 0.4 (chance 0.25, before 1.00). The rebuild also drew other SAT and PSAT
+questions of the same families again, since they share one random sequence. All old branches are
+deleted; `master` and `ci-screenshots` remain.
+
+## Earlier: v3.20.0
 
 Branch `integrate/v3.20`, 27 December 2026. A review of the work of December, then everything it
 proposed, by many helpers at once, each on a branch of its own.
