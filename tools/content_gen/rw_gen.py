@@ -3160,7 +3160,7 @@ def punct_dash_paren(rng, difficulty):
     rather than wrong ("The oldest trees, two oaks, an elm, and a beech, predate the
     village"). See docs/fact-checks/v320-grammar.md."""
     head, inner, pred = rng.choice(_DASH_PAREN)
-    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [" —"] * 8 + [")"] * 17, rng.choice(["open", "close"]))
+    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [" —"] * 7 + [")"] * 18, rng.choice(["open", "close"]))
     if difficulty == "hard":
         text = text + " " + rng.choice(["The story is well known locally.", "Few people remember the details.",
                                         "A short article explains why."])
