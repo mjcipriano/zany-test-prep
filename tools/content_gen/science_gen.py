@@ -48,6 +48,7 @@ SUBSKILLS = {
     "experimental_design": [
         "identify_variables", "control_purpose", "experiment_comparison",
         "design_change", "hypothesis_support", "predict_result",
+        "engineering_design",             # asked in the passage sets only (act_science_sets3.py)
     ],
     "conflicting_viewpoints": [
         "scientist_claim", "common_ground", "supporting_evidence",
