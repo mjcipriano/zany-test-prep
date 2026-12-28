@@ -34,7 +34,7 @@ def federal_budget(rng, d):
         dis.append(dis[-1] + (rng.randrange(160, 340, 20) if surge else rng.randrange(-40, 80, 20)))
         inte.append(inte[-1] + rng.randrange(20, 140, 20))
     total = [a + b + c for a, b, c in zip(man, dis, inte)]
-    stim = table("National spending ($ billions, invented figures)", ["Kind", *years],
+    stim = table("National spending ($ billions, invented figures)", ["Kind", *(y.replace("Year", "Yr") for y in years)],     # a phone is narrow
                  [[name, *(f"{v:,}" for v in row)] for name, row in (("Mandatory", man), ("Discretionary", dis), ("Interest", inte))])
     if d == "easy":
         i = rng.randrange(3)

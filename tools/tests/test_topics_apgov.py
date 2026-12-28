@@ -128,7 +128,7 @@ def solve(i):
     p = i.p
     if i.caption.startswith("National spending"):
         year = re.findall(r"Year \d+", p)
-        c = {h: {k: number(r[j]) for k, r in i.rows.items()} for j, h in enumerate(i.heads[1:])}
+        c = {h.replace("Yr", "Year"): {k: number(r[j]) for k, r in i.rows.items()} for j, h in enumerate(i.heads[1:])}
         if "must fund again every year" in p:
             return f"${c[year[0]]['Discretionary']:,.0f} billion"
         if "as a share of all" in p:
