@@ -89,3 +89,22 @@ The New People on Quarry Road and The Weigh-Off are invented. Read to Me is an i
 | | the two classrooms | invented | |
 | The Weigh-Off | thirty pounds a day in August; shade against splitting; weight from tables of inches | confirmed | search (University of Minnesota Extension, NC State) |
 | Quarry Road | bark side up sheds rain | the usual advice for wood in the open | search (Purdue Extension, Bangor Daily News) |
+
+## The English essays of v3.21
+
+One Knowledge of Language question in each of the first ten essays was on a confused word or an idiom. ACT counts confused
+words under Conventions, and the enhanced test has dropped "usage items testing idiomatic language" (Design Framework for the
+ACT Enhancements, R2519, February 2026, section 1.5.1.2.4, read in the shared copy `act-framework`). Each of the ten is now a
+question on a precise word (tharp 5, sequoyah 7, leaves 8, quilts 7), tone (bakery 8, lawn 8, fresnel 7) or style (telescope 9,
+repair 9, choir 8). For the same reason the ACT no longer deals the families `ui_preposition`, `ui_prep_passage` and
+`ui_compare_prep` (`exam_plans.ACT_DROPPED`), and the lesson on usage no longer teaches prepositions.
+
+| New essay (`act_essays2.py`) | Claims | Result | Source |
+|---|---|---|---|
+| Down to the Water | monsoon and dry streams; built from about the 7th century; dug to the groundwater, lined with stone, stairs; about 3,500 steps, thirteen stories, three sides, oldest parts from the 8th century; air 5 to 6 °C (9 to 11 °F) cooler; shrines, dancers, gatherings, travelers; British officials and pipes; some restored | confirmed | W: Stepwell, Chand Baori |
+| Lunch by Train | 1890, Mahadeo Havaji Bachche, about a hundred men; newcomers with different tastes; bicycles, trains, relays, sorting, empty boxes in the afternoon; the marks; 4,500 to 5,000 men and 175,000 to 200,000 boxes; the famous error rate began as an estimate in 1998 | confirmed | W: Dabbawala |
+| Let Them Build It | Carl Theodor Sørensen, 1931; the first at Emdrup, Copenhagen, 1943; loose parts, playworkers | confirmed | W: Adventure playground |
+| Keep the Bench, First Gear, The Page Turner | | invented | |
+
+ACT's own lists of what each skill's questions ask (the sections page) are in `content/coverage/act-english-reading.json`, with
+the questions that ask each.

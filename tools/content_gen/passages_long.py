@@ -69,6 +69,69 @@ KINDS = {
     "persuasion": ("text_structure_purpose", "authors_purpose", "persuasion"),
 }
 
+# One more lesson screen per reading skill, for the forms that ACT asks and the SAT suite does not.
+SCREENS = {
+    "main_idea": {
+        "title": "One paragraph, one process, one sentence",
+        "body": ("The ACT also asks for the main point of a single paragraph, for a summary of a process, and for a "
+                 "paraphrase of a sentence. For a paragraph, find the statement that covers every sentence in it. For "
+                 "a process, keep the steps in order and drop the examples. For a paraphrase, put each half of the "
+                 "sentence in plain words and check that nothing has been added."),
+        "key_points": ["Paragraph: what do all its sentences add up to?",
+                       "Process: the right steps in the right order.",
+                       "Paraphrase: the same claim, no stronger and no weaker."],
+    },
+    "inferences": {
+        "title": "Comparisons and sweeping statements",
+        "body": ("Some questions ask how two people or things in the passage differ. Find the lines about each and "
+                 "compare the same thing in both: hope with hope, cost with cost. Others ask what a writer or a "
+                 "character assumes about a whole group. Look for words such as 'everyone', 'no one' and 'always', and "
+                 "ask what the evidence is. A rule about everyone that rests on a few cases is a sweeping statement."),
+        "key_points": ["Compare one feature at a time.",
+                       "'Everyone knows' is not evidence.",
+                       "One exception is enough to upset an 'always'."],
+    },
+    "command_of_evidence": {
+        "title": "Arguments, order, and tables",
+        "body": ("In an argument, tell the claim from the evidence, and the writer's view from an objection that the "
+                 "writer answers. A fact can be checked; an opinion cannot; a reasoned judgment is an opinion with "
+                 "reasons. To strengthen or weaken a claim, find what it rests on first. When events are out of order, "
+                 "look for 'had' and for dates. When a passage has a table, read its title and headings, then ask "
+                 "which sentence of the passage the numbers support."),
+        "key_points": ["Claim, objection, answer: know whose view a sentence gives.",
+                       "Fact: could it be checked?",
+                       "Table: title, headings, then the row you need."],
+    },
+    "words_in_context": {
+        "title": "Feeling and figures of speech",
+        "body": ("Words carry feeling as well as meaning. 'Thrifty' is praise and 'stingy' is not, though both people "
+                 "save money. To judge a word's connotation, ask whether the person it is used about would be pleased. "
+                 "A phrase is figurative when it could not be true word for word: a church cannot lie, and bacteria do "
+                 "not listen. Ask what real thing the phrase stands for."),
+        "key_points": ["Connotation: praise, blame, or neither?",
+                       "Figurative: could it be true word for word?"],
+    },
+    "text_structure_purpose": {
+        "title": "Who is telling this?",
+        "body": ("In a story, ask who tells it and whose thoughts you are given. 'I' is a character; 'he' and 'she' with "
+                 "one person's thoughts is a narrator close to that person. The view can shift: from one character to "
+                 "another, from a group to one member, from a child to the adult who remembers. In an argument, ask how "
+                 "the writer tries to win you over: by a shared experience, by granting a point, by one vivid person."),
+        "key_points": ["Whose thoughts can you read? That is the point of view.",
+                       "A shift often comes at the start of a paragraph.",
+                       "Name what the writer does, not only what is said."],
+    },
+    "cross_text_connections": {
+        "title": "How two passages are built",
+        "body": ("With paired passages, the ACT also asks how they are put together. Say in two or three words what each "
+                 "paragraph does: example, reason, objection, answer. Then compare the two lists. A question may name a "
+                 "detail in each passage and ask what the two have in common. Ask what job each does for its author; "
+                 "the job can be the same even when the authors disagree."),
+        "key_points": ["List what each paragraph does, then compare.",
+                       "Same job, different conclusion: that is common."],
+    },
+}
+
 SET_TAG_PREFIX = "passage-set:"
 QUESTIONS_PER_SET = 9
 EST_SECONDS = 75  # ~40 min for 36 items, reading time included

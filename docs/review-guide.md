@@ -77,5 +77,6 @@ it was read, and for each the pieces that test it (shell patterns of unit ids):
      "topics": [{"code": "7.9", "title": "Phylogeny", "units": ["family:ap_data_bio.bd_clado*", "set:apbio-outgroup-*"]},
                 {"code": "4.1", "title": "…", "not_tested": "free response only", "units": []}]}
 
-List a piece only where its questions really are about the topic. New questions for a topic go in
+List a piece only where its questions really are about the topic. Where only some questions of a set are,
+number them in the order `sheet` prints them: `"set:essay-bakery#3,10"`. New questions for a topic go in
 `tools/content_gen/topics_<name>.py`; that package's `topics.py` explains the format.

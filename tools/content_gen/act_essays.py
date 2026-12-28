@@ -19,14 +19,19 @@ Options are in authored order, NO CHANGE first where the question has it, and ar
 shuffled: within each essay the right answer falls on A, B, C and D about equally often,
 and NO CHANGE is right for two of the eight or so questions that offer it.
 
-Facts in the informative essays (Marie Tharp, Sequoyah, autumn leaf color, the quilts of
-Gee's Bend, the Fresnel lens) were written from general knowledge and kept to
-well-established ones.
+The enhanced test has no questions on idiom alone ("opposed to" or "opposed against"), so the
+essays have none: ACT, "Design Framework for the ACT Enhancements" (R2519, February 2026),
+1.5.1.2.4. Knowledge of Language is concision, precise words, tone and style; commonly
+confused words count as Conventions.
+
+The facts of the informative essays were checked against sources: docs/fact-checks.md and
+docs/fact-checks/v321-act-texts.md.
 """
 from __future__ import annotations
 
 import re
 
+from .act_essays2 import ESSAYS2
 from .util import mc
 
 SET_TAG_PREFIX = "passage-set:"
@@ -47,12 +52,14 @@ SKILLS = {
     "transitions": ("production", "logical_transitions"),
     "rhetorical_synthesis": ("production", "synthesize_notes"),
     "concision": ("language", "eliminate_redundancy"),
-    "usage_idioms": ("language", "confused_words"),
+    "usage_idioms": ("conventions", "confused_words"),   # ACT counts confused words under Usage
 }
 
 SUBSKILL_BY_KIND = {"apostrophe": "apostrophes", "comma": "commas", "fragment": "fragments",
                     "comma-splice": "run_ons", "idiom": "idiomatic_prepositions", "comparative": "comparatives",
-                    "relative-pronoun": "pronouns", "misplaced-modifier": "modifiers"}
+                    "relative-pronoun": "pronouns", "misplaced-modifier": "modifiers", "who-whom": "pronouns",
+                    "unneeded-mark": "commas", "nonrestrictive": "commas", "verb-form": "verb_tense",
+                    "precise": "precise_words", "tone": "tone_style", "style": "tone_style"}
 
 # question: (n, skill, kind, stem or None, [options], index of the right one, [notes], explanation)
 ESSAYS = [
@@ -73,7 +80,7 @@ ESSAYS = [
             "By August, Mr. Osei had stopped checking my work. One morning a delivery driver told Mr. Osei and "
             "[7: I] that the rolls were the best on his route. Mr. Osei nodded toward me. \"Hers,\" he said. It was "
             "the longest compliment I ever received from him.",
-            "I still wake earlier [8: then] most people, though no one requires it now. The world at four in the "
+            "[8: I retain the habit of commencing my day in advance of the general population], though no one requires it now. The world at four in the "
             "morning is quiet and unfinished, [9: and I like being there while it rises].",
         ],
         "questions": [
@@ -130,13 +137,19 @@ ESSAYS = [
               "Correct. The driver told me: an object form is needed.",
               "'Mine' shows possession and cannot be the object of 'told'."],
              "Take away 'Mr. Osei and': 'a driver told me' is right, so 'Mr. Osei and me' is right."),
-            (8, "usage_idioms", "confused-words", None,
-             [NC, "then do", "as", "than"], 3,
-             ["'Then' is about time; a comparison takes 'than'.",
-              "'Then' is still the wrong word, and 'do' does not mend it.",
-              "'Earlier as' is not English; 'as' needs 'as early as'.",
-              "Correct. 'Earlier than' makes the comparison."],
-             "'Than' compares; 'then' tells when."),
+            (8, "concision", "tone", "Which choice for the portion marked [8] best keeps the plain, conversational tone of the "
+             "essay? (Choose NO CHANGE if it is best as written.)",
+             [NC,
+              "My mornings, as ever, precede those of the majority",
+              "I'm up way before everybody, trust me",
+              "I still wake earlier than most people"], 3,
+             ["'Commencing my day in advance of the general population' is the language of a report, not of "
+              "this narrator.",
+              "'Precede those of the majority' is stiff; the narrator speaks simply everywhere else.",
+              "'Way before everybody, trust me' is chattier than anything else in the essay.",
+              "Correct. It is as plain as 'I had to feel it several hundred times.'"],
+             "The narrator uses short, everyday words, neither formal nor slangy; the new sentence should "
+             "sound like the others."),
             (9, "rhetorical_synthesis", "conclusion",
              "Which choice best concludes the essay with an image that recalls the narrator's work at the bakery? "
              "(Choose NO CHANGE if the portion marked [9] is best as written.)",
@@ -172,8 +185,7 @@ ESSAYS = [
             "showed a deep notch running down the center of the Mid-Atlantic [3: Ridge, the long mountain chain] "
             "beneath the ocean. The notches lined up. [4] Tharp concluded that a valley ran the length of the ridge, "
             "a rift where the seafloor was pulling apart.",
-            "Her colleague Bruce Heezen at first dismissed the idea. A rift implied that continents move, a theory "
-            "that most American geologists of the time were opposed [5: against]. [6: For instance,] Tharp checked "
+            "Her colleague Bruce Heezen at first dismissed the idea. A rift implied that continents move, a theory that most American geologists of the time [5: disproved]. [6: For instance,] Tharp checked "
             "her work and reached the same result. Later, another researcher in the same laboratory mapped "
             "the locations of undersea earthquakes. They fell along the very valley Tharp had drawn.",
             "In 1957 Tharp and Heezen published their first map of the North Atlantic floor. Painted by the "
@@ -219,13 +231,15 @@ ESSAYS = [
               "The first paragraph does not mention notches.",
               "It adds to the description of the profiles; it does not contradict it."],
              "The next sentence, 'Tharp concluded that a valley ran the length of the ridge', depends on this one."),
-            (5, "usage_idioms", "idiom", None,
-             [NC, "with", "from", "to"], 3,
-             ["'Opposed against' is not idiomatic English.",
-              "'Opposed with' is not idiomatic English.",
-              "'Opposed from' is not idiomatic English.",
-              "Correct. The idiom is 'opposed to'."],
-             "English says 'opposed to' a theory."),
+            (5, "concision", "precise", "Which word is the most precise choice for the portion marked [5]? (Choose NO CHANGE if it is "
+             "best as written.)",
+             [NC, "disobeyed", "discontinued", "rejected"], 3,
+             ["To disprove a theory is to show that it is false. They did not do that; the essay ends by "
+              "saying that the rift is real.",
+              "People disobey orders or rules, not theories.",
+              "To discontinue something is to stop doing or making it.",
+              "Correct. To reject a theory is to refuse to accept it, which is what most geologists did."],
+             "Four words that all say 'no' in some way; only one says 'would not accept.'"),
             (6, "transitions", "transition", None,
              [NC, "Nevertheless,", "As a result,", "Similarly,"], 1,
              ["Checking her work is not an example of geologists rejecting a theory.",
@@ -291,7 +305,7 @@ ESSAYS = [
             "seed heads in the fall.",
             "The native plot needs far less from me than the lawn did. Because these plants evolved here, they "
             "[7: survives] on rainfall once their roots are established. I do not fertilize them, and I cut them "
-            "back only once a year. The change has had a visible [8: affect] on my water bill.",
+            "back only once a year. [8: The resultant diminution of my expenditure on water is considerable.]",
             "(1) I am not asking anyone to give up grass entirely. (2) But most yards have a corner that no one "
             "uses. (3) Children, after all, need somewhere to play, and a lawn is good for that. (4) Planting that corner with "
             "natives costs little, saves work, and gives the neighborhood's wildlife a place to live.",
@@ -350,13 +364,19 @@ ESSAYS = [
               "'Has survived' is singular; the subject 'they' is plural.",
               "Correct. The plural 'they' takes 'survive'."],
              "The subject is 'they', so the verb is plural: they survive."),
-            (8, "usage_idioms", "confused-words", None,
-             [NC, "affecting", "effect", "effected"], 2,
-             ["'Affect' is usually a verb; after 'a visible' the sentence needs a noun.",
-              "'Affecting' is not a noun that can follow 'a visible' here.",
-              "Correct. 'Effect' is the noun: the change has had an effect.",
-              "'Effected' is a verb form and cannot follow 'a visible'."],
-             "'Effect' is the noun and 'affect' the verb: a change affects the bill; it has an effect on it."),
+            (8, "concision", "tone", "Which choice for the portion marked [8] best keeps the plain, friendly tone of the essay? "
+             "(Choose NO CHANGE if it is best as written.)",
+             [NC,
+              "My water bill has, no joke, totally tanked.",
+              "My water bill has dropped, too.",
+              "One observes, with some gratification, a smaller bill for water."], 2,
+             ["'Resultant diminution of my expenditure' belongs in an accountant's report.",
+              "'No joke, totally tanked' is slang, and the writer uses none anywhere else.",
+              "Correct. It is short and direct, like 'I do not fertilize them.'",
+              "'One observes, with some gratification' is far more formal than a writer who says 'I' and "
+              "'my yard.'"],
+             "Read the sentence before it aloud, then each choice; the right one sounds like the same "
+             "person talking."),
             (9, "rhetorical_synthesis", "placement",
              "For the sake of logic and cohesion, Sentence 3 of the last paragraph should be placed:",
              ["where it is now.", "before Sentence 1.", "after Sentence 1.", "after Sentence 4."], 2,
@@ -395,7 +415,7 @@ ESSAYS = [
             "system to Cherokee leaders. He asked them to say words aloud, and he wrote the words down. Then his "
             "young daughter, Ayoka, who had been out of hearing, was called in and read them back.",
             "The syllabary spread with remarkable speed. Because each character stood for a sound that Cherokee "
-            "speakers already knew, the system could be learned far [7: more quicker] than English spelling. "
+            "speakers already knew, the system could be [7: accomplished] far more quickly than English spelling. "
             "[8: By 1825, most Cherokees could read and write their own language.] In 1828 the Cherokee Phoenix, a newspaper printed in both Cherokee and English, began "
             "publication.",
             "Writing systems usually [9: develop] over centuries, shaped by many hands. Sequoyah's is one of the "
@@ -451,13 +471,15 @@ ESSAYS = [
               "Correct. The sentence before says the work was not admired, and the sentence after says how; the addition would come between them.",
               "The first sentence of the essay calls him a silversmith."],
              "'It was not admired' is followed at once by its illustration; nothing should come between them."),
-            (7, "usage_idioms", "comparative", None,
-             [NC, "quickest", "more quickly", "most quick"], 2,
-             ["'More' and the ending '-er' both mark the comparison; only one is needed, and the adverb is 'quickly'.",
-              "'Quickest' compares three or more, and 'than' calls for a comparison of two.",
-              "Correct. 'More quickly than' compares two things with an adverb.",
-              "'Most' compares three or more, and 'quick' is an adjective where an adverb is needed."],
-             "Before 'than', use the comparative; to describe how a person learns, use the adverb: more quickly than."),
+            (7, "concision", "precise", "Which word is the most precise choice for the portion marked [7]? (Choose NO CHANGE if it is "
+             "best as written.)",
+             [NC, "discovered", "learned", "instructed"], 2,
+             ["To accomplish something is to finish it, as one finishes a task; the sentence is about "
+              "readers coming to know the system.",
+              "Sequoyah had already made the system; no one else had to discover it.",
+              "Correct. The sentence compares how quickly people could learn two ways of writing.",
+              "People are instructed; a system is taught or learned."],
+             "Ask who is doing what: Cherokee speakers are learning a system."),
             (8, "rhetorical_synthesis", "evidence",
              "Which choice most effectively supports the claim made in the first sentence of the paragraph, that the "
              "syllabary \"spread with remarkable speed\"? (Choose NO CHANGE if the portion marked [8] is best as "
@@ -506,8 +528,7 @@ ESSAYS = [
             "By August we had a routine. [8: I would carry the telescope out at dusk, and she would bring two "
             "chairs and a thermos of tea.] She knew the names of stars I could not find on my chart. When I asked "
             "how she had learned them, she said only that she had been a good listener.",
-            "At the end of the summer she told me to take the telescope home. I said I could not [9: except] it, "
-            "because it was hers. She shook her head and said that a telescope in a closet is only a tube. It "
+            "At the end of the summer she told me to take the telescope home. I said I could not accept it, because it was hers. [9: She shook her head and said that telescopes ought to be used.] It "
             "stands in my own yard now, and on clear nights I level it the way she taught me.",
         ],
         "questions": [
@@ -577,13 +598,18 @@ ESSAYS = [
               "This is a general remark about routines; it does not say what theirs was.",
               "This is about the narrator's past, not about the evenings in August."],
              "To illustrate a routine, say what was done each time."),
-            (9, "usage_idioms", "confused-words", None,
-             [NC, "expect", "accept", "excerpt"], 2,
-             ["'Except' means 'leaving out'; the narrator means 'take what is offered'.",
-              "'Expect' means 'look forward to', which does not fit an offer being refused.",
-              "Correct. To 'accept' a gift is to take it.",
-              "An 'excerpt' is a passage taken from a longer work."],
-             "'Accept' is to take; 'except' is to leave out."),
+            (9, "concision", "style", "Which choice uses a plain, striking image to give the grandmother's reason? (Choose NO CHANGE "
+             "if the portion marked [9] is best as written.)",
+             [NC,
+              "She shook her head and said that it was of no further use to her.",
+              "She shook her head and said that a telescope in a closet is only a tube.",
+              "She shook her head and said that I would probably use it more than she would."], 2,
+             ["This is a reason, but it is a general statement, with nothing to picture.",
+              "This is a reason without an image.",
+              "Correct. The reader sees the thing turn into something less, and understands why it has to "
+              "be taken outside.",
+              "This is sensible but gives the reader nothing to picture."],
+             "The question asks for two things, a reason and an image; only one choice has both."),
             (10, "rhetorical_synthesis", "goal",
              "Suppose the writer's primary purpose had been to explain how a telescope gathers and focuses light. "
              "Would this essay accomplish that purpose?",
@@ -614,7 +640,7 @@ ESSAYS = [
             "Red is a different matter. The reds and purples come from anthocyanins, pigments that many trees make "
             "only in autumn. [7: It forms] from sugars trapped in the leaf after its veins begin to close. Sunny "
             "days produce more sugar, and cool nights keep it in the leaf, so a run of bright days and chilly "
-            "nights yields the [8: most vividest] reds.",
+            "nights yields the most [8: strenuous] reds.",
             "This is why no two autumns look alike. The yellows are dependable, since they are already present. "
             "The reds depend on the weather of a few weeks, [9: and a cloudy, warm September can leave the maples "
             "dull].",
@@ -675,13 +701,15 @@ ESSAYS = [
               "Correct. 'They' stands for the plural 'anthocyanins' and takes 'form'.",
               "'Which form from sugars ...' is not a complete sentence."],
              "A pronoun matches the noun it stands for: anthocyanins are 'they'."),
-            (8, "usage_idioms", "comparative", None,
-             [NC, "more vivider", "most vivid", "most vividly"], 2,
-             ["'Most' and '-est' both mark the superlative; only one is needed.",
-              "'More' and '-er' both mark the comparative, and a comparative does not fit 'the ... reds' of all.",
-              "Correct. 'The most vivid reds' is the superlative, marked once.",
-              "'Vividly' is an adverb and cannot describe the noun 'reds'."],
-             "Mark a superlative once: most vivid."),
+            (8, "concision", "precise", "Which word is the most precise choice for the portion marked [8]? (Choose NO CHANGE if it is "
+             "best as written.)",
+             [NC, "severe", "vivid", "strict"], 2,
+             ["Exercise is strenuous; a color is not.",
+              "Weather or a punishment is severe; the word suggests harshness, and the sentence means "
+              "brightness.",
+              "Correct. 'Vivid' is the word for a strong, bright color.",
+              "Rules and teachers are strict."],
+             "All four words can mean 'strong,' each of a different thing; only one is used of color."),
             (9, "rhetorical_synthesis", "conclusion",
              "Which choice best concludes the essay with a specific example of the point made in the first sentence "
              "of the paragraph? (Choose NO CHANGE if the portion marked [9] is best as written.)",
@@ -722,9 +750,8 @@ ESSAYS = [
             "Manufacturers reply that repairs by untrained people can be dangerous. That worry is reasonable for "
             "some products, such as those with high-voltage parts. [7] The concern does not explain, [8: however,] "
             "why a spring should be unavailable. Safety can be protected by clear manuals and warnings, as it is for "
-            "cars, which owners have long been free [9: for repairing].",
-            "Several states have begun to require companies to sell parts and share repair instructions. These "
-            "laws deserve support. A thing that can be mended should not have to be thrown away.",
+            "cars, which owners have long been free to repair.",
+            "Several states have begun to require companies to sell parts and share repair instructions. [9: These laws might be worth a look at some point.] A thing that can be mended should not have to be thrown away.",
         ],
         "questions": [
             (1, "sentence_boundaries", "comma-splice", None,
@@ -793,13 +820,17 @@ ESSAYS = [
               "The sentence is not an example of a dangerous product.",
               "The sentence does not add a similar point; it objects."],
              "'That worry is reasonable ... The concern does not explain, however': the writer concedes, then objects."),
-            (9, "usage_idioms", "idiom", None,
-             [NC, "in repairing", "of repair", "to repair"], 3,
-             ["'Free for repairing' is not idiomatic English.",
-              "'Free in repairing' is not idiomatic English.",
-              "'Free of repair' would mean 'without repair', which is not what is meant.",
-              "Correct. The idiom is 'free to' do something."],
-             "English says that a person is 'free to repair' something."),
+            (9, "concision", "style", "Which choice states the writer's position most forcefully, in keeping with the direct style "
+             "of the essay? (Choose NO CHANGE if the portion marked [9] is best as written.)",
+             [NC,
+              "There are things to be said on both sides of these laws.",
+              "Such laws may, in certain respects, be thought not without merit.",
+              "These laws deserve support."], 3,
+             ["'Might be worth a look at some point' is a shrug, not a position.",
+              "This takes no side, and the writer has been arguing for one side from the start.",
+              "'May, in certain respects, be thought not without merit' hides the point in five hedges.",
+              "Correct. Four words, no hedging, and a clear position."],
+             "A forceful sentence has a plain subject, a strong verb and no escape routes."),
             (10, "rhetorical_synthesis", "goal",
              "Suppose the writer's primary purpose had been to argue that people should be able to repair the "
              "products they own. Would this essay accomplish that purpose?",
@@ -829,7 +860,7 @@ ESSAYS = [
             "begin with a familiar pattern and then bend it, widening one stripe, tilting another, and [6: they "
             "broke] the symmetry wherever the cloth or the eye suggested. Mothers taught daughters, and each maker "
             "was expected to find her own way of doing it.",
-            "For decades [7: less] art museums showed any interest in the quilts. Then, in 2002, an exhibition of "
+            "For decades art museums [7: mislaid] the quilts. Then, in 2002, an exhibition of "
             "dozens of them [8: open] at a museum in Houston and traveled to New York. Critics compared the bold, "
             "off-center compositions to modern abstract painting. Visitors who had come to see folk craft found "
             "themselves standing in front of art.",
@@ -885,13 +916,15 @@ ESSAYS = [
               "Correct. 'Widening', 'tilting' and 'breaking' are three matching forms.",
               "'Had broken' does not match 'widening' and 'tilting'."],
              "Items in a series take the same form: widening, tilting, breaking."),
-            (7, "usage_idioms", "confused-words", None,
-             [NC, "little", "fewest", "few"], 3,
-             ["'Less' is for amounts that are not counted; museums can be counted.",
-              "'Little' is for amounts that are not counted.",
-              "'Fewest' compares three or more groups; no comparison is being made.",
-              "Correct. 'Few' is for things that can be counted."],
-             "Things that can be counted take 'few': few museums."),
+            (7, "concision", "precise", "Which word is the most precise choice for the portion marked [7]? (Choose NO CHANGE if it is "
+             "best as written.)",
+             [NC, "disowned", "foresaw", "overlooked"], 3,
+             ["To mislay something is to put it down and forget where; the museums had never had the quilts.",
+              "To disown something is to say that it is no longer one's own.",
+              "To foresee something is to know of it before it happens.",
+              "Correct. To overlook something is to fail to notice or value it, which is what changed in 2002."],
+             "The next sentence begins 'Then, in 2002'; the missing word has to name what the museums had "
+             "been doing until then."),
             (8, "verb_tense", "tense", None,
              [NC, "opened", "have opened", "were opening"], 1,
              ["'Open' is present and plural; the subject 'exhibition' is singular and the event is past.",
@@ -938,8 +971,7 @@ ESSAYS = [
             "when a lamp is switched on. No one in the audience would ever pick out that [6: note, singling it out "
             "from the others]. Everyone would notice if it were missing.",
             "[7: Cranked up to the ceiling, we sang our spring concert in the high school gym under basketball "
-            "hoops.] I was nervous until the first chord. Then there was [8: to much] to listen to: the sopranos "
-            "entering above us, the basses arriving below, Ms. Abara's hands asking for less, then more.",
+            "hoops.] I was nervous until the first chord. Then there was too much to listen to: the sopranos entering above us, the basses arriving below, [8: and Ms. Abara was conducting].",
             "Dalia has since moved away, and I drive to rehearsals alone. I still stand near the back. But I no "
             "longer move my lips and hope; [9: I sing the notes beneath the tune, and I listen].",
         ],
@@ -1001,13 +1033,20 @@ ESSAYS = [
               "Correct. The words about being cranked up now sit beside 'hoops', the thing they describe.",
               "This says that the concert was cranked up to the ceiling."],
              "A describing phrase belongs next to what it describes: the hoops were cranked up."),
-            (8, "usage_idioms", "confused-words", None,
-             [NC, "too much", "two much", "too many"], 1,
-             ["'To' is a preposition; the word for 'more than enough' is 'too'.",
-              "Correct. 'Too much' means more than can be taken in.",
-              "'Two' is the number.",
-              "'Too many' needs a plural verb and counted things; the sentence says 'there was'."],
-             "'Too' means 'more than enough'; 'to' and 'two' are different words."),
+            (8, "concision", "style", "Which choice continues the pattern of the sentence and makes the director's gestures seem "
+             "alive? (Choose NO CHANGE if the portion marked [8] is best as written.)",
+             [NC,
+              "Ms. Abara's hands asking for less, then more",
+              "and the conducting that Ms. Abara was doing",
+              "Ms. Abara, who as the director was directing us"], 1,
+             ["'Ms. Abara was conducting' breaks the pattern of 'the sopranos entering ... the basses "
+              "arriving' and only names what she did.",
+              "Correct. It matches 'the sopranos entering' and 'the basses arriving,' and it gives her "
+              "hands something to say.",
+              "It has the form of a list item, but nothing in it moves.",
+              "This says twice that she was the director and shows no gesture."],
+             "The list runs 'the sopranos entering, the basses arriving'; the third item should have the "
+             "same shape and the same life."),
             (9, "rhetorical_synthesis", "conclusion",
              "Which choice best concludes the essay by echoing what the narrator learned from the altos? (Choose NO "
              "CHANGE if the portion marked [9] is best as written.)",
@@ -1047,7 +1086,7 @@ ESSAYS = [
             "and removed the glass behind it, dividing the lens into a series of concentric rings. Each ring was a "
             "prism angled to bend the light in the same direction.",
             "The first Fresnel lens was installed in 1823 at the Cordouan lighthouse, on the west coast of France. "
-            "Sailors who [7: past] the coast could see its beam from more than twenty miles away. Within a few "
+            "[7: You would not believe how far off sailors could spot that thing.] Within a few "
             "decades, lenses of this design stood in lighthouses around the world.",
             "Most lighthouses are automated now, and many of the great glass lenses [8: sits] in museums. The idea "
             "has outlived them. The ridged plastic over a car's tail light and the flat magnifying sheet sold for "
@@ -1101,13 +1140,19 @@ ESSAYS = [
               "The paragraph before describes the lens's size and weight, not how a lens bends light.",
               "It explains the lens that made lighthouses stronger."],
              "Without this sentence the reader cannot tell why the glass was unnecessary."),
-            (7, "usage_idioms", "confused-words", None,
-             [NC, "pass", "passing", "passed"], 3,
-             ["'Past' is not a verb; the clause 'who ... the coast' needs one.",
-              "'Pass' is present, but the sailors 'could see' the beam in the past.",
-              "'Passing' is not a full verb after 'who'.",
-              "Correct. 'Passed' is the past tense of the verb 'pass'."],
-             "'Passed' is the verb; 'past' is not."),
+            (7, "concision", "tone", "Which choice for the portion marked [7] best keeps the clear, serious tone of the essay? "
+             "(Choose NO CHANGE if it is best as written.)",
+             [NC,
+              "Its beam was perceptible to mariners at distances in excess of twenty miles.",
+              "Sailors were blown away, because it was, like, twenty miles off.",
+              "Sailors could see its beam from more than twenty miles away."], 3,
+             ["'You would not believe' and 'that thing' belong in a chat between friends.",
+              "'Perceptible to mariners at distances in excess of' is needlessly formal; the essay prefers "
+              "plain words.",
+              "'Blown away' and 'like' are slang.",
+              "Correct. It gives the fact in the plain words that the rest of the essay uses."],
+             "The essay is serious but simple: 'a lighthouse was a weak thing.' Avoid both slang and stiff "
+             "language."),
             (8, "subject_verb_agreement", "agreement", None,
              [NC, "is sitting", "sit", "has sat"], 2,
              ["The subject is 'many', which is plural; 'sits' is singular.",
@@ -1139,6 +1184,7 @@ ESSAYS = [
              "The essay is built as problem, obstacle, idea, result."),
         ],
     },
+    *ESSAYS2,
 ]
 
 _MARK = re.compile(r"\[(\d+)(?:: ([^\]]+))?\]")
@@ -1198,14 +1244,15 @@ def build_sets() -> list:
 SCREENS = {
     "rhetorical_synthesis": {
         "title": "Questions about the whole essay",
-        "body": ("On the ACT, English questions sit beside an essay. Some ask about a marked portion; others ask "
-                 "what to do with a sentence: add it, delete it, or move it. Decide first what the paragraph is "
-                 "doing. A sentence belongs only if it serves that job. In a 'Yes or No' question two choices "
-                 "say Yes and two say No, and each gives a reason; the right one gives a reason that is true of "
-                 "the essay. A question about the writer's goal is answered by what the essay mostly does, not "
-                 "by one detail it happens to mention."),
+        "body": ("On the ACT, English questions sit beside an essay. Some ask what to do with a sentence: add it, "
+                 "delete it, move it, or start a new paragraph there. Decide first what the paragraph is doing. A "
+                 "sentence belongs if it serves that job, and a new paragraph starts where the subject changes. 'Would "
+                 "primarily lose' asks what that one sentence gives the reader. In an argument, the best support is "
+                 "about exactly what the claim says, and a good answer to an objection meets it where it stands. In a "
+                 "'Yes or No' question two choices say Yes and two say No; the right one gives a true reason."),
         "key_points": ["Ask what the paragraph is doing before you judge a sentence.",
                        "Yes or No is half the answer; the reason must fit the essay.",
+                       "A linking sentence looks back and ahead.",
                        "The writer's goal is what the essay mostly does."],
     },
     "transitions": {
@@ -1217,5 +1264,17 @@ SCREENS = {
         "key_points": ["Name the link before you read the choices.",
                        "Contrast, result, example, addition: one of these four covers most cases.",
                        "NO CHANGE is sometimes right."],
+    },
+    "concision": {
+        "title": "Exact words, steady tone",
+        "body": ("Beside an essay, the ACT also asks for the most precise word and for the choice that keeps the "
+                 "essay's tone. For a precise word, ask what each choice is usually said of: people reject a theory, "
+                 "but they disobey a rule. For tone, read two sentences of the essay to yourself and then each choice; "
+                 "the right one sounds like the same person, neither stiffer nor chattier. When a question asks for an "
+                 "effect, such as an image or a comparison, choose the one that has it, not the one that only "
+                 "describes it."),
+        "key_points": ["Precise: the word that fits this noun or verb, not one that is only close.",
+                       "Tone: too formal is as wrong as slang.",
+                       "Effect: look for the choice that shows, not the one that tells."],
     },
 }
