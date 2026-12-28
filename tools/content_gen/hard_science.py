@@ -694,9 +694,10 @@ def equal_masses(rng, d):
     k = min(ka, kb)
     left = m - k * exc[2] * exc[1]
     f = lambda v: f"{sf(v, 3)} g"
+    used = f"{m - left:.{len(sf(left, 3).partition('.')[2])}f}"           # as many decimals as the answer
     return num(rng, f"Equal masses of {A[0]} and {B[0]}, {m:g} g of each, react as completely as possible: {eq}. What mass of the reactant in excess is left? (Molar masses: {A[0]} {A[1]}, {B[0]} {B[1]} g/mol)", left,
                [(k * exc[2] * exc[1], "That is the mass of the excess reactant that was used up."), (m - k * exc[1] * lim[2] if m > k * exc[1] * lim[2] else k * exc[1] * lim[2], "The coefficients in the equation are switched."), (m - m / lim[1] * exc[1] if m > m / lim[1] * exc[1] else m / lim[1] * exc[1], "That uses the reactants mole for mole; the equation has other coefficients."), (2 * m - 2 * left if 2 * m > 2 * left else None, "That is the mass that reacted, not the mass left over."), (m, "Some of the reactant in excess does react."), (left / 2, None), (m + left if left < m else None, "Start from the mass of one reactant, not the two together.")],
-               f"{lim[0]} is limiting: {m:g} ÷ {lim[1]} = {sf(m / lim[1])} mol, which needs {sf(m / lim[1])} × {exc[2]}/{lim[2]} = {sf(k * exc[2])} mol of {exc[0]}, or {sf(k * exc[2] * exc[1])} g. That leaves {m:g} − {sf(k * exc[2] * exc[1])} = {f(left)}.", None, f, gap=0.06, check=lambda v: f"Then {n3(m - v)} g of {exc[0]} would have reacted, and that takes {n3((m - v) / exc[1] / exc[2] * lim[2] * lim[1])} g of {lim[0]}. There are only {m:g} g.", **CHEM)
+               f"{lim[0]} is limiting: {m:g} ÷ {lim[1]} = {sf(m / lim[1])} mol, which needs {sf(m / lim[1])} × {exc[2]}/{lim[2]} = {sf(k * exc[2])} mol of {exc[0]}, or {used} g. That leaves {m:g} − {used} = {f(left)}.", None, f, gap=0.06, check=lambda v: f"Then {n3(m - v)} g of {exc[0]} would have reacted, and that takes {n3((m - v) / exc[1] / exc[2] * lim[2] * lim[1])} g of {lim[0]}. There are only {m:g} g.", **CHEM)
 
 
 # salt 1 (ion that precipitates, count), salt 2, precipitate, ratio cation:anion

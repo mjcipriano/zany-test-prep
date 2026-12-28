@@ -106,13 +106,14 @@ def sample_purity(rng, d):
                    [(L[j], f"Pure {c} is {pct:.1f}% {name}. This sample has {'more' if vals[j] > pct else 'less'}, so it holds something {'richer' if vals[j] > pct else 'poorer'} in {name} as well.") for j in (1, 2, 3)],
                    f"By the law of definite proportions every pure sample of {c} has the same percent of {name}: {k * AM[el]:.1f} ÷ {M:.1f} = {pct:.1f}%.", stim)
     p = rng.choice([25, 40, 50, 60, 75, 80, 90])
-    tot = rng.choice([2.00, 4.00, 5.00, 8.00])
-    m = tot * p / 100 * k * AM[el] / M
+    tot = rng.choice([5.00, 8.00, 10.00, 20.00])
+    m = round(tot * p / 100 * k * AM[el] / M, 2)
+    all_ = m * M / (k * AM[el])                             # worked from the figures as printed
     f = lambda v: f"{v:.0f}%"
     return num(rng, f"A {tot:.2f} g mixture of {c} and sand contains {m:.2f} g of {name}. There is no {name} in sand. What percent of the mixture, by mass, is {c}? (Molar masses: {c} {M:.1f} g/mol, {el} {AM[el]:.1f} g/mol)",
                p, [(100 - p, "That is the percent of sand."), (100 * m / tot, f"That is the percent of {name} alone. The rest of the {c} counts too."), (pct, f"That is the percent of {name} in pure {c}."),
                    (100 * m / tot * AM[el] / M, f"Divide the mass of {name} by its share of {c}; do not multiply."), (100 * m * M / (AM[el] * tot) if k > 1 else None, f"Each formula unit of {c} holds {k} atoms of {el}.")],
-               f"The {name} is {pct:.1f}% of the {c}, so there are {m:.2f} ÷ {pct / 100:.3f} = {tot * p / 100:.2f} g of {c}. {tot * p / 100:.2f} ÷ {tot:.2f} = {p}%.", None, f, gap=0.06)
+               f"{M:.1f} g of {c} holds {k * AM[el]:.1f} g of {name}, so there are {m:.2f} × {M:.1f} ÷ {k * AM[el]:.1f} = {all_:.2f} g of {c}. That is {all_:.2f} ÷ {tot:.2f} = {p}% of the mixture.", None, f, gap=0.06)
 
 
 # =================================================================== 2.4 Alloys

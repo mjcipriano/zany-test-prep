@@ -1748,9 +1748,9 @@ def eq_expression(rng, d):
                  [(k, "Changing how the equation is written changes K."), (-k if kind == "reverse" else 2 * k if kind == "double" else k / 2, "K is inverted, squared or square-rooted, never negated or simply doubled or halved."),
                   ({"reverse": k * k, "double": 1 / k, "half": 1 / k}[kind], "Match the operation to the change: reversing inverts K; multiplying the equation by n raises K to the power n.")],
                  sub="k_manipulation", tags=["equilibrium", "k_manipulation"],
-                 why={"reverse": f"Reversing the reaction inverts K: 1/{k} = {dec(val, 4)}.",
-                      "double": f"Doubling the coefficients squares K: {k}² = {dec(val, 4)}.",
-                      "half": f"Halving the coefficients takes the square root of K: √{k} = {dec(val, 4)}."}[kind])
+                 why={"reverse": f"Reversing the reaction inverts K: 1/{k} = {_u("")(val)}.",
+                      "double": f"Doubling the coefficients squares K: {k}² = {_u("")(val)}.",
+                      "half": f"Halving the coefficients takes the square root of K: √{k} = {_u("")(val)}."}[kind])
     k1, k2 = rng.choice([2, 4, 5, 10, 0.5]), rng.choice([4, 5, 8, 20, 0.2])
     if rng.random() < 0.5:
         return q(rng, f"Given: A ⇌ B, K₁ = {k1}, and B ⇌ C, K₂ = {k2}. What is K for the reaction A ⇌ C?", k1 * k2, "",
