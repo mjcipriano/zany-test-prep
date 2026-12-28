@@ -38,6 +38,13 @@ def _correct_text(body):
     return next(c["text"] for c in body["choices"] if c["id"] == body["correct_choice"])
 
 
+_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻₀₁₂₃₄₅₆₇₈₉", "0123456789-0123456789")
+
+
+def _int(text):
+    return int(text.replace(",", "").replace("−", "-"))
+
+
 class ActFamilyTableTests(unittest.TestCase):
     def test_skills_and_subskills(self):
         self.assertEqual(sorted(TABLE), sorted(ACT_SKILLS))
@@ -131,10 +138,9 @@ class ActOptionCountTests(unittest.TestCase):
 class ActCorrectnessTests(unittest.TestCase):
     def test_lg_evaluate_easy(self):
         for b in helpers.sample_family(math_act.lg_evaluate, "easy", 40, seed=1):
-            m = re.search(r"log(?:_(\d+)|₁₀)?\s*\(?(\d+)\)?", b["prompt"])
-            base = int(m.group(1)) if m.group(1) else 10
-            x = int(m.group(2))
-            self.assertEqual(base ** int(_correct_text(b)), x, b["prompt"])
+            m = re.search(r"log([₀-₉]*)\(([\d,]+)\)", b["prompt"])
+            base = int(m.group(1).translate(_SUP) or 10)
+            self.assertEqual(base ** int(_correct_text(b)), _int(m.group(2)), b["prompt"])
 
     def test_cg_distance_easy(self):
         for b in helpers.sample_family(math_act.cg_distance, "easy", 40, seed=2):
@@ -145,8 +151,13 @@ class ActCorrectnessTests(unittest.TestCase):
 
     def test_np_divisibility_easy_remainder(self):
         for b in helpers.sample_family(math_act.np_divisibility, "easy", 40, seed=3):
-            n, k = map(int, re.search(r"when (\d+) is divided by (\d+)", b["prompt"]).groups())
-            self.assertEqual(n % k, int(_correct_text(b)))
+            m = re.search(r"when (\d+) is divided by (\d+)", b["prompt"])
+            if m:
+                n, k = map(int, m.groups())
+                self.assertEqual(n % k, int(_correct_text(b)))
+            else:
+                k = int(re.search(r"divisible by (\d+)", b["prompt"]).group(1))
+                self.assertEqual([c["id"] for c in b["choices"] if int(c["text"]) % k == 0], [b["correct_choice"]])
 
     def test_sq_arithmetic_medium(self):
         ords = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6,
@@ -156,7 +167,7 @@ class ActCorrectnessTests(unittest.TestCase):
             a1, d = map(int, re.search(r"first term (-?\d+) and common difference (-?\d+)", p).groups())
             m = re.search(r"What is the (\w+) term", p)
             n = ords.get(m.group(1)) or int(m.group(1).rstrip("thsndr"))
-            self.assertEqual(a1 + (n - 1) * d, int(_correct_text(b).replace("−", "-")))
+            self.assertEqual(a1 + (n - 1) * d, _int(_correct_text(b)))
 
     def test_cx_modulus_medium(self):
         for b in helpers.sample_family(math_act.cx_conjugate_modulus, "medium", 40, seed=5):
@@ -174,7 +185,7 @@ class ActCorrectnessTests(unittest.TestCase):
     def test_np_counting_sum(self):
         for b in helpers.sample_family(math_act.np_counting, "medium", 30, seed=8):
             n = max(map(int, re.findall(r"\d+", b["prompt"])))
-            self.assertEqual(n * (n + 1) // 2, int(_correct_text(b)))
+            self.assertEqual(n * (n + 1) // 2, _int(_correct_text(b)))
 
     def test_cg_parallel_distance_easy(self):
         for b in helpers.sample_family(math_act.cg_parallel_distance, "easy", 30, seed=9):
@@ -183,7 +194,7 @@ class ActCorrectnessTests(unittest.TestCase):
 
     def test_lg_word_ph(self):
         for b in helpers.sample_family(math_act.lg_word, "easy", 40, seed=10):
-            k = int(re.search(r"10\^\(?−?(\d+)\)?", b["prompt"]).group(1))
+            k = int(re.search(r"10(⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)", b["prompt"]).group(1).translate(_SUP).lstrip("-"))
             val = int(_correct_text(b))
             self.assertEqual(val, k if "pH" in b["prompt"] else 10 * k)
 

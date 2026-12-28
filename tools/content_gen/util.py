@@ -339,11 +339,12 @@ def dedupe_key(prompt: str) -> str:
     """Normalised text for near-duplicate detection (generator + validator).
 
     Numbers AND signs are kept (items differing only in numbers/signs are NOT
-    duplicates); we normalise case, the unicode minus, punctuation, and
+    duplicates), exponents and the bases of logarithms among them: i⁸⁶ and i⁸⁷ are two
+    questions. We normalise case, the unicode minus, punctuation, and
     whitespace so trivial formatting differences still collide.
     """
     import re
-    s = prompt.lower().replace("−", "-").replace("–", "-")  # unicode minus/en-dash
+    s = prompt.translate(_STEM_CHARS).lower().replace("−", "-").replace("–", "-")  # unicode minus/en-dash
     s = re.sub(r"[^a-z0-9+\-/]+", " ", s)   # keep letters, digits, + - /
     s = re.sub(r"\s+", " ", s).strip()
     return s
