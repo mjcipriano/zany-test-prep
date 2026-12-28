@@ -1728,7 +1728,7 @@ _p("hard", "prose", "darl", "from As I Lay Dying", "William Faulkner, 1930", [
      "a painstaking workman absorbed in his task",
      [("a slow worker who needs his brothers' help", "He works alone, and no one says that he is slow."),
       ("a proud man eager to have his skill admired", "He does not look up; the praise is the narrator's."),
-      ("a hurried man cutting corners to finish by dark", "He measures twice and planes again; that is not hurry.")],
+      ("a hurried man cutting corners to finish by dark", "He fits the boards, sights along the edge and takes up the adze again; that is not hurry.")],
      "He fits the boards edge to edge, sights along them, and takes up the adze again."),
     ("fc1.D", "The narrator and Jewel walk in single file, fifteen and then five feet apart, and Jewel passes without a word or a "
      "glance. These details suggest that the two",

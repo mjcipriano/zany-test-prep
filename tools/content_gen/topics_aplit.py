@@ -528,7 +528,7 @@ MORE = {
          [("A quarrel over a seat puts an end to an old friendship.", "They have not met for years, and there is no quarrel: one freezes and the other goes."),
           ("A concert shows John that he is not made for the life of a great city.", "It wakes “the movement of power within him.” What fails is the welcome."),
           ("A kind manager does his best to spare John's feelings.", "His kindness is a form of words; the reason he gives is untrue.")],
-         "He feels that “a world like this lay open before men.” An hour later he is walking “hurriedly” away from it."),
+         "He feels that “a world like this lay open before men.” Soon afterward he is “walking hurriedly” away from it."),
     ],
     # ------------------------------------------------------------------------- prose and drama, hard
     11: [
@@ -608,7 +608,7 @@ MORE = {
            "Partly true: no one speaks of her. But the box is for her, and the narrator thinks of her “confidence and comfort.”"),
           ("A family has been broken apart by an old quarrel over the land.", "No quarrel is mentioned; they walk and work side by side."),
           ("A family is looking forward to being free of a burden.", "Nothing in the passage suggests relief.")],
-         "Jewel walks straight through, the narrator watches, Cash planes a board. None of them says what is going on."),
+         "Jewel walks straight through, the narrator watches, Cash shapes a board. None of them says what is going on."),
     ],
     41: [
         ("fc1.C", "Lady Macbeth serves here as a foil to her husband. Beside her, what stands out in Macbeth is",

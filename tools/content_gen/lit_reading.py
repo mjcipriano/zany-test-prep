@@ -681,7 +681,7 @@ _p("medium", "prose", "bennet", "from Pride and Prejudice", "Jane Austen, 1813",
        "The next sentence shows that nobody asks what the man himself thinks."),
       ("borrowed: the narrator is quoting what Mr. Bennet will say later in the scene", "The scene has not begun, and he never says it."),
       ("cautionary: the narrator is warning single men to avoid the countryside",
-       "The narrator does not advise the men; she smiles at their neighbors.")],
+       "The narrator has no advice for the men; the smile is at their neighbors.")],
      "The second paragraph gives the game away: whatever the man feels, the neighbors consider him their daughters' property."),
     ("fn4.C", "The comment “This was invitation enough” shows the narrator",
      "quietly amused at Mrs. Bennet's eagerness to talk",
@@ -1032,7 +1032,7 @@ _p("easy", "poem", "astronomer", "When I Heard the Learn’d Astronomer", "Walt 
      "Four “When” clauses must be got through before the sentence, and the speaker, can move."),
 ])
 
-_p("medium", "poem", "mask", "We Wear the Mask", "Paul Laurence Dunbar, 1896", [
+_p("medium", "poem", "mask", "We Wear the Mask", "Paul Laurence Dunbar, 1895", [
     ("pm6.B", "The “mask” of the poem is best understood as",
      "a show of cheerfulness that hides suffering",
      [("a disguise worn for a holiday and then put away", "It is worn all the time, as a “debt,” not for fun."),

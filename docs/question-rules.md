@@ -302,6 +302,9 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   imitates no named writer. In a hard AP Literature set, one wrong option of each question
   is a reading that is partly true, and its note says which part; a line number is checked
   against the line (`tools/tests/test_lit3.py`).
+- Every AP Literature reading question carries the code of its skill in the course description ("pm4.C"),
+  and `content/coverage/aplit.json` counts them. The exam does not ask for the name of a form, a meter or a
+  rhyme scheme, so no question does: ask what the pattern does for the poem (`tools/tests/test_lit_skills.py`).
 
 ## 8. Teaching
 

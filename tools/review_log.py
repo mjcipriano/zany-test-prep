@@ -296,7 +296,8 @@ def coverage(exam: str):
     units = index(plan["exam"])["units"]
     for topic in plan["topics"]:
         hit = {u for u in units for p in topic.get("units", ()) if fnmatch.fnmatch(u, p)}
-        yield topic, sum(units[u]["n"] for u in hit if not u.startswith(("card:", "task:")))
+        n = sum(units[u]["n"] for u in hit if not u.startswith(("card:", "task:")))
+        yield topic, min(n, topic.get("questions", n))    # a text holds questions on several skills: see aplit.json
 
 
 def cmd_coverage(args):
