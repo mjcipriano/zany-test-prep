@@ -31,11 +31,11 @@ def say(rng, prompt, right, wrong, why, stim=None, *, sub, tags=(), est=75):
                qtype="multiple_choice" if stim is None else "data_interpretation")
 
 
-def num(rng, prompt, value, wrong, why, stim=None, *, fmt=None, sub, tags=(), lo=None, hi=None, est=80):
+def num(rng, prompt, value, wrong, why, stim=None, *, fmt=None, sub, tags=(), lo=None, hi=None, step=1, est=80):
     """A question whose answer is a number. ``wrong`` holds (value, note) pairs; those outside ``lo`` to
     ``hi`` are left out, and three are taken so that the answer is as likely to be the least as the greatest."""
     fmt = fmt or (lambda v: dec(float(v)))
-    return say(rng, prompt, fmt(value), spread(rng, value, wrong, fmt, lo, hi), why, stim, sub=sub, tags=tags, est=est)
+    return say(rng, prompt, fmt(value), spread(rng, value, wrong, fmt, lo, hi, step), why, stim, sub=sub, tags=tags, est=est)
 
 
 def grid(rng, prompt, verdicts, reasons, right, note, why, stim=None, **kw):
@@ -523,7 +523,7 @@ def box_shape(rng, d):
         more, less = ("greater", "less") if way == "right" else ("less", "greater")
         return grid(rng, lead + "How does the mean most likely compare with the median?", [f"The mean is {more} than the median", f"The mean is {less} than the median"],
                     [f"the tail and the outlier are on the side of the {'large' if way == 'right' else 'small'} values", f"most of the values are on the side of the {'small' if way == 'right' else 'large'} values, inside the box"], (f"The mean is {more} than the median", f"the tail and the outlier are on the side of the {'large' if way == 'right' else 'small'} values"),
-                    lambda v, r: ("The tail is on that side, and it pulls the mean toward itself, not away." if "tail" in r else "Half of the values are inside the box, but the reason for the difference is the long tail."), f"The distribution is skewed to the {way}. The mean is pulled toward the long tail and the outlier; the median is not.", G.stimulus(fig), sub=sub, tags=tags + ["mean_median"], est=90)
+                    lambda v, r: ("The tail is on that side, and it pulls the mean toward itself, not away." if "tail" in r else "Half of the values are inside the box, but the reason for the difference is the long tail."), f"The distribution is skewed to the {way}. The mean is pulled toward the long tail and the outlier; the median is not.", G.stimulus(fig), step=5, sub=sub, tags=tags + ["mean_median"], est=90)
     # hard: from a list to the ends of the whiskers
     n = 11
     base = sorted(rng.sample(range(20, 45), n - 1))
@@ -554,8 +554,12 @@ def compare_stems(rng, d):
     if any(sum(v // 10 == s for v in x) > 7 for x in (a, b) for s in stems) or len(stems) < 3:
         raise Degenerate
     L = lambda v, s, back: " ".join(sorted((str(x % 10) for x in v if x // 10 == s), reverse=back)) or "–"
-    ex = rng.choice(b)
-    stim = table(f"Back-to-back stemplot of {what}. Key: 4 | {ex // 10} | {ex % 10} stands for {ex // 10}4 in {g1} and {ex} in {g2}.", [g1, "Stem", g2], [[L(a, s, True), str(s), L(b, s, False)] for s in stems])
+    ex = rng.choice([v for v in b if v % 10 != 4] or [None])
+    if ex is None:                                          # the key shows two different leaves
+        raise Degenerate
+    wide = max(sum(v // 10 == s for v in a) for s in stems)
+    back = lambda s: "\u2007 " * (wide - max(1, sum(v // 10 == s for v in a))) + L(a, s, True)      # the leaves stand against the stem
+    stim = table(f"Back-to-back stemplot of {what}. Key: 4 | {ex // 10} | {ex % 10} stands for {ex // 10}4 in {g1} and {ex} in {g2}.", [g1, "Stem", g2], [[back(s), str(s), L(b, s, False)] for s in stems])
     ma, mb = _median(a), _median(b)
     (a1, a3), (b1, b3) = _quartiles(a), _quartiles(b)
     ia, ib = a3 - a1, b3 - b1
@@ -750,7 +754,7 @@ def two_way_graph(rng, d):
             raise Degenerate
         return num(rng, f"The segmented bar chart shows how the {things} in each of two groups are divided by {v2}. What percent of the {things} in the group “{groups[g]}” are in the category “{cats[c]}”?", s[c],
                    [(sum(s[:c + 1]), f"That is where the part for “{cats[c]}” ends. Subtract where it begins, {sum(s[:c])}%."), ((a, b)[1 - g][c], f"That is the percent for “{groups[1 - g]}”."), (sum(s[:c]), f"That is where the part for “{cats[c]}” begins. Subtract it from where the part ends."), (s[0], f"That is the percent for “{cats[0]}”."), (100 - s[c], f"That is the percent in the other categories."), (s[2], f"That is the percent for “{cats[2]}”.")],
-                   f"The part for “{cats[c]}” runs from {sum(s[:c])}% to {sum(s[:c + 1])}%, so it is {s[c]}% of the bar.", G.stimulus(fig), fmt=lambda v: f"{round(v)}%", lo=1, hi=99, sub=sub, tags=tags + ["segmented_bars"])
+                   f"The part for “{cats[c]}” runs from {sum(s[:c])}% to {sum(s[:c + 1])}%, so it is {s[c]}% of the bar.", G.stimulus(fig), fmt=lambda v: f"{round(v)}%", lo=1, hi=99, step=10, sub=sub, tags=tags + ["segmented_bars"])
     if d == "medium":
         linked = rng.random() < 0.5
         if not linked:
