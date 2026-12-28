@@ -1480,3 +1480,79 @@ UNIT_5 = [
 ]
 
 SETS = {"apgov": UNIT_1 + UNIT_2_CONGRESS + UNIT_2_PRESIDENT + UNIT_2_COURTS + UNIT_3 + UNIT_4 + UNIT_5}
+
+
+SCREENS = {
+    FO: [
+        ("Two documents, one ideal", "The Declaration of Independence (1776) and the Gettysburg Address (1863) both begin with equality. The first uses it to justify a break with Britain. The second uses it to say what the Civil War is about.",
+         ["Rights come first. Governments exist “to secure these rights.”", "“Consent of the governed” is popular sovereignty. So is “by the people.”", "A people may replace a government that breaks the agreement: the social contract.", "“Fourscore and seven years” before 1863 is 1776, not 1787."]),
+        ("Why the Articles failed", "Under the Articles of Confederation the states kept nearly all of the power. When farmers rose up in Massachusetts in 1786, Congress had no money to send troops.",
+         ["Congress could not tax. It could only ask the states for money.", "There was no president and no national court system.", "Congress could not regulate trade among the states.", "Changing the Articles took the consent of every state."]),
+    ],
+    FE: [
+        ("The bargains of 1787", "The Constitution was agreed on because delegates split their differences. Several bargains left questions that Americans still argue about.",
+         ["Great Compromise: House by population, two senators for each state.", "Three-Fifths Compromise: more House seats and electors for slaveholding states.", "Electoral College: neither Congress nor a national popular vote.", "A promised bill of rights won over many Anti-Federalists.", "Article V: two-thirds to propose, three-fourths of the states (38) to ratify."]),
+        ("Many doors, and one way out", "Separated powers give people many places in which to seek a change. They also give each branch ways to stop the others, up to removing an official from office.",
+         ["Lose in Congress? A group can still try an agency or a court.", "Impeachment is a charge, made by a majority of the House.", "Removal takes a trial and two-thirds of the Senate."]),
+        ("Federalism at work", "Ask who may act and who is only being persuaded. Congress cannot order states to pass laws, but it can attach conditions to money.",
+         ["Revenue sharing has the fewest strings, categorical grants the most.", "A state can test a policy before the nation adopts it.", "Rules may differ on two sides of a state line.", "National goals depend on states that help to carry them out."]),
+    ],
+    CO: [
+        ("Who decides what gets a vote", "The House works by strict rules under its majority. The Senate works by agreement, so one member can slow it down.",
+         ["The Speaker leads the House. The majority party chairs every committee.", "A hold: one senator warns that he or she will object to taking up a bill.", "Tax bills start in the House. Treaties and nominees go to the Senate alone.", "Both chambers must pass the same text."]),
+        ("Budgets and parties", "Mandatory spending goes out by law. Discretionary spending needs a vote each year, so it is squeezed first. Agreement is harder when the parties are far apart.",
+         ["Mandatory: Social Security, Medicare, Medicaid. Discretionary: defense, parks, education.", "Polarization: the parties move apart. Gridlock: nothing passes.", "Divided government: the other party holds at least one chamber.", "Safe seats make a primary the contest to fear."]),
+    ],
+    PR: [
+        ("What a president can do alone", "For each action, ask whose consent is needed and how long the result lasts.",
+         ["Nominees: a majority of the Senate. Treaties: two-thirds of the senators present.", "Executive orders need no vote, but the next president can cancel them.", "War Powers Resolution: report in 48 hours, leave after 60 days without approval.", "Twenty-Second Amendment: elected at most twice."]),
+        ("Inside the bureaucracy", "Agencies write rules, inspect, issue fines and advise Congress. All three branches try to steer them.",
+         ["Merit system: hired for ability. Patronage: hired for loyalty.", "Iron triangle: lasting and closed. Issue network: loose and temporary.", "Congress uses money and hearings, presidents choose the leaders, courts review rules.", "Compliance monitoring checks that rules are followed. It also takes time."]),
+        ("A president's voice", "Persuasion is an informal power. New technology makes a president faster and louder, but not always more convincing.",
+         ["The State of the Union can put a problem on the national agenda.", "Members of Congress listen most to voters in their own districts.", "Social media is quick and direct. It also leaves less time to check."]),
+    ],
+    JU: [
+        ("Answers to the Court", "The other branches cannot simply cancel a ruling, but they have ways to limit it.",
+         ["The Court read a statute: Congress can rewrite the statute.", "The Court read the Constitution: it takes an amendment or a new ruling.", "New justices, confirmed by the Senate, can change the Court's direction.", "Congress can limit which appeals the Court hears. It cannot cut judges' pay.", "Presidents and states may delay carrying a ruling out."]),
+        ("Why judges serve for life", "Life tenure lets judges rule against the majority. That is the reason for it and the main complaint against it.",
+         ["Hamilton: courts have judgment, but not force or money.", "Supporters: independence protects unpopular people.", "Critics: great power should answer to the voters."]),
+    ],
+    LI: [
+        ("When speech can be limited", "Ask whether a rule is aimed at the message. If it is, it will probably fall. Neutral rules about noise and timing usually stand.",
+         ["Time, place and manner rules must treat every message alike.", "Libel is written, slander is spoken. Both are false statements that harm.", "A public official must prove that a paper knew the story was false or did not care.", "Brandenburg v. Ohio (1969): the words must call for lawless acts at once and be likely to cause them."]),
+        ("Rights of the accused", "Match the moment to the amendment: the search, the questioning, the trial, the sentence.",
+         ["Search: Fourth. Illegal evidence is kept out. A phone needs a warrant.", "Questioning: Fifth. Miranda warnings, with an exception for public safety.", "Trial: Sixth. A lawyer, a jury, no long delay.", "Sentence: Eighth. No cruel and unusual punishments.", "Due process: the Fifth binds the nation, the Fourteenth the states."]),
+        ("Rights the text does not name", "The Constitution never uses the word privacy. Justices have disagreed about whether it protects such rights and what they cover.",
+         ["Ninth Amendment: the list of rights is not complete.", "Griswold v. Connecticut (1965): a right to privacy.", "Roe v. Wade (1973) was overruled by Dobbs v. Jackson (2022).", "Procedural due process: fair methods. Substantive: whether the law itself goes too far."]),
+    ],
+    RI: [
+        ("From restriction to protection", "The nation's treatment of minority rights has moved in both directions. Know the order.",
+         ["1863: the Emancipation Proclamation, a war measure. 1865: the Thirteenth Amendment ends slavery.", "1896: Plessy v. Ferguson allows “separate but equal.”", "1954: Brown v. Board of Education rejects it in public schools.", "1964: Congress reaches private hotels by its power over commerce."]),
+        ("One clause, many movements", "The equal protection clause was written after the Civil War. Later movements asked courts to apply it to them too.",
+         ["King: peaceful protest makes officials negotiate. Accept the penalty openly.", "Women's movement: NOW (1966), Reed v. Reed (1971), Title IX (1972).", "Same-sex marriage: Obergefell v. Hodges (2015).", "Know how each side of the abortion debate states its own claim."]),
+        ("Two views of affirmative action", "Both sides appeal to equal protection. One says that government may use race to undo old harm. The other says that it may not use race at all.",
+         ["Bakke (1978): race could be one factor, but no quotas.", "2003: a review of the whole person was allowed, automatic points were not.", "Students for Fair Admissions (2023): race-based college admissions struck down."]),
+    ],
+    ID: [
+        ("Where beliefs come from", "Family, school, friends and the media teach political beliefs. So do events and the stages of life.",
+         ["Core values: individualism, equality of opportunity, free enterprise, rule of law.", "Generational effect: one age group keeps the mark of a shared event.", "Life cycle effect: each group changes at the same stage of life.", "One survey cannot tell the two apart. Follow the same group over time."]),
+        ("What each ideology asks for", "Compare the role that each gives to the national government, the states and the individual.",
+         ["Liberal: more national action on the economy, health and schools.", "Conservative: less national action, more for states and markets.", "Libertarian: little from any level, except to protect property and liberty.", "Parties lean toward an ideology. Single members can differ."]),
+    ],
+    PA: [
+        ("How parties adapt", "Parties want to win, so they change when voters, rules or technology change.",
+         ["Primaries took the choice of nominees away from party leaders.", "Candidate-centered campaigns sell the person, not the party.", "Critical election: groups of voters switch parties and stay.", "Voter data lets a party send each group its own message."]),
+        ("Why third parties stay small", "Look at the rule for turning votes into seats before you look at the voters.",
+         ["Winner take all: 15 percent everywhere can win nothing.", "Proportional representation: 15 percent of votes, about 15 percent of seats.", "Major parties borrow a third party's best ideas.", "States make new parties collect signatures to get on the ballot."]),
+        ("Rules and habits of voting", "Turnout depends on what the law makes easy and on what people believe.",
+         ["Structural barriers: hours, registration, identification.", "Political efficacy: the belief that taking part matters.", "Presidential elections draw more voters than midterms.", "Seventeenth Amendment: voters choose senators."]),
+    ],
+    EL: [
+        ("Running a modern campaign", "Campaigns are long, costly and run by professionals. Each feature has a benefit and a drawback.",
+         ["Consultants bring skill, but candidates may sound alike.", "Raising money takes time from governing.", "Social media brings in small donors and spreads errors fast.", "Open seats are the easiest to win from the other party."]),
+        ("Who shapes policy", "Different groups matter at different stages. Protest gets attention. Experts and insiders shape the details.",
+         ["Single-issue group: one question. Ideological group: a whole set of beliefs.", "Selective benefits for members reduce free riding.", "Amicus curiae brief: advice to a court from an outside group."]),
+        ("Media that people choose", "With so many outlets, people can hear only what they already believe, or avoid the news altogether.",
+         ["Agenda setting: coverage decides what people think about.", "Horse-race stories reward the leader in the polls.", "Investigations let the media watch over government.", "Check a claim against the original record."]),
+    ],
+}
