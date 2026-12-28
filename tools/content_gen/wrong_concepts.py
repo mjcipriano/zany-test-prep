@@ -533,7 +533,7 @@ translation :: the synthesis of mRNA in the nucleus using the sequence of DNA | 
 RNA splicing :: the removal of exons from a pre-mRNA and the joining of introns | the addition of a cap and a poly-A tail to a pre-mRNA
 codon :: a sequence of three tRNA nucleotides that pairs with a matching sequence in mRNA | a sequence of DNA where RNA polymerase binds to begin transcription
 point mutation :: the loss of a whole chromosome | a change in the number of chromosome sets
-frameshift mutation :: a substitution of one nucleotide for another that changes a single amino acid in the protein | an insertion or deletion of exactly three nucleotides, which adds or removes one amino acid
+frameshift mutation :: the reversal of a stretch of DNA, so that its bases are read in the opposite order | an insertion or deletion of exactly three nucleotides, which adds or removes one amino acid
 silent mutation :: a change in DNA that creates an early stop codon | a change in DNA that replaces one amino acid with another
 operon :: a single eukaryotic gene with its own promoter and several enhancers | a segment of DNA that can move from one place in a genome to another
 repressor :: a protein that binds DNA and increases transcription | an RNA that blocks a ribosome
@@ -904,7 +904,7 @@ transfer payment :: a payment from a household to a firm in exchange for a good 
 liquidity :: the rate of return that an asset pays its holder each year | the total value of the assets that a person or firm owns
 stock :: a certificate of debt that pays its holder a fixed rate of interest | the goods that a firm holds in its warehouse
 rate of return :: the price at which an asset can be sold today | the interest rate that the central bank charges
-present value :: the amount that a sum of money held today will grow to at a future date | the current market price of a share
+opportunity cost of holding money :: the loss in what a dollar can buy when the price level rises | the fee that a bank charges each month to keep a checking account open
 financial intermediary :: a government agency that insures deposits against the failure of a bank | a firm that sells goods on credit
 bank assets :: the things a bank owes to others, chiefly the deposits of its customers | the profits a bank pays to its owners
 bank liabilities :: the things a bank owns or is owed, such as reserves and loans | the fines a bank pays to regulators

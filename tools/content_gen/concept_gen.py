@@ -12,6 +12,7 @@ to be offered against each other at all.
 """
 from __future__ import annotations
 
+import functools
 import random
 import zlib
 
@@ -52,6 +53,20 @@ def parse_overlap(text, rows):
             assert left in terms and other in terms, f"unknown term in overlap: {clause}"
             pairs.add(frozenset((left, other)))
     return pairs
+
+
+def _drawn_again(fn):
+    """``fn``, drawn again when a term overlaps with so many others that the table has too few
+    names left to offer (a central bank beside its own tools)."""
+    @functools.wraps(fn)
+    def run(rng, d):
+        for _ in range(60):
+            try:
+                return fn(rng, d)
+            except IndexError:
+                continue
+        raise IndexError("too few names that do not overlap")
+    return run
 
 
 def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
@@ -212,6 +227,7 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
                     sub="comparisons", tags=tags + ["comparison"],
                     why=f"Situation 1 illustrates “{a[0]}”: {a[1]}. Situation 2 illustrates “{b[0]}”: {b[1]}.")
 
+    pair = _drawn_again(pair)
     fns = [define, meaning, apply, example, principle, pair]
     for fn in fns:
         fn.__name__ = f"{prefix}_{fn.__name__}"

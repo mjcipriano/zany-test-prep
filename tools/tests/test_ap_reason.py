@@ -18,6 +18,8 @@ import yaml
 
 from tools.tests import helpers
 from content_gen import ap_data, ap_reason_econ as E, ap_reason_physics as P
+from content_gen import exam_plans  # noqa: F401  (must load before ap_exams)
+from content_gen.ap_exams import FIVE_CHOICES  # noqa: E402
 
 EXAMS = helpers.ROOT / "content" / "exams"
 COURSES = {"apphysics1": 14, "apmicro": 18, "apmacro": 18, "apcsp": 12}
@@ -208,6 +210,9 @@ PRICE = re.compile(r"^the (price (?!at)(?!buyers).*|wage|rent|real interest rate
 QUANTITY = re.compile(r"^the (quantity of (?!money).*|number of (meals|coats|carpenters|electricians|robots|shots).*)$|^real output$|^the quantity sold$")
 
 
+TABLES = {"labor_schedule", "cost_schedule", "demand_schedule", "price_basket", "gdp_table", "t_account"}
+
+
 def solve(dd, ds):
     """Price and quantity where 100 + 10·dd − P = −20 + 10·ds + P."""
     p = (120 + 10 * dd - 10 * ds) / 2
@@ -324,7 +329,7 @@ class EconomicsTests(unittest.TestCase):
         seen = collections.Counter()
         for exam in ("apmicro", "apmacro"):
             for q in questions(exam):
-                if not q.get("stimulus"):
+                if family(q) not in TABLES:                    # the topic modules' families have tests of their own
                     continue
                 want = self.table_answer(q)
                 seen[family(q)] += 1
@@ -333,7 +338,7 @@ class EconomicsTests(unittest.TestCase):
                         self.assertTrue(key(q).startswith(want), q["prompt"])
                     else:
                         self.assertEqual([o for o in options(q) if abs(num(o) - want) < 0.006], [key(q)], f"{q['prompt']} {want}")
-        self.assertEqual(len(seen), 6)
+        self.assertEqual(set(seen), TABLES)
 
 
 # ------------------------------------------------------------------- programs
@@ -528,8 +533,8 @@ class ShapeTests(unittest.TestCase):
             qs = list(questions(exam))
             with self.subTest(exam=exam):
                 self.assertGreaterEqual(len(qs), 5 * share)
-                self.assertTrue(all(q["subskill"] == "reasoning" and len(set(options(q))) == 4 for q in qs))
-                self.assertEqual({q["skill"] for q in qs}, {row[0] for row in ap_data.load()[exam] if getattr(row[1], "sub", "") not in ("multistep", "two_answers")})
+                self.assertTrue(all(q["subskill"] == "reasoning" and len(set(options(q))) == (5 if exam in FIVE_CHOICES else 4) for q in qs))
+                self.assertEqual({q["skill"] for q in qs}, {row[0] for row in ap_data.load()[exam] if getattr(row[1], "sub", "reasoning") == "reasoning"})
                 modules = yaml.safe_load((EXAMS / exam / "exam.yaml").read_text(encoding="utf-8"))["timed_test"]["modules"]
                 self.assertIn({"tag": "reasoning", "count": share}, modules[0]["quotas"])
 

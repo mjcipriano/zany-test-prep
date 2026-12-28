@@ -113,7 +113,16 @@ def ask(rng, fig, prompt, right, wrong, *, sub, why, tags=(), est=90, spare=()):
     return text(rng, prompt, _one_pi(right), [(_one_pi(o), note) for o, note in chosen], sub=sub, why=_one_pi(why), est=est, tags=list(tags), stim=F.stimulus(fig))
 
 
-_SLIP = "Recheck each factor in the calculation."
+# What a wrong answer says that is the right one times a plain factor, or a step away from it.
+_SLIPS = {2: "That is twice the answer. Look for a factor of ½ left out, or a 2 used twice.",
+          0.5: "That is half of the answer. Look for a factor of ½ too many.",
+          4: "That is four times the answer. Look for a square that was left out, or a 2 used twice.",
+          0.25: "That is one fourth of the answer. Look for a factor of ½ used twice.",
+          0.1: "That is one tenth of the answer. Check the decimal point, and whether g was left out.",
+          0.2: "That is one fifth of the answer. Read the two axes again before you divide.",
+          3: "That is three times the answer. Read the values from the figure again.",
+          1.5: "That is one and a half times the answer. Read the values from the figure again."}
+_READ = "Close, but a value was misread. Read the figure again, tick by tick."
 
 
 def askq(rng, fig, prompt, val, unit, wrong, *, sub, why, tags=(), est=90):
@@ -124,12 +133,12 @@ def askq(rng, fig, prompt, val, unit, wrong, *, sub, why, tags=(), est=90):
     opts = [(u_(v, unit), note) for v, note in wrong if abs(float(v) - v0) > 1e-9 and (float(v) != 0 or v0 <= 0)]
     if v0 <= 0:                                           # by_rank fills a short side only for a positive answer
         step = 1 if v0 == int(v0) else 0.5
-        opts += [(u_(v0 + k * step, unit), "Recheck the sign and the size of each step.") for k in (1, -1, 2, -2, 3, -3)]
+        opts += [(u_(v0 + k * step, unit), "Close, but a value was misread. Check each reading and its sign against the figure.") for k in (1, -1, 2, -2, 3, -3)]
         spare = []
     else:                                                 # and it has nothing below a small whole number
-        opts += [(u_(v0 * k, unit), _SLIP) for k in (0.5, 0.25, 0.1)]
-        spare = [(u_(v, unit), _SLIP) for v in (v0 * 2, v0 / 2, v0 * 3, v0 + 1, v0 - 1, v0 * 4, v0 + 2, v0 - 2, v0 * 1.5, v0 - 3,
-                                                 v0 / 4, v0 / 5, v0 - 0.5, v0 + 0.5)
+        opts += [(u_(v0 * k, unit), _SLIPS[k]) for k in (0.5, 0.25, 0.1)]
+        spare = [(u_(v, unit), next((note for k, note in _SLIPS.items() if abs(v - v0 * k) < 1e-9), _READ))
+                 for v in (v0 * 2, v0 / 2, v0 * 3, v0 + 1, v0 - 1, v0 * 4, v0 + 2, v0 - 2, v0 * 1.5, v0 - 3, v0 / 4, v0 / 5, v0 - 0.5, v0 + 0.5)
                  if v > 0 and abs(v - v0) > 1e-9]
     return ask(rng, fig, prompt, u_(val, unit), opts, sub=sub, why=why, tags=tags, est=est, spare=spare)
 
@@ -998,13 +1007,13 @@ def pf_fbd_loop(rng, d):
                        ("bucket", "the tension in the rope", "FT")
     for _ in range(400):
         m = rng.choice([1, 2, 4, 5] if not car else [100, 200, 400, 500])
-        r = rng.choice([Fraction(1, 2), 1, 2, Fraction(5, 2), 4, 5, 8, 10] if not car else [5, 8, 10, 16, 20])
-        v = rng.choice([2, 3, 4, 5, 6, 8, 10] if not car else [10, 12, 14, 15, 16, 20])
+        r = rng.choice([Fraction(1, 2), Fraction(4, 5), 1, Fraction(5, 4), Fraction(3, 2), 2] if not car else [8, 10, 12, 16, 20])
+        v = rng.choice([2, 3, 4, 5, 6, 8] if not car else [10, 12, 14, 15, 16, 20])
         top = rng.random() < 0.5
         w = m * G
         fc = Fraction(m * v * v) / r                       # net force toward the center
         other = fc - w if top else fc + w                  # the track's push or the rope's pull
-        if fc.denominator == 1 and other > 0 and other != w and fc <= 6 * w:
+        if fc.denominator == 1 and other > 0 and other != w and fc <= (4 if car else 6) * w:
             break
     else:
         raise Degenerate("loop")
@@ -1170,7 +1179,7 @@ def pf_spring_graph(rng, d):
     intro = "The graph shows the force needed to hold a spring stretched, plotted against the spring's extension. "
     sub, tags = "spring_energy", ["energy", "springs"]
     if d == "easy" and rng.random() < 0.5:
-        x = rng.choice([0.6, 0.8, 1, 1.5, 2])
+        x = rng.choice([0.6, 0.7, 0.8, 0.9, 1])
         return askq(rng, fig, intro + f"The spring keeps to the same straight line beyond the graph. What force is needed to hold "
                                       f"it at an extension of {n_(x)} m?", k * x, "N",
                     [(5 * step, "That is the force at 0.5 m, the largest extension shown. The force keeps growing in proportion."),
@@ -2198,6 +2207,8 @@ def pf_pipe(rng, d):
                     why=f"A₁v₁ = A₂v₂, and area is proportional to diameter squared. The diameter falls by a factor of {k}, so the "
                         f"area falls by a factor of {ratio} and the speed rises to ({ratio})({n_(v1)}) = {n_(v2)} m/s.")
     dp = RHO_W * (v2 * v2 - v1 * v1) / 2 / 1000
+    if len(n_(dp).replace(".", "").strip("0")) > 3:       # 16.875 kPa is more than a student should have to say
+        raise Degenerate("unround pressure")
     return askq(rng, fig, lead + f"By how much is the pressure in the narrow part lower than the pressure in the wide part? "
                                  f"{RHO_WATER}", dp, "kPa",
                 [(RHO_W * (v2 - v1) ** 2 / 2 / 1000, "Subtract the squares of the speeds, not the speeds themselves."),

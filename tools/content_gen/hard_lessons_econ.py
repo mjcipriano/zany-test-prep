@@ -189,7 +189,7 @@ MACRO = {
                "The naming questions in this lesson turn on small distinctions. Ask whose balance sheet it is, how fast "
                "the asset turns into cash, and whether an amount is measured now or later.",
                ["A bank's assets: reserves, loans and bonds. Its liabilities: chiefly its customers' deposits.",
-                "Present value = future amount ÷ (1 + r) for each year. A higher r makes it smaller.",
+                "Holding cash costs the interest it could have earned: $2,000 at 5% gives up $100 a year.",
                 "A bond that pays $50 a year: at $1,000 it returns 5%, and at $1,250 only 4%.",
                 "M2 is M1 plus less liquid assets such as small time deposits. The monetary base is currency + reserves."]),
     ],
