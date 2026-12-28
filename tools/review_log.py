@@ -412,7 +412,7 @@ def main():
         p = sub.add_parser(name)
         p.set_defaults(run=globals()[f"cmd_{name}"])
         if name in ("index", "status", "coverage"):
-            p.add_argument("--exam", nargs="*", default=None)
+            p.add_argument("--exam", nargs="*", action="extend", default=None)
         if name in ("todo", "sheet", "blind"):
             p.add_argument("--exam", nargs=1, required=True)
             p.add_argument("--kind", choices=["fact", "form", "family", "set", "pool", "card", "task"])
