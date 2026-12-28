@@ -516,6 +516,24 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   `accepted`, the explanation names them all, and it says to type only one.
 - A family's wrong answers become `mistakes`, each with its note. "Check your arithmetic" is
   not worth a note.
+- A note says what the wrong number is, in the question's own numbers ("This is y at the other
+  solution, where x = −3"), not in a formula with letters that the question does not show.
+- Numbers of 1,000 and more have a comma in the prompt, the explanation and the notes
+  (`util.grouped`). Years do not.
+- The explanation ends in a form that fits the answer field. If the key cannot be typed as the
+  explanation writes it (168/25), it says what to type (6.72).
+
+## A second right option
+
+- No wrong option says the same as the right one in other words: a list in another order ("6 and 0"
+  beside "0 and 6"), an expression in another form, an equation solved for the other letter.
+  `tools/audit/twins.py` looks for these in every exam. December 2026: 57 shipped questions had one.
+- A question that wants one particular form or order says so ("in factored form", "from top to
+  bottom"); then an equal option is a fair trap, and the check leaves it alone.
+- Judge every option from the prompt, not only the key: a family is solved when exactly one option
+  passes (`tools/tests/test_gaps_solved.py` is an example). Checking only the key missed all 57.
+- Two estimates whose ranges overlap a little may still differ. Ask only when the gap is within one
+  margin of error or beyond both, and give each sample a margin that its size can have.
 
 ## Checklist before a content change is done
 

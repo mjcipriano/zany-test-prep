@@ -626,6 +626,10 @@ rule("The line of best fit for the scatterplot is y = @. One data point is (#, #
 rule("One city has a temperature of #°, and another has a temperature of #°. By how many degrees do the two temperatures differ?")(lambda q, a, b: abs(a - b))
 rule("A straight #-foot pole leans against a wall with its foot # feet from the wall. The foot is then pulled out until it is # feet from the wall. By how many feet does the top of the pole slide down the wall?")(
     lambda q, long, near, far: root(long * long - near * near) - root(long * long - far * far))
+rule("A rectangle has a diagonal of length # and one side of length #. What is the area of the rectangle?")(lambda q, d, a: a * root(d * d - a * a))
+rule("A rectangle has a diagonal of length # and one side of length #. What is the perimeter of the rectangle?")(lambda q, d, a: 2 * (a + root(d * d - a * a)))
+rule("A rectangular @ is # meters long and # meters wide. How many meters shorter is it to walk straight from one corner to the opposite corner than to walk along two sides?")(
+    lambda q, what, a, b: a + b - root(a * a + b * b))
 rule("A boat sails # miles due east, then # miles due north, and then straight back to its starting point. How many miles does it sail in all?")(lambda q, a, b: a + b + root(a * a + b * b))
 
 # ---- area and volume; "kπ" questions give the number in front of π
