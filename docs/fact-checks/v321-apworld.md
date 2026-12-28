@@ -143,3 +143,10 @@ Luddites, the Chartists, Menelik at Adwa, abolition in Brazil in 1888, the unifi
 WTO, the embargo of 1973, Muhammad Ali's mills, the Safavids to 1722, Goa in 1510, Akbar's house of worship of 1575, Talikota in 1565, the twelve years of the Pueblo Revolt, King Philip's War, abolition in
 Suriname and the British Empire, the Treaty of Amiens, the Concordat, the coastal evacuation of the 1660s, the Uganda Railway, British railroads in Argentina, Japan's leaving the League, the Algerian war, the
 Great Leap Forward, the Cambodian massacres, the withdrawal from Afghanistan in 1989 and the crown's patronage of the church in Spanish America.
+
+## Lesson screens
+
+The new screens (`SCREENS`) repeat claims of the new sets and rows of `fact-world.md`. Beyond those, looked up on December 28: lateen sails of the caravel (W: Caravel); Gujarati merchants (W: Indian Ocean trade);
+firearms and the rise of Asante (W: Asante Empire); a league without an army whose council and assembly needed a unanimous vote (W: League of Nations); an Inca economy largely without money (W: Inca Empire); reggae
+(W: Reggae). From the course description's own list of examples: heart disease, Alzheimer's disease, HIV/AIDS. From memory: that the methods of finding latitude came to Europe through the Islamic world, and that
+many Algerians moved to France.
