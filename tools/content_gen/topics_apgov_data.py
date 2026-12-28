@@ -79,7 +79,8 @@ def party_votes(rng, d):
         gaps = rng.sample([rng.randint(82, 94), rng.randint(48, 62), rng.randint(20, 34), rng.randint(2, 12)], 4)
         rows = []
         for g in gaps:
-            low = rng.randint(3, 98 - g)
+            # only the closest pair has a majority of both parties; on the other bills one party is mostly for and one mostly against
+            low = rng.randint(56, 98 - g) if g < 15 else rng.randint(max(3, 52 - g), min(48, 98 - g))
             pair = [low + g, low]
             rng.shuffle(pair)
             rows.append(pair)
@@ -88,7 +89,7 @@ def party_votes(rng, d):
         k = gaps.index(max(gaps) if most else min(gaps))
         return _gov(rng, f"Which vote is the best example of {'partisan' if most else 'bipartisan'} voting?", bills[k],
                     [(bills[i], f"The parties were {gaps[i]} points apart here, {'less' if most else 'more'} than on {bills[k]}.") for i in range(4) if i != k],
-                    f"Compare the two parties on each bill. They were {gaps[k]} points apart on {bills[k]}, the {'largest' if most else 'smallest'} gap. In partisan voting members follow their party; in bipartisan voting the parties vote much alike.", stim)
+                    f"Compare the two parties on each bill. They were {gaps[k]} points apart on {bills[k]}, the {'largest' if most else 'smallest'} gap. " + ("In partisan voting nearly all members of one party oppose nearly all of the other." if most else "In bipartisan voting most members of both parties are on the same side."), stim)
     if d == "medium":
         blue = rng.randint(222, 240)
         gold = 435 - blue
@@ -175,7 +176,9 @@ def seats_by_rule(rng, d):
     right, wrong = both_ways([f"{names[k]} is helped by the winner-take-all rule", f"{names[k]} is hurt by the winner-take-all rule"],
                              [f"its {share[k]}% of the votes brought {pw}% of the seats", second],
                              f"{names[k]} is {'helped' if word == 'more' else 'hurt'} by the winner-take-all rule", f"its {share[k]}% of the votes brought {pw}% of the seats",
-                             lambda v, r: "Compare the party's share of the seats with its share of the votes. Its rank among the parties does not show what the rule did.")
+                             lambda v, r: (f"{pw}% of the seats is {word} than {share[k]}%, so the rule {'helped' if word == 'more' else 'hurt'}." if "brought" in r else
+                                          "The first half is right, but rank is no reason. Compare its share of the seats with its share of the votes." if ("helped" in v) == (word == "more") else
+                                          f"Rank does not show what the rule did, and {pw}% of the seats is {word} than {share[k]}% of the votes."))
     return _gov(rng, f"Which statement about {names[k]} does the table support best?", right, wrong,
                 f"{names[k]} won {won[k]} of {seats} seats, or {pw}%, with {share[k]}% of the votes. " + (f"The leading party usually gets a bonus of this kind; here it is {pw - share[k]} points." if k == big else "Small parties whose voters are spread out rarely come first in a district, so they win few seats or none."), stim)
 
@@ -217,7 +220,8 @@ def cohorts(rng, d):
         r1, r2 = "every group changed in the same way as it grew older", "each group kept its own view as it grew older"
         right, wrong = both_ways(["The pattern is a life cycle effect", "The pattern is a generational effect"], [r1, r2],
                                  "The pattern is a life cycle effect" if kind == "life" else "The pattern is a generational effect", r1 if kind == "life" else r2,
-                                 lambda v, r: "Follow one group from left to right first, and then compare the groups with one another at the same age.")
+                                 lambda v, r: (("Every group changed, so none kept its own view." if kind == "life" else "Follow one group from left to right: its bars hardly change.") if r != (r1 if kind == "life" else r2) else
+                                               f"That is what the chart shows, but it has the other name: a {'life cycle' if kind == 'life' else 'generational'} effect."))
         return _gov(rng, "Which conclusion does the chart support?", right, wrong,
                     ("Each group starts at about the same level and falls by about the same amount. The change goes with a stage of life." if kind == "life" else "The bars for each group stay nearly level, but the groups differ at every age. The difference goes with when people were born."), stim)
     ans = rows[2][2]
@@ -350,9 +354,9 @@ def media_trust(rng, d):
         raise Degenerate
     stim = table("People who trust four news outlets (%, invented figures)", ["Outlet", "Democrats", "Republicans"], [[o, *r] for o, r in zip(outlets, rows)])
     who = ["Democrats", "Republicans"]
-    return _gov(rng, "Two candidates want to hold a debate where the largest possible share of each party's supporters will trust the outlet. Which outlet should they choose?", outlets[k],
+    return _gov(rng, "Two candidates are choosing an outlet for a debate. Neither wants one that few people in his or her own party trust, so they judge each outlet by the party that trusts it less. Which should they choose?", outlets[k],
                 [(outlets[i], f"Only {lows[i]}% of {who[rows[i].index(lows[i])]} trust it" + (", although it is the most trusted outlet of all on average." if sums[i] == max(sums) else ".")) for i in range(4) if i != k],
-                f"Look at the lower of the two figures for each outlet: {', '.join(str(v) + '%' for v in lows)}. It is highest for {outlets[k]}, so neither side is left with an outlet that most of its people reject.", stim)
+                f"Look at the lower of the two figures for each outlet: {', '.join(str(v) + '%' for v in lows)}. It is highest for {outlets[k]}. An outlet that is trusted more on average may be trusted by one party only.", stim)
 
 
 # ---------------------------------------------------------------- 5.9 midterm elections
@@ -394,7 +398,7 @@ def midterms(rng, d):
         if len(near) < 3:
             near.append(y + 22)
         return _gov(rng, f"The graph shows House seats lost by the president's party. If the trend holds, about how many seats would the party lose in a year when approval stands at {x}%?", f"About {y}",
-                    [(f"About {v}", f"Go up from {x}% to the trend line, and then across to the scale.") for v in near],
+                    [(f"About {v}", f"The trend line stands at {v} where approval is about {top - v / s:.0f}%, not {x}%." if lo <= top - v / s <= hi else f"No point of the trend line in the graph is {'as high' if v > y else 'as low'} as {v}.") for v in near],
                     f"At {x}% the trend line is at about {y} seats. The line slopes down: the higher the approval, the smaller the loss.", stim, rank=False)
     spare = rng.choice([v for v in range(law(54), law(38) + 1) if v > 0 and v % (2 * s) == 0] or [0])
     if not spare:
@@ -434,7 +438,8 @@ def campaign_money(rng, d):
             raise Degenerate
         opts = {(x, y): (f"{x} on both counts" if x == y else f"{x} in campaign money, {y} in all money") for x in ("Ada Ruiz", "Ben Cole") for y in ("Ada Ruiz", "Ben Cole")}
         return _gov(rng, "Who was ahead in money given to the campaign, and who was ahead when all of the money in the table is counted?", opts[(w1, w2)],
-                    [(o, "Add the first three rows for each candidate. Then add the fourth.") for key, o in opts.items() if key != (w1, w2)],
+                    [(o, " ".join([f"In campaign money, the first three rows, {w1} leads {max(own_a, own_b)} to {min(own_a, own_b)}."] * (key[0] != w1) + [f"With all four rows {w2} leads {max(all_a, all_b)} to {min(all_a, all_b)}."] * (key[1] != w2)))
+                     for key, o in opts.items() if key != (w1, w2)],
                     f"Campaign money: {own_a} against {own_b} (Ruiz first). With super PACs: {all_a} against {all_b}. " + ("Independent spending changed who was ahead." if w1 != w2 else "Independent spending did not change who was ahead."), stim)
     who, x = rng.choice([("Ada Ruiz", ada), ("Ben Cole", ben)])
     votes = rng.choice([v_ for v_ in (400, 500, 800, 1000, 1200, 1600, 2000) if sum(x) * 1000 % v_ == 0 and x[3]] or [0])
