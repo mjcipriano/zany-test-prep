@@ -150,3 +150,23 @@ The new screens (`SCREENS`) repeat claims of the new sets and rows of `fact-worl
 firearms and the rise of Asante (W: Asante Empire); a league without an army whose council and assembly needed a unanimous vote (W: League of Nations); an Inca economy largely without money (W: Inca Empire); reggae
 (W: Reggae). From the course description's own list of examples: heart disease, Alzheimer's disease, HIV/AIDS. From memory: that the methods of finding latitude came to Europe through the Islamic world, and that
 many Algerians moved to France.
+
+## The fifteen passages called "a historian's interpretation"
+
+They were written for the app earlier and nobody had looked their statements up. Read on December 28, 2026, on Wikipedia pages:
+
+| Passage | Statements | Page | Result |
+|---|---|---|---|
+| Mongols | merchants favored, postal relays (yam), engineers moved between countries, plague spread from the Mongol lands | W: Pax Mongolica; W: Mongol Empire | confirmed |
+| religion and rulers | princes chose Lutheranism or Catholicism for their lands; Akbar's Hindu nobles; Shia Islam official in Persia | W: Peace of Augsburg; W: Akbar; W: Safavid Iran | confirmed |
+| the cargo after 1492 | crops, animals, disease | W: Columbian exchange | confirmed |
+| sugar | about 12.75 million loaded; about 5.5 million of them to Brazil; shippers and insurers | W: Atlantic slave trade; W: Slavery in Brazil | confirmed; the share that went to the Caribbean, and so "the large majority" to sugar colonies, is from memory |
+| the peace of 1919 | self-determination "at least for European states"; mandates | W: Self-determination; `fact-world.md` | confirmed |
+| dictatorships | control of the press, film and radio, one party, police | W: Totalitarianism; W: Fascism | confirmed; the page adds that some historians think that total control was never reached |
+| Cold War | no direct fighting, support of opposite sides in other wars, Angola | W: Cold War | confirmed |
+| independence | 200,000 to 2 million deaths at partition; general strike of 1950 in the Gold Coast; settlers in Algeria and Kenya | W: Partition of India; W: Kwame Nkrumah; W: Algerian War; W: Mau Mau rebellion | confirmed |
+| globalization | standard containers; more than 850 million people in China out of extreme poverty | W: Containerization; W: Poverty in China | confirmed |
+| Britain first | high wages and cheap coal (Allen); the Yangtze delta comparable to Europe; Egypt's state mills | W: Industrial Revolution; W: Great Divergence; W: Muhammad Ali of Egypt | confirmed; Russia's imports of machines not looked up |
+| migrants | Mauritius, Fiji, the Caribbean, the Uganda Railway | W: Indian indenture system; W: Uganda Railway | confirmed; tin in Malaya and the lost passage home not looked up |
+| tools of empire | steamships, Omdurman | `frq-history.md` | quinine for European troops not confirmed on the page read |
+| states of 1200–1450; gunpowder empires; Atlantic revolutions | general statements | `fact-world.md` in part | not looked up one by one |
