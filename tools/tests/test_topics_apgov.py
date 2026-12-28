@@ -17,6 +17,7 @@ from content_gen import topics_apgov_sources as S  # noqa: E402
 from content_gen.ap_core import retrying  # noqa: E402
 
 SETS = A.SETS["apgov"] + S.SETS["apgov"]
+FAMILIES = {f"family:{fn.__name__}" for _, fn, _ in D.COURSE["apgov"]}
 DRAWS = 150
 # words quoted beside a text that come from another document or are a title, not from the text itself
 ELSEWHERE = {
