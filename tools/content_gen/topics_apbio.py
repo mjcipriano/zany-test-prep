@@ -181,7 +181,7 @@ CELL = [
     # 2.10 endosymbiosis
     {"id": "a-cell-within-a-cell", "difficulty": "medium",
      "source": table("Three places where proteins are made: 1, a bacterium; 2, the mitochondria of a mouse cell; 3, the cytosol of the same cell", ["", "1", "2", "3"],
-                     [["DNA", "circle", "circle", "none"], ["Ribosomes", "small", "small", "large"], ["Drug X", "stops", "stops", "goes on"], ["New ones", "split", "split", "–"]]),
+                     [["DNA", "circle", "circle", "none"], ["Ribosomes", "small", "small", "large"], ["Drug X", "stops", "stops", "goes on"], ["Splits in two", "yes", "yes", "–"]]),
      "questions": [
          (CELLS, DATA, "“Drug X” shows whether proteins are still made when an antibiotic is added. Which claim does the table support?",
           "Mitochondria descend from bacteria that once lived freely on their own",
