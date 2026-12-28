@@ -464,8 +464,8 @@ PASSAGES3 = [
             "Whenever a city faces a budget shortfall, someone proposes cutting the "
             "library. The reasoning is familiar: books are cheap, the internet is "
             "everywhere, and surely a building full of shelves is a luxury. This reasoning "
-            "misunderstands what a library now does. In most cities the library is the "
-            "only indoor public space where no one is required to buy anything. It is "
+            "misunderstands what a library now does. In many cities the library is one of the few "
+            "indoor public spaces where no one is required to buy anything. It is "
             "where people without a home address receive mail, where job seekers print "
             "résumés, where children whose parents work late are safe until dinner, and "
             "where someone learning a new language can practice without embarrassment. "
@@ -477,7 +477,7 @@ PASSAGES3 = [
         "main_idea": (
             "Which choice best states the author's main argument?",
             ["Cities should fund libraries because printed books remain more reliable than online sources.",
-             "Libraries provide essential services that are overlooked when their value is measured by book circulation alone.",
+             "Libraries provide services that go unseen when their worth is measured only in books checked out.",
              "Libraries have become obsolete as public spaces now that internet access is nearly universal.",
              "Emergency rooms and police departments should take over the services that libraries currently offer."],
             1,
@@ -493,7 +493,7 @@ PASSAGES3 = [
              "is usually proposed by officials who have never set foot in a library",
              "would be acceptable if libraries first reduced the size of their book collections"],
             0,
-            ["Correct. The final sentences say the cost is 'transferred, in a less visible form' to other services.",
+            ["Correct. The last sentence says that closing a library 'simply transfers that cost, in a less visible form' to other services.",
              "The author rejects the internet argument rather than accepting it conditionally.",
              "The author does not characterize the proposers' habits.",
              "Book collections are not the author's concern; services are."],
@@ -522,7 +522,7 @@ PASSAGES3 = [
         "evidence": (
             "Which quotation best supports the idea that the library's value is hard to measure?",
             ["'books are cheap, the internet is everywhere'",
-             "'the library is the only indoor public space where no one is required to buy anything'",
+             "'one of the few indoor public spaces where no one is required to buy anything'",
              "'It simply transfers that cost, in a less visible form'",
              "'None of these services appears in a count of books checked out'"],
             3,
@@ -830,17 +830,16 @@ PASSAGES3 = [
     {
         "id": "moraine", "title": "Stones Out of Place",
         "text": (
-            "Travelers across the farmland of the northern plains sometimes notice a boulder the size of a "
-            "cart sitting alone in a field, miles from any rock of its kind. Geologists call such stones "
-            "'erratics,' and the name was apt: nothing in the surrounding "
-            "geology could explain how they got "
-            "there. The explanation lay to the north. During the last ice age, sheets of ice more than a "
-            "kilometer thick crept south, plucking rock from the bedrock beneath and carrying it, frozen in "
-            "place, for hundreds of kilometers. When the climate warmed and the ice melted, everything it "
-            "carried dropped where it stood. The ridges of gravel that mark the farthest advance of the ice, "
-            "called moraines, now run across the landscape like the rim of a dried puddle. By matching an "
-            "erratic's minerals to the bedrock where they originate, geologists can trace the path of ice "
-            "that vanished ten thousand years ago."),
+            "Travelers across the farmland of the northern plains sometimes notice a boulder the size of a cart "
+            "sitting alone in a field, miles from any rock of its kind. Geologists call such stones 'erratics,' "
+            "and the name was apt: nothing in the surrounding geology could explain how they got there. The "
+            "explanation lay to the north. During the last ice age, sheets of ice more than a kilometer thick "
+            "crept south, plucking rock from the bedrock beneath and carrying it, frozen in place, for hundreds "
+            "of kilometers. When the climate warmed and the ice melted, everything it carried dropped where it "
+            "stood. Ridges of rock and gravel, called terminal moraines, mark the farthest advance of the ice "
+            "and run across the landscape like the rim of a dried puddle. By matching an erratic's minerals to "
+            "the bedrock where they originate, geologists can trace the path of ice that vanished ten thousand "
+            "years ago."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Farmers of the northern plains have long struggled to clear the enormous boulders that litter their fields and block their plows.",
@@ -854,29 +853,29 @@ PASSAGES3 = [
              "Correct. The passage explains erratics and moraines as glacial deposits and ends with geologists reading them as a map."],
             "The passage explains the origin of erratics and how they let geologists trace vanished ice."),
         "inference": (
-            "It can reasonably be inferred that a moraine marks the place where",
+            "It can reasonably be inferred that a terminal moraine marks the place where",
             ["the ice sheet stopped advancing and began to melt back",
+             "the ice carried off more rock than it did anywhere else",
              "the ice sheet was thickest during the ice age",
-             "the bedrock beneath the ice was hardest",
              "erratics are least likely to be found"],
             0,
-            ["Correct. Moraines mark 'the farthest advance of the ice,' where carried material dropped as melting began.",
-             "Thickness is not linked to moraines.",
-             "Bedrock hardness is not discussed.",
-             "Material dropped where the ice stood, so erratics would be common there."],
-            "The 'farthest advance' is the edge where the ice halted and released its load."),
+            ["Correct. These ridges mark 'the farthest advance of the ice,' so beyond them it did not go.",
+             "The passage does not compare how much rock the ice took from different places.",
+             "Thickness is not linked to moraines, and an edge is not where ice is thickest.",
+             "The ice dropped whatever it carried, so erratics can lie there too."],
+            "These ridges mark 'the farthest advance of the ice,' so beyond them it did not go."),
         "structure": (
-            "The author compares moraines to 'the rim of a dried puddle' in order to",
-            ["suggest that the ice sheets were much smaller than once believed",
+            "The author compares terminal moraines to 'the rim of a dried puddle' in order to",
+            ["illustrate how farmers mistook moraines for natural hills",
              "help the reader picture how melting ice left a ridge at its edge",
-             "argue that moraines are temporary features that will soon vanish",
-             "illustrate how farmers mistook moraines for natural hills"],
+             "suggest that the ice sheets were much smaller than once believed",
+             "argue that moraines are temporary features that will soon vanish"],
             1,
-            ["Scale is not the point of the comparison.",
+            ["Farmers' views of moraines are not mentioned.",
              "Correct. A dried puddle leaves a ring where its edge was, just as melting ice left a ridge at its farthest extent.",
-             "Nothing suggests moraines are vanishing.",
-             "Farmers' views of moraines are not mentioned."],
-            "The image explains the ridge as the mark of a former edge."),
+             "Scale is not the point of the comparison.",
+             "Nothing suggests moraines are vanishing."],
+            "A dried puddle leaves a ring where its edge was, just as melting ice left a ridge at its farthest extent."),
         "wic": (
             "Which choice gives the closest meaning of “apt” as it is used in the text?",
             ["likely", "quick to learn", "fitting", "inclined"],
@@ -887,17 +886,17 @@ PASSAGES3 = [
              "Tendency is not meant."],
             "An apt name is a suitable one."),
         "evidence": (
-            "Which quotation best supports the claim that erratics can reveal the path of vanished ice?",
-            ["'geologists can trace the path of ice that vanished ten thousand years ago'",
-             "'nothing in the surrounding geology could explain how they got there'",
+            "Which quotation best supports the claim that a boulder in a field can be linked to a distant source?",
+            ["'matching an erratic's minerals to the bedrock where they originate'",
              "'plucking rock from the bedrock beneath and carrying it, frozen in place, for hundreds of kilometers'",
+             "'nothing in the surrounding geology could explain how they got there'",
              "'everything it carried dropped where it stood'"],
             0,
-            ["Correct. This states that matching minerals to bedrock lets geologists trace the ice.",
-             "This describes the original mystery, not its use.",
-             "This explains how rocks were moved, not how geologists use them.",
-             "This explains deposition, not tracing."],
-            "The sentence about tracing the ice's path is the direct support."),
+            ["Correct. A match in minerals ties a stone to the place that it came from.",
+             "This tells how a boulder was moved, not how anyone can tell where it started.",
+             "This tells only that the source is not nearby.",
+             "This explains where a boulder came to rest, not where it came from."],
+            "A match in minerals ties a stone to the place that it came from."),
     },
     {
         "id": "within_reach", "title": "What Is Ours",
@@ -989,9 +988,9 @@ PASSAGES3 = [
         "main_idea": (
             "Which choice best describes what happens in the text?",
             ["A chess player loses her knight through carelessness and realizes too late that the game is lost.",
-             "Under time pressure, a chess player narrows her focus and commits to a sacrifice that unsettles her opponent.",
+             "Short of time, a chess player narrows her focus and makes a sacrifice that unsettles her opponent.",
              "A chess coach interrupts a tournament match to advise his student on managing her remaining time.",
-             "Two chess players agree to a draw after both run short of time in a long and evenly matched game."],
+             "Two chess players agree to a draw after both of them run short of time in a long and evenly matched game."],
             1,
             ["The knight is given up deliberately, as part of a plan.",
              "Correct. Priya applies her coach's advice, finds a path requiring the knight, and the boy finally looks up.",
@@ -1003,12 +1002,12 @@ PASSAGES3 = [
             ["Priya's move has surprised him or disturbed his sense of control",
              "he has realized that the clock is running out for both of the players",
              "he intends to offer Priya a draw out of sympathy for her",
-             "he had not noticed until then that his opponent was a girl"],
+             "he had forgotten whose turn it was"],
             0,
             ["Correct. He 'had not looked up once' until her sacrifice; the change signals that the move registered.",
              "He has more time than she does and has shown no concern about the clock.",
              "Nothing suggests sympathy or a draw.",
-             "His not looking up conveys detachment, not ignorance of who she is."],
+             "He pressed the clock himself, so he knows that it is her turn."],
             "The contrast with his earlier indifference makes the look a reaction to her move."),
         "structure": (
             "The author includes the coach's advice primarily to",
@@ -1699,7 +1698,7 @@ PASSAGES3 = [
             "Which detail best supports the claim that otters, not pollution, caused the kelp loss?",
             ["Kelp recovered where otters were reintroduced.",
              "Kelp forests rise thirty meters from the seafloor.",
-             "Otters were hunted nearly to extinction for their fur in earlier centuries.",
+             "Otters were hunted nearly to extinction for their fur.",
              "Ecologists called the bare stretches of rock urchin barrens."],
             0,
             ["Correct. If restoring otters restores kelp, otters were the missing factor.",
@@ -3271,70 +3270,68 @@ PAIRED3 = [
     {
         "id": "pen_keyboard",
         "text_a": (
-            "Students who take notes by hand, the author reports, consistently remember "
-            "more of a lecture than those who type. Because writing is slower, they cannot "
-            "transcribe, so they must decide what matters and put it in their own words, "
-            "and that act of compression is itself a form of learning. Typists, by "
-            "contrast, tend to produce near-verbatim records that they never fully "
-            "process. In several experiments, the handwriting advantage held even when "
-            "typists were explicitly warned not to transcribe. The author concludes that "
-            "the pen's limitations are a feature, and recommends that lecture halls "
-            "discourage laptops."),
+            "Students who take notes by hand remember more of a lecture than students who type. Psychologist "
+            "Renata Solheim compared the two groups several times, and the pen won even when she had warned the "
+            "typists not to copy the lecture word for word. The reason, I think, is that writing is slow. A "
+            "student with a pen cannot take down everything, so she has to decide what matters and put it in her "
+            "own words, and that is already a way of learning. A typist can keep up with the speaker without "
+            "listening to him. Lecture halls should ask students to put their laptops away."),
         "text_b": (
-            "The author accepts the finding that handwriting aids memory in the lecture "
-            "hall but questions the recommendation that follows. The experiments measured "
-            "recall of a single lecture within a week. They did not measure what students "
-            "did afterward with their notes, and typed notes are far easier to search, "
-            "reorganize, and share when preparing for an exam weeks later. Nor did the "
-            "studies include students with disabilities, for whom a keyboard may be the "
-            "only practical option. Rather than banning laptops, the author suggests "
-            "teaching students to type the way good note-takers write: selectively, in "
-            "their own words, and with the lecture rather than the screen as the focus."),
+            "I do not dispute Solheim's results. I dispute the rule. Her students were tested on a single "
+            "lecture within a week of hearing it. She did not ask what they did with their notes afterward, and "
+            "typed notes are easier to search, rearrange, and share before an exam. Such uses may matter more in "
+            "the end than what is remembered after a week. Nor did she test students with disabilities, for some "
+            "of whom a keyboard is the only way to take notes at all. Keep the laptops. Teach students to type "
+            "the way good note-takers write: only what matters, and in their own words."),
         "questions": [
-            ("Which choice best describes the relationship between the texts?",
-             ["Text 2 accepts Text 1's evidence but disputes the policy that Text 1 draws from it.",
-              "Text 2 presents new experiments that contradict the findings reported in Text 1.",
-              "Text 1 and Text 2 agree that laptops should be discouraged in lecture halls.",
-              "Text 2 argues that handwriting actually harms memory for lectures."],
+            (
+             "Which choice best describes the relationship between the texts?",
+             ["Text 2 accepts the results reported in Text 1 but not the rule that Text 1 draws from them.",
+              "Text 2 reports new results that go against the results reported in Text 1.",
+              "Text 2 agrees with the rule that Text 1 proposes but gives a different reason for it.",
+              "Text 2 argues that taking notes by hand makes a lecture harder to remember."],
              0,
-             ["Correct. Text 2 'accepts the finding' but 'questions the recommendation.'",
-              "Text 2 cites no new experiments.",
-              "Text 2 opposes banning laptops.",
-              "Text 2 accepts that handwriting aids memory."],
-             "Agreement on data, disagreement on policy."),
-            ("The author of Text 2 would most likely say that the experiments described in Text 1",
-             ["were so poorly designed that they should be disregarded entirely",
-              "showed that typed notes are better for immediate recall of lectures",
-              "measured too narrow an outcome to justify a general rule",
-              "included an adequate range of students with different needs"],
+             ["Correct. The first two sentences of Text 2 say so: 'I do not dispute Solheim's results. I dispute the rule.'",
+              "Text 2 gives no results of its own; it asks what Solheim's tests left out.",
+              "Text 1 wants laptops put away, and Text 2 says to keep them.",
+              "Text 2 does not dispute that students who write by hand remember more."],
+             "The first two sentences of Text 2 say so: 'I do not dispute Solheim's results. I dispute the rule.'"),
+            (
+             "The author of Text 2 would most likely say that the tests described in Text 1",
+             ["were done so badly that they should be ignored.",
+              "showed that typed notes are easier to remember.",
+              "measured too little to support a general rule.",
+              "included students with many different needs."],
              2,
-             ["Text 2 accepts the finding.",
-              "Text 2 accepts that handwriting won on recall.",
-              "Correct. Text 2 notes they measured only one lecture's recall within a week.",
-              "Text 2 says students with disabilities were not included."],
-             "Narrow outcome measurement is Text 2's critique."),
-            ("Based on the texts, both authors would most likely agree that",
-             ["verbatim notes are the most useful kind for later study",
-              "putting ideas in one's own words helps learning",
-              "the speed of typing is its chief advantage for learning",
-              "laptops should be prohibited in all lecture halls"],
+             ["The author accepts the results.",
+              "The tests showed the opposite, and the author does not dispute it.",
+              "Correct. They covered one lecture, within a week, and left out later study and students with disabilities.",
+              "The author complains that students with disabilities were not tested."],
+             "They covered one lecture, within a week, and left out later study and students with disabilities."),
+            (
+             "Based on the texts, both authors would most likely agree that",
+             ["notes are most useful when they hold every word of a lecture.",
+              "putting a lecture into one's own words helps a student learn it.",
+              "students learn more from a lecture when every laptop in the hall is put away.",
+              "the best thing about typing is how fast it is."],
              1,
-             ["Text 1 criticizes verbatim notes; Text 2 wants selective typing.",
-              "Correct. Text 1 praises compression into one's own words; Text 2 wants typists to do the same.",
-              "Neither says this.",
-              "Text 2 opposes prohibition."],
-             "Own-words processing is common ground."),
-            ("Text 2 raises which consideration that Text 1 does not address?",
-             ["the difference in speed between handwriting and typing",
-              "whether typists were warned against transcribing",
-              "the tendency of typists to produce verbatim notes",
-              "the needs of students with disabilities"],
+             ["Both want students to take down only what matters.",
+              "Correct. Text 1 calls it 'a way of learning,' and Text 2 wants typists to do it too.",
+              "Text 1 thinks so, but Text 2 would keep the laptops.",
+              "Text 1 thinks that slowness helps, and Text 2 praises typed notes for other reasons."],
+             "Text 1 calls it 'a way of learning,' and Text 2 wants typists to do it too."),
+            (
+             "Text 2 raises which consideration that Text 1 does not address?",
+             ["The difference in speed between writing and typing",
+              "The habit of copying a lecture word for word",
+              "How much students remember of a lecture",
+              "The needs of students who cannot write by hand"],
              3,
-             ["Text 1 discusses speed.",
-              "Text 1 mentions the warning.",
-              "Text 1 describes this tendency.",
-              "Correct. Only Text 2 mentions students for whom a keyboard is the only practical option."],
-             "Accessibility is Text 2's added consideration."),
+             ["Text 1 says that writing is slow and builds its argument on that.",
+              "Text 1 says that the typists were warned against it.",
+              "This is what the tests in Text 1 measured.",
+              "Correct. Text 2 mentions students with disabilities for whom 'a keyboard is the only way to take notes at all.'"],
+             "Text 2 mentions students with disabilities for whom 'a keyboard is the only way to take notes at all.'"),
         ],
     },
     {

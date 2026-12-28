@@ -284,7 +284,7 @@ EVIDENCE = [
       ("“PELL: A warm hearth wants sharing, I always say. (He pulls out the good chair and helps Mrs. Tully into it.)”", "Here Pell does what he says, so there is no gap.")],
      "Pell says that all he has is hers while he takes back two lumps of her coal, so his act contradicts his words."),
     ("medium", "Cracks and Seams (an invented artist)",
-     "The sculptor Ines Falkenrath worked in fired clay, a material that often cracks or bursts in the kiln. Her "
+     "The sculptor Dagny Falkenrath worked in fired clay, a material that often cracks or bursts in the kiln. Her "
      "notebooks cover thirty years of such mishaps. An art historian claims that Falkenrath came to treat accidents in "
      "the studio as part of her work and not as damage to it.",
      "Which quotation from Falkenrath's notebooks most effectively supports the art historian's claim?",
@@ -528,14 +528,14 @@ GRAPHS = [
      "A solar panel that is fixed in place faces the sun squarely for only part of the day. A panel on a motor can turn to "
      "follow it. Engineer Dov Castellane measured one of each on a clear day in June. The motor made no difference at noon, "
      "but it helped a good deal in the morning: at 8 a.m., ______",
-     _lines("Power from two solar panels on one day", "Hour (24-hour clock)", "Kilowatts", (6, 18, 2), (0, 6, 1),
-            Fixed=[0, 2, 5, 6, 5, 2, 0], Turning=[0, 4, 6, 6, 6, 4, 0]),
+     _lines("Power from two solar panels on one day", "Hour (24-hour clock)", "Watts", (6, 18, 2), (0, 600, 100),
+            Fixed=[0, 200, 500, 600, 500, 200, 0], Turning=[0, 400, 600, 600, 600, 400, 0]),
      GRAPH,
-     "the turning panel produced 4 kilowatts and the fixed one only 2.",
-     [("each of the two panels produced 6 kilowatts, the most that either reached.", "That is the reading for noon, when the motor made no difference."),
-      ("the turning panel produced 4 kilowatts, which is 2 kilowatts less than it did at noon.", "This is accurate, but it says nothing about the fixed panel."),
-      ("the turning panel produced 5 kilowatts and the fixed one only 2.", "The line for the turning panel stands at 4 at 8 a.m., not at 5.")],
-     "To show that the motor helped at 8 a.m., the sentence must compare the two panels at that hour: 4 kilowatts against 2."),
+     "the turning panel produced 400 watts and the fixed one only 200.",
+     [("each of the two panels produced 600 watts, the most that either reached.", "That is the reading for noon, when the motor made no difference."),
+      ("the turning panel produced 400 watts, which is 200 watts less than it did at noon.", "This is accurate, but it says nothing about the fixed panel."),
+      ("the turning panel produced 500 watts and the fixed one only 200.", "The line for the turning panel stands at 400 at 8 a.m., not at 500.")],
+     "To show that the motor helped at 8 a.m., the sentence must compare the two panels at that hour: 400 watts against 200."),
     ("easy", "The Book Cart",
      "Last fall an elementary school put a cart of books by its front door and let children take one home every night "
      "without signing it out. Children in every grade read more at home afterward. The librarian, Ottoline Baptiste, claims "
