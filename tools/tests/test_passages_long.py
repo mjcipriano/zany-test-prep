@@ -315,6 +315,16 @@ class GeneratorWiringTests(unittest.TestCase):
                 self.assertEqual(q["exam_id"], "act")
                 self.assertEqual(len(q["choices"]), 4)
 
+    def test_the_practice_test_deals_one_set_of_each_genre(self):
+        """Four sets of nine, as on the test, and enough for five practice tests with no text repeated."""
+        import yaml
+        exam = yaml.safe_load((helpers.ROOT / "content" / "exams" / "act" / "exam.yaml").read_text(encoding="utf-8"))
+        module = next(m for m in exam["timed_test"]["modules"] if m["domain"] == "reading")
+        self.assertEqual(module["sets"], [{"tag": f"genre:{g}", "count": 1} for g in ("literary", "social", "humanities", "natural")])
+        self.assertEqual(module["count"], 4 * passages_long.QUESTIONS_PER_SET)
+        genres = collections.Counter(p["genre"] for p in all_sets())
+        self.assertGreaterEqual(min(genres.values()), 5, dict(genres))
+
     def test_missing_lesson_is_an_error(self):
         b = self._builder()
         b.lessons = [l for l in b.lessons if "main-idea" not in l["lesson_id"]]

@@ -296,6 +296,31 @@ void main() {
         expect(essay.every((q) => q.stimulus != null), isTrue);
       }
       expect(module.map((q) => q.passageSetId).toSet(), hasLength(5));
+      int of(String genre) => [
+        for (var i = 0; i < 50; i += 10)
+          if (module[i].tags.contains('genre:$genre')) i,
+      ].length;
+      expect(of('narrative'), inInclusiveRange(1, 2));
+      expect(of('argument'), inInclusiveRange(1, 2));
+      expect(of('informative'), inInclusiveRange(2, 3));
+    }
+  });
+
+  test('the ACT Reading section is one passage set of each genre', () {
+    final bundle = realBundle('act');
+    for (final seed in [1, 2, 3]) {
+      final module = TestAssembler(
+        bundle.questions,
+        bundle.exam.timedTest,
+        Random(seed),
+      ).buildModule(2);
+      expect(module, hasLength(36));
+      for (final (i, genre)
+          in ['literary', 'social', 'humanities', 'natural'].indexed) {
+        final set = module.sublist(i * 9, i * 9 + 9);
+        expect(set.map((q) => q.passageSetId).toSet(), hasLength(1));
+        expect(set.every((q) => q.tags.contains('genre:$genre')), isTrue);
+      }
     }
   });
 
