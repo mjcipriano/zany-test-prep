@@ -1502,7 +1502,7 @@ def in_substitution(rng, d):
                    sub="substitution", tags=["substitution"],
                    why=f"Let u = x² + {c0}, du = 2x dx. The integral is {'' if j == 1 else f'{j} times '}the integral of u{sup(n)} from {c0} to {hi}: {'' if j == 1 else f'{j}·'}({hi ** (n + 1)} − {c0 ** (n + 1)})/{n + 1} = {m(val)}.")
     if rng.random() < 0.5:
-        a, p = rng.randint(1, 3), rng.choice([2, 3])
+        a, p = rng.choice([(1, 2), (2, 2), (3, 2), (1, 3), (2, 3)])
         e = a ** p
         return text(rng, f"What is the value of the integral of x{sup(p - 1) if p > 2 else ''}·e^(x{sup(p)}) from "
                          f"x = 0 to x = {a}?", f"({ep(e)} − 1)/{p}",

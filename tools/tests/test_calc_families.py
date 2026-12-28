@@ -644,7 +644,7 @@ def _(q, d):
     if d == "easy":
         return antiderivative(q, given(q, "antiderivative of ", "?"))
     f, a, b = re.search(r"integral of (.*) from x = (\S+) to x = (\S+)\?", q.p).groups()
-    return equal(quad(fn(f), N(a), N(b), 4000), 1e-4)(q)
+    return equal(quad(fn(f), N(a), N(b), 4000), 1e-6)(q)
 
 
 @solver("in_usub_bounds")
@@ -1140,7 +1140,7 @@ def _(q, d):
     def fits(o):
         R = val(o)
         if R == math.inf:
-            return abs(t(150, 5.0)) < 1e-6 and abs(t(160, 5.0)) < abs(t(150, 5.0))
+            return abs(t(150, 5.0) / t(149, 5.0)) < 0.6 * abs(t(76, 5.0) / t(75, 5.0))              # the ratio itself keeps shrinking
         if R == 0:
             return t(149, 0.05) != 0 and abs(t(150, 0.05) / t(149, 0.05)) > 1.8 * abs(t(76, 0.05) / t(75, 0.05))        # the ratio itself keeps growing
         return abs(t(61, R * 0.9)) < abs(t(60, R * 0.9)) and abs(t(61, R * 1.1)) > abs(t(60, R * 1.1))
