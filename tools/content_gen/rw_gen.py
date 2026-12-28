@@ -542,7 +542,7 @@ def sva_relative(rng, difficulty):
     nouns, rel, verbs, obj, cat = rng.choice(_SVA_REL)
     noun = "theory" if nouns == "theories" else nouns[:-1]
     name, other = rng.sample(NAMES, 2)
-    form = rng.choice({"easy": ["plain", "plural"], "medium": ["plain", "plural", "subject"],
+    form = rng.choice({"easy": ["plain", "plural"], "medium": ["plain", "plain", "plural", "subject"],
                        "hard": ["only_one", "subject", "subject", "the_one"]}[difficulty])
     plural = form in ("plural", "subject")
     rest = "."
@@ -640,10 +640,10 @@ _SVA_PASSAGES = [
      "Even today, the handwriting in many of the letters ___ difficult to read.", False, _BE, "now", "Even today",
      "Volunteers have begun copying them out one page at a time."),
     ("Every spring, the marsh fills with migrating birds.",
-     "The reeds along the eastern shore ___ cover for nesting pairs.", True,
+     "A belt of reeds along the eastern shore ___ cover for nesting pairs.", False,
      ("provides", "provide", "provided", "providing"), "plain", "", "Local birders count the nests from a wooden platform."),
     ("The bakery on Elm Street opened in 1962.",
-     "Its recipe for rye bread, unchanged through three owners, ___ customers from neighboring towns since opening day.", False,
+     "Its recipes for rye bread, unchanged through three owners, ___ customers from neighboring towns since opening day.", True,
      ("draws", "draw", "drew", "drawing"), "since", "since opening day", "The owners still mill part of the flour themselves."),
     ("The robotics club won its first title last spring.",
      "These days, the students who built the winning robot ___ the newer members after school.", True,
@@ -655,7 +655,7 @@ _SVA_PASSAGES = [
      "In 1995, the row of parked cars behind the school ___ short enough to count at a glance.", False, _BE, "then", "In 1995",
      "Last June the cars filled three fields."),
     ("Nadia restores antique clocks in a small workshop downtown.",
-     "The gears inside a typical mantel clock ___ cleaning every few years.", True,
+     "The set of gears inside a typical mantel clock ___ cleaning every few years.", False,
      ("requires", "require", "required", "requiring"), "plain", "", "She keeps a drawer of spare parts sorted by century."),
     ("The documentary follows a team of cave divers in Mexico.",
      "The footage from the deepest chambers ___ praise from critics since the premiere.", False,
@@ -997,8 +997,8 @@ _BND_ADV_BEFORE = [
 ]
 
 
-# The adverb interrupts one clause: (sentence, subject of the next one, its predicate)
-_BND_ADV_INSIDE = [
+# The adverb interrupts one clause: (sentence, subject of the next one, its predicate, relation)
+_BND_ADV_INSIDE = [(*x, "contrast") for x in [
     ("Most shops on Elm Street close at five.", "The bakery", "stays open until midnight"),
     ("The north tower burned in 1910.", "The south tower", "was never touched by the flames"),
     ("The first volume took her ten years to write.", "The second", "took only two"),
@@ -1011,7 +1011,25 @@ _BND_ADV_INSIDE = [
     ("The recipe from 1910 calls for lard.", "The modern version", "uses butter"),
     ("Most of the team wanted to turn back.", "The guide", "was sure the storm would pass"),
     ("The upper fields flood every spring.", "The orchard", "has stayed dry for a century"),
-]
+]] + [(*x, "cause") for x in [
+    ("The bridge was closed for repairs.", "The bus", "took the long way round the lake"),
+    ("The harvest was the smallest in years.", "The price of flour", "rose before winter"),
+    ("The main road had flooded.", "The wedding guests", "arrived by boat"),
+    ("The only key was lost.", "The locksmith", "had to drill out the lock"),
+    ("The old roof leaked in three places.", "The concert", "was moved to the gym"),
+    ("The two towns share one doctor.", "Patients", "sometimes wait a week"),
+    ("The soil on the hill is thin.", "The farmers there", "raise sheep"),
+    ("The lamp could be seen for twenty miles.", "Fishermen", "used it to find the harbor"),
+    ("The mine had closed in 1958.", "Half the houses", "stood empty by 1965"),
+]] + [(*x, "addition") for x in [
+    ("The new hall has excellent sound.", "Its seats", "are the most comfortable in the city"),
+    ("The bakery makes the best rye in town.", "Its prices", "have not changed in five years"),
+    ("The route is the shortest way to the coast.", "The view from the pass", "is worth the climb"),
+    ("The witness gave the wrong date.", "Her account of the weather", "does not fit the records"),
+    ("The clinic is open every evening.", "Its nurses", "visit patients at home"),
+    ("The cloth is warm and light.", "Its colors", "do not fade in the sun"),
+    ("The guidebook is ten years out of date.", "Its maps", "leave out two villages"),
+]]
 
 
 @family(fill_in=True)
@@ -1021,12 +1039,18 @@ def bnd_conjunctive_adverb(rng, difficulty):
     kind = rng.choice({"easy": ["opens", "inside"], "medium": ["opens", "inside", "closes"],
                        "hard": ["opens", "inside", "closes", "closes"]}[difficulty])
     if kind == "opens":
-        a, b, rel, _, _ = rng.choice(_BND)
-        adv = rng.choice(_BND_ADV[rel])
+        rel = rng.choice(["contrast", "cause", "addition"])
+        a, b, *_ = rng.choice([x for x in _BND if x[2] == rel])
+        adv = rng.choice(_BND_ADV[rel] + ["however"] * 3 * (rel == "contrast"))
         lead, left, right = "", a, b
     else:
-        adv = "however" if kind == "closes" else rng.choice(["however", "by contrast"])
-        lead, left, right = rng.choice(_BND_ADV_BEFORE if kind == "closes" else _BND_ADV_INSIDE)
+        if kind == "closes":
+            lead, left, right = rng.choice(_BND_ADV_BEFORE)
+            adv = "however"
+        else:
+            rel = rng.choice(["contrast", "cause", "addition"])
+            lead, left, right, _ = rng.choice([x for x in _BND_ADV_INSIDE if x[3] == rel])
+            adv = "however" if rel == "contrast" else rng.choice(_BND_ADV[rel])
         lead += " "
     good = {"opens": "before", "closes": "after", "inside": "around"}[kind]
     marks = {"before": f"; {adv},", "after": f", {adv};", "around": f", {adv},", "one": f", {adv}"}
@@ -1062,14 +1086,14 @@ _BND_LISTS = [
     ("The exhibit features three local artists", ["Lena Marsh", "Omar Haddad", "Priya Sen"], "The exhibit features works by"),
     ("The committee approved three projects", ["a new footbridge", "a riverside park", "a branch library"], "The committee has approved"),
     ("The hike passes four landmarks", ["a waterfall", "an abandoned mill", "a stone chapel", "a lookout tower"], "The hike goes past"),
-    ("The recipe calls for only three ingredients", ["flour", "butter", "sea salt"], "The recipe calls for only"),
+    ("The recipe calls for only three ingredients", ["bread flour", "butter", "sea salt"], "The recipe calls for only"),
     ("The course covers three periods", ["the early republic", "the industrial age", "the postwar decades"], "The course begins with"),
-    ("The lab studies three kinds of pollinators", ["bees", "moths", "hummingbirds"], "The lab studies pollinators such as"),
-    ("The festival awards prizes in three categories", ["documentary", "animation", "short fiction"], "The festival awards prizes for"),
+    ("The lab studies three kinds of pollinators", ["honey bees", "moths", "hummingbirds"], "The lab studies pollinators such as"),
+    ("The festival awards prizes in three categories", ["short documentaries", "animation", "student films"], "The festival awards prizes for"),
     ("The clinic offers three services at no cost", ["vision screening", "flu shots", "dental checkups"], "The clinic's free services include"),
-    ("The orchestra performed works by three composers", ["Haydn", "Price", "Takemitsu"], "The orchestra performed works by"),
+    ("The orchestra performed works by three composers", ["Joseph Haydn", "Florence Price", "Toru Takemitsu"], "The orchestra performed works by"),
     ("The report identifies three risks", ["rising costs", "staff turnover", "aging equipment"], "The report warns of"),
-    ("The shop repairs three instruments", ["violins", "cellos", "guitars"], "The shop specializes in"),
+    ("The shop repairs three instruments", ["old violins", "cellos", "guitars"], "The shop specializes in"),
     ("The grant pays for two things", ["new microscopes", "summer internships"], "The grant will pay for"),
 ]
 # (clause, a clause that explains it, a phrase that only describes its last words)
@@ -1421,9 +1445,11 @@ def punct_its(rng, difficulty):
 def _marks(rng, left, right, good, why, right_why):
     """Four options that differ only in the mark between two words: comma, semicolon, colon, none."""
     a, b = left.split()[-1], right.split()[0]
+    after = b[-1] if b[-1] in ",;:" else ""        # a mark after the second word stays in the sentence
+    b = b[:len(b) - len(after)]
     text = {",": f"{a}, {b}", ";": f"{a}; {b}", ":": f"{a}: {b}", "": f"{a} {b}"}
     return ((text[good], f"Correct. {right_why}"), [(text[m], why[m]) for m in (",", ";", ":", "") if m != good],
-            f"{' '.join(left.split()[:-1])} ___ {' '.join(right.split()[1:])}".strip())
+            f"{' '.join(left.split()[:-1])} ___{after} {' '.join(right.split()[1:])}".strip())
 
 
 # (noun, extra information about it, rest of the sentence, a rest that fits only if the phrase
@@ -1527,15 +1553,17 @@ _SERIES = [
 def punct_series(rng, difficulty):
     """What separates the items of a list: commas, semicolons when the items hold commas
     of their own, and nothing between two items joined by 'and'."""
-    kind = rng.choice({"easy": ["three", "two"], "medium": ["three", "two", "complex"], "hard": ["three", "two", "complex"]}[difficulty])
+    kind = rng.choice({"easy": ["three", "two"], "medium": ["three", "two", "complex", "complex"], "hard": ["three", "two", "complex", "complex"]}[difficulty])
     if kind == "complex":
         lead, items, _ = rng.choice(_SEMI_LISTS)
         (a1, a2), (b1, b2), (c1, c2) = items
         left, right = f"{lead} {a1}, {a2}", f"{b1}, {b2}; and {c1}, {c2}."
-        good, right_why = ";", "The items have commas inside them, so semicolons separate them, here as before the last one."
-        why = {",": "A comma here does not match the semicolon before the last item, and it hides where one item ends.",
+        if rng.random() < 0.5:
+            left, right = f"{lead} {a1}, {a2}; {b1}, {b2}", f"and {c1}, {c2}."
+        good, right_why = ";", "The items have commas inside them, so semicolons separate them, here as in the rest of the list."
+        why = {",": "A comma here does not match the semicolon in the rest of the list, and it hides where one item ends.",
                ":": "A colon introduces a list; it cannot separate the items of one.", "": "Without a mark, two items run together."}
-        expl = "Look at the rest of the list. Its items contain commas, and a semicolon stands before the last one, so a semicolon separates the first two as well."
+        expl = "Look at the rest of the list. Its items contain commas, and a semicolon separates two of them, so a semicolon is needed at the other joint as well."
     else:
         lead, items, tail = rng.choice(_SERIES)
         a, b, c = items
@@ -1616,7 +1644,7 @@ def punct_no_comma(rng, difficulty):
     kind = rng.choice({"easy": ["core", "opening"], "medium": ["core", "opening", "clauses"], "hard": ["core", "opening", "clauses"]}[difficulty])
     if kind == "core":
         subj, verb, obj = rng.choice(_NO_COMMA)
-        if rng.random() < 0.6:
+        if rng.random() < 0.35:
             left, right, what = subj, f"{verb} {obj}.", "the subject from its verb"
         else:
             left, right, what = f"{subj} {verb}", f"{obj}.", "the verb from the words that complete it"
@@ -3091,11 +3119,9 @@ def punct_title_name(rng, difficulty):
     name that is added to a full phrase ("A marine biologist from Maine, Lena Marsh, ...")."""
     title, phrase, rest = rng.choice(_TITLES)
     name = f"{rng.choice(NAMES)} {rng.choice(_LAST_NAMES)}"
-    kind = rng.choice(["title", "title", "phrase", "after"])
-    if kind == "after":          # the name comes first, the phrase after it
-        name, phrase = low(phrase), name
+    kind = rng.choice(["title", "phrase"])
     lead = title if kind == "title" else phrase
-    if difficulty != "easy" and kind != "after":
+    if difficulty != "easy":
         lead = f"{rng.choice(['According to the program,', 'In the last chapter,', 'That same year,'])} {low(lead)}"
     a, (b, *_), z = lead.split()[-1], name.split(), rest.split()[0]
     whole = {"none": f"{a} {name} {z}", "both": f"{a}, {name}, {z}", "first": f"{a}, {name} {z}", "last": f"{a} {name}, {z}"}
@@ -3152,8 +3178,8 @@ _SHIFT = [
 # Never offer "they" beside "he or she": singular "they" is standard for "a visitor", so
 # both would be right. Nor "one" beside "he or she", "we" or "they", where a general "one"
 # can be defended, nor "they" beside "one".
-_SHIFT_WRONG = {"one": ["you", "I", "we"], "you": ["one", "I", "we", "they"], "we": ["you", "I", "they"], "they": ["you", "I", "we"],
-                "I": ["you", "we", "one", "they"], "he or she": ["you", "I", "we"]}
+_SHIFT_WRONG = {"one": ["you", "I", "we"], "you": ["one", "I", "we", "they", "he or she"], "we": ["you", "I", "they"], "they": ["you", "I", "we"],
+                "I": ["you", "we", "one", "they", "he or she"], "he or she": ["you", "I", "we"]}
 
 
 @family(fill_in=True)
@@ -3162,8 +3188,10 @@ def pron_shift(rng, difficulty):
     lead, pred, right = rng.choice(_SHIFT)
     who = {"he or she": "one unnamed person", "they": "a group of other people"}.get(right, f"'{right}'")
     note = {"you": "'you' turns to the reader", "one": "'one' speaks of people in general", "they": "'they' brings in other people",
-            "we": "'we' brings in the writer and others", "I": "'I' brings in the writer alone"}
-    pool = [(w, f"{note[w]}, but the first part of the sentence is about {who}.") for w in _SHIFT_WRONG[right]]
+            "we": "'we' brings in the writer and others", "I": "'I' brings in the writer alone",
+            "he or she": "'he or she' brings in one other person"}
+    left_out = rng.choice(["they", "he or she"])
+    pool = [(w, f"{note[w]}, but the first part of the sentence is about {who}.") for w in _SHIFT_WRONG[right] if w != left_out or right == "we"]
     text = f"{lead} ___ {pred}."
     past = " had " in f"{lead} " or lead.startswith(("When we crossed", "When we opened"))
     if difficulty != "easy":
@@ -3817,7 +3845,7 @@ _BECAUSE = [
 def trans_concession(rng, difficulty):
     """although / however / despite / because: the grammar after the blank and the logic of the
     two ideas decide together. The same four kinds of word are offered every time."""
-    kind = rng.choice({"easy": ["clause", "clause", "because"], "medium": ["clause", "adverb", "phrase", "because"],
+    kind = rng.choice({"easy": ["clause", "because"], "medium": ["clause", "adverb", "phrase", "because"],
                        "hard": ["clause", "adverb", "phrase", "because"]}[difficulty])
     words = {"clause": ["Although", "Even though"] if difficulty != "hard" else ["Although", "Even though", "Though"],
              "adverb": ["However"] if difficulty != "hard" else ["However", "Nevertheless", "Even so"],

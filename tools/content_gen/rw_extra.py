@@ -124,18 +124,24 @@ _TENSE_NOTE = {"past": "the simple past places the action in a finished time", "
                "by then": "the future perfect looks back from a point in the future"}
 
 
-# The forms offered beside each right one. Left out because they could be defended: the simple
-# present for a planned future ("Tomorrow the pilot travels"), "will" for a habit ("Most
-# afternoons, students will skate"), the past progressive beside a finished time.
-_TENSE_WRONG = {"past": ["present", "future", "perfect", "by then"], "present": ["past", "earlier", "going", "by then"],
-                "future": ["past", "perfect", "earlier"], "perfect": ["past", "present", "future", "by then"],
-                "earlier": ["perfect", "by then", "present"], "by then": ["perfect", "earlier", "present"]}
+# The four forms offered together. Each set holds the right form of two or three different times, so
+# the set does not give the time away. Left out because they could be defended: the simple present
+# for a planned future ("Tomorrow the pilot travels"), "will" for a habit ("Most afternoons,
+# students will skate"), the past perfect or progressive beside a finished time.
+_TENSE_SETS = {"past": [("past", "present", "perfect", "by then")] * 2 + [("past", "present", "perfect", "future")],
+               "present": [("past", "present", "perfect", "by then")],
+               "future": [("past", "perfect", "earlier", "future")],
+               "perfect": [("past", "perfect", "earlier", "future")] * 2 + [("past", "present", "perfect", "future"),
+                                                                           ("past", "present", "perfect", "by then")]}
+
+
+_TENSES = ["past", "past", "present", "present", "future", "future", "perfect", "perfect", "perfect"]
 
 
 def _tense_options(rng, tense, plural, forms5, sets):
     """(right form, [(wrong form, note), ...]) for a time that the sentence fixes."""
     forms = _tense_forms(plural, *forms5)
-    wrong = rng.sample(_TENSE_WRONG[tense], 3)
+    wrong = [k for k in rng.choice(_TENSE_SETS[tense]) if k != tense]
     return forms[tense], [(forms[k], f"{cap(_TENSE_NOTE[k])}, but {sets}.") for k in wrong]
 
 
@@ -171,7 +177,7 @@ def _tense_pool(tense, plural, base, s3, past, pp, ing, sets):
 @family(fill_in=True)
 def vt_time_cue(rng, difficulty):
     """A time marker fixes the tense; the forms all agree with the subject, so only time decides."""
-    tense = rng.choice(["past", "present", "future", "perfect"])
+    tense = rng.choice(_TENSES)
     base, s3, past, pp, ing = forms = rng.choice(_VERBS if difficulty == "easy" else _VERBS + _IRREG)
     subj, plural = _vt_who(rng, base)
     if rng.random() < 0.25:
@@ -365,7 +371,7 @@ _VT_PARTICIPLE = {"ran": "run", "grew": "grown", "took": "taken"}
 @family(fill_in=True, small_space=True)
 def vt_passage(rng, difficulty):
     """Mini passage: the lead sentence sets the time frame for the blank."""
-    tense = rng.choice(["past", "present", "future", "perfect"])
+    tense = rng.choice(_TENSES)
     lead, _, pre, base, obj, close = rng.choice([x for x in _VT_PASS if x[1] == tense])
     s3, pl, past, fut, ing = _VT_FORMS[base]
     plural = pre.split()[-1] not in _VT_SING_SUBJ
@@ -389,7 +395,7 @@ def vt_passage(rng, difficulty):
 @family(fill_in=True)
 def vt_clause_options(rng, difficulty):
     """Options are whole clauses that differ in verb tense or form."""
-    tense = rng.choice(["past", "present", "future", "perfect"])
+    tense = rng.choice(_TENSES)
     base, s3, past, pp, ing = forms = rng.choice(_VERBS)
     subj, plural = _vt_who(rng, base)
     cue = rng.choice(_VT_TIME[tense])
@@ -763,11 +769,10 @@ def _subj_opts(plural, noun, sing, plur, ing):
     verb, other = (plur, sing) if plural else (sing, plur)
     num, anti = ("plural", "singular") if plural else ("singular", "plural")
     must = [(f"{bad} {other}", f"'{noun}' is {num}, but '{bad}' is {anti}.")]
-    pool = [(verb, "Without a pronoun this part of the sentence has no subject."),
+    pool = [(plur, "Without a pronoun this part of the sentence has no subject."),
             (ing, "Without a subject and a finite verb this is only a fragment."),
             (f"them {plur}", "'them' cannot be the subject of a verb."),
-            (f"its {sing}", "'its' cannot be the subject of a verb."),
-            (f"and {good} {verb}", "'and' joins two main clauses, but what comes before it is not one.")]
+            (f"its {sing}", "'its' cannot be the subject of a verb.")]
     return f"{good} {verb}", must, pool
 
 
@@ -1313,31 +1318,31 @@ def qe_support_point(rng, difficulty):
 # =========================================================================== #
 # v2.1 ADDITIONS — VERB TENSE
 # =========================================================================== #
-# A plain fact, a past event, a condition contrary to fact and a demand, with the same four
-# verbs: (sentence, right form, [wrong forms], rule). "Was" is not offered beside a
-# contrary-to-fact "were", nor the simple past beside an unreal past condition: both are
-# common in edited writing.
-_COND = [
-    ("If the bridge ___ wider, trucks would not have to go around it.", "were", ["is", "will be", "has been"], "unreal"),
-    ("If {N} ___ here now, we would start the meeting.", "were", ["is", "will be", "has been"], "unreal"),
-    ("If the soil ___ less sandy, the farmers would plant beans.", "were", ["is", "will be", "has been"], "unreal"),
-    ("I would take the earlier train if it ___ not so crowded.", "were", ["is", "will be", "has been"], "unreal"),
-    ("If the bridge ___ closed tomorrow, trucks will use the valley road.", "is", ["were", "will be", "had been"], "real"),
-    ("If the sample ___ dry in the morning, the test can begin.", "is", ["were", "will be", "had been"], "real"),
-    ("If the store ___ out of rye flour, the baker uses barley instead.", "is", ["were", "will be", "had been"], "real"),
-    ("The coach demanded that every player ___ on time.", "be", ["is", "will be", "has been"], "demand"),
-    ("It is essential that the sample ___ frozen immediately.", "be", ["is", "will be", "has been"], "demand"),
-    ("The rules require that each entry ___ original.", "be", ["is", "will be", "has been"], "demand"),
-    ("The board has asked that the museum ___ free on Sundays.", "be", ["is", "will be", "has been"], "demand"),
-    ("The coach is glad that every player ___ on time today.", "is", ["be", "were", "had been"], "fact"),
-    ("The lab knows that the sample ___ frozen at the moment.", "is", ["be", "were", "had been"], "fact"),
-    ("The board is proud that the museum ___ free on Sundays.", "is", ["be", "were", "had been"], "fact"),
-    ("If {N} ___ the last deadline, the grant would have been approved.", "had met", ["has met", "would have met", "meets"], "past"),
-    ("If the ferry ___ on time, we would have caught the last bus.", "had left", ["has left", "would have left", "leaves"], "past"),
-    ("If the crew ___ the forecast, the boat would have stayed in the harbor.", "had read", ["has read", "would have read", "reads"], "past"),
-    ("Because {N} ___ the last deadline, the grant can be approved today.", "has met", ["had met", "would have met", "will meet"], "result"),
-    ("Because the ferry ___ already, we need another way to the island.", "has left", ["had left", "would have left", "will leave"], "result"),
-]
+# Conditions, demands, facts and results, asked with the same four verbs: (sentence, right form,
+# kind). "Was" is not offered beside a contrary-to-fact "were", nor the simple past beside an unreal
+# past condition: both are common in edited writing.
+_COND = [(*x, k) for k, rows in {
+    "unreal": [("If the bridge ___ wider, trucks would not have to go around it.", "were"), ("If {N} ___ here now, we would start the meeting.", "were"),
+               ("If the soil ___ less sandy, the farmers would plant beans.", "were"),
+               ("I would take the earlier train if it ___ not so crowded.", "were")],
+    "real": [("If the bridge ___ closed tomorrow, trucks will use the valley road.", "is"), ("If the sample ___ dry in the morning, the test can begin.", "is"),
+             ("If the store ___ out of rye flour, the baker uses barley instead.", "is")],
+    "demand": [("The coach demands that every player ___ on time.", "be"), ("It is essential that the sample ___ frozen immediately.", "be"),
+               ("The rules require that each entry ___ original.", "be"), ("The board has asked that the museum ___ free on Sundays.", "be")],
+    "fact": [("The coach sees that every player ___ on the field now.", "is"), ("The lab knows that the sample ___ frozen at the moment.", "is"),
+             ("The sign says that the museum ___ closed today for repairs.", "is")],
+    "past": [("If {N} ___ the last deadline, the grant would have been approved.", "had met"),
+             ("If the ferry ___ on time, we would have caught the last bus.", "had left"),
+             ("If the crew ___ the forecast, the boat would have stayed in the harbor.", "had read")],
+    "result": [("Because {N} ___ the last deadline, the grant can be approved today.", "has met"),
+               ("Because the ferry ___ already, we need another way to the island.", "has left"),
+               ("Because the crew ___ the forecast, the boat will stay in the harbor tonight.", "has read")],
+    "open": [("If {N} ___ the next deadline, the grant will be approved.", "meets"), ("If the ferry ___ on time tomorrow, we will catch the last bus.", "leaves"),
+             ("If the crew ___ a bad forecast tonight, the boat will stay in the harbor.", "reads")]}.items() for x in rows]
+
+
+_COND_FORMS = [("were", "is", "be", "will be"), ("had met", "has met", "would have met", "meets"), ("had left", "has left", "would have left", "leaves"),
+               ("had read", "has read", "would have read", "reads")]
 
 
 _COND_RULE = {
@@ -1346,7 +1351,8 @@ _COND_RULE = {
     "demand": "After a demand, a request or a rule with 'that', the verb takes its base form: 'be'.",
     "fact": "The 'that' clause states a fact of the present, not a demand, so the verb is 'is'.",
     "past": "The sentence imagines a different past ('would have' shows it), and such a condition takes 'had' and the participle.",
-    "result": "The action is complete, and its result matters now, so the verb is in the present perfect."}
+    "result": "The action is complete, and its result matters now, so the verb is in the present perfect.",
+    "open": "The condition is a real possibility in the future; after 'if' the simple present stands for the future."}
 
 
 @family(fill_in=True)
@@ -1354,7 +1360,8 @@ def vt_conditional(rng, difficulty):
     """Real and imagined conditions, facts and demands (if I were, that he be, had met)."""
     kinds = ["unreal", "real", "demand", "fact"] if difficulty == "easy" else list(_COND_RULE)
     kind = rng.choice(kinds)
-    frame, right, wrongs, _ = rng.choice([c for c in _COND if c[3] == kind])
+    frame, right, _ = rng.choice([c for c in _COND if c[2] == kind])
+    wrongs = [w for w in next(f for f in _COND_FORMS if right in f) if w != right]
     rule = _COND_RULE[kind]
     text = frame.format(N=rng.choice(NAMES))
     note = {"be": "'be' is the form for a demand or a rule.", "were": "'were' is the form for something imagined.", "is": "'is' states a plain fact."}
@@ -1573,7 +1580,7 @@ def _pa_plural_group(rng, difficulty):
 @family(fill_in=True)
 def pa_collective(rng, difficulty):
     """A collective noun acting as a unit takes 'it'/'its', even with 'members' nearby."""
-    if rng.random() < 0.35:
+    if rng.random() < 0.48:
         return _pa_plural_group(rng, difficulty)
     ante, thing = rng.choice(_PA_COLL)
     noun = ante.split()[1]
@@ -1626,7 +1633,7 @@ _PA_INDEF_PLURAL = [("Both of the companies", "released ___ annual reports"),
 def pa_indefinite(rng, difficulty):
     """Indefinite pronouns (each, one of, every one of) are singular antecedents."""
     leads = ["According to the newsletter, ", "As of this month, ", "To the surprise of many, "]
-    if rng.random() < 0.42:
+    if rng.random() < 0.48:
         # the contrast case, so that "its" is not right every time: both, several, many, a few are plural
         ante, pred = rng.choice(_PA_INDEF_PLURAL)
         head = "A few" if ante.startswith("A few") else ante.split()[0]
