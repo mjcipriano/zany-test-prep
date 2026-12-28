@@ -871,9 +871,10 @@ def sf_frequency(rng, d):
         return ask(rng, f"What is the frequency of f(x) = {A} {fn}({b}x) {sg(D)}?", f"{F(b, 2)}/π".replace("/2/π", "/(2π)"),
                    [(f"{m(F(2, b))}π".replace("1π", "π") if F(2, b).denominator == 1 else f"{'' if F(2, b).numerator == 1 else F(2, b).numerator}π/{F(2, b).denominator}", "That is the period. The frequency is its reciprocal."), (str(b), f"That is the number of cycles in 2π, not in one unit of x."), (f"{b}/π", "One cycle is a turn of 2π, not of π."), (f"1/{b}", "The period is 2π divided by the coefficient of x."), (f"{2 * b}π", "Divide by 2π. Do not multiply.")],
                    f"The period is 2π/{b}, and the frequency is its reciprocal, {b}/(2π)" + (f" = {F(b, 2)}/π" if b % 2 == 0 else "") + ".", sub="frequency", first=1, tags=["trig", "frequency"], est=70)
-    f, lo, amp = rng.choice([2, 3, 4, 5, 10, 12, 20, 30]), rng.randint(1, 20), rng.randint(2, 12)
+    thing, u, speeds, least = rng.choice([("The length of a spring with a bouncing weight", "centimeters", (2, 3), 10), ("The height of a point on a sewing machine needle", "millimeters", (10, 12, 15, 20), 1),
+                                          ("The voltage of a test signal", "volts", (4, 5, 20, 30), 1), ("The pressure in a hose behind a pump", "kilopascals", (3, 4, 5, 6), 20)])
+    f, lo, amp = rng.choice(speeds), least + rng.randint(0, 20), rng.randint(2, 12)
     hi = lo + 2 * amp
-    thing, u = rng.choice([("The length of a spring with a bouncing weight", "centimeters"), ("The height of a point on a sewing machine needle", "millimeters"), ("The voltage of a test signal", "volts"), ("The position of a windshield wiper's tip", "inches")])
     mid = lo + amp
     g = lambda a, b_, c: f"f(t) = {a} cos({b_}πt) + {c}"
     return ask(rng, f"{thing}, in {u}, varies sinusoidally between {lo} and {hi} with a frequency of {f} cycles per second. It is at its maximum at t = 0 seconds. Which function models it?", g(amp, 2 * f, mid),

@@ -20,7 +20,7 @@ from fractions import Fraction as F
 from tools.tests import helpers  # noqa: F401  (puts tools/ on the path)
 from tools.tests.test_hard_calc import Expr, N, NUM, Q, close, ev, fn, solve
 
-from content_gen import precalc_core, precalc_gen, precalc_topics, registry, topics_apprecalc, util
+from content_gen import exam_plans, precalc_core, precalc_gen, precalc_sequences, precalc_topics, registry, topics_apprecalc, util
 from content_gen.ap_core import retrying
 
 DRAWS = 40
@@ -1105,10 +1105,10 @@ def _(q, d):
             return all((value(h, x) is None) == (value(g, x) is None or value(f, g(x)) is None) and (value(h, x) is None or close(h(x), f(g(x)))) for x in SPREAD)
         return ok
     if d == "medium":
-        moved = q.find(r"is translated # units to the (left|right)")
+        moved = q.find(r"is translated # units? to the (left|right)")
         if moved:                                              # the new graph's value at x is the old one's at g(x)
             return equal(lambda x: x + (moved[0] if moved[1] == "left" else -moved[0]), SPREAD)
-        k, u, way = q.need(r"factor of # and then translated # units (\w+)")
+        k, u, way = q.need(r"factor of # and then translated # units? (\w+)")
         return equal(lambda y: k * y + (u if way == "up" else -u), SPREAD)
     g, h = [formula(w) for w in re.search(r"Let (.+?) and (h\(x\) = .+?)\. For", q.p).groups()]
     return lambda o: all(close(formula(o)(g(x)), h(x)) for x in SPREAD)
@@ -1599,8 +1599,10 @@ ELSEWHERE = ("pg_", "sn_", "sq_")          # test_math_graphs.py and test_precal
 
 def families():
     """Every computed question type of the course; the hard tasks (hard_calc.py) have test_hard_calc.py."""
-    found = [f for table_ in (precalc_gen.FAMILIES, precalc_topics.FAMILIES) for tiers in table_.values() for fams in tiers.values() for f in fams]
-    return {f.__name__: f for f in found + [row[1] for row in topics_apprecalc.COURSE["apprecalc"]]}
+    keys = {spec.family_key for spec in exam_plans.PLANS["apprecalc"].skills}
+    tables = {**precalc_core.FAMILIES, **precalc_gen.FAMILIES, **precalc_topics.FAMILIES, **precalc_sequences.FAMILIES}
+    found = [f for key in sorted(keys) for fams in tables[key].values() for f in fams] + [row[1] for row in topics_apprecalc.COURSE["apprecalc"]]
+    return {f.__name__: f for f in found}
 
 
 ALL = families()
