@@ -19,19 +19,69 @@ Covers the computed types of `rw_gen.py`, `rw_extra.py`, `rw_act.py`, the pools
 - **ACT English standards** (www.act.org): reflexives, who and whom, parallelism, shifts of
   person, comparatives and superlatives, confused words. Hyphens and quotation marks are on no list.
 
-## Not checked yet
+## Statements in the transition, boundary and agreement sentences
 
-- Real-world statements inside the transition and boundary sentences are from memory where the log
-  says `memory` (for example: monarchs, vanilla, wind power, spider silk, coral reefs, sea otters).
+Read on Wikipedia on December 28, 2026 (**page opened**) unless the row says *search*, which means that only
+the summary of a web search was read.
+
+| Statement in a question | What the page says |
+|---|---|
+| A spacecraft launched in 2024 will fly past Europa dozens of times | [Europa Clipper](https://en.wikipedia.org/wiki/Europa_Clipper): launched October 14, 2024; 49 flybys planned |
+| 'Jeans' comes from the French name for Genoa | [Jeans](https://en.wikipedia.org/wiki/Jeans): the cloth came from Genoa. That the word is from the French name: memory |
+| The snowshoe hare turns white in winter | [Snowshoe hare](https://en.wikipedia.org/wiki/Snowshoe_hare): "in winter ... a longer coat of white fur" |
+| Many desert plants store water in their stems; the barrel cactus does | [Cactus](https://en.wikipedia.org/wiki/Cactus): most cacti store water in the stem; "thick, spongy tissue": memory |
+| Deep mud slowed the French at Agincourt in 1415; the smaller English army won | [Battle of Agincourt](https://en.wikipedia.org/wiki/Battle_of_Agincourt): thick mud, French knights sank to the knees; English "vastly outnumbered" |
+| A modern needle looks much like a bone needle | [Sewing needle](https://en.wikipedia.org/wiki/Sewing_needle): eyed bone needles 45,000 to 25,000 years old |
+| Bamboo is ready to cut within a few years | [Bamboo](https://en.wikipedia.org/wiki/Bamboo): culms ready for construction "within about three to seven years" |
+| Venice's posts have held because the mud keeps air away | *Search*: a 2025 study of piles in Venice and Amsterdam, decay very slow for lack of oxygen ([Delft](https://repository.tudelft.nl/file/File_a5ecfdac-472d-415d-ab48-3ed48f3a2c64)) |
+| Wind power capacity has tripled in a decade | [Wind power](https://en.wikipedia.org/wiki/Wind_power): "wind generation has nearly tripled since 2015"; capacity itself: memory |
+| Desert tortoises spend most of the year in burrows that shelter other animals | [Desert tortoise](https://en.wikipedia.org/wiki/Desert_tortoise): at least 95% of their lives in burrows, useful to other reptiles, mammals, birds and invertebrates. "Dozens of species": memory |
+| Lichens grow on bare rock and help to turn it into soil | [Lichen](https://en.wikipedia.org/wiki/Lichen): they break down minerals, "by which rocks are gradually turned into soil" |
+| Vanilla has no natural pollinator outside its range and is pollinated by hand; the flower lasts a day | [Vanilla](https://en.wikipedia.org/wiki/Vanilla): hand pollination used worldwide; one day: *search* ([American Orchid Society](https://www.aos.org/orchids/orchid-breeding-and-hybridizing/pollinating-the-vanilla-flower)) |
+| Octopuses squeeze through small gaps, change color and texture, open jars, solve mazes | [Octopus](https://en.wikipedia.org/wiki/Octopus): all four |
+| Octopuses are color-blind (lessons) | *Search*: one type of light-sensing cell; "most octopuses" ([Scientific American](https://www.scientificamerican.com/article/octopuses-are-colorblind-heres-how-they-see-the-world/)); the lesson speaks of one octopus in its example passage |
+| Morse code can be sent with a flashlight | [Morse code](https://en.wikipedia.org/wiki/Morse_code): sound, radio, visible light |
+| The first malaria vaccine was more than thirty years in the making | [RTS,S](https://en.wikipedia.org/wiki/RTS,S): created in the late 1980s; that it was recommended in 2021: memory |
+| The bar-tailed godwit flies more than 7,000 miles nonstop | [Bar-tailed godwit](https://en.wikipedia.org/wiki/Bar-tailed_godwit): 7,260 miles in eight days in 2007 |
+| A hummingbird must feed many times an hour | [Hummingbird](https://en.wikipedia.org/wiki/Hummingbird): highest metabolic rate for its weight of any warm-blooded animal, up to 99 wingbeats a second in small ones; *search*: 14 to 18 feeding bouts an hour ([Stanford](https://web.stanford.edu/group/stanfordbirds/text/essays/Hummingbird_Foraging.html)) |
+| Crows have bent wire into hooks | [New Caledonian crow](https://en.wikipedia.org/wiki/New_Caledonian_crow): Betty bent a straight wire into a hook |
+| Ants lay scent trails; honeybees dance, and the angle shows the way | [Pheromone](https://en.wikipedia.org/wiki/Pheromone): food trail pheromones; [Waggle dance](https://en.wikipedia.org/wiki/Waggle_dance): the angle gives the direction |
+| Sea otters eat sea urchins, and kelp thrives where they live | [Sea otter](https://en.wikipedia.org/wiki/Sea_otter): keystone species that controls urchins, which damage kelp |
+| Coral reefs cover less than one percent of the ocean floor and shelter a quarter of marine species | [Coral reef](https://en.wikipedia.org/wiki/Coral_reef): less than 0.1%; at least 25% |
+| Some spider silk is stronger than steel by weight | [Spider silk](https://en.wikipedia.org/wiki/Spider_silk): "Weight for weight, silk is stronger than steel" |
+| Antarctica holds most of the planet's fresh water | [Antarctic ice sheet](https://en.wikipedia.org/wiki/Antarctic_ice_sheet): about 61% |
+| Migrating birds fly at night by the stars; lights draw them off course | [Bird migration](https://en.wikipedia.org/wiki/Bird_migration) (stars); [Ecological light pollution](https://en.wikipedia.org/wiki/Ecological_light_pollution) (lights, collisions) |
+| Volcanic ash enriches soil | [Andosol](https://en.wikipedia.org/wiki/Andosol): most such soils are very fertile |
+| Glaciers leave valleys in the shape of a U | [U-shaped valley](https://en.wikipedia.org/wiki/U-shaped_valley) |
+| Mangroves slow waves, and the shore behind them erodes less | [Mangrove](https://en.wikipedia.org/wiki/Mangrove): they reduce erosion from surges, waves and tides |
+| Frogs return to the pond where they hatched | *Search*: adult wood frogs return to the pond where they first bred; up to 18% of the young breed in another pond |
+
+## The 33 rewritten notes sets
+
+| Set | Page |
+|---|---|
+| Hummingbirds: about 80 beats a second in some small ones; energy use | [Hummingbird](https://en.wikipedia.org/wiki/Hummingbird) |
+| Perseids: every August; dust of the comet Swift-Tuttle | [Perseids](https://en.wikipedia.org/wiki/Perseids); 60 or more an hour: memory |
+| Sea turtles: warmer sand, more females; same beach every two to four years. **The first draft said "every year"; corrected** | [Sea turtle](https://en.wikipedia.org/wiki/Sea_turtle) |
+| Corals that release their eggs on one night after a full moon | [Coral reef](https://en.wikipedia.org/wiki/Coral_reef) for the common release; the moon: memory |
+| Bog mud keeps old wood (oxygen); marsh mud holds carbon | memory |
+
+The other sets are about invented towns, schools and projects.
+
+## Usage (web search, summaries read, pages not opened)
+
+| Point | What the search showed | In the app |
+|---|---|---|
+| Farther, further | [Merriam-Webster](https://www.merriam-webster.com/grammar/is-it-further-or-farther-usage-how-to-use): both are used for distance; only "further" means "more" | "Further" is not offered as an error for a distance |
+| Ensure, insure | [Merriam-Webster](https://www.merriam-webster.com/grammar/how-to-use-insure-vs-ensure-vs-assure): often interchangeable for making certain | "Insure" is not offered as an error |
+| Number, amount | [Chicago](https://www.chicagomanualofstyle.org/qanda/data/faq/topics/Usage/faq0304.html), Garner and others: number for what is counted | Asked; "quantity" is not offered |
+| Less, fewer | Fewer for plural countable nouns; exceptions for time, distance, money and "ten items or less" | Asked only with plain counted things |
+| "To protect the plants, the beds were covered" | A Canadian guide and Grammarbook call such phrases dangling; Grammarbook also accepts some that apply to the whole sentence | Not offered as an error |
 
 ## State of the work and what is left
 
 Done: all types rebuilt so that the options do not give the answer away (`test_rw_tells.py`);
-33 notes questions rewritten; a reason of its own for 126 wrong options that shared one sentence.
+33 notes questions rewritten; a reason of its own for 126 wrong options that shared one sentence;
+the lessons read against the changed types and corrected; a new type for their/there/they're and your/you're.
 
-Left, in order:
-
-1. `card:*` lessons of the reading and writing skills: read them against the changed types
-   (disputed usage was removed; titles, end marks and noun pairs are new) and log them.
-2. Look up the statements that the log marks `memory`.
-3. `content/coverage/sat-rw.json`, `psat-rw.json`, `psat89-rw.json` from Table A34, if missing.
+Left: the statements marked *memory* above.
