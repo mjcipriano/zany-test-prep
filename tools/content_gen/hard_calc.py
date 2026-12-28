@@ -44,9 +44,10 @@ def _pair(v, fmt):
     return v if isinstance(v, tuple) else (float(v), fmt(v))
 
 
-def val(rng, prompt, value, wrong, why, stim=None, fmt=n_, **kw):
+def val(rng, prompt, value, wrong, why, stim=None, fmt=n_, put=ask, **kw):
     """A question whose answer is one number. ``value`` and each wrong value is a number, or a
-    pair (float, text). Wrong answers equal to the right one or to each other are dropped."""
+    pair (float, text). Wrong answers equal to the right one or to each other are dropped. ``put``
+    builds the question from the options chosen (topics_calc.py brings its own)."""
     r, right = _pair(value, fmt)
     below, above, seen, signs = [], [], [r], {}
     for v, note in wrong:
@@ -69,7 +70,7 @@ def val(rng, prompt, value, wrong, why, stim=None, fmt=n_, **kw):
             break
     else:
         raise Degenerate(prompt)
-    return ask(rng, prompt, right, below[:k] + above[:3 - k], why, stim, rank=False, **kw)
+    return put(rng, prompt, right, below[:k] + above[:3 - k], why, stim, rank=False, **kw)
 
 
 def _whole(t):
