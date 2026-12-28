@@ -94,14 +94,14 @@ PASSAGES2 = [
         "id": 'canal_locks', "title": 'Stairs for Boats',
         "text": (
             "Rivers do not run level, and for centuries that simple fact kept many boats from going far inland. "
-            "A stretch of rapids or a mill weir was often the end of the line. The lock changed this. A lock is "
-            "a chamber with a gate at each end; a boat enters, the gates close behind it, and water is let in or "
-            "drained out until the boat has risen or fallen to the level of the next stretch. String several "
-            "locks together and a vessel can climb a hillside the way a person climbs a staircase, one step at a "
-            "time. The engineering is humble, relying on nothing more exotic than gravity and patience. Usually "
-            "no pump is needed; the water runs downhill on its own. Yet locks knit distant towns into trading "
-            "partners, and in eighteenth-century England they turned shallow rivers and hand-dug canals into the "
-            "roads on which coal and pottery moved."),
+            "Rapids or a mill weir were often the end of the line. The lock changed this. A lock is a chamber "
+            "with a gate at each end; a boat enters, the gates close behind it, and water is let in or drained "
+            "out until the boat has risen or fallen to the level of the next stretch. String several locks "
+            "together and a vessel can climb a hillside the way a person climbs a staircase, one step at a time. "
+            "The engineering is humble, relying on nothing more exotic than gravity and patience. Usually no "
+            "pump is needed; water runs downhill on its own. Yet locks knit distant towns into trading partners, "
+            "and in eighteenth-century England they turned shallow rivers and hand-dug canals into the roads on "
+            "which coal and pottery moved."),
         'main_idea': (
             "Which choice best states the main idea of the passage?",
             ["Locks were first built in eighteenth-century England so that coal and pottery could be moved.",
@@ -245,8 +245,8 @@ PASSAGES2 = [
             "partly to discourage rivals; cinnamon, buyers were told, had to be stolen from the nests of "
             "enormous birds. The high prices drove sailors to seek their own sea paths to the source, and those "
             "voyages, around Africa and across the Atlantic, redrew the map of the world. They also undid the "
-            "scarcity that had inspired them. Once ships could carry pepper home by the ton, its price fell, and "
-            "fortunes that had been built on its rarity dissolved."),
+            "scarcity that inspired them. Once ships could carry pepper home by the ton, its price in Europe "
+            "fell, and fortunes that had been built on its rarity dissolved."),
         'main_idea': (
             "Which choice best states the main idea of the passage?",
             ["Pepper was prized in Europe mainly because it could be spent like money.",
@@ -318,8 +318,8 @@ PASSAGES2 = [
             "through as well. A moth's fluttering wing returns a different echo than a still leaf. As a bat "
             "closes on its prey it calls faster and faster, up to two hundred times a second, so that its "
             "information is never more than a few milliseconds old, and with it some bats can snatch an insect "
-            "from the air in total darkness. Some moths, for their part, have ears tuned to the pitch of a bat's "
-            "calls, and drop out of the sky when they hear one coming."),
+            "from the air in total darkness. Some moths, for their part, have ears tuned to the calls of bats, "
+            "and drop out of the sky when they hear one coming."),
         'main_idea': (
             "Which choice best states the main idea of the passage?",
             ["Bats hunt mainly by listening for the sounds that insects make as they fly.",
@@ -977,12 +977,12 @@ PASSAGES2 = [
             "ground. A seedling that sprouts under its own parent competes with it for light and water, and "
             "often loses. Plants have arrived at a surprising range of ways around the problem. Maple seeds grow "
             "papery wings and spin away on the wind like tiny helicopters. Burdock seeds travel in burs, whose "
-            "hooks snag the fur of passing animals; the inventor of Velcro got the idea from picking them off "
-            "his dog. Other seeds hide inside sweet fruit, counting on an animal to eat them and carry them off, "
-            "depositing them far away with a helping of fertilizer. A few plants do the throwing themselves: the "
-            "pods of the touch-me-not burst at a brush and fling their seeds a meter or more. None of these "
-            "methods is reliable for any single seed. Most land in the wrong place and die, which is one reason "
-            "a single plant makes so many."),
+            "hooks snag the fur of passing animals and hold on; the inventor of Velcro got the idea from picking "
+            "them off his dog. Other seeds hide inside sweet fruit, counting on an animal to eat them and carry "
+            "them off, depositing them far away with a helping of fertilizer. A few plants do the throwing "
+            "themselves: the pods of the touch-me-not burst at a brush and fling their seeds a meter or more. "
+            "None of these methods is reliable for any single seed. Most land in the wrong place and die, which "
+            "is one reason a single plant makes so many."),
         'main_idea': (
             "Which choice best states the main idea of the passage?",
             ["Plants whose seeds are carried by animals spread farther than plants whose seeds travel by wind.",
@@ -1053,7 +1053,7 @@ PASSAGES2 = [
             "folk knowledge was unreliable. It mixed keen observation with superstition, and a groundhog's "
             "shadow tells nobody anything about March. Yet some of it held real wisdom. The halo around a hazy "
             "moon is made by ice crystals in high, thin cloud, and that kind of cloud often runs a day ahead of "
-            "a storm front, so the conditions that produce a hazy moon truly can precede rain. Swallows tend to "
+            "a storm front, so the conditions that produce a hazy moon truly can precede rain. Swallows often "
             "fly low before rain because the insects they hunt do. Modern forecasting has not so much replaced "
             "this older watching as absorbed its best parts, trading the rooster's crow for the radar's sweep."),
         'main_idea': (

@@ -162,15 +162,15 @@ PASSAGES = [
     {
         "id": "tardigrade", "title": "The Survivor",
         "text": (
-            "The tardigrade is no bigger than a grain of sand and looks faintly comical, a plump tube plodding "
+            "The tardigrade is no bigger than a grain of sand and looks slightly comical, a plump tube plodding "
             "along on eight stubby legs. Many kinds live in the film of water on moss, and moss dries out. When "
-            "that happens the animal pulls in its legs, loses nearly all of its water, and shrinks into a husk "
-            "called a tun. A tun does not eat or move, and seems to do nothing at all. Yet it can survive a "
-            "short spell of boiling heat, cold far below any winter on Earth, the vacuum of space, and doses of "
-            "radiation that would kill nearly any other animal. Years later, a drop of water can revive it. How "
-            "the cells survive being dried is still being worked out. One clue is a set of proteins, found only "
-            "in tardigrades, that seem to harden into a kind of glass as the water leaves, cradling the delicate "
-            "structures inside each cell until it returns."),
+            "that happens the animal pulls in its legs, loses nearly all of its water, and shrivels into a husk "
+            "called a tun. A tun does not eat, move, or do anything. Yet it can survive a short spell of boiling "
+            "heat, cold far below any winter on Earth, the vacuum of space, and doses of radiation that would "
+            "kill nearly any other animal. Years later, a drop of water can revive it. How the cells survive "
+            "being dried is still being worked out. One clue is a set of proteins, found only in tardigrades, "
+            "that seem to harden into a kind of glass as the water leaves, cradling the delicate structures "
+            "inside each cell until it returns."),
         "main_idea": (
             "Which choice best states the main idea of the passage?",
             ["The tardigrade survives extreme conditions by drying into a form that water can revive.",
@@ -520,13 +520,13 @@ PASSAGES = [
         "text": (
             "The earliest ancestor of the bicycle had no pedals at all. Built in Germany in 1817, it was a "
             "wooden frame on two wheels that a rider straddled and pushed along with the feet, like walking "
-            "while seated. The rutted roads of the day made it hard to balance, some towns banned it from their "
-            "footpaths, and within a few years it had faded. Decades passed before inventors added pedals, at "
-            "first fixed directly to the front wheel, then a chain that drove the rear one, then air-filled "
-            "tires that smoothed the ride. Each change drew new riders, and by the 1890s the bicycle had become "
-            "a craze. It offered something rare for the time: independent travel that needed no horse and no "
-            "rails. For many people, and particularly for women, who had seldom been able to go anywhere alone, "
-            "the machine widened the boundaries of daily life."),
+            "while seated. The rutted roads of the day made it hard to balance, some towns banned it from "
+            "footpaths, and in a few years it had faded. Decades passed before inventors added pedals, at first "
+            "fixed to the front wheel, then a chain that drove the rear one, then air-filled tires that smoothed "
+            "the ride. Each change drew new riders, and by the 1890s the bicycle had become a craze. It offered "
+            "something rare for the time: independent travel that needed no horse and no rails. For many people, "
+            "above all for women, who had seldom been able to go anywhere alone, the machine widened the "
+            "boundaries of daily life."),
         "main_idea": (
             "Which choice best states the main idea of the passage?",
             ["A machine that failed at first was improved until it gave many people a new freedom.",
@@ -592,15 +592,15 @@ PASSAGES = [
         "id": "microplastic", "title": "Small Pieces, Wide Reach",
         "text": (
             "Plastic does not go away; it gets smaller. Sunlight makes a bottle or a bag brittle, waves knock it "
-            "about, and it breaks into fragments, and the fragments into smaller ones, many of them too tiny to "
-            "see. These microplastics have turned up in river water, in Arctic ice, and in the bodies of fish "
-            "and birds. They have been found in table salt and in human blood. Because the particles are so "
-            "small and so widely spread, filtering them out of the ocean is nearly impossible. What they do to a "
-            "body is another matter. Researchers caution that the effects on health are not yet clear, and they "
-            "warn against easy conclusions in either direction. The practical point does not depend on settling "
-            "that. Once a bag has had time to shatter into pieces no net can catch, nothing can be done about "
-            "it, so the cheapest fix is also the simplest one: keep the plastic out of the environment in the "
-            "first place."),
+            "about, and it breaks into fragments, and the fragments into smaller ones, until many are too tiny "
+            "for us to see. These microplastics have turned up in river water, in Arctic ice, and in the bodies "
+            "of fish and birds. They have been found in table salt and in human blood. Because the particles are "
+            "so small and so widely spread, filtering them out of the ocean is nearly impossible. What they do "
+            "to a body is another matter. Researchers caution that the effects on health are not yet clear, and "
+            "they warn against easy conclusions in either direction. The practical point does not depend on "
+            "settling that. Once a bag has had time to shatter into pieces no net can catch, nothing can be done "
+            "about it, so the cheapest fix is also the simplest one: keep the plastic out of the environment in "
+            "the first place."),
         "main_idea": (
             "Which choice best states the main idea of the passage?",
             ["Plastic breaks into pieces that cannot be gathered up again, so it is best kept from getting loose.",
@@ -1023,9 +1023,9 @@ PASSAGES = [
             "rock stations might go weeks without a supply boat. Ships depended on that faithful beam all the "
             "same. In the twentieth century automation arrived. Electric lamps, timers, and remote sensors took "
             "over the tasks one by one. When a bulb burned out, a machine swung a new one into its place. The "
-            "keepers were withdrawn from most towers, and the lights went on shining without them. Few towers "
-            "have anyone looking out from them now. A keeper could notice a boat in trouble, or a fog coming in "
-            "before the instruments did, and an automatic lamp can only turn."),
+            "keepers were withdrawn from most towers, and the lights shone on without them. But a keeper could "
+            "notice a boat in trouble, or a fog coming in before the instruments did. An automatic lamp can only "
+            "turn."),
         "main_idea": (
             "Which choice best states the main idea of the passage?",
             ["Machines kept the lighthouses shining, but the watch that a keeper had kept was lost.",
@@ -1034,7 +1034,7 @@ PASSAGES = [
              "Most lighthouses still need a keeper to climb the tower and light the lamp."],
             0,
             ["Correct. The passage tells how machines took over the lamp and ends with what an automatic lamp cannot do.",
-             "The lights 'went on shining.' The last sentence names something lost, not a failure.",
+             "The lights 'shone on without them.' What was lost was a watcher, not the light.",
              "They were withdrawn when machines took over their tasks.",
              "Machines now do this work in most towers."],
             "The passage tells how machines took over the lamp and ends with what an automatic lamp cannot do."),
@@ -1098,7 +1098,8 @@ PASSAGES = [
             "again. Its keepers hope it will rarely be needed, the way one hopes never to use a fire "
             "extinguisher. The first to need it were researchers who could no longer maintain their seed bank in "
             "Syria because of the war there. In 2015, and again in 2017, they asked for deposits back, and they "
-            "planted them in Lebanon and Morocco."),
+            "planted them in Lebanon and Morocco. Later, some of the new seeds were sent back to the frozen "
+            "vault."),
         "main_idea": (
             "Which choice best states the main idea of the passage?",
             ["A frozen vault keeps spare seeds safe in case other collections are lost.",
@@ -1108,7 +1109,7 @@ PASSAGES = [
             0,
             ["Correct. The passage calls the vault 'a backup' and gives one case, the seed bank in Syria, in which it was used as one.",
              "The seeds are copies sent by other seed banks, which keep collections of their own.",
-             "The researchers in Syria took seeds out of the vault and planted them in two other countries.",
+             "The researchers from Syria took seeds out of the vault and planted them in two other countries.",
              "The cold keeps seeds able to sprout; nothing says that it improves them."],
             "The passage calls the vault 'a backup' and gives one case, the seed bank in Syria, in which it was used as one."),
         "inference": (

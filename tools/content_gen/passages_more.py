@@ -465,7 +465,7 @@ PASSAGES3 = [
             "library. The reasoning is familiar: books are cheap, the internet is "
             "everywhere, and surely a building full of shelves is a luxury. This reasoning "
             "misunderstands what a library now does. In many cities the library is one of the few "
-            "indoor public spaces where no one is required to buy anything. It is "
+            "indoor places where no one is required to buy anything. It is "
             "where people without a home address receive mail, where job seekers print "
             "résumés, where children whose parents work late are safe until dinner, and "
             "where someone learning a new language can practice without embarrassment. "
@@ -522,7 +522,7 @@ PASSAGES3 = [
         "evidence": (
             "Which quotation best supports the idea that the library's value is hard to measure?",
             ["'books are cheap, the internet is everywhere'",
-             "'one of the few indoor public spaces where no one is required to buy anything'",
+             "'one of the few indoor places where no one is required to buy anything'",
              "'It simply transfers that cost, in a less visible form'",
              "'None of these services appears in a count of books checked out'"],
             3,
@@ -836,10 +836,10 @@ PASSAGES3 = [
             "explanation lay to the north. During the last ice age, sheets of ice more than a kilometer thick "
             "crept south, plucking rock from the bedrock beneath and carrying it, frozen in place, for hundreds "
             "of kilometers. When the climate warmed and the ice melted, everything it carried dropped where it "
-            "stood. Ridges of rock and gravel, called terminal moraines, mark the farthest advance of the ice "
-            "and run across the landscape like the rim of a dried puddle. By matching an erratic's minerals to "
-            "the bedrock where they originate, geologists can trace the path of ice that vanished ten thousand "
-            "years ago."),
+            "stood. Ridges of debris, called terminal moraines, mark the farthest advance of the ice and run "
+            "across the landscape like the rim of a dried puddle. By matching an erratic's minerals to the "
+            "bedrock where they originate, geologists can trace the path of ice that vanished ten thousand years "
+            "ago."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Farmers of the northern plains have long struggled to clear the enormous boulders that litter their fields and block their plows.",
