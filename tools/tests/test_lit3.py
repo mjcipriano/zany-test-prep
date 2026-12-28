@@ -130,7 +130,7 @@ class QuestionTests(unittest.TestCase):
                              {k: 4 for k in lit_reading3.KEYS[kind]}, stim["title"])
             self.assertEqual(len({q[1] for q in questions}), 12, stim["title"])
             for code, prompt, right, wrong, why in questions:
-                self.assertRegex(code, r"^[a-z]{2}[1-7]$")
+                self.assertRegex(code, r"^[a-z]{2}[1-7]\.[A-F]$")
                 self.assertEqual(len(wrong), 3, prompt)
                 self.assertEqual(len({right, *(w for w, _ in wrong)}), 4, prompt)
                 self.assertTrue(why.strip(), prompt)
@@ -210,7 +210,8 @@ class QuestionTests(unittest.TestCase):
 class CourseTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.built = lit_gen.authored_sets(SEED)
+        cls.every = lit_gen.authored_sets(SEED)
+        cls.built = cls.every[:len(SETS)]         # what follows is topics_aplit: see test_lit_skills
 
     def test_the_sets_follow_the_first_forty_two(self):
         self.assertEqual(len(lit_gen.SETS), 42)
@@ -240,7 +241,7 @@ class CourseTests(unittest.TestCase):
         self.assertEqual(len(letters), 4)
         for letter, n in letters.items():
             self.assertTrue(0.17 <= n / total <= 0.33, letters)
-        self.assertEqual(self.built, lit_gen.authored_sets(SEED))
+        self.assertEqual(self.every, lit_gen.authored_sets(SEED))
 
     def test_the_course_describes_its_texts_as_they_are(self):
         import yaml
