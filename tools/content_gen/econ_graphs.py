@@ -972,9 +972,11 @@ def ag_phillips(rng, d):
           "C": (un + k, pi - k),                           # on SRPC, unemployment above the natural rate
           "D": (un, pi + sign * k),                        # on LRPC, where expectations have caught up
           "E": (un, pi - sign * k)}                        # on LRPC, on the other side of long-run equilibrium
-    lines = [("SRPC" if d != "hard" else "SRPC1", _seg(pi + un, -1, 10, 10))]
-    if d == "hard":
-        lines.append(("SRPC2", _seg(pi + un + sign * k, -1, 10, 10)))
+    lines = [("SRPC", _seg(pi + un, -1, 10, 10))]
+    if d == "hard":                                        # the lower curve is named below its left part: at its end the other curve is in the way
+        ends = {"SRPC1": pi + un, "SRPC2": pi + un + sign * k}
+        low = min(ends.values())
+        lines = [(name, _seg(s, -1, 10, 10), {"label_at": [1.4, s - 3.2]} if s == low else {}) for name, s in ends.items()]
     stim = graph("Phillips curves", "Unemployment rate (%)", "Inflation rate (%)", 10, 10, lines, x_step=1, y_step=1,
                  vlines=[{"x": un, "label": "LRPC"}], points=[{"x": x, "y": y, "label": names[n]} for n, (x, y) in at.items()])
     place = lambda n: f"Point {names[n]}: {at[n][0]:g}% unemployment and {at[n][1]:g}% inflation"

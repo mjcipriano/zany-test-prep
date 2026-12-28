@@ -58,7 +58,8 @@ CONCEPT_COURSES = [
      "graphs; the last eight take several steps. The real exam also uses maps and diagrams, which are not drawn here. Free-response tasks are practiced "
      "separately, from the home screen.\n", {}),
     ("macro_gen", "apmacro", "AP Macro", "AP Macroeconomics", "Output, prices, money & trade", 20261222,
-     ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
+     ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70, {"sets": [{"tag": "by-topic", "count": 2, "size": 2}],
+                                                                             "quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: "
      "production possibilities, supply and demand, the business cycle, aggregate demand and supply, the money market, the market "
