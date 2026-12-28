@@ -13,13 +13,15 @@ Two kinds of topic:
   later sets at its end.
 
 Reading questions are written by hand, one function per question, so a lesson
-serves them in order, grouped by text, and never repeats one.
+serves them in order, grouped by text, and never repeats one. topics_aplit adds two to
+each text of the first two lists.
 """
 from __future__ import annotations
 
 import random
 
 from . import lit_reading4  # noqa: F401  (adds its passages to lit_reading3.SETS)
+from . import topics_aplit
 from .ap_core import table_of, text
 from .concept_gen import topic
 from .lit_reading import SETS as _FIRST
@@ -58,7 +60,7 @@ couplet | two successive lines that rhyme with each other | A poem closes on a r
 quatrain | a stanza of four lines | A ballad is printed in groups of four lines rhyming abcb. | Each verse of a hymn has four lines, the second rhyming with the fourth. | form
 volta | the turn in thought or feeling in a sonnet | After eight lines of complaint, a poem's ninth begins “Yet” and changes course. | A poem lists three fears and then, with the word “then,” lets them go. | form
 enjambment | the running of a sentence past the end of a line with no pause | A line ends on “the shore” and the phrase is finished at the start of the next: “Of the wide world.” | A reader cannot stop at a line's last word because the verb does not arrive until the line below. | line
-caesura | a strong pause within a line of verse | A line halts at a full stop after its third word and then begins a new sentence. | A dash in the middle of a line makes the reader stop before going on. | line
+caesura | a strong pause within a line of verse | A line halts at a period after its third word and then begins a new sentence. | A dash in the middle of a line makes the reader stop before going on. | line
 iambic pentameter | a line of five feet, each an unstressed syllable followed by a stressed one | “That time of year thou mayst in me behold” has ten syllables, with the weight on every second one. | A line is scanned da-DUM five times over. | line
 alliteration | the repetition of initial consonant sounds in nearby words | A poem describes desert sands as “lone and level.” | A line reads, “The furrow followed free.” | sound
 assonance | the repetition of vowel sounds in nearby words | The long “o” returns three times in “slow road home.” | A line lingers on “deep green sea,” the same vowel in each word. | sound
@@ -119,14 +121,6 @@ comic relief | a humorous scene or character that eases tension in a serious wor
 READING = {"pm": "lit_poem_meaning", "pl": "lit_poem_language", "ps": "lit_poem_structure",
            "fc": "lit_prose_character", "fn": "lit_prose_narration", "fl": "lit_prose_language"}
 
-_NOT = {
-    "pm": "The poem does not support that reading of the speaker or of what the poem says.",
-    "pl": "That misreads the image or figure of speech, or what it adds.",
-    "ps": "That is not how the poem is built or how it sounds.",
-    "fc": "The passage does not show the character that way.",
-    "fn": "That is not how the passage is told or where it is set.",
-    "fl": "That misreads the effect of the writer's words.",
-}
 _SUB = {"pm": "speaker_meaning", "pl": "figurative_language", "ps": "structure", "fc": "character",
         "fn": "narration_setting", "fl": "figurative_language"}
 
@@ -135,32 +129,41 @@ _SUB = {"pm": "speaker_meaning", "pl": "figurative_language", "ps": "structure",
 SET_TAG = "passage-set:"
 
 
-def _question(name, key, kind, stim, prompt, right, wrong, why, set_id):
+def _reading(rng, kind, stim, question, set_id, family):
+    """The body of one reading question. The tag skill:4.C is the skill of the course
+    description, category:4 its category."""
+    code, prompt, right, wrong, why = question
+    key, skill = code[:2], code[2:]
+    return text(rng, prompt, right, wrong, sub=_SUB[key], why=why, est=85,
+                tags=["english_literature", "poetry" if kind == "poem" else "prose", f"category:{skill[0]}", f"skill:{skill}",
+                      SET_TAG + set_id, *([f"family:{family}"] if family else [])],
+                stim=stim, qtype="passage_reading")
+
+
+def _question(name, kind, stim, question, set_id):
     def fn(rng, d):
-        return text(rng, prompt, right, [(w, _NOT[key]) for w in wrong], sub=_SUB[key], why=why, est=85,
-                    tags=["english_literature", "poetry" if kind == "poem" else "prose", SET_TAG + set_id],
-                    stim=stim, qtype="passage_reading")
+        return _reading(rng, kind, stim, question, set_id, None)
     fn.__name__ = name
-    fn.__doc__ = prompt
+    fn.__doc__ = question[1]
     return fn
 
 
 def authored_sets(seed):
-    """The third list as [{"id", "difficulty", "questions": [(skill, body), ...]}, ...]. Each set
-    shuffles its options with a generator of its own, so adding a set changes no other question.
-    The tag category:N is the skill category of the course description (see lit_reading3)."""
+    """The third list, and then the questions that topics_aplit adds to the texts of the first
+    two, as [{"id", "difficulty", "questions": [(skill, body), ...]}, ...]. Each set shuffles
+    its options with a generator of its own, so adding a set changes no other question."""
     out = []
     for n, (tier, kind, stim, questions) in enumerate(THIRD, len(SETS) + 1):
         rng = random.Random(f"{seed}:lit-{n}")
-        bodies = []
-        for k, (code, prompt, right, wrong, why) in enumerate(questions, 1):
-            key, category = code[:2], code[2:]
-            bodies.append((READING[key], text(
-                rng, prompt, right, wrong, sub=_SUB[key], why=why, est=85,
-                tags=["english_literature", "poetry" if kind == "poem" else "prose", f"category:{category}",
-                      f"{SET_TAG}lit-{n}", f"family:lt_{kind[:2]}{n}_{key}{k}"],
-                stim=stim, qtype="passage_reading")))
-        out.append({"id": f"text-{n}", "difficulty": tier, "questions": bodies})
+        out.append({"id": f"text-{n}", "difficulty": tier, "questions": [
+            (READING[q[0][:2]], _reading(rng, kind, stim, q, f"lit-{n}", f"lt_{kind[:2]}{n}_{q[0][:2]}{k}"))
+            for k, q in enumerate(questions, 1)]})
+    for n, questions in sorted(topics_aplit.MORE.items()):
+        tier, kind, stim, written = SETS[n - 1]
+        rng = random.Random(f"{seed}:lit-{n}-more")
+        out.append({"id": f"text-{n}-more", "difficulty": tier, "questions": [
+            (READING[q[0][:2]], _reading(rng, kind, stim, q, f"lit-{n}", f"lt_{kind[:2]}{n}_{q[0][:2]}{k}"))
+            for k, q in enumerate(questions, len(written) + 1)]})
     return out
 
 
@@ -168,9 +171,9 @@ def _authored():
     """{skill: {tier: [one family per question, in text order]}}"""
     out = {skill: {"easy": [], "medium": [], "hard": []} for skill in READING.values()}
     for n, (tier, kind, stim, questions) in enumerate(SETS, 1):
-        for k, (key, prompt, right, wrong, why) in enumerate(questions, 1):
-            out[READING[key]][tier].append(
-                _question(f"lt_{kind[:2]}{n}_{key}{k}", key, kind, stim, prompt, right, wrong, why, f"lit-{n}"))
+        for k, q in enumerate(questions, 1):
+            key = q[0][:2]
+            out[READING[key]][tier].append(_question(f"lt_{kind[:2]}{n}_{key}{k}", kind, stim, q, f"lit-{n}"))
     return out
 
 
@@ -185,7 +188,7 @@ def _per_tier(sets):
     out = {skill: {"easy": 0, "medium": 0, "hard": 0} for skill in READING.values()}
     for tier, _kind, _stim, questions in sets:
         for q in questions:
-            out[READING[q[0]]][tier] += 1
+            out[READING[q[0][:2]]][tier] += 1
     return out
 
 
