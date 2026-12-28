@@ -67,6 +67,21 @@ def the(expr, a, b, var="x"):
     return f"the integral from {a if isinstance(a, str) else n_(a)} to {b if isinstance(b, str) else n_(b)} of {expr} d{var}"
 
 
+def dec(v):
+    """A decimal as in a table: 5.99, −0.001."""
+    return f"{float(v):g}".replace("-", "−")
+
+
+def J(*parts):
+    """A sum of written terms; empty ones are left out."""
+    return joined(*[p for p in parts if p])
+
+
+def quo(expr, c):
+    """expr/(x − c), or expr/x when c is 0."""
+    return f"{expr}/x" if c == 0 else f"{expr}/({xm(c)})"
+
+
 def ln(c):
     """ln 2, and '0' for ln 1."""
     c = F(c)
@@ -93,7 +108,7 @@ def instant_rate(rng, d):
         hs = [1, F(1, 10), F(1, 100), F(1, 1000)]
         left = rng.random() < 0.4
         avg = [k * (2 * a - h if left else 2 * a + h) for h in hs]
-        rows = [[f"{n_(a - h)} to {a}" if left else f"{a} to {n_(a + h)}", f"{float(v):g}"] for h, v in zip(hs, avg)]
+        rows = [[f"{dec(a - h)} to {a}" if left else f"{a} to {dec(a + h)}", dec(v)] for h, v in zip(hs, avg)]
         step = -k if not left else k
         wrong = [(float(avg[0]), "That is the average over a whole second, the longest interval in the table."), (0.0, f"No distance is covered in no time, but the averages over short intervals do not approach 0."),
                  (float(2 * k * a + step), "The averages level off. Each change is about a tenth of the one before."),
@@ -297,16 +312,16 @@ def limit_sources(rng, d):
     other = L + rng.choice([1, 2, -1, -2, 3])
     rows = _near_table(rng, c, L, L if truth[0] else other, None if rng.random() < 0.4 else other)
     if truth[1]:
-        g, gwhy = f"({poly([1, L - 2 * c, c * c - L * c])})/({xm(c)})", f"g(x) = {xm(c - L)} for x ≠ {cc}, which approaches {n_(L)}"
+        g, gwhy = f"({poly([1, L - 2 * c, c * c - L * c])})/({xm(c)})", f"For x ≠ {cc}, g(x) = {xm(c - L)}, which approaches {n_(L)}."
         if L == 2 * c or c * c == L * c:
             raise Degenerate
     else:
         k = nz(rng, -3, 3)
-        g, gwhy = poly([k, other - k * c]), f"g is continuous and g({cc}) = {n_(other)}"
-    h = f"h(x) approaches {n_(L)} as x approaches {cc} from either side, and h({cc}) = {n_(other)}" if truth[2] else f"h({cc}) = {n_(L)}, and h(x) approaches {n_(other)} as x approaches {cc} from either side"
+        g, gwhy = poly([k, other - k * c]), f"The function g is continuous, and g({cc}) = {n_(other)}."
+    h = f"For the function h, h({cc}) = {n_(other if truth[2] else L)}, and h(x) approaches {n_(L if truth[2] else other)} as x approaches {cc} from either side"
     name = lambda t: {1: "{0} only", 2: "{0} and {1} only", 3: "f, g and h"}[sum(t)].format(*[n for n, ok in zip("fgh", t) if ok])
     right = name(truth)
-    reason = {"f": f"The values in the table approach {n_(L)} from both sides." if truth[0] else f"The values of f approach {n_(L)} from the left and {n_(other)} from the right.", "g": gwhy[0].upper() + gwhy[1:] + ".", "h": f"The limit of h does not depend on h({cc})."}
+    reason = {"f": f"The values in the table approach {n_(L)} from both sides." if truth[0] else f"The values of f approach {n_(L)} from the left and {n_(other)} from the right.", "g": gwhy, "h": f"h(x) approaches {n_(L if truth[2] else other)}, and h({cc}) does not matter."}
     rivals = []
     for i, n in enumerate("fgh"):
         t = list(truth)
@@ -318,7 +333,7 @@ def limit_sources(rng, d):
         t[i], t[j] = not t[i], not t[j]
         if any(t):
             rivals.append((name(t), f"Look again at {'fgh'[i]} and {'fgh'[j]}. {reason['fgh'[i]]} {reason['fgh'[j]]}"))
-    return say(rng, f"The function f is given by the table, g(x) = {g}, and {h}. For which of the functions is the limit as x approaches {cc} equal to {n_(L)}?", right, rivals[:4],
+    return say(rng, f"The function f is given by the table, and g(x) = {g}. {h}. For which of the functions is the limit as x approaches {cc} equal to {n_(L)}?", right, rivals[:4],
                " ".join(reason.values()), table("Values of f", ["x", "f(x)"], rows), est=120)
 
 
@@ -332,7 +347,7 @@ def continuous_on(rng, d):
         r = rng.choice([v for v in range(-6, 9) if v not in (p, q, 0)])
         a, b = p + 1, q - 1
         iv = lambda u, v: f"[{n_(u)}, {n_(v)}]"
-        return say(rng, f"Let f(x) = ({xm(r)})/({br(p)}{br(q)}). On which closed interval is f continuous?", iv(a, b),
+        return say(rng, f"Let f(x) = ({xm(r)})/({"x" + br(p + q) if p * q == 0 else br(p) + br(q)}). On which closed interval is f continuous?", iv(a, b),
                    [(iv(p - 1, p + 1), f"f is not defined at x = {n_(p)}, which lies inside this interval."), (iv(p, b), f"The interval includes its end x = {n_(p)}, where f is not defined."),
                     (iv(q - 1, q + 2), f"f is not defined at x = {n_(q)}, which lies inside this interval."), (iv(a, q), f"The interval includes its end x = {n_(q)}, where f is not defined.")],
                    f"A rational function is continuous wherever its denominator is not 0. The denominator is 0 at x = {n_(p)} and x = {n_(q)}, and only {iv(a, b)} avoids both. (A zero of the numerator does no harm.)")
@@ -340,7 +355,7 @@ def continuous_on(rng, d):
         a = rng.randint(-4, 5)
         b = a + rng.randint(1, 5)
         num = f"ln({xm(a)})" if a else "ln x"
-        return say(rng, f"What are all values of x at which f(x) = {num}/({xm(b)}) is continuous?", f"x > {n_(a)}, except x = {n_(b)}",
+        return say(rng, f"What are all values of x at which f(x) = {quo(num, b)} is continuous?", f"x > {n_(a)}, except x = {n_(b)}",
                    [(f"x ≥ {n_(a)}, except x = {n_(b)}", f"At x = {n_(a)} the numerator would be ln 0, which is not defined."), (f"All real numbers except x = {n_(b)}", f"The logarithm needs {xm(a)} > 0."),
                     (f"x > {n_(b)}", f"f is also continuous between {n_(a)} and {n_(b)}."), (f"x > {n_(a)}", f"At x = {n_(b)} the denominator is 0."), (f"All real numbers except x = {n_(a)} and x = {n_(b)}", f"For x < {n_(a)} the logarithm is not defined.")],
                    f"A quotient of continuous functions is continuous wherever it is defined. The logarithm needs x > {n_(a)}, and the denominator must not be 0, which rules out x = {n_(b)}.")
@@ -441,7 +456,10 @@ def derivative_procedure(rng, d):
         u, w = p - down, q - down
         num = f"{coef(a, 'x' + sup(p))} {'+' if s > 0 else '−'} {coef(b, 'x' + ('' if q == 1 else sup(q)))}"
         pw = lambda c, n: "0" if c == 0 else n_(c) if n == 0 else coef(c, "x" if n == 1 else f"x{sup(n)}") if n > 0 else f"{n_(c)}/x{'' if n == -1 else sup(-n)}"
-        ex = lambda *ts: joined(*[pw(c, n) for c, n in ts])
+        def ex(*ts):
+            if len({n for _, n in ts}) == 1:                       # two constants: one number
+                ts = [(sum(c for c, _ in ts), ts[0][1])]
+            return joined(*[pw(c, n) for c, n in ts])
         right = ex((a * u, u - 1), (s * b * w, w - 1))
         return say(rng, f"If f(x) = ({num})/x{sup(down)}, what is f′(x)?", right,
                    [(ex((a * u, u - 1), (-s * b * w, w - 1)), f"The power of x in the second term is negative, and so is the factor it brings down."),
@@ -489,11 +507,11 @@ def extreme_value(rng, d):
         mid = rng.randint(a + 1, b - 1)
         out = b + rng.randint(1, 3) if rng.random() < 0.5 else a - rng.randint(1, 3)
         op = f"({n_(a)}, {n_(b)})"
-        good = [(f"f(x) = {k}/({xm(out)}) on {I}", f"{k}/({xm(out)}) is undefined only at x = {n_(out)}, outside the interval, so it is continuous on {I}, which is closed"),
+        good = [(f"f(x) = {quo(k, out)} on {I}", f"{quo(k, out)} is undefined only at x = {n_(out)}, outside the interval, so it is continuous on {I}, which is closed"),
                 (f"f(x) = |{xm(mid)}| on {I}", f"|{xm(mid)}| is continuous everywhere, and {I} is closed. A corner does no harm: the theorem asks only for continuity"), (f"f(x) = {k}{br(mid)}^(2/3) on {I}" if k > 1 else f"f(x) = {br(mid)}^(2/3) on {I}", f"the function is continuous everywhere, and {I} is closed. A cusp does no harm: the theorem asks only for continuity")]
         right, why = rng.choice(good)
-        bad = [(f"f(x) = {k}/({xm(mid)}) on {I}", f"f is not continuous at x = {n_(mid)}, inside the interval, and it grows without bound there."), (f"f(x) = {k}/({xm(mid)})² on {I}", f"f is not continuous at x = {n_(mid)}, inside the interval. It has no greatest value."),
-               (f"f(x) = {poly([1, 0, k])} on {op}" if a >= 0 or b <= 0 else f"f(x) = {poly([k, 1])} on {op}", "The interval is open, so the values that f approaches at its ends are never reached."), (f"f(x) = {k}/({xm(a)}) on {I}", f"f is not defined at x = {n_(a)}, one end of the interval, and it grows without bound near it.")]
+        bad = [(f"f(x) = {quo(k, mid)} on {I}", f"f is not continuous at x = {n_(mid)}, inside the interval, and it grows without bound there."), (f"f(x) = {k}/{br(mid)}² on {I}", f"f is not continuous at x = {n_(mid)}, inside the interval. It has no greatest value."),
+               (f"f(x) = {poly([1, 0, k])} on {op}" if a >= 0 or b <= 0 else f"f(x) = {poly([k, 1])} on {op}", "The interval is open, so the values that f approaches at its ends are never reached."), (f"f(x) = {quo(k, a)} on {I}", f"f is not defined at x = {n_(a)}, one end of the interval, and it grows without bound near it.")]
         return say(rng, "For which function and interval does the Extreme Value Theorem guarantee both an absolute maximum and an absolute minimum?", right, rng.sample(bad, 3), f"The theorem needs a function that is continuous on a closed interval. Here {why}.")
     if rng.random() < 0.45:
         c, k = rng.randint(-4, 6), nz(rng, -4, 4)
@@ -507,7 +525,7 @@ def extreme_value(rng, d):
         f = lambda x: v + k * round(abs(x - c) ** (1 / 3)) ** 2
         want = ("maximum" if most == "minimum" else "minimum") if ask_far else most
         ans = far if ask_far else c
-        form = f"{n_(v)} {'+' if k > 0 else '−'} {'' if abs(k) == 1 else abs(k)}{br(c)}^(2/3)" if v else f"{coef(k, '')}{br(c)}^(2/3)"
+        form = f"{n_(v)} {'+' if k > 0 else '−'} {'' if abs(k) == 1 else abs(k)}{br(c)}^(2/3)" if v else f"{("−" if k == -1 else "" if k == 1 else n_(k))}{br(c)}^(2/3)"
         wrong = [(f"x = {n_(near)}", f"f({n_(near)}) = {n_(f(near))}, and f({n_(ans)}) = {n_(f(ans))}."), (f"x = {n_(c if ask_far else far)}", f"f({n_(c if ask_far else far)}) = {n_(f(c if ask_far else far))}, and f({n_(ans)}) = {n_(f(ans))}."),
                  (f"f has no absolute {want}, because f′(x) is never 0", "A continuous function on a closed interval always has one. It can lie at an end, or where f′ does not exist.")]
         return say(rng, f"At what value of x does f(x) = {form} have its absolute {want} on the closed interval [{n_(lo)}, {n_(hi)}]?", f"x = {n_(ans)}", wrong,
@@ -545,12 +563,11 @@ def _conic(rng):
     K = A * x0 * x0 + B * x0 * y0 + C * y0 * y0
     curve = f"{coef(A, 'x²')} {'+' if B > 0 else '−'} {'' if abs(B) == 1 else abs(B)}xy + {coef(C, 'y²')} = {K}"
     g = 2 if B % 2 == 0 else 1
-    top, bot = joined(term(-2 * A // g, "x"), term(-B // g, "y")), joined(term(B // g, "x"), term(2 * C // g, "y"))
-    if top.startswith("−") and "+" not in top and " − " in top:
-        lead = f"−({joined(term(2 * A // g, 'x'), term(B // g, 'y'))})"
+    if B > 0:                             # −(2x + y)/(x + 2y), or (2x − y)/(x − 2y) when B is negative
+        slope = f"−({joined(term(2 * A // g, 'x'), term(B // g, 'y'))})/({joined(term(B // g, 'x'), term(2 * C // g, 'y'))})"
     else:
-        lead = f"({top})"
-    return A, B, C, K, x0, y0, curve, f"{lead}/({bot})"
+        slope = f"({joined(term(2 * A // g, 'x'), term(B // g, 'y'))})/({joined(term(-B // g, 'x'), term(-2 * C // g, 'y'))})"
+    return A, B, C, K, x0, y0, curve, slope
 
 
 @topic("implicit_curves")
@@ -598,10 +615,11 @@ def implicit_behavior(rng, d):
     opp = "maximum" if up else "minimum"
     ops = lambda word, v: f"A relative {word}, because d²y/dx² = {frac(v)}"
     g = 2 if B % 2 == 0 else 1
+    top, bot = n_((2 * A if B < 0 else -2 * A) // g), n_(F(-den if B < 0 else den, g))      # as printed in dy/dx
     return say(rng, intro + f"At the point {P(x0, y0)}, dy/dx = 0. What does the curve have there?", ops(kind, second),
-               [(ops(opp, second), f"A {'positive' if up else 'negative'} second derivative means that the curve is concave {'up' if up else 'down'} there."), (ops(opp, -second), f"Differentiate the numerator and use dy/dx = 0. Its derivative is {n_(-2 * A // g)}, and the denominator is {n_(F(den, g))}."),
+               [(ops(opp, second), f"A {'positive' if up else 'negative'} second derivative means that the curve is concave {'up' if up else 'down'} there."), (ops(opp, -second), f"Differentiate the numerator and use dy/dx = 0. Its derivative is {top}, and the denominator is {bot}."),
                 (ops(kind, -second), f"A {'negative' if up else 'positive'} value would mean a relative {opp}. Check the sign of the denominator."), ("Neither, because d²y/dx² = 0", "y changes with x, but dy/dx = 0 at this point. The numerator still changes with x.")],
-               f"Use the quotient rule. The numerator and dy/dx are both 0 at the point, so what remains is the derivative of the numerator, {n_(-2 * A // g)}, over the denominator, {n_(F(den, g))}. So d²y/dx² = {frac(second)}, and the curve is concave {'up' if up else 'down'} at a level tangent.", est=130)
+               f"Use the quotient rule. The numerator and dy/dx are both 0 at the point, so what remains is the derivative of the numerator, {top}, over the denominator, {bot}. So d²y/dx² = {frac(second)}, and the curve is concave {'up' if up else 'down'} at a level tangent.", est=130)
 
 
 @topic("graphs_of_derivatives")
@@ -720,9 +738,9 @@ def optimum_meaning(rng, d):
     form = f"{'−' if a == 1 else f'−{a}'}x² + {2 * a * p}x + {c}"
     if d == "medium":
         cap = p + rng.randint(2, 6)
-        return say(rng, f"A theater that adds x rows of seats earns R(x) = {form} dollars more per show, in hundreds, for 0 ≤ x ≤ {cap}. How many rows should it add to earn the most, and why?",
+        return say(rng, f"With x extra rows of seats a theater takes in R(x) = {form} hundred dollars per show, for 0 ≤ x ≤ {cap}. How many extra rows bring in the most, and why?",
                    f"{p} rows, because R′({p}) = 0 and R″ is negative.",
-                   [(f"{cap} rows, because more seats always earn more.", f"R falls after x = {p}: R({cap}) = {f(cap)}, less than R({p}) = {f(p)}."), (f"{2 * p} rows, because R({2 * p}) = R(0)." if 2 * p != cap else f"{p - 1} rows, because R′({p - 1}) is positive.", "Equal values at two points do not make either of them the greatest." if 2 * p != cap else f"A positive derivative means that R still rises there."),
+                   [(f"{cap} rows, because more seats always bring in more.", f"R falls after x = {p}: R({cap}) = {f(cap)}, less than R({p}) = {f(p)}."), (f"{2 * p} rows, because R({2 * p}) = R(0)." if 2 * p != cap else f"{p - 1} rows, because R′({p - 1}) is positive.", "Equal values at two points do not make either of them the greatest." if 2 * p != cap else f"A positive derivative means that R still rises there."),
                     (f"{p} rows, because R({p}) = 0 and R is positive.", f"R({p}) = {f(p)}. It is the derivative that is 0 at x = {p}."), (f"{a * p} rows, because R′(0) = {2 * a * p}.", f"R′(x) = {2 * a * p} − {2 * a}x is 0 at x = {p}.")],
                    f"R′(x) = {2 * a * p} − {2 * a}x is 0 at x = {p}, and R″(x) = −{2 * a} < 0, so R({p}) = {f(p)} is the greatest value. R(0) = {c} and R({cap}) = {f(cap)} are smaller.")
     cap = p - rng.randint(1, 3)
@@ -765,6 +783,9 @@ def rate_area(rng, d):
         if abs(net) == size or net == 0:
             raise Degenerate
         start = rng.randint(12, 40)
+        low = min(bl.area(0, x).q for x, _ in bl.zeros() + [(bl.hi, True)])
+        if start + low < 1 or (au == "people" and net.denominator > 1):
+            raise Degenerate
         return val(rng, stem + f"At t = 0 there are {start} {au}{'' if au == 'people' else ' of ' + thing.split()[0]}{' in the hall' if au == 'people' else ''}. How many {'are there' if au == 'people' else au + ' are there'} at t = {n_(T)}?", start + net,
                    [(start + size, "Where the rate is negative the amount falls. Subtract that area."), (net, "That is the change. Add it to the amount at the start."), (start + gain, "The amount that leaves has to be subtracted."), (start - net, "Check the sign of the change."), (start + 2 * net, "The area of a triangle is half its base times its height."), (start + bl.value(T), "The height of the graph is a rate. The amount comes from the area.")],
                    f"The change is the signed area from 0 to {n_(T)}: {GR._areas_why(bl, 0, T)}. That is {n_(net)}, so the amount is {start} {sg(net) if net.denominator == 1 else ('+ ' if net > 0 else '− ') + n_(abs(net))} = {n_(start + net)}.", G.stimulus(fig), est=110)
@@ -773,7 +794,7 @@ def rate_area(rng, d):
     cands = [0, bl.hi] + ups
     amt = {x: bl.area(0, x).q if x else F(0) for x in cands}
     order = sorted(cands, key=lambda x: amt[x], reverse=want == "greatest")
-    if abs(amt[order[0]] - amt[order[1]]) < F(1, 2):
+    if abs(amt[order[0]] - amt[order[1]]) < F(1, 2) or (au == "people" and any(v.denominator > 1 for v in amt.values())):
         raise Degenerate
     peak = [b["pts"][1][0] for b in bl.blocks if b["kind"] == "tri" and (b["h"] > 0) == (want == "greatest")]
     wrong = [(f"t = {n_(x)}", f"The {'number' if au == 'people' else 'amount'} is {'greater' if want == 'greatest' else 'smaller'} at t = {n_(order[0])}: compare the areas above and below the axis.") for x in order[1:]] + [(f"t = {n_(x)}", "There the rate, not the amount, has an extreme value.") for x in peak if x not in cands]
@@ -796,7 +817,7 @@ def sigma_sums(rng, d):
         what = lambda s, lo, hi, k: f"A {s} Riemann sum with {k} subintervals for {the('f(x)', lo, hi)}"
         return say(rng, f"What is the sum {n_(w)}·[{terms}]?", what(side, a, b, n),
                    [(what("right" if side == "left" else "left", a, b, n), f"The first height is f({n_(xs[0])}), at the {side} end of the first subinterval."), (what(side, xs[0], xs[-1], n - 1), f"There are {n} heights, so there are {n} subintervals, and together they are {n_(n * w)} long."),
-                    (what("midpoint", a, b, n), f"The middle of the first subinterval is {n_(a + w / F(2))}, not {n_(xs[0])}."), (what(side, a, a + n, n), f"Each subinterval is {n_(w)} long, not 1.")][: 4 if w != 1 else 3],
+                    (what("midpoint", a, b, n), f"The middle of the first subinterval is {dec(a + w / F(2))}, not {n_(xs[0])}."), (what(side, a, a + n, n), f"Each subinterval is {n_(w)} long, not 1.")][: 4 if w != 1 else 3],
                    f"There are {n} heights, each times the width {n_(w)}, so the interval is {n_(n * w)} long. The heights are taken at the {side} ends: {', '.join(n_(x) for x in xs)}. So the interval runs from {n_(a)} to {n_(b)}.")
     fx, at, key = rng.choice(_SUMMANDS)
     a, L = rng.randint(1, 4), rng.randint(2, 6)
@@ -857,7 +878,7 @@ def trig_integrals(rng, d):
         kF = f"{k} tan x − {k}x + C" if kind == "tan2" else f"−{k} cot x − {k}x + C"
         return say(rng, f"What is the indefinite integral of {k} {t}²x dx?", kF,
                    [(f"({F(k, 3)}) {t}³x + C" if k % 3 else f"{'' if k == 3 else k // 3}{' ' if k != 3 else ''}{t}³x + C", f"The power rule does not apply: the derivative of {t} x is not 1."), (f"{k} tan x + C" if kind == "tan2" else f"−{k} cot x + C", f"{t}²x is {s}²x − 1. The 1 has to be integrated too."),
-                    (f"{k} tan x + {k}x + C" if kind == "tan2" else f"−{k} cot x + {k}x + C", f"{t}²x is {s}²x − 1, not {s}²x + 1."), (f"{2 * k} {t} x {s}²x + C", "That is the derivative, up to its sign. The question asks for an antiderivative.")],
+                    (f"{k} tan x + {k}x + C" if kind == "tan2" else f"−{k} cot x + {k}x + C", f"{t}²x is {s}²x − 1, not {s}²x + 1."), (f"{2 * k} tan x sec²x + C" if kind == "tan2" else f"−{2 * k} cot x csc²x + C", "That is the derivative of the function. The question asks for an antiderivative.")],
                    f"No rule fits {t}²x as it stands. Rewrite it as {s}²x − 1. An antiderivative of {s}²x is {'tan x' if kind == 'tan2' else '−cot x'}, and one of 1 is x.")
     if kind == "split":
         return say(rng, f"What is the indefinite integral of ({k} + sin x)/cos²x dx?", f"{k} tan x + sec x + C",
@@ -914,7 +935,7 @@ def divide_or_square(rng, d):
         h, a = nz(rng, -6, 6), rng.randint(2, 7)
         q = [1, -2 * h, h * h + a * a]
         return say(rng, f"To find the indefinite integral of 1/({poly(q)}) dx, the square is completed first. What is the denominator then?", f"{br(h)}² + {a * a}",
-                   [(f"{br(-h)}² + {a * a}", f"Expanding {br(-h)}² gives {'−' if h < 0 else '+'} {2 * abs(h)}x, the wrong sign."), (f"{br(h)}² + {q[2]}", f"The {h * h} in {br(h)}² has already used part of {q[2]}."), (f"{br(2 * h)}² + {a * a}", f"Halve the coefficient of x before squaring."), (f"{br(h)}² − {a * a}", f"{q[2]} − {h * h} is positive.")],
+                   [(f"{br(-h)}² + {a * a}", f"Expanding {br(-h)}² gives the term {n_(2 * h)}x, with the wrong sign."), (f"{br(h)}² + {q[2]}", f"The {h * h} in {br(h)}² has already used part of {q[2]}."), (f"{br(2 * h)}² + {a * a}", f"Halve the coefficient of x before squaring."), (f"{br(h)}² − {a * a}", f"{q[2]} − {h * h} is positive.")],
                    f"Half of the coefficient of x is {n_(-h)}, and its square is {h * h}. So {poly(q)} = {br(h)}² + {a * a}, which leads to an arctangent.")
     if d == "medium":
         if rng.random() < 0.5:
@@ -935,16 +956,13 @@ def divide_or_square(rng, d):
         ans = F(k, a) * ang
         P = lambda v: (float(v) * math.pi, pi(v))
         return val(rng, f"What is the value of {the(f'{k}/({poly(q)})', lo, hi)}?", P(ans),
-                   [(P(ans * a), f"The substitution u = {xm(h) if a == 1 else f'({xm(h)})/{a}'} leaves a factor of 1/{a}."), (P(F(k, a * a) * ang), f"Only one factor of 1/{a} is left over."), (P(2 * ans), "arctan 1 is π/4, not π/2."), (P(ans / 2), "Evaluate the arctangent at both limits." if ang == F(1, 2) else "arctan 1 is π/4, not π/8."), (P(ang), f"The factors {k} and 1/{a} are missing."), ((float(ans) * 180, n_(ans * 180)), "The arctangent is an angle in radians.")],
+                   [(P(ans * a), f"The substitution u = {xm(h) if a == 1 else f'({xm(h)})/{a}'} leaves a factor of 1/{a}."), (P(F(k, a * a) * ang), f"Only one factor of 1/{a} is left over."), (P(2 * ans), "arctan 1 is π/4, not π/2."), (P(ans / 2), "Evaluate the arctangent at both limits." if ang == F(1, 2) else "arctan 1 is π/4, not π/8."), (P(ang), f"The factors {k} and 1/{a} are missing." if a > 1 else f"The factor {k} is missing."), ((float(ans) * 180, n_(ans * 180)), "The arctangent is an angle in radians.")],
                    f"{poly(q)} = {br(h)}² + {a * a}. An antiderivative is {'' if F(k, a) == 1 else n_(F(k, a)) if F(k, a).denominator == 1 else f'({F(k, a)})'}{' ' if F(k, a) != 1 else ''}arctan({xm(h) if a == 1 else f'({xm(h)})/{a}'}). The arctangent goes from {'−π/4' if lo != h else '0'} to {'π/4' if hi != h else '0'}, so the integral is {pi(ans)}.", est=120)
     h, a, k = nz(rng, -5, 5), rng.randint(2, 6), rng.randint(1, 6)
     if rng.random() < 0.5:
         c0 = a * a - h * h
-        inside = joined("−x²", term(2 * h, "x"), n_(c0) if c0 else "")
-        if c0 > 0 and h > 0 or c0 > 0:
-            inside = joined(n_(c0), term(2 * h, "x"), "−x²")
-        elif h > 0:
-            inside = joined(term(2 * h, "x"), "−x²", n_(c0) if c0 else "")
+        parts = [n_(c0) if c0 else "", term(2 * h, "x"), "−x²"]              # start with a positive term where there is one
+        inside = J(*(parts if c0 > 0 else [parts[1], parts[2], parts[0]] if h > 0 else [parts[2], parts[1], parts[0]]))
         K = "" if k == 1 else f"{k} "
         A = f"({xm(h)})/{a}"
         return say(rng, f"What is the indefinite integral of {k}/√({inside}) dx?", f"{K}arcsin({A}) + C",
@@ -962,7 +980,7 @@ def divide_or_square(rng, d):
     body = lambda sign, v, inner=A: f"{sign}ln({poly(q)}) {cs(v)}{inner}) + C"
     return say(rng, f"What is the indefinite integral of ({poly(num)})/({poly(q)}) dx?", body("", ar),
                [(body("", -ar), "Check the sign of the part that is left after 2x " + sg(-2 * h) + " is split off."), (body("", F(p)), f"The substitution u = {A} leaves a factor of 1/{a}."), (f"ln({poly(q)}) + C", f"The numerator is not the derivative of the denominator: {n_(p)} is left over."), (body("", F(num[1], a)), f"First split off 2x {sg(-2 * h)}, the derivative of the denominator. Only {n_(p)} is left.")],
-               f"The derivative of the denominator is 2x {sg(-2 * h)}. Write the numerator as (2x {sg(-2 * h)}) {sg(p)}. The first part gives ln({poly(q)}). For the second, {poly(q)} = {br(h)}² + {a * a}, which gives ({n_(p)}/{a}) arctan({A}).", est=140)
+               f"The derivative of the denominator is 2x {sg(-2 * h)}. Write the numerator as (2x {sg(-2 * h)}) {sg(p)}. The first part gives ln({poly(q)}). For the second, {poly(q)} = {br(h)}² + {a * a}, which gives {cs(ar).removeprefix("+ ").replace("− ", "−")}{A}).", est=140)
 
 
 @topic("choose_integration_method")
@@ -998,7 +1016,7 @@ def integral_procedure(rng, d):
             wrong = [(SU("cos x"), f"Then du = −sin x dx, and sin{sup(n - 1)}x is left over, which is not a power of u." if n % 2 == 0 else f"Then du = −sin x dx, and sin{sup(n - 1)}x still has to be rewritten. u = sin x is direct."), (EX, "There is nothing to multiply out."), ("The power rule for each factor", "The integral of a product is not the product of the integrals.")]
             if n % 2:
                 raise Degenerate
-        return say(rng, f"Which method leads most directly to the indefinite integral of {f} dx?", right, wrong, f"{why[0].upper() + why[1:]}.")
+        return say(rng, f"Which method leads most directly to the indefinite integral of {f} dx?", right, wrong, f"{'Here ' if why.startswith('du') else ''}{why if why.startswith('du') else why[0].upper() + why[1:]}.")
     k = rng.randint(2, 6)
     s = rng.choice([-1, 1])
     c = rng.randint(1, 5)
@@ -1014,7 +1032,7 @@ def integral_procedure(rng, d):
     forms = {f"x/(x² + {a})": ("ln", "u = x² + " + str(a) + " gives a logarithm"), f"1/(x² + {a * a})": ("arctan", "a sum of squares in the denominator gives an arctangent"), f"1/√({a * a} − x²)": ("arcsin", "a difference of squares under a root gives an arcsine"), f"x/√({a * a} − x²)": ("power", f"u = {a * a} − x² gives a power of u"), f"1/(x + {a})": ("ln2", f"u = x + {a} gives a logarithm"), f"(x + 1)/(x² + {a * a})": ("both", "it splits into a logarithm and an arctangent")}
     want = "arctan" if kind == "which_atan" else "ln"
     name = {"arctan": "an arctangent and no logarithm", "ln": "a logarithm and no inverse trigonometric function"}[want]
-    right = next(t for t, v in forms.items() if v[0] == want or (want == "ln" and v[0] == "ln2" and rng.random() < 0.0))
+    right = next(t for t, v in forms.items() if v[0] == want)
     wrong = [(f"f(x) = {t}", f"Here {v[1]}.") for t, v in forms.items() if t != right and not (want == "ln" and v[0] == "ln2")]
     return say(rng, f"Which function has an antiderivative that contains {name}?", f"f(x) = {right}", rng.sample(wrong, 3), f"For {right}, {forms[right][1]}. The forms look alike, so check the numerator and the root before choosing a method.")
 
@@ -1093,16 +1111,15 @@ def area_in_y(rng, d):
     a = rng.randint(1, 3)
     # x = y² and x = (b − a) y + ab : meet at y = −a, y = b
     s, t = b - a, a * b
-    lineq = joined(term(s, "y") if s else "", str(t))
     if s == 0:
-        lineq = str(t)
         raise Degenerate
+    lineq = joined(term(s, "y"), str(t)) if s > 0 else joined(str(t), term(s, "y"))
     if d == "medium":
         ans = F((a + b) ** 3, 6)
         ylo, yhi = -a, b
         xs = (a * a, b * b)
         return say(rng, f"The graphs of x = y² and x = {lineq} meet at ({xs[0]}, {n_(-a)}) and ({xs[1]}, {b}). Which integral gives the area of the region that they enclose?", over(f"({lineq} − y²)", ylo, yhi, "y"),
-                   [(over(f"(y² − {('(' + lineq + ')')})", ylo, yhi, "y"), "Subtract the curve on the left from the one on the right. Between the points the line is on the right."), (over(f"({lineq} − y²)", min(xs), max(xs), "y") if xs[0] != xs[1] else over(f"({lineq} − y²)", 0, yhi, "y"), "The integral is in y, so its limits are the y-coordinates of the points."), (over(f"({lineq} − y²)", 0, yhi, "y"), f"The region also has a part below the x-axis, down to y = {n_(ylo)}."), (over(f"(√x − ({joined(term(s, 'x'), str(t))}))", min(xs), max(xs)), "The line has not been solved for y, and below the x-axis the curve is y = −√x.")],
+                   [(over(f"(y² − {('(' + lineq + ')')})", ylo, yhi, "y"), "Subtract the curve on the left from the one on the right. Between the points the line is on the right."), (over(f"({lineq} − y²)", min(xs), max(xs), "y") if xs[0] != xs[1] else over(f"({lineq} − y²)", 0, yhi, "y"), "The integral is in y, so its limits are the y-coordinates of the points."), (over(f"({lineq} − y²)", 0, yhi, "y"), f"The region also has a part below the x-axis, down to y = {n_(ylo)}."), (over(f"(√x − ({lineq.replace("y", "x")}))", min(xs), max(xs)), "The line has not been solved for y, and below the x-axis the curve is y = −√x.")],
                    f"Slice horizontally. Between y = {n_(ylo)} and y = {yhi}, for example at y = 0, the line (x = {t}) is to the right of the curve (x = 0). The width of a slice is the right x minus the left x.")
     if rng.random() < 0.5:
         ans = F((a + b) ** 3, 6)
@@ -1144,7 +1161,7 @@ def area_crossings(rng, d):
             pts = f"x³ = {coef(a * a, 'x')} at x = −{a}, 0 and {a}"
         ans = F(a ** 4, 2)
         return val(rng, q, ans,
-                   [(0, "The two regions lie on opposite sides, so one integral over the whole interval cancels them."), (F(a ** 4, 4), "That is the area of one of the two regions."), (F(3 * a ** 4, 2), "Subtract the integral of x³ from that of the line."), (a ** 4, "Integrate: x² becomes x³/3 and x becomes x²/2." if False else "The antiderivative of x³ is x⁴/4, and that of x is x²/2."), (F(a ** 4, 1) + F(a ** 4, 4), "On each side subtract the lower graph from the upper one."), (F(a ** 4, 8), "Each region has area a⁴/4, where a is the point where the graphs meet.")],
+                   [(0, "The two regions lie on opposite sides, so one integral over the whole interval cancels them."), (F(a ** 4, 4), "That is the area of one of the two regions."), (F(3 * a ** 4, 2), "Subtract the integral of x³ from that of the line."), (a ** 4, "The antiderivative of x³ is x⁴/4, and that of x is x²/2."), (F(a ** 4, 1) + F(a ** 4, 4), "On each side subtract the lower graph from the upper one."), (F(a ** 4, 8), "Each region has area a⁴/4, where a is the point where the graphs meet.")],
                    f"{pts}. On each side of 0 the area is {n_(F(a ** 4, 4))}: the integral from 0 to {a} of ({coef(a * a, 'x')} − x³) is {n_(F(a ** 4, 2))} − {n_(F(a ** 4, 4))}. The graphs change places at 0, so the two areas are added: {n_(ans)}.", est=110)
     r, t = sorted(rng.sample(range(1, 5), 2))
     p = poly([1, -(r + t), r * t, 0])
@@ -1216,9 +1233,8 @@ def section_shapes(rng, d):
         I = F(a ** 3, 3)
         base, why = f"the triangle with vertices (0, 0), ({a}, 0) and (0, {a})", f"The third side is the line y = {a} − x, so s = {a} − x and s² = ({a} − x)². Its integral from 0 to {a} is {n_(I)}"
         slip = (out(k * F(a ** 3), u), f"The side shrinks from {a} to 0. The antiderivative of ({a} − x)² is −({a} − x)³/3.")
-    area = {"circle": lambda: (float(k) * U["π"] * r * r, f"{r * r}π"), }.get(kind)
     return val(rng, f"The base of a solid is {base}. Cross sections perpendicular to the x-axis are {name}. What is the volume of the solid?", out(k * I, u),
-               [slip, (out(I, ""), "That gives squares. Use the area formula of the shape named.") if name != "squares" else (out(I, "π"), "Cross sections that are squares have no π in their area."), (out(2 * k * I, u), "Check the area formula: this is twice the volume."), (out(k * I / 2, u) if kind != "parabola" else out(k * I * F(3, 4), u), "Check the area formula: this is half of the volume." if kind != "parabola" else "Integrate all three terms of s²."), (out(F(1, 2) * I, "π"), "The side in the base is the diameter, not the radius." if u == "π" else "That is for semicircles with the side as radius."), (out(k * I * F(3, 2), u), "Work out the integral of s² once more.")],
+               [slip, (out(I, ""), "That gives squares. Use the area formula of the shape named.") if name != "squares" else (out(I, "π"), "Cross sections that are squares have no π in their area."), (out(2 * k * I, u), "Check the area formula: this is twice the volume."), (out(k * I / 2, u) if kind != "parabola" else out(k * I * F(3, 4), u), "Check the area formula: this is half of the volume." if kind != "parabola" else "Integrate all three terms of s²."), (out(F(1, 2) * I, "π"), "The side in the base is the diameter, not the radius." if u == "π" else "That is for semicircles with the side as radius."), (out(k * I * F(3, 2), u), "The term with x² has been left out of the integral of s².") if kind == "circle" else (out(k * I * F(15, 8), u), f"Only the constant term, {a ** 4}, has been integrated.") if kind == "parabola" else (out(k * I * F(3, 2), u), "The integral of a square is not half of the base times the height.")],
                f"{why}. A cross section has area {short}, so the volume is {out(k * I, u)[1]}.", est=140)
 
 
@@ -1313,14 +1329,14 @@ def disc_line(rng, d):
         x, y = ("y", "x") if vert else ("x", "y")
         curve = "x = y²" if vert else "y = x²"
         return val(rng, f"The region enclosed by the graph of {curve} and the line {y} = {c} is revolved about the line {y} = {c}. What is the volume of the solid?", _pival(ans),
-                   [(_pival(ans / 2), f"The region runs from {x} = −{a} to {x} = {a}."), (_pival(F(8 * a ** 5, 5)), f"That is for revolution about the {'y' if vert else 'x'}-axis, where the solid has a hole."), (_pival(F(4 * a ** 3, 3)), "Square the radius before integrating."), (_pival(F(2 * a ** 5, 5)), f"The radius is {c} − {x}², not {x}²."), (_pival(2 * a ** 5 - F(2 * a ** 5, 5)) if True else 0, f"({c} − {x}²)² is not {c * c} − {x}⁴: it has a middle term."), (_pival(2 * ans), "The area of a disc is πr², with no factor of 2.")],
-                   f"The radius of a disc is {c} − {x}². The volume is π times {the(f'({c} − {x}²)²', -a, a, x)}. Expanding gives {c * c} − {2 * c}{x}² + {x}⁴, and the integral is {n_(ans) if ans.denominator < 30 else frac(ans)}.", est=130)
+                   [(_pival(ans / 2), f"The region runs from {x} = −{a} to {x} = {a}."), (_pival(F(8 * a ** 5, 5)), f"That is for revolution about the {'y' if vert else 'x'}-axis, where the solid has a hole."), (_pival(F(4 * a ** 3, 3)), "Square the radius before integrating."), (_pival(F(2 * a ** 5, 5)), f"The radius is {c} − {x}², not {x}²."), (_pival(2 * a ** 5 - F(2 * a ** 5, 5)), f"({c} − {x}²)² is not {c * c} − {x}⁴: it has a middle term."), (_pival(2 * ans), "The area of a disc is πr², with no factor of 2.")],
+                   f"The radius of a disc is {c} − {x}². The volume is π times {the(f'({c} − {x}²)²', -a, a, x)}. Expanding gives {c * c} − {2 * c}{x}² + {x}⁴, and the integral is {frac(ans)}.", est=130)
     kind = rng.choice(["line_curve", "vertical"])
     if kind == "vertical":
         L = c
         ans = F(8 * a ** 5, 15)
         return val(rng, f"The region bounded by the graph of y = √x, the x-axis and the line x = {L} is revolved about the line x = {L}. What is the volume of the solid?", _pival(ans),
-                   [(_pival(F(L * L, 2)), "That is for revolution about the x-axis."), (_pival(F(a ** 5, 5)), f"The radius is {L} − y², the distance to x = {L}, not y²."), (_pival(F(4 * a ** 5, 5)), "That is for revolution about the y-axis, where the solid has a hole."), (_pival(2 * ans), f"y runs from 0 to {a}: the region is only above the x-axis."), (_pival(F(2 * a ** 3, 3)), "Square the radius before integrating."), (_pival(L * L * a - F(a ** 5, 5)) if False else _pival(ans / 2), f"Integrate over the whole height, from y = 0 to y = {a}.")],
+                   [(_pival(F(L * L, 2)), "That is for revolution about the x-axis."), (_pival(F(a ** 5, 5)), f"The radius is {L} − y², the distance to x = {L}, not y²."), (_pival(F(4 * a ** 5, 5)), "That is for revolution about the y-axis, where the solid has a hole."), (_pival(2 * ans), f"y runs from 0 to {a}: the region is only above the x-axis."), (_pival(F(2 * a ** 3, 3)), "Square the radius before integrating."), (_pival(ans / 2), f"Integrate over the whole height, from y = 0 to y = {a}.")],
                    f"Slice horizontally, at right angles to the axis. At height y the curve is at x = y², so the radius is {L} − y². The volume is π times {the(f'({L} − y²)²', 0, a, 'y')}, which is {pi(ans)}.", est=140)
     k, q, L = rng.choice([1, 2, 3]), rng.randint(1, 4), rng.randint(1, 4)
     # region between y = kx + q and y = q, 0..L about y = q
@@ -1442,7 +1458,7 @@ def integral_procedure_bc(rng, d):
     if d == "easy":
         f, right, why, wrong = rng.choice([
             (f"x·e^({k}x)", PA, f"a power of x times e^({k}x). Differentiating x makes it simpler", [(SU(f"{k}x"), "The factor x would still be there: the integrand is not a function of u times du."), (PF, "There is no fraction to split."), ("Multiplying the integrals of x and of e^(" + str(k) + "x)", "The integral of a product is not the product of the integrals.")]),
-            (f"x·e^(x²)", SU("x²"), "x dx is half of du, and the rest is e^u", [(PA, "e^(x²) has no antiderivative in elementary functions, so dv cannot be e^(x²) dx."), (PF, "There is no fraction to split."), (SU("e^x"), "Then du = eˣ dx, and there is no such factor.")]),
+            (f"x·e^(x²)", SU("x²"), "x dx is half of du, and the rest is e^u", [(PA, "e^(x²) has no antiderivative in elementary functions, so dv cannot be e^(x²) dx."), (PF, "There is no fraction to split."), (SU("eˣ"), "Then du = eˣ dx, and there is no such factor.")]),
             (f"1/((x + {a})(x − {b}))", PF, "a fraction whose denominator is a product of two different linear factors", [(PA, "There is no factor that becomes simpler when it is differentiated."), (SU(f"x + {a}"), f"The other factor, x − {b}, would become u − {a + b}, and the same problem is left."), (LD, "The numerator already has the lower degree.")]),
             (f"x cos({k}x)", PA, f"a power of x times a cosine. Differentiating x makes it simpler", [(SU(f"{k}x"), "The factor x would still be there: the integrand is not a function of u times du."), (PF, "There is no fraction to split."), (SU(f"cos({k}x)"), f"Then du has a sine in it, and there is no such factor.")])])
         return say(rng, f"Which method leads to the indefinite integral of {f} dx?", right, wrong, f"The integrand is {why}." if right != SU("x²") else f"With u = x², {why}.")
@@ -1451,7 +1467,7 @@ def integral_procedure_bc(rng, d):
         f, right, why, wrong = rng.choice([
             (f"(x² + {k})/(x² − {a * a})", "Long division, then partial fractions", f"The numerator and the denominator have the same degree, so divide first. The remainder over (x − {a})(x + {a}) then splits into two fractions", [("Partial fractions at once", "The degree of the numerator has to be lower than that of the denominator."), (SU(f"x² − {a * a}"), "Then du = 2x dx, and there is no factor x."), (SQ, "The denominator already is a difference of squares, and it factors.")]),
             (f"(2x + {a + b})/({q})", SU(q), f"The numerator is exactly the derivative of the denominator, so the integral is a logarithm", [(PA, "There is nothing here to integrate as one factor and differentiate as the other."), (LD, "The numerator already has the lower degree."), (SQ, "That helps when the numerator is a constant and the denominator does not factor.")]),
-            (f"x²·ln x", "Integration by parts, with u = ln x", "Differentiating ln x gives 1/x, which cancels a power of x. What is left is a power of x", [("Integration by parts, with u = x²", "Then dv = ln x dx, and finding v already needs this integral."), (SU("ln x"), "Then du = dx/x, and there is no such factor."), ("The power rule for each factor", "The integral of a product is not the product of the integrals.")]),
+            (f"x²·ln x", "Integration by parts, with u = ln x", "Differentiating ln x gives 1/x, which cancels a power of x. What is left is a power of x", [("Integration by parts, with u = x²", "Then dv = ln x dx, and finding v already needs integration by parts."), (SU("ln x"), "Then du = dx/x, and there is no such factor."), ("The power rule for each factor", "The integral of a product is not the product of the integrals.")]),
             (f"arctan x", "Integration by parts, with dv = dx", "Differentiating arctan x gives 1/(1 + x²), and then x/(1 + x²) is a substitution", [(SU("arctan x"), "Then du = dx/(1 + x²), and there is no such factor."), ("The formula 1/(1 + x²) + C", "That is the derivative of arctan x, not its integral."), (PF, "There is no fraction to split.")])])
         return say(rng, f"Which method leads to the indefinite integral of {f} dx?", right, wrong, f"{why}.")
     kind = rng.choice(["twice", "form", "uv"])
@@ -1568,8 +1584,8 @@ def polar_derivative(rng, d):
         grow = rd > 0
         opt = lambda g, v: f"dr/dθ = {n_(v)}, so the point is moving {'away from' if g else 'toward'} the pole."
         return say(rng, f"A point moves along the polar curve r = {r_} as θ increases. What is happening at θ = {at}, where r = {r0}?", opt(grow, rd),
-                   [(opt(not grow, rd), f"r is positive there, so the distance from the pole {'grows' if grow else 'shrinks'} when r {'increases' if grow else 'decreases'}."), (opt(not grow, -rd), f"The derivative of {fn} θ is {'cos θ' if fn == 'sin' else '−sin θ'}."), (opt(True, r0), f"That is the value of r, not of its derivative."), ("dr/dθ = 0, so the distance from the pole is not changing.", f"dr/dθ = {coef(b, 'cos θ') if fn == 'sin' else coef(-b, 'sin θ')}, which is {n_(rd)} there.")],
-                   f"dr/dθ = {coef(b, 'cos θ') if fn == 'sin' else coef(-b, 'sin θ')}, which is {n_(rd)} at θ = {at}. r is positive and {'increasing' if grow else 'decreasing'}, so the distance from the pole {'grows' if grow else 'shrinks'}.")
+                   [(opt(not grow, rd), f"r is positive there, so the distance from the pole {'grows' if grow else 'shrinks'} when r {'increases' if grow else 'decreases'}."), (opt(not grow, -rd), f"The derivative of {fn} θ is {'cos θ' if fn == 'sin' else '−sin θ'}."), (opt(True, r0), f"That is the value of r, not of its derivative."), ("dr/dθ = 0, so the distance from the pole is not changing.", f"dr/dθ = {_kt(b, 'cos θ') if fn == 'sin' else _kt(-b, 'sin θ')}, which is {n_(rd)} there.")],
+                   f"dr/dθ = {_kt(b, 'cos θ') if fn == 'sin' else _kt(-b, 'sin θ')}, which is {n_(rd)} at θ = {at}. r is positive and {'increasing' if grow else 'decreasing'}, so the distance from the pole {'grows' if grow else 'shrinks'}.")
     if d == "medium":
         at = rng.choice(["0", "π/2", "π", "3π/2"])
         _, s, c = _ANG[at]
@@ -1577,7 +1593,7 @@ def polar_derivative(rng, d):
         rd = b * c if fn == "sin" else -b * s
         want = rng.choice(["x", "y", "slope"])
         dx, dy = rd * c - r0 * s, rd * s + r0 * c
-        rdt = coef(b, "cos θ") if fn == "sin" else coef(-b, "sin θ")
+        rdt = _kt(b, "cos θ") if fn == "sin" else _kt(-b, "sin θ")
         work = f"At θ = {at}, r = {n_(r0)} and dr/dθ = {n_(rd)}. "
         if want == "slope":
             if dx == 0 or dy == 0:
@@ -1600,17 +1616,17 @@ def polar_derivative(rng, d):
         other = "y" if v == "x" else "x"
         return say(rng, f"At which values of θ, for 0 ≤ θ < π, does the polar curve r = {A} {f2} θ have a {T} tangent line?", "θ = π/4 and θ = 3π/4",
                    [("θ = 0 and θ = π/2", f"There d{other}/dθ = 0, so the tangent is {'horizontal' if T == 'vertical' else 'vertical'}."), ("θ = π/2 only", f"There r is {'greatest' if f2 == 'sin' else '0'}. That does not make the tangent {T}."), ("θ = π/4 only", f"cos 2θ is 0 at two angles between 0 and π."), ("θ = π/3 and θ = 2π/3", f"d{v}/dθ is {A} cos 2θ, which is not 0 there.")],
-                   f"{'x = r cos θ' if v == 'x' else 'y = r sin θ'} = {A} sin θ cos θ = {coef(A // 2, 'sin 2θ')}, so d{v}/dθ = {A} cos 2θ. It is 0 at θ = π/4 and θ = 3π/4, and d{other}/dθ is not 0 there.", est=130)
+                   f"{'x = r cos θ' if v == 'x' else 'y = r sin θ'} = {A} sin θ cos θ = {_kt(A // 2, 'sin 2θ')}, so d{v}/dθ = {A} cos 2θ. It is 0 at θ = π/4 and θ = 3π/4, and d{other}/dθ is not 0 there.", est=130)
     if kind == "cardioid":
         A = rng.randint(1, 6)
         aa = "" if A == 1 else str(A)
         # r = A(1 + cos θ): y = A(sin + sin cos); dy = A(cos + cos2θ)=A(2c²+c−1) = A(2c−1)(c+1): c=1/2 → π/3
         s = rng.choice([1, -1])
         ans = "θ = π/3" if s > 0 else "θ = 2π/3"
-        q = f"{A} {'+' if s > 0 else '−'} {coef(A, 'cos θ')}"
+        q = f"{A} {'+' if s > 0 else '−'} {_kt(A, 'cos θ')}"
         return say(rng, f"For 0 < θ < π, at which value of θ is the line tangent to the polar curve r = {q} horizontal?", ans,
                    [("θ = 2π/3" if s > 0 else "θ = π/3", "There dx/dθ, not dy/dθ, is 0, so the tangent is vertical." ), ("θ = π/2", f"There r = {A}, and dy/dθ = {n_(-s * A)}, not 0."), ("θ = π/4", f"dy/dθ is 0 where 2cos²θ {'+' if s > 0 else '−'} cos θ − 1 = 0."), ("θ = π/6", f"dy/dθ is 0 where 2cos²θ {'+' if s > 0 else '−'} cos θ − 1 = 0.")],
-                   f"y = r sin θ, so dy/dθ = {coef(-s * A, 'sin²θ')} + ({q}) cos θ. With sin²θ = 1 − cos²θ this is {coef(s * A, '') if A > 1 or s < 0 else ''}(2cos²θ {'+' if s > 0 else '−'} cos θ − 1), which is 0 when cos θ = {'1/2' if s > 0 else '−1/2'} or cos θ = {'−1' if s > 0 else '1'}. Between 0 and π that leaves {ans}.", est=140)
+                   f"y = r sin θ, so dy/dθ = {_kt(-s * A, 'sin²θ')} + ({q}) cos θ. With sin²θ = 1 − cos²θ this is {coef(s * A, '') if A > 1 or s < 0 else ''}(2cos²θ {'+' if s > 0 else '−'} cos θ − 1), which is 0 when cos θ = {'1/2' if s > 0 else '−1/2'} or cos θ = {'−1' if s > 0 else '1'}. Between 0 and π that leaves {ans}.", est=140)
     a, b = rng.randint(1, 4), rng.randint(5, 9)
     th = rng.choice([("π/3", F(1, 2)), ("2π/3", F(-1, 2)), ("π", F(-1))])
     r0 = a + b * th[1]
@@ -1630,7 +1646,7 @@ def vector_more(rng, d):
     V = lambda u, v: f"⟨{u}, {v}⟩"
     if d == "easy":
         (f1, d1, e1, n1), (f2, d2, e2, n2) = rng.sample([(f"e^({k}t)", f"{k}e^({k}t)", f"e^({k}t)", f"The chain rule brings out a factor of {k}."), (f"sin({a}t)", f"{a} cos({a}t)", f"cos({a}t)", f"The chain rule brings out a factor of {a}."), (f"cos({b}t)", f"−{b} sin({b}t)", f"{b} sin({b}t)", "The derivative of the cosine is the opposite of the sine."),
-                                                         (f"t³ − {a}t", f"3t² − {a}", f"3t²", f"The derivative of −{a}t is −{a}."), ("ln t", "1/t", "eᵗ", "The derivative of ln t is 1/t."), (f"{b}/t", f"−{b}/t²", f"{b}/t²", f"{b}/t is {b}t⁻¹, so its derivative has a minus sign.")], 2)
+                                                         (f"t³ − {a}t", f"3t² − {a}", f"3t²", f"The derivative of −{a}t is −{a}."), ("ln t", "1/t", "1/ln t", "The derivative of ln t is 1/t."), (f"{b}/t", f"−{b}/t²", f"{b}/t²", f"{b}/t is {b}t⁻¹, so its derivative has a minus sign.")], 2)
         return say(rng, f"For t > 0, a vector-valued function is given by r(t) = {V(f1, f2)}. What is r′(t)?", V(d1, d2),
                    [(V(e1, d2), n1), (V(d1, e2), n2), (V(e1, e2), "Both components need another look: " + n1[0].lower() + n1[1:-1] + ", and " + n2[0].lower() + n2[1:]), (V(d2, d1), "The components have changed places.")],
                    f"Differentiate each component: the derivative of {f1} is {d1}, and that of {f2} is {d2}.")
@@ -1706,9 +1722,9 @@ def partial_sums(rng, d):
     kind = rng.choice(["table", "ln", "claim"])
     if kind == "ln":
         k = rng.randint(1, 3)
-        return say(rng, f"The nth term of a series is ln((n + {k + 1})/(n + {k})), for n ≥ 1. Which statement about the series is true?", f"It diverges: its nth partial sum is ln(n + {k + 1}) − ln({k + 1}).",
-                   [(f"It converges to 0, because its terms approach ln 1 = 0.", "Terms that approach 0 are not enough. Look at the partial sums."), (f"It converges to −ln({k + 1}): all the other logarithms cancel.", f"The last logarithm, ln(n + {k + 1}), does not cancel, and it grows without bound."), ("It diverges, because its terms do not approach 0.", "The terms do approach ln 1 = 0.")],
-                   f"Each term is ln(n + {k + 1}) − ln(n + {k}). In the partial sum everything cancels except ln(n + {k + 1}) − ln({k + 1}), which grows without bound. The terms approach 0, and the series diverges all the same.", est=120)
+        return say(rng, f"The nth term of a series is ln((n + {k + 1})/(n + {k})), for n ≥ 1. Which statement about the series is true?", f"It diverges: its nth partial sum is ln(n + {k + 1}) − ln {k + 1}.",
+                   [(f"It converges to 0, because its terms approach ln 1 = 0.", "Terms that approach 0 are not enough. Look at the partial sums."), (f"It converges to −ln {k + 1}: all the other logarithms cancel.", f"The last logarithm, ln(n + {k + 1}), does not cancel, and it grows without bound."), ("It diverges, because its terms do not approach 0.", "The terms do approach ln 1 = 0.")],
+                   f"Each term is ln(n + {k + 1}) − ln(n + {k}). In the partial sum everything cancels except ln(n + {k + 1}) − ln {k + 1}, which grows without bound. The terms approach 0, and the series diverges all the same.", est=120)
     if kind == "table":
         c = rng.randint(2, 9)
         rat = rng.choice([F(1, 2), F(1, 3), F(2, 3)])
@@ -1765,9 +1781,7 @@ def integral_test(rng, d):
         return say(rng, f"For which values of p does the series ∑ 1/(n(ln n)ᵖ), summed from n = 2 to ∞, converge?", "p > 1",
                    [("p > 0", "For p = 1 an antiderivative of 1/(x ln x) is ln(ln x), which grows without bound."), ("p ≥ 1", "At p = 1 an antiderivative is ln(ln x), which grows without bound."), ("All values of p", "For p ≤ 1 the integral diverges."), ("No values of p", "For p = 2 an antiderivative is −1/ln x, which approaches 0.")],
                    "Use the integral test with u = ln x: the integral of 1/(x(ln x)ᵖ) becomes the integral of 1/uᵖ, which converges only when p > 1.", est=120)
-    a = rng.randint(2, 6)
-    return say(rng, f"A student uses the integral test on the series ∑ cos²(πn)/n^{a}, summed from n = 1 to ∞, with f(x) = cos²(πx)/x^{a}. Why is the test not valid with this f?" if False else
-               f"A student wants to use the integral test on ∑ aₙ, where aₙ = sin²(πn) + 1/n², with f(x) = sin²(πx) + 1/x² for x ≥ 1. The integral of f from 1 to ∞ diverges. What follows?", "Nothing: f is not decreasing, so the test cannot be used with it.",
+    return say(rng, "A student wants to use the integral test on ∑ aₙ, where aₙ = sin²(πn) + 1/n², with f(x) = sin²(πx) + 1/x² for x ≥ 1. The integral of f from 1 to ∞ diverges. What follows?", "Nothing: f is not decreasing, so the test cannot be used with it.",
                [("The series diverges, because the integral diverges.", "The test needs a decreasing function. This f keeps rising and falling."), ("The series converges to 0, because sin(πn) = 0 for every n.", "Then aₙ = 1/n², and those terms add up to more than 0."), ("The series diverges, because aₙ does not approach 0.", "sin(πn) = 0 for every whole number n, so aₙ = 1/n², which approaches 0.")],
                "Between whole numbers sin²(πx) rises to 1 and falls back, so f does not decrease. In fact aₙ = 1/n² for every n, and the series converges.", est=130)
 
@@ -1781,11 +1795,12 @@ def comparison_tests(rng, d):
         top = {0: str(a), 1: f"{a}n + {b}", 2: f"{a}n² + {b}"}[p]
         den = f"n{'' if q == 1 else sup(q)} + {c}"
         r = q - p
-        P = lambda e: "∑ 1/n" + ("" if e == 1 else sup(e))
-        opts = [(e, P(e)) for e in (1, 2, 3, 4) if e != r]
-        return say(rng, f"Which series is the best one to compare with ∑ ({top})/({den}) in the limit comparison test?", P(r) if r <= 4 else P(4),
-                   [(t, f"For large n the terms behave like {coef(a, 'n' + (sup(p) if p > 1 else '')) if p else a}/{'n' + (sup(q) if q > 1 else '')}, that is, like {a}/n{'' if r == 1 else sup(r)}.") for e, t in opts],
-                   f"Keep only the highest powers: {coef(a, 'n' + (sup(p) if p > 1 else '')) if p else a}/{'n' + (sup(q) if q > 1 else '')} = {a}/n{'' if r == 1 else sup(r)}. The ratio of the terms to 1/n{'' if r == 1 else sup(r)} approaches {a}, a positive number, so both series do the same: they {'diverge' if r == 1 else 'converge'}.")
+        N = lambda e: "n" + ("" if e == 1 else sup(e))
+        P = lambda e: "∑ 1/" + N(e)
+        kept = f"{coef(a, N(p))}/{N(q)} = {a}/{N(r)}" if p else f"{a}/{N(q)}"
+        return say(rng, f"Which series is the best one to compare with ∑ {top if p == 0 else f'({top})'}/({den}) in the limit comparison test?", P(r),
+                   [(P(e), f"The ratio of the terms to 1/{N(e)} {'grows without bound' if e > r else 'approaches 0'}. A comparison needs a limit that is a positive number.") for e in (1, 2, 3, 4) if e != r],
+                   f"Keep only the highest powers: {kept}. The ratio of the terms to 1/n{'' if r == 1 else sup(r)} approaches {a}, a positive number, so both series do the same: they {'diverge' if r == 1 else 'converge'}.")
     if d == "medium":
         kind = rng.choice(["ratio", "which"])
         q = rng.choice([2, 3])
@@ -1794,7 +1809,7 @@ def comparison_tests(rng, d):
             if a == e:
                 raise Degenerate
             L = F(a, e)
-            return val(rng, f"The limit comparison test is used on ∑ {coef(a, 'n')}/({e}n{sup(q)} + {c}) and ∑ 1/n{'' if q == 2 else '²'}. What is the limit of the ratio of the terms, and so of [{coef(a, 'n')}/({e}n{sup(q)} + {c})]/[1/n{'' if q == 2 else '²'}], as n approaches ∞?", L,
+            return val(rng, f"The limit comparison test is used on ∑ {coef(a, 'n')}/({e}n{sup(q)} + {c}) and ∑ 1/n{'' if q == 2 else '²'}. What is the limit, as n approaches ∞, of the ratio of the terms, [{coef(a, 'n')}/({e}n{sup(q)} + {c})]/[1/n{'' if q == 2 else '²'}]?", L,
                        [(0, "The numerator and the denominator of the ratio have the same degree."), (1, "The coefficients of the highest powers do not cancel."), (F(e, a), "The ratio is upside down."), (F(a, e + c), "The constant in the denominator plays no part when n is large."), (a, f"Divide by the coefficient {e} as well."), (F(a, c), "The highest powers decide, not the constant.")],
                        f"The ratio is {coef(a, 'n' + sup(q))}/({e}n{sup(q)} + {c}), which approaches {frac(L)}. That is a positive number, so the two series do the same: both {'diverge' if q == 2 else 'converge'}.", fmt=frac)
         g = rng.choice([(f"∑ 1/(2ⁿ + {c})", f"1/(2ⁿ + {c}) < 1/2ⁿ, and ∑ 1/2ⁿ converges.", [(f"1/(2ⁿ + {c}) < 1/n, and ∑ 1/n diverges.", "Being smaller than a divergent series shows nothing."), (f"1/(2ⁿ + {c}) > 1/2ⁿ, and ∑ 1/2ⁿ converges.", "The larger denominator makes the fraction smaller."), (f"1/(2ⁿ + {c}) approaches 0 as n approaches ∞.", "Terms that approach 0 are not enough.")], "converges"),
@@ -1820,13 +1835,12 @@ def comparison_tests(rng, d):
         return say(rng, f"What does the limit comparison test with ∑ ({F(u, v)})ⁿ show about the series ∑ ({u}ⁿ + {w})/({v}ⁿ − 1), summed from n = 1 to ∞?", "It converges: the ratio of the terms approaches 1.",
                    [("It diverges: the ratio of the terms approaches 1.", "The ratio test needs a limit less than 1. Here two different series are compared, and any positive limit will do."), ("It converges: the ratio of the terms approaches 0.", f"The added {w} and the −1 lose their weight, and the ratio of the terms approaches 1."), (f"Nothing, because {u}ⁿ and {v}ⁿ both grow without bound.", "The quotient of the two still approaches 0, like the terms of a geometric series.")],
                    f"For large n the terms behave like {u}ⁿ/{v}ⁿ = ({u}/{v})ⁿ. The ratio of the terms approaches 1, a positive number, and the geometric series converges because {u}/{v} < 1.", est=120)
-    m0 = rng.randint(1, 3)
-    e = rng.choice([(3, F(3, 2) - 1), (5, F(5, 2) - 1)])
-    q, r = e
+    q, r = rng.choice([(3, F(1, 2)), (5, F(3, 2))])
     conv = r > 1
-    return say(rng, f"Does the series ∑ {a}n/√(n{sup(q)} + {c}), summed from n = 1 to ∞, converge or diverge?", f"It {'converges' if conv else 'diverges'}, by limit comparison with ∑ 1/n^({r}).",
-               [(f"It {'diverges' if conv else 'converges'}, by limit comparison with ∑ 1/n^({r}).", f"A p-series with p = {r} {'converges' if conv else 'diverges'}."), (f"It converges, by limit comparison with ∑ 1/n^({F(q, 2)}).", f"The n in the numerator lowers the power: n/n^({F(q, 2)}) = 1/n^({r})."), ("It converges, because its terms approach 0.", "Terms that approach 0 are not enough."), (f"It diverges, by limit comparison with ∑ 1/n^({F(q, 2)}).", f"The n in the numerator lowers the power: n/n^({F(q, 2)}) = 1/n^({r}).")][:4],
-               f"For large n the terms behave like {a}n/n^({F(q, 2)}) = {a}/n^({r}). The ratio to 1/n^({r}) approaches {a}, and the p-series with p = {r} {'converges' if conv else 'diverges'}.", est=130)
+    R = "√n" if r == F(1, 2) else f"n^({r})"
+    return say(rng, f"Does the series ∑ {a}n/√(n{sup(q)} + {c}), summed from n = 1 to ∞, converge or diverge?", f"It {'converges' if conv else 'diverges'}, by limit comparison with ∑ 1/{R}.",
+               [(f"It {'diverges' if conv else 'converges'}, by limit comparison with ∑ 1/{R}.", f"A p-series with p = {r} {'converges' if conv else 'diverges'}."), (f"It converges, by limit comparison with ∑ 1/n^({F(q, 2)}).", f"The n in the numerator lowers the power: n/n^({F(q, 2)}) = 1/{R}."), ("It converges, because its terms approach 0.", "Terms that approach 0 are not enough."), (f"It diverges, by limit comparison with ∑ 1/n^({F(q, 2)}).", f"The n in the numerator lowers the power: n/n^({F(q, 2)}) = 1/{R}.")][:4],
+               f"For large n the terms behave like {a}n/n^({F(q, 2)}) = {a}/{R}. The ratio to 1/{R} approaches {a}, and the p-series with p = {r} {'converges' if conv else 'diverges'}.", est=130)
 
 
 @topic("alternating_series_test")
@@ -1844,7 +1858,7 @@ def alternating_test(rng, d):
             b = t.split("/", 1)[1]
             b = f"1/{b}"
             return say(rng, f"The alternating series test is used on ∑ {t}. Which two facts about bₙ = {b} have to be checked?", "bₙ decreases as n increases, and bₙ approaches 0.",
-                       [("bₙ approaches 0, and the ratio of bₙ₊₁ to bₙ is less than 1.", "A ratio below 1 for each n only says that bₙ decreases. Its limit is part of another test: the two conditions are decreasing and approaching 0." if False else "The limit of the ratio belongs to the ratio test."), ("bₙ is positive, and the series ∑ bₙ converges.", "That would show absolute convergence. The alternating series test does not need it."), ("bₙ decreases as n increases, and bₙ is less than 1 for every n.", "Being less than 1 is not enough. bₙ must approach 0.")],
+                       [("bₙ approaches 0, and the limit of bₙ₊₁/bₙ is less than 1.", "The two conditions are that bₙ decreases and that it approaches 0. A limit of the ratio belongs to the ratio test."), ("bₙ is positive, and the series ∑ bₙ converges.", "That would show absolute convergence. The alternating series test does not need it."), ("bₙ decreases as n increases, and bₙ is less than 1 for every n.", "Being less than 1 is not enough. bₙ must approach 0.")],
                        "If the absolute values of an alternating series decrease and approach 0, the partial sums close in on one number, and the series converges.", est=80)
         p = rng.choice([F(1, 2), F(1, 3), F(2, 3), F(3, 4), 1])
         nm = "n" if p == 1 else "√n" if p == F(1, 2) else f"n^({p})"
@@ -1882,9 +1896,10 @@ def ratio_test(rng, d):
             t, L = f"{N}/{a}ⁿ", F(1, a)
         else:
             t, L = f"{a}ⁿ/{N}", F(a)
+        fac = ("((n + 1)/n)" if kind == "down" else "(n/(n + 1))") + (sup(p) if p > 1 else "")
         return val(rng, f"For the series ∑ {t}, what is the limit, as n approaches ∞, of |aₙ₊₁/aₙ|?", L,
-                   [(1 / L, "The ratio is upside down: put the later term on top."), (1, f"The powers of n give a factor that approaches 1, but {a}ⁿ⁺¹/{a}ⁿ is {a}."), (0, "The terms may approach 0, but this is the limit of the ratio of two terms."), (L * p if p > 1 else L * 2, f"The factor ((n + 1)/n){sup(p) if p > 1 else ''} approaches 1, not {p if p > 1 else 2}."), (L ** 2, f"{a}ⁿ⁺¹/{a}ⁿ is {a}, one factor and not two."), (L ** p if p > 2 else L / 2, "Only one more factor appears from one term to the next.")],
-                   f"aₙ₊₁/aₙ = {f'((n + 1)/n){sup(p) if p > 1 else str()}·(1/{a})' if kind == 'down' else f'{a}·(n/(n + 1)){sup(p) if p > 1 else str()}'}. The factor with n approaches 1, so the limit is {frac(L)}, and the series {'converges' if L < 1 else 'diverges'}.", fmt=frac)
+                   [(1 / L, "The ratio is upside down: put the later term on top."), (1, f"The powers of n give a factor that approaches 1, but {a}ⁿ⁺¹/{a}ⁿ is {a}."), (0, "The terms may approach 0, but this is the limit of the ratio of two terms."), (L * p if p > 1 else L * 2, f"The factor {fac} approaches 1, not {p if p > 1 else 2}."), (L ** 2, f"{a}ⁿ⁺¹/{a}ⁿ is {a}, one factor and not two."), (L ** p if p > 2 else L / 2, "Only one more factor appears from one term to the next.")],
+                   f"aₙ₊₁/aₙ = {f'{fac}·(1/{a})' if kind == 'down' else f'{a}·{fac}'}. The factor with n approaches 1, so the limit is {frac(L)}, and the series {'converges' if L < 1 else 'diverges'}.", fmt=frac)
     if d == "medium":
         kind = rng.choice(["fact", "fact2", "mix"])
         if kind == "fact":
@@ -1901,7 +1916,7 @@ def ratio_test(rng, d):
         wrong += [(opt("∞" if lim == "0" else "0" if lim == "∞" else frac(F(b, a)), not conv), "The ratio is upside down: put the later term on top."), ("The limit is 1, so the test gives no conclusion.", f"The ratio is {ratio}.")]
         if kind == "mix":
             wrong[2] = ("The limit is 1, so the test gives no conclusion.", f"The factor (n + 1)/n approaches 1, but {a}/{b} stays.")
-        return say(rng, f"What does the ratio test show about the series ∑ {t}, summed from n = 1 to ∞?", opt(lim, conv), wrong, f"The ratio of successive terms is {ratio}, and its limit is {lim}. That is {'less than 1, so the series converges' if conv else 'greater than 1, so the series diverges' if lim != '∞' else 'unbounded, so the series diverges'}.", est=100)
+        return say(rng, f"What does the ratio test show about the series ∑ {t}, summed from n = 1 to ∞?", opt(lim, conv), wrong, f"The ratio of successive terms is {ratio}, which " + ("grows without bound" if lim == "∞" else f"approaches {lim}. That is {'less' if conv else 'greater'} than 1") + f", so the series {'converges' if conv else 'diverges'}.", est=100)
     kind = rng.choice(["inconclusive", "given", "x", "fact"])
     if kind == "inconclusive":
         p = rng.choice([1, 2, 3])
@@ -1928,6 +1943,14 @@ def ratio_test(rng, d):
     return val(rng, f"For the series ∑ {t}, what is the limit, as n approaches ∞, of aₙ₊₁/aₙ?", L,
                [(1 / L, "The ratio is upside down: put the later term on top."), (F(1, 2) if L < 1 else F(2), "(2n + 2)! has two more factors than (2n)!: (2n + 1) and (2n + 2)."), (1, "The highest powers do not have equal coefficients."), (0, "The numerator and the denominator of the ratio have the same degree."), (F(1, 2) * L if L > 1 else F(1, 8), "Divide the leading coefficients: 1·1 by 2·2." if L < 1 else "Divide the leading coefficients: 2·2 by 1·1."), (F(3), "Divide the leading coefficients: 2·2 by 1·1.")],
                f"(n + 1)! = (n + 1)·n!, and (2n + 2)! = (2n + 2)(2n + 1)·(2n)!. The ratio is {simp}, which approaches {frac(L)}. So the series {'converges' if L < 1 else 'diverges'}.", fmt=frac, est=130)
+
+
+def _tidy_number(v):
+    """A decimal of at most four places, or a fraction with a small denominator ("?" when neither fits)."""
+    v = F(v)
+    if (v * 10000).denominator == 1:
+        return dec(v)
+    return frac(v) if v.denominator <= 400 else "?"
 
 
 @topic("taylor_polynomials")
@@ -1978,8 +2001,11 @@ def taylor_build(rng, d):
             poly_ = {1: "1 + x + x²/2", 2: "1 + 2x + 2x²", -1: "1 − x + x²/2"}[k] + ({1: " + x³/6", 2: " + (4/3)x³", -1: " − x³/6"}[k] if n == 3 else "")
             wrong = [(1 + u + u * u + (u ** 3 if n == 3 else 0), "Divide each derivative by the factorial of its order."), (1 + u, "The later terms are missing."), (sum(t[1:n + 1]), "The polynomial starts with f(0) = 1."), (sum(t[:n + 1]) + (t[3] if n == 2 else u ** 4 / 24), "That uses one term too many."), (1 + u - u * u / 2 + (t[3] if n == 3 else 0), "The second derivative is positive.")]
         deg = {2: "second", 3: "third"}[n]
+        if _tidy_number(ans).startswith("?"):
+            raise Degenerate
+        wrong = [(v, t) for v, t in wrong if not _tidy_number(v).startswith("?")]
         return val(rng, f"The {deg}-degree Taylor polynomial for f(x) = {f} about x = {c} is used to approximate f({n_(x)}). What is the approximation?", ans, wrong,
-                   f"The polynomial is {poly_}. With x {sg(-c) + ' ' if c else ''}= {n_(F(x) - c)} it gives {frac(ans)}{'' if n_(ans) == frac(ans) else f' = {n_(ans)}'}.", fmt=lambda v: n_(v) if F(v).denominator in (1, 2, 4, 5, 10, 20) else frac(v), est=130)
+                   f"The polynomial is {poly_}. With x {sg(-c) + ' ' if c else ''}= {n_(F(x) - c)} it gives {_tidy_number(ans)}.", fmt=_tidy_number, est=130)
     kind = rng.choice(["behave", "coef", "match"])
     if kind == "behave":
         c = rng.randint(-3, 5)
@@ -1996,7 +2022,7 @@ def taylor_build(rng, d):
         f, co, w = rng.choice([("ln x", F((-1) ** (n + 1), n * c ** n), "(n − 1)!"), ("1/x", F((-1) ** n, c ** (n + 1)), "n!")])
         U = br(c)
         return val(rng, f"What is the coefficient of {U}{sup(n)} in the Taylor series for f(x) = {f} about x = {c}?", co,
-                   [(-co, "Each derivative changes the sign. Count them again."), (co * math.factorial(n), f"That is the derivative of order {n}. Divide it by {n}!."), (F((-1) ** (n + 1), math.factorial(n)) if abs(co) != F(1, math.factorial(n)) else 2 * co, "The derivatives bring down factors that cancel most of the factorial."), (co * n if f == "ln x" else co / n, "One factor of the factorial does not cancel." if f == "ln x" else "All factors of the factorial cancel here."), (co / c if c > 1 else co / 2, f"The power of {c} in the denominator is one less." if c > 1 else "Work out the derivative once more."), (co * c if c > 1 else co * 2, f"The power of {c} in the denominator is one more." if c > 1 else "Work out the derivative once more."), (abs(co) * 0 + F(1), "The coefficients shrink from term to term.") if co != 1 else (F(1, 2), "All coefficients are 1 or −1 here.")],
+                   [(-co, "Each derivative changes the sign. Count them again."), (co * math.factorial(n), f"That is the derivative of order {n}. Divide it by {n}!."), (F((-1) ** (n + 1), math.factorial(n)) if abs(co) != F(1, math.factorial(n)) else 2 * co, "The derivatives bring down factors that cancel most of the factorial."), (co * n if f == "ln x" else co / n, "One factor of the factorial does not cancel." if f == "ln x" else "All factors of the factorial cancel here."), (co / c if c > 1 else co / 2, f"The power of {c} in the denominator is one less." if c > 1 else f"The derivative of order {n} is {'−' if co < 0 else ''}{math.factorial(n - 1) if f == 'ln x' else math.factorial(n)} there. Divide it by {n}!."), (co * c if c > 1 else co * 2, f"The power of {c} in the denominator is one more." if c > 1 else f"The derivative of order {n} is {'−' if co < 0 else ''}{math.factorial(n - 1) if f == 'ln x' else math.factorial(n)} there. Divide it by {n}!."), (abs(co) * 0 + F(1), "The coefficients shrink from term to term.") if co != 1 else (F(1, 2), "All coefficients are 1 or −1 here.")],
                    f"The derivative of order {n} of {f} is {'−' if (co < 0) else ''}{math.factorial(n - 1) if f == 'ln x' else math.factorial(n)}/x{sup(n if f == 'ln x' else n + 1)}. At x = {c}, divided by {n}!, it is {frac(co)}.", fmt=frac, est=130)
     k = rng.randint(2, 4)
     a2 = rng.randint(1, 4)
@@ -2028,7 +2054,7 @@ def power_series_calculus(rng, d):
                 ("1/(1 + x²)", "1 − x² + x⁴ − x⁶ + …", [("1 + x² + x⁴ + x⁶ + …", "That is the series for 1/(1 − x²). Replace x by −x²."), ("1 − x + x² − x³ + …", "That is the series for 1/(1 + x)."), ("1 − x²/2 + x⁴/3 − x⁶/4 + …", "The geometric series has no such denominators.")], "Replace x by −x² in 1/(1 − x) = 1 + x + x² + x³ + …"),
                 ("e^(−x²)", "1 − x² + x⁴/2! − x⁶/3! + …", [("1 − x² + x⁴ − x⁶ + …", "That is the series for 1/(1 + x²). The factorials are missing."), ("1 − x²/2! + x⁴/4! − x⁶/6! + …", "That is the series for cos x."), ("1 + x² + x⁴/2! + x⁶/3! + …", "Replace x by −x², not by x²: the odd powers of it are negative.")], "Replace x by −x² in eˣ = 1 + x + x²/2! + x³/3! + …"),
                 ("cos(x³)", "1 − x⁶/2! + x¹²/4! − …", [("1 − x⁵/2! + x⁷/4! − …", "(x³)² is x⁶: multiply the exponents."), ("x³ − x⁹/3! + x¹⁵/5! − …", "That is the series for sin(x³)."), ("1 − x³/2! + x⁶/4! − …", "The cosine series has even powers: (x³)², then (x³)⁴.")], "Replace x by x³ in cos x = 1 − x²/2! + x⁴/4! − …")])
-            return say(rng, f"What are the first terms of the Maclaurin series for {f}?", right, wrong, f"{why[:-2]}.")
+            return say(rng, f"What are the first terms of the Maclaurin series for {f}?", right, wrong, why)
         if kind == "diff":
             k = rng.randint(2, 5)
             cs = [nz(rng, -6, 6) for _ in range(4)]
@@ -2056,7 +2082,7 @@ def power_series_calculus(rng, d):
             right = "x − x²/2 + x³/3 − x⁴/4 + …" if s > 0 else "−x − x²/2 − x³/3 − x⁴/4 − …"
             return say(rng, f"The series for {f} is found by integrating the series for {'1/(1 + x)' if s > 0 else '−1/(1 − x)'} term by term. What is it?", right,
                        [("1 − x + x² − x³ + …" if s > 0 else "−1 − x − x² − x³ − …", "That is the series before integrating."), ("x − x²/2! + x³/3! − x⁴/4! + …" if s > 0 else "−x − x²/2! − x³/3! − x⁴/4! − …", "Integrating xⁿ gives xⁿ⁺¹/(n + 1), with no factorial."), ("−1 + 2x − 3x² + 4x³ − …" if s > 0 else "−1 − 2x − 3x² − 4x³ − …", "That comes from differentiating the series."), (("x + x²/2 + x³/3 + x⁴/4 + …" if s > 0 else "x − x²/2 + x³/3 − x⁴/4 + …"), "Check the signs of the series that is integrated.")],
-                       f"{'1/(1 + x) = 1 − x + x² − x³ + …' if s > 0 else '−1/(1 − x) = −1 − x − x² − x³ − …'} Integrating each term from 0 to x gives {right[:-2]}… The constant is 0, because ln 1 = 0.")
+                       f"{'1/(1 + x) = 1 − x + x² − x³ + …' if s > 0 else '−1/(1 − x) = −1 − x − x² − x³ − …'} Integrating each term from 0 to x gives this series. The constant is 0, because ln 1 = 0.")
         if kind == "arctan":
             n = rng.choice([3, 5, 7])
             sg_ = {3: -1, 5: 1, 7: -1}[n]
@@ -2068,7 +2094,7 @@ def power_series_calculus(rng, d):
         # f' = Σ, coefficient of x^n in f given f'(x) = 1/(1 − kx): k^{n-1}/n
         return val(rng, f"The function f satisfies f(0) = {c} and f′(x) = 1/(1 − {k}x) for |x| < 1/{k}. What is the coefficient of x{sup(n)} in the Maclaurin series for f?", F(k ** (n - 1), n),
                    [(k ** n, f"That is the coefficient of x{sup(n)} in the series for f′."), (k ** (n - 1), f"Integrating x{sup(n - 1)} divides by {n}." if n > 2 else "Integrating x divides by 2."), (F(k ** n, n + 1), f"That is the coefficient of x{sup(n + 1)}."), (F(k ** (n - 1), math.factorial(n)), "Integrating divides by the new exponent, not by its factorial.") if n > 2 else (F(k ** n, 2), "The power of k belongs to the series for f′, one degree lower."), (F(k ** n, n), f"The term comes from ({k}x){sup(n - 1) if n > 2 else ''}, with {'one' if n == 2 else n - 1} factor{'s' if n > 2 else ''} of {k}."), (c, "That is the constant term.")],
-                   f"f′(x) = 1 + {k}x + ({k}x)² + …, so the term in x{sup(n - 1) if n > 2 else ''} is {k ** (n - 1)}x{sup(n - 1) if n > 2 else ''}. Integrating it gives {frac(F(k ** (n - 1), n))}x{sup(n)}.", fmt=frac, est=110)
+                   f"f′(x) = 1 + {k}x + ({k}x)² + …, so the term in x{sup(n - 1) if n > 2 else ''} is {k ** (n - 1)}x{sup(n - 1) if n > 2 else ''}. Integrating it gives {F(k ** (n - 1), n) if F(k ** (n - 1), n).denominator == 1 else f'({F(k ** (n - 1), n)})'}x{sup(n)}.", fmt=frac, est=110)
     kind = rng.choice(["sum", "sum2", "integral", "radius"])
     if kind in ("sum", "sum2"):
         r = rng.choice([F(1, 2), F(1, 3), F(1, 4), F(2, 3)])
@@ -2092,7 +2118,7 @@ def power_series_calculus(rng, d):
         raw = {"e^(−x²)": [F(1), F(-1), F(1, 2)], "cos(x²)": [F(1), F(-1, 2), F(1, 24)], "sin(x²)": [F(1), F(-1, 6), F(1, 120)]}[f]
         return val(rng, f"The first {['', '', 'two', 'three'][n]} nonzero terms of the Maclaurin series for {f} are used to approximate {the(f, 0, 1)}. What is the approximation?", ans,
                    [(sum(raw[:n]), "That is the value of the polynomial at x = 1. It has to be integrated."), (sum(abs(t) for t in terms[:n]), "The signs of the terms alternate."), (terms[0], "Only the first term has been used."), (sum(terms[:n + 1]), "That uses one term more than asked."), (terms[0] + terms[1] / 2, "Check the second term: divide by the new exponent.")],
-                   f"{note[:-2]}… Integrating the first {['', '', 'two', 'three'][n]} terms from 0 to 1 gives " + " ".join((("+ " if t > 0 else "− ") if i else "") + frac(abs(t)) for i, t in enumerate(terms[:n])) + f" = {frac(ans)}.", fmt=frac, est=130)
+                   f"{note} Integrating the first {['', '', 'two', 'three'][n]} terms from 0 to 1 gives " + " ".join((("+ " if t > 0 else "− ") if i else "") + frac(abs(t)) for i, t in enumerate(terms[:n])) + f" = {frac(ans)}.", fmt=frac, est=130)
     R = rng.randint(2, 6)
     op = rng.choice(["differentiated", "integrated"])
     return say(rng, f"The power series ∑ cₙxⁿ has radius of convergence {R}. It is {op} term by term. What is the radius of convergence of the new series?", f"{R}, the same as before",
