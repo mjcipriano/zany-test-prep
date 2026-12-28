@@ -700,7 +700,7 @@ PERIOD_6_AND_7 = [
           "Steel rails outlasted iron ones many times over. Cheaper rails helped the railroad network to grow fast and tied farms, mines and cities into one market."),
          (INDUS, SRC, "Which question about the steel industry can the chart not answer?",
           "Whether steelworkers shared in the gains",
-          [("Whether the United States led the world by 1899", "It cannot settle this by itself, but a share of 40 percent, read with other countries' shares, bears directly on it."),
+          [("Whether the United States made more than a third of the world's steel by 1890", "The chart answers this. The share for 1890 is 36 percent, a little more than a third."),
            ("Whether the American share grew in every period shown", "The chart answers this. The bars rise from 10 to 30, 36 and 40."),
            ("Whether the American share grew fastest in the 1870s", "The chart answers this. The share rose by 20 points in that decade and by 6 in the next.")],
           "The chart shows output and nothing about people. Wages, hours and accidents have to be studied in other sources, such as the records of the strike at Homestead."),
