@@ -14,30 +14,30 @@ WRONG["psy"] = concepts("""
 independent variable :: a factor that a researcher holds constant for every participant in a study | the factor that differs by chance between groups and cannot be controlled
 dependent variable :: the outcome a researcher predicts before any data have been collected | a characteristic of participants that the researcher cannot change, such as age
 operational definition :: a general statement of what a concept means in everyday language | a prediction about how two variables in a study will be related
-confounding variable :: a factor the researcher changes on purpose to see what effect it has | an outcome that turns out differently from what the hypothesis predicted
+confounding variable :: a factor that is measured twice, before and after a study, to look for change | an outcome that turns out differently from what the hypothesis predicted
 random assignment :: letting participants choose the group that they would prefer to join | placing participants into groups so that each group differs in a known way
-random sampling :: choosing the participants who are easiest for the researcher to reach and recruit | dividing the people already in a study into groups by the flip of a coin
+random sampling :: choosing the participants who are easiest for the researcher to reach and recruit | choosing the people who answer an advertisement asking for volunteers for a study
 case study :: a brief survey given once to a very large number of people | an experiment in which one variable is changed for a single group
 naturalistic observation :: recording behavior in a laboratory where conditions can be controlled | asking people to report their own behavior on a questionnaire
-correlational study :: research that changes one variable to see whether it causes a change in another variable | research that follows one person in depth over many years without measuring any variables
+correlational study :: research that changes one variable to see whether it causes a change in another variable | research that combines the results of many earlier studies of one question into a single result
 double-blind procedure :: a procedure in which participants do not know which group they are in but the researchers who run it do | a procedure in which two researchers independently score every participant's results and compare them
-informed consent :: an explanation of a study's true purpose given after it has ended | approval from an ethics board that a study may go ahead
-debriefing :: telling participants what a study involves before they agree to take part | removing participants' names from the data so that results stay private
-action potential :: a chemical message that crosses the gap between two neurons | the stable negative charge of a neuron that is not firing
+informed consent :: a promise by participants that they will stay until the study is over | approval from an ethics board that a study may go ahead
+debriefing :: telling participants at the start which group they have been placed in | removing participants' names from the data so that results stay private
+action potential :: the short pause during which a neuron cannot fire again | the stable negative charge of a neuron that is not firing
 neurotransmitter :: a chemical released by a gland that travels through the bloodstream | an electrical charge that jumps directly from one neuron to the next
 reuptake :: the breakdown of a neurotransmitter by enzymes in the synapse | the release of a neurotransmitter from its vesicles into the synapse
 myelin sheath :: the branching fibers of a neuron that receive incoming signals | a fatty covering on the cell body that blocks the transmission of impulses
 agonist :: a drug that destroys the neurons that produce a neurotransmitter | a neurotransmitter that makes the receiving neuron more likely to fire
 antagonist :: a hormone that opposes the effect of another hormone in the blood | a neurotransmitter that makes the receiving neuron less likely to fire
-sympathetic nervous system :: the set of glands that prepares the body for action by releasing hormones | the division of the nervous system that carries touch and pain signals to the brain
+sympathetic nervous system :: the nerve cells in the spinal cord that carry out a reflex before the brain takes part | the division of the nervous system that carries touch and pain signals to the brain
 parasympathetic nervous system :: the division of the central nervous system that controls sleep and dreaming | the nerves that carry commands from the brain to the skeletal muscles while the body is at rest
 somatic nervous system :: the part of the peripheral nervous system that controls the glands and the internal organs | the part of the central nervous system that produces reflexes without involving the brain
 endocrine system :: the body's network of neurons that send fast electrical signals to muscles | the body's set of glands that release neurotransmitters into synapses
 hippocampus :: a brain structure essential for storing skills and habits such as riding a bicycle | a brain structure that relays incoming sensory signals to the cortex
-amygdala :: a brain structure central to balance and coordination | a brain structure central to hunger and thirst
+amygdala :: a brain structure that controls breathing and heart rate | a brain structure that joins the two hemispheres
 cerebellum :: the brain structure that controls heartbeat, breathing and other vital functions | the brain structure that plans voluntary movements and sends the commands to begin them
-hypothalamus :: a brain structure that relays incoming sensory information to the cerebral cortex | a brain structure that stores long-term memories of facts, events and personal experiences
-frontal lobe :: the region of the cerebral cortex that receives information about touch and body position | the region of the cerebral cortex involved in hearing and in understanding spoken language
+hypothalamus :: a brain structure that relays incoming sensory information to the cerebral cortex | a wide band of fibers through which the two halves of the brain share information
+frontal lobe :: the region of the cerebral cortex that receives information about touch and body position | the region of the cerebral cortex that receives sounds and tells them apart
 occipital lobe :: the region of the cerebral cortex that processes sounds | the region of the brain stem that controls movements of the eyes
 Broca's area :: a region, usually in the right frontal lobe, that controls the recognition of faces | a region of the motor cortex that controls the muscles of the hands and fingers
 Wernicke's area :: a region, usually in the right temporal lobe, involved in recognizing melodies | a region of the occipital lobe involved in reading printed words
@@ -45,8 +45,8 @@ REM sleep :: the deepest stage of sleep, with slow brain waves, little dreaming 
 circadian rhythm :: the body's roughly 90-minute cycle through the stages of sleep | the body's monthly cycle of rising and falling hormone levels
 transduction :: the conversion of neural signals into conscious perceptions | the transmission of neural signals from one neuron to the next
 sensory adaptation :: reduced sensitivity caused by damage to a sense organ | increased sensitivity to a stimulus that is repeated
-top-down processing :: perception built up entirely from the features of the stimulus | perception that happens without attention or awareness
-bottom-up processing :: perception that begins with expectations and then fills in the sensory details | perception that begins in the brain's memory stores before the senses respond
+top-down processing :: perception in which one sense is experienced through another | perception that happens without attention or awareness
+bottom-up processing :: perception of movement in an object that is in fact standing still | perception that begins in the brain's memory stores before the senses respond
 selective attention :: dividing awareness evenly among several tasks at once | failing to notice a large change in a visual scene
 perceptual set :: the smallest difference between two stimuli that can be detected | a tendency to see objects as unchanging despite changes in the image
 availability heuristic :: judging how likely something is by calculating its actual frequency | judging a later estimate by adjusting from the first number one heard
@@ -54,54 +54,54 @@ representativeness heuristic :: judging how likely something is from a carefully
 confirmation bias :: the tendency to believe, after an outcome is known, that one saw it coming | the tendency to be more confident in one's judgments than the evidence supports
 functional fixedness :: the inability to solve a problem for lack of knowledge | the inability to recall the usual name of a familiar object
 framing :: the way the amount of information available changes how confident people feel | the way an early number pulls later estimates toward it
-algorithm :: a rule of thumb that is quick but can lead to errors | a sudden solution that arrives without step-by-step effort
-insight :: a solution reached by trying each possibility in turn | a solution found by following a fixed procedure
-mental set :: the tendency to search for information that supports one's view | the tendency to give up on a problem after early failures
-encoding :: the process of holding information in memory over time | the process of bringing information back into awareness
-retrieval :: the process of keeping information in memory over a long period | the process of converting sensations into a form memory can hold
+algorithm :: a rule of thumb that is quick but can lead to errors | a method that stops at the first answer that seems good enough
+insight :: a solution copied from someone who has already solved the problem | a growing sense, step by step, of coming closer to a solution
+mental set :: the tendency to believe, once the answer is known, that one would have found it | the tendency to give up on a problem after early failures
+encoding :: the process of holding information in memory over time | the fading of information from memory as time passes
+retrieval :: the process of keeping information in memory over a long period | the process of repeating information so that it does not fade
 working memory :: the unlimited, permanent store that holds a person's knowledge, skills and experiences | the brief sensory record that holds an exact image or sound for a fraction of a second
 implicit memory :: retention of facts and events that a person can consciously recall and describe | retention of information for a few seconds before it fades unless it is rehearsed
-episodic memory :: implicit memory of how to perform practiced skills | memory for tasks one intends to carry out in the future
-semantic memory :: implicit memory for well-practiced physical skills | explicit memory of events from one's own childhood
+episodic memory :: a false memory of an event that other people have described | memory for tasks one intends to carry out in the future
+semantic memory :: a brief record of a sight or a sound that lasts less than a second | memory of a plan to do something later
 chunking :: repeating items over and over to keep them in mind | linking each item to a vivid image or a place
 spacing effect :: the tendency for a single long study session to produce better retention than several short ones | the tendency to remember material better when tested in the same place where it was learned
 proactive interference :: the fading of a memory simply because time has passed | the blocking of a painful memory from awareness
 retroactive interference :: the loss of memories for events before an injury | the improvement of old memories by similar new ones
 misinformation effect :: the forgetting of where and when a piece of information was first learned | the strengthening of a memory each time it is recalled and described accurately
-serial position effect :: the tendency to recall items better when they are grouped into units | the tendency to recall the middle items of a list best
-reliability :: the extent to which a test is given the same way to everyone | the extent to which test scores form a bell-shaped curve
-validity :: the extent to which a test is free of questions that are too difficult | the extent to which scores have been compared with those of a sample group
+serial position effect :: the tendency to recall items better when each is linked to a place | the tendency to recall the middle items of a list best
+reliability :: the extent to which a test takes everyone the same time | the extent to which test scores form a bell-shaped curve
+validity :: the extent to which a test is free of questions that are too difficult | the extent to which the people who take a test find it fair and interesting
 standardization :: giving a test twice to the same people to see whether their scores stay the same | adjusting each person's score for age and schooling before comparing it with others
-general intelligence :: a set of several unrelated mental abilities that operate independently of one another | the knowledge and vocabulary that a person gains from schooling and everyday experience
-multiple intelligences :: the theory that one general ability underlies every mental skill, from music to mathematics | the theory that intelligence has exactly three parts: analytical, creative and practical ability
-fluid intelligence :: the store of facts and vocabulary a person has built up, which tends to grow with age | the ability to understand and manage emotions in oneself and in other people
-crystallized intelligence :: the speed with which a person can solve new kinds of puzzles | inborn ability that is unaffected by schooling or experience
+general intelligence :: a set of several unrelated mental abilities that operate independently of one another | the ability to understand and manage emotions in oneself and in other people
+multiple intelligences :: the theory that everyone is born with a fixed amount of ability that schooling cannot change | the theory that intelligence has exactly three parts: analytical, creative and practical ability
+fluid intelligence :: the ability to call up long lists of words and pictures exactly as they were first seen | the ability to work well with other people and to understand what they feel
+crystallized intelligence :: the ability to come up with many new and unusual ideas in a short time | inborn ability that is unaffected by schooling or experience
 stereotype threat :: the tendency to judge individuals by widely held beliefs about the group they belong to | the expectation of others that leads a person to behave in the way that was predicted
 growth mindset :: the belief that abilities are set at birth and cannot change | the belief that success depends mainly on luck
 Flynn effect :: the decline in an individual's test scores during old age | the tendency of extreme scores to move toward the average on retesting
 object permanence :: the understanding that objects keep the same size when seen from far away | the ability to imitate an action that was seen some time earlier
-conservation :: the understanding that objects still exist when they are out of sight | the ability to sort objects into classes and subclasses
+conservation :: the ability to reason about ideas that are abstract or imaginary | the ability to sort objects into classes and subclasses
 egocentrism :: a young child's belief that lifeless objects have feelings | an adolescent's refusal to follow rules set by adults
 assimilation :: building a completely new schema for each new experience | forgetting an old schema once a new one is learned
-accommodation :: fitting new information into a schema unchanged | repeating an action because of its pleasing result
+accommodation :: losing a schema that has gone unused for a long time | repeating an action because of its pleasing result
 secure attachment :: a bond in which an infant shows little distress when the caregiver leaves and avoids the caregiver on return | a bond in which an infant clings anxiously, is very upset by separation and is not comforted on reunion
-authoritative parenting :: a parenting style that sets few rules and makes few demands | a parenting style that offers warmth but leaves every decision to the child
+authoritative parenting :: a parenting style in which parents take little part in the child's life | a parenting style that offers warmth but leaves every decision to the child
 authoritarian parenting :: a parenting style that is uninvolved and offers neither rules nor support | a parenting style that is indulgent and avoids all confrontation with the child
 identity versus role confusion :: Erikson's stage in which infants learn whether the world can be relied on | Erikson's stage in which young adults seek close relationships
 critical period :: a time in adolescence when abstract reasoning first appears and schooling matters most | any period in which a child happens to be learning faster than other children
 scaffolding :: support from a more skilled person that stays the same however much the learner improves | learning that takes place by watching a more skilled person and copying what that person does
-theory of mind :: the belief that everyone else sees and understands the world exactly as one does | the understanding that thinking develops through a fixed series of stages
+theory of mind :: the understanding that one's own actions can make things happen in the world | the understanding that thinking develops through a fixed series of stages
 """)
 
 WRONG["psy"].update(concepts("""
-classical conditioning :: learning in which a behavior becomes more likely because it is followed by a reward or by the removal of something unpleasant | learning in which a response to a stimulus weakens because the stimulus is presented again and again with no consequence
-extinction :: the sudden return of a learned response after a pause, without any new pairing of the conditioned stimulus and the unconditioned stimulus | the weakening of a behavior because it is followed by an unpleasant consequence, such as a reprimand or the loss of a privilege
+classical conditioning :: learning in which a new behavior is built up step by step by rewarding tries that come closer and closer to it | learning in which a response to a stimulus weakens because the stimulus is presented again and again with no consequence
+extinction :: the sudden return of a learned response after a pause, without any new pairing of the conditioned stimulus and the unconditioned stimulus | a passing drop in a learned response that comes from tiredness, illness or a full stomach and ends once the animal has rested
 stimulus generalization :: responding only to the exact stimulus used in training | responding more strongly each time a stimulus is repeated
 stimulus discrimination :: learning to respond to every stimulus that resembles the original | losing a response because the stimulus is no longer presented
 positive reinforcement :: making a behavior more likely by giving a reward before it occurs | making a neutral stimulus pleasant by pairing it with a reward
 negative reinforcement :: strengthening a behavior by rewarding it only some of the time | reducing a behavior by no longer rewarding it
 positive punishment :: weakening a behavior by rewarding a different behavior | strengthening a behavior by following it with mild discomfort
-negative punishment :: weakening a behavior by no longer paying attention to it | weakening a behavior by delaying the reward it earns
+negative punishment :: weakening a behavior by having it repeated many times | weakening a behavior by delaying the reward it earns
 variable-ratio schedule :: reinforcement after an unpredictable amount of time | reinforcement after every single correct response
 fixed-interval schedule :: reinforcement after a set number of responses | reinforcement at unpredictable times, with or without a response
 observational learning :: learning through rewards and punishments alone | learning by sudden insight into a problem
@@ -109,30 +109,30 @@ latent learning :: learning that occurs only when each correct response is immed
 fundamental attribution error :: the tendency to explain other people's behavior by the situation while underestimating their character | the tendency to assume that other people share one's opinions and would act as one does
 self-serving bias :: the tendency to blame one's successes on luck and one's failures on lack of ability | the tendency to judge people by the group they belong to rather than as individuals
 cognitive dissonance :: the discomfort felt when a person's beliefs conflict with a group's, which leads to conformity | the relief felt when actions and beliefs agree, which makes people resist all new information
-conformity :: changing a group's view to match one's own | performing better because others are watching
+conformity :: changing a group's view to match one's own | setting oneself apart from a group on purpose
 obedience :: agreeing to a request made by a friend or equal | copying the behavior of an admired model
 foot-in-the-door technique :: gaining agreement to a small request by first making a large one that is refused | gaining agreement by offering a good deal and then raising its cost
-social facilitation :: improved performance on difficult, unfamiliar tasks in the presence of others | reduced effort by individuals when their work is pooled with a group's
+social facilitation :: improved performance on difficult, unfamiliar tasks in the presence of others | the calm that people feel when friends stay with them in a stressful situation
 social loafing :: the tendency to perform worse on hard tasks when being watched | the tendency to lose self-awareness and restraint when part of a crowd
-groupthink :: a pattern of decision making in which a group weighs so many alternatives that it cannot reach agreement | a pattern in which individuals work less hard because responsibility is shared across the whole group
+groupthink :: a pattern of decision making in which a group weighs so many alternatives that it cannot reach agreement | a pattern of decision making in which one member with authority decides everything and never asks the others
 bystander effect :: the tendency for a person to be more likely to help when other people are present | the tendency to help others in the expectation that they will return the favor
 group polarization :: the weakening of a group's opinion as members hear other views | the splitting of a group into two hostile camps after discussion
 in-group bias :: the tendency to see members of other groups as all alike | the tendency to blame another group for one's troubles
 conscientiousness :: the Big Five trait of being trusting, helpful and good-natured | the Big Five trait of being imaginative and curious
 extraversion :: the Big Five trait of being imaginative and open to new ideas | the Big Five trait of being cooperative, kind and trusting
-neuroticism :: the Big Five trait of being careless, disorganized and impulsive | the Big Five trait of preferring routine and resisting new experiences
+emotional stability :: the Big Five trait of being curious and imaginative; its low end prefers routine | the Big Five trait of being trusting and helpful; its low end is critical and competitive
 projection :: a defense mechanism in which a person returns to the behavior of an earlier stage of development | a defense mechanism in which a person refuses to accept that a painful fact is true
 displacement :: a defense mechanism in which unacceptable impulses are turned into socially valued activities | a defense mechanism in which a person acts in the opposite way to his or her real feelings
 rationalization :: a defense mechanism in which a person pushes anxiety-arousing thoughts and memories out of conscious awareness | a defense mechanism in which a person deals with a threat by thinking about it in a detached, purely abstract way
 self-efficacy :: a person's overall sense of his or her own worth | a person's belief that outcomes are controlled by outside forces
-intrinsic motivation :: the desire to do something to earn praise | the desire to avoid failure at any cost
+intrinsic motivation :: the desire to do whatever one's friends are doing | the desire to avoid failure at any cost
 extrinsic motivation :: the desire to do something because of an inborn, unlearned instinct | the desire to reach one's full potential once basic needs are met
 drive-reduction theory :: the idea that people are motivated to seek an optimal level of stimulation, neither too little nor too much | the idea that behavior is pulled by external rewards rather than pushed by internal needs
-facial feedback effect :: the tendency of people to read emotions from others' faces across cultures | the tendency of emotions to produce the same expression in everyone
+facial-feedback hypothesis :: the idea that people in every culture can read the basic emotions from a face | the idea that people hide their feelings by copying the faces of those around them
 display rules :: inborn facial expressions shared by all cultures | laws that limit the public expression of opinions
 general adaptation syndrome :: the immediate response to a sudden threat: a burst of energy to fight or flee | the three-stage process of learning: acquisition, extinction and recovery
 problem-focused coping :: reducing stress by avoiding thoughts of its source | reducing stress by seeking comfort from friends
-emotion-focused coping :: increasing stress by dwelling on one's reaction to it | reducing stress with medication prescribed by a doctor
+emotion-focused coping :: increasing stress by dwelling on one's reaction to it | reducing stress by never starting anything that might be difficult
 learned helplessness :: active resistance that develops after repeated exposure to events one cannot control | passive resignation that is present from birth and is unaffected by experience
 internal locus of control :: the belief that one's abilities are fixed and cannot be improved | the belief that one can succeed at one specific task
 external locus of control :: the belief that other people's outcomes are determined by their character | the belief that effort always leads to success
@@ -140,7 +140,7 @@ eustress :: stress that is experienced as harmful and overwhelming | stress that
 tend-and-befriend response :: a reaction to stress marked by attacking or fleeing its source | a reaction to stress marked by withdrawal and giving up
 resilience :: the ability to avoid ever experiencing adversity | the tendency to blame oneself for setbacks
 gratitude :: confidence in one's ability to handle future difficulties | pleasure taken in possessions, a habit linked to lower well-being
-generalized anxiety disorder :: a disorder marked by intense fear of one particular object or situation, with little other worry | a disorder marked by excessive worry about having a serious illness despite medical reassurance
+generalized anxiety disorder :: a disorder marked by a short spell of worry before one stressful event, which ends when the event is over | a disorder marked by excessive worry about having a serious illness despite medical reassurance
 panic disorder :: a disorder marked by intense fear of being judged or embarrassed in social situations and avoidance of them | a disorder marked by sudden loss of muscle tone and attacks of sleep during a person's waking hours
 specific phobia :: a mild, reasonable caution about a dangerous situation | an intense fear of being unable to escape from crowded places
 obsessive-compulsive disorder :: a disorder marked by a rigid need for order and perfection that the person regards as reasonable and correct | a disorder marked by repeated checking of the body for signs of illness in spite of reassurance from doctors
@@ -148,18 +148,18 @@ posttraumatic stress disorder :: a disorder that follows a traumatic event, mark
 major depressive disorder :: a disorder marked by mild but long-lasting low mood on most days for at least two years, without the more severe symptoms | a disorder marked by a low mood that appears only in the weeks after a specific loss and lifts without any other symptoms
 bipolar disorder :: a disorder in which mood changes with the seasons of the year | a disorder in which a person alternates between anxiety and episodes of panic
 schizophrenia :: a disorder marked by loss of memory for personal information after a trauma | a disorder marked by distrust of others but no hallucinations or delusions
-dissociative identity disorder :: a disorder in which a person loses touch with reality and hears voices | a disorder in which a person forgets his or her identity and travels away
+dissociative identity disorder :: a disorder in which a person feels that the world is not real | a disorder in which a person forgets his or her identity and travels away
 antisocial personality disorder :: a disorder marked by extreme shyness and avoidance of social contact for fear of rejection | a disorder marked by unstable moods, relationships and self-image, with impulsive behavior
-psychodynamic therapy :: therapy that rewards desired behaviors and ignores unwanted ones | therapy that challenges irrational beliefs through logical argument
+psychodynamic therapy :: therapy that uses sensors to teach a person to slow the heartbeat | therapy that sets the past aside and deals only with present habits
 person-centered therapy :: humanistic therapy in which the therapist interprets the client's dreams and resistance to uncover hidden conflicts | directive therapy in which the therapist assigns homework and corrects the client's errors in thinking
 active listening :: giving advice and solutions as soon as a problem is described | interpreting the hidden meaning of what a person says
 systematic desensitization :: a behavior therapy that exposes a person all at once to the most feared stimulus | a behavior therapy that rewards a person with tokens for approaching a feared object
-aversive conditioning :: a behavior therapy that pairs a feared object with relaxation | a behavior therapy that removes rewards for an unwanted behavior
-token economy :: a behavior therapy in which unwanted behaviors are paired with an unpleasant stimulus | a cognitive therapy in which clients keep a record of their thoughts and exchange it for feedback
-cognitive therapy :: therapy that teaches people to relax in the presence of feared stimuli | therapy that explores childhood experiences to explain present feelings
+aversion therapy :: a behavior therapy that lets a client watch another person touch a feared object | a behavior therapy that removes rewards for an unwanted behavior
+token economy :: a behavior therapy in which each unwanted behavior is followed by the loss of a privilege | a cognitive therapy in which clients keep a record of their thoughts and exchange it for feedback
+cognitive therapy :: therapy that changes mood with light, sleep and exercise and leaves thinking alone | therapy that asks people to accept every thought they have as true
 cognitive-behavioral therapy :: therapy that combines medication with the interpretation of dreams | therapy that changes behavior through rewards without addressing thoughts
 antidepressant drugs :: medications, including lithium, used to level the extreme highs and lows of bipolar disorder | medications that slow central nervous system activity, used for short-term relief of anxiety and insomnia
-antipsychotic drugs :: medications that raise serotonin levels to relieve depressed mood | medications that stimulate the nervous system to improve attention
+antipsychotic drugs :: medications that are taken for short-term relief of everyday anxiety | medications that stimulate the nervous system to improve attention
 group therapy :: treatment in which several therapists work together with a single client | treatment in which family members are seen separately to protect their privacy
 placebo effect :: improvement that results from the active ingredient in a medication | improvement that happens naturally as time passes
 """))

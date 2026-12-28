@@ -22,16 +22,16 @@ def _ask(rng, prompt, right, wrong, why, stim, **kw):
 STUDIES = [
     ("the kind of break taken", ("Walk outdoors", "Phone break"), "errors on a proofreading task", "errors", (10, 14), 4, "how tired they already were", "office workers at one company"),
     ("background music", ("Silence", "Loud music"), "sentences recalled from a passage", "sentences", (9, 13), -4, "how much they like to study", "first-year students at one college"),
-    ("the length of a nap", ("No nap", "20-minute nap"), "reaction time to a flashing light", "ms", (240, 280), 35, "how much they had slept the night before", "nurses on night shifts"),
+    ("the length of a nap", ("No nap", "20-minute nap"), "reaction time to a flashing light", "ms", (275, 310), -35, "how much they had slept the night before", "nurses on night shifts"),
     ("the format of a lesson", ("Lecture", "Practice quizzes"), "score on a test a week later", "points", (60, 72), 11, "how well they knew the subject", "tenth graders at one school"),
     ("the size of a plate", ("Small plate", "Large plate"), "pasta eaten at lunch", "grams", (230, 280), 60, "how hungry they were", "adults who answered an advertisement"),
-    ("a daily breathing exercise", ("No exercise", "Breathing exercise"), "self-rated stress after a month", "points", (18, 24), 7, "how much spare time they had", "teachers in one district"),
+    ("a daily breathing exercise", ("No exercise", "Breathing exercise"), "self-rated stress after a month", "points", (25, 31), -7, "how much spare time they had", "teachers in one district"),
     ("the wording of a request", ("Plain request", "Request with a reason"), "people who agreed to help", "people", (20, 28), 13, "how friendly they were to begin with", "shoppers at one mall"),
     ("caffeine", ("Decaf coffee", "Regular coffee"), "words recalled from a list", "words", (9, 13), 4, "how much coffee they usually drank", "volunteers aged 18 to 25"),
     ("the color of a room", ("White room", "Blue room"), "puzzles solved in ten minutes", "puzzles", (8, 12), 3, "how much they enjoy puzzles", "members of a puzzle club"),
     ("feedback on a task", ("No feedback", "Praise for effort"), "minutes spent on a hard problem", "minutes", (6, 10), 5, "how confident they were at the start", "fifth graders at one school"),
     ("the time of a class", ("8:00 a.m. class", "11:00 a.m. class"), "score on the final exam", "points", (68, 74), 7, "whether they were early risers", "students in one course"),
-    ("a pet's presence", ("No dog", "Dog in the room"), "heart rate during a speech", "beats/min", (78, 86), 9, "how much they like animals", "graduate students in one program"),
+    ("a pet's presence", ("No dog", "Dog in the room"), "heart rate during a speech", "beats/min", (87, 95), -9, "how much they like animals", "graduate students in one program"),
 ]
 
 
@@ -59,7 +59,7 @@ def study_design(rng, d):
         yes, no = "people were assigned to the groups by chance", "people chose their own groups"
         right, wrong = both_ways(["Yes", "No"], [yes, no], "Yes" if chance else "No", yes if chance else no,
                                  lambda v, r: "Read how the groups were formed. Only assignment by chance makes the groups alike at the start.")
-        return _ask(rng, intro + f"The means differ significantly. Can the researchers conclude that {iv} caused the difference?", right, wrong,
+        return _ask(rng, intro + f"The difference between the groups is statistically significant. Can the researchers conclude that {iv} caused the difference?", right, wrong,
                     ("Random assignment makes the groups alike on average before the study, so the difference can be put down to what was varied."
                      if chance else f"People who chose one group may already have differed from the others, for example in {confound}."), stim)
     if chance:
@@ -304,11 +304,12 @@ def action_potential(rng, d):
         return _ask(rng, f"According to the graph, what is the {what} of this neuron?", g(val), [(g(v), n) for v, n in ((rest, "That is the voltage at rest."), (peak, "That is the peak."), (under, "That is the lowest point, just after the impulse."), (thr, "That is about where the steep rise begins."), (0, "The line only passes through 0 mV.")) if v != val and v != 0]
                     + [("0 mV", "The line only passes through 0 mV.")], f"The {what} is read from the {'level line at the start' if val == rest else 'top of the spike'}: {g(val)}.", stim, rank=False)
     if d == "medium":
-        k, right = rng.choice([("B", "Sodium ions are rushing into the neuron"), ("C", "Potassium ions are flowing out of the neuron")])
-        return _ask(rng, f"What is happening at point {k}?", right,
-                    [(o, "Positive ions entering make the inside more positive; positive ions leaving make it more negative.") for o in
-                     ("Sodium ions are rushing into the neuron", "Potassium ions are flowing out of the neuron", "The neuron is at rest, waiting for a signal", "The neuron is taking back its neurotransmitter") if o != right],
-                    ("The voltage climbs because positive sodium ions enter: depolarization." if k == "B" else "The voltage falls because positive potassium ions leave: repolarization."), stim)
+        terms = {"A": ("The resting potential", "At A the voltage is level, and nothing has set the neuron off yet: the resting potential."),
+                 "B": ("Depolarization", "At B the voltage is shooting up from below zero past zero. That sudden loss of the negative charge is depolarization."),
+                 "D": ("The refractory period", f"At D the impulse has just passed and the voltage is below its resting level of {g(rest)}. In this refractory period it is hard to set off another impulse.")}
+        k = rng.choice(list(terms))
+        others = [(name, f"That describes point {q}.") for q, (name, _) in terms.items() if q != k]
+        return _ask(rng, f"Which term names what point {k} shows?", terms[k][0], [*others, ("Reuptake", "Reuptake takes a neurotransmitter back from the synapse. A graph of voltage does not show it.")], terms[k][1], stim)
     strong = rng.random() < 0.5
     stim_v = rng.choice([5, 6, 8]) if not strong else rng.choice([20, 25, 30])
     gap = thr - rest
@@ -324,41 +325,79 @@ def action_potential(rng, d):
 
 # ------------------------------------------------------------------- perception, memory, learning
 
-def signal_detection(rng, d):
-    job, thing = rng.choice([("Airport screeners", "a banned item"), ("Radiologists", "a tumor"), ("Radar operators", "an aircraft"), ("Listeners", "a faint tone"), ("Quality inspectors", "a cracked part")])
-    n = rng.choice([50, 100, 200])
-    h = [rng.choice([60, 70, 80, 90]), rng.choice([60, 70, 80, 90])]
-    fa = [rng.choice([5, 10, 15, 20]), rng.choice([30, 35, 40, 45])]
-    if h[0] >= h[1]:
-        raise Degenerate
-    i = rng.randrange(2)
-    loose = rng.choice("AB")
-    if loose == "A":
-        h, fa = h[::-1], fa[::-1]
-    rows = [["A", h[0] * n // 100, fa[0] * n // 100], ["B", h[1] * n // 100, fa[1] * n // 100]]
-    who = "AB"[i]
-    stim = table(f"Times two {job[0].lower() + job[1:]} said “yes” on {n} trials with {thing} and on {n} trials without", ["Observer", "With", "Without"], rows)
-    if d == "easy":
-        k = rng.choice([1, 2])
-        hits, false = rows[i][1], rows[i][2]
-        miss, cr = n - hits, n - false
-        want = {"misses": miss, "false alarms": false, "hits": hits, "correct rejections": cr}
-        name = rng.choice(["misses", "correct rejections", "false alarms"])
-        if len(set(want.values())) < 4:
-            raise Degenerate
-        return _ask(rng, f"How many {name} did Observer {who} have?", want[name], [(v, f"That is the number of {x}.") for x, v in want.items() if x != name],
-                    f"Observer {who} said “yes” to {hits} of {n} trials with {thing} (hits) and to {false} of {n} without it (false alarms), leaving {miss} misses and {cr} correct rejections.", stim, rank=False)
+DETECT = [("a tone", "Loudness (dB)", "dB", (5, 10), "Listener"), ("a flash of light", "Brightness (units)", "units", (10, 20, 50), "Viewer"),
+          ("sugar in water", "Sugar (g/L)", "g/L", (1, 2), "Taster"), ("a scent in the air", "Strength (units)", "units", (5, 10, 20), "Person"), ("a touch on the hand", "Pressure (units)", "units", (2, 5), "Person")]
+
+
+def _detected(rng, at):
+    """Percent detected at seven rising levels, 0 at the first and exactly 50 at place ``at``."""
+    low = sorted(rng.sample([4, 8, 12, 16, 22, 28, 34], at - 1))
+    high = sorted(rng.sample([66, 72, 78, 84, 88, 92], 6 - at))
+    return [0, *low, 50, *high]
+
+
+def threshold_curve(rng, d):
+    thing, axis, unit, steps, who = rng.choice(DETECT)
+    step = rng.choice(steps)
+    xs = [i * step for i in range(7)]
+    say = lambda v: f"{v} {unit}"
+    if d != "hard":
+        at = rng.choice([2, 3, 4, 5])
+        ys = _detected(rng, at)
+        stim = F.stimulus(F.line_graph(f"How often {thing} was detected", axis, "Detected (%)", (0, 6 * step, step), (0, 100, 25), [("Detected", list(zip(xs, ys)))]))
+        if d == "easy":
+            k = rng.choice([i for i in range(1, 7) if ys[i] == 50 or i in (at - 1, at + 1)])
+            ask_for = "more than half" if ys[k] > 50 else "less than half" if ys[k] < 50 else "about half"
+            return _ask(rng, f"At {say(xs[k])}, on what share of the trials was {thing} detected?", ask_for[0].upper() + ask_for[1:],
+                        [(o, f"Go up from {say(xs[k])} to the line, then across to the percent.") for o in ("More than half", "Less than half", "About half", "None at all") if o.lower() != ask_for],
+                        f"Above {say(xs[k])} the line stands at about {ys[k]}%.", stim)
+        first = next(i for i, y in enumerate(ys) if y)
+        wrong = [(say(xs[6]), f"That is where {thing} was detected most often. The threshold is where detection reaches 50%."), (say(xs[at - 1]), "At that level it was missed on more than half of the trials."),
+                 (say(xs[at + 1]) if at < 5 else say(xs[at - 2]), "The threshold is the weakest level detected at least half of the time." if at < 5 else "At that level it was missed on more than half of the trials.")]
+        if first < at - 1:
+            wrong.append((say(xs[first]), "It was detected now and then at that level, on fewer than half of the trials."))
+        return _ask(rng, f"What is this person's absolute threshold for {thing}?", say(xs[at]), wrong,
+                    f"The absolute threshold is the weakest stimulus detected at least 50% of the time. The line reaches 50% at {say(xs[at])}.", stim, rank=False)
+    i, j = rng.sample([2, 3, 4, 5], 2)
+    names = (f"{who} A", f"{who} B")
+    stim = F.stimulus(F.line_graph(f"How often {thing} was detected", axis, "Detected (%)", (0, 6 * step, step), (0, 100, 25), [(n, list(zip(xs, _detected(rng, k)))) for n, k in zip(names, (i, j))]))
+    if rng.random() < 0.5:
+        better = names[0] if i < j else names[1]
+        right, wrong = both_ways([f"{names[0]} is more sensitive", f"{names[1]} is more sensitive"], ["that person's threshold is lower", "that person's threshold is higher"], f"{better} is more sensitive", "that person's threshold is lower",
+                                 lambda v, r: "Find where each line crosses 50%. The more sensitive person reaches it with a weaker stimulus.")
+        return _ask(rng, "Which person is more sensitive, and how does the graph show it?", right, wrong, f"The lines cross 50% at {say(xs[i])} for {names[0]} and at {say(xs[j])} for {names[1]}. The lower the threshold, the greater the sensitivity.", stim)
+    gap = abs(i - j) * step
+    return _ask(rng, "How far apart are the two people's absolute thresholds?", say(gap), [(say(max(i, j) * step), "That is the higher of the two thresholds."), (say(min(i, j) * step), "That is the lower of the two thresholds."), (say((i + j) * step), "Take the difference, not the sum."), (say(6 * step), "That is the range of the whole axis.")],
+                f"The lines reach 50% at {say(xs[i])} and {say(xs[j])}, and the difference is {say(gap)}.", stim, rank=False)
+
+
+# who chooses, what, the wording that stresses the good side and the one that stresses the bad side
+FRAMES = [("Patients", "a surgery", "{}% survive", "{}% die"), ("Shoppers", "a pack of ground beef", "{}% lean", "{}% fat"), ("Travelers", "an airline", "{}% on time", "{}% late"),
+          ("Voters", "a plan for a factory", "{}% keep jobs", "{}% lose jobs"), ("Parents", "a new cold medicine", "Helps {}% of users", "Fails {}% of users"), ("Farmers", "a kind of seed", "{}% sprout", "{}% fail to sprout")]
+
+
+def framing_table(rng, d):
+    who, what, good, bad = rng.choice(FRAMES)
+    g = rng.choice([95, 90, 85, 80, 70])
+    same = d != "hard" or rng.random() < 0.5
+    b = 100 - g if same else rng.choice([x for x in (5, 10, 20, 25, 30, 40) if x > 100 - g])
+    hi, lo = rng.choice([64, 68, 71, 75, 78]), rng.choice([38, 42, 45, 49, 53])
+    pos, neg = good.format(g), bad.format(b)
     if d == "medium":
-        r = {"hit rate": rows[i][1] * 100 // n, "false alarm rate": rows[i][2] * 100 // n}
-        name = rng.choice(list(r))
-        tot = (rows[i][1] + rows[i][2]) * 100 / (2 * n)
-        return _ask(rng, f"What was the {name} of Observer {who}?", f"{r[name]}%",
-                    [(f"{v}%", f"That is the {k}.") for k, v in r.items() if k != name] + [(f"{100 - r[name]}%", "That is the share of “no” answers on those trials."), (f"{dec(tot, 1)}%", "Use only one kind of trial, not all of them."), (f"{100 - [v for k, v in r.items() if k != name][0]}%", "That is the share of “no” answers on the other trials.")],
-                    f"The {name} counts “yes” answers on the {n} trials {'with' if name == 'hit rate' else 'without'} {thing}: {rows[i][1 if name == 'hit rate' else 2]} ÷ {n} = {r[name]}%.", stim, rank=False)
-    right, wrong = both_ways(["Observer B is readier to say “yes”", "Observer A is readier to say “yes”"], ["B has more hits and more false alarms", "A has more hits and more false alarms"],
-                             f"Observer {loose} is readier to say “yes”", f"{loose} has more hits and more false alarms", lambda v, r: "Compare the two columns. A person with a loose criterion says “yes” more often on both kinds of trial.")
-    return _ask(rng, "How do the two observers differ in their response criterion?", right, wrong,
-                "Saying “yes” more often raises hits and false alarms together. That is a difference in criterion, the willingness to report a signal, not only in sensitivity.", stim)
+        return _ask(rng, f"Two groups of {who.lower()} read about {what}. Group 1 read “{pos}.” Which wording for Group 2 would give the same facts in a different frame?", f"“{neg}”",
+                    [(f"“{bad.format(g)}”", f"That changes the facts: {g}% is the share with the good result."), (f"“{good.format(100 - g)}”", "That changes the facts and keeps the frame."), (f"“{bad.format(g - 50 if g - 50 != 100 - g else g - 40)}”", "The two shares have to add up to 100%.")],
+                    f"If {g}% have the good result, {100 - g}% do not. “{pos}” and “{neg}” say the same thing, one in terms of the gain and one in terms of the loss. A difference in people's choices would then be an effect of framing.",
+                    table(f"Share of Group 1 that chose {what}", ["Group", "Read", "Chose it"], [["1", pos, f"{hi}%"]]))
+    stim = table(f"Share of each group that chose {what}", ["Description", "Chose it"], [[pos, f"{hi}%"], [neg, f"{lo}%"]])
+    if d == "easy":
+        return _ask(rng, f"{who} were put into two groups at random, and each group read one description of {what}. How many percentage points more chose it after reading “{pos}”?", hi - lo,
+                    [(hi, "That is the whole share of that group."), (lo, "That is the share of the other group."), (100 - hi, "That is the share of that group that did not choose it."), (g - b, "Those numbers are in the descriptions, not in the results.")],
+                    f"{hi} − {lo} = {hi - lo}.", stim, rank=False)
+    right, wrong = both_ways(["Yes", "No"], ["the two descriptions give the same facts", "the two descriptions give different facts"], "Yes" if same else "No", f"the two descriptions give {'the same' if same else 'different'} facts",
+                             lambda v, r: "Work out what each description says about both outcomes, then compare the two.")
+    return _ask(rng, f"{who} were put into two groups at random, and each group read one description of {what}. Can the difference between the groups be put down to framing alone?", right, wrong,
+                (f"{g}% and {100 - g}% add up to 100%, so “{pos}” and “{neg}” describe the same thing. Only the wording differed." if same else
+                 f"“{pos}” leaves {100 - g}% with the bad result, but the other group read “{neg}.” The facts differed as well as the wording, so either could explain the choices."), stim)
 
 
 def weber(rng, d):
@@ -596,7 +635,7 @@ def arousal_curves(rng, d):
 def trait_profiles(rng, d):
     traits = {"Openness": ("tries unfamiliar foods and likes abstract ideas", "prefers routine and familiar things"), "Conscientiousness": ("plans ahead and finishes work early", "misplaces things and misses deadlines"),
               "Extraversion": ("seeks out parties and talks easily with strangers", "tires of crowds and likes quiet evenings"), "Agreeableness": ("trusts others and is quick to help", "is critical of others and competes hard"),
-              "Neuroticism": ("worries often and is easily upset", "stays calm when things go wrong")}
+              "Emotional stability": ("stays calm when things go wrong", "worries often and is easily upset")}
     names = list(traits)
     vals = rng.sample([8, 15, 24, 38, 50, 63, 76, 88, 95], 5)
     who = rng.choice(["Dana", "Luis", "Amara", "Kenji", "Priya", "Tomas"])
@@ -648,6 +687,6 @@ def drug_trial(rng, d):
                 f"The drug group improved {drug}% and the placebo group {plac}%. " + ("The gap is the drug's own effect." if works else "Beating “no treatment” is not enough: the placebo did that too."), stim)
 
 
-course("appsych", ("psy_research", study_design, 8), ("psy_research", score_sets, 5), ("psy_research", scatterplots, 4), ("psy_neurons", action_potential, 4), ("psy_brain", hypnogram, 2), ("psy_perception", signal_detection, 4), ("psy_perception", weber, 4),
+course("appsych", ("psy_research", study_design, 8), ("psy_research", score_sets, 5), ("psy_research", scatterplots, 4), ("psy_neurons", action_potential, 4), ("psy_brain", hypnogram, 2), ("psy_brain", threshold_curve, 4), ("psy_brain", weber, 4), ("psy_perception", framing_table, 5),
        ("psy_memory", serial_position, 3), ("psy_memory", practice_schedules, 3), ("psy_intelligence", normal_scores, 5), ("psy_development", age_designs, 4), ("psy_learning", conditioning_curve, 4), ("psy_social", group_effects, 4),
        ("psy_personality", trait_profiles, 4), ("psy_personality", arousal_curves, 2), ("psy_health", health_scatter, 3), ("psy_disorders", twin_table, 4), ("psy_treatment", drug_trial, 4))

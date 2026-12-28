@@ -302,7 +302,7 @@ HARD = {
             ["Hidden conflicts and the past: psychodynamic. Unhelpful thoughts: cognitive.",
              "Acceptance, empathy, client leads: person-centered.",
              "Calm paired with a fear, step by step: systematic desensitization.",
-             "Something unpleasant paired with a bad habit: aversive conditioning."]),
+             "Something unpleasant paired with a bad habit: aversion therapy."]),
         screen(
             "Worked example: three ways to help Sam",
             "Invented case: Sam fears dogs. Therapist A teaches him to relax, then shows a photo of a dog, then a dog "
@@ -315,7 +315,7 @@ HARD = {
             "2. B goes after a belief. The target is thinking: cognitive therapy. If B also had him practice new "
             "behavior, it would be cognitive-behavioral.\n"
             "3. C looks for the root in the past: psychodynamic therapy.\n"
-            "4. Reject “aversive conditioning” for A. That adds something unpleasant to stop a habit. A adds calm.\n"
+            "4. Reject “aversion therapy” for A. That adds something unpleasant to stop a habit. A adds calm.\n"
             "5. Answer: A desensitization, B cognitive, C psychodynamic."),
     ],
 }

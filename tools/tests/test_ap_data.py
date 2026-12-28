@@ -410,13 +410,26 @@ def psychology(i):
         if "coefficient" in p:
             return min(i.options, key=lambda o: abs(num(o) - r))
         return "A person's place" if abs(r) < 0.3 else "People high on one measure tend to be high" if r > 0 else "People high on one measure tend to be low"
-    if m := i.find(r"How many (hits|misses|false alarms|correct rejections) did Observer (\w)"):
-        n = int(re.search(r"on (\d+) trials", i.caption)[1])
-        hit, fa = map(num, i.by[m[1]])
-        return {"hits": hit, "misses": n - hit, "false alarms": fa, "correct rejections": n - fa}[m[0]]
-    if m := i.find(r"What was the (hit|false alarm) rate of Observer (\w)"):
-        n = int(re.search(r"on (\d+) trials", i.caption)[1])
-        return 100 * num(i.by[m[1]][0 if m[0] == "hit" else 1]) / n
+    if i.caption.startswith("How often"):
+        cross = {ln["label"]: next(x for x, y in ln["points"] if y >= 50) for ln in i.fig["lines"]}
+        if m := i.find(r"^At (\d+) "):
+            y = height(i.line(), int(m[0]))
+            return "More than half" if y > 50 else "Less than half" if y < 50 else "About half"
+        if "What is this person's absolute threshold" in p:
+            return cross["Detected"]
+        if "How far apart" in p:
+            return abs(cross[min(cross)] - cross[max(cross)])
+        return f"{min(cross, key=cross.get)} is more sensitive, because that person's threshold is lower"
+    if i.caption.startswith("Share of"):
+        good = {k: int(re.search(r"(\d+)%", k)[1]) for k in (i.by if "Description" in i.heads else [i.rows[0][1]])}
+        if "How many percentage points more" in p:
+            a, b = i.col(1).values()
+            return a - b
+        if "Which wording" in p:
+            (said, g), = good.items()
+            return lambda o: int(re.search(r"(\d+)%", o)[1]) == 100 - g and o.strip("“”").split()[-1] != said.split()[-1] or o == f"“Fails {100 - g}% of users”"
+        same = sum(good.values()) == 100
+        return f"{'Yes' if same else 'No'}, because the two descriptions give {'the same' if same else 'different'} facts"
     if i.caption.startswith("Smallest noticeable"):
         f = {num(r[1]) / num(r[0]) for r in i.rows}
         assert max(f) - min(f) < 1e-9
@@ -466,8 +479,10 @@ def psychology(i):
         rest = i.line()[0][1]
         top_ = max(q[1] for q in i.line())
         return f"An impulse with a peak of about +{top_} mV" if rest + int(m[1]) >= -int(m[0]) else "No impulse, because threshold is not reached"
-    if m := i.find(r"point (\w)\?"):
-        return {"A": "The neuron is at rest", "B": "Sodium ions are rushing into", "C": "Potassium ions are flowing out"}.get(m[0])
+    if m := i.find(r"what point (\w) shows"):
+        x, y = next((q["x"], q["y"]) for q in i.fig["points"] if q["label"] == m[0])
+        rest = i.line()[0][1]
+        return "Depolarization" if height(i.line(), x + 0.05) > height(i.line(), x - 0.05) + 5 else "The refractory period" if y < rest else "The resting potential"
     if "do the rates for" in p:
         a, b = map(num, i.by[re.search(r"Disorder \w", p)[0]])
         return "Genes play a large part in it, because identical twins share it far" if a - b >= 20 else "Genes play a small part in it, because both kinds" if a - b <= 6 else None
