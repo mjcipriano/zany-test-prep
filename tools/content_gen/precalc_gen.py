@@ -205,13 +205,13 @@ def rf_asymptote(rng, d):
     f = f"((x {sg(-a)})(x {sg(b)})) / ((x {sg(-a)})(x {sg(-c)}))"
     if d == "medium":
         return spread(rng, f"The graph of f(x) = {f} has a hole. What is the x-coordinate of the hole?", a,
-                   [(c, "There only the denominator is zero: a vertical asymptote."), (-b, "That is a zero of the function."), (-a, f"The common factor is 0 when x {sg(-a)} = 0, which gives x = {m(a)}."), (b, "The hole comes from the factor that is on top and on the bottom."), (-c, "The hole comes from the factor that is on top and on the bottom.")],
+                   [(c, "There only the denominator is zero: a vertical asymptote."), (-b, "That is a zero of the function."), (-a, f"The common factor is 0 when x {sg(-a)} = 0, which gives x = {m(a)}."), (b, "The hole comes from the factor that is on top and on the bottom."), (-c, "The hole comes from the factor that is on top and on the bottom."), (0, "At x = 0 f has a value: neither factor of the denominator is 0 there.")],
                    sub="asymptotes_holes", tags=["rational", "hole"],
                    why=f"The factor (x {sg(-a)}) appears on top and bottom with the same multiplicity, so the graph has a hole at x = {m(a)}.")
     val = F(a + b, a - c)
     return spread(rng, f"The graph of f(x) = {f} has a hole. What is the y-coordinate of the hole?", val,
                [(0, f"The hole is not a zero. Cancel the common factor and put x = {m(a)} into what is left."), (a, "That is the hole's x-coordinate."),
-                (F(a - c, a + b) if a + b else 1, "Keep the numerator's factor on top.")],
+                (F(a - c, a + b) if a + b else 1, "Keep the numerator's factor on top."), (F(b, -c), "That is f(0)."), (1, "That is the horizontal asymptote, y = 1."), (-val, f"At x = {m(a)} the numerator is {m(a + b)} and the denominator is {m(a - c)}.")],
                sub="asymptotes_holes", tags=["rational", "hole"],
                why=f"After canceling, f(x) = (x {sg(b)})/(x {sg(-c)}); at x = {m(a)} that is {m(val)}.")
 
@@ -433,7 +433,7 @@ def fc_exp_log(rng, d):
     if d == "easy":
         n = rng.randint(1, 4)
         return spread(rng, f"If f(x) = {b}ˣ, what is f⁻¹({b ** n})?", n,
-                   [(b ** n, "f⁻¹ returns the exponent, not the power."), (b, "That is the base."), (n + 1, f"{b}{sup(n + 1)} = {b ** (n + 1)}. Count the factors of the base."), (b ** (n - 1) if n > 1 else 0, f"That is {b ** n} ÷ {b}. f⁻¹ asks for an exponent." if n > 1 else f"{b}{sup(0)} = 1, not {b}.")],
+                   [(b ** n, "f⁻¹ returns the exponent, not the power."), (b, "That is the base."), (n + 1, f"{b}{sup(n + 1)} = {b ** (n + 1)}. Count the factors of the base."), (b ** (n - 1) if n > 1 else 0, f"That is {b ** n} ÷ {b}. f⁻¹ asks for an exponent." if n > 1 else f"{b}{sup(0)} = 1, not {b}."), (b * n, f"{b}·{n} is {b * n}. The {b} is raised to a power, not multiplied."), (F(1, b ** n), "f⁻¹ is the inverse function, not the reciprocal."), (n + 2, f"{b}{sup(n + 2)} = {b ** (n + 2):,}. Count the factors of the base.")],
                    sub="exponential_log_inverses", tags=["inverse", "logarithm"],
                    why=f"f⁻¹(x) = {lg}(x), and {b}{sup(n)} = {b ** n}, so the value is {n}.")
     if d == "medium":
@@ -627,7 +627,7 @@ def tf_radians(rng, d):
     base = rng.choice([F(1, 6), F(1, 4), F(1, 3), F(2, 3), F(3, 4), F(5, 6), F(7, 6), F(5, 4), F(4, 3), F(5, 3), F(7, 4), F(11, 6)])
     ang = base + 2 * k
     return text(rng, f"Which angle in the interval [0, 2π) is coterminal with {pi(ang)}?", pi(base),
-                [(pi((base + 1) % 2), "This angle is half a turn away. Coterminal angles differ by full turns, multiples of 2π."), (pi(2 - base), f"That is coterminal with {pi(-ang)}, the opposite of the angle."),
+                [(pi((base + 1) % 2), "This angle is half a turn away. Coterminal angles differ by full turns, multiples of 2π."), (pi(2 - base), f"That is the opposite of {pi(ang)}." if 2 - base == -ang else f"That is coterminal with {pi(-ang)}, the opposite of {pi(ang)}."),
                  (pi((1 - base) % 2), "This angle has the same sine, but its terminal ray is on the other side of the vertical axis."), (pi(base / 2), "Do not halve the angle.")],
                 sub="radians", tags=["trig", "coterminal"], why=f"{pi(ang)} {'−' if k > 0 else '+'} {pi(2 * abs(k))} = {pi(base)}.")
 

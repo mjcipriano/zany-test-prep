@@ -89,8 +89,9 @@ def pm_end_behavior(rng, d):
     re, im, k = nz(rng, -5, 5), rng.randint(1, 6), rng.randint(1, 3)
     reals = rng.sample(range(-6, 7), k)
     deg = 2 + k
-    return spread(rng, f"A polynomial with real coefficients has zeros {m(re)} + {coef(im, 'i')} and "
-                    f"{', '.join(m(r) for r in reals)}. What is the least possible degree of the polynomial?", deg,
+    names = [f"{m(re)} + {coef(im, 'i')}"] + [m(r) for r in reals]
+    return spread(rng, f"A polynomial with real coefficients has the zeros {', '.join(names[:-1])} and {names[-1]}. "
+                    f"What is the least possible degree of the polynomial?", deg,
                [(deg - 1, "Non-real zeros of a real polynomial come in conjugate pairs."), (deg + 1, "Only the non-real zero brings a partner."),
                 (2 * (k + 1), "Real zeros do not need partners."), (k, "That counts only the real zeros."), (2, "That counts only the non-real zero and its conjugate."), (deg + 2, "No zero is forced beyond the ones named and the conjugate.")],
                sub="complex_zeros", tags=["polynomials", "zeros", "complex"], fmt=lambda v: str(int(v)),
@@ -233,7 +234,7 @@ def ts_tangent(rng, d):
     arg = f"{b}x" if F(b).denominator == 1 else f"x/{F(b).denominator}"
     if d == "easy":
         return text(rng, f"What is the period of f(x) = tan({arg})?", pi(1 / F(b)),
-                    [(pi(2 / F(b)), "Tangent repeats every π, not every 2π."), (pi(F(b)), "Divide π by the coefficient of x."),
+                    [(pi(2 / F(b)), "Tangent repeats every π, not every 2π."), (pi(F(b)), "Divide π by the coefficient of x. Do not multiply." if F(b) > 1 else f"Dividing by {m(F(b))} is multiplying by {m(1 / F(b))}."), (pi(F(1, 2) / F(b)), "That is half a period: the distance from a zero to the next asymptote."),
                      (pi(1) if F(b) != 1 else pi(2), "The coefficient of x changes the period.")],
                     sub="tangent_function", tags=["trig", "tangent"],
                     why=f"tan x has period π, so tan({arg}) has period π ÷ {m(F(b))} = {pi(1 / F(b))}.")
@@ -241,7 +242,7 @@ def ts_tangent(rng, d):
         return text(rng, f"What is the smallest positive value of x at which the graph of f(x) = tan({arg}) has a "
                          f"vertical asymptote?", f"x = {pi(F(1, 2) / F(b))}",
                     [(f"x = {pi(1 / F(b))}", "That is a zero of the function, where the graph crosses the x-axis."),
-                     (f"x = {pi(F(1, 2) * F(b))}", "Divide π/2 by the coefficient of x."),
+                     (f"x = {pi(F(1, 2) * F(b))}", "Divide π/2 by the coefficient of x." + (" Do not multiply." if F(b) > 1 else "")), (f"x = {pi(F(3, 2) / F(b))}", "There is an asymptote there too, but not the first one."),
                      (f"x = {pi(F(1, 2))}" if F(b) != 1 else "x = π", "The coefficient of x shifts the asymptotes.")],
                     sub="tangent_function", tags=["trig", "tangent", "asymptotes"],
                     why=f"tan u is undefined when u = π/2. Setting {arg} = π/2 gives x = {pi(F(1, 2) / F(b))}.")

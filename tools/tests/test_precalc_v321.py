@@ -745,7 +745,7 @@ def _(q, d):
 @judge("pm_end_behavior")
 def _(q, d):
     if "least possible degree" in q.p:
-        reals = re.search(r"i and (.+?)\. What", q.p).group(1).split(", ")
+        reals = re.split(r", | and ", re.search(r"i(?:, | and )(.+?)\. What", q.p).group(1))
         return same(2 + len(set(reals)))
     f = q.f()
     if d == "easy":
