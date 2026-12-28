@@ -1400,9 +1400,9 @@ PERIOD_8_AND_9 = [
 
     # ---------------------------------------------------------------- 9.4 a changing economy
     {"id": "factories-and-unions", "difficulty": "medium",
-     "source": table("Two measures of work in the United States. Source: Bureau of Labor Statistics.",
+     "source": table("Factory jobs as a share of all jobs outside farming, and union members as a share of all employees, United States. Source: Bureau of Labor Statistics.",
                      ["", "Earlier", "Later"],
-                     [["Jobs in factories, share", "22% (1979)", "9% (2019)"], ["Workers in unions", "20.1% (1983)", "11.9% (2010)"]]),
+                     [["Factory jobs", "22% (1979)", "9% (2019)"], ["Union members", "20% (1983)", "12% (2010)"]]),
      "questions": [
          (P9, CAUSE, "Which two developments did most to cause the change in the first row?",
           "Machines that did more of the work, and cheaper goods from abroad",
