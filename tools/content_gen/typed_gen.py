@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction as F
+from math import gcd
 
 from . import figures, gaps_gen as g, math_act as a, math_extra as x, math_gen as m, util
 from .util import fits_field as fits
@@ -105,7 +106,7 @@ _TIDY = (
 )
 _PI = re.compile(r"What is ([^?]*?),? in terms of π\?$")
 
-_GENERIC = re.compile(r"arithmetic slip|can be negative|work through each step again|work the last step again|option|choice|recheck", re.I)
+_GENERIC = re.compile(r"arithmetic slip|compare your steps|can be negative|work through each step again|work the last step again|option|choice|recheck", re.I)
 
 
 def number_in(text):
@@ -145,11 +146,15 @@ def answer(prompt, value, why, wrong=(), *, sub, tags=(), est=85, stim=None, als
     accepted = [t for v in right for t in forms(v) if fits(t)]
     if written:
         accepted = [written, *(t for t in accepted if t != written)]
+    years = {str(r[0]) for r in (((stim or {}).get("table") or {}).get("rows") or []) if re.fullmatch(r"(19|20)\d\d", str(r[0]))}
+    prompt, why = util.grouped(prompt, years), util.grouped(why, years)
+    if F(value).denominator > 1 and not any(re.search(rf"(?<![\d./]){re.escape(t)}(?![\d/]|\.\d)", why.replace("−", "-")) for t in accepted):
+        why = f"{why} In the answer field, type {accepted[0]}."                                # the explanation ends in another form
     notes = {}
     for v, note in wrong:
         v = F(v)
         if v not in right and v not in notes and note and not _GENERIC.search(note):
-            notes[v] = util.a_an(note)
+            notes[v] = util.a_an(util.grouped(note, years))
     body = util.spr(util.a_an(prompt), int(value) if F(value).denominator == 1 else float(value), subskill=sub,
                     explanation=util.a_an(why), accepted=accepted, est=est, stimulus=stim,
                     tags=[*(t for t in tags if t != "grid-in"), "grid-in", *(["several-answers"] if also else [])],
@@ -317,7 +322,7 @@ def ty_power_rule(rng, d):
     word = {2: "√(x^{0})", 3: "the cube root of x^{0}", 4: "the fourth root of x^{0}", 5: "the fifth root of x^{0}"}[root].format(inside)
     if rng.random() < 0.5:
         prompt = f"For all positive values of x, {word} is equal to x^n, where n is a constant. What is the value of n?"
-        val, how = F(inside, root), f"A root of index {root} divides the exponent by {root}: n = {inside}/{root}."
+        val, how = F(inside, root), f"A root of index {root} divides the exponent by {root}: n = {inside}/{root}{'' if gcd(inside, root) == 1 else f' = {sh(F(inside, root))}'}."
         wrong = [(F(root, inside), "The exponent inside is the numerator."), (inside - root, f"Divide the exponent by {root}; do not subtract."), (inside * root, f"The root divides the exponent by {root}; it does not multiply it.")]
     else:
         prompt = f"For all positive values of x, the product of x^{q} and {word} is equal to x^n, where n is a constant. What is the value of n?"
@@ -678,7 +683,7 @@ def ty_mean_table(rng, d):
     both = F(n1 * m1 + n2 * m2, n1 + n2)
     need(n1 != n2 and abs(m1 - m2) > 2 and len(decimal(both) or "123456") <= 4)
     who, second = rng.choice((("students in the morning class", "students in the afternoon class"), ("players on one team", "players on the other team"),
-                              ("students in the first group", "students in the second group"), ("contestants in the morning round", "contestants in the afternoon round")))
+                              ("students in the first group", "students in the second group"), ("contestants on Saturday", "contestants on Sunday")))
     everyone = who.split()[0]
     if rng.random() < 0.5:
         prompt = f"The mean score of the {n1} {who} is {m1}. The mean score of the {n2} {second} is {m2}. What is the mean score of all {n1 + n2} {everyone}?"
@@ -877,6 +882,7 @@ _YINT = swap((r"What is the y-intercept of the graph of (.+) in the xy-plane\?",
 _PRICE = swap((r"What is the price per (\w+)\?", r"What is the price, in dollars, per \1?"))
 _RESID = swap((r"How much greater or less is the actual y-value than the value predicted by the line at x = (\S+)\?",
                r"What is the actual y-value minus the y-value that the line predicts at x = \1?"))
+_BALL = swap((r"If a sphere has a surface area of (\S+)π, what is its volume, in terms of π\?", r"A certain sphere has a surface area of \1π. What is its volume, in terms of π?"))
 _ONE = lambda word: (lambda prompt, key: not re.search(rf"\b1 ({word})s\b", prompt))    # noqa: E731  "1 cups"
 _WHOLE = lambda prompt, key: key.denominator == 1    # noqa: E731
 _COUNTED = lambda prompt, key: not re.search(r"population of \d+ (users|views|subscribers)", prompt)    # noqa: E731
@@ -986,7 +992,7 @@ FAMILIES = {
     "area_volume": {
         "easy": [T(m.av_perimeter), T(m.av_volume), T(m.av_composite), T(m.av_composite_shapes), T(m.av_solids)],
         "medium": [T(m.av_perimeter), T(m.av_volume), T(m.av_composite), T(m.av_composite_shapes), T(m.av_solids)],
-        "hard": [T(m.av_rect_tri), T(m.av_perimeter), T(m.av_volume), T(m.av_composite_shapes), T(m.av_solids)],
+        "hard": [T(m.av_rect_tri), T(m.av_perimeter), T(m.av_volume), T(m.av_composite_shapes), T(m.av_solids, _BALL)],
     },
     "circles": {
         "easy": [T(m.ci_basic), T(m.ci_reverse), T(m.ci_arc_sector), T(m.ci_tangent)],
