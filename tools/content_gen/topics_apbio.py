@@ -8,7 +8,10 @@ right answer rests on is worked out again from the printed data in tools/tests/t
 from __future__ import annotations
 
 from . import figures as F
+from .ap_core import Degenerate, dec
+from .ap_data import ask, both_ways
 from .history_sets import figure, table
+from .util import count
 
 CHEM, CELLS, MEMB, ENZ, ENERGY, SIGNAL, CYCLE = ("bio_chemistry", "bio_cells", "bio_membranes", "bio_enzymes", "bio_energetics",
                                                  "bio_signaling", "bio_cell_cycle")
@@ -1301,4 +1304,517 @@ ECOLOGY = [
      ]},
 ]
 
+
+# ------------------------------------------------------------------- computed families
+
+def _ask(rng, prompt, right, wrong, why, stim=None, **kw):
+    return ask(rng, prompt, right, [(o, n.strip()) for o, n in wrong], why, stim, tags=["biology"], **kw)
+
+
+ATP = 30          # kJ for each mole of ATP, as the questions say; the real value is close to it
+
+
+def paying_with_atp(rng, d):
+    """3.3: energy coupled by ATP."""
+    if d == "easy":
+        gives = [rng.choice(range(36, 66, 3)), rng.choice(range(9, 25, 3))]
+        needs = rng.sample(range(8, 60, 4), 2)
+        rows = [("releases", gives[0]), ("releases", gives[1]), ("needs", needs[0]), ("needs", needs[1])]
+        rng.shuffle(rows)
+        k = rows.index(("releases", gives[0]))
+        note = lambda r: (f"It releases only {r[1]} kJ, less than the {ATP} kJ that ATP takes." if r[0] == "releases" else f"It needs {r[1]} kJ itself, so it has none to give.")
+        return _ask(rng, f"In a cell, making one mole of ATP takes about {ATP} kJ. The table shows four reactions. Which one could supply the energy to make ATP?", f"Reaction {k + 1}",
+                    [(f"Reaction {i + 1}", note(r)) for i, r in enumerate(rows) if i != k],
+                    f"Reaction {k + 1} releases {gives[0]} kJ, which is more than {ATP} kJ. The rest is given off as heat.",
+                    table("Energy for each mole (kJ)", ["Reaction", "Releases or needs", "Amount"], [[i + 1, *r] for i, r in enumerate(rows)]))
+    if d == "medium":
+        need = rng.choice([v for v in range(35, 200, 5) if v % ATP])
+        what = rng.choice(["join two small molecules", "pump ions out against their gradient", "add an amino acid to a growing chain", "move a vesicle along a fiber"])
+        n = need // ATP + 1
+        low = max(1, n - rng.randrange(4))
+        give = lambda k: f"{k} mole{'s' * (k != 1)}"
+        return _ask(rng, f"Splitting one mole of ATP releases about {ATP} kJ in a cell. The cell needs {need} kJ to {what}. How many moles of ATP must it split, at the least?", give(n),
+                    [(give(k), f"{k} × {ATP} = {k * ATP} kJ, " + (f"which is less than {need} kJ." if k < n else f"more than is needed: {n} moles already give {n * ATP} kJ.")) for k in range(low, low + 4) if k != n],
+                    f"{n - 1} × {ATP} = {(n - 1) * ATP} kJ is too little, and {n} × {ATP} = {n * ATP} kJ is enough for {need} kJ.", rank=False)
+    rows, heat = [], []
+    for _ in range(4):
+        e = rng.choice(range(300, 1300, 100))
+        a = rng.choice([x for x in range(2, 40) if 0.2 <= x * ATP / e <= 0.6])
+        rows.append((e, a))
+        heat.append(1 - a * ATP / e)
+    top = max(range(4), key=lambda i: heat[i])
+    most = max(range(4), key=lambda i: rows[i][0] - rows[i][1] * ATP)
+    if sorted(heat)[-1] - sorted(heat)[-2] < 0.05 or most == top or len({r[0] for r in rows}) < 4:
+        raise Degenerate
+    pct = lambda i: f"{dec(100 * heat[i], 0)}%"
+    said = lambda i: f"{rows[i][1]} × {ATP} = {rows[i][1] * ATP} J of its {rows[i][0]:,} J went into ATP, so about {pct(i)} became heat"
+    return _ask(rng, f"Four samples of cells were given the same fuel. The table shows the energy released and the ATP made. One millimole of ATP holds about {ATP} J that the cell can use. Which sample turned the largest share of its energy into heat?",
+                f"Sample {top + 1}", [(f"Sample {i + 1}", said(i) + ("." if i != most else ". It gave off the most heat, but not the largest share.")) for i in range(4) if i != top],
+                f"In Sample {top + 1}, {said(top)}. The share is smaller in every other sample.",
+                table("Energy from fuel", ["Sample", "Released (J)", "ATP (mmol)"], [[i + 1, f"{e:,}", a] for i, (e, a) in enumerate(rows)]))
+
+
+STATES = {  # chromosomes as a multiple of n, chromatids in each, where they are
+    "metaphase of mitosis": (2, 2, "in single file"), "metaphase I of meiosis": (2, 2, "in pairs"), "metaphase II of meiosis": (1, 2, "in single file"),
+    "the end of meiosis": (1, 1, "spread out"), "G1, before any DNA is copied": (2, 1, "spread out")}
+FAULTS = {"One homologous pair did not separate in the first division": lambda n: [n + 1, n + 1, n - 1, n - 1],
+          "Two sister chromatids did not separate in the second division": lambda n: [n, n, n + 1, n - 1],
+          "No homologous pair separated in the first division": lambda n: [2 * n, 2 * n, 0, 0],
+          "Every chromosome separated in both of the divisions": lambda n: [n] * 4}
+
+
+def cells_in_meiosis(rng, d):
+    """5.1: chromosome numbers, stages and errors of meiosis."""
+    n = rng.choice([4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 21, 24])
+    if d == "easy":
+        kind, animal = rng.choice(["egg", "body", "zygote"]), rng.choice(["an insect", "a fish", "a lizard", "a small mammal", "a worm"])
+        ask_ = {"egg": (f"The body cells of {animal} have {2 * n} chromosomes. How many are in one of its egg cells?", n), "body": (f"The sperm cells of {animal} have {n} chromosomes. How many are in one of its skin cells?", 2 * n),
+                "zygote": (f"In {animal}, body cells have {2 * n} chromosomes. An egg cell is fertilized by a sperm cell. How many chromosomes does the fertilized egg have?", 2 * n)}[kind]
+        means = {n: "That is the number in one gamete, which has one chromosome of each pair.", 2 * n: "That is the number in a body cell. Meiosis halves it.", 4 * n: "That would take two body cells. Gametes have half the number of a body cell.",
+                 n / 2: "Meiosis halves the number of chromosomes once, not twice.", 3 * n: "That would be a body cell and a gamete together."}
+        return _ask(rng, ask_[0], ask_[1], [(dec(v), t) for v, t in means.items() if v != ask_[1] and v == int(v)],
+                    {"egg": f"Meiosis leaves one chromosome of each pair in a gamete: {2 * n} ÷ 2 = {n}.", "body": f"A body cell has one set from each parent: {n} + {n} = {2 * n}.",
+                     "zygote": f"Egg and sperm have {n} each, so together they restore {2 * n}."}[kind], None, qtype="multiple_choice")
+    if d == "medium":
+        four = rng.sample(sorted(STATES), 4)
+        at = lambda s: f"{'at' if s.startswith('the') else 'in'} {s}"
+        want = rng.choice([s for s in four if not s.startswith("G1")])
+        k = four.index(want)
+        rows = [[i + 1, STATES[s][0] * n, STATES[s][1], STATES[s][2]] for i, s in enumerate(four)]
+        why = {"metaphase of mitosis": f"All {2 * n} chromosomes are there, each copied, and each lines up on its own.", "metaphase I of meiosis": f"All {2 * n} chromosomes are there, each copied, and homologous ones lie side by side in pairs.",
+               "metaphase II of meiosis": f"The first division has halved the number to {n}, and each chromosome still has two chromatids.", "the end of meiosis": f"The cell has {n} chromosomes, half of {2 * n}, and each is a single chromatid."}[want]
+        return _ask(rng, f"A species has {2 * n} chromosomes in its body cells. The table describes four of its cells. Which cell is {at(want)}?", f"Cell {k + 1}",
+                    [(f"Cell {i + 1}", f"With {r[1]} chromosomes of {r[2]} chromatid{'s' * (r[2] > 1)}, {r[3]}, this cell is {at(four[i])}.") for i, r in enumerate(rows) if i != k], why,
+                    table("Four cells", ["Cell", "Chromosomes", "Chromatids in each", "Arrangement"], rows))
+    fault = rng.choice([f for f in FAULTS if not f.startswith("Every")])
+    if n > 12:
+        raise Degenerate
+    show = lambda v: ", ".join(map(str, sorted(v, reverse=True)))
+    if rng.random() < 0.5:
+        return _ask(rng, f"In an animal with {2 * n} chromosomes in its body cells, one cell went through meiosis. The four cells that resulted have {show(FAULTS[fault](n))} chromosomes. What happened?", fault,
+                    [(f, f"That would give {show(FAULTS[f](n))}.") for f in FAULTS if f != fault],
+                    f"Normal cells would have {n} each. " + {"One": f"Here two have one too many and two have one too few. A whole pair went to one side in the first division, and both of the cells made then were wrong.",
+                                                            "Two": f"Here two are normal, one has one too many and one has one too few. The error came in the second division and affected only one of the two cells that were dividing.",
+                                                            "No ": f"Here two have all {2 * n} and two have none. All of the pairs went to the same side in the first division."}[fault[:3]], None, qtype="multiple_choice")
+    return _ask(rng, f"In an animal with {2 * n} chromosomes in its body cells, one cell goes through meiosis. {fault}, and everything else is normal. How many chromosomes do the four resulting cells have?".replace(" did not separate", " do not separate").replace(" pair separated", " pair separates").replace("One homologous pair do not", "One homologous pair does not"),
+                show(FAULTS[fault](n)), [(show(FAULTS[f](n)), {"One": "That happens when a whole pair stays together in the first division.", "Two": "That happens when two sister chromatids stay together in the second division.",
+                                                              "No ": "That happens when all of the pairs stay together in the first division.", "Eve": "That is the result of normal meiosis."}[f[:3]]) for f in FAULTS if f != fault],
+                f"Normal cells have {n}. " + {"One": f"After the first division one cell has {n + 1} and the other {n - 1}, and the second division passes that on to both of its products.",
+                                            "Two": f"The first division is normal. In the second, one cell gives {n + 1} and {n - 1}, and the other gives {n} and {n}.",
+                                            "No ": f"After the first division one cell has all {2 * n} and the other none, and the second division keeps those numbers."}[fault[:3]], None, rank=False, qtype="multiple_choice")
+
+
+def two_genotypes(rng, d):
+    """5.5: the phenotypes of two genotypes over a range of temperatures."""
+    what, unit, lo, hi, step = rng.choice([("Height of a grass", "Height (cm)", 0, 60, 10), ("Wing length of a fly", "Length (0.1 mm)", 0, 30, 5), ("Leaf length of a clover", "Length (mm)", 0, 30, 5),
+                                           ("Eggs of a beetle", "Eggs each day", 0, 60, 10), ("Mass of a tadpole", "Mass (mg)", 0, 300, 50)])
+    xs = [10, 15, 20, 25, 30]
+    a0, sa = rng.randint(1, 3), rng.choice([0, 1])            # in half steps of the axis
+    b0, sb = rng.randint(7, 10), rng.choice([-2, -1])
+    A, B = [a0 + sa * i + (0 if sa else 2) for i in range(5)], [b0 + sb * i for i in range(5)]
+    if min(B) < 1 or max(A + B) > 11:
+        raise Degenerate
+    if rng.random() < 0.5:
+        A, B = A[::-1], B[::-1]
+    names = ["Genotype 1", "Genotype 2"]
+    lines = [A, B] if rng.random() < 0.5 else [B, A]
+    half = step / 2
+    stim = figure(F.line_graph(f"{what}, two genotypes", "Temperature (°C)", unit, (10, 30, 5), (lo, hi, step), [(m, [(x, v * half) for x, v in zip(xs, ln)]) for m, ln in zip(names, lines)]))
+    P, Q = lines
+    same = [i for i in range(5) if P[i] == Q[i]]
+    diff = lambda i: (P[i] > Q[i]) - (P[i] < Q[i])
+    trait = {"Height": "tall", "Wing": "long", "Leaf": "long", "Eggs": "productive", "Mass": "heavy"}[what.split()[0]]
+    more = {"tall": "taller", "long": "longer", "productive": "more productive", "heavy": "heavier"}[trait]
+    if d == "easy":
+        if len(same) != 1:
+            raise Degenerate
+        k = same[0]
+        far = lambda i: f"At {xs[i]}°C the values are {dec(P[i] * half, 1)} and {dec(Q[i] * half, 1)}."
+        return _ask(rng, "At which temperature do the two genotypes have the same phenotype?", f"{xs[k]}°C", [(f"{x}°C", far(i)) for i, x in enumerate(xs) if i != k],
+                    f"The lines meet at {xs[k]}°C, where both stand at {dec(P[k] * half, 1)}. Plants or animals that look alike can still have different genotypes.".replace("Plants or animals", "Living things"), stim, rank=False)
+    if d == "medium":
+        flat, steep = (0, 1) if max(P) - min(P) < max(Q) - min(Q) else (1, 0)
+        run = lambda v: f"run from {dec(max(v) * half, 1)} to {dec(min(v) * half, 1)}" if max(v) > min(v) else f"stay at {dec(v[0] * half, 1)}"
+        right, wrong = both_ways([names[0], names[1]], ["its values vary more with temperature", "its values reach a higher level"], names[steep], "its values vary more with temperature",
+                                 lambda v, r: ("" if v == names[steep] else f"The values of {names[flat]} {run(lines[flat])}, a smaller change. ") + ("" if "vary" in r else "Plasticity is about how much a phenotype changes, not how high it is."))
+        return _ask(rng, "Which genotype shows more phenotypic plasticity, and how can you tell?", right, wrong,
+                    f"The values of {names[steep]} {run(lines[steep])}. Those of {names[flat]} {run(lines[flat])}. A genotype is plastic when it gives different phenotypes in different surroundings.", stim)
+    i, j = rng.sample([k for k in range(5) if diff(k)], 2)
+    win = names[0] if diff(i) > 0 else names[1]
+    then = names[0] if diff(j) > 0 else names[1]
+    holds = win == then
+    right, wrong = both_ways([f"The advice also holds at {xs[j]}°C", f"The advice does not hold at {xs[j]}°C"], [f"{names[0]} is {more} there", f"{names[1]} is {more} there"],
+                             f"The advice {'also holds' if holds else 'does not hold'} at {xs[j]}°C", f"{then} is {more} there",
+                             lambda v, r: ("" if r.startswith(then) else f"At {xs[j]}°C the values are {dec(P[j] * half, 1)} for Genotype 1 and {dec(Q[j] * half, 1)} for Genotype 2. ")
+                             + ("" if ("also" in v) == holds else f"The trial at {xs[i]}°C favored {win}."))
+    return _ask(rng, f"A breeder tries both genotypes at {xs[i]}°C only, finds one of them {more}, and advises everyone to use it. What do the lines show about growing them at {xs[j]}°C?", right, wrong,
+                (f"{win} is {more} at both temperatures. The two lines do not change places between them." if holds else f"At {xs[i]}°C {win} is {more}, and at {xs[j]}°C {then} is. The effect of a genotype depends on the environment, so a trial in one place may not hold in another."), stim)
+
+
+FINDS = ["a piece of charcoal", "a shell", "a bone", "a seed", "a scrap of wood", "a strip of leather"]
+
+
+def years(v):
+    return f"{v / 1e6:g} million years" if v >= 1e6 else f"{v:,.0f} years"
+
+
+def clocks_in_rock(rng, d):
+    """7.6: ages from the decay of isotopes."""
+    left = {1: "1/2", 2: "1/4", 3: "1/8", 4: "1/16", 5: "1/32"}
+    if d == "easy":
+        half, k, thing = 5730, rng.choice([1, 2, 3, 4]), rng.choice(FINDS)
+        return _ask(rng, f"Carbon-14 has a half-life of about 5,730 years. How much of its carbon-14 is left in {thing} that is {years(half * k)} old?", left[k],
+                    [(left[j], f"That is left after {years(half * j)}, or {count(j, 'half-lives')}.".replace("1 half-live.", "one half-life.").replace("1 half-lives.", "one half-life.")) for j in left if j != k],
+                    f"{years(half * k)} is {k} half-li{'fe' if k == 1 else 'ves'}. Each one halves what is left: {left[k]}.", None, rank=False, qtype="multiple_choice")
+    if d == "medium":
+        half, k, thing = 5730, rng.choice([2, 3, 4]), rng.choice(FINDS)
+        asked = f"Carbon-14 has a half-life of about 5,730 years. Tests show that {thing} holds {left[k]} of the carbon-14 that it once had. How old is it?"
+        if rng.random() < 0.5:
+            half = rng.choice([20, 40, 50, 80, 700]) * 10 ** 6
+            asked = f"An isotope that is found in volcanic ash has a half-life of {years(half)}. One layer of ash holds {left[k]} of the amount that it had when it was laid down. How old is the layer?"
+        opts = [(half * j, f"After {years(half * j)}, {left[j]} would be left.") for j in (1, 2, 3, 4, 5) if j != k] + [(half * 2 ** k, f"That multiplies the half-life by {2 ** k}. The amount is halved once in each half-life, and it was halved {k} time{'s' * (k > 1)}.")]
+        rng.shuffle(opts)
+        return _ask(rng, asked, years(half * k), [(years(v), t) for v, t in dict(opts).items()],
+                    f"{left[k]} is left after {k} half-li{'fe' if k == 1 else 'ves'}: {k} × {years(half)} = {years(half * k)}.", None, rank=False, qtype="multiple_choice")
+    half = rng.choice([20, 40, 50, 80]) * 10 ** 6
+    lo = rng.choice([1, 2, 3])
+    pct = lambda k: f"{100 / 2 ** k:g}"
+    span = lambda a, b: f"{years(half * a).split()[0]} to {years(half * b)}"
+    stim = table("Isotope left in the ash (%)", ["Layer", "Left (%)"], [["Upper ash", pct(lo)], ["Rock with the fossil", "not tested"], ["Lower ash", pct(lo + 1)]])
+    return _ask(rng, f"A fossil lies in rock between two layers of volcanic ash. Each layer was tested for an isotope whose half-life is {years(half)}. How old is the fossil?", span(lo, lo + 1),
+                [(span(j, j + 1), f"The ash would then hold {pct(j)}% and {pct(j + 1)}% of the isotope.") for j in (0, 1, 2, 3, 4) if j != lo and j] + [(span(0.5 * lo, lo), "The upper ash is older than that, and the fossil lies below it.")],
+                f"{pct(lo)}% is left after {lo} half-li{'fe' if lo == 1 else 'ves'}, or {years(half * lo)}, and {pct(lo + 1)}% after {lo + 1}, or {years(half * (lo + 1))}. The fossil is older than the ash above it and younger than the ash below.", stim, rank=False)
+
+
+def lined_up_genes(rng, d):
+    """7.6 and 7.9: how alike the sequences of species are."""
+    size = 12
+    base = [rng.choice("ACGT") for _ in range(size)]
+
+    def change(seq, spots):
+        s = list(seq)
+        for p in spots:
+            s[p] = rng.choice([b for b in "ACGT" if b != s[p]])
+        return s
+    spots = rng.sample(range(size), size)
+    left, right_ = change(base, spots[:2]), change(base, spots[2:4])
+    four = [left, change(left, spots[4:5]), right_, change(right_, spots[5:6 + rng.randrange(2)])]
+    names = rng.sample("JKLMNPQRSTVW", 5)
+    pairs = [{0, 1}, {2, 3}]
+    order = rng.sample(range(4), 4)
+    gap = lambda i, j: sum(x != y for x, y in zip(four[i], four[j]))
+    group = lambda s: " ".join("".join(s[i:i + 4]) for i in range(0, size, 4))
+    stim = table("The same stretch of one gene in four species", ["Species", "Bases"], [[names[i], group(four[i])] for i in order])
+    if d == "easy":
+        i, j = rng.sample(range(4), 2)
+        g = gap(i, j)
+        low = max(0, g - rng.randrange(4))
+        return _ask(rng, f"In how many places do the sequences of Species {names[i]} and Species {names[j]} differ?", g,
+                    [(v, f"Compare the {size} places one by one: {g} of them do not match.") for v in range(low, low + 4) if v != g],
+                    f"Lined up, the two sequences differ in {count(g, 'places')} out of {size}. The fewer the differences, the more recent the last common ancestor is likely to be.", stim, rank=False)
+    if d == "medium":
+        i = rng.randrange(4)
+        near = next(iter(next(p for p in pairs if i in p) - {i}))
+        if any(gap(i, j) <= gap(i, near) + 1 for j in range(4) if j not in (i, near)):
+            raise Degenerate
+        four.append(change(base, spots[7:11]))                  # a fifth species, related to all of them farther back
+        rest = [j for j in range(5) if j not in (i, near)]
+        if gap(i, 4) <= gap(i, near) + 1:
+            raise Degenerate
+        stim = table("The same stretch of one gene in five species", ["Species", "Bases"], [[names[j], group(four[j])] for j in rng.sample(range(5), 5)])
+        wrong = [(f"Species {names[j]}", f"Its sequence differs from that of Species {names[i]} in {gap(i, j)} places, and that of Species {names[near]} in only {gap(i, near)}.") for j in rest]
+        return _ask(rng, f"Which species is most likely the closest relative of Species {names[i]}?", f"Species {names[near]}", wrong,
+                    "Differences from Species " + names[i] + ": " + ", ".join(f"{names[j]} {gap(i, j)}" for j in sorted([near, *rest], key=lambda j: names[j])) + ". The fewest differences point to the most recent common ancestor.", stim)
+    if any(gap(i, j) <= max(gap(0, 1), gap(2, 3)) + 1 for i in (0, 1) for j in (2, 3)):
+        raise Degenerate
+    say = lambda p, q: " and ".join(sorted(names[x] for x in p)) + " are closest relatives, and so are " + " and ".join(sorted(names[x] for x in q))
+    wrong = []
+    for p, q in (({0, 2}, {1, 3}), ({0, 3}, {1, 2})):
+        i, j = sorted(p)
+        wrong.append((say(*sorted((p, q), key=lambda s: min(names[x] for x in s))), f"{names[i]} and {names[j]} differ in {gap(i, j)} places. Each of them has a much closer match in the table."))
+    wrong.append(("All four species are equally distant from one another", f"{names[0]} and {names[1]} differ in {gap(0, 1)} of {size} places, and {names[0]} and {names[2]} in {gap(0, 2)}."))
+    return _ask(rng, "Which grouping do the sequences support?", say(*sorted(pairs, key=lambda s: min(names[x] for x in s))), wrong,
+                f"{names[0]} and {names[1]} differ in {count(gap(0, 1), 'places')} and {names[2]} and {names[3]} in {gap(2, 3)}. Any other two differ in at least {min(gap(i, j) for i in (0, 1) for j in (2, 3))}.", stim)
+
+
+KEEPS = {"one": "Nothing: they belong to one species", "mate": "Mates are not accepted, a barrier before fertilization",
+         "die": "Embryos do not survive, a barrier after fertilization", "sterile": "Hybrids live but are sterile, a barrier after fertilization"}
+
+
+def what_keeps_them_apart(rng, d):
+    """7.10: reproductive isolation from the results of crosses."""
+    hi, lo = lambda: rng.randint(80, 95), lambda: rng.randint(1, 7)
+    rows = {"one": [hi(), hi(), hi()], "mate": [lo(), hi(), hi()], "die": [hi(), lo(), "–"], "sterile": [hi(), hi(), lo()]}
+    order = rng.sample(sorted(rows), 4)
+    animal = rng.choice(["frogs", "fruit flies", "crickets", "snails", "sticklebacks", "beetles"])
+    stim = table("Crosses in the laboratory (%)", ["Pair", "Mated", "Embryos alive", "Young fertile"], [[i + 1, *rows[k]] for i, k in enumerate(order)])
+    intro = f"Four pairs of populations of {animal} were crossed. For each pair, the table gives how often they mated, how many embryos lived, and how many of the young were fertile. "
+    at = lambda k: f"Pair {order.index(k) + 1}"
+    note = {"one": f"These two mate and leave fertile young, so nothing keeps them apart.", "mate": f"Only {rows['mate'][0]}% mated: these two are kept apart before fertilization.",
+            "die": f"They mate, but only {rows['die'][1]}% of the embryos lived: the barrier acts after fertilization.", "sterile": f"The young live, but only {rows['sterile'][2]}% are fertile: the barrier acts after fertilization."}
+    if d == "easy":
+        return _ask(rng, intro + "Under the biological species concept, which pair belongs to one species?", at("one"), [(at(k), note[k]) for k in order if k != "one"],
+                    f"{at('one')} mates readily, and {rows['one'][2]}% of the young are fertile. A species is a group whose members can interbreed and leave fertile young.", stim)
+    if d == "medium":
+        return _ask(rng, intro + "Which pair is kept apart by a prezygotic barrier?", at("mate"), [(at(k), note[k]) for k in order if k != "mate"],
+                    f"Prezygotic means before fertilization. {at('mate')} hardly mates at all, but the few embryos that are formed do well.", stim)
+    k = rng.choice(["die", "sterile", "die", "sterile", "mate", "one"])
+    return _ask(rng, intro + f"What keeps the two populations of {at(k)} from exchanging genes?", KEEPS[k], [(KEEPS[j], {"one": "Then they would mate readily and have fertile young.", "mate": f"They mated in {rows[k][0]}% of the trials.",
+                "die": f"Of their embryos, {rows[k][1]}% lived." if k != "die" else "", "sterile": "No young were raised to find out." if k == "die" else f"Of their young, {rows[k][2]}% were fertile."}[j] if j != "mate" or k != "mate" else "") for j in KEEPS if j != k],
+                {"one": "They mate, the embryos live and the young are fertile. Genes can pass between them.", "mate": f"Only {rows['mate'][0]}% mated. The few embryos lived, so the barrier acts before fertilization: it is prezygotic.",
+                 "die": f"They mate, and the eggs are fertilized, but only {rows['die'][1]}% of the embryos live. The barrier is postzygotic.", "sterile": f"They mate and the hybrids live, but only {rows['sterile'][2]}% of them are fertile. The barrier is postzygotic."}[k], stim)
+
+
+NITROGEN = {  # step: (from and to, what the soil shows when it stops)
+    "Nitrogen fixation": ("Bacteria in soil and in roots turn nitrogen gas into ammonia", "Less ammonia is made from the air, and plants run short of nitrogen", "bacteria that turn nitrogen gas into ammonia"),
+    "Nitrification": ("Soil bacteria turn ammonium into nitrate", "Ammonium builds up, and there is less nitrate", "bacteria that turn ammonium into nitrate"),
+    "Denitrification": ("Bacteria in wet soil turn nitrate into nitrogen gas", "Nitrate builds up, and less nitrogen gas escapes to the air", "bacteria that turn nitrate into nitrogen gas"),
+    "Ammonification": ("Decomposers turn the nitrogen in dead matter into ammonium", "Nitrogen stays locked in dead matter, and there is less ammonium", "decomposers that turn the nitrogen of dead matter into ammonium"),
+    "Assimilation": ("Plants take up nitrate and build it into proteins", "Nitrate builds up, and less protein is made in leaves", "")}
+
+
+def steps_of_nitrogen(rng, d):
+    """8.2: the nitrogen cycle."""
+    if d == "easy":
+        step = rng.choice(list(NITROGEN))
+        said = NITROGEN[step][0]
+        return _ask(rng, f"{said}. What is this step of the nitrogen cycle called?", step, [(s, f"In {s.lower()}, {t[0][0].lower() + t[0][1:]}.") for s, t in NITROGEN.items() if s != step],
+                    {"Nitrogen fixation": "Fixation takes nitrogen from the air, the largest store of it, and turns it into a form that living things can use.", "Nitrification": "Nitrification makes nitrate, the form that most plants take up most easily.",
+                     "Denitrification": "Denitrification returns nitrogen to the air. The prefix “de-” tells that nitrate is taken away.", "Ammonification": "Ammonification returns the nitrogen of dead plants and animals to the soil as ammonium.",
+                     "Assimilation": "To assimilate is to build into oneself. Animals then get their nitrogen by eating plants."}[step], None, qtype="multiple_choice")
+    if d == "medium":
+        step = rng.choice([s for s in NITROGEN if NITROGEN[s][2]])
+        place = rng.choice(["a forest", "a meadow", "a marsh", "an old field"])
+        rest = [s for s in NITROGEN if s != step and NITROGEN[s][2]]
+        return _ask(rng, f"A pollutant kills only the {NITROGEN[step][2]} in the soil of {place}. What should be found there some months later?", NITROGEN[step][1],
+                    [(NITROGEN[s][1], f"That would follow if {s.lower()} had stopped. Those {'decomposers' if s == 'Ammonification' else 'bacteria'} are unharmed.") for s in rest],
+                    f"This step is {step.lower()}. When a step stops, what goes into it piles up, and what comes out of it becomes scarce.", None, qtype="multiple_choice")
+    fix, fert = rng.choice([20, 30, 40, 60, 80]), rng.choice([0, 50, 70, 90, 110])
+    crop, wash, gas = rng.choice([50, 60, 80, 100, 120]), rng.choice([5, 10, 15, 25]), rng.choice([5, 10, 15, 20])
+    net = fix + fert - crop - wash - gas
+    if abs(net) < 10 or abs(net) > 60 or net == -(crop - fert):
+        raise Degenerate
+    say = lambda v: f"It {'gains' if v > 0 else 'loses'} {abs(v)} kg"
+    wrong = [(-net, "The amounts are right, and the direction is not. Add up what comes in and what goes out, and compare."), (net + gas, "Nitrogen gas that escapes leaves the field as well."), (net + wash, "Nitrate that is washed away leaves the field as well."),
+             (fert - crop, "Count every flow, not only fertilizer and harvest."), (net - 2 * fix, "Fixation brings nitrogen in. It is added, not subtracted."), (net + wash + gas, "Two of the losses are left out: leaching and denitrification.")]
+    head = [w for w in wrong[1:] if w[0]]
+    rng.shuffle(head)
+    return _ask(rng, "The table lists every flow of nitrogen into or out of the soil of one field in a year. How does the nitrogen in the soil change?", say(net), [(say(v), t) for v, t in [wrong[0], *head]],
+                f"In: {fix} + {fert} = {fix + fert} kg. Out: {crop} + {wash} + {gas} = {crop + wash + gas} kg. The difference is {abs(net)} kg, a {'gain' if net > 0 else 'loss'}.",
+                table("Nitrogen flows (kg per hectare)", ["Flow", "Amount"], [["Fixation by bacteria", fix], ["Fertilizer added", fert], ["Harvest taken away", crop], ["Nitrate washed away", wash], ["Denitrification", gas]]))
+
+
+def carbon_in_the_air(rng, d):
+    """8.2: the carbon cycle as a balance."""
+    place = rng.choice(["a forest", "a wetland", "a prairie", "an island", "a valley"])
+    there = "the " + place.split(" ")[1]
+    P = rng.choice(range(100, 210, 10))
+    R = rng.choice(range(40, 100, 5))
+    D = rng.choice(range(20, 90, 5))
+    B = rng.choice([5, 10, 15, 20, 30])
+    net = R + D + B - P
+    flows = [["Photosynthesis", P], ["Respiration of plants", R], ["Decomposition", D], ["Burning", B]]
+    stim = table(f"Carbon exchanged with the air in {place} (tons per year)", ["Process", "Carbon"], flows)
+    if d == "easy":
+        up = rng.choice(range(5, 25, 5))
+        which, note = rng.choice([("Photosynthesis", ""), ("Burning", "")])
+        if which == "Photosynthesis":
+            return _ask(rng, "Which process in the table takes carbon out of the air?", "Photosynthesis", [("Respiration of plants", "Plants respire too. That releases carbon dioxide."), ("Decomposition", "Decomposers respire as they feed on dead matter, which releases carbon dioxide."),
+                        ("Burning", "Burning turns the carbon of wood or fuel into carbon dioxide.")], "In photosynthesis carbon dioxide from the air is built into sugars. The other three processes return carbon to the air.", stim, rank=False)
+        total = R + D + B
+        return _ask(rng, "How much carbon do the processes in the table release into the air in one year, all together?", f"{total} tons",
+                    [(f"{total + P} tons", "Photosynthesis takes carbon out of the air. Leave it out."), (f"{R + D} tons", "Burning releases carbon dioxide too."), (f"{D + B} tons", "Plants respire as well, day and night."), (f"{P} tons", "That is what photosynthesis takes out of the air.")],
+                    f"Respiration, decomposition and burning release carbon dioxide: {R} + {D} + {B} = {total} tons.", stim)
+    if abs(net) < 10:
+        raise Degenerate
+    say = lambda v: f"It {'rises' if v > 0 else 'falls'} by {abs(v)} tons"
+    if d == "medium":
+        wrong = [(-net, "The size is right. Photosynthesis takes carbon out of the air, and the other three put it in."), (net + 2 * P, "All four amounts are added here. Photosynthesis has to be subtracted."), (net - R, "The plants themselves respire as well."), (net - B, "Burning releases carbon dioxide too."), (net - D, "Decomposition releases carbon dioxide too.")]
+        return _ask(rng, f"What do these processes together do to the amount of carbon in the air above {there} in one year?", say(net), [(say(v), t) for v, t in wrong if v], f"Into the air: {R} + {D} + {B} = {R + D + B} tons. Out of the air: {P} tons. So {abs(net)} tons more go {'in than come out' if net > 0 else 'out than come in'}.", stim)
+    cut = rng.choice([20, 40, 50])
+    P2, R2 = P * (100 - cut) // 100, R * (100 - cut) / 100
+    if P * (100 - cut) % 100 or R2 != int(R2):
+        raise Degenerate
+    R2, more = int(R2), rng.choice([20, 40, 60])
+    new = R2 + D + B + more - P2
+    if abs(new) < 10 or new == net:
+        raise Degenerate
+    wrong = [(new - more, f"Burning now releases {more} tons more than before."), (R + D + B + more - P2, "Fewer plants also respire less."), (net, "That is the balance before the fire."), (R2 + D + B + more - P, "Fewer plants also take up less carbon."), (-new, "The size is right. Compare again what goes into the air with what comes out.")]
+    return _ask(rng, f"A fire then burns {cut}% of the plants. In the year of the fire, photosynthesis and the respiration of plants both fall by {cut}%, burning releases {more} tons more, and decomposition stays the same. How does the amount of carbon in the air change in that year?", say(new),
+                [(say(v), t) for v, t in wrong if v], f"Out of the air: {P2} tons. Into the air: {R2} + {D} + {B + more} = {R2 + D + B + more} tons. So {abs(new)} tons more go {'in than come out' if new > 0 else 'out than come in'}.", stim)
+
+
+def how_fast_it_grows(rng, d):
+    """8.3 and 8.4: births and deaths, exponential and logistic growth."""
+    animal = rng.choice(["deer", "geese", "seals", "bison", "swans", "wild goats"])
+    if d == "easy":
+        n, b, m = rng.choice([200, 300, 400, 500, 800]), rng.choice(range(40, 160, 10)), rng.choice(range(20, 160, 10))
+        if abs(b - m) < 10:
+            raise Degenerate
+        say = lambda v: f"It {'grows' if v > 0 else 'shrinks'} by {abs(v)}"
+        return _ask(rng, f"A closed population of {n} {animal} has {b} births and {m} deaths in a year. How does its size change in that year?", say(b - m),
+                    [(say(m - b), "Births add to a population, and deaths take away from it."), (say(b), "The deaths have to be taken into account as well."), (say(-m), "The births have to be taken into account as well."), (say(b + m), "Deaths are subtracted from births, not added.")],
+                    f"dN/dt = B − D = {b} − {m} = {dec(b - m)}.".replace("-", "−"), None, qtype="multiple_choice")
+    if d == "medium":
+        n = rng.choice([200, 400, 500, 600, 800, 1200])
+        r = rng.choice([0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5])
+        grow = r * n
+        if grow != int(grow):
+            raise Degenerate
+        grow = int(grow)
+        if rng.random() < 0.5:
+            return _ask(rng, f"A population of {n:,} {animal} has more food and space than it can use. Its maximum per-capita growth rate is {r} per year. How fast is it growing?", f"{grow:,} per year",
+                        [(f"{n + grow:,} per year", "That is about the size after one year, not the growth."), (f"{dec(n / r, 0)} per year", f"Multiply {n:,} by {r}. Dividing gives more animals than there are."), (f"{dec(grow / 2)} per year", f"That would be a rate of {dec(r / 2, 3)} for each animal."), (f"{dec(grow / 10)} per year", f"Check the decimal point: {r} × {n:,} is {grow:,}."), (f"{dec(grow * 3 / 4)} per year", f"That would be a rate of {dec(r * 3 / 4, 4)} for each animal."), (f"{grow * 2:,} per year", f"That would be a rate of {dec(r * 2)} for each animal.")],
+                        f"Without limits growth is exponential: dN/dt = rN = {r} × {n:,} = {grow:,} per year.", None, qtype="multiple_choice")
+        m = rng.choice([20, 30, 40, 50, 60])
+        b = grow + m
+        return _ask(rng, f"In one year a population of {n:,} {animal} had {b:,} births and {m} deaths. What was its per-capita growth rate?", f"{dec(r)} per year",
+                    [(f"{dec(b / n)} per year", "That is the birth rate. Subtract the deaths first."), (f"{dec((b + m) / n)} per year", "Subtract the deaths from the births. Do not add them."), (f"{dec(m / n, 3)} per year", "That is the death rate."), (f"{dec(n / grow)} per year", f"Divide the growth, {grow}, by the size of the population, not the other way round.")],
+                    f"The population grew by {b:,} − {m} = {grow:,}. For each animal that is {grow:,} ÷ {n:,} = {dec(r)} per year.", None, qtype="multiple_choice")
+    rows = [(rng.choice([100, 200, 400, 500, 600, 800, 900]), rng.choice([1000, 2000]), rng.choice([0.1, 0.2, 0.3, 0.4, 0.5])) for _ in range(4)]
+    g = [r * n * (k - n) / k for n, k, r in rows]
+    top = max(range(4), key=lambda i: g[i])
+    biggest, quickest = max(range(4), key=lambda i: rows[i][0]), max(range(4), key=lambda i: rows[i][2])
+    if sorted(g)[-1] < 1.15 * sorted(g)[-2] or (top in (biggest, quickest) and rng.random() < 0.6) or len({x[0] for x in rows}) < 4 or len({x[2] for x in rows}) < 3:
+        raise Degenerate
+    more = lambda i: " It has the largest population, but it is close to its limit." if i == biggest and rows[i][0] > 0.7 * rows[i][1] else " It has the highest rate for each animal, but not the most new animals." if i == quickest else ""
+    return _ask(rng, f"The table describes four populations of {animal}. Growth follows dN/dt = rN(K − N)/K. Which population gains the most animals each year at present?", f"Population {top + 1}",
+                [(f"Population {i + 1}", f"It gains {dec(g[i], 0)} a year, and Population {top + 1} gains {dec(g[top], 0)}." + more(i)) for i in range(4) if i != top],
+                f"For Population {top + 1}: {rows[top][2]} × {rows[top][0]} × ({rows[top][1]:,} − {rows[top][0]})/{rows[top][1]:,} = {dec(g[top], 1)} a year. The others gain " + ", ".join(dec(g[i], 1) for i in range(4) if i != top) + ".",
+                table("Four populations", ["Population", "N", "K", "r"], [[i + 1, n, f"{k:,}", r] for i, (n, k, r) in enumerate(rows)]))
+
+
+LAWS = {"Large population": "Chance changes the allele frequencies of a small population from one generation to the next.", "No migration": "Animals or seeds that arrive or leave carry alleles with them.",
+        "No new mutations": "A mutation adds an allele that was not there before. At first only one individual or a few carry it.", "Random mating": "When mates are chosen by a trait or by nearness, genotypes do not occur in the expected proportions.",
+        "No natural selection": "When some genotypes survive or reproduce better, their alleles become more common."}
+CASES = [("Large population", "Eleven lizards live on a small rock in the sea. In one year, by luck, only three of them breed."), ("Large population", "A mountain meadow holds nine plants of a rare orchid. A falling stone happens to crush four of them."),
+         ("Large population", "After a flood, only fourteen beetles are left in a valley. Which of them had survived had nothing to do with their traits."), ("No migration", "Every spring, wind carries pollen from a field of red clover to a white one that lies downwind."),
+         ("No migration", "Young wolves leave the pack in which they were born and join packs in the next valley, where they breed."), ("No migration", "Each year some salmon stray into the wrong river and spawn with the fish that live there."),
+         ("No new mutations", "In a large population of flies, a change in one base gives rise to an allele that no fly had before."), ("No new mutations", "Radiation in an abandoned mine changes bases in the egg cells of the mice that live there."),
+         ("Random mating", "In a large flock, tall geese pair with tall ones and short geese with short ones."), ("Random mating", "In a plant that grows in large stands, most flowers are fertilized by pollen from the same flower."),
+         ("Random mating", "Snails on a wide hillside move so little that nearly all of them mate with close relatives."), ("No natural selection", "On dark rock, owls catch more pale mice than dark mice before the mice can breed."),
+         ("No natural selection", "In a dry year, plants with deep roots set far more seed than plants with shallow roots."), ("No natural selection", "Moths with one version of an enzyme survive a new insecticide, and those with the other version die.")]
+
+
+def condition_not_met(rng, d):
+    """7.5: the conditions of Hardy-Weinberg equilibrium."""
+    law, scene = rng.choice(CASES)
+    wrong = [(k, t) for k, t in LAWS.items() if k != law]
+    if d == "easy":
+        return _ask(rng, f"{scene} Which condition for Hardy-Weinberg equilibrium is most clearly not met?", law, [(k, {"Large population": "Nothing here points to a small population.", "No migration": "Nothing arrives from another population or leaves for one.",
+                    "No new mutations": "No new allele is mentioned.", "Random mating": "Nothing is said about who mates with whom.", "No natural selection": "No genotype is said to survive or reproduce better than another."}[k]) for k, _ in wrong], LAWS[law], None, qtype="multiple_choice")
+    others = {"Large population": "Alleles may be lost by chance, whether they are useful or not", "No migration": "Allele frequencies become more like those of the neighboring population", "No new mutations": "An allele that was not there before appears at a very low frequency",
+              "Random mating": "There are fewer heterozygotes than expected, though the allele frequencies hardly change", "No natural selection": "Alleles that go with better survival or more seed or young become more common"}
+    return _ask(rng, f"{scene} How will the population most likely depart from Hardy-Weinberg equilibrium?", others[law],
+                [(others[k], {"Large population": "That is genetic drift, which matters most when a population is small.", "No migration": "That is gene flow. It needs a second population that exchanges members or pollen with this one.",
+                              "No new mutations": "That takes a mutation, and none is described.", "Random mating": "That happens when like mates with like or relatives mate.", "No natural selection": "That is natural selection. It needs a difference in survival or reproduction that goes with a trait."}[k]) for k, _ in wrong],
+                LAWS[law], None, qtype="multiple_choice")
+
+
+# setup, independent variable, dependent variable, two things kept constant, the control, three other tubes or plots, null hypothesis, three other statements
+TRIALS = {"enzymes": [
+    ("A student mixes catalase from potatoes with hydrogen peroxide at 5, 20, 35 and 50°C. The tubes have the same pH and the same amounts of enzyme and peroxide. She measures the height of the foam after one minute.",
+     "The temperature of the tubes", "The height of the foam", ("The pH of the tubes", "The amount of enzyme"),
+     "A tube at each temperature with water in place of the enzyme", [("A tube at 65°C with the same amounts of enzyme and peroxide", "This adds one more temperature. It does not show what happens without the enzyme."), ("A tube at 20°C with twice as much enzyme and peroxide", "This changes the amounts, which the student wants to keep the same."),
+      ("A tube at each temperature with peroxide from another bottle", "This tests the bottles. It does not show whether the enzyme makes the foam.")],
+     "Temperature has no effect on the height of the foam", [("The foam is highest in the tube that is kept at 35°C", "This is a prediction. The null hypothesis says that the factor makes no difference."), ("More enzyme gives a higher column of foam in a tube", "The amount of enzyme is the same in all tubes, so this is not tested."), ("Catalase has no effect on the hydrogen peroxide", "The student varies the temperature. All of her tubes contain catalase.")]),
+    ("A researcher mixes amylase with starch at pH 4, 5, 6, 7 and 8. All tubes stand in the same water bath and hold the same amounts of enzyme and starch. He records how many minutes pass until the starch is gone.",
+     "The pH of the tubes", "The time until the starch is gone", ("The temperature of the tubes", "The amount of starch"),
+     "A tube at each pH with starch and no amylase", [("A tube at each pH with amylase and no starch", "Without starch there is nothing whose disappearance could be timed."), ("A tube at pH 9 with the same amounts of both", "This adds one more pH value. It does not show whether starch breaks down without the enzyme."), ("A tube at pH 7 that stands in a warmer bath", "This changes a second factor, the temperature.")],
+     "The pH has no effect on the time until the starch is gone", [("The starch disappears soonest in the tube that has a pH of 7", "This is a prediction. The null hypothesis says that the factor makes no difference."), ("The amount of amylase has no effect on the time until the starch is gone", "The amount of enzyme is kept the same, so this is not tested."), ("The amylase is used up by the time that the starch is all gone", "An enzyme is not used up, and the experiment does not measure it.")]),
+    ("Small disks cut from spinach leaves are placed in cups with water that contains baking soda, a source of carbon dioxide. The cups stand 10, 20, 30 or 40 cm from a lamp. The disks rise as they fill with oxygen. The students count the floating disks after ten minutes.",
+     "The distance from the lamp", "The number of floating disks", ("The amount of baking soda", "The kind of leaf used"),
+     "A cup of disks at each distance, wrapped so that no light enters", [("A cup of disks at 50 cm from the lamp with the same baking soda", "This adds one more distance. It does not show what happens without light."), ("A cup of disks at 10 cm from the lamp with twice the baking soda", "This changes a second factor, the amount of carbon dioxide."), ("A cup at each distance with baking soda and without any disks", "Without disks there is nothing to count.")],
+     "The distance from the lamp has no effect on the number of floating disks", [("The amount of baking soda has no effect on the number of floating disks", "The amount of baking soda is the same in all cups, so this is not tested."), ("The closer a cup stands to the lamp, the more of its disks will float", "This is a prediction. The null hypothesis says that the factor makes no difference."), ("The disks of spinach leaves will all float at the end of ten minutes", "This does not mention the factor that is being tested.")]),
+    ("Yeast is mixed with water and one of three sugars: glucose, sucrose or lactose. All flasks are kept at 30°C with the same mass of yeast and of sugar. The volume of gas is measured after 30 minutes.",
+     "The kind of sugar", "The volume of gas", ("The mass of the yeast", "The temperature"),
+     "A flask with yeast and water and no sugar", [("A flask with yeast, water and all three sugars", "This mixes the sugars. It does not show how much gas yeast makes without any."), ("A flask with yeast, water and twice the glucose", "This changes the amount of sugar, a second factor."), ("A flask with yeast, water and glucose at 40°C", "This changes the temperature, a second factor.")],
+     "The kind of sugar has no effect on the volume of gas", [("The yeast makes no gas from any of the three sugars", "This says what happens, not whether the kinds of sugar differ."), ("Yeast makes the most gas from glucose of the three", "This is a prediction. The null hypothesis says that the factor makes no difference."), ("The temperature has no effect on the volume of gas", "The temperature is the same in all flasks, so this is not tested.")]),
+    ("Germinating beans are kept in closed tubes with a substance that absorbs carbon dioxide. A researcher adds 0, 1, 2 or 4 mg of a drug that may slow respiration. After one hour he reads how much oxygen has been used. All tubes stand at 25°C and hold ten beans.",
+     "The dose of the drug", "The volume of oxygen used", ("The number of beans", "The temperature"),
+     "The tube with ten beans and no drug", [("The tube with ten beans and 1 mg", "This is the smallest dose, but it is still a dose."), ("The tube with ten beans and 4 mg", "This is the largest dose, where the effect should be greatest."), ("The tube with ten beans and 2 mg", "This is one of the doses that are being tested.")],
+     "The dose of the drug has no effect on the oxygen used", [("The drug lowers the use of oxygen at each of the doses", "This is a prediction. The null hypothesis says that the factor makes no difference."), ("The temperature has no effect on the oxygen used", "The temperature is the same in all tubes, so this is not tested."), ("The beans need oxygen in order to carry out respiration", "This is known. It is not what the experiment tests.")]),
+], "ecology": [
+    ("Ten floating duckweed plants are put into each of 20 bowls. The bowls get 0, 5, 10 or 20 mg of phosphate. All stand under the same lamp. After two weeks the plants in each bowl are counted.",
+     "The amount of phosphate", "The number of plants after two weeks", ("The light on the bowls", "The number of plants at the start"),
+     "The bowls that get no phosphate", [("The bowls that get 5 mg of phosphate", "This is the smallest amount tested, but these bowls are still treated."), ("The bowls that get 20 mg of phosphate", "This is the largest amount, where the effect should be greatest."), ("The bowls that stand nearest the lamp", "All bowls get the same light. The light is a constant, not a group.")],
+     "The amount of phosphate has no effect on the number of plants", [("The more phosphate a bowl gets, the more plants it will hold", "This is a prediction. The null hypothesis says that the factor makes no difference."), ("The light on a bowl has no effect on the number of plants", "The light is the same for all bowls, so this is not tested."), ("The duckweed cannot live for two weeks without any phosphate", "This is a claim about one group, not about whether the amounts differ in effect.")]),
+    ("Small fish are watched in tanks of clean water. Into some tanks a researcher pours a cup of water from a tank with a larger fish that eats them. Into others he pours a cup of water from a tank with no fish. He measures how far apart the small fish swim.",
+     "Where the added water comes from", "The distance between the small fish", ("The amount of water added", "The kind of small fish"),
+     "The tanks that get water from a tank with no fish", [("The tanks that get water from the tank of the larger fish", "This is the treatment whose effect is being tested."), ("A tank in which small fish and the larger fish live together", "Then the small fish could see the larger one. The question is whether they respond to something in the water."), ("A tank that holds the larger fish and none of the small ones", "Without small fish there is no distance to measure.")],
+     "Water from the larger fish has no effect on how far apart the small fish swim", [("Water from the larger fish makes the small fish swim closer to one another", "This is a prediction. The null hypothesis says that the factor makes no difference."), ("The amount of water that is added has no effect on how far apart they swim", "It is always one cup, so this is not tested."), ("Small fish can tell the larger fish from others by the way that it looks to them", "They cannot see the larger fish at any time.")]),
+    ("Pine seedlings are planted in 30 pots of forest soil. In half of the pots the soil was first heated to kill its fungi and then given back its bacteria. All pots get the same light and water. After six months the seedlings are dried and weighed.",
+     "Whether the soil contains living fungi", "The dry mass of the seedlings", ("The water that the pots get", "The light that the pots get"),
+     "The pots with untreated forest soil", [("The pots whose soil had been heated", "The fungi were removed from these pots. That is the treatment."), ("The pots that were given the most water", "All pots get the same amount of water."), ("The pots with the heaviest seedlings", "Mass is what is measured at the end. It does not define a group.")],
+     "The fungi have no effect on the dry mass of the seedlings", [("The fungi raise the dry mass of the seedlings in the pots", "This is a prediction. The null hypothesis says that the factor makes no difference."), ("The bacteria have no effect on the mass of the seedlings", "Both groups have bacteria, so their effect is not tested."), ("The seedlings grow faster in pots that get more light", "All pots get the same light.")]),
+    ("Researchers put out 60 clay caterpillars on twigs in a park. A third are green, a third brown and a third bright red. All have the same size and hang at the same height. After two days they count how many of each color carry marks of beaks.",
+     "The color of the caterpillars", "The number that carry marks of beaks", ("The size of the caterpillars", "The height at which they hang"),
+     "Hanging the same three colors where no birds can reach them", [("Hanging twice as many green ones as there are red or brown", "This gives birds more green ones to find and makes the groups unequal."), ("Hanging the red ones higher up in the trees than the others", "This changes a second factor, the height."), ("Hanging a fourth group in blue beside the other three", "This adds one more color. It does not show whether the marks come from birds.")],
+     "The color of a caterpillar has no effect on how often birds peck it", [("The red caterpillars are pecked less often than the brown or green ones", "This is a prediction. The null hypothesis says that the factor makes no difference."), ("The size of a caterpillar has no effect on how often birds peck it", "All of them have the same size, so this is not tested."), ("The birds of the park feed on caterpillars and not only on seeds or fruit", "This does not mention the color, which is the factor under test.")]),
+    ("Crickets are kept in rooms at 15, 20, 25 and 30°C, with 12 males in each room. All get the same food and 12 hours of light a day. A microphone records how many times a minute the males chirp.",
+     "The temperature of the rooms", "The number of chirps in a minute", ("The hours of light in a day", "The number of males in a room"),
+     "Recording each room for a while without any crickets in it", [("Recording a fifth room of 12 males that is kept at 35°C", "This adds one more temperature. It does not show whether the sounds come from the crickets."), ("Recording the 25°C room with twice the number of males", "This changes a second factor, the number of males."), ("Recording the 15°C room for a much longer time of light", "This changes a second factor, the light.")],
+     "Temperature has no effect on how often the crickets chirp", [("The crickets chirp more often in the rooms that are warmer", "This is a prediction. The null hypothesis says that the factor makes no difference."), ("The number of males has no effect on how often they chirp", "Every room has 12 males, so this is not tested."), ("The crickets chirp in order to attract females from afar", "This is a reason for chirping. The experiment does not test it.")]),
+]}
+
+
+def _trial(rng, d, kind):
+    setup, iv, dv, same, control, others, null, other_hyps = rng.choice(TRIALS[kind])
+    if d == "easy":
+        first = rng.random() < 0.5
+        right, ask_ = (iv, "independent") if first else (dv, "dependent")
+        wrong = [((dv, "This is what is measured, the dependent variable.") if first else (iv, "This is what the researcher changes on purpose, the independent variable."))] + [(c, "This is kept the same throughout, so that it cannot explain a difference.") for c in same]
+        return _ask(rng, f"{setup} What is the {ask_} variable?", right, wrong, "The independent variable is the one that is changed on purpose to see its effect." if first else "The dependent variable is the one that is measured to see whether it responds.", None, qtype="multiple_choice")
+    if d == "medium":
+        return _ask(rng, f"{setup} Which would serve best as the control?", control, others, "A control leaves out what is supposed to cause the result and matches the other groups in everything else. It shows what would be seen anyway.", None, qtype="multiple_choice")
+    return _ask(rng, f"{setup} Which is the null hypothesis?", null, other_hyps, "A null hypothesis says that the factor under test makes no difference to what is measured. The data are then used to decide whether to reject it.", None, qtype="multiple_choice")
+
+
+def plan_an_enzyme_test(rng, d):
+    """3.1 and practice 3: the parts of an experiment on enzymes, respiration or photosynthesis."""
+    return _trial(rng, d, "enzymes")
+
+
+def plan_a_field_test(rng, d):
+    """8.1 and practice 3: the parts of an experiment on organisms and their surroundings."""
+    return _trial(rng, d, "ecology")
+
+
 SETS = {"apbio": CHEMISTRY + CELL + ENERGETICS + SIGNALS + HEREDITY + GENES + EVOLUTION + ECOLOGY}
+
+COURSE = {"apbio": [
+    (ENERGY, paying_with_atp, 3), (ENZ, plan_an_enzyme_test, 3), (HERED, cells_in_meiosis, 4), (HERED, two_genotypes, 3), (EVOL, clocks_in_rock, 3), (EVOL, lined_up_genes, 3),
+    (EVOL, what_keeps_them_apart, 3), (EVOL, condition_not_met, {"easy": 4, "medium": 4}), (ECOL, steps_of_nitrogen, {"easy": 4, "medium": 4, "hard": 3}),
+    (ECOL, carbon_in_the_air, 3), (ECOL, how_fast_it_grows, 3), (ECOL, plan_a_field_test, 3)]}
+
+SCREENS = {
+    CHEM: [("Where the atoms come from", "A cell builds its molecules from atoms that it takes in. Carbon, hydrogen and oxygen are in all four classes of large molecule. The other elements tell the classes apart, so labeled atoms can be followed into some molecules and not into others.",
+            ["Nitrogen: in proteins and nucleic acids.", "Phosphorus: in nucleic acids and in the heads of phospholipids.", "Sulfur: in some amino acids, and so in proteins.", "Plants get carbon from carbon dioxide in the air. Their roots take up the rest as ions from the soil.",
+             "Fatty acids: each double bond bends the chain, so unsaturated fats melt at lower temperatures."])],
+    CELLS: [("Why cells have compartments", "Membranes inside a cell keep reactions apart that would disturb one another, and they give enzymes more surface to sit on. When a question changes a compartment, ask which of these two jobs is affected.",
+             ["Lysosomes: enzymes that work in acid, kept away from the cytosol at about pH 7.2.", "Folds of the inner membrane of a mitochondrion: more room for transport chains and ATP synthase.", "Stacked thylakoids: more room for chlorophyll.", "Most prokaryotes have no such organelles, but some of their regions have special tasks."])],
+    MEMB: [("A fluid mosaic", "Phospholipids and proteins drift sideways within a membrane. How easily they do so depends on the tails of the phospholipids and on temperature. Cholesterol, found in animal cells, keeps the membrane stable.",
+            ["Tails with double bonds pack loosely: a more fluid membrane.", "Saturated tails pack closely: a stiffer one.", "Cold stiffens a membrane. Many organisms answer by adding double bonds.", "The outer side of a protein that lies among the tails is hydrophobic."])],
+    ENZ: [("Planning an experiment", "Name four things before you judge an experiment: what is changed, what is measured, what is kept the same, and what the results are compared with.",
+           ["Independent variable: the one that is changed on purpose.", "Dependent variable: the one that is measured.", "Control group: like the others, but without what is supposed to cause the effect.", "Null hypothesis: the independent variable has no effect on the dependent variable.", "Reject the null hypothesis only when the data differ from it by more than chance would explain."])],
+    ENERGY: [("Energy in, order kept", "Order does not last by itself. A cell stays ordered only as long as energy comes in faster than it is lost. ATP links the reactions that release energy with the work that needs it.",
+              ["First law: energy changes form and is never created.", "Second law: every change loses some energy as heat, and disorder in the surroundings grows.", "Coupling: the energy from splitting ATP drives a process that would not go by itself.", "Pathways run in many small steps, so that some of the energy can be captured.", "Glycolysis is found in all three domains, so it is very old."])],
+    SIGNAL: [("Near and far", "Ask how far a signal travels. The distance tells you what kind of signal it can be and what would stop it.",
+              ["Direct contact: surface molecules of two cells that touch. A filter between the cells stops it.", "Local signal: released molecules act on cells close by. They pass through a filter.", "Long distance: hormones travel in the blood to the cells that have the right receptor.", "A cell without a working receptor does not respond, however much signal there is."])],
+    HERED: [("Meiosis, step by step", "The DNA is copied once, and then the cell divides twice. The first division separates homologous chromosomes, the second separates sister chromatids.",
+             ["Prophase I: homologous chromosomes pair and can cross over.", "Metaphase I: pairs line up. In mitosis and in metaphase II, single chromosomes do.", "After division I the number is halved, but each chromosome still has two chromatids.",
+              "Mistake in division I: gametes n + 1, n + 1, n − 1, n − 1. In division II: n, n, n + 1, n − 1.", "One genotype can give several phenotypes: soil pH, temperature or food can change how genes are expressed."])],
+    EXPR: [("How DNA is packed, copied and capped", "The structure of a nucleic acid shows where it comes from, and each step of copying has its own enzyme.",
+            ["Purines (A, G) have two rings, pyrimidines (C, T, U) one. A purine pairs with a pyrimidine.", "Eukaryotes: linear chromosomes wound on histones. Prokaryotes: usually one circle, often with small plasmids.", "Topoisomerase relaxes the twist ahead of the fork. Ligase joins the pieces of the lagging strand.",
+             "mRNA in eukaryotes gets a cap, which helps ribosomes to attach, and a poly-A tail, which makes it last.", "Retroviruses copy RNA into DNA with reverse transcriptase."])],
+    REG: [("Genes that move between bacteria", "Bacteria can pick up genes without inheriting them from a parent cell. This raises genetic variation. To find out how a gene moved, ask what would have stopped it.",
+           ["Transformation: free DNA is taken up. An enzyme that destroys DNA stops it.", "Transduction: a virus carries the DNA. A filter that stops cells does not stop it.", "Conjugation: DNA passes between cells that touch. A filter stops it.", "Transposition: a stretch of DNA moves to another place in the genome."])],
+    EVOL: [("How one species becomes two", "Under the biological species concept, a species is a group whose members can interbreed and leave fertile young. New species form when gene flow between populations stops.",
+            ["Prezygotic barrier: no fertilization, because of place, time, behavior or structure.", "Postzygotic barrier: the embryos die, or the hybrids are sterile.", "Adaptive radiation: many species form quickly where many ways of living are open.", "Gradualism: slow, steady change. Punctuated equilibrium: long periods without change, then a quick one."]),
+           ("Evidence and beginnings", "Evidence for evolution comes from fossils, structures, molecules and the places where species live. The best evidence is the kind that several fields agree on.",
+            ["A fossil is younger than the ash below it and older than the ash above it.", "Eukaryotes share membrane-bound organelles, linear chromosomes and genes with introns.", "Low genetic diversity puts a population at risk when conditions change.", "Life began between about 3.9 and 3.5 billion years ago.", "RNA world: RNA may have stored information and sped up reactions before DNA and proteins did."])],
+    ECOL: [("Four cycles of matter", "Energy flows through an ecosystem and leaves it as heat. Matter goes round. For each element, ask where the largest store is and which step brings it back.",
+            ["Carbon: photosynthesis takes it out of the air. Respiration, decomposition and burning put it back.", "Nitrogen: the store is the air. Bacteria fix it, nitrify it and return it as gas.", "Phosphorus: the store is rock. It has no gas, so a harvest removes it for a long time.", "Water: plants return much of it to the air by transpiration."]),
+           ("Behavior, body heat and disturbance", "A response is favored when it raises the number of offspring, of the animal itself or of its relatives.",
+            ["Endotherms make heat by respiring, so they need far more food. Ectotherms warm up with their surroundings.", "Kin selection: an allele for helping can spread if the relatives who are helped carry it too.", "Keystone species: a small population with a large effect.", "Extra nutrients: algae grow, die and are decomposed, and the oxygen runs out."])],
+}

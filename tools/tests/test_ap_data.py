@@ -22,7 +22,7 @@ from tools.tests import helpers
 from content_gen import ap_data, free_response
 
 EXAMS = helpers.ROOT / "content" / "exams"
-COURSES = {"apbio": 27, "apchem": 20, "appsych": 24, "apgov": 18, "aphug": 18}   # and how many a practice test takes
+COURSES = {"apbio": 20, "apchem": 20, "appsych": 24, "apgov": 18, "aphug": 18}   # and how many a practice test takes
 
 
 def num(s):
