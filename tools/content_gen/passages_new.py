@@ -456,17 +456,17 @@ PASSAGES4 = [
             "was how they ate. Anning went out after winter storms, when landslides exposed fresh rock and also "
             "made the cliffs most likely to come down on her, and over the next three decades she found the "
             "first complete plesiosaur, a pterosaur, and a great many fish. The gentlemen who bought her "
-            "specimens wrote the scientific papers. Her name was usually left out. She could not have joined "
-            "the Geological Society of London in any case, since it did not admit women until 1919. “The world "
-            "has used me so unkindly,” she wrote to a friend, “I fear it has made me suspicious of everyone.” "
-            "When she was dying, in 1847, the Society's members took up a collection for her."),
+            "specimens wrote the scientific papers. Her name was often left out. She could not have joined "
+            "the Geological Society of London in any case, since no woman could be a full member until 1919. “The world "
+            "has used me so unkindly,” she wrote in a letter, “I fear it has made me suspicious of everyone.” "
+            "In 1846, hearing that she had cancer, its members raised money to help."),
         "main_idea": q(MAIN,
             "Anning made major fossil finds out of need and got little credit for them.",
             "Need, discoveries, and the missing credit are the passage's three threads.",
             [("Anning gave up fossil collecting after the Geological Society refused to publish her papers.",
               "She collected for three decades, and no refused papers are mentioned."),
              ("Anning became wealthy by selling fossils to the gentlemen of the Geological Society.",
-              "The family lived on relief, and a collection was taken up for her at the end."),
+              "The family lived on relief, and money had to be raised for her at the end."),
              ("Anning and her brother shared equal credit for discovering the first ichthyosaur.",
               "Credit is exactly what the passage says she rarely received.")],
             "The passage sets what she found against how she was treated."),
@@ -497,7 +497,7 @@ PASSAGES4 = [
              ("operated", "A person is not being operated like a tool here.")],
             "In older English, to “use” someone unkindly is to treat that person badly."),
         "evidence": q("Which detail from the passage best supports the claim that Anning's contributions went largely unacknowledged?",
-            "The men who bought her specimens wrote the papers and usually left her name out.",
+            "The men who bought her specimens wrote the papers and often left her name out.",
             "It states directly that her name was omitted.",
             [("Her father had sold fossils to tourists on the side before his death.",
               "This is family background."),
@@ -696,9 +696,7 @@ PASSAGES4 += [
         "id": "maier", "title": "Storage Locker",
         "text": (
             "In 2007 a young man named John Maloof, looking for old pictures of his Chicago neighborhood, bought at an auction a box of negatives from a storage locker whose rent had gone unpaid. "
-            "He did not find what he wanted. What he found, once he began scanning the film, were street "
-            "photographs: a boy on a curb with a filthy face, women in furs glaring at the camera, the "
-            "photographer's own shadow falling across a lawn. They were good, and there were tens of thousands "
+            "He did not find what he wanted. What he found, once he began scanning the film, were street photographs: old people in a Polish neighborhood, women dressed too grandly for the afternoon, the photographer's own shadow. They were good, and there were tens of thousands "
             "of them. The photographer was Vivian Maier, who had worked for forty years as a nanny for families "
             "in the Chicago suburbs and had shown her pictures to almost no one. Much of her film she never "
             "even developed. Maloof searched for her name online and found nothing until April 2009, when an "
@@ -857,7 +855,7 @@ PASSAGES4 += [
             "The passage ends before we learn whether the narrator gets up the hill."),
         "wic": q("As used in the passage, the word “died” most nearly means",
             "stopped running", "The engine stalls.",
-            [("lost its paint", "Nothing about the truck's appearance is meant."),
+            [("broke down for good", "The truck starts again at once; they try eleven times that day."),
              ("faded from memory", "The truck is not being forgotten."),
              ("was sold", "The truck is still being driven.")],
             "An engine that “dies” has stalled."),

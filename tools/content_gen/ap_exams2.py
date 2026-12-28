@@ -162,8 +162,8 @@ def _lang(Course):
         "This mirrors the multiple-choice section: 45 questions in 60 minutes. Two nonfiction passages of 600 to 850 "
         "words come first, one printed before 1900 and one since, with twelve reading questions each. Then come three "
         "student drafts of about 300 words, with eight, eight and five writing questions. The exam has the same "
-        "split: 23 to 25 reading questions and 20 to 22 writing questions. With twelve "
-        "passages and nine drafts, you can take three tests before a draft comes back. The three essays are practiced "
+        "split: 23 to 25 reading questions and 20 to 22 writing questions. With fourteen "
+        "passages and twelve drafts, you can take four tests before a draft comes back. The three essays are practiced "
         "separately, from the home screen.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lang_gen.TITLES}, tiers=dict(lang_gen.TIERS), bank=dict(lang_gen.BANK))
