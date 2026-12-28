@@ -309,8 +309,8 @@ def coverage(exam: str):
         for unit, numbers in map(split_pattern, topic.get("units", ())):
             for u in units:
                 if fnmatch.fnmatch(u, unit) and not u.startswith(("card:", "task:")):
-                    hit[u] |= numbers or {n for n in range(1, units[u]["n"] + 1)
-                                          if u not in coded or coded[u][n - 1] == topic["code"]}
+                    codes = coded.get(u, [topic["code"]] * units[u]["n"])
+                    hit[u] |= numbers or {n for n, code in enumerate(codes, 1) if code == topic["code"]}
         yield topic, sum(map(len, hit.values()))
 
 
