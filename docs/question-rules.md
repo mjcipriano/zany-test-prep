@@ -235,6 +235,12 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   before generating: it must read as clean prose. A pronoun question needs one possible
   antecedent: the first draft asked about "them" where both "the plot" and "the plants"
   could be meant, and was rewritten.
+  Knowledge of Language means concision, a precise word, tone, or style; a commonly confused
+  word counts as Conventions, and the enhanced ACT has no question on idiom alone ("opposed to").
+- ACT Reading sets (`passages_long_sets.py`, `passages_long_sets2.py`): each question has one of the
+  kinds in `passages_long.KINDS`, which are ACT's own question forms, and over all sets the three
+  reporting categories keep their official shares (a test counts them). What a note or an option
+  puts in quotation marks must stand in the passage word for word (a test reads them back).
 - When a "should the writer add this sentence" question is keyed Yes, read the sentence
   after the insertion point with the addition in place: a pronoun there ("It does not
   explain ...") must still point to what it pointed to before.
