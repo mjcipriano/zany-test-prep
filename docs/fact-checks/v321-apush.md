@@ -1,8 +1,8 @@
 # v3.21, AP U.S. History: sets for thin topics, and the review of the whole course (28 December 2026)
 
 `tools/content_gen/topics_apush.py`: 52 source sets, 156 questions, written for topics of the course description that had
-fewer than four questions or rested on one source. 29 sets on primary texts (8 of them pairs), 2 paintings, 15 tables and
-charts, 4 passages written for the app and 2 mixed. (Counted by the test: 40 cut texts.)
+fewer than four questions or rested on one source. 33 sets on primary texts (8 of them pairs; 41 texts), 14 on tables
+and charts, 3 on passages written for the app (one a pair) and 2 on paintings.
 
 ## The list of topics
 
