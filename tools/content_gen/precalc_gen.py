@@ -257,7 +257,7 @@ def rf_end_behavior(rng, d):
     opts = [("The line y = 0 is a horizontal asymptote, and there is no slant asymptote.", "That needs a denominator of higher degree. Here the numerator has the higher degree."),
             ("The graph has a slant asymptote, and there is no horizontal asymptote.", "That needs a numerator whose degree is one more than the denominator's. Here it is one less."),
             (f"The line y = {m(F(p, q))} is a horizontal asymptote, and there is no slant asymptote.", f"The quotient of the leading coefficients is the asymptote only when the degrees are equal. Here they are {1 if kind == 'zero' else 2} and {2 if kind == 'zero' else 1}."),
-            ("There is no asymptote: at both ends the function behaves like a multiple of x².", f"For inputs of large size the leading terms decide: their quotient is {'a number over x' if kind == 'zero' else 'a number times x'}, not a number times x²."),]
+            ("The graph has neither a horizontal nor a slant asymptote.", f"For x of large size the leading terms decide. Their quotient is {'a number over x, which approaches 0' if kind == 'zero' else 'a number times x, so the graph comes close to a line'}."),]
     return text(rng, f"Which describes the end behavior of f(x) = {fx}?", ans,
                 [o for o in opts if o[0] != ans],
                 sub="end_behavior", tags=["rational", "end-behavior"], why=why)

@@ -491,7 +491,7 @@ def xf_points(rng, d):
         need(y1 != b, y0 != b)
         c = y1 - y0
         return ask(rng, f"The function f(x) = a·bˣ has f(0) = {n_(y0)} and f(1) = {n_(y1)}. Which is an equation for f?", f"f(x) = {ab(a, b)}",
-                   [(f"f(x) = {ab(b, a)}" if b.denominator == 1 else f"f(x) = {ab(a, 1 / b)}", f"This gives f(0) = {n_(b)}." if b.denominator == 1 else f"This gives f(1) = {n_(a / b)}."), (f"f(x) = {ab(y1, b)}", f"This gives f(0) = {n_(y1)}. The number in front is the value at x = 0."), (f"f(x) = {joined(n_(a), coef(c, 'x'))}", "That fits both points, but it is a linear function, not one of the form a·bˣ."),
+                   [(f"f(x) = {ab(b, a)}" if b.denominator == 1 else f"f(x) = {ab(a, 1 / b)}", f"At x = 0 this gives {n_(b)}." if b.denominator == 1 else f"At x = 1 this gives {n_(a / b)}."), (f"f(x) = {ab(y1, b)}", f"At x = 0 this gives {n_(y1)}. The number in front is the value at x = 0."), (f"f(x) = {joined(n_(a), coef(c, 'x'))}", "That fits both points, but it is a linear function, not one of the form a·bˣ."),
                     (f"f(x) = {ab(a, abs(c))}" if abs(c) not in (1, b) else None, f"{n_(abs(c))} is the {'difference' if c > 0 else 'size of the difference'} of the two values. The base is their quotient.")],
                    f"f(0) = a, so a = {n_(a)}. f(1) = ab, so b = {quotient(y1, y0)}.", sub="from_two_points", tags=["exponential", "models"], est=60)
     if d == "medium":
@@ -500,8 +500,8 @@ def xf_points(rng, d):
         need(u.denominator == 1, v.denominator == 1, v < 3000, gap == 2 or b in (2, 3, F(1, 2)))
         q = v / u
         return ask(rng, f"The function f(x) = a·bˣ, with b > 0, has f({p}) = {n_(u)} and f({p + gap}) = {n_(v)}. Which is an equation for f?", f"f(x) = {ab(a, b)}",
-                   [(f"f(x) = {ab(u, b)}", f"This gives f(0) = {n_(u)}. The point given is for x = {p}, so go back {'one step' if p == 1 else 'two steps'}."), (f"f(x) = {ab(u / q ** p, q)}" if (u / q ** p).denominator == 1 else f"f(x) = {ab(u, q)}", f"The outputs are multiplied by {m(q)} over {gap} steps, not over one."),
-                    (f"f(x) = {ab(a, F(q, gap))}" if F(q, gap) not in (b, 1) else None, f"Take the {'square' if gap == 2 else 'cube'} root of {m(q)}. Do not divide it by {gap}."), (f"f(x) = {ab(a, 1 / b)}", f"The outputs {'grow' if b > 1 else 'shrink'} as x grows, so the base is {'greater' if b > 1 else 'less'} than 1."), (f"f(x) = {ab(u, q)}", f"This gives f(0) = {n_(u)} and multiplies by {m(q)} in every single step.")],
+                   [(f"f(x) = {ab(u, b)}", f"At x = 0 this gives {n_(u)}. The point given is for x = {p}, so go back {'one step' if p == 1 else 'two steps'}."), (f"f(x) = {ab(u / q ** p, q)}" if (u / q ** p).denominator == 1 else f"f(x) = {ab(u, q)}", f"The outputs are multiplied by {m(q)} over {gap} steps, not over one."),
+                    (f"f(x) = {ab(a, F(q, gap))}" if F(q, gap) not in (b, 1) else None, f"Take the {'square' if gap == 2 else 'cube'} root of {m(q)}. Do not divide it by {gap}."), (f"f(x) = {ab(a, 1 / b)}", f"The outputs {'grow' if b > 1 else 'shrink'} as x grows, so the base is {'greater' if b > 1 else 'less'} than 1."), (f"f(x) = {ab(u, q)}", f"At x = 0 this gives {n_(u)} and multiplies by {m(q)} in every single step.")],
                    f"From x = {p} to x = {p + gap} the output is multiplied by b{sup(gap)} = {quotient(v, u)}, so b = {m(b)}. Then a = {n_(u)}/{f'({m(b)})' if b.denominator > 1 else m(b)}{sup(p) if p > 1 else ''} = {n_(a)}.",
                    sub="from_two_points", first=1, tags=["exponential", "models"], est=100)
     p, gap = rng.randint(1, 4), rng.choice([2, 3])
@@ -533,7 +533,7 @@ def xf_linear_or_exponential(rng, d):
         c = rng.randint(2, 9)
         need(c != a, c * k != a)
         return ask(rng, f"For a function f, f(0) = {a}. Each time x increases by {k}, f(x) increases by {c * k}. Which is an equation for f?", f"f(x) = {a} + {c}x",
-                   [(f"f(x) = {a} + {c * k}x", f"That adds {c * k} each time x increases by 1."), (f"f(x) = {ab(a, c)}", "That multiplies by the same factor in each step. This function adds the same amount."), (f"f(x) = {ab(a, c * k)}", "Adding the same amount in each step gives a linear function, not an exponential one."), (f"f(x) = {c * k} + {a}x", f"This gives f(0) = {c * k}, not {a}.")],
+                   [(f"f(x) = {a} + {c * k}x", f"That adds {c * k} each time x increases by 1."), (f"f(x) = {ab(a, c)}", "That multiplies by the same factor in each step. This function adds the same amount."), (f"f(x) = {ab(a, c * k)}", "Adding the same amount in each step gives a linear function, not an exponential one."), (f"f(x) = {c * k} + {a}x", f"At x = 0 this gives {c * k}, not {a}.")],
                    f"The same amount is added in equal steps, so f is linear. In one step f changes by {c * k}/{k} = {c}, and f(0) = {a}.", sub="linear_or_exponential", first=1, tags=["exponential", "linear"], est=70)
     b, a = rng.choice([2, 3, 4, 5]), rng.randint(1, 9)
     if d == "medium":
@@ -759,13 +759,13 @@ def lx_value(rng, d):
             v = T // u
             return number(rng, f"What is the value of {lg(b)} {u} + {lg(b)} {v}?", n,
                           [(T, f"That is {u}·{v}. Take its logarithm."), (n + 1, f"{b}{sup(n + 1)} is {b ** (n + 1):,}, not {T}."), (n - 1, f"{b}{sup(n - 1) if n > 2 else ''} is {b ** (n - 1)}, not {T}."), (u + v, "The logarithms are added, not the numbers inside them."), (F(T, b), f"That is {T} divided by {b}. The logarithm is an exponent."), (2 * n, f"The sum is one logarithm, {lg(b)} {T}.")],
-                          f"The sum is {lg(b)}({u}·{v}) = {lg(b)} {T}, and {b}{sup(n)} = {T}.", sub="evaluate", tags=["logarithms", "properties"], est=70)
+                          f"The sum is {lg(b)}({u}·{v}) = {lg(b)} {T}. Since {T} = {b}{sup(n)}, the value is {n}.", sub="evaluate", tags=["logarithms", "properties"], est=70)
         v = rng.choice([k for k in (2, 3, 4, 5, 6, 7) if round(math.log(k, b), 9) % 1])
         u = v * T
         need(u < 3000)
         return number(rng, f"What is the value of {lg(b)} {u:,} − {lg(b)} {v}?", n,
                       [(T, f"That is {u:,}/{v}. Take its logarithm."), (n + 1, f"{b}{sup(n + 1)} is {b ** (n + 1):,}, not {T}."), (n - 1, f"{b}{sup(n - 1) if n > 2 else ''} is {b ** (n - 1)}, not {T}."), (u - v, "The logarithms are subtracted, not the numbers inside them."), (F(T, b), f"That is {T} divided by {b}. The logarithm is an exponent."), (0, "The two logarithms are not equal.")],
-                      f"The difference is {lg(b)}({u:,}/{v}) = {lg(b)} {T:,}, and {b}{sup(n)} = {T:,}.", sub="evaluate", tags=["logarithms", "properties"], est=70)
+                      f"The difference is {lg(b)}({u:,}/{v}) = {lg(b)} {T:,}. Since {T:,} = {b}{sup(n)}, the value is {n}.", sub="evaluate", tags=["logarithms", "properties"], est=70)
     if kind == "power":
         b, c, e, w, n = rng.choice([(6, 3, 2, 4, 2), (6, 2, 2, 9, 2), (10, 5, 2, 4, 2), (10, 2, 2, 25, 2), (12, 6, 2, 4, 2), (12, 3, 2, 16, 2), (6, 6, 2, 6, 3), (15, 5, 2, 9, 2), (6, 2, 3, 27, 3), (10, 2, 3, 125, 3), (10, 5, 3, 8, 3)])
         return number(rng, f"What is the value of {e} {lg(b)} {c} + {lg(b)} {w}?", n,
@@ -1027,7 +1027,7 @@ def lx_model(rng, d):
     if d == "easy":
         x0 = 1
         return ask(rng, f"For a function f, f(1) = {c}. Each time x is multiplied by {b}, f(x) increases by {s}. Which is an equation for f?", f"f(x) = {c} + {s} {lg(b)} x",
-                   [(f"f(x) = {c} + {s}x", "That adds the same amount each time x increases by 1, not each time x is multiplied."), (f"f(x) = {c} + {b} {lg(s)} x", f"This gives f({s}) = {c + b}. The base of the logarithm is the factor of the input."), (f"f(x) = {s} + {c} {lg(b)} x", f"This gives f(1) = {s}, because {lg(b)} 1 = 0."), (f"f(x) = {c}·{b}ˣ", "That multiplies the output when x increases by 1. Here equal factors of x give equal steps of f(x).")],
+                   [(f"f(x) = {c} + {s}x", "That adds the same amount each time x increases by 1, not each time x is multiplied."), (f"f(x) = {c} + {b} {lg(s)} x", f"At x = {s} this gives {c + b}. The base of the logarithm is the factor of the input."), (f"f(x) = {s} + {c} {lg(b)} x", f"At x = 1 this gives {s}, because {lg(b)} 1 = 0."), (f"f(x) = {c}·{b}ˣ", "That multiplies the output when x increases by 1. Here equal factors of x give equal steps of f(x).")],
                    f"{lg(b)} x increases by 1 each time x is multiplied by {b}, so {s} {lg(b)} x increases by {s}. Since {lg(b)} 1 = 0, f(1) = {c}.", sub="log_models", tags=["logarithms", "models"], est=70)
     if d == "medium":
         start = rng.randint(1, 6)

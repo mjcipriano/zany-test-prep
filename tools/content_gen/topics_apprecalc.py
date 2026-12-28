@@ -447,10 +447,10 @@ def cx_regression(rng, d):
         need(abs(res) > 0.08)
         return number(rng, f"{LEAD}{ctx} A {name} regression y = f(x) is used to model the data, {inp}. What is the residual for the data point at x = {xs[i]}?", res,
                       [(-res, "A residual is the actual value minus the predicted value, in that order."), (model(xs[i]), "That is the value the model predicts. Subtract it from the actual value."), (ys[i] - other(xs[i]), f"That is the residual of a linear regression, not of a {name} one."), (ys[i] - square(xs[i]) if n == 3 else ys[i] - model(xs[i] + 0.5), "That is the residual of a quadratic regression, not of a cubic one." if n == 3 else "Use the model at the x of the data point."), (ys[i + 1] - model(xs[i + 1]), f"That is the residual at x = {xs[i + 1]}."), (ys[i - 1] - model(xs[i - 1]), f"That is the residual at x = {xs[i - 1]}.")],
-                      f"The regression gives f(x) ≈ {eq}. At x = {xs[i]} it predicts {d3(model(xs[i]))}, and the actual value is {ys[i]}: {ys[i]} − {d3(model(xs[i]))} = {d3(res)}.", sub="regression", tags=[CALC, "models", "regression"], est=140, fmt=d3, stim=st)
+                      f"The regression gives y ≈ {eq}. At x = {xs[i]} it predicts {d3(model(xs[i]))}, and the actual value is {ys[i]}: {ys[i]} − {d3(model(xs[i]))} = {d3(res)}.", sub="regression", tags=[CALC, "models", "regression"], est=140, fmt=d3, stim=st)
     return number(rng, f"{LEAD}{ctx} A {name} regression y = f(x) is used to model the data, {inp}. What {out} does the model predict for x = {dec(x1)}?", pred,
                   [(other(x1), "That is what a linear regression predicts, not a quadratic one.") if n > 1 else (ys[-1] + (ys[-1] - ys[-2]) * (x1 - xs[-1]), "That goes on from the last two points only. A regression uses all the points."), (between, "That is on the line between the two neighboring points. The regression uses all the points.") if n > 1 else (ys[0] + (ys[-1] - ys[0]) / (xs[-1] - xs[0]) * (x1 - xs[0]), "That uses the line through the first and the last point only."), (float(ys[j]), f"That is the value in the table for x = {xs[j]}."), (model(xs[j]) if n > 1 else model(x1 + 1), f"That is the model's value at x = {xs[j] if n > 1 else x1 + 1}."), (model(x1 - 1), f"That is the model's value at x = {dec(x1 - 1)}."), (sum(ys) / len(ys), "That is the mean of the values in the table.")],
-                  f"The regression gives f(x) ≈ {eq}, and f({dec(x1)}) ≈ {d3(pred)}.", sub="regression", tags=[CALC, "models", "regression"], est=120, fmt=d3, stim=st)
+                  f"The regression gives y ≈ {eq}. With the unrounded equation, x = {dec(x1)} gives {d3(pred)}.", sub="regression", tags=[CALC, "models", "regression"], est=120, fmt=d3, stim=st)
 
 
 # =========================================================================== Unit 2
@@ -1355,7 +1355,7 @@ def cx_sinusoid(rng, d):
     above = rng.random() < 0.6
     dur = 2 * alpha if above else P - 2 * alpha
     return number(rng, f"{stem}During one period, for how many {unit} is the value of the model {'greater' if above else 'less'} than {level:g}?", dur, [(P - dur, f"That is how long the value is {'less' if above else 'greater'} than {level:g}."), (dur / 2, "That is only half of the time, on one side of the " + ("maximum." if above else "minimum.")), (P / 2, f"That is how long the value is {'above' if above else 'below'} the midline, {D:g}."), (float(P), "That is the whole period."), ((c + alpha) % P, "That is one of the two times at which the model gives this value."), ((c - alpha) % P, "That is one of the two times at which the model gives this value."), (P * abs(level - D) / A / 2, "The model does not change at a constant rate.")],
-                  f"The graph meets the line y = {level:g} at t ≈ {d3((c - alpha) % P)} and t ≈ {d3((c + alpha) % P)} in one period. Around each maximum the value is greater than {level:g} for 2·{d3(alpha)} = {d3(2 * alpha)} {unit}" + ("." if above else f", so it is less for {P:g} − {d3(2 * alpha)} = {d3(dur)}."), sub="sinusoidal_models", tags=[CALC, "trig", "sinusoid", "models", "inequalities"], est=150, fmt=d3)
+                  f"The graph meets the line y = {level:g} at t ≈ {d3((c - alpha) % P)} and t ≈ {d3((c + alpha) % P)} in one period. Around each maximum the value is greater than {level:g} for {d3(2 * alpha)} {unit}" + ("." if above else f", so it is less for {P:g} − {d3(2 * alpha)} = {d3(dur)}."), sub="sinusoidal_models", tags=[CALC, "trig", "sinusoid", "models", "inequalities"], est=150, fmt=d3)
 
 
 @labeled("numerical_solutions")
@@ -1716,7 +1716,7 @@ SCREENS = {
          ["Three times the distance, with a square: 1/9 as much.", "Regression: enter the lists, choose linear, quadratic, cubic or quartic, then use the equation without rounding it first.", "Residual: actual value minus predicted value."])],
     "function_composition_inverses": [
         ("Compositions from graphs, and in reverse", "For f(g(3)), go to the graph of g at x = 3 and read g(3). Take that number to the graph of f. To take a function apart, ask which step is done last: that is the outside function.",
-         ["√(5x + 2): the root is last, so f(x) = √x and g(x) = 5x + 2.", "A parabola has an inverse only on one side of its vertex.", "f(x) = (x − 3)² for x ≥ 3: f⁻¹(x) = 3 + √x."])],
+         ["√(5x + 2): the root is last, so f(x) = √x and g(x) = 5x + 2.", "A parabola has an inverse only on one side of its vertex.", "The inverse of (x − 3)² for x ≥ 3 is 3 + √x."])],
     "exp_log_models": [
         ("Undo the steps in the opposite order", "The inverse of y = a·b^(x + h) + k: subtract k, divide by a, take the logarithm, subtract h. For a logarithm the power takes the place of the logarithm.",
          ["f(x) = 3 log₂(x − 1) + 4 has f⁻¹(x) = 2^((x − 4)/3) + 1.", "An equation such as e^(0.3x) = 8 − x is solved on a graph: find where the two curves meet.", "Exponential and logarithmic regressions work like the polynomial ones."])],
