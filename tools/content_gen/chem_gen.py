@@ -913,7 +913,8 @@ def gs_molarity(rng, d):
     """Molarity, dilution and ion concentrations."""
     f, mm, k, ion = rng.choice(SALTS)
     if d == "easy":
-        n, v = rng.choice([0.1, 0.2, 0.5, 1, 1.5, 2]), rng.choice([0.25, 0.5, 2, 4, 0.1])
+        # no stronger than the salt can be: Na₂SO₄ stops near 2 M at 25°C
+        n, v = rng.choice([(n, v) for n in (0.1, 0.2, 0.5, 1, 1.5, 2) for v in (0.25, 0.5, 2, 4, 0.1) if n / v <= (1.5 if f == "Na₂SO₄" else 2)])
         return q(rng, f"What is the molarity of a solution that contains {n} mol of {f} in {v} L of solution?",
                  n / v, "M",
                  [(n * v, "Molarity is moles divided by liters."), (v / n, "Divide the moles by the volume."),
@@ -928,7 +929,8 @@ def gs_molarity(rng, d):
                       (n * v, "Divide by the volume, do not multiply.")],
                      sub="molarity", tags=["solutions", "molarity"],
                      why=f"n = {dec(n * mm)}/{mm} = {dec(n)} mol, and M = {dec(n)}/{v} = {dec(n / v, 4)} M.")
-        m1, v1, kk = rng.choice([6, 12, 2, 3, 1.5]), rng.choice([10, 25, 50, 100]), rng.choice([2, 4, 5, 10])
+        f, m1 = rng.choice([("HCl", 12), ("HCl", 6), ("NaOH", 6), ("HNO₃", 3), ("NaOH", 2), (f, 1.5), (f, 1), (f, 1.2)])
+        v1, kk = rng.choice([10, 25, 50, 100]), rng.choice([2, 4, 5, 10])
         return q(rng, f"A chemist dilutes {v1} mL of {m1} M {f} to a final volume of {v1 * kk} mL. What is the "
                       f"concentration of the diluted solution?", m1 / kk, "M",
                  [(m1 * kk, "Dilution lowers the concentration."), (m1, "The concentration changes when water is added."),
@@ -1457,16 +1459,17 @@ def th_heat(rng, d):
                  [(o, f"With that specific heat it would have taken {dec(round(mass * o * dt, 1))} J.") for o in rng.sample(others, 3)],
                  sub="specific_heat", tags=["thermochemistry", "heat"],
                  why=f"c = q/(mΔT) = {dec(heat)}/(({mass})({dt})) = {c} J/(g·°C), which matches {metal}.")
-    mass, dt, n = rng.choice([100, 200, 50]), rng.choice([2, 4, 5, 8, 10]), rng.choice([0.01, 0.02, 0.05, 0.1])
+    # salts take in or give off up to about 80 kJ/mol as they dissolve
+    mass, dt, n = rng.choice([(m, t, n) for m in (50, 100, 200) for t in (2, 4, 5, 8, 10) for n in (0.02, 0.05, 0.1, 0.2) if 5 <= m * 4.2 * t / 1000 / n <= 80])
     up = rng.random() < 0.6
     dh = round(mass * 4.2 * dt / 1000 / n, 1) * (-1 if up else 1)
-    return q(rng, f"When {n} mol of a salt dissolves in {mass} g of water in a calorimeter, the temperature of the "
-                  f"water {'rises' if up else 'falls'} by {dt}°C. What is the enthalpy of solution of the salt? "
-                  f"{WATER_C} Assume no heat is lost.", dh, "kJ/mol",
+    return q(rng, f"When {n} mol of a salt dissolves in water in a calorimeter to make {mass} g of solution, the temperature "
+                  f"{'rises' if up else 'falls'} by {dt}°C. What is the enthalpy of solution of the salt? Take the specific heat "
+                  f"of the solution as 4.2 J/(g·°C), and assume no heat is lost.", dh, "kJ/mol",
              [(-dh, "A temperature rise means the process released heat (ΔH < 0); a fall means it absorbed heat."),
               (round(dh * n, 2), "Divide the heat by the number of moles."), (dh * 1000, "Convert joules to kilojoules.")],
              sub="calorimetry", tags=["thermochemistry", "calorimetry"],
-             why=f"q(water) = ({mass})(4.2)({dt}) = {dec(mass * 4.2 * dt)} J = {dec(mass * 4.2 * dt / 1000, 3)} kJ. Per mole: "
+             why=f"q(solution) = ({mass})(4.2)({dt}) = {dec(mass * 4.2 * dt)} J = {dec(mass * 4.2 * dt / 1000, 3)} kJ. Per mole: "
                  f"{dec(mass * 4.2 * dt / 1000, 3)}/{n} = {dec(abs(dh))} kJ/mol, {'released, so ΔH is negative' if up else 'absorbed, so ΔH is positive'}.")
 
 
@@ -2860,7 +2863,7 @@ def eq_magnitude(rng, d):
 
 
 KSP_VALUES = [("AgCl", 1.8, -10), ("AgBr", 5.0, -13), ("AgI", 8.5, -17), ("BaSO₄", 1.1, -10), ("CaCO₃", 3.3, -9),
-              ("PbSO₄", 2.5, -8), ("CuS", 6.0, -37), ("ZnS", 2.0, -25), ("CaSO₄", 4.9, -5)]
+              ("PbSO₄", 2.5, -8), ("CuS", 6.0, -37), ("CaSO₄", 4.9, -5)]
 ACID_EFFECT = [("Mg(OH)₂", True, "H⁺ reacts with OH⁻, removing a product of the dissolving equilibrium"),
                ("CaCO₃", True, "H⁺ reacts with CO₃²⁻, removing a product of the dissolving equilibrium"),
                ("CaF₂", True, "H⁺ reacts with F⁻, the conjugate base of the weak acid HF"),

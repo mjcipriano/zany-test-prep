@@ -391,6 +391,7 @@ def gs_partial(q, d):
 def gs_molarity(q, d):
     if d == "easy":
         n, v = q.f("contains # mol...in # L")
+        assert n / v <= 2                                                # a solution that can be made
         return n / v
     if d == "hard":
         c = q.f("in a # M")
@@ -645,7 +646,8 @@ def th_heat(q, d):
     if d == "medium":
         m, h, t = q.f("A # g sample...absorbs # J...rises by #°C")
         return h / (m * t)
-    n, m, t = q.f("When # mol...in # g...by #°C")
+    n, m, t = q.f("When # mol...to make # g...by #°C")
+    assert m * 4.2 * t / 1000 / n < 85
     return (-1 if "rises" in q.p else 1) * m * 4.2 * t / 1000 / n
 
 
