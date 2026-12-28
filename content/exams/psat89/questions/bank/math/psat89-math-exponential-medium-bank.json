@@ -11,39 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 12 hours: every 12 hours, half of it decays. If the sample starts at 48 grams, how many grams remain after 36 hours?",
+    "prompt": "A population of 48 views of a video is cut to one-quarter every day. How many will there be after 2 days?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        "text": "6",
+        "rationale": "This divides once by r×time instead of repeatedly."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "40",
+        "rationale": "This subtracts instead of repeatedly dividing."
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "That is after one half-life only."
+        "text": "12",
+        "rationale": "This stops one period too early."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "Divide by 2 repeatedly (3 times), not by 2·3."
+        "text": "3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "36 hours is 3 half-lives; 48 ÷ 2^3 = 6 grams.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Divide by 4 each day: 48 ÷ 4^2 = 3.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "family:ex_value"
     ],
-    "answer_verification": "48/2^3"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0002",
@@ -57,38 +56,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 1500(0.59)^t gives the value, in dollars, of a car t years after it was first measured. By what percent does the value of the car decrease each year?",
+    "prompt": "A count of 25 rabbits is multiplied by 3 every year. After how many years will the count first reach 675?",
     "answer": {
       "type": "numeric",
-      "value": 41,
+      "value": 3,
       "accepted": [
-        "41"
+        "3"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 59,
-          "note": "The factor 0.59 means 59% of the last value. The change is the difference from 100%."
+          "value": 9,
+          "note": "Count how many times 3 must be multiplied in."
         },
         {
-          "value": 1500,
-          "note": "This is the value when t = 0."
+          "value": 4,
+          "note": "That is one period too many."
         },
         {
-          "value": 0.41,
-          "note": "The question asks for a percent. Multiply by 100."
+          "value": 27,
+          "note": "That is the growth multiple, not the number of periods."
+        },
+        {
+          "value": 2,
+          "note": "That is one period too few."
         }
       ]
     },
-    "explanation": "Each year the value is multiplied by 0.59, which is 1 − 0.41. So it decreases by 41% each year. Type 41.",
-    "estimated_time_seconds": 70,
+    "explanation": "25·3^t = 675 → 3^t = 27 = 3^3 → t = 3.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "advanced-math",
       "exponential",
-      "percent",
       "grid-in",
-      "family:ty_growth_rate"
+      "family:ty_ex_periods"
     ],
-    "answer_verification": "answer=41"
+    "answer_verification": "25*3^3=675"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0003",
@@ -102,39 +105,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 50 minutes: every 50 minutes, half of it decays. If the sample starts at 80 grams, how many grams remain after 150 minutes?",
+    "prompt": "The function f(t) = 50(1.3)^t models the mass, in grams, of a yeast culture t hours after it was first measured. By what percent does the quantity increase each hour?",
     "choices": [
       {
         "id": "A",
-        "text": "40",
-        "rationale": "That is after one half-life only."
-      },
-      {
-        "id": "B",
-        "text": "10",
+        "text": "30%",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "130%",
+        "rationale": "130% is the factor as a percent; the change is the part above or below 100%."
+      },
+      {
         "id": "C",
-        "text": "5",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        "text": "60%",
+        "rationale": "Arithmetic slip; 1.3 − 1 = ±0.3."
       },
       {
         "id": "D",
-        "text": "40/3",
-        "rationale": "Divide by 2 repeatedly (3 times), not by 2·3."
+        "text": "70%",
+        "rationale": "Compare the factor to 1 (100%)."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "150 minutes is 3 half-lives; 80 ÷ 2^3 = 10 grams.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "The factor 1.3 = 1 + 0.3, so the quantity grows by 30% per hour.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "80/2^3"
+    "answer_verification": "rate=30%"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0004",
@@ -148,39 +151,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "Felix deposits $1200 in an account that earns 3% interest, compounded annually. What is the balance, in dollars, after 1 year?",
+    "prompt": "The function f(t) = 800(1.12)^t models the mass, in grams, of a yeast culture t hours after it was first measured. What was the initial value?",
     "choices": [
       {
         "id": "A",
-        "text": "$1,234",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "12",
+        "rationale": "That is the percent rate, not the starting value."
       },
       {
         "id": "B",
-        "text": "$1,236",
-        "rationale": "Correct."
+        "text": "704",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "C",
-        "text": "$1,273.08",
-        "rationale": "That is one year too many."
+        "text": "800",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "$36",
-        "rationale": "That is only the interest earned, not the balance."
+        "text": "716",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "A = P(1 + r)^t = 1200(1.03)^1 = 1236.00.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "At t = 0, f(0) = 800·(1.12)⁰ = 800.",
+    "estimated_time_seconds": 65,
     "tags": [
       "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "A=1236.00"
+    "answer_verification": "f(0)=800"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0005",
@@ -194,39 +197,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 150(1.02)^t models the number of fish in a lake t years after it was first measured. By what percent does the quantity increase each year?",
+    "prompt": "A population of 1539 users of an app is cut to one-third every month. How many will there be after 4 months?",
     "choices": [
       {
         "id": "A",
-        "text": "4%",
-        "rationale": "Arithmetic slip; 1.02 − 1 = ±0.02."
+        "text": "12",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "B",
-        "text": "2%",
+        "text": "19",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "98%",
-        "rationale": "Compare the factor to 1 (100%)."
+        "text": "13",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "D",
-        "text": "102%",
-        "rationale": "102% is the factor as a percent; the change is the part above or below 100%."
+        "text": "11",
+        "rationale": "This is not what the calculation gives; work through each step again."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The factor 1.02 = 1 + 0.02, so the quantity grows by 2% per year.",
+    "explanation": "Divide by 3 each month: 1539 ÷ 3^4 = 19.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "family:ex_value"
     ],
-    "answer_verification": "rate=2%"
+    "answer_verification": "val=19"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0006",
@@ -240,39 +242,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "Keiko deposits $10000 in an account that earns 5% interest, compounded annually. What is the balance, in dollars, after 2 years?",
+    "prompt": "A population of 15 subscribers to a newsletter doubles every month. How many will there be after 2 months?",
     "choices": [
       {
         "id": "A",
-        "text": "$11,576.25",
-        "rationale": "That is one year too many."
+        "text": "30",
+        "rationale": "This is the count one period too early."
       },
       {
         "id": "B",
-        "text": "$11,000",
-        "rationale": "Compound interest multiplies each year; it doesn't add the same amount."
+        "text": "120",
+        "rationale": "This is one period too late."
       },
       {
         "id": "C",
-        "text": "$1,000",
-        "rationale": "That is only the interest earned, not the balance."
+        "text": "60",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "$11,025",
-        "rationale": "Correct."
+        "text": "19",
+        "rationale": "This adds instead of repeatedly multiplying."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A = P(1 + r)^t = 10000(1.05)^2 = 11025.00.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Multiply by 2 each month: 15 × 2^2 = 60.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "family:ex_value"
     ],
-    "answer_verification": "A=11025.00"
+    "answer_verification": "val=60"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0007",
@@ -286,42 +287,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A population of 2025 cells in a sample is cut to one-third every hour. How many will there be after 4 hours?",
+    "prompt": "The number of duckweed plants in a pond doubles every 4 days. There are 7 at the start. How many are there after 20 days?",
     "answer": {
       "type": "numeric",
-      "value": 25,
+      "value": 224,
       "accepted": [
-        "25"
+        "224"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 2013,
-          "note": "This subtracts instead of repeatedly dividing."
+          "value": 70,
+          "note": "The number is multiplied by 2 each time, so use 2^5, not 2 · 5."
         },
         {
-          "value": 75,
-          "note": "This stops one period too early."
+          "value": 112,
+          "note": "There are 5 periods, not 4."
         },
         {
-          "value": 168,
-          "note": "This divides once by r×time instead of repeatedly."
-        },
-        {
-          "value": 26,
-          "note": "This goes one period too far."
+          "value": 448,
+          "note": "There are 5 periods, not 6."
         }
       ]
     },
-    "explanation": "Divide by 3 each hour: 2025 ÷ 3^4 = 25.",
-    "estimated_time_seconds": 80,
+    "explanation": "In 20 days there are 20/4 = 5 periods of 4 days. The number is 7 · 2^5 = 224.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
+      "model",
       "grid-in",
-      "family:ty_ex_value"
+      "family:ty_growth_periods"
     ],
-    "answer_verification": "val=25"
+    "answer_verification": "answer=224"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0008",
@@ -335,38 +332,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "There are 2 subscribers to a newsletter, and the number triples each month. How many subscribers are there after 4 months?",
+    "prompt": "A count of 20 bacteria is multiplied by 3 every day. After how many days will the count first reach 180?",
     "choices": [
       {
         "id": "A",
-        "text": "24",
-        "rationale": "This grows linearly (×r×time) instead of exponentially."
-      },
-      {
-        "id": "B",
-        "text": "162",
+        "text": "2",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1",
+        "rationale": "That is one period too few."
+      },
+      {
         "id": "C",
-        "text": "54",
-        "rationale": "This is the count one period too early."
+        "text": "3",
+        "rationale": "That is one period too many."
       },
       {
         "id": "D",
-        "text": "14",
-        "rationale": "This adds instead of repeatedly multiplying."
+        "text": "9",
+        "rationale": "That is the growth multiple, not the number of periods."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Multiply by 3 each month: 2 × 3^4 = 162.",
+    "correct_choice": "A",
+    "explanation": "20·3^t = 180 → 3^t = 9 = 3^2 → t = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_value"
+      "family:ex_periods"
     ],
-    "answer_verification": "val=162"
+    "answer_verification": "20*3^2=180"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0009",
@@ -380,31 +377,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 150(1.12)^t models the number of fish in a lake t years after it was first measured. By what percent does the quantity increase each year?",
+    "prompt": "The function f(t) = 200(0.96)^t models the value, in dollars, of a collectible t years after it was first measured. By what percent does the quantity decrease each year?",
     "choices": [
       {
         "id": "A",
-        "text": "12%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "24%",
-        "rationale": "Arithmetic slip; 1.12 − 1 = ±0.12."
-      },
-      {
-        "id": "C",
-        "text": "88%",
+        "text": "104%",
         "rationale": "Compare the factor to 1 (100%)."
       },
       {
+        "id": "B",
+        "text": "96%",
+        "rationale": "96% is the factor as a percent; the change is the part above or below 100%."
+      },
+      {
+        "id": "C",
+        "text": "8%",
+        "rationale": "Arithmetic slip; 0.96 − 1 = ±0.04."
+      },
+      {
         "id": "D",
-        "text": "112%",
-        "rationale": "112% is the factor as a percent; the change is the part above or below 100%."
+        "text": "4%",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The factor 1.12 = 1 + 0.12, so the quantity grows by 12% per year.",
+    "correct_choice": "D",
+    "explanation": "The factor 0.96 = 1 − 0.04, so the quantity shrinks by 4% per year.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
@@ -412,7 +409,7 @@
       "interpret",
       "family:ex_interpret"
     ],
-    "answer_verification": "rate=12%"
+    "answer_verification": "rate=4%"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0010",
@@ -426,24 +423,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A population of 10 doubles every hour. What is the population after 2 hours?",
+    "prompt": "The function f(t) = 2400(0.93)^t gives the amount of medicine, in milligrams, in a patient's body t hours after it was first measured. By what percent does the amount of medicine in the patient's body decrease each hour?",
     "answer": {
       "type": "numeric",
-      "value": 40,
+      "value": 7,
       "accepted": [
-        "40"
+        "7"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 93,
+          "note": "The factor 0.93 means 93% of the last value. The change is the difference from 100%."
+        },
+        {
+          "value": 2400,
+          "note": "This is the value when t = 0."
+        },
+        {
+          "value": 0.07,
+          "note": "The question asks for a percent. Multiply by 100."
+        }
+      ]
     },
-    "explanation": "10 × 2^2 = 40.",
-    "estimated_time_seconds": 85,
+    "explanation": "Each hour the value is multiplied by 0.93, which is 1 − 0.07. So it decreases by 7% each hour. Type 7.",
+    "estimated_time_seconds": 70,
     "tags": [
-      "advanced-math",
       "exponential",
+      "percent",
       "grid-in",
-      "family:ex_gridin"
+      "family:ty_growth_rate"
     ],
-    "answer_verification": "val=40"
+    "answer_verification": "answer=7"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0011",
@@ -457,31 +468,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 100 years: every 100 years, half of it decays. If the sample starts at 160 grams, how many grams remain after 200 years?",
+    "prompt": "A radioactive sample has a half-life of 5 minutes: every 5 minutes, half of it decays. If the sample starts at 48 grams, how many grams remain after 15 minutes?",
     "choices": [
       {
         "id": "A",
-        "text": "45",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "80",
+        "text": "24",
         "rationale": "That is after one half-life only."
       },
       {
-        "id": "C",
-        "text": "20",
+        "id": "B",
+        "text": "3",
         "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
       },
       {
-        "id": "D",
-        "text": "40",
+        "id": "C",
+        "text": "6",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "Divide by 2 repeatedly (3 times), not by 2·3."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "200 years is 2 half-lives; 160 ÷ 2^2 = 40 grams.",
+    "correct_choice": "C",
+    "explanation": "15 minutes is 3 half-lives; 48 ÷ 2^3 = 6 grams.",
     "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
@@ -489,7 +500,7 @@
       "half-life",
       "family:ex_periods"
     ],
-    "answer_verification": "160/2^2"
+    "answer_verification": "48/2^3"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0012",
@@ -503,39 +514,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 80(1.03)^t models the value, in dollars, of a collectible t years after it was first measured. What was the initial value?",
+    "prompt": "A population of 40 bacteria in a culture triples every hour. How many will there be after 3 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "80",
-        "rationale": "Correct."
+        "text": "360",
+        "rationale": "This grows linearly (×r×time) instead of exponentially."
       },
       {
         "id": "B",
-        "text": "85",
-        "rationale": "That is the value after two periods."
+        "text": "3240",
+        "rationale": "This is one period too late."
       },
       {
         "id": "C",
-        "text": "82",
-        "rationale": "That is the value after one year."
+        "text": "49",
+        "rationale": "This adds instead of repeatedly multiplying."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "That is the percent rate, not the starting value."
+        "text": "1080",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "At t = 0, f(0) = 80·(1.03)⁰ = 80.",
-    "estimated_time_seconds": 65,
+    "correct_choice": "D",
+    "explanation": "Multiply by 3 each hour: 40 × 3^3 = 1080.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "family:ex_value"
     ],
-    "answer_verification": "f(0)=80"
+    "answer_verification": "val=1080"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0013",
@@ -549,39 +559,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 1200(1.2)^t models the number of fish in a lake t years after it was first measured. By what percent does the quantity increase each year?",
+    "prompt": "A radioactive sample has a half-life of 8 hours: every 8 hours, half of it decays. If the sample starts at 320 grams, how many grams remain after 16 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "40%",
-        "rationale": "Arithmetic slip; 1.2 − 1 = ±0.2."
+        "text": "40",
+        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
       },
       {
         "id": "B",
-        "text": "20%",
-        "rationale": "Correct."
+        "text": "84",
+        "rationale": "This comes from a small arithmetic slip; recompute carefully."
       },
       {
         "id": "C",
-        "text": "120%",
-        "rationale": "120% is the factor as a percent; the change is the part above or below 100%."
+        "text": "80",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "80%",
-        "rationale": "Compare the factor to 1 (100%)."
+        "text": "160",
+        "rationale": "That is after one half-life only."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The factor 1.2 = 1 + 0.2, so the quantity grows by 20% per year.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "16 hours is 2 half-lives; 320 ÷ 2^2 = 80 grams.",
+    "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "half-life",
+      "family:ex_periods"
     ],
-    "answer_verification": "rate=20%"
+    "answer_verification": "320/2^2"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0014",
@@ -595,38 +605,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "There are 30 users of an app, and the number doubles each month. How many users are there after 2 months?",
+    "prompt": "A population of 5 subscribers to a newsletter doubles every month. How many will there be after 2 months?",
     "choices": [
       {
         "id": "A",
-        "text": "60",
-        "rationale": "This is the count one period too early."
+        "text": "20",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "34",
-        "rationale": "This adds instead of repeatedly multiplying."
-      },
-      {
-        "id": "C",
-        "text": "240",
+        "text": "40",
         "rationale": "This is one period too late."
       },
       {
+        "id": "C",
+        "text": "10",
+        "rationale": "This is the count one period too early."
+      },
+      {
         "id": "D",
-        "text": "120",
-        "rationale": "Correct."
+        "text": "9",
+        "rationale": "This adds instead of repeatedly multiplying."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Multiply by 2 each month: 30 × 2^2 = 120.",
+    "correct_choice": "A",
+    "explanation": "Multiply by 2 each month: 5 × 2^2 = 20.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
       "family:ex_value"
     ],
-    "answer_verification": "val=120"
+    "answer_verification": "val=20"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0015",
@@ -640,30 +650,30 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 8 years: every 8 years, half of it decays. If the sample starts at 120 grams, how many grams remain after 24 years?",
+    "prompt": "A radioactive sample has a half-life of 12 days: every 12 days, half of it decays. If the sample starts at 64 grams, how many grams remain after 36 days?",
     "answer": {
       "type": "numeric",
-      "value": 15,
+      "value": 8,
       "accepted": [
-        "15"
+        "8"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 60,
+          "value": 10.666666666666666,
+          "note": "Divide by 2 repeatedly (3 times), not by 2·3."
+        },
+        {
+          "value": 32,
           "note": "That is after one half-life only."
         },
         {
-          "value": 7.5,
+          "value": 4,
           "note": "Each half-life halves what remains; it doesn't subtract a fixed amount."
-        },
-        {
-          "value": 20,
-          "note": "Divide by 2 repeatedly (3 times), not by 2·3."
         }
       ]
     },
-    "explanation": "24 years is 3 half-lives; 120 ÷ 2^3 = 15 grams.",
+    "explanation": "36 days is 3 half-lives; 64 ÷ 2^3 = 8 grams.",
     "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
@@ -672,7 +682,7 @@
       "grid-in",
       "family:ty_ex_periods"
     ],
-    "answer_verification": "120/2^3"
+    "answer_verification": "64/2^3"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0016",
@@ -686,38 +696,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A count of 5 subscribers is multiplied by 2 every month. After how many months will the count first reach 80?",
+    "prompt": "Which of the following functions models exponential decay?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "That is one period too few."
+        "text": "f(t) = 500(1.25)^t",
+        "rationale": "A base greater than 1 gives exponential growth."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "That is the growth multiple, not the number of periods."
+        "text": "f(t) = 500(0.8)^t",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "That is one period too many."
+        "text": "f(t) = 500 + 27t",
+        "rationale": "Adding a fixed amount each period is linear growth."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "f(t) = 500 − 27t",
+        "rationale": "Subtracting a fixed amount each period is linear decay."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "5·2^t = 80 → 2^t = 16 = 2^4 → t = 4.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Exponential functions have t in the exponent; the base below 1 gives exponential decay: f(t) = 500(0.8)^t.",
+    "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_periods"
+      "identify",
+      "family:ex_identify_type"
     ],
-    "answer_verification": "5*2^4=80"
+    "answer_verification": "f(t) = 500(0.8)^t"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0017",
@@ -731,38 +742,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 368 views of a video halves every day. How many will there be after 4 days?",
+    "prompt": "The function f(t) = 1000(1.3)^t models the value, in dollars, of a collectible t years after it was first measured. By what percent does the quantity increase each year?",
     "choices": [
       {
         "id": "A",
-        "text": "46",
-        "rationale": "This divides once by r×time instead of repeatedly."
+        "text": "70%",
+        "rationale": "Compare the factor to 1 (100%)."
       },
       {
         "id": "B",
-        "text": "24",
-        "rationale": "This goes one period too far."
+        "text": "60%",
+        "rationale": "Arithmetic slip; 1.3 − 1 = ±0.3."
       },
       {
         "id": "C",
-        "text": "23",
-        "rationale": "Correct."
+        "text": "130%",
+        "rationale": "130% is the factor as a percent; the change is the part above or below 100%."
       },
       {
         "id": "D",
-        "text": "360",
-        "rationale": "This subtracts instead of repeatedly dividing."
+        "text": "30%",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Divide by 2 each day: 368 ÷ 2^4 = 23.",
+    "correct_choice": "D",
+    "explanation": "The factor 1.3 = 1 + 0.3, so the quantity grows by 30% per year.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_value"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "val=23"
+    "answer_verification": "rate=30%"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0018",
@@ -776,38 +788,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 200(1.11)^t gives the population of a town t years after it was first measured. By what percent does the population of the town increase each year?",
+    "prompt": "A population of 2 bacteria in a culture triples every hour. How many will there be after 2 hours?",
     "answer": {
       "type": "numeric",
-      "value": 11,
+      "value": 18,
       "accepted": [
-        "11"
+        "18"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 111,
-          "note": "The factor 1.11 means 111% of the last value. The change is the difference from 100%."
+          "value": 54,
+          "note": "This is one period too late."
         },
         {
-          "value": 200,
-          "note": "This is the value when t = 0."
+          "value": 6,
+          "note": "This is the count one period too early."
         },
         {
-          "value": 0.11,
-          "note": "The question asks for a percent. Multiply by 100."
+          "value": 8,
+          "note": "This adds instead of repeatedly multiplying."
+        },
+        {
+          "value": 12,
+          "note": "This grows linearly (×r×time) instead of exponentially."
         }
       ]
     },
-    "explanation": "Each year the value is multiplied by 1.11, which is 1 + 0.11. So it increases by 11% each year. Type 11.",
-    "estimated_time_seconds": 70,
+    "explanation": "Multiply by 3 each hour: 2 × 3^2 = 18.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "advanced-math",
       "exponential",
-      "percent",
       "grid-in",
-      "family:ty_growth_rate"
+      "family:ty_ex_value"
     ],
-    "answer_verification": "answer=11"
+    "answer_verification": "val=18"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0019",
@@ -821,31 +837,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 250(0.94)^t models the number of members of a club t months after it was first measured. By what percent does the quantity decrease each month?",
+    "prompt": "The function f(t) = 2000(0.75)^t models the number of fish in a lake t years after it was first measured. By what percent does the quantity decrease each year?",
     "choices": [
       {
         "id": "A",
-        "text": "94%",
-        "rationale": "94% is the factor as a percent; the change is the part above or below 100%."
-      },
-      {
-        "id": "B",
-        "text": "12%",
-        "rationale": "Arithmetic slip; 0.94 − 1 = ±0.06."
-      },
-      {
-        "id": "C",
-        "text": "106%",
+        "text": "125%",
         "rationale": "Compare the factor to 1 (100%)."
       },
       {
+        "id": "B",
+        "text": "50%",
+        "rationale": "Arithmetic slip; 0.75 − 1 = ±0.25."
+      },
+      {
+        "id": "C",
+        "text": "75%",
+        "rationale": "75% is the factor as a percent; the change is the part above or below 100%."
+      },
+      {
         "id": "D",
-        "text": "6%",
+        "text": "25%",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The factor 0.94 = 1 − 0.06, so the quantity shrinks by 6% per month.",
+    "explanation": "The factor 0.75 = 1 − 0.25, so the quantity shrinks by 25% per year.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
@@ -853,7 +869,7 @@
       "interpret",
       "family:ex_interpret"
     ],
-    "answer_verification": "rate=6%"
+    "answer_verification": "rate=25%"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0020",
@@ -867,38 +883,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A count of 25 rabbits is multiplied by 4 every year. After how many years will the count first reach 1600?",
+    "prompt": "Imani deposits $6000 in an account that earns 4% interest, compounded annually. What is the balance, in dollars, after 2 years?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "That is one period too few."
+        "text": "$6,480",
+        "rationale": "Compound interest multiplies each year; it doesn't add the same amount."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "$480",
+        "rationale": "That is only the interest earned, not the balance."
       },
       {
         "id": "C",
-        "text": "64",
-        "rationale": "That is the growth multiple, not the number of periods."
+        "text": "$6,489.60",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "That is one period too many."
+        "text": "$6,749.18",
+        "rationale": "That is one year too many."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "25·4^t = 1600 → 4^t = 64 = 4^3 → t = 3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "A = P(1 + r)^t = 6000(1.04)^2 = 6489.60.",
+    "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_periods"
+      "compound",
+      "family:ex_compound"
     ],
-    "answer_verification": "25*4^3=1600"
+    "answer_verification": "A=6489.60"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0021",
@@ -912,39 +929,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 250(0.75)^t models the number of fish in a lake t years after it was first measured. By what percent does the quantity decrease each year?",
+    "prompt": "A radioactive sample has a half-life of 8 minutes: every 8 minutes, half of it decays. If the sample starts at 240 grams, how many grams remain after 24 minutes?",
     "choices": [
       {
         "id": "A",
-        "text": "50%",
-        "rationale": "Arithmetic slip; 0.75 − 1 = ±0.25."
+        "text": "120",
+        "rationale": "That is after one half-life only."
       },
       {
         "id": "B",
-        "text": "75%",
-        "rationale": "75% is the factor as a percent; the change is the part above or below 100%."
+        "text": "40",
+        "rationale": "Divide by 2 repeatedly (3 times), not by 2·3."
       },
       {
         "id": "C",
-        "text": "25%",
+        "text": "30",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "125%",
-        "rationale": "Compare the factor to 1 (100%)."
+        "text": "15",
+        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The factor 0.75 = 1 − 0.25, so the quantity shrinks by 25% per year.",
-    "estimated_time_seconds": 80,
+    "explanation": "24 minutes is 3 half-lives; 240 ÷ 2^3 = 30 grams.",
+    "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "half-life",
+      "family:ex_periods"
     ],
-    "answer_verification": "rate=25%"
+    "answer_verification": "240/2^3"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0022",
@@ -958,39 +975,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 300(0.7)^t models the number of fish in a lake t years after it was first measured. What was the initial value?",
+    "prompt": "A count of 50 cells is multiplied by 5 every hour. After how many hours will the count first reach 6250?",
     "choices": [
       {
         "id": "A",
-        "text": "147",
-        "rationale": "That is the value after two periods."
+        "text": "4",
+        "rationale": "That is one period too many."
       },
       {
         "id": "B",
-        "text": "300",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "That is one period too few."
       },
       {
         "id": "C",
-        "text": "30",
-        "rationale": "That is the percent rate, not the starting value."
+        "text": "125",
+        "rationale": "That is the growth multiple, not the number of periods."
       },
       {
         "id": "D",
-        "text": "210",
-        "rationale": "That is the value after one year."
+        "text": "3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "At t = 0, f(0) = 300·(0.7)⁰ = 300.",
-    "estimated_time_seconds": 65,
+    "correct_choice": "D",
+    "explanation": "50·5^t = 6250 → 5^t = 125 = 5^3 → t = 3.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "family:ex_periods"
     ],
-    "answer_verification": "f(0)=300"
+    "answer_verification": "50*5^3=6250"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0023",
@@ -1004,30 +1020,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A population of 60 bacteria in a culture halves every hour. How many will there be after 2 hours?",
+    "prompt": "A population of 176 fruit flies in a jar halves every week. How many will there be after 3 weeks?",
     "answer": {
       "type": "numeric",
-      "value": 15,
+      "value": 22,
       "accepted": [
-        "15"
+        "22"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 56,
-          "note": "This subtracts instead of repeatedly dividing."
-        },
-        {
-          "value": 30,
+          "value": 44,
           "note": "This stops one period too early."
         },
         {
-          "value": 16,
+          "value": 170,
+          "note": "This subtracts instead of repeatedly dividing."
+        },
+        {
+          "value": 29,
+          "note": "This divides once by r×time instead of repeatedly."
+        },
+        {
+          "value": 11,
           "note": "This goes one period too far."
         }
       ]
     },
-    "explanation": "Divide by 2 each hour: 60 ÷ 2^2 = 15.",
+    "explanation": "Divide by 2 each week: 176 ÷ 2^3 = 22.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
@@ -1035,7 +1055,7 @@
       "grid-in",
       "family:ty_ex_value"
     ],
-    "answer_verification": "val=15"
+    "answer_verification": "val=22"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0024",
@@ -1049,38 +1069,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 20 users of an app triples every month. How many will there be after 2 months?",
+    "prompt": "A count of 20 subscribers is multiplied by 3 every year. After how many years will the count first reach 180?",
     "choices": [
       {
         "id": "A",
-        "text": "180",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "That is one period too few."
       },
       {
         "id": "B",
-        "text": "60",
-        "rationale": "This is the count one period too early."
+        "text": "9",
+        "rationale": "That is the growth multiple, not the number of periods."
       },
       {
         "id": "C",
-        "text": "120",
-        "rationale": "This grows linearly (×r×time) instead of exponentially."
+        "text": "3",
+        "rationale": "That is one period too many."
       },
       {
         "id": "D",
-        "text": "26",
-        "rationale": "This adds instead of repeatedly multiplying."
+        "text": "2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Multiply by 3 each month: 20 × 3^2 = 180.",
+    "correct_choice": "D",
+    "explanation": "20·3^t = 180 → 3^t = 9 = 3^2 → t = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_value"
+      "family:ex_periods"
     ],
-    "answer_verification": "val=180"
+    "answer_verification": "20*3^2=180"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0025",
@@ -1094,38 +1114,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 81 views of a video is cut to one-third every day. How many will there be after 2 days?",
+    "prompt": "The function f(t) = 1200(1.02)^t models the mass, in grams, of a yeast culture t hours after it was first measured. By what percent does the quantity increase each hour?",
     "choices": [
       {
         "id": "A",
-        "text": "75",
-        "rationale": "This subtracts instead of repeatedly dividing."
+        "text": "4%",
+        "rationale": "Arithmetic slip; 1.02 − 1 = ±0.02."
       },
       {
         "id": "B",
-        "text": "13",
-        "rationale": "This divides once by r×time instead of repeatedly."
+        "text": "2%",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "27",
-        "rationale": "This stops one period too early."
+        "text": "102%",
+        "rationale": "102% is the factor as a percent; the change is the part above or below 100%."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "98%",
+        "rationale": "Compare the factor to 1 (100%)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Divide by 3 each day: 81 ÷ 3^2 = 9.",
+    "correct_choice": "B",
+    "explanation": "The factor 1.02 = 1 + 0.02, so the quantity grows by 2% per hour.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_value"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "val=9"
+    "answer_verification": "rate=2%"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0026",
@@ -1139,42 +1160,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A count of 2 subscribers is multiplied by 3 every year. After how many years will the count first reach 486?",
+    "prompt": "There are 12 fruit flies in a jar, and the number doubles each week. How many fruit flies are there after 5 weeks?",
     "answer": {
       "type": "numeric",
-      "value": 5,
+      "value": 384,
       "accepted": [
-        "5"
+        "384"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 4,
-          "note": "That is one period too few."
+          "value": 192,
+          "note": "This is the count one period too early."
         },
         {
-          "value": 243,
-          "note": "That is the growth multiple, not the number of periods."
+          "value": 768,
+          "note": "This is one period too late."
         },
         {
-          "value": 81,
-          "note": "Count how many times 3 must be multiplied in."
+          "value": 22,
+          "note": "This adds instead of repeatedly multiplying."
         },
         {
-          "value": 6,
-          "note": "That is one period too many."
+          "value": 120,
+          "note": "This grows linearly (×r×time) instead of exponentially."
         }
       ]
     },
-    "explanation": "2·3^t = 486 → 3^t = 243 = 3^5 → t = 5.",
+    "explanation": "Multiply by 2 each week: 12 × 2^5 = 384.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
       "grid-in",
-      "family:ty_ex_periods"
+      "family:ty_ex_value"
     ],
-    "answer_verification": "2*3^5=486"
+    "answer_verification": "val=384"
   },
   {
     "question_id": "psat89-math-exponential-medium-b0027",
@@ -1188,38 +1209,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 100 days: every 100 days, half of it decays. If the sample starts at 200 grams, how many grams remain after 200 days?",
+    "prompt": "A population of 1792 subscribers to a newsletter is cut to one-quarter every month. How many will there be after 4 months?",
     "choices": [
       {
         "id": "A",
-        "text": "100",
-        "rationale": "That is after one half-life only."
+        "text": "112",
+        "rationale": "This divides once by r×time instead of repeatedly."
       },
       {
         "id": "B",
-        "text": "50",
-        "rationale": "Correct."
+        "text": "1776",
+        "rationale": "This subtracts instead of repeatedly dividing."
       },
       {
         "id": "C",
-        "text": "25",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        "text": "7",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "154/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "28",
+        "rationale": "This stops one period too early."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "200 days is 2 half-lives; 200 ÷ 2^2 = 50 grams.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Divide by 4 each month: 1792 ÷ 4^4 = 7.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "family:ex_value"
     ],
-    "answer_verification": "200/2^2"
+    "answer_verification": "val=7"
   }
 ]

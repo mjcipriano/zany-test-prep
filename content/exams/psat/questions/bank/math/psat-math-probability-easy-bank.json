@@ -9,41 +9,40 @@
     "lesson_id": "psat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a group of 60 customers, 30 bought coffee, 39 bought a pastry, and 15 do both. If one of the customers who bought coffee is chosen at random, what is the probability that this person also bought a pastry?",
+    "prompt": "A survey found that 5% of a town's residents use public transit. If 100 residents are selected at random, about how many would be expected to use public transit?",
     "choices": [
       {
         "id": "A",
-        "text": "1/2",
-        "rationale": "Correct."
+        "text": "15",
+        "rationale": "Arithmetic slip; recompute the percent of 100."
       },
       {
         "id": "B",
-        "text": "5/13",
-        "rationale": "Condition on those who bought coffee, not those who bought a pastry."
+        "text": "95",
+        "rationale": "That is the expected number who do NOT use transit."
       },
       {
         "id": "C",
-        "text": "1/4",
-        "rationale": "Condition on the group who bought coffee, not everyone."
+        "text": "500",
+        "rationale": "Divide by 100 when using a percent."
       },
       {
         "id": "D",
-        "text": "−2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Restrict to the 30 who bought coffee; 15 of them also bought a pastry: 1/2.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "Expected count = probability × sample size = 5/100 × 100 = 5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
+      "expected",
+      "family:pb_expected"
     ],
-    "answer_verification": "total=60,a=30,b=39,both=15"
+    "answer_verification": "val=5"
   },
   {
     "question_id": "psat-math-probability-easy-b0002",
@@ -57,34 +56,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 102 responses. If one response is chosen at random, what is the probability that it is from the Morning group?",
+    "prompt": "The table summarizes 126 responses. If one response is chosen at random, what is the probability that it is from the Adults group?",
     "answer": {
       "type": "numeric",
-      "value": 0.6078431372549019,
+      "value": 0.4444444444444444,
       "accepted": [
-        "31/51"
+        "4/9"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.5,
-          "note": "That is the probability of the Member column."
-        },
-        {
-          "value": 1.55,
+          "value": 0.8,
           "note": "Divide by the grand total, not the other row."
         },
         {
-          "value": 0.39215686274509803,
-          "note": "That is the probability of the Afternoon row."
+          "value": 0.1111111111111111,
+          "note": "That uses only one cell (14), not the whole row."
         },
         {
-          "value": 0.4117647058823529,
-          "note": "That uses only one cell (42), not the whole row."
+          "value": 0.5555555555555556,
+          "note": "That is the probability of the Children row."
+        },
+        {
+          "value": 0.3968253968253968,
+          "note": "That is the probability of the Member column."
         }
       ]
     },
-    "explanation": "The Morning row totals 62 of 102: 31/51.",
+    "explanation": "The Adults row totals 56 of 126: 4/9.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -104,27 +103,27 @@
         ],
         "rows": [
           [
-            "Morning",
+            "Adults",
+            "14",
             "42",
-            "20",
-            "62"
+            "56"
           ],
           [
-            "Afternoon",
-            "9",
-            "31",
-            "40"
+            "Children",
+            "36",
+            "34",
+            "70"
           ],
           [
             "Total",
-            "51",
-            "51",
-            "102"
+            "50",
+            "76",
+            "126"
           ]
         ]
       }
     },
-    "answer_verification": "P=31/51"
+    "answer_verification": "P=4/9"
   },
   {
     "question_id": "psat-math-probability-easy-b0003",
@@ -136,72 +135,41 @@
     "lesson_id": "psat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 107 responses. If one response is chosen at random, what is the probability that it is from the Adults group?",
+    "question_type": "multi_step_math",
+    "subskill": "simple_probability",
+    "prompt": "In a group of 60 customers, 34 bought coffee, 36 bought a pastry, and 17 do both. If one of the customers who bought coffee is chosen at random, what is the probability that this person also bought a pastry?",
     "choices": [
       {
         "id": "A",
-        "text": "53/107",
-        "rationale": "That is the probability of the Children row."
+        "text": "17/36",
+        "rationale": "Condition on those who bought coffee, not those who bought a pastry."
       },
       {
         "id": "B",
-        "text": "35/107",
-        "rationale": "That uses only one cell (35), not the whole row."
+        "text": "17/30",
+        "rationale": "That is the probability of the condition itself."
       },
       {
         "id": "C",
-        "text": "54/107",
-        "rationale": "Correct."
+        "text": "17/60",
+        "rationale": "Condition on the group who bought coffee, not everyone."
       },
       {
         "id": "D",
-        "text": "54/53",
-        "rationale": "Divide by the grand total, not the other row."
+        "text": "1/2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The Adults row totals 54 of 107: 54/107.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Restrict to the 34 who bought coffee; 17 of them also bought a pastry: 1/2.",
+    "estimated_time_seconds": 95,
     "tags": [
       "probability",
-      "table",
-      "family:pb_table"
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "",
-          "Passed",
-          "Failed",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Adults",
-            "35",
-            "19",
-            "54"
-          ],
-          [
-            "Children",
-            "24",
-            "29",
-            "53"
-          ],
-          [
-            "Total",
-            "59",
-            "48",
-            "107"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=54/107"
+    "answer_verification": "total=60,a=34,b=36,both=17"
   },
   {
     "question_id": "psat-math-probability-easy-b0004",
@@ -213,72 +181,40 @@
     "lesson_id": "psat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 77 responses. If one response is chosen at random, what is the probability that it is from the Online group?",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A survey found that 20% of a town's residents use public transit. If 100 residents are selected at random, about how many would be expected to use public transit?",
     "choices": [
       {
         "id": "A",
-        "text": "41/77",
-        "rationale": "Correct."
+        "text": "30",
+        "rationale": "Arithmetic slip; recompute the percent of 100."
       },
       {
         "id": "B",
-        "text": "41/36",
-        "rationale": "Divide by the grand total, not the other row."
+        "text": "20",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "36/77",
-        "rationale": "That is the probability of the In store row."
+        "text": "80",
+        "rationale": "That is the expected number who do NOT use transit."
       },
       {
         "id": "D",
-        "text": "20/77",
-        "rationale": "That uses only one cell (20), not the whole row."
+        "text": "2000",
+        "rationale": "Divide by 100 when using a percent."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The Online row totals 41 of 77: 41/77.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Expected count = probability × sample size = 20/100 × 100 = 20.",
+    "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "table",
-      "family:pb_table"
+      "expected",
+      "family:pb_expected"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "",
-          "Member",
-          "Non-member",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Online",
-            "20",
-            "21",
-            "41"
-          ],
-          [
-            "In store",
-            "5",
-            "31",
-            "36"
-          ],
-          [
-            "Total",
-            "25",
-            "52",
-            "77"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=41/77"
+    "answer_verification": "val=20"
   },
   {
     "question_id": "psat-math-probability-easy-b0005",
@@ -292,38 +228,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A survey found that 20% of a town's residents use public transit. If 300 residents are selected at random, about how many would be expected to use public transit?",
+    "prompt": "A survey found that 75% of a town's residents use public transit. If 1000 residents are selected at random, about how many would be expected to use public transit?",
     "choices": [
       {
         "id": "A",
-        "text": "6000",
+        "text": "75000",
         "rationale": "Divide by 100 when using a percent."
       },
       {
         "id": "B",
-        "text": "20",
+        "text": "75",
         "rationale": "Multiply the percent by the sample size."
       },
       {
         "id": "C",
-        "text": "240",
-        "rationale": "That is the expected number who do NOT use transit."
+        "text": "750",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "60",
-        "rationale": "Correct."
+        "text": "250",
+        "rationale": "That is the expected number who do NOT use transit."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Expected count = probability × sample size = 20/100 × 300 = 60.",
+    "correct_choice": "C",
+    "explanation": "Expected count = probability × sample size = 75/100 × 1000 = 750.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "expected",
       "family:pb_expected"
     ],
-    "answer_verification": "val=60"
+    "answer_verification": "val=750"
   },
   {
     "question_id": "psat-math-probability-easy-b0006",
@@ -337,37 +273,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 11 orange, 5 red, and 2 purple beads. If one of the beads is chosen at random, what is the probability that it is orange?",
+    "prompt": "A spinner is divided into 12 equal sections, 7 of which are shaded. What is the probability that the spinner lands on a shaded section?",
     "choices": [
       {
         "id": "A",
-        "text": "11/18",
-        "rationale": "Correct."
+        "text": "7/5",
+        "rationale": "Divide by the total number of sections."
       },
       {
         "id": "B",
-        "text": "11/7",
-        "rationale": "Use the total count in the denominator, not the rest."
+        "text": "7/12",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7/18",
-        "rationale": "This is the probability of NOT drawing that color."
+        "text": "5/12",
+        "rationale": "That is the probability of an unshaded section."
       },
       {
         "id": "D",
-        "text": "2/3",
-        "rationale": "Recount the favorable outcomes."
+        "text": "7/13",
+        "rationale": "There are 12 sections in all."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "11 of the 18 beads are orange: 11/18 = 11/18.",
+    "correct_choice": "B",
+    "explanation": "7 of 12 equal sections: 7/12.",
     "estimated_time_seconds": 75,
     "tags": [
       "probability",
-      "family:pb_single"
+      "geometric",
+      "family:pb_geometric"
     ],
-    "answer_verification": "P=11/18"
+    "answer_verification": "P=7/12"
   },
   {
     "question_id": "psat-math-probability-easy-b0007",
@@ -381,41 +318,23 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 7 white, 10 red, and 12 black marbles. If one of the marbles is chosen at random, what is the probability that it is black?",
+    "prompt": "A bag contains 3 orange, 14 red, and 2 blue marbles. If one of the marbles is chosen at random, what is the probability that it is blue?",
     "answer": {
       "type": "numeric",
-      "value": 0.41379310344827586,
+      "value": 0.10526315789473684,
       "accepted": [
-        "12/29"
+        "2/19"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 0.7058823529411765,
-          "note": "Use the total count in the denominator, not the rest."
-        },
-        {
-          "value": 0.5862068965517241,
-          "note": "This is the probability of NOT drawing that color."
-        },
-        {
-          "value": 0.3333333333333333,
-          "note": "The colors are not equally likely; use the counts."
-        },
-        {
-          "value": 0.4482758620689655,
-          "note": "Recount the favorable outcomes."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "12 of the 29 marbles are black: 12/29.",
-    "estimated_time_seconds": 75,
+    "explanation": "2/19 = 2/19.",
+    "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "grid-in",
-      "family:ty_pb_single"
+      "family:pb_gridin"
     ],
-    "answer_verification": "P=12/29"
+    "answer_verification": "val=2/19"
   },
   {
     "question_id": "psat-math-probability-easy-b0008",
@@ -429,38 +348,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A spinner is divided into 7 equal sections, 6 of which are shaded. What is the probability that the spinner lands on a shaded section?",
+    "prompt": "A survey found that 80% of a town's residents use public transit. If 100 residents are selected at random, about how many would be expected to use public transit?",
     "choices": [
       {
         "id": "A",
-        "text": "3/4",
-        "rationale": "There are 7 sections in all."
+        "text": "8000",
+        "rationale": "Divide by 100 when using a percent."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "Divide by the total number of sections."
-      },
-      {
-        "id": "C",
-        "text": "6/7",
+        "text": "80",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "20",
+        "rationale": "That is the expected number who do NOT use transit."
+      },
+      {
         "id": "D",
-        "text": "1/7",
-        "rationale": "That is the probability of an unshaded section."
+        "text": "90",
+        "rationale": "Arithmetic slip; recompute the percent of 100."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "6 of 7 equal sections: 6/7.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "Expected count = probability × sample size = 80/100 × 100 = 80.",
+    "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "geometric",
-      "family:pb_geometric"
+      "expected",
+      "family:pb_expected"
     ],
-    "answer_verification": "P=6/7"
+    "answer_verification": "val=80"
   },
   {
     "question_id": "psat-math-probability-easy-b0009",
@@ -472,72 +391,40 @@
     "lesson_id": "psat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 82 responses. If one response is chosen at random, what is the probability that it is from the Freshmen group?",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A survey found that 45% of a town's residents use public transit. If 2000 residents are selected at random, about how many would be expected to use public transit?",
     "choices": [
       {
         "id": "A",
-        "text": "49/82",
-        "rationale": "Correct."
+        "text": "90000",
+        "rationale": "Divide by 100 when using a percent."
       },
       {
         "id": "B",
-        "text": "33/82",
-        "rationale": "That is the probability of the Sophomores row."
+        "text": "45",
+        "rationale": "Multiply the percent by the sample size."
       },
       {
         "id": "C",
-        "text": "5/82",
-        "rationale": "That uses only one cell (5), not the whole row."
+        "text": "1100",
+        "rationale": "That is the expected number who do NOT use transit."
       },
       {
         "id": "D",
-        "text": "49/33",
-        "rationale": "Divide by the grand total, not the other row."
+        "text": "900",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The Freshmen row totals 49 of 82: 49/82.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Expected count = probability × sample size = 45/100 × 2000 = 900.",
+    "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "table",
-      "family:pb_table"
+      "expected",
+      "family:pb_expected"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "",
-          "Passed",
-          "Failed",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Freshmen",
-            "5",
-            "44",
-            "49"
-          ],
-          [
-            "Sophomores",
-            "14",
-            "19",
-            "33"
-          ],
-          [
-            "Total",
-            "19",
-            "63",
-            "82"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=49/82"
+    "answer_verification": "val=900"
   },
   {
     "question_id": "psat-math-probability-easy-b0010",
@@ -551,23 +438,41 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 8 yellow, 11 white, and 11 red tokens. If one of the tokens is chosen at random, what is the probability that it is red?",
+    "prompt": "A bag contains 10 black, 5 yellow, and 8 red marbles. If one of the marbles is chosen at random, what is the probability that it is yellow?",
     "answer": {
       "type": "numeric",
-      "value": 0.36666666666666664,
+      "value": 0.21739130434782608,
       "accepted": [
-        "11/30"
+        "5/23"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.2777777777777778,
+          "note": "Use the total count in the denominator, not the rest."
+        },
+        {
+          "value": 0.2608695652173913,
+          "note": "Recount the favorable outcomes."
+        },
+        {
+          "value": 0.782608695652174,
+          "note": "This is the probability of NOT drawing that color."
+        },
+        {
+          "value": 0.3333333333333333,
+          "note": "The colors are not equally likely; use the counts."
+        }
+      ]
     },
-    "explanation": "11/30 = 11/30.",
-    "estimated_time_seconds": 80,
+    "explanation": "5 of the 23 marbles are yellow: 5/23.",
+    "estimated_time_seconds": 75,
     "tags": [
       "probability",
       "grid-in",
-      "family:pb_gridin"
+      "family:ty_pb_single"
     ],
-    "answer_verification": "val=11/30"
+    "answer_verification": "P=5/23"
   },
   {
     "question_id": "psat-math-probability-easy-b0011",
@@ -579,40 +484,41 @@
     "lesson_id": "psat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "A spinner is divided into 4 equal sections, 1 of which are shaded. What is the probability that the spinner lands on a shaded section?",
+    "prompt": "In a group of 120 employees, 60 work remotely, 43 have a company laptop, and 28 do both. If one of the employees who work remotely is chosen at random, what is the probability that this person also has a company laptop?",
     "choices": [
       {
         "id": "A",
-        "text": "1/4",
-        "rationale": "Correct."
+        "text": "28/43",
+        "rationale": "Condition on those who work remotely, not those who have a company laptop."
       },
       {
         "id": "B",
-        "text": "3/4",
-        "rationale": "That is the probability of an unshaded section."
+        "text": "7/30",
+        "rationale": "Condition on the group who work remotely, not everyone."
       },
       {
         "id": "C",
-        "text": "1/3",
-        "rationale": "Divide by the total number of sections."
+        "text": "1/2",
+        "rationale": "That is the probability of the condition itself."
       },
       {
         "id": "D",
-        "text": "1/5",
-        "rationale": "There are 4 sections in all."
+        "text": "7/15",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "1 of 4 equal sections: 1/4.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "Restrict to the 60 who work remotely; 28 of them also have a company laptop: 7/15.",
+    "estimated_time_seconds": 95,
     "tags": [
       "probability",
-      "geometric",
-      "family:pb_geometric"
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
     ],
-    "answer_verification": "P=1/4"
+    "answer_verification": "total=120,a=60,b=43,both=28"
   },
   {
     "question_id": "psat-math-probability-easy-b0012",
@@ -624,41 +530,40 @@
     "lesson_id": "psat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a group of 60 visitors, 33 saw the exhibit, 43 bought a ticket online, and 27 do both. If one of the visitors who saw the exhibit is chosen at random, what is the probability that this person also bought a ticket online?",
+    "prompt": "A survey found that 15% of a town's residents use public transit. If 500 residents are selected at random, about how many would be expected to use public transit?",
     "choices": [
       {
         "id": "A",
-        "text": "11/20",
-        "rationale": "That is the probability of the condition itself."
+        "text": "425",
+        "rationale": "That is the expected number who do NOT use transit."
       },
       {
         "id": "B",
-        "text": "9/11",
-        "rationale": "Correct."
+        "text": "15",
+        "rationale": "Multiply the percent by the sample size."
       },
       {
         "id": "C",
-        "text": "27/43",
-        "rationale": "Condition on those who saw the exhibit, not those who bought a ticket online."
+        "text": "75",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "9/20",
-        "rationale": "Condition on the group who saw the exhibit, not everyone."
+        "text": "7500",
+        "rationale": "Divide by 100 when using a percent."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Restrict to the 33 who saw the exhibit; 27 of them also bought a ticket online: 9/11.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "Expected count = probability × sample size = 15/100 × 500 = 75.",
+    "estimated_time_seconds": 80,
     "tags": [
       "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
+      "expected",
+      "family:pb_expected"
     ],
-    "answer_verification": "total=60,a=33,b=43,both=27"
+    "answer_verification": "val=75"
   },
   {
     "question_id": "psat-math-probability-easy-b0013",
@@ -672,12 +577,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A survey found that 18% of a town's residents use public transit. If 800 residents are selected at random, about how many would be expected to use public transit?",
+    "prompt": "A survey found that 18% of a town's residents use public transit. If 400 residents are selected at random, about how many would be expected to use public transit?",
     "choices": [
       {
         "id": "A",
-        "text": "14400",
-        "rationale": "Divide by 100 when using a percent."
+        "text": "328",
+        "rationale": "That is the expected number who do NOT use transit."
       },
       {
         "id": "B",
@@ -686,24 +591,24 @@
       },
       {
         "id": "C",
-        "text": "656",
-        "rationale": "That is the expected number who do NOT use transit."
+        "text": "7200",
+        "rationale": "Divide by 100 when using a percent."
       },
       {
         "id": "D",
-        "text": "144",
+        "text": "72",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Expected count = probability × sample size = 18/100 × 800 = 144.",
+    "explanation": "Expected count = probability × sample size = 18/100 × 400 = 72.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "expected",
       "family:pb_expected"
     ],
-    "answer_verification": "val=144"
+    "answer_verification": "val=72"
   },
   {
     "question_id": "psat-math-probability-easy-b0014",
@@ -715,41 +620,39 @@
     "lesson_id": "psat-math-probability-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a group of 100 customers, 36 bought coffee, 35 bought a pastry, and 20 do both. If one of the customers who bought coffee is chosen at random, what is the probability that this person also bought a pastry?",
+    "prompt": "A bag contains 5 red, 9 black, and 7 purple chips. If one of the chips is chosen at random, what is the probability that it is black?",
     "choices": [
       {
         "id": "A",
-        "text": "9/25",
-        "rationale": "That is the probability of the condition itself."
+        "text": "3/4",
+        "rationale": "Use the total count in the denominator, not the rest."
       },
       {
         "id": "B",
-        "text": "1/5",
-        "rationale": "Condition on the group who bought coffee, not everyone."
+        "text": "3/7",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5/9",
-        "rationale": "Correct."
+        "text": "10/21",
+        "rationale": "Recount the favorable outcomes."
       },
       {
         "id": "D",
         "text": "4/7",
-        "rationale": "Condition on those who bought coffee, not those who bought a pastry."
+        "rationale": "This is the probability of NOT drawing that color."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Restrict to the 36 who bought coffee; 20 of them also bought a pastry: 5/9.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "9 of the 21 chips are black: 9/21 = 3/7.",
+    "estimated_time_seconds": 75,
     "tags": [
       "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
+      "family:pb_single"
     ],
-    "answer_verification": "total=100,a=36,b=35,both=20"
+    "answer_verification": "P=3/7"
   },
   {
     "question_id": "psat-math-probability-easy-b0015",
@@ -762,41 +665,131 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 54 responses. If one response is chosen at random, what is the probability that it is from the Freshmen group?",
+    "subskill": "simple_probability",
+    "prompt": "A jar holds 17 tickets numbered 1 through 17. If one ticket is drawn at random, what is the probability its number is at most 5?",
     "answer": {
       "type": "numeric",
-      "value": 0.7222222222222222,
+      "value": 0.29411764705882354,
       "accepted": [
-        "13/18"
+        "5/17"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.2777777777777778,
-          "note": "That is the probability of the Sophomores row."
+          "value": 0.35294117647058826,
+          "note": "Recount: the numbers 1 through 5."
         },
         {
-          "value": 2.6,
-          "note": "Divide by the grand total, not the other row."
+          "value": 0.7058823529411765,
+          "note": "That is the probability of a number greater than 5."
         },
         {
-          "value": 0.2037037037037037,
-          "note": "That uses only one cell (11), not the whole row."
+          "value": 0.3125,
+          "note": "There are 17 tickets in all."
         },
         {
-          "value": 0.3148148148148148,
-          "note": "That is the probability of the Member column."
+          "value": 0.23529411764705882,
+          "note": "'At most 5' includes 5."
         }
       ]
     },
-    "explanation": "The Freshmen row totals 39 of 54: 13/18.",
+    "explanation": "5 of the 17 tickets have numbers from 1 to 5: 5/17.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "probability",
+      "grid-in",
+      "family:ty_pb_compound"
+    ],
+    "answer_verification": "P=5/17"
+  },
+  {
+    "question_id": "psat-math-probability-easy-b0016",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "simple_probability",
+    "prompt": "In a group of 80 employees, 50 work remotely, 54 have a company laptop, and 32 do both. If one of the employees who work remotely is chosen at random, what is the probability that this person also has a company laptop?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2/5",
+        "rationale": "Condition on the group who work remotely, not everyone."
+      },
+      {
+        "id": "B",
+        "text": "16/27",
+        "rationale": "Condition on those who work remotely, not those who have a company laptop."
+      },
+      {
+        "id": "C",
+        "text": "5/8",
+        "rationale": "That is the probability of the condition itself."
+      },
+      {
+        "id": "D",
+        "text": "16/25",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Restrict to the 50 who work remotely; 32 of them also have a company laptop: 16/25.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "probability",
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
+    ],
+    "answer_verification": "total=80,a=50,b=54,both=32"
+  },
+  {
+    "question_id": "psat-math-probability-easy-b0017",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat-math-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 85 responses. If one response is chosen at random, what is the probability that it is from the Adults group?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "27/58",
+        "rationale": "Divide by the grand total, not the other row."
+      },
+      {
+        "id": "B",
+        "text": "12/85",
+        "rationale": "That uses only one cell (12), not the whole row."
+      },
+      {
+        "id": "C",
+        "text": "27/85",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "58/85",
+        "rationale": "That is the probability of the Children row."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The Adults row totals 27 of 85: 27/85.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "table",
-      "grid-in",
-      "family:ty_pb_table"
+      "family:pb_table"
     ],
     "stimulus": {
       "type": "table",
@@ -810,116 +803,27 @@
         ],
         "rows": [
           [
-            "Freshmen",
-            "11",
-            "28",
-            "39"
+            "Adults",
+            "12",
+            "15",
+            "27"
           ],
           [
-            "Sophomores",
-            "6",
-            "9",
-            "15"
+            "Children",
+            "41",
+            "17",
+            "58"
           ],
           [
             "Total",
-            "17",
-            "37",
-            "54"
+            "53",
+            "32",
+            "85"
           ]
         ]
       }
     },
-    "answer_verification": "P=13/18"
-  },
-  {
-    "question_id": "psat-math-probability-easy-b0016",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A spinner is divided into 12 equal sections, 6 of which are shaded. What is the probability that the spinner lands on a shaded section?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Divide by the total number of sections."
-      },
-      {
-        "id": "B",
-        "text": "1/12",
-        "rationale": "More than one section is shaded."
-      },
-      {
-        "id": "C",
-        "text": "1/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "6/13",
-        "rationale": "There are 12 sections in all."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "6 of 12 equal sections: 1/2.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "probability",
-      "geometric",
-      "family:pb_geometric"
-    ],
-    "answer_verification": "P=1/2"
-  },
-  {
-    "question_id": "psat-math-probability-easy-b0017",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat-math-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A jar holds 19 tickets numbered 1 through 19. If one ticket is drawn at random, what is the probability its number is at most 8?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4/9",
-        "rationale": "There are 19 tickets in all."
-      },
-      {
-        "id": "B",
-        "text": "11/19",
-        "rationale": "That is the probability of a number greater than 8."
-      },
-      {
-        "id": "C",
-        "text": "8/19",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7/19",
-        "rationale": "'At most 8' includes 8."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "8 of the 19 tickets have numbers from 1 to 8: 8/19 = 8/19.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "probability",
-      "family:pb_compound"
-    ],
-    "answer_verification": "P=8/19"
+    "answer_verification": "P=27/85"
   },
   {
     "question_id": "psat-math-probability-easy-b0018",
@@ -933,40 +837,40 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 7 white, 3 purple, and 13 blue marbles. If one of the marbles is chosen at random, what is the probability that it is purple?",
+    "prompt": "A spinner has 12 equal sections numbered 1 through 12. What is the probability that the spinner lands on a number less than or equal to 4?",
     "answer": {
       "type": "numeric",
-      "value": 0.13043478260869565,
+      "value": 0.3333333333333333,
       "accepted": [
-        "3/23"
+        "1/3"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.15,
-          "note": "Use the total count in the denominator, not the rest."
+          "value": 0.6666666666666666,
+          "note": "That is the probability of a number greater than 4."
         },
         {
-          "value": 0.17391304347826086,
-          "note": "Recount the favorable outcomes."
+          "value": 0.25,
+          "note": "'Less than or equal to' includes 4 itself."
         },
         {
-          "value": 0.8695652173913043,
-          "note": "This is the probability of NOT drawing that color."
+          "value": 0.4166666666666667,
+          "note": "Recount the sections from 1 to 4."
         },
         {
-          "value": 0.3333333333333333,
-          "note": "The colors are not equally likely; use the counts."
+          "value": 0.36363636363636365,
+          "note": "The spinner has 12 sections."
         }
       ]
     },
-    "explanation": "3 of the 23 marbles are purple: 3/23.",
-    "estimated_time_seconds": 75,
+    "explanation": "4 of the 12 equal sections qualify: 4/12 = 1/3.",
+    "estimated_time_seconds": 70,
     "tags": [
       "probability",
       "grid-in",
-      "family:ty_pb_single"
+      "family:ty_pb_compound"
     ],
-    "answer_verification": "P=3/23"
+    "answer_verification": "P=1/3"
   }
 ]

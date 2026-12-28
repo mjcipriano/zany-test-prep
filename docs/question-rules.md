@@ -107,6 +107,12 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Wording: the right answer does not share a first word, a hedge ("often", "may"), a
   grammatical fit with the stem, or a level of detail that the others lack. Extreme words
   ("always", "never") are not reserved for wrong answers.
+- Direction: when a question asks which fact goes against a claim, at least one wrong option
+  goes against it too and misreads the table (the years reversed, another row's numbers). In
+  v3.20.0 the right answer was the only option that said "fell" when the claim said "rose", in
+  all 559 such questions, so none of them needed the table. Offer true facts that agree with
+  the claim as well, a smaller change in the same direction among them.
+  `tools/tests/test_table_claims.py` reads every option back against the table.
 - Numbers: the right answer is not usually the smallest, the largest or the middle value.
   Calculation families pass their wrong answers through `ap_core.by_rank`, which picks
   three so the right answer's rank is spread. It uses the family's own wrong answers

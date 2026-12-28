@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "scaling",
-    "prompt": "It takes 2 painters 30 hours to paint a house. Working at the same rate, how many hours would it take 5 painters?",
+    "prompt": "A recipe that serves 8 people calls for 1/2 cup of flour. How many cups of flour are needed to serve 24 people?",
     "choices": [
       {
         "id": "A",
-        "text": "60",
-        "rationale": "That is total painter-hours, not the time for 5 painters."
+        "text": "1/6",
+        "rationale": "The recipe is scaled up, not down."
       },
       {
         "id": "B",
-        "text": "75",
-        "rationale": "More painters means less time; this scales the wrong way."
+        "text": "12",
+        "rationale": "Divide by the original number of servings first."
       },
       {
         "id": "C",
-        "text": "30",
-        "rationale": "This ignores the change in the number of painters."
+        "text": "33/2",
+        "rationale": "Scale multiplicatively, not by adding the extra servings."
       },
       {
         "id": "D",
-        "text": "12",
+        "text": "3/2",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Total work = 2×30 = 60 painter-hours; ÷ 5 painters = 12 hours.",
-    "estimated_time_seconds": 95,
+    "explanation": "The recipe is scaled by 24/8 = 3; 1/2 × 3 = 3/2 cups.",
+    "estimated_time_seconds": 75,
     "tags": [
       "proportion",
-      "inverse",
-      "family:pr_inverse"
+      "recipe",
+      "family:pr_recipe"
     ],
-    "answer_verification": "val=12"
+    "answer_verification": "val=3/2"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0002",
@@ -55,24 +55,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "direct_proportion",
-    "prompt": "If 10/12 = x/72, what is the value of x?",
+    "subskill": "scaling",
+    "prompt": "A recipe that serves 4 people calls for 3 cups of milk. How many cups of milk are needed to serve 8 people?",
     "answer": {
       "type": "numeric",
-      "value": 60,
+      "value": 6,
       "accepted": [
-        "60"
+        "6"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 7,
+          "note": "Scale multiplicatively, not by adding the extra servings."
+        },
+        {
+          "value": 24,
+          "note": "Divide by the original number of servings first."
+        },
+        {
+          "value": 1.5,
+          "note": "The recipe is scaled up, not down."
+        }
+      ]
     },
-    "explanation": "Cross-multiply: 12x = 720, so x = 60.",
+    "explanation": "The recipe is scaled by 8/4 = 2; 3 × 2 = 6 cups.",
     "estimated_time_seconds": 75,
     "tags": [
       "proportion",
+      "recipe",
       "grid-in",
-      "family:pr_gridin"
+      "family:ty_pr_recipe"
     ],
-    "answer_verification": "val=60"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0003",
@@ -86,38 +101,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "scaling",
-    "prompt": "A recipe that serves 4 people calls for 5/2 cups of oats. How many cups of oats are needed to serve 14 people?",
+    "prompt": "A recipe that serves 2 people calls for 3/4 cup of milk. How many cups of milk are needed to serve 6 people?",
     "choices": [
       {
         "id": "A",
-        "text": "25/2",
+        "text": "19/4",
         "rationale": "Scale multiplicatively, not by adding the extra servings."
       },
       {
         "id": "B",
-        "text": "35/4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "35",
+        "text": "9/2",
         "rationale": "Divide by the original number of servings first."
       },
       {
+        "id": "C",
+        "text": "9/4",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "5/7",
+        "text": "1/4",
         "rationale": "The recipe is scaled up, not down."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The recipe is scaled by 14/4 = 7/2; 5/2 × 7/2 = 35/4 cups.",
+    "correct_choice": "C",
+    "explanation": "The recipe is scaled by 6/2 = 3; 3/4 × 3 = 9/4 cups.",
     "estimated_time_seconds": 75,
     "tags": [
       "proportion",
       "recipe",
       "family:pr_recipe"
     ],
-    "answer_verification": "val=35/4"
+    "answer_verification": "val=9/4"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0004",
@@ -131,38 +146,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "scaling",
-    "prompt": "On a map, 1 centimeter represents 3 kilometers. Two towns are 6 centimeters apart on the map. How many kilometers apart are they?",
+    "prompt": "On a map, 1 centimeter represents 9 kilometers. Two towns are 14 centimeters apart on the map. How many kilometers apart are they?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "That is the scale, not the distance."
+        "text": "135",
+        "rationale": "Arithmetic slip; recompute."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Multiply by the scale to go from map to real distance."
-      },
-      {
-        "id": "C",
-        "text": "9",
+        "text": "23",
         "rationale": "Scale by multiplying, not adding."
       },
       {
-        "id": "D",
-        "text": "18",
+        "id": "C",
+        "text": "126",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "14/9",
+        "rationale": "Multiply by the scale to go from map to real distance."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "6 cm × 3 km/cm = 18 km.",
+    "correct_choice": "C",
+    "explanation": "14 cm × 9 km/cm = 126 km.",
     "estimated_time_seconds": 80,
     "tags": [
       "proportion",
       "similar",
       "family:pr_similar"
     ],
-    "answer_verification": "val=18"
+    "answer_verification": "val=126"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0005",
@@ -174,40 +189,41 @@
     "lesson_id": "psat89-math-proportions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "scaling",
-    "prompt": "It takes 2 painters 15 hours to paint a house. Working at the same rate, how many hours would it take 5 painters?",
+    "prompt": "A car gets 23 miles per gallon. Gasoline costs $3.80 per gallon. How much does the gasoline for a 92-mile trip cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "75/2",
-        "rationale": "More painters means less time; this scales the wrong way."
+        "text": "$349.60",
+        "rationale": "Convert miles to gallons before pricing."
       },
       {
         "id": "B",
-        "text": "15",
-        "rationale": "This ignores the change in the number of painters."
-      },
-      {
-        "id": "C",
-        "text": "6",
+        "text": "$15.20",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "$87.40",
+        "rationale": "Use the gallons for the trip, not the miles per gallon."
+      },
+      {
         "id": "D",
-        "text": "30",
-        "rationale": "That is total painter-hours, not the time for 5 painters."
+        "text": "$4",
+        "rationale": "That is the number of gallons, not the cost."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Total work = 2×15 = 30 painter-hours; ÷ 5 painters = 6 hours.",
+    "correct_choice": "B",
+    "explanation": "Gallons needed: 92 ÷ 23 = 4; cost = 4 × $3.80 = $15.20.",
     "estimated_time_seconds": 95,
     "tags": [
       "proportion",
-      "inverse",
-      "family:pr_inverse"
+      "rate",
+      "fuel",
+      "family:pr_fuel"
     ],
-    "answer_verification": "val=6"
+    "answer_verification": "cost=76/5"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0006",
@@ -221,39 +237,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "direct_proportion",
-    "prompt": "A car travels 29 miles on each gallon of gasoline. How many miles can it travel on 14 gallons?",
+    "prompt": "If 11/7 = x/21, what is the value of x?",
     "choices": [
       {
         "id": "A",
-        "text": "435",
-        "rationale": "Off by one gallon."
+        "text": "25",
+        "rationale": "Scale by multiplying, not adding."
       },
       {
         "id": "B",
-        "text": "406",
-        "rationale": "Correct."
+        "text": "231",
+        "rationale": "That is 7x; divide by 7."
       },
       {
         "id": "C",
-        "text": "29/14",
-        "rationale": "Multiply the rate by the gallons; don't divide."
+        "text": "33",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "43",
-        "rationale": "Multiply, don't add."
+        "text": "147/11",
+        "rationale": "The proportion is inverted."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "29 miles/gallon × 14 gallons = 406 miles.",
-    "estimated_time_seconds": 65,
+    "correct_choice": "C",
+    "explanation": "Cross-multiply: 7x = 11·21 = 231, so x = 33.",
+    "estimated_time_seconds": 70,
     "tags": [
       "proportion",
-      "rate",
-      "fuel",
-      "family:pr_fuel"
+      "solve",
+      "family:pr_solve"
     ],
-    "answer_verification": "val=406"
+    "answer_verification": "x=33"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0007",
@@ -267,42 +282,44 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "scaling",
-    "prompt": "It takes 2 painters 35 hours to paint a house. Working at the same rate, how many hours would it take 7 painters?",
+    "prompt": "A car gets 30 miles per gallon. Gasoline costs $3.70 per gallon. How much does the gasoline for a 90-mile trip cost, in dollars?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 11.1,
       "accepted": [
-        "10"
+        "11.10",
+        "11.1"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 35,
-          "note": "This ignores the change in the number of painters."
+          "value": 3,
+          "note": "That is the number of gallons, not the cost."
         },
         {
-          "value": 122.5,
-          "note": "More painters means less time; this scales the wrong way."
+          "value": 333,
+          "note": "Convert miles to gallons before pricing."
         },
         {
-          "value": 70,
-          "note": "That is total painter-hours, not the time for 7 painters."
+          "value": 14.8,
+          "note": "Off by one gallon."
         },
         {
-          "value": 30,
-          "note": "Inverse proportion is multiplicative, not additive."
+          "value": 111,
+          "note": "Use the gallons for the trip, not the miles per gallon."
         }
       ]
     },
-    "explanation": "Total work = 2×35 = 70 painter-hours; ÷ 7 painters = 10 hours.",
+    "explanation": "Gallons needed: 90 ÷ 30 = 3; cost = 3 × $3.70 = $11.10.",
     "estimated_time_seconds": 95,
     "tags": [
       "proportion",
-      "inverse",
+      "rate",
+      "fuel",
       "grid-in",
-      "family:ty_pr_inverse"
+      "family:ty_pr_fuel"
     ],
-    "answer_verification": "val=10"
+    "answer_verification": "cost=111/10"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0008",
@@ -315,39 +332,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "A cyclist rides 4 miles every 20 minutes. At this rate, how many miles in 120 minutes?",
+    "subskill": "scaling",
+    "prompt": "A recipe that serves 6 people calls for 1 cup of milk. How many cups of milk are needed to serve 36 people?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "1/6",
+        "rationale": "The recipe is scaled up, not down."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "31",
+        "rationale": "Scale multiplicatively, not by adding the extra servings."
       },
       {
         "id": "C",
-        "text": "24",
+        "text": "6",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "36",
+        "rationale": "Divide by the original number of servings first."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Set up 4/20 = x/120; x = 4·120/20 = 24.",
+    "explanation": "The recipe is scaled by 36/6 = 6; 1 × 6 = 6 cups.",
     "estimated_time_seconds": 75,
     "tags": [
       "proportion",
-      "rate",
-      "family:pr_direct"
+      "recipe",
+      "family:pr_recipe"
     ],
-    "answer_verification": "val=24"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0009",
@@ -360,39 +377,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "scaling",
-    "prompt": "It takes 2 painters 18 hours to paint a house. Working at the same rate, how many hours would it take 9 painters?",
+    "subskill": "direct_proportion",
+    "prompt": "If 4/7 = 8/x, what is the value of x?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "32/7",
+        "rationale": "x is in the denominator here; cross-multiply carefully."
       },
       {
         "id": "B",
-        "text": "36",
-        "rationale": "That is total painter-hours, not the time for 9 painters."
+        "text": "14",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "81",
-        "rationale": "More painters means less time; this scales the wrong way."
+        "text": "56",
+        "rationale": "That is 4x; divide by 4."
       },
       {
         "id": "D",
-        "text": "18",
-        "rationale": "This ignores the change in the number of painters."
+        "text": "11",
+        "rationale": "Scale multiplicatively."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Total work = 2×18 = 36 painter-hours; ÷ 9 painters = 4 hours.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Cross-multiply: 4x = 7·8 = 56, so x = 14.",
+    "estimated_time_seconds": 70,
     "tags": [
       "proportion",
-      "inverse",
-      "family:pr_inverse"
+      "solve",
+      "family:pr_solve"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "x=14"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0010",
@@ -405,24 +422,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "direct_proportion",
-    "prompt": "If 10/7 = x/56, what is the value of x?",
+    "subskill": "scaling",
+    "prompt": "On a map, 1 centimeter represents 8 kilometers. Two towns are 3 centimeters apart on the map. How many kilometers apart are they?",
     "answer": {
       "type": "numeric",
-      "value": 80,
+      "value": 24,
       "accepted": [
-        "80"
+        "24"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 8,
+          "note": "That is the scale, not the distance."
+        },
+        {
+          "value": 0.375,
+          "note": "Multiply by the scale to go from map to real distance."
+        },
+        {
+          "value": 11,
+          "note": "Scale by multiplying, not adding."
+        }
+      ]
     },
-    "explanation": "Cross-multiply: 7x = 560, so x = 80.",
-    "estimated_time_seconds": 75,
+    "explanation": "3 cm × 8 km/cm = 24 km.",
+    "estimated_time_seconds": 80,
     "tags": [
       "proportion",
+      "similar",
       "grid-in",
-      "family:pr_gridin"
+      "family:ty_pr_similar"
     ],
-    "answer_verification": "val=80"
+    "answer_verification": "val=24"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0011",
@@ -435,39 +467,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "scaling",
-    "prompt": "It takes 5 painters 24 hours to paint a house. Working at the same rate, how many hours would it take 6 painters?",
+    "subskill": "direct_proportion",
+    "prompt": "3 notebooks cost $9. At the same rate, how much do 21 notebooks cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "120",
-        "rationale": "That is total painter-hours, not the time for 6 painters."
-      },
-      {
-        "id": "B",
-        "text": "24",
-        "rationale": "This ignores the change in the number of painters."
-      },
-      {
-        "id": "C",
-        "text": "20",
+        "text": "63",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "27",
+        "rationale": "Each extra item costs the unit price, not $1."
+      },
+      {
+        "id": "C",
+        "text": "189",
+        "rationale": "Divide by 3 to get the unit price first."
+      },
+      {
         "id": "D",
-        "text": "144/5",
-        "rationale": "More painters means less time; this scales the wrong way."
+        "text": "54",
+        "rationale": "This prices only the extra items."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Total work = 5×24 = 120 painter-hours; ÷ 6 painters = 20 hours.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "Unit price = 9 ÷ 3 = $3; 21 × 3 = $63.",
+    "estimated_time_seconds": 90,
     "tags": [
       "proportion",
-      "inverse",
-      "family:pr_inverse"
+      "rate",
+      "family:pr_direct"
     ],
-    "answer_verification": "val=20"
+    "answer_verification": "val=63"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0012",
@@ -481,38 +513,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "direct_proportion",
-    "prompt": "A cyclist rides 5 miles every 30 minutes. At this rate, how many miles in 180 minutes?",
+    "prompt": "A car travels 33 miles on each gallon of gasoline. How many miles can it travel on 14 gallons?",
     "choices": [
       {
         "id": "A",
-        "text": "155",
-        "rationale": "This adds instead of scaling proportionally."
+        "text": "33/14",
+        "rationale": "Multiply the rate by the gallons; don't divide."
       },
       {
         "id": "B",
-        "text": "900",
-        "rationale": "You forgot to divide by 30."
-      },
-      {
-        "id": "C",
-        "text": "30",
+        "text": "462",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "47",
+        "rationale": "Multiply, don't add."
+      },
+      {
         "id": "D",
-        "text": "35",
-        "rationale": "Off by one multiple; recheck the scale factor."
+        "text": "495",
+        "rationale": "Off by one gallon."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Set up 5/30 = x/180; x = 5·180/30 = 30.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "33 miles/gallon × 14 gallons = 462 miles.",
+    "estimated_time_seconds": 65,
     "tags": [
       "proportion",
       "rate",
-      "family:pr_direct"
+      "fuel",
+      "family:pr_fuel"
     ],
-    "answer_verification": "val=30"
+    "answer_verification": "val=462"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0013",
@@ -525,39 +558,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "scaling",
-    "prompt": "It takes 5 painters 50 hours to paint a house. Working at the same rate, how many hours would it take 10 painters?",
+    "subskill": "direct_proportion",
+    "prompt": "If 4 plants cost $24, what is the cost, in dollars, of 23 plants at the same price each?",
     "choices": [
       {
         "id": "A",
-        "text": "50",
-        "rationale": "This ignores the change in the number of painters."
+        "text": "43",
+        "rationale": "Each extra item costs the unit price, not $1."
       },
       {
         "id": "B",
-        "text": "100",
-        "rationale": "More painters means less time; this scales the wrong way."
+        "text": "114",
+        "rationale": "This prices only the extra items."
       },
       {
         "id": "C",
-        "text": "25",
+        "text": "138",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "250",
-        "rationale": "That is total painter-hours, not the time for 10 painters."
+        "text": "552",
+        "rationale": "Divide by 4 to get the unit price first."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Total work = 5×50 = 250 painter-hours; ÷ 10 painters = 25 hours.",
-    "estimated_time_seconds": 95,
+    "explanation": "Unit price = 24 ÷ 4 = $6; 23 × 6 = $138.",
+    "estimated_time_seconds": 90,
     "tags": [
       "proportion",
-      "inverse",
-      "family:pr_inverse"
+      "rate",
+      "family:pr_direct"
     ],
-    "answer_verification": "val=25"
+    "answer_verification": "val=138"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0014",
@@ -570,40 +603,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "direct_proportion",
-    "prompt": "A car travels 19 miles on each gallon of gasoline. How many miles can it travel on 9 gallons?",
+    "subskill": "scaling",
+    "prompt": "A recipe that serves 8 people calls for 3 cups of sugar. How many cups of sugar are needed to serve 48 people?",
     "choices": [
       {
         "id": "A",
-        "text": "190",
-        "rationale": "Off by one gallon."
+        "text": "43",
+        "rationale": "Scale multiplicatively, not by adding the extra servings."
       },
       {
         "id": "B",
-        "text": "19/9",
-        "rationale": "Multiply the rate by the gallons; don't divide."
+        "text": "1/2",
+        "rationale": "The recipe is scaled up, not down."
       },
       {
         "id": "C",
-        "text": "171",
+        "text": "18",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "28",
-        "rationale": "Multiply, don't add."
+        "text": "144",
+        "rationale": "Divide by the original number of servings first."
       }
     ],
     "correct_choice": "C",
-    "explanation": "19 miles/gallon × 9 gallons = 171 miles.",
-    "estimated_time_seconds": 65,
+    "explanation": "The recipe is scaled by 48/8 = 6; 3 × 6 = 18 cups.",
+    "estimated_time_seconds": 75,
     "tags": [
       "proportion",
-      "rate",
-      "fuel",
-      "family:pr_fuel"
+      "recipe",
+      "family:pr_recipe"
     ],
-    "answer_verification": "val=171"
+    "answer_verification": "val=18"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0015",
@@ -616,24 +648,43 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "direct_proportion",
-    "prompt": "4 identical tickets cost $36. How much, in dollars, do 11 of the same tickets cost?",
+    "subskill": "scaling",
+    "prompt": "It takes 5 painters 12 hours to paint a house. Working at the same rate, how many hours would it take 6 painters?",
     "answer": {
       "type": "numeric",
-      "value": 99,
+      "value": 10,
       "accepted": [
-        "99"
+        "10"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 11,
+          "note": "Inverse proportion is multiplicative, not additive."
+        },
+        {
+          "value": 12,
+          "note": "This ignores the change in the number of painters."
+        },
+        {
+          "value": 60,
+          "note": "That is total painter-hours, not the time for 6 painters."
+        },
+        {
+          "value": 14.4,
+          "note": "More painters means less time; this scales the wrong way."
+        }
+      ]
     },
-    "explanation": "Each ticket is $9; 11 × 9 = 99.",
-    "estimated_time_seconds": 75,
+    "explanation": "Total work = 5×12 = 60 painter-hours; ÷ 6 painters = 10 hours.",
+    "estimated_time_seconds": 95,
     "tags": [
       "proportion",
+      "inverse",
       "grid-in",
-      "family:pr_gridin"
+      "family:ty_pr_inverse"
     ],
-    "answer_verification": "val=99"
+    "answer_verification": "val=10"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0016",
@@ -646,39 +697,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "scaling",
-    "prompt": "On a map, 1 centimeter represents 6 kilometers. Two towns are 12 centimeters apart on the map. How many kilometers apart are they?",
+    "subskill": "direct_proportion",
+    "prompt": "If 3/4 = x/16, what is the value of x?",
     "choices": [
       {
         "id": "A",
-        "text": "72",
+        "text": "12",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "18",
-        "rationale": "Scale by multiplying, not adding."
+        "text": "64/3",
+        "rationale": "The proportion is inverted."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Multiply by the scale to go from map to real distance."
+        "text": "48",
+        "rationale": "That is 4x; divide by 4."
       },
       {
         "id": "D",
-        "text": "78",
-        "rationale": "Arithmetic slip; recompute."
+        "text": "15",
+        "rationale": "Scale by multiplying, not adding."
       }
     ],
     "correct_choice": "A",
-    "explanation": "12 cm × 6 km/cm = 72 km.",
-    "estimated_time_seconds": 80,
+    "explanation": "Cross-multiply: 4x = 3·16 = 48, so x = 12.",
+    "estimated_time_seconds": 70,
     "tags": [
       "proportion",
-      "similar",
-      "family:pr_similar"
+      "solve",
+      "family:pr_solve"
     ],
-    "answer_verification": "val=72"
+    "answer_verification": "x=12"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0017",
@@ -690,40 +741,41 @@
     "lesson_id": "psat89-math-proportions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "scaling",
-    "prompt": "A recipe that serves 6 people calls for 3/4 cup of oats. How many cups of oats are needed to serve 15 people?",
+    "prompt": "A car gets 40 miles per gallon. Gasoline costs $3.80 per gallon. How much does the gasoline for a 200-mile trip cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "39/4",
-        "rationale": "Scale multiplicatively, not by adding the extra servings."
+        "text": "$760",
+        "rationale": "Convert miles to gallons before pricing."
       },
       {
         "id": "B",
-        "text": "3/10",
-        "rationale": "The recipe is scaled up, not down."
-      },
-      {
-        "id": "C",
-        "text": "15/8",
+        "text": "$19",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "$152",
+        "rationale": "Use the gallons for the trip, not the miles per gallon."
+      },
+      {
         "id": "D",
-        "text": "45/4",
-        "rationale": "Divide by the original number of servings first."
+        "text": "$5",
+        "rationale": "That is the number of gallons, not the cost."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The recipe is scaled by 15/6 = 5/2; 3/4 × 5/2 = 15/8 cups.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "Gallons needed: 200 ÷ 40 = 5; cost = 5 × $3.80 = $19.",
+    "estimated_time_seconds": 95,
     "tags": [
       "proportion",
-      "recipe",
-      "family:pr_recipe"
+      "rate",
+      "fuel",
+      "family:pr_fuel"
     ],
-    "answer_verification": "val=15/8"
+    "answer_verification": "cost=19"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0018",
@@ -736,39 +788,44 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "scaling",
-    "prompt": "A recipe that serves 8 people calls for 1 cup of sugar. How many cups of sugar are needed to serve 16 people?",
+    "subskill": "direct_proportion",
+    "prompt": "A car travels 42 miles on each gallon of gasoline. How many miles can it travel on 3 gallons?",
     "answer": {
       "type": "numeric",
-      "value": 2,
+      "value": 126,
       "accepted": [
-        "2"
+        "126"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 9,
-          "note": "Scale multiplicatively, not by adding the extra servings."
+          "value": 45,
+          "note": "Multiply, don't add."
         },
         {
-          "value": 0.5,
-          "note": "The recipe is scaled up, not down."
+          "value": 3,
+          "note": "That is the fuel, not the distance."
         },
         {
-          "value": 16,
-          "note": "Divide by the original number of servings first."
+          "value": 168,
+          "note": "Off by one gallon."
+        },
+        {
+          "value": 14,
+          "note": "Multiply the rate by the gallons; don't divide."
         }
       ]
     },
-    "explanation": "The recipe is scaled by 16/8 = 2; 1 × 2 = 2 cups.",
-    "estimated_time_seconds": 75,
+    "explanation": "42 miles/gallon × 3 gallons = 126 miles.",
+    "estimated_time_seconds": 65,
     "tags": [
       "proportion",
-      "recipe",
+      "rate",
+      "fuel",
       "grid-in",
-      "family:ty_pr_recipe"
+      "family:ty_pr_fuel"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "val=126"
   },
   {
     "question_id": "psat89-math-proportions-medium-b0019",
@@ -780,39 +837,40 @@
     "lesson_id": "psat89-math-proportions-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "scaling",
-    "prompt": "It takes 4 painters 14 hours to paint a house. Working at the same rate, how many hours would it take 7 painters?",
+    "prompt": "A car gets 27 miles per gallon. Gasoline costs $3.30 per gallon. How much does the gasoline for a 243-mile trip cost, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "This ignores the change in the number of painters."
+        "text": "$89.10",
+        "rationale": "Use the gallons for the trip, not the miles per gallon."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "$801.90",
+        "rationale": "Convert miles to gallons before pricing."
       },
       {
         "id": "C",
-        "text": "56",
-        "rationale": "That is total painter-hours, not the time for 7 painters."
+        "text": "$29.70",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "49/2",
-        "rationale": "More painters means less time; this scales the wrong way."
+        "text": "$9",
+        "rationale": "That is the number of gallons, not the cost."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Total work = 4×14 = 56 painter-hours; ÷ 7 painters = 8 hours.",
+    "correct_choice": "C",
+    "explanation": "Gallons needed: 243 ÷ 27 = 9; cost = 9 × $3.30 = $29.70.",
     "estimated_time_seconds": 95,
     "tags": [
       "proportion",
-      "inverse",
-      "family:pr_inverse"
+      "rate",
+      "fuel",
+      "family:pr_fuel"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "cost=297/10"
   }
 ]

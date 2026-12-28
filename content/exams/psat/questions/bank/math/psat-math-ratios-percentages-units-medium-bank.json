@@ -10,39 +10,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "percent_change",
-    "prompt": "A quantity changes from 80 to 128. What is the percent increase?",
+    "subskill": "unit_rate",
+    "prompt": "Among the books in a library room, the ratio of fiction books to nonfiction books is 2:3, and there are 20 in all. How many fiction books are there?",
     "choices": [
       {
         "id": "A",
-        "text": "65%",
-        "rationale": "Recheck the division."
+        "text": "16",
+        "rationale": "Recheck: each part is 4."
       },
       {
         "id": "B",
-        "text": "48%",
-        "rationale": "This is the raw change, not the percent change."
+        "text": "4",
+        "rationale": "That is one part; multiply by 2."
       },
       {
         "id": "C",
-        "text": "37.5%",
-        "rationale": "Divide by the original value, not the new value."
+        "text": "8",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "60%",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "That is the number of nonfiction books."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Percent increase = |new − old|/old × 100 = 48/80 × 100 = 60%.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The ratio has 2 + 3 = 5 parts; each part is 20/5 = 4, so fiction books = 2·4 = 8.",
+    "estimated_time_seconds": 75,
     "tags": [
-      "percent",
-      "change",
-      "family:rp_percent_change"
+      "ratio",
+      "family:rp_ratio"
     ],
-    "answer_verification": "increase=60%"
+    "answer_verification": "8:12"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0002",
@@ -55,24 +54,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "percent_change",
-    "prompt": "A value increases from 660 to 759. By what percent did it increase?",
+    "subskill": "unit_rate",
+    "prompt": "How many seconds are in 5 hours? (1 hour = 60 minutes and 1 minute = 60 seconds.)",
     "answer": {
       "type": "numeric",
-      "value": 15,
+      "value": 18000,
       "accepted": [
-        "15"
+        "18000"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 300,
+          "note": "Only one of the two conversion steps was applied."
+        },
+        {
+          "value": 18005,
+          "note": "Check the product of the two conversion factors."
+        },
+        {
+          "value": 0.001388888888888889,
+          "note": "Multiply to convert to a smaller unit."
+        }
+      ]
     },
-    "explanation": "(759 − 660)/660 × 100 = 15.",
-    "estimated_time_seconds": 75,
+    "explanation": "5 × 3600 = 18000 seconds.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "percent",
+      "units",
       "grid-in",
-      "family:rp_gridin"
+      "family:ty_rp_units"
     ],
-    "answer_verification": "val=15"
+    "answer_verification": "val=18000"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0003",
@@ -86,39 +99,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "unit_rate",
-    "prompt": "Four packages of cereal are priced as follows: 12 ounces for $2.04; 16 ounces for $2.24; 18 ounces for $5.22; 32 ounces for $3.52. Which package has the lowest price per ounce?",
+    "prompt": "How many seconds are in 5/4 hours? (1 hour = 60 minutes and 1 minute = 60 seconds.)",
     "choices": [
       {
         "id": "A",
-        "text": "16 ounces for $2.24",
-        "rationale": "Its unit price is $0.14 per ounce, higher than $0.11."
+        "text": "2250",
+        "rationale": "Multiply to convert to a smaller unit."
       },
       {
         "id": "B",
-        "text": "18 ounces for $5.22",
-        "rationale": "Its unit price is $0.29 per ounce, higher than $0.11."
+        "text": "4500",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "12 ounces for $2.04",
-        "rationale": "Its unit price is $0.17 per ounce, higher than $0.11."
+        "text": "8100",
+        "rationale": "Arithmetic slip; recompute."
       },
       {
         "id": "D",
-        "text": "32 ounces for $3.52",
-        "rationale": "Correct."
+        "text": "75",
+        "rationale": "Only one of the two conversion steps was applied."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Compute each price per ounce: $0.17, $0.14, $0.29, $0.11. The lowest is $0.11.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "5/4 × 3600 = 4500 seconds.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "ratio",
-      "unit-price",
-      "compare",
-      "family:rp_best_deal"
+      "units",
+      "family:rp_units"
     ],
-    "answer_verification": "best=32"
+    "answer_verification": "val=4500"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0004",
@@ -131,38 +142,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "percent_change",
-    "prompt": "150 is what percent of 200?",
+    "subskill": "unit_rate",
+    "prompt": "Four packages of coffee are priced as follows: 20 ounces for $26.20; 24 ounces for $30.72; 32 ounces for $42.88; 40 ounces for $46.40. Which package has the lowest price per ounce?",
     "choices": [
       {
         "id": "A",
-        "text": "75%",
-        "rationale": "Correct."
+        "text": "20 ounces for $26.20",
+        "rationale": "Its unit price is $1.31 per ounce, higher than $1.16."
       },
       {
         "id": "B",
-        "text": "50%",
-        "rationale": "That is the number of the rest, not a percent."
+        "text": "40 ounces for $46.40",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "133%",
-        "rationale": "Divide the part by the whole, not the whole by the part."
+        "text": "24 ounces for $30.72",
+        "rationale": "Its unit price is $1.28 per ounce, higher than $1.16."
       },
       {
         "id": "D",
-        "text": "25%",
-        "rationale": "That is the percent of the remaining part."
+        "text": "32 ounces for $42.88",
+        "rationale": "Its unit price is $1.34 per ounce, higher than $1.16."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "150/200 = 0.75, which is 75%.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "Compute each price per ounce: $1.31, $1.28, $1.34, $1.16. The lowest is $1.16.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "percent",
-      "family:rp_percent_of"
+      "ratio",
+      "unit-price",
+      "compare",
+      "family:rp_best_deal"
     ],
-    "answer_verification": "150/200=75%"
+    "answer_verification": "best=40"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0005",
@@ -175,38 +188,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "unit_rate",
-    "prompt": "Among the pieces of fruit at a market stand, the ratio of apples to pears is 7:3, and there are 160 in all. How many apples are there?",
+    "subskill": "percent_change",
+    "prompt": "After a 5% sales tax was added, Omar paid $120.75 for a jacket. What was the price of the jacket before tax, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "371",
-        "rationale": "Divide the total by the sum of the ratio parts, not by 3."
+        "text": "$114.71",
+        "rationale": "Divide by 1.05; don't subtract 5%."
       },
       {
         "id": "B",
-        "text": "112",
-        "rationale": "Correct."
+        "text": "$115.75",
+        "rationale": "The tax is a percent, not $5."
       },
       {
         "id": "C",
-        "text": "48",
-        "rationale": "That is the number of pears."
+        "text": "$120.75",
+        "rationale": "That is the total with tax."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "That is one part; multiply by 7."
+        "text": "$115",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The ratio has 7 + 3 = 10 parts; each part is 160/10 = 16, so apples = 7·16 = 112.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "total = price × (1 + 5/100), so price = $120.75 ÷ 1.05 = $115.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "ratio",
-      "family:rp_ratio"
+      "percent",
+      "money",
+      "family:rp_tax_tip"
     ],
-    "answer_verification": "112:48"
+    "answer_verification": "val=115"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0006",
@@ -220,39 +234,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "unit_rate",
-    "prompt": "Four packages of coffee are priced as follows: 10 ounces for $10.60; 12 ounces for $11.28; 24 ounces for $24.72; 32 ounces for $29.12. Which package has the lowest price per ounce?",
+    "prompt": "Among the books in a library room, the ratio of fiction books to nonfiction books is 3:5, and there are 240 in all. How many fiction books are there?",
     "choices": [
       {
         "id": "A",
-        "text": "32 ounces for $29.12",
-        "rationale": "Correct."
+        "text": "144",
+        "rationale": "Divide the total by the sum of the ratio parts, not by 5."
       },
       {
         "id": "B",
-        "text": "10 ounces for $10.60",
-        "rationale": "Its unit price is $1.06 per ounce, higher than $0.91."
+        "text": "150",
+        "rationale": "That is the number of nonfiction books."
       },
       {
         "id": "C",
-        "text": "24 ounces for $24.72",
-        "rationale": "Its unit price is $1.03 per ounce, higher than $0.91."
+        "text": "30",
+        "rationale": "That is one part; multiply by 3."
       },
       {
         "id": "D",
-        "text": "12 ounces for $11.28",
-        "rationale": "Its unit price is $0.94 per ounce, higher than $0.91."
+        "text": "90",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Compute each price per ounce: $1.06, $0.94, $1.03, $0.91. The lowest is $0.91.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "The ratio has 3 + 5 = 8 parts; each part is 240/8 = 30, so fiction books = 3·30 = 90.",
+    "estimated_time_seconds": 75,
     "tags": [
       "ratio",
-      "unit-price",
-      "compare",
-      "family:rp_best_deal"
+      "family:rp_ratio"
     ],
-    "answer_verification": "best=32"
+    "answer_verification": "90:150"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0007",
@@ -265,34 +277,24 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "unit_rate",
-    "prompt": "Among the books in a library room, the ratio of fiction books to nonfiction books is 2:1, and there are 57 in all. How many fiction books are there?",
+    "subskill": "percent_change",
+    "prompt": "A value increases from 940 to 987. By what percent did it increase?",
     "answer": {
       "type": "numeric",
-      "value": 38,
+      "value": 5,
       "accepted": [
-        "38"
+        "5"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 19,
-          "note": "That is the number of nonfiction books."
-        },
-        {
-          "value": 114,
-          "note": "Divide the total by the sum of the ratio parts, not by 1."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "The ratio has 2 + 1 = 3 parts; each part is 57/3 = 19, so fiction books = 2·19 = 38.",
+    "explanation": "(987 − 940)/940 × 100 = 5.",
     "estimated_time_seconds": 75,
     "tags": [
-      "ratio",
+      "percent",
       "grid-in",
-      "family:ty_rp_ratio"
+      "family:rp_gridin"
     ],
-    "answer_verification": "38:19"
+    "answer_verification": "val=5"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0008",
@@ -305,39 +307,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "percent_change",
-    "prompt": "After an 8% sales tax was added, Sofia paid $172.80 for a jacket. What was the price of the jacket before tax, in dollars?",
+    "subskill": "unit_rate",
+    "prompt": "How many cups are in 9/2 gallons? (1 gallon = 4 quarts and 1 quart = 4 cups.)",
     "choices": [
       {
         "id": "A",
-        "text": "$158.98",
-        "rationale": "Divide by 1.08; don't subtract 8%."
-      },
-      {
-        "id": "B",
-        "text": "$172.80",
-        "rationale": "That is the total with tax."
-      },
-      {
-        "id": "C",
-        "text": "$160",
+        "text": "72",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "88",
+        "rationale": "Arithmetic slip; recompute."
+      },
+      {
+        "id": "C",
+        "text": "36",
+        "rationale": "Multiply to convert to a smaller unit."
+      },
+      {
         "id": "D",
-        "text": "$164.80",
-        "rationale": "The tax is a percent, not $8."
+        "text": "18",
+        "rationale": "Only one of the two conversion steps was applied."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "total = price × (1 + 8/100), so price = $172.80 ÷ 1.08 = $160.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "9/2 × 16 = 72 cups.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "percent",
-      "money",
-      "family:rp_tax_tip"
+      "units",
+      "family:rp_units"
     ],
-    "answer_verification": "val=160"
+    "answer_verification": "val=72"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0009",
@@ -351,37 +352,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "percent_change",
-    "prompt": "On a quiz, Felix answered 144 of 160 questions correctly. What percent of the questions were answered correctly?",
+    "prompt": "Last year a shop sold 120 units; this year it sold 138. By what percent did sales increase?",
     "choices": [
       {
         "id": "A",
-        "text": "111%",
-        "rationale": "Divide the part by the whole, not the whole by the part."
+        "text": "20%",
+        "rationale": "Recheck the division."
       },
       {
         "id": "B",
-        "text": "16%",
-        "rationale": "That is the number of the rest, not a percent."
+        "text": "18%",
+        "rationale": "This is the raw change, not the percent change."
       },
       {
         "id": "C",
-        "text": "10%",
-        "rationale": "That is the percent of the remaining part."
+        "text": "15%",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "90%",
-        "rationale": "Correct."
+        "text": "13%",
+        "rationale": "Divide by the original value, not the new value."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "144/160 = 0.90, which is 90%.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "Percent increase = |new − old|/old × 100 = 18/120 × 100 = 15%.",
+    "estimated_time_seconds": 80,
     "tags": [
       "percent",
-      "family:rp_percent_of"
+      "change",
+      "family:rp_percent_change"
     ],
-    "answer_verification": "144/160=90%"
+    "answer_verification": "increase=15%"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0010",
@@ -394,38 +396,42 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "unit_rate",
-    "prompt": "How many ounces are in 2 pounds? (1 pound = 16 ounces.)",
+    "subskill": "percent_change",
+    "prompt": "39 is what percent of 130?",
     "answer": {
       "type": "numeric",
-      "value": 32,
+      "value": 30,
       "accepted": [
-        "32"
+        "30"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 34,
-          "note": "Check the product of the two conversion factors."
+          "value": 333,
+          "note": "Divide the part by the whole, not the whole by the part."
         },
         {
-          "value": 8,
-          "note": "Only one of the two conversion steps was applied."
+          "value": 70,
+          "note": "That is the percent of the remaining part."
         },
         {
-          "value": 0.125,
-          "note": "Multiply to convert to a smaller unit."
+          "value": 39,
+          "note": "A percent compares the part to the whole, times 100."
+        },
+        {
+          "value": 91,
+          "note": "That is the number of the rest, not a percent."
         }
       ]
     },
-    "explanation": "2 × 16 = 32 ounces.",
-    "estimated_time_seconds": 90,
+    "explanation": "39/130 = 0.30, which is 30%. Type 30.",
+    "estimated_time_seconds": 75,
     "tags": [
-      "units",
+      "percent",
       "grid-in",
-      "family:ty_rp_units"
+      "family:ty_rp_percent_of"
     ],
-    "answer_verification": "val=32"
+    "answer_verification": "39/130=30%"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0011",
@@ -439,38 +445,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "percent_change",
-    "prompt": "A laptop's price dropped from $560 to $140. What was the percent decrease in price?",
+    "prompt": "After a 10% sales tax was added, Arjun paid $143 for a jacket. What was the price of the jacket before tax, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "25%",
-        "rationale": "That is the percent of the original that remains/isn't the change."
+        "text": "$128.70",
+        "rationale": "Divide by 1.10; don't subtract 10%."
       },
       {
         "id": "B",
-        "text": "60%",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "$143",
+        "rationale": "That is the total with tax."
       },
       {
         "id": "C",
-        "text": "75%",
+        "text": "$130",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "45%",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "$133",
+        "rationale": "The tax is a percent, not $10."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Percent decrease = |new − old|/old × 100 = 420/560 × 100 = 75%.",
-    "estimated_time_seconds": 80,
+    "explanation": "total = price × (1 + 10/100), so price = $143 ÷ 1.10 = $130.",
+    "estimated_time_seconds": 95,
     "tags": [
       "percent",
-      "change",
-      "family:rp_percent_change"
+      "money",
+      "family:rp_tax_tip"
     ],
-    "answer_verification": "decrease=75%"
+    "answer_verification": "val=130"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0012",
@@ -484,39 +490,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "unit_rate",
-    "prompt": "Four packages of detergent are priced as follows: 3 liters for $12.63; 4 liters for $16.96; 6 liters for $25.98; 8 liters for $35.12. Which package has the lowest price per liter?",
+    "prompt": "How many ounces are in 7/2 pounds? (1 pound = 16 ounces.)",
     "choices": [
       {
         "id": "A",
-        "text": "6 liters for $25.98",
-        "rationale": "Its unit price is $4.33 per liter, higher than $4.21."
-      },
-      {
-        "id": "B",
-        "text": "3 liters for $12.63",
+        "text": "56",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "72",
+        "rationale": "Arithmetic slip; recompute."
+      },
+      {
         "id": "C",
-        "text": "4 liters for $16.96",
-        "rationale": "Its unit price is $4.24 per liter, higher than $4.21."
+        "text": "28",
+        "rationale": "Multiply to convert to a smaller unit."
       },
       {
         "id": "D",
-        "text": "8 liters for $35.12",
-        "rationale": "Its unit price is $4.39 per liter, higher than $4.21."
+        "text": "14",
+        "rationale": "Only one of the two conversion steps was applied."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Compute each price per liter: $4.21, $4.24, $4.33, $4.39. The lowest is $4.21.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "7/2 × 16 = 56 ounces.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "ratio",
-      "unit-price",
-      "compare",
-      "family:rp_best_deal"
+      "units",
+      "family:rp_units"
     ],
-    "answer_verification": "best=3"
+    "answer_verification": "val=56"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0013",
@@ -529,38 +533,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "percent_change",
-    "prompt": "A team won 30 of its 50 games. What percent of its games did the team win?",
+    "subskill": "unit_rate",
+    "prompt": "How many seconds are in 12 hours? (1 hour = 60 minutes and 1 minute = 60 seconds.)",
     "choices": [
       {
         "id": "A",
-        "text": "40%",
-        "rationale": "That is the percent of the remaining part."
-      },
-      {
-        "id": "B",
-        "text": "20%",
-        "rationale": "That is the number of the rest, not a percent."
-      },
-      {
-        "id": "C",
-        "text": "60%",
+        "text": "43200",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "720",
+        "rationale": "Only one of the two conversion steps was applied."
+      },
+      {
+        "id": "C",
+        "text": "46800",
+        "rationale": "Arithmetic slip; recompute."
+      },
+      {
         "id": "D",
-        "text": "167%",
-        "rationale": "Divide the part by the whole, not the whole by the part."
+        "text": "1/300",
+        "rationale": "Multiply to convert to a smaller unit."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "30/50 = 0.60, which is 60%.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "12 × 3600 = 43200 seconds.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "percent",
-      "family:rp_percent_of"
+      "units",
+      "family:rp_units"
     ],
-    "answer_verification": "30/50=60%"
+    "answer_verification": "val=43200"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0014",
@@ -573,38 +577,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "unit_rate",
-    "prompt": "Among the animals at a shelter, the ratio of cats to dogs is 4:1, and there are 130 in all. How many cats are there?",
+    "subskill": "percent_change",
+    "prompt": "44 is what percent of 110?",
     "choices": [
       {
         "id": "A",
-        "text": "26",
-        "rationale": "That is the number of dogs."
+        "text": "60%",
+        "rationale": "That is the percent of the remaining part."
       },
       {
         "id": "B",
-        "text": "104",
-        "rationale": "Correct."
+        "text": "250%",
+        "rationale": "Divide the part by the whole, not the whole by the part."
       },
       {
         "id": "C",
-        "text": "520",
-        "rationale": "Divide the total by the sum of the ratio parts, not by 1."
+        "text": "66%",
+        "rationale": "That is the number of the rest, not a percent."
       },
       {
         "id": "D",
-        "text": "52",
-        "rationale": "Recheck: each part is 26."
+        "text": "40%",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The ratio has 4 + 1 = 5 parts; each part is 130/5 = 26, so cats = 4·26 = 104.",
+    "correct_choice": "D",
+    "explanation": "44/110 = 0.40, which is 40%.",
     "estimated_time_seconds": 75,
     "tags": [
-      "ratio",
-      "family:rp_ratio"
+      "percent",
+      "family:rp_percent_of"
     ],
-    "answer_verification": "104:26"
+    "answer_verification": "44/110=40%"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0015",
@@ -618,38 +622,41 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "percent_change",
-    "prompt": "A quantity changes from 380 to 418. What is the percent increase?",
+    "prompt": "A team won 49 of its 140 games. What percent of its games did the team win?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 35,
       "accepted": [
-        "10"
+        "35"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 90,
-          "note": "That is the percent of the original that remains/isn't the change."
+          "value": 65,
+          "note": "That is the percent of the remaining part."
         },
         {
-          "value": 38,
-          "note": "This is the raw change, not the percent change."
+          "value": 286,
+          "note": "Divide the part by the whole, not the whole by the part."
         },
         {
-          "value": 9.1,
-          "note": "Divide by the original value, not the new value."
+          "value": 49,
+          "note": "A percent compares the part to the whole, times 100."
+        },
+        {
+          "value": 91,
+          "note": "That is the number of the rest, not a percent."
         }
       ]
     },
-    "explanation": "Percent increase = |new − old|/old × 100 = 38/380 × 100 = 10%. Type 10.",
-    "estimated_time_seconds": 80,
+    "explanation": "49/140 = 0.35, which is 35%. Type 35.",
+    "estimated_time_seconds": 75,
     "tags": [
       "percent",
-      "change",
       "grid-in",
-      "family:ty_rp_percent_change"
+      "family:ty_rp_percent_of"
     ],
-    "answer_verification": "increase=10%"
+    "answer_verification": "49/140=35%"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0016",
@@ -662,38 +669,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "percent_change",
-    "prompt": "On a quiz, Aria answered 40 of 50 questions correctly. What percent of the questions were answered correctly?",
+    "subskill": "unit_rate",
+    "prompt": "Among the pieces of fruit at a market stand, the ratio of apples to pears is 8:5, and there are 338 in all. How many apples are there?",
     "choices": [
       {
         "id": "A",
-        "text": "80%",
-        "rationale": "Correct."
+        "text": "536",
+        "rationale": "Divide the total by the sum of the ratio parts, not by 5."
       },
       {
         "id": "B",
-        "text": "20%",
-        "rationale": "That is the percent of the remaining part."
+        "text": "130",
+        "rationale": "That is the number of pears."
       },
       {
         "id": "C",
-        "text": "125%",
-        "rationale": "Divide the part by the whole, not the whole by the part."
+        "text": "208",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "10%",
-        "rationale": "That is the number of the rest, not a percent."
+        "text": "26",
+        "rationale": "That is one part; multiply by 8."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "40/50 = 0.80, which is 80%.",
+    "correct_choice": "C",
+    "explanation": "The ratio has 8 + 5 = 13 parts; each part is 338/13 = 26, so apples = 8·26 = 208.",
     "estimated_time_seconds": 75,
     "tags": [
-      "percent",
-      "family:rp_percent_of"
+      "ratio",
+      "family:rp_ratio"
     ],
-    "answer_verification": "40/50=80%"
+    "answer_verification": "208:130"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0017",
@@ -706,39 +713,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "percent_change",
-    "prompt": "A laptop's price dropped from $500 to $350. What was the percent decrease in price?",
+    "subskill": "unit_rate",
+    "prompt": "Four packages of juice are priced as follows: 2 liters for $6.74; 3 liters for $10.38; 4 liters for $13.24; 5 liters for $16.70. Which package has the lowest price per liter?",
     "choices": [
       {
         "id": "A",
-        "text": "30%",
-        "rationale": "Correct."
+        "text": "5 liters for $16.70",
+        "rationale": "Its unit price is $3.34 per liter, higher than $3.31."
       },
       {
         "id": "B",
-        "text": "42.9%",
-        "rationale": "Divide by the original value, not the new value."
+        "text": "3 liters for $10.38",
+        "rationale": "Its unit price is $3.46 per liter, higher than $3.31."
       },
       {
         "id": "C",
-        "text": "35%",
-        "rationale": "Recheck the division."
+        "text": "2 liters for $6.74",
+        "rationale": "Its unit price is $3.37 per liter, higher than $3.31."
       },
       {
         "id": "D",
-        "text": "150%",
-        "rationale": "This is the raw change, not the percent change."
+        "text": "4 liters for $13.24",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Percent decrease = |new − old|/old × 100 = 150/500 × 100 = 30%.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Compute each price per liter: $3.37, $3.46, $3.31, $3.34. The lowest is $3.31.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "percent",
-      "change",
-      "family:rp_percent_change"
+      "ratio",
+      "unit-price",
+      "compare",
+      "family:rp_best_deal"
     ],
-    "answer_verification": "decrease=30%"
+    "answer_verification": "best=4"
   },
   {
     "question_id": "psat-math-ratios-percentages-units-medium-b0018",
@@ -752,40 +760,40 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "percent_change",
-    "prompt": "45 is what percent of 60?",
+    "prompt": "A team won 116 of its 145 games. What percent of its games did the team win?",
     "answer": {
       "type": "numeric",
-      "value": 75,
+      "value": 80,
       "accepted": [
-        "75"
+        "80"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 25,
-          "note": "That is the percent of the remaining part."
-        },
-        {
-          "value": 15,
-          "note": "That is the number of the rest, not a percent."
-        },
-        {
-          "value": 45,
+          "value": 116,
           "note": "A percent compares the part to the whole, times 100."
         },
         {
-          "value": 133,
+          "value": 29,
+          "note": "That is the number of the rest, not a percent."
+        },
+        {
+          "value": 125,
           "note": "Divide the part by the whole, not the whole by the part."
+        },
+        {
+          "value": 20,
+          "note": "That is the percent of the remaining part."
         }
       ]
     },
-    "explanation": "45/60 = 0.75, which is 75%. Type 75.",
+    "explanation": "116/145 = 0.80, which is 80%. Type 80.",
     "estimated_time_seconds": 75,
     "tags": [
       "percent",
       "grid-in",
       "family:ty_rp_percent_of"
     ],
-    "answer_verification": "45/60=75%"
+    "answer_verification": "116/145=80%"
   }
 ]

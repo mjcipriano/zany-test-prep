@@ -11,39 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The data set 8, 19, 24, 27, 33, 39 has mean 25. If the least value is removed, what is the mean of the remaining values?",
+    "prompt": "A data set of 5 values, 16, 16, 23, 27, 38, is extended by one value x. For what value of x will the mean of the new data set equal 29?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "Subtract the removed value from the total as well."
+        "text": "25",
+        "rationale": "Use the new count 6."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "Removing an extreme value changes the mean."
+        "text": "174",
+        "rationale": "That is the required total, not x."
       },
       {
         "id": "C",
-        "text": "23.67",
-        "rationale": "Divide by the new count, 5."
+        "text": "29",
+        "rationale": "x must be well above the target mean to pull it up."
       },
       {
         "id": "D",
-        "text": "142/5",
+        "text": "54",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Remove 8: new total 150 − 8 = 142, over 5 values: 142/5.",
-    "estimated_time_seconds": 85,
+    "explanation": "Required total = 29 × 6 = 174; x = 174 − 120 = 54.",
+    "estimated_time_seconds": 95,
     "tags": [
       "statistics",
       "mean",
-      "change",
-      "family:st_change_effect"
+      "family:st_outlier_effect"
     ],
-    "answer_verification": "val=142/5"
+    "answer_verification": "x=54"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0002",
@@ -57,7 +56,7 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 26 children. What is the median of the data?",
+    "prompt": "The table summarizes data for 27 children. What is the median of the data?",
     "answer": {
       "type": "numeric",
       "value": 2,
@@ -67,20 +66,20 @@
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 4,
+          "value": 1.7037037037037037,
+          "note": "That is the mean, not the median."
+        },
+        {
+          "value": 0,
           "note": "That is the mode, not the median."
         },
         {
-          "value": 13,
+          "value": 13.5,
           "note": "That is the position of the middle, not its value."
-        },
-        {
-          "value": 1.8076923076923077,
-          "note": "That is the mean, not the median."
         }
       ]
     },
-    "explanation": "List the 26 responses in order using the frequencies; the middle two values average to 2.",
+    "explanation": "List the 27 responses in order using the frequencies; the middle value is 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -99,23 +98,23 @@
         "rows": [
           [
             "0",
-            "5"
+            "8"
           ],
           [
             "1",
-            "6"
+            "4"
           ],
           [
             "2",
-            "9"
+            "7"
           ],
           [
             "3",
-            "1"
+            "4"
           ],
           [
             "4",
-            "5"
+            "4"
           ]
         ]
       }
@@ -134,38 +133,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "Diego's scores on the first 4 quizzes were 4, 4, 14, 13. What score does Diego need on the fifth quiz for the mean of all 5 scores to be exactly 14?",
+    "prompt": "A sample of 6 packages had weights, in pounds, of 13, 17, 5, 43, 24, 24. What is the mean weight?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "The missing score must balance the others; it isn't simply the target mean."
+        "text": "38",
+        "rationale": "This is the range, not the mean."
       },
       {
         "id": "B",
-        "text": "35",
-        "rationale": "Correct."
+        "text": "22",
+        "rationale": "Recheck the sum before dividing."
       },
       {
         "id": "C",
-        "text": "70",
-        "rationale": "That is the required total, not the last score."
+        "text": "21",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "38",
-        "rationale": "Arithmetic slip."
+        "text": "41/2",
+        "rationale": "This is the median, not the mean."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Required total = 14 × 5 = 70; 70 − 35 = 35.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Mean = sum ÷ count = 126 ÷ 6 = 21.",
+    "estimated_time_seconds": 75,
     "tags": [
       "statistics",
       "mean",
-      "family:st_missing_value"
+      "family:st_center_list"
     ],
-    "answer_verification": "missing=35"
+    "answer_verification": "mean=21"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0004",
@@ -179,38 +178,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The data set 16, 19, 14, 94, 10, 23, 14, 28, 30 lists the number of minutes 9 customers waited. Which of the following is true about the mean and the median of the data?",
+    "prompt": "The data set 8, 23, 25, 26, 37, 43 has mean 27. If the greatest value is removed, what is the mean of the remaining values?",
     "choices": [
       {
         "id": "A",
-        "text": "The median is greater than the mean, because the value 94 pulls the median up.",
-        "rationale": "The median is resistant to outliers; it is the middle value, 19."
+        "text": "27",
+        "rationale": "Removing an extreme value changes the mean."
       },
       {
         "id": "B",
-        "text": "The mean and the median are equal, because the data are symmetric.",
-        "rationale": "The mean is 27.6 and the median is 19; they differ."
+        "text": "19.83",
+        "rationale": "Divide by the new count, 5."
       },
       {
         "id": "C",
-        "text": "The mean is greater than the median, because the value 94 pulls the mean up.",
+        "text": "119/5",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The mean is less than the median, because most values are below 94.",
-        "rationale": "A large outlier raises the mean above the median."
+        "text": "162/5",
+        "rationale": "Subtract the removed value from the total as well."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Median = 19 (middle value); mean = 248/9 ≈ 27.6. The outlier 94 raises the mean.",
-    "estimated_time_seconds": 95,
+    "explanation": "Remove 43: new total 162 − 43 = 119, over 5 values: 119/5.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_center_list"
+      "mean",
+      "change",
+      "family:st_change_effect"
     ],
-    "answer_verification": "mean=27.56 median=19"
+    "answer_verification": "val=119/5"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0005",
@@ -224,38 +224,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The data set 10, 11, 13, 28, 34, 38, 41 has mean 25. If the value 71 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
+    "prompt": "Oscar's scores on the first 4 quizzes were 2, 19, 8, 10. What score does Oscar need on the fifth quiz for the mean of all 5 scores to be exactly 18?",
     "choices": [
       {
         "id": "A",
-        "text": "30.75",
-        "rationale": "That is the new mean, not the increase."
+        "text": "18",
+        "rationale": "The missing score must balance the others; it isn't simply the target mean."
       },
       {
         "id": "B",
-        "text": "5.75",
-        "rationale": "Correct."
+        "text": "90",
+        "rationale": "That is the required total, not the last score."
       },
       {
         "id": "C",
-        "text": "8.88",
-        "rationale": "Compute the new mean, then subtract the old mean."
+        "text": "54",
+        "rationale": "Arithmetic slip."
       },
       {
         "id": "D",
-        "text": "46",
-        "rationale": "The outlier's excess is shared among all 8 values."
+        "text": "51",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "New mean = (175 + 71)/8 = 123/4; increase = 123/4 − 25 = 23/4. ≈ 5.75.",
+    "correct_choice": "D",
+    "explanation": "Required total = 18 × 5 = 90; 90 − 39 = 51.",
     "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_outlier_effect"
+      "mean",
+      "family:st_missing_value"
     ],
-    "answer_verification": "inc=23/4"
+    "answer_verification": "missing=51"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0006",
@@ -269,38 +269,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The data set 13, 15, 25, 30, 33, 35, 38 has mean 27. If the value 101 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
+    "prompt": "The data set 20, 25, 30, 31, 32, 33, 39 has mean 30. If the value 112 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
     "choices": [
       {
         "id": "A",
-        "text": "74",
+        "text": "82",
         "rationale": "The outlier's excess is shared among all 8 values."
       },
       {
         "id": "B",
-        "text": "9.25",
+        "text": "10.25",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "12.62",
-        "rationale": "Compute the new mean, then subtract the old mean."
+        "text": "40.25",
+        "rationale": "That is the new mean, not the increase."
       },
       {
         "id": "D",
-        "text": "36.25",
-        "rationale": "That is the new mean, not the increase."
+        "text": "14",
+        "rationale": "Compute the new mean, then subtract the old mean."
       }
     ],
     "correct_choice": "B",
-    "explanation": "New mean = (189 + 101)/8 = 145/4; increase = 145/4 − 27 = 37/4. ≈ 9.25.",
+    "explanation": "New mean = (210 + 112)/8 = 161/4; increase = 161/4 − 30 = 41/4. ≈ 10.25.",
     "estimated_time_seconds": 90,
     "tags": [
       "statistics",
       "outlier",
       "family:st_outlier_effect"
     ],
-    "answer_verification": "inc=37/4"
+    "answer_verification": "inc=41/4"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0007",
@@ -314,38 +314,40 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "A data set of 5 values, 10, 19, 20, 20, 26, is extended by one value x. For what value of x will the mean of the new data set equal 21?",
+    "prompt": "The data set 14, 19, 19, 25, 31, 42 has mean 25. If the least value is removed, what is the mean of the remaining values?",
     "answer": {
       "type": "numeric",
-      "value": 31,
+      "value": 27.2,
       "accepted": [
-        "31"
+        "136/5",
+        "27.2"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 21,
-          "note": "x must be well above the target mean to pull it up."
+          "value": 30,
+          "note": "Subtract the removed value from the total as well."
         },
         {
-          "value": 10,
-          "note": "Use the new count 6."
+          "value": 22.67,
+          "note": "Divide by the new count, 5."
         },
         {
-          "value": 126,
-          "note": "That is the required total, not x."
+          "value": 25,
+          "note": "Removing an extreme value changes the mean."
         }
       ]
     },
-    "explanation": "Required total = 21 × 6 = 126; x = 126 − 95 = 31.",
-    "estimated_time_seconds": 95,
+    "explanation": "Remove 14: new total 150 − 14 = 136, over 5 values: 136/5.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
       "mean",
+      "change",
       "grid-in",
-      "family:ty_st_outlier_effect"
+      "family:ty_st_change_effect"
     ],
-    "answer_verification": "x=31"
+    "answer_verification": "val=136/5"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0008",
@@ -359,31 +361,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "A data set consists of 8, 8, 12, 14, 33. If the value 50 is added to the set, what is the mean of the new data set? (Round to the nearest hundredth.)",
+    "prompt": "A data set consists of 5, 9, 17, 26, 33. If the value 58 is added to the set, what is the mean of the new data set? (Round to the nearest hundredth.)",
     "choices": [
       {
         "id": "A",
-        "text": "15",
+        "text": "18",
         "rationale": "That is the old mean."
       },
       {
         "id": "B",
-        "text": "20.83",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "25",
+        "text": "148/5",
         "rationale": "The count increases to 6 as well."
       },
       {
+        "id": "C",
+        "text": "24.67",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "50",
+        "text": "58",
         "rationale": "The mean is not the added value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "New total = 75 + 50 = 125; new count = 6; mean = 125/6. ≈ 20.83.",
+    "correct_choice": "C",
+    "explanation": "New total = 90 + 58 = 148; new count = 6; mean = 74/3. ≈ 24.67.",
     "estimated_time_seconds": 85,
     "tags": [
       "statistics",
@@ -391,7 +393,7 @@
       "change",
       "family:st_change_effect"
     ],
-    "answer_verification": "val=125/6"
+    "answer_verification": "val=74/3"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0009",
@@ -403,40 +405,72 @@
     "lesson_id": "psat89-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "data_interpretation",
     "subskill": "mean_median_mode",
-    "prompt": "Liam's scores on the first 4 quizzes were 39, 18, 33, 21. What score does Liam need on the fifth quiz for the mean of all 5 scores to be exactly 25?",
+    "prompt": "The table summarizes data for 30 readers. What is the median of the data?",
     "choices": [
       {
         "id": "A",
-        "text": "125",
-        "rationale": "That is the required total, not the last score."
-      },
-      {
-        "id": "B",
-        "text": "25",
-        "rationale": "The missing score must balance the others; it isn't simply the target mean."
-      },
-      {
-        "id": "C",
-        "text": "14",
+        "text": "3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "43/15",
+        "rationale": "That is the mean, not the median."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "That is the mode, not the median."
+      },
+      {
         "id": "D",
-        "text": "17",
-        "rationale": "Arithmetic slip."
+        "text": "15",
+        "rationale": "That is the position of the middle, not its value."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Required total = 25 × 5 = 125; 125 − 111 = 14.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "List the 30 responses in order using the frequencies; the middle two values average to 3.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "mean",
-      "family:st_missing_value"
+      "table",
+      "family:st_frequency_table"
     ],
-    "answer_verification": "missing=14"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Books read",
+          "Number of readers"
+        ],
+        "rows": [
+          [
+            "1",
+            "8"
+          ],
+          [
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "9"
+          ],
+          [
+            "4",
+            "8"
+          ],
+          [
+            "5",
+            "3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=3"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0010",
@@ -450,40 +484,35 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "The data set 16, 17, 25, 30, 31, 37 has mean 26. If the greatest value is removed, what is the mean of the remaining values?",
+    "prompt": "The mean score of the 10 players on one team is 83. The mean score of the 40 players on the other team is 69. What is the mean score of all 50 people?",
     "answer": {
       "type": "numeric",
-      "value": 23.8,
+      "value": 71.8,
       "accepted": [
-        "119/5",
-        "23.8"
+        "71.8",
+        "359/5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 26,
-          "note": "Removing an extreme value changes the mean."
+          "value": 76,
+          "note": "The two groups are not the same size, so the two means do not count equally."
         },
         {
-          "value": 19.83,
-          "note": "Divide by the new count, 5."
-        },
-        {
-          "value": 31.2,
-          "note": "Subtract the removed value from the total as well."
+          "value": 80.2,
+          "note": "Each mean goes with its own group: the sizes are switched here."
         }
       ]
     },
-    "explanation": "Remove 37: new total 156 − 37 = 119, over 5 values: 119/5.",
-    "estimated_time_seconds": 85,
+    "explanation": "The scores add up to 10 · 83 + 40 · 69 = 3,590. Divide by 50: 71.8.",
+    "estimated_time_seconds": 115,
     "tags": [
-      "statistics",
+      "data",
       "mean",
-      "change",
       "grid-in",
-      "family:ty_st_change_effect"
+      "family:ty_mean_table"
     ],
-    "answer_verification": "val=119/5"
+    "answer_verification": "answer=359/5"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0011",
@@ -495,40 +524,72 @@
     "lesson_id": "psat89-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "data_interpretation",
     "subskill": "mean_median_mode",
-    "prompt": "The daily high temperatures, in °F, over 8 days were 3, 25, 11, 30, 22, 5, 27, 13. What was the median high temperature?",
+    "prompt": "The table summarizes data for 20 games. What is the median of the data?",
     "choices": [
       {
         "id": "A",
-        "text": "17",
-        "rationale": "This is the mean, not the median."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "27",
-        "rationale": "This is the range, not the median."
+        "text": "4",
+        "rationale": "That is the mode, not the median."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "The median is the middle value of the ordered data, not the smallest."
+        "text": "10",
+        "rationale": "That is the position of the middle, not its value."
       },
       {
         "id": "D",
-        "text": "35/2",
-        "rationale": "Correct."
+        "text": "19/10",
+        "rationale": "That is the mean, not the median."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Order the data: 3, 5, 11, 13, 22, 25, 27, 30. The two middle values are 13 and 22; their average is 35/2.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "List the 20 responses in order using the frequencies; the middle two values average to 2.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "median",
-      "family:st_center_list"
+      "table",
+      "family:st_frequency_table"
     ],
-    "answer_verification": "median=35/2"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Goals scored",
+          "Number of games"
+        ],
+        "rows": [
+          [
+            "0",
+            "3"
+          ],
+          [
+            "1",
+            "5"
+          ],
+          [
+            "2",
+            "7"
+          ],
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4",
+            "4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=2"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0012",
@@ -542,39 +603,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "A data set consists of 23, 23, 25, 26, 38. If the value 41 is added to the set, what is the mean of the new data set? (Round to the nearest hundredth.)",
+    "prompt": "The shoe sizes of 8 players are 17, 20, 29, 8, 4, 8, 8, 26. What is the mode of the sizes?",
     "choices": [
       {
         "id": "A",
-        "text": "176/5",
-        "rationale": "The count increases to 6 as well."
+        "text": "4",
+        "rationale": "This is the least value, not the most frequent."
       },
       {
         "id": "B",
-        "text": "27",
-        "rationale": "That is the old mean."
+        "text": "8",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "41",
-        "rationale": "The mean is not the added value."
+        "text": "29",
+        "rationale": "This is the greatest value, not the most frequent."
       },
       {
         "id": "D",
-        "text": "29.33",
-        "rationale": "Correct."
+        "text": "15",
+        "rationale": "This is the mean, not the mode."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "New total = 135 + 41 = 176; new count = 6; mean = 88/3. ≈ 29.33.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "The value 8 appears three times, more than any other value, so it is the mode.",
+    "estimated_time_seconds": 70,
     "tags": [
       "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
+      "mode",
+      "family:st_center_list"
     ],
-    "answer_verification": "val=88/3"
+    "answer_verification": "mode=8"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0013",
@@ -588,38 +648,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The data set 13, 14, 26, 18, 84, 12, 12 lists the number of minutes 7 customers waited. Which of the following is true about the mean and the median of the data?",
+    "prompt": "The data set 9, 15, 23, 25, 33, 39 has mean 24. If the greatest value is removed, what is the mean of the remaining values?",
     "choices": [
       {
         "id": "A",
-        "text": "The mean is greater than the median, because the value 84 pulls the mean up.",
-        "rationale": "Correct."
+        "text": "35/2",
+        "rationale": "Divide by the new count, 5."
       },
       {
         "id": "B",
-        "text": "The median is greater than the mean, because the value 84 pulls the median up.",
-        "rationale": "The median is resistant to outliers; it is the middle value, 14."
+        "text": "144/5",
+        "rationale": "Subtract the removed value from the total as well."
       },
       {
         "id": "C",
-        "text": "The mean is less than the median, because most values are below 84.",
-        "rationale": "A large outlier raises the mean above the median."
+        "text": "21",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The mean and the median are equal, because the data are symmetric.",
-        "rationale": "The mean is 25.6 and the median is 14; they differ."
+        "text": "24",
+        "rationale": "Removing an extreme value changes the mean."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Median = 14 (middle value); mean = 179/7 ≈ 25.6. The outlier 84 raises the mean.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "Remove 39: new total 144 − 39 = 105, over 5 values: 21.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_center_list"
+      "mean",
+      "change",
+      "family:st_change_effect"
     ],
-    "answer_verification": "mean=25.57 median=14"
+    "answer_verification": "val=21"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0014",
@@ -633,38 +694,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "Ivy's scores on the first 4 quizzes were 9, 40, 4, 11. What score does Ivy need on the fifth quiz for the mean of all 5 scores to be exactly 19?",
+    "prompt": "A data set consists of 12, 14, 15, 22, 22. If the value 56 is added to the set, what is the mean of the new data set?",
     "choices": [
       {
         "id": "A",
-        "text": "31",
+        "text": "47/2",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "95",
-        "rationale": "That is the required total, not the last score."
+        "text": "17",
+        "rationale": "That is the old mean."
       },
       {
         "id": "C",
-        "text": "19",
-        "rationale": "The missing score must balance the others; it isn't simply the target mean."
+        "text": "56",
+        "rationale": "The mean is not the added value."
       },
       {
         "id": "D",
-        "text": "34",
-        "rationale": "Arithmetic slip."
+        "text": "141/5",
+        "rationale": "The count increases to 6 as well."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Required total = 19 × 5 = 95; 95 − 64 = 31.",
-    "estimated_time_seconds": 90,
+    "explanation": "New total = 85 + 56 = 141; new count = 6; mean = 47/2.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
       "mean",
-      "family:st_missing_value"
+      "change",
+      "family:st_change_effect"
     ],
-    "answer_verification": "missing=31"
+    "answer_verification": "val=47/2"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0015",
@@ -678,38 +740,72 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "Caleb's scores on the first 5 quizzes were 36, 16, 8, 21, 39. What score does Caleb need on the sixth quiz for the mean of all 6 scores to be exactly 23?",
+    "prompt": "The table shows the results of a survey of 25 households. What is the mean number of pets per household?",
     "answer": {
       "type": "numeric",
-      "value": 18,
+      "value": 1.96,
       "accepted": [
-        "18"
+        "1.96",
+        "49/25"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 138,
-          "note": "That is the required total, not the last score."
+          "value": 2,
+          "note": "This is the mean of the five numbers in the first column. Count each one as often as it occurs."
         },
         {
-          "value": 19,
-          "note": "Recompute: total needed minus total so far."
+          "value": 9.8,
+          "note": "Divide by the 25 households, not by the 5 rows."
         },
         {
-          "value": 23,
-          "note": "The missing score must balance the others; it isn't simply the target mean."
+          "value": 49,
+          "note": "This is the total number of pets. Divide by 25."
         }
       ]
     },
-    "explanation": "Required total = 23 × 6 = 138; 138 − 120 = 18.",
-    "estimated_time_seconds": 90,
+    "explanation": "Multiply each number of pets by its frequency and add: 0·8 + 1·1 + 2·7 + 3·2 + 4·7 = 49. Divide by 25: 49/25 = 1.96.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "statistics",
+      "data",
       "mean",
+      "table",
       "grid-in",
-      "family:ty_st_missing_value"
+      "family:ty_mean_table"
     ],
-    "answer_verification": "missing=18"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey results",
+        "headers": [
+          "Number of pets",
+          "Frequency"
+        ],
+        "rows": [
+          [
+            "0",
+            "8"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "7"
+          ],
+          [
+            "3",
+            "2"
+          ],
+          [
+            "4",
+            "7"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "answer=49/25"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0016",
@@ -721,40 +817,40 @@
     "lesson_id": "psat89-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "In one class of 28 students the mean test score was 89, and in another class of 10 students the mean was 88. What is the mean score of all 38 students? (Round to the nearest tenth.)",
+    "prompt": "A sample of 7 packages had weights, in pounds, of 42, 45, 51, 60, 11, 64, 42. What is the mean weight?",
     "choices": [
       {
         "id": "A",
-        "text": "90.2",
-        "rationale": "Arithmetic slip; recompute the weighted total."
-      },
-      {
-        "id": "B",
-        "text": "88.7",
+        "text": "45",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "53",
+        "rationale": "This is the range, not the mean."
+      },
+      {
         "id": "C",
-        "text": "88.5",
-        "rationale": "Averaging the two means ignores the different class sizes."
+        "text": "315",
+        "rationale": "This is the sum; divide by the count."
       },
       {
         "id": "D",
-        "text": "89",
-        "rationale": "The combined mean lies between the two means."
+        "text": "46",
+        "rationale": "Recheck the sum before dividing."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Total points = 28·89 + 10·88 = 3372; divide by 38: 88.7.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "Mean = sum ÷ count = 315 ÷ 7 = 45.",
+    "estimated_time_seconds": 75,
     "tags": [
       "statistics",
-      "weighted-mean",
-      "family:st_missing_value"
+      "mean",
+      "family:st_center_list"
     ],
-    "answer_verification": "(28*89+10*88)/38=88.74"
+    "answer_verification": "mean=45"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0017",
@@ -768,38 +864,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "What is the median of the data set 35, 34, 30, 31, 37, 33, 26, 27?",
+    "prompt": "The data set 10, 19, 29, 31, 41 has mean 26. If the value 105 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "This is the range, not the median."
-      },
-      {
-        "id": "B",
-        "text": "32",
+        "text": "13.17",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "79",
+        "rationale": "The outlier's excess is shared among all 6 values."
+      },
+      {
         "id": "C",
-        "text": "253/8",
-        "rationale": "This is the mean, not the median."
+        "text": "17.5",
+        "rationale": "Compute the new mean, then subtract the old mean."
       },
       {
         "id": "D",
-        "text": "26",
-        "rationale": "The median is the middle value of the ordered data, not the smallest."
+        "text": "39.17",
+        "rationale": "That is the new mean, not the increase."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Order the data: 26, 27, 30, 31, 33, 34, 35, 37. The two middle values are 31 and 33; their average is 32.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "New mean = (130 + 105)/6 = 235/6; increase = 235/6 − 26 = 79/6. ≈ 13.17.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "median",
-      "family:st_center_list"
+      "outlier",
+      "family:st_outlier_effect"
     ],
-    "answer_verification": "median=32"
+    "answer_verification": "inc=79/6"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0018",
@@ -813,34 +909,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 32 readers. What is the median of the data?",
+    "prompt": "The table summarizes data for 28 games. What is the median of the data?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 2,
       "accepted": [
-        "3"
+        "2"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 4,
+          "value": 5,
           "note": "That is the mode, not the median."
         },
         {
-          "value": 16,
+          "value": 14,
           "note": "That is the position of the middle, not its value."
         },
         {
-          "value": 2.59375,
+          "value": 2.75,
           "note": "That is the mean, not the median."
         },
         {
-          "value": 2,
-          "note": "The median is the middle of the 32 responses, not the middle listed value."
+          "value": 3,
+          "note": "The median is the middle of the 28 responses, not the middle listed value."
         }
       ]
     },
-    "explanation": "List the 32 responses in order using the frequencies; the middle two values average to 3.",
+    "explanation": "List the 28 responses in order using the frequencies; the middle two values average to 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -853,17 +949,13 @@
       "table": {
         "caption": "Frequency table",
         "headers": [
-          "Books read",
-          "Number of readers"
+          "Goals scored",
+          "Number of games"
         ],
         "rows": [
           [
-            "0",
-            "2"
-          ],
-          [
             "1",
-            "4"
+            "7"
           ],
           [
             "2",
@@ -871,16 +963,20 @@
           ],
           [
             "3",
-            "9"
+            "3"
           ],
           [
             "4",
-            "9"
+            "5"
+          ],
+          [
+            "5",
+            "5"
           ]
         ]
       }
     },
-    "answer_verification": "val=3"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "psat89-math-statistics-hard-b0019",
@@ -892,39 +988,40 @@
     "lesson_id": "psat89-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "In one class of 22 students the mean test score was 78, and in another class of 10 students the mean was 85. What is the mean score of all 32 students? (Round to the nearest tenth.)",
+    "prompt": "The data set 4, 8, 10, 27, 27, 38 has mean 19. If the least value is removed, what is the mean of the remaining values?",
     "choices": [
       {
         "id": "A",
-        "text": "81.9",
-        "rationale": "Weight each mean by its class size."
+        "text": "19",
+        "rationale": "Removing an extreme value changes the mean."
       },
       {
         "id": "B",
-        "text": "81.7",
-        "rationale": "Arithmetic slip; recompute the weighted total."
+        "text": "114/5",
+        "rationale": "Subtract the removed value from the total as well."
       },
       {
         "id": "C",
-        "text": "80.2",
-        "rationale": "Correct."
+        "text": "18.33",
+        "rationale": "Divide by the new count, 5."
       },
       {
         "id": "D",
-        "text": "81.5",
-        "rationale": "Averaging the two means ignores the different class sizes."
+        "text": "22",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Total points = 22·78 + 10·85 = 2566; divide by 32: 80.2.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "Remove 4: new total 114 − 4 = 110, over 5 values: 22.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "weighted-mean",
-      "family:st_missing_value"
+      "mean",
+      "change",
+      "family:st_change_effect"
     ],
-    "answer_verification": "(22*78+10*85)/32=80.19"
+    "answer_verification": "val=22"
   }
 ]

@@ -40,12 +40,10 @@ in Bluebook), most figures in the AP Language student drafts, and the lines mark
 
 ## Housekeeping
 
-- Pull request #1 is closed. A cloud session cannot delete remote branches (the proxy refuses).
-  Merged and safe to delete on GitHub: every branch except `master`, `ci-screenshots` (made by the
-  Screenshots workflow) and these four, which hold commits that are not in `master` and are not
-  wanted there unless the owner says otherwise: `feat/hat-fit-app` (October, the abandoned hat
-  fitting), `fix/quantitative-evidence-answer-type` (June, PR #1), `tmp/render-all`,
-  `tmp/render-sets`.
+- The old branches are gone (28 December 2026); only `master` and `ci-screenshots` (made by the
+  Screenshots workflow) stay. A cloud session cannot delete a remote branch (the proxy refuses),
+  so give the owner the command. The October hat art is in the avatar repository under the tag
+  `v3.2.0`; the app's code for it is in `master`.
 - **A shallow clone miscounts.** Ask GitHub before believing a count of unmerged commits:
   `gh api repos/<owner>/<repo>/compare/master...<branch> --jq .ahead_by`.
 - Sites a cloud session needs for sources are allowed one by one in its environment settings

@@ -10,39 +10,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "A random sample of 150 farms was used to estimate that about 2,490 of the 4,500 farms of a county keep chickens. How many of the farms in the sample keep chickens?",
+    "subskill": "mean_median_mode",
+    "prompt": "The data set 7, 14, 19, 24, 32, 42 has mean 23. If the least value is removed, what is the mean of the remaining values?",
     "choices": [
       {
         "id": "A",
-        "text": "113",
-        "rationale": "Divide; do not add the two results."
+        "text": "21.83",
+        "rationale": "Divide by the new count, 5."
       },
       {
         "id": "B",
-        "text": "16.6",
-        "rationale": "Divide the estimate by how many times larger the population is, not by the size of the sample."
+        "text": "23",
+        "rationale": "Removing an extreme value changes the mean."
       },
       {
         "id": "C",
-        "text": "67",
-        "rationale": "That is how many in the sample do not."
+        "text": "138/5",
+        "rationale": "Subtract the removed value from the total as well."
       },
       {
         "id": "D",
-        "text": "83",
+        "text": "131/5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The population is 4,500 ÷ 150 = 30 times the sample, so 2,490 ÷ 30 = 83 in the sample.",
-    "estimated_time_seconds": 80,
+    "explanation": "Remove 7: new total 138 − 7 = 131, over 5 values: 131/5.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "sample",
-      "family:ps_count"
+      "mean",
+      "change",
+      "family:st_change_effect"
     ],
-    "answer_verification": "83"
+    "answer_verification": "val=131/5"
   },
   {
     "question_id": "psat-math-statistics-hard-b0002",
@@ -56,39 +57,35 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "The data set 8, 16, 18, 21, 35, 40 has mean 23. If the least value is removed, what is the mean of the remaining values?",
+    "prompt": "The mean score of the 30 people in the first survey is 72. The mean score of the 20 people in the second survey is 75. What is the mean score of all 50 people?",
     "answer": {
       "type": "numeric",
-      "value": 26,
+      "value": 73.2,
       "accepted": [
-        "26"
+        "73.2",
+        "366/5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 23,
-          "note": "Removing an extreme value changes the mean."
+          "value": 73.5,
+          "note": "The two groups are not the same size, so the two means do not count equally."
         },
         {
-          "value": 27.6,
-          "note": "Subtract the removed value from the total as well."
-        },
-        {
-          "value": 21.67,
-          "note": "Divide by the new count, 5."
+          "value": 73.8,
+          "note": "Each mean goes with its own group: the sizes are switched here."
         }
       ]
     },
-    "explanation": "Remove 8: new total 138 − 8 = 130, over 5 values: 26.",
-    "estimated_time_seconds": 85,
+    "explanation": "The scores add up to 30 · 72 + 20 · 75 = 3,660. Divide by 50: 73.2.",
+    "estimated_time_seconds": 115,
     "tags": [
-      "statistics",
+      "data",
       "mean",
-      "change",
       "grid-in",
-      "family:ty_st_change_effect"
+      "family:ty_mean_table"
     ],
-    "answer_verification": "val=26"
+    "answer_verification": "answer=366/5"
   },
   {
     "question_id": "psat-math-statistics-hard-b0003",
@@ -101,39 +98,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "Two random samples were taken from a large shipment of crates of oranges. The first 30 had a mean of 20 kilograms and the other 20 had a mean of 14 kilograms. Based on both samples together, what is the best estimate of the mean for the shipment, in kilograms?",
+    "subskill": "spread",
+    "prompt": "A data set has the values 13, 16, 18, 26, 29, 33. If the value 55 is added to the data set, which of the following describes the effect on the mean and the standard deviation?",
     "choices": [
       {
         "id": "A",
-        "text": "17",
-        "rationale": "The samples differ in size, so the larger one counts for more."
+        "text": "The mean increases and the standard deviation is unchanged.",
+        "rationale": "Adding a distant value changes the spread."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "That leaves out the second sample."
-      },
-      {
-        "id": "C",
-        "text": "17.6",
+        "text": "Both the mean and the standard deviation increase.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "The mean decreases and the standard deviation increases.",
+        "rationale": "55 is above the current mean 22.5, so the mean rises."
+      },
+      {
         "id": "D",
-        "text": "14",
-        "rationale": "That leaves out the first sample."
+        "text": "The mean increases and the standard deviation decreases.",
+        "rationale": "A value far from the others increases the spread."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The samples hold 30 × 20 + 20 × 14 = 880 kilograms in 50, a mean of 17.6.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The mean rises from 22.5 to 27.1 because 55 is above it, and the added value is far from the center, so the spread (standard deviation) grows.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "sample",
-      "family:ps_mean"
+      "standard-deviation",
+      "outlier",
+      "family:st_spread"
     ],
-    "answer_verification": "17.6"
+    "answer_verification": "mean 22.50->27.14"
   },
   {
     "question_id": "psat-math-statistics-hard-b0004",
@@ -147,38 +145,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "A data set of 5 values, 11, 11, 19, 25, 34, is extended by one value x. For what value of x will the mean of the new data set equal 25?",
+    "prompt": "A data set of 5 values, 10, 14, 18, 24, 39, is extended by one value x. For what value of x will the mean of the new data set equal 24?",
     "choices": [
       {
         "id": "A",
-        "text": "54",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "150",
+        "text": "144",
         "rationale": "That is the required total, not x."
       },
       {
-        "id": "C",
-        "text": "25",
+        "id": "B",
+        "text": "24",
         "rationale": "x must be well above the target mean to pull it up."
       },
       {
-        "id": "D",
-        "text": "50",
+        "id": "C",
+        "text": "39",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "Use the new count 6."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Required total = 25 × 6 = 150; x = 150 − 100 = 50.",
+    "correct_choice": "C",
+    "explanation": "Required total = 24 × 6 = 144; x = 144 − 105 = 39.",
     "estimated_time_seconds": 95,
     "tags": [
       "statistics",
       "mean",
       "family:st_outlier_effect"
     ],
-    "answer_verification": "x=50"
+    "answer_verification": "x=39"
   },
   {
     "question_id": "psat-math-statistics-hard-b0005",
@@ -190,41 +188,79 @@
     "lesson_id": "psat-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 10, 25, 28, 28, 29, 36 has mean 26. If the greatest value is removed, what is the mean of the remaining values?",
+    "question_type": "data_interpretation",
+    "subskill": "spread",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 14 responses, Group B: 21). If every value in Group B were increased by 10, how would its mean and standard deviation change?",
     "choices": [
       {
         "id": "A",
-        "text": "156/5",
-        "rationale": "Subtract the removed value from the total as well."
-      },
-      {
-        "id": "B",
-        "text": "24",
+        "text": "The mean would increase by 10 and the standard deviation would not change.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "The mean would not change and the standard deviation would increase by 10.",
+        "rationale": "Adding 10 to every value raises the mean by 10."
+      },
+      {
         "id": "C",
-        "text": "20",
-        "rationale": "Divide by the new count, 5."
+        "text": "The mean would increase by 10 and the standard deviation would increase by a factor of 10.",
+        "rationale": "Only multiplying every value scales the standard deviation."
       },
       {
         "id": "D",
-        "text": "26",
-        "rationale": "Removing an extreme value changes the mean."
+        "text": "Both the mean and the standard deviation would increase by 10.",
+        "rationale": "Shifting every value leaves the distances from the center unchanged."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Remove 36: new total 156 − 36 = 120, over 5 values: 24.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Adding a constant to every data value shifts the mean by that constant but leaves the spread (standard deviation) unchanged.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
+      "table",
+      "standard-deviation",
+      "family:st_compare_tables"
     ],
-    "answer_verification": "val=24"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Number of responses by value",
+        "headers": [
+          "Value",
+          "Group A",
+          "Group B"
+        ],
+        "rows": [
+          [
+            "10",
+            "1",
+            "8"
+          ],
+          [
+            "20",
+            "3",
+            "2"
+          ],
+          [
+            "30",
+            "6",
+            "1"
+          ],
+          [
+            "40",
+            "4",
+            "2"
+          ],
+          [
+            "50",
+            "0",
+            "8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "wide=B"
   },
   {
     "question_id": "psat-math-statistics-hard-b0006",
@@ -238,38 +274,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "margin_of_error",
-    "prompt": "The mean of a random sample of 80 sacks of rice from a large shipment is 32.6 pounds per sack, with a margin of error of 0.6 pounds. Which conclusion about the whole shipment is most appropriate?",
+    "prompt": "The mean of a random sample of 40 rolls of cable from a large shipment is 41.4 meters per roll, with a margin of error of 0.9 meters. Which conclusion about the whole shipment is most appropriate?",
     "choices": [
       {
         "id": "A",
-        "text": "Its mean is exactly 32.6 pounds, as in the sample.",
-        "rationale": "The mean of a sample is an estimate."
-      },
-      {
-        "id": "B",
-        "text": "Every sack in it holds between 32 and 33.2 pounds.",
-        "rationale": "The margin is about the mean, not about each sack."
-      },
-      {
-        "id": "C",
-        "text": "Its mean cannot be below 32 or above 33.2 pounds.",
+        "text": "Its mean cannot be below 40.5 or above 42.3 meters.",
         "rationale": "Such a mean is unlikely, not impossible."
       },
       {
-        "id": "D",
-        "text": "Its mean is plausibly between 32 and 33.2 pounds.",
+        "id": "B",
+        "text": "Its mean is exactly 41.4 meters, as in the sample.",
+        "rationale": "The mean of a sample is an estimate."
+      },
+      {
+        "id": "C",
+        "text": "Its mean is plausibly between 40.5 and 42.3 meters.",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Every roll in it holds between 40.5 and 42.3 meters.",
+        "rationale": "The margin is about the mean, not about each roll."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The mean of the whole shipment is plausibly within 0.6 of 32.6: from 32 to 33.2.",
+    "correct_choice": "C",
+    "explanation": "The mean of the whole shipment is plausibly within 0.9 of 41.4: from 40.5 to 42.3.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "margin-of-error",
       "family:ps_margin"
     ],
-    "answer_verification": "Its mean is plausibly between 32 and 33.2 pounds."
+    "answer_verification": "Its mean is plausibly between 40.5 and 42.3 meters."
   },
   {
     "question_id": "psat-math-statistics-hard-b0007",
@@ -283,38 +319,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "A data set of 7 values, 10, 10, 10, 19, 27, 30, 41, is extended by one value x. For what value of x will the mean of the new data set equal 23?",
+    "prompt": "The mean score of the 30 runners in the first group is 70. When the scores of 20 runners in the second group are included, the mean of all 50 scores is 78. What is the mean score of the 20 runners in the second group?",
     "answer": {
       "type": "numeric",
-      "value": 37,
+      "value": 90,
       "accepted": [
-        "37"
+        "90"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 23,
-          "note": "x must be well above the target mean to pull it up."
+          "value": 86,
+          "note": "This would be right only if the two groups were the same size."
         },
         {
-          "value": 14,
-          "note": "Use the new count 8."
+          "value": 78,
+          "note": "This is the mean of all the scores."
         },
         {
-          "value": 184,
-          "note": "That is the required total, not x."
+          "value": 1800,
+          "note": "This is the sum of the second group's scores. Divide it by 20."
         }
       ]
     },
-    "explanation": "Required total = 23 × 8 = 184; x = 184 − 147 = 37.",
-    "estimated_time_seconds": 95,
+    "explanation": "All 50 scores add up to 50 · 78 = 3,900. The first group's scores add up to 30 · 70 = 2,100. The rest add up to 1,800, and 1,800/20 = 90.",
+    "estimated_time_seconds": 120,
     "tags": [
-      "statistics",
+      "data",
       "mean",
       "grid-in",
-      "family:ty_st_outlier_effect"
+      "family:ty_mean_table"
     ],
-    "answer_verification": "x=37"
+    "answer_verification": "answer=90"
   },
   {
     "question_id": "psat-math-statistics-hard-b0008",
@@ -326,73 +362,41 @@
     "lesson_id": "psat-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 16 students. What is the mean pets per student? (Round to the nearest hundredth if necessary.)",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "A data set has the values 11, 16, 17, 23, 25, 26. If the value 48 is added to the data set, which of the following describes the effect on the mean and the standard deviation?",
     "choices": [
       {
         "id": "A",
-        "text": "3.2",
-        "rationale": "That is the mean frequency, not the mean value."
+        "text": "The mean decreases and the standard deviation increases.",
+        "rationale": "48 is above the current mean 19.7, so the mean rises."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "Weight each value by its frequency; don't average the listed values."
+        "text": "Both the mean and the standard deviation increase.",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10.8",
-        "rationale": "Divide by the number of students, not the number of rows."
+        "text": "The mean increases and the standard deviation decreases.",
+        "rationale": "A value far from the others increases the spread."
       },
       {
         "id": "D",
-        "text": "3.38",
-        "rationale": "Correct."
+        "text": "The mean increases and the standard deviation is unchanged.",
+        "rationale": "Adding a distant value changes the spread."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Mean = Σ(value × frequency)/N = 54/16 ≈ 3.38.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "B",
+    "explanation": "The mean rises from 19.7 to 23.7 because 48 is above it, and the added value is far from the center, so the spread (standard deviation) grows.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "table",
-      "mean",
-      "family:st_frequency_table"
+      "standard-deviation",
+      "outlier",
+      "family:st_spread"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Number of pets",
-          "Number of students"
-        ],
-        "rows": [
-          [
-            "1",
-            "2"
-          ],
-          [
-            "2",
-            "5"
-          ],
-          [
-            "3",
-            "1"
-          ],
-          [
-            "4",
-            "1"
-          ],
-          [
-            "5",
-            "7"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "54/16"
+    "answer_verification": "mean 19.67->23.71"
   },
   {
     "question_id": "psat-math-statistics-hard-b0009",
@@ -406,38 +410,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "margin_of_error",
-    "prompt": "The mean of a random sample of 60 boxes of tiles from a large shipment is 23.7 pounds per box, with a margin of error of 0.3 pounds. Which conclusion about the whole shipment is most appropriate?",
+    "prompt": "The mean of a random sample of 50 bags of sand from a large shipment is 38.9 pounds per bag, with a margin of error of 0.6 pounds. Which conclusion about the whole shipment is most appropriate?",
     "choices": [
       {
         "id": "A",
-        "text": "Its mean is exactly 23.7 pounds, as in the sample.",
-        "rationale": "The mean of a sample is an estimate."
+        "text": "Every bag in it holds between 38.3 and 39.5 pounds.",
+        "rationale": "The margin is about the mean, not about each bag."
       },
       {
         "id": "B",
-        "text": "Every box in it holds between 23.4 and 24 pounds.",
-        "rationale": "The margin is about the mean, not about each box."
+        "text": "Its mean is plausibly between 38.3 and 39.5 pounds.",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Its mean cannot be below 23.4 or above 24 pounds.",
+        "text": "Its mean cannot be below 38.3 or above 39.5 pounds.",
         "rationale": "Such a mean is unlikely, not impossible."
       },
       {
         "id": "D",
-        "text": "Its mean is plausibly between 23.4 and 24 pounds.",
-        "rationale": "Correct."
+        "text": "Its mean is exactly 38.9 pounds, as in the sample.",
+        "rationale": "The mean of a sample is an estimate."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The mean of the whole shipment is plausibly within 0.3 of 23.7: from 23.4 to 24.",
+    "correct_choice": "B",
+    "explanation": "The mean of the whole shipment is plausibly within 0.6 of 38.9: from 38.3 to 39.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "margin-of-error",
       "family:ps_margin"
     ],
-    "answer_verification": "Its mean is plausibly between 23.4 and 24 pounds."
+    "answer_verification": "Its mean is plausibly between 38.3 and 39.5 pounds."
   },
   {
     "question_id": "psat-math-statistics-hard-b0010",
@@ -451,38 +455,40 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "A data set of 7 values, 10, 20, 22, 24, 31, 34, 41, is extended by one value x. For what value of x will the mean of the new data set equal 31?",
+    "prompt": "The data set 15, 16, 18, 22, 28, 33 has mean 22. If the greatest value is removed, what is the mean of the remaining values?",
     "answer": {
       "type": "numeric",
-      "value": 66,
+      "value": 19.8,
       "accepted": [
-        "66"
+        "99/5",
+        "19.8"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 35,
-          "note": "Use the new count 8."
+          "value": 16.5,
+          "note": "Divide by the new count, 5."
         },
         {
-          "value": 248,
-          "note": "That is the required total, not x."
+          "value": 26.4,
+          "note": "Subtract the removed value from the total as well."
         },
         {
-          "value": 31,
-          "note": "x must be well above the target mean to pull it up."
+          "value": 22,
+          "note": "Removing an extreme value changes the mean."
         }
       ]
     },
-    "explanation": "Required total = 31 × 8 = 248; x = 248 − 182 = 66.",
-    "estimated_time_seconds": 95,
+    "explanation": "Remove 33: new total 132 − 33 = 99, over 5 values: 99/5.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
       "mean",
+      "change",
       "grid-in",
-      "family:ty_st_outlier_effect"
+      "family:ty_st_change_effect"
     ],
-    "answer_verification": "x=66"
+    "answer_verification": "val=99/5"
   },
   {
     "question_id": "psat-math-statistics-hard-b0011",
@@ -494,40 +500,40 @@
     "lesson_id": "psat-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "In one class of 26 students the mean test score was 63, and in another class of 20 students the mean was 61. What is the mean score of all 46 students? (Round to the nearest tenth.)",
+    "prompt": "What is the mean (average) of the data set 22, 16, 59, 51, 23, 29, 40, 40, 17?",
     "choices": [
       {
         "id": "A",
-        "text": "61.6",
-        "rationale": "Weight each mean by its class size."
+        "text": "43",
+        "rationale": "This is the range, not the mean."
       },
       {
         "id": "B",
-        "text": "63.6",
-        "rationale": "Arithmetic slip; recompute the weighted total."
+        "text": "34",
+        "rationale": "Recheck the sum before dividing."
       },
       {
         "id": "C",
-        "text": "62.1",
-        "rationale": "Correct."
+        "text": "29",
+        "rationale": "This is the median, not the mean."
       },
       {
         "id": "D",
-        "text": "62",
-        "rationale": "Averaging the two means ignores the different class sizes."
+        "text": "33",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Total points = 26·63 + 20·61 = 2858; divide by 46: 62.1.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "Mean = sum ÷ count = 297 ÷ 9 = 33.",
+    "estimated_time_seconds": 75,
     "tags": [
       "statistics",
-      "weighted-mean",
-      "family:st_missing_value"
+      "mean",
+      "family:st_center_list"
     ],
-    "answer_verification": "(26*63+20*61)/46=62.13"
+    "answer_verification": "mean=33"
   },
   {
     "question_id": "psat-math-statistics-hard-b0012",
@@ -540,39 +546,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "margin_of_error",
-    "prompt": "The mean of a random sample of 40 jars of honey from a large shipment is 15.3 ounces per jar, with a margin of error of 0.5 ounces. Which conclusion about the whole shipment is most appropriate?",
+    "subskill": "spread",
+    "prompt": "A data set has the values 25, 27, 29, 29, 34, 36. If the value 71 is added to the data set, which of the following describes the effect on the mean and the standard deviation?",
     "choices": [
       {
         "id": "A",
-        "text": "Its mean is plausibly between 14.8 and 15.8 ounces.",
+        "text": "Both the mean and the standard deviation increase.",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Its mean is exactly 15.3 ounces, as in the sample.",
-        "rationale": "The mean of a sample is an estimate."
+        "text": "The mean increases and the standard deviation decreases.",
+        "rationale": "A value far from the others increases the spread."
       },
       {
         "id": "C",
-        "text": "Every jar in it holds between 14.8 and 15.8 ounces.",
-        "rationale": "The margin is about the mean, not about each jar."
+        "text": "The mean increases and the standard deviation is unchanged.",
+        "rationale": "Adding a distant value changes the spread."
       },
       {
         "id": "D",
-        "text": "Its mean cannot be below 14.8 or above 15.8 ounces.",
-        "rationale": "Such a mean is unlikely, not impossible."
+        "text": "The mean decreases and the standard deviation increases.",
+        "rationale": "71 is above the current mean 30.0, so the mean rises."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The mean of the whole shipment is plausibly within 0.5 of 15.3: from 14.8 to 15.8.",
-    "estimated_time_seconds": 80,
+    "explanation": "The mean rises from 30.0 to 35.9 because 71 is above it, and the added value is far from the center, so the spread (standard deviation) grows.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "margin-of-error",
-      "family:ps_margin"
+      "standard-deviation",
+      "outlier",
+      "family:st_spread"
     ],
-    "answer_verification": "Its mean is plausibly between 14.8 and 15.8 ounces."
+    "answer_verification": "mean 30.00->35.86"
   },
   {
     "question_id": "psat-math-statistics-hard-b0013",
@@ -585,39 +592,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "A data set of 7 values, 10, 10, 15, 32, 33, 37, 45, is extended by one value x. For what value of x will the mean of the new data set equal 30?",
+    "subskill": "sample_estimates",
+    "prompt": "Two random samples were taken from a large shipment of crates of oranges. The first 20 had a mean of 17 kilograms and the other 30 had a mean of 22 kilograms. Based on both samples together, what is the best estimate of the mean for the shipment, in kilograms?",
     "choices": [
       {
         "id": "A",
-        "text": "28",
-        "rationale": "Use the new count 8."
+        "text": "22",
+        "rationale": "That leaves out the first sample."
       },
       {
         "id": "B",
-        "text": "58",
+        "text": "20",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "240",
-        "rationale": "That is the required total, not x."
+        "text": "19",
+        "rationale": "Each mean goes with the size of its own sample."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "x must be well above the target mean to pull it up."
+        "text": "19.5",
+        "rationale": "The samples differ in size, so the larger one counts for more."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Required total = 30 × 8 = 240; x = 240 − 182 = 58.",
-    "estimated_time_seconds": 95,
+    "explanation": "The samples hold 20 × 17 + 30 × 22 = 1000 kilograms in 50, a mean of 20.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "mean",
-      "family:st_outlier_effect"
+      "sample",
+      "family:ps_mean"
     ],
-    "answer_verification": "x=58"
+    "answer_verification": "20"
   },
   {
     "question_id": "psat-math-statistics-hard-b0014",
@@ -629,149 +636,14 @@
     "lesson_id": "psat-math-statistics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "A random sample of 120 farms was used to estimate that about 740 of the 2,400 farms of a county keep chickens. How many of the farms in the sample keep chickens?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "83",
-        "rationale": "That is how many in the sample do not."
-      },
-      {
-        "id": "B",
-        "text": "57",
-        "rationale": "Divide; do not add the two results."
-      },
-      {
-        "id": "C",
-        "text": "37",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "6.16667",
-        "rationale": "Divide the estimate by how many times larger the population is, not by the size of the sample."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The population is 2,400 ÷ 120 = 20 times the sample, so 740 ÷ 20 = 37 in the sample.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sample",
-      "family:ps_count"
-    ],
-    "answer_verification": "37"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "A data set of 5 values, 11, 28, 34, 37, 40, is extended by one value x. For what value of x will the mean of the new data set equal 36?",
-    "answer": {
-      "type": "numeric",
-      "value": 66,
-      "accepted": [
-        "66"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 30,
-          "note": "Use the new count 6."
-        },
-        {
-          "value": 216,
-          "note": "That is the required total, not x."
-        },
-        {
-          "value": 36,
-          "note": "x must be well above the target mean to pull it up."
-        }
-      ]
-    },
-    "explanation": "Required total = 36 × 6 = 216; x = 216 − 150 = 66.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "statistics",
-      "mean",
-      "grid-in",
-      "family:ty_st_outlier_effect"
-    ],
-    "answer_verification": "x=66"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-b0016",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "A random sample of 150 farms was used to estimate that about 276 of the 1,800 farms of a county keep chickens. How many of the farms in the sample keep chickens?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "23",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "127",
-        "rationale": "That is how many in the sample do not."
-      },
-      {
-        "id": "C",
-        "text": "46",
-        "rationale": "That is double the answer: check each step of the calculation."
-      },
-      {
-        "id": "D",
-        "text": "35",
-        "rationale": "Divide; do not add the two results."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The population is 1,800 ÷ 150 = 12 times the sample, so 276 ÷ 12 = 23 in the sample.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sample",
-      "family:ps_count"
-    ],
-    "answer_verification": "23"
-  },
-  {
-    "question_id": "psat-math-statistics-hard-b0017",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 14 responses, Group B: 22). If every value in Group B were increased by 10, how would its mean and standard deviation change?",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 11 responses, Group B: 14). If every value in Group B were increased by 10, how would its mean and standard deviation change?",
     "choices": [
       {
         "id": "A",
-        "text": "The mean would not change and the standard deviation would increase by 10.",
-        "rationale": "Adding 10 to every value raises the mean by 10."
+        "text": "Both the mean and the standard deviation would increase by 10.",
+        "rationale": "Shifting every value leaves the distances from the center unchanged."
       },
       {
         "id": "B",
@@ -780,8 +652,8 @@
       },
       {
         "id": "C",
-        "text": "Both the mean and the standard deviation would increase by 10.",
-        "rationale": "Shifting every value leaves the distances from the center unchanged."
+        "text": "The mean would not change and the standard deviation would increase by 10.",
+        "rationale": "Adding 10 to every value raises the mean by 10."
       },
       {
         "id": "D",
@@ -811,32 +683,169 @@
           [
             "10",
             "0",
-            "7"
+            "6"
           ],
           [
             "20",
-            "3",
-            "3"
+            "2",
+            "1"
           ],
           [
             "30",
-            "9",
+            "6",
             "2"
           ],
           [
             "40",
             "2",
-            "2"
+            "1"
           ],
           [
             "50",
-            "0",
-            "8"
+            "1",
+            "4"
           ]
         ]
       }
     },
     "answer_verification": "wide=B"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-b0015",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "mean_median_mode",
+    "prompt": "The data set 7, 13, 22, 32, 34, 36 has mean 24. If the greatest value is removed, what is the mean of the remaining values?",
+    "answer": {
+      "type": "numeric",
+      "value": 21.6,
+      "accepted": [
+        "108/5",
+        "21.6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 18,
+          "note": "Divide by the new count, 5."
+        },
+        {
+          "value": 24,
+          "note": "Removing an extreme value changes the mean."
+        },
+        {
+          "value": 28.8,
+          "note": "Subtract the removed value from the total as well."
+        }
+      ]
+    },
+    "explanation": "Remove 36: new total 144 − 36 = 108, over 5 values: 108/5.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "mean",
+      "change",
+      "grid-in",
+      "family:ty_st_change_effect"
+    ],
+    "answer_verification": "val=108/5"
+  },
+  {
+    "question_id": "psat-math-statistics-hard-b0016",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "margin_of_error",
+    "prompt": "The mean of a random sample of 60 bags of sand from a large shipment is 53.2 pounds per bag, with a margin of error of 0.8 pounds. Which conclusion about the whole shipment is most appropriate?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Its mean is exactly 53.2 pounds, as in the sample.",
+        "rationale": "The mean of a sample is an estimate."
+      },
+      {
+        "id": "B",
+        "text": "Its mean cannot be below 52.4 or above 54 pounds.",
+        "rationale": "Such a mean is unlikely, not impossible."
+      },
+      {
+        "id": "C",
+        "text": "Its mean is plausibly between 52.4 and 54 pounds.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Every bag in it holds between 52.4 and 54 pounds.",
+        "rationale": "The margin is about the mean, not about each bag."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The mean of the whole shipment is plausibly within 0.8 of 53.2: from 52.4 to 54.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "margin-of-error",
+      "family:ps_margin"
+    ],
+    "answer_verification": "Its mean is plausibly between 52.4 and 54 pounds."
+  },
+  {
+    "question_id": "psat-math-statistics-hard-b0017",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sample_estimates",
+    "prompt": "A random sample of 40 employees was used to estimate that about 96 of the 240 employees of a company bring lunch from home. How many of the employees in the sample bring lunch from home?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2.4",
+        "rationale": "Divide the estimate by how many times larger the population is, not by the size of the sample."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "That is how many times larger the population is than the sample."
+      },
+      {
+        "id": "D",
+        "text": "24",
+        "rationale": "That is how many in the sample do not."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The population is 240 ÷ 40 = 6 times the sample, so 96 ÷ 6 = 16 in the sample.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "sample",
+      "family:ps_count"
+    ],
+    "answer_verification": "16"
   },
   {
     "question_id": "psat-math-statistics-hard-b0018",
@@ -850,16 +859,16 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "sample_estimates",
-    "prompt": "Two random samples were taken from a large shipment of jars of honey. The first 60 had a mean of 22 ounces and the other 30 had a mean of 25 ounces. Based on both samples together, what is the best estimate of the mean for the shipment, in ounces?",
+    "prompt": "Two random samples were taken from a large shipment of rolls of cable. The first 20 had a mean of 40 meters and the other 80 had a mean of 67 meters. Based on both samples together, what is the best estimate of the mean for the shipment, in meters?",
     "answer": {
       "type": "numeric",
-      "value": 23.0,
+      "value": 61.6,
       "accepted": [
-        "23"
+        "61.6"
       ],
       "tolerance": 0.0
     },
-    "explanation": "The samples hold 60 × 22 + 30 × 25 = 2070 ounces in 90, a mean of 23.",
+    "explanation": "The samples hold 20 × 40 + 80 × 67 = 6160 meters in 100, a mean of 61.6.",
     "estimated_time_seconds": 75,
     "tags": [
       "statistics",

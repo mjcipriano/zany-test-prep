@@ -4,7 +4,7 @@ A checklist for deciding whether a version is ready for a wider public release, 
 state of each line and the evidence for it. Update it at each release. "Ready" means
 every line is met or the owner has accepted the exception in writing.
 
-State at v3.20.0 (27 December 2026). **Verdict: not yet ready by the owner's own rule.**
+State at v3.20.1 (28 December 2026). **Verdict: not yet ready by the owner's own rule.**
 Line 6 is open: only a person with a phone can close it. Line 4 is partly met; the rest are
 met or met with a stated limit.
 

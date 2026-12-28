@@ -10,51 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "The right triangle shown has legs of length 12 and 5. What is its area?",
+    "subskill": "volume",
+    "prompt": "A closed rectangular box has dimensions 2 by 3 by 3. What is its total surface area?",
     "choices": [
       {
         "id": "A",
-        "text": "60",
-        "rationale": "You forgot the factor of ½."
+        "text": "42",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "17",
-        "rationale": "This adds the dimensions instead of using the area formula."
+        "text": "21",
+        "rationale": "Each pair of faces appears twice."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Average of the sides is not the area."
+        "text": "18",
+        "rationale": "That is the volume."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "32",
+        "rationale": "That is the total edge length."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Area of a triangle = ½ × base × height = ½ × 12 × 5 = 30.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "A",
+    "explanation": "Surface area = 2(lw + lh + wh) = 2(6 + 6 + 9) = 42.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "area",
-      "family:av_rect_tri"
+      "composite",
+      "family:av_composite"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Triangle",
-        "labels": {
-          "a": "12",
-          "b": "5",
-          "c": ""
-        }
-      }
-    },
-    "answer_verification": "area=30"
+    "answer_verification": "val=42"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0002",
@@ -68,50 +56,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "volume",
-    "prompt": "A shipping crate is 6 feet long, 5 feet wide, and 8 feet tall. What is its volume, in cubic feet?",
+    "prompt": "A cone has a radius of 5 and a height of 6. Its volume can be written as kπ, where k is a constant. What is the value of k?",
     "answer": {
       "type": "numeric",
-      "value": 240,
+      "value": 50,
       "accepted": [
-        "240"
+        "50"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 30,
-          "note": "This is only the area of the base."
+          "value": 60,
+          "note": "That is from a wrong formula; use ⅓πr²h."
         },
         {
-          "value": 236,
-          "note": "This is the surface area, not the volume."
+          "value": 75,
+          "note": "The factor is ⅓, not ½."
         },
         {
-          "value": 19,
-          "note": "This adds the dimensions instead of multiplying."
+          "value": 150,
+          "note": "A cone's volume is ⅓πr²h."
+        },
+        {
+          "value": 10,
+          "note": "Use r², not r."
         }
       ]
     },
-    "explanation": "Volume = length × width × height = 6 × 5 × 8 = 240.",
-    "estimated_time_seconds": 75,
+    "explanation": "V = ⅓πr²h = ⅓·π·5²·6 = 50π. So k = 50.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "volume",
+      "solids",
       "grid-in",
-      "family:ty_av_volume"
+      "family:ty_av_solids"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "box",
-        "caption": "Rectangular box",
-        "labels": {
-          "l": "6",
-          "w": "5",
-          "h": "8"
-        }
-      }
-    },
-    "answer_verification": "V=240"
+    "answer_verification": "50π"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0003",
@@ -124,42 +105,133 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 10 by 9 by 8. What is its total surface area?",
+    "subskill": "area",
+    "prompt": "A square is inscribed in a circle of radius 37. What is the area of the region inside the circle but outside the square, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "242",
-        "rationale": "Each pair of faces appears twice."
+        "text": "2738 − 1369π",
+        "rationale": "Subtract the square from the circle."
       },
       {
         "id": "B",
-        "text": "108",
-        "rationale": "That is the total edge length."
+        "text": "1369π − 1369",
+        "rationale": "The square's area is 2r², not r²."
       },
       {
         "id": "C",
-        "text": "720",
-        "rationale": "That is the volume."
+        "text": "1369π − 5476",
+        "rationale": "The square's diagonal is 2r, so its area is (2r)²/2 = 2r², not (2r)²."
       },
       {
         "id": "D",
-        "text": "484",
+        "text": "1369π − 2738",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(90 + 80 + 72) = 484.",
+    "explanation": "The square's diagonal equals the diameter 74; its area is d²/2 = 2738. Circle area = 1369π. Shaded = 1369π − 2738.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "area",
+      "inscribed",
+      "family:av_inscribed"
+    ],
+    "answer_verification": "1369π − 2738"
+  },
+  {
+    "question_id": "psat-math-area-volume-medium-b0004",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "A closed rectangular box has dimensions 10 by 8 by 3. What is its total surface area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "268",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "240",
+        "rationale": "That is the volume."
+      },
+      {
+        "id": "C",
+        "text": "84",
+        "rationale": "That is the total edge length."
+      },
+      {
+        "id": "D",
+        "text": "134",
+        "rationale": "Each pair of faces appears twice."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Surface area = 2(lw + lh + wh) = 2(80 + 30 + 24) = 268.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "composite",
       "family:av_composite"
     ],
-    "answer_verification": "val=484"
+    "answer_verification": "val=268"
   },
   {
-    "question_id": "psat-math-area-volume-medium-b0004",
+    "question_id": "psat-math-area-volume-medium-b0005",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "A closed rectangular box has dimensions 9 by 5 by 10. What is its total surface area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "450",
+        "rationale": "That is the volume."
+      },
+      {
+        "id": "B",
+        "text": "370",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "185",
+        "rationale": "Each pair of faces appears twice."
+      },
+      {
+        "id": "D",
+        "text": "96",
+        "rationale": "That is the total edge length."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Surface area = 2(lw + lh + wh) = 2(45 + 90 + 50) = 370.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "composite",
+      "family:av_composite"
+    ],
+    "answer_verification": "val=370"
+  },
+  {
+    "question_id": "psat-math-area-volume-medium-b0006",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -184,13 +256,13 @@
       },
       {
         "id": "C",
-        "text": "42π",
-        "rationale": "That is from a wrong formula; use ⅓πr²h."
+        "text": "147π",
+        "rationale": "A cone's volume is ⅓πr²h."
       },
       {
         "id": "D",
-        "text": "147π",
-        "rationale": "A cone's volume is ⅓πr²h."
+        "text": "42π",
+        "rationale": "That is from a wrong formula; use ⅓πr²h."
       }
     ],
     "correct_choice": "A",
@@ -205,120 +277,6 @@
     "answer_verification": "49π"
   },
   {
-    "question_id": "psat-math-area-volume-medium-b0005",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "The rectangular box shown has length 3, width 7, and height 4. What is its volume?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "This adds the dimensions instead of multiplying."
-      },
-      {
-        "id": "B",
-        "text": "21",
-        "rationale": "This is only the area of the base."
-      },
-      {
-        "id": "C",
-        "text": "84",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "122",
-        "rationale": "This is the surface area, not the volume."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Volume = length × width × height = 3 × 7 × 4 = 84.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "geometry",
-      "volume",
-      "family:av_volume"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "box",
-        "caption": "Rectangular box",
-        "labels": {
-          "l": "3",
-          "w": "7",
-          "h": "4"
-        }
-      }
-    },
-    "answer_verification": "V=84"
-  },
-  {
-    "question_id": "psat-math-area-volume-medium-b0006",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "The right triangle shown has legs of length 7 and 20. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "35",
-        "rationale": "Only one factor of ½ is used."
-      },
-      {
-        "id": "B",
-        "text": "27",
-        "rationale": "This adds the dimensions instead of using the area formula."
-      },
-      {
-        "id": "C",
-        "text": "70",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "13",
-        "rationale": "Average of the sides is not the area."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Area of a triangle = ½ × base × height = ½ × 7 × 20 = 70.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "geometry",
-      "area",
-      "family:av_rect_tri"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Triangle",
-        "labels": {
-          "a": "7",
-          "b": "20",
-          "c": ""
-        }
-      }
-    },
-    "answer_verification": "area=70"
-  },
-  {
     "question_id": "psat-math-area-volume-medium-b0007",
     "exam_id": "psat",
     "exam_name": "PSAT",
@@ -330,34 +288,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 6 by 5 by 9. What is its total surface area?",
+    "prompt": "A closed rectangular box has dimensions 6 by 2 by 2. What is its total surface area?",
     "answer": {
       "type": "numeric",
-      "value": 258,
+      "value": 56,
       "accepted": [
-        "258"
+        "56"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 168,
-          "note": "Include the 5×9 faces too."
+          "value": 28,
+          "note": "Each pair of faces appears twice."
         },
         {
-          "value": 270,
+          "value": 48,
+          "note": "Include the 2×2 faces too."
+        },
+        {
+          "value": 24,
           "note": "That is the volume."
         },
         {
-          "value": 80,
+          "value": 40,
           "note": "That is the total edge length."
-        },
-        {
-          "value": 129,
-          "note": "Each pair of faces appears twice."
         }
       ]
     },
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(30 + 54 + 45) = 258.",
+    "explanation": "Surface area = 2(lw + lh + wh) = 2(12 + 12 + 4) = 56.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -365,7 +323,7 @@
       "grid-in",
       "family:ty_av_composite"
     ],
-    "answer_verification": "val=258"
+    "answer_verification": "val=56"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0008",
@@ -378,40 +336,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A cone has a radius of 3 and a height of 18. What is its volume, in terms of π?",
+    "subskill": "area",
+    "prompt": "The vertices of a square lie on a circle of radius 39. What is the total area of the four regions between the square and the circle, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "162π",
-        "rationale": "A cone's volume is ⅓πr²h."
+        "text": "1521π − 6084",
+        "rationale": "The square's diagonal is 2r, so its area is (2r)²/2 = 2r², not (2r)²."
       },
       {
         "id": "B",
-        "text": "18π",
-        "rationale": "Use r², not r."
+        "text": "1521π − 1521",
+        "rationale": "The square's area is 2r², not r²."
       },
       {
         "id": "C",
-        "text": "54π",
-        "rationale": "Correct."
+        "text": "3042 − 1521π",
+        "rationale": "Subtract the square from the circle."
       },
       {
         "id": "D",
-        "text": "108π",
-        "rationale": "That is from a wrong formula; use ⅓πr²h."
+        "text": "1521π − 3042",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "V = ⅓πr²h = ⅓·π·3²·18 = 54π.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "The square's diagonal equals the diameter 78; its area is d²/2 = 3042. Circle area = 1521π. Shaded = 1521π − 3042.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "volume",
-      "solids",
-      "family:av_solids"
+      "area",
+      "inscribed",
+      "family:av_inscribed"
     ],
-    "answer_verification": "54π"
+    "answer_verification": "1521π − 3042"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0009",
@@ -425,50 +383,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The right triangle shown has legs of length 4 and 7. What is its area?",
+    "prompt": "The vertices of a square lie on a circle of radius 12. What is the total area of the four regions between the square and the circle, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "This adds the dimensions instead of using the area formula."
-      },
-      {
-        "id": "B",
-        "text": "14",
+        "text": "144π − 288",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "144π − 144",
+        "rationale": "The square's area is 2r², not r²."
+      },
+      {
         "id": "C",
-        "text": "5",
-        "rationale": "Average of the sides is not the area."
+        "text": "144π − 576",
+        "rationale": "The square's diagonal is 2r, so its area is (2r)²/2 = 2r², not (2r)²."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Only one factor of ½ is used."
+        "text": "288 − 144π",
+        "rationale": "Subtract the square from the circle."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Area of a triangle = ½ × base × height = ½ × 4 × 7 = 14.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "A",
+    "explanation": "The square's diagonal equals the diameter 24; its area is d²/2 = 288. Circle area = 144π. Shaded = 144π − 288.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
       "area",
-      "family:av_rect_tri"
+      "inscribed",
+      "family:av_inscribed"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Triangle",
-        "labels": {
-          "a": "4",
-          "b": "7",
-          "c": ""
-        }
-      }
-    },
-    "answer_verification": "area=14"
+    "answer_verification": "144π − 288"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0010",
@@ -481,43 +428,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 9 by 10 by 4. What is its total surface area?",
+    "subskill": "area",
+    "prompt": "A rectangular picture frame has outer dimensions 27 by 15 and a uniform border 1 unit wide. What is the area of the border?",
     "answer": {
       "type": "numeric",
-      "value": 332,
+      "value": 80,
       "accepted": [
-        "332"
+        "80"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 166,
-          "note": "Each pair of faces appears twice."
+          "value": 325,
+          "note": "That is the inner opening, not the border."
         },
         {
-          "value": 92,
-          "note": "That is the total edge length."
+          "value": 41,
+          "note": "The border is on both sides, so subtract 2t from each dimension."
         },
         {
-          "value": 252,
-          "note": "Include the 10×4 faces too."
-        },
-        {
-          "value": 360,
-          "note": "That is the volume."
+          "value": 84,
+          "note": "This double-counts the corners."
         }
       ]
     },
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(90 + 36 + 40) = 332.",
+    "explanation": "Outer area 405; inner opening (27 − 2)(15 − 2) = 325; border = 80.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
+      "area",
       "composite",
       "grid-in",
-      "family:ty_av_composite"
+      "family:ty_av_composite_shapes"
     ],
-    "answer_verification": "val=332"
+    "answer_verification": "val=80"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0011",
@@ -531,427 +475,42 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "A shipping crate is 10 feet long, 10 feet wide, and 12 feet tall. What is its volume, in cubic feet?",
+    "prompt": "A cone has a radius of 6 and a height of 9. What is its volume, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "32",
-        "rationale": "This adds the dimensions instead of multiplying."
+        "text": "18π",
+        "rationale": "Use r², not r."
       },
       {
         "id": "B",
-        "text": "680",
-        "rationale": "This is the surface area, not the volume."
+        "text": "162π",
+        "rationale": "The factor is ⅓, not ½."
       },
       {
         "id": "C",
-        "text": "1200",
-        "rationale": "Correct."
+        "text": "324π",
+        "rationale": "A cone's volume is ⅓πr²h."
       },
       {
         "id": "D",
-        "text": "100",
-        "rationale": "This is only the area of the base."
+        "text": "108π",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Volume = length × width × height = 10 × 10 × 12 = 1200.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "V = ⅓πr²h = ⅓·π·6²·9 = 108π.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "volume",
-      "family:av_volume"
+      "solids",
+      "family:av_solids"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "box",
-        "caption": "Rectangular box",
-        "labels": {
-          "l": "10",
-          "w": "10",
-          "h": "12"
-        }
-      }
-    },
-    "answer_verification": "V=1200"
+    "answer_verification": "108π"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0012",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A square has a perimeter of 224 centimeters. What is its area, in square centimeters?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50176",
-        "rationale": "Divide the perimeter by 4 before squaring."
-      },
-      {
-        "id": "B",
-        "text": "3136",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "6272",
-        "rationale": "Area of a square is side², not 2·side²."
-      },
-      {
-        "id": "D",
-        "text": "56",
-        "rationale": "That is the side length, not the area."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Side = 224 ÷ 4 = 56; area = 56² = 3136.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "perimeter",
-      "family:av_perimeter"
-    ],
-    "answer_verification": "val=3136"
-  },
-  {
-    "question_id": "psat-math-area-volume-medium-b0013",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A shipping crate is 10 feet long, 3 feet wide, and 2 feet tall. What is its volume, in cubic feet?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "112",
-        "rationale": "This is the surface area, not the volume."
-      },
-      {
-        "id": "B",
-        "text": "15",
-        "rationale": "This adds the dimensions instead of multiplying."
-      },
-      {
-        "id": "C",
-        "text": "30",
-        "rationale": "This is only the area of the base."
-      },
-      {
-        "id": "D",
-        "text": "60",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Volume = length × width × height = 10 × 3 × 2 = 60.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "geometry",
-      "volume",
-      "family:av_volume"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "box",
-        "caption": "Rectangular box",
-        "labels": {
-          "l": "10",
-          "w": "3",
-          "h": "2"
-        }
-      }
-    },
-    "answer_verification": "V=60"
-  },
-  {
-    "question_id": "psat-math-area-volume-medium-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "The vertices of a square lie on a circle of radius 25. What is the total area of the four regions between the square and the circle, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "625π − 1250",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "625π − 625",
-        "rationale": "The square's area is 2r², not r²."
-      },
-      {
-        "id": "C",
-        "text": "1250 − 625π",
-        "rationale": "Subtract the square from the circle."
-      },
-      {
-        "id": "D",
-        "text": "625π − 2500",
-        "rationale": "The square's diagonal is 2r, so its area is (2r)²/2 = 2r², not (2r)²."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The square's diagonal equals the diameter 50; its area is d²/2 = 1250. Circle area = 625π. Shaded = 625π − 1250.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "area",
-      "inscribed",
-      "family:av_inscribed"
-    ],
-    "answer_verification": "625π − 1250"
-  },
-  {
-    "question_id": "psat-math-area-volume-medium-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "area",
-    "prompt": "A square has an area of 64 square inches. What is its perimeter, in inches?",
-    "answer": {
-      "type": "numeric",
-      "value": 32,
-      "accepted": [
-        "32"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 64,
-          "note": "That is the area again."
-        },
-        {
-          "value": 16,
-          "note": "A square has four equal sides."
-        },
-        {
-          "value": 256,
-          "note": "Take the square root first."
-        },
-        {
-          "value": 8,
-          "note": "That is the side length, not the perimeter."
-        }
-      ]
-    },
-    "explanation": "Side = √64 = 8; perimeter = 4 × 8 = 32.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "geometry",
-      "perimeter",
-      "grid-in",
-      "family:ty_av_perimeter"
-    ],
-    "answer_verification": "val=32"
-  },
-  {
-    "question_id": "psat-math-area-volume-medium-b0016",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 8 by 8 by 7. What is its total surface area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "176",
-        "rationale": "Each pair of faces appears twice."
-      },
-      {
-        "id": "B",
-        "text": "92",
-        "rationale": "That is the total edge length."
-      },
-      {
-        "id": "C",
-        "text": "448",
-        "rationale": "That is the volume."
-      },
-      {
-        "id": "D",
-        "text": "352",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(64 + 56 + 56) = 352.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "composite",
-      "family:av_composite"
-    ],
-    "answer_verification": "val=352"
-  },
-  {
-    "question_id": "psat-math-area-volume-medium-b0017",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 5 by 2 by 5. What is its total surface area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "48",
-        "rationale": "That is the total edge length."
-      },
-      {
-        "id": "B",
-        "text": "50",
-        "rationale": "That is the volume."
-      },
-      {
-        "id": "C",
-        "text": "90",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "45",
-        "rationale": "Each pair of faces appears twice."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(10 + 25 + 10) = 90.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "composite",
-      "family:av_composite"
-    ],
-    "answer_verification": "val=90"
-  },
-  {
-    "question_id": "psat-math-area-volume-medium-b0018",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "area",
-    "prompt": "A triangle has a base of 5 and a height of 12. What is its area?",
-    "answer": {
-      "type": "numeric",
-      "value": 30,
-      "accepted": [
-        "30"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "½ × 5 × 12 = 30.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "geometry",
-      "grid-in",
-      "family:av_gridin"
-    ],
-    "answer_verification": "val=30"
-  },
-  {
-    "question_id": "psat-math-area-volume-medium-b0019",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "The rectangular box shown has length 6, width 2, and height 2. What is its volume?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "This adds the dimensions instead of multiplying."
-      },
-      {
-        "id": "B",
-        "text": "56",
-        "rationale": "This is the surface area, not the volume."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "This is only the area of the base."
-      },
-      {
-        "id": "D",
-        "text": "24",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Volume = length × width × height = 6 × 2 × 2 = 24.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "geometry",
-      "volume",
-      "family:av_volume"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "box",
-        "caption": "Rectangular box",
-        "labels": {
-          "l": "6",
-          "w": "2",
-          "h": "2"
-        }
-      }
-    },
-    "answer_verification": "V=24"
-  },
-  {
-    "question_id": "psat-math-area-volume-medium-b0020",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -966,26 +525,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "99",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "29",
         "rationale": "This adds the dimensions instead of using the area formula."
       },
       {
+        "id": "B",
+        "text": "99",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "198",
-        "rationale": "You forgot the factor of ½."
+        "text": "14",
+        "rationale": "Average of the sides is not the area."
       },
       {
         "id": "D",
-        "text": "14",
-        "rationale": "Average of the sides is not the area."
+        "text": "198",
+        "rationale": "You forgot the factor of ½."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "B",
     "explanation": "Area of a triangle = ½ × base × height = ½ × 18 × 11 = 99.",
     "estimated_time_seconds": 70,
     "tags": [
@@ -1008,7 +567,7 @@
     "answer_verification": "area=99"
   },
   {
-    "question_id": "psat-math-area-volume-medium-b0021",
+    "question_id": "psat-math-area-volume-medium-b0013",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1018,42 +577,180 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 9 by 5 by 10. What is its total surface area?",
+    "subskill": "area",
+    "prompt": "A rectangular picture frame has outer dimensions 15 by 8 and a uniform border 2 units wide. What is the area of the border?",
     "choices": [
       {
         "id": "A",
-        "text": "450",
-        "rationale": "That is the volume."
+        "text": "44",
+        "rationale": "That is the inner opening, not the border."
       },
       {
         "id": "B",
-        "text": "185",
-        "rationale": "Each pair of faces appears twice."
+        "text": "64",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "C",
-        "text": "96",
-        "rationale": "That is the total edge length."
+        "text": "42",
+        "rationale": "The border is on both sides, so subtract 2t from each dimension."
       },
       {
         "id": "D",
-        "text": "370",
+        "text": "76",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(45 + 90 + 50) = 370.",
+    "explanation": "Outer area 120; inner opening (15 − 4)(8 − 4) = 44; border = 76.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
+      "area",
       "composite",
-      "family:av_composite"
+      "family:av_composite_shapes"
     ],
-    "answer_verification": "val=370"
+    "answer_verification": "val=76"
   },
   {
-    "question_id": "psat-math-area-volume-medium-b0022",
+    "question_id": "psat-math-area-volume-medium-b0014",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "A square has a perimeter of 124 centimeters. What is its area, in square centimeters?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15376",
+        "rationale": "Divide the perimeter by 4 before squaring."
+      },
+      {
+        "id": "B",
+        "text": "31",
+        "rationale": "That is the side length, not the area."
+      },
+      {
+        "id": "C",
+        "text": "961",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1922",
+        "rationale": "Area of a square is side², not 2·side²."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Side = 124 ÷ 4 = 31; area = 31² = 961.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "perimeter",
+      "family:av_perimeter"
+    ],
+    "answer_verification": "val=961"
+  },
+  {
+    "question_id": "psat-math-area-volume-medium-b0015",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "volume",
+    "prompt": "A cone has a radius of 3 and a height of 3. Its volume can be written as kπ, where k is a constant. What is the value of k?",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "accepted": [
+        "9"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 18,
+          "note": "That is from a wrong formula; use ⅓πr²h."
+        },
+        {
+          "value": 3,
+          "note": "Use r², not r."
+        },
+        {
+          "value": 27,
+          "note": "A cone's volume is ⅓πr²h."
+        }
+      ]
+    },
+    "explanation": "V = ⅓πr²h = ⅓·π·3²·3 = 9π. So k = 9.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "volume",
+      "solids",
+      "grid-in",
+      "family:ty_av_solids"
+    ],
+    "answer_verification": "9π"
+  },
+  {
+    "question_id": "psat-math-area-volume-medium-b0016",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "A rectangular picture frame has outer dimensions 27 by 12 and a uniform border 4 units wide. What is the area of the border?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "76",
+        "rationale": "That is the inner opening, not the border."
+      },
+      {
+        "id": "B",
+        "text": "248",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "140",
+        "rationale": "The border is on both sides, so subtract 2t from each dimension."
+      },
+      {
+        "id": "D",
+        "text": "312",
+        "rationale": "This double-counts the corners."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Outer area 324; inner opening (27 − 8)(12 − 8) = 76; border = 248.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "area",
+      "composite",
+      "family:av_composite_shapes"
+    ],
+    "answer_verification": "val=248"
+  },
+  {
+    "question_id": "psat-math-area-volume-medium-b0017",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1064,31 +761,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "The rectangular box shown has length 7, width 4, and height 11. What is its volume?",
+    "prompt": "The rectangular box shown has length 10, width 2, and height 6. What is its volume?",
     "choices": [
       {
         "id": "A",
-        "text": "308",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "298",
+        "text": "184",
         "rationale": "This is the surface area, not the volume."
       },
       {
-        "id": "C",
-        "text": "22",
+        "id": "B",
+        "text": "18",
         "rationale": "This adds the dimensions instead of multiplying."
       },
       {
+        "id": "C",
+        "text": "120",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "28",
+        "text": "20",
         "rationale": "This is only the area of the base."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Volume = length × width × height = 7 × 4 × 11 = 308.",
+    "correct_choice": "C",
+    "explanation": "Volume = length × width × height = 10 × 2 × 6 = 120.",
     "estimated_time_seconds": 75,
     "tags": [
       "geometry",
@@ -1101,13 +798,255 @@
         "kind": "box",
         "caption": "Rectangular box",
         "labels": {
-          "l": "7",
-          "w": "4",
+          "l": "10",
+          "w": "2",
+          "h": "6"
+        }
+      }
+    },
+    "answer_verification": "V=120"
+  },
+  {
+    "question_id": "psat-math-area-volume-medium-b0018",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "area",
+    "prompt": "A square has an area of 169 square inches. What is its perimeter, in inches?",
+    "answer": {
+      "type": "numeric",
+      "value": 52,
+      "accepted": [
+        "52"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 676,
+          "note": "Take the square root first."
+        },
+        {
+          "value": 169,
+          "note": "That is the area again."
+        },
+        {
+          "value": 13,
+          "note": "That is the side length, not the perimeter."
+        },
+        {
+          "value": 26,
+          "note": "A square has four equal sides."
+        }
+      ]
+    },
+    "explanation": "Side = √169 = 13; perimeter = 4 × 13 = 52.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "perimeter",
+      "grid-in",
+      "family:ty_av_perimeter"
+    ],
+    "answer_verification": "val=52"
+  },
+  {
+    "question_id": "psat-math-area-volume-medium-b0019",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "A closed rectangular box has dimensions 10 by 3 by 9. What is its total surface area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "294",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "147",
+        "rationale": "Each pair of faces appears twice."
+      },
+      {
+        "id": "C",
+        "text": "270",
+        "rationale": "That is the volume."
+      },
+      {
+        "id": "D",
+        "text": "88",
+        "rationale": "That is the total edge length."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Surface area = 2(lw + lh + wh) = 2(30 + 90 + 27) = 294.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "composite",
+      "family:av_composite"
+    ],
+    "answer_verification": "val=294"
+  },
+  {
+    "question_id": "psat-math-area-volume-medium-b0020",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "A shipping crate is 9 feet long, 2 feet wide, and 11 feet tall. What is its volume, in cubic feet?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18",
+        "rationale": "This is only the area of the base."
+      },
+      {
+        "id": "B",
+        "text": "171",
+        "rationale": "This is not what the calculation gives; work through each step again."
+      },
+      {
+        "id": "C",
+        "text": "198",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "22",
+        "rationale": "This adds the dimensions instead of multiplying."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Volume = length × width × height = 9 × 2 × 11 = 198.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "geometry",
+      "volume",
+      "family:av_volume"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "box",
+        "caption": "Rectangular box",
+        "labels": {
+          "l": "9",
+          "w": "2",
           "h": "11"
         }
       }
     },
-    "answer_verification": "V=308"
+    "answer_verification": "V=198"
+  },
+  {
+    "question_id": "psat-math-area-volume-medium-b0021",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "A closed rectangular box has dimensions 8 by 9 by 10. What is its total surface area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "720",
+        "rationale": "That is the volume."
+      },
+      {
+        "id": "B",
+        "text": "484",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "108",
+        "rationale": "That is the total edge length."
+      },
+      {
+        "id": "D",
+        "text": "242",
+        "rationale": "Each pair of faces appears twice."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Surface area = 2(lw + lh + wh) = 2(72 + 80 + 90) = 484.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "composite",
+      "family:av_composite"
+    ],
+    "answer_verification": "val=484"
+  },
+  {
+    "question_id": "psat-math-area-volume-medium-b0022",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "The vertices of a square lie on a circle of radius 19. What is the total area of the four regions between the square and the circle, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "361π − 722",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "722 − 361π",
+        "rationale": "Subtract the square from the circle."
+      },
+      {
+        "id": "C",
+        "text": "361π − 361",
+        "rationale": "The square's area is 2r², not r²."
+      },
+      {
+        "id": "D",
+        "text": "361π − 1444",
+        "rationale": "The square's diagonal is 2r, so its area is (2r)²/2 = 2r², not (2r)²."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The square's diagonal equals the diameter 38; its area is d²/2 = 722. Circle area = 361π. Shaded = 361π − 722.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "area",
+      "inscribed",
+      "family:av_inscribed"
+    ],
+    "answer_verification": "361π − 722"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0023",
@@ -1120,43 +1059,43 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "area",
-    "prompt": "A square has an area of 1296 square inches. What is its perimeter, in inches?",
+    "subskill": "volume",
+    "prompt": "A closed rectangular box has dimensions 3 by 5 by 9. What is its total surface area?",
     "answer": {
       "type": "numeric",
-      "value": 144,
+      "value": 174,
       "accepted": [
-        "144"
+        "174"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 36,
-          "note": "That is the side length, not the perimeter."
+          "value": 84,
+          "note": "Include the 5×9 faces too."
         },
         {
-          "value": 72,
-          "note": "A square has four equal sides."
+          "value": 68,
+          "note": "That is the total edge length."
         },
         {
-          "value": 5184,
-          "note": "Take the square root first."
+          "value": 87,
+          "note": "Each pair of faces appears twice."
         },
         {
-          "value": 1296,
-          "note": "That is the area again."
+          "value": 135,
+          "note": "That is the volume."
         }
       ]
     },
-    "explanation": "Side = √1296 = 36; perimeter = 4 × 36 = 144.",
-    "estimated_time_seconds": 90,
+    "explanation": "Surface area = 2(lw + lh + wh) = 2(15 + 27 + 45) = 174.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "perimeter",
+      "composite",
       "grid-in",
-      "family:ty_av_perimeter"
+      "family:ty_av_composite"
     ],
-    "answer_verification": "val=144"
+    "answer_verification": "val=174"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0024",
@@ -1170,39 +1109,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A square is inscribed in a circle of radius 9. What is the area of the region inside the circle but outside the square, in terms of π?",
+    "prompt": "A rectangular picture frame has outer dimensions 22 by 22 and a uniform border 6 units wide. What is the area of the border?",
     "choices": [
       {
         "id": "A",
-        "text": "162 − 81π",
-        "rationale": "Subtract the square from the circle."
+        "text": "384",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "81π − 81",
-        "rationale": "The square's area is 2r², not r²."
+        "text": "228",
+        "rationale": "The border is on both sides, so subtract 2t from each dimension."
       },
       {
         "id": "C",
-        "text": "81π − 324",
-        "rationale": "The square's diagonal is 2r, so its area is (2r)²/2 = 2r², not (2r)²."
+        "text": "348",
+        "rationale": "This is not what the calculation gives; work through each step again."
       },
       {
         "id": "D",
-        "text": "81π − 162",
-        "rationale": "Correct."
+        "text": "100",
+        "rationale": "That is the inner opening, not the border."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The square's diagonal equals the diameter 18; its area is d²/2 = 162. Circle area = 81π. Shaded = 81π − 162.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Outer area 484; inner opening (22 − 12)(22 − 12) = 100; border = 384.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "area",
-      "inscribed",
-      "family:av_inscribed"
+      "composite",
+      "family:av_composite_shapes"
     ],
-    "answer_verification": "81π − 162"
+    "answer_verification": "val=384"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0025",
@@ -1216,31 +1155,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A square is inscribed in a circle of radius 6. What is the area of the region inside the circle but outside the square, in terms of π?",
+    "prompt": "A square is inscribed in a circle of radius 40. What is the area of the region inside the circle but outside the square, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "36π − 36",
-        "rationale": "The square's area is 2r², not r²."
-      },
-      {
-        "id": "B",
-        "text": "72 − 36π",
-        "rationale": "Subtract the square from the circle."
-      },
-      {
-        "id": "C",
-        "text": "36π − 144",
+        "text": "1600π − 6400",
         "rationale": "The square's diagonal is 2r, so its area is (2r)²/2 = 2r², not (2r)²."
       },
       {
-        "id": "D",
-        "text": "36π − 72",
+        "id": "B",
+        "text": "1600π − 3200",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1600π − 1600",
+        "rationale": "The square's area is 2r², not r²."
+      },
+      {
+        "id": "D",
+        "text": "3200 − 1600π",
+        "rationale": "Subtract the square from the circle."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The square's diagonal equals the diameter 12; its area is d²/2 = 72. Circle area = 36π. Shaded = 36π − 72.",
+    "correct_choice": "B",
+    "explanation": "The square's diagonal equals the diameter 80; its area is d²/2 = 3200. Circle area = 1600π. Shaded = 1600π − 3200.",
     "estimated_time_seconds": 90,
     "tags": [
       "geometry",
@@ -1248,7 +1187,7 @@
       "inscribed",
       "family:av_inscribed"
     ],
-    "answer_verification": "36π − 72"
+    "answer_verification": "1600π − 3200"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0026",
@@ -1262,42 +1201,23 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "area",
-    "prompt": "A square has a perimeter of 80 centimeters. What is its area, in square centimeters?",
+    "prompt": "A triangle has a base of 6 and a height of 14. What is its area?",
     "answer": {
       "type": "numeric",
-      "value": 400,
+      "value": 42,
       "accepted": [
-        "400"
+        "42"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 20,
-          "note": "That is the side length, not the area."
-        },
-        {
-          "value": 6400,
-          "note": "Divide the perimeter by 4 before squaring."
-        },
-        {
-          "value": 800,
-          "note": "Area of a square is side², not 2·side²."
-        },
-        {
-          "value": 80,
-          "note": "That is the perimeter again."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Side = 80 ÷ 4 = 20; area = 20² = 400.",
-    "estimated_time_seconds": 90,
+    "explanation": "½ × 6 × 14 = 42.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "perimeter",
       "grid-in",
-      "family:ty_av_perimeter"
+      "family:av_gridin"
     ],
-    "answer_verification": "val=400"
+    "answer_verification": "val=42"
   },
   {
     "question_id": "psat-math-area-volume-medium-b0027",
@@ -1310,50 +1230,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "The rectangular box shown has length 3, width 10, and height 3. What is its volume?",
+    "subskill": "area",
+    "prompt": "A square has a perimeter of 216 centimeters. What is its area, in square centimeters?",
     "choices": [
       {
         "id": "A",
-        "text": "90",
-        "rationale": "Correct."
+        "text": "46656",
+        "rationale": "Divide the perimeter by 4 before squaring."
       },
       {
         "id": "B",
-        "text": "30",
-        "rationale": "This is only the area of the base."
+        "text": "2916",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "16",
-        "rationale": "This adds the dimensions instead of multiplying."
+        "text": "54",
+        "rationale": "That is the side length, not the area."
       },
       {
         "id": "D",
-        "text": "138",
-        "rationale": "This is the surface area, not the volume."
+        "text": "5832",
+        "rationale": "Area of a square is side², not 2·side²."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Volume = length × width × height = 3 × 10 × 3 = 90.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "Side = 216 ÷ 4 = 54; area = 54² = 2916.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "volume",
-      "family:av_volume"
+      "perimeter",
+      "family:av_perimeter"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "box",
-        "caption": "Rectangular box",
-        "labels": {
-          "l": "3",
-          "w": "10",
-          "h": "3"
-        }
-      }
-    },
-    "answer_verification": "V=90"
+    "answer_verification": "val=2916"
   }
 ]

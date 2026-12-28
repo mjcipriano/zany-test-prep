@@ -258,8 +258,8 @@ def pl_formula(rng, d):
 # often: official practice tests ask for a margin of error, and for a quadratic that needs the formula,
 # in two forms of three, and one family among a dozen would give a practice test one in ten.
 EXTRA = {
-    "psat": {"statistics": {"easy": [ps_count, ps_mean, si_margin, ps_margin],
-                            "medium": [ps_count, ps_mean, si_margin, ps_margin, ps_margin, ps_gridin],
+    "psat": {"statistics": {"easy": [ps_count, ps_mean, si_margin, si_margin, ps_margin],
+                            "medium": [ps_count, ps_mean, si_margin, si_margin, ps_margin, ps_margin, ps_gridin],
                             "hard": [ps_count, ps_mean, ps_margin, ps_margin, ps_gridin]},
              "quadratics": {"medium": [qs_solve, qs_solve], "hard": [qs_solve, qs_solve]}},
     "psat89": {"linear_equations": {"easy": [pl_formula], "medium": [pl_formula], "hard": [pl_formula]},
