@@ -359,7 +359,7 @@ def _is(v, places=2):
 
 def _money(v):
     if isinstance(v, Fraction):
-        v = float(v)
+        v = float(_rounded(v, 2))
     if isinstance(v, float) and not v.is_integer():
         return f"${v:,.2f}"
     return f"${int(v):,}"
@@ -1466,7 +1466,7 @@ def sys_which_system(rng, d):
         expl = f"Counts add to {n}; money is {p1} per paperback and {p2} per hardcover, totaling {T}."
     else:
         r1, r2 = rng.randint(12, 20), rng.randint(5, 9)      # flat ground, then the climb
-        flat, climb = rng.randint(1, 4), rng.randint(1, 3)
+        flat, climb = rng.choice([(i, j) for i in range(1, 6) for j in range(1, 5) if i != j])     # equal hours would let the speeds be swapped
         h, D = flat + climb, r1 * flat + r2 * climb
         prompt = (f"A cyclist rode for a total of {h} hours. For part of the time she rode "
                   f"on flat ground at {r1} miles per hour, and for the rest she climbed at "
@@ -2804,6 +2804,8 @@ def rp_percent_of(rng, d):
         if after1.denominator == 1:
             after1 = int(after1)
         val = Fraction(after1 * (100 - d2), 100)
+        if any((Fraction(v) * 100).denominator != 1 for v in (after1, val)):      # a price ends in whole cents
+            return rp_percent_of(rng, d)
         prompt = (f"A jacket priced at ${P} is marked down {d1}%, and a week later the sale "
                   f"price is reduced by an additional {d2}%. What is the final price, in dollars?")
         expl = (f"First markdown: {P}·(1 − {d1}/100) = {_dec(after1)}. Second: {_dec(after1)}·(1 − {d2}/100) = "
@@ -3846,7 +3848,7 @@ def st_frequency_table(rng, d):
     else:
         total_val = sum(v * f for v, f in zip(values, freqs))
         val = Fraction(total_val, N)
-        prompt = f"The table summarizes data for {N} {who}. What is the mean {ctx[2]}? (Round to the nearest hundredth if necessary.)"
+        prompt = f"The table summarizes data for {N} {who}. What is the mean number of {ctx[2]}? (Round to the nearest hundredth if necessary.)"
         expl = (f"Multiply each value by its frequency and add: {' + '.join(f'{v}·{f}' for v, f in zip(values, freqs))} = {total_val}. "
                 f"Divide by the {N} {who}: {total_val}/{N} {_is(val)}.")
         valr = _rounded(val, 2)

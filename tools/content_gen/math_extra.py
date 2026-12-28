@@ -459,8 +459,8 @@ def ab_model(rng, d):
         alone = (-k, 0, k)[val]
         prompt = f"How many real solutions does the equation |x {_pm(a)}| + {kk} = {_m(alone + kk)} have?"
         expl = f"Subtract {kk} on both sides: |x {_pm(a)}| = {_m(alone)}. " + (
-            "An absolute value is never negative, so there is no solution.", f"Only 0 has the absolute value 0, so the one solution is x = {_m(-a)}.",
-            f"So x {_pm(a)} is {k} or −{k}, which gives two solutions, x = {_m(k - a)} and x = {_m(-k - a)}.")[val]
+            "An absolute value is never negative, so the number of solutions is 0.", f"Only 0 has the absolute value 0, so x must be {_m(-a)}, and the number of solutions is 1.",
+            f"So x {_pm(a)} is {k} or −{k}, and x is {_m(k - a)} or {_m(-k - a)}. The number of solutions is 2.")[val]
         says = {0: f"An absolute value can be {_m(alone)}, so there is a solution.", 1: f"That needs the absolute value to be 0. Here it is {_m(alone)}.",
                 2: f"That needs a positive absolute value. Here it is {_m(alone)}.", 3: "An equation of this kind has at most two solutions."}
         ds = [(n, says[n]) for n in range(4) if n != val]
@@ -596,6 +596,8 @@ def ex_value(rng, d):
               (_rounded(n0 * f ** (h + 1)), f"That is after {h + 1} {per}s."),
               (_rounded(n0 * Fraction(pct, 100) ** h), f"Multiply by {_dec(f)} each {per}, not by {pct / 100:g}.")]
         ds = [(v, why) for v, why in ds if v > 0]
+        if any(abs(v - val) < 2 for v, _ in ds if v != valr) or val - math.floor(val) == Fraction(1, 2):
+            return ex_value(rng, d)                            # no option that another way of rounding would make right
         return _numeric_mc(rng, prompt, valr, ds, subskill="growth_decay", explanation=expl,
                            tags=["advanced-math", "exponential", "percent"], est=95,
                            verify=f"{n0}*({num_str(f)})^{h}={float(val):.2f}")
