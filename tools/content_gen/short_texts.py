@@ -809,7 +809,7 @@ _OLDER = {  # texts of the first batch, whose credit lines are in lit_reading.py
     "sonnet73": "Sonnet 73 · William Shakespeare, 1609",
     "death": "“Death, be not proud” · John Donne, published 1633",
     "astronomer": "When I Heard the Learn’d Astronomer · Walt Whitman, 1865",
-    "mask": "We Wear the Mask · Paul Laurence Dunbar, 1896",
+    "mask": "We Wear the Mask · Paul Laurence Dunbar, 1895",
 }
 
 POEMS = [

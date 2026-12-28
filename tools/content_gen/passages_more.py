@@ -3399,7 +3399,7 @@ PAIRED3 = [
              ["Total plastic use falls by less than the bag count suggests.",
               "Shoppers buy thicker bags for uses the thin bags had served.",
               "Reusable bags require dozens of uses to outperform thin ones.",
-              "Bag bans do reduce litter in creeks, streets, and storm drains."],
+              "Bag bans do reduce the amount of litter in a city."],
              1,
              ["This concerns how much good a ban does, not whether the bags were needed.",
               "Correct. Buying replacements for trash and pet waste shows the bag served real uses.",
