@@ -999,7 +999,7 @@ ESSAYS = [
              "After a preposition such as 'to', use the object form: them."),
             (4, "rhetorical_synthesis", "add",
              "At the point marked [4], the writer is considering adding the following true sentence:\n\n"
-             "In printed music, the alto part is usually written on the same staff as the soprano part.\n\n"
+             "In some printed music, the altos and the sopranos share a staff.\n\n"
              "Should the writer make this addition?",
              ["Yes, because it explains why the altos rarely sang the tune.",
               "Yes, because it shows that the narrator had learned to read music.",

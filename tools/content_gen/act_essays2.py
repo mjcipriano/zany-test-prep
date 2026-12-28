@@ -714,11 +714,10 @@ ESSAYS2 = [
               "'Has glanced' reaches to the present; the concert is long over."],
              "'When the right page came back' puts the moment in the past, and so must the next verb."),
             (6, "pronoun_antecedent", "ambiguous", None,
-             [NC, "himself", "them", "Mr. Abruzzi"], 3,
+             [NC, "himself", "he", "Mr. Abruzzi"], 3,
              ["'Him' could be either of the two men.",
               "'Himself' cannot be used when the subject is 'I.'",
-              "'Them' is clear about who was told, but the answer that follows comes from one man and makes "
-              "sense only if the apology was made to him.",
+              "'He' is a subject form and cannot follow 'told'; it is also just as unclear as 'him.'",
               "Correct. It leaves no doubt about which man the narrator spoke to."],
              "Two men are standing there. Name the one you mean."),
             (7, "concision", "tone", "Which choice best fits the dry, unfussy way in which Mr. Abruzzi behaves in the essay? "

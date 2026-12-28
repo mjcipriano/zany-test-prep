@@ -11,9 +11,10 @@ All 235 questions of the ten essays (`act_essays.py`) and the fifteen long sets 
 ## The essays
 
 The facts of the seven essays that state any were checked in December 2026 (`docs/fact-checks.md`, "Changed" and
-"Confirmed as written") and were not looked up again. The three narratives (bakery, telescope, choir) are invented; the
-"true sentence" each offers for addition (football bladders, three-legged tripods, alto and soprano on one staff) is
-common knowledge and was not looked up.
+"Confirmed as written") and were not looked up again. The three narratives (bakery, telescope, choir) are invented. The
+"true sentence" that each offers for addition was looked up: footballs of inflated pig bladder (W: Football (ball)); the
+three-legged stand that stays steady (W: Tripod; that three points always rest on uneven ground is geometry); altos and
+sopranos on one staff, which W: SATB gives as one way of printing, so "usually" is now "in some printed music".
 
 ## The long passages, claim by claim
 
