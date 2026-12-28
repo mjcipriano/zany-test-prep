@@ -93,11 +93,11 @@ e: The order opened hundreds of schools and sent missionaries as far as Japan | 
 # the Council of Trent
 d: Trent rejected both ideas. It taught that works matter and kept priests unmarried | Protestants took almost no part, and no agreement was reached | The council left the authority of the pope stronger
 c: Charles V beat the Lutheran princes in 1547, when the council had already been sitting for more than a year | The council met to deal with doctrine and reform, not to pay for a war | The Turks were a danger to Hungary and Austria, not to Rome
-e: The Latin Mass and the celibacy of priests both stayed | Trent forbade this and told bishops to live among their people | The split became permanent
+e: The Latin Mass and the celibacy of priests both stayed | Trent forbade this and told bishops to live among their people | The split between the churches became permanent
 
 # the Peace of Augsburg
 d: The choice belonged to the prince. Subjects had to follow or move away | The emperor had tried this by war and failed | Calvinism was left out until 1648
-c: He won a battle in 1547 but could not keep his victory | No pope recognized it, and the pope of the time objected to the peace | Trent condemned Lutheran teaching
+c: He won a battle in 1547 but could not keep his victory | No pope recognized it, and the pope of the time objected to the peace | The council condemned Lutheran teaching, and it went on sitting until 1563
 e: Germany was now divided by law | That came with the Peace of Westphalia, ninety-three years later | Each prince gained that power, and the emperor lost it
 
 # the Edict of Nantes
@@ -117,7 +117,7 @@ e: It has stayed a center of Protestant learning | It spread to France, Scotland
 
 # the Thirty Years' War
 d: The Bohemians were beaten in 1620, but Denmark, Sweden and France came in | The Dutch war with Spain was fought in the Low Countries. This one began in Prague | The French Wars of Religion had ended in 1598
-c: The Habsburg emperors were firm Catholics, and that was what the Bohemians feared | The Ottomans kept their peace with the emperor during the war | No pope recognized Lutheranism
+c: The Habsburg emperors were firm Catholics, and that was what the Bohemians feared | The Ottomans kept their peace with the emperor during the war | The popes never recognized Lutheranism
 e: He tried in 1629 and could not keep it up | France joined the Protestant side in order to weaken the Habsburgs | Some regions lost a third of their people or more
 
 # the European witch hunts
@@ -158,16 +158,16 @@ e: The peace was meant to stop just that, and it largely did | Spain lost Gibral
 # the Dutch Golden Age
 d: The Dutch grew rich by sea and by trade, and merchants held most of the power | The lead passed from Antwerp in the south to Amsterdam in the north | The Dutch lived by foreign trade
 c: Spain was the enemy, and its silver went to Seville | Nobles were few. Merchants and city councils led the state | The country had no such mines. Its wealth came through its ports
-e: Merchants stayed in front | Many faiths lived side by side, though the Calvinist church was favored | Antwerp had declined. Amsterdam was the center
+e: Merchants and city councils kept the lead, and nobles counted for little | Many faiths lived side by side, though the Calvinist church was favored | Antwerp had declined. Amsterdam was the center
 
 # the rise of Prussia
 d: That describes the Austrian Habsburgs | Its army was very large for its size, and its estates lost power | That was the work of Peter the Great, a Romanov
-c: Brandenburg was poor and had little to mine | The two families were rivals | Small lands in the west came by inheritance, and the Rhineland came only in 1815
+c: Brandenburg was poor and had little to mine | The two families stayed apart and became rivals | Small lands in the west came by inheritance, and the Rhineland came only in 1815
 e: Prussia had a small coast and almost no colonies | The rulers left the Junkers in command of their peasants in return for service | Austria stayed a great power and Prussia's chief rival
 
 # the development of mercantilism
 d: Mercantilists wanted more control, not less | The aim was to sell more than one bought | Colonies were prized as sources of goods and as protected markets
-c: That was the argument of its critics | Trade overseas was growing fast, and states fought over it | Smith attacked mercantilism in 1776
+c: That was the argument of its critics | Trade overseas was growing fast, and states fought over it | Smith attacked such regulation in 1776. It was not his idea
 e: States competed for more colonies | Tariffs and rules such as the Navigation Acts grew stricter | Governments cared about them more than ever, since armies were paid in coin
 
 # the Agricultural Revolution
@@ -178,7 +178,7 @@ e: Food supplies rose, and Britain's population grew quickly after 1750 | Common
 # the partitions of Poland
 d: The three powers took the land. They did not guarantee it | Neither had the strength. Poland's three strong neighbors divided it | The nobles tried to save their state with a new constitution in 1791
 c: Poland was weak, and its king was elected by the nobles | Peasants did not take power. The trouble was among nobles and foreign powers | The last king was a Catholic
-e: It disappeared as a state | Napoleon set up a small Duchy of Warsaw, but Poland did not return until 1918 | Russia gained the largest share and played a leading part in Europe
+e: Poland disappeared as a state, and three foreign rulers governed its people | Napoleon set up a small Duchy of Warsaw, but Poland did not return until 1918 | Russia gained the largest share and played a leading part in Europe
 
 # the publication of Copernicus's sun-centered theory
 d: Copernicus kept circles. Kepler found the ellipses about sixty years later | That was the compromise of Tycho Brahe. Copernicus set the Earth itself in motion | That was in 1610, sixty-seven years later
@@ -197,7 +197,7 @@ e: The lesson people drew was that reason could explain it | The church did not 
 
 # the publication of Locke's Two Treatises of Government
 d: That was Hobbes, in Leviathan. Locke said that people may remove a bad ruler | Locke's first treatise attacks this very idea | Locke counted property among a person's natural rights
-c: That happened in 1793, a century later | Locke wrote against that power | That came in 1776 and borrowed from Locke
+c: That happened in 1793, a century later | Locke was an opponent of the Stuarts and wrote against absolute power | That came in 1776 and borrowed from Locke
 e: His book was used against such rulers | Parliament had just won that power and kept it | The idea of natural rights spread and shaped the revolutions of the next century
 
 # the publication of The Spirit of the Laws
@@ -206,12 +206,12 @@ c: He thought that France had come too close to despotism under Louis XIV | The 
 e: The Constitution of the United States divides power, as he advised | The kings went on quarreling with the high courts and gave way on nothing lasting | Many of them took limited government as their goal
 
 # the publication of the Encyclopédie
-d: The work poked fun at church teaching, and the pope condemned it | That was Candide, in 1759 | That dictionary came out in 1694
+d: The work poked fun at church teaching, and the pope condemned it | That was Voltaire's Candide, in 1759 | That dictionary came out in 1694
 c: The crown took away its permission in 1759 | The church was hostile to it | Censors were still at work, and the editors had to be careful
 e: Thousands of sets were sold in France and abroad | Schools were mostly run by the church and did not use it | The church went on opposing them
 
 # the publication of The Social Contract
-d: Rousseau spoke of the whole people, not of owners alone | He argued the reverse in an earlier essay, and it made him famous | That was Leviathan, in 1651
+d: Rousseau spoke of the whole people, not of owners alone | He argued the reverse in an earlier essay, and it made him famous | That was Hobbes's Leviathan, in 1651
 c: He thought such a government had no right to rule | He said that the English were free only on election day | The book came out twenty-seven years before the Revolution
 e: The book denies that anyone rules by right of birth or by God's choice | The idea of the people's rule grew stronger, as 1789 showed | He quarreled with most of them, Voltaire and Diderot among them
 
@@ -226,23 +226,23 @@ c: These rulers had no strong parliaments to face | Most of the reforms came bef
 e: Joseph II tried to ease serfdom, and much of what he did was undone | That change came through revolutions, after 1789 | Frederick and Catherine relied on their nobles and favored them
 
 # the publication of Bacon's Novum Organum
-d: That is the method of Descartes | Bacon complained that people trusted the ancients too much | That was Galileo's work
-c: The Society was founded in 1660, long after Bacon's death. It looked back to him | Newton was not yet born | Bacon was an English Protestant and wrote against relying on Aristotle
+d: That is the method of Descartes | Bacon complained that people trusted the ancients too much | That was Galileo's work. Bacon wrote about method
+c: The Society was founded in 1660, long after Bacon's death. It looked back to him | Newton was born in 1642, twenty-two years later | Bacon was an English Protestant and wrote against relying on Aristotle
 e: They did more experiments, and scientific societies were founded to share them | Aristotle was taught for generations more | Bacon made few experiments of his own, and he did not accept Copernicus
 
 # Voltaire's campaign for toleration
-d: He spent years attacking that very thing | He believed in a God who made the world, and thought that religion kept order | He preferred an enlightened king
+d: He spent years attacking that very thing | He believed in a God who made the world, and thought that religion kept order | Voltaire distrusted the crowd and hoped for a wise and enlightened king
 c: Protestants gained civil status only in 1787, after Voltaire's death | He stayed a critic of all churches, Calvin's included | No pope gave such an order
 e: The courts cleared Calas's name in 1765, and public opinion turned against such cases | He died in his bed in Paris in 1778, a famous man | They went on criticizing it, and Voltaire led the way
 
 # the Seven Years' War
 d: The sides are mixed up. Britain and Prussia were partners | That was the American Revolution, which began twelve years after this war | That was a war of 1701 to 1714, and France fought on the side of the Spanish king
 c: The Revolution began in 1789, a generation later | That dispute caused a war half a century earlier | Those taxes came after the war and because of it
-e: This turns the result round | Prussia kept Silesia and proved its strength | Britain gained Canada and Florida and kept its thirteen colonies
+e: This turns the result round. Britain won in both places | Prussia kept Silesia and proved its strength | Britain gained Canada and Florida and kept its thirteen colonies
 
 # the storming of the Bastille
 d: That was the march of the women in October 1789 | That happened on August 10, 1792 | That was the Tennis Court Oath, taken a few weeks earlier
-c: The royal family's flight was in June 1791 | The king was put to death in 1793 | War was declared in 1792
+c: The royal family's flight was in June 1791 | The king was put to death in 1793 | France declared war in 1792, three years later
 e: The king had to accept the Assembly and wear the colors of Paris | The republic came three years later | Peasants attacked manors, and in August the Assembly gave up the feudal rights
 
 # the Declaration of the Rights of Man and of the Citizen
@@ -257,18 +257,18 @@ e: Napoleon's army tried to do this and failed | It became independent. Louisian
 
 # the Reign of Terror
 d: That was the government after the Terror, from 1795 to 1799 | That was the night of August 4, 1789 | That came ten years later, under another ruler
-c: The king had already been executed, in January 1793 | The war was going on and at first went badly | He took power in 1799
+c: The king had already been executed, in January 1793 | The war was going on and at first went badly | Napoleon took power in 1799, five years after the Terror had ended
 e: That happened in 1814, after Napoleon | He led for about a year and died on the guillotine | It lost its powers after his fall
 
 # the coup of Brumaire
-d: The republic was founded in 1792, when Napoleon was a young officer | That was in December 1804 | That was in 1795, and it made his name
+d: The republic was founded in 1792, when Napoleon was a young officer | He became emperor in December 1804, five years after the coup | That was in 1795, and it made his name
 c: The Directory was weak and disliked. That gave him his chance | The Concordat with the pope came two years after the coup | There were five Directors. Two of them helped to plan the coup
 e: The Bourbons came back in 1814, when he had been defeated | There were assemblies, but they had little power | A short peace came in 1802 and lasted about a year
 
 # the Napoleonic Code
 d: The Code kept the end of privilege that the Revolution had brought | It put wives under the authority of their husbands | That was a separate agreement with the pope, in 1801
 c: The Code was the work of lawyers and rested on civil law | It confirmed that feudal courts were gone | The aim was one law for the whole country
-e: French rule ended serfdom and feudal dues in many of these lands | The Code gave husbands control of it | It replaced them
+e: French rule ended serfdom and feudal dues in many of these lands | The Code gave husbands control of it | One code replaced the many local laws
 
 # the invasion of Russia
 d: He reached Moscow, and the tsar refused to make peace | That was the war in Spain, from 1808 | That was the battle of Trafalgar, in 1805
@@ -276,14 +276,14 @@ c: Russia had not attacked. Napoleon crossed the border first | The tsar did not
 e: Russia opened its ports to Britain again | It broke his power within two years | Britain paid his enemies until he was beaten
 
 # the Congress of Vienna
-d: France kept nearly its old borders and was soon treated as a great power | The powers distrusted constitutions | The empire had ended in 1806 and was replaced by a loose German Confederation
+d: France kept nearly its old borders and was soon treated as a great power | Most of the powers distrusted constitutions and wanted lawful kings back | The empire had ended in 1806 and was replaced by a loose German Confederation
 c: They wanted to contain those ideas | The powers feared nationalists and ignored them | Napoleon had been beaten and did not take part
 e: They were disappointed, and revolts followed in the 1820s and 1830s | France was back among the great powers by 1818 | No war among all the great powers came until 1914
 
 # the rise of Romanticism
-d: That describes Neoclassicism, which Romantics rejected | That is closer to Realism, after 1848 | That was Cubism, about 1907
-c: Romantics rebelled against it | Romantics disliked the needs of industry | Photography was announced in 1839, when Romanticism was already old
-e: They collected folk tales and national legends in their own languages | They put feeling first | The Grimm brothers and others treasured them
+d: That describes Neoclassicism, which Romantics rejected | That is closer to Realism, after 1848 | That was Cubism, which began about 1907
+c: Romantics rebelled against the rule of reason | Romantics disliked the needs of industry | Photography was announced in 1839, when Romanticism was already old
+e: They collected folk tales and national legends in their own languages | Romantic writers put feeling and imagination first | The Grimm brothers and others treasured them
 
 # the Continental System
 d: The ban was aimed at Britain. Napoleon wanted French goods to sell across Europe | Napoleon issued the ban, and it was against Britain | He was trying to shut them out
@@ -293,36 +293,36 @@ e: Britain found other markets, and the blockade hurt Europe too | Smuggling gre
 # the improvement of the steam engine by James Watt
 d: That was Newcomen's engine, in 1712. Watt made it far more efficient | That was the work of Richard Arkwright, in the same year | That was done by Abraham Darby, in 1709
 c: Steam railways came sixty years later | Coal was plentiful. The old engines wasted it | There was no such prize. Watt's partner, Boulton, put up the money
-e: Steam engines burned coal, and more of it was mined | That was true of water power. Steam set factories free | It moved further into factories
+e: Steam engines burned coal, and more of it was mined | That was true of water power. Steam set factories free | Spinning and then weaving moved further into factories
 
 # the opening of the Liverpool and Manchester Railway
 d: Canals had been carrying coal for seventy years | Railways crossed the Alps from the 1850s on | That was in London, in 1863
-c: It was built by businessmen, for trade | Mines around Manchester were busy | British railways were built by private companies
+c: It was built by businessmen, for trade | The mines near Manchester were busy, and the railway used their coal | British railways were built by private companies
 e: Railways took trade away from the canals | Rails, bridges and engines needed more iron and coal than before | The line helped Manchester's cotton to reach the sea
 
 # the Factory Act
 d: The act was about children. Wages were left to the market | That was the Reform Act of 1832 | Unions had been legal, with limits, since 1824
-c: Owners mostly opposed the act | The Charter was written in 1838, five years after the act | The cholera of 1832 led people to think about drains, not about working hours
+c: Owners could find child workers easily, and most of them opposed the act | The Charter was written in 1838, five years after the act | The cholera of 1832 led people to think about drains, not about working hours
 e: It applied to textile mills, and older children could still work | It sent inspectors into the mills for the first time | It had nothing to do with unions
 
 # the repeal of the Corn Laws
-d: It took such tariffs away | Grain was allowed in, not kept from going out | That had been done in steps, in 1813 and 1833
+d: Britain took such tariffs away in 1846 | Grain was allowed in, not kept from going out | That had been done in steps, in 1813 and 1833
 c: Landowners wanted to keep the tariffs | Farm laborers had little voice. The campaign came from the towns | Harvests were poor, and potatoes were rotting in Ireland
 e: The aim was cheaper bread, and landowners lost their protection | Britain kept to free trade until the 1930s | It was a defeat for them
 
 # the publication of The Communist Manifesto
 d: They argued that the two classes are enemies | That was an earlier kind of socialism, which Marx called utopian | Mill was a liberal, and On Liberty came out in 1859
 c: It was printed in February 1848, as the risings were beginning | Wages had been low, and the 1840s were hungry years | A few socialists joined the French government only after the book appeared
-e: The risings of 1848 failed within two years | Liberals defended private property | Unions grew, and many had ties to socialist parties
+e: The risings of 1848 failed within two years | Liberals defended private property, which the Manifesto wanted to abolish | Unions grew, and many had ties to socialist parties
 
 # the Great Exhibition
-d: France held its own exhibitions later. This one was in London, under glass and iron | That museum opened in 1881 | It was a British event, though other countries sent goods
-c: Germany was still far behind in 1851 | Slavery in the empire had been ended in the 1830s | That war began in 1853
-e: British goods sold around the world for decades more | Most came away impressed | Britain was moving toward free trade
+d: France held its own exhibitions later. This one was in London, under glass and iron | The natural history museum in London opened thirty years later, in 1881 | It was a British event, though other countries sent goods
+c: Germany was still far behind in 1851 | Slavery in the empire had been ended in the 1830s | The Crimean War began in 1853, two years later
+e: British goods sold around the world for decades more | Most visitors came away impressed by British machines | Britain was moving toward free trade
 
 # the growth of industrial cities
 d: Steam let factories move into towns, and people followed the work | This was Haussmann's work in Paris in the 1850s and 1860s. It did not happen in Manchester | The fastest growth was in new factory and port towns
-c: No such law existed | People moved by themselves to find work | Farm families were large, and there was too little work for them
+c: No such law existed. Owners built where they liked | People moved by themselves to find work | Farm families were large, and there was too little work for them
 e: City death rates stayed higher for most of the century | In time governments passed health acts and built sewers | Most stayed, and more kept coming
 
 # the rise of the middle class
@@ -347,7 +347,7 @@ e: It was turned down for the third time in that year | Five of the six were law
 
 # the revolutions of 1848
 d: The crowds wanted the reverse: constitutions and national rights | Those struggles were fought in the 1810s and 1820s | There was a Polish rising of that kind in 1830 and another in 1863
-c: Harvests had failed from 1845 on, and food was dear | Conservatives were the ones in power | That came in 1917
+c: Harvests had failed from 1845 on, and food was dear | Conservatives were the ones in power | The Bolsheviks took power in 1917, sixty-nine years later
 e: The assembly at Frankfurt failed to unite Germany, and Italy was united later and by war | Kings and emperors were back in control within two years | Most were defeated, and the Austrian Empire held together
 
 # the Crimean War
@@ -357,12 +357,12 @@ e: Russia lost, and had to give up its Black Sea fleet for a time | Austria and 
 
 # the publication of On the Origin of Species
 d: Darwin thought that change was slow and gradual | That was the belief that he questioned | Mendel worked with garden peas. His paper of 1866 was hardly noticed at the time
-c: He drew on animals, plants and fossils, many of them seen on his voyage to South America | That came in 1953 | Peas were Mendel's subject, and the churches had asked for nothing
+c: He drew on animals, plants and fossils, many of them seen on his voyage to South America | The structure of DNA was found in 1953, almost a century later | Peas were Mendel's subject, and the churches had asked for nothing
 e: Slow change needs a very old Earth, so his theory fitted with it | Many church leaders objected, and geologists kept their long ages | The book did more than any other to end it
 
 # the emancipation of the Russian serfs
 d: Russia had no parliament until 1906 | That reform came in 1906, under Stolypin | They had to pay for their land over forty-nine years
-c: Unrest was growing, but no such rising had come. The tsar wanted to act before one did | Most nobles were against it, since they lost their labor | Russia lost
+c: Unrest was growing, but no such rising had come. The tsar wanted to act before one did | Most nobles were against it, since they lost their labor | Russia lost the Crimean War, and defeat was the reason for reform
 e: They owed payments for land that was often too small to live on | Nobles kept a large share, and often the best of it | Industry grew mainly from the 1890s
 
 # the unification of Italy
@@ -371,28 +371,28 @@ c: The pope refused to lead a war against Catholic Austria in 1848 | Austria rul
 e: He lost his lands and called himself a prisoner in the Vatican | Austria lost Lombardy in 1859 and Venetia in 1866 | It was a single kingdom governed from one capital
 
 # the unification of Germany
-d: That assembly offered a crown in 1849, and the Prussian king refused it | That was in 1815 | Austria was shut out of the new empire
+d: That assembly offered a crown in 1849, and the Prussian king refused it | The Confederation was set up in 1815, and Prussia broke it up in 1866 | Austria was shut out of the new empire
 c: The princes kept their thrones, and the Parliament had failed in 1849 | Prussia drove Austria out of German affairs in 1866 | It was settled by war and by agreement among the princes
-e: Austria was left outside | France lost them to Germany and wanted them back | Germany was now the strongest state on the continent
+e: Austria was left outside the new empire | France lost them to Germany and wanted them back | Germany was now the strongest state on the continent
 
 # the Berlin Conference
-d: They spoke against the slave trade, and meanwhile they set the rules for taking Africa | The Balkans were the subject of another meeting in Berlin, in 1878 | No African ruler was invited
+d: They spoke against the slave trade, and meanwhile they set the rules for taking Africa | The Balkans were the subject of another meeting in Berlin, in 1878 | No African ruler was invited to Berlin
 c: Rulers had signed treaties with Europeans, but the conference was called by Bismarck to manage European rivals | That was found in the 1490s | Britain meant to keep its colonies and gain more
 e: By 1914 only Ethiopia and Liberia were independent | They moved inland faster than before | Lines were drawn on maps in Europe and cut across many peoples
 
 # the Dreyfus Affair
 d: Dreyfus was a French officer accused of spying for Germany | That was General Boulanger, in the 1880s | He was innocent. The real spy was Major Esterhazy, whom the army protected
 c: The quarrel was about one man's guilt and the honor of the army | Germany did not ask for a trial | Many socialists stayed out of the case at first
-e: Both lost influence, and church and state were separated in 1905 | The Republic came out stronger | It was beaten in this case but did not go away
+e: Both lost influence, and church and state were separated in 1905 | The monarchists lost ground, and the Republic came out stronger | It was beaten in this case but did not go away
 
 # the new imperialism
 d: That happened in the early 1800s | That describes the earlier period, before about 1870 | China was forced to open ports and grant rights, but it was not divided into colonies
-c: Industry was growing and wanted markets, and few rulers invited conquest | Those belong to the voyages of the 1400s | Rivalry became sharper after 1871
+c: Industry was growing and wanted markets, and few rulers invited conquest | Those belong to the voyages of the 1400s | Rivalry between the powers became sharper after 1871
 e: Quarrels over Africa made the powers more suspicious, and navies grew | They were ruled as subjects, with few rights | Colonies far away made navies more important
 
 # the Russian Revolution of 1905
-d: That was in 1917. In 1905 he kept his throne | Those were the Decembrists, in 1825 | Serfdom had ended in 1861
-c: Russia lost that war, and defeat was what shook people's faith | There was no Duma yet. It was won by the revolution | That was in October 1917
+d: That was in 1917. In 1905 he kept his throne | Those were the Decembrists, in 1825 | Serfdom had already ended, in 1861
+c: Russia lost that war, and defeat was what shook people's faith | There was no Duma yet. It was won by the revolution | Lenin seized power in October 1917, twelve years later
 e: He kept his throne for another twelve years | Its powers were small, and the tsar sent it home when it displeased him | It moved closer to France and Britain
 
 # the campaign for women's suffrage
@@ -408,32 +408,32 @@ e: Austria sent demands that were meant to be refused, and then declared war | R
 # the Battle of the Somme
 d: That was the battle of Verdun, earlier in the same year | The line moved only a few miles, and the war went on for two more years | That was Tannenberg, in August 1914
 c: That was an aim at Ypres in 1917 | It was still strong, as the attackers found | The Americans came in only in 1917
-e: It held nearly all its ground until 1918 | The trenches stayed until 1918 | They tried again in 1917, with much the same result
+e: It held nearly all its ground until 1918 | Both sides stayed in their trenches until 1918 | They tried again in 1917, with much the same result
 
 # the Bolshevik Revolution
 d: That was the February Revolution, eight months earlier | Lenin was alive and led it. Stalin rose later | That was in Germany in November 1918, and it did not last
-c: Russia was losing, and soldiers were leaving the front | The tsar had led Russia into the war and was already gone | Those decisions made it hated
+c: Russia was losing, and soldiers were leaving the front | The tsar had led Russia into the war and was already gone | Those decisions made the government hated and helped the Bolsheviks
 e: Russia made peace at Brest-Litovsk in March 1918 | The Bolsheviks closed the elected assembly in January 1918 | The Whites lost the civil war, and the tsar had been shot
 
 # the Treaty of Versailles
-d: Germany stayed a single state | Germany lost land, had to pay and was kept out of the League at first | It lost its colonies and most of its fleet
+d: Germany lost land but stayed a single state | Germany lost land, had to pay and was kept out of the League at first | It lost its colonies and most of its fleet
 c: He wanted a milder peace, but his partners wanted Germany to pay | Fighting ended by an armistice, before the Allies had entered Germany | Germany was not asked and called the terms a dictate
 e: Most Germans of every party hated it | The limits on arms were soon broken, and the last foreign troops left in 1930 | France felt unsafe and kept a large army
 
 # the founding of the League of Nations
 d: It was open to many countries, and it had no troops | Having no army was its great weakness | A court for the Kaiser was planned but never met
 c: That was Moscow's aim, and the League was meant to calm the world | It was France that feared Germany | The Senate refused to join even this League
-e: The United States never joined | It had no army and could only protest | Germany joined in 1926 and the Soviet Union in 1934
+e: The Senate voted against it, and the United States never joined | It had no army and could only protest | Germany joined in 1926 and the Soviet Union in 1934
 
 # the March on Rome
 d: They held only a few dozen seats. The king gave in to a threat | That was in 1920, and it frightened owners into backing the Fascists | That was the Beer Hall Putsch of 1923
-c: Italians spoke of a "mutilated victory," and governments fell one after another | They won 35 of more than 500 seats | He turned to Mussolini
-e: Mussolini crushed the socialists | The king stayed on the throne until 1946 | Within a few years other parties were banned
+c: Italians spoke of a "mutilated victory," and governments fell one after another | They won 35 of more than 500 seats | The king turned to Mussolini and not to the socialists
+e: Mussolini crushed the socialists and banned their party | The king stayed on the throne until 1946 | Within a few years other parties were banned
 
 # the German hyperinflation
-d: It fell until a loaf cost billions of marks | It printed more and more | Local money was planned there, but the mark was replaced by a new German currency
+d: It fell until a loaf cost billions of marks | The government printed more and more money | Local money was planned there, but the mark was replaced by a new German currency
 c: That was in 1929, six years later | Germany had fallen behind, and France sent in troops for that reason | The strike in the Ruhr was called by the government, and the Nazis were a small party
-e: Savings became worthless | Payments began again in 1924, after a new plan | Hitler tried in November 1923 and failed. He took office ten years later
+e: Savings became worthless, and many blamed the Republic | Payments began again in 1924, after a new plan | Hitler tried in November 1923 and failed. He took office ten years later
 
 # the Great Depression
 d: It crossed the ocean quickly, because Europe had borrowed American money | It was the opposite of a boom | Some banks were taken over, but this was a response and not the event itself
@@ -443,7 +443,7 @@ e: They lost votes to the extremes | Tariffs went up, and trade fell by more tha
 # the collectivization of Soviet agriculture
 d: Some leaving was allowed for a few weeks in 1930. Then the pressure began again | That is closer to what the Bolsheviks allowed in 1917 | That was the Virgin Lands plan, in the 1950s
 c: Many peasants killed their animals to keep them from the state | Lenin's policy had let peasants farm and sell for themselves | Grain supplies had fallen short in 1927 and 1928
-e: Output fell, and millions starved | The aim was to buy machines and build industry at home | Private plots were tiny. Collective farms were the rule
+e: Farm output fell, and millions of people starved | The aim was to buy machines and build industry at home | Private plots were tiny. Collective farms were the rule
 
 # the New Economic Policy
 d: That was War Communism, the policy that it replaced | The state kept the largest firms, the banks and foreign trade | Those were the Five-Year Plans, from 1928
@@ -451,7 +451,7 @@ c: The cities had emptied for lack of food | Foreign firms had lost their proper
 e: The famine of 1921 and 1922 passed, and farming recovered | Small trade was made legal again in that year | The party gave ground on trade and tightened its hold on politics
 
 # the Great Purge
-d: Most of the victims were Soviet citizens, and many were loyal communists | That was in July 1918 | Most of the Old Bolsheviks were shot or sent to camps
+d: Most of the victims were Soviet citizens, and many were loyal communists | The tsar and his family were shot in July 1918, long before | Most of the Old Bolsheviks were shot or sent to camps
 c: There was no such coup. The army's leaders were accused of planning one | Trotsky had been expelled in 1929 and was murdered in Mexico in 1940 | The West had no part in it, and the purge made it doubt Soviet strength
 e: That lack of commanders helps to explain the defeats of 1941 | After the purge he had no rivals left | Its head was replaced, but the police and the camps remained
 
@@ -462,13 +462,13 @@ e: Other parties were banned within six months | The party became the only one a
 
 # the Nuremberg Laws
 d: The star was ordered in 1941, and the ghettos were set up in occupied Poland | Deportations to the camps began six years later | That was Kristallnacht, in November 1938
-c: The war began in 1939 | The laws came from the Nazi leadership | That was in November 1938, and it was used as the excuse for Kristallnacht
-e: They lost that status | The laws opened the way to worse | They had been shut out of the civil service in 1933
+c: The war began in 1939, four years after the laws | The laws came from the Nazi leadership | That was in November 1938, and it was used as the excuse for Kristallnacht
+e: The laws took citizenship away from them | The laws opened the way to worse | They had been shut out of the civil service in 1933
 
 # the Spanish Civil War
-d: The rebels won in 1939 | France did not invade. The enemy was Spain's own government | The Soviet Union sent help to the Republic, but Franco won
+d: The rebels won in 1939, and the Republic fell | France did not invade. The enemy was Spain's own government | The Soviet Union sent help to the Republic, but Franco won
 c: The king had left in 1931, when Spain became a republic | France stayed out of the war | They refused to sell it arms, and that helped Franco
-e: Franco stayed out, though he sent volunteers to fight in Russia | That came only after Franco died in 1975 | Franco was a strong anti-communist
+e: Franco stayed out, though he sent volunteers to fight in Russia | That came only after Franco died in 1975 | Franco was a strong enemy of communism and ruled until 1975
 
 # the Munich Agreement
 d: They gave way on just that point | Austria had been taken in March 1938, without any agreement | Colonies were not part of it
@@ -478,20 +478,20 @@ e: He marched into Prague in March 1939 | They declared war a year later, over P
 # the Nazi-Soviet Pact
 d: They promised only not to fight each other. Stalin did not declare war on the West | That was the Anti-Comintern Pact of 1936 and 1937 | That was in 1934, and Hitler broke it
 c: The two had been open enemies. This was a bargain, not a friendship | The three had talked that summer and could not agree | It was the East that he offered to share
-e: That came in June 1941 | They kept it and declared war on Germany | It stayed out and took its share of Poland and the Baltic
+e: Germany attacked in June 1941, almost two years later | They kept it and declared war on Germany | It stayed out and took its share of Poland and the Baltic
 
 # the Wannsee Conference
-d: That was agreed by the Allies in the last years of the war | Such plans had been dropped by then. The minutes speak of murder | The camps grew
+d: That was agreed by the Allies in the last years of the war | Such plans had been dropped by then. The minutes speak of murder | The camps grew, and new ones were built for killing
 c: The camps were found in 1944 and 1945 | Italy and Hungary held back at this time, and Germany pressed them | That came a year later, in the winter of 1943
 e: 1942 was the worst year of the killing | They had been forbidden to leave since October 1941 | The Red Cross was kept from seeing them
 
 # the Battle of Stalingrad
-d: It began that way, but it was the German army that was trapped | That was in December 1941 | That was El Alamein, in the autumn of 1942
-c: Stalin was fighting to survive | Leningrad lies far to the north and was already under siege | That came in June 1944
+d: It began that way, but it was the German army that was trapped | The Germans were pushed back from Moscow a year earlier, in December 1941 | That was El Alamein, in the autumn of 1942
+c: In 1942 the Soviet Union was fighting to survive, not planning to invade | Leningrad lies far to the north and was already under siege | The landing in France came in June 1944
 e: It had to retreat from the Caucasus | The Soviet Union went on to Berlin | After this battle it was mostly pushed back
 
 # the D-Day landings
-d: That was in 1943 | Norway stayed occupied until the end of the war | That was the Battle of the Bulge, in December 1944
+d: The Allies invaded Italy in 1943. D-Day was in 1944 | Norway stayed occupied until the end of the war | That was the Battle of the Bulge, in December 1944
 c: Stalin had been asking for it since 1941 | The landings came first, and the defenders fought hard | German forces in Italy fought on until May 1945
 e: Hitler refused any peace, and the Allies would not make a separate one | It began a huge attack two weeks later | They held the beaches and reached Paris in August
 
@@ -503,61 +503,61 @@ e: Stalin promised them and did not keep his word | It was divided into four zon
 # the fall of France
 d: That was the hope behind the line. The Germans went around it | That was the Battle of Britain, a few months later | Italy joined in late and gained a few miles
 c: It was the Germans who came through the Ardennes | A British army was there. It escaped from Dunkirk | France had as many tanks, and some were better. It used them badly
-e: Marshal Pétain's government asked for peace and stayed in France, at Vichy | The south was left unoccupied until 1942 | Churchill refused to make peace
+e: Marshal Pétain's government asked for peace and stayed in France, at Vichy | The south was left unoccupied until 1942 | Churchill refused to make peace, and Britain fought on
 
 # the Marshall Plan
 d: Troops came under NATO. This was money and goods | That was the Dawes Plan, in the 1920s | Moscow offered little and took goods out of these countries
-c: Western Europe feared Soviet power | Moscow turned the aid down and told its allies to do the same | It was not rearmed until 1955
-e: Its trade with the United States grew | They lost ground and were kept out of government | Moscow made them refuse
+c: Governments in the West feared Soviet power and looked to Washington | Moscow turned the aid down and told its allies to do the same | It was not rearmed until 1955
+e: Its trade with the United States grew | They lost ground and were kept out of government | Moscow made its allies refuse the aid
 
 # the founding of NATO
 d: That was the Warsaw Pact, in 1955 | That was the Coal and Steel Community, in 1951 | That was the United Nations, in 1945
-c: That was in 1953. Its first atomic test came some months after the treaty | That war began in 1950 and made the alliance stronger | It joined in 1955
+c: That was in 1953. Its first atomic test came some months after the treaty | That war began in 1950 and made the alliance stronger | West Germany got an army and joined NATO only in 1955
 e: They stayed for the rest of the Cold War | Soviet troops remained until the 1990s | They kept them and placed them under a joint command
 
 # the Hungarian uprising
-d: Moscow sent tanks when Hungary said that it would leave | There was no such election until 1990 | That was in 1953
-c: Stalin made no such promise and had died in 1953 | Radio broadcasts raised hopes, but NATO had promised nothing | That was in 1989
-e: It joined in 1999 | They came in 1989 and 1990 | The West protested and took in refugees
+d: Moscow sent tanks when Hungary said that it would leave | There was no such election until 1990 | The workers of East Germany rose in 1953, three years earlier
+c: Stalin made no such promise and had died in 1953 | Radio broadcasts raised hopes, but NATO had promised nothing | Hungary opened that border in 1989
+e: Hungary stayed in the bloc until 1989 and joined NATO in 1999 | They came in 1989 and 1990 | The West protested and took in refugees
 
 # the Treaty of Rome
 d: A European army was voted down by France in 1954 | The states kept their own parliaments and governments | That was the treaty of 1951. This one covered trade in general
-c: Moscow was against it | Britain stayed out until 1973 | The wish was to tie it in
-e: They were removed step by step | It was a founding member | Britain did not join at first
+c: Moscow was against the plan and made no such offer | Britain did not lead. It stayed out until 1973 | The wish was to tie it in
+e: They were removed step by step | West Germany was one of the six founding members | Britain did not join at first
 
 # the building of the Berlin Wall
 d: That was the blockade of 1948 and 1949 | It was the East that wanted to stop people from leaving | Western troops stayed in their sectors
-c: There was no such plan | The movement was all the other way | Soviet troops stayed and backed the decision
-e: They lost it for twenty-eight years | It remained a western island | It became harder to cross than before
+c: The West had no plan to invade, whatever the East German press said | The movement was all the other way | Soviet troops stayed and backed the decision
+e: They lost it for twenty-eight years | West Berlin remained a western island inside East Germany | It became harder to cross than before
 
 # the Prague Spring
 d: Dubček promised to stay in the pact. He wanted reform inside communism | That was the Velvet Revolution of 1989 | People protested, but the troops stayed for more than twenty years
-c: It sent half a million soldiers in | The economy was doing badly, and that was one reason for reform | NATO made no offer
-e: That came after 1989 | It put an end to the reforms | It lasted until 1991
+c: It sent half a million soldiers in | The economy was doing badly, and that was one reason for reform | NATO made no offer, and the reformers did not ask for one
+e: Other parties were allowed only after 1989 | It put an end to the reforms | The Warsaw Pact carried out the invasion and lasted until 1991
 
 # the rise of Solidarity
-d: It began among workers in the shipyard at Gdańsk | The country was Poland | The church supported it but did not run it
-c: Prices were going up | Moscow was alarmed by it | Those came in 1989, and Solidarity won them
-e: About ten million Poles joined the union instead | Moscow pressed Poland to act, and Polish generals declared martial law in 1981 | It stayed until 1991
+d: It began among workers in the shipyard at Gdańsk | The union was Polish. East Germany had no free unions | The church supported it but did not run it
+c: The government had raised the price of meat | Moscow was alarmed by a union that the party did not control | Those came in 1989, and Solidarity won them
+e: About ten million Poles joined the union instead | Moscow pressed Poland to act, and Polish generals declared martial law in 1981 | Poland stayed in the pact until 1991
 
 # the fall of the Berlin Wall
-d: The wall was the East's | East Germany opened it, and Soviet troops stayed in their barracks | The wall was open for good
+d: The wall belonged to East Germany, which had built it to keep people in | East Germany opened it, and Soviet troops stayed in their barracks | The wall was open for good
 c: NATO did nothing of the kind | Soviet troops never held West Berlin | There was none. A confused announcement on television sent people to the gates
-e: Gorbachev let events run | It joined West Germany in October 1990 | It was dissolved in 1991
+e: Gorbachev let events run and sent no troops | It joined West Germany in October 1990 | The Warsaw Pact lost its members and was dissolved in 1991
 
 # the Maastricht Treaty
-d: That was in 1951 | They joined from 2004 on, after long talks | Defense was left mainly to the states and to NATO
+d: The coal and steel treaty was signed by six states in 1951 | They joined from 2004 on, after long talks | Defense was left mainly to the states and to NATO
 c: The Cold War had just ended | The aim was to hold Germany close | Britain won the right to stay out of the currency
-e: Most of them removed such controls | It grew to twenty-seven | Twelve countries began to use euro notes in 2002
+e: Most of them removed such controls | New members kept joining, and by 2007 there were twenty-seven | Twelve countries began to use euro notes in 2002
 
 # the independence of Algeria
-d: In 1945 French forces shot thousands of protesters there | That was in 1947 | France won battles but could not end the war
-c: The settlers wanted Algeria to stay French | Washington disliked the war but made no such threat | No Soviet army came
-e: Nearly all of them left | It fell in 1958 over this war, and de Gaulle founded the Fifth | It has stayed independent
+d: In 1945 French forces shot thousands of protesters there | Britain left India in 1947 | France won battles but could not end the war
+c: The settlers wanted Algeria to stay French | Washington disliked the war but made no such threat | No Soviet army came to North Africa
+e: Nearly all of the settlers left | It fell in 1958 over this war, and de Gaulle founded the Fifth | Algeria has stayed independent
 
 # the dissolution of the Soviet Union
-d: It fell apart from within | The Baltic states broke away first, and control was slipping | The pact had already been dissolved
-c: No army invaded | The economy was shrinking | His reforms had loosened control. The plotters of the coup were the ones who wanted to turn back
+d: Nobody conquered it. It fell apart from within | The Baltic states broke away first, and control was slipping | The pact had already been dissolved
+c: No foreign army invaded | The economy was shrinking, and shops were empty | His reforms had loosened control. The plotters of the coup were the ones who wanted to turn back
 e: Russia and the United States cut their weapons | It was banned or lost power in most of them | A loose commonwealth was formed, but the states stayed separate
 """
 

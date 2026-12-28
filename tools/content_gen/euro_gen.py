@@ -445,7 +445,7 @@ SOURCES = dict([
          "Louis XIV is supposed to have said that he was the state, and historians once took him at his word. The "
          "record of his government suggests something more modest. France had no single law code, no uniform "
          "taxes and no police worth the name. Royal orders were carried out by officials who had bought their "
-         "posts and could not be dismissed, and in the provinces the king's intendants got results chiefly by "
+         "posts and could hand them on like property, and in the provinces the king's intendants got results chiefly by "
          "bargaining with the nobles and town councils whose cooperation they needed. Versailles was not a cage "
          "for the aristocracy so much as a marketplace where pensions, commands and church livings were traded "
          "for loyalty. Louis ruled with his elites far more than he ruled over them.",
@@ -455,12 +455,12 @@ SOURCES = dict([
            ("It was run by an elected assembly of nobles and townsmen", "No elected assembly is mentioned."),
            ("It collapsed because the nobles refused to attend court", "The passage has nobles seeking favors at court.")],
           "The final sentence states the thesis: Louis ruled with his elites."),
-         ("The author's description of offices that were bought and could not be taken away refers to the practice known as",
+         ("The author's description of posts that were bought and handed on like property refers to the practice known as",
           "venality of office",
           [("mercantilism", "That is a policy about trade and bullion."),
            ("enlightened absolutism", "That names reforming monarchs of the next century."),
            ("the intendant system", "Intendants were appointed and could be recalled by the crown.")],
-          "The sale of offices, or venality, created officials the king could not easily remove."),
+          "The sale of offices, or venality, raised money for the crown and made a public post a kind of private property."),
          ("Which fact would most weaken the author's argument?",
           "Provincial nobles who opposed royal tax edicts were routinely overruled and ignored",
           [("Nobles at Versailles competed for the honor of handing the king his shirt as he dressed", "That fits a court where favor was traded for loyalty."),
@@ -586,7 +586,7 @@ SOURCES = dict([
           [("It was so severe that Germany was left permanently unable to recover or to threaten its neighbors", "The author calls Germany the strongest economy on the continent."),
            ("It was fair, and Germans accepted it without complaint", "The author says Germany was left humiliated."),
            ("It failed because Germany paid every mark of reparations", "The passage says only a fraction was paid.")],
-          "The author rejects the 'too harsh' view and names the combination of humiliation and strength."),
+          "The author denies that the treaty was simply too harsh and names the combination of humiliation and strength."),
          ("The treaty the author compares with Versailles in the second sentence is",
           "the Treaty of Brest-Litovsk",
           [("the Treaty of Saint-Germain-en-Laye", "That was the Allies' 1919 peace with Austria, not a German treaty."),
@@ -647,7 +647,7 @@ SOURCES = dict([
            ("the Warsaw Pact", "That was the Soviet bloc's military alliance."),
            ("Comecon", "That was the Soviet bloc's economic organization.")],
           "The Schuman Plan of 1950 led to the Coal and Steel Community of six states."),
-         ("Which later development best illustrates the 'limit' mentioned in the final sentence?",
+         ("Which later development best illustrates the \"limit\" mentioned in the final sentence?",
           "Voters in several member states rejected treaties that deepened the union",
           [("Spain, Portugal and Greece all applied to join the Community after their dictatorships fell", "New members joining shows its attraction."),
            ("Members removed passport checks at shared borders", "That is an example of deeper integration."),
