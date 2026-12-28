@@ -502,13 +502,16 @@ TEACHING = {
             },
             {
                 "title": "When one clause is dependent",
-                "body": ("If the sentence opens with a dependent clause, attach it to the "
-                         "main clause with a comma: 'Although attendance doubled, the venue "
-                         "stayed calm.' A period there leaves a fragment, and a semicolon "
-                         "wrongly treats the dependent clause as independent."),
+                "body": ("If the sentence opens with a dependent clause, attach it to the main "
+                         "clause with a comma: 'Although attendance doubled, the venue stayed "
+                         "calm.' A period there leaves a fragment, and a semicolon wrongly treats "
+                         "the dependent clause as independent."),
                 "key_points": ["Dependent + main clause = join with a comma.",
                                "A period after a dependent clause = fragment.",
                                "Don't semicolon a dependent clause."],
+                "worked_example": ("'The bakery sells out by noon' + 'regular customers arrive "
+                                   "early': period or semicolon. Put 'Because' in front of the "
+                                   "first clause, and a comma joins them."),
             },
             {
                 "title": "Where 'however' belongs",
@@ -532,16 +535,8 @@ TEACHING = {
                          "comes first ('the bees had')."),
                 "key_points": ["Helping verb before the subject = question mark.",
                                "'She asked where …' = a statement, so a period."],
-            },
-            {
-                "title": "Try the moves",
-                "body": ("Two independent clauses: 'The bakery sells out by noon' + "
-                         "'regular customers arrive early.' A semicolon joins them; a comma "
-                         "alone would splice. But 'Because the bakery sells out by noon, "
-                         "regular customers arrive early' needs a comma — the 'because' "
-                         "part can't stand alone."),
-                "worked_example": ("Two independent -> period/semicolon. Starts with "
-                                   "'Because…' -> comma (not a period or semicolon)."),
+                "worked_example": ("'Nina asked whether the bus had left' reports a question, so "
+                                   "it ends in a period."),
             },
         ],
     },
@@ -620,6 +615,9 @@ TEACHING = {
                 "key_points": ["A smooth-sounding word can still be the wrong relationship.",
                                "Watch close pairs: addition vs. emphasis, cause vs. sequence.",
                                "Plug your choice back in and check the logic."],
+                "worked_example": ("'The new policy promised faster service. ____, wait times grew "
+                                   "longer.' The second idea goes against the first: 'However,' "
+                                   "not 'Therefore' or 'For example.'"),
             },
             {
                 "title": "Although, despite, however",
@@ -632,16 +630,8 @@ TEACHING = {
                 "key_points": ["although + subject and verb",
                                "despite + noun phrase",
                                "; however, + full clause"],
-            },
-            {
-                "title": "Try the moves",
-                "body": ("'The new policy promised faster service. ____, wait times "
-                         "actually grew longer.' Idea 2 contradicts idea 1, so the link is "
-                         "contrast: 'However.' 'Therefore' (result) and 'For example' "
-                         "(illustration) signal the wrong relationship even though the "
-                         "sentence still reads smoothly."),
-                "worked_example": ("Promise vs. opposite outcome = contrast -> 'However', "
-                                   "not 'Therefore' (result) or 'For example'."),
+                "worked_example": ("'____ the heavy rain, the match went on.' Only a noun phrase "
+                                   "follows, and the match is a surprise: 'Despite.'"),
             },
         ],
     },
