@@ -67,6 +67,17 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
     """
     tags = list(tags)
 
+    row_of = {f: {r[f]: r for r in rows} for f in (0, 1, 2, 3)}
+
+    def means(term):
+        """The note on a wrong term: what it does mean."""
+        return f"{cap(term)}: {row_of[0][term][1]}."
+
+    def shows(scene):
+        """The note on another concept's situation: what it shows."""
+        r = row_of[2].get(scene) or row_of[3][scene]
+        return f"That situation shows {r[0]}: {r[1]}."
+
     def others(rng, row, field, mode):
         """Up to four other rows' ``field``. mode: far, mixed or close."""
         ok = [r for r in rows if r is not row and frozenset((r[0], row[0])) not in overlap]
@@ -93,7 +104,7 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
         borrowed = others(rng, row, 1, mode)
         authored = list((wrong or {}).get(row[0], ()))
         if not authored:
-            return [(cap(w), "That describes a different concept.") for w in borrowed]
+            return [(cap(w), f"That defines {row_of[1][w][0]}.") for w in borrowed]
         if len(authored) >= 3:
             # three written for this term: nothing is taken from another term
             out = [(cap(a), "That changes a key part of the definition.") for a in authored[:3]]
@@ -105,14 +116,14 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
             fit = [c for c in close if len(c) > len(row[1])]
         related = (fit or close or borrowed)[0]
         out = [(cap(a), "That changes a key part of the definition.") for a in authored]
-        out.append((cap(related), "That defines a different concept."))
+        out.append((cap(related), f"That defines {row_of[1][related][0]}."))
         rng.shuffle(out)
         return out
 
     def define(rng, d):
         r = rng.choice(rows)
         return text(rng, f"{cap(r[1])}. Which term does this describe?", cap(r[0]),
-                    [(cap(w), "That term has a different meaning.") for w in others(rng, r, 0, "far")],
+                    [(cap(w), means(w)) for w in others(rng, r, 0, "far")],
                     sub="definitions", tags=tags + ["definition"], why=f"{cap(r[0])}: {r[1]}.")
 
     def meaning(rng, d):
@@ -124,7 +135,7 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
         r = rng.choice(rows)
         scene, mode = (r[2], "far") if d == "easy" else (r[3], "mixed")
         return text(rng, f"{scene} Which of the following does this best illustrate?", cap(r[0]),
-                    [(cap(w), "The situation does not show that.") for w in others(rng, r, 0, mode)],
+                    [(cap(w), means(w)) for w in others(rng, r, 0, mode)],
                     sub="applications", tags=tags + ["application"],
                     why=f"The situation shows {r[0]}: {r[1]}.")
 
@@ -135,7 +146,7 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
         if written:
             # three situations written to resemble this term and miss it
             return text(rng, f"Which of the following best illustrates “{r[0]}”?", r[f],
-                        [(w, f"That situation is close, but it lacks what defines {r[0]}.") for w in written],
+                        [(w, f"That situation is close, but it is not {r[0]}: {r[1]}.") for w in written],
                         sub="applications", tags=tags + ["example"], why=f"{cap(r[0])}: {r[1]}.")
         wrong = others(rng, r, 5 - f, mode)[:2] + others(rng, r, f, mode)
         seen, picks = {r[f]}, []
@@ -144,7 +155,7 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
                 seen.add(w)
                 picks.append(w)
         return text(rng, f"Which of the following best illustrates “{r[0]}”?", r[f],
-                    [(w, "That situation shows a different concept.") for w in picks[:4]],
+                    [(w, shows(w)) for w in picks[:4]],
                     sub="applications", tags=tags + ["example"], why=f"{cap(r[0])}: {r[1]}.")
 
     def principle(rng, d):
