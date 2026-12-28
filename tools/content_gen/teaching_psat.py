@@ -19,9 +19,9 @@ CARDS = {
                            "Estimate for the population = sample proportion × population.",
                            "Plausible values = estimate ± margin of error."],
             "screens": [
-                _screen("Center: mean, median, mode",
+                _screen("Center: mean and median",
                         "The mean is the sum divided by the count. The median is the middle value of the sorted list; with an even "
-                        "count, average the two in the middle. The mode is the value that comes up most often.",
+                        "count, average the two in the middle.",
                         ["Mean = sum ÷ count.", "Sort before you look for the median."],
                         "4, 6, 8, 10, 12: the mean is 40 ÷ 5 = 8 and the median is 8."),
                 _screen("Spread",
