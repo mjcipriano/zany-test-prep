@@ -1114,3 +1114,10 @@ COURSE = {"apstats": [
     ("stat_probability", two_way_graph, 5), ("stat_probability", simulate, 4), ("stat_probability", sample_space, {"easy": 4, "medium": 4}), ("stat_probability", exclusive, 4),
     ("stat_random_variables", cumulative, 3), ("stat_random_variables", build_distribution, 3), ("stat_normal", normal_extremes, {"medium": 4, "hard": 4}), ("stat_sampling_dist", randomization, 4),
 ]}
+
+# the label of a family's questions, for skills.yaml (scaffold_exams.py)
+for _sub, _fns in {"data_and_variables": [variable_kinds], "categorical_data": [category_table, bar_pie], "quantitative_graphs": [stemplot, hist_build], "shape": [describe_dots, box_shape], "variability": [two_outlier_rules],
+                   "comparing_groups": [compare_stems], "bias": [bias_way, bias_fix], "study_design": [design_parts], "two_categorical": [two_way_graph], "simulation": [simulate], "probability_rules": [sample_space, exclusive],
+                   "probability_distributions": [cumulative, build_distribution], "normal_inverse": [normal_extremes], "sampling_distributions": [randomization]}.items():
+    for _fn in _fns:
+        _fn.sub = _sub
