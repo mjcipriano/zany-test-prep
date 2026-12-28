@@ -677,7 +677,7 @@ def tm_growth(rng, d):
                      [(say(tot[k]) if tot[k] else "It did not change", "That is the change in total real GDP. The population changed as well."),
                       (say(popg[k]), "That is the growth of the population."), (say(tot[k] + popg[k]), "More people means less output for each one. Do not add the growth of the population."),
                       (say(-g), f"Real GDP per person went from {dollars(a)} to {dollars(b)}."), (say(g / 10), "That is the change for one year on average. The question asks about all ten.")],
-                     f"Real GDP per person went from {gdp1[k]:,} ÷ {pop1[k]} = {dollars(a)} to {gdp2[k]:,} ÷ {pop2[k]} = {dollars(b)}: {'up' if g > 0 else 'down'} {abs(g)}%.", stim, rank=False)
+                     f"Year 1: ${gdp1[k]:,} billion ÷ {pop1[k]} million people = {dollars(a)} a person. Year 11: ${gdp2[k]:,} billion ÷ {pop2[k]} million people = {dollars(b)}. That is {'up' if g > 0 else 'down'} {abs(g)}%.", stim, rank=False)
     stim = table("Real GDP ($ billions) and population (millions)", ["Country", "Year 1", "Year 11"],
                  [[f"{names[0]}: GDP", f"{gdp1[0]:,}", f"{gdp2[0]:,}"], [f"{names[0]}: people", pop1[0], pop2[0]], [f"{names[1]}: GDP", f"{gdp1[1]:,}", f"{gdp2[1]:,}"], [f"{names[1]}: people", pop1[1], pop2[1]]])
     if abs(perg[0] - perg[1]) < 2 or tot[0] == tot[1] or (perg[0] > perg[1]) == (tot[0] > tot[1]):
