@@ -16,7 +16,7 @@ NOTES.update(history("""
 # the founding of the Delhi Sultanate
 d: The rulers were Muslims of Turkic origin. Hindu princes were the ones they defeated | Shah Ismail founded a Shia state in Persia in 1501, almost three centuries later | The Mongols raided northern India several times, but the sultans of Delhi kept them out
 c: The Mongols never held the plain of the Ganges, so no collapse of their rule could open it | The sultanate came from conquest by armies from outside, not from a peasant revolt | Arab traders had settled on the southern coast long before. They founded no state in the north
-e: Most people in South Asia stayed Hindu under the sultans | The sultans came from the northwest and kept their ties with it. Horses, soldiers and scholars went on arriving | The sultans welcomed scholars and soldiers from Central Asia and Persia
+e: Most people in South Asia stayed Hindu under the sultans | The sultans came from the northwest and kept their ties with it. Nobles, soldiers and scholars went on arriving | The sultans welcomed scholars and soldiers from Central Asia and Persia
 
 # the rise of the Mali Empire
 d: This fits a Swahili city such as Kilwa, on the other side of Africa | European ships reached this coast in the 1400s, two centuries after Mali's rise | Mali lay south of the Sahara. Its wealth was gold and salt, not grain
@@ -92,7 +92,7 @@ c: Most of his route lay in Muslim lands, where he was welcome as a scholar | Bo
 e: Morocco attacked the Niger region in 1591, for its gold and not because of a book | He found the same law, prayers and schools from Africa to Asia | Europeans found the sea route in 1498, and his book was unknown to them
 
 # the spread of the Black Death
-d: That is what followed the voyages of Columbus. This was plague, in the 1300s | It went far inland and reached even Scandinavia and Russia | Northern Europe had a great famine from 1315, but it killed far fewer, and this was a disease
+d: That is what followed the voyages of Columbus. This was plague, in the 1300s | It went far inland and reached even Scandinavia and Russia | Northern Europe had a great famine from 1315, but it killed fewer people, and this was a disease
 c: Trade was busy. That is how the disease could travel so far | Europeans crossed to the Americas after 1492 | Factory towns belong to the 1800s
 e: So many people had died that workers were scarce, not plentiful | It took more than a century for the population to recover | Trade across Asia shrank as the Mongol states broke up
 
@@ -126,7 +126,7 @@ e: The last emperor died in the fighting, and the empire ended | They went on to
 
 # the rise of the Songhai Empire
 d: Mansa Musa ruled Mali, the state that Songhai later replaced | That was the Moroccan attack of 1591, which ended Songhai's power | Sunni Ali ruled on the Niger in West Africa, far from Kilwa
-c: The Portuguese stayed on the coast and had no soldiers on the Niger | Morocco invaded in 1591, and that brought Songhai down | Songhai grew rich from the gold trade, which was still strong
+c: The Portuguese traded on the coast, far from Songhai's cities on the Niger | Morocco invaded in 1591, and that brought Songhai down | Songhai grew rich from the gold trade, which was still strong
 e: Askia Muhammad supported Islam and the scholars of Timbuktu | It never crossed the Sahara with an army. Morocco later attacked it | Mali lost both cities and shrank
 
 # the founding of the Safavid Empire
@@ -194,7 +194,7 @@ e: Mughal emperors went on building mosques, forts and gardens | The style joine
 
 # the personal rule of Louis XIV
 d: That was William III in England after 1688 | That was Louis XVI, in 1789 and 1791 | That was Peter the Great
-c: The Estates-General did not meet at all between 1614 and 1789 | The example of England, where a king had been beheaded, made Louis more determined to rule alone | The parlements were royal law courts, and the pope had no power over them
+c: The Estates-General did not meet at all between 1614 and 1789 | In England a king had been beheaded in 1649. Louis wanted no such parliament | The parlements were royal law courts, and the pope had no power over them
 e: Nobles had to live at court and seek the king's favor | That came with the Revolution, more than a century later | Officials sent by the king took over more of the work in the provinces
 
 # the westernizing reforms of Peter the Great
