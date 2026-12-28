@@ -1114,7 +1114,7 @@ append :: the adding of a value at the beginning of an ordered collection | the 
 insert :: the replacing of the value at a chosen position in an ordered collection with a new one, leaving the length unchanged | the swapping of two values in an ordered collection
 procedure :: a single instruction that stores a value under a name | a value that a block of code hands back to the line that asked for it
 parameter :: a value that the calling code supplies to a procedure at the moment the procedure is called | the result that a procedure sends back
-argument :: a name in a procedure's definition that stands for a value to be supplied later | a disagreement between two parts of a program
+argument :: a name in a procedure's definition that stands for a value to be supplied later | the value that a procedure hands back to the code that called it
 return value :: a value passed into a procedure when it is called | the line of code to which a program goes back after a loop
 procedural abstraction :: the rewriting of a procedure's instructions in full at every place in a program where they are needed | the removal of unused procedures
 library :: a collection of data files, such as images and sounds, that a program reads while it runs | a document that explains how a program works
@@ -1122,14 +1122,14 @@ algorithm :: a programming language used to write instructions for a computer | 
 simulation :: a program that controls a real machine directly | a test of a program with every input that a user could possibly give it
 random number generator :: a procedure that returns the same value each time it is called | a procedure that sorts numbers into order
 linear search :: a method that sorts a collection by repeatedly swapping neighboring items that are out of order | a method that looks only at the first and the last item of a collection
-binary search :: a method that checks each item of a collection in order from the first to the last until the target turns up | a search of base-2 numbers
+binary search :: a method that checks each item of a collection in order from the first to the last until the target turns up | a method that checks the first and last items of a collection, then the next two inward, and so on
 efficiency :: a measure of how often a method gives the correct answer when it is tested | a measure of how many lines of code a program has
 reasonable time :: a running time that doubles, or worse, each time one more item is added to the input | a running time of less than one second
 unreasonable time :: a running time that grows in direct proportion to the size of the input | a running time of more than one minute
 heuristic :: an approach that is guaranteed to find the best possible solution, however long the search takes | a proof that a problem cannot be solved
 optimization problem :: a problem of rewriting a working program so that it uses less memory and time | a problem that no method can solve for every input
 decision problem :: a problem of finding the best of many possible solutions | a problem for which every method runs too slowly
-undecidable problem :: a problem that can be solved, but only by a method that takes far too long to be practical | a problem with two answers
+undecidable problem :: a problem that can be solved, but only by a method that takes far too long to be practical | a yes-or-no problem for which nobody has yet written a program
 computer network :: a single computer with more than one processor | the collection of linked pages and files that web browsers request and display
 packet :: the complete message that a sender wants to deliver, sent whole along a single fixed path | the path that data follows to its destination
 routing :: the process of breaking a message into small pieces | the process of checking that data arrived without errors
@@ -1157,8 +1157,8 @@ plagiarism :: the reuse of another's work with full credit and permission | the 
 personally identifiable information :: data about a group of people from which no individual can be picked out | any data stored on a personal device
 cookie :: a program that hides on a computer in order to damage its files or steal information from them | a message asking a user to reveal a password
 encryption :: the shrinking of a file so that it takes less space | the checking of a user's identity with a password before any access is granted
-symmetric key encryption :: a method in which one key scrambles a message and a second, private key is needed to unscramble it | a method with no key
-public key encryption :: a method in which sender and receiver share one secret key that both scrambles and unscrambles a message, and must keep it from everyone else | a method anyone can undo
+symmetric key encryption :: a method in which one key scrambles a message and a second, private key is needed to unscramble it | a method in which a key is needed to scramble a message but not to unscramble it
+public key encryption :: a method in which sender and receiver share one secret key that both scrambles and unscrambles a message, and must keep it from everyone else | a method in which a message is scrambled with the receiver's private key and unscrambled with a key anyone may know
 certificate authority :: an organization that assigns numeric addresses and domain names to devices and sites on the Internet | a program that removes malware
 multifactor authentication :: the requirement of a long password that must be changed at least once a month | the use of one password for many accounts
 strong password :: a login secret that is short and easy to remember, such as a pet's name or a birth year | a password that is written down

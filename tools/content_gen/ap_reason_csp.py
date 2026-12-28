@@ -16,8 +16,13 @@ def _ask(rng, prompt, right, wrong, why, stim=None, **kw):
     return ask(rng, prompt, right, wrong, why, stim, tags=TAGS + (["code"] if stim and stim.get("type") == "code" else []), **kw)
 
 
+def _n(v):
+    """A number with the minus sign that the programs use."""
+    return str(v).replace("-", "−")
+
+
 def _list(xs):
-    return "[" + ", ".join(map(str, xs)) + "]"
+    return "[" + ", ".join(map(_n, xs)) + "]"
 
 
 # ------------------------------------------------------------------- the missing condition
@@ -28,9 +33,9 @@ def missing_condition(rng, d):
     k = rng.randint(4, 9)
     m = rng.choice([2, 3, 5])
     single = {
-        f"greater than {k}": (f"item > {k}", [(f"item ≥ {k}", f"That also counts {k} itself."), (f"item < {k}", "That counts the numbers on the other side."), (f"NOT(item > {k})", "NOT turns the condition round."), (f"item = {k}", "That counts only one value.")]),
-        f"at least {k}": (f"item ≥ {k}", [(f"item > {k}", f"That leaves out {k} itself."), (f"item < {k}", "That counts the numbers on the other side."), (f"NOT(item > {k})", "NOT turns the condition round."), (f"item = {k}", "That counts only one value.")]),
-        f"at most {k}": (f"item ≤ {k}", [(f"item < {k}", f"That leaves out {k} itself."), (f"item > {k}", "That counts the numbers on the other side."), (f"NOT(item < {k})", "NOT turns the condition round.")]),
+        f"greater than {k}": (f"item > {k}", [(f"item ≥ {k}", f"That also counts {k} itself."), (f"item < {k}", f"That counts the numbers below {k}."), (f"NOT(item > {k})", f"NOT turns the condition around: that counts {k} and the numbers below it."), (f"item = {k}", f"That counts only the number {k}.")]),
+        f"at least {k}": (f"item ≥ {k}", [(f"item > {k}", f"That leaves out {k} itself."), (f"item < {k}", f"That counts the numbers below {k}."), (f"NOT(item > {k})", f"NOT turns the condition around: that counts {k} and the numbers below it."), (f"item = {k}", f"That counts only the number {k}.")]),
+        f"at most {k}": (f"item ≤ {k}", [(f"item < {k}", f"That leaves out {k} itself."), (f"item > {k}", f"That counts the numbers above {k}."), (f"NOT(item < {k})", f"NOT turns the condition around: that counts {k} and the numbers above it.")]),
         f"divisible by {m}": (f"item MOD {m} = 0", [(f"item MOD {m} = 1", "That counts numbers that leave a remainder of 1."), (f"item / {m} = 0", "Division gives 0 only for 0. The remainder is what matters."), (f"item MOD {m} ≠ 0", "That counts the numbers that are not divisible.")]),
         f"not divisible by {m}": (f"item MOD {m} ≠ 0", [(f"item MOD {m} = 0", "That counts the numbers that are divisible."), (f"item MOD {m} = {m}", "A remainder is always smaller than the divisor."), (f"NOT(item = {m})", f"That leaves out only the number {m}.")]),
     }
@@ -68,14 +73,14 @@ def missing_condition(rng, d):
 def failing_test(rng, d):
     """Pick the test that shows that a program is wrong."""
     if d == "easy":
-        k, small, large = rng.choice([(18, "child", "adult"), (65, "adult", "senior"), (12, "child", "teen"), (21, "youth", "adult")])
+        k, small, large = rng.choice([(18, "minor", "adult"), (65, "adult", "senior"), (13, "no", "yes"), (16, "wait", "drive"), (21, "youth", "adult")])
         up = rng.random() < 0.5
         sign = ">" if up else "≤"
         first, second = (large, small) if up else (small, large)
         stim = listing(*block(f"IF(age {sign} {k})", f"DISPLAY(\"{first}\")"), *block("ELSE", f"DISPLAY(\"{second}\")"))
         tests = [k - 1, k + 1, k + rng.randint(5, 20), k - rng.randint(4, 9)]
         return _ask(rng, f"The program should display “{large}” for anyone aged {k} or older and “{small}” for everyone else. Which value of age shows that it has an error?", k,
-                    [(t, f"The program gives the right word for {t}.") for t in tests], f"At {k} the test age {sign} {k} is {'false' if up else 'true'}, so the program displays “{small}.” The two programs differ only at the boundary.", stim, rank=False)
+                    [(t, f"For {t} the program displays “{large if t > k else small},” which is right.") for t in tests], f"At {k} the test age {sign} {k} is {'false' if up else 'true'}, so the program displays “{small}.” It is wrong only at the boundary.", stim, rank=False)
     if d == "medium":
         big = rng.random() < 0.5
         word, sign, start = ("largest", ">", 0) if big else ("smallest", "<", 100)
@@ -91,7 +96,7 @@ def failing_test(rng, d):
             raise Degenerate
         xs = min(bad, key=lambda x: len(_list(x)))         # so that the wrong list is not the longest
         good = sorted(good, key=lambda x: -len(_list(x)))[:3]
-        return _ask(rng, f"The program should display the {word} number in the list nums. For which list does it display the wrong number?", _list(xs), [(_list(g), f"It displays {run(g)}, which is right.") for g in good],
+        return _ask(rng, f"The program should display the {word} number in the list nums. For which list does it display the wrong number?", _list(xs), [(_list(g), f"It displays {_n(run(g))}, which is right.") for g in good],
                     f"best starts at {start}, and no number in {_list(xs)} is {'greater' if big else 'less'} than that, so the program displays {start}. It should start with the first number in the list.", stim)
     # two numbers that should be put in order, or a leap-year style rule: OR where AND is meant
     a, b = rng.randint(2, 5), rng.randint(6, 9)
@@ -126,7 +131,14 @@ def same_condition(rng, d):
         pairs = {f"NOT(n > {k})": f"n ≤ {k}", f"NOT(n < {k})": f"n ≥ {k}", f"NOT(n ≥ {k})": f"n < {k}", f"NOT(n ≤ {k})": f"n > {k}"}
         given, right = rng.choice(list(pairs.items()))
         wrong = [v for v in pairs.values() if v != right] + [f"n = {k}"]
-        return _ask(rng, f"Which condition always has the same value as {given}?", right, [(w, f"Try n = {k}, then a number on each side of it.") for w in rng.sample(wrong, 3)], f"{given} is true for exactly the numbers that fail the test inside, and those are the numbers with {right}.")
+        tests = {">": lambda n: n > k, "<": lambda n: n < k, "≥": lambda n: n >= k, "≤": lambda n: n <= k, "=": lambda n: n == k}
+
+        def differ(option):
+            """A number for which the option and the given condition disagree, and what each is there."""
+            n = next(n for n in (k, k - 1, k + 1) if tests[option.split()[1]](n) != tests[right.split()[1]](n))
+            is_true = tests[option.split()[1]](n)
+            return f"For n = {n}, this is {str(is_true).lower()} and {given} is {str(not is_true).lower()}."
+        return _ask(rng, f"Which condition always has the same value as {given}?", right, [(w, differ(w)) for w in rng.sample(wrong, 3)], f"{given} is true for exactly the numbers that fail the test inside, and those are the numbers with {right}.")
     given = rng.choice([f"NOT({p} AND {q})", f"NOT({p} OR {q})", f"(NOT {p}) AND (NOT {q})", f"(NOT {p}) OR (NOT {q})"] if d == "medium" else [f"NOT({p} AND (NOT {q}))", f"NOT((NOT {p}) OR {q})", f"(NOT {p}) OR {q}", f"{p} AND (NOT {q})"])
     same = [f for f in forms if f != given and sig(forms[f]) == sig(forms[given])]
     other = [f for f in forms if sig(forms[f]) != sig(forms[given])]
@@ -151,14 +163,16 @@ def speedup(rng, d):
     best = min(max(sum(x for x, s in zip(t, sides) if s), sum(x for x, s in zip(t, sides) if not s)) for sides in itertools.product((0, 1), repeat=len(t)))
     stim = table("Time that each step of a program takes on one processor", ["Step", "Seconds"], [[n[-1], x] for n, x in zip(names, t)])
     if d == "easy":
-        return _ask(rng, "The steps are independent. How long does the program take if one processor runs them one after another?", f"{seq} seconds", [(f"{max(t)} seconds", "That would need a processor for every step."), (f"{best} seconds", "That is the least time with two processors."), (f"{seq // 2} seconds", "One processor cannot share the work."), (f"{seq - min(t)} seconds", "Every step has to run.")], f"{' + '.join(map(str, t))} = {seq}.", stim, rank=False)
+        return _ask(rng, "The steps are independent. How long does the program take if one processor runs them one after another?", f"{seq} seconds", [(f"{max(t)} seconds", "That would need a processor for every step."), (f"{best} seconds", "That is the least time with two processors."), (f"{seq - min(t)} seconds", f"Every step has to run, the shortest one too."), (f"{seq + min(t)} seconds", "Each step runs once."),
+                                            (f"{len(t) * max(t)} seconds", "The steps do not all take as long as the longest one."), (f"{2 * seq} seconds", "Nothing is run twice.")],
+                    f"One processor runs them one after another, so the times add up: {' + '.join(map(str, t))} = {seq}.", stim)
     if d == "medium":
         greedy = sorted({max(sum(x for x, s in zip(t, sides) if s), sum(x for x, s in zip(t, sides) if not s)) for sides in itertools.product((0, 1), repeat=len(t))} - {best, seq})
-        return _ask(rng, "The steps are independent and can run in any order on two identical processors. What is the least time in which all of them can finish?", f"{best} seconds", [(f"{g} seconds", "Another way of dividing the steps finishes sooner.") for g in greedy[:2]] + [(f"{seq} seconds", "That is the time on one processor."), (f"{dec2(seq / 2)} seconds", "A step cannot be split between processors." if seq / 2 != best else "Check the division."), (f"{min(t)} seconds", "The longest step alone takes more than that.")],
+        return _ask(rng, "The steps are independent and can run in any order on two identical processors. What is the least time in which all of them can finish?", f"{best} seconds", [(f"{g} seconds", "Another way of dividing the steps finishes sooner.") for g in greedy[:2]] + [(f"{seq} seconds", "That is the time on one processor."), (f"{max(t) - 5} seconds", f"The longest step alone takes {max(t)} seconds."), (f"{dec2(seq / 2)} seconds", "A step cannot be split between processors." if seq / 2 != best else "Check the division."), (f"{min(t)} seconds", "The longest step alone takes more than that.")],
                     f"The best division gives one processor {best} seconds of work and the other {seq - best}.", stim, rank=False)
     first, rest = t[0], t[1:]
     least = first + max(rest)
-    return _ask(rng, "Step A must finish before any other step can start. The other steps do not depend on one another, and there are enough processors to run them all at once. What is the least time the program can take?", f"{least} seconds", [(f"{max(t)} seconds", "The other steps must wait for Step A."), (f"{seq} seconds", "Steps B, C and D can run at the same time."), (f"{first + sum(rest) // 3} seconds", "All of the steps after A must finish, so the longest one counts, not the average."), (f"{first + min(rest)} seconds", "The program ends when the last step ends, not the first."), (f"{max(rest)} seconds", "Step A has to run too.")],
+    return _ask(rng, "Step A must finish before any other step can start. The other steps do not depend on one another, and there are enough processors to run them all at once. What is the least time the program can take?", f"{least} seconds", [(f"{max(t)} seconds", "The other steps must wait for Step A."), (f"{seq} seconds", "Steps B, C and D can run at the same time."), (f"{first + sum(rest) // 3} seconds", "All of the steps after A must finish, so the longest one counts, not the average."), (f"{first + sum(sorted(rest)[1:])} seconds", "The steps after A do not wait for one another."), (f"{first + min(rest)} seconds", "The program ends when the last step ends, not the first."), (f"{max(rest)} seconds", "Step A has to run too.")],
                 f"Step A takes {first} seconds. After it, the longest of the others, {max(rest)} seconds, sets the finish: {first} + {max(rest)} = {least}.", stim, rank=False)
 
 
@@ -179,7 +193,7 @@ def bits_needed(rng, d):
     b = rng.randint(4, 9)
     n = rng.randint(2 ** (b - 1) + 1, 2 ** b - 1)
     if d == "medium":
-        return _ask(rng, f"Each code stands for {things}, and {n} different codes are needed. What is the least number of bits that each code can have?", b, [(b - 1, f"{b - 1} bits give only {2 ** (b - 1)} codes."), (b + 1, f"{b + 1} bits work, but {b} are enough."), (b + 2, f"{b} bits are enough."), (b - 2, f"{b - 2} bits give only {2 ** (b - 2)} codes."), (n, "Each bit doubles the number of codes, so far fewer are needed.")], f"2^{b - 1} = {2 ** (b - 1)} is too few and 2^{b} = {2 ** b} is enough.")
+        return _ask(rng, f"Each code stands for {things}, and {n} different codes are needed. What is the least number of bits that each code can have?", b, [(b - 1, f"{b - 1} bits give only {2 ** (b - 1)} codes."), (b + 1, f"{b + 1} bits work, but {b} are enough."), (b + 2, f"{b} bits are enough."), (b - 2, f"{b - 2} bits give only {2 ** (b - 2)} codes."), (b - 3, f"{b - 3} bits give only {2 ** (b - 3)} codes."), (n, "Each bit doubles the number of codes, so far fewer are needed.")], f"2^{b - 1} = {2 ** (b - 1)} is too few and 2^{b} = {2 ** b} is enough.")
     left = 2 ** b - n
     return _ask(rng, f"Each code stands for {things}. A program needs {n} codes now and uses as few bits as it can. How many more codes can be added before each code needs another bit?", left, [(2 ** (b + 1) - n, "That is after one more bit is added."), (n - 2 ** (b - 1), f"That is how far {n} is above the last power of 2."), (2 ** b, f"That is the number of codes that {b} bits give in all."), (left - 1, f"{b} bits give {2 ** b} codes, and every one can be used."), (left + 1, f"{b} bits give only {2 ** b} codes.")],
                 f"{n} codes need {b} bits, which give 2^{b} = {2 ** b}. {2 ** b} − {n} = {left}.", rank=False)
@@ -198,10 +212,12 @@ def random_values(rng, d):
     if d == "medium":
         m = rng.choice([2, 3, 4, 5])
         vals = [m * v for v in range(a, b + 1)]
-        bad = rng.choice([v for v in range(vals[0], vals[-1]) if v % m])
-        return _ask(rng, "Which value can the program NOT display?", bad, [(v, f"The first line can give {v // m}.") for v in rng.sample(vals, 3)], f"x is {m} times a whole number from {a} to {b}: {', '.join(map(str, vals))}.", listing(f"x ← RANDOM({a}, {b})", f"DISPLAY(x * {m})"), rank=False)
+        inside = [v for v in range(vals[0], vals[-1]) if v % m]
+        # half of the time a multiple just outside the range, so that checking the multiples is not enough
+        bad = rng.choice(inside if rng.random() < 0.5 else [m * (a - 1), m * (b + 1)])
+        return _ask(rng, "Which value can the program NOT display?", bad, [(v, f"The first line can give {v // m}.") for v in rng.sample(vals, 3)], f"x is a whole number from {a} to {b}, and the program displays {m} times that number: {', '.join(map(str, vals))}.", listing(f"x ← RANDOM({a}, {b})", f"DISPLAY(x * {m})"), rank=False)
     n = rng.choice([4, 5, 10, 20])
-    k = rng.randint(1, n - 1)
+    k = rng.randint(2, n - 1)                       # with k = 1, "= 1" would be a second right answer
     pct = 100 * k // n
     if 100 * k % n or pct == 50:
         raise Degenerate
@@ -209,4 +225,4 @@ def random_values(rng, d):
                 f"{k} of the {n} equally likely values pass: {k}/{n} = {pct}%.", listing(*block("IF(<MISSING CONDITION>)", "DISPLAY(\"win\")"), *block("ELSE", "DISPLAY(\"try again\")")))
 
 
-course("apcsp", ("csp_lists", missing_condition, 5), ("csp_control", missing_condition, 3), ("csp_development", failing_test, 6), ("csp_tracing", same_condition, 4), ("csp_algorithms", speedup, 5), ("csp_binary", bits_needed, 4), ("csp_programming", random_values, 4))
+course("apcsp", ("csp_lists", missing_condition, 5), ("csp_control", missing_condition, 3), ("csp_development", failing_test, 6), ("csp_tracing", same_condition, 4), ("csp_internet", speedup, 5), ("csp_binary", bits_needed, 4), ("csp_programming", random_values, 4))

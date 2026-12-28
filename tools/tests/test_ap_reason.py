@@ -455,7 +455,7 @@ class ProgramTests(unittest.TestCase):
                     m = re.search(r"display “(\w+)” for anyone aged (\d+) or older and “(\w+)”", p)
                     ok = run(text, age=int(o)) == [m[1] if int(o) >= int(m[2]) else m[3]]
                 elif "For which list" in p:
-                    xs = OneList(json.loads(o))
+                    xs = OneList(json.loads(o.replace("−", "-")))
                     ok = run(text, nums=xs) == [(max if "largest" in p else min)(xs)]
                 else:
                     a, b = map(int, re.search(r"both (\d+) and (\d+)", p).groups())
