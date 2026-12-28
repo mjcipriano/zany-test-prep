@@ -91,10 +91,11 @@ def table_rows() -> dict:
     return out
 
 
-def family_draws(fn, per_tier: int = DRAWS, seed: str = "review") -> list:
-    """(tier, body) for draws with fixed seeds; a tier the family does not have is left out."""
+def family_draws(fn, per_tier: int = DRAWS, seed: str = "review", choices: int = 4) -> list:
+    """(tier, body) for draws with fixed seeds, with the exam's number of answer choices; a tier
+    the family does not have is left out."""
     from content_gen import registry, util
-    util.set_option_count(4)
+    util.set_option_count(choices)
     out = []
     for tier in TIERS:
         rng = random.Random(zlib.crc32(f"{seed}/{fn.__name__}/{tier}".encode()))
@@ -105,6 +106,7 @@ def family_draws(fn, per_tier: int = DRAWS, seed: str = "review") -> list:
             except (KeyError, IndexError, ValueError, AssertionError, RuntimeError, TypeError):
                 break
         out += got
+    util.set_option_count(4)
     return out
 
 
@@ -117,6 +119,7 @@ class Exam:
         registry.USED.clear()
         self.exam = exam
         built = generate_content.generate(exam)
+        self.choices = built.plan.default_option_count
         self.fns = {name: list(fns) for name, fns in registry.USED.items()}
         self.lessons = built.lessons
         self.questions = [q for qs in built.questions_by_lesson.values() for q in qs] \
@@ -180,7 +183,7 @@ class Exam:
                 # the question then rests on all of them.
                 for one in self.fns[family]:
                     if one not in prints:
-                        prints[one] = digest([[t, question_view(b)] for t, b in family_draws(one)])
+                        prints[one] = digest([[t, question_view(b)] for t, b in family_draws(one, choices=self.choices)])
                     uid = f"family:{module_of(one)}.{family}"
                     if uid in uids:
                         self.units[uid]["items"].setdefault(prints[one], {"family": family})

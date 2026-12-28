@@ -213,7 +213,7 @@ def cmd_sheet(args):
         if uid.startswith("family:"):
             module, name = uid.split(":", 1)[1].rsplit(".", 1)
             for fn in built.fns[name]:
-                for tier, body in family_draws(fn, args.draws, "sheet") if module_of(fn) == module else ():
+                for tier, body in family_draws(fn, args.draws, "sheet", built.choices) if module_of(fn) == module else ():
                     print(f"[{tier}]\n{_show(question_view(body), 1)}")
             continue
         for item, text in built.units[uid]["items"].items():
