@@ -68,7 +68,7 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/chem` | AP Chemistry | working: 0 reviews logged, 91 topics listed |
 | `v321/bio` | AP Biology | working: 282 reviews logged, 113 topics listed |
 | `v321/apes` | AP Environmental Science | working: 386 reviews logged, 102 topics listed |
-| `v321/csp` | AP Computer Science Principles | working: 334 reviews logged, 35 topics listed |
+| `v321/csp` | AP Computer Science Principles | finished and merged; 159 pieces wait for a blind reader |
 | `v321/macro` | AP Macroeconomics | working: 275 reviews logged, 131 topics listed |
 | `v321/micro` | AP Microeconomics | working: 0 reviews logged, 131 topics listed |
 | `v321/gov` | AP Government | working: 401 reviews logged, 113 topics listed |
