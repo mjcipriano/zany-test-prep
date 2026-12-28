@@ -165,7 +165,7 @@ _SVA_VERBS_T = {
     "praise": ("draws", "draw", "drew", "drawing", "steady praise"),
     "repair": ("needs", "need", "needed", "needing", "repair"),
     "county": ("belongs", "belong", "belonged", "belonging", "to the county"),
-    "puzzle": ("puzzles", "puzzle", "puzzled", "puzzling", "the new staff"),
+    "puzzle": ("puzzles", "puzzle", "puzzled", "puzzling", "the staff"),
     "dust": ("gathers", "gather", "gathered", "gathering", "dust in the storeroom"),
     "grow": ("grows", "grow", "grew", "growing", "longer every month"),
     "change": ("changes", "change", "changed", "changing", "too often"),
@@ -200,7 +200,7 @@ _SVA_VERBS_T = {
     "share": ("shares", "share", "shared", "sharing", "an office near the harbor"),
     "practice": ("practices", "practice", "practiced", "practicing", "in the old gym"),
     "expect": ("expects", "expect", "expected", "expecting", "a busy week"),
-    "deserve": ("deserves", "deserve", "deserved", "deserving", "more credit"),
+    "deserve": ("deserves", "deserve", "deserved", "deserving", "a long vacation"),
     "letters": ("receives", "receive", "received", "receiving", "letters from readers"),
     "notices": ("receives", "receive", "received", "receiving", "a weekly schedule"),
     "door": ("arrives", "arrive", "arrived", "arriving", "by the side door"),
@@ -3032,7 +3032,7 @@ _SEMI_LISTS = [
     ("The panel includes", [("Lena Marsh", "a marine biologist"), ("Omar Haddad", "an architect"), ("Priya Sen", "a historian")], "The panel has three members"),
     ("The orchestra will perform in", [("Portland", "Maine"), ("Austin", "Texas"), ("Boise", "Idaho")], "The orchestra will play in three cities"),
     ("The judges were", [("Rosa Ibarra", "a chef"), ("Victor Lane", "a baker"), ("Hana Sato", "a food writer")], "The contest had three judges"),
-    ("The expedition visited", [("Tromsø", "Norway"), ("Nuuk", "Greenland"), ("Reykjavík", "Iceland")], "The expedition visited three northern towns"),
+    ("The expedition visited", [("Tromsø", "Norway"), ("Nuuk", "Greenland"), ("Reykjavík", "Iceland")], "The expedition visited three northern cities"),
     ("The grant funds", [("new microscopes", "ordered in May"), ("a visiting lecturer", "arriving in fall"), ("two internships", "starting in June")], "The grant pays for three things"),
     ("The festival honored", [("Mateo Ruiz", "a sculptor"), ("Wren Adler", "a poet"), ("Idris Bello", "a filmmaker")], "The festival honored three artists"),
     ("The relay passed through", [("Dover", "Delaware"), ("Salem", "Oregon"), ("Helena", "Montana")], "The relay passed through three state capitals"),
@@ -3731,10 +3731,10 @@ _TRANS_PARA = [
      "billions of light-years away.",
      "its instruments can measure the chemical makeup of the atmospheres of planets orbiting other stars. "
      "Few telescopes on the ground can do both.", "addition"),
-    ("For years the bus line ended at the river. Riders bound for the hospital on the far bank had to walk "
-     "across the bridge.",
-     "the city extended the route to the hospital's front door. Ridership on the line rose by a third within "
-     "months.", "sequence"),
+    ("The bus line to the hospital was planned in two stages. The first buses, in 2019, ran from the railway "
+     "station to the river.",
+     "the city extended the route across the bridge to the hospital's front door. Ridership on the line rose by "
+     "a third within months.", "sequence"),
     ("Glassblowers in the old quarter still shape each piece by hand. A single vase can take an afternoon.",
      "the workshop's prices are several times those of factory glass. Customers who visit rarely seem to "
      "mind.", "cause"),
