@@ -11,9 +11,12 @@ Text families bring four distractors so they work with the ACT's five choices.
 """
 from __future__ import annotations
 
-from .ap_core import F, coef, m, nz, num, pick, poly, sg, table_of, text
+import math
+
+from .ap_core import F, coef, m, nz, num, pick, poly, retrying, sg, table_of, text
+from .math_act import _n, _need, _nums, _nz, _texts
 from .rw_gen import by_length
-from .util import count, factor, plugged, shifted
+from .util import bracket, count, factor, joined, plugged, shifted, term
 
 
 # --------------------------------------------------------------------------- #
@@ -397,154 +400,228 @@ def si_compare(rng, d):
 # --------------------------------------------------------------------------- #
 # matrices_vectors
 # --------------------------------------------------------------------------- #
+_ROWS = "(Rows are separated by semicolons.)"
+
+
 def _mat(rows):
-    return "[" + "; ".join(" ".join(m(v) for v in r) for r in rows) + "]"
+    return "[" + "; ".join(" ".join(v if isinstance(v, str) else m(v) for v in r) for r in rows) + "]"
 
 
+def _vec(w):
+    return f"⟨{m(w[0])}, {m(w[1])}⟩"
+
+
+@retrying
 def mv_arithmetic(rng, d):
-    """Matrix sums and scalar multiples."""
-    A = [[rng.randint(-6, 9) for _ in range(2)] for _ in range(2)]
-    B = [[rng.randint(-6, 9) for _ in range(2)] for _ in range(2)]
+    """Matrix sums (easy), with factors (medium), and equations between matrices (hard)."""
+    tags, sub = ["matrices"], "matrix_operations"
+    A = [[_nz(rng, -6, 9) for _ in range(2)] for _ in range(2)]
+    B = [[_nz(rng, -6, 9) for _ in range(2)] for _ in range(2)]
     i, j = rng.randrange(2), rng.randrange(2)
     pos = f"row {i + 1}, column {j + 1}"
-    note = " (Rows are separated by semicolons.)"
+    a, b = A[i][j], B[i][j]
     if d == "easy":
-        val = A[i][j] + B[i][j]
-        return num(rng, f"If A = {_mat(A)} and B = {_mat(B)}, what is the entry in {pos} of A + B?{note}", val,
-                   [(A[i][j] - B[i][j], "Add corresponding entries."), (A[i][j] * B[i][j], "Matrix addition adds entries; it does not multiply them."),
-                    (A[j][i] + B[j][i], "Use the stated row and column."), (A[i][j], "Add B's entry.")],
-                   sub="matrix_operations", tags=["matrices"], why=f"{m(A[i][j])} + ({m(B[i][j])}) = {m(val)}.")
-    k, q = nz(rng, 2, 5), nz(rng, -3, 3)
+        plus = rng.random() < 0.5
+        s = 1 if plus else -1
+        val = a + s * b
+        return _nums(rng, f"If A = {_mat(A)} and B = {_mat(B)}, what is the entry in {pos} of A {'+' if plus else '−'} B? {_ROWS}", val, [
+            (a - s * b, f"That {'subtracts' if plus else 'adds'} the entry of B."), (A[j][i] + s * B[j][i] if i != j else A[1 - i][1 - j] + s * B[1 - i][1 - j], f"That is the entry in row {(j if i != j else 1 - i) + 1}, column {(i if i != j else 1 - j) + 1}."),
+            (a * b, "The entries are multiplied there. They have to be " + ("added." if plus else "subtracted.")), (A[i][1 - j] + s * B[i][1 - j], f"That is the entry in row {i + 1}, column {2 - j}."), (a, "That is the entry of A alone."), (b, "That is the entry of B alone.")],
+            f"Matrices are {'added' if plus else 'subtracted'} entry by entry. In {pos}, A has {m(a)} and B has {m(b)}: {m(a)} {'+' if plus else '−'} {bracket(b)} = {m(val)}.", sub=sub, tags=tags, est=60, signed=True)
     if d == "medium":
-        val = k * A[i][j] - B[i][j]
-        return num(rng, f"If A = {_mat(A)} and B = {_mat(B)}, what is the entry in {pos} of {k}A − B?{note}", val,
-                   [(k * (A[i][j] - B[i][j]), "Only A is multiplied by the scalar."), (k * A[i][j] + B[i][j], "Subtract B's entry."),
-                    (A[i][j] - B[i][j], "Multiply A's entry by the scalar first."), (k * A[j][i] - B[j][i], "Use the stated row and column.")],
-                   sub="matrix_operations", tags=["matrices"], why=f"{k}({m(A[i][j])}) − ({m(B[i][j])}) = {m(val)}.")
-    x = rng.randint(-5, 6)
-    tot = k * x + B[i][j]
-    return num(rng, f"The entry in {pos} of A is x, and the entry in {pos} of B is {m(B[i][j])}. If the entry in "
-                    f"{pos} of {k}A + B is {m(tot)}, what is x?", x,
-               [(tot - B[i][j], "Divide by the scalar after subtracting."), (F(tot, k), "Subtract B's entry before dividing."), (-x if x else 1, "Check the signs."),
-                (tot + B[i][j], "Subtract B's entry.")],
-               sub="matrix_operations", tags=["matrices"], why=f"{k}x + ({m(B[i][j])}) = {m(tot)}, so x = {m(x)}.")
+        k, q = rng.randint(2, 5), rng.choice([-3, -2, -1, 1, 2, 3])
+        val = k * a + q * b
+        ask = joined(term(k, "A"), term(q, "B"))
+        return _nums(rng, f"If A = {_mat(A)} and B = {_mat(B)}, what is the entry in {pos} of {ask}? {_ROWS}", val, [
+            (k * (a + q * b) if q in (1, -1) else k * a + (b if q > 0 else -b), f"The factor {k} belongs to A only." if q in (1, -1) else f"The entry of B has to be multiplied by {abs(q)} too."),
+            (a + q * b, f"The entry of A has to be multiplied by {k} first."), (k * a - q * b, f"The second term is {'added' if q > 0 else 'subtracted'}: {joined(m(k * a), m(q * b))}."),
+            (k * A[1 - i][1 - j] + q * B[1 - i][1 - j], f"That is the entry in row {2 - i}, column {2 - j}."), (k * A[j][i] + q * B[j][i] if i != j else k * A[i][1 - j] + q * B[i][1 - j], f"That is the entry in row {(j if i != j else i) + 1}, column {(i if i != j else 1 - j) + 1}."), (k * a, "That is the entry of the first term alone.")],
+            f"Multiply each entry by its factor, and then combine. In {pos}: {k} · {bracket(a)} {'+' if q > 0 else '−'} {f'{abs(q)} · ' if abs(q) > 1 else ''}{bracket(b)} = {joined(m(k * a), m(q * b))} = {m(val)}.", sub=sub, tags=tags, est=75, signed=True)
+    if rng.random() < 0.5:
+        k, x = rng.randint(2, 5), _nz(rng, -6, 8)
+        C = [[k * A[r][c] + B[r][c] for c in range(2)] for r in range(2)]
+        C[i][j] = k * x + b
+        A[i][j] = "x"
+        tot = C[i][j]
+        return _nums(rng, f"If A = {_mat(A)}, B = {_mat(B)}, and {k}A + B = {_mat(C)}, what is the value of x? {_ROWS}", x, [
+            (tot - b, f"That is {k}x. Divide by {k}."), (F(tot + b, k), f"{m(b)} is added to {k}x, so subtract it from {m(tot)}."), (F(tot, k), f"The entry of B, {m(b)}, has to be subtracted before dividing."),
+            (F(tot, k) - b if tot % k == 0 else None, f"Subtract {m(b)} before dividing by {k}, not after."), (tot - b - k, f"{k} multiplies x, so divide by it; do not subtract it."), (tot, f"That is the entry of {k}A + B, not of A.")],
+            f"Compare the entries in {pos}: {k}x {sg(b)} = {m(tot)}. So {k}x = {m(tot - b)} and x = {m(x)}.", sub=sub, tags=tags, est=95, signed=True, qtype="multi_step_math")
+    x, y = _nz(rng, -5, 9), _nz(rng, -5, 9)
+    p, q = rng.randint(1, 3), rng.randint(1, 3)
+    r, s, t = _nz(rng, -6, 9), _nz(rng, -6, 9), rng.choice([("x", x), ("y", y)])
+    _need(x != y)
+    one, two = p * x + q * y, x - y
+    val, other = (x, y) if t[0] == "x" else (y, x)
+    first = joined(term(p, "x"), term(q, "y"))
+    return _nums(rng, f"The matrices [{first}, {m(r)}; {m(s)}, x − y] and [{m(one)}, {m(r)}; {m(s)}, {m(two)}] are equal. What is the value of {t[0]}? {_ROWS}", val, [
+        (other, f"That is the value of {'y' if t[0] == 'x' else 'x'}."), (one, f"That is the value of {first}."), (two, "That is the value of x − y."),
+        (val * (p + q), f"That is {p + q}{t[0]}. Divide by {p + q}."), (F(one + two, 2) if t[0] == "x" else F(one - two, 2), "Adding or subtracting the two equations as they stand does not remove a letter: the coefficients are not alike." if (p, q) != (1, 1) else None),
+        (x + y, "That is the sum of x and y.")],
+        f"Equal matrices have equal entries in every place: {first} = {m(one)} and x − y = {m(two)}. From the second, x = y {sg(two)}. Put this into the first: {term(p + q, 'y')} = {m(one - p * two)}, so y = {m(y)} and x = {m(x)}.", sub=sub, tags=tags, est=110, signed=True, qtype="multi_step_math")
 
 
+@retrying
 def mv_product(rng, d):
-    """Matrix products and dimensions."""
+    """Sizes of products (easy), one entry (medium), a matrix times a column, or a square (hard)."""
+    sub = "matrix_products"
     if d == "easy":
-        r, c, c2 = rng.randint(1, 4), rng.randint(1, 4), rng.randint(1, 4)
-        return text(rng, f"Matrix A has {count(r, 'rows')} and {count(c, 'columns')}, and matrix B has {count(c, 'rows')} and {count(c2, 'columns')}. What "
-                         f"are the dimensions of the product AB?", f"{r} × {c2}",
-                    [(f"{c} × {c}", "The inner dimensions match and disappear."), (f"{c2} × {r}", "Rows come from A and columns from B."),
-                     (f"{r * c} × {c * c2}", "Dimensions are not multiplied."), ("The product is not defined", "A's columns equal B's rows, so the product exists."),
-                     (f"{r + c} × {c + c2}", "Dimensions are not added.")],
-                    sub="matrix_products", tags=["matrices", "dimensions"],
-                    why=f"A {r} × {c} matrix times a {c} × {c2} matrix is {r} × {c2}.")
+        r, c, c2 = rng.randint(1, 5), rng.randint(2, 5), rng.randint(1, 5)
+        _need(r != c2, r != c, c != c2)
+        size = lambda a, b: f"{a} × {b}"
+        return _texts(rng, f"Matrix A has {count(r, 'rows')} and {count(c, 'columns')}, and matrix B has {count(c, 'rows')} and {count(c2, 'columns')}. What is the size of the product AB, with the number of rows given first?", size(r, c2), [
+            (size(c2, r), "The number of rows comes from A, and the number of columns comes from B."), (size(c, c), f"The two {c}s have to match, and then they drop out."),
+            (size(r, c), "That is the size of A."), (size(c, c2), "That is the size of B."), (size(r * c, c * c2), "The numbers of rows and columns are not multiplied.")],
+            f"A is {r} × {c} and B is {c} × {c2}. The inner numbers match, so the product exists, and the outer numbers give its size: {r} × {c2}.", sub=sub, tags=["matrices", "dimensions"], est=60)
     A = [[rng.randint(-4, 6) for _ in range(2)] for _ in range(2)]
     B = [[rng.randint(-4, 6) for _ in range(2)] for _ in range(2)]
     i, j = rng.randrange(2), rng.randrange(2)
-    val = A[i][0] * B[0][j] + A[i][1] * B[1][j]
+    dot = lambda X, Y, r, c: X[r][0] * Y[0][c] + X[r][1] * Y[1][c]
+    _need(all(v for row in (*A, *B) for v in row))
+    work = lambda X, Y, r, c: f"{m(X[r][0])} · {bracket(Y[0][c])} + {bracket(X[r][1])} · {bracket(Y[1][c])}"
     if d == "medium":
-        return num(rng, f"If A = {_mat(A)} and B = {_mat(B)}, what is the entry in row {i + 1}, column {j + 1} of "
-                        f"AB? (Rows are separated by semicolons.)", val,
-                   [(A[i][j] * B[i][j], "Matrix multiplication is not entry-by-entry."), (B[i][0] * A[0][j] + B[i][1] * A[1][j], "That is the entry of BA."),
-                    (A[i][0] * B[0][j], "Add the second product as well."), (A[i][0] + B[0][j] + A[i][1] + B[1][j], "Multiply, then add.")],
-                   sub="matrix_products", tags=["matrices"],
-                   why=f"Row {i + 1} of A times column {j + 1} of B: ({m(A[i][0])})({m(B[0][j])}) + ({m(A[i][1])})({m(B[1][j])}) = {m(val)}.")
-    v = [nz(rng, -5, 6), nz(rng, -5, 6)]
-    out = [A[0][0] * v[0] + A[0][1] * v[1], A[1][0] * v[0] + A[1][1] * v[1]]
-    return text(rng, f"If A = {_mat(A)} (rows separated by semicolons) and v is the column vector with entries "
-                     f"{m(v[0])} and {m(v[1])}, what are the entries of Av?", f"{m(out[0])} and {m(out[1])}",
-                [(f"{m(out[1])} and {m(out[0])}", "Keep the rows in order."), (f"{m(A[0][0] * v[0])} and {m(A[1][1] * v[1])}", "Each entry is a full row-times-column sum."),
-                 (f"{m(A[0][0] * v[0] + A[1][0] * v[1])} and {m(A[0][1] * v[0] + A[1][1] * v[1])}", "Use A's rows, not its columns."),
-                 (f"{m(out[0] + 1)} and {m(out[1] - 1)}", "Recompute each row-times-column product.")],
-                sub="matrix_products", tags=["matrices"],
-                why=f"First entry: ({m(A[0][0])})({m(v[0])}) + ({m(A[0][1])})({m(v[1])}) = {m(out[0])}; second: {m(out[1])}.")
+        val = dot(A, B, i, j)
+        return _nums(rng, f"If A = {_mat(A)} and B = {_mat(B)}, what is the entry in row {i + 1}, column {j + 1} of the product AB? {_ROWS}", val, [
+            (A[i][j] * B[i][j], "Entries in the same place are not multiplied. Use a whole row of A and a whole column of B."), (dot(B, A, i, j), "That is the entry of BA. The order of the two matrices matters."),
+            (A[i][0] * B[0][j], "A second product has to be added."), (A[i][1] * B[1][j], "A first product has to be added."),
+            (A[i][0] * B[j][0] + A[i][1] * B[j][1], f"That uses row {j + 1} of B. Use column {j + 1} of B."), (A[i][0] * B[0][j] - A[i][1] * B[1][j], "The two products are added, not subtracted.")],
+            f"Multiply row {i + 1} of A by column {j + 1} of B, and add: {work(A, B, i, j)} = {m(val)}.", sub=sub, tags=["matrices"], est=85, signed=True)
+    if rng.random() < 0.6:
+        v = [_nz(rng, -5, 6), _nz(rng, -5, 6)]
+        col = [[v[0]], [v[1]]]
+        out = [dot(A, col, 0, 0), dot(A, col, 1, 0)]
+        _need(out[0] != out[1])
+        show = lambda a, b: f"[{m(a)}; {m(b)}]"
+        return _texts(rng, f"If A = {_mat(A)} and v = {show(*v)}, what is the product Av? The entries of v and of the answers are given from top to bottom. {_ROWS}", show(*out), [
+            (show(out[1], out[0]), "The two entries have changed places. The top entry comes from row 1 of A."), (show(A[0][0] * v[0], A[1][1] * v[1]), "Each entry is a sum of two products, one for each entry of v."),
+            (show(A[0][0] * v[0] + A[1][0] * v[1], A[0][1] * v[0] + A[1][1] * v[1]), "That uses the columns of A. Use its rows."), (show(A[0][0] * v[0] - A[0][1] * v[1], A[1][0] * v[0] - A[1][1] * v[1]), "The two products in each row are added, not subtracted."),
+            (show((A[0][0] + A[0][1]) * v[0], (A[1][0] + A[1][1]) * v[1]), "Each entry of a row is multiplied by its own entry of v.")],
+            f"Multiply each row of A by v. Row 1: {work(A, col, 0, 0)} = {m(out[0])}. Row 2: {work(A, col, 1, 0)} = {m(out[1])}. So Av = {show(*out)}.", sub=sub, tags=["matrices"], est=100, qtype="multi_step_math")
+    val = dot(A, A, i, j)
+    return _nums(rng, f"If A = {_mat(A)}, what is the entry in row {i + 1}, column {j + 1} of A², the product of A with itself? {_ROWS}", val, [
+        (A[i][j] ** 2, "Squaring a matrix does not square its entries one by one."), (2 * A[i][j], "That is the entry of A + A."), (A[i][0] * A[0][j], "A second product has to be added."), (A[i][1] * A[1][j], "A first product has to be added."),
+        (A[i][0] ** 2 + A[i][1] ** 2 if i != j else A[i][0] * A[i][0] + A[i][1] * A[i][1], f"That multiplies row {i + 1} by itself. Multiply it by column {j + 1}."), (A[i][0] * A[0][j] - A[i][1] * A[1][j], "The two products are added, not subtracted.")],
+        f"Multiply row {i + 1} of A by column {j + 1} of A, and add: {work(A, A, i, j)} = {m(val)}.", sub=sub, tags=["matrices"], est=95, signed=True, qtype="multi_step_math")
 
 
+@retrying
 def mv_determinant(rng, d):
-    """Determinants of 2 × 2 matrices."""
-    a, b, c, dd = (nz(rng, -6, 7) for _ in range(4))
-    if d != "hard":
-        val = a * dd - b * c
-        q = "determinant" if d == "easy" else "determinant"
-        return num(rng, f"What is the {q} of the matrix {_mat([[a, b], [c, dd]])}? (Rows are separated by "
-                        f"semicolons.)", val,
-                   [(a * dd + b * c, "Subtract the product of the other diagonal."), (a * b - c * dd, "Multiply along the diagonals."),
-                    (b * c - a * dd, "The main diagonal's product comes first."), (a + dd, "That is the trace.")],
-                   sub="determinants", tags=["matrices", "determinant"], why=f"ad − bc = ({m(a)})({m(dd)}) − ({m(b)})({m(c)}) = {m(val)}.")
-    k = nz(rng, -5, 6)
-    a = rng.choice([1, 2, 3, -1, -2])
-    b = a * rng.choice([1, 2, 3])
-    # det [[a, b], [c, k]] = 0 with c chosen so k is the integer answer: a·k = b·c
-    c = a * rng.choice([1, 2, -1, 3])
-    k = b * c // a
-    return num(rng, f"For what value of k does the matrix [{m(a)} {m(b)}; {m(c)} k] "
-                    f"have a determinant of 0? (Rows are separated by semicolons.)", k,
-               [(-k if k else 1, "Set ak − bc = 0 and solve."), (b * c, "Divide by a."), (F(a, b * c) if b * c else 0, "Solve ak = bc for k."), (b + c - a, "Use the products of the diagonals.")],
-               sub="determinants", tags=["matrices", "determinant"], why=f"({m(a)})k − ({m(b)})({m(c)}) = 0 gives k = {m(k)}.")
+    """Determinants of 2 × 2 matrices: one (easy), back to an entry (medium), zero, or of a multiple (hard)."""
+    tags, sub = ["matrices", "determinant"], "determinants"
+    a, b, c, e = (_nz(rng, -6, 7) for _ in range(4))
+    rule = "The determinant of [a b; c d] is ad − bc."
+    if d == "easy":
+        val = a * e - b * c
+        return _nums(rng, f"What is the determinant of the matrix {_mat([[a, b], [c, e]])}? {_ROWS}", val, [
+            (a * e + b * c, f"The second product, {bracket(b)} · {bracket(c)}, is subtracted, not added."), (b * c - a * e, f"The subtraction is the wrong way round: the product {bracket(a)} · {bracket(e)} comes first."),
+            (a * b - c * e, "That multiplies along the rows. Multiply along the diagonals."), (a * c - b * e, "That multiplies along the columns. Multiply along the diagonals."), (a * e, f"The other product, {bracket(b)} · {bracket(c)}, has to be subtracted."), (a + e, "That adds the entries of the main diagonal.")],
+            f"{rule} Here it is {bracket(a)} · {bracket(e)} − {bracket(b)} · {bracket(c)} = {m(a * e)} − {bracket(b * c)} = {m(val)}.", sub=sub, tags=tags, est=65, signed=True)
+    if d == "medium":
+        _need(abs(a) > 1)
+        D = a * e - b * c
+        _need(D, e != D)
+        return _nums(rng, f"The determinant of the matrix {_mat([[a, b], [c, 'x']])} is {m(D)}. What is the value of x? {_ROWS}", e, [
+            (F(D - b * c, a), f"The product {bracket(b)} · {bracket(c)} is subtracted in the determinant, so add it to {m(D)}."), (D + b * c, f"That is {m(a)}x. Divide by {m(a)}."), (F(D, a), f"The product {bracket(b)} · {bracket(c)} counts too."),
+            (F(b * c, a), f"That would make the determinant 0, not {m(D)}."), (-e, f"{m(a)}x is {m(a * e)}, so x is {m(e)}, not {m(-e)}."), (D + b * c - a, f"{m(a)} multiplies x, so divide by it; do not subtract it.")],
+            f"{rule} So {term(a, 'x')} − {bracket(b)} · {bracket(c)} = {m(D)}, which gives {term(a, 'x')} = {m(D + b * c)} and x = {m(e)}.", sub=sub, tags=tags, est=85, signed=True)
+    if rng.random() < 0.4:
+        D, k = _nz(rng, -9, 12), rng.choice([2, 3, 4, 5])
+        val = k * k * D
+        return _nums(rng, f"The determinant of a 2 × 2 matrix A is {m(D)}. What is the determinant of {k}A, the matrix in which every entry of A is multiplied by {k}?", val, [
+            (k * D, f"Each of the two products in the determinant contains two entries, so the factor {k} counts twice."), (D, "Multiplying the entries changes the determinant."), (k ** 4 * D, f"Each product contains two entries, not four, so the factor is {k}²."),
+            (D + k, f"The entries are multiplied by {k}; {k} is not added."), (2 * k * D if k != 2 else 8 * D, f"The factor is {k} · {k} = {k * k}.")],
+            f"{rule} In {k}A it is ({k}a)({k}d) − ({k}b)({k}c) = {k * k}(ad − bc). So it is {k * k} · {bracket(D)} = {m(val)}.", sub=sub, tags=tags, est=90, signed=True, qtype="multi_step_math")
+    k = _nz(rng, -9, 12)
+    _need(a * k % b == 0, abs(a) > 1, abs(b) > 1, a != b)
+    c = a * k // b                                       # a·k − b·c = 0
+    _need(abs(c) <= 15, c != a, k not in (a, b, c))
+    if rng.random() < 0.5:
+        ask, lead = f"For what value of k does the matrix {_mat([[a, b], [c, 'k']])} have no inverse? {_ROWS}", "A matrix has no inverse when its determinant is 0."
+    else:
+        p = rng.randint(2, 20)
+        q = _nz(rng, -12, 20)
+        _need(F(q) * a != F(p) * c)
+        ask = f"For what value of k does the system of equations {joined(term(a, 'x'), term(b, 'y'))} = {p} and {joined(term(c, 'x'), 'ky')} = {q} have no solution?"
+        lead = "When the determinant of the coefficients is 0, the two lines have the same slope, and here they are not the same line, so they never meet."
+    return _nums(rng, ask, k, [
+        (-k, f"{m(a)}k is equal to {bracket(b)} · {bracket(c)}, not to its opposite."), (b * c, f"That is {m(a)}k. Divide by {m(a)}."), (F(a * c, b), f"The product {bracket(b)} · {bracket(c)} goes with {m(a)}k. That multiplies {m(a)} and {m(c)}."), (F(a * b, c), f"The product {bracket(b)} · {bracket(c)} goes with {m(a)}k. That multiplies {m(a)} and {m(b)}."),
+        (c + b - a, "The determinant uses products of entries, not sums."), (F(a, b * c), "That is upside down.")],
+        f"{lead} So {m(a)}k − {bracket(b)} · {bracket(c)} = 0, which gives {m(a)}k = {m(b * c)} and k = {m(k)}.", sub=sub, tags=tags, est=105, signed=True, qtype="multi_step_math")
 
 
+@retrying
 def mv_vectors(rng, d):
-    """Vector sums, scalar multiples and magnitudes."""
-    u, v = [nz(rng, -6, 7), nz(rng, -6, 7)], [nz(rng, -6, 7), nz(rng, -6, 7)]
-    V = lambda w: f"⟨{m(w[0])}, {m(w[1])}⟩"
+    """Vector sums (easy), with factors (medium), the length of a combination (hard)."""
+    u, v = [_nz(rng, -6, 7), _nz(rng, -6, 7)], [_nz(rng, -6, 7), _nz(rng, -6, 7)]
     if d == "easy":
-        s = [u[0] + v[0], u[1] + v[1]]
-        return text(rng, f"If u = {V(u)} and v = {V(v)}, what is u + v?", V(s),
-                    [(V([u[0] - v[0], u[1] - v[1]]), "Add corresponding components."), (V([u[0] * v[0], u[1] * v[1]]), "Vector addition adds components."),
-                     (V([s[1], s[0]]), "Keep the components in order."), (V([u[0] + v[1], u[1] + v[0]]), "Add x to x and y to y."), (V([s[0] + 1, s[1]]), "Recheck the arithmetic.")],
-                    sub="vectors", tags=["vectors"], why=f"⟨{m(u[0])} + ({m(v[0])}), {m(u[1])} + ({m(v[1])})⟩ = {V(s)}.")
+        plus = rng.random() < 0.5
+        s = 1 if plus else -1
+        w = [u[0] + s * v[0], u[1] + s * v[1]]
+        _need(w[0] != w[1])
+        return _texts(rng, f"If u = {_vec(u)} and v = {_vec(v)}, what is u {'+' if plus else '−'} v?", _vec(w), [
+            (_vec([u[0] - s * v[0], u[1] - s * v[1]]), f"That is u {'−' if plus else '+'} v."), (_vec([w[1], w[0]]), "The two components have changed places."), (_vec([w[0], u[1] - s * v[1]]), f"The second components are {'added' if plus else 'subtracted'} too."),
+            (_vec([u[0] * v[0], u[1] * v[1]]), f"The components are {'added' if plus else 'subtracted'}, not multiplied."), (_vec([-w[0], -w[1]]), "That is v − u." if not plus else "Both signs are reversed.")],
+            f"Combine the first components, {m(u[0])} {'+' if plus else '−'} {bracket(v[0])} = {m(w[0])}, and the second, {m(u[1])} {'+' if plus else '−'} {bracket(v[1])} = {m(w[1])}.", sub="vectors", tags=["vectors"], est=55)
     if d == "medium":
-        a, b = nz(rng, 2, 4), nz(rng, -3, 3)
-        s = [a * u[0] + b * v[0], a * u[1] + b * v[1]]
-        return text(rng, f"If u = {V(u)} and v = {V(v)}, what is {a}u {sg(b)}v?".replace("1v", "v"), V(s),
-                    [(V([u[0] + b * v[0], u[1] + b * v[1]]), "Multiply u by its scalar."), (V([a * u[0] - b * v[0], a * u[1] - b * v[1]]), "Check the sign of the second scalar."),
-                     (V([a * (u[0] + v[0]), a * (u[1] + v[1])]), "Each vector has its own scalar."), (V([s[1], s[0]]), "Keep the components in order."),
-                     (V([s[0], s[1] + a]), "Recheck the arithmetic.")],
-                    sub="vectors", tags=["vectors"], why=f"Scale each vector, then add components: {V(s)}.")
-    p, q, h = rng.choice([(3, 4, 5), (5, 12, 13), (6, 8, 10), (8, 15, 17), (7, 24, 25), (9, 12, 15)])
+        a, b = rng.randint(2, 4), rng.choice([-3, -2, -1, 1, 2, 3])
+        w = [a * u[0] + b * v[0], a * u[1] + b * v[1]]
+        _need(w[0] != w[1])
+        return _texts(rng, f"If u = {_vec(u)} and v = {_vec(v)}, what is {joined(term(a, 'u'), term(b, 'v'))}?", _vec(w), [
+            (_vec([u[0] + b * v[0], u[1] + b * v[1]]), f"u has to be multiplied by {a} first."), (_vec([a * u[0] - b * v[0], a * u[1] - b * v[1]]), f"The second vector is {'added' if b > 0 else 'subtracted'}."),
+            (_vec([a * (u[0] + v[0]), a * (u[1] + v[1])]) if b != a else None, f"The factor {a} belongs to u only."), (_vec([w[1], w[0]]), "The two components have changed places."),
+            (_vec([w[0], a * u[1] - b * v[1]]), f"In the second component, {m(b)} · {bracket(v[1])} is {m(b * v[1])}."), (_vec([a * u[0] + b * v[0], u[1] + v[1]]), "The factors multiply the second components too.")],
+            f"First components: {a} · {bracket(u[0])} {'+' if b > 0 else '−'} {f'{abs(b)} · ' if abs(b) > 1 else ''}{bracket(v[0])} = {m(w[0])}. Second components: {a} · {bracket(u[1])} {'+' if b > 0 else '−'} {f'{abs(b)} · ' if abs(b) > 1 else ''}{bracket(v[1])} = {m(w[1])}.", sub="vectors", tags=["vectors"], est=75)
+    p, q, h = rng.choice([(3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (6, 8, 10), (8, 6, 10), (8, 15, 17), (15, 8, 17), (9, 12, 15), (12, 9, 15)])
     w = [p * rng.choice([1, -1]), q * rng.choice([1, -1])]
-    return num(rng, f"What is the magnitude of the vector {V(w)}?", h,
-               [(p + q, "Magnitude is √(x² + y²), not the sum of the components."), (abs(w[0] + w[1]) or 1, "Square each component before adding."),
-                (p * p + q * q, "Take the square root."), (max(p, q), "Both components contribute.")],
-               sub="vectors", tags=["vectors", "magnitude"], why=f"√({p * p} + {q * q}) = √{h * h} = {h}.")
+    a, s = rng.choice([1, 1, 2, 3]), rng.choice([1, -1])
+    v = [s * (w[0] - a * u[0]), s * (w[1] - a * u[1])]
+    _need(v[0], v[1], max(map(abs, v)) <= 20)
+    what = f"{'' if a == 1 else a}u {'+' if s > 0 else '−'} v"
+    size = lambda x, y: math.sqrt(x * x + y * y)
+    other = [a * u[0] - s * v[0], a * u[1] - s * v[1]]
+    return _nums(rng, f"If u = {_vec(u)} and v = {_vec(v)}, what is the magnitude of the vector {what}?", h, [
+        (p + q, "The components are not added. Square them, add the squares, and take the square root."), (h * h, "That is the square of the magnitude. Take its square root."), (abs(p - q), "The components are not subtracted. Square them, add the squares, and take the square root."),
+        (int(size(*other)) if size(*other).is_integer() else None, f"That is the magnitude of {'' if a == 1 else a}u {'−' if s > 0 else '+'} v."), (max(p, q), "That is only one of the components."), (abs(w[0] + w[1]), "The components are not added. Square them, add the squares, and take the square root.")],
+        f"{what} = {_vec(w)}. Its magnitude is √({bracket(w[0])}² + {bracket(w[1])}²) = √{h * h} = {h}.", sub="vectors", tags=["vectors", "magnitude"], est=100, qtype="multi_step_math")
 
 
+@retrying
 def mv_systems(rng, d):
-    """Matrices and vectors in context."""
+    """Matrices and vectors in a situation: a total (easy), a position (medium), a position from two others (hard)."""
     if d == "easy":
-        a = [rng.randint(2, 9) for _ in range(3)]
-        p = [rng.randint(2, 12) for _ in range(3)]
+        a = [rng.randint(5, 40) for _ in range(3)]
+        things, p = rng.choice([(("sandwiches", "salads", "drinks"), [rng.randint(6, 9), rng.randint(4, 8), rng.randint(2, 3)]), (("pens", "notebooks", "folders"), [rng.randint(1, 2), rng.randint(3, 6), rng.randint(2, 4)]),
+                                (("adult", "student", "child"), [rng.randint(10, 15), rng.randint(7, 9), rng.randint(4, 6)])])
+        _need(len(set(a)) == 3, len(set(p)) == 3)
         val = sum(x * y for x, y in zip(a, p))
-        return num(rng, f"A shop sells {a[0]}, {a[1]} and {a[2]} units of three items at prices of ${p[0]}, ${p[1]} "
-                        f"and ${p[2]} each. The total revenue is the product of the row matrix [{a[0]} {a[1]} {a[2]}] "
-                        f"and the column matrix of prices. What is the total revenue, in dollars?", val,
-                   [(sum(a) * sum(p), "Multiply matching entries, then add."), (sum(a) + sum(p), "Multiply quantities by prices."), (a[0] * p[0], "Include all three items.")],
-                   sub="matrix_products", tags=["matrices", "context"],
-                   why=" + ".join(f"{x}·{y}" for x, y in zip(a, p)) + f" = {val}.")
-    u = [nz(rng, -6, 7), nz(rng, -6, 7)]
+        sold = f"{a[0]} {things[0]}, {a[1]} {things[1]}, and {a[2]} {things[2]}"
+        lead = f"A theater sells {a[0]} adult tickets, {a[1]} student tickets, and {a[2]} child tickets" if things[0] == "adult" else f"A store sells {sold}"
+        return _nums(rng, f"{lead}, for ${p[0]}, ${p[1]}, and ${p[2]} each, in that order. The income is the product of the row matrix [{a[0]} {a[1]} {a[2]}] and the column matrix [{p[0]}; {p[1]}; {p[2]}]. What is the income, in dollars? {_ROWS}", val, [
+            (sum(a) * sum(p), "Each number is multiplied by its own price, not by the sum of the prices."), (a[0] * p[0] + a[1] * p[1], "The third product is missing."), (a[0] * p[2] + a[1] * p[1] + a[2] * p[0], "The prices have been matched in the reverse order."),
+            (sum(a) + sum(p), "Each number is multiplied by its price, not added to it."), (round(sum(a) * sum(p) / 3), "The average price does not work, because the three numbers sold are not equal.")],
+            f"Multiply each number by its price, and add: {a[0]} · {p[0]} + {a[1]} · {p[1]} + {a[2]} · {p[2]} = {a[0] * p[0]} + {a[1] * p[1]} + {a[2] * p[2]} = {_n(val)}.", sub="matrix_products", tags=["matrices", "context"], est=75)
+    s, w = [_nz(rng, -8, 8), _nz(rng, -8, 8)], [_nz(rng, -5, 5), _nz(rng, -5, 5)]
+    at = lambda t: [s[0] + t * w[0], s[1] + t * w[1]]
+    point = lambda q: f"({m(q[0])}, {m(q[1])})"
     if d == "medium":
-        k = nz(rng, -4, 4)
-        while abs(k) == 1:
-            k = nz(rng, -4, 4)
-        V = lambda w: f"⟨{m(w[0])}, {m(w[1])}⟩"
-        return text(rng, f"Which vector is parallel to {V(u)}?", V([k * u[0], k * u[1]]),
-                    [(V([u[1], u[0]]), "Swapping components changes the direction."), (V([k * u[0], u[1]]), "Both components must be multiplied by the same number."),
-                     (V([u[0] + k, u[1] + k]), "Adding the same number to each component changes the direction."), (V([-u[1], u[0]]), "That vector is perpendicular."),
-                     (V([k * u[0], -k * u[1]]), "Both components need the same multiplier, sign included.")],
-                    sub="vectors", tags=["vectors", "parallel"], why=f"Parallel vectors are scalar multiples: {k}·{V(u)}.")
-    start = [rng.randint(-5, 6), rng.randint(-5, 6)]
-    t = rng.randint(2, 5)
-    end = [start[0] + t * u[0], start[1] + t * u[1]]
-    return text(rng, f"An object starts at the point ({m(start[0])}, {m(start[1])}) and moves with velocity vector "
-                     f"⟨{m(u[0])}, {m(u[1])}⟩ units per second. Where is it after {t} seconds?", f"({m(end[0])}, {m(end[1])})",
-                [(f"({m(start[0] + u[0])}, {m(start[1] + u[1])})", "Multiply the velocity by the elapsed time."), (f"({m(t * u[0])}, {m(t * u[1])})", "Add the displacement to the starting point."),
-                 (f"({m(end[1])}, {m(end[0])})", "Keep the coordinates in order."), (f"({m(start[0] + t)}, {m(start[1] + t)})", "Use the velocity components."),
-                 (f"({m(start[0] - t * u[0])}, {m(start[1] - t * u[1])})", "Add the displacement; do not subtract it.")],
-                sub="vectors", tags=["vectors", "context"],
-                why=f"Position = start + t·velocity = ({m(start[0])} + {t}({m(u[0])}), {m(start[1])} + {t}({m(u[1])})).")
+        t = rng.randint(2, 6)
+        end = at(t)
+        _need(end[0] != end[1], w[0] != w[1])
+        return _texts(rng, f"A robot on a coordinate grid starts at the point {point(s)} and moves with the constant velocity {_vec(w)}, in units per second. At what point is it after {t} seconds?", point(end), [
+            (point(at(1)), "That is where it is after 1 second."), (point([t * w[0], t * w[1]]), "That is how far it has moved in each direction. Add this to the starting point."), (point([end[1], end[0]]), "The two coordinates have changed places."),
+            (point([s[0] + t * w[1], s[1] + t * w[0]]), "The first component of the velocity changes x, and the second changes y."), (point(at(-t)), "The robot moves with the velocity, not against it."), (point([t * (s[0] + w[0]), t * (s[1] + w[1])]), f"Only the velocity is multiplied by {t}, not the starting point.")],
+            f"In {t} seconds it moves {t} · {_vec(w)} = {_vec([t * w[0], t * w[1]])}. Add this to the starting point: ({joined(m(s[0]), m(t * w[0]))}, {joined(m(s[1]), m(t * w[1]))}) = {point(end)}.", sub="vectors", tags=["vectors", "context"], est=80)
+    t1 = rng.randint(1, 4)
+    t2 = t1 + rng.randint(2, 4)
+    t3 = t2 + rng.randint(1, 5)
+    p1, p2, p3 = at(t1), at(t2), at(t3)
+    step = [t2 - t1, t3 - t2]
+    _need(step[0] != step[1], p3[0] != p3[1], max(map(abs, p3)) <= 40)
+    move = [p2[0] - p1[0], p2[1] - p1[1]]
+    return _texts(rng, f"A robot moves on a coordinate grid with a constant velocity. It is at the point {point(p1)} after {count(t1, 'seconds')} and at the point {point(p2)} after {t2} seconds. At what point is it after {t3} seconds?", point(p3), [
+        (point([p2[0] + move[0], p2[1] + move[1]]), f"That is where it is {step[0]} seconds after the second point, at {t2 + step[0]} seconds."), (point([p2[0] + step[1] * move[0], p2[1] + step[1] * move[1]]), f"{_vec(move)} is the movement in {step[0]} seconds. Divide it by {step[0]} to find the velocity."),
+        (point([t3 * w[0], t3 * w[1]]), "That leaves out the starting point, which is not (0, 0)."), (point([p2[0] + t3 * w[0], p2[1] + t3 * w[1]]), f"From the second point only {t3} − {t2} = {count(step[1], 'seconds')} go by."), (point([p3[1], p3[0]]), "The two coordinates have changed places.")],
+        f"In {step[0]} seconds it moves {_vec(move)}, so the velocity is {_vec(w)}. In the next {count(step[1], 'seconds')} it moves {_vec([step[1] * w[0], step[1] * w[1]])}, from {point(p2)} to {point(p3)}.", sub="vectors", tags=["vectors", "context"], est=110, qtype="multi_step_math")
 
 
 FAMILIES = table_of(
