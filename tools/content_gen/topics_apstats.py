@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import statistics
 from fractions import Fraction as F
 
 from . import figures as G
@@ -107,8 +108,8 @@ def variable_kinds(rng, d):
         return say(rng, lead + "Which of the variables is categorical although it is written with digits?", cap(code),
                    [(cap(disc), "That counts something, so it is quantitative: its values can be added and averaged."), (cap(cont), "That is a measurement, so it is quantitative."), (cap(cat), "That is categorical, but it is not written with digits.")],
                    "Digits do not make a variable quantitative. These digits only name or label a unit: their average would mean nothing.", sub=sub, tags=tags)
-    return say(rng, lead + "A bar chart with one bar for each value is suitable for which of these variables?", cap(cat),
-               [(cap(cont), "Values of a continuous variable are put into intervals and shown in a histogram."), (cap(more), "That is a measurement: it is shown in a histogram, dotplot or stemplot."), (cap(code), f"It is a label, but nearly every one is different, so a bar for each would show nothing.")],
+    return say(rng, lead + "The values of one variable are to be shown in a bar chart, with a bar for each category. Which variable is it?", cap(cat),
+               [(cap(cont), "Values of a continuous variable are put into intervals and shown in a histogram."), (cap(more), "That is a measurement: it is shown in a histogram, dotplot or stemplot."), (cap(disc), "That is a count, so it is quantitative: its values are numbers in order, not categories.")],
                "A bar chart shows how many units fall in each category of a categorical variable.", sub=sub, tags=tags)
 
 
@@ -568,7 +569,8 @@ def compare_stems(rng, d):
         return num(rng, f"The back-to-back stem-and-leaf plot shows the {what}, {n} in each group. How many of the {name} for {g1} are {cut} or more?", x,
                    [(y, f"That is the number for {g2}, on the right."), (x + y, "That counts both groups."), (n - x, f"That is the number below {cut}."), (sum(v // 10 == cut // 10 for v in a), f"That is only the row with stem {cut // 10}."), (sum(v >= cut + 10 for v in a), f"The row with stem {cut // 10} counts too."), (x + 1, "Count the leaves again."), (n, "That is the size of the group.")],
                    f"The leaves for {g1} are to the left of the stems. In the rows with stems {cut // 10} and up there {'is' if x == 1 else 'are'} {x}.", stim, fmt=lambda v: str(int(v)), sub=sub, tags=tags)
-    if ma == mb or abs(ia - ib) < 3 or (ia > ib) != (ra > rb):
+    spread_a, spread_b = statistics.stdev(a), statistics.stdev(b)
+    if ma == mb or abs(ia - ib) < 3 or ra == rb or not (ia > ib) == (ra > rb) == (spread_a > spread_b):        # every measure of spread agrees
         raise Degenerate
     hi, lo = (g1, g2) if ma > mb else (g2, g1)
     wide, thin = (g1, g2) if ia > ib else (g2, g1)
@@ -748,7 +750,7 @@ def two_way_graph(rng, d):
             raise Degenerate
         return num(rng, f"The segmented bar chart shows how the {things} in each of two groups are divided by {v2}. What percent of the {things} in the group “{groups[g]}” are in the category “{cats[c]}”?", s[c],
                    [(sum(s[:c + 1]), f"That is where the part for “{cats[c]}” ends. Subtract where it begins, {sum(s[:c])}%."), ((a, b)[1 - g][c], f"That is the percent for “{groups[1 - g]}”."), (sum(s[:c]), f"That is where the part for “{cats[c]}” begins. Subtract it from where the part ends."), (s[0], f"That is the percent for “{cats[0]}”."), (100 - s[c], f"That is the percent in the other categories."), (s[2], f"That is the percent for “{cats[2]}”.")],
-                   f"The part for “{cats[c]}” runs from {sum(s[:c])}% to {sum(s[:c + 1])}%, so it is {s[c]}% of the bar.", G.stimulus(fig), fmt=lambda v: f"{v}%", lo=1, hi=99, sub=sub, tags=tags + ["segmented_bars"])
+                   f"The part for “{cats[c]}” runs from {sum(s[:c])}% to {sum(s[:c + 1])}%, so it is {s[c]}% of the bar.", G.stimulus(fig), fmt=lambda v: f"{round(v)}%", lo=1, hi=99, sub=sub, tags=tags + ["segmented_bars"])
     if d == "medium":
         linked = rng.random() < 0.5
         if not linked:
@@ -919,7 +921,7 @@ def exclusive(rng, d):
         raise Degenerate
     O = {"independent": "Independent, but not mutually exclusive", "exclusive": "Mutually exclusive, but not independent", "neither": "Neither mutually exclusive nor independent", "both": "Both mutually exclusive and independent"}
     facts = f"P(A and B) = {a} + {b} − {dec(u, 3)} = {dec(both, 3)}, and P(A) × P(B) = {dec(a * b, 3)}."
-    return say(rng, f"For two events, P(A) = {a}, P(B) = {b} and P(A or B) = {dec(u, 3)}. What are the events A and B?", O[kind],
+    return say(rng, f"For two events, P(A) = {a}, P(B) = {b} and P(A or B) = {dec(u, 3)}. How are the events A and B related?", O[kind],
                [(O[k], facts + (" Mutually exclusive events with probabilities above 0 cannot be independent: if one happens, the other cannot." if k == "both" else " Compare the first number with 0 and with the second.")) for k in O if k != kind],
                facts + {"independent": " The two are equal, so the events are independent. They can happen together, so they are not mutually exclusive.", "exclusive": " The events cannot happen together, so they are mutually exclusive. If one happens, the other has probability 0, so they are not independent.", "neither": " The first is not 0, so the events can happen together. It is not equal to the second, so they are not independent."}[kind], sub=sub, tags=tags + ["independence"], est=100)
 
@@ -980,7 +982,7 @@ def build_distribution(rng, d):
         dist = [(1 - q) ** 2, 2 * q * (1 - q), q ** 2]
         return num(rng, f"A spinner has {n} equal parts, and {a} of them {'is' if a == 1 else 'are'} red. It is spun twice. Let X be the number of times it lands on red. What is P(X = {k})?", dist[k],
                    [(q * (1 - q), "Red can come on the first spin or on the second: count both orders." if k == 1 else "That is the probability of one red in one given order."), (dist[(k + 1) % 3], f"That is P(X = {(k + 1) % 3})."), (dist[(k + 2) % 3], f"That is P(X = {(k + 2) % 3})."), (F(1, 3), "The three values of X are not equally likely."), (q if k else 1 - q, "That is the probability for one spin."), (1 - dist[k], f"That is the probability that X is not {k}.")],
-                   f"On each spin P(red) = {frac(q)} and P(not red) = {frac(1 - q)}. " + {0: f"P(X = 0) = ({frac(1 - q)})({frac(1 - q)}) = {frac(dist[0])}.", 1: f"One red can come first or second: P(X = 1) = 2({frac(q)})({frac(1 - q)}) = {frac(dist[1])}.", 2: f"P(X = 2) = ({frac(q)})({frac(q)}) = {frac(dist[2])}."}[k], fmt=frac, sub=sub, tags=tags)
+                   f"On each spin P(red) = {frac(q)} and P(not red) = {frac(1 - q)}. " + {0: f"P(X = 0) = ({frac(1 - q)})({frac(1 - q)}) = {frac(dist[0])}.", 1: f"One red can come first or second: P(X = 1) = 2({frac(q)})({frac(1 - q)}) = {frac(dist[1])}.", 2: f"P(X = 2) = ({frac(q)})({frac(q)}) = {frac(dist[2])}."}[k], fmt=frac, lo=F(1, 100), hi=F(99, 100), sub=sub, tags=tags)
     r, b = rng.randint(2, 5), rng.randint(2, 5)
     n = r + b
     if r == b and rng.random() < 0.7:
@@ -990,7 +992,7 @@ def build_distribution(rng, d):
     if rng.random() < 0.5:
         return num(rng, f"A box holds {r} {x} and {b} {y} {thing}. Two are taken at random without replacement. Let X be the number of {x} {thing} taken. What is P(X = 1)?", dist[1],
                    [(dist[1] / 2, f"The {x} one can come first or second: count both orders."), (F(2 * r * b, n * n), "That is for drawing with replacement. After the first draw only " + f"{n - 1} are left."), (F(r, n), "That is the probability for one draw."), (dist[0], "That is P(X = 0)."), (dist[2], "That is P(X = 2)."), (1 - dist[1], "That is the probability that X is not 1.")],
-                   f"P(X = 1) = ({r}/{n})({b}/{n - 1}) + ({b}/{n})({r}/{n - 1}) = {frac(dist[1])}.", fmt=frac, sub=sub, tags=tags + ["without_replacement"], est=100)
+                   f"P(X = 1) = ({r}/{n})({b}/{n - 1}) + ({b}/{n})({r}/{n - 1}) = {frac(dist[1])}.", fmt=frac, lo=F(1, 100), hi=F(99, 100), sub=sub, tags=tags + ["without_replacement"], est=100)
     mean = F(2 * r, n)
     return num(rng, f"A box holds {r} {x} and {b} {y} {thing}. Two are taken at random without replacement. Let X be the number of {x} {thing} taken. What is the mean of X?", mean,
                [(1, "The three values are not equally likely, so the mean is not simply the middle one."), (dist[1], "That is P(X = 1). The mean also needs 2 × P(X = 2)."), (dist[1] + dist[2], "That is P(X ≥ 1). Multiply P(X = 2) by 2."), (F(r, n), "That is the mean for one draw."), (dist[1] / 2 + 2 * dist[2], f"Find P(X = 1) again: the {x} one can come first or second."), (2 * dist[1] + dist[2], "Multiply each probability by its own value of X.")],
@@ -1055,7 +1057,7 @@ def randomization(rng, d):
     for _ in range(runs):
         rng.shuffle(pool)
         sims.append(math.floor((sum(pool[:m]) - sum(pool[m:])) / m + 0.5))
-    if max(sims.count(v) for v in sims) > 12 or len(set(sims)) < 7:
+    if max(sims.count(v) for v in sims) > 12 or len(set(sims)) < 7 or abs(sum(sims)) > 0.4 * runs:
         raise Degenerate
     small = d == "hard" and rng.random() < 0.5
     choices = [x for x in range(1, 12) if (0 < sum(s >= x for s in sims) <= 2 if small or d != "hard" and rng.random() < 0.4 else 5 <= sum(s >= x for s in sims) <= 14)]

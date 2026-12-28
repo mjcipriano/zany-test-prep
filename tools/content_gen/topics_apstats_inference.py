@@ -264,7 +264,7 @@ def diff_phat_dist(rng, d):
     if d == "easy":
         return num(rng, lead + f"What is the mean of the sampling distribution of the difference in sample proportions, {a} minus {b}?", m,
                    [(-m, f"Subtract in the order asked for: {a} minus {b}."), (round((p1 + p2) / 2, 3), "That is the average of the two proportions, not their difference."), (round((n1 * p1 + n2 * p2) / (n1 + n2), 3), "That is the proportion in both samples together."), (0, "The mean is 0 only if the two population proportions are equal."), (n1 * p1 - n2 * p2, "That is a difference of counts."), (round(p1 + p2, 3), "Subtract the two proportions; do not add them.")],
-                   f"The sample proportions are unbiased, so the mean of their difference is p₁ − p₂ = {p1} − {p2} = {dec(m)}.", fmt=lambda v: dec(v, 3), sub=sub, tags=tags)
+                   f"The sample proportions are unbiased, so the mean of their difference is p₁ − p₂ = {p1} − {p2} = {dec(m)}.", fmt=lambda v: dec(v, 3), lo=-1, hi=1, sub=sub, tags=tags)
     if d == "medium":
         return num(rng, lead + "What is the standard deviation of the difference in sample proportions?", sd,
                    [(math.sqrt(v1) + math.sqrt(v2), "Add the variances first, and then take one square root."), (v1 + v2, "That is the variance. Take the square root."), (math.sqrt(abs(v1 - v2)), "The variances add, even though the proportions are subtracted."), (math.sqrt(v1), f"That is for the {a} alone."), (math.sqrt(v2), f"That is for the {b} alone."), (math.sqrt(m * (1 - m) / (n1 + n2)), "Each sample contributes its own p(1 − p)/n."), (sd * 2, "Recheck each part: p(1 − p)/n for each sample.")],
@@ -282,12 +282,12 @@ def diff_phat_dist(rng, d):
     z = rng.choice([1, 1.5, 2, 2.5, -1, -1.5])
     c = round(m + z * sd, 3)
     zz = round((c - m) / sd, 2)
-    val = lambda v: round(v, 3)
+    val = lambda v: round(v, 4)
     tail = 1 - phi(zz)
     A = abs(zz)
-    return num(rng, lead + f"The difference in sample proportions ({a} minus {b}) is approximately normal with a standard deviation of {dec(sd, 4)}. What is the probability that it is greater than {dec(c, 3)}? (P(Z < {dec(A)}) = {dec(phi(A), 3)})", val(tail),
+    return num(rng, lead + f"The difference in sample proportions ({a} minus {b}) is approximately normal with a standard deviation of {dec(sd, 4)}. What is the probability that it is greater than {dec(c, 3)}? (P(Z < {dec(A)}) = {dec(phi(A), 4)})", val(tail),
                [(val(1 - tail), "That is the area on the other side."), (val(2 * (1 - phi(A))), "That counts both tails."), (val(phi(A) - 0.5), "That is the area between the mean and the cutoff."), (0.5, f"The mean of the difference is {dec(m)}, not {dec(c, 3)}."), (val(2 * phi(A) - 1), "That is the area between two values the same distance from the mean."), (val(tail / 2), "The area in one tail is not halved again.")],
-               f"The mean of the difference is {p1} − {p2} = {dec(m)}, so z = ({dec(c, 3)} − {dec(m)})/{dec(sd, 4)} = {dec(zz)}. The area to the right is {dec(val(tail), 3)}.", fmt=lambda v: dec(v, 3), lo=0.0005, hi=0.9995, sub=sub, tags=tags, est=120)
+               f"The mean of the difference is {p1} − {p2} = {dec(m)}, so z = ({dec(c, 3)} − {dec(m)})/{dec(sd, 4)} = {dec(zz)}. The area to the right is {dec(val(tail), 4)}.", fmt=lambda v: dec(v, 4), lo=0.0005, hi=0.9995, sub=sub, tags=tags, est=120)
 
 
 def _two_props(rng):
@@ -700,7 +700,7 @@ def diff_mean_dist(rng, d):
         r1 = "both populations are approximately normal" if norm else f"both samples have at least 30 {a.split()[0]}" if ok else f"one of the samples has only {min(n1, n2)} values, and its population is skewed"
         if a.split()[0] != b.split()[0]:
             r1 = r1.replace(a.split()[0], "values")
-        r2 = f"the two samples together have {n1 + n2} values, which is far more than 30"
+        r2 = f"the two samples together have {n1 + n2} values, and only the total number counts"
         return grid(rng, f"The mean {what} of random samples of {n1} {a} and {n2} {b} is to be compared. {shape}. Is the sampling distribution of the difference in sample means approximately normal?", ["Yes", "No"] if ok else ["Yes", "Not necessarily"], [r1, r2], ("Yes" if ok else "Not necessarily", r1),
                     lambda v, r: ("That is the right thing to look at, and it leads to the other answer." if r == r1 else "The total does not decide it. Each sample must be large, at least 30, or come from a normal population."),
                     ("Normal populations give a normal sampling distribution for samples of any size." if norm else "With at least 30 values in each sample, the difference in means is approximately normal, although the populations are skewed." if ok else f"Skewed populations need at least 30 values in each sample. Here one has {min(n1, n2)}."), sub=sub, tags=tags + ["conditions"], est=90)
@@ -714,6 +714,15 @@ def diff_mean_dist(rng, d):
                f"The mean of the difference is {m1} − {m2} = {m1 - m2}, so z = ({dec(c, 1)} − {m1 - m2})/{dec(sd, 3)} = {dec(zz)}. The area to the right is {dec(tail, 3)}.", fmt=lambda v: dec(v, 3), lo=0.0005, hi=0.9995, sub=sub, tags=tags, est=130)
 
 
+def t_star(df, tail=0.025):
+    """The t value with area ``tail`` to its right, to three places."""
+    lo, hi = 0.5, 15.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if t_tail(mid, df) > tail else (lo, mid)
+    return round(lo, 3)
+
+
 def two_mean_interval(rng, d):
     """Topic 4.7: a two-sample t interval for a difference in means."""
     a, b, what, unit, means, sds = rng.choice(TWO_MEAN)
@@ -723,14 +732,16 @@ def two_mean_interval(rng, d):
         n1, n2 = rng.choice([(12, 20), (15, 24), (10, 18), (22, 14), (30, 16), (25, 12), (18, 28)])
         low, top = min(n1, n2) - 1, n1 + n2 - 2
         good = round(low + (top - low) * rng.uniform(0.35, 0.8), 1)
-        return num(rng, f"A two-sample t interval compares the mean {what} of {n1} {a} and {n2} {b}. Technology finds the degrees of freedom. Which could be the number that it gives?", good,
-                   [(round(low - rng.uniform(1.5, 3.5), 1), f"The degrees of freedom are never less than those of the smaller sample, {min(n1, n2)} − 1 = {low}."), (round(top + rng.uniform(1.2, 3.5), 1), f"The degrees of freedom are never more than {n1} + {n2} − 2 = {top}."), (round(top + rng.uniform(4.5, 8), 1), f"The degrees of freedom are never more than {n1} + {n2} − 2 = {top}."), (round(low - rng.uniform(4, 5.5), 1), f"The degrees of freedom are never less than those of the smaller sample, {min(n1, n2)} − 1 = {low}."), (round(top * 2.1, 1), f"The degrees of freedom are never more than {n1} + {n2} − 2 = {top}.")],
-                   f"For two samples the degrees of freedom lie between the smaller of n₁ − 1 and n₂ − 1, here {low}, and n₁ + n₂ − 2, here {top}. They need not be a whole number.", fmt=lambda v: f"{v:.1f}", lo=1, sub=sub, tags=["degrees_of_freedom", "difference"])
+        N = lambda v: f"{v:.1f}"
+        wrong = [(round(low - rng.uniform(1.5, 3.5), 1), f"The degrees of freedom are never less than those of the smaller sample, {min(n1, n2)} − 1 = {low}."), (round(top + rng.uniform(1.2, 3.5), 1), f"The degrees of freedom are never more than {n1} + {n2} − 2 = {top}."), (round(top + rng.uniform(4.5, 8), 1), f"The degrees of freedom are never more than {n1} + {n2} − 2 = {top}."), (round(low - rng.uniform(4, 5.5), 1), f"The degrees of freedom are never less than those of the smaller sample, {min(n1, n2)} − 1 = {low}."), (round(top * 2.1, 1), f"The degrees of freedom are never more than {n1} + {n2} − 2 = {top}.")]
+        return say(rng, f"A two-sample t interval compares the mean {what} of {n1} {a} and {n2} {b}. Technology finds the degrees of freedom. Which could be the number that it gives?", N(good),
+                   [(N(v), note) for v, note in rng.sample(wrong, 3)],
+                   f"For two samples the degrees of freedom lie between the smaller of n₁ − 1 and n₂ − 1, here {low}, and n₁ + n₂ − 2, here {top}. They need not be a whole number.", sub=sub, tags=["degrees_of_freedom", "difference"])
     if d == "medium":
         n1, n2 = rng.choice([(25, 25), (36, 36), (49, 36), (40, 50), (64, 49)])
-        t = rng.choice([2.01, 2.00, 1.99])
-        t = {25: 2.012, 36: 1.995, 49: 1.992, 40: 1.988, 64: 1.983}[n1]
-        se = math.sqrt(s1 * s1 / n1 + s2 * s2 / n2)
+        v1, v2 = s1 * s1 / n1, s2 * s2 / n2
+        se = math.sqrt(v1 + v2)
+        t = t_star((v1 + v2) ** 2 / (v1 * v1 / (n1 - 1) + v2 * v2 / (n2 - 1)))
         I = lambda c, h: span(c - h, c + h)
         m = m1 - m2
         return say(rng, f"In independent random samples, {n1} {a} have a mean {what} of {m1} {unit} (s = {s1}), and {n2} {b} have a mean of {m2} {unit} (s = {s2}). What is the 95% confidence interval for the difference in population means, {a} minus {b}? (t* = {t:.3f})", I(m, t * se),
@@ -812,14 +823,14 @@ def two_mean_test_setup(rng, d):
                    {"t": "One quantitative variable is measured on two independent samples, and the population standard deviations are not known: a two-sample t test.", "z": "A yes-or-no variable in two independent samples calls for a two-sample z test for proportions.",
                     "chi": "A categorical variable with three categories, in separate samples from two populations, calls for a chi-square test for homogeneity."}[key], sub=sub, tags=["procedure", "difference"], est=75)
     trial = rng.random() < 0.5
-    cond_t = "Chance decided who got which treatment, and each group has at least 30 values or shows no strong skewness or outliers"
+    cond_t = "The treatments were assigned at random, and each group has at least 30 values or shows no strong skewness or outliers"
     cond_s = "The samples are random and independent, each is at most 10% of its population, and each has at least 30 values or shows no strong skewness or outliers"
     if trial:
         lead = f"Eighty volunteers are split at random between two diets, and the weight lost by each is measured. A two-sample t test of the difference in means is planned."
         lead = rng.choice([lead, "Sixty volunteers are split at random between two kinds of glasses, and the reading speed of each is measured. A two-sample t test of the difference in means is planned.", "Ninety plants are split at random between two kinds of light, and the height of each after a month is measured. A two-sample t test of the difference in means is planned."])
-        right, other, why = cond_t.replace("who got", "which unit got") if "plants" in lead else cond_t, cond_s, "In a randomized experiment, random assignment takes the place of random sampling, and the 10% condition does not apply. The shape still has to be checked in both groups."
+        right, other, why = cond_t, cond_s, "In a randomized experiment, random assignment takes the place of random sampling, and the 10% condition does not apply. The shape still has to be checked in both groups."
         note = "Nobody was sampled from two populations here. In a randomized experiment the 10% condition is not needed."
-        more = [("Chance decided who got which treatment, and each group has at least 10 successes and 10 failures", "Successes and failures are counted for proportions. Here each unit gives a measurement."), ("Chance decided who got which treatment, and the two groups have the same standard deviation", "The two-sample t test does not need equal standard deviations.")]
+        more = [("The treatments were assigned at random, and each group has at least 10 successes and 10 failures", "Successes and failures are counted for proportions. Here each unit gives a measurement."), ("The treatments were assigned at random, and the two groups have the same standard deviation", "The two-sample t test does not need equal standard deviations.")]
     else:
         lead = f"Samples of {n1} of the {a} and {n2} of the {b} are taken without replacement, and the {what} is measured. A two-sample t test of the difference in means is planned."
         right, other, why = cond_s, cond_t, "Two samples without replacement need random and independent samples, the 10% condition for each population, and large samples or data with no strong skewness or outliers."
@@ -898,7 +909,7 @@ def intercept_sense(rng, d):
 
 
 # (y, x, unit of x, lowest and highest x in the data, values outside that range)
-RANGES = [("the time to walk a trail", "its length", "miles", 2, 9, (14, 18, 25)), ("the price of a used phone", "its age", "months", 6, 36, (1, 60, 84)), ("the weight of a puppy", "its age", "weeks", 8, 26, (1, 52, 104)), ("the cost of a wedding", "the number of guests", "guests", 40, 180, (5, 300, 500)), ("the height of a corn plant", "the days since planting", "days", 14, 60, (3, 120, 200)), ("the electricity a house uses in a day", "the outdoor temperature", "°F", 65, 98, (10, 30, 115))]
+RANGES = [("the time to walk a trail", "its length", "miles", 2, 9, (0.5, 14, 18, 25)), ("the price of a used phone", "its age", "months", 6, 36, (1, 2, 60, 84)), ("the weight of a puppy", "its age", "weeks", 8, 26, (1, 3, 52, 104)), ("the cost of a wedding", "the number of guests", "guests", 40, 180, (5, 12, 300, 500)), ("the height of a corn plant", "the days since planting", "days", 14, 60, (3, 6, 120, 200)), ("the electricity a house uses in a day", "the outdoor temperature", "°F", 65, 98, (10, 30, 115, 125))]
 
 
 def prediction_range(rng, d):
@@ -906,7 +917,7 @@ def prediction_range(rng, d):
     y, x, unit, lo, hi, outs = rng.choice(RANGES)
     sub, tags = "regression", ["extrapolation"]
     lead = f"A least-squares line for predicting {y} from {x} was found from data with values from {lo} to {hi} {unit}. "
-    U = lambda v: f"{v} {unit}"
+    U = lambda v: f"1 {unit[:-1]}" if v == 1 else f"{v} {unit}"
     inside = sorted(rng.sample(range(lo + 1, hi), 3))
     if d == "easy":
         out = rng.choice(outs)
@@ -914,9 +925,9 @@ def prediction_range(rng, d):
                    f"Extrapolation means predicting for a value of x outside the range of the data. {out} is {'above' if out > hi else 'below'} the range from {lo} to {hi}.", sub=sub, tags=tags)
     near = rng.choice(inside)
     if d == "medium":
-        return num(rng, lead + "For which value is the prediction from the line the most trustworthy?", near,
-                   [(v, f"{v} is {'above' if v > hi else 'below'} the range of the data. The pattern may be different there.") for v in outs],
-                   f"The line describes the pattern from {lo} to {hi}. Of the four values, only {near} is inside that range.", fmt=U, sub=sub, tags=tags)
+        return say(rng, lead + "For which value is the prediction from the line the most trustworthy?", U(near),
+                   [(U(v), f"{v} is {'above' if v > hi else 'below'} the range of the data. The pattern may be different there.") for v in rng.sample(outs, 3)],
+                   f"The line describes the pattern from {lo} to {hi}. Of the four values, only {near} is inside that range.", sub=sub, tags=tags)
     raise Degenerate
 
 
