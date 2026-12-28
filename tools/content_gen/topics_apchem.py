@@ -369,7 +369,7 @@ def solution_boxes(rng, d):
         n = rng.choice([6, 8, 10, 12])
         way = rng.choice(["water", "evaporate", "pour"])
         stim = F.stimulus(F.particles([("Before", {"Glucose molecule": n})], seed=rng.randrange(1000)))
-        f = lambda v: f"{v:.0f} molecules"
+        f = lambda v: "1 molecule" if v == 1 else f"{v:.0f} molecules"
         if way == "water":
             k = rng.choice([2] if n in (10, 8) else [2, 3] if n in (6, 12) else [2])
             val, what = n / k, f"Water is added until the volume of the solution is {'twice' if k == 2 else 'three times'} as large."

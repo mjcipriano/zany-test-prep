@@ -1212,7 +1212,7 @@ def rx_redox(rng, d):
         parts, q0 = atoms(sp)
         k = parts[el]
         usual = {"O": -2, "H": 1, "K": 1, "Na": 1}
-        rest = " and ".join(f"{n if n > 1 else ''}{' × ' if n > 1 else ''}{_ox(usual[e])} for {e}" for e, n in parts.items() if e != el)
+        rest = " and ".join(f"{_ox(usual[e])} for {e}" if n == 1 else f"{_ox(usual[e])} for each of {n} {e} atoms ({_ox(usual[e] * n)} in all)" for e, n in parts.items() if e != el)
         rest = "Count " + rest
         return text(rng, f"What is the oxidation number of {el} in {sp}?", _ox(v),
                     [(_ox(w), f"Then the oxidation numbers in {sp} would add up to {_ox(q0 + (w - v) * k)}, not {_ox(q0)}.") for w in wrong],
