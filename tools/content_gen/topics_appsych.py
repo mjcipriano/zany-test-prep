@@ -33,15 +33,14 @@ def report(title, body):
     return text(title, body, INVENTED)
 
 
-def report_and_table(title, body, caption, heads, rows):
-    return several(title, [text("The study", body, INVENTED), {**table(caption, heads, rows), "title": "The results"}])
+def report_and_table(title, body, caption, heads, rows, credit=INVENTED):
+    return several(title, [text("The study", body, credit), {**table(caption, heads, rows), "title": "The results"}])
 
 
 # ==================================================================== computed families
 
-# (what was compared, what was measured)
-_EFFECTS = [("Praise for effort", "time on a task"), ("A short nap", "recall of a list"), ("Background music", "puzzles solved"), ("A daily walk", "mood ratings"), ("Phone in sight", "test score"),
-            ("Self-quizzing", "exam score"), ("Later start time", "alertness"), ("Handwritten notes", "quiz score"), ("Peer tutoring", "reading score"), ("A gratitude diary", "well-being")]
+# what each experiment tested, against a group that went without; at most 13 letters, so that the table fits a phone
+_EFFECTS = ["Effort praise", "Short nap", "Quiet music", "Daily walk", "Phone in view", "Self-quizzing", "Later start", "Paper notes", "Peer tutoring", "Gratitude log"]
 _SMALL, _MEDIUM, _LARGE = (0.08, 0.12, 0.15, 0.2), (0.35, 0.4, 0.5, 0.6), (0.8, 0.9, 1.1, 1.3)
 
 
@@ -70,7 +69,7 @@ def effect_table(rng, d):
     eq = lambda i: f"p {p[i]}" if p[i].startswith("<") else f"p = {p[i]}"
     order = list(range(4))
     rng.shuffle(order)
-    names = [rows[i][0] for i in range(4)]
+    names = rows
     show = lambda heads, col: data_table("Four experiments: effect size, p value and number of people", heads, [[names[i], *[c[i] for c in col]] for i in order])
     stim = show(["Tested", "Effect", "p", "People"], [size, p, [f"{n:,}" for n in people]])
     if d == "easy":
@@ -483,7 +482,7 @@ SENSES = [
           ("Sensorineural deafness, because his inner ear is damaged", "On the skull device he hears as well as anyone.")],
          "Lee hears well when the sound goes straight to the inner ear. The trouble must be on the way there, in the ear canal, the eardrum or the small bones: conduction deafness."),
         (_B, "Mia worked for years beside loud machines. What has most likely been damaged?", "The hair cells of her inner ear",
-         [("The small bones of her middle ear", "Then the skull device would help her, and it does not."), ("The outer part of her ear, which collects sound", "Then the skull device would help her, and it does not."), ("The semicircular canals of her inner ear", "They serve balance, not hearing.")],
+         [("The small bones of her middle ear", "Then the skull device would help her, and it does not."), ("The outer part of her ear, which collects sound", "The skull device goes around the outer ear, so she would hear well with it."), ("The semicircular canals of her inner ear", "They serve balance, not hearing.")],
          "Loud noise destroys hair cells, which turn vibration into nerve signals, and they do not grow back. This is sensorineural deafness, so making the sound go around the outer and middle ear does not help.")),
     one("place-on-the-membrane", "hard", _B, "Hair cells near one end of the cochlea respond most to high tones, and cells near the other end to low tones. Which theory of pitch does this support, and which tones does the theory explain best?", "Place theory; it explains high tones best",
         [("Frequency theory; it explains high tones best", "Frequency theory says that the nerve fires as often as the tone vibrates. A neuron cannot fire that fast for high tones."), ("Place theory; it explains low tones best", "Low tones move a wide stretch of the membrane, so place is a poor guide to them."),

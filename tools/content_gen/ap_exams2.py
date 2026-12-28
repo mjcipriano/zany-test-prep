@@ -18,9 +18,10 @@ STATS_TITLES = {
 #  [(test module name, questions, minutes)], test intro, extra titles)
 CONCEPT_COURSES = [
     ("psych_gen", "appsych", "AP Psych", "AP Psychology", "Mind, brain & behavior", 20261215,
-     ("psychology", "Psychology"), "psy", [("Section I · Multiple choice", 75, 90, {"quotas": [{"tag": "data-question", "count": 24}]})],
+     ("psychology", "Psychology"), "psy", [("Section I · Multiple choice", 75, 90, {"sets": [{"tag": "by-topic", "count": 5, "size": 3}], "quotas": [{"tag": "data-question", "count": 15}]})],
      "This mirrors the multiple-choice section of the exam: 75 questions in 90 minutes, four choices each. The first "
-     "51 ask you to define concepts and apply them to situations; the last 24 give you a study, a table or a graph. "
+     "15 come in five sets on a short study or report, as the real exam has some; the next 45 ask you to define concepts "
+     "and apply them to situations; the last 15 give you a study, a table or a graph. "
      "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("hug_gen", "aphug", "AP Human Geo", "AP Human Geography", "People, places & patterns", 20261216,
      ("human_geography", "Human Geography"), "hug", [("Section I · Multiple choice", 60, 60, {"quotas": [{"tag": "data-question", "count": 18}]})],
