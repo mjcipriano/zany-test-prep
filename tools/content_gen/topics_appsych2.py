@@ -105,7 +105,7 @@ def schedule_graph(rng, d):
         return ask(rng, f"Plan A: {story.format(n=n)} {tail.format(t=f'{total} {unit}')} Which kind of schedule is plan A?", f"{times}, on a fixed-ratio schedule",
                    [(f"{times}, on a fixed-interval schedule", "The number is right. The reward depends on how much is done, not on time."), (f"{times + 1}, on a fixed-ratio schedule", f"The last {extra} {unit} do not make up a full {n}."),
                     (f"{times + 1}, on a variable-ratio schedule", f"The number needed is always {n}, so it is fixed, and the last {extra} do not make up a full {n}.")],
-                   f"{total} ÷ {n} = {times} with {extra} left over. A set number of responses for each reward is a fixed-ratio schedule. Plan B, paid by time, is closer to an interval schedule.", stim, tags=TAGS)
+                   f"{n} × {times} = {n * times}, which leaves {extra} over. A set number of responses for each reward is a fixed-ratio schedule. Plan B, paid by time, is closer to an interval schedule.", stim, tags=TAGS)
     kind = rng.choice(list(_NAMES))
     if d == "hard":
         a, b = rng.sample(["FI", "VI", "FR", "VR"], 2)
@@ -154,7 +154,7 @@ def ratio_iq(rng, d):
     say = "Early tests gave IQ as mental age divided by actual (chronological) age, times 100. "
     i = rng.randrange(3)
     if d == "easy":
-        return ask(rng, say + f"What is {names[i]}'s IQ?", iq[i], [(dec(ages[i] * 100 / mental[i], 0), "That divides actual age by mental age. Turn it round."), (100 + (mental[i] - ages[i]), "That adds the difference in years to 100."), (100, "That is the IQ of a child whose mental age and actual age are the same."), (mental[i] * 10, "Divide by the actual age, then multiply by 100.")],
+        return ask(rng, say + f"What is {names[i]}'s IQ?", iq[i], [(dec(ages[i] * 100 / mental[i], 0), "That divides actual age by mental age. Turn it around."), (100 + (mental[i] - ages[i]), "That adds the difference in years to 100."), (100, "That is the IQ of a child whose mental age and actual age are the same."), (mental[i] * 10, "Divide by the actual age, then multiply by 100.")],
                    f"{mental[i]} ÷ {ages[i]} × 100 = {iq[i]}.", stim, tags=TAGS, rank=False)
     if d == "medium":
         hi, lo = iq.index(max(iq)), iq.index(min(iq))
@@ -230,7 +230,7 @@ PERCEPTION = [
     one("thirteen-or-b", "medium", _P, "The same handwritten shape is read as “13” between 12 and 14, and as “B” between A and C. What does this show?", "Context and expectation shape what we perceive",
         [("The shape on the retina is different in the two cases", "The shape is the same. Only its neighbors change."), ("Letters are perceived more slowly than numbers are", "Speed was not measured."), ("Perception depends only on the details of the image", "Then the shape would be read in the same way both times.")],
         "This is top-down processing. What we expect, here from the neighboring signs, decides between two readings of the same image."),
-    one("two-readings-of-a-gesture", "hard", _P, "People from two countries watch the same silent clip of two men standing close and talking loudly. Viewers from one country say that the men are arguing. Viewers from the other say that they are friends. What is the best explanation?",
+    one("two-readings-of-a-gesture", "hard", _P, "People from two countries watch the same clip of two men who stand close together and talk loudly in a language that none of the viewers knows. Viewers from one country say that the men are arguing. Viewers from the other say that they are friends. What is the best explanation?",
         "Cultural experience gives each group a different schema for such talk", [("The two groups received different sensory information from the clip", "The clip was the same for both."), ("One of the groups used top-down processing and the other did not", "Both used what they knew. They knew different things."),
                                                                                  ("The viewers who saw an argument were paying closer attention", "Nothing suggests this. The two groups read the same details differently.")],
         "A schema is a framework built from experience. Where people usually stand close and speak loudly, the scene looks friendly. Culture filters perception."),
@@ -252,7 +252,7 @@ THINKING = [
          [("“How long did I have to work to pay for this ticket?”", "That turns attention to the money that is gone."), ("“How many of my friends have paid for tickets too?”", "What others have paid does not matter for this choice."), ("“What did I do the last time that there was a storm?”", "An old habit may not suit this case. That would be closer to a mental set.")],
          "The question takes the past cost out of the decision and leaves only what lies ahead.")),
     one("six-heads-in-a-row", "easy", _P, "A fair coin has come up heads six times in a row. Nadia bets on tails, because “tails is due.” What is her mistake?", "The gambler's fallacy",
-        [("The sunk-cost fallacy", "That is going on with something because of what has already been put into it."), ("The representativeness heuristic", "That is judging by likeness to a typical case. It may lie behind her feeling, but the named error about chance events is another."), ("Confirmation bias", "That is looking for evidence that agrees with a belief.")],
+        [("The sunk-cost fallacy", "That is going on with something because of what has already been put into it."), ("The availability heuristic", "That is judging how likely something is by how easily examples come to mind."), ("Confirmation bias", "That is looking for evidence that agrees with a belief.")],
         "The coin has no memory. The chance of tails is one half on every toss, whatever has happened before."),
     one("best-example-of-a-bird", "easy", _P, "Asked to name a bird, most people say “robin” or “sparrow,” and almost nobody says “penguin.” What does this show?", "People judge a category by its prototype",
         [("People have no schema for birds that cannot fly", "They know that a penguin is a bird. It is just not the best example."), ("People use an algorithm to search their memory", "An algorithm would go through every bird."), ("People are primed by the last bird that they saw", "Few of them have just seen a robin.")],
@@ -260,9 +260,9 @@ THINKING = [
     one("yellow-then-fruit", "medium", _P, "People read a list of colors that includes “yellow.” Asked afterward to name any fruit, they say “banana” far more often than people who did not read the list. What explains this?", "Priming",
         [("Framing", "That is presenting the same facts in a different way."), ("Chunking", "That is grouping items to remember more of them."), ("A mental set", "That is sticking to a method that has worked before.")],
         "Something seen or heard earlier makes related ideas easier to reach, often without the person knowing."),
-    one("uses-for-a-brick", "medium", _P, "A psychologist gives people three minutes to think of as many uses for a brick as they can. What is she measuring?", "Divergent thinking",
-        [("Convergent thinking", "That is narrowing down to the one right answer."), ("Crystallized intelligence", "That is stored knowledge and vocabulary."), ("Executive control of movement", "Nobody has to move the brick.")],
-        "Divergent thinking goes off in many directions, and it is a part of creativity. Someone who can think only of building with a brick is held back by functional fixedness."),
+    one("uses-for-a-parking-lot", "medium", _P, "A town asks its residents to send in every idea they can think of for an empty parking lot, however odd. Which kind of thinking does it hope for?", "Divergent thinking",
+        [("Convergent thinking", "That is narrowing down to the one right answer."), ("Crystallized intelligence", "That is stored knowledge and vocabulary."), ("Functional fixedness", "That would be seeing the lot only as a place for cars.")],
+        "Divergent thinking goes off in many directions, and it is a part of creativity. Choosing the one plan that fits the budget afterward takes convergent thinking."),
     one("planning-the-party", "medium", _P, "Since an injury to his frontal lobes, Mr. Hale knows how to cook each dish but cannot plan a dinner: he starts at random, forgets the goal and cannot stop himself from snacking. What has been affected?", "His executive functions",
         [("His semantic memory", "He still knows facts, including how each dish is made."), ("His crystallized intelligence", "What he learned in the past is still there."), ("His perceptual constancy", "Nothing is wrong with how he sees objects.")],
         "Executive functions let us set a goal, plan, keep on track and hold back impulses. They depend mainly on the frontal lobes."),
@@ -606,7 +606,7 @@ DEVELOPMENT = [
     one("just-out-of-reach", "medium", _D, "Alone, Nora can solve 6-piece puzzles. With hints from her brother she manages 12 pieces. Even with help, 50 pieces are too many. According to Vygotsky, which puzzle will teach her the most now?", "One of about 12 pieces, done with some help",
         [("One of about 6 pieces, done without any help", "She can already do these. There is little left to learn."), ("One of about 50 pieces, done with some help", "This is beyond her even with help."), ("One of about 12 pieces, done without any help", "Alone she cannot yet do it.")],
         "The zone of proximal development lies between what a learner can do alone and what is out of reach even with help. Good help is scaffolding: it is taken away as skill grows."),
-    one("lost-on-the-way-home", "medium", _D, "Mr. Kim, 81, sometimes searches for a word. Mr. Roy, 79, has got lost on the street where he has lived for 40 years and no longer knows what a key is for. Which statement is right?", "Mr. Roy's changes suggest dementia; Mr. Kim's are common in healthy aging",
+    one("lost-on-the-way-home", "medium", _D, "Mr. Kim, 81, sometimes searches for a word. Mr. Roy, 79, has gotten lost on the street where he has lived for 40 years and no longer knows what a key is for. Which statement is right?", "Mr. Roy's changes suggest dementia; Mr. Kim's are common in healthy aging",
         [("Mr. Kim's changes suggest dementia; Mr. Roy's are common in healthy aging", "Searching for a word now and then is common. Forgetting what a key is for is not."), ("Both show the ordinary loss of crystallized intelligence with age", "Stored knowledge holds up well in healthy aging."), ("Both show that fluid intelligence grows in the last years of life", "Fluid intelligence tends to decline.")],
         "Dementia is a loss of memory and thinking that is severe enough to interfere with daily life. It is caused by disease and is not a normal part of growing old."),
     one("two-kinds-of-smart", "medium", _D, "In a quiz team, Grandma answers most of the history questions and her grandson solves the new kind of number puzzle. Which pair of terms describes their strengths?", "Hers is crystallized intelligence, his is fluid",
@@ -791,7 +791,7 @@ LEARNING = [
     one("raccoon-and-coins", "hard", _L, "Trainers reward a raccoon with food for dropping coins into a box. It learns the trick, but after some weeks it rubs the coins together and holds on to them, as raccoons do with food in a stream, and it loses its rewards. What is this called?", "Instinctive drift",
         [("Extinction", "The coins in the box are still rewarded. The behavior changed although the reward did not."), ("Spontaneous recovery", "That is the return of an extinguished conditioned response."), ("Latent learning", "That is learning that shows only when there is a reason.")],
         "Behavior slides back toward an animal's instincts. Reinforcement cannot shape just any behavior in just any animal."),
-    one("lucky-socks", "easy", _L, "Before one match Theo happened to wear odd socks, and he played brilliantly. Now he wears odd socks to every match. What does this show?", "Superstitious behavior",
+    one("lucky-socks", "easy", _L, "Before one game Theo happened to wear mismatched socks, and he played brilliantly. Now he wears mismatched socks to every game. What does this show?", "Superstitious behavior",
         [("Learned helplessness", "That is giving up after events that could not be controlled."), ("Stimulus discrimination", "He does not respond differently to two stimuli."), ("Negative punishment", "Nothing was taken away, and the behavior became more frequent.")],
         "A behavior was followed by a reward by accident, and he repeats it as though it had brought the reward about."),
     study("which-habit-lasts", "hard", report_and_table(
@@ -804,7 +804,7 @@ LEARNING = [
         (_L, "On which schedule was the second group trained?", "Variable-ratio",
          [("Fixed-ratio", "Then the grain would come after exactly every twentieth peck."), ("Variable-interval", "Then the grain would depend on time, not on the number of pecks."), ("Continuous", "That is the first group: grain for every peck.")],
          "The number of pecks needed keeps changing around an average of twenty."),
-        (_L, "A father gives in to begging for sweets about one time in ten. What do the results suggest?", "The begging will be hard to stop, even when he decides never to give in again",
+        (_L, "A father gives in to begging for candy about one time in ten. What do the results suggest?", "The begging will be hard to stop, even when he decides never to give in again",
          [("The begging will stop sooner than if he had given in every time", "It is the other way round."), ("The begging will stop by itself, as long as he gives in no more than one time in ten", "One time in ten is a reward on a partial schedule. It keeps the begging going."),
           ("The begging is not learned, because it is not rewarded every time", "Behavior can be learned and kept up by occasional rewards.")],
          "Giving in now and then is partial reinforcement, the kind that makes behavior last.")),
