@@ -493,6 +493,26 @@ def _(q, a, b, i, end):
     return math.sqrt(2 * area(corners(q), 0, f(end)) / f(i)) if i else area(corners(q), f(a), f(b))
 
 
+BETA = {"½MR²": 1 / 2, "MR²": 1, "⅖MR²": 2 / 5, "⅔MR²": 2 / 3}
+
+
+@rule(r"The graph shows the speed v of its center and the product of R.*(At what time|At what speed|What is its angular speed|How high)")
+def _(q, what):
+    a, b = (li["points"] for li in q["stimulus"]["figure"]["lines"])
+    t, v = next(p for p in a if p in b)
+    if what[0] == "A":
+        return t if "time" in what else v
+    return v / f(re.search(r"R = " + N, q["prompt"])[1]) if what[0] == "W" else v * v * (1 + BETA[re.search(r"inertia is (\S+)\.", q["prompt"])[1]]) / 2 / G
+
+
+@rule(r"^A (?:# kg )?round object .*The bar chart shows.*(How much|Which object|How high|Through what vertical)")
+def _(q, m, what):
+    trans, rot = q["stimulus"]["figure"]["bars"]["series"][0]["values"]
+    if what[0] == "W":
+        return next(c["text"] for c in q["choices"] if abs(BETA[c["text"].split("I = ")[1]] - rot / trans) < 1e-9)
+    return trans + rot if what == "How much" else (trans if what == "How high" else trans + rot) / f(m) / G
+
+
 rule(r"A # kg \w+ \w+ in a straight line at # m/s over smooth ice\. The line passes # m from a post")(lambda q, m, v, d: f(m) * f(v) * f(d))
 rule(r"A # kg \w+ \w+ in a straight line at # m/s over smooth ice\. At one moment the \w+ is # m from a post, and the velocity makes an angle of #°")(lambda q, m, v, r, a: f(m) * f(v) * f(r) * SIN[int(f(a))])
 rule(r"Its rotational inertia about the pivot is # kg·m²\. A # kg puck sliding at # m/s, at a right angle to the rod, hits it # m")(lambda q, i, m, v, d: f(m) * f(v) * f(d) / (f(i) + f(m) * f(d) ** 2))

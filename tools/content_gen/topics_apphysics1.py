@@ -921,6 +921,87 @@ def torque_angle_graph(rng, d):
                   f"The work is the area under the graph, {flat} + {n_(slope)} = {n_(total)} J. It becomes rotational kinetic energy: {n_(total)} = ½({n_(I)})ω², so ω = {w} rad/s.", sub="torque_work", stim=stim, est=120)
 
 
+# Name, what stands before MR² in its rotational inertia, as printed.
+ROUND = {"solid disk": (Fr(1, 2), "½"), "hoop": (Fr(1), ""), "solid ball": (Fr(2, 5), "⅖"), "hollow ball": (Fr(2, 3), "⅔")}
+
+
+def slipping_graph(rng, d):
+    """6.5: the speed of the center and Rω meet, and from then on the object rolls without slipping."""
+    shape = rng.choice(["solid disk", "hoop", "solid ball"])
+    beta, sign = ROUND[shape]
+    spun = shape != "solid ball" and rng.random() < 0.4                      # set down spinning, or thrown without spin
+    share = beta / (1 + beta) if spun else 1 / (1 + beta)                    # angular momentum about the point of contact
+    v0 = rng.choice([v for v in range(2, 13) if (v * share).denominator == 1])
+    v = int(v0 * share)
+    t1 = rng.choice([1, 2, 3, 4])
+    end = t1 + rng.choice([1, 2, 3])
+    mu = float(v if spun else v0 - v) / (10 * t1)                            # friction gives the center its change in speed
+    if not 0.05 <= mu <= 0.6:
+        raise Degenerate
+    falls, rises = [(0, v0), (t1, v), (end, v)], [(0, 0), (t1, v), (end, v)]
+    step = 1 if v0 <= 8 else 2
+    stim = _shown(F.graph(f"A {shape} on a level floor", "Time (s)", "Speed (m/s)", (0, end, 1), (0, math.ceil((v0 + 1) / step) * step, step),
+                          lines=[F.line("Speed v of the center", rises if spun else falls), F.line("Rω", falls if spun else rises, dashed=True)], legend=True))
+    how = f"A {shape} of radius R is set down on a level floor while it spins in place." if spun else f"A {shape} of radius R is thrown so that it slides along a level floor, at first without turning."
+    lead = f"{how} The graph shows the speed v of its center and the product of R and its angular speed ω."
+    if d == "easy":
+        if rng.random() < 0.5:
+            return amount(rng, f"{lead} At what time does it stop slipping?", t1, "s",
+                          [(0, "At the start v and Rω are far apart, so it slips."), (end, "The two lines have met before that."), (r3(t1 / 2), "At that time v and Rω are still different."), (t1 + 1 if t1 + 1 != end else t1 + 0.5, "The two lines have met before that.")],
+                          f"Rolling without slipping means v = Rω. The two lines meet at t = {t1} s.", sub="rolling", stim=stim, est=60)
+        return amount(rng, f"{lead} At what speed does its center move once it rolls without slipping?", v, "m/s",
+                      [(v0, "That is one of the speeds at the start, while it slips."), (0, "It rolls on: both lines stay level above zero."), (r3(v0 / 2) if v0 != 2 * v else r3(v / 2), "Read the height at which the two lines meet."), (v0 - v, "That is by how much one of the speeds changes."), (v + 1, "Read the height at which the two lines meet.")],
+                      f"Rolling without slipping means v = Rω. The two lines meet at {v} m/s and stay there.", sub="rolling", stim=stim, est=60)
+    if d == "medium":
+        R = rng.choice([0.1, 0.2, 0.25, 0.4, 0.5])
+        return amount(rng, f"{lead.replace('of radius R', f'of radius R = {R} m')} What is its angular speed when it no longer slips?", r3(v / R), "rad/s",
+                      [(r3(v0 / R), "That uses the speed at the start, while it slips."), (v, "That is Rω. Divide it by R."), (r3(v * R), "ω is v divided by R, not multiplied by it."), (r3((v0 - v) / R), "Use the speed at which the lines meet, not the change in speed."), (r3(2 * v / R), "ω = v/R, with the radius and not the diameter.")],
+                      f"The two lines meet at {v} m/s. From then on Rω = {v} m/s, so ω = {v} ÷ {R} = {n_(r3(v / R))} rad/s.", sub="rolling", stim=stim, est=80)
+    h = Fr(v * v) * (1 + beta) / 20
+    if not Fr(1, 10) <= h <= 6:
+        raise Degenerate
+    return amount(rng, f"{lead} It then rolls without slipping up a ramp. How high does its center rise? Its rotational inertia is {sign}MR². Use g = 10 m/s².", r3(h), "m",
+                  [(r3(v * v / 20), "That leaves out the rotational kinetic energy, which also turns into potential energy."), (r3(v0 * v0 / 20), "That uses the speed at the start, and leaves out the rotation."), (r3(Fr(v * v) * beta / 20), "That counts only the rotational kinetic energy."), (r3(Fr(v0 * v0) * (1 + beta) / 20), "At the start the object slips. Use the speed at which the lines meet."), (r3(2 * h), "Both kinetic energies have a factor of ½.")],
+                  f"It rolls at v = {v} m/s. Energy: Mgh = ½Mv² + ½({sign}MR²)(v/R)², so h = {n_(r3(float(1 + beta)))} × {v}² ÷ 20 = {n_(r3(h))} m.", sub="rolling", stim=stim, est=130)
+
+
+def rolling_bars(rng, d):
+    """6.5: how a rolling object shares out its kinetic energy."""
+    shape = rng.choice(list(ROUND))
+    beta, sign = ROUND[shape]
+    unit = rng.choice([1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 25, 30, 40, 50])
+    kt, kr = beta.denominator * unit, beta.numerator * unit
+    if not 4 <= kt <= 90:
+        raise Degenerate
+    step = next(x for x in (1, 2, 5, 10) if kt / x <= 9)
+    if kr % step or kt % step:
+        raise Degenerate
+    stim = _shown(F.bar_chart("Kinetic energy at the foot of a ramp", "", "Energy (J)", ["Translational", "Rotational"], [kt, kr], y=(0, kt + step, step)))
+    if d == "easy":
+        return amount(rng, "A round object is let go from rest and rolls down a ramp without slipping. The bar chart shows its two kinds of kinetic energy at the foot of the ramp. How much gravitational potential energy did the object and Earth lose?", kt + kr, "J",
+                      [(kt, "That is the translational part alone."), (kr, "That is the rotational part alone."), (kt - kr, "Add the two kinds of kinetic energy; do not subtract them."), (kt + 2 * kr, "Count each kind of kinetic energy once."), (r3((kt + kr) / 2), "Each bar is already an amount of energy. There is no further factor of ½."), (2 * kt + kr, "Count each kind of kinetic energy once.")],
+                      f"Without slipping, friction takes no energy. The potential energy lost is the whole kinetic energy: {kt} + {kr} = {kt + kr} J.", sub="rolling", stim=stim, est=60)
+    if d == "medium":
+        why = {k: f"For a {k} the rotational part is {ROUND[k][1] or 'equal to'}{' of' if ROUND[k][1] else ''} the translational part." for k in ROUND}
+        name = lambda k: f"A {k}, I = {ROUND[k][1]}MR²"
+        return ask(rng, "A round object of mass M and radius R rolls down a ramp without slipping. The bar chart shows its two kinds of kinetic energy at the foot of the ramp. Which object could it be?", name(shape), [(name(k), why[k]) for k in ROUND if k != shape],
+                   f"With ω = v/R, the rotational part ½Iω² is I/(MR²) times ½Mv². Here it is {kr} ÷ {kt} = {n_(r3(beta))}, so I = {sign}MR².", sub="rolling", stim=stim, est=90, rank=False)
+    m = rng.choice([0.2, 0.4, 0.5, 0.8, 1, 2, 2.5, 4, 5])
+    smooth = rng.random() < 0.5
+    h = Fr(kt if smooth else kt + kr) / (Fr(str(m)) * 10)
+    if not Fr(1, 5) <= h <= 5:
+        raise Degenerate
+    lead = f"A {n_(m)} kg round object rolls down a ramp from rest without slipping. The bar chart shows its two kinds of kinetic energy at the foot of the ramp."
+    other = Fr(kt + kr if smooth else kt) / (Fr(str(m)) * 10)
+    if smooth:
+        return amount(rng, f"{lead} It then goes up a second ramp that has no friction at all. How high does its center rise? Use g = 10 m/s².", r3(h), "m",
+                      [(r3(other), "On a smooth ramp nothing slows the turning. The rotational part stays with the object."), (r3(Fr(kr) / (Fr(str(m)) * 10)), "The rotational part is the one that does not change on a smooth ramp."), (r3(Fr(kt - kr) / (Fr(str(m)) * 10)), "The two parts are not subtracted. The turning goes on as before."), (r3(h / 2), "The bar is already an amount of energy. There is no further factor of ½.")],
+                      f"Without friction there is no torque about the center, so the object keeps turning at the same rate. Only the translational {kt} J become potential energy: h = {kt} ÷ ({n_(m)} × 10) = {n_(r3(h))} m.", sub="rolling", stim=stim, est=120)
+    return amount(rng, f"{lead} Through what vertical distance did its center move down the ramp? Use g = 10 m/s².", r3(h), "m",
+                  [(r3(other), "That counts only the translational part."), (r3(Fr(kr) / (Fr(str(m)) * 10)), "That counts only the rotational part."), (r3(Fr(kt - kr) / (Fr(str(m)) * 10)), "Add the two parts; do not subtract them."), (r3(2 * h), "The bars are already amounts of energy, so mgh is equal to their sum.")],
+                  f"The potential energy lost is the whole kinetic energy, {kt} + {kr} = {kt + kr} J. So h = {kt + kr} ÷ ({n_(m)} × 10) = {n_(r3(h))} m.", sub="rolling", stim=stim, est=100)
+
+
 def straight_past(rng, d):
     """6.3: the angular momentum of an object that moves in a straight line."""
     m, v = rng.choice([0.2, 0.4, 0.5, 1, 2, 3, 4, 60, 70, 80]), rng.randrange(2, 13)
@@ -1184,7 +1265,7 @@ COURSE = {"apphysics1": [
     ("impulse_momentum", momentum_graph, 2),
     ("collisions", two_directions, 3), ("collisions", table_of_collisions, 3),
     ("rotational_dynamics", points_on_a_wheel, 2), ("rotational_dynamics", moved_axis, 2),
-    ("rotational_energy", torque_angle_graph, 2),
+    ("rotational_energy", torque_angle_graph, 3), ("rotational_energy", slipping_graph, 3), ("rotational_energy", rolling_bars, 3),
     ("angular_momentum_orbits", straight_past, 2), ("angular_momentum_orbits", getting_away, 3),
     ("shm_period", restoring_force, 2), ("shm_energy", which_wave, 2),
     ("pressure_buoyancy", density_from_samples, 2), ("pressure_buoyancy", let_go_under_water, 2),
@@ -1193,7 +1274,7 @@ COURSE = {"apphysics1": [
 for _fn, _sub in ((one_line, "vectors_one_dimension"), (moving_frame, "relative_velocity"), (which_graph, "motion_graphs"), (balance_point, "center_of_mass"), (hung_by_ropes, "equilibrium"), (felt_weight, "apparent_weight"), (pushed_in_a_row, "force_concepts"),
                   (which_forces, "force_concepts"), (hold_or_slide, "static_friction"), (speeding_on_a_curve, "circular_motion"), (bank_for_a_speed, "banked_curves"), (moons_of_one_planet, "orbits"), (whose_kinetic_energy, "kinetic_energy"),
                   (which_path, "work"), (far_from_the_planet, "gravitational_potential_energy"), (momentum_graph, "impulse"), (two_directions, "two_dimensional_collisions"), (table_of_collisions, "elastic_collisions"), (points_on_a_wheel, "linear_and_angular"),
-                  (moved_axis, "parallel_axis"), (torque_angle_graph, "torque_work"), (straight_past, "angular_momentum"), (getting_away, "orbits"), (restoring_force, "defining_shm"), (which_wave, "shm_graphs"),
+                  (moved_axis, "parallel_axis"), (torque_angle_graph, "torque_work"), (slipping_graph, "rolling"), (rolling_bars, "rolling"), (straight_past, "angular_momentum"), (getting_away, "orbits"), (restoring_force, "defining_shm"), (which_wave, "shm_graphs"),
                   (density_from_samples, "density"), (let_go_under_water, "buoyancy"), (pipe_that_climbs, "bernoulli")):
     _fn.sub = _sub
 
