@@ -73,8 +73,8 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/micro` | AP Microeconomics | finished and merged; 91 pieces wait for a blind reader |
 | `v321/gov` | AP Government | finished and merged; 246 pieces wait for a blind reader |
 | `v321/psych` | AP Psychology | finished and merged; 309 sets wait for a blind reader |
-| `v321/hug` | AP Human Geography | working: 0 reviews logged, 90 topics listed |
-| `v321/ush` | AP U.S. History | working: 309 reviews logged, 105 topics listed |
+| `v321/hug` | AP Human Geography | finished and merged; waits for a blind reader |
+| `v321/ush` | AP U.S. History | merged; the helper is looking up notes that rest on memory; 52 sets wait for a blind reader |
 | `v321/world` | AP World History | merged; the helper is looking up the facts of 148 rows whose notes rest on memory; 53 new sets wait for a blind reader |
 | `v321/euro` | AP European History | merged; the helper is looking up 178 pieces that rest on memory; 51 sets wait for a blind reader |
 | `v321/lang` | AP English Language | finished and merged |
@@ -96,3 +96,5 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/blind-d` | blind reader: Psychology, Statistics | working since 22:00 UTC |
 | `v321/blind-e` | blind reader: World and European History sets | working since 22:00 UTC |
 | `v321/blind-f` | blind reader: Physics 1, ACT English and Reading, PSAT 8/9 options | working since 22:00 UTC |
+| `v321/blind-g` | blind reader: Chemistry, Human Geography | working since 22:10 UTC |
+| `v321/blind-h` | blind reader: U.S. History sets, ACT Science | working since 22:10 UTC |
