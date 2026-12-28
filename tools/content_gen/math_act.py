@@ -3225,7 +3225,7 @@ def q_inequality(rng, d):
     end = 2 * peak
     return _nums(rng, f"A ball is thrown straight up. After t seconds its height, in feet, is −16t² + {speed}t{f' + {start}' if start else ''}. For how many seconds is the ball more than {level} feet high?", val, [
         (F(t2), f"That is the time at which it comes back down to {level} feet. It is not that high from the start."), (F(t1), f"That is the time it takes to reach {level} feet on the way up."), (peak, "That is the time it takes to reach its greatest height."), (F(t1 + t2), "Subtract the two times to find how long it is above that height; do not add them."), (val / 2, "That counts only the way up or only the way down."), (end - val if end - val != val else None, "That is how long it is below that height, from the throw until it is back where it started.")],
-        f"Set the height equal to {level}: −16t² + {speed}t{f' + {start}' if start else ''} = {level}, or t² − {_t(F(speed, 16), 't') if F(speed, 16).denominator == 1 else f'({F(speed, 16)})t'} + {F(t1) * t2} = 0. The solutions are t = {F(t1)} and t = {F(t2)}. Between these times the ball is higher, for {F(t2)} − {F(t1)} = {val} seconds.", sub=sub_, tags=[*tags, "word-problem"], est=120, qtype="multi_step_math")
+        f"Set the height equal to {level}: −16t² + {speed}t{f' + {start}' if start else ''} = {level}, or t² − {_t(F(speed, 16), 't') if F(speed, 16).denominator == 1 else f'({F(speed, 16)})t'} + {F(t1) * t2} = 0. The solutions are t = {F(t1)} and t = {F(t2)}. Between these times the ball is higher, for {F(t2)} − {F(t1)} = {_count(val, 'seconds')}.", sub=sub_, tags=[*tags, "word-problem"], est=120, qtype="multi_step_math")
 
 
 @retrying
