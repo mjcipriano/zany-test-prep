@@ -116,6 +116,12 @@ UNIT_WEIGHTS = {
 }
 
 
+# Courses whose multiple choice has five answer choices in May 2027: their course descriptions and overviews
+# of 2026 print A to E, and College Board's list of changes records a cut to four for the two English courses
+# only (docs/fact-checks/v321-aphug.md, v321-apmacro.md). All others have four.
+FIVE_CHOICES = frozenset({"aphug", "apmacro", "apmicro"})
+
+
 @dataclass(frozen=True)
 class Course:
     id: str
@@ -142,6 +148,10 @@ class Course:
     sources: Dict[str, str] = field(default_factory=dict)
 
     @property
+    def choices(self) -> int:
+        return 5 if self.id in FIVE_CHOICES else 4
+
+    @property
     def skills(self) -> List[str]:
         return [s for _, _, skills in self.units for s in skills]
 
@@ -154,7 +164,7 @@ class Course:
             skill_titles={**SKILL_TITLES, **AP_TITLES, **self.titles},
             bank_per_kind={self.domain[0]: self.bank_per_tier},
             exclude_family=_act_exclude, accept_body=_act_accept,   # multiple choice only
-            full_signatures=True, stem_signatures=self.stems,
+            full_signatures=True, stem_signatures=self.stems, default_option_count=self.choices,
         )
 
     def exam_yaml(self) -> dict:
@@ -177,6 +187,7 @@ class Course:
                                        for m in self.modules]},
             "validation": {"min_lessons": 3 * len(self.skills), "min_questions": questions,
                            "min_per_domain": {d: questions},
+                           **({"choices": self.choices} if self.choices != 4 else {}),
                            **({"numeric_domains": [d]} if self.numeric else {})},
             "scoring": {"type": "ap_5", "composite_label": "Estimated AP score"},
         }
