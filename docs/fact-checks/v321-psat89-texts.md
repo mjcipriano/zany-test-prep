@@ -28,7 +28,7 @@ statements are marked *search*.
 | Travelers Without Legs | burdock seeds wear hooks and ride for miles; a seedling "usually loses" | the burs have the hooks; "for miles" cut; "often loses" | W: Arctium, Velcro, Seed dispersal |
 | Small Pieces, Wide Reach | plastic breaks up "until the pieces are too tiny to see. These microplastics" | "until many are too tiny for us to see" | W: Microplastics: up to 5 mm |
 | Pair on notes by hand | students who write by hand "consistently" remember more; it held "in several experiments" | the finding of an invented psychologist, whose tests the second author questions | *Search:* one experiment had the warning; a direct repetition found no clear advantage |
-| Following the Sun (graph) | one solar panel gives 6 kilowatts | 600 watts | a large panel gives a few hundred watts; memory |
+| Following the Sun (graph) | one solar panel gives 6 kilowatts | 600 watts | W: Solar panel: 75 to 600 W |
 
 ## Confirmed
 
@@ -39,6 +39,7 @@ statements are marked *search*.
 | Stations with several clocks, one for each railroad; people who held to local time | *search:* American Heritage |
 | Kelp of 30 m and more; urchin barrens; otters hunted from 1741 to 1911; kelp back where they return | W: Kelp; Kelp forest; Sea otter; Keystone species |
 | A halo around the moon often means rain within 24 hours | W: Halo (optical phenomenon); Cirrostratus cloud |
+| A plant makes many seeds because few of them live | W: r/K selection theory |
 | A touch-me-not throws its seeds "a meter or more" (left open in `fact-scenes.md`) | W: Impatiens: "up to several meters" |
 | The inventor of Velcro and his dog; maple seeds turn as they fall | W: Velcro; Samara (fruit) |
 | Hummingbird, octopus, paper cut, honey, onion, dust from the Sahara, straw and ice, sourdough, pollen, the shadows at Syene, open offices, "I goed", tests and memory, a coin under a floor, hamsters | the article of each; named in the log |
@@ -50,7 +51,8 @@ Rock stations without a boat for weeks; microplastics in human blood; several cl
 nowhere to go; homework and achievement in the early grades; paper against screens; what people who work from home say of
 it; goldfish studies since the 1950s; black and gray as the usual colors of a bridge.
 
-From memory: the case for people on Mars ("Boots on Mars", two opinions); that most seeds fail.
+Also the case for people on Mars ("Boots on Mars", two opinions): a paper of the University of Colorado puts a person in the field far
+ahead of a rover. No piece rests on memory.
 
 Wikipedia gives both 1895 and 1896 for the volume with "We Wear the Mask"; the title line keeps 1896.
 
