@@ -36,7 +36,7 @@ looked at in full and at 320 points. A Puck cartoon on empire was tried and drop
 
 | Set | Source | State |
 |---|---|---|
-| slave-trade-arrivals | SlaveVoyages estimates | **memory and search**: the page itself could not be read. About 388,000 for North America, about 40 percent for Brazil and 29 percent for all British ports are confirmed by search (PBS, National Park Service pages). The other regional totals are the published estimates as known to the writer |
+| slave-trade-arrivals | SlaveVoyages estimates, in the table of Wikipedia, Triangular trade, read | confirmed: 4,864,372; 2,318,251; 1,292,911; 1,120,216; 388,747 |
 | cotton-and-slavery | bales: Gray, as given in a textbook table (search result, 3,135; 73,145; 177,638; 334,378; 731,452); enslaved people: Wikipedia, List of U.S. states by historical population (census), read | bales are a search result |
 | slaveholding-families | Wikipedia, Slavery in the United States, table after Bonekemper, read | confirmed |
 | north-south-resources | Wikipedia, American Civil War, comparison table, read | confirmed |
@@ -85,6 +85,9 @@ All on English Wikipedia (read as text and searched for the claim), unless said 
 | About 12,500 American dead | Battle of Okinawa |
 | More than half of the world's manufactures | search results (NBER; National WWII Museum) |
 | 13.3 billion dollars | Marshall Plan |
+| Roman models chosen for their link with the Republic | Federal architecture |
+| Slavery and the rank of poor white southerners | search result (OpenStax 12.3 and others). That they hoped to own slaves was not found, and was cut |
+| Kin networks of enslaved people; 6.5 million women into paid work; unemployment of 14.6 percent in 1940; Cahokia larger than any later city until the 1780s; more than 1,500 Black officeholders (the passage had said two thousand); salutary neglect until 1763; redlining and the gap in wealth | African-American family structure; United States home front during World War II; Bureau of Labor Statistics (search result); Cahokia; Reconstruction era; Salutary neglect; Redlining |
 | McCarthy's speech of February 1950 | Joseph McCarthy |
 | 88 percent of homes with television, 65 to 75 million viewers in 1960 | search result |
 | No plot found; rioters lifelong residents | Kerner Commission |

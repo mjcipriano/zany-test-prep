@@ -1164,8 +1164,8 @@ _R1 = _p("Before 1492 there was no single 'Native America.' The peoples of the c
 _R5 = _p("Reconstruction is often remembered as a failure, and by 1877 its enemies had indeed undone much of it. That "
          "judgment can hide how radical the attempt was. Within five years of the end of slavery, the Constitution "
          "had been amended to make the freedpeople citizens and to bar states from denying men the vote because of "
-         "race; some two thousand Black men held public office in the South, from county sheriff to United States "
-         "senator. No other society that abolished slavery in the nineteenth century went so far so quickly. The "
+         "race; more than fifteen hundred Black men held public office in the South, from county sheriff to "
+         "United States senator. No other society that abolished slavery in the nineteenth century went so far so quickly. The "
          "amendments survived the retreat, unenforced, and a later generation of lawyers would build the civil "
          "rights movement's case on them.")
 _R7 = _p("The Second World War did what the New Deal had not: it ended the Depression. Federal spending during the "
