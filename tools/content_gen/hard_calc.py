@@ -2166,7 +2166,8 @@ def rate_of_rates(rng, d):
     t, u = ("increasing", "decreasing") if more else ("decreasing", "increasing")
     opt = lambda a, b: f"f is {a}, and its average rates of change are {b}"
     return say(rng, "The table gives values of a function f at equally spaced inputs. Average rates of change are taken over successive intervals in the table. Which statement do the values support?", opt(rise, t),
-               [(opt(rise, u), "Work out the change in each interval, keep its sign, and compare the changes in order."), (opt(fall, t), "Read the outputs from left to right."), (opt(fall, u), "Read the outputs from left to right, then compare the changes in order.")],
+               [(opt(rise, u), f"The first change is {n_(steps[0])} and the last one is {n_(steps[-1])}. That is a {'greater' if more else 'smaller'} number, so the rates are {t}."),
+                (opt(fall, t), f"The outputs go from {n_(ys[0])} to {n_(ys[-1])}, so f is {rise}."), (opt(fall, u), f"The outputs {'rise' if up else 'fall'} from {n_(ys[0])} to {n_(ys[-1])}, and the changes go from {n_(steps[0])} to {n_(steps[-1])}.")],
                f"The outputs {'rise' if up else 'fall'}. The changes are " + ", ".join(n_(s) for s in steps) + f" over equal steps, and these numbers {'rise' if more else 'fall'}, so the average rates of change are {t}.",
                table("Values of f", ["x", "f(x)"], [[n_(x0 + w * i), n_(y)] for i, y in enumerate(ys)]))
 
@@ -2887,7 +2888,7 @@ def sinusoid_context(rng, d):
     ans = mid + amp * cosv
     line = hi - (hi - lo) * (fr if fr <= 1 else 2 - fr)
     return val(rng, f"{stem} What is the {noun} at t = {n_(T)}?", ans,
-               [(line, "The function does not change at a constant rate between its maximum and its minimum."), (mid - amp * cosv if cosv else mid + F(amp, 2), "Check on which side of the midline the value lies."), (mid, "That is the value on the midline."), (hi, f"That is the value at t = {t1} and at t = {t1 + 2 * half}."), (lo, f"That is the value at t = {t1 + half}."), (hi + 2 * amp * cosv if cosv else mid - F(amp, 2), "The amplitude is half the distance between the maximum and the minimum."), (amp * cosv if cosv else amp, "Add the height of the midline.")],
+               [(line, "The function does not change at a constant rate between its maximum and its minimum."), (mid - amp * cosv if cosv else mid + F(amp, 2), f"The cosine is {'positive' if cosv > 0 else 'negative'} there, so the value is {'above' if cosv > 0 else 'below'} the midline, {mid}." if cosv else f"The cosine is 0 there, so the value is on the midline, {mid}."), (mid, "That is the value on the midline."), (hi, f"That is the value at t = {t1} and at t = {t1 + 2 * half}."), (lo, f"That is the value at t = {t1 + half}."), (hi + 2 * amp * cosv if cosv else mid - F(amp, 2), "The amplitude is half the distance between the maximum and the minimum."), (amp * cosv if cosv else amp, "Add the height of the midline.")],
                f"The model is {amp} cos({B(F(1, half))}(t − {t1})) + {mid}. At t = {n_(T)} the angle is {rad(deg)}, whose cosine is {frac(cosv)}, so the value is {mid} {'+' if cosv >= 0 else '−'} {n_(abs(amp * cosv))} = {n_(ans)}.")
 
 
@@ -3165,16 +3166,16 @@ def complex_polar(rng, d):
         z = f"{n_(x)} {'+' if y > 0 else '−'} {'' if abs(y) == 1 else abs(y)}i"
         Rt = surd(k, 2)[1]
         g = lambda r, a: f"{r}·cos({rad(a % 360)}) + i·{r}·sin({rad(a % 360)})"
-        wrong = [(g(Rt, deg + 180), "The angle is in the opposite quadrant: tan θ alone does not settle it."), (g(str(k), deg), "The modulus is √(a² + b²)."), (g(Rt, 360 - deg), "Check the sign of the imaginary part."), (g(str(2 * k), deg), "The modulus is √(a² + b²), not a + b.")]
+        wrong = [(g(Rt, deg + 180), "This point is in the opposite quadrant. The tangent of its angle is the same, but both signs are wrong."), (g(str(k), deg), "r is √(a² + b²), the distance from the origin to the point (a, b)."), (g(Rt, 360 - deg), "This number has the opposite imaginary part."), (g(str(2 * k), deg), "r is √(a² + b²), not a + b.")]
         return say(rng, f"Which is a polar form of the complex number {z}?", g(Rt, deg), wrong,
-                   f"The modulus is √({x * x} + {y * y}) = {Rt}. The point ({n_(x)}, {n_(y)}) is in Quadrant {['I', 'II', 'III', 'IV'][deg // 90]}, so the angle is {rad(deg)}.")
+                   f"The distance from the origin is r = √({x * x} + {y * y}) = {Rt}. The point ({n_(x)}, {n_(y)}) is in Quadrant {['I', 'II', 'III', 'IV'][deg // 90]}, so the angle is {rad(deg)}.")
     X, Y = cos_exact(deg, R)[1], sin_exact(deg, R)[1]
     y = Y.lstrip("−")
     z = f"{X} {'−' if Y.startswith('−') else '+'} {'' if y == '1' else y}i"
     swap = {30: 60, 60: 30, 120: 150, 150: 120, 210: 240, 240: 210, 300: 330, 330: 300}[deg]
     return say(rng, f"Which is a polar form of the complex number {z}?", f(R, deg),
-               [(f(R, deg + 180), "The angle is in the opposite quadrant: tan θ alone does not settle it."), (f(R, swap), "The real part belongs to the cosine and the imaginary part to the sine."), (f(R, 360 - deg), "Check the sign of the imaginary part."), (f(R // 2 if R > 2 else 4, deg), "The modulus is √(a² + b²).")],
-               f"The modulus is {R}. cos θ = {cos_exact(deg)[1]} and sin θ = {sin_exact(deg)[1]}, so the angle is {rad(deg)}.")
+               [(f(R, deg + 180), "This point is in the opposite quadrant. The tangent of its angle is the same, but both signs are wrong."), (f(R, swap), "The real part belongs to the cosine and the imaginary part to the sine."), (f(R, 360 - deg), "This number has the opposite imaginary part."), (f(R // 2 if R > 2 else 4, deg), "r is √(a² + b²), the distance from the origin to the point (a, b).")],
+               f"The distance from the origin is r = {R}. cos θ = {cos_exact(deg)[1]} and sin θ = {sin_exact(deg)[1]}, so the angle is {rad(deg)}.")
 
 
 # =========================================================================== the three courses
