@@ -808,7 +808,7 @@ _SHAPE = {"sin": [(True, False), (False, False), (False, True), (True, True)], "
 
 @labeled("sine_cosine_graphs")
 def sg_circle(rng, d):
-    """[3.4] A point goes round the unit circle; its coordinates draw the sine and the cosine."""
+    """[3.4] A point goes around the unit circle; its coordinates draw the sine and the cosine."""
     q = rng.randrange(4)
     fn = rng.choice(["sin", "cos"])
     name, coord = {"sin": ("sin θ", "y-coordinate"), "cos": ("cos θ", "x-coordinate")}[fn]
@@ -892,7 +892,7 @@ def ss_shift(rng, d):
         if rng.random() < 0.35:
             up = nz(rng, -6, 6)
             return ask(rng, f"The graph of g(θ) = {fn}(θ {'+' if s > 0 else '−'} {pi(q)}) {sg(up)} is a translation of the graph of f(θ) = {fn} θ. Which translation?", f"{pi(q)} units to the {side(s)} and {abs(up)} up".replace(" up", " up" if up > 0 else " down"),
-                       [(f"{pi(q)} units to the {side(-s)} and {abs(up)} {'up' if up > 0 else 'down'}", f"g is 0 inside at θ = {'−' if s > 0 else ''}{pi(q)}, so the graph has moved to the {side(s)}."), (f"{pi(q)} units to the {side(s)} and {abs(up)} {'down' if up > 0 else 'up'}", f"{sg(up)} is added to the output."), (f"{pi(q)} units {'up' if s > 0 else 'down'} and {abs(up)} to the {side(-up)}", "The number inside moves the graph sideways, and the one outside moves it up or down."), (f"{pi(q)} units to the {side(-s)} and {abs(up)} {'down' if up > 0 else 'up'}", "Both directions are the wrong way round.")],
+                       [(f"{pi(q)} units to the {side(-s)} and {abs(up)} {'up' if up > 0 else 'down'}", f"g is 0 inside at θ = {'−' if s > 0 else ''}{pi(q)}, so the graph has moved to the {side(s)}."), (f"{pi(q)} units to the {side(s)} and {abs(up)} {'down' if up > 0 else 'up'}", f"{sg(up)} is added to the output."), (f"{pi(q)} units {'up' if s > 0 else 'down'} and {abs(up)} to the {side(-up)}", "The number inside moves the graph sideways, and the one outside moves it up or down."), (f"{pi(q)} units to the {side(-s)} and {abs(up)} {'down' if up > 0 else 'up'}", "Both directions are the wrong way around.")],
                        f"θ is replaced by θ {'+' if s > 0 else '−'} {pi(q)}, which moves the graph {pi(q)} to the {side(s)}, and {m(up)} is added, which moves it {'up' if up > 0 else 'down'}.", sub="phase_shift", tags=["trig", "sinusoid", "phase-shift"], est=60)
         return ask(rng, f"The graph of g is the graph of f(θ) = {fn} θ translated {pi(q)} units to the {side(s)}. Which is an equation for g?", f"g(θ) = {fn}(θ {'+' if s > 0 else '−'} {pi(q)})",
                    [(f"g(θ) = {fn}(θ {'−' if s > 0 else '+'} {pi(q)})", f"That moves the graph to the {side(-s)}: the inside is 0 at θ = {'' if s > 0 else '−'}{pi(q)}."), (f"g(θ) = {fn} θ {'+' if s > 0 else '−'} {pi(q)}", "That moves the graph up or down, because the number is added to the output."), (f"g(θ) = ({pi(q)}) {fn} θ", "That changes the amplitude."), (f"g(θ) = {fn}(({pi(q)})θ)", "That changes the period.")],

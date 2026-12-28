@@ -305,7 +305,7 @@ def pl_even_odd(rng, d):
     side = rng.choice([1, -1])
     way = lambda v: "increasing" if v else "decreasing"
     cup = lambda v: "concave up" if v else "concave down"
-    # even: mirror image, so the direction turns round and the concavity stays; odd: half turn, the reverse
+    # even: mirror image, so the direction turns around and the concavity stays; odd: half turn, the reverse
     r2, b2 = (not rise, bend) if kind == "even" else (rise, not bend)
     span = lambda s: f"{m(a)} < x < {m(b)}" if s > 0 else f"{m(-b)} < x < {m(-a)}"
     return grid(rng, f"The polynomial function p is {kind}. For {span(side)}, p is {way(rise)} and its graph is {cup(bend)}. What is true of p for {span(-side)}?", [way(r2), way(not r2)], [cup(b2), cup(not b2)],
@@ -432,7 +432,7 @@ def pl_binomial(rng, d):
     need(abs(ans) < 3000)
     inner = f"{coef(a, 'x')} {sg(c)}"
     return number(rng, f"What is the coefficient of x{sup(j) if j > 1 else ''} in the expansion of ({inner}){sup(n)}?", ans,
-                  [(C * a ** j * abs(c) ** k if c < 0 and k % 2 else -ans, f"{m(c)} is raised to the power {k}. Check its sign."), (C * c ** k if a > 1 else c ** k, f"The {a} is raised to the power {j} together with x." if a > 1 else f"That leaves out the number {C} from Pascal's triangle."), (C * a * c ** k if a > 1 and j > 1 else C, f"The {a} is raised to the power {j}, like x." if a > 1 else f"That is only the number from Pascal's triangle. The {m(c)} has a power too."),
+                  [(C * a ** j * abs(c) ** k if c < 0 and k % 2 else -ans, "Every factor of the term is positive." if c > 0 else f"({m(c)}){sup(k) if k > 1 else ''} is {'negative, because the power is odd' if k % 2 and k > 1 else 'negative' if k == 1 else 'positive, because the power is even'}."), (C * c ** k if a > 1 else c ** k, f"The {a} is raised to the power {j} together with x." if a > 1 else f"That leaves out the number {C} from Pascal's triangle."), (C * a * c ** k if a > 1 and j > 1 else C, f"The {a} is raised to the power {j}, like x." if a > 1 else f"That is only the number from Pascal's triangle. The {m(c)} has a power too."),
                    (C * a ** j * c, f"{m(c)} is raised to the power {k}, because the two powers add to {n}.") if k > 1 else (C * a ** j, f"The term also has the factor {m(c)}."), (a ** j * c ** k, f"That leaves out the number {C} from Pascal's triangle."), (math.comb(n, j) * a ** k * c ** j, "The exponents are exchanged: x has the power " + str(j) + "."), (n * a ** j * c ** k if n != C else None, f"The number from Pascal's triangle is {C} for this term.")],
                   f"The row for the power {n} is {', '.join(map(str, row))}. The term is {C}·{'x' if a == 1 else f'({a}x)'}{sup(j) if j > 1 else ''}·{bracket(c)}{sup(k) if k > 1 else ''}, and {C}·{f'{a ** j}·' if a > 1 else ''}{bracket(c ** k)} = {m(ans)}.",
                   sub="binomial_theorem", tags=["polynomials", "binomial"], est=90 if d == "medium" else 120)
@@ -576,8 +576,8 @@ def xf_features(rng, d):
     if d == "medium":
         up = s > 0
         return grid(rng, f"Which describes the graph of f(x) = {ab(s * a, b)}?", ["Increasing" if rise else "Decreasing", "Decreasing" if rise else "Increasing"], ["concave up" if up else "concave down", "concave down" if up else "concave up"],
-                    lambda x, y: {(True, False): f"The graph of {pw(b, 'x')} is concave up. The factor {m(s * a)} {'keeps it that way' if up else 'reflects it over the x-axis, which turns that round'}.",
-                                  (False, True): f"{pw(b, 'x')} {'rises' if grow else 'falls'} as x grows" + (". A positive factor does not change that." if up else f", and the negative factor {m(s * a)} turns that round."),
+                    lambda x, y: {(True, False): f"The graph of {pw(b, 'x')} is concave up. The factor {m(s * a)} {'keeps it that way' if up else 'reflects it over the x-axis, which turns that around'}.",
+                                  (False, True): f"{pw(b, 'x')} {'rises' if grow else 'falls'} as x grows" + (". A positive factor does not change that." if up else f", and the negative factor {m(s * a)} turns that around."),
                                   (False, False): f"Compare f(0) = {m(s * a)} with f(1) = {n_(s * a * b)}, and the changes from step to step."}[x, y],
                     f"{pw(b, 'x')} is {'increasing' if grow else 'decreasing'} and its graph is concave up. The factor {m(s * a)} " + ("is positive and changes neither." if up else "is negative: it reflects the graph over the x-axis and reverses both."),
                     join="{0}, and {1} everywhere", sub="features", tags=["exponential", "concavity"], est=80)
@@ -589,7 +589,7 @@ def xf_features(rng, d):
     back = "decreases" if s > 0 else "increases"
     return ask(rng, f"Which statement describes the end behavior of f(x) = {f}?", opt(c, flat, way),
                [(opt(c, wild, way), f"The base {m(b)} is {'greater' if grow else 'less'} than 1, so {pw(b, 'x')} is close to 0 for {'negative' if grow else 'positive'} x of large size, not for {'positive' if grow else 'negative'} ones."), (opt(c, flat, back), f"{pw(b, 'x')} grows without bound at that end, and it is multiplied by {m(s * a)}, a {'positive' if s > 0 else 'negative'} number."),
-                (opt(0, flat, way), f"The first term approaches 0 there, and {m(c)} is still added."), (opt(c, wild, back), "Both parts are the wrong way round.")],
+                (opt(0, flat, way), f"The first term approaches 0 there, and {m(c)} is still added."), (opt(c, wild, back), "Both parts are the wrong way around.")],
                f"As x approaches {flat}, {pw(b, 'x')} approaches 0, so f(x) approaches {m(c)}. At the other end {pw(b, 'x')} grows without bound, and the factor {m(s * a)} makes f(x) {way.removesuffix('s')} without bound.",
                sub="features", tags=["exponential", "end-behavior"], est=100)
 
@@ -787,8 +787,8 @@ def lx_estimate(rng, d):
         N = rng.choice([v for v in range(lo + 1, hi) if v % 5 == 0 or hi - lo < 12])
         gap = lambda k: f"Between {k} and {k + 1}"
         return ask(rng, f"Between which two consecutive integers is {lg(b)} {N:,}?", gap(n),
-                   [(gap(n + 1), f"{b}{sup(n + 1)} = {hi:,} is already greater than {N:,}."), (gap(n - 1), f"{b}{sup(n) if n > 1 else ''} = {lo:,} is still less than {N:,}."), (gap(n + 2), f"{b}{sup(n + 2)} = {b ** (n + 2):,} is much greater than {N:,}."), (gap(N // b) if N // b not in (n - 1, n, n + 1, n + 2) else None, f"That comes from {N:,}/{b}. A logarithm is an exponent, not a quotient.")],
-                   f"{b}{sup(n) if n > 1 else ''} = {lo:,} and {b}{sup(n + 1)} = {hi:,}, and {N:,} is between them.", sub="estimate", tags=["logarithms", "estimate"], est=50)
+                   [(gap(n + 1), f"{b}{sup(n + 1)} = {hi:,} is already greater than {N:,}."), (gap(n - 1), f"{b}{sup(n)} = {lo:,} is still less than {N:,}."), (gap(n + 2), f"{b}{sup(n + 2)} = {b ** (n + 2):,} is much greater than {N:,}."), (gap(N // b) if N // b not in (n - 1, n, n + 1, n + 2) else None, f"That comes from {N:,}/{b}. A logarithm is an exponent, not a quotient.")],
+                   f"{b}{sup(n)} = {lo:,} and {b}{sup(n + 1)} = {hi:,}, and {N:,} is between them.", sub="estimate", tags=["logarithms", "estimate"], est=50)
     if d == "medium":
         most = rng.random() < 0.6
         floors = rng.sample([1, 2, 3, 4, 5], 4)
@@ -799,7 +799,7 @@ def lx_estimate(rng, d):
             used.add(b)
             lo, hi = b ** f_, b ** (f_ + 1)
             v = rng.randint(lo + max(1, (hi - lo) // 5), hi - max(1, (hi - lo) // 5))
-            items.append((f_, f"{lg(b)} {v}", f"{b}{sup(f_) if f_ > 1 else ''} = {lo:,} and {b}{sup(f_ + 1)} = {hi:,}, so this is between {f_} and {f_ + 1}.", v))
+            items.append((f_, f"{lg(b)} {v}", f"{b}{sup(f_)} = {lo:,} and {b}{sup(f_ + 1)} = {hi:,}, so this is between {f_} and {f_ + 1}.", v))
         best = max(items) if most else min(items)
         need((max if most else min)(items, key=lambda t: t[3]) != best)     # the number inside must not decide it
         return ask(rng, f"Which of these is the {'greatest' if most else 'least'}?", best[1], [(t, note) for _, t, note, _ in items if t != best[1]],
@@ -980,7 +980,7 @@ def lx_inequality(rng, d):
             s = rng.choice([1, -1])                                    # (1/b)^x rel b^(∓n)
             num, ans = (f"1/{T}", n) if s > 0 else (f"{T:,}", -n)
             return ask(rng, f"What are all solutions of (1/{b})ˣ {rel} {num}?", f"x {flip[rel]} {m(ans)}",
-                       [(f"x {rel} {m(ans)}", f"(1/{b})ˣ is decreasing: a greater x gives a smaller power, so the direction turns round."), (f"x {flip[rel]} {m(-ans)}", f"(1/{b}){sup(-ans)} is {T if s > 0 else f'1/{T}'}, not {num}."), (f"x {rel} {m(-ans)}", f"(1/{b}){sup(-ans)} is {T if s > 0 else f'1/{T}'}, not {num}."), (f"x {flip[rel]} {m(F(1, n) if s > 0 else -F(1, n))}", f"{num} is a power of 1/{b}, with the exponent {m(ans)}.")],
+                       [(f"x {rel} {m(ans)}", f"(1/{b})ˣ is decreasing: a greater x gives a smaller power, so the direction turns around."), (f"x {flip[rel]} {m(-ans)}", f"(1/{b}){sup(-ans)} is {T if s > 0 else f'1/{T}'}, not {num}."), (f"x {rel} {m(-ans)}", f"(1/{b}){sup(-ans)} is {T if s > 0 else f'1/{T}'}, not {num}."), (f"x {flip[rel]} {m(F(1, n) if s > 0 else -F(1, n))}", f"{num} is a power of 1/{b}, with the exponent {m(ans)}.")],
                        f"{num} = (1/{b}){sup(ans)}. The function (1/{b})ˣ is decreasing, so the powers and the exponents compare the opposite way: x {flip[rel]} {m(ans)}.", sub="inequalities", first=1, tags=["exponential", "inequalities"], est=80)
         rel = rng.choice(["<", "≤"])
         return ask(rng, f"What are all solutions of {lg(b)} x {rel} {n}?", f"0 < x {rel} {T:,}",
@@ -995,7 +995,7 @@ def lx_inequality(rng, d):
         r2 = rel if diff > 0 else flip[rel]
         kx = coef(k, "x")
         return ask(rng, f"What are all solutions of {b}^({kx} {sg(c)}) {rel} {b * b}ˣ?", f"x {r2} {m(end)}",
-                   [(f"x {flip[r2]} {m(end)}", f"{b}ˣ is increasing, so the exponents compare the same way: {kx} {sg(c)} {rel} 2x." + (" Dividing by −1 turns the direction round." if diff < 0 else "")), (f"x {r2} {m(-end)}", f"Move {m(c)} to the other side with the opposite sign."), (f"x {rel} {m(F(-c, k - 1))}" if k != 1 else f"x {rel} {m(F(-c, 3))}", f"{b * b}ˣ is {b}^(2x), not {b}ˣ." if k != 1 else "Subtract x from 2x. Do not add them."), (f"x {r2} {m(F(-c, k + 2))}" if F(-c, k + 2) not in (end, -end) else f"x {r2} {m(c + 1)}", "Collect the terms in x by subtracting.")],
+                   [(f"x {flip[r2]} {m(end)}", f"{b}ˣ is increasing, so the exponents compare the same way: {kx} {sg(c)} {rel} 2x." + (" Dividing by −1 turns the direction around." if diff < 0 else "")), (f"x {r2} {m(-end)}", f"Move {m(c)} to the other side with the opposite sign."), (f"x {rel} {m(F(-c, k - 1))}" if k != 1 else f"x {rel} {m(F(-c, 3))}", f"{b * b}ˣ is {b}^(2x), not {b}ˣ." if k != 1 else "Subtract x from 2x. Do not add them."), (f"x {r2} {m(F(-c, k + 2))}" if F(-c, k + 2) not in (end, -end) else f"x {r2} {m(c + 1)}", "Collect the terms in x by subtracting.")],
                    f"{b * b}ˣ = {b}^(2x), and {b}ˣ is increasing, so {kx} {sg(c)} {rel} 2x. That gives x {r2} {m(end)}.", sub="inequalities", first=1, tags=["exponential", "inequalities"], est=120)
     # log_b(kx + c) rel n
     end, low = F(T - c, k), F(-c, k)
@@ -1012,9 +1012,9 @@ def lx_inequality(rng, d):
     return ask(rng, f"What are all solutions of {lg(b)}({inner}) {rel} {n}?", right, wrong, why, sub="inequalities", first=2, tags=["logarithms", "inequalities", "domain"], est=130)
 
 
-_LOG_MODELS = [   # what is modeled, its name, the input with its unit, the greatest input that makes sense
-    ("The height of a young tree, in feet,", "H", "t is its age in years", "t", 90), ("The typing speed of a learner, in words per minute,", "S", "t is the time in weeks", "t", 260),
-    ("The depth of a crack in a wall, in millimeters,", "D", "t is the time in days", "t", 3200), ("The number of species found on an island", "N", "a is its area in square kilometers", "a", 3200),
+_LOG_MODELS = [   # what is modeled, its name, the input with its unit, the greatest input that makes sense, a start for the outputs
+    ("The height of a young tree, in feet,", "H", "t is its age in years", "t", 90, 0), ("The typing speed of a learner, in words per minute,", "S", "t is the time in weeks", "t", 260, 18),
+    ("The depth of a crack in a wall, in millimeters,", "D", "t is the time in days", "t", 3200, 0), ("The number of species found on an island", "N", "a is its area in square kilometers", "a", 3200, 0),
 ]
 
 
@@ -1046,10 +1046,10 @@ def lx_model(rng, d):
                     lambda x, y: {(True, False): f"In this table {second[0]}.", (False, True): f"That is what {'a logarithmic' if log_ else 'an exponential'} function does.", (False, False): f"In this table {second[0]}."}[x, y],
                     (f"Each x is {b} times the one before, and y {'rises' if up else 'falls'} by {s} each time. That is how a logarithmic function changes." if log_ else f"x rises by 2 each time, and each y is {b} times the one before. That is how an exponential function changes."),
                     join="{0}, because {1}", sub="log_models", tags=["logarithms", "models", "table"], est=80, stim=table("Data", ["x", "y"], [[n_(x), n_(y)] for x, y in zip(xs, ys)]))
-    what, L, input_, var, most = rng.choice(_LOG_MODELS)
+    what, L, input_, var, most, floor = rng.choice(_LOG_MODELS)
     x0 = rng.choice([1, 2, 3, 5])
     k1, k2 = rng.choice([(1, 3), (2, 3), (1, 2), (2, 4), (2, 5), (3, 4)])
-    y0, y1, y2 = c + 2, c + 2 + s * k1, c + 2 + s * k2
+    y0, y1, y2 = [floor + c + 2 + s * k for k in (0, k1, k2)]
     X1, X2 = x0 * b ** k1, x0 * b ** k2
     need(X2 <= most)
     lead = f"{what} is modeled by {L}({var}) = p + q {lg(b)} {var}, where {input_}."

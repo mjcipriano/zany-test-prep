@@ -438,7 +438,7 @@ def fc_exp_log(rng, d):
                    why=f"f⁻¹(x) = {lg}(x), and {b}{sup(n)} = {b ** n}, so the value is {n}.")
     if d == "medium":
         return text(rng, f"If f(x) = {b}^(x {sg(-h)}) {sg(k)}, which is f⁻¹(x)?", f"{lg}(x {sg(-k)}) {sg(h)}",
-                    [(f"{lg}(x {sg(k)}) {sg(-h)}", f"To undo {sg(k)} on the outputs, use {sg(-k)} on the new inputs. Both signs are the wrong way round."), (f"{lg}(x {sg(-h)}) {sg(k)}", "In the inverse the two shifts trade places: the one inside comes out, and the one outside goes in."),
+                    [(f"{lg}(x {sg(k)}) {sg(-h)}", f"To undo {sg(k)} on the outputs, use {sg(-k)} on the new inputs. Both signs are the wrong way around."), (f"{lg}(x {sg(-h)}) {sg(k)}", "In the inverse the two shifts trade places: the one inside comes out, and the one outside goes in."),
                      (shifted(h - k, f"{lg}(x)"), f"The {sg(-k)} belongs inside the logarithm, with x."), (f"{b}^(x {sg(-k)}) {sg(h)}", "The inverse of an exponential is a logarithm.")],
                     sub="exponential_log_inverses", tags=["inverse", "logarithm"],
                     why=f"Solve y = {b}^(x {sg(-h)}) {sg(k)}: y {sg(-k)} = {b}^(x {sg(-h)}), so x = {lg}(y {sg(-k)}) {sg(h)}.")
@@ -691,7 +691,7 @@ def te_solve(rng, d):
     others = {"x = π/2, 7π/6 and 11π/6": "sin x = 1 or sin x = −1/2", "x = 0, 2π/3 and 4π/3": "cos x = 1 or cos x = −1/2", "x = 0, π, 7π/6 and 11π/6": "sin x = 0 or sin x = −1/2",
               "x = π/2, 2π/3, 4π/3 and 3π/2": "cos x = 0 or cos x = −1/2", "x = π/6, 5π/6, 7π/6 and 11π/6": "sin x = 1/2 or sin x = −1/2", "x = π/4, 3π/4, 5π/4 and 7π/4": "tan x = 1 or tan x = −1",
               "x = π/6 and 5π/6": "sin x = 1/2 only", "x = π/3, π and 5π/3": "cos x = 1/2 or cos x = −1", "x = π/6, 5π/6 and 3π/2": "sin x = 1/2 or sin x = −1"}
-    # the first wrong option has the same factors with the signs turned round, where there is one
+    # the first wrong option has the same factors with the signs turned around, where there is one
     near = {"x = π/2, 7π/6 and 11π/6": "x = π/6, 5π/6 and 3π/2", "x = 0, 2π/3 and 4π/3": "x = π/3, π and 5π/3", "x = π/6, 5π/6, 7π/6 and 11π/6": "x = π/6 and 5π/6"}.get(right)
     wrong = [near] * bool(near) + rng.sample([o for o in others if o not in (right, near)], 4)
     return text(rng, f"What are the solutions of {eq} in the interval [0, 2π)?", right,
