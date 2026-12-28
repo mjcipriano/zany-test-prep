@@ -3053,7 +3053,7 @@ PAIRED3 = [
              ["Text 2 does not address robots.",
               "Text 2 says that 'the needs on Earth are urgent.'",
               "Correct. Text 2 says cutting space budgets 'would not transfer the savings to clean water.'",
-              "Text 2 defends crewed engineering's benefits."],
+              "Text 2 defends what space programs have given to people on Earth."],
              "Text 2 attacks the either-or framing."),
             ("Based on the texts, the two authors would most likely agree that",
              ["problems on Earth deserve serious attention and resources",
