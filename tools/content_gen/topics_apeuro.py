@@ -623,7 +623,7 @@ UNITS_4_TO_6 = [
                "Guilds ruled trades. A coffeehouse was open to any man with a penny."),
               ("Nobles had closed their doors, so only the poor still met in public",
                "Nobles and merchants met more than ever, in clubs, theaters and salons.")],
-             "Tea came from China and coffee from Arabia and the Caribbean. New goods brought new meeting places, and talk about "
+             "Tea came from China and coffee from Arabia. New goods brought new meeting places, and talk about "
              "politics and ideas came with them."),
         ],
     },
@@ -1465,7 +1465,7 @@ UNITS_7_AND_8 = [
               ("It was so short that factories had no time to change",
                "It lasted more than four years, and industry was rebuilt around it."),
               ("It was paid for by the colonies, so that Britain made few weapons",
-               "Two million people were making munitions in Britain alone.")],
+               "The passage is about weapons made in Britain, on a scale never seen before.")],
              "Governments directed industry, rationed goods and called on women to do work that had been closed to them."),
             ("eu_wwi", "source_analysis",
              "What does the phrase \"suspended for the duration of the war\" suggest about the unions?",
@@ -2236,7 +2236,7 @@ UNIT_9 = [
                "The author says nothing like this about either group."),
               ("The strikers wanted to leave NATO, and the students wanted to stay in it",
                "NATO is not mentioned.")],
-             "Higher wages ended the strikes. They could not answer young people who found a comfortable life empty."),
+             "Most strikers went back with higher pay. They could not answer young people who found a comfortable life empty."),
             ("eu_coldwar", "causation",
              "Which development of the years after 1945 helps most to explain why there were so many restless students in 1968?",
              "The baby boom and prosperity had filled the universities",

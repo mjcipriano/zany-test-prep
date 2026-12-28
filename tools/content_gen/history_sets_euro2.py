@@ -1386,7 +1386,7 @@ SETS = [
                "That is closer to the case of Austria. The Red Army had passed through Yugoslavia in 1944 and moved on."),
               ("The other members had refused to admit a state with so many different peoples",
                "The Soviet Union itself held more peoples than Yugoslavia. That was no bar.")],
-             "Tito had come to power without the Red Army and would not take orders. Stalin expelled his party from the communist "
+             "Tito had come to power mainly through his own Partisans and would not take orders. Stalin expelled his party from the communist "
              "movement, and Yugoslavia then accepted aid from the West while it stayed communist."),
             ("eu_wwii", "causation",
              "The change in West Germany that the text describes caused special alarm in Poland and Czechoslovakia mainly because",

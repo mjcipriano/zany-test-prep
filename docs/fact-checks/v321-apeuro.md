@@ -119,14 +119,19 @@ camps in 1942 (W: Raczyński's Note); Keynes (W: Keynesian economics); the Basqu
 National Front from 1972 (W: National Rally).
 
 From general knowledge only: Bakunin and Marx on the state after a revolution; Courbet's remark about painting angels; the trade in Baltic and Levant goods
-named in wrong options; the origin of tea and coffee; the readings of the four pictures.
+named in wrong options; the readings of the four pictures.
+
+The explanations and the 459 notes on wrong options of the 51 sets were read once more as a list on 28 December. Doubtful ones were looked up: coffee
+reached the Caribbean in 1720 (W: History of coffee), so a note about 1711 no longer names it; the strikers of 1968 first rejected the raises (W: Grenelle
+agreements), so an explanation no longer says that wages ended the strikes; a number of munitions workers was cut, not confirmed. Arab protests against the
+statement on the Jews (W: Nostra aetate) and aid shared out roughly by population (W: Marshall Plan) are confirmed. **The other general statements in
+these notes rest on general knowledge**, and the log says so for each set.
 
 ## Items that the notes of earlier rounds left unchecked
 
 `hist-eu.md`, `v320-hist-eu.md` and `frq-history.md` list common knowledge that nobody had opened a page for. Opened now and confirmed: the Poor Law of
 1601 and that of 1834; the Corn Law of 1815; royal intendants; the Dawes and Young Plans and the end of reparations in 1932; the United States and the League; the
 Suez Canal, 1869; the Napoleonic Code, 1804, and the husband's authority in it; image breaking of 1566; linear perspective and Brunelleschi; Luther on councils that "have often
-erred" (W: Diet of Worms); the bad harvests of 1787 and 1788; the split between Tito and Stalin, 1948; Cellini's autobiography; Aquinas and Aristotle; Engels
+erred" (W: Diet of Worms); the bad harvests of 1787 and 1788; the split between Tito and Stalin, 1948 (the Red Army and the Partisans took Belgrade together, so "without the Red Army" was changed to "mainly through his own Partisans"); the Marne, September 1914 (W: World War I); Cellini's autobiography; Aquinas and Aristotle; Engels
 in Manchester; the Roman Catechism; the Index of 1559; the Philosophical Transactions, 1665; Austrian and Russian troops in Hungary; the wars of German
-unification; the Compromise of 1867; Frederick II as "first servant of the state"; Voltaire in the Bastille; Hindenburg's advisers in January 1933. Not opened: the
-Marne (named in W: World War I), repression at Lyon by region, the discoveries in physics around 1900 beyond W: Uncertainty principle.
+unification; the Compromise of 1867; Frederick II as "first servant of the state"; Voltaire in the Bastille; Hindenburg's advisers in January 1933. Not opened: repression at Lyon and in the west by region, the discoveries in physics around 1900 beyond W: Uncertainty principle.
