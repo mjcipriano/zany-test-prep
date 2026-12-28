@@ -115,15 +115,17 @@ def _frac(x: Fraction) -> str:
 
 # --------------------------------------------------------------------------- shared with micro
 
-_PRODUCERS = [("Ana", "Ben"), ("Chile", "Peru"), ("Dana", "Eli"), ("Kenya", "Ghana"), ("Mia", "Noah"),
+_PRODUCERS = [("Ana", "Ben"), ("Veria", "Tamber"), ("Dana", "Eli"), ("Calder", "Brenn"), ("Mia", "Noah"),
               ("Norland", "Sudland"), ("Rosa", "Tom"), ("Islandia", "Coastland")]
+_COUNTRIES = {"Veria", "Tamber", "Calder", "Brenn", "Norland", "Sudland", "Islandia", "Coastland"}     # invented
 _GOODS = [("shirts", "hats"), ("bushels of wheat", "bolts of cloth"), ("pizzas", "cakes"), ("tables", "chairs"),
-          ("tons of fish", "tons of rice"), ("bicycles", "radios"), ("loaves of bread", "pies")]
+          ("baskets of fish", "sacks of rice"), ("bicycles", "radios"), ("loaves of bread", "pies")]
 # (A's output of good 1, of good 2), (B's output of good 1, of good 2) in one hour or day
 _ONE = {"shirts": "shirt", "hats": "hat", "bushels of wheat": "bushel of wheat", "bolts of cloth": "bolt of cloth",
-        "pizzas": "pizza", "cakes": "cake", "tables": "table", "chairs": "chair", "tons of fish": "ton of fish",
-        "tons of rice": "ton of rice", "bicycles": "bicycle", "radios": "radio", "loaves of bread": "loaf of bread",
+        "pizzas": "pizza", "cakes": "cake", "tables": "table", "chairs": "chair", "baskets of fish": "basket of fish",
+        "sacks of rice": "sack of rice", "bicycles": "bicycle", "radios": "radio", "loaves of bread": "loaf of bread",
         "pies": "pie"}
+_TIME = {"pizzas": "hour", "loaves of bread": "hour", "tables": "week", "bicycles": "week"}            # else a day: what one person could make
 
 
 def _qty(x: Fraction, good: str) -> str:
@@ -142,8 +144,12 @@ def ec_advantage(rng, d, tags=("basics",)):
     (a1, a2), (b1, b2) = rng.choice(_OUTPUTS)
     if rng.random() < 0.5:
         a, b, a1, a2, b1, b2 = b, a, b1, b2, a1, a2
-    unit = "day" if a in ("Chile", "Peru", "Kenya", "Ghana", "Norland", "Sudland", "Islandia", "Coastland") else "hour"
-    setup = (f"In one {unit}, {a} can produce {a1} {g1} or {a2} {g2}, and {b} can produce {b1} {g1} or {b2} {g2}. ")
+    unit = _TIME.get(g1, "day")
+
+    def told(a1, a2, b1, b2):
+        who = (lambda x: f"a worker in {x}") if a in _COUNTRIES else (lambda x: x)
+        return f"In one {unit}, {who(a)} can produce {a1} {g1} or {a2} {g2}, and {who(b)} can produce {b1} {g1} or {b2} {g2}. "
+    setup = told(a1, a2, b1, b2)
     ca, cb = Fraction(a1, a2), Fraction(b1, b2)          # cost of one unit of good 2, in good 1
     one2 = _ONE[g2]
     if d == "easy":
@@ -151,11 +157,11 @@ def ec_advantage(rng, d, tags=("basics",)):
         diff = Fraction(out1 - out2 if out1 > out2 else out1 + out2)
         divide = f"Divide the {out1} {g1} given up by the {out2} {g2} gained."
         picks = spread(rng, cost, _qty(cost, g1), [
-            (1 / cost, _qty(1 / cost, g1), f"That is the cost of one unit of {g1}, measured in {g2}."),
+            (1 / cost, _qty(1 / cost, g1), f"That is the cost of one {_ONE[g1]}, measured in {g2}."),
             (other, _qty(other, g1), "That is the other producer's opportunity cost."),
-            (Fraction(out1), _qty(Fraction(out1), g1), f"That is everything {who} could make instead in the whole {unit}; divide by the {out2} {g2}."),
+            (Fraction(out1), _qty(Fraction(out1), g1), f"That is everything given up in the whole {unit}; divide by the {out2} {g2}."),
             (diff, _qty(diff, g1), divide),
-            (1 / other, _qty(1 / other, g1), f"That is the other producer's cost of one unit of {g1}, measured in {g2}."),
+            (1 / other, _qty(1 / other, g1), f"That is the other producer's cost of one {_ONE[g1]}, measured in {g2}."),
             (cost / 2, _qty(cost / 2, g1), "That is half the cost. " + divide),
             (cost * 2, _qty(cost * 2, g1), "That is twice the cost. " + divide),
             (cost / 4, _qty(cost / 4, g1), divide),
@@ -163,23 +169,37 @@ def ec_advantage(rng, d, tags=("basics",)):
         return text(rng, setup + f"What is {who}'s opportunity cost of producing one {one2}?", _qty(cost, g1), picks,
                     sub="opportunity_cost", tags=list(tags),
                     why=f"Making {out2} {g2} means giving up {out1} {g1}, so one {one2} costs {out1} ÷ {out2} = {_qty(cost, g1)}.")
-    low, high = (a, b) if ca < cb else (b, a)            # low: comparative advantage in good 2
     if d == "medium":
-        return nq(rng, setup + "Which statement about comparative advantage is correct?",
-                  f"{low} has the comparative advantage in {g2}, and {high} has it in {g1}",
-                  [(f"{high} has the comparative advantage in {g2}, and {low} has it in {g1}", "Compare opportunity costs: the lower cost has the comparative advantage."),
-                   (f"{a} has the comparative advantage in both {g1} and {g2}", "No producer can have the lower opportunity cost in both goods."),
-                   (f"{b} has the comparative advantage in both {g1} and {g2}", "No producer can have the lower opportunity cost in both goods.")],
+        t1, t2 = (g.split(" of ")[-1] for g in (g1, g2))     # an advantage is in fish, not in tons of fish
+        if rng.random() < 0.15:                             # now and then the two costs are the same
+            b1, b2 = rng.choice([(4, 4), (6, 3), (6, 2), (4, 2), (6, 6), (8, 2), (5, 5), (3, 1)])
+            ca = cb = Fraction(b1, b2)
+            setup = told(2 * b1, 2 * b2, b1, b2)
+        say = lambda x, y: f"{x} has the comparative advantage in {t2}, and {y} has it in {t1}"
+        none = "Neither has a comparative advantage, so specializing and trading cannot make both of them better off"
+        cost = f"One {one2} costs {a} {_qty(ca, g1)} and costs {b} {_qty(cb, g1)}"
+        both = lambda x: (f"{x} has the comparative advantage in both {t1} and {t2}", "No producer can have the lower opportunity cost in both goods.")
+        if ca == cb:                                        # a makes more of both
+            return nq(rng, setup + "Which statement about comparative advantage is correct?", none,
+                      [(say(a, b), "The opportunity cost of each good is the same for both producers."),
+                       (say(b, a), "The opportunity cost of each good is the same for both producers."),
+                       (both(a)[0], f"{a} can make more of both, which is an absolute advantage. Its opportunity costs are no lower."), both(b)],
+                      sub="comparative_advantage", tags=tags,
+                      why=f"{cost}. The costs are equal, so neither gives up less, and no trade would leave both better off.")
+        low, high = (a, b) if ca < cb else (b, a)            # low: comparative advantage in good 2
+        return nq(rng, setup + "Which statement about comparative advantage is correct?", say(low, high),
+                  [(say(high, low), f"{cost}. The one who gives up less has the comparative advantage."), both(a), both(b),
+                   (none, f"{cost}. The costs differ, so each has the lower cost in one good, and both can gain from trade.")],
                   sub="comparative_advantage", tags=tags,
-                  why=f"One {one2} costs {a} {_qty(ca, g1)} and costs {b} {_qty(cb, g1)}. {low} gives up less, so {low} has the "
-                      f"comparative advantage in {g2}; {high} then has it in {g1}.")
+                  why=f"{cost}. {low} gives up less, so {low} has the comparative advantage in {t2}; {high} then has it in {t1}.")
+    low, high = (a, b) if ca < cb else (b, a)            # low: comparative advantage in good 2
     lo, hi = min(ca, cb), max(ca, cb)
     mid = (lo + hi) / 2
     offer = lambda x: f"1 {one2} for {_qty(x, g1)}"
     over = f"That price is above both opportunity costs, so the buyer of {g2} would do better alone."
     under = f"That price is below both opportunity costs, so the seller of {g2} would do better alone."
     picks = spread(rng, mid, offer(mid), [(x, offer(x), over if x > hi else under) for x in
-                                          (hi + (hi - lo) / 2, lo / 2, 2 * hi - lo, lo / 4, 2 * hi, lo * 3 / 4)])
+                                          (hi + (hi - lo) / 2, lo / 2, 2 * hi - lo, lo / 4, 2 * hi, lo * 3 / 4, hi + 1, lo * 9 / 10)])
     return text(rng, setup + "If they specialize and trade, which terms of trade would benefit both?", offer(mid), picks,
               sub="terms_of_trade", tags=list(tags),
               why=f"One {one2} costs {low} {_qty(lo, g1)} and costs {high} {_qty(hi, g1)}. Both gain only at a price between "

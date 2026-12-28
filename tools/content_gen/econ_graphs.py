@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from .ap_core import Degenerate, by_rank, retrying, text
 from . import figures as F
+from . import util
 
 TAGS = ["graph"]
 
@@ -68,7 +69,8 @@ def _ask(rng, stim, prompt, right, wrong, *, sub, why, tags=()):
 
 
 def spread(rng, value, right, cands):
-    """Three wrong answers from ``cands`` -- (value, text, why) in order of
+    """The wrong answers of a question (three, or four where a course has five choices)
+    from ``cands`` -- (value, text, why) in order of
     preference -- chosen so that the right answer is as often the smallest
     choice as the largest. For options by_rank cannot read as one number in
     one unit ("1 shirt" beside "2 shirts", "1 hat for 2 shirts")."""
@@ -78,12 +80,13 @@ def spread(rng, value, right, cands):
             continue
         seen.add(option)
         (below if v < value else above).append((option, note))
-    target = rng.randrange(4)                 # how many wrong answers sit below the right one
-    feasible = [k for k in range(4) if k <= len(below) and 3 - k <= len(above)]
+    n = util.OPTION_COUNT - 1
+    target = rng.randrange(n + 1)             # how many wrong answers sit below the right one
+    feasible = [k for k in range(n + 1) if k <= len(below) and n - k <= len(above)]
     if not feasible:
         raise Degenerate(right, cands)
     k = min(feasible, key=lambda k: (abs(k - target), k))
-    return below[:k] + above[:3 - k]
+    return below[:k] + above[:n - k]
 
 
 class Market:
@@ -145,8 +148,13 @@ def mg_equilibrium(rng, d):
         name, other, q, p = rng.choice([c for c in (("demand", "supply", m.q - m.step, m.p + m.sd), ("demand", "supply", m.q + m.step, m.p - m.sd),
                                                     ("supply", "demand", m.q - m.step, m.p - m.ss), ("supply", "demand", m.q + m.step, m.p + m.ss))
                                         if 0 < c[2] < m.q_max and 0 < c[3] < m.p_max])
+        q2 = 2 * m.q - q                                    # and a point across the way, whose numbers stand nowhere else
+        name2, p2 = rng.choice([("demand", m.d(q2)), ("supply", m.s(q2))])
+        if not 0 < p2 < m.p_max:
+            raise Degenerate("that point is off the plot")
+        far = (pair(p2, q2), f"That point is on the {name2} curve only. At the equilibrium the two curves meet.")
         return _ask(rng, fig(), "According to the graph, what are the equilibrium price and quantity?", pair(m.p, m.q),
-                    [(pair(p, q), f"That point is on the {name} curve but not on the {other} curve."),
+                    [(pair(p, q), f"That point is on the {name} curve but not on the {other} curve."), far,
                      (pair(m.p, q), "The price is right. Read the quantity straight down from the point where the curves cross."),
                      (pair(p, m.q), "The quantity is right. Read the price straight across from the point where the curves cross.")],
                     sub="equilibrium", why=f"The curves cross at a price of {_usd(m.p)} and a quantity of {m.q:g} units.")
@@ -167,7 +175,8 @@ def mg_equilibrium(rng, d):
                     f"The government sets a price {name} of {_usd(p)}, shown by the dashed line. What is the result?",
                     f"A {result} of {gap:g} units",
                     [(f"A {other} of {gap:g} units", side), (f"A {result} of {wrong:g} units", slip),
-                     (f"A {other} of {wrong:g} units", f"{side} Its size is the gap between the two quantities.")],
+                     (f"A {other} of {wrong:g} units", f"{side} Its size is the gap between the two quantities."),
+                     ("No surplus and no shortage", f"That is true only at the equilibrium price, {_usd(m.p)}. The law keeps the price at {_usd(p)}.")],
                     sub="price_controls",
                     why=f"At {_usd(p)}, quantity demanded is {qd:g} and quantity supplied is {qs:g}: a {result} of {gap:g} units.")
     cs, ps = (m.d(0) - m.p) * m.q / 2, (m.p - m.s(0)) * m.q / 2
@@ -176,9 +185,11 @@ def mg_equilibrium(rng, d):
     return _ask(rng, fig(guides=[{"x": m.q, "y": m.p}]),
                 f"At the market equilibrium, what is the {which}?", _usd(value),
                 [(_usd(value * 2), "The area is a triangle: half of base times height."),
-                 (_usd(ps if which == "consumer surplus" else cs), "That is the other side's surplus."),
+                 (_usd(ps if which != "producer surplus" else cs), f"That is the {'consumer' if which == 'producer surplus' else 'producer'} surplus" +
+                  (" alone. Add the other triangle." if which == "total surplus" else ".")),
                  (_usd(m.p * m.q), "That is what buyers spend, not a surplus."),
-                 (_usd(cs + ps if which != "total surplus" else cs), "Check which area the question asks for.")],
+                 (_usd(cs + ps), "That is the surplus of both sides together.") if which != "total surplus" else
+                 (_usd(cs), "That is the consumer surplus alone. Add the other triangle.")],
                 sub="surplus",
                 why=f"The area is a triangle {m.q:g} units wide whose height runs from {_usd(bottom)} to {_usd(top)}: "
                     f"½ × {m.q:g} × {top - bottom:g} = {_usd(value)}.")
@@ -221,15 +232,17 @@ def mg_shift(rng, d):
                      else f"Price {'rises' if p > m.p else 'falls'} from {_usd(m.p)} to {_usd(p)}")
             return f"{price}; {_moved(m.q, q, 'quantity')}"
         only_d, only_s = m.meet(ds, 0), m.meet(0, ss)
-        return _ask(rng, stim, "Demand shifts from D1 to D2 and supply shifts from S1 to S2. What happens to the "
-                               "equilibrium price and quantity?", say(q2, p2),
-                    [(say(*w), note) for w, note in
+        wrong = [(say(*w), note) for w, note in
                      ((m.meet(-ds, -ss), "Check the direction of each shift."),
                       (m.meet(ds, -ss), "Check the direction of the supply shift."),
                       (only_d, "That is the effect of the demand shift alone."),
                       (m.meet(-ds, ss), "Check the direction of the demand shift."),
                       (only_s, "That is the effect of the supply shift alone."))
-                     if 0 < w[0] < m.q_max and 0 < w[1] < m.p_max],
+                     if 0 < w[0] < m.q_max and 0 < w[1] < m.p_max]
+        if len(wrong) < util.OPTION_COUNT - 1:
+            raise Degenerate("too few crossings inside the plot")
+        return _ask(rng, stim, "Demand shifts from D1 to D2 and supply shifts from S1 to S2. What happens to the "
+                               "equilibrium price and quantity?", say(q2, p2), wrong,
                     sub="shifts", why=f"D2 and S2 cross at a price of {_usd(p2)} and a quantity of {q2:g} units; D1 and S1 crossed at "
                                       f"{_usd(m.p)} and {m.q:g}.")
     curve, sign = rng.choice([("D", 1), ("D", -1), ("S", 1), ("S", -1)])
@@ -255,6 +268,8 @@ def mg_shift(rng, d):
     right = rng.choice(_EVENTS[(curve, sign)])
     wrong = [(rng.choice(v), f"That would shift {'demand' if k[0] == 'D' else 'supply'} to the {'right' if k[1] > 0 else 'left'}.")
              for k, v in _EVENTS.items() if k != (curve, sign)]
+    wrong.append((f"The price of the good itself {'falls' if (curve == 'D') == (sign > 0) else 'rises'}",
+                  f"A change in the good's own price is a movement along {'a demand' if curve == 'D' else 'a supply'} curve. It does not shift the curve."))
     return text(rng, f"Which event would cause the shift from {curve}1 to {curve}2 shown in the graph?", right, wrong,
                 sub="shifts", est=95, tags=TAGS, stim=stim,
                 why=f"{name} has shifted to the {'right' if sign > 0 else 'left'}: at every price, the quantity "
@@ -285,7 +300,9 @@ def mg_monopoly(rng, d):
         return text(rng, "What price does the profit-maximizing monopolist charge, and what quantity does it sell?", pair(pm, qm),
                     [(pair(c, qm), "That price is marginal cost. The monopolist charges the price on the demand curve at its chosen quantity."),
                      (pair(c, qc), "That is where demand meets marginal cost: the outcome of a competitive market, not of a monopoly."),
-                     (pair(pm, qc), f"The price is right, but at {_usd(pm)} buyers take only {qm:g} units.")],
+                     (pair(pm, qc), f"The price is right, but at {_usd(pm)} buyers take only {qm:g} units."),
+                     (pair(a / 2, round(a / (2 * b))), "That is where marginal revenue reaches zero, which gives the most revenue, not the most profit."),
+                     (pair(a, qm), f"{_usd(a)} is where D meets the price axis: at that price no one buys.")],
                     sub="monopoly", est=95, tags=TAGS, stim=stim,
                     why=f"MR = MC at {qm:g} units. The demand curve shows buyers will pay {_usd(pm)} for that quantity.")
     profit, dwl = (pm - c) * qm, (pm - c) * (qc - qm) / 2
@@ -740,7 +757,9 @@ def mg_externality(rng, d):
                     [(say(qs, qm), "The market ignores the effect on bystanders: it produces where its own supply and demand cross."),
                      (say(qm, 2 * qm - qs), f"Counting the external {'cost' if cost else 'benefit'} makes the best quantity "
                                             f"{'smaller' if cost else 'larger'} than the market's, not {'larger' if cost else 'smaller'}."),
-                     (say(2 * qm - qs, qm), f"{qm:g} units is where the two private curves cross. That is the market's quantity, not society's best.")],
+                     (say(2 * qm - qs, qm), f"{qm:g} units is where the two private curves cross. That is the market's quantity, not society's best."),
+                     (say(qs, qs), f"With no government action the market ignores bystanders and goes on to {qm:g} units." if cost else
+                                   f"With no government action the market ignores bystanders and stops at {qm:g} units.")],
                     sub="externalities", est=95, tags=TAGS, stim=stim,
                     why=f"The private curves cross at {qm:g} units. MSB and MSC cross at {qs:g} units, the quantity at which the "
                         f"last unit is worth to everyone exactly what it costs everyone.")
@@ -751,7 +770,9 @@ def mg_externality(rng, d):
                     [(say(other, gap), f"A {other} would move the quantity further from the optimum."),
                      (say(tool, half), f"That is the change in the market price. The {tool} must equal the gap between the "
                                        f"private and the social curve, {_usd(gap)}."),
-                     (say(other, half), f"A {other} would move the quantity further from the optimum.")],
+                     (say(other, half), f"A {other} would move the quantity further from the optimum."),
+                     (("A ban on making the good", f"The best quantity is {qs:g} units, not zero. Up to there each unit is worth more than it costs everyone.") if cost else
+                      ("A law that everyone must buy the good", f"The best quantity is {qs:g} units. Past there a unit costs more than it is worth to everyone."))],
                     sub="externalities", est=95, tags=TAGS, stim=stim,
                     why=f"The external {'cost' if cost else 'benefit'} is the vertical gap between the two "
                         f"{'cost' if cost else 'benefit'} curves, {_usd(gap)} a unit. A {tool} of that size makes the private "
@@ -795,12 +816,15 @@ def mg_tax(rng, d):
                   ("S + tax", _seg(s0 + tax, ss / t, 6 * t, 12), {"dashed": True})], x_step=t, y_step=1)
     told = f"A tax of {_usd(tax)} a unit is collected from sellers, which moves supply from S to the dashed line, S + tax."
     if d == "easy":
+        if p0 - tax < 1:
+            raise Degenerate("sellers could not bear the whole tax")
         say = lambda a, b, q: f"Buyers pay {_usd(a)}, sellers keep {_usd(b)}, and {q:g} units are sold"
         return text(rng, f"{told} With the tax, what price do buyers pay, what do sellers keep after the tax, and how much is sold?",
                     say(pb, ps, q1),
                     [(say(p0 + tax, p0, q1), f"The price does not rise by the whole tax: at {q1:g} units buyers will pay only {_usd(pb)}."),
                      (say(p0 + tax, p0, q0), "The price does not rise by the whole tax, and the quantity falls: find where D meets S + tax."),
-                     (say(pb, ps, q0), "The prices are right. Read the quantity where D meets S + tax, not at the old crossing.")],
+                     (say(pb, ps, q0), "The prices are right. Read the quantity where D meets S + tax, not at the old crossing."),
+                     (say(p0, p0 - tax, q0), f"Sellers pass part of the tax on: the price buyers pay rises from {_usd(p0)} to {_usd(pb)}, and fewer units sell.")],
                     sub="taxes", est=95, tags=TAGS, stim=stim,
                     why=f"D meets S + tax at {q1:g} units and {_usd(pb)}. Sellers keep {_usd(pb)} − {_usd(tax)} = {_usd(ps)}, "
                         f"the price on S at {q1:g} units.")
@@ -813,7 +837,10 @@ def mg_tax(rng, d):
                    "The curves are equally steep, so the two sides share the tax equally.")
         wrong = [(say(tax, 0), "The price buyers pay rises by less than the tax."),
                  (say(0, tax), f"Sellers pass part of the tax on: the price rises from {_usd(p0)} to {_usd(pb)}."),
-                 (say(sb, bb) if sb != bb else say(part, tax - part), f"Compare each side's price with {_usd(p0)}, the price before the tax.")]
+                 (say(sb, bb) if sb != bb else say(part, tax - part), f"Compare each side's price with {_usd(p0)}, the price before the tax."),
+                 (say(tax / 2, tax / 2) if sb != bb else say(tax - part, part),
+                  "The sides share a tax equally only when the two curves are equally steep." if sb != bb else
+                  f"Compare each side's price with {_usd(p0)}, the price before the tax.")]
         return text(rng, f"{told} How is the burden of the tax divided?", say(bb, sb), wrong,
                     sub="taxes", est=95, tags=TAGS, stim=stim,
                     why=f"Before the tax the price was {_usd(p0)}. Buyers now pay {_usd(pb)}, {_usd(bb)} more; sellers keep "
@@ -855,7 +882,7 @@ def mg_labor(rng, d):
         over = lambda n: (n, f"{n:,g} workers", f"At {n:,g} workers MFC is above MRP: the last workers cost more than they bring in.")
         picks = spread(rng, lm, f"{lm:,g} workers", [
             (lc, f"{lc:,g} workers", "That is where supply meets MRP: the number a competitive labor market would employ."),
-            under(t), over(4 * t), under(1.5 * t), over(5 * t), under(0.5 * t)])
+            under(t), over(4 * t), under(1.5 * t), over(5 * t), under(0.5 * t), over(6 * t), under(0.75 * t), over(3.5 * t)])
         return text(rng, f"{told} How many workers does the firm hire to maximize profit?", f"{lm:,g} workers", picks,
                     sub="factor_markets", est=95, tags=TAGS, stim=stim, why=f"The firm hires until the last worker adds as much to revenue as to cost: MFC = MRP at {lm:,g} workers.")
     if d == "medium":
@@ -863,7 +890,8 @@ def mg_labor(rng, d):
         return text(rng, f"{told} What wage does the firm pay, and how many workers does it hire?", pair(wm, lm),
                     [(pair(mrp, lm), f"That is MRP at {lm:,g} workers. The firm pays only what the supply curve requires at that quantity."),
                      (pair(wc, lc), "That is where supply meets MRP, the outcome of a competitive labor market."),
-                     (pair(wm, lc), "The quantity is set where MFC meets MRP; the wage is then read from S at that quantity.")],
+                     (pair(wm, lc), "The quantity is set where MFC meets MRP; the wage is then read from S at that quantity."),
+                     (pair(wc, lm), f"{_usd(wc)} is the competitive wage. S shows that {lm:,g} workers will come for {_usd(wm)}.")],
                     sub="factor_markets", est=95, tags=TAGS, stim=stim,
                     why=f"MFC = MRP at {lm:,g} workers. The supply curve shows that {lm:,g} workers will work for {_usd(wm)} an hour, so "
                         f"that is the wage, well below their MRP of {_usd(mrp)}.")
@@ -872,7 +900,9 @@ def mg_labor(rng, d):
         return text(rng, f"{told} How does this firm's choice compare with the outcome of a competitive labor market?", say(wm, wc, lm, lc),
                     [(say(wc, wm, lc, lm), "A single employer holds wages and employment down, not up."),
                      (say(mrp, wc, lm, lc), f"The firm pays the wage on the supply curve at {lm:,g} workers, {_usd(wm)}, not their MRP."),
-                     (say(wm, wc, lc, lm), "Lower pay goes with fewer workers hired, not more.")],
+                     (say(wm, wc, lc, lm), "Lower pay goes with fewer workers hired, not more."),
+                     (f"It pays {_usd(wc)}, the same as a competitive market would, but hires {lm:,g} workers where it would hire {lc:,g}",
+                      f"To get {lm:,g} workers it needs to pay only the wage on the supply curve there, {_usd(wm)}.")],
                     sub="factor_markets", est=95, tags=TAGS, stim=stim,
                     why=f"The firm stops at {lm:,g} workers (MFC = MRP) and pays {_usd(wm)}. A competitive market would reach "
                         f"S = MRP: {lc:,g} workers at {_usd(wc)}.")
@@ -880,8 +910,10 @@ def mg_labor(rng, d):
     fixed = f"At a fixed wage of {_usd(wc)} each extra worker costs just {_usd(wc)}, so the firm hires until MRP falls to that."
     fewer = "Against a single employer, a minimum wage up to the competitive level raises employment."
     more = f"The firm hires only while MRP is at least the wage: MRP equals {_usd(wc)} at {lc:,g} workers."
+    short = f"At {2.5 * t:,g} workers MRP is still above {_usd(wc)}: one more worker would add to profit."
     picks = spread(rng, lc, say(lc), [(lm, say(lm), fixed), (4 * t, say(4 * t), more), (t, say(t), fewer), (5 * t, say(5 * t), more),
-                                      (1.5 * t, say(1.5 * t), fewer), (6 * t, say(6 * t), more)])
+                                      (1.5 * t, say(1.5 * t), fewer), (6 * t, say(6 * t), more), (2.5 * t, say(2.5 * t), short),
+                                      (3.5 * t, say(3.5 * t), more)])
     return text(rng, f"{told} The government sets a minimum wage of {_usd(wc)} an hour. How many workers does the firm now hire?",
                 say(lc), picks, sub="factor_markets", est=95, tags=TAGS, stim=stim,
                 why=f"With the wage fixed at {_usd(wc)}, hiring one more worker no longer raises everyone's pay, so the firm's "
@@ -1077,7 +1109,7 @@ def mg_firm(rng, d):
                 (f"A {'loss' if gain > 0 else 'profit'} of {_usd(abs(gain) or fixed / 2)}", "Compare the price with average total cost to see the sign.")]
         pool = [w for w in pool if w[0] != right]
         rng.shuffle(pool)
-        return text(rng, f"{told} What is its economic profit or loss at its best output?", right, pool[:3],
+        return text(rng, f"{told} What is its economic profit or loss at its best output?", right, pool[:util.OPTION_COUNT - 1],
                     sub="cost_curves", est=95, tags=TAGS, stim=stim,
                     why=f"It produces {q:g} units, where MC = P. Average total cost there is {_usd(ATC[k])}: "
                         f"({price:g} − {ATC[k]:g}) × {q:g} = {_usd(gain) if gain >= 0 else '−' + _usd(-gain)}.")
@@ -1087,7 +1119,8 @@ def mg_firm(rng, d):
                     f"Shut down: the price is below its lowest average variable cost, {_usd(floor)}",
                     [(f"Produce {2 * t:g} units, where average variable cost is lowest", f"Every unit would bring in {_usd(price)} and add at least {_usd(floor)} of variable cost."),
                      (f"Produce {6 * t:g} units, where average total cost is lowest", f"Every unit would bring in {_usd(price)} and add more than that in variable cost."),
-                     (f"Shut down: the price is below average total cost, {_usd(best)}, though above average variable cost", f"The price, {_usd(price)}, is below every point of AVC.")],
+                     (f"Shut down: the price is below average total cost, {_usd(best)}, though above average variable cost", f"The price, {_usd(price)}, is below every point of AVC."),
+                     ("Produce as before, since it must pay its fixed cost whether it runs or not", "It owes the fixed cost either way. Producing would add a loss on every unit to it.")],
                     sub="cost_curves", est=95, tags=TAGS, stim=stim,
                     why=f"At {_usd(price)} the firm cannot cover even its variable cost at any output, since AVC never falls below "
                         f"{_usd(floor)}. Producing nothing limits its loss to its fixed cost.")
@@ -1096,7 +1129,8 @@ def mg_firm(rng, d):
                     f"Produce {q:g} units: the price covers average variable cost, {_usd(AVC[k])}, though not average total cost, {_usd(ATC[k])}",
                     [(f"Shut down: the price is below average total cost at every output, so each unit sold adds to the loss", "A unit that brings in more than its variable cost reduces the loss."),
                      (f"Produce {6 * t:g} units: average total cost is lowest there, {_usd(best)}, so the loss on each unit is smallest", "The firm produces where MC equals the price, not where ATC is lowest."),
-                     (f"Shut down: the price is below average variable cost, {_usd(AVC[k])}, so it cannot pay its workers or suppliers", f"The price, {_usd(price)}, is above AVC at {q:g} units.")],
+                     (f"Shut down: the price is below average variable cost, {_usd(AVC[k])}, so it cannot pay its workers or suppliers", f"The price, {_usd(price)}, is above AVC at {q:g} units."),
+                     (f"Produce {8 * t:g} units: the more it makes, the thinner its fixed cost is spread over them", f"Past {q:g} units each unit costs more than {_usd(price)} to make, and brings in only {_usd(price)}.")],
                     sub="cost_curves", est=95, tags=TAGS, stim=stim,
                     why=f"MC = P at {q:g} units. Producing loses ({ATC[k]:g} − {price:g}) × {q:g} = {_usd((ATC[k] - price) * q)}; shutting "
                         f"down would lose the whole fixed cost, {_usd(fixed)}.")
@@ -1109,7 +1143,9 @@ def mg_firm(rng, d):
                  (say("enter", "falls", floor) if enter else say("leave", "rises", MC[8]),
                   f"The price settles at the lowest point of ATC, {_usd(best)}, where economic profit is zero."),
                  (f"No firm enters or leaves the market, and the price stays where it is now, at {_usd(price)}",
-                  f"At {_usd(price)} firms earn {'a profit' if enter else 'a loss'}, so the number of firms changes.")],
+                  f"At {_usd(price)} firms earn {'a profit' if enter else 'a loss'}, so the number of firms changes."),
+                 (say("enter", "rises", price + y_step) if enter else say("leave", "falls", floor),
+                  "More firms means more supply, which lowers the price." if enter else "Fewer firms means less supply, which raises the price.")],
                 sub="cost_curves", est=95, tags=TAGS, stim=stim,
                 why=f"At {_usd(price)} price is {'above' if enter else 'below'} average total cost, so firms {'enter' if enter else 'leave'}. "
                     f"Supply {'rises' if enter else 'falls'} and the price moves to the minimum of ATC, {_usd(best)}, where profit is zero.")
@@ -1143,7 +1179,7 @@ def mg_monopoly_cost(rng, d):
                     [(say(c, atc_m), "That price is marginal cost. The monopolist charges the price on D at the quantity where MR = MC."),
                      (say(pm, c), "That is marginal cost. Read ATC at the quantity where MR = MC."),
                      (say(pm, c + h / 2), f"That is ATC at {qc:g} units, where D meets MC, not at the monopolist's {qm:g} units."),
-                     (say(a - sd * km / 2, atc_m), "Go up from the quantity where MR = MC to the demand curve.")][:3],
+                     (say(c, c + h / 2), f"Those are the price and ATC at {qc:g} units, where D meets MC: the efficient output, not the monopolist's.")],
                     sub="monopoly", est=95, tags=TAGS, stim=stim,
                     why=f"MR = MC at {qm:g} units. Above that quantity D is at {_usd(pm)} and ATC at {_usd(atc_m)}.")
     if d == "medium":
@@ -1153,10 +1189,12 @@ def mg_monopoly_cost(rng, d):
                 (f"A profit of {_usd(pm * qm)}", "That is total revenue; subtract total cost."),
                 (zero, f"Compare the price with average total cost at {qm:g} units."),
                 (f"A {'loss' if gain >= 0 else 'profit'} of {_usd(abs(gain) or fixed)}", "Compare the price with average total cost to see the sign."),
-                (f"A loss of {_usd(fixed)}", "That is the fixed cost alone.")]
+                (f"A loss of {_usd(fixed)}", "That is the fixed cost alone."),
+                (f"A profit of {_usd(c * qm)}", "That is the variable cost: marginal cost times the quantity."),
+                (f"A loss of {_usd(atc_m * qm)}", "That is the total cost. Set it against total revenue.")]
         pool = [w for i, w in enumerate(pool) if w[0] != right and w[0] not in [x[0] for x in pool[:i]]]
         rng.shuffle(pool)
-        return text(rng, "What is this monopolist's economic profit or loss at its profit-maximizing output?", right, pool[:3],
+        return text(rng, "What is this monopolist's economic profit or loss at its profit-maximizing output?", right, pool[:util.OPTION_COUNT - 1],
                     sub="monopoly", est=95, tags=TAGS, stim=stim,
                     why=f"It sells {qm:g} units at {_usd(pm)}, and each costs {_usd(atc_m)} on average: ({pm:g} − {atc_m:g}) × {qm:g} = "
                         f"{_usd(gain) if gain >= 0 else '−' + _usd(-gain)}.")
@@ -1166,7 +1204,8 @@ def mg_monopoly_cost(rng, d):
                     say(qc, f"takes a loss of {_usd(fixed)}"),
                     [(say(qc, "earns zero economic profit"), f"At {qc:g} units ATC is {_usd(c + h / 2)}, above the price of {_usd(c)}."),
                      (say(qm, f"takes a loss of {_usd(fixed)}"), f"At a price of {_usd(c)} buyers take {qc:g} units: read the quantity where D meets MC."),
-                     (say(qc, f"earns a profit of {_usd(abs(gain) or fixed)}"), f"The price, {_usd(c)}, is below average total cost, {_usd(c + h / 2)}.")],
+                     (say(qc, f"earns a profit of {_usd(abs(gain) or fixed)}"), f"The price, {_usd(c)}, is below average total cost, {_usd(c + h / 2)}."),
+                     (say(qm, "earns zero economic profit"), f"At a price of {_usd(c)} buyers take {qc:g} units, and ATC there is {_usd(c + h / 2)}.")],
                     sub="monopoly", est=95, tags=TAGS, stim=stim,
                     why=f"D meets MC at {qc:g} units. There ATC is {_usd(c + h / 2)} and the price {_usd(c)}: a loss of "
                         f"{h / 2:g} × {qc:g} = {_usd(fixed)}, the whole fixed cost. The quantity is efficient, but the firm needs a "
@@ -1249,7 +1288,8 @@ def mg_lorenz(rng, d):
                      "and what in the graph shows it?", say(even, vx, uneven, vy),
                 [(say(uneven, vy, even, vx), "A smaller share for the poorest households means more inequality and a higher Gini coefficient, not a lower one."),
                  (say(uneven, vx, even, vy), f"Read each curve by its label: above {p}% of households, curve {even} is the higher one."),
-                 (say(even, vy, uneven, vx), f"Read each curve by its label: above {p}% of households, curve {even} is the higher one.")],
+                 (say(even, vy, uneven, vx), f"Read each curve by its label: above {p}% of households, curve {even} is the higher one."),
+                 ("Neither: the two curves start at 0% and end at 100%, so the coefficients are equal", "Every Lorenz curve does that. What counts is how far each one bows away from the line of equality.")],
                 sub="inequality", est=95, tags=TAGS, stim=stim,
                 why=f"Above {p}% of households curve {even} stands at {vx:g}%, against {vy:g}% for curve {uneven}, and it is nowhere below curve "
                     f"{uneven}. So it leaves the smaller gap to the line of equality: Country {even} has the more equal incomes and the lower "
@@ -1279,7 +1319,7 @@ def mg_moncomp(rng, d):
     atc = [(k * t, round(cost(k), 2)) for k in (ks - 1, ks - 0.5, ks - 0.25, ks, ks + 0.5, ks + 1, ks + 2, kmin - 1, kmin, 6)
            if 0.5 <= k <= 6 and (k != ks - 0.25 or ks == 1) and cost(k) <= 12]
     atc = sorted(set(atc))
-    lines = [("D", _seg(a, -b / t, 6 * t, 12)), ("MR", _seg(a, -2 * b / t, 6 * t, 12)), ("MC", [(0, m), (6 * t, round(m + 6 * n, 2))]), ("ATC", atc)]
+    lines = [("D", _seg(a, -b / t, 6 * t, 12)), ("MR", _seg(a, -2 * b / t, 6 * t, 12)), ("MC", _seg(m, n / t, 6 * t, 12)), ("ATC", atc)]
     lines = [(name, [(round(x, 2) + 0.0, round(y, 2) + 0.0) for x, y in pts]) for name, pts in lines]     # no -1e-08 in the description
     stim = F.stimulus(F.graph("A firm in monopolistic competition, in the long run", "Quantity (units)", "Price and cost ($)",
                               (0, 6 * t, t), (0, 12, 1),
@@ -1290,7 +1330,8 @@ def mg_moncomp(rng, d):
         return text(rng, "This firm is in long-run equilibrium. What price does it charge, and how much does it sell?", pair(price, qs),
                     [(pair(mc_s, qs), "That price is marginal cost. The firm charges the price on D at the quantity where MR = MC."),
                      (pair(low, qmin), "That is the lowest point of ATC, which a perfectly competitive firm would reach; this firm stops where MR = MC."),
-                     (pair(price, qmin), "Read the quantity where MR crosses MC.")],
+                     (pair(price, qmin), "The price is right. Read the quantity where MR crosses MC."),
+                     (pair(low, qs), f"{_usd(low)} is the lowest ATC, reached only at {qmin:g} units. At {qs:g} units D stands at {_usd(price)}.")],
                     sub="monopolistic_competition", est=95, tags=TAGS, stim=stim,
                     why=f"MR = MC at {qs:g} units, and D shows a price of {_usd(price)} there. D just touches ATC at that point, so "
                         f"economic profit is zero.")
@@ -1300,7 +1341,7 @@ def mg_moncomp(rng, d):
         notes = {qmin: "That is the output with the lowest ATC, not the shortfall.", qs: "That is what the firm produces, not how far it falls short.",
                  qs + qmin: "That adds the two outputs. " + find}
         picks = spread(rng, gap, f"{gap:g} units", [(v, f"{v:g} units", notes.get(v, find))
-                                                    for v in (qs, qmin, qs + qmin, gap + t, gap - t, gap / 2, gap * 1.5, gap + 2 * t) if v > 0])
+                                                    for v in (qs, qmin, qs + qmin, gap + t, gap - t, gap / 2, gap * 1.5, gap + 2 * t, t / 2) if v > 0])
         return text(rng, "This firm is in long-run equilibrium. How large is its excess capacity: by how much does its output "
                          "fall short of the output at which average total cost is lowest?", f"{gap:g} units", picks,
                     sub="monopolistic_competition", est=95, tags=TAGS, stim=stim,
@@ -1310,7 +1351,8 @@ def mg_moncomp(rng, d):
                     f"Price, {_usd(price)}, equals average total cost and is above marginal cost, {_usd(mc_s)}: zero profit, and too little output",
                     [(f"Price, {_usd(price)}, is above average total cost, {_usd(low)}: an economic profit, which will draw new firms into the market", f"At {qs:g} units ATC is {_usd(price)}, not {_usd(low)}; D only touches ATC."),
                      (f"Price, {_usd(mc_s)}, equals marginal cost and is below average total cost: a loss, though output is efficient", f"The firm charges the price on D, {_usd(price)}, which is above marginal cost."),
-                     (f"Price, {_usd(low)}, equals the lowest average total cost and marginal cost: zero profit, and efficient output", f"That is where MC crosses ATC, at {qmin:g} units; the firm produces only {qs:g}.")],
+                     (f"Price, {_usd(low)}, equals the lowest average total cost and marginal cost: zero profit, and efficient output", f"That is where MC crosses ATC, at {qmin:g} units; the firm produces only {qs:g}."),
+                     (f"Price, {_usd(price)}, equals average total cost and marginal cost: zero profit, and efficient output", f"Price does equal ATC, but at {qs:g} units MC is only {_usd(mc_s)}.")],
                     sub="monopolistic_competition", est=95, tags=TAGS, stim=stim,
                     why=f"At {qs:g} units D touches ATC at {_usd(price)}, so profit is zero, while MC is only {_usd(mc_s)}: buyers value "
                         f"another unit above its cost, so output is below the efficient level.")
@@ -1319,7 +1361,8 @@ def mg_moncomp(rng, d):
     return text(rng, "This firm is in long-run equilibrium. What are its total revenue and total cost?", say(tr, tr, "zero economic profit"),
                 [(say(tr, mc_s * qs, f"an economic profit of {_usd(tr - mc_s * qs)}"), "Total cost is average total cost times quantity; marginal cost is the cost of the last unit only."),
                  (say(tr, low * qs, f"a profit of {_usd(tr - low * qs)}"), f"Read ATC at {qs:g} units, not at its lowest point."),
-                 (say(mc_s * qs, tr, f"an economic loss of {_usd(tr - mc_s * qs)}"), "The firm sells at the price on D, not at marginal cost.")],
+                 (say(mc_s * qs, tr, f"an economic loss of {_usd(tr - mc_s * qs)}"), "The firm sells at the price on D, not at marginal cost."),
+                 (say(mc_s * qs, mc_s * qs, "zero economic profit"), f"Profit is zero, but both figures use marginal cost, {_usd(mc_s)}, in place of the price and ATC, {_usd(price)}.")],
                 sub="monopolistic_competition", est=95, tags=TAGS, stim=stim,
                 why=f"It sells {qs:g} units at {_usd(price)}, and ATC at {qs:g} units is also {_usd(price)}: revenue and cost are both {_usd(tr)}.")
 
@@ -1360,7 +1403,8 @@ def mg_lratc(rng, d):
             notes = {span(1, a): "There the cost per unit falls as output grows: economies of scale.",
                      span(b, 10): "There the cost per unit rises as output grows: diseconomies of scale.",
                      span(1, 10): "The curve does not do the same thing over its whole length.",
-                     span(a - 1, a + 2): f"Cost per unit falls as far as {a * t:,} units and rises after that."}
+                     span(a - 1, a + 2): f"Cost per unit falls as far as {a * t:,} units and rises after that.",
+                     span(a - 2, a + 1): f"Cost per unit falls as far as {a * t:,} units and rises after that."}
         return text(rng, f"{told}Over which range of output does the firm have {kind}?", right,
                     [(o, n) for o, n in notes.items() if o != right], sub="cost_curves", est=95, tags=TAGS, stim=stim,
                     why={"economies of scale": f"Economies of scale mean that cost per unit falls as the firm grows. The curve falls until {a * t:,} units.",
@@ -1433,7 +1477,7 @@ def _nash(pay):
 
 @retrying
 def mg_payoff(rng, d):
-    """A payoff matrix for two firms: read a payoff; dominant strategies; the Nash equilibrium and what cooperation would add."""
+    """A payoff matrix for two firms: read a payoff; dominant strategies; Nash equilibria and what cooperation would add."""
     who, (fa, fb), acts, means = rng.choice(_GAMES)
     pay = _payoffs(rng)
     cell = lambda i, j: f"${pay[i][j][0]}, ${pay[i][j][1]}"
@@ -1471,32 +1515,52 @@ def mg_payoff(rng, d):
         return (f"{name} earns more with “{low(acts[dom])}” whichever {other} chooses (${get(dom, 0)} against ${get(1 - dom, 0)}, and "
                 f"${get(dom, 1)} against ${get(1 - dom, 1)}), so that is its dominant strategy.")
     if d == "medium":
-        opts = {(True, True): "Both firms", (True, False): f"Only {fa}", (False, True): f"Only {fb}", (False, False): "Neither firm"}
-        key = (da is not None, db is not None)
+        # Each firm has three possible answers: one choice, the other, or none. Two wrong options change one firm's
+        # part, one changes both, and the last gives both firms the answer that stands nowhere else.
+        name = lambda k: "none" if k is None else acts[k]
+        say = lambda x, y: f"{fa}: {name(x)}; {fb}: {name(y)}"
 
-        def short(k):
-            dom, name, other = (da, fa, fb) if k == 0 else (db, fb, fa)
-            return (f"{name} has no dominant strategy: its better choice depends on what {other} does." if dom is None else
-                    f"{name} does have one: “{acts[dom]}” earns it more whatever {other} does.")
-        return text(rng, f"{told}Which of the firms has a dominant strategy?", opts[key],
-                    [(o, " ".join(short(f) for f in (0, 1) if k[f] != key[f])) for k, o in opts.items() if k != key],
+        def short(k, claim):
+            dom, me, other = (da, fa, fb) if k == 0 else (db, fb, fa)
+            if claim == dom:
+                return ""
+            if dom is None:
+                return f"{me}'s better choice depends on what {other} does, so it has no dominant strategy."
+            return f"“{acts[dom]}” earns {me} more whatever {other} does, so that is its dominant strategy."
+        a2, a3 = rng.sample([x for x in (0, 1, None) if x != da], 2)
+        b2, b3 = rng.sample([x for x in (0, 1, None) if x != db], 2)
+        return text(rng, f"{told}What is the dominant strategy of each firm, if it has one?", say(da, db),
+                    [(say(x, y), " ".join(filter(None, (short(0, x), short(1, y))))) for x, y in ((a2, db), (da, b2), (a2, b2), (a3, b3))],
                     sub="game_theory", est=110, tags=["game_theory", "table", "dominant_strategy"], stim=stim,
                     why=reason(0) + " " + reason(1))
     eq = _nash(pay)
-    if len(eq) != 1:
-        raise Degenerate("no single Nash equilibrium")
-    (i, j), = eq
+    if not eq or len(eq) == 2 and rng.random() < 0.3:        # one draw in five or so has two
+        raise Degenerate("no Nash equilibrium")
+    i, j = eq[0]
     outcome = lambda x, y: f"{fa}: {low(acts[x])}; {fb}: {low(acts[y])}"
     best = max(((x, y) for x in (0, 1) for y in (0, 1)), key=lambda c: sum(pay[c[0]][c[1]]))
     gain = sum(pay[best[0]][best[1]]) - sum(pay[i][j])
-    if rng.random() < 0.5 or gain == 0:
+    if rng.random() < 0.5 or gain == 0 or len(eq) == 2:
+        two = lambda x, y: ("Two outcomes: the firms make the same choice, whichever it is" if x == y else
+                            "Two outcomes: the firms make different choices, either way round")
+        switch = lambda x, y: (f"{fa} would gain by switching (${pay[1 - x][y][0]} against ${pay[x][y][0]})" if pay[1 - x][y][0] > pay[x][y][0]
+                               else f"{fb} would gain by switching (${pay[x][1 - y][1]} against ${pay[x][y][1]})")
+        ask_it = f"{told}Which outcome or outcomes are a Nash equilibrium?"
+        if len(eq) == 2:
+            x, y = eq[0]
+            return text(rng, ask_it, two(x, y),
+                        [(outcome(*e), f"That is one of two. At {outcome(*o)}, neither firm would gain by switching either.") for e, o in (eq, eq[::-1])] +
+                        [(outcome(u, v), f"From there {switch(u, v)}.") for u in (0, 1) for v in (0, 1) if (u, v) not in eq], sub="game_theory", est=120,
+                        tags=["game_theory", "table", "nash_equilibrium"], stim=stim,
+                        why=f"At {outcome(*eq[0])} and at {outcome(*eq[1])}, neither firm can earn more by changing its own choice. At the other two "
+                            f"outcomes one of them can.")
         notes = {}
         for x in (0, 1):
             for y in (0, 1):
                 if (x, y) != (i, j):
-                    notes[outcome(x, y)] = (f"From there {fa} would gain by switching (${pay[1 - x][y][0]} against ${pay[x][y][0]})." if pay[1 - x][y][0] > pay[x][y][0]
-                                            else f"From there {fb} would gain by switching (${pay[x][1 - y][1]} against ${pay[x][y][1]}).")
-        return text(rng, f"{told}Which outcome is the Nash equilibrium?", outcome(i, j), list(notes.items()), sub="game_theory", est=120,
+                    notes[outcome(x, y)] = f"From there {switch(x, y)}."
+        notes[two(i, j)] = f"Only {outcome(i, j)} is one. From {outcome(1 - i, 1 - j)}, {switch(1 - i, 1 - j)}."
+        return text(rng, ask_it, outcome(i, j), list(notes.items()), sub="game_theory", est=120,
                     tags=["game_theory", "table", "nash_equilibrium"], stim=stim,
                     why=f"At {outcome(i, j)}, neither firm can earn more by changing its own choice: {fa} would get ${pay[1 - i][j][0]} in place "
                         f"of ${pay[i][j][0]}, and {fb} ${pay[i][1 - j][1]} in place of ${pay[i][j][1]}.")
