@@ -717,10 +717,10 @@ COMPLETIONS = [
       ("in 1979, by the art historians who had found it.", "They found the Cupid already hidden under the paint.")],
      "Varnish marks a finished picture, and dirt on the varnish means that years had gone by."),
     ("medium", "The Violet Bedroom",
-     "In a letter Vincent van Gogh described the walls in his painting of his bedroom as pale violet. In the painting that "
-     "hangs in Chicago today they are blue. Conservators examined a tiny flake of the paint. Its upper side was blue. Its "
-     "underside, which no light had reached for more than a century, was purple. The likeliest explanation of the mismatch "
-     "between letter and painting is that ______",
+     "Vincent van Gogh painted his bedroom three times. In a letter about the first of the pictures he called the walls pale "
+     "violet. In the one that hangs in Chicago today they are blue. Conservators examined a tiny flake of its paint. The upper "
+     "side was blue. The underside, which no light had reached for more than a century, was purple. The likeliest explanation "
+     "of the mismatch between letter and painting is that ______",
      "light has gradually turned the surface of the paint from violet to blue.",
      [("the painter went over the walls in blue after sending the letter.", "A coat of blue over violet would be a second layer; one flake that differs from top to bottom suggests a change in the paint."),
       ("the letter uses 'violet' for the color that most people call blue.", "The underside of the flake is purple, which agrees with his description."),

@@ -1204,37 +1204,41 @@ PAIRED = [
     },
     {
         "id": "zoos",
-        "text_a": ("Modern zoos fund conservation and let millions of people encounter "
-                   "animals they would never see in the wild, building public support "
-                   "for protecting habitats. That connection, supporters say, is hard to "
-                   "create any other way."),
-        "text_b": ("Even well-run zoos confine animals to spaces far smaller than their "
-                   "natural ranges. The author contends that documentaries and protected "
-                   "reserves can inspire the public without keeping individual animals in "
-                   "enclosures."),
+        "text_a": (
+            "Nobody protects an animal that is only a word. At the zoo last week I watched a boy stand for twenty "
+            "minutes in front of an okapi, an animal that he had not known existed. No film does that. Zoos pay for "
+            "work in the wild, but their real work is done at the glass, one visitor at a time."),
+        "text_b": (
+            "I do not doubt that children love the zoo. I doubt that the okapi does. A good enclosure is still a "
+            "small part of the ground that it would cover in its own forest. My students have never seen a blue "
+            "whale except on a screen, and last spring they raised four hundred dollars to protect them. People can "
+            "care about what they have not stood beside."),
         "questions": [
-            ("Based on the texts, the author of Text 1 and the author of Text 2 would most likely disagree about whether",
-             ["zoos are the best available way to build public support for conservation",
-              "protecting natural habitats from harm is a desirable goal that is worth pursuing",
-              "animals can ever be seen by the public in filmed nature documentaries",
-              "zoos, as a simple matter of fact, keep animals housed within enclosures"],
+            ("Based on the texts, how does the author of Text 2 answer Text 1's claim that 'no film does that'?",
+             ["With an example of students who helped an animal that they had seen only on a screen",
+              "With evidence that films about wild animals reach far more people every year than zoos do",
+              "With the argument that the boy would have learned more about the okapi from a film",
+              "With the admission that only a living animal can make people care about its kind"],
              0,
-             ["Correct. Text 1 calls the zoo connection hard to replace; Text 2 says reserves and films can do it.",
-              "Both value habitat protection.",
-              "Both accept documentaries exist; that is not the dispute.",
-              "Both agree zoos contain animals."],
-             "Their disagreement is whether zoos are the best route to public support."),
-            ("How does Text 2 respond to a central benefit claimed in Text 1?",
-             ["it offers alternatives that, it claims, achieve the benefit without confinement",
-              "it denies that members of the public care about wild animals at all",
-              "it agrees that zoos are truly the only available option for inspiring the public",
-              "it argues that zoos should hold an even larger number of animals"],
-             0,
-             ["Correct. Text 2 proposes documentaries and reserves as substitutes.",
-              "Text 2 does not deny public interest.",
-              "Text 2 rejects the 'only option' view.",
-              "Text 2 opposes confinement."],
-             "Text 2 counters by proposing confinement-free alternatives."),
+             ["Correct. The students raised four hundred dollars for whales that they knew only from a screen.",
+              "The author gives no numbers of viewers or of visitors.",
+              "What the boy learned is not discussed; the author's doubt is about the okapi's own life.",
+              "The last sentence of Text 2 says the opposite."],
+             "Text 1 says that people must meet an animal to care about it. The students and the whales are a case "
+             "where they did not."),
+            ("The two authors would most likely disagree about whether",
+             ["children enjoy looking at the animals in a zoo.",
+              "people have to see an animal in person before they will protect it.",
+              "zoos give money to protect animals in the wild.",
+              "an enclosure gives an animal a good deal less room than it would have in the wild."],
+             1,
+             ["Text 1 describes a boy who was fascinated, and Text 2 does 'not doubt that children love the zoo.'",
+              "Correct. Text 1 says that nobody protects an animal that is 'only a word'; Text 2 says that people "
+              "can care about what they 'have not stood beside.'",
+              "Text 1 says that they do, and Text 2 does not deny it.",
+              "Text 2 says so, and Text 1 does not deny it."],
+             "Look for a point on which each text takes a side. Three of the four are raised by one author and left "
+             "alone by the other, or shared."),
         ],
     },
     {
@@ -1377,36 +1381,39 @@ PAIRED = [
     },
     {
         "id": "tourism",
-        "text_a": ("Tourism brings jobs and money to small towns, the author observes, "
-                   "funding restaurants, guides, and shops that might not otherwise "
-                   "survive. Visitors, the text says, can keep a struggling community "
-                   "alive."),
-        "text_b": ("When crowds overwhelm a small place, this author argues, rents rise, "
-                   "streets clog, and the very charm visitors came for begins to fade. "
-                   "Growth without limits, the text warns, can hollow a town out."),
+        "text_a": (
+            "Our town had lost its cannery and half its stores before the visitors came. Now they fill the "
+            "restaurants, hire the fishing guides, and spend enough in three months to keep five shops open all "
+            "year. A small town that can draw visitors should draw as many as it can."),
+        "text_b": (
+            "Visitors saved my town too, for about ten years. Then the rents went up, and the cooks and shop clerks "
+            "could no longer afford to live where they worked. The quiet harbor that people had come to see was a "
+            "line of buses. I would still welcome visitors. I would decide first how many."),
         "questions": [
-            ("Based on the texts, the authors would most likely disagree about whether",
-             ["tourism is, on the whole, good for a small town's wellbeing",
-              "the visitors who come to a town actually spend any money there",
-              "a typical small town has streets that visitors can walk along",
-              "the restaurants in a small town employ any workers at all"],
+            ("Based on the texts, how would the author of Text 2 most likely respond to Text 1's claim that a town "
+             "should draw 'as many as it can'?",
+             ["By saying that too many visitors can harm the people who live and work in a town",
+              "By saying that visitors spend too little in a small town to keep its shops open",
+              "By saying that a small town does better when it keeps visitors away altogether",
+              "By saying that a town needs even more visitors once its rents have begun to rise"],
              0,
-             ["Correct. Text 1 sees tourism as a lifeline; Text 2 warns it can hollow a town out.",
-              "Both accept tourists spend money.",
-              "Both accept towns have streets.",
-              "Both accept restaurants employ people."],
-             "Their dispute is the net effect of tourism on a town."),
-            ("The author of Text 2 would most likely respond to Text 1's emphasis on economic benefit by",
-             ["noting that unchecked growth can erode a town's appeal and its affordability",
-              "denying that tourism creates any new jobs for local residents at all",
-              "agreeing that a larger number of visitors is always better for a small town's economy",
-              "claiming that small towns contain no shops for visitors to spend at"],
-             0,
-             ["Correct. Text 2 warns of rising rents, crowding, and fading charm.",
-              "Text 2 does not deny job creation.",
-              "Text 2 warns against limitless growth.",
-              "Text 2 does not claim towns lack shops."],
-             "Text 2 counters with the costs of unlimited growth."),
+             ["Correct. Text 2 describes higher rents, workers who had to move away, and a harbor full of buses.",
+              "The author says that visitors saved the town at first, so their money mattered.",
+              "The author 'would still welcome visitors.' The question is how many.",
+              "Rising rents are part of the harm that the visitors did."],
+             "Both towns were helped by visitors. The author of Text 2 has seen what happened when nobody set a "
+             "limit."),
+            ("On which point would the two authors most likely agree?",
+             ["A town should decide how many visitors it can take.",
+              "Visitors make a town too expensive for those who work in it.",
+              "The more visitors a town can draw, the better off it is.",
+              "Visitors can bring a struggling town back to life."],
+             3,
+             ["Only Text 2 asks for a limit; Text 1 wants as many visitors as possible.",
+              "Only Text 2 reports this. Text 1 speaks of shops that stay open and of guides who are hired.",
+              "This is the view of Text 1, and Text 2 was written to question it.",
+              "Correct. Text 1 describes shops that stayed open, and Text 2 says that visitors 'saved my town too.'"],
+             "The word 'too' in the first sentence of Text 2 grants what Text 1 has just described."),
         ],
     },
     {
