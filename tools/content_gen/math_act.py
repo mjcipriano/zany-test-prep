@@ -1117,14 +1117,14 @@ def cg_point_on_line(rng, d):
                 (m * (x + b), f"Multiply {_m(x)} by {_m(m)} before adding {_m(b)}." if m != 1 else None),
                 (m + x + b, f"{_t(m, 'x')} means {_m(m)} times x, not {_m(m)} plus x."),
                 (F(x - b, m), f"That is the x-value where y is {_m(x)}. Here {_m(x)} is the x-value."),
-                (-m * x + b, f"Check the sign of {_m(m)} · {_br(x)}.")],
+                (-m * x + b, f"{_m(m)} · {_br(x)} is {_m(m * x)}, not {_m(-m * x)}.")],
                 f"Put x = {_m(x)} into the equation: k = {_plugged([m, b], x)} = {_m(y)}.", sub=sub, tags=tags, est=70, signed=True)
         _need(abs(m) > 1)
         return _nums(rng, f"{_IN}the point (k, {_m(y)}) lies on the line y = {_lin(m, b)}. What is the value of k?", x, [
             (y - b, f"That is {_t(m, 'k')}. Divide by {_m(m)}."),
             (F(y + b, m), f"{_m(b)} is part of the right side. Moving it to the other side changes its sign."),
             (m * y + b, f"{_m(y)} is the y-value. That puts it in for x."),
-            (-x, f"Check the sign when you divide by {_m(m)}."),
+            (-x, f"{_m(y - b)} divided by {_m(m)} is {_m(x)}, not {_m(-x)}."),
             (F(y, m) - b if y % m == 0 else None, f"Take {_m(b)} from both sides before dividing by {_m(m)}."),
             (y - b - m, f"{_t(m, 'k')} means {_m(m)} times k, so divide by {_m(m)}; do not subtract it.")],
             f"Put y = {_m(y)} into the equation: {_m(y)} = {_lin(m, b, 'k')}. So {_t(m, 'k')} = {_m(y - b)} and k = {_m(x)}.", sub=sub, tags=tags, est=80, signed=True)
@@ -1724,7 +1724,7 @@ def sq_geometric_term(rng, d):
             (F(val, r), f"That is the {_ordinal(n - 1)} term."),
             (terms[-1] + (n - given) * (terms[-1] - terms[-2]), "That keeps adding the last difference. In a geometric sequence each term is multiplied by the same number."),
             (a1 * r * (n - 1), f"The ratio is used {n - 1} times as a factor, so take a power of {_br(r)}; do not multiply by {n - 1}."),
-            (-val if r < 0 else None, "Check the sign: a negative number to an odd power is negative, and to an even power it is positive."),
+            (-val if r < 0 else None, "A negative number to an odd power is negative, and to an even power it is positive."),
             (a1 + (n - 1) * r, "The ratio multiplies each term; it is not added.")],
             f"Each term is {_m(r)} times the one before. From the 1st term to the {_ordinal(n)} there are {n - 1} steps: {a1} · {_br(r)}{sup(n - 1)} = {_n(val)}.", sub=sub, tags=tags, est=75, signed=r < 0)
     if d == "medium":
@@ -1766,7 +1766,7 @@ def sq_geometric_term(rng, d):
         (aq * wide ** 1 if n > q else ap / wide, f"{_n(wide)} is the change over {steps} steps, not over one step."),
         (val * r, f"That is the {_ordinal(n + 1)} term."),
         (val / r if n > 1 else None, f"That is the {_ordinal(n - 1)} term."),
-        (-val, "Check the sign of the ratio."),
+        (-val, f"The ratio is {_n(r)}, so the terms {'all have the same sign' if r > 0 else 'change sign each time'}."),
         (ap / wide * steps if n == 1 else aq * wide / steps, f"The ratio over one step is {'the square root' if steps == 2 else 'the cube root'} of {_n(wide)}, not {_n(wide)} divided by {steps}.")],
         f"From the {_ordinal(p)} term to the {_ordinal(q)} there are {steps} steps, so r{sup(steps)} = {_n(aq)} ÷ {_br(ap)} = {_n(wide)} and r = {_n(r)}. " +
         (f"The {_ordinal(n)} term is {_count(n - q, 'steps')} after the {_ordinal(q)}: {_n(aq)} · {_in(r)}{sup(n - q) if n - q > 1 else ''} = {_n(val)}." if n > q else f"The 1st term is {_count(p - 1, 'steps')} before the {_ordinal(p)}: {_n(ap)} ÷ {_in(r)}{sup(p - 1) if p > 2 else ''} = {_n(val)}."),
