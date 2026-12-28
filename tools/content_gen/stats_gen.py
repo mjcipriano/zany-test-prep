@@ -742,13 +742,13 @@ def bi_prob(rng, d):
                   [(1 - none, "That is the probability of at least 1. Take away P(X = 1) as well."), (none + one, "That is the probability of at most 1."),
                    (1 - none - one - b_(n, p, 2), "That leaves out exactly 2, and “at least 2” includes it."), (b_(n, p, 2), "That is the probability of exactly 2.")],
                   places=3, prob=True, sub="binomial", tags=["binomial", "complement"],
-                  why=f"P(X ≥ 2) = 1 − P(X = 0) − P(X = 1) = 1 − ({q}){sup(n)} − {n}({p})({q}){sup(n - 1)} = 1 − {dec(none, 5)} − {dec(one, 5)} = {dec(ans, 3)}.")
+                  why=f"P(X ≥ 2) = 1 − P(X = 0) − P(X = 1) = 1 − ({q}){sup(n)} − {n}({p})({q}){sup(n - 1)} ≈ 1 − {dec(none, 5)} − {dec(one, 5)} ≈ {dec(ans, 3)}.")
     ans = every + but
     return nq(rng, f"{lead}, what is the probability that at least {n - 1} {verb}?", ans,
               [(every, f"That is the probability that all {n} do. Add P(X = {n - 1})."), (but, f"That is the probability of exactly {n - 1}. Add P(X = {n})."),
                (1 - ans, f"That is the probability of fewer than {n - 1}."), (p ** (n - 1), "That leaves out where the one failure falls and how likely it is.")],
               places=3, prob=True, sub="binomial", tags=["binomial", "complement"],
-              why=f"P(X ≥ {n - 1}) = P(X = {n - 1}) + P(X = {n}) = {n}({p}){sup(n - 1)}({q}) + ({p}){sup(n)} = {dec(but, 5)} + {dec(every, 5)} = {dec(ans, 3)}.")
+              why=f"P(X ≥ {n - 1}) = P(X = {n - 1}) + P(X = {n}) = {n}({p}){sup(n - 1)}({q}) + ({p}){sup(n)} ≈ {dec(but, 5)} + {dec(every, 5)} ≈ {dec(ans, 3)}.")
 
 
 def b_(n, p, k):
