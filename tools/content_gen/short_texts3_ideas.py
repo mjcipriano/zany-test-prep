@@ -281,15 +281,15 @@ IDEAS = [
       ("The Twelve Tables were soon ignored, since few ordinary Romans could look up the rules.", "Nothing says that the code was ignored; it was set up where people could read it.")],
      "The change that the text stresses is one of access: what had been private knowledge became public."),
     ("main_idea", "medium", "The Umbrella",
-     "The woman beside Ines had got off the tram in the rain and left her umbrella. For three weeks Ines carried it to work "
+     "The woman beside Halina had got off the tram in the rain and left her umbrella. For three weeks Halina carried it to work "
      "and back, on the same tram at the same hour, in case. It was a nuisance, she told her friends. It was too long for "
      "her bag, and there had been no rain since. Then one morning the woman sat down across from her and said, 'Oh! You "
-     "have it.' Ines handed it over. For the rest of the ride she could not think what to do with her hands.",
+     "have it.' Halina handed it over. For the rest of the ride she could not think what to do with her hands.",
      MAIN,
-     "Ines finds that she misses a task that she had complained about.",
-     [("Ines is sorry to give up an umbrella that has kept her dry for three weeks.", "There had been no rain since the first day."),
-      ("Ines is hurt that a stranger takes back an umbrella without a word of thanks.", "The text does not say whether the woman thanked her, and nothing shows that Ines is hurt."),
-      ("Ines learns from her friends that a kindness is not worth so much trouble.", "Her friends give no opinion, and she carries on until the umbrella is returned.")],
+     "Halina finds that she misses a task that she had complained about.",
+     [("Halina is sorry to give up an umbrella that has kept her dry for three weeks.", "There had been no rain since the first day."),
+      ("Halina is hurt that a stranger takes back an umbrella without a word of thanks.", "The text does not say whether the woman thanked her, and nothing shows that Halina is hurt."),
+      ("Halina learns from her friends that a kindness is not worth so much trouble.", "Her friends give no opinion, and she carries on until the umbrella is returned.")],
      "She calls the umbrella a nuisance, yet once it is gone her hands feel empty."),
     ("main_idea", "medium", "Taking the Minutes",
      "Desmond took the minutes of the tenants' meetings because nobody else would. He had meant to write down everything, "
@@ -717,10 +717,10 @@ COMPLETIONS = [
       ("in 1979, by the art historians who had found it.", "They found the Cupid already hidden under the paint.")],
      "Varnish marks a finished picture, and dirt on the varnish means that years had gone by."),
     ("medium", "The Violet Bedroom",
-     "In a letter Vincent van Gogh described the walls in his painting of his bedroom as pale violet. In the painting that "
-     "hangs in Chicago today they are blue. Conservators examined a tiny flake of the paint. Its upper side was blue. Its "
-     "underside, which no light had reached for more than a century, was purple. The likeliest explanation of the mismatch "
-     "between letter and painting is that ______",
+     "Vincent van Gogh painted his bedroom three times. In a letter about the first of the pictures he called the walls pale "
+     "violet. In the one that hangs in Chicago today they are blue. Conservators examined a tiny flake of its paint. The upper "
+     "side was blue. The underside, which no light had reached for more than a century, was purple. The likeliest explanation "
+     "of the mismatch between letter and painting is that ______",
      "light has gradually turned the surface of the paint from violet to blue.",
      [("the painter went over the walls in blue after sending the letter.", "A coat of blue over violet would be a second layer; one flake that differs from top to bottom suggests a change in the paint."),
       ("the letter uses 'violet' for the color that most people call blue.", "The underside of the flake is purple, which agrees with his description."),

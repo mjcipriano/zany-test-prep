@@ -79,6 +79,9 @@ class ShippedTests(unittest.TestCase):
                     self.assertTrue(named, (path.name, topic["code"], pattern))
                     for u in named:
                         self.assertLessEqual(max(numbers, default=0), units[u]["n"], (path.name, topic["code"], pattern))
+            for unit, given in plan.get("questions", {}).items():          # a code for every question of the set
+                self.assertEqual(len(given.split()), units[unit]["n"], (path.name, unit))
+                self.assertLessEqual(set(given.split()), set(codes), (path.name, unit))
 
 
 if __name__ == "__main__":

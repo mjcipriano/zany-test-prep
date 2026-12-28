@@ -393,8 +393,7 @@ PASSAGES3 = [
             "stood highest over that town. A traveler heading west from one city to the "
             "next could find the clocks a few minutes behind at each stop, and nobody "
             "minded, because few people traveled fast enough to notice. The railroads "
-            "changed this. A train running on a timetable built from dozens of local "
-            "noons was a train waiting to collide with another. In 1883, the major rail "
+            "changed this. In 1853 two trains met head-on on a single track in New England because their conductors' watches disagreed. In 1883, the major rail "
             "companies divided the country into four broad zones and declared that every "
             "clock within a zone would read the same. The federal government did not "
             "endorse the scheme for another thirty-five years, and many small towns and cities objected, reluctant to give up 'sun time'. But commerce followed the "
@@ -413,14 +412,14 @@ PASSAGES3 = [
              "The text says some towns objected; it never says they were forced."],
             "The passage is about how railroad time displaced local time through practice rather than law."),
         "inference": (
-            "The text most strongly suggests that before 1883, differences in local time",
+            "The text most strongly suggests that before the railroads, differences in local time",
             ["were tolerable because travel was too slow for them to cause problems",
              "were a frequent source of accidents between horse-drawn coaches",
              "were corrected by federal regulations that most towns simply ignored",
              "arose because towns deliberately set their clocks apart from their rivals"],
             0,
             ["Correct. 'Nobody minded, because few people traveled fast enough to notice.'",
-             "Collisions are mentioned only as a risk for trains.",
+             "The collision in the text is between trains; coaches are not mentioned.",
              "No federal regulation existed; the government acted decades later.",
              "Local time came from the sun, not from rivalry."],
             "The passage attributes the earlier tolerance to the slow pace of travel."),
@@ -431,7 +430,7 @@ PASSAGES3 = [
              "suggest that merchants opposed the new time zones",
              "signal that the federal government finally acted"],
             1,
-            ["No goods are discussed.",
+            ["The sentence is about whose time people followed, not about what the trains carried.",
              "Correct. After noting refusals, the sentence explains that economic life aligned with the railroads, carrying the public along.",
              "Commerce following the trains implies merchants adopted the zones.",
              "Government action came thirty-five years later and is not what this sentence introduces."],
@@ -442,7 +441,7 @@ PASSAGES3 = [
             3,
             ["The banking sense of signing a check does not fit.",
              "This is the opposite of the meaning.",
-             "Money is not at issue.",
+             "What the government held back for thirty-five years was its approval, not its money.",
              "Correct. The government did not formally sanction the zones for decades."],
             "To endorse a scheme is to give it official approval."),
         "evidence": (
@@ -464,10 +463,9 @@ PASSAGES3 = [
             "Whenever a city faces a budget shortfall, someone proposes cutting the "
             "library. The reasoning is familiar: books are cheap, the internet is "
             "everywhere, and surely a building full of shelves is a luxury. This reasoning "
-            "misunderstands what a library now does. In most cities the library is the "
-            "only indoor public space where no one is required to buy anything. It is "
-            "where people without a home address receive mail, where job seekers print "
-            "résumés, where children whose parents work late are safe until dinner, and "
+            "misunderstands what a library now does. In many cities the library is one of the few "
+            "indoor places where no one is required to buy anything. It is where people without a "
+            "home can spend a cold day, where job seekers print résumés, where children whose parents work late are safe until dinner, and "
             "where someone learning a new language can practice without embarrassment. "
             "None of these services appears in a count of books checked out, which is why "
             "library budgets look so easy to trim. A city that closes its library does not "
@@ -477,7 +475,7 @@ PASSAGES3 = [
         "main_idea": (
             "Which choice best states the author's main argument?",
             ["Cities should fund libraries because printed books remain more reliable than online sources.",
-             "Libraries provide essential services that are overlooked when their value is measured by book circulation alone.",
+             "Libraries provide services that go unseen when their worth is measured only in books checked out.",
              "Libraries have become obsolete as public spaces now that internet access is nearly universal.",
              "Emergency rooms and police departments should take over the services that libraries currently offer."],
             1,
@@ -493,7 +491,7 @@ PASSAGES3 = [
              "is usually proposed by officials who have never set foot in a library",
              "would be acceptable if libraries first reduced the size of their book collections"],
             0,
-            ["Correct. The final sentences say the cost is 'transferred, in a less visible form' to other services.",
+            ["Correct. The last sentence says that closing a library 'simply transfers that cost, in a less visible form' to other services.",
              "The author rejects the internet argument rather than accepting it conditionally.",
              "The author does not characterize the proposers' habits.",
              "Book collections are not the author's concern; services are."],
@@ -522,7 +520,7 @@ PASSAGES3 = [
         "evidence": (
             "Which quotation best supports the idea that the library's value is hard to measure?",
             ["'books are cheap, the internet is everywhere'",
-             "'the library is the only indoor public space where no one is required to buy anything'",
+             "'one of the few indoor places where no one is required to buy anything'",
              "'It simply transfers that cost, in a less visible form'",
              "'None of these services appears in a count of books checked out'"],
             3,
@@ -610,16 +608,12 @@ PASSAGES3 = [
             "A coral reef looks like rock, but it is a city of animals, each polyp hosting "
             "algae that feed it through photosynthesis and lend it color. When water grows "
             "too warm, the polyps expel their algae and turn ghostly white, a process "
-            "called bleaching. Bleached coral is not dead, but it is starving. Surveys of "
-            "one large reef system tracked the share of coral cover that bleached during "
-            "three heat events. In the first, water temperatures exceeded the local summer "
-            "maximum by one degree Celsius for four weeks, and about 30 percent of "
-            "surveyed colonies bleached. In the second, the same excess lasted eight "
+            "called bleaching. Bleached coral is not dead, but it is starving. The biologist Ines Carvalho recorded how many of the coral colonies on one large reef bleached during three heat events. In the first, water temperatures exceeded the local summer "
+            "maximum by one degree Celsius for four weeks, and about 30 percent of the colonies bleached. In the second, the same excess lasted eight "
             "weeks, and bleaching rose to roughly 60 percent. In the third, a two-degree "
             "excess for four weeks produced bleaching comparable to the second event. The "
             "pattern suggests that what harms coral is not temperature alone but "
-            "accumulated heat—how far above normal, multiplied by how long. Reefs that "
-            "recovered fully did so only when more than a decade passed between events."),
+            "accumulated heat—how far above normal, multiplied by how long. After the second event, the reef needed more than a decade to recover fully."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Bleached coral is dead and cannot recover even if water temperatures return to normal quickly.",
@@ -631,7 +625,7 @@ PASSAGES3 = [
              "Correct. The three events show that heat excess multiplied by duration predicts bleaching.",
              "One degree for four weeks bleached about 30 percent, and bleaching is not death.",
              "The text says reefs only look like rock; they are animals."],
-            "The passage's conclusion is the accumulated-heat idea drawn from the three events."),
+            "The three events show that it matters both how far above normal the water is and for how long."),
         "inference": (
             "Based on the text, a one-degree excess lasting twelve weeks would most likely produce bleaching that is",
             ["greater than that of the second event",
@@ -651,9 +645,9 @@ PASSAGES3 = [
              "introduce the concept of accumulated heat",
              "correct a common misperception about what coral is"],
             3,
-            ["Crowding is not the point.",
-             "Management is never discussed.",
-             "Accumulated heat comes later, from the survey data.",
+            ["The point is that a reef is alive, not that too much lives on it.",
+             "The text explains how coral is harmed; it gives no advice on running a reef.",
+             "That idea comes later, from the three heat events.",
              "Correct. The phrase follows 'looks like rock, but' and reframes coral as living animals."],
             "The metaphor replaces the rock impression with the reality of living polyps."),
         "wic": (
@@ -661,8 +655,8 @@ PASSAGES3 = [
             ["similar in degree", "worthy of praise", "able to be measured", "clearly superior"],
             0,
             ["Correct. The third event's bleaching was about the same as the second's.",
-             "No praise is involved.",
-             "Measurability is not the sense.",
+             "That sense is for something as good as another; here two amounts of damage are compared.",
+             "Both events were measured, but the text is saying that the results were about the same.",
              "The text draws an equivalence, not a ranking."],
             "'Comparable' here means roughly equal."),
         "evidence": (
@@ -670,13 +664,13 @@ PASSAGES3 = [
             ["Bleached coral is starving rather than dead.",
              "Polyps expel their algae and turn white when water grows too warm.",
              "Two degrees for four weeks bleached about as much coral as one degree for eight weeks.",
-             "Reefs that recovered fully did so only when more than a decade passed between successive heat events."],
+             "After the second of the heat events, the reef needed more than a decade to recover."],
             2,
             ["This describes the state of bleached coral, not what causes it.",
              "This explains bleaching generally, not the role of duration.",
              "Correct. Equal products of degrees and weeks gave equal bleaching, which is the accumulated-heat idea.",
              "This concerns recovery, not the cause of bleaching."],
-            "The matching results for two degrees-times-four and one degree-times-eight support the claim."),
+            "Two degrees for four weeks and one degree for eight weeks come to the same total, and the damage was about the same."),
     },
     {
         "id": "fresco_clean", "title": "Scrubbing the Centuries",
@@ -716,8 +710,8 @@ PASSAGES3 = [
             ["Correct. Both sides 'claimed to speak for' the artist, and the lack of instructions lets each do so.",
              "No deliberate concealment is implied.",
              "The text makes no claim about artists in general.",
-             "Historians are not mentioned as a remedy."],
-            "The ironic adverb points to how the absence of instructions enables competing claims."),
+             "The author doubts that anyone could have settled the question; historians are not mentioned."],
+            "Each side says what the painter wanted, and he is not there to correct either one. That is the joke in 'inconveniently.'"),
         "structure": (
             "The text is structured as",
             ["a chronological history of the fresco from its original painting through five centuries to the present day",
@@ -728,16 +722,16 @@ PASSAGES3 = [
             ["Only the 1980s cleaning is narrated.",
              "Correct. Critics and restorers are each given their case, then the author explains the impasse.",
              "The chemistry supported the restorers, and the author sides with neither.",
-             "Techniques are not described in steps."],
+             "The text says that the fresco was cleaned, not how the work was done."],
             "The passage sets out two sides and then reflects on the stalemate."),
         "wic": (
             "As used in the text, the word “revive” most nearly means",
             ["bring back to life", "perform once again", "restore brightness to", "remember fondly"],
             2,
-            ["A painted surface is not alive.",
-             "Performance does not apply.",
+            ["That is the literal sense, for living things; what came back here was color.",
+             "That sense is for a play or a song that is staged again.",
              "Correct. Earlier restorers applied glue to freshen a surface 'dulled by smoke.'",
-             "Memory is not the sense."],
+             "The earlier restorers were working on the surface, not thinking back to it."],
             "To revive a dulled surface is to brighten it."),
         "evidence": (
             "Which quotation best supports the restorers' position?",
@@ -830,23 +824,22 @@ PASSAGES3 = [
     {
         "id": "moraine", "title": "Stones Out of Place",
         "text": (
-            "Travelers across the farmland of the northern plains sometimes notice a boulder the size of a "
-            "cart sitting alone in a field, miles from any rock of its kind. Geologists call such stones "
-            "'erratics,' and the name was apt: nothing in the surrounding "
-            "geology could explain how they got "
-            "there. The explanation lay to the north. During the last ice age, sheets of ice more than a "
-            "kilometer thick crept south, plucking rock from the bedrock beneath and carrying it, frozen in "
-            "place, for hundreds of kilometers. When the climate warmed and the ice melted, everything it "
-            "carried dropped where it stood. The ridges of gravel that mark the farthest advance of the ice, "
-            "called moraines, now run across the landscape like the rim of a dried puddle. By matching an "
-            "erratic's minerals to the bedrock where they originate, geologists can trace the path of ice "
-            "that vanished ten thousand years ago."),
+            "Travelers across the farmland of the northern plains sometimes notice a boulder the size of a cart "
+            "sitting alone in a field, miles from any rock of its kind. Geologists call such stones 'erratics,' "
+            "and the name was apt: nothing in the surrounding geology could explain how they got there. The "
+            "explanation lay to the north. During the last ice age, sheets of ice more than a kilometer thick "
+            "crept south, plucking rock from the bedrock beneath and carrying it, frozen in place, for hundreds "
+            "of kilometers. When the climate warmed and the ice melted, everything it carried dropped where it "
+            "stood. Ridges of debris, called terminal moraines, mark the farthest advance of the ice and run "
+            "across the landscape like the rim of a dried puddle. By matching an erratic's minerals to the "
+            "bedrock where they originate, geologists can trace the path of ice that vanished ten thousand years "
+            "ago."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Farmers of the northern plains have long struggled to clear the enormous boulders that litter their fields and block their plows.",
              "The last ice age ended when sheets of ice more than a kilometer thick melted rapidly within a single warm century.",
              "Geologists have been unable to explain how boulders came to rest in fields far from any rock of the same kind.",
-             "Out-of-place boulders and gravel ridges are traces of ancient ice sheets that geologists use to reconstruct their movement."],
+             "Out-of-place boulders and ridges of debris are traces of ancient ice sheets that geologists use to reconstruct their movement."],
             3,
             ["Farming difficulty is never discussed.",
              "The speed of melting is not stated, and the passage is about what the ice left behind.",
@@ -854,29 +847,29 @@ PASSAGES3 = [
              "Correct. The passage explains erratics and moraines as glacial deposits and ends with geologists reading them as a map."],
             "The passage explains the origin of erratics and how they let geologists trace vanished ice."),
         "inference": (
-            "It can reasonably be inferred that a moraine marks the place where",
+            "It can reasonably be inferred that a terminal moraine marks the place where",
             ["the ice sheet stopped advancing and began to melt back",
+             "the ice carried off more rock than it did anywhere else",
              "the ice sheet was thickest during the ice age",
-             "the bedrock beneath the ice was hardest",
              "erratics are least likely to be found"],
             0,
-            ["Correct. Moraines mark 'the farthest advance of the ice,' where carried material dropped as melting began.",
-             "Thickness is not linked to moraines.",
-             "Bedrock hardness is not discussed.",
-             "Material dropped where the ice stood, so erratics would be common there."],
-            "The 'farthest advance' is the edge where the ice halted and released its load."),
+            ["Correct. These ridges mark 'the farthest advance of the ice,' so beyond them it did not go.",
+             "The passage does not compare how much rock the ice took from different places.",
+             "Thickness is not linked to moraines, and an edge is not where ice is thickest.",
+             "The ice dropped whatever it carried, so erratics can lie there too."],
+            "These ridges mark 'the farthest advance of the ice,' so beyond them it did not go."),
         "structure": (
-            "The author compares moraines to 'the rim of a dried puddle' in order to",
-            ["suggest that the ice sheets were much smaller than once believed",
+            "The author compares terminal moraines to 'the rim of a dried puddle' in order to",
+            ["show how farmers mistook moraines for ordinary hills",
              "help the reader picture how melting ice left a ridge at its edge",
-             "argue that moraines are temporary features that will soon vanish",
-             "illustrate how farmers mistook moraines for natural hills"],
+             "suggest that the ice sheets were much smaller than once believed",
+             "argue that moraines are temporary features that will soon vanish"],
             1,
-            ["Scale is not the point of the comparison.",
+            ["Farmers' views of moraines are not mentioned.",
              "Correct. A dried puddle leaves a ring where its edge was, just as melting ice left a ridge at its farthest extent.",
-             "Nothing suggests moraines are vanishing.",
-             "Farmers' views of moraines are not mentioned."],
-            "The image explains the ridge as the mark of a former edge."),
+             "Scale is not the point of the comparison.",
+             "Nothing suggests moraines are vanishing."],
+            "A dried puddle leaves a ring where its edge was, just as melting ice left a ridge at its farthest extent."),
         "wic": (
             "Which choice gives the closest meaning of “apt” as it is used in the text?",
             ["likely", "quick to learn", "fitting", "inclined"],
@@ -887,17 +880,17 @@ PASSAGES3 = [
              "Tendency is not meant."],
             "An apt name is a suitable one."),
         "evidence": (
-            "Which quotation best supports the claim that erratics can reveal the path of vanished ice?",
-            ["'geologists can trace the path of ice that vanished ten thousand years ago'",
-             "'nothing in the surrounding geology could explain how they got there'",
+            "Which quotation best supports the claim that a boulder in a field can be linked to a distant source?",
+            ["'matching an erratic's minerals to the bedrock where they originate'",
              "'plucking rock from the bedrock beneath and carrying it, frozen in place, for hundreds of kilometers'",
+             "'nothing in the surrounding geology could explain how they got there'",
              "'everything it carried dropped where it stood'"],
             0,
-            ["Correct. This states that matching minerals to bedrock lets geologists trace the ice.",
-             "This describes the original mystery, not its use.",
-             "This explains how rocks were moved, not how geologists use them.",
-             "This explains deposition, not tracing."],
-            "The sentence about tracing the ice's path is the direct support."),
+            ["Correct. A match in minerals ties a stone to the place that it came from.",
+             "This tells how a boulder was moved, not how anyone can tell where it started.",
+             "This tells only that the source is not nearby.",
+             "This explains where a boulder came to rest, not where it came from."],
+            "A match in minerals ties a stone to the place that it came from."),
     },
     {
         "id": "within_reach", "title": "What Is Ours",
@@ -916,7 +909,7 @@ PASSAGES3 = [
             "it is a harder list to read. On good weeks it is the only one that counts."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
-            ["Separating what one controls from what one does not makes self-assessment more honest and less painful.",
+            ["Separating what one controls from what one does not makes self-assessment more honest and more useful.",
              "Keeping a written record of weekly failures is the most reliable way to become wiser over the course of a lifetime.",
              "The ancient philosophers were wrong to claim that events outside our control are of little importance to our lives.",
              "Judging oneself by the moods of colleagues and the outcomes of distant events is a sign of unusual conscientiousness."],
@@ -937,7 +930,7 @@ PASSAGES3 = [
              "The author does not say such items were absent, only that most items were not the author's.",
              "Correct. 'Most of the items were not mine,' and the author was 'grading' on events with 'no vote.'",
              "Distant votes were one example among several."],
-            "The problem was accountability for the uncontrollable."),
+            "Most of the items were things in which the author 'had no vote.'"),
         "structure": (
             "The final three sentences function mainly to",
             ["admit that the new list has proven no more useful than the old one",
@@ -954,8 +947,8 @@ PASSAGES3 = [
             "As used in the text, the word “grading” most nearly means",
             ["leveling a surface", "sorting by size", "ranking against others", "evaluating"],
             3,
-            ["The construction sense does not fit.",
-             "Size is irrelevant.",
+            ["That is what a road crew does to the ground.",
+             "Nothing in the text is being put in order by size.",
              "No comparison with other people is implied.",
              "Correct. The author was judging personal performance by outside events."],
             "'Grading myself' means assessing myself."),
@@ -989,9 +982,9 @@ PASSAGES3 = [
         "main_idea": (
             "Which choice best describes what happens in the text?",
             ["A chess player loses her knight through carelessness and realizes too late that the game is lost.",
-             "Under time pressure, a chess player narrows her focus and commits to a sacrifice that unsettles her opponent.",
+             "Short of time, a chess player narrows her focus and makes a sacrifice that unsettles her opponent.",
              "A chess coach interrupts a tournament match to advise his student on managing her remaining time.",
-             "Two chess players agree to a draw after both run short of time in a long and evenly matched game."],
+             "Two chess players agree to a draw after both of them run short of time in a long and evenly matched game."],
             1,
             ["The knight is given up deliberately, as part of a plan.",
              "Correct. Priya applies her coach's advice, finds a path requiring the knight, and the boy finally looks up.",
@@ -1003,12 +996,12 @@ PASSAGES3 = [
             ["Priya's move has surprised him or disturbed his sense of control",
              "he has realized that the clock is running out for both of the players",
              "he intends to offer Priya a draw out of sympathy for her",
-             "he had not noticed until then that his opponent was a girl"],
+             "he had forgotten whose turn it was"],
             0,
             ["Correct. He 'had not looked up once' until her sacrifice; the change signals that the move registered.",
              "He has more time than she does and has shown no concern about the clock.",
              "Nothing suggests sympathy or a draw.",
-             "His not looking up conveys detachment, not ignorance of who she is."],
+             "He pressed the clock himself, so he knows that it is her turn."],
             "The contrast with his earlier indifference makes the look a reaction to her move."),
         "structure": (
             "The author includes the coach's advice primarily to",
@@ -1030,7 +1023,7 @@ PASSAGES3 = [
              "The coach is absent; the voice is remembered.",
              "Correct. The coach's words rose into Priya's awareness.",
              "A voice cannot appear on a board."],
-            "A remembered voice 'surfacing' is one coming to mind."),
+            "When a remembered voice surfaces, it comes to mind."),
         "evidence": (
             "Which quotation best supports the idea that Priya feels reluctance about her chosen move?",
             ["'her hand did not want to do'",
@@ -1436,7 +1429,7 @@ PASSAGES3 = [
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Medieval guilds exploited children by binding them to masters who were under no obligation to teach them anything useful.",
-             "Long medieval apprenticeships transmitted unwritten skills and protected a trade's reputation, not just supplying cheap labor.",
+             "Long medieval apprenticeships did more than supply cheap labor: they passed on unwritten skills and guarded a trade's good name.",
              "Glassmaking and dyeing were the only medieval trades whose techniques were deliberately kept secret from outsiders.",
              "Modern observers have correctly recognized that medieval apprenticeship contracts offered no benefits to the apprentice."],
             1,
@@ -1444,7 +1437,7 @@ PASSAGES3 = [
              "Correct. The passage explains two purposes of the long term beyond labor.",
              "The two trades are examples, not an exhaustive list.",
              "The author pushes back against the purely exploitative view."],
-            "The passage defends the long term as serving knowledge and reputation."),
+            "The author names cheap labor and then two other reasons: skill that takes years to learn, and customers' trust."),
         "inference": (
             "The text suggests that a craft manual, had one existed, would have been",
             ["of limited use, because key skills could only be learned by experience",
@@ -1453,7 +1446,7 @@ PASSAGES3 = [
              "written in a language that most apprentices would have been unable to read"],
             0,
             ["Correct. Knowledge 'could not be' written down and passed 'only through years of watching and failing.'",
-             "The text gives the impossibility of writing, not a ban, as the reason.",
+             "The text mentions a trade's secrets but no ban on writing, and it says that much of the skill could not be written down.",
              "The text says such knowledge required years of experience.",
              "Literacy is not discussed."],
             "Skills like judging smell and timing could not be captured in writing."),
@@ -1473,10 +1466,10 @@ PASSAGES3 = [
             "In the context of the passage, the word “bound” most nearly means",
             ["tied with rope", "certain to happen", "committed by contract", "headed in a direction"],
             2,
-            ["No physical binding is meant.",
-             "The sense of inevitability does not fit.",
+            ["It is a contract that holds the boy, not a rope.",
+             "That sense is followed by a verb, as in bound to win.",
              "Correct. The boy was legally obligated to the master by a signed contract.",
-             "Direction is irrelevant."],
+             "That sense needs a destination, as in a ship bound for port."],
             "To be bound to a master is to be contracted to him."),
         "evidence": (
             "Which quotation best supports the claim that the long apprenticeship benefited the community?",
@@ -1694,12 +1687,12 @@ PASSAGES3 = [
              "No use is made of the kelp.",
              "Stacking is irrelevant.",
              "Correct. The urchins leveled the kelp forests entirely."],
-            "'Mowed down' means destroyed completely."),
+            "To mow the forests down is to destroy them completely."),
         "evidence": (
             "Which detail best supports the claim that otters, not pollution, caused the kelp loss?",
             ["Kelp recovered where otters were reintroduced.",
              "Kelp forests rise thirty meters from the seafloor.",
-             "Otters were hunted nearly to extinction for their fur in earlier centuries.",
+             "Otters were hunted nearly to extinction for their fur.",
              "Ecologists called the bare stretches of rock urchin barrens."],
             0,
             ["Correct. If restoring otters restores kelp, otters were the missing factor.",
@@ -2024,10 +2017,10 @@ PASSAGES3 = [
              "Tidal locking is a rare phenomenon that has been observed only in the case of Earth's own Moon."],
             2,
             ["The text says the Moon does rotate, once per orbit.",
-             "Earth is being slowed but 'has not yet' been locked.",
+             "Earth is being slowed, but 'far too slowly' to have become locked.",
              "Correct. The passage explains the braking mechanism and notes that most large moons are locked.",
              "The text says tidal locking 'is common.'"],
-            "Mechanism and prevalence of tidal locking organize the passage."),
+            "Most of the passage explains how Earth's gravity slowed the Moon; then it says that the result 'is common.'"),
         "inference": (
             "The text implies that the far side of the Moon",
             ["is a hemisphere that rotates with the Moon but never turns toward Earth",
@@ -2057,8 +2050,8 @@ PASSAGES3 = [
             ["lifted to a higher position", "brought up from childhood", "increased in amount", "caused to form"],
             3,
             ["The bulge is not lifted; it is created.",
-             "The parenting sense is irrelevant.",
-             "No quantity is increased.",
+             "That sense is about children.",
+             "There was no bulge before; it is made, not made larger.",
              "Correct. Earth's gravity produced a bulge in the Moon's body."],
             "To raise a bulge is to bring one into being."),
         "evidence": (
@@ -2297,8 +2290,7 @@ PASSAGES3 = [
     {
         "id": "lichen_rock", "title": "First on the Stone",
         "text": (
-            "On a fresh lava flow or a boulder newly exposed by a retreating glacier, the first living thing "
-            "to arrive is usually something most people would not notice: a gray or orange crust, flat as "
+            "On a fresh lava flow or a boulder newly exposed by a retreating glacier, one of the first living things to arrive is something most people would not notice: a gray or orange crust, flat as "
             "paint, called a lichen. A lichen is not one organism but two. A fungus provides the structure "
             "and anchors itself to bare rock; algae living inside it carry out photosynthesis and supply "
             "sugars to both. The fungus could not survive alone on stone, but together they can live where "
@@ -2318,7 +2310,7 @@ PASSAGES3 = [
              "Lichens arrive first, before mosses and grasses.",
              "Correct. The passage explains the partnership and the lichen's role in starting soil formation.",
              "The text says the fungus could not survive alone on stone."],
-            "The lichen as soil-making pioneer is the thesis."),
+            "The text follows one place from bare rock to forest, and the lichen makes the first of the soil."),
         "inference": (
             "It can reasonably be inferred that the fungus benefits from its partnership with algae by",
             ["receiving the sugars that the algae produce",
@@ -2330,7 +2322,7 @@ PASSAGES3 = [
              "Dust is a soil ingredient, not a threat.",
              "The lichen as a whole etches the rock; the passage does not say the algae supply anything for it.",
              "Shading is what eventually kills the lichen."],
-            "Sugars from photosynthesis are the fungus's gain."),
+            "The algae make sugars by photosynthesis and 'supply sugars to both' partners."),
         "structure": (
             "The author describes the lichen as not getting 'to enjoy what it built' in order to",
             ["argue that lichens deserve more legal protection than forests do",
@@ -2338,19 +2330,19 @@ PASSAGES3 = [
              "explain the chemical process by which lichens etch stone",
              "introduce the next stage of forest growth after trees"],
             1,
-            ["No protection argument is made.",
+            ["The text explains what lichens do and asks for no law.",
              "Correct. The closing remark reflects on how the lichen is displaced by what it enabled.",
-             "The chemistry came earlier.",
-             "The passage ends there."],
-            "The ending is a reflective flourish."),
+             "The etching is described earlier, and this sentence adds nothing to it.",
+             "Trees are the last stage described, and nothing is said of what follows them."],
+            "The last sentences set what the lichen made possible beside what became of it."),
         "wic": (
             "In the context of the text, “smear” most nearly means",
             ["thin layer", "false accusation", "dirty mark", "medical sample"],
             0,
             ["Correct. The first soil is a thin coating on the rock.",
-             "No accusation is involved.",
-             "Dirtiness is not the sense.",
-             "The medical sense does not apply."],
+             "That sense is about harm done to somebody's name.",
+             "The soil is the start of a forest, not a stain on something clean.",
+             "That is a smear put on a glass slide to be examined."],
             "A 'thin smear of soil' is a thin layer."),
         "evidence": (
             "Which detail best supports the claim that lichens create soil?",
@@ -2360,7 +2352,7 @@ PASSAGES3 = [
              "Shrubs' roots pry the rock apart further."],
             0,
             ["Correct. This describes the lichen's direct contribution to soil.",
-             "Appearance is irrelevant to soil.",
+             "How lichens look does not show that they make soil.",
              "This is about the partnership, not soil.",
              "This is a later stage, not the lichen's role."],
             "Dead lichen plus dust is the first soil."),
@@ -2390,8 +2382,8 @@ PASSAGES3 = [
             ["Correct. Hallam leaves the gap, and the narrator comes to see gaps as 'the most honest lines.'",
              "Nothing suggests Hallam failed to complete charts.",
              "No second expedition is mentioned; the fog is the occasion, not the subject.",
-             "The narrator values gaps, not rejects them."],
-            "Honesty about what is unknown is the lesson."),
+             "The narrator comes to value the gaps in maps, not to reject them."],
+            "The narrator ends by calling the gaps 'the most honest lines' on his maps."),
         "inference": (
             "The narrator's remark that he 'thought this a modest ambition' suggests that at nineteen he",
             ["shared Hallam's conviction about the importance of accuracy in charts",
@@ -2400,8 +2392,8 @@ PASSAGES3 = [
              "underestimated how demanding Hallam's standard of honesty actually was"],
             3,
             ["He proposes to invent a curve, so he did not yet share the conviction.",
-             "Promotion is not mentioned.",
-             "He does not doubt Hallam's history.",
+             "Hallam's rank is never discussed.",
+             "He gives the thirty years as a fact.",
              "Correct. Calling it 'modest' shows he did not yet grasp its difficulty, as the episode then proves."],
             "The later lesson reveals the remark's youthful misjudgment."),
         "structure": (
@@ -2411,19 +2403,19 @@ PASSAGES3 = [
              "demonstrate that Hallam was unreasonably harsh toward his young apprentices",
              "explain the proper technique for drawing an accurate coastline on a chart"],
             1,
-            ["No such confession is made.",
+            ["Hallam speaks of other sailors and admits no accident of his own.",
              "Correct. The sailor on the rocks 'in the dark' shows what a tidy curve could cost.",
              "The speech is firm but the narrator credits the lesson.",
-             "No technique is explained."],
+             "Hallam says what must not be drawn, not how to draw."],
             "The speech turns a drafting habit into a matter of life and death."),
         "wic": (
             "As used in the text, the word “tidy” most nearly means",
             ["orderly in personal habits", "considerable in amount", "eager for neatness", "clean and well washed"],
             2,
-            ["Personal habits are not at issue.",
-             "Quantity is irrelevant.",
+            ["Hallam is speaking of one act, drawing the curve, not of how the narrator lives.",
+             "That sense goes with sums of money.",
              "Correct. The narrator wanted the chart to look complete and neat.",
-             "Cleanliness is not meant."],
+             "Nothing here is dirty; the fault is closing a gap for the sake of its looks."],
             "Hallam accuses the narrator of valuing neatness over truth."),
         "evidence": (
             "Which quotation best supports the idea that the narrator's view of maps changed permanently?",
@@ -2433,7 +2425,7 @@ PASSAGES3 = [
              "'Mr. Hallam took the pen from my hand'"],
             0,
             ["Correct. The present-tense reflection shows a lasting change.",
-             "This describes the task.",
+             "This tells us what he was given to do, not what he came to think.",
              "This describes the earlier, unchanged view.",
              "This is the moment of intervention, not its lasting effect."],
             "The closing reflection states the enduring change."),
@@ -2866,59 +2858,57 @@ PAIRED3 = [
     {
         "id": "by_heart",
         "text_a": (
-            "Requiring students to memorize poems, the author argues, is not an antique "
-            "practice but a gift. A poem carried in memory is available anywhere: on a "
-            "bus, in a hospital waiting room, at a graveside. Students who learn lines by "
-            "heart come to feel the rhythm of the language from the inside, in a way that "
-            "reading silently never provides, and they acquire a store of phrases that "
-            "will shape how they write and speak for the rest of their lives. The "
-            "objection that memorization is mere rote misses the point. One does not "
-            "memorize a poem instead of understanding it. One memorizes it in order to "
-            "understand it slowly, over years."),
+            "A poem learned by heart can be taken anywhere: onto a bus, into a waiting room, to a graveside. Critics "
+            "of memorizing call it parroting. They suppose that a student either understands a poem or memorizes it, "
+            "as if the one crowded out the other. But some lines open only on the hundredth repetition, years after "
+            "the test is over, and a student who never learned them will not be there when they do. Teachers cannot "
+            "know which lines those will be. They can only see to it that there are some, stored where no one can "
+            "take them away."),
         "text_b": (
-            "Memorization has its pleasures, this author grants, but classroom time is "
-            "scarce and should go where it does the most good. An hour spent drilling "
-            "lines is an hour not spent discussing what a poem means, comparing it with "
-            "another, or writing in response to it. The students who thrive at recitation "
-            "are often those who already love the material; for the rest, the assignment "
-            "confirms a suspicion that poetry is a performance of obedience. If the goal "
-            "is a lifelong relationship with poems, the author suggests, it is better "
-            "served by teaching students how to find and read new ones than by fixing a "
-            "few old ones in their heads."),
+            "I can still recite forty lines that I learned at fourteen, and I am glad of it. I was also the kind of "
+            "child who enjoyed reciting. For the girl who sat beside me, the same assignment proved that poetry was "
+            "one more way of being obedient. She spent an hour drilling lines that somebody else had chosen. In that "
+            "hour she might have read a dozen poems and found one she liked, and then, perhaps, gone looking for "
+            "another. A long life with poems can begin in more than one way, but it seldom begins with a grade for "
+            "getting the words right."),
         "questions": [
-            ("Which choice best describes the relationship between the texts?",
-             ["They agree that memorization is the best way to understand a poem.",
-              "They disagree about whether memorizing poems is a good use of class time.",
-              "Text 2 provides evidence that supports the central claim of Text 1.",
-              "They disagree about whether poetry should be taught in schools at all."],
+            ("Which choice best describes how Text 2 relates to Text 1?",
+             ["It rejects the idea that lines learned in school can stay with a person for years.",
+              "It accepts that memorizing can reward some students but denies that it rewards them all.",
+              "It offers a memory of school that supports Text 1's answer to the critics of memorizing.",
+              "It argues that students who enjoy reciting seldom understand the poems that they recite."],
              1,
-             ["Text 2 prefers discussion and writing to memorization.",
-              "Correct. Text 1 calls memorization a gift; Text 2 says the time is better spent otherwise.",
-              "Text 2 argues against Text 1's recommendation.",
-              "Both assume poetry belongs in school."],
-             "The dispute is over the value of memorization as instruction."),
-            ("How would the author of Text 1 most likely respond to Text 2's claim that memorization is 'a performance of obedience'?",
-             ["by arguing that memorization is a route to understanding rather than a substitute for it",
-              "by conceding that memorization is only appropriate for students who already love poetry on their own",
-              "by agreeing that class time should be spent on discussion rather than on recitation",
-              "by denying that any students ever find memorization difficult or unpleasant"],
-             0,
-             ["Correct. Text 1 says one memorizes 'in order to understand it slowly, over years.'",
-              "Text 1 makes no such concession.",
-              "Text 1 defends memorization as class work.",
-              "Text 1 does not address students' feelings about difficulty."],
-             "Text 1's reply is that memorization serves understanding."),
-            ("Both authors would most likely agree that",
-             ["memorized poems are most useful in hospital waiting rooms",
-              "students should be taught to find new poems rather than to memorize old ones",
-              "the rhythm of a poem can only be felt by reciting it aloud",
-              "a lasting relationship with poetry is a worthwhile goal of instruction"],
+             ["The author can 'still recite forty lines' learned at fourteen.",
+              "Correct. The author is glad of the forty lines, while the girl in the next seat learned only to obey.",
+              "The memory of the girl counts against the assignment that Text 1 defends.",
+              "The author enjoyed reciting and says nothing about failing to understand."],
+             "The first two sentences grant the benefit and hint that the author was a special case. The girl is the "
+             "other case."),
+            ("How would the author of Text 1 most likely respond to Text 2's view of the hour that the girl spent "
+             "'drilling lines'?",
+             ["By saying that a student who dislikes memorizing a poem has usually failed to understand it",
+              "By saying that the hour would have been better spent in discussing what the lines meant",
+              "By saying that students ought to choose for themselves the poems that they memorize",
+              "By saying that the worth of those lines might not have shown itself until many years later"],
              3,
-             ["Only Text 1 mentions waiting rooms.",
-              "This is Text 2's position only.",
-              "This is Text 1's position only.",
-              "Correct. Text 1 speaks of phrases that last 'the rest of their lives,' and Text 2 of 'a lifelong relationship with poems.'"],
-             "Both aim at a lifelong connection; they differ on means."),
+             ["Text 1 does not say why students dislike memorizing.",
+              "Text 1 defends memorizing and proposes nothing in its place.",
+              "It is Text 2 that minds who chose the lines.",
+              "Correct. Some lines, Text 1 says, 'open only on the hundredth repetition, years after the test is "
+              "over.'"],
+             "Text 2 judges the hour by what the girl got from it then. Text 1 would wait."),
+            ("The two authors would most likely agree that",
+             ["an hour of reading many poems does more for a student than an hour of memorizing one.",
+              "students who memorize a poem understand it less well than students who discuss it.",
+              "a poem can go on mattering to people long after they have left school.",
+              "teachers are the best judges of which lines their students will remember with pleasure."],
+             2,
+             ["This is the view of Text 2 only.",
+              "Text 1 says that critics are wrong to set memorizing against understanding, and Text 2 does not make "
+              "the claim.",
+              "Correct. Text 1 speaks of lines that open years later, and Text 2 of 'a long life with poems.'",
+              "Text 1 says that teachers cannot know this, and Text 2 regrets that somebody else chose the lines."],
+             "They want the same thing, a life with poems in it, and they differ about how it begins."),
         ],
     },
     {
@@ -2982,59 +2972,57 @@ PAIRED3 = [
     {
         "id": "clock_change",
         "text_a": (
-            "Changing the clocks twice a year, the author argues, is a ritual whose costs "
-            "have outlived its purpose. The shift was introduced to save fuel, but modern "
-            "studies find the savings negligible, and the week after each change brings "
-            "measurable increases in traffic accidents, heart attacks, and workplace "
-            "injuries as millions of people lose an hour of sleep at once. Fixing the "
-            "clock permanently to standard time, which matches the sun most closely, "
-            "would end the disruption. The darker winter evenings some people fear would "
-            "be no darker than they are now; the only change would be that nobody had to "
-            "adjust."),
+            "Every March, in most of the United States, an hour of sleep is taken from people who did not offer it, "
+            "and in the days that follow, traffic accidents and heart attacks rise a little. The change was meant to "
+            "save fuel in wartime. A review of forty-four studies put the saving in electricity at about a third of "
+            "one percent. We should stop, and we should set the clocks for good to standard time, which puts noon "
+            "near the middle of the day. Morning light tells the body when to wake and, many hours later, when to "
+            "sleep. No law can move it."),
         "text_b": (
-            "The author agrees that the twice-yearly change should end but argues that "
-            "the clock should be fixed on the summer schedule instead. Most people are "
-            "awake for far more hours after work than before it, and an extra hour of "
-            "evening light is used: for exercise, for errands, for time outdoors with "
-            "children. Evening light also reduces crime and road deaths in the hours when "
-            "most people are traveling. Standard time, the text concedes, aligns better "
-            "with the body's internal clock, but that benefit is largely theoretical for "
-            "people who spend their mornings indoors anyway. The question is not which "
-            "time is natural, but which one people will actually enjoy."),
+            "By all means stop changing the clocks. But stop them in summer. At six in the morning few of us do "
+            "anything with light except draw the curtains against it. At six in the evening, light is used. Children "
+            "play in it, shops do business in it, and drivers can see who is crossing the road. One analysis found that keeping daylight saving time all year would prevent about 170 deaths among people on foot each year. The "
+            "body may well prefer the morning, as doctors tell us. But most of what we do outdoors, we do after "
+            "work."),
         "questions": [
             ("Which choice best describes the relationship between the texts?",
-             ["They agree the clock change should end but disagree about which time to keep.",
-              "They disagree about whether the twice-yearly clock change causes any harm at all.",
-              "Text 2 argues that the twice-yearly clock change should continue indefinitely.",
-              "They agree that standard time should be adopted on a permanent basis."],
+             ["They agree that the clocks should no longer be changed but disagree about which time to keep.",
+              "They agree about which time is better for people but disagree about when in the year to make the "
+              "change.",
+              "They disagree about whether the clocks should go on being changed twice a year.",
+              "They disagree about whether light in the morning has any effect on the body."],
              0,
-             ["Correct. Both oppose the change; Text 1 wants standard time and Text 2 wants summer time.",
-              "Both accept that the change is harmful.",
-              "Text 2 agrees the change should end.",
-              "Text 2 prefers the summer schedule."],
-             "Shared goal, different fixed time."),
-            ("How would the author of Text 1 most likely respond to Text 2's emphasis on evening light?",
-             ["by agreeing that evening light matters more than alignment with the sun",
-              "by denying that people spend more waking hours after work than before it",
-              "by arguing that the twice-yearly clock change should be kept to provide both kinds of benefit",
-              "by pointing out that standard time matches the sun and the body's rhythms most closely"],
+             ["Correct. Text 1 wants standard time all year, and Text 2 wants daylight saving time.",
+              "They want different times: standard time in Text 1, daylight saving time in Text 2.",
+              "Text 2 begins, 'By all means stop changing the clocks.'",
+              "Text 2 grants that the body 'may well prefer the morning.'"],
+             "'But stop them in summer' marks the point where the two part company."),
+            ("How would the author of Text 1 most likely respond to Text 2's remark that few people use the light at "
+             "six in the morning?",
+             ["By saying that most people are out of doors and at work well before six",
+              "By saying that clocks should still be changed, so that there is light at both ends of the day",
+              "By saying that light at one end of the day is as good for people as light at the other",
+              "By saying that morning light does its work on the body whether or not people make use of it"],
              3,
-             ["Text 1 bases its case on matching the sun.",
-              "Text 1 does not address waking hours.",
-              "Text 1 wants the change ended.",
-              "Correct. Text 1's reason for standard time is that it 'matches the sun most closely.'"],
-             "Text 1 would appeal to alignment with the sun."),
-            ("Both authors mention which of the following in support of their positions?",
-             ["fuel savings from the clock change",
-              "effects on road safety",
-              "the sleep lost by schoolchildren",
-              "the preferences of farmers"],
+             ["Text 1 says nothing about when people go to work.",
+              "Text 1 wants the changing to stop.",
+              "Text 1 makes a case for the morning in particular.",
+              "Correct. Text 1 says that morning light 'tells the body when to wake,' which needs nobody to play or "
+              "shop in it."],
+             "Text 2 counts what people do in the light. Text 1 cares about what the light does to them."),
+            ("Both authors support their positions by pointing to",
+             ["savings in fuel or electricity.",
+              "effects on people's safety.",
+              "the needs of shops and other businesses.",
+              "the position of the sun at noon."],
              1,
-             ["Only Text 1 mentions fuel, and as a failed rationale.",
-              "Correct. Text 1 cites traffic accidents after the change; Text 2 cites road deaths reduced by evening light.",
-              "Schoolchildren are not mentioned.",
-              "Farmers are not mentioned."],
-             "Road safety appears in both arguments."),
+             ["Only Text 1 mentions these, and it says that they are very small.",
+              "Correct. Text 1 speaks of accidents and heart attacks after the change, and Text 2 of deaths among "
+              "people on foot.",
+              "Only Text 2 mentions shops.",
+              "Only Text 1 mentions noon."],
+             "Accidents in Text 1 and deaths on the road in Text 2 are the same kind of evidence, used for opposite "
+             "plans."),
         ],
     },
     {
@@ -3271,70 +3259,68 @@ PAIRED3 = [
     {
         "id": "pen_keyboard",
         "text_a": (
-            "Students who take notes by hand, the author reports, consistently remember "
-            "more of a lecture than those who type. Because writing is slower, they cannot "
-            "transcribe, so they must decide what matters and put it in their own words, "
-            "and that act of compression is itself a form of learning. Typists, by "
-            "contrast, tend to produce near-verbatim records that they never fully "
-            "process. In several experiments, the handwriting advantage held even when "
-            "typists were explicitly warned not to transcribe. The author concludes that "
-            "the pen's limitations are a feature, and recommends that lecture halls "
-            "discourage laptops."),
+            "Students who take notes by hand remember more of a lecture than students who type. Psychologist "
+            "Renata Solheim compared the two groups several times, and the pen won even when she had warned the "
+            "typists not to copy the lecture word for word. The reason, I think, is that writing is slow. A "
+            "student with a pen cannot take down everything, so she has to decide what matters and put it in her "
+            "own words, and that is already a way of learning. A typist can keep up with the speaker without "
+            "listening to him. Lecture halls should ask students to put their laptops away."),
         "text_b": (
-            "The author accepts the finding that handwriting aids memory in the lecture "
-            "hall but questions the recommendation that follows. The experiments measured "
-            "recall of a single lecture within a week. They did not measure what students "
-            "did afterward with their notes, and typed notes are far easier to search, "
-            "reorganize, and share when preparing for an exam weeks later. Nor did the "
-            "studies include students with disabilities, for whom a keyboard may be the "
-            "only practical option. Rather than banning laptops, the author suggests "
-            "teaching students to type the way good note-takers write: selectively, in "
-            "their own words, and with the lecture rather than the screen as the focus."),
+            "I do not dispute Solheim's results. I dispute the rule. Her students were tested on a single "
+            "lecture within a week of hearing it. She did not ask what they did with their notes afterward, and "
+            "typed notes are easier to search, rearrange, and share before an exam. Such uses may matter more in "
+            "the end than what is remembered after a week. Nor did she test students with disabilities, for some "
+            "of whom a keyboard is the only way to take notes at all. Keep the laptops. Teach students to type "
+            "the way good note-takers write: only what matters, and in their own words."),
         "questions": [
-            ("Which choice best describes the relationship between the texts?",
-             ["Text 2 accepts Text 1's evidence but disputes the policy that Text 1 draws from it.",
-              "Text 2 presents new experiments that contradict the findings reported in Text 1.",
-              "Text 1 and Text 2 agree that laptops should be discouraged in lecture halls.",
-              "Text 2 argues that handwriting actually harms memory for lectures."],
+            (
+             "Which choice best describes the relationship between the texts?",
+             ["Text 2 accepts the results reported in Text 1 but not the rule that Text 1 draws from them.",
+              "Text 2 reports new results that go against the results reported in Text 1.",
+              "Text 2 agrees with the rule that Text 1 proposes but gives a different reason for it.",
+              "Text 2 argues that taking notes by hand makes a lecture harder to remember."],
              0,
-             ["Correct. Text 2 'accepts the finding' but 'questions the recommendation.'",
-              "Text 2 cites no new experiments.",
-              "Text 2 opposes banning laptops.",
-              "Text 2 accepts that handwriting aids memory."],
-             "Agreement on data, disagreement on policy."),
-            ("The author of Text 2 would most likely say that the experiments described in Text 1",
-             ["were so poorly designed that they should be disregarded entirely",
-              "showed that typed notes are better for immediate recall of lectures",
-              "measured too narrow an outcome to justify a general rule",
-              "included an adequate range of students with different needs"],
+             ["Correct. The first two sentences of Text 2 say so: 'I do not dispute Solheim's results. I dispute the rule.'",
+              "Text 2 gives no results of its own; it asks what Solheim's tests left out.",
+              "Text 1 wants laptops put away, and Text 2 says to keep them.",
+              "Text 2 does not dispute that students who write by hand remember more."],
+             "The first two sentences of Text 2 say so: 'I do not dispute Solheim's results. I dispute the rule.'"),
+            (
+             "The author of Text 2 would most likely say that the tests described in Text 1",
+             ["were done so badly that they should be ignored.",
+              "showed that typed notes are easier to remember.",
+              "measured too little to support a general rule.",
+              "included students with many different needs."],
              2,
-             ["Text 2 accepts the finding.",
-              "Text 2 accepts that handwriting won on recall.",
-              "Correct. Text 2 notes they measured only one lecture's recall within a week.",
-              "Text 2 says students with disabilities were not included."],
-             "Narrow outcome measurement is Text 2's critique."),
-            ("Based on the texts, both authors would most likely agree that",
-             ["verbatim notes are the most useful kind for later study",
-              "putting ideas in one's own words helps learning",
-              "the speed of typing is its chief advantage for learning",
-              "laptops should be prohibited in all lecture halls"],
+             ["The author accepts the results.",
+              "The tests showed the opposite, and the author does not dispute it.",
+              "Correct. They covered one lecture, within a week, and left out later study and students with disabilities.",
+              "The author complains that students with disabilities were not tested."],
+             "They covered one lecture, within a week, and left out later study and students with disabilities."),
+            (
+             "Based on the texts, both authors would most likely agree that",
+             ["notes are most useful when they hold every word of a lecture.",
+              "putting a lecture into one's own words helps a student learn it.",
+              "students learn more from a lecture when every laptop in the hall is put away.",
+              "the best thing about typing is how fast it is."],
              1,
-             ["Text 1 criticizes verbatim notes; Text 2 wants selective typing.",
-              "Correct. Text 1 praises compression into one's own words; Text 2 wants typists to do the same.",
-              "Neither says this.",
-              "Text 2 opposes prohibition."],
-             "Own-words processing is common ground."),
-            ("Text 2 raises which consideration that Text 1 does not address?",
-             ["the difference in speed between handwriting and typing",
-              "whether typists were warned against transcribing",
-              "the tendency of typists to produce verbatim notes",
-              "the needs of students with disabilities"],
+             ["Both want students to take down only what matters.",
+              "Correct. Text 1 calls it 'a way of learning,' and Text 2 wants typists to do it too.",
+              "Text 1 thinks so, but Text 2 would keep the laptops.",
+              "Text 1 thinks that slowness helps, and Text 2 praises typed notes for other reasons."],
+             "Text 1 calls it 'a way of learning,' and Text 2 wants typists to do it too."),
+            (
+             "Text 2 raises which consideration that Text 1 does not address?",
+             ["The difference in speed between writing and typing",
+              "The habit of copying a lecture word for word",
+              "How much students remember of a lecture",
+              "The needs of students who cannot write by hand"],
              3,
-             ["Text 1 discusses speed.",
-              "Text 1 mentions the warning.",
-              "Text 1 describes this tendency.",
-              "Correct. Only Text 2 mentions students for whom a keyboard is the only practical option."],
-             "Accessibility is Text 2's added consideration."),
+             ["Text 1 says that writing is slow and builds its argument on that.",
+              "Text 1 says that the typists were warned against it.",
+              "This is what the tests in Text 1 measured.",
+              "Correct. Text 2 mentions students with disabilities for whom 'a keyboard is the only way to take notes at all.'"],
+             "Text 2 mentions students with disabilities for whom 'a keyboard is the only way to take notes at all.'"),
         ],
     },
     {

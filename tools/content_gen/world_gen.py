@@ -10,6 +10,7 @@ Each unit also has one short secondary-source passage written for this app.
 from __future__ import annotations
 
 from .ap_core import Item, passage, text
+from .notes_world import NOTES, note  # noqa: F401  (NOTES is read by review_units)
 from .teaching_ap import card
 from .wrong_world import WRONG
 
@@ -60,17 +61,29 @@ def _names(rng, skill, entry, near):
     return names[:4]
 
 
-# Why an authored wrong answer is wrong, by kind (see wrong_answers).
-_NOT = {"d": "That changes a key fact: compare it with the description in the explanation.",
-        "c": "That is not what brought it about.",
-        "e": "That is not what followed from it."}
-
-
 def _wrong(rng, entry, kind):
-    """The three wrong answers written for this development, in random order."""
+    """The three wrong answers written for this development, in random order, each with its own note."""
     opts = list(WRONG[entry[0]][kind])
     rng.shuffle(opts)
-    return [(w, _NOT[kind]) for w in opts]
+    return [(w, note(entry[0], kind, w)) for w in opts]
+
+
+def _about(name):
+    """What a development was, as the note on its name offered as a wrong answer."""
+    e = next(e for _, _, es in TOPICS.values() for e in es if e[0] == name)
+    return f"{_cap(name)}{_when(e)}: {e[2]}"
+
+
+def _apart(e, right, first):
+    """How far a dated development lies from the one asked for."""
+    n = abs(e[1] - right[1])
+    return f"{_cap(e[0])} ({e[1]}) came {n} year{'s' if n != 1 else ''} {'after' if first else 'before'} {right[0]} ({right[1]})."
+
+
+def _misplaced(order):
+    """The first pair of neighbors that a wrong sequence has the wrong way round."""
+    a, b = next((a, b) for a, b in zip(order, order[1:]) if a[1] > b[1])
+    return f"{_cap(b[0])} ({b[1]}) came before {a[0]} ({a[1]})."
 
 
 def _make(skill):
@@ -85,7 +98,7 @@ def _make(skill):
                         sub="identification", tags=tags + ["identification"], why=f"{_cap(e[0])}{_when(e)}: {e[2]}")
         wrong = _names(rng, skill, e, near=(d != "easy"))
         return text(rng, f"{e[2]} Which development does this describe?", _cap(e[0]),
-                    [(_cap(w), "That is a different development of the same era.") for w in wrong],
+                    [(_cap(w), _about(w)) for w in wrong],
                     sub="identification", tags=tags + ["identification"], why=f"The description fits {e[0]}{_when(e)}.")
 
     def wh_effect(rng, d):
@@ -119,16 +132,16 @@ def _make(skill):
         if d == "hard":
             order = lambda es: " → ".join(_cap(e[0]) for e in es)
             a, b, c = picks
-            wrong = [order(x) for x in ([b, a, c], [a, c, b], [c, b, a], [b, c, a], [c, a, b])]
+            wrong = [(order(x), _misplaced(x)) for x in ([b, a, c], [a, c, b], [c, b, a], [b, c, a], [c, a, b])]
             rng.shuffle(wrong)
             return text(rng, "Which sequence places these developments in the correct chronological order, from earliest "
-                             "to latest?", order(picks), [(w, "Check which development came first.") for w in wrong[:4]],
+                             "to latest?", order(picks), wrong[:4],
                         sub="chronology", tags=tags + ["chronology"], why=f"In order: {listing}.")
         right = picks[0] if first else picks[-1]
         shown = sorted(picks, key=lambda e: e[0])
         return text(rng, f"Which of these developments occurred {'earliest' if first else 'latest'}? "
                          + "; ".join(_cap(e[0]) for e in shown) + ".", _cap(right[0]),
-                    [(_cap(e[0]), "Place each development in sequence.") for e in picks if e is not right],
+                    [(_cap(e[0]), _apart(e, right, first)) for e in picks if e is not right],
                     sub="chronology", tags=tags + ["chronology"], why=f"In order: {listing}.")
 
     for fn in (wh_identify, wh_effect, wh_cause, wh_chronology):
@@ -472,10 +485,11 @@ SOURCES = dict([
           [("The Taiping Rebellion", "That was an uprising within China."), ("The Irish Potato Famine", "That was a subsistence crisis."),
            ("The Meiji Restoration", "That was a change of government in Japan.")],
           "European powers met to divide Africa among themselves."),
-         ("Which idea best matches the 'conviction' described in the last sentence?", "Social Darwinism",
-          [("Mercantilism", "That was an earlier economic policy."), ("Marxism", "That criticized capitalism and empire."),
-           ("Liberalism", "That stressed constitutions and individual rights.")],
-          "Claims of racial superiority were used to justify empire.")),
+         ("Which speaker of the late 1800s best shares the 'conviction' described in the last sentence?", "A minister who says that his country has a duty to bring law and schools to 'backward' peoples",
+          [("A merchant who says that a colony should buy only from the country that rules it", "That is mercantilism, an argument about profit and not about duty."),
+           ("A socialist who says that empires exist to find new markets for the owners of factories", "That explains empire by greed and attacks it."),
+           ("A writer who says that strong nations are bound to destroy weak ones, as in nature", "That is Social Darwinism. It speaks of a struggle, not of a duty to the conquered.")],
+          "Those who spoke of a civilizing mission presented conquest as a service to the conquered. The passage calls it a “duty,” which sets it apart from claims about profit or the survival of the fittest.")),
     _src("wh_wwi",
          "The peace of 1919 was meant to end a war and prevent another. It did the first but not the second. The "
          "victors redrew borders in the name of self-determination, yet applied the principle only in Europe. "

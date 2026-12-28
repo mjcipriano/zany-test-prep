@@ -7,13 +7,13 @@ import math
 from . import figures as F
 from .ap_core import Degenerate, dec, table
 from .ap_data import ask, both_ways, course
-from .util import count
+from .util import count, count as count_of          # ``count`` is also a list of cells in one family
 
 TAGS = ["biology"]
 
 
 def _ask(rng, prompt, right, wrong, why, stim, **kw):
-    return ask(rng, prompt, right, wrong, why, stim, tags=TAGS, **kw)
+    return ask(rng, prompt, right, [(o, n.strip()) for o, n in wrong], why, stim, tags=TAGS, **kw)
 
 
 # ------------------------------------------------------------------- Unit 1: base composition
@@ -165,7 +165,9 @@ def enzyme_curves(rng, d):
         right, wrong = both_ways(["It binds the active site", "It binds away from the active site"], [yes, no],
                                  "It binds the active site" if kind == "competitive" else "It binds away from the active site",
                                  yes if kind == "competitive" else no,
-                                 lambda v, r: "Look at the right side of the graph, where substrate is plentiful, and ask whether substrate can crowd this inhibitor out.")
+                                 lambda v, r: (f"At 80 mM of substrate the two rates are {'almost equal' if kind == 'competitive' else 'still far apart'}. " if r != (yes if kind == "competitive" else no) else "")
+                                 + ("" if v == ("It binds the active site" if kind == "competitive" else "It binds away from the active site") else
+                                    "Plentiful substrate can outcompete an inhibitor only if both need the active site."))
         return _ask(rng, "Which conclusion about the inhibitor does the graph best support?", right, wrong,
                     ("The curves come together at high substrate: plentiful substrate outcompetes an inhibitor for the active site."
                      if kind == "competitive" else
@@ -188,7 +190,7 @@ def enzyme_curves(rng, d):
                     f"The curve of Enzyme {who} is highest at {say(c)}.", stim, rank=False)
     # where the two curves cross
     cross = (a + b) / 2 + spread ** 2 * math.log(pa / pb) / (2 * (b - a))
-    grid = [v for v in (range(0, 13) if what == "pH" else range(0, 101, 10))]
+    grid = [v for v in (range(1, 12) if what == "pH" else range(10, 91, 10))]
     low = [v for v in grid if bell(pa, a)(v) > bell(pb, b)(v) + 12]
     high = [v for v in grid if bell(pb, b)(v) > bell(pa, a)(v) + 12]
     v = rng.choice(low + high)
@@ -196,7 +198,8 @@ def enzyme_curves(rng, d):
     va, vb = bell(pa, a)(v), bell(pb, b)(v)
     right, wrong = both_ways([f"Enzyme {x}", f"Enzyme {3 - x}"], ["its curve is the higher one there", "it has the higher peak"],
                              f"Enzyme {x}", "its curve is the higher one there",
-                             lambda e, r: "Compare the two curves at that one value; the height of a peak elsewhere does not matter.")
+                             lambda e, r: ("" if e == f"Enzyme {x}" else f"At {say(v)} the curve of Enzyme {3 - x} is the lower of the two. ")
+                             + ("" if "there" in r else "How high a curve rises somewhere else does not matter here."))
     if (pa > pb) == (x == 1):                                   # then "has the higher peak" is true as well; make the peak a false lead
         raise Degenerate
     return _ask(rng, f"Equal amounts of the two enzymes are tested at {say(v)}. Which is more active?", right, wrong,
@@ -286,7 +289,8 @@ def signal_response(rng, d):
                              ["the intervals for the signal with and without the inhibitor overlap", "the intervals for the signal with and without the inhibitor are separate"],
                              "The claim is supported" if truly else "The claim is not supported",
                              "the intervals for the signal with and without the inhibitor are separate" if truly else "the intervals for the signal with and without the inhibitor overlap",
-                             lambda v, r: "Work out both intervals. Separate intervals support a difference; overlapping ones do not.")
+                             lambda v, r: (f"The intervals are {lo[1]} to {hi[1]} and {lo[2]} to {hi[2]}: they {'do not overlap' if truly else 'overlap'}. " if ("separate" in r) != truly else "")
+                             + ("" if (v == "The claim is supported") == truly else "Separate intervals support a difference; overlapping ones do not."))
     return _ask(rng, intro + f"A student claims that the inhibitor reduces the cells' response to the signal. Do the data support the claim?", right, wrong,
                 f"With the signal alone the interval is {lo[1]} to {hi[1]}; with the inhibitor added it is {lo[2]} to {hi[2]}. These "
                 f"{'do not overlap' if truly else 'overlap'}.", stim)
@@ -304,16 +308,19 @@ def mitotic_index(rng, d):
         k = rng.randrange(1, 5)
         if d == "easy":
             return _ask(rng, f"What percent of the {n} cells were in {phases[k].lower()}?", f"{pct[k]}%",
-                        [(f"{count[k]}%", "That is the number of cells; divide by the total."), (f"{pct[k] * 2}%", "Divide by all of the cells counted."),
+                        [(f"{count[k]}%", "That is the number of cells; divide by the total."), (f"{pct[k] * 2}%", f"That would take {2 * count[k]} of the {n} cells."),
                          (f"{dec(100 * count[k] / (n - count[0]), 0)}%", "That is the share of the dividing cells only."), (f"{100 - pct[k]}%", "That is every other phase."),
                          (f"{100 - pct[0]}%", "That is all of mitosis.")],
                         f"{count[k]} ÷ {n} = {pct[k]}%.", stim)
         hours = rng.choice([10, 20, 24, 25])
         mins = pct[k] * hours * 60 / 100
+        if mins != int(mins):
+            raise Degenerate
         return _ask(rng, f"The cells take {hours} hours to complete one cycle. If the share of cells in a phase matches the share of time spent in it, "
                          f"about how long does {phases[k].lower()} last?", f"{dec(mins, 0)} minutes",
-                    [w for w in [(f"{dec(count[k], 0)} minutes", "That is the number of cells, not a time."), (f"{dec(mins * 2, 0)} minutes", "Check the total number of cells."),
-                     (f"{dec(mins / 6, 0)} minutes", "An hour has 60 minutes."), (f"{dec(100 * count[k] / (n - count[0]) * hours * 0.6, 0)} minutes", "Divide by all of the cells, interphase included.")] if not w[0].startswith("1 ")],
+                    [w for w in [(f"{dec(count[k], 0)} minutes", "That is the number of cells, not a time."), (f"{dec(pct[k] * hours, 0)} minutes", f"{pct[k]}% of {hours} hours is {count_of(mins / 60, 'hours')}. Multiply by 60, not by 100, to get minutes."),
+                     (f"{pct[k]} minutes", "That is the percent of the cells, not a time."), (f"{dec(mins * 2, 0)} minutes", f"That would take {2 * count[k]} cells in {phases[k].lower()}."),
+                     (f"{dec(100 * count[k] / (n - count[0]) * hours * 0.6, 0)} minutes", "That divides by the dividing cells only. Interphase is part of the cycle too.")] if not w[0].startswith("1 ")],
                     f"{count[k]} of {n} cells is {pct[k]}%, and {pct[k]}% of {hours} hours is {dec(mins, 0)} minutes.", stim)
     block = rng.choice([0, 2, 4])
     treated = list(pct)
@@ -329,13 +336,16 @@ def mitotic_index(rng, d):
             treated[0] += treated[j]
             treated[j] = 0
     effect = {0: "It stops cells from copying their DNA", 2: "It stops the spindle from pulling sister chromatids apart",
-              4: "It stops the cytoplasm from dividing in two"}
+              4: "It stops nuclear envelopes from forming around the separated chromosomes"}
     options = list(effect.values()) + ["It stops chromosomes from condensing as mitosis begins"]
-    if block == 0:
-        options[-1] = "It stops the nuclear envelopes from forming again"
+    if block == 0:                                              # that fault would leave cells in interphase as well
+        options[-1] = "It stops the cytoplasm from dividing in two"
+    piles = {effect[0]: "Then the cells would pile up in interphase, before mitosis.", effect[2]: "Then the cells would pile up in metaphase, with their chromosomes lined up.",
+             effect[4]: "Then the cells would pile up in telophase, with their chromosomes already apart.", "It stops chromosomes from condensing as mitosis begins": "Then the cells could not get past the very start of mitosis.",
+             "It stops the cytoplasm from dividing in two": "Then nuclei would go on dividing, and cells with two nuclei would appear."}
     stim = table(f"Cells in each phase, {organ} (%)", ["Phase", "Untreated", "Treated"], [[p, a, b] for p, a, b in zip(phases, pct, treated)])
     return _ask(rng, "Dividing cells were treated with a drug for several hours. Which effect of the drug best explains the data?", effect[block],
-                [(o, "Cells pile up in the phase just before the step that is blocked. Find that phase.") for o in options if o != effect[block]],
+                [(o, piles[o]) for o in options if o != effect[block]],
                 f"Treated cells pile up in {phases[block].lower()}, so the step that ends {phases[block].lower()} is blocked.", stim)
 
 
@@ -377,7 +387,9 @@ def chi_square(rng, d):
                     [(f"{terms[0]:.2f}", f"Add the term for the {rec} offspring as well."), (f"{terms[1]:.2f}", f"Add the term for the {dom} offspring as well."),
                      (f"{sum(abs(o - e) / e for o, e in zip(obs, exp)):.2f}", "Square each difference before dividing."),
                      (f"{sum((o - e) ** 2 / o for o, e in zip(obs, exp)):.2f}", "Divide by the expected number, not by the observed one."),
-                     (f"{2 * off * off / n:.2f}", "Divide each term by its own expected number.")],
+                     (f"{2 * off * off / n:.2f}", f"That divides by all {n} offspring. Divide each term by its own expected number."),
+                     (f"{2 * off * off / exp[1]:.2f}", f"That divides both terms by {exp[1]}. The {dom} offspring have their own expected number, {exp[0]}."),
+                     (f"{2 * off * off:.2f}", "Divide each squared difference by its expected number before adding.")],
                     f"Expected: {exp[0]} and {exp[1]}. Each differs from the observed number by {abs(off)}, so χ² = {off * off}/{exp[0]} + {off * off}/{exp[1]} = {chi:.2f}.", stim)
     org2 = rng.choice([("fruit flies", ["gray, normal wings", "gray, vestigial wings", "black, normal wings", "black, vestigial wings"]),
                        ("pea plants", ["yellow, round seeds", "yellow, wrinkled seeds", "green, round seeds", "green, wrinkled seeds"]),
@@ -400,7 +412,8 @@ def chi_square(rng, d):
     rej = chi > crit
     right, wrong = both_ways(["Reject the hypothesis", "Do not reject the hypothesis"], [f"chi-square is greater than {crit}", f"chi-square is less than {crit}"],
                              "Reject the hypothesis" if rej else "Do not reject the hypothesis", f"chi-square is {'greater' if rej else 'less'} than {crit}",
-                             lambda v, r: "Work out chi-square from the 9:3:3:1 numbers, then reject only if it is above the critical value.")
+                             lambda v, r: (f"The 9:3:3:1 numbers give χ² = {chi:.1f}, which is {'greater' if rej else 'less'} than {crit}. " if ("greater" in r) != rej else "")
+                             + ("" if v.startswith("Reject") == rej else "Reject only when chi-square is above the critical value."))
     return _ask(rng, f"Two {org2[0].rstrip('s') if org2[0] != 'fruit flies' else 'fruit fly'} parents heterozygous for two genes were crossed. A student hypothesizes that the genes assort "
                      f"independently. With 3 degrees of freedom, the critical value at p = 0.05 is {crit}. What should the student conclude?", right, wrong,
                 f"9:3:3:1 predicts {exp[0]}, {exp[1]}, {exp[2]} and {exp[3]}. χ² = {chi:.1f}, which is {'above' if rej else 'below'} {crit}.",
@@ -466,11 +479,11 @@ def pedigrees(rng, d):
             return _ask(rng, key + f"Who are the parents of {L[who]}?", right, [(o, "Follow the line up from the person to the bar that joins two partners.") for o in others],
                         f"The line up from {L[who]} meets the line that joins {right}.", stim)
         people = [pid for row in _ROWS for pid in row]
-        desc = lambda pid: f"{'An' if hit[pid] else 'An'} {st(pid)} {'male' if sex[pid] == 'M' else 'female'}"
+        desc = lambda pid: f"An {st(pid)} {'male' if sex[pid] == 'M' else 'female'}"
         opts = [f"An {s} {x}" for s in ("affected", "unaffected") for x in ("male", "female")]
         who = rng.choice(people)
         return _ask(rng, key + f"Which describes {L[who]}?", desc(who), [(o, "Check the shape for sex and the fill for the trait.") for o in opts if o != desc(who)],
-                    f"{L[who]} is a {'filled' if hit[who] else 'open'} {'square' if sex[who] == 'M' else 'circle'}.", stim)
+                    f"{L[who]} is {'a filled' if hit[who] else 'an open'} {'square' if sex[who] == 'M' else 'circle'}.", stim)
     if d == "medium":
         cands = [pid for row in _ROWS for pid in row]
         rng.shuffle(cands)
@@ -579,8 +592,10 @@ def lac_operon(rng, d):
         rows = [["No lactose", lo], ["Lactose", hi]]
         if hi % lo:
             raise Degenerate
+        would = lambda x: f"{lo} units × {dec(x, 1)} would be {dec(lo * x, 0)} units, not {hi}."
         return _ask(rng, "E. coli were grown without glucose, with or without lactose. By what factor did lactose raise the activity of β-galactosidase?", hi // lo,
-                    [(hi - lo, "That is the difference; divide instead."), (hi, "Divide by the activity without lactose."), (hi // lo * 10, "Check the division."), (hi // (lo * 2), "Check the division.")],
+                    [(hi - lo, "That is the difference between the two. A factor comes from dividing."), (hi, f"Divide by the {lo} units without lactose."), (hi // lo // 2, would(hi // lo // 2)),
+                     (hi // lo // 10, would(hi // lo // 10)), (hi // lo // 4, would(hi // lo // 4)), (hi // lo * 2, would(hi // lo * 2))],
                     f"{hi} ÷ {lo} = {hi // lo}. Lactose, converted to allolactose, removes the repressor and lets the operon be transcribed.",
                     table("β-galactosidase activity (units)", ["Medium", "Activity"], rows))
     on = {"always on": (hi, hi), "always off": (lo, lo), "normal": (lo, hi)}
@@ -589,12 +604,16 @@ def lac_operon(rng, d):
         a, b = on[kind]
         stim = table("β-galactosidase activity (units) without and with lactose", ["Strain", "Without", "With"], [["Normal", lo, hi], ["Mutant", j(a), j(b)]])
         why = {"always on": "The repressor can no longer bind to the operator", "always off": "RNA polymerase can no longer bind to the promoter"}
-        options = list(why.values()) + ["The enzyme is made but can no longer bind lactose tightly", "Lactose can no longer be made inside the cell"]
-        options[2] = "The ribosomes of the mutant translate every mRNA faster" if kind == "always on" else "The repressor can no longer bind to the operator or to DNA"
+        options = list(why.values()) + ["The enzyme is made but can no longer bind lactose tightly", "The cell has extra copies of the gene for the repressor"]
+        options[2] = "The ribosomes of the mutant translate every mRNA faster"
         if kind == "always off":
             options = [why["always off"], why["always on"], "The gene for the repressor has been deleted from the cell", "Lactose now removes the repressor more easily than before"]
+        off = "Then lactose would make no difference, and the enzyme would be scarce with and without it."
+        on_ = "Then nothing would hold the genes back, and the enzyme would be plentiful with and without lactose."
+        does = {why["always on"]: on_, why["always off"]: off, "The gene for the repressor has been deleted from the cell": on_, "The ribosomes of the mutant translate every mRNA faster": "Without lactose there is almost no mRNA to translate, so little enzyme would be made.",
+                "The cell has extra copies of the gene for the repressor": "Then the genes would be held back at least as firmly as before without lactose.", "Lactose now removes the repressor more easily than before": "Then the enzyme would still be plentiful when lactose is present."}
         return _ask(rng, "E. coli of two strains were grown without glucose, with or without lactose. Which change best explains the mutant?", why[kind],
-                    [(o, "Ask whether the change would leave the operon always on, always off or normal.") for o in options if o != why[kind]],
+                    [(o, does[o]) for o in options if o != why[kind]],
                     ("The mutant makes the enzyme even without lactose, so nothing is blocking transcription." if kind == "always on" else
                      "The mutant makes almost no enzyme even with lactose, so the genes are not being transcribed."), stim)
     fixed = rng.random() < 0.5
@@ -605,7 +624,8 @@ def lac_operon(rng, d):
                              ["a working repressor restores control", "a working repressor does not restore control"],
                              "The repressor gene is mutated" if fixed else "The operator is mutated",
                              "a working repressor restores control" if fixed else "a working repressor does not restore control",
-                             lambda v, r: "Compare the last two rows, and ask which fault a new supply of repressor could mend.")
+                             lambda v, r: (f"With the plasmid and no lactose the mutant still makes {'little' if fixed else 'much'} enzyme: control {'has returned' if fixed else 'has not returned'}. " if ("restores" in r) != fixed else "")
+                             + ("" if (v == "The repressor gene is mutated") == fixed else "A new supply of repressor can make up for a faulty repressor gene, not for a faulty operator."))
     return _ask(rng, "A mutant strain of E. coli makes β-galactosidase all the time. A plasmid carrying a normal gene for the lac repressor was added to it. "
                      "Which conclusion do the data support?", right, wrong,
                 ("With a good repressor the mutant is normal again, so its own repressor was the fault." if fixed else

@@ -211,7 +211,7 @@ HARD = {
             "reasons, so the candidate is not the clue. For the amendments, match the barrier that was removed, and "
             "remember that turnout is a rate, not a count.",
             ["Record in office: retrospective. Promises and plans: prospective.",
-             "What helps me: rational choice. My party for every office: party-line.",
+             "What helps me: rational choice. My party for every office: straight ticket.",
              "Amendments: race, 15th. Sex, 19th. Poll tax in federal elections, 24th. Age 18, 26th.",
              "Votes cast = eligible voters × turnout. A low rate in a big group can still be many votes."]),
         screen(

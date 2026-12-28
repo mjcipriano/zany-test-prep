@@ -29,11 +29,12 @@ CONCEPT_COURSES = [
      "also uses photographs and satellite images, and the College Board's sample questions have five choices, where these "
      "have four. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("gov_gen", "apgov", "AP Gov", "AP U.S. Government & Politics", "Constitution, institutions & participation", 20261217,
-     ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"quotas": [{"tag": "data-question", "count": 18}]})],
-     "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first 37 ask you to define "
-     "concepts, recognize them in situations and recall landmark cases and documents; the last 18 use tables and "
-     "charts. The real exam also uses text excerpts and political cartoons. Free-response tasks are practiced "
-     "separately, from the home screen.\n", {}),
+     ("us_government", "U.S. Government"), "gov", [("Section I · Multiple choice", 55, 80, {"sets": [{"tag": "document-set", "count": 3, "size": 3}], "quotas": [{"tag": "data-question", "count": 18}]})],
+     "This mirrors the multiple-choice section of the exam: 55 questions in 80 minutes. The first nine come in three "
+     "sets, each on a text: an excerpt from a foundational document, or a Supreme Court case to compare with a required one. "
+     "The next 28 ask you to define concepts and apply them to situations; the last 18 use tables and charts. The real "
+     "exam also uses political cartoons, maps and infographics. Free-response tasks are practiced separately, from the "
+     "home screen.\n", {}),
     ("world_gen", "apworld", "AP World", "AP World History: Modern", "1200 to the present", 20261218,
      ("world_history", "World History"), "wh", [("Section I, Part A · Multiple choice", 55, 55, {"sets": [{"tag": "source-set", "count": 18, "size": 3}]})],
      "This mirrors the multiple-choice part of the exam: 55 questions in 55 minutes. Fifty-four of them come "
@@ -47,33 +48,37 @@ CONCEPT_COURSES = [
      "chart or a table. One question stands alone. On the real exam the sets have three or four questions. The "
      "short-answer and essay parts are practiced separately, from the home screen.\n", {}),
     ("bio_gen", "apbio", "AP Bio", "AP Biology", "Cells, genes, evolution & ecology", 20261219,
-     ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90, {"quotas": [{"tag": "data-question", "count": 27}, {"tag": "multistep", "count": 6}]})],
-     "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. The first 27 ask you to define "
-     "concepts, apply them to situations and do the course's standard calculations; the next 27 use tables, graphs, "
-     "pedigrees and cladograms; the last six take several steps. Free-response tasks are practiced separately, from the home screen.\n", {}),
+     ("biology", "Biology"), "bio", [("Section I · Multiple choice", 60, 90, {"sets": [{"tag": "by-topic", "count": 4, "size": 3}],
+                                                                       "quotas": [{"tag": "data-question", "count": 20}, {"tag": "multistep", "count": 6}]})],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 90 minutes. It opens with four sets of three "
+     "questions, each on one study or table; on the real exam a set has four or five. The next 22 ask you to define "
+     "concepts, apply them to situations and do the course's standard calculations; then 20 use tables, graphs, "
+     "pedigrees and cladograms, and the last six take several steps. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("env_gen", "apes", "AP Enviro", "AP Environmental Science", "Ecosystems, resources & pollution", 20261221,
-     ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90, {"quotas": [{"tag": "multistep", "count": 8}]})],
-     "This mirrors the multiple-choice section of the exam: 80 questions in 90 minutes. Questions ask you to define "
-     "concepts, recognize them in situations, do the course's standard calculations and read data tables and "
-     "graphs; the last eight take several steps. The real exam also uses maps and diagrams, which are not drawn here. Free-response tasks are practiced "
-     "separately, from the home screen.\n", {}),
+     ("environmental_science", "Environmental Science"), "env", [("Section I · Multiple choice", 80, 90, {"sets": [{"tag": "data-set", "count": 6, "size": 3}, {"tag": "text-set", "count": 2, "size": 3}],
+                                                               "quotas": [{"tag": "multistep", "count": 8}]})],
+     "This mirrors the multiple-choice section of the exam: 80 questions in 90 minutes. The first 24 come in eight sets of three: "
+     "six sets on a table or a graph and two on a short text. The rest stand alone. They ask you to explain ideas, recognize them in "
+     "situations, do the course's standard calculations and read tables, graphs and diagrams; the last eight take several steps. The real "
+     "exam also uses maps, and its sets differ in length. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("macro_gen", "apmacro", "AP Macro", "AP Macroeconomics", "Output, prices, money & trade", 20261222,
-     ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
+     ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70, {"sets": [{"tag": "by-topic", "count": 2, "size": 2}],
+                                                                             "quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: "
-     "production possibilities, aggregate demand and supply, the money market, the market for reserves, loanable "
-     "funds, the Phillips curve and foreign exchange. The last 18 follow a change through one market or several, "
-     "or work from a table. The College Board's sample questions have five choices, where these have four. "
+     "production possibilities, supply and demand, the business cycle, aggregate demand and supply, the money market, the market "
+     "for reserves, loanable funds, the Phillips curve, the aggregate production function and foreign exchange. The last 18 follow "
+     "a change through one market or several, or work from a table. Each question has five choices, as in the College Board's samples. "
      "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
-     ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
-     "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
-     "concepts, recognize them in situations, do the course's standard calculations and read its graphs: supply "
-     "and demand, price controls, a tax, a competitive firm's cost curves, monopoly, monopolistic competition, "
-     "a labor market with one employer, externalities and Lorenz curves. Payoff matrices and long-run cost "
-     "curves are not drawn. The last 18 follow a change to its results, or work from a table. The College Board's sample "
-     "questions have five choices, where these have four. Free-response tasks are practiced "
-     "separately, from the home screen.\n", {}),
+     ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70,
+       {"sets": [{"tag": "by-topic", "count": 2, "size": 2}], "quotas": [{"tag": "reasoning", "count": 18}]})],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes, with five choices each. "
+     "Questions ask you to define concepts, recognize them in situations, do the course's standard calculations and "
+     "read its graphs: supply and demand, price controls, taxes, subsidies and tariffs, a firm's cost curves, "
+     "monopoly, monopolistic competition, labor markets, externalities and Lorenz curves. Games between two firms "
+     "are shown as payoff tables. The last 18 follow a change to its results, or work from a table or a graph. "
+     "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("csp_gen", "apcsp", "AP CSP", "AP Computer Science Principles", "Programs, data & the Internet", 20261224,
      ("computer_science", "Computer Science"), "csp",
      [("End-of-course exam · Multiple choice", 70, 120,
@@ -82,7 +87,7 @@ CONCEPT_COURSES = [
      "of five questions follows a passage about a computing innovation, 57 single questions cover the five big "
      "ideas (programs in the exam's pseudocode and robot programs among them; the last 12 ask you to complete, "
      "test and compare programs or to reason about a design), and the final eight ask for two "
-     "correct answers. On the exam you tick two options; here the four statements are numbered and you choose "
+     "correct answers. On the exam you select two options; here the four statements are numbered and you choose "
      "the pair. The Create performance task is not included; written-response tasks "
      "like the exam's are practiced separately, from the home screen.\n", {}),
 ]
@@ -160,8 +165,8 @@ def _lang(Course):
         "This mirrors the multiple-choice section: 45 questions in 60 minutes. Two nonfiction passages of 600 to 850 "
         "words come first, one printed before 1900 and one since, with twelve reading questions each. Then come three "
         "student drafts of about 300 words, with eight, eight and five writing questions. The exam has the same "
-        "split: 23 to 25 reading questions and 20 to 22 writing questions. With twelve "
-        "passages and nine drafts, you can take three tests before a draft comes back. The three essays are practiced "
+        "split: 23 to 25 reading questions and 20 to 22 writing questions. With fourteen "
+        "passages and twelve drafts, you can take four tests before a draft comes back. The three essays are practiced "
         "separately, from the home screen.\n",
         bank_per_tier=0, stems=True, numeric=False,
         titles={**concept_gen.TITLES, **lang_gen.TITLES}, tiers=dict(lang_gen.TIERS), bank=dict(lang_gen.BANK))

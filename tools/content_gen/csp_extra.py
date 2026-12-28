@@ -82,8 +82,12 @@ def cp_bool(rng, d):
                f"x MOD 2 = 0 is {_b(even)}; {tail}.")
     stim = listing(*setup, *lines, "DISPLAY(p)", "DISPLAY(q)")
     right = f"{_b(p)} {_b(q)}"
-    note = "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
-    wrong = [(w, note) for w in ("true true", "true false", "false true", "false false") if w != right]
+
+    def note(a, b):
+        """Which of the two values this option has wrong, and what it should be."""
+        off = [f"{name} is {_b(v)}" for name, v, w in (("p", p, a), ("q", q, b)) if v != w]
+        return (f"The {'first' if a != p else 'second'} value is wrong: {off[0]}." if len(off) == 1 else f"Both values are wrong: {off[0]} and {off[1]}.")
+    wrong = [(f"{_b(a)} {_b(b)}", note(a, b)) for a in (True, False) for b in (True, False) if (a, b) != (p, q)]
     return ask(rng, stim, RUN, right, wrong, sub="boolean_logic", tags=["boolean"], why=why)
 
 
@@ -104,6 +108,7 @@ def cp_each(rng, d):
         return ask(rng, stim, RUN, s,
                    [(xs[-1], "RETURN comes after the loop, when every value has been added."),
                     (len(xs), "That is how many values the list holds, not their total."),
+                    (max(xs), "Every element is added, not only the largest."),
                     (s - xs[0], "FOR EACH starts with the first element."),
                     (s - xs[-1], "FOR EACH goes on to the last element."),
                     (s + xs[0], "sum starts at 0, so the first element is added once."),
@@ -111,8 +116,8 @@ def cp_each(rng, d):
                    sub="procedures", tags=["procedures", "lists"],
                    why=f"The loop adds every element: {' + '.join(map(str, xs))} = {s}.")
     if d == "medium":
-        xs = rng.sample(range(3, 30), rng.choice([5, 6]))
-        limit = rng.choice(xs)
+        xs = rng.sample(range(3, 30), rng.choice([5, 6, 7]))
+        limit = rng.choice(sorted(xs)[:-1])
         proc = block("PROCEDURE above(list, limit)", "count ← 0",
                      *block("FOR EACH n IN list", *block("IF(n > limit)", "count ← count + 1")), "RETURN(count)")
         stim = listing(*proc, f"DISPLAY(above({_show(xs)}, {limit}))")
@@ -121,9 +126,13 @@ def cp_each(rng, d):
                    [(c + 1, f"{limit} itself is not greater than {limit}."),
                     (len(xs) - c - 1, "The test is n > limit, not n < limit."),
                     (len(xs), "Only elements that pass the test are counted."),
-                    (sum(x for x in xs if x > limit), "The procedure counts the elements; it does not add them.")],
+                    (sum(x for x in xs if x > limit), "The procedure counts the elements; it does not add them."),
+                    (len(xs) - xs.index(limit) - 1, f"Every element is tested, not only those after {limit}."),
+                    (c - 1, "The first and the last element are tested too."),
+                    (0, "count starts at 0 and rises for every element that passes the test.")],
                    sub="procedures", tags=["procedures", "lists"],
-                   why=f"The elements greater than {limit} are {', '.join(str(x) for x in xs if x > limit) or 'none'}: {c} of them.")
+                   why=f"The elements greater than {limit} are {', '.join(str(x) for x in xs if x > limit)}: {c} of them." if c > 1
+                   else f"Only {max(xs)} is greater than {limit}, so above returns 1.")
     a, b = rng.sample(range(2, 20), 5), rng.sample(range(2, 20), 4)
 
     def pick(xs):
@@ -139,10 +148,12 @@ def cp_each(rng, d):
     return ask(rng, stim, RUN, right,
                [(max(a) + max(b), "An odd value never replaces best, however large it is."),
                 (a[0] + b[0], "best starts as the first element, but a larger even value replaces it."),
+                (a[0] + pick(b), f"In the first list {pick(a)} replaces the first element."), (pick(a) + b[0], f"In the second list {pick(b)} replaces the first element."),
                 (max([x for x in a if x % 2 == 0] or [a[0]]) + max([x for x in b if x % 2 == 0] or [b[0]]),
                  "An even value replaces best only if it is also greater than best."),
-                (pick(a), "The two calls are added together."),
-                (pick(b), "The two calls are added together."),
+                (a[0] + right, "best is replaced by the larger value; the first element is not added to it."),
+                (pick(a), "That is the first call alone; the second one is added."),
+                (pick(b), "That is the second call alone; the first one is added."),
                 (max(a) + pick(b), "An odd value never replaces best, however large it is."),
                 (pick(a) + max(b), "An odd value never replaces best, however large it is.")],
                sub="procedures", tags=["procedures", "lists"],
@@ -156,8 +167,11 @@ _DIRS = [(-1, 0), (0, 1), (1, 0), (0, -1)]          # up, right, down, left
 _ARROW = "▲▶▼◀"
 _FACING = ["up", "right", "down", "left"]
 _REL = {"forward": 0, "right": 1, "backward": 2, "left": 3}
-_LEGEND = ("The triangle is the robot and points the way it faces. Filled squares are blocked. Rows are numbered from "
-           "the top and columns from the left. ")
+
+
+def _legend(blocked):
+    return ("The triangle is the robot and points the way it faces. " + ("Filled squares are blocked. " if blocked else "")
+            + "Rows are numbered from the top and columns from the left. ")
 
 
 def _grid(rows, cols, blocked, pos, facing, goal=None):
@@ -279,13 +293,14 @@ def _random_program(rng, d):
     ])
 
 
-def _legal(rng, d, moved=2, make=None):
-    """A scene and a program that runs to its end without hitting anything."""
-    for _ in range(400):
+def _legal(rng, d, moved=2, make=None, exactly=None):
+    """A scene and a program that runs to its end without hitting anything, with at least ``moved``
+    forward moves, or ``exactly`` so many."""
+    for _ in range(1500 if exactly else 400):
         rows, cols, blocked, pos, facing = _scene(rng, d)
         prog = (make or _random_program)(rng, d)
         end, face, moves, crashed = _run(prog, rows, cols, blocked, pos, facing)
-        if not crashed and moves >= moved and end != pos:
+        if not crashed and moves >= moved and end != pos and exactly in (None, moves):
             return rows, cols, blocked, pos, facing, prog, end, face, moves
     raise Degenerate("no legal robot program")
 
@@ -312,7 +327,7 @@ def cp_robot(rng, d):
              (_where(moving[0], moving[1]), "A ROTATE turns the robot in place; only MOVE_FORWARD changes its square."),
              (_where(pos, face), "MOVE_FORWARD takes the robot one square in the direction it faces.")]
     return ask(rng, _robot_stim(*scene, prog),
-               _LEGEND + "Where is the robot, and which way does it face, after the program runs?", _where(end, face), wrong,
+               _legend(blocked) + "Where is the robot, and which way does it face, after the program runs?", _where(end, face), wrong,
                sub="robot", tags=["robot"],
                why=f"Starting in row {pos[0] + 1}, column {pos[1] + 1}, facing {_FACING[facing]}, the robot makes "
                    f"{_moves(prog, scene)} and ends in row {end[0] + 1}, column {end[1] + 1}, facing {_FACING[face]}.")
@@ -334,16 +349,20 @@ def _count_program(rng, d):
 def cp_robot_count(rng, d):
     """How many squares a robot program moves the robot. Easy: a program with
     no loops, where the turns must not be counted. Medium and hard: loops."""
-    rows, cols, blocked, pos, facing, prog, end, face, moves = _legal(rng, d, moved=3, make=_count_program if d == "easy" else None)
+    rows, cols, blocked, pos, facing, prog, end, face, moves = _legal(
+        rng, d, make=_count_program if d == "easy" else None, exactly=rng.choice([3, 4, 5, 6] if d != "medium" else [2, 3, 4, 5]))
     scene = (rows, cols, blocked, pos, facing)
     listed = "\n".join(_program(prog)).count("MOVE_FORWARD()")
     turns = _run(prog, *scene, turn_moves=True)[2]
     apart = abs(end[0] - pos[0]) + abs(end[1] - pos[1])
+    swapped = _run(_swap(prog), *scene)[2]
     wrong = [(listed, "A MOVE_FORWARD inside a loop runs once for each pass of the loop."),
              (turns, "A ROTATE turns the robot in place; it does not move it forward."),
              (moves + 1, "Count the moves, not the squares the robot stands on.")]
     if apart != moves:
         wrong.insert(2, (apart, "Count every forward move, not the distance between the first and last squares."))
+    if swapped != moves and d != "easy":
+        wrong.append((swapped, "ROTATE_LEFT turns the robot counterclockwise and ROTATE_RIGHT clockwise."))
     if d == "easy":
         lines = len(prog)
         first = next(i for i, op in enumerate(prog) if op != "F")
@@ -351,9 +370,12 @@ def cp_robot_count(rng, d):
                   (first or moves - first, "The robot goes on moving after it turns."),
                   (lines - listed, "That is the number of turns, not the number of forward moves.")]
     else:
-        wrong.append((moves + 2, "Count each pass of each loop once."))
+        first = _run(prog[:1], *scene)[2]
+        wrong += [(moves - 1, "Run every line and every pass of each loop, including the last."),
+                  (moves + 2, "Count each pass of each loop once."),
+                  *([(first, "The robot goes on moving after the first loop.")] if 0 < first < moves and prog[0] != "F" else [])]
     return ask(rng, _robot_stim(*scene, prog),
-               _LEGEND + "How many times does the robot move forward one square while the program runs?", moves, wrong,
+               _legend(blocked) + "How many times does the robot move forward one square while the program runs?", moves, wrong,
                sub="robot", tags=["robot"],
                why=f"Following the program from row {pos[0] + 1}, column {pos[1] + 1}, the robot makes {_moves(prog, scene)} "
                    f"and stops in row {end[0] + 1}, column {end[1] + 1}.")
@@ -382,55 +404,79 @@ def _describe(legs, turns):
     return ", ".join(parts)
 
 
+def _landing(end, facing, crashed, blocked):
+    where = f"row {end[0] + 1}, column {end[1] + 1}"
+    if not crashed:
+        return f"With that change the robot ends in {where}."
+    dr, dc = _DIRS[facing]
+    ahead = "a blocked square" if (end[0] + dr, end[1] + dc) in blocked else "the edge of the grid"
+    return f"With that change the robot meets {ahead} in {where}, and the program stops there."
+
+
 @retrying
 def cp_robot_fix(rng, d):
-    """Find the one change that makes a robot program reach its goal."""
+    """Find the one change that makes a robot program reach its goal: two legs and a turn, three legs
+    and two turns, and at hard three legs among blocked squares."""
     rows = cols = 5
     for _ in range(300):
-        legs, turns = _path(rng, d)
+        legs, turns = _path(rng, "easy" if d == "easy" else "hard")
         pos = (rng.randrange(rows), rng.randrange(cols))
         facing = rng.randrange(4)
         goal, _, _, crashed = _run(_path_prog(legs, turns), rows, cols, set(), pos, facing)
-        if not crashed:
+        if not crashed and goal != pos:
             break
     else:
         raise Degenerate("no path fits the grid")
-    scene = (rows, cols, set(), pos, facing)
+    blocked = set()
+    if d == "hard":                             # squares beside the path, so that some repairs run into one
+        path = {pos}
+        prog = _path_prog(legs, turns)
+        for k in range(1, 3 * sum(legs)):
+            flat = [op for part in prog for op in (["F"] * part[1] if part[0] == "REP" else [part])]
+            path.add(_run(flat[:k], rows, cols, set(), pos, facing)[0])
+        beside = sorted({(r + dr, c + dc) for r, c in path for dr, dc in _DIRS if 0 <= r + dr < rows and 0 <= c + dc < cols} - path)
+        blocked = set(rng.sample(beside, min(3, len(beside))))
+    scene = (rows, cols, blocked, pos, facing)
 
-    def reaches(l, t):
-        end, _, _, crashed = _run(_path_prog(l, t), *scene)
-        return end == goal and not crashed
+    def ends(l, t):
+        end, face, _, crashed = _run(_path_prog(l, t), *scene)
+        return end, face, crashed
 
-    # every single change to the working program: (description of the change, legs, turns)
+    reaches = lambda l, t: ends(l, t)[0::2] == (goal, False)
+
+    # every single change to a program: (what kind, its description, legs, turns)
     def changes(l, t):
         out = []
         for i, n in enumerate(l):
             for m in (n - 1, n + 1):
                 if m >= 1:
-                    out.append((f"Change the {_ORD[i]} loop to REPEAT {m} TIMES", l[:i] + [m] + l[i + 1:], t))
+                    out.append(("loop", f"Change the {_ORD[i]} loop to REPEAT {m} TIMES", l[:i] + [m] + l[i + 1:], t))
         for i, turn in enumerate(t):
             other = "R" if turn == "L" else "L"
             # with two turns, name the turn by its place: "the second ROTATE_LEFT()" misleads when only one is a left turn
             desc = (f"Replace the {_OPS[turn]} with {_OPS[other]}" if len(t) == 1
                     else f"Replace the {_ORD[i]} turn, {_OPS[turn]}, with {_OPS[other]}")
-            out.append((desc, l, t[:i] + [other] + t[i + 1:]))
+            out.append(("turn", desc, l, t[:i] + [other] + t[i + 1:]))
         return out
 
-    kind = {"easy": "loop", "medium": "turn"}.get(d) or rng.choice(["loop", "turn"])
-    broken = [c for c in changes(legs, turns) if c[0].startswith("Change" if kind == "loop" else "Replace")
-              and not reaches(c[1], c[2])]
-    if not broken:
+    # The kind of the right change and the kinds of the four options are drawn apart from each other. Until v3.21
+    # the medium tier always offered one new turn among three loop changes, and the turn was always right.
+    many = len(turns) == 2
+    kind = "turn" if rng.random() < (0.35 if many else 0.3) else "loop"
+    _, _, blegs, bturns = rng.choice([c for c in changes(legs, turns) if c[0] == kind and not reaches(c[2], c[3])] or [(0, 0, 0, 0)])
+    if not blegs:
         raise Degenerate("no bug breaks the path")
-    _, blegs, bturns = rng.choice(broken)
     fixes = changes(blegs, bturns)
-    right = [desc for desc, l, t in fixes if l == legs and t == turns]
-    wrong = [(desc, "Trace the program with that change: the robot does not end on the shaded square.")
-             for desc, l, t in fixes if not reaches(l, t)]
-    if len(right) != 1 or sum(reaches(l, t) for _, l, t in fixes) != 1 or len(wrong) < 3:
+    right = [desc for _, desc, l, t in fixes if reaches(l, t)]
+    if len(right) != 1:
         raise Degenerate("fix is not unique")
-    rng.shuffle(wrong)
-    return text(rng, _LEGEND + "The shaded square is the goal. The program is meant to leave the robot on the shaded square, but "
-                     "it does not. Which single change makes it work?", right[0], wrong[:3], sub="robot", est=100,
+    wrong = {k: [(desc, _landing(*ends(l, t), blocked)) for k2, desc, l, t in fixes if k2 == k and not reaches(l, t)] for k in ("loop", "turn")}
+    turn_options = (2 if many else 1) - (kind == "turn")
+    if len(wrong["turn"]) < turn_options or len(wrong["loop"]) < 3 - turn_options:
+        raise Degenerate("too few wrong changes")
+    kept = rng.sample(wrong["turn"], turn_options) + rng.sample(wrong["loop"], 3 - turn_options)
+    return text(rng, _legend(blocked) + "The shaded square is the goal. The program is meant to leave the robot on the shaded square, but "
+                     "it does not. Which single change makes it work?", right[0], kept, sub="robot", est=100,
                 tags=TAGS + ["robot", "debugging"], stim=_robot_stim(*scene, _path_prog(blegs, bturns), goal),
                 why=f"The shaded square is in row {goal[0] + 1}, column {goal[1] + 1}. To reach it the robot must go "
                     f"{_describe(legs, turns)}.")
@@ -441,6 +487,14 @@ def cp_robot_fix(rng, d):
 SELECT_TWO = "select-two"
 _ROMAN = ["I", "II", "III", "IV"]
 _PAIRS = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+
+
+def _off(pair, truth, right):
+    """The note on a wrong pair: which of its lines are wrong, and which right one it leaves out."""
+    bad = [_ROMAN[i] for i in pair if not truth[i]]
+    if len(bad) == 2:
+        return f"Neither {bad[0]} nor {bad[1]} is correct."
+    return f"{bad[0]} is not correct. {_ROMAN[next(i for i in right if i not in pair)]} is."
 
 
 def two_of(skill, prefix, overlap=""):
@@ -468,7 +522,7 @@ def two_of(skill, prefix, overlap=""):
                 shown = rng.choice(row[2:4])
             elif term in near:
                 shown = rng.choice(near[term])
-                notes.append(f"{_ROMAN[i]}: that situation is close, but {term} means {row[1]}.")
+                notes.append(f"{_ROMAN[i]}: that situation does not show {term}, which means {row[1]}.")
             else:
                 others = [r for r in rows if r[0] != term and frozenset((r[0], term)) not in apart and r[4] != row[4]]
                 other = rng.choice(others or [r for r in rows if r[0] != term and frozenset((r[0], term)) not in apart])
@@ -484,7 +538,7 @@ def two_of(skill, prefix, overlap=""):
         wrong = [p for p in _PAIRS if p != right]
         rng.shuffle(wrong)
         return text(rng, ask_for, name(right),
-                    [(name(p), "At least one of those two pairings is wrong.") for p in wrong[:3]],
+                    [(name(p), _off(p, truth, right)) for p in wrong[:3]],
                     sub="two_answers", est=100, tags=["computer_science", SELECT_TWO],
                     stim=passage("\n".join(lines), "Pairings"),
                     why=f"{name(right)} are correct. " + " ".join(notes))
@@ -691,7 +745,7 @@ to reports from accounts that had never been seen moving on the streets they rep
 """, [
     ("Which data does the app rely on to estimate travel times?",
      "Speeds and positions sent from the phones of its users",
-     ["Timetables published by the city's transport office", "Cameras that the app's makers fixed above each street",
+     ["Schedules published by the city's transportation department", "Cameras that the app's makers fixed above each street",
       "Reports that residents type in about their own streets"],
      "It collects the speed and position of every phone that has the app open."),
     ("The traffic through the hillside neighborhood is best described as",
@@ -717,9 +771,50 @@ to reports from accounts that had never been seen moving on the streets they rep
 ])
 
 
+# Why each wrong option is wrong, in the order in which the options stand above.
+READ_NOTES = {
+    "Dock Watch": [
+        ["Nothing in the passage is about prices.", "Trips are recorded, but the passage does not speak of bikes that are kept too long.", "The predictions are about stations, not about bicycle lanes."],
+        ["Names are stored in a separate database, and ages and addresses are not mentioned.", "That could be useful data, but the passage lists only trips.", "The system works from the trip records. There are no photographs."],
+        ["The passage does not say what a trip costs.", "Nothing says that stations were closed; bikes are moved between them.", "Stolen bikes are not mentioned."],
+        ["Nothing links the drivers with passwords.", "That is a question of accuracy, not of privacy.", "That is a question of speed, not of privacy."],
+        ["Splitting the data does not speed up a prediction.", "A truck does not carry the records.", "Riders are not said to see their records."]],
+    "Shelf Sense": [
+        ["No librarian chooses titles; the system uses loans.", "New books have few loans, so they are hardly ever suggested.", "The system never looks at what is in a book."],
+        ["Addresses play no part in the suggestions.", "The passage mentions loans, not reviews.", "Prices play no part in the suggestions."],
+        ["New authors almost never appear. That is the drawback.", "Loans of older books rose; nothing says that the total fell.", "The passage does not say how many copies were bought."],
+        ["Passwords are not mentioned.", "The suggested books had sat on the library's shelves, so it owns them.", "Speed is not mentioned."],
+        ["Switching off changes whose loans are used, not what the site costs.", "It is about consent, not about whether a suggestion is good.", "The number of loans is not limited by the feature."]],
+    "Field Eye": [
+        ["Nothing is weighed; the program compares photographs.", "The program was given labeled photographs, not rules written by farmers.", "The program marks patches before anyone reports disease."],
+        ["The passage says nothing about giving up inspections.", "Prices are not mentioned.", "The maps help to treat disease; they do not keep it from reaching a field."],
+        ["The passage does not mention the time of day.", "Farmers do not enter data; the drone takes the photographs.", "The trouble is what the photographs show, wheat of one region, not how many are healthy."],
+        ["More flights give more images of the same plants, and the program would misjudge those too.", "Who sees the maps has no effect on the mistakes.", "A sharper or faster picture of a yellowish leaf is still a yellowish leaf."],
+        ["Storage is not a concern about sharing.", "Nothing suggests that the program depends on one member.", "Members spray less than before, and sharing maps does not change that."]],
+    "High Water": [
+        ["Where data is stored has nothing to do with who supplies it.", "Donations are not mentioned.", "It was built by a volunteer group, and who writes the code is not the point."],
+        ["The rule limits what turns red, not who can look.", "Waiting for three reports does not make a map load faster.", "The city's sensors are not on most of these streets."],
+        ["The site reports on water. It does not hold it back.", "The sensors still cover the main roads. The map added the others.", "Reports come in during a storm, not before it."],
+        ["That could be true, but the passage does not say so.", "The city used the map to send crews, so it did trust it.", "The passage does not say that three reports are seldom reached."],
+        ["Without accounts there are no passwords to steal.", "Residents do report from smartphones.", "The map shows any street that is reported."]],
+    "Ward Signal": [
+        ["The program alerts the nurses; it does not take their place.", "Movement is recorded, but as one of the signs that a patient is getting worse.", "The patients are already in the hospital."],
+        ["The earlier patients did not wear the sensor for this. Their records were used.", "Keeping records may be required, but that is not why known outcomes matter.", "The program scores readings. It does not suggest a treatment."],
+        ["The passage does not speak of training. Too many alerts were the trouble.", "The nurses received too many alerts, not too few.", "On average, declines were noticed about two hours sooner."],
+        ["No such rule is mentioned. The fault lies in the readings that go in.", "The number of nurses is not mentioned.", "Every patient is scored equally often, so that cannot explain a difference."],
+        ["A program, not a nurse, looks through the readings, and this has nothing to do with the maker's servers.", "The passage does not say that the hospital has lost access to the scores.", "The sensor records every minute, asleep or awake."]],
+    "Shortcut": [
+        ["The app uses its users' phones, not schedules.", "No cameras are mentioned.", "Reports are typed in as well, but travel times are estimated from the phones."],
+        ["The app worked as designed. The street names were right.", "The traffic came first. The residents' false reports were an answer to it.", "The makers did not foresee it, so it was not planned."],
+        ["It is the other way around: drivers save time, and residents bear the traffic.", "The passage does not speak of money.", "The school asked for a guard because of the traffic, and drivers still have the shortcut."],
+        ["The estimates were good: trips became four minutes shorter.", "They used the same reports as anyone else.", "The makers did find a way to give less weight to such reports."],
+        ["The makers acted by themselves. The city is not asked.", "Residents can still use the app. Only some reports count for less.", "Reports are still accepted; they are weighed differently."]],
+}
+
+
 def _read_question(name, stim, prompt, right, wrong, why, set_id):
     def fn(rng, d):
-        return text(rng, prompt, right, [(w, "The passage does not support that.") for w in wrong], sub="reading_set",
+        return text(rng, prompt, right, wrong, sub="reading_set",
                     why=why, est=90, tags=["computer_science", "reading", "passage-set:" + set_id], stim=stim,
                     qtype="passage_reading")
     fn.__name__ = name
@@ -730,8 +825,10 @@ def _read_question(name, stim, prompt, right, wrong, why, set_id):
 def reading_families():
     out = {"easy": [], "medium": [], "hard": []}
     for n, (tier, stim, questions) in enumerate(READ, 1):
-        for k, (prompt, right, wrong, why) in enumerate(questions, 1):
-            out[tier].append(_read_question(f"cs_read{n}_q{k}", stim, prompt, right, wrong, why, f"csp-{n}"))
+        notes = READ_NOTES[stim["title"].split(" · ")[0]]
+        assert [len(x) for x in notes] == [3] * 5, stim["title"]
+        for k, ((prompt, right, wrong, why), because) in enumerate(zip(questions, notes), 1):
+            out[tier].append(_read_question(f"cs_read{n}_q{k}", stim, prompt, right, list(zip(wrong, because)), why, f"csp-{n}"))
     return out
 
 
@@ -754,10 +851,10 @@ CARDS = {
         "To read a program, be the computer: keep a note of every variable and change it one line at a time. Most "
         "mistakes come from doing two lines at once.",
         ["a ← a + b uses the old values on the right, then stores the result in a.",
-         "An IF runs one branch only. With ELSE, exactly one of the two runs.",
+         "An IF block runs only when its condition is true. With an ELSE, exactly one of the two blocks runs.",
          "REPEAT n TIMES runs its body n times; REPEAT UNTIL checks its condition before each pass.",
          "NOT reverses true and false. AND needs both sides true; OR needs at least one."],
-        "x ← 7, y ← 7, p ← (x > y), q ← NOT p. Seven is not greater than seven, so p is false and q is true. The "
+        "x ← 7, y ← 7, p ← (x > y), q ← NOT p, DISPLAY(p), DISPLAY(q). Seven is not greater than seven, so p is false and q is true. The "
         "program displays false, then true."),
     "csp_procedures": card(
         TITLES["csp_procedures"],

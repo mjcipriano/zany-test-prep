@@ -453,7 +453,7 @@ class Builder:
         if self.plan.science_sets:
             self.build_science_sets()
         if self.plan.exam_id.startswith("ap"):
-            self._authored_sets(topics.build_sets(self.plan.exam_id), next(iter(self.plan.domain_slug)), "topic set")
+            self._authored_sets(topics.build_sets(self.plan.exam_id, self.plan.default_option_count), next(iter(self.plan.domain_slug)), "topic set")
 
     def build_data_bank(self):
         """Questions on data and figures for the concept-table AP courses (ap_data.py). One

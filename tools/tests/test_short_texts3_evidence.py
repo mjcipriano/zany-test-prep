@@ -29,10 +29,10 @@ READINGS = {
         (True, "v('Steep','Rye') == 6 == max(col('Rye'))"),
     ],
     "Following the Sun": [
-        (True, "v(8,'Turning') == 4 and v(8,'Fixed') == 2"),
-        (False, "v(8,'Turning') == 6 == v(8,'Fixed')"),
-        (True, "v(8,'Turning') == 4 and v(12,'Turning') - v(8,'Turning') == 2"),
-        (False, "v(8,'Turning') == 5 and v(8,'Fixed') == 2"),
+        (True, "v(8,'Turning') == 400 and v(8,'Fixed') == 200"),
+        (False, "v(8,'Turning') == 600 == v(8,'Fixed')"),
+        (True, "v(8,'Turning') == 400 and v(12,'Turning') - v(8,'Turning') == 200"),
+        (False, "v(8,'Turning') == 500 and v(8,'Fixed') == 200"),
     ],
     "The Book Cart": [
         (True, "[v('First',c) for c in cols] == [12, 21] and [v('Fifth',c) for c in cols] == [22, 23]"),

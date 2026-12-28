@@ -77,6 +77,10 @@ it was read, and for each the pieces that test it (shell patterns of unit ids):
      "topics": [{"code": "7.9", "title": "Phylogeny", "units": ["family:ap_data_bio.bd_clado*", "set:apbio-outgroup-*"]},
                 {"code": "4.1", "title": "…", "not_tested": "free response only", "units": []}]}
 
-List a piece only where its questions really are about the topic. Where only some questions of a set are,
-number them in the order `sheet` prints them: `"set:essay-bakery#3,10"`. New questions for a topic go in
+Where the official list is one of skills and a set of questions tests several of them, `"questions": {"set:lang-birds": "1.A 7.A 3.A …"}`
+gives the code of each question of the set in the order of its source, and only those with the code are counted (see `aplang.json`).
+Where a question can count for more than one topic, name it in the topic instead, in the order `sheet` prints them:
+`"set:essay-bakery#3,10"` is the third and the tenth question (see `act-english-reading.json`).
+
+List a piece only where its questions really are about the topic. New questions for a topic go in
 `tools/content_gen/topics_<name>.py`; that package's `topics.py` explains the format.
