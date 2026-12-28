@@ -685,6 +685,8 @@ def geography(i):
     if "Which process does the table show" in p:
         (_, a, _), (_, b, _) = (map(num, r[1:]) for r in i.rows)
         return "Industrialization" if b > a else "Deindustrialization"
+    from tools.tests.test_topics_aphug import rules             # the question types written by topic
+    return rules(i)
 
 
 def height(points, x):

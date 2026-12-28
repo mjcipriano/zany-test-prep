@@ -639,7 +639,7 @@ def big_cities(rng, d):
         g = {"core": rng.uniform(1.03, 1.15), "semiperiphery": rng.uniform(1.4, 1.7), "periphery": rng.uniform(2.1, 3.1)}[k]
         a.append(round(x, 1))
         b.append(round(x * g, 1))
-    if any(abs(v - 10) < 0.5 or abs(v - 20) < 0.8 for v in a + b):
+    if len(set(a)) < 5 or len(set(b)) < 5 or any(abs(v - 10) < 0.5 or abs(v - 20) < 0.8 for v in a + b):
         raise Degenerate
     stim = table("Five large cities: population (millions) and the part of the world economy to which the country belongs", ["City", "2000", "2025", "Country"], [[n, x, y, {"core": "Core", "semiperiphery": "Semi", "periphery": "Periphery"}[k]] for n, x, y, k in zip(CITIES, a, b, kinds)])
     if d == "easy":
@@ -670,7 +670,7 @@ def big_cities(rng, d):
              ("The same city was the largest of the five in both years", top0 == top, first), ("All five cities grew by about the same percentage over the twenty-five years", False, f"The increases run from {min(map(rate, FIVE))}% to {max(map(rate, FIVE))}%.")]
     good = rng.choice([f for f in facts if f[1]])
     bad = [f for f in facts if not f[1] and f[2] != good[2]]
-    if len(bad) < 4 or max(b) == sorted(b)[-2]:
+    if len(bad) < 4:
         raise Degenerate
     return hug(rng, "A megacity has more than 10 million people. Which statement does the table support?", good[0], [(f[0], f[2]) for f in rng.sample(bad, 4)],
                good[2] + " In the real world, too, more and more of the megacities are in countries of the periphery and semiperiphery.", stim)
