@@ -1,4 +1,4 @@
-"""A third wrong definition and three near-miss situations for each concept.
+"""A third wrong definition and three near-miss situations for each concept (a fourth of each for five choices).
 
 With these, a question answered by a definition shows three wrong definitions
 written for that term, and a question answered by a situation shows three
@@ -6,7 +6,10 @@ situations written to look like the term and miss it. No wrong option is then
 the right answer to another question.
 
 One line per term:  term :: third wrong definition :: near miss | near miss | near miss
-(a course with five answer choices needs a fourth near miss)
+
+A course with five answer choices needs a fourth of each, with "|" between the two definitions:
+term :: third wrong definition | fourth wrong definition :: near miss | near miss | near miss | near miss
+Until a term has a fourth, concept_gen takes the fifth choice from another term.
 
 A near miss is a short scene that a student who half-knows the term would
 pick: it shares the setting or the surface of the idea and lacks the feature
@@ -33,13 +36,15 @@ def read(key: str, block: str) -> None:
             continue
         parts = [p.strip() for p in line.split("::")]
         assert len(parts) == 3, line
-        term, third, scenes = parts
+        term, more, scenes = parts
+        more = [d.strip().rstrip(".") for d in more.split("|")]
         scenes = tuple(s.strip() for s in scenes.split("|"))
         assert term in table and term not in near, f"{key}: unknown or repeated term: {term}"
         assert len(table[term]) == 2, f"{key}: {term} already has a third wrong definition"
-        assert third and len(scenes) in (3, 4) and all(scenes) and len(set(scenes)) == len(scenes), line
+        assert len(more) in (1, 2) and all(more) and len(set(more)) == len(more), line
+        assert len(scenes) in (3, 4) and all(scenes) and len(set(scenes)) == len(scenes), line
         assert all(s[-1] in ".?!”" for s in scenes), f"{key}: a scene needs its full stop: {line}"
-        table[term] = list(table[term]) + [third.rstrip(".")]
+        table[term] = list(table[term]) + more
         near[term] = scenes
 
 
