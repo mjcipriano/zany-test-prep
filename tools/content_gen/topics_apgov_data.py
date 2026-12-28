@@ -232,7 +232,7 @@ def cohorts(rng, d):
                  (f"{rows[0][2]}%", "This is the group born in the 1940s. It started from a different level."),
                  (f"{2 * rows[2][1] - rows[2][0]}%", "This repeats the change from 25 to 40. The older groups changed by a different amount after 40."),
                  (f"{rows[2][1] + b}%", "The older groups moved in the other direction after 40.")],
-                f"Both older groups fell by {b} points between 40 and 55. {rows[2][1]} − {b} = {ans}.", stim, rank=False)
+                f"Both older groups fell by {b} points between 40 and 55. {rows[2][1]} − {b} = {ans}, so {ans}%.", stim, rank=False)
 
 
 # ---------------------------------------------------------------- 4.6 claims based on polls
