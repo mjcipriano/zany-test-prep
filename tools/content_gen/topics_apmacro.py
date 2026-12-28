@@ -657,7 +657,7 @@ def tm_growth(rng, d):
     k = rng.randrange(2)
     dollars = lambda v: f"${round(v):,}"
     if d == "easy":
-        stim = table(f"{names[k]}: real GDP and population", ["", "Year 1", "Year 11"], [["Real GDP ($ billions)", f"{gdp1[k]:,}", f"{gdp2[k]:,}"], ["Population (millions)", pop1[k], pop2[k]]])
+        stim = table(f"{names[k]}: real GDP and population", ["", "Year 1", "Year 11"], [["GDP ($ billions)", f"{gdp1[k]:,}", f"{gdp2[k]:,}"], ["People (millions)", pop1[k], pop2[k]]])
         a, b = per1[k] * 1000, gdp2[k] / pop2[k] * 1000
         if a == b:
             raise Degenerate
@@ -668,7 +668,7 @@ def tm_growth(rng, d):
                      f"${gdp2[k]:,} billion ÷ {pop2[k]} million people = {dollars(b)} a person.", stim)
     if d == "medium":
         g = perg[k]
-        stim = table(f"{names[k]}: real GDP and population", ["", "Year 1", "Year 11"], [["Real GDP ($ billions)", f"{gdp1[k]:,}", f"{gdp2[k]:,}"], ["Population (millions)", pop1[k], pop2[k]]])
+        stim = table(f"{names[k]}: real GDP and population", ["", "Year 1", "Year 11"], [["GDP ($ billions)", f"{gdp1[k]:,}", f"{gdp2[k]:,}"], ["People (millions)", pop1[k], pop2[k]]])
         if popg[k] == 0 or g == 0:
             raise Degenerate
         a, b = per1[k] * 1000, gdp2[k] / pop2[k] * 1000
