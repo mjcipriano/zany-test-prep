@@ -132,8 +132,10 @@ Every wrong answer in `wrong_world.py` has a note that says what is true instead
 that nobody would choose, and the right answer had been the second longest of the four in two questions out of three. Its place by length is now spread evenly (test:
 `test_the_length_rank_of_the_right_answer_is_spread`).
 
-How the notes were checked: the descriptions, causes and effects they lean on are the confirmed rows of `fact-world.md`. A script then looked for the year and the names of each note
-together on the saved Wikipedia pages (see `vn3` below). Notes without a year or a name, and those the script did not match, rest on the writer's knowledge. The log says so row by row.
+How the notes were checked: the descriptions, causes, effects and years they lean on are the confirmed rows of `fact-world.md`. A script then looked for the years in the notes on 389 saved Wikipedia
+pages. 389 notes give a year; for all but 39 of those years a page has the year within 200 characters of the names in the note. The 39 were read again and kept: well-known dates such as Sputnik (1957) and the Bessemer
+process (1850s). A match by script is not a reading of the page, and the other notes, which give no year, were not looked up. The log therefore gives the facts of all 148 developments as "memory", although the right answers
+themselves are "source".
 
 ## Older open points, now checked
 
