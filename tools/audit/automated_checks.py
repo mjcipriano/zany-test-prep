@@ -299,8 +299,14 @@ def check_arithmetic(q: dict):
     return PASS if judged else SKIP
 
 
+_NO_SOLUTION = re.compile(r"zero|none|0|no (?:real )?solutions?", re.I)
+
+
 def check_solutions(q: dict):
     solved = work(q).solved
+    key = next((str(c.get("text")) for c in q.get("choices") or [] if c.get("id") == q.get("correct_choice")), "")
+    if _NO_SOLUTION.fullmatch(key.strip()) and re.search(r"how many", str(q.get("prompt")), re.I):
+        return SKIP                          # the values that the explanation gives are the ones that fail
     for c, ok in solved:
         if not ok:
             return f"{c.lhs} = {c.rhs} solves none of the equations" if claims.is_value(c) else \
@@ -519,7 +525,7 @@ def check_several(q: dict):
 def check_resolve(q: dict):
     if "several-answers" in (q.get("tags") or []):
         return check_several(q)
-    exp = solvers.expectation(q)
+    exp = solvers.expectation({**q, "prompt": re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", str(q.get("prompt") or ""))})   # 1,600 is one number
     if exp is None:
         return SKIP
     if exp.kind == "number" and exp.places is None:

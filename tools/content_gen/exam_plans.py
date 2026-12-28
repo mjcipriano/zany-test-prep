@@ -447,7 +447,7 @@ PSAT_PLAN = replace(
         # suite_math.py: the unit circle, ratios from similar triangles and roots as exponents are the SAT's
         "tr_unit_circle": "emh", "tr_similar": "emh", "ex_which_form": "h",
     },
-    left_out=re.compile(r"randomly assign|random assignment|radian|four times as large|quartile|\bmode\b|x⁴|\^\(1/|"
+    left_out=re.compile(r"randomly assign|random assignment|radian|second random sample|quartile|\bmode\b|x⁴|\^\(1/|"
                         r"(sin|cos)\([^)]*\)° = (sin|cos)", re.IGNORECASE),
 )
 
