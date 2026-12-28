@@ -393,7 +393,7 @@ PASSAGES3 = [
             "stood highest over that town. A traveler heading west from one city to the "
             "next could find the clocks a few minutes behind at each stop, and nobody "
             "minded, because few people traveled fast enough to notice. The railroads "
-            "changed this. In 1853 two trains met head-on on one track in New England because their conductors' watches disagreed. In 1883, the major rail "
+            "changed this. In 1853 two trains met head-on on a single track in New England because their conductors' watches disagreed. In 1883, the major rail "
             "companies divided the country into four broad zones and declared that every "
             "clock within a zone would read the same. The federal government did not "
             "endorse the scheme for another thirty-five years, and many small towns and cities objected, reluctant to give up 'sun time'. But commerce followed the "
@@ -609,12 +609,12 @@ PASSAGES3 = [
             "A coral reef looks like rock, but it is a city of animals, each polyp hosting "
             "algae that feed it through photosynthesis and lend it color. When water grows "
             "too warm, the polyps expel their algae and turn ghostly white, a process "
-            "called bleaching. Bleached coral is not dead, but it is starving. The biologist Ines Carvalho recorded how many of the coral colonies on one large reef bleached during each of three heat events. In the first, water temperatures exceeded the local summer "
+            "called bleaching. Bleached coral is not dead, but it is starving. The biologist Ines Carvalho recorded how many of the coral colonies on one large reef bleached during three heat events. In the first, water temperatures exceeded the local summer "
             "maximum by one degree Celsius for four weeks, and about 30 percent of the colonies bleached. In the second, the same excess lasted eight "
             "weeks, and bleaching rose to roughly 60 percent. In the third, a two-degree "
             "excess for four weeks produced bleaching comparable to the second event. The "
             "pattern suggests that what harms coral is not temperature alone but "
-            "accumulated heat—how far above normal, multiplied by how long. After the second of the events, the reef needed more than a decade to recover fully."),
+            "accumulated heat—how far above normal, multiplied by how long. After the second event, the reef needed more than a decade to recover fully."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Bleached coral is dead and cannot recover even if water temperatures return to normal quickly.",

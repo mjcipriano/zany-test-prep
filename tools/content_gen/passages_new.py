@@ -459,7 +459,7 @@ PASSAGES4 = [
             "specimens wrote the scientific papers. Her name was often left out. She could not have joined "
             "the Geological Society of London in any case, since no woman could be a full member until 1919. “The world "
             "has used me so unkindly,” she wrote in a letter, “I fear it has made me suspicious of everyone.” "
-            "In 1846, learning that she had cancer, the Society raised money for her from its members."),
+            "In 1846, hearing that she had cancer, its members raised money to help."),
         "main_idea": q(MAIN,
             "Anning made major fossil finds out of need and got little credit for them.",
             "Need, discoveries, and the missing credit are the passage's three threads.",
@@ -696,7 +696,7 @@ PASSAGES4 += [
         "id": "maier", "title": "Storage Locker",
         "text": (
             "In 2007 a young man named John Maloof, looking for old pictures of his Chicago neighborhood, bought at an auction a box of negatives from a storage locker whose rent had gone unpaid. "
-            "He did not find what he wanted. What he found, once he began scanning the film, were street photographs: old people in the city's Polish neighborhood, women dressed too grandly for the afternoon, the photographer's own shadow on the ground. They were good, and there were tens of thousands "
+            "He did not find what he wanted. What he found, once he began scanning the film, were street photographs: old people in a Polish neighborhood, women dressed too grandly for the afternoon, the photographer's own shadow. They were good, and there were tens of thousands "
             "of them. The photographer was Vivian Maier, who had worked for forty years as a nanny for families "
             "in the Chicago suburbs and had shown her pictures to almost no one. Much of her film she never "
             "even developed. Maloof searched for her name online and found nothing until April 2009, when an "
