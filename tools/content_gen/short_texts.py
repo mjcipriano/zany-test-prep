@@ -440,7 +440,7 @@ EVIDENCE = [
       ("Output per employee was measured in the same way in both years.", "Consistent measurement makes the rise more believable, not less.")],
      "If output rose just as much without the shorter week, the shorter week is not the reason."),
     ("medium", "A Red Warning",
-     "A certain frog sits in the open on the forest floor and makes little effort to hide. The biologist Ines "
+     "A certain frog sits in the open on the forest floor and makes little effort to hide. The biologist Luiza "
      "Carvalho proposes that its bright red skin warns predators that the frog is poisonous.",
      SUPPORT.format(whose="Carvalho's proposal"),
      "Birds that have once tried to eat the frog later avoid red clay models but attack brown ones.",
