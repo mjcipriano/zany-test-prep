@@ -7,6 +7,7 @@ worked out again from the printed question in tools/tests/test_topics_physics.py
 """
 from __future__ import annotations
 
+import functools
 import math
 from fractions import Fraction as Fr
 
@@ -264,6 +265,20 @@ def which_graph(rng, d):
 
 
 # ------------------------------------------------------------------ Unit 2
+def patient(fn):
+    """For a family that keeps few of its draws: more tries than ap_core.retrying allows."""
+    @functools.wraps(fn)
+    def family(rng, d):
+        for _ in range(600):
+            try:
+                return fn(rng, d)
+            except Degenerate:
+                pass
+        return fn(rng, d)
+    return family
+
+
+@patient
 def balance_point(rng, d):
     """2.1: the center of mass of three or four small objects, on a line and in a plane."""
     ms = [rng.randrange(1, 7) for _ in range(3)]
@@ -659,7 +674,7 @@ def far_from_the_planet(rng, d):
     co = lambda x: "" if x == 1 else n_(x) if Fr(x).denominator == 1 else f"{Fr(x).numerator}"
     say = lambda x, p="d": f"−{co(x)}Gm²/{'(' + str(Fr(x).denominator) + 'd)' if Fr(x).denominator > 1 else p}"
     name = lambda x: "m" if x == 1 else f"{x}m"
-    where = f"lie on a line in that order, each a distance d from the next" if line else "lie at the corners of an equilateral triangle with sides of length d"
+    where = f"lie on a line{'' if a == b == c else ' in that order'}, each a distance d from the next" if line else "lie at the corners of an equilateral triangle with sides of length d"
     wrong = [(say(tot).lstrip("−"), "With zero at an infinite distance, the potential energy of masses that attract each other is negative."), (say(a * b + b * c), "Count every pair, the first and the third mass as well."), (say(a * b + b * c + a * c), "The two outer masses are 2d apart, so their pair counts half as much.") if line else (say(a * b + b * c + Fr(a * c, 2)), "All three pairs are a distance d apart."),
              (say(a * b * c if a * b * c != tot else a + b + c), "Multiply the masses two at a time, one term for each pair, and add the terms."), (say(tot, "d²"), "The potential energy of a pair goes as 1/d. The force goes as 1/d².")]
     wrong = [w for w in wrong if w[0] != say(tot)]
