@@ -11,12 +11,9 @@ Text families bring four distractors so they work with the ACT's five choices.
 """
 from __future__ import annotations
 
-import math
-
-from .ap_core import F, coef, m, nz, num, pick, poly, retrying, sg, table_of, text
-from .math_act import _n, _need, _nums, _nz, _texts
+from .ap_core import F, coef, m, nz, num, pick, poly, sg, table_of, text
 from .rw_gen import by_length
-from .util import bracket, count, factor, joined, plugged, shifted, term
+from .util import count, factor, plugged, shifted
 
 
 # --------------------------------------------------------------------------- #
@@ -400,6 +397,12 @@ def si_compare(rng, d):
 # --------------------------------------------------------------------------- #
 # matrices_vectors
 # --------------------------------------------------------------------------- #
+import math  # noqa: E402
+
+from .ap_core import retrying  # noqa: E402
+from .math_act import _n, _need, _nums, _nz, _texts  # noqa: E402
+from .util import bracket, joined, term  # noqa: E402
+
 _ROWS = "(Rows are separated by semicolons.)"
 
 
