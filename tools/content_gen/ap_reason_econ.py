@@ -6,6 +6,8 @@ from .ap_core import Degenerate, table
 from .econ_graphs import worked
 from .ap_data import course
 from .ap_reason import ask
+from .econ_graphs import spread
+from . import util
 
 UP, DOWN, SAME = 1, -1, 0
 
@@ -209,7 +211,8 @@ def labor_schedule(rng, d):
     stim = table("Workers and output per day", ["Workers", "Output"], list(enumerate(out)))
     if d == "easy":
         n = rng.randint(2, 6)
-        return ask(rng, f"What is the marginal product of worker {n}?", gains[n - 1], [(out[n], "That is the output of all the workers together."), (gains[n - 2], "That is the worker before."), (round(out[n] / n), "That is about the average product."), (out[n - 1], "That is the output without this worker."), (gains[n % 6], "That is another worker.")],
+        return ask(rng, f"What is the marginal product of worker {n}?", gains[n - 1], [(out[n], f"That is the total output of {n} workers."), (gains[n - 2], f"That is what worker {n - 1} adds."), (out[n - 1], f"That is the output of the first {n - 1}, without worker {n}.")] +
+                   [(gains[k - 1], f"That is what worker {k} adds.") for k in rng.sample([k for k in range(1, 7) if k not in (n, n - 1)], 4)],
                    f"Output goes from {out[n - 1]} to {out[n]}: a gain of {gains[n - 1]}.", stim)
     if d == "medium":
         return _begin(rng)
@@ -218,8 +221,18 @@ def labor_schedule(rng, d):
     wage = rng.randint(gains[k] * price + 1, gains[k - 1] * price - 1) if gains[k - 1] * price - gains[k] * price > 2 else None
     if wage is None or price * out[k] - wage * k <= 0:      # early workers may cost more than they bring in
         raise Degenerate
-    return ask(rng, f"The firm sells each unit for ${price} and pays each worker ${wage} a day, and both markets are competitive. How many workers should it hire to earn the most profit?", k, [(k - 1, f"The next worker would add ${gains[k - 1] * price} and cost ${wage}."), (k + 1, f"The last of these would add only ${gains[k] * price} and cost ${wage}."), (6, "More output is not always more profit."), (2, "Marginal product is greatest there, but profit is not.")],
+    return ask(rng, f"The firm sells each unit for ${price} and pays each worker ${wage} a day, and both markets are competitive. How many workers should it hire to earn the most profit?", k, _others(rng, k, lambda j: f"With {k} workers it takes in more than it pays them. With none it earns nothing." if j == 0 else f"Worker {j + 1} would add ${gains[j] * price} and cost ${wage}: hire more." if j < k else f"Worker {j} adds only ${gains[j - 1] * price} and costs ${wage}: hire fewer."),
                f"Worker {k} adds {gains[k - 1]} × ${price} = ${gains[k - 1] * price}, more than the wage of ${wage}. Worker {k + 1} would add only ${gains[k] * price}.", stim, rank=False)
+
+
+def _others(rng, k, note):
+    """Wrong answers for "how many", from 0 to 6: the rows beside the right one first, and the right one
+    now near the top of the list and now near the bottom."""
+    n = util.OPTION_COUNT - 1
+    r = rng.choice([r for r in range(n + 1) if r <= k and n - r <= 6 - k])
+    below, above = list(range(k - 1)), list(range(k + 2, 7))
+    pick = ([k - 1] + rng.sample(below, r - 1) if r else []) + ([k + 1] + rng.sample(above, n - r - 1) if n > r else [])
+    return [(j, note(j)) for j in pick]
 
 
 def _begin(rng):
@@ -233,7 +246,8 @@ def _begin(rng):
         out.append(out[-1] + g)
     n = peak + 1
     options = [k for k in range(1, 7) if k != n]
-    return ask(rng, "With which worker do diminishing marginal returns begin?", f"Worker {n}", [(f"Worker {k}", "Find each worker's marginal product, and look for the first one that is smaller than the one before.") for k in rng.sample(options, 3)],
+    return ask(rng, "With which worker do diminishing marginal returns begin?", f"Worker {n}", [(f"Worker {k}", "There is no earlier worker to compare worker 1 with." if k == 1 else f"Worker {k} adds {gains[k - 1]}, more than the {gains[k - 2]} of worker {k - 1}: returns are still rising." if k < n else
+                                 f"Worker {k} does add less than the one before, but the fall begins earlier, with worker {n}.") for k in rng.sample(options, 4)],
                f"The marginal products are {', '.join(map(str, gains))}. Worker {n} is the first to add less than the one before.", table("Workers and output per day", ["Workers", "Output"], list(enumerate(out))), rank=False)
 
 
@@ -249,7 +263,8 @@ def cost_schedule(rng, d):
     stim = table("Output and total cost per hour", ["Output", "Total cost ($)"], list(enumerate(tc)))
     n = rng.randint(2, 6)
     if d == "easy":
-        return ask(rng, f"What is the marginal cost of unit {n}?", f"${mc[n - 1]}", [(f"${tc[n]}", "That is the cost of all the units together."), (f"${mc[n - 2]}", "That is the unit before."), (f"${tc[n] - fixed}", "That is the variable cost of all the units."), (f"${mc[n % 6]}", "That is another unit.")],
+        return ask(rng, f"What is the marginal cost of unit {n}?", f"${mc[n - 1]}", [(f"${tc[n]}", f"That is the total cost of {n} units."), (f"${mc[n - 2]}", f"That is the marginal cost of unit {n - 1}."), (f"${tc[n] - fixed}", f"That is the variable cost of {n} units in all.")] +
+                   [(f"${v}", f"That is the marginal cost of unit {k}.") for k, v in rng.sample([(k + 1, v) for k, v in enumerate(mc) if k + 1 not in (n, n - 1) and v not in (mc[n - 1], mc[n - 2])], 3)],
                    f"Total cost goes from ${tc[n - 1]} to ${tc[n]}.", stim)
     if d == "medium":
         q = rng.choice([k for k in range(2, 7) if tc[k] % k == 0 and (tc[k] - fixed) % k == 0 or k in (2, 4, 5)])
@@ -263,7 +278,7 @@ def cost_schedule(rng, d):
     if p is None or p * k < tc[k] - fixed:
         raise Degenerate
     prof = p * k - tc[k]
-    return ask(rng, f"A firm in a perfectly competitive market can sell all it makes at ${p} a unit. How many units an hour should it make?", k, [(k - 1, f"One more unit would bring in ${p} and cost only ${mc[k - 1]}."), (k + 1, f"The last of these would cost ${mc[k]} and bring in only ${p}."), (6, "More revenue is not always more profit."), (0, "The price covers average variable cost, so the firm should produce."), (2, "Marginal cost is lowest there, but profit is not greatest.")],
+    return ask(rng, f"A firm in a perfectly competitive market can sell all it makes at ${p} a unit. How many units an hour should it make?", k, _others(rng, k, lambda j: f"The price covers average variable cost, so by producing it does better than losing its fixed cost, ${fixed}." if j == 0 else f"Unit {j + 1} would bring in ${p} and cost only ${mc[j]}: make more." if j < k else f"Unit {j} costs ${mc[j - 1]} and brings in only ${p}: make fewer."),
                f"Unit {k} costs ${mc[k - 1]} and unit {k + 1} would cost ${mc[k]}, against a price of ${p}. The {'profit' if prof >= 0 else 'loss'} is ${abs(prof)}, and no other output does better than {k}.", stim, rank=False)
 
 
@@ -277,9 +292,18 @@ def demand_schedule(rng, d):
     stim = table("Demand for a monopolist's product", ["Quantity", "Price ($)"], [[i + 1, p] for i, p in enumerate(P)])
     n = rng.randint(2, 5)
     if d == "easy":
-        return ask(rng, f"What is the monopolist's total revenue if it sells {n} units at one price?", f"${TR[n - 1]}", [(f"${sum(P[:n])}", "Every unit sells at the same price."), (f"${P[n - 1]}", "That is the price of one unit."), (f"${MR[n - 1]}", "That is the revenue added by the last unit."), (f"${TR[n]}", "That is one unit more."), (f"${TR[n - 2]}", "That is one unit fewer.")], f"{n} × ${P[n - 1]} = ${TR[n - 1]}.", stim)
+        return ask(rng, f"What is the monopolist's total revenue if it sells {n} units at one price?", f"${TR[n - 1]}", [(f"${sum(P[:n])}", "Every unit sells at the same price."), (f"${P[n - 1]}", "That is the price of one unit."), (f"${MR[n - 1]}".replace("$-", "−$"), f"That is what unit {n} adds to revenue."), (f"${TR[n]}", f"That is the revenue from {n + 1} units."), (f"${TR[n - 2]}", f"That is the revenue from {n - 1} unit{'s' if n > 2 else ''}.")], f"{n} × ${P[n - 1]} = ${TR[n - 1]}.", stim)
     if d == "medium":
-        return ask(rng, f"The monopolist charges every buyer the same price. What is the marginal revenue of unit {n}?", f"${MR[n - 1]}".replace("$-", "−$"), [(f"${P[n - 1]}", "To sell one more unit it must lower the price of the others too."), (f"${TR[n - 1]}", "That is total revenue."), (f"${MR[n]}".replace("$-", "−$"), f"That is unit {n + 1}."), (f"${P[n - 1] - 1 if MR[n - 1] != P[n - 1] - 1 else P[n - 1] + 1}", "Work out total revenue at both quantities.")],
+        show = lambda v: f"−${-v}" if v < 0 else f"${v}"
+        r = MR[n - 1]
+        cands = [(P[n - 1], "To sell one more unit it must lower the price of the others too."), (MR[n], f"That is the marginal revenue of unit {n + 1}."),
+                 (MR[n - 2], f"That is the marginal revenue of unit {n - 1}."), (TR[n - 1], "That is the total revenue."),
+                 (r - step, f"The price falls by ${step} a unit and marginal revenue by twice as much. Take the change in total revenue."),
+                 (r - 3 * step, f"Marginal revenue falls by ${2 * step} from one unit to the next. Take the change in total revenue."),
+                 (r - 5 * step, f"Marginal revenue falls by ${2 * step} from one unit to the next. Take the change in total revenue."),
+                 (TR[n - 2], f"That is the total revenue from {n - 1} unit{'s' if n > 2 else ''}.")]
+        picks = spread(rng, r, show(r), [(v, show(v), note) for v, note in cands])
+        return ask(rng, f"The monopolist charges every buyer the same price. What is the marginal revenue of unit {n}?", show(r), picks,
                    f"Total revenue goes from ${TR[n - 2]} to ${TR[n - 1]}.", stim, rank=False)
     k = rng.randint(2, 4)
     if MR[k - 1] - MR[k] < 3 or MR[k - 1] < 3:
