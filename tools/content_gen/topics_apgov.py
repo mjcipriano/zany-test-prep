@@ -1561,10 +1561,10 @@ SCREENS = {
          ["The State of the Union can put a problem on the national agenda.", "Members of Congress listen most to voters in their own districts.", "Social media is quick and direct. It also leaves less time to check."]),
     ],
     JU: [
-        ("Answers to the Court", "The other branches cannot simply cancel a ruling, but they have ways to limit it.",
-         ["The Court read a statute: Congress can rewrite the statute.", "The Court read the Constitution: it takes an amendment or a new ruling.", "New justices, confirmed by the Senate, can change the Court's direction.", "Congress can limit which appeals the Court hears. It cannot cut judges' pay.", "Presidents and states may delay carrying a ruling out."]),
         ("Why judges serve for life", "Life tenure lets judges rule against the majority. That is the reason for it and the main complaint against it.",
          ["Hamilton: courts have judgment, but not force or money.", "Supporters: independence protects unpopular people.", "Critics: great power should answer to the voters."]),
+        ("Answers to the Court", "The other branches cannot simply cancel a ruling, but they have ways to limit it.",
+         ["The Court read a statute: Congress can rewrite the statute.", "The Court read the Constitution: it takes an amendment or a new ruling.", "New justices, confirmed by the Senate, can change the Court's direction.", "Congress can limit which appeals the Court hears. It cannot cut judges' pay.", "Presidents and states may delay carrying a ruling out."]),
     ],
     LI: [
         ("When speech can be limited", "Ask whether a rule is aimed at the message. If it is, it will probably fall. Neutral rules about noise and timing usually stand.",
