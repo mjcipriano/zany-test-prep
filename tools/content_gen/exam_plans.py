@@ -243,6 +243,10 @@ SAT_PLAN = ExamPlan(
     typed_slots={"math": (2, 7)},
     accept_body=typed_key_fits,
     suite=True,
+    # On no list of the suite (Appendix B): quartiles, the mode, counting, diagonals of polygons and
+    # absolute value inequalities. The ACT keeps them.
+    out_of_scope={"st_quartiles": "emh", "pb_counting": "eh", "ap_diagonals": "emh", "ab_inequality": "emh"},
+    left_out=re.compile(r"quartile|\bmode\b", re.IGNORECASE),
     # Circles, right triangles and trigonometry have a practice bank of 60 a tier from
     # their own stream (SkillSpec.own_bank): half of the test's Geometry and Trigonometry
     # questions come from them.
@@ -433,15 +437,17 @@ PSAT_PLAN = replace(
     bank_per_kind={"math": 40, "reading_writing": 70},
     refile={"statistical_inference": "statistics"},
     out_of_scope={
-        "tr_radians": "emh", "tr_complementary": "emh", "ap_diagonals": "emh", "pb_counting": "e",
+        "tr_radians": "emh", "tr_complementary": "emh", "ap_diagonals": "emh", "pb_counting": "eh", "ab_inequality": "emh",
         "st_quartiles": "emh", "ne_expressions": "emh", "ne_quartic": "mh", "poly_divide": "emh", "poly_evaluate": "h",
         "ex_rewrite_radical": "h", "ex_evaluate": "h", "ex_gridin": "h", "ty_power_rule": "h",   # rational exponents
         # one step, or the medium question again: not a hard question on this test
         "le_two_step": "h", "sys_substitution": "h", "fn_evaluate": "h", "fn_gridin": "h", "poly_expand": "h",
         "av_gridin": "h", "rt_area_perimeter": "h", "pr_direct": "h", "wp_expression": "h", "ap_pairs": "h",
         "pb_gridin": "h",
+        # suite_math.py: the unit circle, ratios from similar triangles and roots as exponents are the SAT's
+        "tr_unit_circle": "emh", "tr_similar": "emh", "ex_which_form": "h",
     },
-    left_out=re.compile(r"randomly assign|random assignment|radian|four times as large|quartile|x⁴|\^\(1/|"
+    left_out=re.compile(r"randomly assign|random assignment|radian|four times as large|quartile|\bmode\b|x⁴|\^\(1/|"
                         r"(sin|cos)\([^)]*\)° = (sin|cos)", re.IGNORECASE),
 )
 
@@ -482,8 +488,11 @@ PSAT89_PLAN = replace(
         "ap_transversal": "emh", "ap_polygon": "emh", "ap_diagonals": "emh", "ap_pairs": "h",
         "rt_special": "emh", "rt_similar": "emh", "rt_diagonal": "m",
         "ty_fit_context": "emh",                    # typed_gen.py: a prediction from a line of best fit
+        # suite_math.py
+        "le_solution_count": "emh", "sg_region": "mh", "li_table": "emh", "sg_parabola": "h", "sg_height": "mh", "q_which_form": "emh",
+        "sg_curve": "emh", "sg_exponential": "h", "ex_which_form": "emh", "sg_scatter_fit": "h", "an_congruent": "emh",
     },
-    left_out=re.compile(r"margin of error|randomly assign|random assignment|radian|random sample|quartile|standard deviation|"
+    left_out=re.compile(r"margin of error|randomly assign|random assignment|radian|random sample|quartile|\bmode\b|standard deviation|"
                         r"(?<!± )√|"
                         r"no solution|infinitely many|real solution|discriminant|similar|parallel lines|translated|"
                         r"\b(sin|cos|tan)\b|\bpredict", re.IGNORECASE),
