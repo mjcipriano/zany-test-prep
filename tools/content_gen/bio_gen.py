@@ -23,7 +23,7 @@ OVERLAPS = {
     "bio_energetics": ("light reactions ~ photolysis, electron transport chain; Calvin cycle ~ carbon fixation; "
                        "electron transport chain ~ chemiosmosis, final electron acceptor; glycolysis ~ fermentation"),
     "bio_signaling": ("ligand ~ reception, endocrine signaling, paracrine signaling; signal transduction ~ phosphorylation cascade, second messenger; "
-                      "endocrine signaling ~ reception, negative feedback, positive feedback; paracrine signaling ~ quorum sensing"),
+                      "endocrine signaling ~ reception, negative feedback, positive feedback; paracrine signaling ~ quorum sensing; quorum sensing ~ signal transduction"),
     "bio_cell_cycle": "interphase ~ S phase; cell cycle checkpoint ~ cyclin, metaphase, tumor suppressor gene",
     "bio_heredity": "crossing over ~ linked genes",
     "bio_expression": "semiconservative replication ~ DNA polymerase; translation ~ codon; point mutation ~ silent mutation",
