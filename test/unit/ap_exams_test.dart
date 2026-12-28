@@ -348,7 +348,7 @@ void main() {
       'questions and keep every unit near its share', () {
     // How many of each kind, in the order they are shown.
     const counts = {
-      'apbio': [27, 6],
+      'apbio': [20, 6],
       'apchem': [20, 8],
       'appsych': [24],
       'apgov': [18],
