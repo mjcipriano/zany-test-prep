@@ -99,8 +99,6 @@ SCREENS = {
                       ["Majority opinion: signed by five or more. It is precedent.", "Concurring opinion: same result, different reason.", "Dissenting opinion: the losing side.", "Five votes but no opinion with five signatures: a plurality, and no majority reasoning to follow."]),
     "gov_ideology": ("Margin of error", "A margin of ±3 means that each candidate's true support is probably within 3 points of the result.",
                      ["Take the margin from the leader and add it to the other. If the ranges overlap, the race is too close to call.", "Larger random samples have smaller margins: about 100 ÷ √n points.", "No margin of error corrects for loaded questions or a sample that chose itself."]),
-    "hug_thinking": ("Three densities", "Which density to use depends on the question.",
-                     ["Arithmetic: people ÷ all land.", "Physiological: people ÷ farmland. It shows pressure on food supply.", "Agricultural: farmers ÷ farmland. A low value often means machines do the work."]),
     "hug_population": ("Working with population data", "Rates of birth and death are given per 1,000 people. Subtract and divide by 10 to get a percent.",
                        ["Rate of natural increase = (births − deaths) ÷ 10. It leaves out migration.", "Doubling time is about 70 ÷ the percent rate.", "Dependency ratio = people under 15 or over 64 for every 100 aged 15 to 64."]),
     "hug_agriculture": ("Rent and distance", "Each line shows the most rent a use of land can pay at each distance from the market. The highest line wins the land.",

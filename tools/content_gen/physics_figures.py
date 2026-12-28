@@ -22,7 +22,7 @@ import math
 import re
 from fractions import Fraction
 
-from . import figures as F
+from . import figures as F, util
 from .ap_core import Degenerate, by_rank, numeric_values, retrying, text
 
 G = 10
@@ -99,7 +99,7 @@ def ask(rng, fig, prompt, right, wrong, *, sub, why, tags=(), est=90, spare=()):
     if len(opts) < 3:
         raise Degenerate(prompt)
     if numeric_values([right] + [o for o, _ in opts]) is None:
-        chosen = rng.sample(opts, 3)                       # not one number in one unit: no rank to spread
+        chosen = rng.sample(opts, min(len(opts), util.OPTION_COUNT - 1))     # not one number in one unit: no rank to spread
     else:
         chosen = by_rank(rng, right, opts)
         taken = {right} | {o for o, _ in chosen}

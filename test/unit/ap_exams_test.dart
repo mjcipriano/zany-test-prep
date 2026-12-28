@@ -381,7 +381,7 @@ void main() {
       'apchem': [20, 8],
       'appsych': [15],
       'apgov': [18],
-      'aphug': [18],
+      'aphug': [12],
       'apphysics1': [14, 6],
       'apmicro': [18],
       'apmacro': [18],
