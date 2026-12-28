@@ -66,7 +66,8 @@ CONCEPT_COURSES = [
      "a change through one market or several, or work from a table. Each question has five choices, as in the College Board's samples. "
      "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
-     ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
+     ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70,
+       {"sets": [{"tag": "by-topic", "count": 2, "size": 2}], "quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes, with five choices each. "
      "Questions ask you to define concepts, recognize them in situations, do the course's standard calculations and "
      "read its graphs: supply and demand, price controls, taxes, subsidies and tariffs, a firm's cost curves, "
