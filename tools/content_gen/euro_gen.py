@@ -88,16 +88,17 @@ def _topic(skill, unit, title, intro, block):
     assert len(rows) >= 8, skill
     TOPICS[skill] = (unit, title, rows)
     TITLES[skill] = title
-    note = lambda e: f"{_cap(e[0])}{f' ({e[1]})' if e[1] else ''}: {e[2]}"
+    brief = lambda e: f"{_cap(e[0])}{_when(e)}: {e[2]}"
     first = rows[0]
-    CARDS[skill] = card(title, intro, [note(e) for e in rows[:4]],
+    CARDS[skill] = card(title, intro, [brief(e) for e in rows[:4]],
                         f"Cause and effect: {first[3].rstrip('.')} → {first[0]} → {first[4].rstrip('.')}.",
                         ("More developments to know", "Place each in time and connect it to what came before and after.",
-                         [note(e) for e in rows[4:8]]))
+                         [brief(e) for e in rows[4:8]]))
 
 
 def _when(e):
-    return f" ({e[1]})" if e[1] else ""
+    """The year in brackets, unless the name already gives it ("the revolutions of 1848")."""
+    return f" ({e[1]})" if e[1] and str(e[1]) not in e[0] else ""
 
 
 def _names(rng, skill, entry, near):

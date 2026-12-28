@@ -2342,3 +2342,159 @@ UNIT_9 = [
 ]
 
 SETS = {"apeuro": UNITS_1_TO_3 + UNITS_4_TO_6 + UNITS_7_AND_8 + UNIT_9}
+
+# Lesson screens for topics that the lessons left out. An easy or medium lesson has room for three, a hard one for one,
+# so the first screen of a skill is the one that every student sees.
+SCREENS = {
+    "eu_renaissance": [
+        ("Four questions for any source",
+         "On the exam nearly every multiple-choice question comes with a source. Read its credit line first. Who made it, when, for whom "
+         "and why? A biased source is still useful: it shows what someone wanted others to believe.",
+         ["Point of view: what did the author's job, faith or side make likely?",
+          "Purpose: what did the author want readers to do?",
+          "Audience: a private letter and a printed speech do not say the same things.",
+          "Situation: what had just happened? The date in the credit line is a clue."]),
+        ("Silver, sheep and serfs",
+         "In the 1500s Europe's population grew and prices rose, grain fastest of all. People with goods to sell gained. People who lived on "
+         "wages or fixed rents lost. The same grain market freed peasants in the west and tied them down in the east.",
+         ["Causes of the price rise: more people to feed, and silver from America.",
+          "England: landlords fenced in fields for sheep, and some villagers lost their land.",
+          "East of the Elbe: lords who exported grain bound peasants to the soil.",
+          "Trade moved from the Mediterranean to the Atlantic. Sugar was grown by enslaved Africans."]),
+    ],
+    "eu_reformation": [
+        ("Art takes sides",
+         "After 1517 a church's walls showed what its people believed. Calvinists took pictures out of their churches. Catholic leaders "
+         "wanted more of them, clear enough to teach and strong enough to move. Two styles followed the calm of the Renaissance.",
+         ["Mannerism (later 1500s): long, twisted bodies and unreal space. El Greco.",
+          "Baroque (1600s): drama, light and great size. Rubens and Bernini.",
+          "Who paid? Popes, kings and cities, to show their power.",
+          "The Council of Trent (1563): religious art should teach the faith."]),
+        ("Radicals and rebels",
+         "Reform did not stop with Luther and Calvin. Anabaptists baptized adults, refused oaths and would not fight, so Catholics and "
+         "Protestants both distrusted them. In the Netherlands religion, taxes and old rights together set off a revolt against Spain.",
+         ["Anabaptists wanted a church of believers, apart from the state.",
+          "The Dutch Revolt began in the 1560s. Spain accepted Dutch independence in 1648.",
+          "Out of it came a republic that usually left other faiths in peace.",
+          "France: civil wars from 1562 to 1598, ended by the Edict of Nantes."]),
+    ],
+    "eu_absolutism": [
+        ("Making and trading before factories",
+         "Long before factories, merchants took wool to village homes and paid families to spin and weave it. This putting-out system "
+         "avoided the rules of town guilds. Meanwhile states tried to steer trade so that more gold came in than went out.",
+         ["Putting-out, or cottage industry: work at home, paid by the piece.",
+          "Mercantilism: sell more than you buy, protect home goods, control colonies.",
+          "England's Navigation Acts (from 1651) shut Dutch ships out of its colonial trade.",
+          "Adam Smith (1776) answered that such rules harm the people who buy."]),
+        ("After 1648: interest before faith",
+         "Religion mattered less in choosing allies after the Peace of Westphalia. When the Ottomans besieged Vienna in 1683, the "
+         "Catholic king of France sent no help to the Catholic emperor. States joined together to stop any one of them from growing too strong.",
+         ["1683: a Polish-led army saves Vienna. Austria then takes Hungary.",
+          "Louis XIV's wars: coalitions form against him.",
+          "Bigger armies need higher taxes and more officials.",
+          "Poland's nobles could block both. Its neighbors divided it."]),
+    ],
+    "eu_enlightenment": [
+        ("New goods, new rooms, new readers",
+         "In the 1700s more people could buy tea, sugar, china and cotton. They met in coffeehouses, clubs and salons, and they read "
+         "newspapers there. Ideas that had belonged to scholars became the talk of the town.",
+         ["The Spectator (1711): three thousand copies a day, each read by many.",
+          "Plague faded and food supply improved. Population grew.",
+          "Cities grew by drawing people from the country, not by births.",
+          "Neoclassical art, such as David's Horatii, praised duty to the state."]),
+        ("Reason turned on the law",
+         "Enlightenment writers asked of each old custom: does it work, and whom does it serve? Beccaria asked it of torture and found "
+         "that it freed the strong and condemned the weak. Several rulers changed their laws and kept their power.",
+         ["Beccaria, On Crimes and Punishments (1764): against torture.",
+          "Prussia and Austria gave up judicial torture in the 1700s.",
+          "Many such books came out without the author's name.",
+          "Reform from above: the ruler changes the law, and no one elects the ruler."]),
+    ],
+    "eu_revolution": [
+        ("The race for world trade",
+         "In the 1600s the Dutch led Europe's trade with Asia. In the 1700s Britain and France fought for first place, in India, in America and "
+         "at sea. Britain won, and a trading company became the ruler of Bengal.",
+         ["Dutch East India Company: spices, taken and held by force.",
+          "English company: Indian cotton cloth, then the taxes of Bengal (1765).",
+          "Seven Years' War (1756–1763): France loses Canada and most of its power in India.",
+          "The cost: new taxes in America, deeper debt in France."]),
+        ("The heart answers back",
+         "Not everyone thought that reason was enough. Methodist preachers moved crowds to tears. Poets and painters turned to feeling, "
+         "nature and the past. We call their movement Romanticism.",
+         ["John Wesley preached in the open air from 1739, to miners among others.",
+          "Wordsworth: poetry is \"the spontaneous overflow of powerful feelings.\"",
+          "Friedrich: one small figure before a vast nature.",
+          "Interest in each people's own songs and past fed nationalism."]),
+    ],
+    "eu_industry": [
+        ("Name the ideology",
+         "New classes needed new ideas. To place a source, ask what it wants done with power. Should the state protect tradition, protect "
+         "property, serve the workers or disappear?",
+         ["Conservatives: trust tradition, king and church. Change slowly.",
+          "Liberals: rights, constitutions and free trade. The state should do little.",
+          "Marxists: workers should take over the state and the factories.",
+          "Anarchists, such as Bakunin: no state at all, not even a workers' one."]),
+        ("The age of steel and shopping",
+         "From about 1870 steel, chemicals and electricity changed what Europe made. Railways and factories filled department stores with "
+         "cheap goods. Late in the century many liberals came to think that the state must do more.",
+         ["Department stores: fixed prices, low profit, quick sales.",
+          "Shopping became a leisure activity for the middle class.",
+          "Germany caught up with Britain and led in chemicals.",
+          "Britain insured workers against sickness and unemployment in 1911."]),
+    ],
+    "eu_nationalism": [
+        ("What the artists were doing",
+         "Art changed with its time. To place a picture or a page, ask what the artist cares about most: a feeling, the facts of ordinary life, or "
+         "the way that the eye sees.",
+         ["Romanticism (to about 1850): emotion, nature, the past. Friedrich.",
+          "Realism (from about 1848): workers, peasants, social problems. Millet, Dickens.",
+          "Impressionism (1870s): light and the passing moment. Monet.",
+          "After 1900: Cubism and abstract art. Art need not copy the world."]),
+        ("Certainty, then doubt",
+         "In the middle of the century many educated people expected science to explain everything. By 1900 that confidence was weaker. Biology, "
+         "psychology and physics had all brought unsettling news.",
+         ["Positivism (Comte): only facts tested by science count as knowledge.",
+          "Darwin (1859): species change by natural selection.",
+          "Social Darwinism misused him to defend war and empire.",
+          "Nietzsche and Freud: people are not ruled by reason alone."]),
+    ],
+    "eu_wwi": [
+        ("What the war broke",
+         "In 1914 many Europeans still believed in progress. Machine guns, gas and four years in the trenches damaged that belief. The war also "
+         "changed what women did, and the new physics made the world seem less certain.",
+         ["Brooke (1914) praised a soldier's death. Owen (1917) called such praise a lie.",
+          "Women made shells and ran services. In Britain many got the vote in 1918.",
+          "Heisenberg (1927): some things in nature cannot be known exactly.",
+          "1915: Ottoman leaders deported and killed about a million Armenians."]),
+        ("When trade stopped",
+         "After 1929 American loans were called home, and countries raised tariffs to protect their own producers. Trade fell by more than half in "
+         "three years. Governments argued over whether to save or to spend.",
+         ["Germany was hit hardest in Europe. Its recovery had rested on loans.",
+          "Keynes: when others stop spending, the state should borrow and spend.",
+          "Many governments cut wages and relief first.",
+          "Voters without work turned to extreme parties."]),
+    ],
+    "eu_coldwar": [
+        ("Life in the West after 1945",
+         "Western states promised security from cradle to grave, and fast growth paid for it. After the oil crisis of 1973 growth slowed, and "
+         "people began to argue about the cost. By then the workers invited from abroad had settled and raised families.",
+         ["Welfare state: health care, pensions, help for the unemployed.",
+          "The 1980s: Thatcher sold state firms. France changed course in 1983.",
+          "Guest workers came from southern Europe, Turkey and North Africa.",
+          "Later quarrels: religion in schools, and parties against immigration."]),
+        ("Empires end, and old quarrels return",
+         "Europe lost its colonies within about thirty years, sometimes by agreement and often after a war. Inside Europe, too, peoples "
+         "fought over which state they should belong to.",
+         ["Indonesia (1949), Indochina (1954), Algeria (1962): independence after war.",
+          "Suez (1956): Britain and France must obey Washington.",
+          "Northern Ireland: more than 3,500 dead before the agreement of 1998.",
+          "Bosnia (1992–1995): \"ethnic cleansing,\" and genocide at Srebrenica."]),
+        ("New voices, new arguments",
+         "The generation born after the war questioned authority of every kind. Women asked for equal rights at work and at home. Science gave people "
+         "new choices, and not everyone agreed that they were right.",
+         ["1968: students and strikers shake France.",
+          "The pill (1960s) and the first test-tube baby (1978).",
+          "The Second Vatican Council (1962–1965) opens the Catholic Church to change.",
+          "Greens: against nuclear power, for the environment. In parliament from 1983."]),
+    ],
+}

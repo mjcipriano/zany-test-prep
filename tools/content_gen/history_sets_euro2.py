@@ -1436,7 +1436,7 @@ SETS = [
                "It was closer to the reverse. Many became doctors and engineers, and no elections were free.")],
              "Communist governments counted on women's labor and paid for child care. Women there spoke of a double burden, a "
              "job followed by a second shift at home."),
-            ("eu_nationalism", "source_analysis",
+            ("eu_coldwar", "source_analysis",
              "Which earlier book had already argued that women's dependence was made by society and not by nature?",
              "Simone de Beauvoir's The Second Sex, published in Paris in 1949",
              [("Jean-Jacques Rousseau's Émile, published in 1762",
