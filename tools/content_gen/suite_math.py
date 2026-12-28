@@ -442,10 +442,17 @@ def sg_region(rng, d):
     if d == "easy":
         fig = _plane([_straight("", m, b)], regions=[fg.area(_half_plane(m, b, above), label="")])
         cells = [(x, y) for x in range(-8, 9, 1) for y in range(-8, 9, 1) if abs(y - m * x - b) >= 3]
-        good = rng.choice([c for c in cells if ok(*c)] or [None])
-        bad = rng.sample([c for c in cells if not ok(*c)], 3)
-        if good is None:
-            return sg_region(rng, d)
+        # one wrong point close to the right one and two far apart, so that no point stands out without the graph
+        good = rng.choice([c for c in cells if ok(*c)])
+        out = [c for c in cells if not ok(*c)]
+        near = [c for c in out if math.dist(c, good) <= 7]
+        if not near:
+            raise _Again
+        first = rng.choice(near)
+        pairs = [(p, q) for p, q in itertools.combinations(rng.sample(out, min(len(out), 30)), 2) if min(math.dist(p, q), math.dist(p, first), math.dist(q, first)) >= 6]
+        if not pairs:
+            raise _Again
+        bad = [first, *rng.choice(pairs)]
         side = "above" if above else "below"
         return _mc(rng, "The shaded region of the graph, with its boundary line, shows all solutions (x, y) to a linear inequality. Which point is a solution?", f"({_m(good[0])}, {_m(good[1])})",
                    [(f"({_m(x)}, {_m(y)})", f"This point lies {'below' if above else 'above'} the line, outside the shaded region.") for x, y in bad], "graph_regions",
@@ -476,7 +483,7 @@ def sg_region(rng, d):
     s1, s2 = (">" if up else "<" for up in (up1, up2))
     r1, r2 = _line(m, b), _line(m2, b2)
     say = lambda k: " and ".join(f"{'above' if up else 'below'} y = {r}" for up, r in zip(k, (r1, r2)))
-    return _mc(rng, f"The graph shows the lines y = {r1} and y = {r2} and the points P, Q, R and S, one in each of the four regions between the lines. Which point is a solution to the system y {s1} {r1} and y {s2} {r2}?", names[up1, up2],
+    return _mc(rng, f"The graph shows the lines y = {r1} and y = {r2} and the points P, Q, R, and S, one in each of the four regions between the lines. Which point is a solution to the system y {s1} {r1} and y {s2} {r2}?", names[up1, up2],
                [(names[k], f"This point lies {say(k)}.") for k in sorted(at) if k != (up1, up2)], "graph_regions",
                f"A solution must lie {say((up1, up2))}. Only {names[up1, up2]} does.", ["inequality", "graph", "system"], fig, 105)
 
@@ -809,7 +816,7 @@ def ex_which_form(rng, d):
         return _mc(rng, f"The function f is defined by f(x) = {a}·{b}^x. Which equivalent form displays the value of f({k}) as a constant or coefficient?", right,
                    [(f"f(x) = {a}·{b}^x", f"This shows f(0) = {a}."), (f"f(x) = {a * b ** (k + 1)}·{b}^(x − {k + 1})", f"This shows f({k + 1}) = {a * b ** (k + 1)}."), (f"f(x) = {a * b}·{b}^x · {b}^(−1)" if k == 2 else f"f(x) = {a}·{b * b}^(x/2)", "This has the same values, but f(" + str(k) + ") is not one of its numbers.")], "growth_decay",
                    f"In f(x) = {a * b ** k}·{b}^(x − {k}) the exponent is 0 at x = {k}, so the coefficient, {a * b ** k}, is f({k}).", ["exponential", "forms"], est=90)
-    pct, n, per, big = rng.choice([(3, 12, "month", "year"), (2, 12, "month", "year"), (4, 7, "day", "week"), (5, 24, "hour", "day"), (6, 4, "week", "4-week period"), (2, 7, "day", "week"), (3, 4, "quarter", "year")])
+    pct, n, per, big = rng.choice([(3, 12, "month", "year"), (2, 12, "month", "year"), (4, 7, "day", "week"), (5, 24, "hour", "day"), (2, 7, "day", "week"), (3, 4, "quarter", "year")])
     grow = _dec(F(100 + pct, 100))
     if d == "medium":
         whole = (1 + pct / 100) ** n
@@ -822,7 +829,7 @@ def ex_which_form(rng, d):
     big_pct = rng.choice([20, 30, 40, 50, 60, 80])
     base = _dec(F(100 + big_pct, 100))
     return _mc(rng, f"A quantity grows by {big_pct}% each {big}. After t {big}s it is f(t) = {a}({base})^t. There are {n} {per}s in a {big}. Which form displays the {up} growth factor as the base?", f"f(t) = {a}({base}^(1/{n}))^({n}t)",
-               [(f"f(t) = {a}({base}^{n})^(t/{n})", f"The base here is the factor for {n} {big}s."), (f"f(t) = {a}({base}/{n})^({n}t)", f"This is not equal to f(t): the factor for a {per} is a root of {base}, not a part of it."), (f"f(t) = {a}(1 + {_dec(F(big_pct, 100))}/{n})^({n}t)", f"This is not equal to f(t): growth of {big_pct}/{n} percent each {per} adds up to more than {big_pct}% in a {big}.")], "growth_decay",
+               [(f"f(t) = {a}({base}^{n})^(t/{n})", f"The base here is the factor for {n} {big}s."), (f"f(t) = {a}({base}/{n})^({n}t)", f"This is not equal to f(t): the factor for one {per} is a root of {base}, not a part of it."), (f"f(t) = {a}(1 + {_dec(F(big_pct, 100))}/{n})^({n}t)", f"This is not equal to f(t): growth of {big_pct}/{n} percent each {per} adds up to more than {big_pct}% in a {big}.")], "growth_decay",
                f"In t {big}s there are {n}t {per}s, so the exponent must be {n}t. The base must then be {base}^(1/{n}), because ({base}^(1/{n}))^({n}t) = {base}^t.", ["exponential", "forms", "percent"], est=115)
 
 
@@ -949,7 +956,7 @@ def _box_question(rng, what, unit, A, fig):
     size = A[4] - A[0]
     if rng.random() < 0.5:
         return _mc(rng, f"{lead} What is the median, in {unit}?", A[2], [(F(A[0] + A[4], 2), "That is halfway between the two ends. The line inside the box marks the median."), (A[1], "That is the left side of the box."), (A[3], "That is the right side of the box."), (size, "That is the range.")], "median",
-                   f"The line inside the box marks the median, {A[2]}.", ["statistics", "box-plot", "median"], fig, 60)
+                   f"The line inside the box marks the median, {A[2]}.", ["statistics", "box-plot", "median"], fig, 60, fmt=_short)
     return _mc(rng, f"{lead} What is the range, in {unit}?", size, [(A[3] - A[1], "That is the width of the box. The range goes from one end of the whole plot to the other."), (A[4], "That is the greatest value. Subtract the least one."), (A[2], "That is the median."), (A[4] - A[2], "That is the distance from the median to the greatest value.")], "spread",
                f"The plot runs from {A[0]} to {A[4]}, so the range is {A[4]} − {A[0]} = {size}.", ["statistics", "box-plot", "range"], fig, 65)
 
@@ -1256,32 +1263,32 @@ _EXACT = {30: ("1/2", "√3/2", "√3/3"), 45: ("√2/2", "√2/2", "1"), 60: ("
 
 
 def tr_unit_circle(rng, d):
-    """Sine and cosine as coordinates on the unit circle, for angles in degrees and in radians beyond the first quarter."""
+    """Sine and cosine as coordinates on the unit circle, for angles in degrees and in radians beyond the first quadrant."""
     neg = lambda v: v[1:] if v.startswith("−") else "−" + v
     base = rng.choice([30, 45, 60])
-    quarter = rng.choice([1, 2, 3])
-    ang = {1: 180 - base, 2: 180 + base, 3: 360 - base}[quarter]
+    quadrant = rng.choice([1, 2, 3])
+    ang = {1: 180 - base, 2: 180 + base, 3: 360 - base}[quadrant]
     s, c, t = _EXACT[base]
-    s, c, t = (s, neg(c), neg(t)) if quarter == 1 else (neg(s), neg(c), t) if quarter == 2 else (neg(s), c, neg(t))
+    s, c, t = (s, neg(c), neg(t)) if quadrant == 1 else (neg(s), neg(c), t) if quadrant == 2 else (neg(s), c, neg(t))
     rad = _t(F(ang, 180), "π")
-    where = {1: "second", 2: "third", 3: "fourth"}[quarter]
+    where = {1: "second", 2: "third", 3: "fourth"}[quadrant]
     if d == "easy":
         right = f"({c}, {s})"
         return _mc(rng, f"In the xy-plane, point P lies on the circle with center (0, 0) and radius 1. The ray from the center through P makes an angle of {ang}°, measured counterclockwise from the positive x-axis. What are the coordinates of P?", right,
                    [(f"({s}, {c})", "The coordinates are swapped: x is the cosine and y is the sine."), (f"({neg(c)}, {s})", f"At {ang}° the point lies to the {'left' if c.startswith('−') else 'right'} of the y-axis."), (f"({c}, {neg(s)})", f"At {ang}° the point lies {'below' if s.startswith('−') else 'above'} the x-axis.")] if s != c and s != neg(c) else
                    [(f"({neg(c)}, {s})", f"At {ang}° the point lies to the {'left' if c.startswith('−') else 'right'} of the y-axis."), (f"({c}, {neg(s)})", f"At {ang}° the point lies {'below' if s.startswith('−') else 'above'} the x-axis."), (f"({neg(c)}, {neg(s)})", f"That point is at {(ang + 180) % 360}°, opposite P.")], "unit_circle",
-                   f"P is (cos {ang}°, sin {ang}°). The angle ends {base}° from the x-axis in the {where} quarter of the plane, so the size of the coordinates is that for {base}°, and the signs are those of that quarter.", ["trigonometry", "unit-circle"], est=85)
+                   f"P is (cos {ang}°, sin {ang}°). The angle ends {base}° from the x-axis in the {where} quadrant, so the size of the coordinates is that for {base}°, and the signs are those of that quadrant.", ["trigonometry", "unit-circle"], est=85)
     fn, val = rng.choice([("sin", s), ("cos", c)] + ([("tan", t)] if d == "hard" else []))
     if d == "medium":
         others = {s: "sin", c: "cos"}
-        opts = [(neg(val), f"In the {where} quarter of the circle, the {'y' if fn == 'sin' else 'x'}-coordinate is {'negative' if val.startswith('−') else 'positive'}.")]
+        opts = [(neg(val), f"In the {where} quadrant, the {'y' if fn == 'sin' else 'x'}-coordinate is {'negative' if val.startswith('−') else 'positive'}.")]
         for a2, row in _EXACT.items():
             for v in row[:2]:
                 w = "−" + v if val.startswith("−") else v
                 if w != val:
                     opts.append((w, f"This belongs to an angle {a2 if v == row[0] and fn == 'sin' or v == row[1] and fn == 'cos' else 90 - a2}° from the x-axis; {rad} ends {base}° from it."))
         return _mc(rng, f"What is the value of {fn}({rad})?", val, list({t_: (t_, w_) for t_, w_ in reversed(opts)}.values())[::-1], "unit_circle",
-                   f"{rad} radians are {ang}°. That ends {base}° from the x-axis in the {where} quarter, where the {'sine' if fn == 'sin' else 'cosine'} is {'negative' if val.startswith('−') else 'positive'}: {val}.", ["trigonometry", "unit-circle", "radians"], est=85)
+                   f"{rad} radians are {ang}°. That ends {base}° from the x-axis in the {where} quadrant, where the {'sine' if fn == 'sin' else 'cosine'} is {'negative' if val.startswith('−') else 'positive'}: {val}.", ["trigonometry", "unit-circle", "radians"], est=85)
     # hard: another angle with the same sine or cosine
     a = rng.choice([v for v in range(10, 90, 5) if v != 45])
     fn = rng.choice(["sin", "cos"])
