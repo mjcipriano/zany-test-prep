@@ -18,6 +18,7 @@ from __future__ import annotations
 import importlib
 from pathlib import Path
 
+from . import util
 from .ap_core import Degenerate, by_rank, numeric_values, retrying, text
 
 TAG = "data-question"
@@ -43,7 +44,8 @@ def ask(rng, prompt, right, wrong, why, stim=None, *, tags=(), est=90, rank=True
         raise Degenerate("too few different wrong answers")
     values = numeric_values([right, *(w for w, _ in kept)])
     if values is None or not rank:
-        kept = kept if len(kept) == 3 else rng.sample(kept, 3)
+        n = util.OPTION_COUNT - 1
+        kept = kept if len(kept) <= n else rng.sample(kept, n)
     else:
         if len(set(values)) < len(values):
             raise Degenerate("two options are equal")
@@ -139,8 +141,9 @@ SCREENS = {
                         ["Test the boundary: at 18, is the condition > 18 or ≥ 18?", "Test lists of negative numbers when a program starts from 0.", "A test shows an error only if the program's answer differs from the right one."]),
     "csp_tracing": ("Conditions that mean the same", "Two conditions are the same if they agree for every combination of true and false.",
                     ["NOT(a AND b) is the same as (NOT a) OR (NOT b).", "NOT(a OR b) is the same as (NOT a) AND (NOT b).", "NOT(n > 5) is the same as n ≤ 5."]),
-    "csp_algorithms": ("Steps at the same time", "Independent steps can run at the same time on several processors.",
-                       ["One processor: add up the steps.", "Two processors: the time is the longer of the two loads.", "A step that must come first cannot be shared; it is added to the rest."]),
+    "csp_internet": ("Steps at the same time", "Independent steps can run at the same time on several processors.",
+                     ["One processor: add up the steps.", "Two processors: the time is the longer of the two loads.", "A step that must come first cannot be shared; it is added to the rest.",
+                      "Speedup: the time on one processor ÷ the time when the work is shared."]),
 }
 
 

@@ -93,7 +93,7 @@ const _ids = {
   'apcsp': {
     'missing_condition': 'apcsp-csp-csp-control-hard-d0001',
     'failing_test': 'apcsp-csp-csp-development-hard-d0001',
-    'speedup': 'apcsp-csp-csp-algorithms-hard-d0001',
+    'speedup': 'apcsp-csp-csp-internet-hard-d0001',
   },
 };
 

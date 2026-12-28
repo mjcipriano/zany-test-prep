@@ -19,6 +19,7 @@ import math
 import re
 from fractions import Fraction
 
+from . import util
 from .math_gen import _numeric_mc, _poly_str, _table
 from .util import num_str
 
@@ -245,7 +246,7 @@ def _near(right, r, taken, sign, want):
         unit /= 10                                  # 100 has no "one hundred less"
     unit = max(unit, 10.0 ** -places)
     out = []
-    for k in (1, 2, 3):
+    for k in range(1, util.OPTION_COUNT):
         v = round(r + sign * k * unit, places)
         if v <= 0 or (suffix.strip().startswith("%") and r <= 100 < v):
             continue
@@ -261,8 +262,8 @@ def _near(right, r, taken, sign, want):
 
 
 def by_rank(rng, right, wrong, slips="scale"):
-    """Three wrong answers, chosen so that a numeric right answer is as likely
-    to be the smallest option as the largest or one in between.
+    """The wrong answers of a question (three, or four in a course with five choices), chosen so
+    that a numeric right answer is as likely to be the smallest option as the largest or one in between.
 
     Taken in the order written, wrong answers tend to fall on one side of the
     right one, and "never the smallest" becomes a way to guess. A family's own
@@ -271,10 +272,11 @@ def by_rank(rng, right, wrong, slips="scale"):
     (``slips="scale"``), or off by one or two for a program's output
     (``slips="step"``).
     """
+    n = util.OPTION_COUNT - 1
     right = str(right)
     values = numeric_values([right, *(w for w, _ in wrong)])
     if values is None or len(wrong) < 3:
-        return list(wrong[:3])
+        return list(wrong[:n])
     r, values = values[0], values[1:]
     below = [pair for pair, v in zip(wrong, values) if v < r]
     above = [pair for pair, v in zip(wrong, values) if v > r]
@@ -285,14 +287,14 @@ def by_rank(rng, right, wrong, slips="scale"):
             taken.append(v)
         if slips == "scale":
             for side, sign in ((below, -1), (above, 1)):
-                if len(side) < 3:
-                    side.extend(_near(right, r, taken, sign, 3 - len(side)))
-    target = rng.randrange(4)               # how many wrong answers sit below the right one
-    feasible = [k for k in range(4) if k <= len(below) and 3 - k <= len(above)]
+                if len(side) < n:
+                    side.extend(_near(right, r, taken, sign, n - len(side)))
+    target = rng.randrange(n + 1)           # how many wrong answers sit below the right one
+    feasible = [k for k in range(n + 1) if k <= len(below) and n - k <= len(above)]
     if not feasible:
-        return list(wrong[:3])
+        return list(wrong[:n])
     k = min(feasible, key=lambda k: (abs(k - target), k))
-    return below[:k] + above[:3 - k]
+    return below[:k] + above[:n - k]
 
 
 def code(body, title="Program"):

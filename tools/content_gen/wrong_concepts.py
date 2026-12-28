@@ -595,42 +595,42 @@ replication :: repeating the measurement on a single experimental unit many time
 """)
 
 WRONG["lang"] = concepts("""
-exigence :: the group of readers or listeners that a writer most hopes to persuade | the result that a writer hopes a piece of writing will bring about
-audience :: the people whom a text is about | the person or group who produces a text and stands behind it
-purpose :: the event or problem that first moved a writer to take up the subject | the main claim that the writer states and then supports with evidence
-context :: the attitude that a writer takes toward the subject and the audience | the reasons and evidence that a writer offers in support of a claim
-ethos :: an appeal based on the values and beliefs the audience already holds | an appeal that rests on facts, figures and the testimony of experts
-pathos :: an appeal to the speaker's good name | an appeal to what the audience can be shown by reasoning to be true
-logos :: an appeal to loyalty, fear or pride | an appeal based on the reputation and experience of the speaker
-concession :: a statement that the writer's own claim was wrong | an argument showing that an opposing point is mistaken or unsupported
-refutation :: an admission that part of an opposing argument is correct | a restatement of the writer's own claim in stronger and plainer terms
-counterargument :: evidence that the writer offers in support of the main claim | a second claim by the writer that goes further than the first one did
-qualifier :: a word that makes a claim more sweeping | a reason given to show that a claim applies in every possible case
-thesis :: the piece of evidence on which an argument most heavily depends | the opening sentence of an essay, whatever that sentence happens to say
-inductive reasoning :: reasoning from a general rule to one case | reasoning that compares two cases alike in some important respect
-deductive reasoning :: reasoning from a number of observed cases to a general rule | reasoning that assumes the truth of the conclusion it is meant to reach
-analogy :: a conclusion about a whole group that is drawn from a few of its members | a contrast showing that two things which seem alike are in fact different
-hasty generalization :: a conclusion that restates one of the argument's own premises | a claim that a single cause explains an event that in fact had many causes
-ad hominem :: an appeal to the authority of a well-known person in place of evidence | a weakened version of an opponent's argument that is easy to defeat
-straw man :: an attack on an opponent's character instead of the opponent's argument | an irrelevant point introduced to lead the audience away from the issue
-false dilemma :: a choice between two identical options | a claim that a first step must lead to a series of worse ones
-slippery slope :: a presentation of only two extreme outcomes as the available choices | a claim that an event was caused by whatever happened just before it
+exigence :: the limit on time or length under which a writer has to work | the difficulty that an audience has in following a text on an unfamiliar subject
+audience :: the people whom a text is about | the people who agreed with the writer before they had read a word
+purpose :: the subject that a text discusses | the good that a text turned out to do, whatever its writer had in mind when it was written
+context :: the subject of a text and the opinion that its writer holds of it | the books and other sources that a writer has consulted before beginning to write
+ethos :: an appeal to the customs of a place | an appeal to what has always been thought right or done in the past
+pathos :: an appeal to custom | an appeal that asks the audience to remember what has been said earlier in the speech
+logos :: an appeal made through a memorable phrase or slogan | an appeal to a sign or symbol that the audience will know at once
+concession :: a statement that the writer's whole argument was wrong | a promise to come back to an opposing point later in the essay
+refutation :: a refusal to discuss any opposing point | a restatement of the writer's own claim in stronger and plainer terms
+counterargument :: a mistake in reasoning that weakens the writer's own case | a second claim by the writer that goes further than the first one did
+qualifier :: a word that makes a claim sound more certain | a fact about writers that shows they are fit to speak on their subject
+thesis :: a question that an essay raises and leaves for its readers to answer | the opening sentence of an essay, whatever that sentence happens to say
+inductive reasoning :: reasoning that rules out every explanation except one | reasoning backward from a result to the single thing that must have caused it
+deductive reasoning :: reasoning that removes the weak points of an argument until only the strong ones are left | reasoning that offers the most likely explanation of a surprising fact
+analogy :: a brief and amusing story told before an argument begins | a contrast showing that two things which seem alike are in fact different
+hasty generalization :: a general statement that is true but is offered without support | a judgment announced before the other side has been allowed to speak
+ad hominem :: an argument addressed to one listener instead of to the whole audience | an appeal to the authority of a well-known person in place of evidence
+straw man :: an imaginary person whose story is told in support of a claim | an argument that a speaker makes and then withdraws because it is weak
+false dilemma :: a choice between two identical options | a decision that is made to look harder than it really is for the people who must make it
+slippery slope :: a gradual change in the meaning of a word during an argument | an argument that moves so fast that some of its steps are left out
 circular reasoning :: an argument that returns at its end to an image used at its beginning | an argument whose conclusion contradicts one of its own premises
-false cause :: a claim that two events are unrelated because they happened at different times | a conclusion about a whole group drawn from a few cases
+false cause :: a claim that two events are unrelated because they happened at different times | a claim that nobody can know why something happened
 bandwagon appeal :: an argument that something is true because an expert has said so | an argument that something is good because it is new and untried
-red herring :: a misleading version of an opponent's position that is easy to attack | a personal attack on an opponent used in place of a reply to the argument
+red herring :: a false statement that is repeated until people come to believe it | an early hint of a conclusion that will be stated only at the end
 anaphora :: the repetition of a word or phrase at the end of successive clauses or sentences | the repetition of the same consonant sound at the start of nearby words
-parallelism :: the repetition of the same opening word in a series of sentences | the placement of two contrasting images next to each other in a passage
+parallelism :: the use of sentences of about the same length throughout a paragraph | the telling of two stories in turn so that each throws light on the other
 antithesis :: similar ideas set in a balanced structure | a statement that seems to contradict itself but proves to be true
-juxtaposition :: the comparison of two things by speaking of one as if it were the other | the placement of similar things side by side so that they blur together
-rhetorical question :: a question that a writer answers at once | a question addressed to an opponent who is expected to reply
-understatement :: a statement that means the opposite of what its words appear to say | the deliberate presentation of something as larger than it is
-hyperbole :: a description of something as less than it is | a comparison of two unlike things that uses the word "like" or "as"
-verbal irony :: a statement that describes something as much greater than it is | an outcome that is the reverse of what the audience was led to expect
-metaphor :: a comparison of two unlike things that uses the word "like" or "as" | a brief reference to a person or event that the reader is expected to know
-allusion :: a direct quotation with its source named | a comparison that speaks of one thing as though it were another
-periodic sentence :: a sentence that states its main clause first | a sentence that repeats its opening phrase at the start of each clause
-imagery :: abstract and general language | language that compares two things without using "like" or "as"
+juxtaposition :: the separation of two related ideas by a long interruption | the placement of similar things together so that they blur into one
+rhetorical question :: a question that a writer raises and then answers at once | a question addressed to an opponent who is expected to reply
+understatement :: a statement that leaves out its main point by mistake | a bare statement of the facts that offers no opinion about them
+hyperbole :: a false statement that the audience is meant to believe | a comparison that is carried on through the whole of a passage
+verbal irony :: a statement that means more to the audience than the speaker knows | an outcome that is the reverse of what the audience was led to expect
+metaphor :: a comparison of two unlike things that uses the word "like" or "as" | the use of a word whose sound imitates the thing that it names
+allusion :: a direct quotation with its source named | a false impression that a writer creates in order to mislead the audience
+periodic sentence :: a sentence that states its main clause first | a sentence that breaks off before its thought has been completed
+imagery :: language that names ideas and feelings without describing them | the photographs and drawings that are printed beside a text
 """)
 
 WRONG["env"] = concepts("""
@@ -1114,7 +1114,7 @@ append :: the adding of a value at the beginning of an ordered collection | the 
 insert :: the replacing of the value at a chosen position in an ordered collection with a new one, leaving the length unchanged | the swapping of two values in an ordered collection
 procedure :: a single instruction that stores a value under a name | a value that a block of code hands back to the line that asked for it
 parameter :: a value that the calling code supplies to a procedure at the moment the procedure is called | the result that a procedure sends back
-argument :: a name in a procedure's definition that stands for a value to be supplied later | a disagreement between two parts of a program
+argument :: a name in a procedure's definition that stands for a value to be supplied later | the value that a procedure hands back to the code that called it
 return value :: a value passed into a procedure when it is called | the line of code to which a program goes back after a loop
 procedural abstraction :: the rewriting of a procedure's instructions in full at every place in a program where they are needed | the removal of unused procedures
 library :: a collection of data files, such as images and sounds, that a program reads while it runs | a document that explains how a program works
@@ -1122,14 +1122,14 @@ algorithm :: a programming language used to write instructions for a computer | 
 simulation :: a program that controls a real machine directly | a test of a program with every input that a user could possibly give it
 random number generator :: a procedure that returns the same value each time it is called | a procedure that sorts numbers into order
 linear search :: a method that sorts a collection by repeatedly swapping neighboring items that are out of order | a method that looks only at the first and the last item of a collection
-binary search :: a method that checks each item of a collection in order from the first to the last until the target turns up | a search of base-2 numbers
+binary search :: a method that checks each item of a collection in order from the first to the last until the target turns up | a method that checks the first and last items of a collection, then the next two inward, and so on
 efficiency :: a measure of how often a method gives the correct answer when it is tested | a measure of how many lines of code a program has
 reasonable time :: a running time that doubles, or worse, each time one more item is added to the input | a running time of less than one second
 unreasonable time :: a running time that grows in direct proportion to the size of the input | a running time of more than one minute
 heuristic :: an approach that is guaranteed to find the best possible solution, however long the search takes | a proof that a problem cannot be solved
 optimization problem :: a problem of rewriting a working program so that it uses less memory and time | a problem that no method can solve for every input
 decision problem :: a problem of finding the best of many possible solutions | a problem for which every method runs too slowly
-undecidable problem :: a problem that can be solved, but only by a method that takes far too long to be practical | a problem with two answers
+undecidable problem :: a problem that can be solved, but only by a method that takes far too long to be practical | a yes-or-no problem for which nobody has yet written a program
 computer network :: a single computer with more than one processor | the collection of linked pages and files that web browsers request and display
 packet :: the complete message that a sender wants to deliver, sent whole along a single fixed path | the path that data follows to its destination
 routing :: the process of breaking a message into small pieces | the process of checking that data arrived without errors
@@ -1157,8 +1157,8 @@ plagiarism :: the reuse of another's work with full credit and permission | the 
 personally identifiable information :: data about a group of people from which no individual can be picked out | any data stored on a personal device
 cookie :: a program that hides on a computer in order to damage its files or steal information from them | a message asking a user to reveal a password
 encryption :: the shrinking of a file so that it takes less space | the checking of a user's identity with a password before any access is granted
-symmetric key encryption :: a method in which one key scrambles a message and a second, private key is needed to unscramble it | a method with no key
-public key encryption :: a method in which sender and receiver share one secret key that both scrambles and unscrambles a message, and must keep it from everyone else | a method anyone can undo
+symmetric key encryption :: a method in which one key scrambles a message and a second, private key is needed to unscramble it | a method in which a key is needed to scramble a message but not to unscramble it
+public key encryption :: a method in which sender and receiver share one secret key that both scrambles and unscrambles a message, and must keep it from everyone else | a method in which a message is scrambled with the receiver's private key and unscrambled with a key anyone may know
 certificate authority :: an organization that assigns numeric addresses and domain names to devices and sites on the Internet | a program that removes malware
 multifactor authentication :: the requirement of a long password that must be changed at least once a month | the use of one password for many accounts
 strong password :: a login secret that is short and easy to remember, such as a pet's name or a birth year | a password that is written down
@@ -1208,6 +1208,10 @@ hyperbole :: accidental error in a speaker's account | repeating a phrase for ef
 understatement :: leaving the most important event out of a story | presenting something exactly as it is, in plain words
 paradox :: a statement that is false and is meant to deceive the listener | a pair of opposite words set side by side, such as “cold fire”
 allusion :: a false belief that a character holds about another | a long quotation printed at the head of a chapter
+juxtaposition :: the use of a word in a place where it does not belong, for the sake of a joke or a surprise | the repeating of one sentence in two chapters
+antithesis :: the statement of a rule, followed at once by a list of the exceptions to it | the telling of two unrelated stories in one book
+motif :: the reason that a character has for acting as he or she does | the lesson that a story states in so many words at its end
+ambiguity :: a slip of grammar that leaves a sentence with no meaning at all | a character's habit of putting off every decision that he or she has to make
 verbal irony :: saying the same thing twice over, in different words, for the sake of emphasis | saying something false in the hope that it will be believed
 first-person narrator :: a storyteller who addresses the reader throughout as “you” | a storyteller who happens to be the first character to appear in the story
 omniscient narrator :: a storyteller inside the story who reports only what he or she sees | a storyteller who reports speech and action but no one's thoughts
@@ -1218,6 +1222,10 @@ antagonist :: the character who is punished or dies at a story's end | the chara
 foil :: a character who defeats another's plans by cunning and trickery | a character who closely resembles another and comes to share the same fate
 flashback :: a scene that leaps ahead to show what happens later | a summary of the plot given at the start of a chapter
 foreshadowing :: a reminder of what happened earlier in the story | a full account of the ending, given at the start
+in medias res :: the breaking off of a story before its main question has been settled | the telling of a story from its last event back to its first
+conflict :: the scene in which the events of a story reach their highest and most exciting point | a mistake in a plot that its author has overlooked
+stream of consciousness :: a speech in which a character explains his or her beliefs to other people, point by point | a story told in letters
+narrative distance :: the length of time that a story covers, from its first event to its last | the coldness between two characters who have quarreled
 epiphany :: a character's long-delayed punishment | a character's first entrance in a story
 setting :: the order in which a story's events are told | the main problem that a story's characters face
 tone :: the feeling that a reader is left with on finishing a work | the pitch of an actor's voice in speaking a given line

@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import exam_files  # noqa: E402
-from content_gen import (apush_gen, concept_gen, lang_gen, lang_reading2, lang_sets, lang_writing2,  # noqa: E402,F401
+from content_gen import (apush_gen, concept_gen, lang_gen, lang_reading2, lang_sets, lang_writing2, topics_aplang,  # noqa: E402,F401
                          world_gen)
 from content_gen import bio_gen, gov_gen, hug_gen, psych_gen, stats_gen  # noqa: E402,F401  (fill concept_gen.ROWS)
 from content_gen import csp_gen, env_gen, lit_gen, macro_gen, micro_gen  # noqa: E402,F401  (the same)
@@ -95,7 +95,7 @@ class ConceptTableTests(unittest.TestCase):
             self.assertEqual(set(table), set(covered[prefix]), prefix)
             real = set(covered[prefix].values())
             for term, options in table.items():
-                self.assertIn(len(set(options)), (2, 3), term)   # a third where wrong_more supplies one
+                self.assertIn(len(set(options)), (2, 3, 4), term)   # a third and a fourth where wrong_more supplies them
                 for option in options:
                     self.assertNotIn(option, real, f"{prefix}: {term}")
 
@@ -135,14 +135,14 @@ class LangTests(unittest.TestCase):
             prompts = [q[1] for q in questions]
             self.assertEqual(len(set(prompts)), 12, stim["title"])
             for _, prompt, right, wrong, why in questions:
-                self.assertEqual(len({right, *wrong}), 4, prompt)
+                self.assertEqual(len({right, *(w for w, _ in wrong)}), 4, prompt)
                 self.assertTrue(why.strip(), prompt)
 
     def test_quotations_in_reading_questions_come_from_the_passage(self):
         for _, stim, questions in READ:
             passage = " ".join(stim["text"].lower().split())      # a quotation may run across a paragraph break
-            for _, prompt, _, _, why in questions:
-                for quoted in re.findall(r"“([^”]+)”", prompt + " " + why):
+            for _, prompt, _, wrong, why in questions:
+                for quoted in re.findall(r"“([^”]+)”", " ".join([prompt, why, *(note for _, note in wrong)])):
                     for part in quoted.split("..."):
                         part = part.strip().rstrip(",.")
                         if len(part.split()) >= 3:
@@ -153,14 +153,14 @@ class LangTests(unittest.TestCase):
             count = len(re.findall(r"\(\d+\)", stim["text"]))
             self.assertEqual(re.findall(r"\((\d+)\)", stim["text"]), [str(i) for i in range(1, count + 1)])
             for _, prompt, right, wrong, why in questions:
-                for n in re.findall(r"[Ss]entences? (\d+)", " ".join([prompt, right, why, *wrong])):
+                for n in re.findall(r"[Ss]entences? (\d+)", " ".join([prompt, right, why, *(x for pair in wrong for x in pair)])):
                     self.assertLessEqual(int(n), count, prompt)
 
     def test_length_does_not_point_to_the_answer(self):
         for sets, name in ((READ, "reading"), (WRITE, "writing")):
             questions = [q for _, _, qs in sets for q in qs]
-            longest = sum(len(q[2]) > max(map(len, q[3])) for q in questions) / len(questions)
-            shortest = sum(len(q[2]) < min(map(len, q[3])) for q in questions) / len(questions)
+            longest = sum(len(q[2]) > max(len(w) for w, _ in q[3]) for q in questions) / len(questions)
+            shortest = sum(len(q[2]) < min(len(w) for w, _ in q[3]) for q in questions) / len(questions)
             self.assertLess(longest, 0.33, name)
             self.assertLess(shortest, 0.33, name)
 
@@ -184,16 +184,16 @@ class LangTests(unittest.TestCase):
             tags = [t for t in q["tags"] if t.startswith(lang_gen.SET_TAG)]
             self.assertEqual(len(tags), 1 if q["question_type"] == "passage_reading" else 0, q["question_id"])
             sets.update(tags)
-        # nine short passages; six short drafts (twelve questions and four on audience); twelve
-        # exam-length passages; nine exam-length drafts
-        self.assertEqual(collections.Counter(sets.values()), {12: 9 + 12, 16: 6, 8: 9})
+        # nine short passages; six short drafts (twelve questions and four on audience); fourteen
+        # exam-length passages; twelve exam-length drafts
+        self.assertEqual(collections.Counter(sets.values()), {12: 9 + 14, 16: 6, 8: 12})
 
     def test_every_written_question_is_in_the_exam_once(self):
         prompts = collections.Counter((q["stimulus"]["title"], q["prompt"]) for q in _bundle("aplang")
                                       if q["question_type"] == "passage_reading")
         written = [(stim["title"], q[1]) for _, stim, qs in READ + WRITE for q in qs]
         written += [(title + " · a student's draft", q[1]) for title, qs in lang_writing2.SHORT_AUD.items() for q in qs]
-        written += [(lang_sets.stimulus(s)["title"], q[1]) for s in lang_reading2.SETS2 + lang_writing2.DRAFTS2
+        written += [(lang_sets.stimulus(s)["title"], q[1]) for s in lang_reading2.SETS2 + lang_writing2.DRAFTS2 + topics_aplang.READINGS3 + topics_aplang.DRAFTS3
                     for q in s["questions"]]
         self.assertEqual(sorted(prompts), sorted(written))
         self.assertEqual(set(prompts.values()), {1})
