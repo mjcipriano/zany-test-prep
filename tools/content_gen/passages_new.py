@@ -630,7 +630,7 @@ PASSAGES4 += [
              ("gathered with others", "A club meets on Fridays in that sense; nobody gathers here.")],
             "A task “she had just met” is one she had just encountered."),
         "evidence": q("Which detail from the passage best supports the idea that Betty's behavior was not entirely an invention of the moment?",
-            "Crows caught in the wild were later seen bending sticks the same way.",
+            "Crows from the wild later bent sticks in the same way.",
             "It shows the behavior exists in the species without prompting.",
             [("Betty succeeded again on nine of the next ten trials.",
               "This shows reliability, not where the behavior came from."),
