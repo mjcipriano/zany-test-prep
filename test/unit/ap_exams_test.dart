@@ -321,8 +321,12 @@ void main() {
         Random(seed),
       ).buildModule(2);
       expect(module, hasLength(36));
-      for (final (i, genre)
-          in ['literary', 'social', 'humanities', 'natural'].indexed) {
+      for (final (i, genre) in [
+        'literary',
+        'social',
+        'humanities',
+        'natural',
+      ].indexed) {
         final set = module.sublist(i * 9, i * 9 + 9);
         expect(set.map((q) => q.passageSetId).toSet(), hasLength(1));
         expect(set.every((q) => q.tags.contains('genre:$genre')), isTrue);
