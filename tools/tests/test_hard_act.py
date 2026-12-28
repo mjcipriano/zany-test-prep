@@ -889,7 +889,9 @@ def _(g, q):
 
 
 @rule("In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are # and # units long. What is the area of the triangle, in square units?",
-      "In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are # and # units long. How long is the @ leg of the triangle, in units?")
+      "In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are # and # units long. How long is the @ leg of the triangle, in units?",
+      "In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are # and # unit long. What is the area of the triangle, in square units?",
+      "In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are # and # unit long. How long is the @ leg of the triangle, in units?")
 def _(g, q):                                # the right angle lies on the circle whose diameter is the hypotenuse
     p, r = float(N(g[0])), float(N(g[1]))
     rad = (p + r) / 2
