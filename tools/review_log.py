@@ -202,7 +202,7 @@ def _show(value, depth=0) -> str:
 
 
 def cmd_sheet(args):
-    from review_units import Exam, family_draws, question_view
+    from review_units import Exam, family_draws, module_of, question_view
     built = Exam(args.exam[0])
     held = reviews()
     for uid in picked(args.exam[0], args.units, args.kind):
@@ -211,9 +211,10 @@ def cmd_sheet(args):
         print(f"\n===== {uid}  ({built.units[uid]['n']} questions)")
         shared = None
         if uid.startswith("family:"):
-            fn = built.fns[uid.rsplit(".", 1)[-1]]
-            for tier, body in family_draws(fn, args.draws, "sheet"):
-                print(f"[{tier}]\n{_show(question_view(body), 1)}")
+            module, name = uid.split(":", 1)[1].rsplit(".", 1)
+            for fn in built.fns[name]:
+                for tier, body in family_draws(fn, args.draws, "sheet") if module_of(fn) == module else ():
+                    print(f"[{tier}]\n{_show(question_view(body), 1)}")
             continue
         for item, text in built.units[uid]["items"].items():
             if isinstance(text, dict) and "stimulus" in text and "prompt" in text:
