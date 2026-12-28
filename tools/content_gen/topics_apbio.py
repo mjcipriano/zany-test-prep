@@ -78,7 +78,7 @@ CHEMISTRY = [
      ]},
     # 1.5 lipids and 2.3 the membrane
     {"id": "cold-water-tails", "difficulty": "medium",
-     "source": table("Four fatty acids, each with 18 carbon atoms", ["Fatty acid", "Double bonds", "Melts at (°C)"],
+     "source": table("Four fatty acids, each with 18 carbon atoms", ["Acid", "Double bonds", "Melts (°C)"],
                      [["A", 0, 69], ["B", 1, 13], ["C", 2, "−5"], ["D", 3, "−11"]]),
      "questions": [
          (CHEM, DATA, "What explains the trend in the table?",
@@ -154,8 +154,8 @@ CELL = [
           "Digestion runs in the acid inside a lysosome while other reactions run near pH 7 in the cytosol. A membrane keeps the two from interfering with each other."),
      ]},
     {"id": "folds-and-atp", "difficulty": "easy",
-     "source": table("Mitochondria from three tissues of one animal, for each cubic micrometer of mitochondrion",
-                     ["Tissue", "Inner membrane (µm²)", "ATP (units/min)"], [["Skin", 11, 9], ["Liver", 24, 21], ["Flight muscle", 58, 50]]),
+     "source": table("Mitochondria from three tissues of one animal: area of the inner membrane (µm²) and ATP made (units per minute) for each cubic micrometer",
+                     ["Tissue", "Membrane", "ATP"], [["Skin", 11, 9], ["Liver", 24, 21], ["Flight muscle", 58, 50]]),
      "questions": [
          (CELLS, DATA, "Which is the best explanation of the pattern in the table?",
           "More folds hold more of the proteins that make ATP",
@@ -185,7 +185,7 @@ ENERGETICS = [
     {"id": "running-down", "difficulty": "hard",
      "source": study("When the ATP runs out",
                      "Cells in a dish were given a poison that stops all production of ATP. The “K⁺ ratio” is the concentration of potassium ions inside the cells divided by the concentration outside.",
-                     table("After the poison", ["Minutes", "ATP (%)", "K⁺ ratio", "Alive (%)"], [[0, 100, 30, 99], [10, 35, 17, 98], [20, 8, 6, 80], [40, 1, 1.4, 12]])),
+                     table("After the poison (ATP and living cells in %)", ["Minutes", "ATP", "K⁺ ratio", "Alive"], [[0, 100, 30, 99], [10, 35, 17, 98], [20, 8, 6, 80], [40, 1, 1.4, 12]])),
      "questions": [
          (ENERGY, DATA, "Which explains the change in the K⁺ ratio?",
           "K⁺ leaks out down its gradient, and the pump that brings it back needs ATP",
@@ -207,8 +207,8 @@ ENERGETICS = [
           "Fuel lets the cells make ATP again. With ATP the pump works, and it moves K⁺ back in against its gradient."),
      ]},
     {"id": "one-fuel-two-ways", "difficulty": "medium",
-     "source": table("What becomes of the energy in one mole of sugar (kJ, rounded)", ["", "Burned in air", "Used by cells"],
-                     [["Released in all", "2,800", "2,800"], ["Kept in ATP", 0, 900], ["Given off as heat", "2,800", "1,900"], ["Steps", "one", "more than 20"]]),
+     "source": table("What becomes of the energy in one mole of sugar, burned in air or used by cells (kJ, rounded)", ["", "Burned", "In cells"],
+                     [["Released in all", "2,800", "2,800"], ["Kept in ATP", 0, 900], ["Given off as heat", "2,800", "1,900"], ["Steps", "one", "over 20"]]),
      "questions": [
          (ENERGY, DATA, "What do cells gain by breaking down sugar in many steps?",
           "Each step releases an amount of energy small enough to be captured",
@@ -288,7 +288,7 @@ HEREDITY = [
     # 5.1 meiosis
     {"id": "two-kinds-of-division", "difficulty": "hard",
      "source": table("DNA in one cell (picograms), for two kinds of dividing cell from the same animal", ["Stage", "Kind 1", "Kind 2"],
-                     [["Before DNA is copied", 4, 4], ["After DNA is copied", 8, 8], ["After the first division", 4, 4], ["After a second division", "none", 2]]),
+                     [["Before copying", 4, 4], ["After copying", 8, 8], ["After division 1", 4, 4], ["After division 2", "none", 2]]),
      "questions": [
          (HERED, DATA, "Which cells are going through meiosis, and how can you tell?",
           "Kind 2, because two divisions follow a single copying of the DNA",
@@ -313,7 +313,7 @@ HEREDITY = [
     {"id": "one-shrub-three-soils", "difficulty": "easy",
      "source": study("One shrub, three soils",
                      "A gardener took 60 cuttings from one hydrangea bush and planted 20 of them in each of three soils. All of the plants got the same light, water and fertilizer.",
-                     table("Color of the flowers", ["pH of the soil", "Color"], [["5.0", "blue"], ["6.0", "purple"], ["7.0", "pink"]])),
+                     table("Color of the flowers", ["pH of the soil", "Color"], [["5.0", "blue"], ["6.5", "purple"], ["7.5", "pink"]])),
      "questions": [
          (HERED, DATA, "Why did all of the cuttings come from a single bush?",
           "So that the plants differed in their soil and not in their genotype",
@@ -367,21 +367,21 @@ GENES = [
     {"id": "four-kinds-of-genome", "difficulty": "medium",
      "source": study("Four kinds of genome",
                      "Nucleic acids were taken from a bacterium, from yeast, which is a eukaryote, and from a virus. Two of the four samples came from the same kind of cell.",
-                     table("What was found", ["Sample", "Strands", "Shape", "Histones", "Bases"],
-                           [["P", 2, "one circle", "no", "A C G T"], ["Q", 2, "16 lines", "yes", "A C G T"], ["R", 1, "one line", "no", "A C G U"], ["S", 2, "small circles", "no", "A C G T"]])),
+                     table("Molecules in one cell or virus", ["", "P", "Q", "R", "S"],
+                           [["Number", 1, 16, 1, "many"], ["Shape", "circle", "lines", "line", "circles"], ["Strands", 2, 2, 1, 2], ["Histones", "no", "yes", "no", "no"], ["T or U", "T", "T", "U", "T"]])),
      "questions": [
          (EXPR, DATA, "Which sample comes from the nucleus of a yeast cell?",
           "Sample Q, because its DNA is linear and wound on histones",
           [("Sample P, because its DNA has two strands and all four bases", "Bacterial DNA has two strands and the same four bases as well."),
            ("Sample R, because its molecule is a line and not a closed circle", "R contains U, so it is RNA. The chromosomes in a nucleus are DNA."),
-           ("Sample S, because it has several molecules and not only one", "Several small circles without histones do not fit the chromosomes of a nucleus.")],
+           ("Sample S, because it has several molecules and not only one", "Many circles without histones do not fit the chromosomes of a nucleus.")],
           "The chromosomes of eukaryotes are several linear molecules of DNA, packed around histone proteins. The main chromosome of a bacterium is usually one circle."),
          (EXPR, DATA, "What is Sample S most likely to be?",
           "Plasmids, which one bacterium can pass on to another",
           [("Messenger RNA, copied from the genes in Sample P", "S contains T and has two strands, so it is DNA."),
            ("Chromosomes of the virus, ready to enter a new cell", "The virus is the source of the single-stranded RNA in Sample R."),
            ("Pieces of a chromosome that ligase has not yet joined", "Such pieces would be lines. These are closed circles.")],
-          "Plasmids are small circles of DNA apart from the main chromosome. P and S both fit a bacterium: one large circle and several small ones."),
+          "Plasmids are small circles of DNA apart from the main chromosome. P and S both fit a bacterium: the one circle is its chromosome, and the many others are plasmids."),
          (EXPR, DATA, "In Sample R, 30% of the bases are A. Can the percent of U be worked out from this?",
           "No, because the A and U of a single strand need not be equal",
           [("Yes, it is 30%, because each A must be paired with one U", "That holds for a double strand. R has one strand."),
@@ -391,9 +391,9 @@ GENES = [
      ]},
     {"id": "cut-between-the-beads", "difficulty": "hard",
      "source": study("Cutting DNA with its proteins on",
-                     "An enzyme cuts DNA wherever it can reach it. Researchers added it for one minute to three samples and sorted the pieces by length.",
+                     "An enzyme cuts DNA wherever it can reach it. Researchers added it for one minute to yeast DNA with its proteins, to yeast DNA from which the proteins had been removed, and to the DNA of a bacterium. Then they sorted the pieces by length.",
                      table("Length of the pieces (base pairs)", ["Sample", "Pieces"],
-                           [["Yeast DNA with its proteins", "165, 330, 495, 660"], ["Yeast DNA, proteins removed", "every length"], ["DNA of a bacterium", "every length"]])),
+                           [["Yeast, with proteins", "165, 330, 495"], ["Yeast, proteins gone", "every length"], ["Bacterium", "every length"]])),
      "questions": [
          (EXPR, DATA, "Why do the pieces in the first sample come in multiples of 165 base pairs?",
           "The DNA wound around histones is shielded, and the enzyme cuts between them",
@@ -443,7 +443,7 @@ GENES = [
     {"id": "ends-of-a-message", "difficulty": "medium",
      "source": study("The two ends of a message",
                      "Four versions of the mRNA for one protein were put into egg cells in equal amounts. The half-life is the time in which half of the mRNA is broken down.",
-                     table("After six hours", ["mRNA", "Half-life (min)", "Protein made (units)"], [["Cap and tail", 240, 100], ["Tail only", 210, 9], ["Cap only", 35, 14], ["Neither", 25, 1]])),
+                     table("Half-life (minutes) and protein made in six hours (units)", ["mRNA", "Half-life", "Protein"], [["Cap and tail", 240, 100], ["Tail only", 210, 9], ["Cap only", 35, 14], ["Neither", 25, 1]])),
      "questions": [
          (EXPR, DATA, "What do the half-lives show about the poly-A tail?",
           "It keeps the mRNA from being broken down quickly",
@@ -547,7 +547,7 @@ GENES = [
 EVOLUTION = [
     # 7.3 artificial selection
     {"id": "one-wild-plant", "difficulty": "easy",
-     "source": table("Vegetables bred from one species, wild cabbage", ["Vegetable", "Part that was enlarged"],
+     "source": table("Vegetables bred from one species, wild cabbage", ["Vegetable", "Enlarged part"],
                      [["Kale", "leaves"], ["Cabbage", "bud at the tip"], ["Brussels sprouts", "side buds"], ["Broccoli", "flower buds"], ["Kohlrabi", "stem"]]),
      "questions": [
          (EVOL, IDEA, "How did one wild species give rise to such different vegetables?",
@@ -573,7 +573,7 @@ EVOLUTION = [
      "source": study("Ten generations of choosing",
                      "Two groups of mustard plants were grown from one packet of seed. In the selected group, only the hairiest tenth of the plants were crossed in each generation. In the other group the parents were picked by chance.",
                      figure(F.line_graph("Hairs on the edge of a leaf", "Generation", "Mean number of hairs", (0, 10, 2), (0, 40, 10),
-                                         [("Selected", [(0, 10), (2, 15), (4, 20), (6, 26), (8, 30), (10, 34)]), ("By chance", [(0, 10), (2, 11), (4, 10), (6, 9), (8, 10), (10, 10)])]))),
+                                         [("Selected", [(0, 10), (2, 14), (4, 18), (6, 23), (8, 27), (10, 30)]), ("By chance", [(0, 10), (2, 11), (4, 10), (6, 9), (8, 10), (10, 10)])]))),
      "questions": [
          (EVOL, DATA, "What is the purpose of the group whose parents were picked by chance?",
           "It shows how much the mean would change without selection",
@@ -582,11 +582,11 @@ EVOLUTION = [
            ("It proves that the packet held seeds of two plant species", "Both groups came from the same packet and started at the same mean.")],
           "It is the control. Its mean stays at about 10, so growing the plants for ten generations does not change them by itself. The rise in the other group is due to selection."),
          (EVOL, DATA, "By how much did the mean of the selected group rise in each generation, on average, over the ten generations?",
-          "2.4 hairs",
-          [("3.4 hairs", "That is the final mean divided by 10. Take away the starting mean first."),
-           ("24 hairs", "That is the rise over all ten generations."),
-           ("0.4 hairs", "Ten generations of 0.4 would bring the mean only from 10 to 14.")],
-          "The mean rose from 10 to 34, which is 24 hairs in 10 generations: 24 ÷ 10 = 2.4."),
+          "2 hairs",
+          [("3 hairs", "That is the final mean divided by 10. Take away the starting mean first."),
+           ("20 hairs", "That is the rise over all ten generations."),
+           ("0.5 hairs", "Ten generations of 0.5 would bring the mean only from 10 to 15.")],
+          "The mean rose from 10 to 30, which is 20 hairs in 10 generations: 20 ÷ 10 = 2."),
          (EVOL, IDEA, "The breeder goes on in the same way for another 60 generations. The mean levels off at about 55. What is the most likely reason?",
           "Hardly any heritable variation in hairs is left",
           [("The plants have learned that they need no more hairs", "Plants do not adjust their genes to a need."),
@@ -622,7 +622,7 @@ EVOLUTION = [
      ]},
     {"id": "structures-with-little-use", "difficulty": "medium",
      "source": table("Structures that no longer do their old work", ["Animal", "Structure", "Today"],
-                     [["Whale", "small hip bones", "hold no legs"], ["Blind cave fish", "eyes under the skin", "do not see"], ["Kiwi", "tiny wings", "do not fly"]]),
+                     [["Whale", "hip bones", "hold no legs"], ["Cave fish", "tiny eyes", "do not see"], ["Kiwi", "tiny wings", "do not fly"]]),
      "questions": [
          (EVOL, IDEA, "What best explains why these animals have such structures?",
           "They inherited them from ancestors in which the structures were useful",
@@ -645,8 +645,8 @@ EVOLUTION = [
      ]},
     # 7.7 common ancestry of eukaryotes
     {"id": "four-cells-compared", "difficulty": "medium",
-     "source": table("Four cells", ["Cell from", "Nucleus", "Chromosomes", "Introns in genes"],
-                     [["Mushroom", "yes", "lines", "yes"], ["Bacterium", "no", "one circle", "almost none"], ["Oak leaf", "yes", "lines", "yes"], ["Mouse", "yes", "lines", "yes"]]),
+     "source": table("Four cells: is there a nucleus, what shape are the chromosomes, and do the genes have introns?", ["Cell from", "Nucleus", "Shape", "Introns"],
+                     [["Mushroom", "yes", "lines", "yes"], ["Bacterium", "no", "circle", "very few"], ["Oak leaf", "yes", "lines", "yes"], ["Mouse", "yes", "lines", "yes"]]),
      "questions": [
          (EVOL, DATA, "Which claim do the data support best?",
           "The mushroom, the oak and the mouse share an ancestor that was a eukaryote",
@@ -669,8 +669,8 @@ EVOLUTION = [
      ]},
     {"id": "where-the-introns-sit", "difficulty": "hard",
      "source": study("Where the introns sit",
-                     "The gene for one protein was compared in an animal, a plant, a fungus and a one-celled eukaryote. The table shows whether an intron interrupts the gene after a given codon.",
-                     table("Is there an intron?", ["After codon", "Animal", "Plant", "Fungus", "One-celled"], [[42, "yes", "yes", "yes", "yes"], [151, "yes", "yes", "no", "yes"], [228, "no", "yes", "no", "no"], [310, "yes", "yes", "yes", "yes"]])),
+                     "The gene for one protein was compared in an animal, a plant, a fungus and a one-celled alga, all of them eukaryotes. The table shows whether an intron interrupts the gene after a given codon.",
+                     table("Is there an intron after this codon?", ["Codon", "Animal", "Plant", "Fungus", "Alga"], [[42, "yes", "yes", "yes", "yes"], [151, "yes", "yes", "no", "yes"], [228, "no", "yes", "no", "no"], [310, "yes", "yes", "yes", "yes"]])),
      "questions": [
          (EVOL, DATA, "What is the best explanation of the introns after codons 42 and 310?",
           "The last common ancestor of the four already had them",
@@ -695,14 +695,14 @@ EVOLUTION = [
     {"id": "ten-years-on-a-ward", "difficulty": "medium",
      "source": study("Ten years on one ward",
                      "In year 0 a hospital ward began to treat a common infection with a new antibiotic. Every second year, bacteria from its patients were tested.",
-                     figure(F.line_graph("Bacteria that resist the antibiotic", "Year", "Resistant (%)", (0, 10, 2), (0, 80, 20), [("Resistant", [(0, 2), (2, 3), (4, 9), (6, 24), (8, 46), (10, 61)])]))),
+                     figure(F.line_graph("Bacteria that resist the antibiotic", "Year", "Resistant (%)", (0, 10, 2), (0, 80, 20), [("Resistant", [(0, 2), (2, 3), (4, 9), (6, 24), (8, 45), (10, 60)])]))),
      "questions": [
          (EVOL, DATA, "What best explains the rise?",
           "A few bacteria were resistant from the start, and they left more descendants",
           [("The bacteria changed their genes on purpose in order to survive the drug", "Bacteria cannot choose their mutations. Those that already resisted survived."),
            ("The patients became resistant to the drug and gave this to the bacteria", "It is the bacteria that resist the drug, not the people."),
            ("The drug grew weaker each year, so that more bacteria could live with it", "The bacteria were tested for resistance. The graph shows a change in them.")],
-          "In year 0, 2% of the bacteria already resisted the drug. Wherever it was used, they survived and multiplied while others died, so their share grew."),
+          "In year 0 about 2% of the bacteria already resisted the drug. Wherever it was used, they survived and multiplied while others died, so their share grew."),
          (EVOL, IDEA, "Which investigation would best test whether use of the drug drives the change?",
           "Compare wards that use the drug with similar wards that do not",
           [("Test the bacteria of this ward once more, at the end of year 12", "This continues the graph. It has nothing to compare with."),
@@ -713,7 +713,7 @@ EVOLUTION = [
           "The share of resistant bacteria falls slowly",
           [("The share goes on rising as fast as before", "Without the drug, resistance is no longer an advantage."),
            ("The share drops to zero within a few days", "Resistant bacteria grow only a little more slowly, so the change takes time."),
-           ("The share stays at 61% from then onward", "The two kinds still grow at different rates, so selection goes on.")],
+           ("The share stays at 60% from then onward", "The two kinds still grow at different rates, so selection goes on.")],
           "Whether a trait is useful depends on the environment. With the drug gone, the other bacteria grow slightly faster and slowly replace the resistant ones."),
      ]},
     {"id": "stamped-with-velvet", "difficulty": "hard",
@@ -743,20 +743,20 @@ EVOLUTION = [
     {"id": "a-new-virus", "difficulty": "medium",
      "source": study("A new virus, month by month",
                      "A virus spread from bats to people. Every three months doctors read the 30,000 bases of its RNA in new samples and counted those that differed from the first sample.",
-                     figure(F.line_graph("Bases that differ from the first sample", "Month", "Differences", (0, 12, 3), (0, 30, 10), [("Mean", [(0, 0), (3, 6), (6, 12), (9, 18), (12, 24)])]))),
+                     figure(F.line_graph("Bases that differ from the first sample", "Month", "Differences", (0, 12, 3), (0, 20, 5), [("Mean", [(0, 0), (3, 5), (6, 10), (9, 15), (12, 20)])]))),
      "questions": [
          (EVOL, DATA, "What does the graph show?",
           "The virus has gone on evolving since it reached people",
           [("The virus stopped evolving when it left its bat hosts", "The number of differences rises in every period."),
-           ("The virus has lost 24 of the 30,000 bases of its RNA", "The bases differ from those of the first sample. They have not been lost."),
-           ("The virus changed most in its first three months of all", "It gained six differences in every three months.")],
-          "Changes in the genome keep adding up, at about two each month. Evolution can be followed as it happens, most easily in viruses and bacteria."),
-         (EVOL, DATA, "If the trend goes on, about how many bases will differ after 20 months?",
+           ("The virus has lost 20 of the 30,000 bases of its RNA", "The bases differ from those of the first sample. They have not been lost."),
+           ("The virus changed most in its first three months of all", "It gained five differences in every three months.")],
+          "Changes in the genome keep adding up, at about five every three months. Evolution can be followed as it happens, most easily in viruses and bacteria."),
+         (EVOL, DATA, "If the trend goes on, about how many bases will differ after 24 months?",
           "40",
-          [("36", "That is the number for month 18."),
-           ("48", "That would take 24 months."),
-           ("32", "That adds 8 for the 8 months after month 12. The virus gains two each month.")],
-          "24 differences in 12 months are 2 each month, and 2 × 20 = 40."),
+          [("32", "That adds 12 for the 12 months after month 12. The virus gains 20 in that time."),
+           ("35", "That is the number for month 21."),
+           ("45", "That is the number for month 27.")],
+          "20 differences in the first 12 months, and 20 more in the next 12, make 40."),
          (EVOL, IDEA, "One change lets the virus attach to human cells more firmly. Within months, almost every sample has it. What is the best explanation?",
           "Viruses with the change infected more people, so they left more copies",
           [("Viruses made this change once they had sensed that their host was human", "A virus cannot sense a need or choose a mutation."),
@@ -768,7 +768,7 @@ EVOLUTION = [
     {"id": "songs-in-two-valleys", "difficulty": "medium",
      "source": study("Songs in two valleys",
                      "One kind of cricket lives in valleys on both sides of a mountain range that it cannot cross. Males of the two sides sing different songs. Researchers brought crickets from both sides into one room.",
-                     table("Pairs in the laboratory", ["Female × male", "Mated (%)", "Eggs that hatched (%)"], [["East × East", 88, 84], ["West × West", 90, 86], ["East × West", 7, 82], ["West × East", 9, 80]])),
+                     table("Pairs in the laboratory: how many mated, and how many of their eggs hatched (%)", ["Female × male", "Mated", "Hatched"], [["East × East", 88, 84], ["West × West", 90, 86], ["East × West", 7, 82], ["West × East", 9, 80]])),
      "questions": [
          (EVOL, DATA, "What mainly keeps the two groups from mixing in the laboratory?",
           "A barrier before fertilization: females rarely accept the other song",
@@ -791,14 +791,14 @@ EVOLUTION = [
      ]},
     {"id": "two-tempos", "difficulty": "hard",
      "source": figure(F.line_graph("Width of the shell in two lineages of snail", "Million years since the start", "Width (mm)", (0, 5, 1), (0, 25, 5),
-                                   [("Lineage 1", [(0, 10), (1, 12), (2, 14), (3, 16), (4, 18), (5, 20)]), ("Lineage 2", [(0, 5), (1, 5), (2, 5), (2.2, 13), (3, 13), (4, 13), (5, 13)])])),
+                                   [("Lineage 1", [(0, 12), (1, 14), (2, 16), (3, 18), (4, 20), (5, 22)]), ("Lineage 2", [(0, 5), (1, 5), (2, 5), (2.2, 10), (3, 10), (4, 10), (5, 10)])])),
      "questions": [
          (EVOL, DATA, "Which describes Lineage 2 best?",
           "Punctuated equilibrium: a long time without change, then a quick change",
           [("Gradualism: a slow and steady change over the whole five million years", "That describes Lineage 1, whose line rises steadily."),
            ("Convergent evolution: two lineages that grow more alike in one habitat", "The question is about the pace of change in one lineage, not a likeness between two."),
-           ("Stabilizing selection: the middle width is favored from start to finish", "The width stays the same for long periods, but around 2 million years it changes from 5 to 13 mm.")],
-          "Lineage 2 stays at 5 mm for 2 million years, changes to 13 mm in a short time and then stays there. A long period without change broken by a rapid one is called punctuated equilibrium."),
+           ("Stabilizing selection: the middle width is favored from start to finish", "The width stays the same for long periods, but around 2 million years it changes from 5 to 10 mm.")],
+          "Lineage 2 stays at 5 mm for 2 million years, changes to 10 mm in a short time and then stays there. A long period without change broken by a rapid one is called punctuated equilibrium."),
          (EVOL, DATA, "The change in Lineage 2 took about 0.2 million years. These snails breed once a year. Which statement is correct?",
           "The change is spread over a very large number of generations",
           [("The change must have happened within the life of one snail", "0.2 million years are 200,000 generations of a snail that breeds once a year."),
@@ -816,7 +816,7 @@ EVOLUTION = [
     {"id": "one-virus-two-herds", "difficulty": "easy",
      "source": study("One virus, two herds",
                      "A new virus reached two herds of antelope that live under similar conditions. Diversity is the percent of the genes tested for which an average animal has two different alleles.",
-                     table("Before and after the virus", ["Herd", "Diversity (%)", "Animals before", "Animals after"], [["A", 42, 500, 380], ["B", 6, 500, 45]])),
+                     table("Diversity (%), and the number of animals before and after the virus", ["Herd", "Diversity", "Before", "After"], [["A", 42, 500, 380], ["B", 6, 500, 45]])),
      "questions": [
          (EVOL, DATA, "What best explains why more animals of Herd A survived?",
           "Some of them already carried alleles that made them resistant",
@@ -863,7 +863,7 @@ EVOLUTION = [
      ]},
     # 7.12 the origin of life
     {"id": "when-did-life-begin", "difficulty": "easy",
-     "source": table("Dates for the early Earth", ["Event", "Billion years ago"], [["The Earth forms", 4.6], ["Conditions first mild enough for life", 3.9], ["Oldest widely accepted fossils", 3.5]]),
+     "source": table("Dates for the early Earth (billion years ago)", ["Event", "Date"], [["The Earth forms", 4.6], ["First mild enough for life", 3.9], ["Oldest accepted fossils", 3.5]]),
      "questions": [
          (EVOL, DATA, "In which period does this evidence place the origin of life?",
           "Between 3.9 and 3.5 billion years ago",
@@ -887,7 +887,7 @@ EVOLUTION = [
     {"id": "sparks-in-a-flask", "difficulty": "medium",
      "source": study("Sparks in a flask",
                      "Water was boiled in sealed, sterile flasks filled with gases that the early Earth may have had. In some flasks electric sparks stood in for lightning. After a week the water was tested for amino acids.",
-                     table("After one week", ["Flask", "Gases", "Sparks", "Amino acids"], [[1, "early Earth", "yes", "many"], [2, "early Earth", "no", "none"], [3, "air of today", "yes", "none"]])),
+                     table("Amino acids found after one week", ["Flask", "Gases", "Sparks", "Found"], [[1, "early Earth", "yes", "many"], [2, "early Earth", "no", "none"], [3, "air of today", "yes", "none"]])),
      "questions": [
          (EVOL, DATA, "What does the comparison of Flasks 1 and 2 show?",
           "The amino acids formed only with a source of energy",
@@ -910,7 +910,7 @@ EVOLUTION = [
      ]},
     {"id": "which-came-first", "difficulty": "hard",
      "source": table("What three kinds of molecule do in cells", ["", "DNA", "RNA", "Protein"],
-                     [["Carries information in its sequence", "yes", "yes", "no"], ["Can be copied by base pairing", "yes", "yes", "no"], ["Can speed up reactions", "no", "yes", "yes"]]),
+                     [["Holds information", "yes", "yes", "no"], ["Copied by pairing", "yes", "yes", "no"], ["Speeds reactions", "no", "yes", "yes"]]),
      "questions": [
          (EVOL, DATA, "How does the table support the RNA world hypothesis?",
           "RNA alone could have stored information and sped up reactions as well",
@@ -1011,8 +1011,8 @@ ECOLOGY = [
      ]},
     {"id": "warning-in-the-air", "difficulty": "medium",
      "source": study("A warning in the air",
-                     "Researchers grew tomato plants in a tunnel with a steady flow of air. After three days they measured a substance in the leaves that is bitter to caterpillars.",
-                     table("Bitter substance (µg/g)", ["Plant", "Mean ± 2 SE"], [["Chewed by caterpillars", "48 ± 6"], ["Whole, downwind of a chewed plant", "31 ± 5"], ["Whole, downwind of a whole plant", "9 ± 3"]])),
+                     "Researchers grew tomato plants in a tunnel with a steady flow of air. Some plants were chewed by caterpillars. Other plants, all of them whole, stood downwind of a chewed plant or of a whole one. After three days a substance that is bitter to caterpillars was measured in the leaves.",
+                     table("Bitter substance (µg/g)", ["Plant", "Mean ± 2 SE"], [["Chewed", "48 ± 6"], ["Downwind of chewed", "31 ± 5"], ["Downwind of whole", "9 ± 3"]])),
      "questions": [
          (ECOL, DATA, "Which comparison shows that plants respond to a signal from their neighbors?",
           "The two whole plants, one downwind of a chewed plant",
@@ -1037,20 +1037,20 @@ ECOLOGY = [
     {"id": "two-ways-to-run-a-body", "difficulty": "medium",
      "source": study("Two ways to run a body",
                      "The oxygen used by two resting animals, a mammal and a lizard, was measured at four air temperatures. Each weighs 30 g.",
-                     figure(F.line_graph("Oxygen use at rest", "Air temperature (°C)", "Oxygen (mL per hour)", (5, 35, 10), (0, 200, 50), [("Animal 1", [(5, 170), (15, 130), (25, 90), (35, 50)]), ("Animal 2", [(5, 2), (15, 5), (25, 10), (35, 20)])]))),
+                     figure(F.line_graph("Oxygen use at rest", "Air temperature (°C)", "Oxygen (mL per hour)", (5, 35, 10), (0, 200, 50), [("Animal 1", [(5, 200), (15, 150), (25, 100), (35, 50)]), ("Animal 2", [(5, 2), (15, 3), (25, 5), (35, 8)])]))),
      "questions": [
          (ECOL, DATA, "Which animal is the mammal, and how can you tell?",
           "Animal 1, because it uses more oxygen when the air is colder",
           [("Animal 1, because it uses less oxygen when the air is colder", "Read the line again: it is highest at 5°C."),
            ("Animal 2, because it uses more oxygen when the air is warmer", "This is what an ectotherm does. Its body warms up with the air, and its reactions speed up."),
-           ("Animal 2, because it uses about the same oxygen at any warmth", "Its oxygen use is ten times as high at 35°C as at 5°C.")],
+           ("Animal 2, because it uses about the same oxygen at any warmth", "Its line rises a little from 5°C to 35°C. It is not flat.")],
           "A mammal is an endotherm. In cold air it loses heat faster, and it respires faster to replace it. The lizard, an ectotherm, cools down with the air, and its metabolism slows."),
-         (ECOL, DATA, "How many times as much oxygen does Animal 1 use as Animal 2 at 15°C?",
-          "26 times as much",
-          [("125 times as much", "That is the difference, 130 − 5. Divide to compare."),
-           ("9 times as much", "That is the ratio at 25°C, 90 ÷ 10."),
-           ("85 times as much", "That is the ratio at 5°C, 170 ÷ 2.")],
-          "At 15°C the values are 130 and 5 mL per hour, and 130 ÷ 5 = 26. An endotherm needs far more food than an ectotherm of the same size."),
+         (ECOL, DATA, "By how much does the oxygen use of Animal 1 fall for each degree that the air gets warmer?",
+          "5 mL per hour",
+          [("50 mL per hour", "That is the fall over ten degrees."),
+           ("150 mL per hour", "That is the fall over all 30 degrees, from 5°C to 35°C."),
+           ("0.2 mL per hour", "That divides 30 degrees by 150 mL per hour. Divide the other way round.")],
+          "From 5°C to 35°C it falls from 200 to 50 mL per hour, which is 150 over 30 degrees: 150 ÷ 30 = 5. The smaller the difference between body and air, the less heat has to be replaced."),
          (ECOL, IDEA, "During a cold month, Animal 1 takes in less energy with its food than it uses. What is the likely result?",
           "It loses mass and raises fewer young",
           [("It turns heat from the air into tissue", "Animals build tissue from food. They cannot store heat from the air."),
@@ -1061,7 +1061,7 @@ ECOLOGY = [
     {"id": "a-community-in-the-dark", "difficulty": "easy",
      "source": study("A community in the dark",
                      "Hot water with hydrogen sulfide flows from the deep sea floor. Around it live bacteria that use the energy in hydrogen sulfide to build sugars from carbon dioxide.",
-                     table("Life around the hot water", ["Group", "Source of energy", "Mass (g/m²)"], [["Bacteria", "hydrogen sulfide", 900], ["Mussels", "bacteria", 150], ["Crabs", "mussels", 14]])),
+                     table("Life around the hot water: what each group lives on, and its mass (g/m²)", ["Group", "Lives on", "Mass"], [["Bacteria", "hydrogen sulfide", 900], ["Mussels", "bacteria", 150], ["Crabs", "mussels", 14]])),
      "questions": [
          (ECOL, IDEA, "Which role do the bacteria have in this community?",
           "Producers, because they build sugars from carbon dioxide",
@@ -1086,7 +1086,7 @@ ECOLOGY = [
     {"id": "a-valley-without-trees", "difficulty": "hard",
      "source": study("A valley without trees",
                      "All of the trees in one valley were cut down after year 1. A similar valley nearby was left as it was. Researchers measured the stream that drains each valley.",
-                     table("The two streams", ["", "Cut valley", "Uncut valley"], [["Water, year 1 (cm)", 78, 80], ["Water, year 3 (cm)", 109, 82], ["Nitrate, year 1 (mg/L)", 1, 1], ["Nitrate, year 3 (mg/L)", 38, 1]])),
+                     table("The streams of the cut and the uncut valley", ["", "Cut", "Uncut"], [["Water, year 1 (cm)", 78, 80], ["Water, year 3 (cm)", 109, 82], ["Nitrate, year 1 (mg/L)", 1, 1], ["Nitrate, year 3 (mg/L)", 38, 1]])),
      "questions": [
          (ECOL, DATA, "Which explains the change in the amount of water in the stream of the cut valley?",
           "Less water went back to the air by transpiration",
@@ -1160,7 +1160,7 @@ ECOLOGY = [
     {"id": "a-rare-newt", "difficulty": "medium",
      "source": study("Ponds without a newt",
                      "Newts make up less than 1% of the animal mass in 12 small ponds. They eat mostly the larvae of one kind of beetle. Researchers removed the newts from six of the ponds.",
-                     table("Three years later", ["", "With newts", "Without"], [["Species of insects", 21, 8], ["Beetle larvae (% of insects)", 12, 81], ["Water plants (g/m²)", 140, 45]])),
+                     table("Three years later (beetle larvae as a percent of all insects)", ["", "Newts", "No newts"], [["Species of insects", 21, 8], ["Beetle larvae (%)", 12, 81], ["Water plants (g/m²)", 140, 45]])),
      "questions": [
          (ECOL, DATA, "Why can the newt be called a keystone species of these ponds?",
           "Its effect is far larger than its small numbers suggest",
@@ -1184,7 +1184,7 @@ ECOLOGY = [
     {"id": "plots-in-a-drought", "difficulty": "medium",
      "source": study("Plots in a drought",
                      "An ecologist planted plots of prairie with 1, 2, 4, 8 or 16 species of plants and let them grow for ten years. Then a severe drought came.",
-                     figure(F.bar_chart("Plant mass lost in the drought", "Species planted", "Mass lost (%)", ["1", "2", "4", "8", "16"], [75, 60, 40, 30, 25], y=(0, 80, 20)))),
+                     figure(F.bar_chart("Plant mass lost in the drought", "Species planted", "Mass lost (%)", ["1", "2", "4", "8", "16"], [75, 60, 40, 30, 25], y=(0, 80, 20), show_values=True))),
      "questions": [
          (ECOL, DATA, "Between which two plots did the extra species save the most mass?",
           "2 and 4 species",
@@ -1209,7 +1209,7 @@ ECOLOGY = [
     {"id": "why-the-allele-lasts", "difficulty": "hard",
      "source": study("Why the allele lasts",
                      "In one species of deer mouse, allele a changes the red blood cells. A blood parasite lives in some regions and not in others.",
-                     table("Mice that live long enough to breed (%)", ["Genotype", "Parasite present", "No parasite"], [["AA", 60, 90], ["Aa", 88, 90], ["aa", 20, 21]])),
+                     table("Mice that live long enough to breed (%)", ["Genotype", "Parasite", "No parasite"], [["AA", 60, 90], ["Aa", 88, 90], ["aa", 20, 21]])),
      "questions": [
          (EVOL, DATA, "Most aa mice die young. Why does allele a stay common where the parasite lives?",
           "Aa mice survive best there, and they pass on allele a",
@@ -1256,8 +1256,8 @@ ECOLOGY = [
      ]},
     {"id": "green-water", "difficulty": "medium",
      "source": study("Green water",
-                     "In spring, rain washed fertilizer from fields into a lake. Samples were taken near the bottom and at the surface.",
-                     table("Through the summer (mg/L)", ["Month", "Nitrate", "Algae", "Oxygen, bottom"], [["April", 2, 5, 9], ["June", 14, 60, 8], ["August", 5, 95, 5], ["September", 2, 20, 1]])),
+                     "In spring, rain washed fertilizer from fields into a lake. Water samples were taken four times.",
+                     table("Through the summer (mg/L); oxygen was measured near the bottom", ["Month", "Nitrate", "Algae", "Oxygen"], [["April", 2, 5, 9], ["June", 14, 60, 8], ["August", 5, 95, 5], ["September", 2, 20, 1]])),
      "questions": [
          (ECOL, DATA, "What set off the growth of algae between April and June?",
           "More nitrate, which had been limiting their growth",
@@ -1281,7 +1281,7 @@ ECOLOGY = [
     {"id": "fossils-on-two-shores", "difficulty": "medium",
      "source": study("Fossils on two shores",
                      "Rocks of different ages were searched for fossils of land and freshwater animals on two continents. An ocean lies between them today.",
-                     table("Kinds of fossil that both continents share (%)", ["Age of the rock (million years)", "Shared"], [[280, 60], [200, 52], [90, 11], [20, 3]])),
+                     table("Kinds of fossil that both continents share, by the age of the rock (million years)", ["Age", "Shared (%)"], [[280, 60], [200, 52], [90, 11], [20, 3]])),
      "questions": [
          (EVOL, DATA, "What best explains the trend?",
           "The continents were once joined, and the ocean between them opened later",
@@ -1308,6 +1308,8 @@ ECOLOGY = [
 # ------------------------------------------------------------------- computed families
 
 def _ask(rng, prompt, right, wrong, why, stim=None, **kw):
+    if stim is None:                                      # a question in words: not one of the course's data questions
+        kw = {"tag": "by-topic", "sub": IDEA, "qtype": "multiple_choice", **kw}
     return ask(rng, prompt, right, [(o, n.strip()) for o, n in wrong], why, stim, tags=["biology"], **kw)
 
 
@@ -1355,7 +1357,7 @@ def paying_with_atp(rng, d):
 
 
 STATES = {  # chromosomes as a multiple of n, chromatids in each, where they are
-    "metaphase of mitosis": (2, 2, "in single file"), "metaphase I of meiosis": (2, 2, "in pairs"), "metaphase II of meiosis": (1, 2, "in single file"),
+    "metaphase of mitosis": (2, 2, "one by one"), "metaphase I of meiosis": (2, 2, "in pairs"), "metaphase II of meiosis": (1, 2, "one by one"),
     "the end of meiosis": (1, 1, "spread out"), "G1, before any DNA is copied": (2, 1, "spread out")}
 FAULTS = {"One homologous pair did not separate in the first division": lambda n: [n + 1, n + 1, n - 1, n - 1],
           "Two sister chromatids did not separate in the second division": lambda n: [n, n, n + 1, n - 1],
@@ -1374,7 +1376,7 @@ def cells_in_meiosis(rng, d):
                  n / 2: "Meiosis halves the number of chromosomes once, not twice.", 3 * n: "That would be a body cell and a gamete together."}
         return _ask(rng, ask_[0], ask_[1], [(dec(v), t) for v, t in means.items() if v != ask_[1] and v == int(v)],
                     {"egg": f"Meiosis leaves one chromosome of each pair in a gamete: {2 * n} ÷ 2 = {n}.", "body": f"A body cell has one set from each parent: {n} + {n} = {2 * n}.",
-                     "zygote": f"Egg and sperm have {n} each, so together they restore {2 * n}."}[kind], None, qtype="multiple_choice")
+                     "zygote": f"Egg and sperm have {n} each, so together they restore {2 * n}."}[kind])
     if d == "medium":
         four = rng.sample(sorted(STATES), 4)
         at = lambda s: f"{'at' if s.startswith('the') else 'in'} {s}"
@@ -1385,7 +1387,7 @@ def cells_in_meiosis(rng, d):
                "metaphase II of meiosis": f"The first division has halved the number to {n}, and each chromosome still has two chromatids.", "the end of meiosis": f"The cell has {n} chromosomes, half of {2 * n}, and each is a single chromatid."}[want]
         return _ask(rng, f"A species has {2 * n} chromosomes in its body cells. The table describes four of its cells. Which cell is {at(want)}?", f"Cell {k + 1}",
                     [(f"Cell {i + 1}", f"With {r[1]} chromosomes of {r[2]} chromatid{'s' * (r[2] > 1)}, {r[3]}, this cell is {at(four[i])}.") for i, r in enumerate(rows) if i != k], why,
-                    table("Four cells", ["Cell", "Chromosomes", "Chromatids in each", "Arrangement"], rows))
+                    table("Chromosomes in four cells: how many, chromatids in each, and how they are arranged", ["Cell", "Number", "Chromatids", "Arranged"], rows))
     fault = rng.choice([f for f in FAULTS if not f.startswith("Every")])
     if n > 12:
         raise Degenerate
@@ -1395,13 +1397,13 @@ def cells_in_meiosis(rng, d):
                     [(f, f"That would give {show(FAULTS[f](n))}.") for f in FAULTS if f != fault],
                     f"Normal cells would have {n} each. " + {"One": f"Here two have one too many and two have one too few. A whole pair went to one side in the first division, and both of the cells made then were wrong.",
                                                             "Two": f"Here two are normal, one has one too many and one has one too few. The error came in the second division and affected only one of the two cells that were dividing.",
-                                                            "No ": f"Here two have all {2 * n} and two have none. All of the pairs went to the same side in the first division."}[fault[:3]], None, qtype="multiple_choice")
+                                                            "No ": f"Here two have all {2 * n} and two have none. All of the pairs went to the same side in the first division."}[fault[:3]])
     return _ask(rng, f"In an animal with {2 * n} chromosomes in its body cells, one cell goes through meiosis. {fault}, and everything else is normal. How many chromosomes do the four resulting cells have?".replace(" did not separate", " do not separate").replace(" pair separated", " pair separates").replace("One homologous pair do not", "One homologous pair does not"),
                 show(FAULTS[fault](n)), [(show(FAULTS[f](n)), {"One": "That happens when a whole pair stays together in the first division.", "Two": "That happens when two sister chromatids stay together in the second division.",
                                                               "No ": "That happens when all of the pairs stay together in the first division.", "Eve": "That is the result of normal meiosis."}[f[:3]]) for f in FAULTS if f != fault],
                 f"Normal cells have {n}. " + {"One": f"After the first division one cell has {n + 1} and the other {n - 1}, and the second division passes that on to both of its products.",
                                             "Two": f"The first division is normal. In the second, one cell gives {n + 1} and {n - 1}, and the other gives {n} and {n}.",
-                                            "No ": f"After the first division one cell has all {2 * n} and the other none, and the second division keeps those numbers."}[fault[:3]], None, rank=False, qtype="multiple_choice")
+                                            "No ": f"After the first division one cell has all {2 * n} and the other none, and the second division keeps those numbers."}[fault[:3]], rank=False)
 
 
 def two_genotypes(rng, d):
@@ -1433,6 +1435,8 @@ def two_genotypes(rng, d):
         return _ask(rng, "At which temperature do the two genotypes have the same phenotype?", f"{xs[k]}°C", [(f"{x}°C", far(i)) for i, x in enumerate(xs) if i != k],
                     f"The lines meet at {xs[k]}°C, where both stand at {dec(P[k] * half, 1)}. Plants or animals that look alike can still have different genotypes.".replace("Plants or animals", "Living things"), stim, rank=False)
     if d == "medium":
+        if max(P) - min(P) == max(Q) - min(Q):
+            raise Degenerate
         flat, steep = (0, 1) if max(P) - min(P) < max(Q) - min(Q) else (1, 0)
         run = lambda v: f"run from {dec(max(v) * half, 1)} to {dec(min(v) * half, 1)}" if max(v) > min(v) else f"stay at {dec(v[0] * half, 1)}"
         right, wrong = both_ways([names[0], names[1]], ["its values vary more with temperature", "its values reach a higher level"], names[steep], "its values vary more with temperature",
@@ -1465,7 +1469,7 @@ def clocks_in_rock(rng, d):
         half, k, thing = 5730, rng.choice([1, 2, 3, 4]), rng.choice(FINDS)
         return _ask(rng, f"Carbon-14 has a half-life of about 5,730 years. How much of its carbon-14 is left in {thing} that is {years(half * k)} old?", left[k],
                     [(left[j], f"That is left after {years(half * j)}, or {count(j, 'half-lives')}.".replace("1 half-live.", "one half-life.").replace("1 half-lives.", "one half-life.")) for j in left if j != k],
-                    f"{years(half * k)} is {k} half-li{'fe' if k == 1 else 'ves'}. Each one halves what is left: {left[k]}.", None, rank=False, qtype="multiple_choice")
+                    f"{years(half * k)} is {k} half-li{'fe' if k == 1 else 'ves'}. Each one halves what is left: {left[k]}.", rank=False)
     if d == "medium":
         half, k, thing = 5730, rng.choice([2, 3, 4]), rng.choice(FINDS)
         asked = f"Carbon-14 has a half-life of about 5,730 years. Tests show that {thing} holds {left[k]} of the carbon-14 that it once had. How old is it?"
@@ -1475,7 +1479,7 @@ def clocks_in_rock(rng, d):
         opts = [(half * j, f"After {years(half * j)}, {left[j]} would be left.") for j in (1, 2, 3, 4, 5) if j != k] + [(half * 2 ** k, f"That multiplies the half-life by {2 ** k}. The amount is halved once in each half-life, and it was halved {k} time{'s' * (k > 1)}.")]
         rng.shuffle(opts)
         return _ask(rng, asked, years(half * k), [(years(v), t) for v, t in dict(opts).items()],
-                    f"{left[k]} is left after {k} half-li{'fe' if k == 1 else 'ves'}: {k} × {years(half)} = {years(half * k)}.", None, rank=False, qtype="multiple_choice")
+                    f"{left[k]} is left after {k} half-li{'fe' if k == 1 else 'ves'}: {k} × {years(half)} = {years(half * k)}.", rank=False)
     half = rng.choice([20, 40, 50, 80]) * 10 ** 6
     lo = rng.choice([1, 2, 3])
     pct = lambda k: f"{100 / 2 ** k:g}"
@@ -1547,7 +1551,7 @@ def what_keeps_them_apart(rng, d):
     rows = {"one": [hi(), hi(), hi()], "mate": [lo(), hi(), hi()], "die": [hi(), lo(), "–"], "sterile": [hi(), hi(), lo()]}
     order = rng.sample(sorted(rows), 4)
     animal = rng.choice(["frogs", "fruit flies", "crickets", "snails", "sticklebacks", "beetles"])
-    stim = table("Crosses in the laboratory (%)", ["Pair", "Mated", "Embryos alive", "Young fertile"], [[i + 1, *rows[k]] for i, k in enumerate(order)])
+    stim = table("Crosses (%): pairs that mated, embryos that lived, young that were fertile", ["Pair", "Mated", "Lived", "Fertile"], [[i + 1, *rows[k]] for i, k in enumerate(order)])
     intro = f"Four pairs of populations of {animal} were crossed. For each pair, the table gives how often they mated, how many embryos lived, and how many of the young were fertile. "
     at = lambda k: f"Pair {order.index(k) + 1}"
     note = {"one": f"These two mate and leave fertile young, so nothing keeps them apart.", "mate": f"Only {rows['mate'][0]}% mated: these two are kept apart before fertilization.",
@@ -1581,14 +1585,14 @@ def steps_of_nitrogen(rng, d):
         return _ask(rng, f"{said}. What is this step of the nitrogen cycle called?", step, [(s, f"In {s.lower()}, {t[0][0].lower() + t[0][1:]}.") for s, t in NITROGEN.items() if s != step],
                     {"Nitrogen fixation": "Fixation takes nitrogen from the air, the largest store of it, and turns it into a form that living things can use.", "Nitrification": "Nitrification makes nitrate, the form that most plants take up most easily.",
                      "Denitrification": "Denitrification returns nitrogen to the air. The prefix “de-” tells that nitrate is taken away.", "Ammonification": "Ammonification returns the nitrogen of dead plants and animals to the soil as ammonium.",
-                     "Assimilation": "To assimilate is to build into oneself. Animals then get their nitrogen by eating plants."}[step], None, qtype="multiple_choice")
+                     "Assimilation": "To assimilate is to build into oneself. Animals then get their nitrogen by eating plants."}[step])
     if d == "medium":
         step = rng.choice([s for s in NITROGEN if NITROGEN[s][2]])
         place = rng.choice(["a forest", "a meadow", "a marsh", "an old field"])
         rest = [s for s in NITROGEN if s != step and NITROGEN[s][2]]
         return _ask(rng, f"A pollutant kills only the {NITROGEN[step][2]} in the soil of {place}. What should be found there some months later?", NITROGEN[step][1],
                     [(NITROGEN[s][1], f"That would follow if {s.lower()} had stopped. Those {'decomposers' if s == 'Ammonification' else 'bacteria'} are unharmed.") for s in rest],
-                    f"This step is {step.lower()}. When a step stops, what goes into it piles up, and what comes out of it becomes scarce.", None, qtype="multiple_choice")
+                    f"This step is {step.lower()}. When a step stops, what goes into it piles up, and what comes out of it becomes scarce.")
     fix, fert = rng.choice([20, 30, 40, 60, 80]), rng.choice([0, 50, 70, 90, 110])
     crop, wash, gas = rng.choice([50, 60, 80, 100, 120]), rng.choice([5, 10, 15, 25]), rng.choice([5, 10, 15, 20])
     net = fix + fert - crop - wash - gas
@@ -1654,7 +1658,7 @@ def how_fast_it_grows(rng, d):
         say = lambda v: f"It {'grows' if v > 0 else 'shrinks'} by {abs(v)}"
         return _ask(rng, f"A closed population of {n} {animal} has {b} births and {m} deaths in a year. How does its size change in that year?", say(b - m),
                     [(say(m - b), "Births add to a population, and deaths take away from it."), (say(b), "The deaths have to be taken into account as well."), (say(-m), "The births have to be taken into account as well."), (say(b + m), "Deaths are subtracted from births, not added.")],
-                    f"dN/dt = B − D = {b} − {m} = {dec(b - m)}.".replace("-", "−"), None, qtype="multiple_choice")
+                    f"dN/dt = B − D = {b} − {m} = {dec(b - m)}.".replace("-", "−"))
     if d == "medium":
         n = rng.choice([200, 400, 500, 600, 800, 1200])
         r = rng.choice([0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5])
@@ -1665,12 +1669,12 @@ def how_fast_it_grows(rng, d):
         if rng.random() < 0.5:
             return _ask(rng, f"A population of {n:,} {animal} has more food and space than it can use. Its maximum per-capita growth rate is {r} per year. How fast is it growing?", f"{grow:,} per year",
                         [(f"{n + grow:,} per year", "That is about the size after one year, not the growth."), (f"{dec(n / r, 0)} per year", f"Multiply {n:,} by {r}. Dividing gives more animals than there are."), (f"{dec(grow / 2)} per year", f"That would be a rate of {dec(r / 2, 3)} for each animal."), (f"{dec(grow / 10)} per year", f"Check the decimal point: {r} × {n:,} is {grow:,}."), (f"{dec(grow * 3 / 4)} per year", f"That would be a rate of {dec(r * 3 / 4, 4)} for each animal."), (f"{grow * 2:,} per year", f"That would be a rate of {dec(r * 2)} for each animal.")],
-                        f"Without limits growth is exponential: dN/dt = rN = {r} × {n:,} = {grow:,} per year.", None, qtype="multiple_choice")
+                        f"Without limits growth is exponential: dN/dt = rN = {r} × {n:,} = {grow:,} per year.")
         m = rng.choice([20, 30, 40, 50, 60])
         b = grow + m
         return _ask(rng, f"In one year a population of {n:,} {animal} had {b:,} births and {m} deaths. What was its per-capita growth rate?", f"{dec(r)} per year",
                     [(f"{dec(b / n)} per year", "That is the birth rate. Subtract the deaths first."), (f"{dec((b + m) / n)} per year", "Subtract the deaths from the births. Do not add them."), (f"{dec(m / n, 3)} per year", "That is the death rate."), (f"{dec(n / grow)} per year", f"Divide the growth, {grow}, by the size of the population, not the other way round.")],
-                    f"The population grew by {b:,} − {m} = {grow:,}. For each animal that is {grow:,} ÷ {n:,} = {dec(r)} per year.", None, qtype="multiple_choice")
+                    f"The population grew by {b:,} − {m} = {grow:,}. For each animal that is {grow:,} ÷ {n:,} = {dec(r)} per year.")
     rows = [(rng.choice([100, 200, 400, 500, 600, 800, 900]), rng.choice([1000, 2000]), rng.choice([0.1, 0.2, 0.3, 0.4, 0.5])) for _ in range(4)]
     g = [r * n * (k - n) / k for n, k, r in rows]
     top = max(range(4), key=lambda i: g[i])
@@ -1702,13 +1706,13 @@ def condition_not_met(rng, d):
     wrong = [(k, t) for k, t in LAWS.items() if k != law]
     if d == "easy":
         return _ask(rng, f"{scene} Which condition for Hardy-Weinberg equilibrium is most clearly not met?", law, [(k, {"Large population": "Nothing here points to a small population.", "No migration": "Nothing arrives from another population or leaves for one.",
-                    "No new mutations": "No new allele is mentioned.", "Random mating": "Nothing is said about who mates with whom.", "No natural selection": "No genotype is said to survive or reproduce better than another."}[k]) for k, _ in wrong], LAWS[law], None, qtype="multiple_choice")
+                    "No new mutations": "No new allele is mentioned.", "Random mating": "Nothing is said about who mates with whom.", "No natural selection": "No genotype is said to survive or reproduce better than another."}[k]) for k, _ in wrong], LAWS[law])
     others = {"Large population": "Alleles may be lost by chance, whether they are useful or not", "No migration": "Allele frequencies become more like those of the neighboring population", "No new mutations": "An allele that was not there before appears at a very low frequency",
               "Random mating": "There are fewer heterozygotes than expected, though the allele frequencies hardly change", "No natural selection": "Alleles that go with better survival or more seed or young become more common"}
     return _ask(rng, f"{scene} How will the population most likely depart from Hardy-Weinberg equilibrium?", others[law],
                 [(others[k], {"Large population": "That is genetic drift, which matters most when a population is small.", "No migration": "That is gene flow. It needs a second population that exchanges members or pollen with this one.",
                               "No new mutations": "That takes a mutation, and none is described.", "Random mating": "That happens when like mates with like or relatives mate.", "No natural selection": "That is natural selection. It needs a difference in survival or reproduction that goes with a trait."}[k]) for k, _ in wrong],
-                LAWS[law], None, qtype="multiple_choice")
+                LAWS[law])
 
 
 # setup, independent variable, dependent variable, two things kept constant, the control, three other tubes or plots, null hypothesis, three other statements
@@ -1764,10 +1768,10 @@ def _trial(rng, d, kind):
         first = rng.random() < 0.5
         right, ask_ = (iv, "independent") if first else (dv, "dependent")
         wrong = [((dv, "This is what is measured, the dependent variable.") if first else (iv, "This is what the researcher changes on purpose, the independent variable."))] + [(c, "This is kept the same throughout, so that it cannot explain a difference.") for c in same]
-        return _ask(rng, f"{setup} What is the {ask_} variable?", right, wrong, "The independent variable is the one that is changed on purpose to see its effect." if first else "The dependent variable is the one that is measured to see whether it responds.", None, qtype="multiple_choice")
+        return _ask(rng, f"{setup} What is the {ask_} variable?", right, wrong, "The independent variable is the one that is changed on purpose to see its effect." if first else "The dependent variable is the one that is measured to see whether it responds.")
     if d == "medium":
-        return _ask(rng, f"{setup} Which would serve best as the control?", control, others, "A control leaves out what is supposed to cause the result and matches the other groups in everything else. It shows what would be seen anyway.", None, qtype="multiple_choice")
-    return _ask(rng, f"{setup} Which is the null hypothesis?", null, other_hyps, "A null hypothesis says that the factor under test makes no difference to what is measured. The data are then used to decide whether to reject it.", None, qtype="multiple_choice")
+        return _ask(rng, f"{setup} Which would serve best as the control?", control, others, "A control leaves out what is supposed to cause the result and matches the other groups in everything else. It shows what would be seen anyway.")
+    return _ask(rng, f"{setup} Which is the null hypothesis?", null, other_hyps, "A null hypothesis says that the factor under test makes no difference to what is measured. The data are then used to decide whether to reject it.")
 
 
 def plan_an_enzyme_test(rng, d):
