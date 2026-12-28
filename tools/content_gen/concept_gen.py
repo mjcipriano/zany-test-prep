@@ -122,9 +122,10 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
         if not authored:
             return [(cap(w), f"That defines “{row_of[1][w][0]}.”") for w in borrowed]
         if len(authored) >= 3:
-            # three written for this term: nothing is taken from another term, but for a fifth choice
-            out = [(cap(a), "That changes a key part of the definition.") for a in authored[:3]]
-            if util.OPTION_COUNT > 4:
+            # enough written for this term: nothing is taken from another term, but for a fifth choice
+            # where only three were written
+            out = [(cap(a), "That changes a key part of the definition.") for a in authored[:util.OPTION_COUNT - 1]]
+            if len(out) < util.OPTION_COUNT - 1:
                 out.append((cap(borrowed[0]), f"That defines “{row_of[1][borrowed[0]][0]}.”"))
             rng.shuffle(out)
             return out
@@ -160,7 +161,7 @@ def families(rows, prefix, tags, overlap=frozenset(), wrong=None, near=None):
     def example(rng, d):
         r = rng.choice(rows)
         f, mode = (2, "mixed") if d == "medium" else (3, "close")
-        written = (near or {}).get(r[0])
+        written = (near or {}).get(r[0], ())[:util.OPTION_COUNT - 1]
         if written:
             # situations written to resemble this term and miss it
             fifth = [(w, shows(w)) for w in others(rng, r, f, "close")[:1]] if len(written) < util.OPTION_COUNT - 1 else []
