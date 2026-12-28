@@ -60,22 +60,23 @@ CONCEPT_COURSES = [
      "situations, do the course's standard calculations and read tables, graphs and diagrams; the last eight take several steps. The real "
      "exam also uses maps, and its sets differ in length. Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("macro_gen", "apmacro", "AP Macro", "AP Macroeconomics", "Output, prices, money & trade", 20261222,
-     ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
+     ("macroeconomics", "Macroeconomics"), "mac", [("Section I · Multiple choice", 60, 70, {"sets": [{"tag": "by-topic", "count": 2, "size": 2}],
+                                                                             "quotas": [{"tag": "reasoning", "count": 18}]})],
      "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
      "concepts, recognize them in situations, do the course's standard calculations and read its graphs: "
-     "production possibilities, aggregate demand and supply, the money market, the market for reserves, loanable "
-     "funds, the Phillips curve and foreign exchange. The last 18 follow a change through one market or several, "
-     "or work from a table. The College Board's sample questions have five choices, where these have four. "
+     "production possibilities, supply and demand, the business cycle, aggregate demand and supply, the money market, the market "
+     "for reserves, loanable funds, the Phillips curve, the aggregate production function and foreign exchange. The last 18 follow "
+     "a change through one market or several, or work from a table. Each question has five choices, as in the College Board's samples. "
      "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("micro_gen", "apmicro", "AP Micro", "AP Microeconomics", "Markets, firms & market failure", 20261223,
-     ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70, {"quotas": [{"tag": "reasoning", "count": 18}]})],
-     "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes. Questions ask you to define "
-     "concepts, recognize them in situations, do the course's standard calculations and read its graphs: supply "
-     "and demand, price controls, a tax, a competitive firm's cost curves, monopoly, monopolistic competition, "
-     "a labor market with one employer, externalities and Lorenz curves. Payoff matrices and long-run cost "
-     "curves are not drawn. The last 18 follow a change to its results, or work from a table. The College Board's sample "
-     "questions have five choices, where these have four. Free-response tasks are practiced "
-     "separately, from the home screen.\n", {}),
+     ("microeconomics", "Microeconomics"), "mic", [("Section I · Multiple choice", 60, 70,
+       {"sets": [{"tag": "by-topic", "count": 2, "size": 2}], "quotas": [{"tag": "reasoning", "count": 18}]})],
+     "This mirrors the multiple-choice section of the exam: 60 questions in 70 minutes, with five choices each. "
+     "Questions ask you to define concepts, recognize them in situations, do the course's standard calculations and "
+     "read its graphs: supply and demand, price controls, taxes, subsidies and tariffs, a firm's cost curves, "
+     "monopoly, monopolistic competition, labor markets, externalities and Lorenz curves. Games between two firms "
+     "are shown as payoff tables. The last 18 follow a change to its results, or work from a table or a graph. "
+     "Free-response tasks are practiced separately, from the home screen.\n", {}),
     ("csp_gen", "apcsp", "AP CSP", "AP Computer Science Principles", "Programs, data & the Internet", 20261224,
      ("computer_science", "Computer Science"), "csp",
      [("End-of-course exam · Multiple choice", 70, 120,
