@@ -6,7 +6,7 @@ methods that could be copied."""
 from __future__ import annotations
 
 from . import figures as F
-from .topics_appsych import one, report, report_and_table, study
+from .topics_appsych import one, report, report_and_table, scene, study
 
 _S, _T, _H, _X, _C = "psy_social", "psy_personality", "psy_health", "psy_disorders", "psy_treatment"
 
@@ -185,7 +185,7 @@ SITUATIONS = [
 ]
 
 PERSONALITY = [
-    study("failed-exam", "medium", report(
+    study("failed-exam", "medium", scene(
         "Four answers to one letter",
         "Four people get the same letter: they have failed an important exam. Wes says, “There must be a mix-up. I passed.” Xia, 17, throws herself on her bed and wails for her teddy bear. Yuri, furious, goes to the gym and has the best training session of his life. Zoe, who hates the school, tells everyone how wonderful it is."),
         (_T, "Which defense mechanism does Wes show?", "Denial",
@@ -210,7 +210,7 @@ PERSONALITY = [
     one("what-freud-could-not-test", "hard", _T, "“If a man is angry with his father, that proves my theory. If he says that he is not, he is in denial, and that proves it too.” What is wrong with this argument from a scientific point of view?", "No result could ever count against the theory",
         [("No one can measure whether a man is angry", "Anger can be measured, for example with ratings or observation."), ("The theory was formed from the study of only one man", "The sample is a problem too, but this argument would fail with any sample."), ("The man was not told the purpose of the questions", "That is a matter of consent, not of logic.")],
         "The claim is not falsifiable. A theory that explains every possible outcome predicts none. This is a common criticism of psychodynamic theory."),
-    study("the-swim-team", "medium", report(
+    study("the-swim-team", "medium", scene(
         "How Nadia became a swimmer",
         "Nadia believes that she can learn almost anything if she practices. So she tries out for the swim team. On the team she meets people who train hard, and she trains with them. After a year she thinks of herself as “an athlete,” and the coach moves her to a stronger group."),
         (_T, "Which idea does the story illustrate?", "Reciprocal determinism: person, behavior and environment shape one another",
@@ -239,7 +239,7 @@ PERSONALITY = [
 ]
 
 MOTIVATION = [
-    study("three-choices", "easy", report(
+    study("three-choices", "easy", scene(
         "Hard choices",
         "Amir has been accepted by his two favorite colleges and can go to only one. Bea wants to try out for the play, but the thought of the stage terrifies her. Carl can either clean the garage or do the ironing, and he hates both."),
         (_T, "Which kind of motivational conflict does Bea face?", "Approach-avoidance",
@@ -306,7 +306,7 @@ EMOTION = [
         (_T, "Which conclusion fits the data best?", "Some expressions are widely recognized, others less so",
          [("Every expression is recognized equally well everywhere", "Fear and disgust are not: 46% and 38% in the village."), ("No expression is recognized outside the city", "Happiness is, by 92%."), ("People in the village do not feel fear or disgust", "The study tested what people see in faces, not what they feel.")],
          "Happiness was recognized almost by all, disgust by fewer than half in the village. Research on universal emotions gives mixed results."),
-        (_T, "With six words to choose from, how many answers would be right by guessing alone?", "About 17%",
+        (_T, "With six words to choose from, what share of answers would be right by guessing alone?", "About 17%",
          [("About 6%", "One word in six is right, and 1 ÷ 6 is about 17%."), ("About 50%", "That would be so with two words."), ("About 38%", "That is the lowest value in the table, not the share expected by chance.")],
          "1 ÷ 6 is about 17%. Even 38% for disgust is above chance, so the villagers saw something in the face.")),
     one("dog-means-danger", "hard", _T, "In one town a dog that runs up to people makes them smile. In another, where wild dogs have attacked people, it makes them afraid. What differs between the towns?", "What serves as an elicitor of fear",
@@ -334,8 +334,8 @@ HEALTH = [
          [("Whether a better kind of bandage closes a scratch more tightly", "That is a question for a surgeon. It leaves out behavior."), ("Whether students of the past had more scratches than those of today", "That does not follow from the result."), ("Whether the audition was a fair test of the students' skill", "That is a question about testing.")],
          "Health psychology studies how behavior and mental processes affect physical health, and how to use that knowledge.")),
     study("the-long-siege", "medium", F.stimulus(F.graph(
-        "Resistance to stress over time", "Weeks", "Resistance", (0, 12, 2), F.axis(0, 10, ticks=[(5, "normal")]),
-        lines=[F.line("", [(0, 5), (0.7, 3.2), (1.5, 5), (2.5, 7.5), (4, 8.2), (8, 8), (9, 7), (10, 5), (11, 3), (12, 2)], curve=True, label_at="none")],
+        "Resistance to stress over time", "Weeks", "Resistance (points)", (0, 12, 2), (0, 10, 5),
+        lines=[F.line("", [(0, 5), (0.7, 3.2), (1.5, 5), (2.5, 7.5), (4, 8.2), (8, 8), (9, 7), (10, 5), (11, 3), (12, 2)], curve=True, label_at="none"), F.line("normal level", [(0, 5), (12, 5)], dashed=True, label_at=(5, 5.5))],
         notes=[{"x": 0.7, "y": 9.5, "text": "A"}, {"x": 5, "y": 9.5, "text": "B"}, {"x": 11, "y": 9.5, "text": "C"}], vlines=[{"x": 1.5, "label": ""}, {"x": 9, "label": ""}],
         alt="Resistance to stress over twelve weeks. In part A, up to week 1.5, it dips below normal and comes back. In part B, to week 9, it stays above normal. In part C, after week 9, it falls far below normal.")),
         (_H, "What are the three phases of this general adaptation syndrome called, in order?", "Alarm, resistance, exhaustion",
@@ -388,7 +388,7 @@ HEALTH = [
 ]
 
 EXPLAINING = [
-    study("three-signs-of-a-disorder", "medium", report(
+    study("three-signs-of-a-disorder", "medium", scene(
         "What counts as a disorder?",
         "Hana hears her late husband's voice now and then in the months after his death. In her community this is common and comforting. Ian washes his hands for hours each day, cannot get to work on time and is ashamed of it. Joy wears a cape to the office every day. Her work is excellent, and she is happy."),
         (_X, "Whose behavior is most likely to be judged a psychological disorder?", "Ian's, because it causes distress and keeps him from living his life",
@@ -418,7 +418,7 @@ EXPLAINING = [
     one("why-revise", "medium", _X, "The handbook of disorders has been revised several times, and some conditions have been added, renamed or removed. What does this show about it?", "It is updated as research and views in society change",
         [("It has no scientific basis and is changed at random", "Changes follow long reviews of research."), ("It has been complete since its first edition", "Then there would be no need to revise it."), ("It lists only disorders whose causes are fully known", "The causes of most disorders are not fully known.")],
         "A classification is a tool, not a list of eternal facts. Shared terms let professionals communicate and do research, and the terms are improved over time."),
-    study("why-is-noah-depressed", "medium", report(
+    study("why-is-noah-depressed", "medium", scene(
         "Six views of Noah",
         "Noah, 24, has been diagnosed with depression. Six psychologists explain it. A: “His mother and aunt have had it as well.” B: “He is sure that he is worthless and that nothing will change.” C: “When he stayed in bed, his friends brought him food and did his chores.” D: “He has never been allowed to become who he is.” E: “He has buried his anger at a father who left.” F: “He lives in a town with no work, far from anyone who speaks his language.”"),
         (_X, "Which psychologist speaks from the cognitive perspective?", "B, who looks at his beliefs about himself and the future",
@@ -452,7 +452,7 @@ EXPLAINING = [
 ]
 
 DISORDERS = [
-    study("voices-and-silence", "medium", report(
+    study("voices-and-silence", "medium", scene(
         "Notes from a ward",
         "Mr. Alvarez believes that a secret agency is following him. Ms. Boyd says that she is the queen of three countries. Mr. Chen hears a voice that nobody else can hear. Ms. Dunn speaks in words that do not connect: “Lamp the river yes Tuesday glass.” Mr. Eze hardly speaks, shows no feeling in his face or voice and sits in the same position for hours. All five have schizophrenia."),
         (_X, "What do Mr. Alvarez and Ms. Boyd have, in that order?", "Delusions: of persecution and of grandeur",
@@ -477,7 +477,7 @@ DISORDERS = [
         [("Autism spectrum disorder, a dissociative disorder", "The name is right. It belongs with the disorders that begin in early development."), ("Attention-deficit/hyperactivity disorder, a neurodevelopmental disorder", "He pays very close attention to what interests him. His difficulties are social."),
          ("Schizoid personality disorder, an anxiety disorder", "Personality disorders are a category of their own, and his difficulties go back to early childhood.")],
         "People on the autism spectrum differ widely: some need a great deal of support and others little. “Spectrum” refers to this range."),
-    study("five-fears", "medium", report(
+    study("five-fears", "medium", scene(
         "Five fears",
         "Ada will not take buses, stand in lines or go to theaters, because she might not be able to get out if she panicked. Ben cannot eat or speak in front of others for fear that they will think him stupid. Cleo cannot go near a spider. Dov has worried every day for a year about money, health, his children and the weather. Eve has sudden attacks of terror without any trigger, and she dreads the next one."),
         (_X, "Who most likely has agoraphobia?", "Ada",
@@ -527,7 +527,7 @@ DISORDERS = [
     one("why-eating-disorders", "hard", _X, "Identical twins are more often alike in having an eating disorder than fraternal twins are. Rates are also higher where thinness is admired and in sports that stress weight. Which conclusion is best?", "Genes and culture both contribute",
         [("Genes alone are the cause, as the twins show", "Then rates would not depend on culture or on sports."), ("Culture alone is the cause, as the sports show", "Then identical twins would be no more alike than fraternal twins."), ("Neither matters, since the two findings contradict each other", "They fit together: a vulnerability and a setting that brings it out.")],
         "Causes may be biological, genetic, social, cultural, behavioral or cognitive, and usually several act together. An eating disorder is not a choice or a whim."),
-    study("clusters", "medium", report(
+    study("clusters", "medium", scene(
         "Lasting patterns",
         "Since they were young, these patterns have shaped the lives of six people. Person 1 trusts nobody and sees insults everywhere. Person 2 has no interest in close ties and prefers to be alone. Person 3 has stormy relationships, sudden rages and a deep fear of being left. Person 4 needs constant admiration and feels superior. Person 5 longs for friends but stays away for fear of being rejected. Person 6 cannot make a decision without someone else's advice."),
         (_X, "Which two people have disorders of Cluster C, the anxious or fearful cluster?", "Persons 5 and 6",
@@ -564,7 +564,7 @@ TREATMENT = [
     one("whatever-comes-to-mind", "easy", _C, "A client lies on a couch and says whatever comes to mind, however silly or embarrassing. The therapist listens for patterns. What is this technique called?", "Free association",
         [("Cognitive restructuring", "That is questioning and replacing harmful thoughts."), ("Active listening", "That is repeating and clarifying what the client says. The question is about what the client does."), ("A fear hierarchy", "That is a list of feared situations from mild to strong.")],
         "Psychodynamic therapists use free association and the interpretation of dreams to uncover unconscious conflicts."),
-    study("three-thoughts", "medium", report(
+    study("three-thoughts", "medium", scene(
         "Three thoughts",
         "Gina is depressed. She tells her therapist, “I'm no good at anything. People are cruel. It will always be like this.” The therapist asks for the evidence for each thought and against it. Together they write down a more balanced one. For homework Gina notes every situation in which the old thoughts come up."),
         (_C, "What are Gina's three thoughts, about herself, the world and the future, called?", "The cognitive triad",
@@ -607,7 +607,7 @@ TREATMENT = [
     one("memories-under-hypnosis", "medium", _C, "For which purpose does research support the use of hypnosis?", "Easing pain during a medical treatment",
         [("Bringing back exact memories of a crime", "Under hypnosis people recall more details and are surer of them, but many of the details are wrong."), ("Taking a person back to the mind of a 5-year-old", "“Age regression” is not supported. Adults act as they imagine a child would."), ("Making a person forget what a language means", "There is no evidence for this.")],
         "Hypnosis has been shown to help some people with pain and anxiety. It is not a road to hidden truths."),
-    study("medicine-cabinet", "medium", report(
+    study("medicine-cabinet", "medium", scene(
         "Four prescriptions",
         "Patient 1 has bipolar disorder and takes a medicine that evens out the highs and lows. Patient 2 hears voices and takes one that blocks dopamine. After years on it, she makes movements of the tongue and lips that she cannot control. Patient 3 is so tense before surgery that he gets a medicine that quickly slows the activity of the nervous system. Patient 4 is depressed and takes one that keeps serotonin longer in the synapse."),
         (_C, "What does Patient 1 most likely take?", "Lithium",
@@ -628,7 +628,7 @@ TREATMENT = [
     one("hospitals-emptied", "medium", _C, "Between the 1950s and the end of the century, the number of patients in state mental hospitals in the United States fell by far more than half. What made this deinstitutionalization possible, and what problem did it bring?", "New medications; too few services in the community",
         [("New medications; too many beds for too few patients", "The first is right. Empty beds were not the main problem. Many people were left without care."), ("Hypnosis; far too few services in the community", "Hypnosis had no part in it."), ("Better intelligence tests; too few psychologists to give them", "Tests did not make it possible for people to live outside the hospital.")],
         "Medication allowed many people to live at home. But the clinics and housing that were to help them were often missing. Today care is decentralized and often combines medication with psychotherapy."),
-    study("ethics-in-the-practice", "hard", report(
+    study("ethics-in-the-practice", "hard", scene(
         "Four situations",
         "Therapist 1 learns that a treatment she uses makes some clients worse, and stops using it. Therapist 2 keeps every appointment and does not become his clients' business partner. Therapist 3 tells a client honestly that he has little experience with her problem. Therapist 4 asks a client from another country what her illness means in her family, and does not assume that he knows."),
         (_C, "Which ethical principle does Therapist 1 follow above all?", "Nonmaleficence",

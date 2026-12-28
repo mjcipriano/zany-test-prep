@@ -13,6 +13,7 @@ from .ap_data import ask, both_ways
 from .topics import several, table, text
 
 INVENTED = "An invented study, written for practice."
+INVENTED_CASE = "An invented case, written for practice."
 APPLY, DATA, COMPARE = "applications", "data_analysis", "comparisons"
 
 
@@ -33,14 +34,19 @@ def report(title, body):
     return text(title, body, INVENTED)
 
 
+def scene(title, body):
+    """A report of what happened to somebody, where nothing was studied."""
+    return text(title, body, INVENTED_CASE)
+
+
 def report_and_table(title, body, caption, heads, rows, credit=INVENTED):
     return several(title, [text("The study", body, credit), {**table(caption, heads, rows), "title": "The results"}])
 
 
 # ==================================================================== computed families
 
-# what each experiment tested, against a group that went without; at most 13 letters, so that the table fits a phone
-_EFFECTS = ["Effort praise", "Short nap", "Quiet music", "Daily walk", "Phone in view", "Self-quizzing", "Later start", "Paper notes", "Peer tutoring", "Gratitude log"]
+# what each experiment tested, against a group that went without; at most 11 letters, so that the table fits a phone
+_EFFECTS = ["Praise", "Short nap", "Quiet music", "Daily walk", "Phone away", "Quizzing", "Later start", "Paper notes", "Tutoring", "Gratitude"]
 _SMALL, _MEDIUM, _LARGE = (0.08, 0.12, 0.15, 0.2), (0.35, 0.4, 0.5, 0.6), (0.8, 0.9, 1.1, 1.3)
 
 
@@ -231,9 +237,9 @@ RESEARCH = [
     one("ninety-percent-sure", "medium", _R, "Students answer 40 trivia questions and say how sure they are of each answer. On the questions they called “90% sure,” they are right 65% of the time. What does this show?", "Overconfidence",
         [("Hindsight bias", "That would be claiming, after hearing the answers, to have known them."), ("Low reliability", "Reliability is about getting similar results each time. The test was given once."), ("Self-efficacy", "That is a belief that one can carry out a task. The point here is that the belief does not match the results.")],
         "Their confidence, 90%, is far above their accuracy, 65%. People often overestimate how much they know, one reason why psychologists test ideas that seem obvious."),
-    one("two-humps", "hard", _R, "Which description fits this distribution?", "Bimodal, with a mean near the middle where few people scored",
-        [("Bimodal, with a mean near the taller one of its two peaks", "The two peaks balance, so the mean falls between them."), ("Normal, with a mean in the middle where most scored", "A normal curve has one peak, in the middle."), ("Positively skewed, with a mean above the median", "A skewed distribution has one long tail; this one is symmetrical.")],
-        "There are two peaks, one at each side. The mean lies between them, at a score that hardly anyone got, so it is a poor summary here. Two peaks often mean that two different groups have been mixed.",
+    one("two-humps", "hard", _R, "Which description fits this distribution?", "Bimodal, with a mean near the middle, where few students are",
+        [("Bimodal, with a mean near one of its two peaks", "The two peaks balance, so the mean falls between them."), ("Normal, with a mean near the middle, where most students are", "A normal curve has one peak, in the middle."), ("Positively skewed, with a mean above the median", "A skewed distribution has one long tail; this one is symmetrical.")],
+        "There are two peaks, one at each side. The mean lies between them, at a number of hours that hardly anyone practices, so it is a poor summary here. Two peaks often mean that two different groups have been mixed.",
         source=F.stimulus(F.histogram("Hours of piano practice a week, students at one music camp", "Hours", "Students", [0, 2, 4, 6, 8, 10, 12, 14], [4, 14, 6, 2, 6, 14, 4]))),
     one("two-explanations-of-shyness", "medium", _R, "Marcus rarely speaks in class. Which explanation comes from the behavioral perspective?", "Classmates laughed at his answers, and speaking up became linked with shame",
         [("He tells himself that he will sound foolish, whatever he says to the rest of the class", "That explains it by his thoughts: the cognitive perspective."), ("He grew up in a community where the young are expected to listen quietly", "That explains it by social and cultural norms: the sociocultural perspective."),
@@ -299,7 +305,7 @@ NERVES = [
     one("brain-and-cord", "easy", _N, "An accident damages Priya's spinal cord. Which part of the nervous system is injured?", "The central nervous system",
         [("The somatic nervous system", "That is the part of the peripheral system that serves voluntary movement."), ("The autonomic nervous system", "That is the part of the peripheral system that runs the heart, glands and digestion."), ("The peripheral nervous system", "That is made up of the nerves outside the brain and spinal cord.")],
         "The brain and the spinal cord make up the central nervous system. Everything else is peripheral."),
-    study("nerve-disorders", "hard", report(
+    study("nerve-disorders", "hard", scene(
         "Two patients",
         "Patient A's immune system has damaged the fatty covering of the axons in her brain and spinal cord. Patient B's immune system blocks the receptors for one neurotransmitter on his muscles. His eyelids droop, and his arms tire after a few movements. Both patients think as clearly as before."),
         (_N, "What happens to signals in Patient A's nervous system?", "They travel more slowly along the axons, or fail to arrive",
@@ -347,7 +353,7 @@ NERVES = [
 ]
 
 BRAIN = [
-    study("split-brain-spoon", "hard", report(
+    study("split-brain-spoon", "hard", scene(
         "One picture on each side",
         "To stop severe seizures, surgeons had cut the band of fibers that joins the two halves of a man's brain. In a later test he looks at a dot in the middle of a screen. A picture of a spoon flashes to the left of the dot and a picture of a key to the right, too fast for his eyes to move. His language is handled by the left half of his brain."),
         (_B, "What will he say that he saw?", "A key",
@@ -376,7 +382,7 @@ BRAIN = [
     one("sounds-and-words", "easy", _B, "Which lobes, at the sides of the brain, process what we hear?", "The temporal lobes",
         [("The occipital lobes", "They are at the back and process vision."), ("The parietal lobes", "They are near the top at the back and process touch."), ("The frontal lobes", "They are behind the forehead and deal with planning, judgment and movement.")],
         "The temporal lobes lie near the ears and handle sound. The area for understanding speech, usually on the left, is there as well."),
-    study("stroke-and-recovery", "medium", report(
+    study("stroke-and-recovery", "medium", scene(
         "After the stroke",
         "Mrs. Osei, 58, had a stroke in the left frontal lobe. She understood every question but answered in single, effortful words, and her right hand was weak. With daily practice, her speech and her hand improved over eight months. Scans showed that areas next to the damaged tissue had become active when she spoke."),
         (_B, "Which of her difficulties shows that each half of the brain controls the opposite side of the body?", "Her right hand was weak",
@@ -428,7 +434,7 @@ SLEEP = [
     one("theories-of-dreams", "hard", _B, "“During REM sleep the brain stem sends out random signals. The cortex, doing what it always does, weaves them into a story.” Which theory is this?", "Activation-synthesis",
         [("Consolidation theory", "That theory ties dreams to the sorting and storing of memories."), ("Restoration theory", "That is a theory of why we sleep: to recover what the day has used up."), ("The opponent-process theory", "That is a theory of color vision.")],
         "Activation is the random activity from below. Synthesis is the cortex's attempt to make sense of it. On this view a dream has no hidden message."),
-    study("sleep-clinic", "medium", report(
+    study("sleep-clinic", "medium", scene(
         "At the sleep clinic",
         "Patient 1 snores, stops breathing many times an hour and is tired all day. Patient 2 falls asleep suddenly in the middle of a conversation and goes straight into REM sleep. Patient 3 shouts and kicks while he dreams, and once knocked over a lamp. Patient 4 is a boy who walks around the house in the first hours of the night and remembers nothing."),
         (_B, "What is the most likely condition of Patient 2?", "Narcolepsy",
@@ -450,7 +456,7 @@ SLEEP = [
 ]
 
 SENSES = [
-    study("color-and-afterimage", "medium", report(
+    study("color-and-afterimage", "medium", scene(
         "Thirty seconds of green",
         "Students stare at a green square for 30 seconds and then look at a white wall. Nearly all report a reddish square floating there. One student, Dev, has no working “green” cones. He mixes up certain reds and greens on a chart of colored dots, but reads the street signs outside without trouble."),
         (_B, "Which theory best explains the reddish square on the white wall?", "The opponent-process theory",
@@ -512,7 +518,7 @@ SENSES = [
     one("the-missing-hand", "easy", _B, "Months after losing a hand, a man feels it itching. What does this show about sensation?", "The brain can produce a sensation without a signal from that body part",
         [("The skin of the missing hand goes on sending signals", "There is no skin there to send them."), ("The nerves in the arm have grown a new set of fingers", "Nerves do not do this."), ("The man imagines it because he has forgotten the loss", "He knows that the hand is gone. The feeling is real to him.")],
         "Phantom limb sensation shows that feeling happens in the brain. The area that served the hand is still there and can still be active."),
-    study("lights-out-on-the-ferry", "medium", report(
+    study("lights-out-on-the-ferry", "medium", scene(
         "Lights out on the ferry",
         "A band is playing on a night ferry when all the lights fail. The drummer goes on and hits every drum in complete darkness. A minute later the ferry swings around in a wide curve. Nobody can see anything outside, but everyone feels it turn."),
         (_B, "Which sense lets the drummer hit every drum in the dark?", "Kinesthesis",

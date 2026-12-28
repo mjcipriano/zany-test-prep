@@ -11,7 +11,7 @@ from .ap_core import Degenerate, dec
 from .ap_core import table as data_table
 from .ap_data import ask
 from .topics import table
-from .topics_appsych import APPLY, one, report, report_and_table, study
+from .topics_appsych import APPLY, one, report, report_and_table, scene, study
 
 TAGS = ["psychology"]
 
@@ -168,8 +168,8 @@ def ratio_iq(rng, d):
     old = rng.choice([40, 50, 60])
     adult = rng.choice([20, 24])
     return ask(rng, say + f"Suppose a person of {old} has a “mental age” of {adult}, because skills on the test level off at about that age. What IQ does the formula give, and what does this show?", f"{adult * 100 // old}; the formula does not work for adults",
-               [(f"{old * 100 // adult}; the formula does not work for adults", "The conclusion is right, but the division is upside down."), (f"{adult * 100 // old}; ability falls by half or more in adult life", "The number falls because the person's age goes up while the score stays level, not because ability is lost."),
-                (f"{old * 100 // adult}; ability goes on rising through adult life", "The division is upside down, and the score has stayed level.")],
+               [(f"{round(old * 100 / adult)}; the formula does not work for adults", "The conclusion is right, but the division is upside down."), (f"{adult * 100 // old}; ability falls by half or more in adult life", "The number falls because the person's age goes up while the score stays level, not because ability is lost."),
+                (f"{round(old * 100 / adult)}; ability goes on rising through adult life", "The division is upside down, and the score has stayed level.")],
                f"{adult} ÷ {old} × 100 = {adult * 100 // old}, for someone who does as well as ever. That is why today's tests compare people with others of their own age, with the average set at 100.", stim, tags=TAGS)
 
 
@@ -179,7 +179,7 @@ COURSE = {"appsych": [("psy_memory", forgetting_curve, 3), ("psy_learning", sche
 
 _P, _M, _I = "psy_perception", "psy_memory", "psy_intelligence"
 PERCEPTION = [
-    study("road-in-the-painting", "easy", report(
+    study("road-in-the-painting", "easy", scene(
         "A road in a painting",
         "A painter wants a flat canvas to look deep. The two edges of her road draw together toward the top. Pebbles in front are painted one by one, and farther up they blend into a smooth gray. A fence post covers part of a cow. The hills at the back are pale and blurred."),
         (_P, "Which depth cue do the edges of the road give?", "Linear perspective",
@@ -618,7 +618,7 @@ DEVELOPMENT = [
 ]
 
 LANGUAGE = [
-    study("first-words-first-sentences", "medium", report(
+    study("first-words-first-sentences", "medium", scene(
         "Notes of a mother",
         "At 3 months: “Long vowel sounds, ‘ooo’ and ‘aah,’ when she is happy.” At 7 months: “‘Ba-ba-ba’ and ‘da-da-da,’ over and over.” At 13 months: “She points at the dog and says ‘dah.’” At 22 months: “‘Want juice’ and ‘Daddy go car.’” At 3 years: “‘I goed to the park and my foots got wet.’”"),
         (_D, "Which stage of language does the note at 22 months show?", "Telegraphic speech",
@@ -657,7 +657,7 @@ LANGUAGE = [
 ]
 
 SOCIAL_LIFE = [
-    study("rosas-world", "medium", report(
+    study("rosas-world", "medium", scene(
         "Rosa's year",
         "Rosa is 11. (1) Her teacher moves her into an advanced reading group. (2) Her mother and her teacher begin to write to each other every week. (3) Her father's company closes a factory, and he now works nights. (4) Her country starts to celebrate a holiday for her grandparents' culture. (5) She changes from elementary to middle school."),
         (_D, "In the ecological systems theory, to which system does event 2 belong?", "The mesosystem",
@@ -701,7 +701,7 @@ SOCIAL_LIFE = [
     one("not-quite-an-adult", "medium", _D, "At 22, Kai says that he feels “in between.” He has left home, changes jobs and studies, and is not ready to settle. In which societies is this period of emerging adulthood most common?", "Societies where schooling is long and people marry late",
         [("Societies where people marry and begin work in their teens", "There young people pass straight from adolescence to adult duties."), ("All societies to the same degree, since it depends on the brain", "The brain matures everywhere, but not every culture has this period."), ("Societies in which adults no longer live with their parents", "Living alone does not create the period.")],
         "Emerging adulthood is a transition between adolescence and adulthood that some cultures allow for. It depends on culture and on money as much as on age."),
-    study("four-students-four-futures", "medium", report(
+    study("four-students-four-futures", "medium", scene(
         "Who will I be?",
         "Four 17-year-olds talk about their future. Ada: “I'll be a dentist like my mother. I never thought about anything else.” Bo: “I tried the paper, the lab and the theater. I'm still looking.” Cruz: “No idea. I don't really think about it.” Dee: “I worked at a clinic, I looked into law, and now I know that I want to be a nurse.”"),
         (_D, "Whose statement shows foreclosure?", "Ada's",
@@ -744,7 +744,7 @@ SOCIAL_LIFE = [
 ]
 
 LEARNING = [
-    study("the-dentists-drill", "easy", report(
+    study("the-dentists-drill", "easy", scene(
         "The sound of the drill",
         "When Ravi was 6, a dentist's drill hurt him badly, and he cried and tensed up. After two such visits, the sound of a drill made him tense at once, even from the waiting room. Now, at 16, he tenses at the sound of his neighbor's electric mixer too."),
         (_L, "In terms of classical conditioning, what is the sound of the drill?", "The conditioned stimulus",
@@ -759,7 +759,7 @@ LEARNING = [
     one("light-then-tone", "hard", _L, "A dog salivates at a tone that has been paired with food. Now a light comes just before the tone, many times, with no food at all. After a while the dog salivates at the light. What has happened?", "Higher-order conditioning: the tone served as the unconditioned stimulus",
         [("Stimulus generalization: the light is similar to the tone", "A light is not similar to a tone."), ("Spontaneous recovery: an old response has come back after a rest", "The dog had never reacted to the light before."), ("Operant conditioning: the dog was rewarded for salivating at the light", "It got no food for it.")],
         "A conditioned stimulus that works well can be used to condition a new one. The effect is weaker than the first, since the food never comes with the light."),
-    study("the-bad-shrimp", "medium", report(
+    study("the-bad-shrimp", "medium", scene(
         "The bad shrimp",
         "On a trip, Elena ate shrimp at noon, listened to a new song on the bus and was sick in the evening. She later learned that half of the group had caught a stomach virus. To this day the smell of shrimp makes her feel ill. The song does not."),
         (_L, "How does this case differ from most classical conditioning?", "One pairing was enough, and hours lay between the food and the illness",
