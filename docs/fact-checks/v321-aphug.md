@@ -67,7 +67,7 @@ with the pieces that test each. The skills by weight: concepts 25-36%, spatial r
 | World city; boomburb; exurb | W: Global city; Boomburb; Commuter town |
 | Burgess, Hoyt, Harris and Ullman | `v320-hl-social.md`; W: Urban structure |
 | Latin American model (Griffin and Ford 1980: center, spine, elite sector, poorer rings outward) | search |
-| Galactic city: suburbs with clusters along highways | memory; the name and its place on the list are in the course description |
+| Galactic city: a weakened center, suburbs with clusters along a ring highway | search (study guides; they differ on who proposed it) |
 | Bid rent | W: Bid rent theory |
 | Blockbusting, redlining, inclusionary zoning, brownfield, infill, urban growth boundary, New Urbanism, transit-oriented development, smart growth, environmental justice, ecological footprint, urban renewal | W, own articles. Contract buying in installments (the Elm Street text): memory |
 | Informal settlement and security of tenure | W: Slum |
@@ -77,7 +77,11 @@ with the pieces that test each. The skills by weight: concepts 25-36%, spatial r
 | HDI: life expectancy, education, income. GII: reproductive health, empowerment, labor market | W: Human Development Index; Gender Inequality Index |
 | OPEC, Mercosur (Argentina, Bolivia, Brazil, Paraguay, Uruguay), WTO, IMF conditions, neoliberal policies | W, own articles |
 | Export-processing zone, international division of labor, post-Fordism, just-in-time | W: Free-trade zone; New international division of labour; Post-Fordism; Just-in-time manufacturing |
-| Growth pole; quinary sector | memory; both names are in the course description |
+| Growth pole: a leading industry whose links spread growth (Perroux) | search (transportgeography.org, San José State University) |
+| Quinary sector: the highest level of decision making; writers differ on what else belongs to it | search |
+| Economies of scale; local multiplier effect, and its reverse when a large employer leaves; comparative advantage; packing and cracking; rule of 70 | W: Economies of scale; Local multiplier effect; Comparative advantage; Gerrymandering; Doubling time |
+| Dispersed, linear and clustered settlements; reference and thematic maps; types of diffusion | W: Dispersed settlement; Linear settlement; Nucleated village; Thematic map; Cultural diffusion |
+| Members of the EU (27), NATO (32), ASEAN (11), the African Union (55) and the Arctic Council (8) | W: Member state of the European Union; Member states of NATO; ASEAN; Member states of the African Union; Arctic Council. Every name in `map_figures.py` was found on its page by code, and the totals agree |
 | 17 Sustainable Development Goals, 2015 | W: Sustainable Development Goals |
 | Coffee from Ethiopia, Brazil the largest grower; tomatoes from the Americas | W: Coffee; Columbian exchange |
 
