@@ -4,8 +4,9 @@ The Science bank asks each question about one table or one graph. The ACT asks i
 Science questions in passages: a description of a study or of several experiments, two or
 three tables or figures, and six or seven questions, some of which need two of the tables
 at once (docs/gaps/act.md, G2). The test has three kinds of passage, and each is here:
-Data Representation (four sets), Research Summaries (six) and Conflicting Viewpoints (two),
-half of each kind here and half, with graphs, in act_science_sets2.py.
+Data Representation (six sets), Research Summaries (nine) and Conflicting Viewpoints (three),
+a third of each kind here, a third with graphs in act_science_sets2.py, and a third in
+act_science_sets3.py, which adds the engineering passages.
 
 A set's stimulus has ``"type": "set"`` and a list of ``parts``, each an ordinary passage
 or table stimulus; the app shows them one under another (lib/.../question_view.dart).
@@ -21,6 +22,7 @@ and are not shuffled; in each set no letter is right more than twice.
 from __future__ import annotations
 
 from .act_science_sets2 import SETS2
+from .act_science_sets3 import SETS3
 from .util import mc
 
 SET_TAG_PREFIX = "passage-set:"
@@ -488,7 +490,7 @@ SETS = [
         ],
     },
 ]
-SETS += SETS2
+SETS += SETS2 + SETS3
 
 
 def set_id(sset) -> str:
@@ -510,7 +512,7 @@ def build_sets() -> list:
         stim = stimulus(sset)
         questions = []
         for skill, subskill, prompt, options, ci, notes, why in sset["questions"]:
-            tags = ["science", "science-set", KIND_TAG[sset["kind"]], SET_TAG_PREFIX + set_id(sset)]
+            tags = ["science", "science-set", KIND_TAG[sset["kind"]], *sset.get("tags", ()), SET_TAG_PREFIX + set_id(sset)]
             body = mc(prompt, list(options), ci, list(notes), subskill=subskill, qtype="data_interpretation",
                       explanation=why, est=EST_SECONDS, stimulus=stim, tags=tags)
             questions.append((skill, body))

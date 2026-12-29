@@ -187,6 +187,9 @@ class Check:
         expect(any(e["type"] == "text" and e["text"] == "km" for e in els), body, "the scale bar names no unit")
         bar_km = next(P._f(e["text"]) for e in els if e["type"] == "text" and e["x"] == bar["to"][0] and e["y"] > bar["to"][1])
         unit = bar_km / ((bar["to"][0] - bar["from"][0]) / step)
+        if "scale of the copy" in p:
+            wide = grab(rf"copy of the map each square is ({NUM}) cm wide", p)
+            return only(body, lambda t: t.startswith("1 : ") and P._f(t[4:]) == unit * 100000 / wide, "centimetres on the ground to one on the copy")
         if "written as a ratio" in p:
             wide = grab(rf"each grid square is ({NUM}) cm wide", p)
             return only(body, lambda t: t.startswith("1 : ") and P._f(t[4:]) == unit * 100000 / wide, "centimetres on the ground to one on the map")
@@ -232,7 +235,7 @@ def read_real_map(body):
         LEVELS[id(body)][name] = 0 if not dark else 2 if e.get("solid") else 1
     letters = {}
     for e in fig["elements"]:
-        if e["type"] == "text" and e["text"] in "ABCD" and len(e["text"]) == 1:
+        if e["type"] == "text" and e["text"] in "ABCDE" and len(e["text"]) == 1:
             home = {name for q, (name, _) in zip(polys, order) if within((e["x"], e["y"]), [tuple(p) for p in q["points"]])}
             expect(len(home) == 1, body, f"letter {e['text']} is on {sorted(home) or 'no state'}")
             letters[e["text"]] = home.pop()
@@ -261,7 +264,7 @@ def mf_org_map(self, body, tier):
         return only(body, lambda t: ORG_NAME[org] in t, ORG_NAME[org])
     if "Which description fits" in p:
         return only(body, lambda t: ORG_KIND[org] in t, ORG_KIND[org])
-    expect(len(letters) == 4, body, "four lettered states")
+    expect(len(letters) == len(body["choices"]) >= 4, body, "a lettered state for every choice")
     if "is a member?" in p or "is not a member?" in p:
         want = "is a member?" in p
         return only(body, lambda t: shaded[letters[t]] == want, "the lettered state that is shaded" if want else "the one that is not")

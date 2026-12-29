@@ -61,11 +61,11 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 
 | Helper | Part | State |
 |---|---|---|
-| `v321/calc` | AP Calculus AB, BC | working: 0 reviews logged, 192 topics listed |
-| `v321/precalc` | AP Precalculus | working: 0 reviews logged, 53 topics listed |
+| `v321/calc` | AP Calculus AB, BC | finished and merged; with blind-i |
+| `v321/precalc` | AP Precalculus | finished and merged; with blind-i |
 | `v321/stats` | AP Statistics | finished and merged; waits for a blind reader |
 | `v321/physics` | AP Physics 1 | finished and merged; waits for a blind reader |
-| `v321/chem` | AP Chemistry | working: 0 reviews logged, 91 topics listed |
+| `v321/chem` | AP Chemistry | finished and merged; waits for a blind reader |
 | `v321/bio` | AP Biology | finished and merged; 77 pieces wait for a blind reader |
 | `v321/apes` | AP Environmental Science | finished and merged; its new questions wait for a blind reader |
 | `v321/csp` | AP Computer Science Principles | finished and merged; 159 pieces wait for a blind reader |
@@ -73,8 +73,8 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/micro` | AP Microeconomics | finished and merged; 91 pieces wait for a blind reader |
 | `v321/gov` | AP Government | finished and merged; 246 pieces wait for a blind reader |
 | `v321/psych` | AP Psychology | finished and merged; 309 sets wait for a blind reader |
-| `v321/hug` | AP Human Geography | working: 0 reviews logged, 90 topics listed |
-| `v321/ush` | AP U.S. History | working: 309 reviews logged, 105 topics listed |
+| `v321/hug` | AP Human Geography | finished and merged; waits for a blind reader |
+| `v321/ush` | AP U.S. History | merged; the helper is looking up notes that rest on memory; 52 sets wait for a blind reader |
 | `v321/world` | AP World History | merged; the helper is looking up the facts of 148 rows whose notes rest on memory; 53 new sets wait for a blind reader |
 | `v321/euro` | AP European History | merged; the helper is looking up 178 pieces that rest on memory; 51 sets wait for a blind reader |
 | `v321/lang` | AP English Language | finished and merged |
@@ -82,11 +82,20 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/satmath` | SAT suite math 1: math_gen, math_extra, lessons, coverage | working: 175 reviews logged, 0 topics listed |
 | `v321/satmath2` | SAT suite math 2: typed_gen, hard_sat, gaps_gen, psat_math | working: 175 reviews logged, 101 topics listed |
 | `v321/satrw` | SAT and ACT grammar and evidence types, lessons, coverage | working: 0 reviews logged, 0 topics listed |
-| `v321/suitetexts` | SAT passages and short texts (texts1) | working: 296 reviews logged, 53 topics listed |
+| `v321/suitetexts` | SAT passages and short texts (texts1) | finished and merged; rewritten pairs and options with blind-eng |
 | `v321/texts2` | PSAT passages and short texts | finished and merged |
 | `v321/texts3` | PSAT 8/9 passages and short texts | finished and merged; rewritten options wait for a second reader |
 | `v321/actmath` | ACT Math | working: 0 reviews logged, 101 topics listed |
-| `v321/actsci` | ACT Science | working: 86 reviews logged, 26 topics listed |
+| `v321/actsci` | ACT Science | finished and merged; waits for a blind reader |
 | `v321/acteng` | ACT English and Reading | finished and merged; waits for a blind reader |
 | `v321/blind-eng` | blind reader: Language, PSAT pairs | finished and merged |
 | `v321/blind-lit` | blind reader: Literature | finished and merged, 630 of 630 |
+| `v321/blind-a` | blind reader: CSP, Government | working since 22:00 UTC |
+| `v321/blind-b` | blind reader: Environmental Science, Biology | working since 22:00 UTC |
+| `v321/blind-c` | blind reader: Macro, Micro | working since 22:00 UTC |
+| `v321/blind-d` | blind reader: Psychology, Statistics | working since 22:00 UTC |
+| `v321/blind-e` | blind reader: World and European History sets | working since 22:00 UTC |
+| `v321/blind-f` | blind reader: Physics 1, ACT English and Reading, PSAT 8/9 options | working since 22:00 UTC |
+| `v321/blind-g` | blind reader: Chemistry, Human Geography | working since 22:10 UTC |
+| `v321/blind-h` | blind reader: U.S. History sets, ACT Science | working since 22:10 UTC |
+| `v321/blind-i` | blind reader: Calculus, Precalculus | working since 22:20 UTC |

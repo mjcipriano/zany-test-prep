@@ -687,7 +687,7 @@ e: Congress formally declared war on North Vietnam for the first time | American
 
 # the Voting Rights Act of 1965
 d: A law prohibiting discrimination in hotels, restaurants and hiring | A constitutional amendment lowering the voting age to eighteen | A constitutional amendment giving the District of Columbia electoral votes in presidential elections
-c: The assassination of Martin Luther King Jr. | Southern states' own repeal of poll taxes | A Supreme Court ruling that struck down all literacy tests
+c: The assassination of Martin Luther King Jr. in Memphis | Southern states' own repeal of poll taxes | A Supreme Court ruling that struck down all literacy tests
 e: Poll taxes and literacy tests remained in use across the South | Black voter turnout in the South declined | Southern states lost their seats in Congress
 
 # the creation of Medicare

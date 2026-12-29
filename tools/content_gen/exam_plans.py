@@ -303,7 +303,7 @@ ACT_SCIENCE = [
     SkillSpec("data_representation", tiers=SCI3),
     SkillSpec("trends_extrapolation", tiers=SCI3),
     SkillSpec("experimental_design", tiers=SCI3),
-    SkillSpec("conflicting_viewpoints", tiers=READ3),
+    SkillSpec("conflicting_viewpoints", tiers=READ3, bank_per_tier=30),   # 129 written questions in all
 ]
 
 
@@ -382,7 +382,6 @@ ACT_PLAN = ExamPlan(
     skill_titles={**SKILL_TITLES, **ACT_TITLE_OVERRIDES},
     # ACT Math has had four options, like the other sections, since the 2025 enhancements.
     bank_per_kind={"english": 200, "math": 160, "science": 150},
-    no_bank_skills=frozenset({"conflicting_viewpoints"}),
     transforms=[act_no_change],
     exclude_family=_act_exclude,
     accept_body=_act_accept,
