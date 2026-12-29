@@ -1234,7 +1234,7 @@ TEACHING_SCREENS = {
                   "b; those give the factors (x + p)(x + q). A factor (x − r) means r is a "
                   "root that makes the trinomial zero."),
          "key_points": ["Find two numbers: product c, sum b.",
-                        "Factor (x − r) <→ root r."]},
+                        "Factor (x − r) ↔ root r."]},
         {"title": "Try the moves",
          "body": ("(x − 4)(x + 3) = x² − x − 12 (x² term 1, middle −x, constant −12). "
                   "Reverse: x² − x − 12 factors back to (x − 4)(x + 3), so (x − 4) is a "
