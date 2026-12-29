@@ -38,7 +38,7 @@ NOTES.update(parse("""
 # the-first-meeting-of-the-house-of-burgesses
 d: Town meetings grew up in New England, and this assembly met in Virginia. | Burgesses were elected by the colonists. They were not appointed governors. | Only Virginia took part. It was no meeting of several colonies.
 c: The company still ran Virginia in 1619. Direct royal rule came later, and it was no reason to call an assembly. | There was no revolt. The company offered the assembly to make the colony more attractive. | Virginia was not a Puritan colony. The company wanted settlers and profit.
-e: Virginians elected their own assembly. They never had members in Parliament. | The company did not leave. It was trying to make the colony grow. | Servants did not gain the right to office. The assembly was led by landholders.
+e: Virginians elected their own assembly. They never had members in Parliament. | The company did not leave. It was trying to make the colony grow. | The company let the settlers elect the burgesses. It did not open every office to servants.
 
 # the-founding-of-jamestown
 d: This is Plymouth, founded in 1620. | Roanoke came first and did not last. | The colony was English. Spain's lasting settlement was in Florida.
@@ -87,8 +87,8 @@ e: Native nations lost land and power. | Twelve towns were destroyed, but the co
 
 # the-first-great-awakening
 d: This describes the Enlightenment, which put reason first. | =the Second Great Awakening | The revivals grew outside official control and often divided the established churches.
-c: The governors did not lead the revivals. Traveling preachers did. | That war began in 1754, after the height of the revivals. | Preachers relied on hearers who knew the Bible well.
-e: The revivals weakened the hold of the old churches. | Some colonies went on taxing people for churches until after independence. | Religious feeling grew, and new churches were founded.
+c: The governors did not lead the revivals. Traveling preachers did. | That war began in 1754, after the height of the revivals. | Preachers such as Whitefield drew huge crowds. The cause was a wish for a warmer, more personal faith.
+e: The revivals split many churches into rival camps and weakened the old order. | Some colonies went on taxing people for churches until after independence. | Religious feeling grew, above all among Baptists and Methodists.
 
 # the-founding-of-georgia
 d: This is Maryland. | This is New York, taken from the Dutch in 1664. | This is Pennsylvania.
@@ -118,7 +118,7 @@ e: The colony made slavery harsher. It did not begin to end it. | Spain had offe
 # the-trial-of-john-peter-zenger
 d: This was James Otis, in 1761, on searches by customs officers. | The jury found Zenger not guilty. | This was the trial after the Boston Massacre.
 c: This tax, the Stamp Act, came thirty years later. | The case began with articles against the governor, not with a license law. | The quarrel was about a newspaper, not about churches.
-e: The verdict changed no law, but it encouraged printers. | Governors found it harder to punish critics. | He was acquitted and went on printing.
+e: The verdict changed no law, but it encouraged printers. | The verdict went against the governor, and Zenger became a symbol of a free press. | He was acquitted and went on printing.
 """))
 
 NOTES.update(parse("""
@@ -194,7 +194,7 @@ e: At first the amendments limited only the federal government. | They limited t
 
 # the-constitutional-convention
 d: This was the Annapolis Convention of 1786. | This was the Continental Congress of 1776. | =the Hartford Convention
-c: This demand came afterward, in the debate over ratifying the Constitution. | No new war was at hand in 1787. | The complaint was that the states had too much power and Congress too little.
+c: This demand came afterward, in the debate over ratifying the Constitution. | No new war was at hand in 1787. | The complaint was that Congress was too weak, not that the states were.
 e: This is close to the old Articles. The plan had two houses, a president and courts. | The Articles were replaced. | The trade in captives could be banned after twenty years. Slavery was left in place.
 
 # the-northwest-ordinance
@@ -205,7 +205,7 @@ e: The law promised that they could become states equal to the old ones. | Slave
 # the-whiskey-rebellion
 d: =Shays' Rebellion | The farmers rose against a tax, not against treaties. | New England merchants protested against the embargo of 1807.
 c: These hardships led to Shays' Rebellion. | The British forts were a different quarrel. | Congress sold western land. There was no ban.
-e: The tax stayed in force for years, and Hamilton was not dismissed. | The farmers went home when the militia came. | The federal government went on collecting its own taxes.
+e: The tax stayed in force for years, and Hamilton was not dismissed. | The rebel leaders fled before the militia arrived, and there was no battle. | The federal government went on collecting its own taxes.
 
 # washingtons-farewell-address
 d: He warned against permanent alliances with anyone. | These were Hamilton's plans of 1790 and 1791. | =the Monroe Doctrine
@@ -232,7 +232,7 @@ e: The Federalists gave up office peacefully. | The Constitution stayed in force
 # the-embargo-act
 d: This was a protective tariff. The first came in 1816. | This belongs to the quarrel with France in 1798. | War was declared five years later, in 1812.
 c: The merchants wanted to trade and hated the law. | Britain did not invade until the War of 1812. | The United States had owned New Orleans since 1803.
-e: Neither country gave way, and the embargo was dropped in 1809. | Exports fell by about four-fifths in a year. | New England turned against Jefferson's party.
+e: Neither country gave way, and the embargo was dropped in 1809. | Trade was shut off by law, and American ports suffered. | New England turned against Jefferson's party.
 
 # the-hartford-convention
 d: The War Hawks wanted the war. These delegates opposed it. | This was the Annapolis Convention of 1786. | =the Nullification Crisis
@@ -242,7 +242,7 @@ e: The delegates did not vote to leave the Union. | They asked for such a change
 # the-louisiana-purchase
 d: This was the treaty with Spain of 1819. | This followed the Mexican-American War. | This was the Oregon Treaty of 1846.
 c: The concern was New Orleans and the river. Texas was not part of the plan. | Waterloo was fought in 1815. | The Federalists criticized the purchase.
-e: Spain protested but did not go to war. | The western states mostly backed Jefferson's party. | The treaty left slavery alone. The question came to a head in 1820.
+e: Spain protested but did not go to war. | Jefferson's party was the one that favored growth to the west, and it only grew stronger. | The treaty left slavery alone. The question came to a head in 1820.
 
 # the-missouri-compromise
 d: =the Compromise of 1850 | =the Kansas–Nebraska Act | This was agreed on in 1787, when the Constitution was written.
@@ -262,7 +262,7 @@ e: The Americans tried to take Canada and failed. | Opposition to the war ruined
 # nat-turners-rebellion
 d: =the Stono Rebellion | =John Brown's raid on Harpers Ferry | This was Denmark Vesey's plan of 1822.
 c: Britain had made such offers in earlier wars, not in 1831. | Virginia had no such law. It debated the idea after the revolt and turned it down. | Union troops came to Virginia in the 1860s.
-e: Virginia's lawmakers debated this and voted against it. | The laws were made harsher. | After one debate in Virginia the subject was closed.
+e: Virginia's lawmakers debated this and voted against it. | The laws were made harsher. | Virginia debated slavery that winter, and the side that defended it won.
 
 # the-bank-war
 d: This was over Worcester v. Georgia. | This was in 1791, in Washington's time. | =McCulloch v. Maryland
@@ -337,7 +337,7 @@ c: The Bureau was to help freed people, not planters. | Johnson pardoned former 
 e: Hopes for land were disappointed. | Most southern leaders hated the Bureau, and Congress let it end. | Sharecropping spread in these years.
 
 # the-emancipation-proclamation
-d: It left out the loyal slave states. | =the Thirteenth Amendment | It said nothing about citizenship or voting.
+d: It left out the loyal slave states. | =the Thirteenth Amendment | It freed people in the areas in rebellion. It did not make anyone a citizen or a voter.
 c: The border states wanted to keep slavery. | The Court had made no such ruling. | Britain set no such condition, though the order did please many people there.
 e: This took the Thirteenth, Fourteenth and Fifteenth Amendments. | Both countries stayed out of the war. | The border states stayed in the Union.
 
@@ -353,8 +353,8 @@ e: The Court allowed segregation in 1896. | Women waited until 1920. | The amend
 
 # the-homestead-act
 d: This was the Morrill Act, passed in the same year. | This was the Pacific Railroad Act, passed in the same year. | =the Dawes Act
-c: Southern planters had opposed free homesteads. | Native nations did not agree to this. They were pushed off the land. | The gold rush was in 1849, and most gold seekers wanted no farm.
-e: Few freed families had the money to go west and start a farm. | The settlers took their land. | Settlement sped up, because the land was nearly free.
+c: Southern planters had opposed free homesteads. | Native nations did not agree to this. They were pushed off the land. | Gold was found in California in 1848. The act of 1862 was about farms.
+e: Homesteads under this act were mostly in the West. Few freed people had the means to claim one. | The settlers took their land. | Settlement sped up, because the land was nearly free.
 
 # the-thirteenth-amendment
 d: =the Fourteenth Amendment | =the Fifteenth Amendment | =the Emancipation Proclamation
@@ -431,7 +431,7 @@ e: No labor party came near to this. | The Federation mostly left them out. | It
 # the-great-railroad-strike
 d: =the Pullman Strike | =the Homestead Strike | These workers were on the railroads, not in textile mills.
 c: There was no such law. | This was Eugene Debs, in 1894. | There was no such order. Few railroad workers had a union.
-e: Most strikers went back without a gain. | The railroads stayed in private hands. | This came in 1935.
+e: The strike was put down by militia and federal troops, with no such gains. | The railroads stayed in private hands. | This came in 1935.
 
 # the-homestead-strike
 d: =the Pullman Strike | =the Great Railroad Strike | The Lawrence strike was in 1912.
