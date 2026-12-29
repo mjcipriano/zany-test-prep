@@ -62,17 +62,38 @@ the Wikipedia article was compared with our definition on 28 December 2026.
 
 ## Not confirmed on a page
 
-- "The price of insulin rises by half, and patients buy almost the same amount" is an illustration, not a finding.
-- Four statements rest on the summary of a web search; no page was opened. (1) and (2) A regulated monopoly's "socially
-  optimal price" is P = MC and its "fair-return price" is P = ATC. (3) The world price is the price of a good in the
-  international market. (4) The holders of free import licenses receive what an equal tariff would raise.
+- Three statements rest on the summary of a web search; no page was opened. (1) A regulated monopoly's price at P = MC is
+  called the "socially optimal price" (that it is the efficient one is in the course description). (2) The world price is
+  the price of a good in the international market. (3) Growth of an industry bids input prices up (increasing-cost) or
+  brings them down (decreasing-cost), and long-run supply slopes accordingly; that the three kinds exist is PRD-3.A.8.
 - Compensating differential and economic rent are taught here but are not in the course description. They are harmless.
 
 ## Fifth answer choices for the concept questions
 
-Each of the 128 terms has a fourth wrong definition and a fourth near miss of its own (`wrong_more_mic.py`), so no
-option of a Micro concept question is the right answer to another one. They were written from the reviewer's own
-knowledge of how each term is misread; no source exists for a wrong answer.
+Each of the 128 terms has a fourth wrong definition and a fourth near miss of its own (`wrong_more_mic.py`), written
+from the reviewer's own knowledge of how each term is misread; no source exists for a wrong answer. A blind reader went
+through all of them on 29 December 2026 and replaced those of 13 terms: definitions of another term (absolute advantage,
+explicit and implicit cost, wage taker), consumer surplus offered as a wrong "surplus", and pairs that said the same.
+
+## Second reading, 29 December 2026 (blind-c)
+
+The 11 lesson cards were read sentence by sentence against the course description and these pages, and so were the ten
+statements that had rested on memory:
+
+| Statement | Page | Verdict |
+|---|---|---|
+| Insulin as the example of inelastic demand | Price elasticity of demand: "such as the case of insulin for those who need it" | holds |
+| A good is scarce when more is wanted than there is at a price of zero; a shortage is about the price | Scarcity; Economic shortage | holds |
+| Capital means produced goods used to produce more, not money | Capital (economics); Factors of production | holds |
+| Spare capacity and time make supply more elastic; a fixed quantity is perfectly inelastic | Price elasticity of supply; Supply and demand | holds |
+| Marginal cost falls at first and then rises | Cost curve | holds |
+| Number of sellers, product and entry for the four market structures | Market structure | holds |
+| Holders of free import licenses receive the gap between the home price and the world price | Tariff-rate quota ("quota rent"); Import quota (licenses free of charge) | holds |
+| "Fair return": price where average total cost meets demand, a normal profit | Average cost pricing | holds |
+| A minimum wage can raise employment under a single employer | Monopsony | holds |
+
+Changed in the lessons: "A subsidy to sellers lowers supply" (the curve moves down, but supply grows); "The law decides who
+pays whom" (under one of the two laws nobody pays); "Most of the exam's graphs are two or three straight lines" (no source).
 
 ## Faults found in this round
 
