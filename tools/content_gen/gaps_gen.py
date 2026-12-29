@@ -215,14 +215,15 @@ def ne_expressions(rng, d):
     if d == "medium":
         den = f"{factor(a)}{factor(b)}"
         right = f"({poly([2, a + b])}) / ({den})"
+        one = rng.choice([(f"({poly([2, a + b])}) / (({shifted(a)}) + ({shifted(b)}))", "The common denominator is the product of the "
+                                                                                       "denominators, not their sum."),
+                          (f"({poly([1, a + b, a * b])}) / ({den})", "This multiplies the two denominators to make the numerator. "
+                                                                     "Add the two cross products instead.")])           # both are equal to 1
         wrong = [(f"2 / ({poly([2, a + b])})", "Fractions are not added by adding their numerators and denominators."),
                  (f"2 / ({den})", f"With the common denominator, the first numerator is {shifted(b)} and the second is {shifted(a)}, not 1 and 1."),
                  (f"({poly([1, a + b])}) / ({den})", "Each fraction brings an x to the numerator, so there are two."),
                  (f"1 / ({poly([2, a + b])})", "The denominators cannot be added. Use a common denominator."),
-                 (f"({poly([2, a + b])}) / (({shifted(a)}) + ({shifted(b)}))", "The common denominator is the product of the "
-                                                                               "denominators, not their sum."),
-                 (f"({poly([1, a + b, a * b])}) / ({den})", "This multiplies the two denominators to make the numerator. "
-                                                            "Add the two cross products instead."),
+                 one,
                  (f"({poly([2, a + b])}) / (2{den})", "The denominator is the same for both fractions, so it is not doubled.")]
         return text(rng, f"Which expression is equivalent to 1/{factor(a)} + 1/{factor(b)}?", right,
                     by_length(rng, right, [], wrong), sub=sub, tags=tags,
@@ -457,7 +458,7 @@ def si_generalize(rng, d):
                     sub=sub, tags=["inference", "bias"],
                     why=f"The sample is not random: {note}. Such a group can differ from the rest of the population.")
     n = rng.choice([80, 120, 150, 200, 250])
-    return text(rng, f"From a list of all the {the_part}, a researcher chose {n} at random and asked whether they {topic}. "
+    return text(rng, f"A researcher is studying {pop}. From a list of all the {the_part}, the researcher chose {n} at random and asked whether they {topic}. "
                      f"What is the largest population to which the results can be generalized?", f"All the {the_part}",
                 [(f"All the {poss}", "The list left some of them out, so not all of them could be chosen."),
                  (f"The {n} who were asked, and no one else", "They were chosen at random from the list, so the results extend to everyone on it."),

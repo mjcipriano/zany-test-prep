@@ -702,16 +702,17 @@ def _(g, q):
     return len(s)
 
 
-@rule(r"theater has (\d+) seats.* has (\d+) more seats", r"saves \$(\d+) in the first week and then \$(\d+) more", r"covers (\d+) miles in the first week and (\d+) more")
+@rule(r"same number of seats more than the row in front.* [Rr]ow (\d+) has (\d+) seats, and row (\d+) has (\d+) seats\.", r"always by the same amount\. \w+ saves \$(\d+) in week (\d+) and \$(\d+) in week (\d+)\.",
+      r"always by the same number\. The runner covers (\d+) miles in week (\d+) and (\d+) miles in week (\d+)\.")
 def _(g, q):
-    s, end = [int(g[0])], re.search(r"last row has (\d+)|that week \$(\d+)|cover (\d+) miles\?", q["prompt"])
+    a, b, c, d = map(int, g)
+    (p, u), (r, v) = ((a, b), (c, d)) if "theater" in q["prompt"] else ((b, a), (d, c))
+    row = next({i + 1: x + i * s for i in range(60)} for s in range(1, 40) for x in range(1, 200) if x + (p - 1) * s == u and x + (r - 1) * s == v)
+    ask = q["prompt"].split(". ")[-1]
+    end = re.search(r"Which row has (\d+) seats|save \$(\d+)|cover (\d+) miles\?", ask)
     if end:
-        while s[-1] < int(next(v for v in end.groups() if v)):
-            s.append(s[-1] + int(g[1]))
-        return len(s)
-    for _ in range(nth(q["prompt"]) - 1):
-        s.append(s[-1] + int(g[1]))
-    return s[-1]
+        return next(i for i, x in row.items() if x == int(next(w for w in end.groups() if w)))
+    return row[int(re.search(r"(?:row|week) (\d+)\?", ask)[1])]
 
 
 @rule(r"viewed (\d+) times\..* views is (\w+)(?: times)? .* on day (\d+)", r"colony has (\d+) bacteria .* the number (\w+)(?: (\d))?.* start of the (\d+)\w+ hour")

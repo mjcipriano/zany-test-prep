@@ -261,6 +261,8 @@ def _extreme_distractors(rng, prompt, correct, specs, ds, need, fmt):
             seen.add(fmt(v))
             keep.append((fmt(v), r))
     keep = keep[:need]
+    if not keep:                         # never three invented numbers: a slip the student may have made must be there
+        return None
     if len(keep) < need:
         extra = _near_values(rng, correct, set(values), need - len(keep), below=want_largest)
         extra = [v for v in extra if fmt(v) not in seen and _PLAIN_NUMBER.match(fmt(v))]
@@ -280,18 +282,19 @@ def _pow_distractors(rng, base, exp, specs, n=None):
     exponents so string-answer items always have enough options."""
     n = n or _need()
     correct = f"{base}^{exp}"
-    seen = {correct}
+    size = lambda s: Fraction(int(s.split("^")[0])) ** int(s.split("^")[1])       # 9^8 and 3^16 are one number
+    seen = {size(correct)}
     out = []
     for s, rat in specs:
-        if s not in seen:
-            seen.add(s)
+        if size(s) not in seen:
+            seen.add(size(s))
             out.append((s, rat))
     k = 1
     while len(out) < n:
         for cand in (exp + k, exp - k):
             s = f"{base}^{cand}"
-            if s not in seen:
-                seen.add(s)
+            if size(s) not in seen:
+                seen.add(size(s))
                 out.append((s, f"The exponent is too {'small' if cand < exp else 'large'}."))
                 if len(out) == n:
                     break
@@ -1279,7 +1282,7 @@ def li_must_be_true(rng, d):
     c = rng.randint(1, 12)
     prompt = f"If x > {_m(x0)}, which of the following must be true?"
     correct = f"{k}x + {c} > {_m(k * x0 + c)}"
-    ds = [(f"{k}x + {c} < {_m(k * x0 + c)}", f"Multiplying by {k} and adding {c} keeps the direction of the inequality."),
+    ds = [(f"{k}x + {c} > {_m(k * (x0 + c))}", f"Only {_m(x0)} is multiplied by {k}. The {c} is added afterward."),
           (f"−x > {_m(-x0)}", "Multiplying by −1 flips the inequality."),
           (f"x − {c} > {_m(x0)}", f"Subtracting {c} lowers the boundary to {_m(x0 - c)}."),
           # x > x0 ≥ 0 DOES imply x² > x0², so that option only works for x0 < 0.
@@ -1476,8 +1479,7 @@ def sys_which_system(rng, d):
         correct = f"p + h = {n}; {p1}p + {p2}h = {T}"
         ds = [(f"p + h = {T}; {p1}p + {p2}h = {n}", "The number of books and the dollar total are swapped."),
               (f"p + h = {n}; {p2}p + {p1}h = {T}", "The prices are attached to the wrong kinds of book."),
-              (f"{p1}p + {p2}h = {n}; p + h = {T}", "Prices multiply the counts in the money equation."),
-              (f"p + h = {n}; {p1 + p2}(p + h) = {T}", "Each kind of book has its own price.")]
+              (f"p + h = {T}; {p2}p + {p1}h = {n}", "The two totals are swapped, and so are the two prices.")]
         expl = f"Counts add to {n}; money is {p1} per paperback and {p2} per hardcover, totaling {T}."
     else:
         r1, r2 = rng.randint(12, 20), rng.randint(5, 9)      # flat ground, then the climb
@@ -1491,7 +1493,7 @@ def sys_which_system(rng, d):
         ds = [(f"f + c = {D}; {r1}f + {r2}c = {h}", "Hours add to {0}, miles add to {1}.".format(h, D)),
               (f"f + c = {h}; {r2}f + {r1}c = {D}", "The speeds are matched to the wrong segments."),
               (f"f + c = {h}; f/{r1} + c/{r2} = {D}", "Distance is rate × time, not time ÷ rate."),
-              (f"{r1}f + {r2}c = {h}; f + c = {D}", "Rate × time gives miles, not hours.")]
+              (f"f + c = {D}; {r2}f + {r1}c = {h}", "The two totals are swapped, and so are the two speeds.")]
         expl = f"Times add to {h} hours; distances {r1}f and {r2}c add to {D} miles."
     return _text_mc(rng, prompt, correct, ds, subskill="substitution",
                     explanation=expl, tags=["algebra", "systems", "model"], est=85,
@@ -2466,9 +2468,10 @@ def ex_rewrite_radical(rng, d):
         prompt = f"Which of the following is equivalent to x^({p}/{q}) for x > 0?"
         under = f"(x^{p})" if p != 1 else "x"
         correct = f"{root}{under}"
-        ds = [(f"{root}(x^{q})" if p != 1 else f"x^{q}", "The denominator is the root index, the numerator is the power."),
+        swapped = {2: "√", 3: "∛", 4: "∜", 5: "⁵√"}.get(p)
+        ds = [(f"{swapped}(x^{q})" if p != 1 else f"x^{q}", "The denominator is the root index, the numerator is the power."),
               (f"x^{p}/x^{q}" if p != 1 else f"x/{q}", "A fractional exponent is a root, not a quotient."),
-              (f"{'√' if q != 2 else '∛'}{under}", f"The denominator {q} means the {_root_name(q)}."),
+              (f"{'√' if q != 2 else '∜' if p == 3 else '∛'}{under}", f"The denominator {q} means the {_root_name(q)}."),
               (f"{p}{root}x" if p != 1 else f"{q}√x", "The numerator is a power on x, not a coefficient.")]
         expl = f"In x^({p}/{q}) the denominator {q} means the {_root_name(q)}" + (f" and the numerator {p} is the power" if p != 1 else "") + f", so it equals {correct}."
     else:
@@ -2958,9 +2961,10 @@ def rp_units(rng, d):
     big, small, f = rng.choice(_UNITS)
     if d == "easy":
         n = rng.randint(2, 40)
+        given = "" if small in ("seconds", "minutes", "hours", "days") else f" ({_count(1, big)} = {f:,} {small}.)"      # the tests state every conversion but those of time
         if rng.random() < 0.5:
             val = n * f
-            prompt = f"How many {small} are in {n} {big}?"
+            prompt = f"How many {small} are in {n} {big}?{given}"
             expl = f"{_count(1, big)} = {f} {small}, so {n} × {f} = {val} {small}."
             ds = [(Fraction(n, f), f"This divides by {f}. There are more {small} than {big}, so multiply."),
                   (n + f, "Convert by multiplying, not adding."),
@@ -2968,7 +2972,7 @@ def rp_units(rng, d):
                   (n * f * 2, f"This is twice as many; 1 {_one(big)} is {f} {small}.")]
         else:
             val = n
-            prompt = f"How many {big} are equal to {n * f} {small}?"
+            prompt = f"How many {big} are equal to {n * f} {small}?{given}"
             expl = f"Divide by {f}: {n * f} ÷ {f} = {n} {big}."
             ds = [(n * f * f, f"This multiplies by {f}. There are fewer {big} than {small}, so divide."),
                   (n * f - f, "Convert by dividing, not subtracting."),
@@ -5905,7 +5909,7 @@ def ex_radical_ops(rng, d):
 def ex_exp_expressions(rng, d):
     """Signed bases, zero exponents, and rewriting b^(x+k) (text options)."""
     if d == "easy":
-        b = rng.randint(2, 6)
+        b = rng.randint(2, 9)
         n = rng.randint(3 if b == 2 else 2, 5 if b <= 3 else 3)
         kind = rng.choice(["neg_paren", "neg_noparen", "zero"])
         if kind == "neg_paren":
@@ -5932,7 +5936,7 @@ def ex_exp_expressions(rng, d):
                              f"For all real x, {b}^(x + {k}) is equal to which of the following?",
                              f"Which expression is equivalent to {b}^(x + {k}) for every value of x?"])
         correct = f"{b ** k}·{b}^x"
-        ds = [(f"{b}^x + {b ** k}", "Adding exponents comes from multiplying, so the result is a product, not a sum."), (f"{b * k}·{b}^x", "{0}^{1} = {2}, not {0}·{1}.".format(b, k, b ** k)), (f"{b}^x + {k}", "The {0} is in the exponent; rewrite as a product.".format(k)), (f"({b}^x)^{k}", f"That would be {b}^({k}x).") if k > 1 else (f"{b}^x + {b}^{k}", "A sum in the exponent comes from multiplying powers, not from adding them.")]
+        ds = [(f"{b}^x + {b ** k}", "Adding exponents comes from multiplying, so the result is a product, not a sum."), (f"{b * k}·{b}^x", "{0}^{1} = {2}, not {0}·{1}.".format(b, k, b ** k)), (f"{b}^x + {k}", "The {0} is in the exponent; rewrite as a product.".format(k)), (f"({b}^x)^{k}", f"That would be {b}^({k}x).") if k > 1 else (f"{b * b}^x", f"The new factor {b} is multiplied once. It does not join the base, which is used x times.")]
         expl = f"{b}^(x + {k}) = {b}^x · {b}^{k} = {correct}."
     else:
         kind = rng.choice(["diff", "ratio", "sum"])

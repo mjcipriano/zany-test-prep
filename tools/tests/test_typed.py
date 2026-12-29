@@ -428,6 +428,12 @@ class FormTests(unittest.TestCase):
                 if q["explanation"].endswith(f"Type {q['answer']['accepted'][0]}.") and "%" in q["explanation"]:
                     self.assertIn("percent", p)
 
+    def test_a_year_has_no_comma(self):
+        for d in ("easy", "medium"):
+            for seed in range(150):
+                q = t.ty_bar_compare(random.Random(seed), d)
+                self.assertNotRegex(f"{q['prompt']} {q['explanation']} {q['answer']}", r"\b2,0[12]\d\b")
+
     def test_mistakes_are_wrong_and_explained(self):
         told = total = 0
         for skill, d, fn in rows():
