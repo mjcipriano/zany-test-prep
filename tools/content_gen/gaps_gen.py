@@ -26,7 +26,7 @@ def _num(rng, prompt, val, wrong, **kw):
     four that the ACT needs are drawn again, so none is filled in with a chance number."""
     if len({F(v) for v, _ in wrong} - {F(val)}) < 4:
         raise Degenerate("too few different wrong answers")
-    return num(rng, prompt, val, wrong, **kw)
+    return num(rng, prompt, val, wrong, years=(), **kw)
 
 
 @retrying
