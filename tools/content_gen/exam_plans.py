@@ -480,9 +480,9 @@ PSAT89_PLAN = replace(
     out_of_scope={
         "le_literal": "h",                          # some have a letter in a denominator; psat_math.pl_formula instead
         "fn_undefined": "emh", "ex_radicals": "emh", "ex_radical_ops": "emh", "ex_rewrite_radical": "emh",
-        "ex_gridin": "mh", "ex_evaluate": "h", "ex_solve_exponential": "h", "ex_compound": "mh",
-        "ex_model": "emh", "ex_identify_type": "mh", "ty_growth_exponent": "h", "ty_power_rule": "h",
-        "poly_divide": "emh", "poly_evaluate": "h", "poly_zeros": "mh", "fn_compose_transform": "emh",
+        "ex_gridin": "mh", "ex_evaluate": "h", "ex_solve_exponential": "h", "ex_compound": "emh",
+        "ex_model": "emh", "ex_identify_type": "emh", "ty_growth_exponent": "h", "ty_power_rule": "h",
+        "poly_divide": "emh", "poly_evaluate": "h", "poly_zeros": "emh", "fn_compose_transform": "emh",
         "q_discriminant": "emh", "sys_dependent": "emh", "sys_solution_count": "emh",
         "st_spread": "mh", "st_compare_tables": "emh", "st_quartiles": "emh",
         "pb_compound": "mh", "pb_counting": "emh", "pb_expected": "h", "pb_geometric": "h",
