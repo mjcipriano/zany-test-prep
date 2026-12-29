@@ -432,6 +432,11 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - A wrong statement is not the right one turned round. "A is higher than B" beside "B is
   higher than A" tells the student that one of the pair is the answer; compare another
   pair in the wrong option.
+- The options alone must not give the point away: three points in one corner of the plane and
+  the right one in another can be told apart without the graph. Put a wrong point near the
+  right one and the others far from each other.
+- "Which form displays the minimum as a constant?" needs numbers of which no other form shows
+  the same one by chance: 3(x + 8)² − 3 beside 3x² + 48x + 189 shows a 3 in both. Draw again.
 - An axis title is short where the tick labels are wide. The title of the vertical axis is
   drawn beside the middle tick: beside "1,000" on a tenfold scale it has room for one
   word ("Survivors", "y"), and the unit goes in the prompt and the caption.
