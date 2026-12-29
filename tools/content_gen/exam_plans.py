@@ -245,7 +245,8 @@ SAT_PLAN = ExamPlan(
     suite=True,
     # On no list of the suite (Appendix B): quartiles, the mode, counting, diagonals of polygons and
     # absolute value inequalities. The ACT keeps them.
-    out_of_scope={"st_quartiles": "emh", "pb_counting": "eh", "ap_diagonals": "emh", "ab_inequality": "emh"},
+    out_of_scope={"st_quartiles": "emh", "pb_counting": "eh", "ap_diagonals": "emh", "ab_inequality": "emh",
+                  "sg_two_spreads": "emh"},          # the PSAT 8/9's; st_spread and st_compare_tables ask it here
     left_out=re.compile(r"quartile|\bmode\b", re.IGNORECASE),
     # Circles, right triangles and trigonometry have a practice bank of 60 a tier from
     # their own stream (SkillSpec.own_bank): half of the test's Geometry and Trigonometry
@@ -449,7 +450,7 @@ PSAT_PLAN = replace(
         "av_gridin": "h", "rt_area_perimeter": "h", "pr_direct": "h", "wp_expression": "h", "ap_pairs": "h",
         "pb_gridin": "h",
         # suite_math.py: the unit circle, ratios from similar triangles and roots as exponents are the SAT's
-        "tr_unit_circle": "emh", "tr_similar": "emh", "ex_which_form": "h",
+        "tr_unit_circle": "emh", "tr_similar": "emh", "ex_which_form": "h", "sg_two_spreads": "emh",
     },
     left_out=re.compile(r"randomly assign|random assignment|radian|second random sample|quartile|\bmode\b|x⁴|\^\(1/|"
                         r"(sin|cos)\([^)]*\)° = (sin|cos)", re.IGNORECASE),
