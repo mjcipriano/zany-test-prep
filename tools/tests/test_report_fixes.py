@@ -157,13 +157,15 @@ class TwoSituationTests(unittest.TestCase):
         for path in sorted((helpers.ROOT / "content" / "exams").glob("*/questions/**/*.json")):
             for q in json.loads(path.read_text()):
                 choices = q.get("choices") or []
-                if len(choices) != 4 or not all(c["text"].startswith("Situation 1:") for c in choices):
+                if len(choices) not in (4, 5) or not all(c["text"].startswith("Situation 1:") for c in choices):
                     continue
                 parts = [re.fullmatch(r"Situation 1: (.*); Situation 2: (.*)", c["text"]).groups() for c in choices]
                 first, second = collections.Counter(p[0] for p in parts), collections.Counter(p[1] for p in parts)
-                self.assertEqual(sorted(first.values()), [2, 2], q["question_id"])
-                self.assertEqual(sorted(second.values()), [2, 2], q["question_id"])
-                self.assertEqual(len(set(parts)), 4, q["question_id"])
+                # a fifth choice (Human Geography and economics) uses two names that stand nowhere else
+                grid = [1, 2, 2] if len(choices) == 5 else [2, 2]
+                self.assertEqual(sorted(first.values()), grid, q["question_id"])
+                self.assertEqual(sorted(second.values()), grid, q["question_id"])
+                self.assertEqual(len(set(parts)), len(choices), q["question_id"])
                 seen += 1
         self.assertGreater(seen, 600)
 
