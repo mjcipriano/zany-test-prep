@@ -88,7 +88,7 @@ class TargetedTest(unittest.TestCase):
 
     def test_expected_count_rounds_to_nearest(self):
         for q in sample(math_gen.pb_expected, "easy"):
-            pct, n = map(int, re.search(r"(\d+)% of .* If (\d+) ", q["prompt"]).groups())
+            pct, n = (int(g.replace(",", "")) for g in re.search(r"(\d+)% of .* If ([\d,]+) ", q["prompt"]).groups())
             exact = Fraction(pct * n, 100)
             self.assertLessEqual(abs(parse_number(keyed(q)) - exact), Fraction(1, 2))
 
@@ -127,7 +127,7 @@ class TargetedTest(unittest.TestCase):
 
     def test_power_distractors_never_equal_the_key(self):
         def log_value(text):  # b^e compared as e·ln b (9^1296 is too big to expand)
-            b, e = re.fullmatch(r"(\d+)\^(-?\d+)", text).groups()
+            b, e = re.fullmatch(r"(\d+)\^(-?\d+)", text.replace(",", "")).groups()
             return round(int(e) * math.log(int(b)), 9) if int(b) > 1 else 0.0
         for q in sample(math_gen.ex_rules, "medium", n=400):
             vals = [log_value(c["text"]) for c in q["choices"]]

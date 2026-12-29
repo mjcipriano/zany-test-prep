@@ -866,12 +866,12 @@ HARD = {
                "Both ends give a series with √n on the bottom. At one end the signs alternate, and that makes the difference.",
                ["Write the endpoint series out before you name a test.",
                 "Slip: a closed or an open interval by habit. The two ends often behave differently."],
-               steps("Find the interval of convergence of ∑ (x − 2)ⁿ/(√n·3ⁿ), n ≥ 1.",
-                     "1. The ratio test gives |x − 2|/3 < 1, so −1 < x < 5.",
-                     "2. x = 5: the terms are 1/√n. This p-series, p = 1/2, diverges.",
-                     "3. x = −1: the terms are (−1)ⁿ/√n. They alternate and their sizes decrease to 0, so the series converges.",
-                     "4. The interval is −1 ≤ x < 5.",
-                     "Check: the center 2 is halfway between −1 and 5.")),
+               steps("Find the interval of convergence of ∑ (x − 4)ⁿ/(√n·6ⁿ), n ≥ 1.",
+                     "1. The ratio test gives |x − 4|/6 < 1, so −2 < x < 10.",
+                     "2. x = 10: the terms are 1/√n. This p-series, p = 1/2, diverges.",
+                     "3. x = −2: the terms are (−1)ⁿ/√n. They alternate and their sizes decrease to 0, so the series converges.",
+                     "4. The interval is −2 ≤ x < 10.",
+                     "Check: the center 4 is halfway between −2 and 10.")),
         screen("Taylor polynomials: values and error",
                "A Taylor polynomial about a stores the derivatives of f at a: the coefficient of (x − a)ⁿ is f⁽ⁿ⁾(a)/n!. To "
                "read a derivative, multiply by n!. The Lagrange error bound uses the next derivative: M·|x − a|ⁿ⁺¹/(n + 1)!, "
