@@ -79,7 +79,8 @@ class TransitionTierTests(unittest.TestCase):
 
     def test_nuanced_items_name_a_link_for_every_choice(self):
         for before, after, word, wrong in rw_gen._TRANS_NUANCED:
-            self.assertEqual(len(set(wrong)), 3, before)
+            self.assertGreaterEqual(len(wrong), 3, before)           # three of them are drawn for each question
+            self.assertEqual(len(set(wrong)), len(wrong), before)
             self.assertNotIn(word, wrong)
             for w in [word] + wrong:
                 self.assertIn(w, rw_gen._TRANS_SIGNALS, w)
