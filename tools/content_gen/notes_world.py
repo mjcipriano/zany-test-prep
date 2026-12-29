@@ -549,7 +549,7 @@ c: The powers were arming and had formed alliances | The Depression began in 192
 e: Many expected that, but it lasted more than four years | It became a war of trenches, with millions of dead | Machine guns made cavalry charges hopeless in the west
 
 # the Armenian genocide
-d: That was the Holocaust | Armenians asked for more rights and were attacked instead | Russia was the enemy of the Ottomans, who feared that Armenians would side with it
+d: That was the Holocaust | The government feared that Armenians wanted self-rule, and it turned on them | Russia was the enemy of the Ottomans, who feared that Armenians would side with it
 c: Armenians had no such power. They were a minority in a state at war | It took place in wartime, under a nationalist government | Germany did not order it, though it knew and did little to stop it
 e: Almost none were left in the east | They were driven out, and many fled abroad | Three men, called the Three Pashas, ran the government
 
@@ -593,7 +593,7 @@ e: Hitler and others admired him and copied his methods | Mussolini banned the C
 
 # the first Soviet Five-Year Plan
 d: That was the New Economic Policy of the 1920s, which this plan ended | Farms were taken away from their owners, and foreign firms were not in charge | That was the Great Leap Forward in China
-c: Peasants fought it, and many killed their animals first | The Soviet Union had little help from the West | The plan ended private trade, which Lenin had allowed for a time
+c: Peasants fought it, and many killed their animals first | The push came from Stalin and not from the West, though western firms helped to build some factories | The plan ended private trade, which Lenin had allowed for a time
 e: It was the other way around: industry grew, and harvests fell | Harvests fell, the state took the grain, and millions starved | Farms were taken from them, and food became scarce
 
 # the Great Depression
@@ -778,7 +778,7 @@ e: Many border posts were taken away | Tariffs among members were already gone, 
 # the Rwandan genocide
 d: Most victims were Tutsi, and it lasted about a hundred days | That was in Bosnia in 1995 | That was in the 1970s
 c: Hutu and Tutsi share religions. Colonial rulers had hardened the line between them | Belgium had left in 1962. The killers were Rwandans | Rwanda has no oil fields to speak of
-e: It was blamed for doing too little | Most United Nations soldiers were withdrawn. A rebel army ended the killing | Rwanda stayed one country, under a new government
+e: It was blamed for doing too little | The Security Council cut its force from 2,500 to 270. A rebel army ended the killing | Rwanda stayed one country, under a new government
 
 # the founding of the World Trade Organization
 d: That is the International Monetary Fund | That is the United Nations | That is NAFTA, from 1994
