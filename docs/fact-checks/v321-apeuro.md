@@ -102,36 +102,22 @@ opened gives the figures.
 
 ## Notes on the wrong answers of the history table (`notes_euro.py`)
 
-990 notes, one for each written wrong answer, took the place of three stock sentences. The rows themselves (dates, descriptions, causes, effects)
-stand on `dec16-euro.md`. Of the 280 notes that give a year or a number, 193 were matched by script with the article on their subject (the year
-beside the name), and the other 87 were read against the nearest passage: by eye, about half were confirmed there; the rest are common dates that the articles
-opened do not give, and nobody has confirmed them. **The notes without a date rest on general knowledge**, so the log enters the rows with the basis `memory` although the rows are sourced.
+990 notes, one for each written wrong answer, took the place of three stock sentences. On 28 and 29 December each was read against an English Wikipedia
+article: about 670 pages, fetched as raw text, with the sentence that bears on the note. The log names page and words for each note of each row (d, c and e are
+the wrong descriptions, causes and effects). It is one encyclopedia, so most notes rest on one source. 123 notes were reworded, because
 
-## Further pages opened for the new sets
+- the page said something else: the Ottomans did back the rebels' ally in the Thirty Years' War, though wars with Poland and Persia kept their own army away; the witch trials were
+  at their height from about 1560 to 1630, not 1580 to 1650; Germany gave ground at the Somme in 1917, by its own choice; French women won the vote in 1944, not 1945; most of the
+  settlers left Algeria, not nearly all; a council of the church in 1311 had asked for teachers of Greek, so "no order from the church" was cut;
+- or they only denied something that never happened ("No emperor gave such an order"), which no page can show. They now say what did happen;
+- or no page bore them out (nobles who disliked St. Petersburg, empty shops, universities open during the Schism, Galileo and circles).
 
-Luther on monastic vows (W: Martin Luther); Erasmus's Greek New Testament (W: Erasmus); the Concordat of Bologna, 1516 (W: Concordat of Bologna); the
-Navigation Acts from 1651 (W: Navigation Acts); sugar from medicine to the workers' tea (W: History of sugar); the ceiling of the Hall of Mirrors (W: Hall of
-Mirrors); the end of judicial torture in Prussia and in Austria, 1776 (W: Frederick the Great; W: Maria Theresa); David's vote for the king's death (W:
-Jacques-Louis David); Belgium in 1830 (W: Belgian Revolution); the Congress of Vienna (its own page); free trade in 1906 and insurance in 1911 (W: 1906 United
-Kingdom general election; W: Liberal welfare reforms); Bernhardi retired in 1909 (his page); Impressionism named in 1874 (W: Impressionism); the acts of 1918, 1928 and
-1970 on votes and pay (W: Representation of the People Act 1918; W: Equal Pay Act 1970); no German bomb (W: German nuclear program during World War II); news of the
-camps in 1942 (W: Raczyński's Note); Keynes (W: Keynesian economics); the Basque ETA (W: Basque conflict); lists of women in the Labour Party (W: All-women shortlist); the
-National Front from 1972 (W: National Rally).
+A few remarks only say how an option turns the facts round, or work out an interval of years. They have no page.
 
-From general knowledge only: Bakunin and Marx on the state after a revolution; Courbet's remark about painting angels; the trade in Baltic and Levant goods
-named in wrong options; the readings of the four pictures.
+## Lessons and free-response tasks
 
-The explanations and the 459 notes on wrong options of the 51 sets were read once more as a list on 28 December. Doubtful ones were looked up: coffee
-reached the Caribbean in 1720 (W: History of coffee), so a note about 1711 no longer names it; the strikers of 1968 first rejected the raises (W: Grenelle
-agreements), so an explanation no longer says that wages ended the strikes; a number of munitions workers was cut, not confirmed. Arab protests against the
-statement on the Jews (W: Nostra aetate) and aid shared out roughly by population (W: Marshall Plan) are confirmed. **The other general statements in
-these notes rest on general knowledge**, and the log says so for each set.
+The statements of the screens and of the five tasks that `frq-history.md` had left open were looked up on 29 December (pages in the log). One sentence was changed: "most Europeans in 1750
+still could not read" had no page behind it and is now "a great many Europeans, women above all" (W: Education in the Age of Enlightenment).
 
-## Items that the notes of earlier rounds left unchecked
-
-`hist-eu.md`, `v320-hist-eu.md` and `frq-history.md` list common knowledge that nobody had opened a page for. Opened now and confirmed: the Poor Law of
-1601 and that of 1834; the Corn Law of 1815; royal intendants; the Dawes and Young Plans and the end of reparations in 1932; the United States and the League; the
-Suez Canal, 1869; the Napoleonic Code, 1804, and the husband's authority in it; image breaking of 1566; linear perspective and Brunelleschi; Luther on councils that "have often
-erred" (W: Diet of Worms); the bad harvests of 1787 and 1788; the split between Tito and Stalin, 1948 (the Red Army and the Partisans took Belgrade together, so "without the Red Army" was changed to "mainly through his own Partisans"); the Marne, September 1914 (W: World War I); Cellini's autobiography; Aquinas and Aristotle; Engels
-in Manchester; the Roman Catechism; the Index of 1559; the Philosophical Transactions, 1665; Austrian and Russian troops in Hungary; the wars of German
-unification; the Compromise of 1867; Frederick II as "first servant of the state"; Voltaire in the Bastille; Hindenburg's advisers in January 1933. Not opened: repression at Lyon and in the west by region, the discoveries in physics around 1900 beyond W: Uncertainty principle.
+Two screens in `topics_apeuro.py` should still be changed: Mannerism began about 1520, not "later 1500s" (W: Mannerism), and "Cities grew by drawing people from the country, not by
+births" should say "Big cities grew mainly by drawing people from the country". The file was closed to edits while a second reader worked on it.
