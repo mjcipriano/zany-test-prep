@@ -971,7 +971,7 @@ SCREENS = {
         "title": "Complete the text",
         "body": ("Many inference questions end in a blank and ask: 'Which choice most logically completes the "
                  "text?' The text gives the facts and stops just before its conclusion. Say the conclusion in "
-                 "your own words before you read the choices, then pick the choice that the stated facts force. "
+                 "your own words before you read the choices, then pick the choice that the stated facts support best. "
                  "A choice that reverses a cause and its effect, or that depends on something the text never "
                  "mentioned, is wrong even when it sounds sensible."),
         "key_points": ["List the two or three facts the text gives.",
