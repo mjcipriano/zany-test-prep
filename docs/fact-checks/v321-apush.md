@@ -110,15 +110,26 @@ inaugural address), Labor unions in the United States, Digital divide, Immigrati
 This pass found one fault. A question on the chart of births tied "the years when births were highest" to the students of the 1960s, but
 children born in the peak years of 1955 to 1960 were still at school then. It now asks about the first children of the boom.
 
+## The other pieces of the course (29 December 2026)
+
+The events, laws, dates and causes in the notes and explanations of the 54 older source sets, the 20 passages written for the app, the 16 lessons
+and four of the seven tasks were looked for on about 450 pages of the English Wikipedia. The log names the pages for each piece. What came of it:
+
+| Piece | Was | Now |
+|---|---|---|
+| Passage on contact before 1607 | disease "traveled along existing trade routes far ahead of any European", for "most" Native societies | "passed from one community to the next, sometimes before any European had settled there", for "many". No page has the trade routes, and historians dispute an early epidemic in the Andes (search: McCaa and others). Plymouth Colony has the epidemic of 1617 to 1619, before the Mayflower |
+
+Search results only: Winthrop's letter of May 22, 1634 (Massachusetts Historical Society); Kennedy's approval of 61 and then 74 percent in 1962 (Gallup);
+Foner's judgment that no other country went so far after abolition (New York Review of Books, 1988); state before nation in the 1780s; office work
+as work for women born in the country with some schooling; steamships faster and cheaper than sail (fares were flat after about 1880).
+
+The new sets were read and checked by another reader (`blind-h.jsonl`).
+
 ## Not looked up
 
-- Four right answers rest on general knowledge that no page read states outright: why the treaty of 1928 suited the United States, the usual reply to
-  Sumner, television and suburbs as one complaint about sameness, and that the Confederacy could win by holding out.
-- Standard course knowledge in the notes to wrong options, in all sets, was written from memory. Some dates in them were checked later (below).
-- The lessons were read for truth, but sentences that go beyond the table of developments were not looked up one by one.
-
-For these reasons the log gives `memory` as the basis of the facts of nearly every piece: by the rule of `docs/review-guide.md` one unchecked
-statement is enough. The `answer` column says how the right answer itself was checked. The new sets have been read by their writer only.
+- General remarks without a date or a name ("Defenders of big business said that railroads gave people cheaper goods") were judged, not looked up.
+- What men and women did in Spanish villages of the 1500s (coronado-pueblos): the one piece that still rests on memory.
+- The yearly figures of immigrants, 1880 to 1928, still rest on one copy of the federal table. ohss.dhs.gov cannot be reached from here.
 
 ## Notes on wrong answers (`tools/content_gen/notes_apush.py`)
 
