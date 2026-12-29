@@ -345,12 +345,12 @@ def ev_halflife(rng, d):
 def ev_percent(rng, d):
     """Percent change in a measured quantity."""
     # The two gases follow the measured record: CO2 at Mauna Loa averaged 320 ppm in 1965 and 401 ppm
-    # in 2015 (NOAA). Methane worldwide stood near 1,650 ppb in the mid-1980s and passed 1,920 ppb in the 2020s.
+    # in 2015 (NOAA). Methane worldwide stood at 1,732 ppb in the early 1990s (IPCC, 2007) and passed 1,920 ppb in the 2020s.
     what, a, b, unit = rng.choice([
         ("atmospheric CO2 at a monitoring station", 320, 400, "ppm"), ("a lake's dissolved oxygen", 8, 6, "mg/L"),
         ("the area of a glacier", 50, 35, "km²"), ("a city's annual PM2.5 average", 40, 28, "µg/m³"),
         ("a region's forest cover", 2000, 1500, "km²"), ("a fishery's annual catch", 80, 20, "thousand tonnes"),
-        ("methane at a monitoring station", 1650, 1920, "ppb"), ("a river's nitrate level", 2, 5, "mg/L"),
+        ("methane at a monitoring station", 1730, 1920, "ppb"), ("a river's nitrate level", 2, 5, "mg/L"),
         ("a town's solar capacity", 40, 100, "MW"), ("the number of tern pairs nesting on an island", 250, 400, "pairs"),
         ("a wetland's area", 1200, 900, "hectares"), ("a country's coal use", 500, 350, "million tonnes")])
     change = (b - a) / a * 100
