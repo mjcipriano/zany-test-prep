@@ -79,8 +79,9 @@ RULES = [
     rule(r"data center holds # × 10\^# bytes, split evenly among # × 10\^# drives", lambda m, e, n, k: 1e12 <= m * 10 ** e / (n * 10 ** k) <= 3e13),
     rule(r"star is # × 10\^# kilometers", lambda m, e: m * 10 ** e > 4e13),
     rule(r"spent [^$]* of a paycheck on rent and then \$# on groceries, which left \$#", lambda food, left: 50 <= food <= 300 and left >= 100),
-    rule(r"runner in training covers # miles in the first week and # more miles each week", lambda first, more: first <= 30 and more <= 3),
-    rule(r"theater has # seats in the first row, and each row after the first has # more seats", lambda first, more: 10 <= first <= 40 and more <= 6),
+    rule(r"The runner covers # miles in week # and # miles in week #", lambda one, p, two, q: 10 <= one < two <= 40 and two - one <= 3 * (q - p)),
+    rule(r"does the runner cover # miles\?", between(10, 65)),
+    rule(r"Row # has # seats, and row # has # seats", lambda p, one, q, two: 12 <= one < two <= 60 and two - one <= 4 * (q - p)),
 ]
 # things that grow, and how fast their count may be multiplied
 GROWTH = [(r"(?:fruit flies|rabbits)", r"every (?:\d+ )?(?:minute|hour|day)s?\b"), (r"(?:bacteria|cells|views)", r"every (?:\d+ )?(?:minute|month|year)s?\b"),
