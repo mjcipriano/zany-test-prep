@@ -684,7 +684,7 @@ def ex_interpret(rng, d):
         expl = f"The factor {f:g} = 1 {'+' if up else '−'} {pct / 100:g}, so the quantity {'grows' if up else 'shrinks'} by {pct}% per {ctx[1][:-1]}."
         ds = [(round(f * 100), "{0}% is the factor as a percent; the change is the part above or below 100%.".format(round(f * 100))), (100 - pct if up else 100 + pct, f"Compare the factor {f:g} with 1. The difference is {pct / 100:g}, or {pct}%."), (Fraction(pct, 100), f"{pct / 100:g} as a percent is {pct}%."), (pct * 10, f"{pct / 100:g} as a percent is {pct}%.")]
         return _numeric_mc(rng, prompt, val, ds, subskill="growth_decay", explanation=expl,
-                           tags=["advanced-math", "exponential", "interpret"], fmt=lambda v: f"{num_str(v)}%", est=80, verify=f"rate={pct}%")
+                           tags=["advanced-math", "exponential", "interpret"], fmt=lambda v: f"{float(v):g}%", est=80, verify=f"rate={pct}%")
     prompt = f"The function {rule} models {ctx[0]} t {ctx[1]} after it was first measured. Which statement best interprets the number {f:g} in this model?"
     correct = f"Each {ctx[1][:-1]}, the quantity is {f:g} times what it was the previous {ctx[1][:-1]}."
     one, moves, moved = ctx[1][:-1], "increases" if up else "decreases", ("rises", "twice", "doubles") if up else ("falls", "half", "halves")
@@ -928,21 +928,22 @@ def tw_compare(rng, d):
     lo_col = ccat[1] if hi_col == ccat[0] else ccat[0]
     r0, r1 = rcat
     if d == "easy":                                          # counts; the higher tiers compare shares
-        if a == b or a + b == c + e:
+        if a == b or a + b == c + e or (a == c if a > b else b == e):
             return tw_compare(rng, d)
         hi, lo = (ccat[0], ccat[1]) if a > b else (ccat[1], ccat[0])
         most, least = (r0, r1) if a + b > c + e else (r1, r0)
+        here, col = (a, a + c) if a > b else (b, b + e)
         prompt = f"Which statement is supported by the table of {total} responses?"
         correct = f"There are more “{r0}” responses from “{hi}” than from “{lo}”."
         ds = [(f"There are more “{r0}” responses from “{lo}” than from “{hi}”.", f"The table shows {max(a, b)} for “{hi}” and {min(a, b)} for “{lo}”."),
               (f"There are more “{least}” responses than “{most}” responses in all.", f"The totals are {max(a + b, c + e)} for “{most}” and {min(a + b, c + e)} for “{least}”."),
-              (f"All of the responses from “{hi}” are “{r0}”.", f"{c if a > b else e} of the responses from “{hi}” are “{r1}”.")]
+              (f"{'Fewer' if 2 * here > col else 'More'} than half of the responses from “{hi}” are “{r0}”.", f"The table shows {here} of the {col} responses from “{hi}” as “{r0}”.")]
         expl = f"In the “{r0}” row, the table shows {a} for “{ccat[0]}” and {b} for “{ccat[1]}”, so there are more from “{hi}”."
         return _text_mc(rng, prompt, correct, ds, subskill="conditional_probability", explanation=expl,
                         qtype="data_interpretation", est=75, tags=["data", "table", "compare"], verify=f"{a} vs {b}", stimulus=stim)
     if d != "hard":
-        prompt = (f"Based on the table of {total} responses, which statement correctly compares the two "
-                  f"“{ccat[0]}”/“{ccat[1]}” groups?")
+        prompt = (f"Based on the table of {total} responses, which statement correctly compares the "
+                  f"“{ccat[0]}” and “{ccat[1]}” groups?")
         correct = f"A “{hi_col}” response is more likely than a “{lo_col}” response to be “{rcat[0]}”."
         ds = [(f"A “{lo_col}” response is more likely than a “{hi_col}” response to be “{rcat[0]}”.",
                f"Compare proportions: {a}/{a + c} ≈ {float(p_col0):.2f} vs {b}/{b + e} ≈ {float(p_col1):.2f}."),
@@ -997,7 +998,7 @@ tw_gridin.sat_only = True
 # --------------------------------------------------------------------------- #
 # scatterplots
 # --------------------------------------------------------------------------- #
-_SP_UP = [("study time (hours)", "test score", "points", "hour"), ("temperature (°C)", "ice cream sales", "sales", "degree"),
+_SP_UP = [("study time (hours)", "test score", "points", "hour"), ("temperature (°C)", "number of ice creams sold", "ice creams", "degree"),
           ("years since 2010", "price (dollars)", "dollars", "year"), ("weeks since planting", "plant height (centimeters)", "centimeters", "week")]
 _SP_DOWN = [("age of car (years)", "value (thousands of dollars)", "thousand dollars", "year"), ("days since delivery", "stock on hand (boxes)", "boxes", "day"),
             ("minutes since the drain opened", "water in the tub (gallons)", "gallons", "minute")]

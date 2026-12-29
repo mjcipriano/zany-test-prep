@@ -134,7 +134,7 @@ CARDS = {
           ["One side must be 0.", "The factor x − 5 gives the solution 5, and x + 2 gives −2."],
           "x² + 3x − 10 = 0\n5 and −2 multiply to −10 and add to 3.\n(x + 5)(x − 2) = 0, so x = −5 or x = 2."),
         S("When it does not factor",
-          "The quadratic formula solves every equation ax² + bx + c = 0: x = (−b ± √(b² − 4ac))/(2a). If the x-term is even, completing "
+          "The quadratic formula solves every equation ax² + bx + c = 0: x = (−b ± √(b² − 4ac))/(2a). If a is 1 and b is even, completing "
           "the square is often quicker: add the square of half of b to both sides.",
           ["Write down a, b and c with their signs.", "± gives two solutions."],
           "x² − 6x + 4 = 0\nx² − 6x + 9 = 5\n(x − 3)² = 5\nx = 3 + √5 or x = 3 − √5"),
@@ -601,7 +601,7 @@ CARDS = {
           "Congruent triangles have equal sides and equal angles. Similar triangles have equal angles, and their sides have the same "
           "ratio. Two pairs of equal angles prove that triangles are similar. Two sides and the angle between them prove that they are "
           "congruent.",
-          ["Similar: lengths times k, angles unchanged.", "Two sides and an angle that is not between them prove nothing."],
+          ["Similar: lengths times k, angles unchanged.", "Two sides and an angle that is not between them are not enough in general."],
           "Sides 6, 8, 10 and 9, 12, 15: 9/6 = 12/8 = 15/10 = 1.5, so the triangles are similar."),
         S("Write an equation",
           "When the angles are given with x, write down what they add up to and solve. Then see whether the question wants x or an angle.",
@@ -849,7 +849,7 @@ HARD = {
         S("What a line does not say",
           "A line of best fit describes the data on average, within the range of the data. It does not give exact values, and it does not "
           "show that x causes y.",
-          ["'About' and 'on average' belong into the interpretation.", "Far outside the data, a prediction is unsafe."],
+          ["'About' and 'on average' belong in the interpretation.", "Far outside the data, a prediction is unsafe."],
           "y = 2.4x + 30 for plants of 1 to 10 weeks.\n2.4: about 2.4 centimeters more for each week, on average.\nAt x = 6: 2.4 · 6 + 30 = 44.4", YOUNG),
     ],
     "nonlinear_equations": [
@@ -885,7 +885,7 @@ HARD = {
           "1. The 60° angle at k appears again at m.\n2. The triangle has 50° and 60° at m.\n3. The angle at the top is 180 − 50 − 60 = 70°.", YOUNG),
         S("Enough to prove it?",
           "Ask what fixes the triangle. Three sides do. Two sides with the angle between them do. Two angles fix the shape, and with one "
-          "side also the size. Two sides with an angle elsewhere do not.",
+          "side also the size. Two sides with an acute angle elsewhere can fit two triangles.",
           ["Congruent: SSS, SAS, ASA.", "Similar: two pairs of equal angles."],
           "AB = DE and angle A = angle D are known.\nAC = DF is enough, because the angle lies between the two sides.\nBC = EF is not enough.", YOUNG),
     ],
