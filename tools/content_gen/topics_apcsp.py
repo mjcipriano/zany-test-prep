@@ -1566,7 +1566,7 @@ _SAFETY = [
        "The café could see which websites that person visits", "The café has nothing to do with the second network. The danger comes from whoever set it up.",
        "Nothing, because the network has the café's name in it", "Anyone can give a network any name. Nobody checks it.",
        "The phone's own data would be deleted when the café closes", "The risk is that data is intercepted, not that it is deleted at closing time.",
-       "A rogue access point looks like a real network. Data sent over it can be intercepted, analyzed and modified."),
+       "Data sent over a public network can be intercepted, analyzed and modified. An access point that nobody authorized, a rogue access point, is one way to do it."),
     _q("history-benefit-risk", "hard", S, "A search engine keeps a history of what each user has searched for. Which pair names a benefit and a risk of this for the user?",
        "Better suggestions; a detailed picture of the user that others might get hold of",
        "Fewer viruses; a detailed picture of the user that others might get hold of", "The risk is real, but a history of searches does not keep viruses away.",
@@ -1661,7 +1661,7 @@ SCREENS = {
           "Multifactor: proofs of two kinds, from what you know, what you have and what you are."]),
         ("How attackers get in", "Ask what the attacker uses: a trick, a program or the network.",
          ["Phishing: a message that poses as someone you trust and asks for private data.", "Malware: harmful software. A virus is malware that copies itself. Keylogging records what is typed.",
-          "Rogue access point: a false Wi-Fi network that reads what is sent.", "Updates close known holes. Links and attachments can be harmful even from a friend's address."]),
+          "Rogue access point: a wireless access point that nobody authorized. Data sent through it can be read.", "Updates close known holes. Links and attachments can be harmful even from a friend's address."]),
     ],
     "csp_tracing": [
         ("Numbers that the user types", "INPUT() takes the next value that the user types. Cross each value off as it is read.",
