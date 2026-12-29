@@ -672,7 +672,7 @@ def tf_triangle_laws(rng, d):
         rng.shuffle(shown)
         return _texts(rng, f"The sides of a triangle are {shown[0]}, {shown[1]}, and {shown[2]} units long. What is the measure of the angle across from the side that is {z} units long?", f"{angle}°", [
             (f"{180 - angle}°", f"The cosine is {cos_}, not {'1/2' if angle == 120 else '−1/2'}. " + ("A side with a square greater than the sum of the other two squares is across from an obtuse angle." if angle == 120 else "A side with a square less than the sum of the other two squares is across from an acute angle.")),
-            ("90°", f"That needs {x}² + {y}² = {z}², but {x}² + {y}² is {_n(x * x + y * y)} and {z}² is {_n(z * z)}."), (f"{'150' if angle == 120 else '30'}°", f"Its cosine is {'−' if angle == 120 else ''}√3/2. Here the cosine is {cos_}."), (f"{'135' if angle == 120 else '45'}°", f"Its cosine is {'−' if angle == 120 else ''}√2/2. Here the cosine is {cos_}.")],
+            ("90°", f"Across from a right angle the square of the side would be {_n(x * x)} + {_n(y * y)}, or {_n(x * x + y * y)}. Here it is {_n(z * z)}."), (f"{'150' if angle == 120 else '30'}°", f"Its cosine is {'−' if angle == 120 else ''}√3/2. Here the cosine is {cos_}."), (f"{'135' if angle == 120 else '45'}°", f"Its cosine is {'−' if angle == 120 else ''}√2/2. Here the cosine is {cos_}.")],
             f"By the law of cosines, {z}² = {x}² + {y}² − 2({x})({y})cos C. So cos C = ({_n(x * x)} + {_n(y * y)} − {_n(z * z)})/(2 · {x} · {y}) = {_n(x * x + y * y - z * z)}/{_n(2 * x * y)} = {cos_}, and the angle is {angle}°.", sub=sub_, tags=["trig", "law-of-cosines"], est=120, qtype="multi_step_math")
     angle, sign = (60, -1) if d == "medium" else (120, 1)
     x, y = sorted(rng.sample(range(2, 17), 2))

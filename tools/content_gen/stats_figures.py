@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import functools
 import math
+import re
 from fractions import Fraction
 
 from . import figures as F
@@ -30,6 +31,8 @@ from .ap_core import Degenerate, numeric_values, retrying
 from .physics_figures import _RESIDUALS, ask, mixed, n_  # noqa: F401  (mixed is used by stats_gen)
 
 FIGURE_FAMILIES = []
+# a number that was only filled in, with no slip that leads to it
+_FILLED_IN = re.compile(r"^Close, but not|check each step of the calculation|check the decimal point")
 
 
 def family(fn):
@@ -40,6 +43,11 @@ def family(fn):
     @functools.wraps(fn)
     def run(rng, d):
         body = drawn(rng, d)
+        if fn.__name__ in ("sf_boxplot", "sf_dotplot", "sf_histogram"):       # the ACT's: every wrong answer has its reason
+            for _ in range(40):
+                if not any(_FILLED_IN.search(c.get("rationale") or "") for c in body["choices"]):
+                    break
+                body = drawn(rng, d)
         fig = body["stimulus"]["figure"]
         fig["alt"] = fig["alt"].replace("−", "-")
         for tag in ("statistics", "figure", "graph", "fig:" + fn.__name__):
