@@ -16,7 +16,7 @@ NOTES.update(history("""
 # the founding of the Delhi Sultanate
 d: The rulers were Muslims of Turkic origin. Hindu princes were the ones they defeated | Shah Ismail founded a Shia state in Persia in 1501, almost three centuries later | The Mongols raided northern India several times, but the sultans of Delhi kept them out
 c: The Mongols never held the plain of the Ganges, so no collapse of their rule could open it | The sultanate came from conquest by armies from outside, not from a peasant revolt | Arab traders had settled on the southern coast long before. They founded no state in the north
-e: Most people in South Asia stayed Hindu under the sultans | The sultans came from the northwest and kept their ties with it. Horses, soldiers and scholars went on arriving | The sultans welcomed scholars and soldiers from Central Asia and Persia
+e: Most people in South Asia stayed Hindu under the sultans | The sultans came from the northwest and kept their ties with it. Nobles, soldiers and scholars went on arriving | The sultans welcomed scholars and soldiers from Central Asia and Persia
 
 # the rise of the Mali Empire
 d: This fits a Swahili city such as Kilwa, on the other side of Africa | European ships reached this coast in the 1400s, two centuries after Mali's rise | Mali lay south of the Sahara. Its wealth was gold and salt, not grain
@@ -92,7 +92,7 @@ c: Most of his route lay in Muslim lands, where he was welcome as a scholar | Bo
 e: Morocco attacked the Niger region in 1591, for its gold and not because of a book | He found the same law, prayers and schools from Africa to Asia | Europeans found the sea route in 1498, and his book was unknown to them
 
 # the spread of the Black Death
-d: That is what followed the voyages of Columbus. This was plague, in the 1300s | It went far inland and reached even Scandinavia and Russia | Northern Europe had a great famine from 1315, but it killed far fewer, and this was a disease
+d: That is what followed the voyages of Columbus. This was plague, in the 1300s | It went far inland and reached even Scandinavia and Russia | Northern Europe had a great famine from 1315, but it killed fewer people, and this was a disease
 c: Trade was busy. That is how the disease could travel so far | Europeans crossed to the Americas after 1492 | Factory towns belong to the 1800s
 e: So many people had died that workers were scarce, not plentiful | It took more than a century for the population to recover | Trade across Asia shrank as the Mongol states broke up
 
@@ -126,7 +126,7 @@ e: The last emperor died in the fighting, and the empire ended | They went on to
 
 # the rise of the Songhai Empire
 d: Mansa Musa ruled Mali, the state that Songhai later replaced | That was the Moroccan attack of 1591, which ended Songhai's power | Sunni Ali ruled on the Niger in West Africa, far from Kilwa
-c: The Portuguese stayed on the coast and had no soldiers on the Niger | Morocco invaded in 1591, and that brought Songhai down | Songhai grew rich from the gold trade, which was still strong
+c: The Portuguese traded on the coast, far from Songhai's cities on the Niger | Morocco invaded in 1591, and that brought Songhai down | Songhai grew rich from the gold trade, which was still strong
 e: Askia Muhammad supported Islam and the scholars of Timbuktu | It never crossed the Sahara with an army. Morocco later attacked it | Mali lost both cities and shrank
 
 # the founding of the Safavid Empire
@@ -194,7 +194,7 @@ e: Mughal emperors went on building mosques, forts and gardens | The style joine
 
 # the personal rule of Louis XIV
 d: That was William III in England after 1688 | That was Louis XVI, in 1789 and 1791 | That was Peter the Great
-c: The Estates-General did not meet at all between 1614 and 1789 | The example of England, where a king had been beheaded, made Louis more determined to rule alone | The parlements were royal law courts, and the pope had no power over them
+c: The Estates-General did not meet at all between 1614 and 1789 | In England a king had been beheaded in 1649. Louis wanted no such parliament | The parlements were royal law courts, and the pope had no power over them
 e: Nobles had to live at court and seek the king's favor | That came with the Revolution, more than a century later | Officials sent by the king took over more of the work in the provinces
 
 # the westernizing reforms of Peter the Great
@@ -294,13 +294,13 @@ c: Priests such as Las Casas attacked it | Land was plentiful. Workers were what
 e: Overwork, hunger and disease cut their numbers | The system was made of such demands | Settlers were the ones who gained from it
 
 # the Atlantic slave trade
-d: Fewer than a million came that way, and under contracts for some years | That trade existed too, but it went north across the desert | They were taken by force, in chains
+d: Far fewer came that way, and under contracts for some years | That trade existed too, but it went north across the desert | They were taken by force, in chains
 c: They were wanted for work in the fields, not as soldiers in Europe | The large silver mines were in the Americas | No African ruler founded a colony there. Captives were sold to Europeans
 e: It was the other way around. Africa lost millions of people | Some rulers sold captives and others resisted, and the trade grew to millions | The trade grew and was largest in the 1700s
 
 # the growth of sugar plantations
 d: Sugar cane does not grow in New England, and these were not small farms | The workers were enslaved, not paid | That fits the 1800s and another crop
-c: Demand rose every decade, as sugar went into tea, coffee and cakes | The buyers were Europeans, and sugar cane came from Asia | The islands are hot and wet, and the soil was good. That is why they were chosen
+c: Demand kept rising, as sugar went into tea, coffee and cakes | The buyers were Europeans, and sugar cane came from Asia | The islands are hot and wet, and the soil was good. That is why they were chosen
 e: Large estates pushed small farmers out | Most Native people of the islands had already died | Sugar became cheaper and turned into an everyday food
 
 # the policy of mercantilism
@@ -311,12 +311,12 @@ e: Laws made colonies trade mainly with the home country | Raw materials were ju
 # the casta system
 d: Ancestry came first, though money could help a family to rise | Taxes, offices and rights depended on the group | That is the caste system of India
 c: Such marriages were allowed and common, and that is how mixed groups arose | Many enslaved Africans lived there, and their descendants were part of the system | Church registers wrote down a person's rank at baptism
-e: People born in Spain held them | Most high offices were closed to them | Mixed marriages went on, and the number of people of mixed descent grew
+e: People born in Spain held them | The highest offices went to people born in Spain | Mixed marriages went on, and the number of people of mixed descent grew
 
 # the formation of Maroon communities
 d: Maroons were Africans and their children who had fled slavery | Maroons had freed themselves and hid far from the ports | Those were missions. Maroons lived beyond the reach of priests and soldiers
 c: Slavery had no fixed end. People escaped because it was for life | Governments tried to destroy the settlements | Most of these communities formed while the trade was at its height
-e: Some lasted for generations, and a few still exist | Slavery went on for a century or more after the treaties | They stayed in the hills and forests of the Americas
+e: Some lasted for generations, and a few still exist | Slavery went on in Jamaica for about a century after the treaties | They stayed in the hills and forests of the Americas
 """))
 
 # 5 Political Revolutions & Nationalism
@@ -381,7 +381,7 @@ e: Mills could now move away from the streams | Coal became more valuable, since
 
 # the opening of the Liverpool and Manchester Railway
 d: This was a railway. Canals used horses to pull the boats | That was the American line finished in 1869 | That opened in London in 1863
-c: It was built for cotton, goods and passengers | Trade was growing so fast that the canal could not keep up | The government had no such plan. Private investors paid for the line
+c: It was built for cotton, goods and passengers | The trade was growing, and merchants complained that the canals charged too much | The government had no such plan. Private investors paid for the line
 e: Railways soon took most of the traffic from canals | Belgium, France, Germany and the United States were building lines within a few years | Rail made transport cheaper and faster than canals and carts
 
 # the Tanzimat reforms
@@ -405,9 +405,9 @@ c: It was American ships that came in 1853, and the Qing fell only in 1912 | The
 e: Japan stayed independent and later became an empire itself | By 1900 it had railroads, steel and a modern army | Trade with the West grew quickly
 
 # the start of industrialization in Britain
-d: It went the other way, from cottages to mills | Britain itself became the largest maker of iron | Farms became larger as common land was fenced in
+d: It went the other way, from cottages to mills | Britain itself made far more iron than before | Farms became larger as common land was fenced in
 c: It had both, and a large overseas trade | The first machines were British, and the law tried to stop their export | The population was growing quickly, which gave the mills workers and buyers
-e: People moved into the cities. By 1851 half of the British lived in towns | Factory owners and merchants gained influence at the nobles' expense | It roughly tripled during the 1800s
+e: People moved into the cities. By 1891 more than half of England and Wales lived in cities of 20,000 or more | Factory owners and merchants gained influence at the nobles' expense | It roughly tripled during the 1800s
 
 # the rise of the factory system
 d: That was the older system of work at home, which factories replaced | That is the world of craftsmen before the factory | That is farm labor
@@ -422,7 +422,7 @@ e: Limits were passed in many countries | Child labor was slowly cut back by law
 # the second industrial revolution
 d: That was the first Industrial Revolution | That is often called the digital revolution | Steel, chemicals and electricity were new then
 c: Both were mined in greater amounts than ever | German universities led the world in chemistry | Railways were growing and bought much of the new steel
-e: Britain's lead shrank as the other two built newer and larger works | Both had plenty of both and passed Britain in steel by 1900 | China had little modern industry, and Russia was still behind
+e: Britain's lead shrank as the other two built newer and larger works | Both had plenty of both, and by 1889 the United States made more steel than Britain | China had little modern industry, and Russia was still behind
 """))
 
 # 6 Imperialism
@@ -549,7 +549,7 @@ c: The powers were arming and had formed alliances | The Depression began in 192
 e: Many expected that, but it lasted more than four years | It became a war of trenches, with millions of dead | Machine guns made cavalry charges hopeless in the west
 
 # the Armenian genocide
-d: That was the Holocaust | Armenians asked for more rights and were attacked instead | Russia was the enemy of the Ottomans, who feared that Armenians would side with it
+d: That was the Holocaust | The government feared that Armenians wanted self-rule, and it turned on them | Russia was the enemy of the Ottomans, who feared that Armenians would side with it
 c: Armenians had no such power. They were a minority in a state at war | It took place in wartime, under a nationalist government | Germany did not order it, though it knew and did little to stop it
 e: Almost none were left in the east | They were driven out, and many fled abroad | Three men, called the Three Pashas, ran the government
 
@@ -593,7 +593,7 @@ e: Hitler and others admired him and copied his methods | Mussolini banned the C
 
 # the first Soviet Five-Year Plan
 d: That was the New Economic Policy of the 1920s, which this plan ended | Farms were taken away from their owners, and foreign firms were not in charge | That was the Great Leap Forward in China
-c: Peasants fought it, and many killed their animals first | The Soviet Union had little help from the West | The plan ended private trade, which Lenin had allowed for a time
+c: Peasants fought it, and many killed their animals first | The push came from Stalin and not from the West, though western firms helped to build some factories | The plan ended private trade, which Lenin had allowed for a time
 e: It was the other way around: industry grew, and harvests fell | Harvests fell, the state took the grain, and millions starved | Farms were taken from them, and food became scarce
 
 # the Great Depression
@@ -778,7 +778,7 @@ e: Many border posts were taken away | Tariffs among members were already gone, 
 # the Rwandan genocide
 d: Most victims were Tutsi, and it lasted about a hundred days | That was in Bosnia in 1995 | That was in the 1970s
 c: Hutu and Tutsi share religions. Colonial rulers had hardened the line between them | Belgium had left in 1962. The killers were Rwandans | Rwanda has no oil fields to speak of
-e: It was blamed for doing too little | Most United Nations soldiers were withdrawn. A rebel army ended the killing | Rwanda stayed one country, under a new government
+e: It was blamed for doing too little | The Security Council cut its force from 2,500 to 270. A rebel army ended the killing | Rwanda stayed one country, under a new government
 
 # the founding of the World Trade Organization
 d: That is the International Monetary Fund | That is the United Nations | That is NAFTA, from 1994
