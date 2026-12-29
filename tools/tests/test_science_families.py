@@ -207,13 +207,41 @@ class ScenarioLibraryTests(unittest.TestCase):
             self.assertTrue(all(isinstance(c, str) for c in row))
 
     def test_figure_stimulus_keys(self):
-        ds = sg.build(random.Random(2), sg.SCENARIO_BY_ID["pendulum"], n=5)
+        ds = sg.build(random.Random(2), sg.SCENARIO_BY_ID["spring"], n=5)
         fig = sg.figure_stimulus(ds, with_line=True)["figure"]
         self.assertEqual(fig["kind"], "scatter")
         self.assertEqual(len(fig["points"]), 5)
         self.assertIn("xlabel", fig)
         self.assertIn("m", fig["line"])
         self.assertIn("b", fig["line"])
+        # a straight line is not drawn through points that lie on a curve
+        for curve in ("titcurve", "turbine", "seismic"):
+            ds = sg.build(random.Random(2), sg.SCENARIO_BY_ID[curve], n=5)
+            self.assertNotIn("line", sg.figure_stimulus(ds, with_line=True)["figure"], curve)
+
+    def test_nothing_is_asked_beyond_what_the_setting_allows(self):
+        """Liquid water at 120°C, 18 mg/L of oxygen in a stream."""
+        self.assertLessEqual(set(sg.X_LIMIT), set(sg.SCENARIO_BY_ID))
+        titles = {sg.SCENARIO_BY_ID[k]["title"]: v for k, v in sg.X_LIMIT.items()}
+        for fn in (sg.tr_reach_threshold, sg.tr_extrapolate_value, sg.tr_beyond_direction, sg.ed_predict_trial):
+            for k in range(250):
+                q = fn(random.Random(k), "medium")
+                x = re.search(r"\bx=([\d.]+)", q["answer_verification"])
+                limit = titles.get(q["stimulus"]["title"])
+                if limit and x:
+                    self.assertLessEqual(float(x.group(1)), limit, q["prompt"])
+                right = next(c["text"] for c in q["choices"] if c["id"] == q["correct_choice"])
+                if limit and fn is sg.tr_reach_threshold:
+                    self.assertLessEqual(float(re.search(r"[\d.]+", right).group()), limit, q["prompt"])
+
+    def test_percents_differ_by_percentage_points(self):
+        for fn in (sg.dr_difference, sg.dr_condition_compare, sg.dr_max_minus_min):
+            for k in range(400):
+                q = fn(random.Random(k), "medium")
+                if q["stimulus"]["title"] == sg.SCENARIO_BY_ID["seeds"]["title"]:
+                    for c in q["choices"]:
+                        self.assertIn("percentage point", c["text"])
+                        self.assertNotIn("%", c["text"])
 
 
 class ScienceCorrectnessTests(unittest.TestCase):
