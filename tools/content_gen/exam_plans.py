@@ -459,7 +459,7 @@ PSAT_PLAN = replace(
 # easy material, hard is two thirds medium, and the densest third of the reading passages is left
 # out. Official shares: Algebra 42.5, Advanced Math 20, Problem-Solving and Data Analysis 25,
 # Geometry 12.5. Left out besides the PSAT's own list: trigonometry, rational and radical equations,
-# absolute value, estimates from a sample, standard deviation, predictions from a line of best fit,
+# absolute value, estimates from a sample, predictions from a line of best fit,
 # models that the student makes (an exponential function for a context, linear against exponential
 # growth), graphs that are moved, the discriminant, equations and systems without a single solution,
 # polynomials beyond the quadratic, similar triangles, special right triangles and angle theorems other
@@ -480,9 +480,9 @@ PSAT89_PLAN = replace(
     out_of_scope={
         "le_literal": "h",                          # some have a letter in a denominator; psat_math.pl_formula instead
         "fn_undefined": "emh", "ex_radicals": "emh", "ex_radical_ops": "emh", "ex_rewrite_radical": "emh",
-        "ex_gridin": "mh", "ex_evaluate": "h", "ex_solve_exponential": "h", "ex_compound": "mh",
-        "ex_model": "emh", "ex_identify_type": "mh", "ty_growth_exponent": "h", "ty_power_rule": "h",
-        "poly_divide": "emh", "poly_evaluate": "h", "poly_zeros": "mh", "fn_compose_transform": "emh",
+        "ex_gridin": "mh", "ex_evaluate": "h", "ex_solve_exponential": "h", "ex_compound": "emh",
+        "ex_model": "emh", "ex_identify_type": "emh", "ty_growth_exponent": "h", "ty_power_rule": "h",
+        "poly_divide": "emh", "poly_evaluate": "h", "poly_zeros": "emh", "fn_compose_transform": "emh",
         "q_discriminant": "emh", "sys_dependent": "emh", "sys_solution_count": "emh",
         "st_spread": "mh", "st_compare_tables": "emh", "st_quartiles": "emh",
         "pb_compound": "mh", "pb_counting": "emh", "pb_expected": "h", "pb_geometric": "h",
@@ -496,7 +496,7 @@ PSAT89_PLAN = replace(
         "le_solution_count": "emh", "sg_region": "mh", "li_table": "emh", "sg_parabola": "h", "sg_height": "mh", "q_which_form": "emh",
         "sg_curve": "emh", "sg_exponential": "h", "ex_which_form": "emh", "sg_scatter_fit": "h", "an_congruent": "emh",
     },
-    left_out=re.compile(r"margin of error|randomly assign|random assignment|radian|random sample|quartile|\bmode\b|standard deviation|"
+    left_out=re.compile(r"margin of error|randomly assign|random assignment|radian|random sample|quartile|\bmode\b|"
                         r"(?<!± )√|"
                         r"no solution|infinitely many|real solution|discriminant|similar|parallel lines|translated|"
                         r"\b(sin|cos|tan)\b|\bpredict", re.IGNORECASE),

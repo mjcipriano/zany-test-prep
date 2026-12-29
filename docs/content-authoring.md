@@ -168,6 +168,11 @@ beyond a PSAT's scope has to be added to `out_of_scope`. `tools/validate_content
 the three tests, and `tools/tests/test_suite_split.py` checks the split, the scope, the shares of the math
 domains and how many practice tests each reading skill can deal without a repeat.
 
+Math types that only the suite has (graphs to read, regions, models for a scatterplot) are in
+`suite_math.py`; its lesson cards are in `teaching_suite.py`, where a screen names the tests it is
+left out of. `content/coverage/sat-math.json`, `psat-math.json` and `psat89-math.json` list the
+testing points of Appendix B of the assessment framework with the types that test them.
+
 ### Questions on data (AP courses)
 
 `tools/content_gen/ap_data.py` holds the shared parts and `ap_data_bio.py`,

@@ -133,7 +133,7 @@ def _plain(rng, side, k, val):
 
 def words(rng, prompt, right, wrong, why, stim=None):
     """A question whose options are expressions or statements."""
-    return ask(rng, grouped(prompt), right, [(o, grouped(note)) for o, note in wrong], grouped(why), stim, rank=False)
+    return ask(rng, grouped(prompt), grouped(right), [(grouped(o), grouped(note)) for o, note in wrong], grouped(why), stim, rank=False)
 
 
 # ------------------------------------------------------------------- linear equations

@@ -962,6 +962,94 @@ def _box_question(rng, what, unit, A, fig):
                f"The plot runs from {A[0]} to {A[4]}, so the range is {A[4]} − {A[0]} = {size}.", ["statistics", "box-plot", "range"], fig, 65)
 
 
+def _sd2(v):
+    """The square of the standard deviation, exactly."""
+    m = F(sum(v), len(v))
+    return sum((x - m) ** 2 for x in v) / len(v)
+
+
+def _center_and_spread(rng, mean, spread, note_mean, note_spread):
+    """The true statement about two data sets and three false ones. ``mean`` and ``spread`` name the set that has
+    the greater one, or are None. The two notes say how the means and how the spreads compare."""
+    long = rng.random() < 0.5
+    def say(m, s):
+        first = f"The mean of set {m} is greater" if m else "The means are equal"
+        if m and m == s:
+            return f"{first}, and {'its standard deviation is greater too' if long else 'so is its standard deviation'}."
+        if s:
+            return f"{first}, and the standard deviation of set {s} is greater."
+        return f"{first}, and {'so are the standard deviations' if not m and not long else 'the standard deviations are equal'}."
+    who = mean or spread
+    other = "B" if who == "A" else "A"
+    cases = [(who, None), (None, who), (who, who), (None, None), (None, other)]
+    wrong = [(say(m, s), " ".join(n for n, bad in ((note_mean, m != mean), (note_spread, s != spread)) if bad)) for m, s in cases if (m, s) != (mean, spread)]
+    return say(mean, spread), rng.sample(wrong, 3)
+
+
+def sg_two_spreads(rng, d):
+    """Center and spread of two data sets by eye: the same shape in another place has the same standard deviation."""
+    if d == "easy":                                          # set B is described by what is done to set A
+        n = rng.randint(7, 10)
+        v = sorted(rng.randint(2, 9) for _ in range(n))
+        if v[-1] - v[0] < 4 or len(set(v)) < 4 or v.count(v[0]) > 1 or v.count(v[-1]) > 1:
+            raise _Again
+        what, xl, _ = rng.choice([c for c in _COUNTED if c[1] != "Calls"])
+        fig = _fig(fg.dot_plot("Set A", xl, v, (0, 10, 1)))
+        c = rng.randint(2, 6)
+        kind = rng.choice(["shift", "shift", "apart", "together"])
+        lead = f"The dot plot shows data set A, {what.format(n=n)}."
+        if kind == "shift":
+            told, mean, spread = f"Each value of data set B is {c} greater than the matching value of set A.", "B", None
+            nm, ns = f"Every value is {c} greater in set B, and so is the mean.", "Adding the same number to every value leaves the distances between the values as they are."
+        else:
+            c = 1 if kind == "together" else rng.choice([1, 2])
+            way = ("less", "greater") if kind == "apart" else ("greater", "less")
+            told = f"Data set B has the same values, except that its least value is {c} {way[0]} and its greatest value is {c} {way[1]}."
+            mean, spread = None, "B" if kind == "apart" else "A"
+            nm = f"One value is {c} less and another {c} greater, so the sum stays the same, and so does the mean."
+            ns = f"The two ends move {'away from' if kind == 'apart' else 'toward'} the mean, so set B is {'more' if kind == 'apart' else 'less'} spread out."
+        right, wrong = _center_and_spread(rng, mean, spread, nm, ns)
+        return _mc(rng, f"{lead} {told} Which statement is true?", right, wrong, "spread", f"{nm} {ns}", ["statistics", "dot-plot", "standard-deviation"], fig, 85)
+    if d == "medium":                                        # two sets in one table
+        size, shapes = rng.choice([(10, [(1, 2, 4, 2, 1), (3, 1, 2, 1, 3)]), (12, [(1, 2, 6, 2, 1), (4, 2, 0, 2, 4)]), (12, [(0, 3, 6, 3, 0), (3, 2, 2, 2, 3)]), (10, [(0, 2, 6, 2, 0), (2, 2, 2, 2, 2)])])
+        tight, wide = shapes
+        first = rng.randint(1, 20)
+        if rng.random() < 0.5:                               # the same shape in another place
+            shape, move = rng.choice([tight, wide, (1, 4, 3, size - 9, 1), (size - 8, 3, 2, 2, 1)]), 2
+            low, high = shape + (0,) * move, (0,) * move + shape
+            mean, spread = rng.choice("AB"), None
+            sets = {mean: high, "AB".replace(mean, ""): low}
+            nm = f"Set {mean} has the same frequencies {move} rows farther down, so each of its values is {move} greater, and so is its mean."
+            ns = "The frequencies follow each other in the same way in both sets, so the values are spread out alike."
+        else:
+            mean, spread = None, rng.choice("AB")
+            sets = {spread: wide, "AB".replace(spread, ""): tight}
+            nm = f"Both sets are symmetric around {first + 2}, so {first + 2} is the mean of each."
+            ns = f"More values of set {spread} lie far from the mean."
+        rows = [[first + i, a, b] for i, (a, b) in enumerate(zip(sets["A"], sets["B"])) if a or b]
+        right, wrong = _center_and_spread(rng, mean, spread, nm, ns)
+        return _mc(rng, f"The table shows how often each value occurs in data set A and in data set B. Each set has {size} values. Which statement is true?", right, wrong, "spread", f"{nm} {ns}",
+                   ["statistics", "table", "standard-deviation"], _table("Frequencies in two data sets", ["Value", "Set A", "Set B"], rows), 95)
+    n = 6
+    v = sorted(rng.randint(4, 14) for _ in range(n))
+    if v[-1] - v[0] < 5 or v[1] - v[0] < 2 or v[-1] - v[-2] < 2 or len(set(v)) < 5:
+        raise _Again
+    c, e = rng.randint(2, 4), 1
+    fig = _fig(fg.dot_plot("Set A", "Value", v, (2, 16, 2)))
+    up, down = [x + c for x in v], [x - c for x in v]
+    apart, together = [v[0] - e, *v[1:-1], v[-1] + e], [v[0] + e, *v[1:-1], v[-1] - e]
+    top = [*v[:-1], v[-1] + n]
+    show = lambda w: ", ".join(map(str, w))
+    stay = "so the mean stays the same"
+    rows = {"up": (up, f"Each value of set A is raised by {c} here. The mean rises by {c}, and the distances between the values stay the same."), "down": (down, f"Each value of set A is lowered by {c} here. The mean falls by {c}, and the distances between the values stay the same."),
+            "apart": (apart, f"The least value is {e} less and the greatest {e} greater, {stay} and the spread grows."), "together": (together, f"The least value is {e} greater and the greatest {e} less, {stay} and the spread shrinks."),
+            "top": (top, "Only the greatest value is raised. The mean rises, and the spread grows.")}
+    ask, right, wrong = rng.choice([("the same standard deviation as set A and a greater mean", "up", ("down", "apart", "top")), ("the same standard deviation as set A and a smaller mean", "down", ("up", "together", "apart")),
+                                    ("the same mean as set A and a greater standard deviation", "apart", ("up", "together", "top")), ("the same mean as set A and a smaller standard deviation", "together", ("down", "apart", "up"))])
+    return _mc(rng, f"The dot plot shows the six values of data set A. Which data set has {ask}?", show(rows[right][0]), [(show(rows[k][0]), rows[k][1]) for k in wrong], "spread",
+               f"Set A is {show(v)}. {rows[right][1]}", ["statistics", "dot-plot", "standard-deviation"], fig, 110)
+
+
 def sg_journey(rng, d):
     """A distance–time graph made of straight pieces: a stop, the fastest part, a mean speed."""
     name = rng.choice(NAMES)
@@ -1343,7 +1431,7 @@ FAMILIES = {
     "quadratics": _all(sg_parabola, sg_height, sg_line_parabola, q_which_form),
     "polynomials": _all(sg_curve),
     "exponential": _all(sg_exponential, ex_which_form),
-    "statistics": _all(sg_dot_plot, sg_histogram, sg_box_plot),
+    "statistics": _all(sg_dot_plot, sg_histogram, sg_box_plot, sg_two_spreads),
     "data_analysis": _all(sg_journey),
     "scatterplots": _all(sg_scatter_fit),
     "ratios_percentages_units": _all(rp_derived, rp_growth_factor),

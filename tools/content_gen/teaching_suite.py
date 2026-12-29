@@ -40,7 +40,7 @@ CARDS = {
           "A repair costs C = 35 + 12h dollars for h hours of work.\n12: each hour costs 12 dollars.\n35: the fee before any work is done.\n"
           "C = 71 means 35 + 12h = 71, so h = 3 hours."),
         S("Lines in the form Ax + By = C",
-          "An equation such as 3x + 4y = 24 often says that two things together use up a total. To find where the line meets one "
+          "An equation of this form often says that two things together use up a total. To find where the line meets one "
           "axis, let the other letter be 0. For the slope, solve for y.",
           ["x-intercept: put y = 0. y-intercept: put x = 0.", "Lines that are parallel have the same slope.",
            "Slopes of perpendicular lines multiply to −1."],
@@ -293,7 +293,7 @@ CARDS = {
           "The standard deviation says how far the values typically lie from their mean. You will not have to calculate it. You compare: "
           "the more the values spread out from the mean, the greater it is.",
           ["Values close together: small. Far apart: great.", "Adding 5 to every value moves the mean and leaves the standard deviation."],
-          "9, 10, 11 and 0, 10, 20 both have the mean 10.\nThe second set spreads out more, so its standard deviation is greater.", YOUNG),
+          "9, 10, 11 and 0, 10, 20 both have the mean 10.\nThe second set spreads out more, so its standard deviation is greater."),
     ]),
     "probability": ("Probability", [
         S("Favorable over total",
