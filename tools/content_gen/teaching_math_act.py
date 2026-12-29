@@ -76,7 +76,8 @@ TEACHING_ACT = {
          "to find b.",
          ["A point is on a line if its coordinates make the equation true.",
           "Through (2, 1), perpendicular to y = 2x + 5: 1 = −(1/2)(2) + b, so b = 2.",
-          "The distance between parallel lines is measured along a perpendicular, not along the y-axis."]),
+          "The distance between parallel lines is measured along a perpendicular. For y = (3/4)x + 2 and y = (3/4)x + 12, 10 apart on "
+          "the y-axis, it is a leg of a 3-4-5 triangle with hypotenuse 10: 10 · 4/5 = 8."]),
         ("Circles",
          "In (x − h)² + (y − k)² = r² the signs are the opposite of the center's coordinates, and the right side is the square of "
          "the radius. If the equation is multiplied out, complete both squares to find the center and the radius.",
@@ -85,7 +86,8 @@ TEACHING_ACT = {
           "If the circle passes through a point, r is the distance from the center to that point."]),
         ("Moving and measuring figures",
          "A reflection, a turn, or a slide changes the coordinates by a rule. When there are two moves, do them in the order given. "
-         "For the area of a triangle, use a side that is level or upright as the base.",
+         "For the area of a triangle, use a side that is level or upright as the base. If there is none, draw the rectangle around "
+         "it and take away the right triangles at the corners.",
          ["Across the x-axis: (x, −y). Across the y-axis: (−x, y). Across y = x: (y, x).",
           "Turned 90° counterclockwise about the origin: (−y, x). Clockwise: (y, −x). By 180°: (−x, −y).",
           "3 to the right and 2 down: (x + 3, y − 2)."])),
@@ -109,7 +111,8 @@ TEACHING_ACT = {
                       "by whether the two angles 'look the same' (both acute or both obtuse)."),
              "key_points": ["Vertical angles are equal.",
                             "Same-side interior angles are supplementary.",
-                            "With parallels, every angle is x or 180 − x."]},
+                            "With parallels, every angle is x or 180 − x."],
+             "worked_example": "Same-side interior angles 3x and 2x + 30: 5x + 30 = 180 → x = 30."},
             {"title": "Triangles",
              "body": ("The three angles add to 180°. In an isosceles triangle the base angles are "
                       "equal, so the vertex angle is 180 − 2·(base angle). An exterior angle equals "
@@ -118,7 +121,8 @@ TEACHING_ACT = {
                       "question actually asked (often the angle, not x)."),
              "key_points": ["Isosceles: base angles equal.",
                             "Exterior angle = sum of remote interior angles.",
-                            "Solve for x, then compute the angle."]},
+                            "Solve for x, then compute the angle."],
+             "worked_example": "Angles (2x + 10)°, (3x)°, and 50°: 5x + 60 = 180 → x = 24. The angles are 58°, 72°, and 50°."},
             {"title": "Polygons",
              "body": ("Split a polygon into n − 2 triangles from one vertex: the interior angles sum "
                       "to 180(n − 2). The exterior angles of any polygon sum to 360°, so a regular "
@@ -126,12 +130,9 @@ TEACHING_ACT = {
                       "find n from an interior angle, use the exterior angle: n = 360/(180 − interior)."),
              "key_points": ["Interior sum: 180(n − 2).",
                             "Exterior sum: always 360°.",
-                            "n = 360 ÷ exterior angle."]},
-            {"title": "Try the moves",
-             "body": ("Each interior angle of a regular polygon is 150°: exterior = 30°, so n = "
-                      "360/30 = 12 sides. Angles (2x + 10)°, (3x)°, and 50° in a triangle: 5x + 60 "
-                      "= 180 → x = 24, so the angles are 58°, 72°, 50°."),
-             "worked_example": "Same-side interior angles 3x and 2x + 30: 5x + 30 = 180 → x = 30."},
+                            "n = 360 ÷ exterior angle.",
+                            "From each vertex go n − 3 diagonals. Each has two ends, so there are n(n − 3)/2 in all: 6 · 3/2 = 9 in a hexagon."],
+             "worked_example": "Each interior angle of a regular polygon is 150°. The exterior angle is 30°, so n = 360/30 = 12 sides."},
         ],
     },
     "sequences": _card(
