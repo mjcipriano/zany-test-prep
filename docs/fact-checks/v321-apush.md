@@ -122,54 +122,14 @@ statement is enough. The `answer` column says how the right answer itself was ch
 
 ## Notes on wrong answers (`tools/content_gen/notes_apush.py`)
 
-Each of the 1,395 written wrong answers of the table of 155 developments now has its own note; before, all shared three stock lines. Most
-notes rest on the table itself, which was checked in December (`fact-us.md`). A note that names something outside the table (Bull Run, the Townshend
-duties, Griswold v. Connecticut and so on) was checked by script: the English Wikipedia article was downloaded and the date or the word that the
-note relies on was looked for in its text. 173 articles were checked in this way and every one agreed. They are, with the word or year looked for:
+Each of the 1,395 written wrong answers of the table of 155 developments has its own note; before, all shared three stock lines. 102 notes
+only point to another row of the table (`fact-us.md`). On 28 and 29 December the other 1,293 were compared one by one with the
+English Wikipedia article of what they name: a script printed the passage, and the writer judged whether it bears the note out. About
+650 articles were used. The log gives the pages for each row and the notes they stand behind.
 
-Province of Maryland (Catholic); Writs of assistance (Otis…1761); Gabriel's Rebellion (1800); New York slave revolt of 1712 (1712); Dominion
-of New England (1686); Anne Hutchinson (163[78]); Siege of Yorktown (1781) (1781); Battle of Trenton (December 26, 1776); Battles of
-Lexington and Concord (April 19, 1775); Boston Massacre (manslaughter); Olive Branch Petition (1775); Quartering Acts (1774); Coercive Acts
-(1774); Townshend Acts (1767); Sugar Act (1764); Tea Act (1773); Treaty of Alliance (1778) (1778); Invasion of Quebec (1775) (1775);
-Pinckney's Treaty (1795); Convention of 1800 (1800); Treaty of Ghent (1814); Pennsylvania Mutiny of 1783 (1783); Virginia and Kentucky
-Resolutions (1798); Albany Plan (1754); Annapolis Convention (1786) (1786); Whiskey Rebellion (repealed); Gibbons v. Ogden (1824); Worcester
-v. Georgia (1832); Dartmouth College v. Woodward (1819); 1824 United States presidential election (contingent); Adams–Onís Treaty (1819);
-Oregon Treaty (1846); Roosevelt Corollary (1904); Rush–Bagot Treaty (1817); Denmark Vesey (1822); American Colonization Society (1816); The
-North Star (anti-slavery newspaper) (1847); Indian Citizenship Act (1924); Long Walk of the Navajo (1864); Nez Perce War (1877); Black Hills
-gold rush (1874); First Battle of Bull Run (July 21, 1861); Siege of Vicksburg (July 4, 1863); Battle of Antietam (1862); Battle of
-Chancellorsville (1863); Sherman's March to the Sea (1864); Personal liberty laws (1850); Twenty-fourth Amendment to the United States
-Constitution (1964); Morrill Land-Grant Acts (1862); Pacific Railroad Acts (1862); Pottawatomie massacre (1856); Gadsden Purchase (1853);
-Texas Revolution (1836); Narrative of the Life of Frederick Douglass, an American Slave (1845); The Impending Crisis of the South (1857);
-First transcontinental telegraph (1861); Indian Reorganization Act (1934); Dawes Act ((two[- ]thirds); U.S. Steel (1901); Spindletop (1901);
-Industrial Workers of the World (1905); Congress of Industrial Organizations (1935); 1912 Lawrence textile strike (1912); Homestead strike
-(twelve); Sand Creek massacre (1864); Battle of the Little Bighorn (1876); Edward Canby (Modoc); Progress and Poverty (1879); Coal strike of
-1902 (1902); Williams v. Mississippi (1898); Immigration Act of 1917 (literacy); Gentlemen's Agreement of 1907 (1907); Henry Street
-Settlement (Wald); Woman's Christian Temperance Union (temperance); United States Children's Bureau (1912); Wabash, St. Louis & Pacific
-Railway Co. v. Illinois (1886); Cross of Gold speech (1896); 1892 United States presidential election (1,0\d\d,\d{3}); Pendleton Civil
-Service Reform Act (10%); Sherman Silver Purchase Act (1890); Clayton Antitrust Act of 1914 (labor); Executive Order 8802 (1941); Executive
-Order 9981 (1948); California Alien Land Law of 1913 (1913); Korematsu v. United States (1944); Doolittle Raid (April 18, 1942); Bombing of
-Tokyo (10 March 1945) (March 1945); Ivy Mike (1952); Emergency Banking Act (1933); Panic of 1907 (1907); Taft–Hartley Act (1947); National
-Industrial Recovery Act of 1933 (1933); Fair Labor Standards Act of 1938 (1938); Revenue Act of 1926 (tax); Banking Act of 1933 (deposit
-insurance); Eighteenth Amendment to the United States Constitution (1919); Seventeenth Amendment to the United States Constitution (1913);
-Minor v. Happersett (1875); Jeannette Rankin (1916); Sacco and Vanzetti (murder); Epperson v. Arkansas (1968); Butler Act (1967); Great
-Chicago Fire (1871); Monongah mining disaster (1907); New York shirtwaist strike of 1909 (1909); Triangle Shirtwaist Factory fire (acquitt);
-Bay of Pigs Invasion (1961); Berlin Blockade (1948); 1960 U-2 incident (1960); Fall of Saigon (1975); RDS-1 (1949); Yuri Gagarin (1961);
-Outer Space Treaty (1967); NATO (1949); 1979 oil crisis (1979); United States grain embargo against the Soviet Union (1980); Operation
-Rolling Thunder (1965); Cambodian campaign (1970); Eisenhower Doctrine (1957); Teapot Dome scandal (oil); Iran hostage crisis (1981); Civil
-Rights Act of 1957 (1957); Griswold v. Connecticut (1965); Regents of the University of California v. Bakke (1978); Three Mile Island
-accident (1979); Occupational Safety and Health Act (United States) (1970); National Park Service (1916); James Meredith (1962); Birmingham
-campaign (1963); Bonus Army (1932); March on the Pentagon (1967); Greensboro sit-ins (1960); Freedom Riders (1961); Browder v. Gayle (1956);
-Twenty-sixth Amendment to the United States Constitution (1971); Twenty-third Amendment to the United States Constitution (1961); Vasco da
-Gama (1497); John Cabot (1497); Spanish missions in California (1769); Hernando de Soto (Mississippi); René-Robert Cavelier, Sieur de La
-Salle (1682); Fort Caroline (destroy); Acoma Massacre (1599); Medicare Part D (2003); Family and Medical Leave Act of 1993 (1993); Balanced
-Budget Act of 1997 (1997); Economic Recovery Tax Act of 1981 (50%); Dissolution of the Soviet Union (1991); Savings and loan crisis (198);
-Black Monday (1987) (1987); Partial Nuclear Test Ban Treaty (1963); Strategic Arms Limitation Talks (1972); NATO bombing of Yugoslavia
-(1999); World Trade Organization (1995); Oklahoma City bombing (1995); 1998 United States embassy bombings (1998); 1993 World Trade Center
-bombing (1993); Homeland Security Act (2002); Authorization for Use of Military Force Against Iraq Resolution of 2002 (2002); Church
-Committee (1975); Children's Health Insurance Program (1997); XYZ Affair (179[78]); Reaper (183); Twelfth Amendment to the United States
-Constitution (1804); Twenty-second Amendment to the United States Constitution (1951); Smith Act (1940); Barry Goldwater (1953); Gifford
-Pinchot (Hetch); Frederick Douglass (National Council of Women); Woodstock (400,000); Flint sit-down strike (1936); Navigation Acts (1651);
-Compromise of 1877 (Hayes).
-
-The check shows that the article has the date or the word, not that every phrase of a note was read against it. Common knowledge without a date
-("The peace treaty left slavery out", "Britain stayed neutral") was not looked up one by one.
+- About eighty notes said more than a page did, or something else, and were reworded or cut. The one real error: "The company wanted more
+  tobacco, not less" (headrights); the Virginia Company tried silk and other goods. Others were only unconfirmed: how many Spanish women came to
+  Mexico, that Florida "cost money", that Steel kept a twelve-hour day "for thirty more years", that few jobless veterans remained.
+- A note that denies an event which the wrong option made up ("There was no such law") cannot be confirmed by a page. There the page
+  tells another story and has nothing of the kind. The log lists these notes.
+- The articles were searched for the passage, not read from end to end, and the judge was the writer of the notes.

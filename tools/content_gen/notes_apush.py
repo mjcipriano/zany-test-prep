@@ -4,8 +4,9 @@ One block for each development of apush_gen.PERIODS, headed by the short form of
 order of wrong_apush.WRONG: three for the wrong descriptions (d), three for the wrong causes (c), three for the wrong
 effects (e). "=the Pequot War" stands for "That describes the Pequot War (1637)."; the year is filled in from the table.
 
-A note says what the student may have confused, from what the table itself says about the periods, so that it needs no
-fact that has not been checked. Until v3.21 every one of these answers had the same three stock lines.
+A note says what the student may have confused. What it states as fact was compared with the English Wikipedia article
+of the thing it names (December 2026); content/reviews/log/apush.jsonl names the pages for each development. Until v3.21
+every one of these answers had the same three stock lines.
 """
 from __future__ import annotations
 
@@ -38,7 +39,7 @@ NOTES.update(parse("""
 # the-first-meeting-of-the-house-of-burgesses
 d: Town meetings grew up in New England, and this assembly met in Virginia. | Burgesses were elected by the colonists. They were not appointed governors. | Only Virginia took part. It was no meeting of several colonies.
 c: The company still ran Virginia in 1619. Direct royal rule came later, and it was no reason to call an assembly. | There was no revolt. The company offered the assembly to make the colony more attractive. | Virginia was not a Puritan colony. The company wanted settlers and profit.
-e: Virginians elected their own assembly. They never had members in Parliament. | The company did not leave. It was trying to make the colony grow. | Servants did not gain the right to office. The assembly was led by landholders.
+e: Virginians elected their own assembly. They never had members in Parliament. | The company did not leave. It was trying to make the colony grow. | The company let the settlers elect the burgesses. It did not open every office to servants.
 
 # the-founding-of-jamestown
 d: This is Plymouth, founded in 1620. | Roanoke came first and did not last. | The colony was English. Spain's lasting settlement was in Florida.
@@ -72,13 +73,13 @@ e: Trade with the West Indies went on, some of it by smuggling. | The acts took 
 
 # the-salem-witch-trials
 d: Anne Hutchinson was tried and banished for her religious views in the 1630s, not for witchcraft. | =the First Great Awakening | The trials took place in Massachusetts.
-c: The Awakening came about forty years later. | There was no such order. The charges came from neighbors. | Quakers were not the accused in 1692. The strains were inside a Puritan community.
+c: The Awakening came about forty years later. | There was no such order. The first charges came from a group of girls in Salem Village. | Quakers were not the accused in 1692. The strains were inside a Puritan community.
 e: The ministers lost standing because of the trials. | Courts became more careful about such evidence, not less. | No one was expelled in this way.
 
 # bacons-rebellion
 d: =the Stono Rebellion | The rebels were small farmers, servants and enslaved people, and their quarrel was with the governor. | =the Pueblo Revolt
 c: The governor had no such plan. It was Bacon who promised freedom to those who joined him. | Virginia was not a Puritan colony, and the quarrel was over land and Native attacks. | The rebels wanted land. The headright system was not their target.
-e: Slavery grew after the rebellion. | The large planters kept control of the assembly. | The change went the other way, from servants to enslaved Africans.
+e: Slavery grew after the rebellion. | The large planters stayed in power and made slavery harsher. | The change went the other way, from servants to enslaved Africans.
 
 # king-philips-war
 d: =Bacon's Rebellion | =the Pequot War | The colonists fought Native nations of New England, not the French.
@@ -87,13 +88,13 @@ e: Native nations lost land and power. | Twelve towns were destroyed, but the co
 
 # the-first-great-awakening
 d: This describes the Enlightenment, which put reason first. | =the Second Great Awakening | The revivals grew outside official control and often divided the established churches.
-c: The governors did not lead the revivals. Traveling preachers did. | That war began in 1754, after the height of the revivals. | Preachers relied on hearers who knew the Bible well.
-e: The revivals weakened the hold of the old churches. | Some colonies went on taxing people for churches until after independence. | Religious feeling grew, and new churches were founded.
+c: The governors did not lead the revivals. Traveling preachers did. | That war began in 1754, after the height of the revivals. | Preachers such as Whitefield drew huge crowds. The cause was a wish for a warmer, more personal faith.
+e: The revivals split many churches into rival camps and weakened the old order. | Some colonies went on taxing people for churches until after independence. | Religious feeling grew, above all among Baptists and Methodists.
 
 # the-founding-of-georgia
 d: This is Maryland. | This is New York, taken from the Dutch in 1664. | This is Pennsylvania.
 c: The founders at first banned slavery. | Gold played no part in the plan of the 1730s. | That war came twenty years later.
-e: At first the founders banned slavery and limited the size of farms. | Spain held Florida until 1763. | Georgia stayed small for decades.
+e: At first the founders banned slavery and limited the size of farms. | Spain held Florida until 1763. | Georgia was the last of the thirteen colonies to be founded. It did not become the largest.
 
 # the-founding-of-pennsylvania
 d: This is Maryland. | This is New Netherland, later New York. | Penn was a Quaker and welcomed people of many faiths.
@@ -112,13 +113,13 @@ e: Spain retook New Mexico in the 1690s. | They were more careful than before an
 
 # the-stono-rebellion
 d: =Bacon's Rebellion | This was Gabriel's plan of 1800, and it was stopped before it began. | The rising in New York came in 1712. Stono is in South Carolina.
-c: No such law existed. The code passed after the revolt forbade teaching them to write. | Planters were buying more enslaved Africans, not fewer. | There was no such campaign in the rice country.
+c: No such law existed. The code passed after the revolt forbade teaching them to write. | Planters were buying more enslaved Africans, not fewer. | The rebels were drawn by Spain's promise of freedom in Florida.
 e: The colony made slavery harsher. It did not begin to end it. | Spain had offered freedom to people who reached Florida. | The new code tightened the rules.
 
 # the-trial-of-john-peter-zenger
 d: This was James Otis, in 1761, on searches by customs officers. | The jury found Zenger not guilty. | This was the trial after the Boston Massacre.
 c: This tax, the Stamp Act, came thirty years later. | The case began with articles against the governor, not with a license law. | The quarrel was about a newspaper, not about churches.
-e: The verdict changed no law, but it encouraged printers. | Governors found it harder to punish critics. | He was acquitted and went on printing.
+e: The verdict changed no law, but it encouraged printers. | The verdict went against the governor, and Zenger became a symbol of a free press. | He was acquitted and went on printing.
 """))
 
 NOTES.update(parse("""
@@ -150,7 +151,7 @@ e: France lost Canada. | Britain tightened its rules and added taxes. | Britain 
 # the-proclamation-of-1763
 d: It closed those lands to settlers. | This was the Quartering Act. | This was one of the Coercive Acts of 1774.
 c: The order kept settlers off the land. It was not a plan to sell it. | France had just been beaten and had given up its lands there. | The Stamp Act came two years later.
-e: Settlers kept going west in spite of the order. | Native nations did not give up the valley in this way. | Britain kept troops there, which was one reason for new taxes.
+e: Many settlers already lived beyond the line, and the order angered people who wanted land there. | Native nations did not give up the valley in this way. | Britain kept troops there, which was one reason for new taxes.
 
 # the-publication-of-common-sense
 d: This was The Federalist, in 1787 and 1788. | Dickinson hoped to mend the quarrel. Paine wanted to end the tie. | =the Declaration of Independence
@@ -194,7 +195,7 @@ e: At first the amendments limited only the federal government. | They limited t
 
 # the-constitutional-convention
 d: This was the Annapolis Convention of 1786. | This was the Continental Congress of 1776. | =the Hartford Convention
-c: This demand came afterward, in the debate over ratifying the Constitution. | No new war was at hand in 1787. | The complaint was that the states had too much power and Congress too little.
+c: This demand came afterward, in the debate over ratifying the Constitution. | The delegates met because the Articles were too weak, not because of a war. | The complaint was that Congress was too weak, not that the states were.
 e: This is close to the old Articles. The plan had two houses, a president and courts. | The Articles were replaced. | The trade in captives could be banned after twenty years. Slavery was left in place.
 
 # the-northwest-ordinance
@@ -205,7 +206,7 @@ e: The law promised that they could become states equal to the old ones. | Slave
 # the-whiskey-rebellion
 d: =Shays' Rebellion | The farmers rose against a tax, not against treaties. | New England merchants protested against the embargo of 1807.
 c: These hardships led to Shays' Rebellion. | The British forts were a different quarrel. | Congress sold western land. There was no ban.
-e: The tax stayed in force for years, and Hamilton was not dismissed. | The farmers went home when the militia came. | The federal government went on collecting its own taxes.
+e: The tax stayed in force for years, and Hamilton was not dismissed. | The rebel leaders fled before the militia arrived, and there was no battle. | The federal government went on collecting its own taxes.
 
 # washingtons-farewell-address
 d: He warned against permanent alliances with anyone. | These were Hamilton's plans of 1790 and 1791. | =the Monroe Doctrine
@@ -232,7 +233,7 @@ e: The Federalists gave up office peacefully. | The Constitution stayed in force
 # the-embargo-act
 d: This was a protective tariff. The first came in 1816. | This belongs to the quarrel with France in 1798. | War was declared five years later, in 1812.
 c: The merchants wanted to trade and hated the law. | Britain did not invade until the War of 1812. | The United States had owned New Orleans since 1803.
-e: Neither country gave way, and the embargo was dropped in 1809. | Exports fell by about four-fifths in a year. | New England turned against Jefferson's party.
+e: Neither country gave way, and the embargo was dropped in 1809. | Trade was shut off by law, and American ports suffered. | New England turned against Jefferson's party.
 
 # the-hartford-convention
 d: The War Hawks wanted the war. These delegates opposed it. | This was the Annapolis Convention of 1786. | =the Nullification Crisis
@@ -242,7 +243,7 @@ e: The delegates did not vote to leave the Union. | They asked for such a change
 # the-louisiana-purchase
 d: This was the treaty with Spain of 1819. | This followed the Mexican-American War. | This was the Oregon Treaty of 1846.
 c: The concern was New Orleans and the river. Texas was not part of the plan. | Waterloo was fought in 1815. | The Federalists criticized the purchase.
-e: Spain protested but did not go to war. | The western states mostly backed Jefferson's party. | The treaty left slavery alone. The question came to a head in 1820.
+e: Spain protested but did not go to war. | Jefferson's party was the one that favored growth to the west, and it only grew stronger. | The treaty left slavery alone. The question came to a head in 1820.
 
 # the-missouri-compromise
 d: =the Compromise of 1850 | =the Kansas–Nebraska Act | This was agreed on in 1787, when the Constitution was written.
@@ -262,7 +263,7 @@ e: The Americans tried to take Canada and failed. | Opposition to the war ruined
 # nat-turners-rebellion
 d: =the Stono Rebellion | =John Brown's raid on Harpers Ferry | This was Denmark Vesey's plan of 1822.
 c: Britain had made such offers in earlier wars, not in 1831. | Virginia had no such law. It debated the idea after the revolt and turned it down. | Union troops came to Virginia in the 1860s.
-e: Virginia's lawmakers debated this and voted against it. | The laws were made harsher. | After one debate in Virginia the subject was closed.
+e: Virginia's lawmakers debated this and voted against it. | The laws were made harsher. | Virginia debated slavery that winter, and the side that defended it won.
 
 # the-bank-war
 d: This was over Worcester v. Georgia. | This was in 1791, in Washington's time. | =McCulloch v. Maryland
@@ -277,7 +278,7 @@ e: New York pulled ahead of every other port. | Cheap transport did the reverse 
 # the-founding-of-the-liberator
 d: Douglass founded his own paper in 1847. | This was the American Colonization Society, which Garrison attacked. | =the publication of Uncle Tom's Cabin
 c: This law was passed in 1850. | This was the Dred Scott decision of 1857. | That war began in 1846.
-e: Most northerners disliked the abolitionists for years. | Southern states tried to keep such papers out. | Slavery in the capital lasted until 1862.
+e: Most northerners were slow to follow. A Boston mob seized Garrison in 1835. | Southern states tried to keep such papers out. | Slavery in the capital lasted until 1862.
 
 # the-indian-removal-act
 d: =the Dawes Act | The act took this land. It did not protect it. | This was a law of 1924.
@@ -291,7 +292,7 @@ e: It stayed in the Union and withdrew its order after the compromise. | Tariffs
 
 # the-rise-of-the-lowell-mills
 d: The plantations grew the cotton. The mills turned it into cloth. | The mills took the work out of the home. | The first workers were mostly young women from farms. Immigrants came later.
-c: The mills were in New England. | Large numbers of Irish immigrants came in the 1840s. | Demand for cloth was growing.
+c: The mills were in New England. | Large numbers of Irish immigrants came in the 1840s. | New machines and investment, not a fall in demand, brought the mills.
 e: Cloth was made more and more in factories. | Owners cut wages, and the workers walked out. | Women in Massachusetts won the full right to vote only in 1920.
 
 # the-second-great-awakening
@@ -301,7 +302,7 @@ e: Membership grew, above all among Methodists and Baptists. | The revivals taug
 
 # the-seneca-falls-convention
 d: Slavery was not its subject, although many who came had worked against it. | No party did so at this meeting. It issued a declaration. | The temperance movement was a separate campaign.
-c: This amendment came in 1870. | The leaders were mostly middle-class reformers. | Congress passed no such act.
+c: This amendment came in 1870. | The leaders were reformers such as Elizabeth Cady Stanton and Lucretia Mott, not factory workers. | Congress passed no such act.
 e: Women waited until 1920. | No such amendment was passed. | A few states began to change these laws, one at a time.
 
 # the-trail-of-tears
@@ -324,26 +325,26 @@ e: The war went on for almost two more years. | Britain never did so. | Lee's ar
 # the-black-codes
 d: These were the Civil Rights Act and the Reconstruction Acts, passed in answer to the codes. | These were the Jim Crow laws. | These were the personal liberty laws of the 1850s.
 c: The troops left in 1877. The codes came first. | Congress did not ask for them and acted against them. | Northern investors did not write these laws.
-e: Congress refused to seat the new southern members. | The codes turned many northerners against his plan. | The codes were written to prevent this.
+e: Republicans in Congress kept the southern states' new members out. | The codes turned many northerners against his plan. | The codes were written to prevent this.
 
 # the-compromise-of-1877
 d: =the Compromise of 1850 | The war had ended in 1865, with surrender and no bargain. | This was the Oregon Treaty of 1846.
-c: The amendment had been ratified in 1870. | Johnson was impeached in 1868. | The Court did not strike these acts down.
+c: The amendment had been ratified in 1870. | Johnson was impeached in 1868. | The Court did not stop these acts.
 e: The troops were withdrawn. | The Republican, Rutherford Hayes, became president. | No new civil rights law was passed until 1957.
 
 # the-creation-of-the-freedmens-bureau
 d: Little land was ever given out, and most of it was taken back. | This was the American Colonization Society. | The Bureau dealt with food, schools and contracts, not elections.
 c: The Bureau was to help freed people, not planters. | Johnson pardoned former Confederates, but the Bureau was set up before he was president. | The war was nearly over. The need was for food and schools.
-e: Hopes for land were disappointed. | Most southern leaders hated the Bureau, and Congress let it end. | Sharecropping spread in these years.
+e: Hopes for land were disappointed. | The states never took it over. Congress let it end in 1872. | Sharecropping spread in these years.
 
 # the-emancipation-proclamation
-d: It left out the loyal slave states. | =the Thirteenth Amendment | It said nothing about citizenship or voting.
+d: It left out the loyal slave states. | =the Thirteenth Amendment | It freed people in the areas in rebellion. It did not make anyone a citizen or a voter.
 c: The border states wanted to keep slavery. | The Court had made no such ruling. | Britain set no such condition, though the order did please many people there.
 e: This took the Thirteenth, Fourteenth and Fifteenth Amendments. | Both countries stayed out of the war. | The border states stayed in the Union.
 
 # the-fifteenth-amendment
 d: =the Nineteenth Amendment | Poll taxes in federal elections were ended in 1964. | =the Fourteenth Amendment
-c: Southern Democrats fought against Black voting. | There was no such ruling. | Johnson opposed voting rights for freed people.
+c: Southern Democrats fought against Black voting. | There was no such ruling. | Johnson left voting to the states and vetoed a bill for Black voters in the capital.
 e: The amendment split the women's movement. | These were used to get around the amendment. | Southern states took the vote away again by about 1900.
 
 # the-fourteenth-amendment
@@ -353,8 +354,8 @@ e: The Court allowed segregation in 1896. | Women waited until 1920. | The amend
 
 # the-homestead-act
 d: This was the Morrill Act, passed in the same year. | This was the Pacific Railroad Act, passed in the same year. | =the Dawes Act
-c: Southern planters had opposed free homesteads. | Native nations did not agree to this. They were pushed off the land. | The gold rush was in 1849, and most gold seekers wanted no farm.
-e: Few freed families had the money to go west and start a farm. | The settlers took their land. | Settlement sped up, because the land was nearly free.
+c: Southern planters had opposed free homesteads. | Native nations did not agree to this. They were pushed off the land. | Gold was found in California in 1848. The act of 1862 was about farms.
+e: Homesteads under this act were mostly in the West. Few freed people had the means to claim one. | The settlers took their land. | Settlement sped up, because the land was nearly free.
 
 # the-thirteenth-amendment
 d: =the Fourteenth Amendment | =the Fifteenth Amendment | =the Emancipation Proclamation
@@ -369,7 +370,7 @@ e: Few enslaved people were able to join, and the raid failed in two days. | Bro
 # the-annexation-of-texas
 d: This was the Gadsden Purchase of 1853. | Texas had been independent since 1836. It was not won in this war. | The war followed the annexation.
 c: Abolitionists opposed annexation, because Texas had slavery. | Mexico refused to sell and still claimed Texas. | Gold had no part in it.
-e: Mexico broke off relations. | Texas came in as a slave state. | Britain did not go to war over Texas.
+e: Mexico had warned that it would break off relations, and war came in 1846. | Texas came in as a slave state. | Britain did not go to war over Texas.
 
 # the-compromise-of-1850
 d: =the Missouri Compromise | =the Kansas–Nebraska Act | California came in free, and slave sales ended only in the capital city.
@@ -379,7 +380,7 @@ e: The calm lasted only a few years. | Only the slave trade was ended there. | N
 # the-dred-scott-decision
 d: The Court said that living on free soil had not made Scott free. | =Plessy v. Ferguson | The case was about territories and citizenship, not about paying for captures.
 c: Congress did not admit Kansas until 1861, as a free state. | Scott was enslaved and asked for freedom, not for the vote. | Scott himself brought the case.
-e: The party grew stronger because of the ruling. | The ruling made the quarrel worse. | The ruling said that they were not citizens.
+e: Republicans rejected the ruling and won the election of 1860. | The ruling made the quarrel worse. | The ruling said that they were not citizens.
 
 # the-election-of-1860
 d: =the Compromise of 1877 | There were four candidates, and Lincoln won no southern state. | This was the election of 1864.
@@ -394,7 +395,7 @@ e: The Whig Party fell apart. | The act opened them to slavery if the settlers c
 # the-mexican-american-war
 d: This was the Texas Revolution of 1835 and 1836. | The dispute over Oregon was settled by treaty. | =the Spanish–American War
 c: Mexican troops did not enter Louisiana. The clash was on the Rio Grande. | Most northern Whigs opposed the war. | Mexico had no such alliance.
-e: Mexico lost the war and gave up its claim to Texas. | The treaty did not mention slavery, which is why the quarrel began. | The United States took about half of Mexico, not all of it.
+e: Mexico lost the war and gave up its claim to Texas. | Slavery in the new lands was left open, and that is why the quarrel began. | The United States took about half of Mexico, not all of it.
 
 # the-publication-of-uncle-toms-cabin
 d: Douglass's Narrative came out in 1845. | =the founding of The Liberator | This was Hinton Helper's book of 1857.
@@ -426,17 +427,17 @@ e: Competition almost disappeared. | The refineries stayed private. | Rockefelle
 # the-founding-of-the-american-federation-of-labor
 d: This was the Knights of Labor. | This was the Industrial Workers of the World, founded in 1905. | This was the Congress of Industrial Organizations of the 1930s.
 c: The Federation spoke for skilled workers and kept out of party politics. | The strike came eight years later. | Gompers rejected socialism.
-e: No labor party came near to this. | The Federation mostly left them out. | It used strikes to win better contracts, not a revolution.
+e: The Federation did not aim to win Congress. It bargained with employers. | It was an alliance of craft unions, made up mostly of skilled workers. | It used strikes to win better contracts, not a revolution.
 
 # the-great-railroad-strike
 d: =the Pullman Strike | =the Homestead Strike | These workers were on the railroads, not in textile mills.
 c: There was no such law. | This was Eugene Debs, in 1894. | There was no such order. Few railroad workers had a union.
-e: Most strikers went back without a gain. | The railroads stayed in private hands. | This came in 1935.
+e: The strike was put down by militia and federal troops, with no such gains. | The railroads stayed in private hands. | This came in 1935.
 
 # the-homestead-strike
 d: =the Pullman Strike | =the Great Railroad Strike | The Lawrence strike was in 1912.
 c: The union wanted to keep its contract, not to take over the mill. | It was the company, not a court, that set out to break the union. | The company brought in guards and new workers, but this was no quarrel over the Chinese.
-e: The union lost. | Steelworkers kept a twelve-hour day for thirty more years. | He sent the militia, and the company won.
+e: The union lost. | The strike ended in defeat. Steel companies gave up the twelve-hour day only many years later. | He sent the militia, and the company won.
 
 # the-massacre-at-wounded-knee
 d: Sand Creek was in 1864. | This was the Little Bighorn, in 1876. | This was in 1877.
@@ -446,7 +447,7 @@ e: The Black Hills were not given back. | Reservations stayed. | The movement di
 # the-publication-of-the-gospel-of-wealth
 d: This was Progress and Poverty, of 1879. | This was Bellamy's Looking Backward, of 1888. | Carnegie argued that they did owe something: their fortunes.
 c: The essay came from an owner, not from workers. | An income tax was not passed until 1894. | No court made such a ruling.
-e: Carnegie gave to libraries and still fought unions. | Such taxes came in the twentieth century. | He sold his company to J. P. Morgan in 1901.
+e: Carnegie gave to libraries and still agreed to break the union at Homestead. | Such taxes came in the twentieth century. | He sold his company to J. P. Morgan in 1901.
 
 # the-pullman-strike
 d: =the Homestead Strike | =the Great Railroad Strike | This was the coal strike of 1902, under Theodore Roosevelt.
@@ -470,13 +471,13 @@ e: The Populists joined Bryan's campaign and faded. | McKinley kept the gold sta
 
 # the-founding-of-hull-house
 d: This was the Henry Street Settlement in New York. | This was the Woman's Christian Temperance Union. | The Children's Bureau was set up in 1912.
-c: Private donors paid for it. | Immigrants were the people whom it served. | The founders wanted to help neighbors, not to train workers for owners.
-e: Immigration went on growing until 1914. | The machines lasted for decades. | Aid to the poor stayed mostly private and local until the 1930s.
+c: Jane Addams and Ellen Starr founded it. The city did not. | Immigrants were the people whom it served. | The founders wanted to help neighbors, not to train workers for owners.
+e: Immigration kept growing. Its peak at Ellis Island came in 1907. | The machines lasted for decades. | Aid to the poor stayed mostly private and local until the 1930s.
 
 # the-interstate-commerce-act
 d: =the Sherman Antitrust Act | This was a law of 1906. | The railroads stayed private.
 c: The complaints were about rates, not wages. | The act limited the railroads. They did not ask for it. | In 1886 the Court said that states could not regulate this trade, so Congress had to act.
-e: A commission was set up to watch the rates. | The companies stayed large. | Regulation went on and grew.
+e: A commission was set up to watch the rates. | The act set rules for the railroads. It did not break them up. | Regulation went on and grew.
 
 # the-omaha-platform
 d: This was in 1912. | This was the policy of the American Federation of Labor. | This was the Cross of Gold speech of 1896.
@@ -491,7 +492,7 @@ e: The act took jobs away from them. | At first it covered only about one job in
 # the-sherman-antitrust-act
 d: =the Interstate Commerce Act | This was the Sherman Silver Purchase Act, also of 1890. | This came in 1914, in the Clayton Act.
 c: The act was not about foreign trade. | Shorter hours were a separate cause. | The breakup came in 1911, under this act.
-e: Few cases were brought at first. | Courts used the act against unions. | A great wave of mergers came at the end of the 1890s.
+e: In 1895 the Supreme Court narrowed what the act could reach. | Courts used the act against unions. | A great wave of mergers came at the end of the 1890s.
 """))
 
 NOTES.update(parse("""
@@ -507,12 +508,12 @@ e: Japan never landed in Hawaii. | The attack ended neutrality. | Congress decla
 
 # the-court-packing-plan
 d: He won a third term in 1940. That was another matter. | The plan would have added justices. It set no such term. | This ruling came in 1935 and was one cause of the plan.
-c: The Court heard them and ruled against several laws. | No justice had died. Roosevelt had not yet named one. | No justice was impeached.
+c: The Court heard them and ruled against several laws. | Roosevelt had not yet had the chance to name a single justice. | No justice was impeached.
 e: Congress refused. | He won again in 1940. | The Court upheld both laws in 1937.
 
 # the-dropping-of-atomic-bombs-on-japan
 d: The raid on Tokyo came in March 1945, with ordinary bombs. | This was in 1952. | Germany had surrendered before the bomb was ready.
-c: No Japanese army landed there. | The Soviet Union made no such demand. | Congress went on paying for the war.
+c: No Japanese army landed there. | The Soviet Union made no such demand. | The war went on, and an invasion of Japan was being planned.
 e: Japan surrendered within days. | An arms race followed. | The Soviet Union kept its hold there.
 
 # the-first-hundred-days-of-the-new-deal
@@ -523,16 +524,16 @@ e: Unemployment stayed high through the 1930s. | The banks were closed for a few
 # the-gi-bill
 d: This was the draft law of 1940. | =the Marshall Plan | =the creation of Medicare
 c: That war began six years later. | Colleges were not the reason. The fear was of jobless veterans. | Unions did not ask for this law.
-e: Fewer were jobless than people had feared. | Black veterans were often shut out of loans and colleges. | Many went to college or bought homes in the suburbs.
+e: Veterans without work got weekly payments for up to a year, and many others went to college. | Black veterans were often shut out of loans and colleges. | Many went to college or bought homes in the suburbs.
 
 # the-lend-lease-act
 d: These were the Neutrality Acts of the 1930s. | This was cash-and-carry, in 1939. | =the Marshall Plan
 c: The act came nine months before the attack. | Germany declared war in December 1941. | The United States never joined the League.
-e: War came in December, after Pearl Harbor. | Britain had no money left, which is why the act was passed. | The act moved away from neutrality.
+e: War came in December, after Pearl Harbor. | Britain was running out of money, which is why the act was passed. | The act moved away from neutrality.
 
 # the-social-security-act
 d: =the Wagner Act | This came in 1965, with Medicare and Medicaid. | This was a law of 1938.
-c: The Court made no such demand. | Business leaders mostly opposed the tax. | The war came later. Veterans got the GI Bill.
+c: The Court made no such demand. | The push came from the hardship of the Depression, not from business. | The war came later. Veterans got the GI Bill.
 e: Farm and domestic workers were left out at first, and many of them were Black. | Health insurance was not part of the act. | It fell over decades, not in a year.
 
 # the-stock-market-crash
@@ -543,11 +544,11 @@ e: It had been created in 1913. | Farm prices fell further, and many rural banks
 # the-wagner-act
 d: =the Social Security Act | This was the Taft–Hartley Act of 1947. | This was the National Industrial Recovery Act of 1933.
 c: The act helped unions, not the companies. | That act was passed in the same year and stayed in force. | The war came several years later.
-e: The act protected the right to strike. | It more than doubled in a few years. | The act forbade this.
+e: The act protected the right to strike. | It grew rapidly. | The act forbade this.
 
 # american-entry-into-world-war-i
 d: This was in December 1941. | Those troops went to Mexico in 1916. | The Senate voted against joining.
-c: No German troops landed there. Germany only offered Mexico an alliance. | Americans did complain of this, but it did not lead to war with Germany. | There was no such attack.
+c: No German troops landed there. Germany only offered Mexico an alliance. | The British blockade did hamper American trade, but German submarine attacks brought on the war. | There was no such attack.
 e: Hard fighting went on until November 1918. | Germany lost and had to accept the Allies' terms. | The Senate refused.
 
 # the-federal-reserve-act
@@ -563,32 +564,32 @@ e: The Americas were left out of the quotas. | These were the arrivals that the 
 # the-nineteenth-amendment
 d: This was the Eighteenth Amendment. | This was the Seventeenth Amendment. | No such amendment has been passed.
 c: In 1875 the Court had ruled that it did not. | Only one woman had sat in Congress before the amendment passed. | Most southern legislatures opposed it.
-e: Only a handful of women were elected. | This amendment fell short in 1982. | Poll taxes, tests and threats still kept most of them from voting.
+e: Women entered Congress one by one in the 1920s. | This amendment fell short in 1982. | Poll taxes, tests and threats still kept most of them from voting.
 
 # the-pure-food-and-drug-act
 d: This was Prohibition, in 1920. | The large packing companies were not broken up by this law. | The agency for railroads dates from 1887.
 c: The law was about safe food and honest labels, not insurance. | There was no such ruling. | Farmers' anger at railroads led to other laws.
-e: They had to list dangerous contents. Many were still sold. | The law dealt with purity, not prices. | The law did the reverse.
+e: They were not banned. Makers had to put the active ingredients on the label. | The law dealt with purity, not prices. | The law did the reverse.
 
 # the-scopes-trial
 d: This was the case of Sacco and Vanzetti. | Limits on speech in wartime were upheld in 1919. This trial was about a school. | The law was about evolution, not prayer.
 c: No federal law did this. | Prohibition was another quarrel of the decade. | This ruling came in the 1960s.
-e: The Court did so only in 1968. | The argument goes on to this day. | The state kept the law until 1967.
+e: The Court did so only in 1968. | Fights over teaching evolution went on in the courts for decades. | The state kept the law until 1967.
 
 # the-senates-rejection-of-the-treaty-of-versailles
-d: The Senate voted for war in 1917. | The Senate approved this in 1945. | No such alliance was put to a vote before the war.
-c: Wilson went to Paris himself. | Germany lost its colonies. The dispute was about the League. | Most people wanted fewer ties to Europe.
+d: The Senate voted for war in 1917. | The Senate approved this in 1945. | The country stayed neutral until 1917. No such alliance was voted on.
+c: Wilson went to Paris himself. | Germany lost its colonies. The dispute was about the League. | Many senators wanted fewer ties to Europe, not more.
 e: A separate peace was made in 1921. | Wilson was ill and did not run in 1920. | The League lasted until the 1940s, without the United States.
 
 # the-spanish-american-war
 d: =the Mexican–American War | This was the war in the Philippines that followed. | =American entry into World War I
-c: Spain did not attack American bases. | Spain fought alone. | Puerto Rico already belonged to Spain.
+c: Spain did not attack American bases. | Spain had no such ally in the war. | Puerto Rico already belonged to Spain.
 e: Cuba became independent under American influence. | It kept them and took a larger part in world affairs. | Spain lost both, and Britain gained nothing.
 
 # the-triangle-shirtwaist-fire
 d: This was the Great Chicago Fire. | This was at Monongah, in 1907. | The strike came two years before the fire.
 c: The workers were at their machines, and the doors were locked. | The fire was in a New York clothing factory. | The firefighters came, but their ladders were too short.
-e: The owners were found not guilty. | The changes came in New York. A national law came in 1938. | The unions grew after the fire.
+e: The owners were found not guilty. | The changes came in New York. A national law came in 1938. | The union went on organizing after the fire and grew.
 """))
 
 NOTES.update(parse("""
@@ -605,12 +606,12 @@ e: The resolution was used in place of a declaration. | More than 180,000 were s
 # the-interstate-highway-act
 d: The law paid for roads. Passenger trains lost riders. | =the GI Bill | The New Deal did build roads, but twenty years before.
 c: Railroads lost business because of the highways. | The oil crisis came in 1973. | Americans were buying more cars than ever.
-e: People moved out to the suburbs. | Railroads lost passengers. | They came to depend on cars more.
+e: Many white families moved out to the suburbs. | Railroads lost passengers. | They came to depend on cars more.
 
 # the-korean-war
 d: =the Tet Offensive | =the Persian Gulf War | The Chinese civil war ended in 1949, before this war.
 c: China sent troops into Korea, not Taiwan. | France lost in Indochina in 1954. | The North attacked first.
-e: The country is still divided. | The South was saved, and American troops stayed there. | He refused to do so.
+e: The country is still divided. | The South was saved, and American troops stayed there. | Atomic weapons were considered but never used in this war.
 
 # the-launch-of-sputnik
 d: This was in 1949. | This was Yuri Gagarin, in 1961. | This was in 1969, and the astronauts were American.
@@ -620,7 +621,7 @@ e: Spending went up. | The two powers competed. | It built more of them.
 # the-marshall-plan
 d: =the Truman Doctrine | This was NATO, in 1949. | =the Lend-Lease Act
 c: The Berlin airlift was a separate step, in 1948 and 1949. | Europe was short of food. It had none to sell. | That war began in 1950.
-e: They traded more with the United States. | The Soviet Union kept them from taking part. | Europe recovered and bought more American goods.
+e: Much of the aid was spent on American goods, and Western Europe stayed in the American camp. | The Soviet Union kept them from taking part. | Europe recovered and bought more American goods.
 
 # the-opec-oil-embargo
 d: This was an American ban of 1980. | This was in 1979. | This was the second oil crisis, in 1979.
@@ -639,7 +640,7 @@ e: American forces stayed. | The United States acted on its own. | Both stayed o
 
 # the-watergate-scandal
 d: =the Iran–Contra affair | This was Teapot Dome. | This was the hostage crisis of 1979 to 1981.
-c: The trip to China was popular and not a cause. | The end of money for the war came afterward. | The burglars worked for the president's own campaign.
+c: Nixon went to China in 1972. The scandal grew out of a burglary, not out of the trip. | The end of money for the war came afterward. | The burglars worked for the president's own campaign.
 e: He resigned before the House could vote to impeach him. | He left office in August 1974. | Congress tried to limit them.
 
 # brown-v-board-of-education
@@ -649,7 +650,7 @@ e: Most southern schools stayed segregated for ten years or more. | This came wi
 
 # roe-v-wade
 d: This was Griswold v. Connecticut, in 1965. | This was the Bakke case, in 1978. | This was the Equal Rights Amendment, which was not ratified.
-c: The amendment was never ratified. | There was no such law. The rules had been set by the states. | The country holds no such votes.
+c: The amendment was never ratified. | There was no such law. The rules had been set by the states. | The country has no national referendums.
 e: The issue divided the parties more and more. | It fell three states short. | States could still set some rules, more of them later in pregnancy.
 
 # the-civil-rights-act-of-1964
@@ -670,7 +671,7 @@ e: Federal rules grew. | Nuclear plants went on running. | New limits were set o
 # the-immigration-and-nationality-act-of-1965
 d: =the Immigration Act of 1924 | This was the law of 1986. | The act opened the door to Asia.
 c: This led to the bracero program of 1942. | This was the mood of the 1920s. | The Cold War ended about 1990.
-e: The change went the other way. | The numbers rose for decades. | The first limits on it came with this law, but the numbers grew.
+e: The change went the other way. | Immigration increased after the act. | The first limits on it came with this law, but the numbers grew.
 
 # the-little-rock-crisis
 d: This was in Mississippi, in 1962. | This was in Birmingham, in 1963. | =the Montgomery Bus Boycott
@@ -736,8 +737,8 @@ e: Spanish officials took their place. | Mexico became the center of Spain's emp
 
 # the-spanish-mission-system
 d: Trading posts were the French way. Missions were for conversion. | Missions were run by priests. They did not tax ships. | They were meant to convert Native people, not to train colonists.
-c: Most Native communities had not asked for priests. | There was no such order. Soldiers often went with the missions. | English colonies did not exist when the missions began.
-e: Many people mixed the old and the new, or resisted. | Missions changed work, dress and worship. | They were treated as wards, not as equals.
+c: Spain sent priests in order to convert Native people. It was not waiting for an invitation. | There was no such order. Soldiers often went with the missions. | English colonies did not exist when the missions began.
+e: Many people mixed the old and the new, or resisted. | Missions changed work, dress and worship. | They had to live and work under the priests' rule. They got no such seats.
 
 # the-spread-of-maize-cultivation
 d: Maize is an American plant. | It spread north, out of Mexico. | Horses came with the Spanish, long after maize.
@@ -756,7 +757,7 @@ e: Forced labor went on in Spanish America under other names. | No such ruling w
 
 # the-affordable-care-act
 d: =the creation of Medicare | People kept private plans, now with new rules. | This was a law of 2003.
-c: The budget was in deficit in 2010. | Insurers wanted no such plan. | The Court made no such ruling.
+c: The budget was in deficit in 2010. | The law kept private insurers and set new rules for them. | The Court made no such ruling.
 e: The number fell. | Most people still had private insurance. | Medicare went on.
 
 # the-americans-with-disabilities-act
@@ -767,11 +768,11 @@ e: Employers have to make reasonable changes. | Shops, hotels and buses were cov
 # the-economic-recovery-tax-act
 d: The act cut taxes. | This was the Sixteenth Amendment. | Military spending rose in these years.
 c: Reagan's advisers rejected this view. | The budget was in deficit. | Conservatives wanted to limit these programs.
-e: The budget stayed in deficit until 1998. | The top rate was cut from 70 to 50 percent. | Defense spending rose.
+e: The first surpluses since the 1960s came only in Clinton's second term. | The top rate was cut from 70 to 50 percent. | Defense spending rose.
 
 # the-election-of-1980
 d: This was in 1976. | This was in 2000. | This was in 1968.
-c: Reagan's cuts came after he had won. | The Cold War ended about ten years later. | The budget had been in deficit for years.
+c: Reagan's cuts came after he had won. | The Cold War ended about ten years later. | There had been no string of surpluses. The next ones came in the late 1990s.
 e: Republicans won the Senate. | Many of its working-class voters went over to Reagan. | The new president tried to cut it.
 
 # the-fall-of-the-berlin-wall
@@ -781,7 +782,7 @@ e: Its control was gone by the end of 1989. | Germany was reunited within a year
 
 # the-financial-crisis-of-2008
 d: This was in 2000 and 2001. | That crisis came twenty years earlier. | This was the crash of October 1987.
-c: That embargo was in 1973. | Tariffs were low in 2008. | Loose lending, not strict rules, was the trouble.
+c: That embargo was in 1973. | The trouble began with risky home loans, not with tariffs. | Loose lending, not strict rules, was the trouble.
 e: Unemployment rose to about 10 percent. | It rescued many banks and passed a stimulus. | They fell sharply across the country.
 
 # the-inf-treaty
@@ -791,8 +792,8 @@ e: Both kept thousands of other weapons. | Both sides took missiles away. | Sovi
 
 # the-invasion-of-iraq
 d: =the Persian Gulf War | This was in Afghanistan, in 2001. | This was in 1999.
-c: Iraq had invaded Kuwait, in 1990. | No proof of this was found. | The United Nations did not approve the invasion.
-e: No such stocks were found. | Troops stayed for years as the violence grew. | Support fell as the war went on.
+c: Iraq had invaded Kuwait, in 1990. | No proof of this was found. | The head of the United Nations called the invasion illegal.
+e: No such stocks were found. | Troops stayed for years as the violence grew. | By 2007 most people who were polled called the war a mistake.
 
 # the-iran-contra-affair
 d: This was the crisis of 1979 to 1981. | =the Watergate scandal | This was the Bay of Pigs, in 1961.
@@ -801,13 +802,13 @@ e: The House did not impeach him. | Congress had not been told. | Its standing f
 
 # the-north-american-free-trade-agreement
 d: Each country kept its own money. | This is the World Trade Organization, set up in 1995. | The pact removed tariffs.
-c: Unions fought the pact. | Canada was a partner in it. | Those who wanted this were against the pact.
-e: Most tariffs were taken away. | Trade among them grew a great deal. | Unions blamed it for lost jobs.
+c: The pact met strong opposition. Critics said that it would cost jobs. | Canada was a partner in it. | Those who wanted this were against the pact.
+e: Most tariffs were taken away. | Trade among the partners increased. | Unions blamed it for lost jobs.
 
 # the-persian-gulf-war
 d: =the invasion of Iraq | This began in 2001. | That war ended in 1988, without American troops.
 c: This was argued about in 2002 and 2003. | These came in 2001. | This was in 1979.
-e: He stayed in power until 2003. | American troops did not hold Baghdad in 1991. | Kuwait was set free.
+e: He stayed in power until 2003. | American troops stopped short of Baghdad in 1991 and pulled back. | Kuwait was set free.
 
 # the-september-11-attacks
 d: This was done by an American in 1995. | These were in 1998. | This was an earlier attack, in 1993.
@@ -816,11 +817,11 @@ e: It sent more forces and spent more. | They were enlarged. | It invaded Afghan
 
 # the-usa-patriot-act
 d: This was a law of 2002. | Congress voted for this in 2002. | The act widened it.
-c: Those findings led to limits on such powers in the 1970s. | That invasion came in 2003. | There was no such ruling.
-e: The act enlarged them. | Many such groups opposed it. | Most of it stayed in force for years.
+c: Those findings led to a law of 1978 that set rules for such spying. | That invasion came in 2003. | There was no such ruling.
+e: The act enlarged them. | Opponents said that it allowed searches without the owner's knowledge. | Most of it stayed in force for years.
 
 # the-welfare-reform-law-of-1996
 d: =the Social Security Act | The law did the reverse and set limits. | This was a law of 1997.
-c: Liberals mostly opposed the law. | Unemployment was falling. | There was no such ruling.
+c: A welfare official in Clinton's own administration resigned in protest against the law. | The economy was growing, and unemployment was falling. | There was no such ruling.
 e: The number of families on welfare fell by more than half. | States were given more control. | The law put them in.
 """))
