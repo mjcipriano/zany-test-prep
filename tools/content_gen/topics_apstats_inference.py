@@ -555,6 +555,8 @@ def paired_interval(rng, d):
     s1 = rng.choice([9.4, 11.2, 13.5])
     s2 = round(s1 + rng.choice([-1.3, -0.8, 0.9, 1.4]), 1)
     both = math.sqrt(s1 * s1 / n + s2 * s2 / n)
+    if abs(math.sqrt(s1 * s1 + s2 * s2) / math.sqrt(n) / s - 1) < 0.25:
+        raise Degenerate                                               # a wrong interval next to the right one
     return say(rng, scene.format(n=n) + f" The standard deviation of the {n} results is {s1} {unit} for “{one}” and {s2} {unit} for “{two}”. The {n} differences ({order}) have a mean of {m} {unit} and a standard deviation of {s} {unit}. Which is a {level}% confidence interval for the mean difference? (t* = {t} for {df} degrees of freedom)", I(m, t * se),
                [(I(m, t * both), f"That treats the two lists as independent samples. The same {scene.split('Each of {n} ')[1].split()[0]} gave both, so use the {n} differences."), (I(m, t * s1 / math.sqrt(n)), f"That uses the standard deviation for “{one}” alone. Use that of the differences, {s}."), (I(m, t * math.sqrt(s1 * s1 + s2 * s2) / n), "Work with the one list of differences, and divide its standard deviation by √n.")],
                f"The results come in pairs, so only the differences are used: standard error {s}/√{n} = {dec(se, 3)}, margin of error {t} × {dec(se, 3)} = {D2(t * se)}. Results of the same person go together, which is why the differences vary less than the two lists.", sub=sub, tags=tags, est=130)
