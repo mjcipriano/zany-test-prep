@@ -101,21 +101,22 @@ def dec(x, places=2) -> str:
 
 
 def num(rng, prompt, val, wrong, *, sub, why, est=80, tags=(), stim=None, fmt=num_str,
-        qtype="multiple_choice"):
+        qtype="multiple_choice", years=None):
     """Multiple choice with a numeric answer. ``wrong`` is a list of
-    ``(value, rationale)``; near-miss numbers pad the list when it runs short."""
+    ``(value, rationale)``; near-miss numbers pad the list when it runs short. A course without
+    years in its questions passes ``years=()`` to get commas in 1,000 and more (_numeric_mc)."""
     return _numeric_mc(rng, prompt, val, wrong, subskill=sub, explanation=why, est=est,
                        tags=list(tags), stimulus=stim, fmt=fmt, qtype=qtype,
-                       verify=f"val={fmt(val)}")
+                       verify=f"val={fmt(val)}", years=years)
 
 
 def text(rng, prompt, right, wrong, *, sub, why, est=80, tags=(), stim=None,
-         qtype="multiple_choice"):
+         qtype="multiple_choice", years=None):
     """Multiple choice over expressions or statements (at least 3 distinct
     wrong options; bring 4 so five-choice exams are covered)."""
     return _numeric_mc(rng, prompt, right, wrong, subskill=sub, explanation=why, est=est,
                        tags=list(tags), stimulus=stim, fmt=str, qtype=qtype, verify=str(right),
-                       pad=_perturb(str(right)))
+                       pad=_perturb(str(right)), years=years)
 
 
 def _perturb(right):

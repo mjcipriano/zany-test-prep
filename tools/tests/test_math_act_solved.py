@@ -1,4 +1,4 @@
-"""ACT Math families of math_act.py, and the matrices and vectors of gaps_gen.py, solved from the prompt alone.
+"""ACT Math families of math_act.py, the matrices and vectors of gaps_gen.py and the laws of triangles, solved from the prompt alone.
 
 Each check reads what a student sees and finds the answer by another route than the generator: by counting,
 by simulation, from coordinates, or by putting every option back into the question. Exactly one option must
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import cmath
 import collections
+import itertools
 import math
 import random
 import re
@@ -18,7 +19,8 @@ import zlib
 from fractions import Fraction as F
 
 from tools.tests import helpers  # noqa: F401  (sets sys.path)
-from content_gen import gaps_gen, math_act, registry, topics_act, util
+from content_gen import gaps_gen, math_act, precalc_gen, registry, topics_act, util
+from tools.audit import twins
 
 DRAWS = 60
 
@@ -1189,7 +1191,7 @@ def _(g, q):
 # ------------------------------------------------------------------- using them
 READ_BY_HAND = {"ge_reasoning/easy", "ge_reasoning/medium", "ge_construct/easy", "ge_construct/medium", "ge_construct/hard"}     # written questions
 OWN = [fn for _skill, fn, _n in topics_act.COURSE["act"] if fn.__module__.endswith("math_act")]
-FAMILIES = [fn for fns in math_act._ALL.values() for fn in fns] + OWN + gaps_gen.FAMILIES["matrices_vectors"]["easy"]
+FAMILIES = [fn for fns in math_act._ALL.values() for fn in fns] + OWN + gaps_gen.FAMILIES["matrices_vectors"]["easy"] + [precalc_gen.tf_triangle_laws]
 
 
 def answers(q):
@@ -1207,7 +1209,37 @@ def answers(q):
     return None
 
 
+@rule(r"In triangle ABC, angle A measures (\d+)° and angle B measures (\d+)°\. The side across from angle A is (\d+) units long")
+def _(g, q):                                # the height above side c, measured from both ends
+    a, b = (math.radians(int(v)) for v in g[:2])
+    return int(g[2]) * math.sin(b) / math.sin(a)
+
+
+@rule(r"Two sides of a triangle are (\d+) and (\d+) units long, and the angle between them measures (\d+)°")
+def _(g, q):                                # corners on a grid
+    return abs(int(g[0]) - cmath.rect(int(g[1]), math.radians(int(g[2]))))
+
+
+@rule(r"The sides of a triangle are (\d+), (\d+), and (\d+) units long\. What is the measure of the angle across from the side that is (\d+) units long")
+def _(g, q):
+    z = int(g[3])
+    x, y = sorted(map(int, g[:3]), key=lambda v: v == z)[:2]
+    return lambda o: near(abs(x - cmath.rect(y, math.radians(int(o[:-1])))), z)
+
+
 class SolvedTests(unittest.TestCase):
+    def test_no_two_options_say_the_same(self):
+        """Two wrong options that are one expression in two orders would rule each other out."""
+        util.set_option_count(4)
+        for fn in FAMILIES:
+            for tier in registry.DIFFICULTIES:
+                rng = random.Random(zlib.crc32(f"twins/{fn.__name__}/{tier}".encode()))
+                for _ in range(20):
+                    q = registry.run_family(fn, rng, tier)
+                    if not twins.ASKS_FOR_FORM.search(q["prompt"]):
+                        for a, b in itertools.combinations([c["text"] for c in q["choices"]], 2):
+                            self.assertFalse(twins.same_answer(a, b), (fn.__name__, tier, q["prompt"], a, b))
+
     def test_one_option_fits_and_it_is_the_key(self):
         util.set_option_count(4)
         unread = collections.Counter()

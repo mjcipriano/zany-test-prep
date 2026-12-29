@@ -2420,8 +2420,9 @@ def lg_solve(rng, d):
         return _texts(rng, f"Which of the following is the solution to the equation {lead}?", right, [
             (f"x = {lb}/{lc}" if k == 1 else f"x = {lb}/({k} · {lc})", f"That is upside down. Taking logarithms gives {_t(k, 'x')} · {lb} = {lc}."),
             (f"x = {lc} − {lb}" if k == 1 else f"x = ({lc} − {lb})/{k}", f"{lb} multiplies {_t(k, 'x')}, so divide by it; do not subtract it."),
-            (f"x = log({c}/{b})" if k == 1 else f"x = log({c}/{k * b})", "The logarithm of a quotient is a difference of logarithms, not their quotient."),
-            (f"x = {c}/{b}" if k == 1 else f"x = {c}/{k * b}", "x is in the exponent. It is found with a logarithm, not by dividing."),
+            (f"x = log({c}/{k * b})" if k > 1 else None, "The logarithm of a quotient is a difference of logarithms, not their quotient."),
+            (f"x = {c}/{k * b}", "x is in the exponent. It is found with a logarithm, not by dividing."),
+            (f"x = {lc} + {lb}" if k == 1 else None, f"{lb} multiplies x, so divide by it; do not add it."),
             (f"x = ({k} · {lc})/{lb}" if k > 1 else None, f"{k} multiplies x, so divide by {k}; do not multiply.")],
             f"Take the logarithm of both sides: {_t(k, 'x')} · {lb} = {lc}. Divide by {lb if k == 1 else f'{k} · {lb}'}: {right}.", sub=sub_, tags=tags, est=85)
     b, k, j = rng.choice([2, 3, 5, 6, 10]), rng.randint(2, 4), rng.choice([2, 3, 4, 5, 8, 9])
@@ -2882,6 +2883,7 @@ def rn_irrational(rng, d):
     root = lambda n: f"√{n}"
     if d == "easy":
         k, j = rng.randint(4, 13), rng.randint(2, 9)
+        _need(k != j)
         p, q = rng.choice([(1, 3), (2, 3), (5, 6), (7, 9), (4, 11), (22, 7), (13, 7), (8, 3), (17, 9)])
         n = rng.choice([v for v in range(5, 120) if math.isqrt(v) ** 2 != v])
         whole = lambda t: f"{t} is {{v}}, which can be written as a fraction of two integers."

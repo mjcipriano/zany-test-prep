@@ -19,12 +19,12 @@ from content_gen.teaching_rw_act import TEACHING_ACT
 
 MODULES = {"rw_gen": rw_gen, "rw_extra": rw_extra, "rw_act": rw_act}
 MIN_FAMILIES = {"rw_gen": 6, "rw_extra": 7, "rw_act": 8}
-# Families added in the v2.1 "bigger banks" pass: every tier of every skill must
+# Families added in the v2.1 "bigger banks" pass and in v3.21: every tier of every skill must
 # carry at least two of its skill's new forms.
 NEW_FAMILIES = {
-    "sentence_boundaries": {"bnd_mark_choice", "bnd_splice_repair", "bnd_fragment_clause"},
+    "sentence_boundaries": {"bnd_mark_choice", "bnd_splice_repair", "bnd_fragment_clause", "bnd_end_mark"},
     "subject_verb_agreement": {"sva_quantity", "sva_gerund", "sva_either_or"},
-    "punctuation": {"punct_hyphen", "punct_quotation", "punct_semicolon_list", "punct_dash_paren"},
+    "punctuation": {"punct_two_nouns", "punct_title_name", "punct_semicolon_list", "punct_dash_paren"},
     "pronouns": {"pron_shift", "pron_vague", "pron_reflexive_compound"},
     "modifiers": {"mod_only", "mod_passive_dangle", "mod_squinting"},
     "transitions": {"trans_paragraph", "trans_delete", "trans_concession"},
