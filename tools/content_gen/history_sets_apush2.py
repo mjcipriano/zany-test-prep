@@ -36,7 +36,7 @@ SETS = [
           "Which custom in the excerpt would have seemed least like life at home to a Spanish reader of the 1500s?",
           "Houses that were the property of women and not of their husbands",
           [("Women who brought up the children and cooked the meals", "Spaniards expected the same of women, so this would have surprised no one."),
-           ("Men who fetched timber and helped to raise the walls", "Heavy building work was men's work in Spain as well."),
+           ("Men who fetched timber and helped to raise the walls", "Men did most of the building work in western Europe too, so this would not seem strange."),
            ("Fields that were sown with seed and gathered once a year", "Spanish villages lived by a yearly grain harvest too. Only the size of the crop is remarkable here.")],
           "In Spain a husband normally had control of the household's property. Castañeda writes down the opposite rule, that 'the houses belong to the women', which shows how far ideas about men and women could differ."),
          ("apush_p2_society", "causation",

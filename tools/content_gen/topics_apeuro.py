@@ -1767,7 +1767,7 @@ UNIT_9 = [
         "id": "welfare-two-views", "difficulty": "medium",                                # 9.6
         "source": several("From Cradle to Grave", [
             text("Source 1",
-                 "After 1948 a British miner could see a doctor, have a tooth pulled and be fitted for glasses without paying at the door. His "
+                 "In 1949 a British miner could see a doctor, have a tooth pulled and be fitted for glasses without paying at the door. His "
                  "grandfather had hidden a bad lung for fear of the bill. William Beveridge had named five giants to be slain: want, disease, "
                  "ignorance, squalor and idleness. Governments of both parties went on with the fight for thirty years, and most of western Europe "
                  "did something like it. Taxes were high. But the people who paid them were the people who used the clinics.",
@@ -2083,9 +2083,9 @@ UNIT_9 = [
             "Two Decisions about the Pill",
             "The contraceptive pill reached European drugstores in the early 1960s. In France it could not lawfully be sold as birth control. A law "
             "of 1920, passed to fill the cradles that the war had emptied, had made it a crime even to advertise such things. In December 1967 the "
-            "parliament in Paris made the pill legal. Seven months later Pope Paul VI was asked by many Catholics to allow the pill too. A group of "
-            "experts whom the popes had chosen had advised him to, but in July 1968 he refused. What happened next surprised the bishops. Millions of "
-            "Catholic women in France, Italy and Spain went on going to church, and took the pill. In the same years the birth rate fell in all three "
+            "parliament in Paris made the pill legal. Many Catholics hoped that Pope Paul VI would allow the pill too. A group of experts whom the "
+            "popes had chosen had advised him to, but in July 1968 he refused. What happened next would have been hard to imagine a generation "
+            "earlier. Many women in France, Italy and Spain stayed in the church, and took the pill. In the 1970s the birth rate fell in all three "
             "countries, whatever the law or the pope said.",
             OURS),
         "questions": [
@@ -2093,12 +2093,12 @@ UNIT_9 = [
              "What does the author suggest about the influence of the Catholic Church in the 1960s and 1970s?",
              "Many people still belonged to it but made private decisions for themselves",
              [("Catholics left the church in a body on the day of the pope's decision",
-               "They \"went on going to church.\""),
+               "Many women \"stayed in the church.\""),
               ("Catholics obeyed the pope, so the pill was hardly used in Italy or Spain",
                "The author says that Catholic women there took it."),
               ("The church had lost interest in questions of family life",
                "The pope gave a firm ruling on just such a question.")],
-             "The surprise lay in the word \"and\": women kept their faith and used the pill at the same time."),
+             "The point lies in the word \"and\": women kept their faith and used the pill at the same time."),
             ("eu_coldwar", "causation",
              "The French law of 1920 was passed mainly because of which concern?",
              "The loss of life in the First World War and a low birth rate",
@@ -2368,7 +2368,7 @@ SCREENS = {
         ("Art takes sides",
          "After 1517 a church's walls showed what its people believed. Calvinists took pictures out of their churches. Catholic leaders "
          "wanted more of them, clear enough to teach and strong enough to move. Two styles followed the calm of the Renaissance.",
-         ["Mannerism (later 1500s): long, twisted bodies and unreal space. El Greco.",
+         ["Mannerism (from about 1520): long, twisted bodies and unreal space. El Greco, later.",
           "Baroque (1600s): drama, light and great size. Rubens and Bernini.",
           "Who paid? Popes, kings and cities, to show their power.",
           "The Council of Trent (1563): religious art should teach the faith."]),
@@ -2402,7 +2402,7 @@ SCREENS = {
          "newspapers there. Ideas that had belonged to scholars became the talk of the town.",
          ["The Spectator (1711): three thousand copies a day, each read by many.",
           "Plague faded and food supply improved. Population grew.",
-          "Cities grew by drawing people from the country, not by births.",
+          "Big cities grew mainly by drawing people from the country.",
           "Neoclassical art, such as David's Horatii, praised duty to the state."]),
         ("Reason turned on the law",
          "Enlightenment writers asked of each old custom: does it work, and whom does it serve? Beccaria asked it of torture and found "
