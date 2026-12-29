@@ -939,7 +939,7 @@ tax incidence :: the total revenue that a government collects from a tax | the f
 price elasticity of demand :: a measure of how strongly the price of a good responds to a change in the quantity sold | the slope of the demand curve
 elastic demand :: demand for which the quantity bought stays almost the same when the price of the good rises or falls sharply | demand that increases when consumers' incomes rise
 inelastic demand :: demand for which the percentage change in quantity is larger than the percentage change in income | demand that never changes over time
-perfectly inelastic demand :: demand for which any rise in price, however small, reduces the quantity demanded to zero | demand shown as a horizontal line
+perfectly inelastic demand :: demand for which any rise in price, however small, reduces the quantity demanded to zero | demand for a good that has a great many close substitutes
 total revenue test :: a method of finding a firm's profit by subtracting its total cost from its total revenue at each possible level of output | a comparison of this year's sales with last year's
 income elasticity of demand :: a measure of how strongly consumers' incomes respond to a change in the prices that they must pay | the share of income spent on a good
 cross-price elasticity of demand :: a measure of how strongly the quantity demanded of a good responds to a change in that good's own price over time | the ratio of two goods' prices

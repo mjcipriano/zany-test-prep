@@ -262,11 +262,13 @@ def tm_cycle(rng, d):
     amp = rng.choice([1.5, 2])
     first = rng.choice([1, -1])
     xs = [1, 3, 5, 7, 9]
-    turn = [(x, trend(x) + amp * first * (1 if i % 2 == 0 else -1)) for i, x in enumerate(xs)]
+    turn = [(x, round(trend(x) + amp * first * (1 if i % 2 == 0 else -1), 2)) for i, x in enumerate(xs)]
     start, end = (0, trend(0)), (10, trend(10))
     path = [start, *turn, end]
     kinds = ["peak" if first * (1 if i % 2 == 0 else -1) > 0 else "trough" for i in range(5)]
     level = lambda x: next(p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]) for p, q in zip(path, path[1:]) if p[0] <= x <= q[0])
+    if d == "hard":
+        return _phase(rng, path, start, end, xs, kinds, level)
     # letters: one peak, one trough, two points where output equals potential, one more turning point
     cross = [2, 4, 6, 8]                                    # midway between turns the two lines meet
     pk, tr = rng.choice([i for i in range(5) if kinds[i] == "peak"]), rng.choice([i for i in range(5) if kinds[i] == "trough"])
@@ -276,7 +278,7 @@ def tm_cycle(rng, d):
     rest = [x for x in xs + cross if x not in spots.values()]
     spots["other"] = rng.choice([x for x in rest if x in cross])
     names = dict(zip(sorted(spots, key=lambda k: spots[k]), "ABCDE"))     # letters in the order of time
-    where = {k: (x, level(x)) for k, x in spots.items()}
+    where = {k: (x, round(level(x), 2)) for k, x in spots.items()}
     fig = F.stimulus(F.graph("Real GDP and potential output of a country", "Year", "Real GDP ($ trillions)", (0, 10, 1), (0, 12, 2),
                              lines=[F.line("Real GDP", path), F.line("Potential output", [start, end], dashed=True)], legend=True,
                              points=[F.point(x, y, names[k]) for k, (x, y) in where.items()]))
@@ -291,27 +293,36 @@ def tm_cycle(rng, d):
     gap = {k: where[k][1] - trend(where[k][0]) for k in ks}
     say = lambda k: (f"At {at(k)} output is {'above' if gap[k] > 0.01 else 'below' if gap[k] < -0.01 else 'equal to'} potential output"
                      + (f", so {'there is no cyclical unemployment' if abs(gap[k]) < 0.01 else 'the gap is positive' if gap[k] > 0 else 'the gap is negative'}."))
-    if d == "medium":
-        want, stem = rng.choice([("trough", "At which point is cyclical unemployment the highest?"), ("peak", "At which point is unemployment below its natural rate?"),
-                                 ("trough", "At which point does the economy have a negative output gap?"), ("peak", "At which point does the economy have a positive output gap?")])
-        return _tell(rng, stem, pt(want), [(pt(k), say(k)) for k in ks if k != want],
-                    f"{say(want)[:-1]}: firms {'have laid off workers who would have jobs in normal times' if want == 'trough' else 'are producing more than they can keep up, with fewer people out of work than usual'}.", fig)
-    size = one(amp)
-    k = want = rng.choice(["trough", "peak"])
-    sign = "recessionary" if want == "trough" else "inflationary"
-    other = "inflationary" if want == "trough" else "recessionary"
-    y, pot = where[k][1], trend(where[k][0])
-    if abs(y * 10 - round(y * 10)) > 1e-6:
-        raise Degenerate
-    tell_ = lambda kind, v: f"{'An' if kind[0] == 'i' else 'A'} {kind} gap of ${v} trillion"
-    return _tell(rng, f"At {at(k)} real GDP is ${one(y)} trillion and potential output is ${one(pot)} trillion. What kind of output gap is there, and how large is it?",
-                tell_(sign, size),
-                [(tell_(other, size), f"Output is {'below' if want == 'trough' else 'above'} potential output, so the gap is {sign}."),
-                 (tell_(sign, one(y)), "That is real GDP itself. The gap is the distance to potential output."),
-                 (tell_(other, one(pot)), "That is potential output. The gap is the distance between the two lines."),
-                 (tell_(sign, one(2 * amp)), "That is the whole swing from a peak to a trough. The gap is measured from potential output."),
-                 (tell_(other, one(y)), "That is real GDP itself, and output is on the other side of potential output.")],
-                f"{one(y)} − {one(pot)} = {'−' if want == 'trough' else ''}{size}: actual output is ${size} trillion {'below' if want == 'trough' else 'above'} potential output, {'a' if sign[0] == 'r' else 'an'} {sign} gap.", fig)
+    want, stem = rng.choice([("trough", "At which point is cyclical unemployment the highest?"), ("peak", "At which point is unemployment below its natural rate?"),
+                             ("trough", "At which point does the economy have a negative output gap?"), ("peak", "At which point does the economy have a positive output gap?")])
+    return _tell(rng, stem, pt(want), [(pt(k), say(k)) for k in ks if k != want],
+                 f"{say(want)[:-1]}: firms {'have laid off workers who would have jobs in normal times' if want == 'trough' else 'are producing more than they can keep up, with fewer people out of work than usual'}.", fig)
+
+
+def _phase(rng, path, start, end, xs, kinds, level):
+    """tm_cycle, hard: which way output is moving and where it stands, read off the graph together."""
+    spots = {}                                              # (rising, above potential): half a year from a turn
+    for x, kind in zip(xs, kinds):
+        for step in (-0.5, 0.5):
+            spots.setdefault((kind == "peak" and step < 0 or kind == "trough" and step > 0, kind == "peak"), []).append(x + step)
+    at = {k: rng.choice(v) for k, v in spots.items()}
+    at["turn"] = rng.choice(xs)
+    order = sorted(at.values())
+    if any(b - a < 1 for a, b in zip(order, order[1:])) or not 0 < order[0] < order[-1] < 10:
+        raise Degenerate("the names of the points would touch")
+    name = dict(zip(order, "ABCDE"))
+    fig = F.stimulus(F.graph("Real GDP and potential output of a country", "Year", "Real GDP ($ trillions)", (0, 10, 1), (0, 12, 2),
+                             lines=[F.line("Real GDP", path), F.line("Potential output", [start, end], dashed=True)], legend=True,
+                             points=[F.point(x, round(level(x), 2), name[x]) for x in order]))
+    ask_for = lambda up, high: f"At which point is unemployment {'falling' if up else 'rising'} {'and already' if up == high else 'but still'} {'below' if high else 'above'} its natural rate?"
+    def note(k):
+        if k == "turn":
+            kind = kinds[xs.index(at[k])]
+            return f"Point {name[at[k]]} is a {kind}: output has stopped {'rising' if kind == 'peak' else 'falling'} and is about to {'fall' if kind == 'peak' else 'rise'}."
+        up, high = k
+        return f"At point {name[at[k]]} output is {'rising' if up else 'falling'}, so unemployment is {'falling' if up else 'rising'}. Output is {'above' if high else 'below'} potential output, so unemployment is {'below' if high else 'above'} its natural rate."
+    want = rng.choice([k for k in at if k != "turn"])
+    return _tell(rng, ask_for(*want), f"Point {name[at[want]]}", [(f"Point {name[at[k]]}", note(k)) for k in at if k != want], note(want), fig)
 
 
 # ------------------------------------------------------------------- Unit 3
@@ -416,18 +427,21 @@ def tm_money(rng, d):
         return _tell(rng, "How large is the monetary base?", b(base),
                     [(b(cur + chk), "Checkable deposits are part of M1, not of the monetary base."), (b(res), "Add the currency that the public holds."),
                      (b(cur), "Add the reserves that banks hold."), (b(m1), "That is M1. The monetary base is currency plus reserves."),
-                     (b(chk + res), "The base counts currency and reserves. Deposits are created by banks.")],
+                     (b(chk + res), "The base counts currency and reserves. Deposits are created by banks."), (b(base + chk), "Leave the deposits out: they are part of M1, and banks create them."),
+                     (b(abs(cur - res)), "Add the two parts of the base; do not subtract them.")],
                     f"Monetary base = currency in circulation + bank reserves = {cur} + {res} = {b(base)}.", stim)
     if d == "medium":
         which = rng.choice(["M1", "M2"])
         if which == "M1":
             wrong = [(b(m2), "That is M2. It adds small time deposits and money market funds."), (b(cur + chk), "Savings deposits count in M1 here, as the note above the table says."),
                      (b(m1 + res), "Bank reserves are not money that the public can spend, so M1 leaves them out."), (b(base), "That is the monetary base."),
-                     (b(chk + sav), "Add the currency in circulation."), (b(m1 + cds), "Time deposits are locked in for a term, so they count in M2 only.")]
+                     (b(chk + sav), "Add the currency in circulation."), (b(m1 + cds), "Time deposits are locked in for a term, so they count in M2 only."),
+                     (b(cur + sav), "Add the checkable deposits as well."), (b(m1 + mmf), "Money market funds count in M2, not in M1.")]
         else:
             wrong = [(b(m1), "That is M1. M2 adds small time deposits and money market funds."), (b(m2 + res), "Bank reserves are not money that the public can spend, so M2 leaves them out."),
                      (b(m2 - mmf), "Add the money market funds as well."), (b(cds + mmf), "M2 includes everything in M1."), (b(m2 - cds), "Add the small time deposits as well."),
-                     (b(m2 - cur), "Add the currency in circulation.")]
+                     (b(m2 - cur), "Add the currency in circulation."), (b(m2 + m1), "Everything in M1 is already in the list. Count it once."), (b(m2 + cur), "The currency is already part of M1. Count it once."),
+                     (b(m2 + base), "The monetary base is not added: its currency is in M1 already, and reserves are not held by the public.")]
         return _tell(rng, f"How large is {which}?", b(m1 if which == "M1" else m2), wrong,
                     f"M1 = {cur} + {chk} + {sav} = {b(m1)}." + ("" if which == "M1" else f" M2 = M1 + small time deposits + money market funds = {m1:,} + {cds} + {mmf} = {b(m2)}."), stim)
     mult = m1 / base
@@ -510,18 +524,21 @@ def tm_saving(rng, d):
         return _tell(rng, "How much do households save (private saving)?", bn(prv),
                     [(bn(y - c), "Households pay taxes before they save. Take those off as well."), (bn(y - t), "That is income after taxes. Take off consumption too."),
                      (bn(nat), "That is national saving. Private saving takes off taxes, not government purchases."), (bn(pub), "That is public saving: taxes less government purchases."),
-                     (bn(y - c - t - g), "Government purchases are not paid by households a second time. Taxes already cover what households give up.")],
+                     (bn(y - c - t - g), "Government purchases are not paid by households a second time. Taxes already cover what households give up."),
+                     (bn(y - c + t), "Taxes come out of income. Take them off; do not add them."), (bn(-prv), "Take taxes and consumption away from income, not the reverse.")],
                     f"Private saving = income − net taxes − consumption = {y:,} − {t} − {c:,} = {bn(prv)}.", stim)
     if d == "medium":
         return _tell(rng, "How large is national saving?", bn(nat),
                     [(bn(prv), f"That is private saving. Add public saving, which is {bn(pub)}."), (bn(prv - pub), f"Public saving is taxes less government purchases, {bn(pub)}. Add it; do not subtract it."),
                      (bn(pub), "That is public saving alone. Add private saving."), (bn(y - c), "Take off government purchases as well."),
-                     (bn(y - c - t), "That takes off taxes. For the nation as a whole, take off what the government buys.")],
+                     (bn(y - c - t), "That takes off taxes. For the nation as a whole, take off what the government buys."), (bn(nat + pub), "That counts public saving twice."),
+                     (bn(y - g), "Take off consumption as well."), (bn(y - t), "That is income after taxes. Take off consumption, and count public saving."), (bn(y - c - g - t), "Taxes move income from households to the government. For the nation as a whole they are not taken off.")],
                     f"Private saving is {y:,} − {t} − {c:,} = {prv}, and public saving is {t} − {g} = {sgn(pub)}. Together: {bn(nat)}, which is also {y:,} − {c:,} − {g}.", stim)
     return _tell(rng, "How much can this country invest?", bn(nat + flow),
                 [(bn(nat), "That is national saving. In an open economy foreign funds are added, or home funds leave."), (bn(nat - flow), "A net inflow adds to the funds for investment, and a net outflow takes from them."),
                  (bn(prv + flow), "Public saving counts too: national saving is private plus public saving."), (bn(abs(flow)), "That is only the part that crosses the border. Add national saving."),
-                 (bn(prv), "That is private saving alone. Add public saving and the net capital inflow."), (bn(y - c + flow), "Government purchases use up part of the nation's income. Take them off.")],
+                 (bn(prv), "That is private saving alone. Add public saving and the net capital inflow."), (bn(y - c + flow), "Government purchases use up part of the nation's income. Take them off."), (bn(pub + flow), "That leaves out private saving."),
+                 (bn(prv - pub + flow), "Public saving is taxes less government purchases. Add it; do not subtract it."), (bn(y - g + flow), "Take off consumption as well."), (bn(nat + 2 * flow), "Count the flow across the border once.")],
                 f"National saving = {y:,} − {c:,} − {g} = {nat}. Investment = national saving + net capital inflow = {nat} {'+' if flow > 0 else '−'} {abs(flow)} = {bn(nat + flow)}.", stim)
 
 
@@ -622,7 +639,7 @@ def tm_budget(rng, d):
                      [(bn(debt + sum(bal)), "A deficit adds to the debt, and a surplus lowers it, not the other way round."), (bn(-sum(bal)), "That is what the three years added. The old debt is still owed."),
                       (bn(debt), "That was the debt when the three years began. The balances since then have changed it."), (bn(debt + sum(abs(b) for b in bal)), "A surplus pays back part of the debt; it does not add to it."),
                       (bn(debt - bal[2]), "That counts Year 3 alone. All three years change the debt."), (bn(debt + sum(-b for b in bal if b < 0)), "That leaves out the surplus, which paid back part of the debt."),
-                      (bn(debt + sum(g_ + tr_ for _, g_, tr_ in rows)), "Only the part of spending that taxes did not cover was borrowed.")],
+                      (bn(debt + sum(g_ + tr_ for _, g_, tr_ in rows)), "Only the part of spending that taxes did not cover was borrowed."), (bn(end - sum(bal)), "That adds what the three years borrowed twice.")],
                      f"The balances were {sgn(bal[0])}, {sgn(bal[1])} and {sgn(bal[2])}, which add to {sgn(sum(bal))}. So the debt went from ${debt:,} billion to {debt:,} + {-sum(bal)} = {bn(end)}.", stim)
     r = rng.choice([2, 4, 5])
     cost = end * r / 100
@@ -634,7 +651,8 @@ def tm_budget(rng, d):
                  bn(end - nxt + cost),
                  [(bn(end - nxt), f"The government must also pay {r}% interest on its debt, {bn(cost)}."), (bn(end + cost), f"That adds the interest and leaves out the {word(nxt)[2:]}."),
                   (bn(end + nxt + cost), f"A {'surplus' if nxt > 0 else 'deficit'} {'lowers' if nxt > 0 else 'adds to'} the debt."), (bn(end - nxt - cost), "Interest is a cost to the government, so it adds to the debt."),
-                  (bn(end - nxt + 2 * cost), "The interest is added once."), (bn(end + cost + 2 * abs(nxt)), f"The {word(nxt)[2:]} counts once, and a surplus lowers the debt."),
+                  (bn(end - nxt + 2 * cost), "The interest is added once."), (bn(end - nxt + 3 * cost), "The interest is for Year 4 alone, not for each of the three years in the table."),
+                  (bn(end - nxt + 10 * cost), f"{r}% of {end:,} is {cost}: check the decimal point."), (bn(end + cost + 2 * abs(nxt)), f"The {word(nxt)[2:]} counts once" + (", and it lowers the debt." if nxt > 0 else ".")),
                   (bn(end), "The debt stays the same only if the budget is balanced after interest.")],
                  f"Interest = {r}% × {end:,} = {cost}. New debt = {end:,} {'−' if nxt > 0 else '+'} {abs(nxt)} + {cost} = {bn(end - nxt + cost)}.", stim)
 
@@ -664,7 +682,8 @@ def tm_growth(rng, d):
         return _tell(rng, "What was real GDP per person in Year 11?", dollars(b),
                      [(dollars(a), "That is Year 1."), (dollars(gdp1[k] / pop2[k] * 1000), "Use the real GDP of Year 11 too."), (dollars(gdp2[k] / pop1[k] * 1000), "Use the population of Year 11 too."),
                       (dollars(b * 1000), "A billion is 1,000 million. Divide $ billions by millions of people and multiply by 1,000."),
-                      (dollars(b / 1000), "That is in thousands of dollars. Multiply by 1,000.")],
+                      (dollars(b / 1000), "That is in thousands of dollars. Multiply by 1,000."), (dollars((gdp1[k] + gdp2[k]) / pop2[k] * 1000), "That adds the output of two years. Year 11 alone is asked for."),
+                      (dollars((gdp1[k] + gdp2[k]) / (pop1[k] + pop2[k]) * 1000), "That is an average of the two years. Year 11 alone is asked for.")],
                      f"${gdp2[k]:,} billion ÷ {pop2[k]} million people = {dollars(b)} a person.", stim)
     if d == "medium":
         g = perg[k]
@@ -683,6 +702,8 @@ def tm_growth(rng, d):
     if abs(perg[0] - perg[1]) < 2 or tot[0] == tot[1] or (perg[0] > perg[1]) == (tot[0] > tot[1]):
         raise Degenerate                                       # the country whose total grew faster is not the one whose people gained more
     w, l = (0, 1) if perg[0] > perg[1] else (1, 0)
+    if popg[w] == 0:
+        raise Degenerate("with the same population the total says as much as the figure per person")
     say = lambda i, why: f"{names[i]}, {why}"
     did = lambda v: "rose by " + one(v) + "%" if v > 0 else "fell by " + one(-v) + "%" if v < 0 else "did not change"
     return _tell(rng, "In which country did the standard of living improve more, measured by real GDP per person?", say(w, f"where real GDP per person {did(perg[w])}"),

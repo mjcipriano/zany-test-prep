@@ -206,9 +206,13 @@ class Solvers:
         e1, e2 = (qa - q0) / q0 / dp, (qb - q0) / q0 / dp
         if d == "easy":
             return lambda t: near(money(t), e2)
-        word = lambda e: "perfectly inelastic" if e == 0 else "unit elastic" if abs(e - 1) < 1e-9 else "elastic" if e > 1 else "inelastic"
+        # a supply that does not respond at all is inelastic as well, so no option may say only that
+        true_of = {"perfectly inelastic": lambda e: e == 0, "inelastic": lambda e: e < 1 - 1e-9, "unit elastic": lambda e: abs(e - 1) < 1e-9, "elastic": lambda e: e > 1 + 1e-9}
         if d == "medium":
-            return lambda t: t.lower() == f"{word(e1)} at first and {word(e2)} later"
+            def holds(t):
+                first, later = re.fullmatch(r"(.+) at first and (.+) later", t.lower()).groups()
+                return true_of[first](e1) and true_of[later](e2)
+            return holds
         want = float(re.search(r"quantity supplied by (\d+)%", b["prompt"]).group(1))
         return lambda t: near(money(t), want / e2)
 
@@ -365,7 +369,7 @@ class Solvers:
             free = "may go on as it is" in p                       # the law is on the side of the one who does the harm
             a = re.search(r"By law (.+?) (?:may go|has a right)", p).group(1)
             return lambda t: not t.lower().startswith(a.lower() + " pays") and min(harm, cost) < money(t) < max(harm, cost) and (ends(t) if end else goes(t)) and free == end
-        return lambda t: (ends(t) if end else goes(t)) and "either law" in t and "who pays whom" in t
+        return lambda t: (ends(t) if end else goes(t)) and "either law" in t and "who has to pay" in t
 
     def one_supplier(self, b, d):
         cap, _, rows = cells(b)
