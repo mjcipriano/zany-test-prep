@@ -1141,6 +1141,22 @@ def _vu(text, unit):
     return f"{text} {unit}"
 
 
+def _gap(text, unit):
+    """A difference with its unit. Two percents differ by percentage points: 92% is not "greater by 22%" than 70%."""
+    if unit == "%":
+        return f"{text} percentage point{'' if text == '1' else 's'}"
+    return _vu(text, unit)
+
+
+# The largest x that the setting allows, for questions about what comes after the last row: water boils at 100°C,
+# a stream holds no more oxygen than this, a cricket does not live through more heat.
+X_LIMIT = {"solubility": 100, "mayfly": 14, "cricket": 36, "heartrate": 16, "oxygen": 50, "tire": 70}
+
+
+def _too_far(scen, x):
+    return x > X_LIMIT.get(scen["id"], x)
+
+
 def _xat(ds, xstr):
     """'at a speed of 40 km/h', 'at pH 7', 'in 2018' for prompts."""
     scen, xu = ds["scen"], ds["xunit"]
@@ -1339,7 +1355,9 @@ def figure_stimulus(ds, col=0, with_line=False):
         mx, my = sum(xs) / n, sum(ys) / n
         sxx = sum((x - mx) ** 2 for x in xs)
         m = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx if sxx else 0.0
-        fig["line"] = {"m": round(m, 4), "b": round(my - m * mx, 3)}
+        off = max(abs(y - my - m * (x - mx)) for x, y in zip(xs, ys))
+        if off <= 0.05 * (max(ys) - min(ys)):              # no straight line through a curve
+            fig["line"] = {"m": round(m, 4), "b": round(my - m * mx, 3)}
     return {"type": "figure", "title": scen["title"], "figure": fig}
 
 
@@ -1564,14 +1582,14 @@ def _direction_note(shape, offered, ds, col):
     turn = {"peak": max, "valley": min}.get(shape)
     if turn:
         k = col["vals"].index(turn(col["vals"]))
-        at = _at(ds, ds["xstrs"][k])
+        at = _vu(ds["xstrs"][k], ds["xunit"])
         first, then = ("rise", "fall") if shape == "peak" else ("fall", "rise")
         if offered == {"peak": "inc", "valley": "dec"}[shape]:
-            return f"The values {first} only until {at}; after that they {then}."
+            return f"The values {first} only up to {at}; after that they {then}."
         if offered == {"peak": "dec", "valley": "inc"}[shape]:
             return f"The values {then} only after {at}; before that they {first}."
         if offered == "flat":
-            return f"The values change clearly: they {first} until {at} and then {then}."
+            return f"The values change clearly: they {first} up to {at} and then {then}."
         return f"The order is reversed: the values {first} first and {then} afterward."
     if shape == "flat":
         lo, hi = min(col["vals"]), max(col["vals"])
@@ -1692,7 +1710,7 @@ def dr_inverse_lookup(rng, difficulty):
     for j in sorted(range(len(ds["xs"])), key=lambda j: abs(j - i)):
         if j != i and len(distractors) < 3:
             distractors.append((_vu(ds["xstrs"][j], xu),
-                                f"At {_vu(ds['xstrs'][j], xu)} the table lists "
+                                f"{_cap_first(_at(ds, ds['xstrs'][j]))} the table lists "
                                 f"{_vu(col['strs'][j], yu)}, not {v}."))
     expl = (f"Search the {col['header']} column for {v}; it appears in the row where "
             f"{scen['x_short']} is {_vu(ds['xstrs'][i], xu)}.")
@@ -1766,7 +1784,7 @@ def dr_difference(rng, difficulty):
         f"In Table 1, how much {'greater' if more == 'increase' else 'less'} was "
         f"{col['desc']} {aj} than {ai}?",
     ])
-    right = _vu(_fmt(d, dec), yu)
+    right = _gap(_fmt(d, dec), yu)
     correct = (right, f"Correct. {_minus(col, i, j)} = {_fmt(d, dec)}.")
     wrong = []
     # No option carries a minus sign: "by how much" has a positive answer, and the sign alone would rule it out.
@@ -1774,17 +1792,17 @@ def dr_difference(rng, difficulty):
         if 0 <= a < n and 0 <= b < n and a != b:
             dd = round(abs(col["vals"][a] - col["vals"][b]), dec)
             if dd > 0:
-                wrong.append((_vu(_fmt(dd, dec), yu),
+                wrong.append((_gap(_fmt(dd, dec), yu),
                               f"This uses the row for {_vu(ds['xstrs'][used], xu)} instead of {meant}."))
-    wrong += [(_vu(col["strs"][k], yu), f"This is the value at {at} itself, not the difference between the two rows.")
-              for k, at in ((j, xj), (i, xi)) if col["vals"][k] > 0]
-    wrong.append((_vu(_fmt(round(col["vals"][j] + col["vals"][i], dec), dec), yu),
+    wrong += [(_gap(col["strs"][k], yu), f"This is the value {at} itself, not the difference between the two rows.")
+              for k, at in ((j, aj), (i, ai)) if col["vals"][k] > 0]
+    wrong.append((_gap(_fmt(round(col["vals"][j] + col["vals"][i], dec), dec), yu),
                   "This adds the two values instead of subtracting them."))
     distractors = _spread(rng, right, wrong)
     if distractors is None:
         return None
     expl = (f"Read {col['desc']} {aj} ({col['strs'][j]}) and {ai} ({col['strs'][i]}); "
-            f"the difference is {_fmt(d, dec)} {yu}.".replace(" .", "."))
+            f"the difference is {_gap(_fmt(d, dec), yu)}.")
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=55, tags=DR_TAGS + ["difference"],
                  stimulus=table_stimulus(ds),
@@ -1962,7 +1980,7 @@ def dr_condition_compare(rng, difficulty):
         f"{a['short']}, and what was the difference between the two conditions?",
     ])
     def option(col, gap):
-        return f"{_cap_first(col['label'])}, by {_vu(_fmt(gap, dec), yu)}"
+        return f"{_cap_first(col['label'])}, by {_gap(_fmt(gap, dec), yu)}"
     correct = (option(hi, d),
                f"Correct. At {x}: {hi['label']} {hi['strs'][i]} versus {lo['label']} "
                f"{lo['strs'][i]}, a difference of {_fmt(d, dec)}.")
@@ -1970,7 +1988,7 @@ def dr_condition_compare(rng, difficulty):
                    (option(hi, dj), f"The condition is right, but this is the difference at {xj}, not at {x}."),
                    (option(lo, dj), f"At {x} {lo['label']} gave the smaller value, and this is the difference at {xj}.")]
     expl = (f"In the {x} row, compare the two condition columns: {hi['strs'][i]} ({hi['label']}) "
-            f"minus {lo['strs'][i]} ({lo['label']}) = {_fmt(d, dec)} {yu}.".replace(" .", "."))
+            f"minus {lo['strs'][i]} ({lo['label']}) = {_gap(_fmt(d, dec), yu)}.")
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=65, tags=DR_TAGS + ["conditions"],
                  stimulus=table_stimulus(ds),
@@ -2011,7 +2029,7 @@ def dr_count_above(rng, difficulty):
     wrong = [(str(c), f"This counts the entries {'less' if above else 'greater'} than {thr_s} instead."
               if c == n - count else
               f"This is the number of rows in the table; not every entry is {word} than {thr_s}." if c == n else
-              f"Only {listed} {'is' if count == 1 else 'are'} {word} than {thr_s}: {count}, not.")
+              f"Only {listed} {'is' if count == 1 else 'are'} {word} than {thr_s}: {count}, not {c}.")
              for c in sorted(range(1, n + 1), key=lambda c: (c != n - count, abs(c - count))) if c != count]
     distractors = _spread(rng, str(count), wrong)
     if distractors is None:
@@ -2492,6 +2510,8 @@ def tr_beyond_direction(rng, difficulty):
     before = ds["xs"][0] - (ds["xs"][1] - ds["xs"][0])
     back = rng.random() < 0.4 and before > 0 and scen["x_short"] != "year"
     xn = round(before if back else 2 * ds["xs"][-1] - ds["xs"][-2], 4)
+    if _too_far(scen, xn):
+        return None
     end = 0 if back else n - 1
     xu, yu = ds["xunit"], col["unit"]
     up = (col["shape"] == "inc") != back                      # does the trend lead to larger values?
@@ -2596,7 +2616,7 @@ def tr_interpolate_value(rng, difficulty):
                f"{col['strs'][i]} toward {col['strs'][i + 1]}.")
     distractors = [
         (_vu(col["strs"][i], yu), f"This is the value for {_vu(ds['xstrs'][i], xu)}; the question asks "
-                                  f"about a {scen['x_short']} beyond that row."),
+                                  f"about a point between that row and the next."),
         (_vu(col["strs"][i + 1], yu), f"This is the value for {_vu(ds['xstrs'][i + 1], xu)}, not the "
                                       f"intermediate {scen['x_short']} asked about."),
     ]
@@ -2694,11 +2714,11 @@ def _bucket(r):
         return "half"
     if 0.23 <= r <= 0.27:
         return "quarter"
-    if 1.05 <= r <= 1.8:
+    if 1.05 <= r <= 1.65:
         return "inc_lt2"
-    if 2.25 <= r <= 3.6:
+    if 2.5 <= r <= 3.4:
         return "inc_gt2"
-    if 0.6 <= r <= 0.95:
+    if 0.65 <= r <= 0.95:
         return "dec_lt_half"
     return None
 
@@ -2737,7 +2757,7 @@ def tr_doubling(rng, difficulty):
     rng.shuffle(others)
     meaning = {"double": "2", "quad": "4", "half": "0.5", "quarter": "0.25", "inc_lt2": "between 1 and 2",
                "inc_gt2": "between 2 and 4", "dec_lt_half": "between 0.5 and 1"}
-    distractors = [(_BUCKETS[k], f"That would be a ratio of {'' if 'between' in meaning[k] else 'about '}{meaning[k]}; "
+    distractors = [(_BUCKETS[k], f"That would be a ratio {'' if 'between' in meaning[k] else 'of about '}{meaning[k]}; "
                                  f"here {col['strs'][j]} ÷ {col['strs'][i]} ≈ {r:.2f}.") for k in others[:3]]
     expl = (f"Divide the value at {_vu(ds['xstrs'][j], xu)} by the value at {_vu(ds['xstrs'][i], xu)}: "
             f"{col['strs'][j]} ÷ {col['strs'][i]} ≈ {r:.2f}, so {col['desc']} {_BUCKETS[b]}.")
@@ -2799,7 +2819,7 @@ def tr_extrapolate_value(rng, difficulty):
         return None
     xn = round(xs[-1] + step, 4)
     pred = round(vals[-1] + d, dec)
-    if pred < 0:
+    if pred < 0 or _too_far(scen, xn):
         return None
     xu, yu = ds["xunit"], col["unit"]
     last2 = f"{_vu(ds['xstrs'][-2], xu)} and {_vu(ds['xstrs'][-1], xu)}"
@@ -2927,7 +2947,7 @@ def tr_reach_threshold(rng, difficulty):
         return None
     k = rng.choice([2, 3, 4])
     target = round(vals[-1] + k * d, dec)
-    if target < 0:
+    if target < 0 or _too_far(scen, xs[-1] + k * step):
         return None
     def x_after(steps):
         return _vu(_xstr(round(xs[-1] + steps * step, 4)), ds["xunit"])
@@ -3307,6 +3327,8 @@ def ed_predict_trial(rng, difficulty):
     if beyond:
         i = n - 1
         xm = round(2 * xs[-1] - xs[-2], 4)
+        if _too_far(scen, xm):
+            return None
         if not up and col["vals"][-1] - 0.2 * (col["vals"][-2] - col["vals"][-1]) <= 0:
             return None
         zone = n if up else 0
@@ -3340,6 +3362,10 @@ def ed_predict_trial(rng, difficulty):
                  _spec("interp_range", x=xm_s, col=1))
 
 
+_INSTRUMENT = re.compile(r"ruler|voltmeter|gauge|thermometer|meters? used|probe|sensor|camera|detector used|seismograph|"
+                         r"equipment|method of|surveying method|was measured|marker|units used|reporting method|type of net")
+
+
 @_retry
 def ed_design_change(rng, difficulty):
     ds = _ed_dataset(rng, difficulty)
@@ -3347,7 +3373,9 @@ def ed_design_change(rng, difficulty):
         return None
     scen = ds["scen"]
     x, y = scen["x_desc"], scen["series"][0]["desc"]
-    ctrl, other = rng.sample(scen["controlled"], 2)
+    # The new factor belongs to the setting; "the effect of the ruler on the stretch" is no one's question.
+    ctrl = rng.choice([c for c in scen["controlled"] if not _INSTRUMENT.search(c)])
+    other = rng.choice([c for c in scen["controlled"] if c != ctrl])
     prompt = rng.choice([
         f"Suppose the experimenters wanted to test whether {ctrl} {_v(ctrl, 'affects')} {y}. Which "
         f"change to the procedure of Experiment 1 would best test this?",
@@ -3728,7 +3756,7 @@ def dr_two_condition_count(rng, difficulty):
     notes = {only_a: f"This counts the rows that meet the {a['label']} condition ({w[op_a]} {ta_s}) and ignores the other.",
              only_b: f"This counts the rows that meet the {b['label']} condition ({w[op_b]} {tb_s}) and ignores the other."}
     notes.setdefault(either, "This counts the rows that meet at least one of the conditions, not both.")
-    wrong = [(str(c), notes.get(c, f"Only {_count(count, 'rows')} ({where}) {'meets' if count == 1 else 'meet'} both conditions, not."))
+    wrong = [(str(c), notes.get(c, f"Only {_count(count, 'rows')} ({where}) {'meets' if count == 1 else 'meet'} both conditions, not {c}."))
              for c in sorted(range(1, n + 1), key=lambda c: (c not in notes, abs(c - count))) if c != count]
     distractors = _spread(rng, str(count), wrong)
     if distractors is None:
@@ -3842,7 +3870,7 @@ def dr_max_minus_min(rng, difficulty):
         f"Based on Table 1, what is the difference between the largest {a['short']} recorded "
         f"{hi_col['when']} and the smallest recorded {lo_col['when']}?",
     ])
-    right = _vu(_fmt(d, dec), yu)
+    right = _gap(_fmt(d, dec), yu)
     correct = (right, f"Correct. {_fmt(hi, dec)} − {_fmt(lo, dec)} = {_fmt(d, dec)}.")
     cands = [
         (max(lo_col["vals"]) - min(hi_col["vals"]),
@@ -3855,11 +3883,11 @@ def dr_max_minus_min(rng, difficulty):
         (lo, f"This is the least {lo_col['label']} value; it still has to be subtracted from the greatest {hi_col['label']} value."),
         (hi + lo, "This adds the two values instead of subtracting them."),
     ]
-    distractors = _spread(rng, right, [(_vu(_fmt(round(v, dec), dec), yu), why) for v, why in cands if v > 0.5 * 10 ** -dec])
+    distractors = _spread(rng, right, [(_gap(_fmt(round(v, dec), dec), yu), why) for v, why in cands if v > 0.5 * 10 ** -dec])
     if distractors is None:
         return None
     expl = (f"Greatest {hi_col['label']} value: {_fmt(hi, dec)}. Least {lo_col['label']} value: "
-            f"{_fmt(lo, dec)}. Difference: {_fmt(d, dec)} {yu}.".replace(" .", "."))
+            f"{_fmt(lo, dec)}. Difference: {_gap(_fmt(d, dec), yu)}.")
     return _emit(rng, prompt, correct, distractors, subskill="compare_entries",
                  explanation=expl, qtype=QT_TABLE, est=80, tags=DR_TAGS + ["conditions", "extreme"],
                  stimulus=table_stimulus(ds),
@@ -4036,7 +4064,7 @@ def tr_compare_slopes(rng, difficulty):
     wrong = []
     for k, at in ((j, xj), (i, xi)):
         if num["vals"][k] > 0 and den["vals"][k] > 0:
-            wrong.append((num["vals"][k] / den["vals"][k], f"This divides the two values at {at}. A rate compares changes, not values."))
+            wrong.append((num["vals"][k] / den["vals"][k], f"This divides the two values in the row for {at}. A rate compares changes, not values."))
     for p, q in ((i - 1, i), (j, j + 1)):
         if 0 <= p and q < n and den["vals"][q] != den["vals"][p]:
             wrong.append((abs(num["vals"][q] - num["vals"][p]) / abs(den["vals"][q] - den["vals"][p]),
@@ -5042,16 +5070,16 @@ VIEWPOINTS = [
                 "Rounding by water is common ground; the type of water flow is the disagreement."),
             "evidence": (
                 "Which of the following observations, if confirmed, would provide the strongest support for Scientist 1's explanation?",
-                ["The layer can be traced for 40 km as a long, winding ribbon of pebbles, no wider than a river.",
+                ["Shells of clams that live only in warm rivers are found among the pebbles, from the bottom of the layer to the top.",
                  "The scratches on the large stones are found to be parallel to one another on every face.",
                  "The clay beneath the pebbles contains pollen from plants that grow only in cold climates.",
                  "Most of the pebbles turn out to be angular and sharp-edged rather than well rounded."],
                 0,
-                ["Correct. A long, narrow, winding deposit has the shape of a river's course, which is what Scientist 1 proposes.",
+                ["Correct. The clams show that a river ran here, as Scientist 1 says, at a time too warm for the ice that Scientist 2 needs.",
                  "Parallel scratches are Scientist 2's evidence for dragging beneath ice.",
                  "Cold-climate pollen supports the glacial setting Scientist 2 describes.",
                  "Angular pebbles would argue against the long tumbling that Scientist 1 describes."],
-                "Scientist 1 already points to a channel shape in the quarry wall; a ribbon that winds for many kilometers shows the rest of the river's course."),
+                "Meltwater from a glacier can also round, sort and tilt pebbles, so look for something that only a river without ice explains: animals of a warm river."),
             "new_obs": (
                 "Suppose the scratches on the large stones were found to run in many different directions, and laboratory tests showed that similar scratches form when stones grind together in a strong river current. This finding would most likely:",
                 ["weaken Scientist 2's viewpoint.",
@@ -6395,14 +6423,14 @@ VIEWPOINTS = [
                  "Movement independent of channels argues against Scientist 3."],
                 "Scientist 3 needs flowing water during movement; gauge records of it provide direct support."),
             "new_obs": (
-                "Suppose GPS trackers attached to the rocks recorded movement only on calm, sunny winter mornings with no rain in the preceding week, while a shallow pond covered the playa. This finding would most likely:",
+                "Suppose GPS trackers attached to the rocks recorded movement only on sunny winter mornings with a light wind and no rain in the preceding week, while a shallow pond covered the playa. This finding would most likely:",
                 ["support Scientist 2's viewpoint and weaken Scientists 1 and 3.",
                  "support Scientist 1's viewpoint and weaken Scientists 2 and 3.",
                  "support Scientist 3's viewpoint and weaken Scientists 1 and 2.",
                  "support all three viewpoints about equally."],
                 0,
-                ["Correct. Calm conditions rule out strong wind, no recent rain rules out floods, and a pond on a winter morning is where ice would form and break up.",
-                 "Calm air removes Scientist 1's strong winds.",
+                ["Correct. A light wind is too weak for Scientist 1, a week without rain rules out Scientist 3's floods, and a pond on a winter morning is where ice would form and break up.",
+                 "Scientist 1 needs strong winds and fresh rain, and there was neither.",
                  "No recent rain removes Scientist 3's floods.",
                  "The conditions fit only the ice explanation."],
                 "The observed conditions remove the causes proposed by Scientists 1 and 3 and match the setting Scientist 2 describes."),
@@ -6606,7 +6634,7 @@ VIEWPOINTS = [
                 0,
                 ["Correct. Both describe beetle attacks; Scientist 2 calls them the final blow.",
                  "Scientist 2 says removal will not save the others.",
-                 "Only Scientist 1 omits this; Scientist 2 asserts it, and Scientist 1 does not mention rainfall.",
+                 "Only Scientist 2 says this. Scientist 1 does not mention rainfall.",
                  "Scientist 2 calls drought the underlying cause."],
                 "The beetle attacks are common ground; whether they are cause or consequence is disputed."),
             "evidence": (
