@@ -1218,8 +1218,6 @@ def _(q, p):
             return rows[r][cols.index(x)] > rows[r][cols.index(y)]
         if o.startswith("There are more"):
             return rows[said[0]][2] > rows[said[1]][2]
-        if o.startswith("All of"):
-            return rows[said[1]][cols.index(said[0])] == rows["Total"][cols.index(said[0])]
         if "more likely" in o or "is higher among" in o:
             x, y = (said[0], said[1]) if "likely" in o else (said[1], said[2])
             return share(x) > share(y)
@@ -1227,8 +1225,9 @@ def _(q, p):
             return share(cols[0]) == share(cols[1])
         if o.startswith("Every"):
             return False
-        if "than half" in o:
-            half = 2 * rows[said[0]][2] - rows["Total"][2]
+        if "than half" in o:                                          # of a column, or of all responses
+            col = cols.index(said.pop(0)) if "from" in o else 2
+            half = 2 * rows[said[0]][col] - rows["Total"][col]
             return half > 0 if o.startswith("More") else half < 0
         if o.startswith("Exactly"):
             return rows[said[1]][cols.index(said[0])] == ns(o)[0]
