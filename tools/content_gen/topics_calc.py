@@ -96,7 +96,7 @@ def ln(c):
 
 # =========================================================================== Unit 1
 
-_MOVERS = [("A cart rolls down a ramp", "cart", "meters", "second"), ("A skier starts down a slope", "skier", "meters", "second"),
+_MOVERS = [("A cart rolls down a ramp", "cart", "meters", "second"), ("A sled starts down a slope", "sled", "meters", "second"),
            ("A model train pulls out of a station", "train", "feet", "second"), ("A drone climbs from the ground", "drone", "feet", "second")]
 _CHANGING = [("T(t) is the temperature, in degrees, of a pot of water t minutes after it is put on the stove", "T", "temperature", "minute"),
              ("V(t) is the volume, in liters, of water in a tank t minutes after a tap is opened", "V", "volume of water", "minute"),
@@ -132,7 +132,8 @@ def instant_rate(rng, d):
                     (f"[{L}({a + 1}) − {L}({a})]/1", f"That is the average rate over a whole {per}. A shorter interval gives a better estimate."),
                     (f"{L}({a})/{a}", f"Dividing the amount by the time does not give the rate of change at t = {a}."),
                     (f"[{L}({a + 1}) − {L}({a})]/{h}", f"The change over a whole {per} has to be divided by 1, not by {h}."),
-                    (f"[{L}({near}) + {L}({a})]/2", "That is the average of two amounts, not a rate.")],
+                    (f"[{L}({near}) − {L}({dec(a - F(h))})]/{h}", f"From t = {dec(a - F(h))} to t = {near} the time is twice {h}. Divide by {dec(2 * F(h))}."),
+                    (f"[{L}({near}) − {L}({a})]/{near}", f"Divide by the length of the interval, {h}, not by the time at its end.")],
                    f"The average rate of change over the very short interval from t = {a} to t = {near} is close to the rate at the instant t = {a}.")
     A, B = rng.randint(4, 30), rng.choice([2, 3, 4, 5])
     what, name, unit, per = rng.choice(_MOVERS)
@@ -272,12 +273,12 @@ def limit_procedure(rng, d):
     if kind == "split":
         a, b = rng.sample(range(2, 10), 2)
         return say(rng, f"Which is the best way to find the limit of sin({a}x)/({b}x) as x approaches 0?", f"Write it as ({a}/{b})·sin({a}x)/({a}x) and use the limit of sin(u)/u.",
-                   [("Substitute 0: the function is continuous there.", "The numerator and the denominator are both 0 at x = 0."), ("Cancel x from the numerator and the denominator.", "The x in the numerator is inside the sine. It is not a factor."),
+                   [("Substitute 0: the function is continuous there.", "The numerator and the denominator are both 0 at x = 0."), (f"Cancel x from the numerator and the denominator, so that sin({a})/{b} is left.", "The x in the numerator is inside the sine. It is not a factor."),
                     ("Use the squeeze theorem with the bounds −1 and 1.", "Bounds that approach different numbers settle nothing.")],
                    f"The limit of sin(u)/u as u approaches 0 is 1. With u = {a}x, the limit is {m(F(a, b))}.")
     k = rng.randint(2, 9)
     return say(rng, f"Which is the best way to find the limit of {k}|{X}|/({X}) as x approaches {cc}?", f"Find the limits from the left and from the right, and compare them.",
-               [(SUB, "The numerator and the denominator are both 0 there, so the function is not defined at that value."), (f"Cancel ({X}): the limit is {k}.", f"|{X}| is equal to {X} only on the right of {cc}. On the left it is the opposite."),
+               [(SUB, "The numerator and the denominator are both 0 there, so the function is not defined at that value."), (f"Cancel ({X}) in the numerator and the denominator, so that the limit is {k}.", f"|{X}| is equal to {X} only on the right of {cc}. On the left it is the opposite."),
                 ("Use the squeeze theorem with the bounds −1 and 1.", "Bounds that approach different numbers settle nothing.")],
                f"For x > {cc} the quotient is {k}, and for x < {cc} it is −{k}. The one-sided limits differ, so there is no limit.")
 
@@ -372,7 +373,7 @@ def continuous_on(rng, d):
     right = rng.choice(good)
     why = {"/(x² +": "The denominator is never 0", "ln(": f"x² + {a} is always positive, so the logarithm is always defined", "√": f"x² + {a} is never negative", "cos": f"cos x is at least −1, so the denominator is never 0", "e^": "The denominator is never 0"}
     reason = next(v for key, v in why.items() if key in right.replace("ln(x² +", "ln(").replace("√(x² +", "√"))
-    return say(rng, "Which function is continuous for all real numbers?", right, rng.sample(bad, 3), f"{reason}, and a combination of such functions is continuous wherever it is defined. Each of the others fails to be defined somewhere.")
+    return say(rng, "Which function is continuous for all real numbers?", right, rng.sample(bad, 3), f"{reason}. So f is defined for every x, and a function built from polynomials, roots, exponentials, logarithms and trigonometric functions is continuous wherever it is defined. Each of the others is undefined for some x.")
 
 
 # =========================================================================== Unit 2 and 3
@@ -421,7 +422,7 @@ def other_trig_derivative(rng, d):
         ans = two(k * sec2 * w)
         return val(rng, f"If f(x) = {coef(k, 'x')} tan x, what is f′({at})?", ans,
                    [((float(k * sec2 * w) * math.pi, pi(k * sec2 * w)), "The product rule has two terms: tan x is missing."), ((float(k * sec2), frac(k * sec2)), "That multiplies the two derivatives. Use the product rule."), (two(k * w), "The derivative of tan x is sec²x, not 1."),
-                    ((k * t - float(k * sec2 * w) * math.pi, f"{kt} − {pi(k * sec2 * w)}"), "The product rule adds its two terms."), ((k * t, kt), "The product rule has two terms: x·sec²x is missing.")],
+                    ((k * t - float(k * sec2 * w) * math.pi, f"{kt} − {pi(k * sec2 * w)}"), "The product rule adds its two terms."), ((k * t, kt), "The product rule has two terms: x·sec²x is missing."), (two(2 * k * sec2 * w), f"Check the value of sec²x at {at}: it is {frac(sec2)}.")],
                    f"By the product rule f′(x) = {coef(k, 'tan x') if k == 1 else f'{k} tan x'} + {coef(k, 'x')} sec²x. At x = {at}, tan x = {tan} and sec²x = {frac(sec2)}, so f′({at}) = {ans[1]}.")
     fn, at, v, ans = rng.choice([("tan", "π/4", "1", F(2)), ("tan", "π/3", "√3", F(4)), ("cot", "π/4", "1", F(-2)), ("cot", "π/6", "√3", F(-4)), ("tan", "0", None, F(1)), ("sec", "0", "1", F(0)), ("csc", "π/2", "1", F(0))])
     form = rng.choice(["h", "x"])
@@ -451,7 +452,7 @@ def derivative_procedure(rng, d):
                   PC: rng.choice([(f"x{sup(n)}·sin({k}x)", f"a product, and one of its factors, sin({k}x), has a function inside it"), (f"x²·e^({k}x)", f"a product, and one of its factors, e^({k}x), has a function inside it"), (f"x³·ln(x² + {a})", f"a product, and one of its factors, ln(x² + {a}), has a function inside it")]),
                   S: rng.choice([(f"{a}x{sup(n + 1)} − {b}x² + {k}", "a sum of constant multiples of powers of x"), (f"{a}√x + {b}/x²", f"a sum of constant multiples of powers of x: {a}x^(1/2) + {b}x⁻²")])}[kind]
         note = {P: "There is no product of two functions of x to differentiate here." if kind in (C, Q, S) else "One of the factors has a function inside it, so the chain rule is needed too.", C: "Look for a product or a quotient first." if kind in (P, Q, PC) else "No function has another function inside it.",
-                Q: "No function of x is divided by another here." if kind != S else "A constant over a power of x is itself a power of x.", PC: {P: "Neither factor has a function inside it.", C: "There is no product of two functions of x here.", Q: "This is a quotient, not a product.", S: "There is no product of two functions, and no function inside another."}.get(kind, ""),
+                Q: "No function of x is divided by another here." if kind != S else "A constant over a power of x is a constant times a power of x.", PC: {P: "Neither factor has a function inside it.", C: "There is no product of two functions of x here.", Q: "This is a quotient, not a product.", S: "There is no product of two functions, and no function inside another."}.get(kind, ""),
                 S: "Powers and sums alone do not cover this."}
         return say(rng, f"Which rules are needed to differentiate f(x) = {f} as it is written?", kind, [(o, note[o]) for o in (P, C, Q, PC, S) if o != kind], f"f is {why}.")
     if d == "medium":
@@ -475,6 +476,8 @@ def derivative_procedure(rng, d):
     if rng.random() < 0.5:
         n, c = rng.randint(3, 5), rng.choice([v for v in range(-7, 8) if v])
         k, p = rng.randint(2, 5), rng.randint(2, 3)
+        if c == 1 and p * k + n == n * k:                          # two of the wrong options would then be equal
+            raise Degenerate
         u = f"({poly([k, c])})"
         lo = coef(p, "x" if p == 2 else f"x{sup(p - 1)}")
         X = f"x{sup(p)}"
@@ -720,7 +723,7 @@ def _say_curve(fn, xr, yr):
 _MODELS = [("C(x) is the average cost, in dollars, of making one chair when a workshop makes x chairs a week", "C", "chairs a week", "average cost", "dollars per chair", "min"),
            ("T(x) is the time, in minutes, that a delivery takes when the van drives at x miles per hour on average", "T", "miles per hour", "time", "minutes", "min"),
            ("P(x) is the profit, in dollars per day, of a bakery that charges x cents for a roll", "P", "cents a roll", "profit", "dollars per day", "max"),
-           ("Y(x) is the harvest, in kilograms per tree, of an orchard with x trees per acre", "Y", "trees per acre", "harvest", "kilograms per tree", "max")]
+           ("Y(x) is the harvest, in crates per acre, of an orchard with x trees per acre", "Y", "trees per acre", "harvest", "crates per acre", "max")]
 
 
 @topic("optimization_meaning")
@@ -744,16 +747,20 @@ def optimum_meaning(rng, d):
     form = f"{'−' if a == 1 else f'−{a}'}x² + {2 * a * p}x + {c}"
     if d == "medium":
         cap = p + rng.randint(2, 6)
+        off = p + rng.choice([-2, -1, 1, 2])
         return say(rng, f"With x extra rows of seats a theater takes in R(x) = {form} hundred dollars per show, for 0 ≤ x ≤ {cap}. How many extra rows bring in the most, and why?",
                    f"{p} rows, because R′({p}) = 0 and R″ is negative.",
-                   [(f"{cap} rows, because more seats always bring in more.", f"R falls after x = {p}: R({cap}) = {f(cap)}, less than R({p}) = {f(p)}."), (f"{2 * p} rows, because R({2 * p}) = R(0)." if 2 * p != cap else f"{p - 1} rows, because R′({p - 1}) is positive.", "Equal values at two points do not make either of them the greatest." if 2 * p != cap else f"A positive derivative means that R still rises there."),
-                    (f"{p} rows, because R({p}) = 0 and R is positive.", f"R({p}) = {f(p)}. It is the derivative that is 0 at x = {p}."), (f"{a * p} rows, because R′(0) = {2 * a * p}.", f"R′(x) = {2 * a * p} − {2 * a}x is 0 at x = {p}.")],
+                   [(f"{off} rows, because R′({off}) = 0 and R″ is negative.", f"R′({off}) = {2 * a * p} − {2 * a * off} = {n_(2 * a * (p - off))}, not 0."), (f"{p} rows, because R′({p}) = 0 and R″ is positive.", f"R″(x) = −{2 * a} is negative. With a positive R″ the value at x = {p} would be the least one."),
+                    (f"{cap} rows, because more seats always bring in more.", f"R falls after x = {p}: R({cap}) = {f(cap)}, less than R({p}) = {f(p)}."), (f"{a * p} rows, because R′(0) = {2 * a * p}.", f"R′(x) = {2 * a * p} − {2 * a}x is 0 at x = {p}.")],
                    f"R′(x) = {2 * a * p} − {2 * a}x is 0 at x = {p}, and R″(x) = −{2 * a} < 0, so R({p}) = {f(p)} is the greatest value. R(0) = {c} and R({cap}) = {f(cap)} are smaller.")
-    cap = p - rng.randint(1, 3)
+    cap, c = p - rng.randint(1, 3), -c                             # with nothing baked, carried or printed there is a loss
+    form = f"{'−' if a == 1 else f'−{a}'}x² + {2 * a * p}x − {-c}"
     ans = f(cap)
-    what = rng.choice([("A stall can bake at most {0} trays of bread a day. Its profit from x trays is", "profit", "dollars"), ("A boat can carry at most {0} passengers. The income from a trip with x passengers is", "income", "dollars"), ("A press can print at most {0} posters an hour. The profit from printing x posters an hour is", "profit", "dollars per hour")])
+    if ans < 5:
+        raise Degenerate
+    what = rng.choice([("A stall can bake at most {0} trays of bread a day. Its profit from x trays is", "profit", "dollars"), ("A boat can carry at most {0} passengers. The profit from a trip with x passengers is", "profit", "dollars"), ("A press can print at most {0} posters an hour. The profit from printing x posters an hour is", "profit", "dollars per hour")])
     return val(rng, f"{what[0].format(cap)} P(x) = {form} {what[2]}. What is the greatest {what[1]} it can reach, in {what[2]}?", ans,
-               [(f(p), f"That is P({p}), where P′ is 0. But x cannot be greater than {cap}."), (c, f"That is P(0). P rises from there."), (f(cap) - c, "The constant term belongs to P as well."), (p, "That is where P′ is 0, not the greatest value."), (cap, "That is the value of x, not of P."), (f(cap - 1), f"P still rises between {cap - 1} and {cap}."), (2 * a * p * cap, "The term with x² has been left out.")],
+               [(f(p), f"That is P({p}), where P′ is 0. But x cannot be greater than {cap}."), (c, f"That is P(0). P rises from there."), (f(cap) - c, "The constant term belongs to P as well."), (f(cap) - 2 * c, "The constant term is subtracted."), (p, "That is where P′ is 0, not the greatest value."), (cap, "That is the value of x, not of P."), (f(cap - 1), f"P still rises between {cap - 1} and {cap}."), (2 * a * p * cap, "The term with x² has been left out.")],
                f"P′(x) = {2 * a * p} − {2 * a}x is positive for every x less than {p}, so P rises on the whole interval 0 ≤ x ≤ {cap}. Its greatest value is at the end: P({cap}) = {n_(ans)}.", est=100)
 
 
@@ -769,14 +776,12 @@ def rate_area(rng, d):
     """6.1: the area under a graph of a rate is a change in the amount, with its units."""
     what, L, ru, au, tu, thing, short = rng.choice(_RATES)
     if d == "easy":
-        rate, amount, per = rng.choice([("liters per minute", "liters", "minutes"), ("kilowatts", None, None), ("gallons per hour", "gallons", "hours"), ("meters per second", "meters", "seconds"), ("dollars per day", "dollars", "days"), ("words per minute", "words", "minutes")])
-        if amount is None:
-            raise Degenerate
+        rate, amount, per = rng.choice([("liters per minute", "liters", "minutes"), ("gallons per hour", "gallons", "hours"), ("kilometers per hour", "kilometers", "hours"), ("dollars per day", "dollars", "days"), ("kilograms per week", "kilograms", "weeks")])
         a = rng.randint(0, 3)
         b = a + rng.randint(3, 7)
         one = per[:-1]
         return say(rng, f"A rate R(t) is measured in {rate}, and t is measured in {per}. In what units is the area of the region between the graph of R and the t-axis from t = {a} to t = {b}?", amount[0].upper() + amount[1:],
-                   [(rate[0].upper() + rate[1:], "Those are the units of the height of the region, not of its area."), (f"{rate[0].upper() + rate[1:]} per {one}", "Those are the units of the slope of the graph, not of an area."), (per[0].upper() + per[1:], "Those are the units of the width of the region, not of its area."), (f"{amount[0].upper() + amount[1:]} times {per}", f"The width is measured in {per}, and the height is already divided by {per}.")],
+                   [(rate[0].upper() + rate[1:], "Those are the units of the height of the region, not of its area."), (f"{rate[0].upper() + rate[1:]} per {one}", "Those are the units of the slope of the graph, not of an area."), (f"{amount[0].upper() + amount[1:]} times {per}", f"The width is measured in {per}, and the height is already divided by {per}.")][rng.randrange(3):][:2] + [(per[0].upper() + per[1:], "Those are the units of the width of the region, not of its area.")],
                    f"An area is a height times a width: {rate} times {per} gives {amount}. The area is the amount that has accumulated.")
     bl, _ = GR._vel(rng)
     fig = bl.fig(f"Rate of change of the amount of {thing}" if thing.startswith(("water", "sand")) else "Rate of change of the number of people", L, xl=f"t ({'hours' if tu == 'hours' else 'minutes'})", yl="R")
@@ -792,8 +797,11 @@ def rate_area(rng, d):
         low = min(bl.area(0, x).q for x, _ in bl.zeros() + [(bl.hi, True)])
         if start + low < 1 or (au == "people" and net.denominator > 1):
             raise Degenerate
+        wrong = [(start + size, "Where the rate is negative the amount falls. Subtract that area."), (net, "That is the change. Add it to the amount at the start."), (start + gain, "The amount that leaves has to be subtracted."), (start - net, "Check the sign of the change."), (start + 2 * net, "The area of a triangle is half its base times its height."), (start + bl.value(T), "The height of the graph is a rate. The amount comes from the area.")]
+        if au == "people":                                         # nobody counts half a person
+            wrong = [w for w in wrong if F(w[0]).denominator == 1]
         return val(rng, stem + f"At t = 0 there are {start} {au}{'' if au == 'people' else ' of ' + thing.split()[0]}{' in the hall' if au == 'people' else ''}. How many {'are there' if au == 'people' else au + ' are there'} at t = {n_(T)}?", start + net,
-                   [(start + size, "Where the rate is negative the amount falls. Subtract that area."), (net, "That is the change. Add it to the amount at the start."), (start + gain, "The amount that leaves has to be subtracted."), (start - net, "Check the sign of the change."), (start + 2 * net, "The area of a triangle is half its base times its height."), (start + bl.value(T), "The height of the graph is a rate. The amount comes from the area.")],
+                   wrong,
                    f"The change is the signed area from 0 to {n_(T)}: {GR._areas_why(bl, 0, T)}. That is {n_(net)}, so the amount is {start} {sg(net) if net.denominator == 1 else ('+ ' if net > 0 else '− ') + n_(abs(net))} = {n_(start + net)}.", G.stimulus(fig), est=110)
     ups = [x for x, ch in bl.zeros() if ch]
     want = rng.choice(["greatest", "least"])
@@ -874,7 +882,7 @@ def trig_integrals(rng, d):
         val_ = {"0": 0.0, "1": 1.0, "2": 2.0, "√3": math.sqrt(3), "√2": math.sqrt(2), "−1": -1.0, "−2": -2.0, "−√3": -math.sqrt(3)}
         top, bot = ends[b], ends[a]
         wrong = [((-k * v, "−" + (show(k) if not show(k).startswith("√") or text else f"({show(k)})")), "Subtract the value at the lower limit from the value at the upper limit."), ((k * (val_[top] + val_[bot]), _sum(k, top, bot)), "Subtract the value at the lower limit. Do not add it."), ((k * val_[top], _mul(k, top)), "Subtract the value at the lower limit."), ((k * val_[bot], _mul(k, bot)), "Use the value at the upper limit as well."),
-                 ((2 * k * v, show(2 * k)), f"An antiderivative of {f} is {F0}, with no factor of 2."), ((k * v / 2, frac(F(k, 2)) if text == "1" else f"{coef(k, '√3')}/2" if text else f"{'' if k == 1 else k}({root} − 1)/2"), f"An antiderivative of {f} is {F0}. The power rule does not apply.")]
+                 ((2 * k * v, show(2 * k)), f"An antiderivative of {f} is {F0}, with no factor of 2."), ((k * v / 2, frac(F(k, 2)) if text == "1" else show(k // 2) if k % 2 == 0 else f"{coef(k, '√3')}/2" if text else f"{'' if k == 1 else k}({root} − 1)/2"), f"An antiderivative of {f} is {F0}. The power rule does not apply.")]
         return val(rng, f"What is the value of {the(_kt(k, f), a, b)}?", (k * v, show(k)), wrong, f"An antiderivative of {f} is {F0}. At {b} it is {top}, and at {a} it is {bot}. The difference{f' times {k}' if k > 1 else ''} is {show(k)}.")
     k = rng.randint(2, 7)
     kind = rng.choice(["tan2", "cot2", "split", "split2", "chain"])
@@ -1019,7 +1027,7 @@ def integral_procedure(rng, d):
             wrong = [(SU(f"x² + {a}"), "Then du = 2x dx, and there is no factor x."), (LD, "This is a product, not a quotient."), (SQ, f"x² + {a} is already written with a square.")]
         else:
             f, right, why = f"sin{sup(n)}x cos x", SU("sin x"), f"du = cos x dx is a factor of the integrand, so it becomes u{sup(n)} du"
-            wrong = [(SU("cos x"), f"Then du = −sin x dx, and sin{sup(n - 1)}x is left over, which is not a power of u." if n % 2 == 0 else f"Then du = −sin x dx, and sin{sup(n - 1)}x still has to be rewritten. u = sin x is direct."), (EX, "There is nothing to multiply out."), ("The power rule for each factor", "The integral of a product is not the product of the integrals.")]
+            wrong = [(SU("cos x"), f"Then du = −sin x dx, and sin{'' if n == 2 else sup(n - 1)}{' ' if n == 2 else ''}x is left over, which is not a power of u." if n % 2 == 0 else f"Then du = −sin x dx, and sin{sup(n - 1)}x still has to be rewritten. u = sin x is direct."), (EX, "There is nothing to multiply out."), ("The power rule for each factor", "The integral of a product is not the product of the integrals.")]
             if n % 2:
                 raise Degenerate
         return say(rng, f"Which method leads most directly to the indefinite integral of {f} dx?", right, wrong, f"{'Here ' if why.startswith('du') else ''}{why if why.startswith('du') else why[0].upper() + why[1:]}.")
@@ -1108,10 +1116,10 @@ def area_in_y(rng, d):
         half = rng.random() < 0.5
         if half:
             return val(rng, f"What is the area of the region in the first quadrant bounded by the curve x = y², the y-axis and the line y = {a}?", F(a ** 3, 3),
-                       [(a ** 3, "Integrating y² gives y³/3."), (F(2 * a ** 3, 3), f"That is the area on the other side of the curve, inside the rectangle {a} by {c}."), (c, f"That is the length of the longest slice, at y = {a}."), (F(ans, 1), "The region lies between the curve and the y-axis, in the first quadrant only."), (2 * a, "Integrate y². Do not differentiate it."), (F(a ** 3, 2), "The antiderivative of y² is y³/3, not y³/2.")],
+                       [(a ** 3, "Integrating y² gives y³/3."), (F(2 * a ** 3, 3), f"That is the area on the other side of the curve, inside the rectangle {a} by {c}."), (c, f"That is the length of the longest slice, at y = {a}."), (F(ans, 1), "The region lies between the curve and the y-axis, in the first quadrant only."), (2 * a, "Integrate y². Do not differentiate it."), (F(a ** 3, 2), "The antiderivative of y² is y³/3, not y³/2."), (F(a * a, 2), "The width of a slice at height y is y², not y."), (F(a ** 3, 4), "The antiderivative of y² is y³/3, not y³/4.")],
                        f"A horizontal slice at height y runs from x = 0 to x = y². The area is {the('y²', 0, a, 'y')}, which is {a}³/3 = {n_(F(a ** 3, 3))}.")
         return val(rng, f"What is the area of the region enclosed by the parabola x = y² and the line x = {c}?", ans,
-                   [(ans / 2, f"y runs from −{a} to {a}, not from 0."), (F(2 * a ** 3, 3), f"That is the area between the curve and the y-axis. The region lies between the curve and x = {c}."), (2 * a ** 3, f"That is the area of the whole rectangle {c} by {2 * a}."), (F(2 * c ** 3, 3), f"The limits are values of y: y² = {c} at y = ±{a}."), (3 * ans / 2 + a, "Subtract the integral of y²."), (ans * 2, f"y runs from −{a} to {a}, so the width is counted twice here.")],
+                   [(ans / 2, f"y runs from −{a} to {a}, not from 0."), (F(2 * a ** 3, 3), f"That is the area between the curve and the y-axis. The region lies between the curve and x = {c}."), (2 * a ** 3, f"That is the area of the whole rectangle {c} by {2 * a}."), (F(2 * c ** 3, 3), f"The limits are values of y: y² = {c} at y = ±{a}."), (ans * 2, f"y runs from −{a} to {a}, so the width is counted twice here.")],
                    f"The line meets the curve at y = −{a} and y = {a}. A horizontal slice runs from x = y² to x = {c}, so the area is {the(f'({c} − y²)', -a, a, 'y')}, which is {n_(ans)}.")
     b = rng.randint(1, 4)
     a = rng.randint(1, 3)
@@ -1153,7 +1161,7 @@ def area_crossings(rng, d):
         if P == N:
             raise Degenerate
         return val(rng, f"The graphs of f and g meet at x = {a}, x = {b} and x = {c} and at no other points between. The integral of f(x) − g(x) is {P} from {a} to {b} and −{N} from {b} to {c}. What is the total area of the two regions between the graphs from x = {a} to x = {c}?", P + N,
-                   [(P - N, f"Between {b} and {c} the graph of g is on top. An area is positive, so add {N}."), (P, "That is the area of the first region alone."), (N, "That is the area of the second region alone."), (N - P, "Areas are added, whichever graph is on top."), (P * N, "Add the two areas, do not multiply them."), (F(P + N, 2), "Both regions count in full.")],
+                   [(P - N, f"Between {b} and {c} the graph of g is on top. An area is positive, so add {N}."), (P, "That is the area of the first region alone."), (N, "That is the area of the second region alone."), (N - P, "Areas are added, whichever graph is on top."), (P * N, "Add the two areas, do not multiply them."), (P + 2 * N, f"The second region has area {N}. Count it once."), (2 * P + N, f"The first region has area {P}. Count it once."), (F(P + N, 2), "Both regions count in full.")],
                    f"Where the integral of f − g is negative, g is the upper graph, and the area is the opposite of the integral. The total is {P} + {N} = {P + N}.")
     if d == "medium":
         a = rng.randint(1, 4)
@@ -1467,15 +1475,15 @@ def integral_procedure_bc(rng, d):
             (f"x·e^(x²)", SU("x²"), "x dx is half of du, and the rest is e^u", [(PA, "e^(x²) has no antiderivative in elementary functions, so dv cannot be e^(x²) dx."), (PF, "There is no fraction to split."), (SU("eˣ"), "Then du = eˣ dx, and there is no such factor.")]),
             (f"1/((x + {a})(x − {b}))", PF, "a fraction whose denominator is a product of two different linear factors", [(PA, "There is no factor that becomes simpler when it is differentiated."), (SU(f"x + {a}"), f"The other factor, x − {b}, would become u − {a + b}, and the same problem is left."), (LD, "The numerator already has the lower degree.")]),
             (f"x cos({k}x)", PA, f"a power of x times a cosine. Differentiating x makes it simpler", [(SU(f"{k}x"), "The factor x would still be there: the integrand is not a function of u times du."), (PF, "There is no fraction to split."), (SU(f"cos({k}x)"), f"Then du has a sine in it, and there is no such factor.")])])
-        return say(rng, f"Which method leads to the indefinite integral of {f} dx?", right, wrong, f"The integrand is {why}." if right != SU("x²") else f"With u = x², {why}.")
+        return say(rng, f"Which method leads most directly to the indefinite integral of {f} dx?", right, wrong, f"The integrand is {why}." if right != SU("x²") else f"With u = x², {why}.")
     if d == "medium":
         q = poly([1, a + b, a * b])
         f, right, why, wrong = rng.choice([
-            (f"(x² + {k})/(x² − {a * a})", "Long division, then partial fractions", f"The numerator and the denominator have the same degree, so divide first. The remainder over (x − {a})(x + {a}) then splits into two fractions", [("Partial fractions at once", "The degree of the numerator has to be lower than that of the denominator."), (SU(f"x² − {a * a}"), "Then du = 2x dx, and there is no factor x."), (SQ, "The denominator already is a difference of squares, and it factors.")]),
-            (f"(2x + {a + b})/({q})", SU(q), f"The numerator is exactly the derivative of the denominator, so the integral is a logarithm", [(PA, "There is nothing here to integrate as one factor and differentiate as the other."), (LD, "The numerator already has the lower degree."), (SQ, "That helps when the numerator is a constant and the denominator does not factor.")]),
-            (f"x²·ln x", "Integration by parts, with u = ln x", "Differentiating ln x gives 1/x, which cancels a power of x. What is left is a power of x", [("Integration by parts, with u = x²", "Then dv = ln x dx, and finding v already needs integration by parts."), (SU("ln x"), "Then du = dx/x, and there is no such factor."), ("The power rule for each factor", "The integral of a product is not the product of the integrals.")]),
-            (f"arctan x", "Integration by parts, with dv = dx", "Differentiating arctan x gives 1/(1 + x²), and then x/(1 + x²) is a substitution", [(SU("arctan x"), "Then du = dx/(1 + x²), and there is no such factor."), ("The formula 1/(1 + x²) + C", "That is the derivative of arctan x, not its integral."), (PF, "There is no fraction to split.")])])
-        return say(rng, f"Which method leads to the indefinite integral of {f} dx?", right, wrong, f"{why}.")
+            (f"(x² + {k})/(x² − {a * a})", "Long division, then partial fractions", f"The numerator and the denominator have the same degree, so divide first. The remainder over (x − {a})(x + {a}) then splits into two fractions", [("Partial fractions at once, with no division first", "The degree of the numerator has to be lower than that of the denominator."), (SU(f"x² − {a * a}"), "Then du = 2x dx, and there is no factor x."), (SQ + ", then an arctangent", "The denominator already is a difference of squares, and it factors.")]),
+            (f"(2x + {a + b})/({q})", SU(q), f"The numerator is exactly the derivative of the denominator, so the integral is a logarithm", [(PA, "There is nothing here to integrate as one factor and differentiate as the other."), (LD + ", then a substitution", "The numerator already has the lower degree."), (SQ + ", then an arctangent", "That helps when the numerator is a constant and the denominator does not factor.")]),
+            (f"x²·ln x", "Integration by parts, with u = ln x", "Differentiating ln x gives 1/x, which cancels a power of x. What is left is a power of x", [("Integration by parts, with u = x²", "Then dv = ln x dx, and finding v already needs integration by parts."), (SU("ln x"), "Then du = dx/x, and there is no such factor."), ("The power rule for each factor, then a product", "The integral of a product is not the product of the integrals.")]),
+            (f"arctan x", "Integration by parts, with dv = dx", "Differentiating arctan x gives 1/(1 + x²), and then x/(1 + x²) is a substitution", [(SU("arctan x"), "Then du = dx/(1 + x²), and there is no such factor."), ("The formula 1/(1 + x²) + C", "That is the derivative of arctan x, not its integral."), (SU("1 + x²") + ", then a logarithm", "Then du = 2x dx, and neither du nor 1 + x² is part of arctan x as it stands.")])])
+        return say(rng, f"Which method leads most directly to the indefinite integral of {f} dx?", right, wrong, f"{why}.")
     kind = rng.choice(["twice", "form", "uv"])
     if kind == "twice":
         n = rng.choice([2, 3])
@@ -1507,9 +1515,11 @@ def parametric_second_more(rng, d):
         a, b = rng.randint(2, 6), rng.randint(2, 9)
         s, X = rng.choice([("3t²", "6t"), ("e^t", "e^t"), ("t⁴", "4t³"), ("sin t", "cos t"), ("ln t", "1/t")])
         dx = rng.choice([f"{a}t", f"{2 * a}t + {b}", f"{a}", f"{a}/t"])
-        right = f"d²y/dx² = ({X})/({dx})"
+        top = lambda e: e if e in ("6t", "e^t", "4t³", "3t²", "t⁴") else f"({e})"
+        low = lambda e: e if e.isdigit() else f"({e})"
+        right = f"d²y/dx² = {top(X)}/{low(dx)}"
         return say(rng, f"For a curve given by x(t) and y(t), dx/dt = {dx} and dy/dx = {s} as a function of t. What is d²y/dx² in terms of t?", right,
-                   [(f"d²y/dx² = {X}", "That is the derivative of dy/dx with respect to t. Divide it by dx/dt."), (f"d²y/dx² = ({X})·({dx})", "Divide by dx/dt, do not multiply."), (f"d²y/dx² = ({s})/({dx})", "First differentiate dy/dx with respect to t."), (f"d²y/dx² = ({dx})/({X})", "The fraction is upside down.")],
+                   [(f"d²y/dx² = {X}", "That is the derivative of dy/dx with respect to t. Divide it by dx/dt."), (f"d²y/dx² = {top(X)}·{low(dx)}", "Divide by dx/dt, do not multiply."), (f"d²y/dx² = {top(s)}/{low(dx)}", "First differentiate dy/dx with respect to t."), (f"d²y/dx² = {dx if dx.isdigit() or dx[-1] == 't' and '/' not in dx else f'({dx})'}/({X})", "The fraction is upside down.")],
                    f"d²y/dx² is the derivative of dy/dx with respect to t, divided by dx/dt. The derivative of {s} is {X}, and dx/dt = {dx}.")
     if d == "medium":
         p, q = rng.randint(1, 4), rng.randint(1, 4)
@@ -1553,8 +1563,9 @@ def parametric_second_more(rng, d):
         want = rng.choice(["up", "down"])
         pos = (want == "up") == (s > 0)
         opt = lambda p: "t > 0" if p else "t < 0"
+        root = {1: "1", 4: "2"}.get(b, f"√{b}")
         return say(rng, f"A curve is given by x = t² and y = {yy}. For which values of t is the curve concave {want}?", opt(pos),
-                   [(opt(not pos), f"d²y/dx² is {'positive' if s > 0 else 'negative'} for t > 0: check the sign of dx/dt = 2t, which is used twice."), (f"t > {b}" if b > 1 else "t > √3", f"Points where dy/dt = 0 or y = 0 are not where the concavity changes."), ("All t except 0", "The sign changes at t = 0: dx/dt = 2t is in the denominator an odd number of times.")],
+                   [(opt(not pos), f"d²y/dx² is {'positive' if s > 0 else 'negative'} for t > 0: check the sign of dx/dt = 2t, which is used twice."), (f"t > {root}", f"At t = {root} dy/dt is 0 and the tangent is horizontal. The concavity does not change there."), ("All t except 0", "The sign changes at t = 0: dx/dt = 2t is in the denominator an odd number of times.")],
                    f"dy/dx = {'' if s > 0 else '−'}(3t² − {3 * b})/(2t). Its derivative with respect to t is {'' if s > 0 else '−'}3(t² + {b})/(2t²), and dividing by dx/dt = 2t gives {'' if s > 0 else '−'}3(t² + {b})/(4t³). It has the {'same sign as' if s > 0 else 'opposite sign to'} t.", est=140)
     if kind == "shift":
         b = rng.randint(1, 5)
@@ -1566,9 +1577,11 @@ def parametric_second_more(rng, d):
     A, B = rng.sample(range(2, 7), 2)
     quad = rng.choice([(1, "0 < t < π/2"), (2, "π/2 < t < π"), (3, "π < t < 3π/2")])
     up = quad[0] == 3
+    cot = f"−{'' if F(B, A) == 1 else m(F(B, A)) + ' ' if F(B, A).denominator == 1 else f'({F(B, A)}) '}cot t"
+    second = F(B, A * A)
     return say(rng, f"A curve is given by x = {A} cos t and y = {B} sin t. For {quad[1]}, which describes the curve at each point?", f"{'Rising' if quad[0] == 2 else 'Falling'} from left to right and concave {'up' if up else 'down'}",
-               [(f"{'Falling' if quad[0] == 2 else 'Rising'} from left to right and concave {'up' if up else 'down'}", f"dy/dx = −({B}/{A}) cot t: check the sign of cot t."), (f"{'Rising' if quad[0] == 2 else 'Falling'} from left to right and concave {'down' if up else 'up'}", f"d²y/dx² has the opposite sign to sin t: dx/dt = −{A} sin t is divided out twice."), (f"{'Falling' if quad[0] == 2 else 'Rising'} from left to right and concave {'down' if up else 'up'}", "Check the signs of dx/dt and dy/dt.")],
-               f"dy/dx = {B} cos t/(−{A} sin t) = −({B}/{A}) cot t. Differentiating with respect to t and dividing by −{A} sin t gives d²y/dx² = −{B}/({A * A} sin³t). For {quad[1]}, cot t is {'negative' if quad[0] == 2 else 'positive'} and sin t is {'negative' if up else 'positive'}.", est=140)
+               [(f"{'Falling' if quad[0] == 2 else 'Rising'} from left to right and concave {'up' if up else 'down'}", f"dy/dx = {cot}: check the sign of cot t."), (f"{'Rising' if quad[0] == 2 else 'Falling'} from left to right and concave {'down' if up else 'up'}", f"d²y/dx² has the opposite sign to sin t: dx/dt = −{A} sin t is divided out twice."), (f"{'Falling' if quad[0] == 2 else 'Rising'} from left to right and concave {'down' if up else 'up'}", "Check the signs of dx/dt and dy/dt.")],
+               f"dy/dx = {B} cos t/(−{A} sin t) = {cot}. Differentiating with respect to t and dividing by −{A} sin t gives d²y/dx² = −{second.numerator}/{'sin³t' if second.denominator == 1 else f'({second.denominator} sin³t)'}. For {quad[1]}, cot t is {'negative' if quad[0] == 2 else 'positive'} and sin t is {'negative' if up else 'positive'}.", est=140)
 
 
 _ANG = {"0": (0, 0, 1), "π/6": (30, F(1, 2), None), "π/2": (90, 1, 0), "π": (180, 0, -1), "3π/2": (270, -1, 0)}
@@ -1869,7 +1882,7 @@ def alternating_test(rng, d):
         p = rng.choice([F(1, 2), F(1, 3), F(2, 3), F(3, 4), 1])
         nm = "n" if p == 1 else "√n" if p == F(1, 2) else f"n^({p})"
         return say(rng, f"What does the alternating series test show about ∑ (−1)ⁿ/{nm}, summed from n = 1 to ∞?", "It converges. The test does not say whether it converges absolutely.",
-                   [("It converges absolutely, because 1/" + nm + " decreases to 0.", f"The absolute values form the series ∑ 1/{nm}, which diverges (p = {p})."), (f"It diverges, because ∑ 1/{nm} diverges.", "The signs matter: a series can converge although its absolute values do not."), ("Nothing: the test can only show divergence.", "That describes the nth term test. This test shows convergence.")],
+                   [("It converges absolutely, because 1/" + nm + " decreases to 0.", f"The absolute values form the series ∑ 1/{nm}, which diverges (p = {p})."), (f"It diverges, because ∑ 1/{nm} diverges.", "The signs matter: a series can converge although its absolute values do not."), ("Nothing, because the alternating series test can show only that a series diverges.", "That describes the nth term test. This test shows convergence.")],
                    f"1/{nm} decreases to 0 and the signs alternate, so the series converges. The series of absolute values is a p-series with p = {p}, which diverges, so the convergence is conditional.", est=100)
     kind = rng.choice(["fail", "eventually", "terms"])
     if kind == "fail":
@@ -1929,7 +1942,7 @@ def ratio_test(rng, d):
         s = f"∑ 1/n{sup(p) if p > 1 else ''}" if rng.random() < 0.5 else f"∑ {a}/(n{sup(p) if p > 1 else ''} + {b})"
         return say(rng, f"What does the ratio test show about the series {s}, summed from n = 1 to ∞?", "Nothing: the limit of the ratio is 1, so another test is needed.",
                    [("It converges: the ratio of successive terms is less than 1 for every n.", "It is the limit of the ratio that counts, and that limit is 1."), ("It diverges: the ratio of successive terms does not approach 0.", "The ratio does not have to approach 0. Its limit has to be less than 1."), ("It converges: the limit of the ratio is 0.", "Each term is nearly as large as the one before, so the ratio approaches 1.")],
-                   f"The ratio of successive terms approaches 1 for every series whose terms are quotients of powers of n. {'This one is' if s.startswith('∑ 1/') else 'This one behaves like'} a p-series with p = {p}, which {'diverges' if p == 1 else 'converges'}.", est=90)
+                   f"The ratio of successive terms approaches 1 whenever the terms are built from powers of n alone. {'This one is' if s.startswith('∑ 1/') else 'This one behaves like'} a p-series with p = {p}, which {'diverges' if p == 1 else 'converges'}.", est=90)
     if kind == "given":
         L = rng.choice([F(1, 3), F(2, 3), F(3, 4), F(4, 3), F(3, 2), F(5, 4)])
         conv = L < 1
@@ -2034,7 +2047,7 @@ def taylor_build(rng, d):
     a2 = rng.randint(1, 4)
     # P2 for g(x) = f(kx) or product: f = a + bx + cx² → g(x)= e^x f(x)
     a, b, c = nz(rng, -4, 5), nz(rng, -4, 5), nz(rng, -4, 5)
-    P = lambda *v: J(n_(v[0]), term(v[1], "x") if v[1] else "", term(v[2], "x²") if v[2] and F(v[2]).denominator == 1 else (f"({v[2]})x²" if v[2] else ""))
+    P = lambda *v: J(n_(v[0]), term(v[1], "x") if v[1] else "", term(v[2], "x²") if v[2] and F(v[2]).denominator == 1 else (f"{'−' if v[2] < 0 else ''}({abs(v[2])})x²" if v[2] else ""))
     if rng.random() < 0.5:
         right = P(a, b * k, c * k * k)
         return say(rng, f"The second-degree Taylor polynomial for f about x = 0 is {P(a, b, c)}. What is the second-degree Taylor polynomial for g(x) = f({k}x) about x = 0?", right,
