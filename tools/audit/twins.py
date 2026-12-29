@@ -26,7 +26,7 @@ from typing import List, Optional
 ASKS_FOR_FORM = re.compile(
     r"completely factored|prime factorization|scientific notation|equivalent form|displays|\bin the form\b|which form|"
     r"simplest|simplified|lowest terms|dimensions?\b|respectively|left to right|top to bottom|in (that|this) order|first .* second|"
-    r"average speed and average velocity|convention|\bbracketed\b|punctuat", re.I | re.S)
+    r"average speed and average velocity|convention|which list\b|\bbracketed\b|punctuat", re.I | re.S)
 
 _SUPER = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ˣⁿᵗ", "0123456789-+xnt")
 _FUNCTIONS = {"sin": math.sin, "cos": math.cos, "tan": math.tan, "ln": math.log, "log": math.log10, "sqrt": math.sqrt, "abs": abs,

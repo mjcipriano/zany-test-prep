@@ -107,7 +107,7 @@ def num(rng, prompt, val, wrong, *, sub, why, est=80, tags=(), stim=None, fmt=nu
     years in its questions passes ``years=()`` to get commas in 1,000 and more (_numeric_mc)."""
     return _numeric_mc(rng, prompt, val, wrong, subskill=sub, explanation=why, est=est,
                        tags=list(tags), stimulus=stim, fmt=fmt, qtype=qtype,
-                       verify=f"val={fmt(val)}", years=years)
+                       verify=f"val={fmt(val)}", years=years, spread=False)
 
 
 def text(rng, prompt, right, wrong, *, sub, why, est=80, tags=(), stim=None,
@@ -116,7 +116,7 @@ def text(rng, prompt, right, wrong, *, sub, why, est=80, tags=(), stim=None,
     wrong options; bring 4 so five-choice exams are covered)."""
     return _numeric_mc(rng, prompt, right, wrong, subskill=sub, explanation=why, est=est,
                        tags=list(tags), stimulus=stim, fmt=str, qtype=qtype, verify=str(right),
-                       pad=_perturb(str(right)), years=years)
+                       pad=_perturb(str(right)), years=years, spread=False)
 
 
 def _perturb(right):
