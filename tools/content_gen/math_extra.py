@@ -641,7 +641,7 @@ def ex_model(rng, d):
     else:
         n0 = rng.choice([100, 200, 400, 500, 1000, 2000, 3000])
         r = rng.choice([2, 3, 4])
-        k = rng.choice([2, 3, 4, 5, 6, 8, 10, 12, 24])
+        k = rng.choice([k for k in (2, 3, 4, 5, 6, 8, 10, 12, 24) if k != r ** r])       # 4^(t/2) is 2^t
         verb = {2: "doubles", 3: "triples", 4: "quadruples"}[r]
         unit = rng.choice({"bacteria in a culture": ("hour",), "cells in a sample": ("hour", "day"), "views of a video": ("hour", "day"), "fruit flies in a jar": ("week",),
                            "users of an app": ("week", "month"), "subscribers to a newsletter": ("week", "month")}[thing])

@@ -146,7 +146,8 @@ def answer(prompt, value, why, wrong=(), *, sub, tags=(), est=85, stim=None, als
     accepted = [t for v in right for t in forms(v) if fits(t)]
     if written:
         accepted = [written, *(t for t in accepted if t != written)]
-    years = {str(r[0]) for r in (((stim or {}).get("table") or {}).get("rows") or []) if re.fullmatch(r"(19|20)\d\d", str(r[0]))}
+    labels = [r[0] for r in ((stim or {}).get("table") or {}).get("rows") or []] + (((stim or {}).get("figure") or {}).get("bars") or {}).get("categories", [])
+    years = {str(v) for v in labels if re.fullmatch(r"(19|20)\d\d", str(v))}                    # 2023, not 2,023
     prompt, why = util.grouped(prompt, years), util.grouped(why, years)
     if F(value).denominator > 1 and not any(re.search(rf"(?<![\d./]){re.escape(t)}(?![\d/]|\.\d)", why.replace("−", "-")) for t in accepted):
         why = f"{why} In the answer field, type {accepted[0]}."                                # the explanation ends in another form

@@ -135,7 +135,7 @@ def generalize(q, d):
         assert "uses the first" in p or re.search(r"surveys \d+ \w+ (at|in|on|who) ", p), p
         return lambda text: "may differ" in text
     if d == "hard":
-        listed = re.search(r"list of all the (.+?), a researcher", p).group(1)
+        listed = re.search(r"list of all the (.+?), the researcher", p).group(1)
         return lambda text: text == f"All the {listed}"
     asked = re.search(r"random sample of (.+?) and finds", p).group(1).split()[0]
     return lambda text: text.startswith("All the ") and "'s " in text and asked in text and "Only" not in text

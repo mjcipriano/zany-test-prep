@@ -1,8 +1,9 @@
-"""No shipped question has a wrong option that says the same as the right one in other words.
+"""No shipped question has two options that say the same in other words, the right one or two wrong ones.
 
 The options are read from the bundles of every exam (tools/audit/twins.py). A question with two right
 options marks a student wrong who is right, and the comparison of texts and single numbers in the
-audit did not see "6 and 0" beside "0 and 6".
+audit did not see "6 and 0" beside "0 and 6". Two equal wrong options rule each other out: 200 questions of
+the ACT and the SAT suite had such a pair, most of them one system of equations written in two orders.
 
 Run from the repo root:  python3 -m unittest tools.tests.test_second_right_option
 """
@@ -49,6 +50,19 @@ class TwinTests(unittest.TestCase):
         found = [f"{exam}: {q['question_id']}: {q['prompt'][-120:]!r} also {twin!r}" for exam in exam_files.names()
                  for q in exam_files.load(exam)["questions"] if (twin := twins.second_right(q)) is not None]
         self.assertEqual(found, [], f"{len(found)} questions with two right options")
+
+    def test_two_wrong_options_may_not_be_equal_either(self):
+        q = {"prompt": "Which system represents this situation?", "correct_choice": "A",
+             "choices": [{"id": "A", "text": "p + h = 45; 5p + 18h = 394"}, {"id": "B", "text": "p + h = 394; 5p + 18h = 45"},
+                         {"id": "C", "text": "5p + 18h = 45; p + h = 394"}, {"id": "D", "text": "p + h = 45; 18p + 5h = 394"}]}
+        self.assertIsNone(twins.second_right(q))
+        self.assertEqual(twins.equal_pair(q), ("p + h = 394; 5p + 18h = 45", "5p + 18h = 45; p + h = 394"))
+        self.assertIsNone(twins.equal_pair({**q, "choices": q["choices"][:2] + q["choices"][3:]}))
+
+    def test_no_shipped_question_has_two_equal_options(self):
+        found = [f"{exam}: {q['question_id']}: {q['prompt'][-120:]!r}: {pair}" for exam in exam_files.names()
+                 for q in exam_files.load(exam)["questions"] if (pair := twins.equal_pair(q)) is not None]
+        self.assertEqual(found, [], f"{len(found)} questions with two equal options")
 
 
 if __name__ == "__main__":
