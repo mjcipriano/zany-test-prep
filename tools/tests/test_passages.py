@@ -25,7 +25,8 @@ PLACEHOLDER = re.compile(r"\bTODO\b|\bTBD\b|\bFIXME\b|lorem ipsum|\bxxx+\b|\bpla
 
 # Bounds for the new pool. (The older pools were written to a shorter target.)
 PASSAGE_WORDS = (110, 190)
-PAIRED_TEXT_WORDS = (90, 140)
+# The official range for the text of one question; for a pair, both texts together.
+PAIR_WORDS = (25, 150)
 MIN_NEW_PASSAGES = 36
 MIN_NEW_PAIRS = 12
 # The correct option may be strictly the longest in at most this share of
@@ -164,12 +165,20 @@ class PoolCompositionTests(unittest.TestCase):
         counts = [_words(p["text"]) for p in PASSAGES3]
         self.assertGreaterEqual(max(counts) - min(counts), 40)
 
-    def test_new_paired_text_word_counts(self):
-        lo, hi = PAIRED_TEXT_WORDS
-        for pair in PAIRED3:
-            for key in ("text_a", "text_b"):
-                n = _words(pair[key])
-                self.assertTrue(lo <= n <= hi, f"{pair['id']}/{key}: {n} words, want {lo}-{hi}")
+    def test_pairs_are_of_the_length_the_test_uses(self):
+        """25 to 150 words for both texts of a pair together, in every pool.
+
+        This corrects an earlier rule of 90 to 140 words for each text, which asked for pairs longer
+        than any on the real test. Assessment Framework for the Digital SAT Suite, 3.1.8: "When a single
+        test question uses a pair of short passages as the stimulus, the total word count for both
+        passages must fall within the specified range", 25 to 150 words, a word being six characters of
+        any kind. Counted here that way and in ordinary words; each text has at least 25."""
+        lo, hi = PAIR_WORDS
+        for pair in PAIRED:
+            a, b = pair["text_a"], pair["text_b"]
+            for n in (_words(a) + _words(b), (len(a) + len(b)) / 6):
+                self.assertTrue(lo <= n <= hi, f"{pair['id']}: {n:.0f} words, want {lo}-{hi}")
+            self.assertGreaterEqual(min(_words(a), _words(b)), lo, pair["id"])
 
     def test_new_pool_varies_correct_index_and_prompt_wording(self):
         cis = collections.Counter(q[2] for _w, _s, q in _new_questions())
