@@ -26,7 +26,10 @@ def _fig(f):
 
 def _plane(lines=(), points=(), regions=(), size=10, caption="", step=2, **kw):
     """Lines and points in the xy-plane, from −size to size on both axes."""
-    return _fig(fg.graph(caption, "x", "y", (-size, size, step), (-size, size, step), lines=lines, points=points, regions=regions, **kw))
+    fig = fg.graph(caption, "x", "y", (-size, size, step), (-size, size, step), lines=lines, points=points, regions=regions, **kw)
+    if regions and len(lines) == 1:                                       # the boundary: a line without a name has no style in the description
+        fig["alt"] = fig["alt"].replace("The line runs", f"The {'dashed' if lines[0].get('dashed') else 'solid'} line runs", 1)
+    return _fig(fig)
 
 
 def _straight(label, m, b, size=10, **style):
@@ -280,7 +283,7 @@ def le_meaning(rng, d):
 # two things that use up a total: setup, one of each, many of each, what one of each uses, unit
 _USES = [("{name} exercises by running and by cycling and burned exactly {C} calories in one week", "one hour of running", "one hour of cycling", "hours of running", "hours of cycling", "burns {n} calories", "calories"),
          ("A printer used exactly {C} grams of ink for posters and flyers", "one poster", "one flyer", "posters", "flyers", "takes {n} grams of ink", "grams"),
-         ("A school spent exactly {C} dollars on tablets and keyboards", "one tablet", "one keyboard", "tablets", "keyboards", "costs {n} dollars", "dollars"),
+         ("A school spent exactly {C} dollars on soccer balls and jerseys", "one ball", "one jersey", "balls", "jerseys", "costs {n} dollars", "dollars"),
          ("A farmer planted corn and beans on exactly {C} square meters", "one row of corn", "one row of beans", "rows of corn", "rows of beans", "takes {n} square meters", "square meters")]
 
 
@@ -696,9 +699,9 @@ def q_which_form(rng, d):
         h, k = (r + s) // 2, a * ((r + s) // 2 - r) * ((r + s) // 2 - s)
         fac, ver = f"P(x) = {_m(a)}(x − {r})(x − {s})", f"P(x) = {_m(a)}(x − {h})² + {k:,}"
         std, mix = f"P(x) = {_m(a)}x² + {-a * (r + s):,}x − {-a * r * s:,}", f"P(x) = {_m(a)}x(x − {r + s}) − {-a * r * s:,}"
-        prompt = f"The function P gives the profit, in dollars, of a small business when it charges x dollars for a {price}. Each choice is an equivalent form of P. Which form displays, as constants or coefficients,"
+        prompt = f"The function P gives the profit, in dollars, of a small business when it charges x dollars for a {price}. Each choice is an equivalent form of P. Which form displays, as"
         kind = rng.choice(["zeros", "vertex", "start"])
-        ask = {"zeros": "the prices at which the profit is 0?", "vertex": "the greatest profit and the price that brings it?", "start": "the profit when the price is 0?"}[kind]
+        ask = {"zeros": "constants or coefficients, the prices at which the profit is 0?", "vertex": "constants or coefficients, the greatest profit and the price that brings it?", "start": "a constant or coefficient, the profit when the price is 0?"}[kind]
         right = {"zeros": fac, "vertex": ver, "start": std}[kind]
         shows = {fac: f"This form shows the prices {r} and {s}, where the profit is 0.", ver: f"This form shows the greatest profit, {k:,} dollars, at a price of {h} dollars.", std: f"This form shows the profit at a price of 0, −{-a * r * s:,} dollars.", mix: f"This form shows two prices with the same profit, 0 and {r + s}."}
         if kind == "start":                                   # the fourth form shows that value as well
@@ -712,7 +715,7 @@ def q_which_form(rng, d):
     if kind == "start":
         shows[f"f(x) = {_t(a, f'(x {_pm(-h)})(x {_pm(-h)})')} {_pm(k)}"] = f"This is the vertex form written out; it shows the {word} value, {_m(k)}."
         del shows[mix]
-    return _mc(rng, f"The four choices are equivalent forms of the function f. Which one displays {ask} as constants or coefficients?", right, [(t, w) for t, w in shows.items() if t != right], "factoring",
+    return _mc(rng, f"The four choices are equivalent forms of the function f. Which one displays {ask} as {'constants or coefficients' if kind == 'zeros' else 'a constant or coefficient'}?", right, [(t, w) for t, w in shows.items() if t != right], "factoring",
                {"zeros": f"A product is 0 when one of its factors is 0, so the factors show the x-intercepts {_m(r)} and {_m(s)}.", "vertex": f"The square is never negative, so the number added to it, {_m(k)}, is the {word} value.", "start": f"At x = 0 the first two terms are 0, so the constant {_m(c)} is the y-intercept."}[kind],
                ["quadratics", "forms"], est=80)
 
@@ -865,6 +868,8 @@ def sg_dot_plot(rng, d):
                    f"The dots run from {min(v)} to {max(v)}, so the range is {max(v)} − {min(v)} = {max(v) - min(v)}.", ["statistics", "dot-plot", "range"], fig, 65)
     sums = " + ".join(f"{x}·{v.count(x)}" for x in sorted(set(v)) if x)
     if d == "medium":
+        if abs(F(sum(set(v)), len(set(v))) - mean) < F(3, 20):                      # 4.29 beside 4.3
+            return sg_dot_plot(rng, d)
         return _mc(rng, f"{lead} What is the mean of the data?", mean,
                    [(F(sum(set(v)), len(set(v))), "This averages the values on the axis once each. Every dot counts."), (med if med == int(med) else F(med), "That is the median."), (F(sum(v), len(set(v))), f"Divide by the number of dots, {n}, not by the number of different values."), (tall, "That is the value with the most dots.")], "mean_median_mode",
                    f"Each dot is one value. They add up to {sums} = {sum(v)}, and {sum(v)} ÷ {n} = {_dec(mean)}.", ["statistics", "dot-plot", "mean"], fig, 95, fmt=_short)
@@ -965,22 +970,21 @@ def _box_question(rng, what, unit, A, fig):
 def sg_journey(rng, d):
     """A distance–time graph made of straight pieces: a stop, the fastest part, a mean speed."""
     name = rng.choice(NAMES)
-    how, unit, big = rng.choice([("cycles to a friend's house", "kilometers", 5), ("walks to the library", "blocks", 5), ("drives to the coast", "miles", 10)])
+    # the way, the unit, what one step up the graph stands for, and the slowest and fastest speed in units per hour
+    how, unit, big, slow, quick = rng.choice([("cycles to a friend's house", "kilometers", 1, 6, 30), ("takes a bus to the library", "miles", 1, 6, 40), ("drives to the coast", "miles", 5, 15, 70)])
     ts = [0]
     for _ in range(4):
         ts.append(ts[-1] + rng.choice([10, 20, 30]))
-    ups = [rng.randint(1, 4) for _ in range(4)]
+    ups = [rng.randint(1, 5) for _ in range(4)]
     stop = rng.randint(1, 2)
     ups[stop] = 0
     ys = [0]
     for u in ups:
-        ys.append(ys[-1] + u * big // 5)
+        ys.append(ys[-1] + u * big)
     speeds = [F(ys[i + 1] - ys[i], ts[i + 1] - ts[i]) for i in range(4)]
-    if len(set(speeds)) < 4 or ts[-1] > 100:
+    if len(set(speeds)) < 4 or ts[-1] > 100 or not all(slow <= 60 * v <= quick for i, v in enumerate(speeds) if i != stop):
         return sg_journey(rng, d)
-    top = ys[-1]
-    step = big // 5
-    grid = step if top // step <= 8 else 2 * step
+    top, grid = ys[-1], big                                  # every corner of the graph lies on a line of the grid
     fig = _fig(fg.line_graph("", "Time (minutes)", f"Distance ({unit})", (0, ts[-1] + 10, 10), (0, grid * (top // grid + 1), grid), [("", list(zip(ts, ys)))],
                                alt=f"Straight lines join the points {', '.join(f'({t}, {y})' for t, y in zip(ts, ys))}. Horizontal axis: Time (minutes), 0 to {ts[-1] + 10}. Vertical axis: Distance ({unit}), 0 to {grid * (top // grid + 1)}."))
     lead = f"{name} {how}. The graph shows the distance from home, in {unit}, x minutes after the start."
@@ -1140,13 +1144,18 @@ def rp_growth_factor(rng, d):
 
 def pr_scaled(rng, d):
     """In a proportional relationship, both quantities change by the same factor."""
-    y, x = rng.choice([("the cost", "the number of tickets"), ("the distance on a map", "the real distance"), ("the amount of paint", "the area to be painted"), ("the pay of a worker", "the number of hours worked")])
     if d == "easy":
         k = rng.choice([2, 3, 4, 5, F(1, 2), F(3, 2)])
         a = rng.choice([6, 12, 18, 24, 30, 42])
-        words = {2: "doubled", 3: "tripled", F(1, 2): "halved"}.get(k, f"multiplied by {_dec(F(k))}")
-        return _mc(rng, f"In a proportional relationship, {y} is {a} units for a certain value of {x}. What is it when {x} is {words}?", a * k,
-                   [(F(a) / k, "This changes it the other way. Both quantities change by the same factor."), (a, f"{y[0].upper() + y[1:]} changes with {x}."), (a + k, "Multiply by the factor; don't add it."), (a * k * k, "The factor counts once, not twice.")], "direct_proportion",
+        many = {2: "twice", 3: "three times", 4: "four times", 5: "five times", F(1, 2): "half", F(3, 2): "1.5 times"}[k]
+        given, ask, what = rng.choice([
+            (f"The cost of posters is proportional to their number. A certain number of posters costs ${a}.", f"What is the cost, in dollars, of {many} as many posters?", "cost"),
+            (f"The distance between two towns on a map is proportional to the real distance. Two towns are {a} centimeters apart on the map.", f"How many centimeters apart on this map are two towns whose real distance is {many} as great?", "distance"),
+            (f"The amount of paint needed is proportional to the area to be painted. A certain area takes {a} liters.", f"How many liters does {many} that area take?", "amount"),
+            (f"{rng.choice(NAMES)} is paid in proportion to the number of hours worked. A certain number of hours pays ${10 * a}.", f"How many dollars does {many} that number of hours pay?", "pay")])
+        a = 10 * a if what == "pay" else a
+        return _mc(rng, f"{given} {ask}", a * k,
+                   [(F(a) / k, "This changes it the other way. Both quantities change by the same factor."), (a, f"That is the {what} before the change."), (a + k, "Multiply by the factor; don't add it."), (a * k * k, "The factor counts once, not twice.")], "direct_proportion",
                    f"In a proportional relationship both quantities are multiplied by the same factor: {a} × {_dec(F(k))} = {_dec(F(a * k))}.", ["proportion", "scale"], est=60, fmt=_short)
     if d == "medium":
         p, up = rng.choice([10, 15, 20, 25, 30, 40, 60]), rng.random() < 0.5

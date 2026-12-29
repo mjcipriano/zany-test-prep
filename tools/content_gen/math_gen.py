@@ -25,6 +25,7 @@ import math
 import random
 import re
 import statistics as _stats
+import zlib
 from fractions import Fraction
 
 from . import util
@@ -134,6 +135,24 @@ def _size(text):
     return Fraction(re.sub(r"[^0-9./-]", "", str(text).replace("−", "-")))
 
 
+def _spread(prompt, correct, ds, need):
+    """``need`` of a family's wrong numbers. Taken in the order written they lie in the same places around the
+    right one in every draw, so that the second smallest option was right each time in 40 types; where a family
+    wrote more than enough, the place of the right one is drawn first, and each side is filled in the order written.
+    The place comes from the prompt, not from the family's stream: the numbers of the question stay as they are."""
+    if len(ds) <= need:
+        return ds
+    at = _size(correct)
+    below = [d for d in ds if _size(d[0]) < at]
+    above = [d for d in ds if _size(d[0]) > at]
+    places = [k for k in range(need + 1) if k <= len(below) and need - k <= len(above)]
+    if not places:
+        return ds[:need]
+    k = places[zlib.crc32(prompt.encode()) % len(places)]
+    chosen = below[:k] + above[:need - k]
+    return [d for d in ds if d in chosen]
+
+
 def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation,
                 est=70, tags=None, fmt=num_str, verify=None,
                 qtype="multiple_choice", correct_note="Correct.", stimulus=None,
@@ -176,7 +195,7 @@ def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation
     if len(ds) < min(3, need):
         raise RuntimeError(
             f"could not build enough distinct distractors for correct={correct!r}")
-    ds = ds[:need]
+    ds = _spread(prompt, fmt(correct), ds, need) if numeric and pad is None else ds[:need]
     if numeric and pad is None and len(ds) == need:
         ds = _extreme_distractors(rng, prompt, correct, distractor_specs, ds, need, fmt) or ds
     options, ci, rats = shuffle_with_correct(rng, (fmt(correct), correct_note), ds)
