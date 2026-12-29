@@ -123,8 +123,10 @@ Notes on single texts:
 | caracas-1989 | took office February 2, terms announced February 16, riots February 27; 277 dead by the official count | W: Caracazo | confirmed |
 | two-ways-to-say-no | about 40,000 marchers; Weibo opened August 14, 2009; Facebook blocked in China in 2009 | W: 1999 Seattle WTO protests; W: Weibo; W: Censorship of Facebook | confirmed |
 
-Not looked up, and so resting on the writer's knowledge: that letters to India once took months and a telegram less than a day; what the marchers in Seattle wore and which trade rulings they named; China as the main backer of the Khmer Rouge; and the general statements in the explanations that say why a
-wrong answer fails.
+Looked up afterwards (December 29, 2026): the inflation of the Yuan notes (W: Jiaochao); the Soviet proposal of 1958 and the American who led the smallpox campaign (W: Viktor Zhdanov; W: Donald Henderson); China as the source of at
+least 90 percent of the aid to the Khmer Rouge (W: Khmer Rouge); sea turtle costumes and the ruling on shrimp and turtles (W: 1999 Seattle WTO protests; W: Shrimp-Turtle Case); about three months to India by steamer around the Cape,
+and the cable of 1870 (W: Thomas Fletcher Waghorn; W: Submarine communications cable). Still from memory: that Samarkand sold cloth of its own (its paper is confirmed), and the general statements that say why a wrong answer
+fails.
 
 ## The 1,332 notes on wrong answers
 
@@ -170,8 +172,8 @@ Great Leap Forward, the Cambodian massacres, the withdrawal from Afghanistan in 
 
 The new screens (`SCREENS`) repeat claims of the new sets and rows of `fact-world.md`. Beyond those, looked up on December 28: lateen sails of the caravel (W: Caravel); Gujarati merchants (W: Indian Ocean trade);
 firearms and the rise of Asante (W: Asante Empire); a league without an army whose council and assembly needed a unanimous vote (W: League of Nations); an Inca economy largely without money (W: Inca Empire); reggae
-(W: Reggae). From the course description's own list of examples: heart disease, Alzheimer's disease, HIV/AIDS. From memory: that the methods of finding latitude came to Europe through the Islamic world, and that
-many Algerians moved to France.
+(W: Reggae). From the course description's own list of examples: heart disease, Alzheimer's disease, HIV/AIDS. Looked up on December 29: the
+astrolabe, developed further in the Islamic world and brought to Europe from there (W: Astrolabe); Algerians who moved to France, above all from the 1960s (W: Algerians in France).
 
 ## The fifteen passages called "a historian's interpretation"
 
@@ -192,7 +194,7 @@ They were written for the app earlier and nobody had looked their statements up.
 | migrants | Mauritius, Fiji, the Caribbean, the Uganda Railway; tin in Malaya; hard to get home; Chinatowns with shops and temples; the two laws | W: Indian indenture system; W: Coolie; W: Uganda Railway; W: Malaysian Chinese; W: Chinatown; W: White Australia policy; W: Chinese Exclusion Act | confirmed |
 | tools of empire | steamships, quinine, the Maxim gun; markets and raw materials, rivalry, the "civilizing mission" | W: Scramble for Africa; W: Maxim gun; W: New Imperialism | confirmed |
 | gunpowder empires | artillery that only a strong center could own (McNeill); revenue systems; officials who depended on the ruler | W: Gunpowder empires; W: Mughal Empire; W: Devshirme; W: Mansabdar; W: Safavid Iran | confirmed; the page adds that the old "gunpowder empire" theory is out of favor, which is what the passage says too |
-| states of 1200 to 1450 | examinations since the Sui and Tang, kept by Song and Ming; Mali's Muslim jurists; Islamic rules and trust in trade; Delhi's Persian-speaking officials | W: Imperial examination; W: Mansa Musa; W: Trans-Saharan trade; W: Delhi Sultanate | confirmed |
+| states of 1200 to 1450 | examinations since the Sui and Tang, kept by Song and Ming; Mali's Muslim jurists; Islamic rules and trust in trade; Delhi's nobles from Iran and Central Asia | W: Imperial examination; W: Mansa Musa; W: Trans-Saharan trade; W: Delhi Sultanate | confirmed |
 | Atlantic revolutions | leaders in North America who held slaves; nobles and Church in France; Haiti | W: George Washington and slavery; W: Thomas Jefferson and slavery; W: Abolition of feudalism in France; W: Haitian Revolution | confirmed |
 
 ## Facts in the free-response tasks that were still open
