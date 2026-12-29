@@ -134,7 +134,7 @@ class BuiltTests(unittest.TestCase):
                 self.assertTrue(any((name, level) in names for level in levels), (exam, name))
 
     def test_no_math_question_goes_outside_its_test(self):
-        young = ("standard deviation", "random sample", "margin of error", "radian", "no solution", "infinitely many", "discriminant",
+        young = ("random sample", "margin of error", "radian", "no solution", "infinitely many", "discriminant",
                  "similar", "parallel lines", "translated", "sin ", "cos ", "tan ", "|x", "f(g(", "undefined", "quartile")
         older = ("randomly assign", "radian", "diagonals does", "quartile", "x⁴", "√(x^", "^(1/", "remainder", "four times as large")
         for exam, words in (("psat89", young), ("psat", older)):
@@ -142,6 +142,9 @@ class BuiltTests(unittest.TestCase):
                 if q["domain"] == "math":
                     for word in words:
                         self.assertNotIn(word, q["prompt"], q["question_id"])
+                    # its list has the standard deviation only to compare data sets by eye (Table A37)
+                    if exam == "psat89" and "standard deviation" in json.dumps(q, ensure_ascii=False):
+                        self.assertIn("family:sg_two_spreads", q["tags"], q["question_id"])
                     if exam == "psat89":            # a root only where a quadratic leaves one: "x = 3 ± √k"
                         self.assertNotRegex(q["prompt"], r"(?<!± )√", q["question_id"])
                     self.assertNotRegex(q["prompt"], r"(sin|cos)\([^)]*\)° = (sin|cos)", q["question_id"])

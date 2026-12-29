@@ -9,6 +9,7 @@ Appendix B, Tables A35 to A38, and Tables 16 to 20
 | The testing points of each test | Tables A35 to A38, one column a test | `content/coverage/*-math.json`, `exam_plans.py`, `teaching_suite.py` |
 | Center and spread | "mean, median, and range" and standard deviation; no quartiles, no mode | both removed from the three tests |
 | Absolute value | "linear absolute value equations in one variable"; no inequalities | `ab_inequality` removed; three types now ask for the equation |
+| Standard deviation on the PSAT 8/9 | Table A37: "including distributions with different means and the same standard deviations" | `sg_two_spreads`: data sets compared by eye, nothing calculated |
 | Counting, diagonals of a polygon | on no list | `pb_counting` (easy, hard) and `ap_diagonals` removed |
 | Parallel and perpendicular lines | in the PSAT 8/9 column too (Table A35, equation of a line) | kept there |
 | Compound growth, linear against exponential, zeros of polynomials | not in the PSAT 8/9 column | removed from that test |
@@ -26,6 +27,4 @@ The ACT keeps everything that was removed.
 
 ## Not checked
 
-- PSAT 8/9: the framework has "different means and the same standard deviations"; the app asks nothing about
-  standard deviation there.
 - Settings and prices in word problems are invented; only their size was made plausible.

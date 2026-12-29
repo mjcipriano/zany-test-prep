@@ -432,6 +432,39 @@ def _(q, p):
     return abs(size(by["A"]) - size(by["B"]))
 
 
+def _sd2(v):
+    m = F(sum(v), len(v))
+    return m, sum((x - m) ** 2 for x in v) / len(v)
+
+
+@solves("sg_two_spreads")
+def _(q, p):
+    """Means and squares of the standard deviations, worked out in full; the student compares them by eye."""
+    if q["stimulus"].get("table"):
+        rows = [[int(c) for c in row] for row in table(q)]
+        a, b = ([r[0] for r in rows for _ in range(r[k])] for k in (1, 2))
+        assert len(a) == len(b) == ns(p)[0]
+    else:
+        a = [F(x) for x, n in _fig(q)["dots"]["values"] for _ in range(n)]
+        if "Which data set has" in p:
+            m, s = _sd2(a)
+            def fits(o):
+                m2, s2 = _sd2([F(v) for v in o.split(", ")])
+                mean = m2 == m if "same mean" in p else m2 > m if "greater mean" in p else m2 < m
+                return mean and (s2 == s if "same standard deviation" in p else s2 > s if "greater standard deviation" in p else s2 < s)
+            return fits
+        c = ns(p.split("data set B")[-1] if "Each value of data set B" in p else p.split("Data set B")[1])
+        b = [x + c[0] for x in a] if "Each value of data set B" in p else [a[0] + c[0] * (-1 if "least value is " + str(c[0]) + " less" in p else 1), *a[1:-1], a[-1] + c[1] * (1 if "greatest value is " + str(c[1]) + " greater" in p else -1)]
+    (ma, sa), (mb, sb) = _sd2(a), _sd2(b)
+    more = lambda x, y: "A" if x > y else "B" if y > x else None
+    def says(o):
+        first, second = re.fullmatch(r"The (mean of set [AB] is greater|means are equal), and (.+)\.", o).groups()
+        m = first[12] if "mean of" in first else None
+        s = None if "equal" in second or "so are" in second else re.search(r"of set ([AB])", second).group(1) if "of set" in second else m
+        return (m, s) == (more(ma, mb), more(sa, sb))
+    return says
+
+
 @solves("sg_journey")
 def _(q, p):
     ps = _fig(q)["lines"][0]["points"]
