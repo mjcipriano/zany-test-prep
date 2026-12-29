@@ -19,7 +19,8 @@ import '../helpers/pump_app.dart';
 
 // Phone previews (360 logical pixels wide, 2x, the whole page) of the questions written
 // topic by topic for the AP courses in v3.21: for each course one of every kind of source
-// (table, figure, text, picture, set, none), as build/previews/topic_<exam>_<kind>.png.
+// (table, figure, text, picture, set, none), as build/previews/topic_<exam>_<kind>.png, and one of
+// every new graph type of the SAT suite's math, as suite_<type>.png.
 //
 //   flutter test --tags screenshots test/screenshots/topics_preview_test.dart
 
@@ -34,10 +35,6 @@ void main() {
 
   for (final exam in exams) {
     testWidgets(exam, skip: !kRealFontsAvailable, (tester) async {
-      tester.view.physicalSize = const Size(360, 1500);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
-      final boundary = GlobalKey();
       final chosen = <String, Question>{};
       final all =
           jsonDecode(
@@ -49,51 +46,83 @@ void main() {
         final kind = (raw['stimulus'] as Map?)?['type'] as String? ?? 'none';
         chosen.putIfAbsent(kind, () => Question.fromJson(raw));
       }
-      for (final MapEntry(key: kind, value: question) in chosen.entries) {
-        await tester.runAsync(() async {
-          await tester.pumpWidget(
-            RepaintBoundary(
-              key: boundary,
-              child: ProviderScope(
-                overrides: testOverrides(MemoryStore()),
-                child: MaterialApp(
-                  debugShowCheckedModeBanner: false,
-                  theme: AppTheme.light(),
-                  home: Scaffold(
-                    body: SafeArea(
-                      child: QuestionView(
-                        question: question,
-                        answered: false,
-                        selectedChoiceId: null,
-                        textController: TextEditingController(),
-                        onSelectChoice: (_) {},
-                      ),
-                    ),
+      await _shoot(tester, 'topic_$exam', chosen);
+    });
+  }
+
+  // the graph types of the SAT suite's math: one question of each
+  testWidgets('sat math figures', skip: !kRealFontsAvailable, (tester) async {
+    final chosen = <String, Question>{};
+    final all =
+        jsonDecode(
+              File('assets/content/sat.bank.json').readAsStringSync(),
+            )['questions']
+            as List;
+    for (final raw in all.cast<Map<String, dynamic>>()) {
+      final family = (raw['tags'] as List)
+          .cast<String>()
+          .where(_suite.hasMatch)
+          .firstOrNull;
+      if (family == null || raw['stimulus'] == null) continue;
+      chosen.putIfAbsent(family.split(':').last, () => Question.fromJson(raw));
+    }
+    await _shoot(tester, 'suite', chosen);
+  });
+}
+
+final _suite = RegExp(r'^family:sg_');
+
+Future<void> _shoot(
+  WidgetTester tester,
+  String name,
+  Map<String, Question> chosen,
+) async {
+  tester.view.physicalSize = const Size(360, 1500);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+  final boundary = GlobalKey();
+  for (final MapEntry(key: kind, value: question) in chosen.entries) {
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: boundary,
+          child: ProviderScope(
+            overrides: testOverrides(MemoryStore()),
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.light(),
+              home: Scaffold(
+                body: SafeArea(
+                  child: QuestionView(
+                    question: question,
+                    answered: false,
+                    selectedChoiceId: null,
+                    textController: TextEditingController(),
+                    onSelectChoice: (_) {},
                   ),
                 ),
               ),
             ),
-          );
-          for (var i = 0; i < 4; i++) {
-            await Future<void>.delayed(const Duration(milliseconds: 40));
-            await tester.pump();
-          }
-        });
-        await tester.pumpAndSettle();
-        await tester.runAsync(() async {
-          final render =
-              boundary.currentContext!.findRenderObject()
-                  as RenderRepaintBoundary;
-          final image = await render.toImage(pixelRatio: 2.0);
-          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-          Directory('build/previews').createSync(recursive: true);
-          File(
-            'build/previews/topic_${exam}_$kind.png',
-          ).writeAsBytesSync(bytes!.buffer.asUint8List());
-          image.dispose();
-        });
-        expect(tester.takeException(), isNull, reason: '$exam $kind');
+          ),
+        ),
+      );
+      for (var i = 0; i < 4; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 40));
+        await tester.pump();
       }
     });
+    await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      final render =
+          boundary.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      final image = await render.toImage(pixelRatio: 2.0);
+      final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      Directory('build/previews').createSync(recursive: true);
+      File(
+        'build/previews/${name}_$kind.png',
+      ).writeAsBytesSync(bytes!.buffer.asUint8List());
+      image.dispose();
+    });
+    expect(tester.takeException(), isNull, reason: '$name $kind');
   }
 }
