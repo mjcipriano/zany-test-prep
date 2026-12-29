@@ -1396,7 +1396,7 @@ def sys_substitution(rng, d):
     """Intersection of two lines given in slope-intercept form."""
     m1 = rng.choice([v for v in range(-6, 7) if v != 0])
     m2 = rng.choice([v for v in range(-6, 7) if v not in (0, m1)])
-    x = rng.randint(-8, 10) if d != "easy" else rng.randint(1, 10)
+    x = rng.randint(-8, 10) if d != "easy" else rng.choice([-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7])     # above 0 only, the answer was the shortest option
     b1 = rng.randint(-15, 15)
     y = m1 * x + b1
     b2 = y - m2 * x
