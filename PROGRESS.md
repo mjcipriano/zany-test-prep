@@ -52,7 +52,7 @@ memory. Done by 27 writers and reviewers, one to a course or part, and 13 fresh 
   types and .82 in a few punctuation types, where chance is .25 (`tools/tests/test_rw_tells.py`).
 - **Five answer choices** in Human Geography, Macroeconomics and Microeconomics, as in their course descriptions.
 - **Notes on wrong answers** say what the wrong term means or which slip leads there; several thousand stock notes are gone.
-- **Hard math lessons of their own** in every skill of the SAT and the PSATs, and in 7 of 30 in ACT Math; 28 new SAT-suite math types,
+- **Hard math lessons of their own** in every skill of the SAT and the PSAT, in 17 of 19 of the PSAT 8/9 and in 7 of 30 of ACT Math; 28 new SAT-suite math types,
   most of them asking the student to read a graph.
 - **Paired texts** of the SAT suite keep to the official 150 words.
 - **Read blind** by sessions that had not written them: about 11,400 questions of what is new or rewritten. The readers disagreed with the key

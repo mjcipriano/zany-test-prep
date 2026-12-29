@@ -19,23 +19,20 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
   four written choices, never four graphs to choose among. They include the chain rule
   from two graphs, semi-log plots and tangent graphs. Physics 1 has motion,
   force, energy and momentum graphs, free-body and torque diagrams, fluid diagrams and
-  best-fit lines through lab data in 15 of its 17 topics, about one question in four
+  best-fit lines through lab data in 16 of its 17 topics, about one question in four
   there. Statistics has histograms, dot plots, box plots, normal curves, the graph of a
   probability distribution, dot plots of simulated results, scatterplots, lines of best
-  fit and residual plots in six of its sixteen topics, about one question in ten over the
-  course; two-way tables are shown as text tables, and its inference topics have no
-  graphs. Chemistry and Biology still describe in words what the exams show as a graph or
-  a diagram. Each history course has 54 sets of three questions on a source since v3.20.0
-  (documents, historians' passages, pictures, maps, charts, tables), and a practice test takes 54
-  of its 55 questions from them, as the exam does, so three tests use them up. The questions in
+  fit and residual plots in part of its seventeen topics, about one question in nine over the
+  course; two-way tables are shown as text tables. Chemistry and Biology still describe in words what the exams show as a graph or
+  a diagram. The history courses have 106 (U.S.), 107 (World) and 105 (European) sets of three questions on a source
+  (documents, historians' passages, pictures, maps, charts, tables; 54 each before v3.21.0), and a practice test takes 54
+  of its 55 questions from them, as the exam does, so they last for 5 tests or more. The questions in
   lessons are still mostly direct ones on causes, effects and chronology. U.S. Government,
   Psychology, Human Geography and most of Biology ask you to define concepts and
-  recognize them in situations. Since v3.17.0 each also has 147 to 213 questions on a
-  table, graph or diagram, and so has Chemistry; they stand alone, where the real exams
-  often ask several on one study, and all their data are invented. Text sources, photographs
-  and cartoons are still missing (Human Geography has maps in its first unit only,
-  described below). These four are also among the smallest courses, so questions on a topic repeat the same
-  concepts from different angles. In these courses a "which situation illustrates X"
+  recognize them in situations. Each has 264 to 501 questions on a table, graph or diagram, and Chemistry 526; most stand alone, where the real exams
+  often ask several on one study (Biology has 120 questions in such sets and Psychology 94 since v3.21.0), and all their
+  data are invented. Government has 96 questions on texts, Psychology 87 and Human Geography 48. Photographs and
+  cartoons are still missing. In these courses a "which situation illustrates X"
   question still takes its wrong options from situations written for other terms.
 - **Reasoning questions are a start.** Physics 1, both economics courses and Computer
   Science Principles have 93 to 204 each since v3.18.0. Most of each bank is still
@@ -44,19 +41,18 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
   PSAT 8/9 80, ACT Math 246, Calculus AB 71, BC 81, Precalculus 70, Statistics 74,
   Chemistry 64, Biology 58, Physics 1 60, Environmental Science 50. Practice tests set 4 to
   8 places aside for them. Since v3.20.0 the hard lessons of every AP course teach how to plan
-  such a problem (`hard_lessons_*.py`), and since v3.21.0 so do all hard math lessons of the SAT and the PSATs
+  such a problem (`hard_lessons_*.py`), and since v3.21.0 so do all hard math lessons of the SAT and the PSAT, 17 of 19 of the PSAT 8/9
   (`teaching_suite.py`) and 7 of the 30 in ACT Math. Reading, writing, English and science lessons, and the other 23 in
   ACT Math, are still the same at every tier. The rest of each hard tier is unchanged, and Psychology, Government, Human Geography, the
   histories, both English courses and economics have none.
-- **AP English Language is still one of the smaller courses.** Since v3.20.0 it has 21 reading
-  passages, 12 of them of the exam's length (603 to 827 words, ten in the public domain and two
-  written for the app), 15 student drafts and 636 questions; a practice test uses only texts of
-  the exam's length, and drafts repeat after three tests. 216 questions are a term warm-up that
+- **AP English Language is still one of the smaller courses.** It has 23 reading
+  passages, 14 of them of the exam's length, 18 student drafts and 684 questions; a practice test uses only texts of
+  the exam's length, and drafts repeat after four tests. 216 questions are a term warm-up that
   the exam does not ask. The published figures quoted in the drafts were confirmed only through
   search results (`docs/fact-checks/v320-lang.md`).
 - **AP English Literature has no published text after 1930.** Sixty-one texts, 29 poems and
   32 passages of fiction or drama, from Shakespeare, Bradstreet and Swift to Hughes, Eliot,
-  Woolf, Hurston, Toomer, Hemingway and Faulkner, give 732 reading questions; another 288
+  Woolf, Hurston, Toomer, Hemingway and Faulkner, give 816 reading questions; another 288
   are on terms. Fifty-six were first published in 1930 or earlier, the present limit of the
   public domain in the United States (the limit moves a year each January;
   `docs/aplit-1931.md` lists what to take next). The real exam draws more on later writing,
