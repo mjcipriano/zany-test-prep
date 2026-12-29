@@ -390,7 +390,7 @@ class PresentPerfectAgreementTests(unittest.TestCase):
     tense holds one time phrase that fits the tense of the answer and no other."""
 
     # what a time phrase says, and the only tense that a careful writer uses with it
-    CUES = {"perfect": r" since (2019|last spring|the renovation)\.$", "past": r"^(In 1995|Last summer|A decade ago), ", "present": r"^(These days|Nowadays), "}
+    CUES = {"perfect": r" since (2019|last spring|the new year)\.$", "past": r"^(In 1995|Last summer|A decade ago), ", "present": r"^(These days|Nowadays), "}
 
     @staticmethod
     def tense(option):
@@ -400,7 +400,8 @@ class PresentPerfectAgreementTests(unittest.TestCase):
     def test_a_time_phrase_fixes_the_tense_whenever_two_tenses_are_offered(self):
         from content_gen import rw_gen
         seen = collections.Counter()
-        simple_past = {v[2] for v in rw_gen._SVA_VERBS_T.values()} - {v[1] for v in rw_gen._SVA_VERBS_T.values()}
+        verbs = {verb for row in rw_gen._SVA_OF for verb, *_ in row[3]}
+        simple_past = {rw_gen._forms(v)[2] for v in verbs} - verbs
         self.assertGreater(len(simple_past), 20)
         for body in draws(rw_gen.sva_of_phrase, "hard", 300, seed=11):
             sentence = body["prompt"].split("\n")[0]

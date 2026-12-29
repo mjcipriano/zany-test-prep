@@ -177,7 +177,7 @@ def sentence_time(prompt):
     if re.search(r" since (?!2019 [a-z])", text):
         return "since"
     if re.search(r"\b(In 1995|Last summer|A decade ago|Thirty years ago|In my grandmother's day|In those days|At that time|During the tour|"
-                 r"the 1995 survey|visited last May)\b", text):
+                 r"\w+ in 1995|\w+ last May)\b", text):
         return "past"
     if re.search(r"\b(These days|Nowadays|Today|Even today|As things stand today)\b", text):
         return "now"
