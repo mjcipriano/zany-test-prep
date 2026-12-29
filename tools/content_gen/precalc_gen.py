@@ -632,30 +632,60 @@ def tf_radians(rng, d):
                 sub="radians", tags=["trig", "coterminal"], why=f"{pi(ang)} {'−' if k > 0 else '+'} {pi(2 * abs(k))} = {pi(base)}.")
 
 
+_SINES = {30: ("1/2", 1), 45: ("√2/2", 2), 60: ("√3/2", 3), 90: ("1", 4), 120: ("√3/2", 3), 135: ("√2/2", 2)}      # the sine, and 4 times its square
+
+
+def _surd(square):
+    """√square for a fraction, in simplest form: "7", "2√13", "5√3/3"."""
+    square = F(square)
+    top, bottom = square.numerator * square.denominator, square.denominator
+    k = max(v for v in range(1, math.isqrt(top) + 1) if top % (v * v) == 0)
+    rest, out = top // (k * k), F(k, bottom)
+    return str(out) if rest == 1 else f"{'' if out.numerator == 1 else out.numerator}√{rest}" + (f"/{out.denominator}" if out.denominator > 1 else "")
+
+
+@retrying
 def tf_triangle_laws(rng, d):
-    """Law of Cosines and Law of Sines with exact angles."""
+    """Exact angles: law of sines (easy), a side by the law of cosines (medium), an angle or a side across from 120° (hard)."""
+    from .math_act import _n, _need, _texts
+    sub_ = "triangle_laws"
     if d == "easy":
-        a = rng.randint(2, 12)
-        A, B, ratio, name = rng.choice([(30, 90, 2, "sin 30° = 1/2 and sin 90° = 1"), (90, 30, F(1, 2), "sin 90° = 1 and sin 30° = 1/2")])
-        val = a * ratio
-        return num(rng, f"In triangle ABC, angle A measures {A}°, angle B measures {B}°, and side a (opposite A) "
-                        f"has length {a}. What is the length of side b?", val,
-                   [(a, "The sides are proportional to the sines of the opposite angles."), (a * 3 if ratio == 2 else F(a, 3), "The sides are proportional to the sines of the angles, not to the angles."), (a * ratio * ratio, "Use a/sin A = b/sin B once."), (F(a) / ratio, "Check which side is opposite the larger angle.")],
-                   sub="triangle_laws", tags=["trig", "law-of-sines"], why=f"a/sin A = b/sin B with {name}: b = {m(val)}.")
-    if d == "medium":
-        a, b, c = rng.choice([(3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19)])
-        return num(rng, f"Two sides of a triangle have lengths {a} and {b}, and the angle between them measures "
-                        f"60°. What is the length of the third side?", c,
-                   [(a + b, "The third side is shorter than the sum of the other two."), (b - a, "Use the Law of Cosines."), (c + 1, "c² = a² + b² − 2ab·cos 60° = a² + b² − ab.")],
-                   sub="triangle_laws", tags=["trig", "law-of-cosines"],
-                   why=f"c² = {a}² + {b}² − 2({a})({b})(1/2) = {a * a + b * b - a * b}, so c = {c}.")
-    a, b, c = rng.choice([(3, 5, 7), (7, 8, 13), (5, 16, 19), (6, 10, 14), (9, 15, 21)])
-    return num(rng, f"Two sides of a triangle have lengths {a} and {b}, and the angle between them measures 120°. "
-                    f"What is the length of the third side?", c,
-               [(c - 2, "cos 120° is negative, which makes the third side longer."), (a + b, "The third side is shorter than the sum of the other two."),
-                (c + 1, "c² = a² + b² − 2ab·cos 120° = a² + b² + ab.")],
-               sub="triangle_laws", tags=["trig", "law-of-cosines"],
-               why=f"c² = {a}² + {b}² − 2({a})({b})(−1/2) = {a * a + b * b + a * b}, so c = {c}.")
+        A, B = rng.choice([(30, 90), (90, 30), (30, 45), (30, 60), (30, 120), (30, 135), (45, 30), (60, 30), (60, 90), (45, 90), (90, 45), (90, 60), (45, 60), (45, 120), (120, 30)])
+        ratio2 = F(_SINES[B][1], _SINES[A][1])             # (sin B / sin A)²
+        a = rng.randint(2, 20)
+        val = _surd(a * a * ratio2)
+        _need((a * a * ratio2).denominator == 1)
+        longer = lambda x, y: "greater" if x > y else "less"
+        return _texts(rng, f"In triangle ABC, angle A measures {A}° and angle B measures {B}°. The side across from angle A is {a} units long. How long, in units, is the side across from angle B?", val, [
+            (str(F(a * B, A)), "The sides are proportional to the sines of the angles across from them, not to the angles."),
+            (_surd(a * a / ratio2), f"That multiplies by sin {A}° and divides by sin {B}°. Angle B is {longer(B, A)} than angle A, so its side is {'longer' if B > A else 'shorter'} than {a}."),
+            (str(a), "Two sides are equal only if the angles across from them are equal."), (str(F(a) * ratio2) if ratio2 != 1 else None, f"The ratio of the sines is {_surd(ratio2)}. That uses its square."),
+            (_surd(F(a * a * _SINES[B][1], 4)), f"That is {a} · sin {B}°. It still has to be divided by sin {A}°.")],
+            f"By the law of sines, b/sin {B}° = {a}/sin {A}°. With sin {A}° = {_SINES[A][0]} and sin {B}° = {_SINES[B][0]}, b = {a}{'' if B == 90 else f' · ({_SINES[B][0]})'}{'' if A == 90 else f' ÷ ({_SINES[A][0]})'} = {val}.", sub=sub_, tags=["trig", "law-of-sines"], est=80)
+    if d == "hard" and rng.random() < 0.45:
+        angle, sign = rng.choice([(60, -1), (120, 1)])
+        found = [(x, y, z) for x in range(3, 41) for y in range(x + 1, 41) for z in [math.isqrt(x * x + y * y + sign * x * y)] if z * z == x * x + y * y + sign * x * y and z != x and z != y and z < 60]
+        x, y, z = rng.choice(found)
+        cos_ = "−1/2" if angle == 120 else "1/2"
+        shown = [x, y, z]
+        rng.shuffle(shown)
+        return _texts(rng, f"The sides of a triangle are {shown[0]}, {shown[1]}, and {shown[2]} units long. What is the measure of the angle across from the side that is {z} units long?", f"{angle}°", [
+            (f"{180 - angle}°", f"The cosine is {cos_}, not {'1/2' if angle == 120 else '−1/2'}. " + ("A side with a square greater than the sum of the other two squares is across from an obtuse angle." if angle == 120 else "A side with a square less than the sum of the other two squares is across from an acute angle.")),
+            ("90°", f"That needs {x}² + {y}² = {z}², but {x}² + {y}² is {_n(x * x + y * y)} and {z}² is {_n(z * z)}."), (f"{'150' if angle == 120 else '30'}°", f"Its cosine is {'−' if angle == 120 else ''}√3/2. Here the cosine is {cos_}."), (f"{'135' if angle == 120 else '45'}°", f"Its cosine is {'−' if angle == 120 else ''}√2/2. Here the cosine is {cos_}.")],
+            f"By the law of cosines, {z}² = {x}² + {y}² − 2({x})({y})cos C. So cos C = ({_n(x * x)} + {_n(y * y)} − {_n(z * z)})/(2 · {x} · {y}) = {_n(x * x + y * y - z * z)}/{_n(2 * x * y)} = {cos_}, and the angle is {angle}°.", sub=sub_, tags=["trig", "law-of-cosines"], est=120, qtype="multi_step_math")
+    angle, sign = (60, -1) if d == "medium" else (120, 1)
+    x, y = sorted(rng.sample(range(2, 17), 2))
+    square, cos_ = x * x + y * y + sign * x * y, "1/2" if angle == 60 else "−1/2"
+    val = _surd(square)
+    _need(square != x * x, square != y * y)
+    whole = math.isqrt(square) ** 2 == square
+    return _texts(rng, f"Two sides of a triangle are {x} and {y} units long, and the angle between them measures {angle}°. How long, in units, is the third side?", val, [
+        (_surd(x * x + y * y), "The Pythagorean theorem works only for a right angle. " + ("An angle of 60° makes the third side shorter." if angle == 60 else "An angle of 120° makes the third side longer.")),
+        (_surd(x * x + y * y - sign * x * y), f"The cosine of {angle}° is {cos_}, not {'−1/2' if angle == 60 else '1/2'}."),
+        (str(y - x), f"That leaves out the cosine of {angle}°, {cos_}."),
+        (str(square) if whole else None, "That is the square of the third side."),
+        (str(x + y) if whole or angle == 120 else None, "The third side of a triangle is always shorter than the other two together.")],
+        f"By the law of cosines, c² = {x}² + {y}² − 2({x})({y})cos {angle}°. Since cos {angle}° = {cos_}, c² = {x * x} + {y * y} {'−' if sign < 0 else '+'} {x * y} = {square}, and c = {val}.", sub=sub_, tags=["trig", "law-of-cosines"], est=95 if d == "medium" else 110, qtype="multi_step_math")
 
 
 # --------------------------------------------------------------------------- #
