@@ -9,8 +9,9 @@ words so the complexity ordering in passages.build_reading has real spread.
 
 Each single passage in PASSAGES3 yields five questions (main idea, inference,
 text structure/purpose, words-in-context, command of evidence). Paired passages
-in PAIRED3 are two 90-140 word texts that genuinely engage with each other and
-yield three or four cross-text questions.
+in PAIRED3 are two short texts, at most 150 words together (the official limit for
+one question, pairs included), that genuinely engage with each other and yield
+three or four cross-text questions.
 
 Distractors are full, plausible statements of length comparable to the key, so
 the correct answer does not stand out by length (tools/tests/test_passages.py
@@ -2731,22 +2732,16 @@ PAIRED3 = [
     {
         "id": "remote_work",
         "text_a": (
-            "In a decade of surveys, employees report that they do more in fewer hours when they work from "
-            "home. The gains are not mysterious: no commute, fewer interruptions, and the freedom to "
-            "schedule deep work when one's attention is sharpest. Companies that measured output rather "
-            "than hours found that productivity held steady or rose when offices closed, while turnover "
-            "fell. The office was never where the work got done; it was where the work got watched. A firm "
-            "that insists on attendance is paying for supervision it does not need and losing workers who "
-            "can find flexibility elsewhere."),
+            "In a decade of surveys, employees report that they do more in fewer hours when they work from home. "
+            "There is no commute, and deep work can wait for the hour when attention is sharpest. Companies that "
+            "measured output found that it held steady or rose when offices closed, while turnover fell. The office "
+            "was never where the work got done; it was where the work got watched."),
         "text_b": (
-            "The productivity gains reported by remote workers are real but misleading, because they "
-            "measure the wrong period. In the first year of working from home, employees drew on "
-            "relationships and shared knowledge built over years in the office. The question is what "
-            "happens when that stock runs down. One study of software engineers found that new hires who "
-            "sat apart from their teammates got less feedback on their work than those who sat beside "
-            "them. Individual output may hold up; the collective capacity to train, mentor, and improvise "
-            "together erodes quietly. The office was less a place of supervision than a place of "
-            "apprenticeship."),
+            "The gains reported by remote workers are real but misleading, because they measure the wrong period. In "
+            "the first year at home, employees drew on relationships built over years in the office. What happens "
+            "when that stock runs down? One study of software engineers found that new hires who sat apart from their "
+            "teammates got less feedback. Individual output may hold up while the training of people erodes. The "
+            "office was less a place of supervision than a place of apprenticeship."),
         "questions": [
             ("Which choice best describes the relationship between the two texts?",
              ["Text 2 accepts the evidence cited in Text 1 but argues that it overlooks longer-term costs.",
@@ -2787,21 +2782,17 @@ PAIRED3 = [
     {
         "id": "wolf_return",
         "text_a": (
-            "When wolves were returned to a mountain national park after seventy years' absence, the "
-            "landscape itself seemed to change. Elk, which had grazed riverbanks bare without fear, began "
-            "to move and to avoid open valleys. Willows and aspens recovered along the streams, beavers "
-            "returned to build dams in the slower water, and songbirds followed the new cover. Ecologists "
-            "describe the pattern as a trophic cascade: the effect of a top predator flowing down through "
-            "the food web to reshape plants and even the course of rivers. The wolves did not merely add a "
-            "species. They restored a process that the park had been missing."),
+            "When wolves were returned to a mountain national park after seventy years' absence, the landscape itself "
+            "seemed to change. Elk, which had grazed riverbanks bare, began to avoid open valleys. Willows recovered "
+            "along the streams, beavers came back to build dams, and songbirds followed the new cover. Ecologists "
+            "call the pattern a trophic cascade. The wolves did not merely add a species. They restored a process "
+            "that the park had been missing."),
         "text_b": (
-            "The story of wolves remaking a park is appealing, but the evidence is thinner than the "
-            "popular version suggests. Willow recovery along some streams coincided with the wolves' "
-            "return, yet other streams show no recovery at all, and the elk population was also being "
-            "reduced by hunting outside the park and by harsh winters. Separating the wolves' contribution "
-            "from these other factors has proven difficult. Predators do matter. But a tidy narrative, "
-            "repeated often enough, substitutes for the messier work of measurement, and managers "
-            "elsewhere may come to expect results that a single reintroduction cannot guarantee."),
+            "The story is appealing, but the evidence is thinner than the popular version suggests. Willows recovered "
+            "along some streams, yet other streams show no recovery at all. The elk were also being reduced by "
+            "hunting outside the park and by harsh winters, and the wolves' share is hard to separate from the rest. "
+            "Predators do matter. But a tidy narrative is not a measurement, and managers elsewhere may come to "
+            "expect results that wolves alone cannot guarantee."),
         "questions": [
             ("Which choice best describes how Text 2 responds to Text 1?",
              ["It denies that willows or beavers returned to the park after the wolves did.",
@@ -2852,19 +2843,15 @@ PAIRED3 = [
     {
         "id": "by_heart",
         "text_a": (
-            "A poem learned by heart can be taken anywhere: onto a bus, into a waiting room, to a graveside. Critics "
-            "of memorizing call it parroting. They suppose that a student either understands a poem or memorizes it, "
-            "as if the one crowded out the other. But some lines open only on the hundredth repetition, years after "
-            "the test is over, and a student who never learned them will not be there when they do. Teachers cannot "
-            "know which lines those will be. They can only see to it that there are some, stored where no one can "
-            "take them away."),
+            "A poem learned by heart can be taken anywhere: onto a bus, to a graveside. Critics call this parroting, "
+            "as if learning the words crowded out the meaning. But some lines open only on the hundredth repetition, "
+            "years after the test is over, and a student who never learned them will not be there to see it. Teachers "
+            "cannot know which lines those will be. They can only see to it that there are some."),
         "text_b": (
-            "I can still recite forty lines that I learned at fourteen, and I am glad of it. I was also the kind of "
-            "child who enjoyed reciting. For the girl who sat beside me, the same assignment proved that poetry was "
-            "one more way of being obedient. She spent an hour drilling lines that somebody else had chosen. In that "
-            "hour she might have read a dozen poems and found one she liked, and then, perhaps, gone looking for "
-            "another. A long life with poems can begin in more than one way, but it seldom begins with a grade for "
-            "getting the words right."),
+            "I can still recite forty lines that I learned at fourteen, and I am glad of it. But I liked reciting. To "
+            "the girl beside me, poetry became one more way of being obedient. She spent an hour drilling lines that "
+            "somebody else had chosen. In that hour she might have read a dozen poems and found one she liked. A long "
+            "life with poems seldom begins with a grade for getting the words right."),
         "questions": [
             ("Which choice best describes how Text 2 relates to Text 1?",
              ["It rejects the idea that lines learned in school can stay with a person for years.",
@@ -2908,22 +2895,16 @@ PAIRED3 = [
     {
         "id": "whose_artifacts",
         "text_a": (
-            "Objects taken from their countries of origin during periods of conquest should be returned to "
-            "the communities from which they came. A ceremonial mask displayed in a glass case thousands "
-            "of miles from the people who made it has been severed from its meaning; it has become a "
-            "decoration. The argument that large museums 'preserve' such objects for all humanity assumes "
-            "that the original owners cannot be trusted with their own heritage, a claim that would be "
-            "recognized as insulting in any other context. Return is not a loss to the world's knowledge. "
-            "It is a correction, and the museums that make it will find their remaining collections easier "
-            "to defend."),
+            "Objects taken from their countries during periods of conquest should be returned to the communities that "
+            "made them. A mask in a glass case, far from its people, has lost its meaning; it has become a "
+            "decoration. We are told that large museums keep such things safe for all humanity, as if the owners "
+            "could not be trusted with their own heritage. That is an insult. Return is a correction."),
         "text_b": (
-            "Many objects in museums were acquired unjustly, and some should go home. But a blanket rule "
-            "of return would treat every case as identical when they are not. Some objects were purchased "
-            "fairly; some come from peoples who no longer exist as a community; some are claimed by more "
-            "than one modern nation. Large museums, whatever their origins, allow a visitor from anywhere "
-            "to encounter the art of everywhere in a single afternoon, an experience with real value. The "
-            "better path is case-by-case negotiation, long-term loans, and shared custody, rather than a "
-            "principle that sounds just and resolves nothing."),
+            "Many objects in museums were acquired unjustly, and some should go home. But a blanket rule would treat "
+            "every case as identical. Some objects were purchased fairly; some are claimed by more than one modern "
+            "nation. And a large museum lets a visitor from anywhere meet the art of everywhere in one afternoon, an "
+            "experience with real value. Better to negotiate case by case, with loans and shared custody, than to "
+            "announce a principle that sounds just and resolves nothing."),
         "questions": [
             ("Which choice best describes how Text 2 relates to Text 1?",
              ["It rejects Text 1's claim that any objects were acquired unjustly.",
@@ -2940,7 +2921,7 @@ PAIRED3 = [
              ["noting that the museum encounter has value of its own even if some meaning is lost",
               "agreeing that the mask has no value whatsoever once removed from its original community",
               "arguing that such masks were usually made to be sold to travelers",
-              "replying that a long-term loan would give the mask its meaning back"],
+              "replying that a loan would give the mask its meaning back"],
              0,
              ["Correct. Text 2 says encountering 'the art of everywhere' is 'an experience with real value.'",
               "Text 2 defends the museum experience.",
@@ -2963,18 +2944,15 @@ PAIRED3 = [
     {
         "id": "clock_change",
         "text_a": (
-            "Every March, in most of the United States, an hour of sleep is taken from people who did not offer it, "
-            "and in the days that follow, traffic accidents and heart attacks rise a little. The change was meant to "
-            "save fuel in wartime. A review of forty-four studies put the saving in electricity at about a third of "
-            "one percent. We should stop, and we should set the clocks for good to standard time, which puts noon "
-            "near the middle of the day. Morning light tells the body when to wake and, many hours later, when to "
-            "sleep. No law can move it."),
+            "Every March, in most of the United States, an hour of sleep is taken from us, and for days afterward "
+            "traffic accidents and heart attacks rise a little. In return, by one review, we save about a third of "
+            "one percent of our electricity. We should stop, and keep standard time, which puts noon near the middle "
+            "of the day. Morning light tells the body when to wake. No law can move it."),
         "text_b": (
             "By all means stop changing the clocks. But stop them in summer. At six in the morning few of us do "
-            "anything with light except draw the curtains against it. At six in the evening, light is used. Children "
-            "play in it, shops do business in it, and drivers can see who is crossing the road. One analysis found that keeping daylight saving time all year would prevent about 170 deaths among people on foot each year. The "
-            "body may well prefer the morning, as doctors tell us. But most of what we do outdoors, we do after "
-            "work."),
+            "anything with light except draw the curtains. In the evening children play in it, shops do business in "
+            "it, and drivers can see who is crossing. By one analysis, daylight saving time all year would save about "
+            "170 people on foot each year. The body may well prefer the morning. Most of us live after work."),
         "questions": [
             ("Which choice best describes the relationship between the texts?",
              ["They agree that the clocks should no longer be changed but disagree about which time to keep.",
@@ -3008,7 +2986,7 @@ PAIRED3 = [
               "the position of the sun at noon."],
              1,
              ["Only Text 1 mentions these, and it says that they are very small.",
-              "Correct. Text 1 speaks of accidents and heart attacks after the change, and Text 2 of deaths among "
+              "Correct. Text 1 speaks of accidents and heart attacks after the change, and Text 2 of the lives of "
               "people on foot.",
               "Only Text 2 mentions shops.",
               "Only Text 1 mentions noon."],
@@ -3019,21 +2997,17 @@ PAIRED3 = [
     {
         "id": "moon_money",
         "text_a": (
-            "Spending billions to send people to other worlds while problems remain unsolved at home "
-            "reflects misplaced priorities. The money devoted to a single crewed mission could fund clean "
-            "water for millions or research into diseases that kill every year. Robots, moreover, can "
-            "collect most of the scientific data humans could, at a fraction of the cost and risk. The "
-            "romance of exploration is real, but romance is a poor basis for budgets. A government's first "
-            "obligation is to the people who already live on the planet it governs, and every launch "
-            "should be weighed against what the same money could do for them."),
+            "Spending billions to send people to other worlds while problems go unsolved at home reflects misplaced "
+            "priorities. The price of one crewed mission could bring clean water to millions. Robots, moreover, can "
+            "collect most of the data humans could, at a fraction of the cost and risk. The romance of exploration is "
+            "real, but romance is a poor basis for budgets. A government's first obligation is to the people who are "
+            "already here."),
         "text_b": (
-            "The needs on Earth are urgent, but it is false to frame the choice as exploration versus "
-            "welfare. Space budgets are a small fraction of national spending, far smaller than most "
-            "people guess, and cutting them would not transfer the savings to clean water; it would simply "
-            "leave a smaller space program. Meanwhile, work done for space programs has improved water "
-            "purification, medical monitoring, and weather forecasting for people who will never leave "
-            "Earth. The question is not whether to look up or down, but whether we can do both well, and a "
-            "country that can afford both should not pretend that it must choose."),
+            "The needs on Earth are urgent, but the choice is not exploration or welfare. Space budgets are a small "
+            "fraction of national spending, far smaller than most people guess, and cutting them would not transfer "
+            "the savings to clean water; it would simply leave a smaller space program. Work done for that program "
+            "has improved water purification and weather forecasting down here. A country that can afford both should "
+            "not pretend that it must choose."),
         "questions": [
             ("Which choice best describes how Text 2 responds to Text 1?",
              ["It agrees that robots can gather all of the data that human explorers could.",
@@ -3073,22 +3047,16 @@ PAIRED3 = [
     {
         "id": "grade_free",
         "text_a": (
-            "Grades are a poor measure of learning and a worse motivator. Students taught to chase a "
-            "letter learn to ask what will be on the test rather than what is true, and they abandon a "
-            "subject the moment the grade is secured. Some schools have replaced grades with written "
-            "feedback, and with reason: in one experiment, schoolchildren who were given comments alone "
-            "did better on a later creative task than children who were given grades. The letter grade "
-            "compresses a semester of thinking into a single symbol that tells a student almost nothing "
-            "about what to do next. Feedback tells them exactly that, and does so while there is still "
-            "time to act on it."),
+            "Grades are a poor measure of learning. Students taught to chase a letter ask what will be on the test "
+            "rather than what is true. In one experiment, children given comments alone did better on a later "
+            "creative task than children given grades, and some schools now give only written feedback. They are "
+            "right. A letter tells a student almost nothing about what to do next. A comment can."),
         "text_b": (
-            "Written feedback is valuable, and no one defends a grade as a complete account of a student. "
-            "But grades do work that feedback cannot. They are comparable across teachers and schools, "
-            "which lets a college or employer read a transcript from a school it has never heard of. They "
-            "make it harder for bias to hide, since a vague paragraph can flatter one student and damn "
-            "another without ever stating a standard. And for many students, a clear target is not a "
-            "corruption of learning but the thing that gets them to the desk at all. The right reform is "
-            "to improve grades, not to abolish them."),
+            "Written feedback is valuable, and no one defends a grade as a complete account of a student. But grades "
+            "can be compared across schools, which lets a college read a transcript from a school it has never heard "
+            "of. They make it harder for bias to hide, since a vague paragraph can flatter one student and damn "
+            "another. And for many students a clear target is what gets them to the desk at all. Improve grades "
+            "rather than abolish them."),
         "questions": [
             ("Which choice best describes the relationship between the texts?",
              ["Text 2 denies that written feedback has any real value for students.",
@@ -3107,7 +3075,7 @@ PAIRED3 = [
               "by conceding that grades should therefore be replaced with written feedback",
               "by insisting that written feedback is actually more comparable across schools and teachers than grades are"],
              0,
-             ["Correct. Text 2 concedes grades are incomplete but stresses colleges and employers who read transcripts.",
+             ["Correct. Text 2 concedes grades are incomplete but stresses the colleges that read transcripts.",
               "Text 2 says no one defends a grade as a complete account.",
               "Text 2 opposes abolition.",
               "Text 2 says grades, not feedback, are comparable."],
@@ -3128,22 +3096,16 @@ PAIRED3 = [
     {
         "id": "bike_lanes",
         "text_a": (
-            "Converting a traffic lane on a busy street into a protected bicycle lane benefits even the "
-            "drivers who complain about it. Separated lanes draw riders who would otherwise avoid the "
-            "street, and each of those riders is a car that is not in the queue ahead. Cities that have "
-            "built networks of such lanes report fewer injuries for everyone, including pedestrians, since "
-            "the design narrows crossings and slows turning vehicles. Shops along converted streets, "
-            "despite early fears, have generally seen sales hold steady or rise as foot and bicycle "
-            "traffic increases. The lane looks like a gift to cyclists. It is a repair to the street."),
+            "Converting a traffic lane on a busy street into a protected bicycle lane helps even the drivers who "
+            "complain about it: each new rider is a car that is not in the queue ahead. Cities that have built such "
+            "lanes report fewer injuries for everyone, pedestrians included. Shops along the route have generally "
+            "seen sales hold steady or rise. The lane looks like a gift to cyclists. It is a repair to the street."),
         "text_b": (
-            "Protected bicycle lanes do good, but the benefits depend heavily on where they are built. On "
-            "a dense commercial street with many short trips, a lane can replace car journeys; on an "
-            "arterial road through a spread-out district, it may serve a handful of riders while pushing "
-            "congestion onto parallel streets that were never designed for it. Delivery drivers, people "
-            "with disabilities, and residents without transit options bear costs that rarely appear in the "
-            "studies cited by advocates. This is no argument against bicycle lanes. It is an argument for "
-            "judging each one on its own street, with its own numbers, rather than on averages drawn from "
-            "the places where lanes work best."),
+            "Protected bicycle lanes do good, but the benefits depend heavily on where they are built. On a dense "
+            "commercial street, a lane can replace car journeys; on a wide suburban road, it may serve a handful of "
+            "riders and push congestion onto parallel streets. Delivery drivers and people with disabilities bear "
+            "costs that rarely appear in the studies. Judge each lane by its own numbers, not averages drawn from the "
+            "places where lanes work best."),
         "questions": [
             ("Which choice best describes how Text 2 responds to Text 1?",
              ["It rejects Text 1's claim that bicycle lanes reduce injuries to pedestrians.",
@@ -3183,21 +3145,17 @@ PAIRED3 = [
     {
         "id": "mammoth_return",
         "text_a": (
-            "Using recovered genetic material to bring back vanished species is the most hopeful project "
-            "in modern biology. A herd of cold-adapted elephants grazing the northern tundra could help "
-            "restore grasslands that once held carbon in their soils, and the techniques developed along "
-            "the way, from gene editing to artificial wombs, would serve the conservation of species that "
-            "are endangered now. Extinction has always been treated as a final verdict. For the first "
-            "time, it might become an appeal. The project is expensive, but it offers something the field "
-            "has lacked for decades: a reason for optimism."),
+            "Using recovered genetic material to bring back vanished species is the most hopeful project in modern "
+            "biology. Cold-adapted elephants grazing the tundra could help restore its grasslands, and new techniques "
+            "such as gene editing would serve species that are endangered now. Extinction has always been a final "
+            "verdict. For the first time, it might become an appeal. The project is expensive, but it offers what the "
+            "field has long lacked: a reason for optimism."),
         "text_b": (
-            "Resurrecting a mammoth would produce not a mammoth but an elephant with a few mammoth genes, "
-            "raised without the mother, the herd, or the climate that made the original what it was. The "
-            "money, measured in hundreds of millions, would protect dozens of species that are vanishing "
-            "today and need only habitat and enforcement rather than invention. Worse is the lesson that "
-            "the project would teach. If the public comes to believe that extinction is reversible, the "
-            "urgency that drives conservation drains away. Hope is valuable. False hope is worse than "
-            "none."),
+            "The result would be not a mammoth but an elephant with a few mammoth genes, raised without the herd or "
+            "the climate that made the original what it was. The money, hundreds of millions, would protect dozens of "
+            "species that are vanishing today and need only habitat and enforcement. And if the public comes to "
+            "believe that extinction is reversible, the urgency that drives conservation drains away. False hope is "
+            "worse than none."),
         "questions": [
             ("Which choice best describes the central disagreement between the texts?",
              ["whether gene editing is technically possible with recovered genetic material",
@@ -3237,19 +3195,15 @@ PAIRED3 = [
     {
         "id": "pen_keyboard",
         "text_a": (
-            "Students who take notes by hand remember more of a lecture than students who type. Psychologist "
-            "Renata Solheim compared the two groups several times, and the pen won even when she had warned the "
-            "typists not to copy the lecture word for word. The reason, I think, is that writing is slow. A "
-            "student with a pen cannot take down everything, so she has to decide what matters and put it in her "
-            "own words, and that is already a way of learning. A typist can keep up with the speaker without "
-            "listening to him. Lecture halls should ask students to put their laptops away."),
+            "Students who take notes by hand remember more of a lecture than typists do. Psychologist Renata Solheim "
+            "compared the two, and the pen won even when she warned the typists not to copy the lecture word for "
+            "word. Writing is slow. A student with a pen has to decide what matters and put it in her own words, and "
+            "that is a way of learning. Lecture halls should ask students to put laptops away."),
         "text_b": (
-            "I do not dispute Solheim's results. I dispute the rule. Her students were tested on a single "
-            "lecture within a week of hearing it. She did not ask what they did with their notes afterward, and "
-            "typed notes are easier to search, rearrange, and share before an exam. Such uses may matter more in "
-            "the end than what is remembered after a week. Nor did she test students with disabilities, for some "
-            "of whom a keyboard is the only way to take notes at all. Keep the laptops. Teach students to type "
-            "the way good note-takers write: only what matters, and in their own words."),
+            "I do not dispute Solheim's results. I dispute the rule. Her students were tested on one lecture, within "
+            "a week. She did not ask how they used their notes afterward, and typed notes are easier to search before "
+            "an exam. Nor did she test students with disabilities, for some of whom a keyboard is the only way to "
+            "take notes at all. Keep the laptops. Teach students to type only what matters, in their own words."),
         "questions": [
             (
              "Which choice best describes the relationship between the texts?",
@@ -3304,21 +3258,16 @@ PAIRED3 = [
     {
         "id": "four_days",
         "text_a": (
-            "Companies that have tried a four-day week without cutting pay have mostly kept it. Employees, "
-            "given a day back, cut the meetings and idle hours that had filled the fifth, and output in "
-            "trials across several countries held steady while sick days fell and fewer people quit. The "
-            "five-day week was never a law of nature; it was a compromise struck a century ago for factory "
-            "labor, and knowledge work has simply inherited it. A schedule that produces the same work "
-            "with less exhaustion is not a perk that a generous employer hands out. It is the correction "
-            "of a mistake."),
+            "Companies that have tried a four-day week without cutting pay have mostly kept it. Employees cut the "
+            "meetings and idle hours that had filled the fifth day; output held steady, sick days fell, and fewer "
+            "people quit. The five-day week was never a law of nature. It was a compromise made for factory labor. To "
+            "get the same work done with less exhaustion is not a perk. It is the correction of a mistake."),
         "text_b": (
-            "The four-day trials are encouraging, but they share a flaw: the companies that volunteer for "
-            "them are the ones most likely to succeed. They are small, office-based, and already flexible. "
-            "A hospital, a school, or a restaurant cannot compress a week; it can only hire more people, a "
-            "cost that the trials' accounting never includes. Even in offices, the gains came partly from "
-            "cutting work that was wasteful in the first place, which a firm could do on any schedule. "
-            "None of this is a reason to oppose shorter weeks. It is a warning that a result from firms "
-            "that chose to be studied cannot be assumed to hold for firms that did not."),
+            "The trials are encouraging, but the companies that volunteer are the ones most likely to succeed: small, "
+            "office-based, already flexible. A hospital or a restaurant cannot compress a week; it can only hire more "
+            "people, a cost that the trials never count. Even in offices, some of the gains came from cutting waste, "
+            "which any firm could do. This is no reason to oppose shorter weeks. It is a reason to ask who was "
+            "studied."),
         "questions": [
             ("Which choice best describes how Text 2 responds to Text 1?",
              ["It denies that any firm has successfully adopted a four-day week.",
@@ -3337,7 +3286,7 @@ PAIRED3 = [
               "by pointing out that the five-day week is older than Text 1 says",
               "by insisting that sick days and resignations actually rose during the four-day trials"],
              0,
-             ["Correct. Text 2 says hospitals, schools, and restaurants 'can only hire more people.'",
+             ["Correct. Text 2 says that a hospital or a restaurant 'can only hire more people.'",
               "Text 2 does not say what employees would rather have.",
               "Text 2 does not discuss the history of the five-day week.",
               "Text 2 does not dispute the sick-day data."],
@@ -3358,21 +3307,16 @@ PAIRED3 = [
     {
         "id": "bag_ban",
         "text_a": (
-            "Banning thin plastic grocery bags is one of the rare environmental policies that costs almost "
-            "nothing and works. After San Jose, California, banned them in 2012, bag litter fell by more "
-            "than half in the city's creeks, streets, and storm drains, and shoppers adapted, though "
-            "critics had said that they never would. The bag itself was never essential; it was a "
-            "convenience that had become a habit, and habits can be changed by a small, well-timed push. "
-            "Other cities should take the ban as a model: pick the waste that is most visible, most "
-            "avoidable, and least missed."),
+            "Banning thin plastic grocery bags costs almost nothing and works. After San Jose, California, banned "
+            "them in 2012, bag litter fell by more than half in the city's creeks, streets, and storm drains, and "
+            "shoppers adapted, though critics had said that they never would. The bag was never essential; it was a "
+            "habit. Other cities should take the lesson: pick the waste that is most visible, most avoidable, and "
+            "least missed."),
         "text_b": (
-            "Bag bans do reduce litter, but their effect on the environment as a whole is less clear. When "
-            "thin bags disappear, shoppers buy thicker plastic bags for trash cans and pet waste, and many "
-            "of the reusable bags handed out in their place are made of materials that require dozens of "
-            "uses before they outperform the bag they replaced. Total plastic use therefore falls by less "
-            "than the bag count suggests. That is not a reason to repeal the bans. It is a reminder that a "
-            "visible result is not the same as a large one, and that policy should be judged by the "
-            "second."),
+            "Bag bans do reduce litter, but their effect on the environment as a whole is less clear. Shoppers buy "
+            "thicker plastic bags for trash cans and pet waste, and many of the reusable bags must be used dozens of "
+            "times before they outperform the bag they replaced. Total plastic use therefore falls by less than the "
+            "bag count suggests. Keep the bans. But a visible result is not the same as a large one."),
         "questions": [
             ("Which choice best describes the relationship between the texts?",
              ["Text 2 argues that bag bans should be repealed because they have failed to reduce litter at all.",
@@ -3413,21 +3357,17 @@ PAIRED3 = [
     {
         "id": "screen_age",
         "text_a": (
-            "Raising the minimum age for social media accounts to sixteen is the least a society can do "
-            "for its adolescents. The years between twelve and fifteen are when self-image is most "
-            "fragile, and platforms built to maximize attention have learned to exploit that fragility "
-            "with comparison, notification, and the quiet arithmetic of likes. In one national survey, "
-            "nearly half of teenagers said that they spend too much time on the apps. An age limit does "
-            "not solve everything. It gives families a rule to point to, and it gives the youngest users "
-            "three more years before the pressure begins."),
+            "Raising the minimum age for social media accounts to sixteen is the least a society can do. Between "
+            "twelve and fifteen, self-image is fragile, and platforms built to hold attention have learned to use "
+            "that, with notifications and the quiet arithmetic of likes. In one national survey, nearly half of "
+            "teenagers said that they spend too much time on the apps. An age limit gives families a rule to point "
+            "to."),
         "text_b": (
-            "The evidence linking social media to adolescent distress is weaker and more mixed than "
-            "headlines suggest, and age limits carry costs that advocates rarely weigh. For isolated "
-            "teenagers, including those in rural areas or with uncommon interests, the apps are where they "
-            "find the only people who understand them. A ban would push younger users onto platforms with "
-            "no safety features at all, since a limit enforced by birthdate is easily evaded. A better "
-            "answer is stricter design rules, such as limits on notifications and infinite scrolling, that "
-            "would apply to every user. Fix the product rather than fencing off the people."),
+            "The evidence linking social media to distress is weaker and more mixed than headlines suggest, and age "
+            "limits have costs. For isolated teenagers, the apps are where they find the only people who understand "
+            "them. And a limit enforced by birthdate is easily evaded; it would push younger users onto platforms "
+            "with no safety features at all. A better answer is stricter design rules for every user, such as limits "
+            "on notifications and infinite scrolling. Fix the product."),
         "questions": [
             ("Which choice best describes the central disagreement between the texts?",
              ["whether teenagers should be asked what they think of the apps",

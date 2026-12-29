@@ -225,6 +225,8 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   together; the question names who in Text 2 is responding and to what in Text 1; wrong
   answers overstate the disagreement, reverse the two positions, or state something
   neither text says.
+- 150 words is the official limit for the text of one question, both texts of a pair together, and a word counts as
+  six characters. It holds for every pair of the suite (`test_passages.py`); 13 pairs of about 200 words were cut to it.
 - Each text of a pair speaks for itself. "The bans do reduce litter, this author agrees" is a summary, not a
   voice. When a question asks what the authors disagree about, a wrong option is something that one of them says and
   the other does not deny, or that neither takes up; "museums display objects that visitors can come to see" tests nothing.
