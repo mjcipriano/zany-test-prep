@@ -144,7 +144,8 @@ def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation
     statement, '12π', ...). Numeric answers are padded with near-miss values up
     to ``OPTION_COUNT - 1`` distractors; string answers must bring at least 3
     distinct distractors (4 preferred) or a ``pad(ds, n)`` callback. Numbers of
-    1,000 and more get their comma here; ``years`` names those that are years.
+    1,000 and more get their comma here; ``years`` names those that are years, and with
+    None the text stays as it is (history and economics are full of years).
     """
     need = _need()
     seen = {fmt(correct)}
@@ -179,7 +180,7 @@ def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation
     if numeric and pad is None and len(ds) == need:
         ds = _extreme_distractors(rng, prompt, correct, distractor_specs, ds, need, fmt) or ds
     options, ci, rats = shuffle_with_correct(rng, (fmt(correct), correct_note), ds)
-    commas = lambda text: util.grouped(text, years)
+    commas = (lambda text: text) if years is None else lambda text: util.grouped(text, years)
     return mc(commas(prompt), list(map(commas, options)), ci, list(map(commas, rats)), subskill=subskill, explanation=commas(explanation),
               qtype=qtype, est=est, tags=tags, verify=verify, stimulus=stimulus)
 

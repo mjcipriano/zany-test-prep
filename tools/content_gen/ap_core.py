@@ -106,7 +106,7 @@ def num(rng, prompt, val, wrong, *, sub, why, est=80, tags=(), stim=None, fmt=nu
     ``(value, rationale)``; near-miss numbers pad the list when it runs short."""
     return _numeric_mc(rng, prompt, val, wrong, subskill=sub, explanation=why, est=est,
                        tags=list(tags), stimulus=stim, fmt=fmt, qtype=qtype,
-                       verify=f"val={fmt(val)}")
+                       verify=f"val={fmt(val)}", years=None)
 
 
 def text(rng, prompt, right, wrong, *, sub, why, est=80, tags=(), stim=None,
@@ -115,7 +115,7 @@ def text(rng, prompt, right, wrong, *, sub, why, est=80, tags=(), stim=None,
     wrong options; bring 4 so five-choice exams are covered)."""
     return _numeric_mc(rng, prompt, right, wrong, subskill=sub, explanation=why, est=est,
                        tags=list(tags), stimulus=stim, fmt=str, qtype=qtype, verify=str(right),
-                       pad=_perturb(str(right)))
+                       pad=_perturb(str(right)), years=None)
 
 
 def _perturb(right):

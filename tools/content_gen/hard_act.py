@@ -14,12 +14,13 @@ from __future__ import annotations
 
 import itertools
 import math
+import re
 from fractions import Fraction as F
 
 from . import figures as fig
 from .ap_core import Degenerate, m, pi, poly, root, sg, sub, sup, table
 from .hard_tasks import ask, hard
-from .util import bracket, count as counted, factor, joined, ordinal, term as cterm, units
+from .util import bracket, count as counted, factor, grouped, joined, ordinal, term as cterm, units
 
 EACH = 2
 NAMES = ["Amara", "Ben", "Carla", "Deshawn", "Elena", "Farid", "Grace", "Hugo", "Imani", "Jonah", "Keiko", "Luis"]
@@ -106,7 +107,14 @@ def nums(rng, prompt, val, wrong, why, *, fmt=n, stim=None, pos=True, whole=None
         kept.append((v, note))
     need(len(kept) >= 3)
     chosen = _spread(rng, val, kept, lambda w: w[0])
-    return ask(rng, prompt, fmt(val), [(fmt(v), note) for v, note in chosen], why, stim, rank=False, est=est)
+    c = _commas(prompt)
+    return ask(rng, c(prompt), c(fmt(val)), [(c(fmt(v)), c(note)) for v, note in chosen], c(why), stim, rank=False, est=est)
+
+
+def _commas(prompt):
+    """Commas in the numbers of 1,000 and more, but not in the years of a question that counts from one."""
+    keep = {str(y) for y in range(1950, 2100)} if re.search(r"years after \d{4}", prompt) else ()
+    return lambda text: grouped(text, keep)
 
 
 def texts(rng, prompt, right, wrong, why, *, stim=None, est=120):
@@ -119,7 +127,8 @@ def texts(rng, prompt, right, wrong, why, *, stim=None, est=120):
             kept.append((w, note))
     need(len(kept) >= 3)
     rng.shuffle(kept)
-    return ask(rng, prompt, right, _spread(rng, len(right), kept, lambda w: len(w[0])), why, stim, rank=False, est=est)
+    c = _commas(prompt)
+    return ask(rng, c(prompt), c(right), [(c(w), c(note)) for w, note in _spread(rng, len(right), kept, lambda w: len(w[0]))], c(why), stim, rank=False, est=est)
 
 
 def must_be_true(rng, prompt, names, cases, claims, why):
@@ -422,6 +431,7 @@ def mv_opposite(rng, d):
     x, y, h = rng.choice([(3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (8, 15, 17), (15, 8, 17)])
     x, y, k = x * rng.choice([1, -1]), y * rng.choice([1, -1]), rng.randint(2, 6)
     size = h * k
+    need(size * max(abs(x), abs(y)) < 1000)            # a comma inside a vector would read as one more part
     wrong = [(_vec(k * x, k * y), "That vector points the same way as the given one."), (_vec(-size * x, -size * y), f"The given vector already has length {h}: multiply by {size}/{h}, not by {size}."),
              (_vec(-k * y, -k * x), "The components have changed places, so the direction is different."), (_vec(-k * x, k * y), "Both components must change sign."), (_vec(k * x, -k * y), "Both components must change sign."), (_vec(-F(x, k), -F(y, k)), f"Multiply by {k}; do not divide by it.")]
     return texts(rng, f"Which of the following vectors has a magnitude of {size} and points in the direction opposite to {_vec(x, y)}?", _vec(-k * x, -k * y), wrong,
