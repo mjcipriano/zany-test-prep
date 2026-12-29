@@ -379,9 +379,15 @@ class MacroFamilies(unittest.TestCase):
                 high = "below its natural" in p or "positive" in p
                 gap = lambda q: q[1] - pot(q[0])
                 return lambda t: gap(pts[t[-1]]) > 0.01 if high else gap(pts[t[-1]]) < -0.01
-            x, y = pts[re.search(r"point (\w)", p)[1]]
-            self.assertTrue(near(nums(p)[0], y) and near(nums(p)[1], pot(x)))
-            return lambda t: near(nums(t)[0], abs(y - pot(x))) and ("recessionary" in t) == (y < pot(x))
+            up, high = "falling" in p, "below" in p              # output up, unemployment down; output above potential, unemployment below its natural rate
+
+            def holds(t):
+                x, y = pts[t[-1]]
+                if (x, y) in corner:
+                    return False
+                (_, a), (_, z) = next((a, z) for a, z in zip(path, path[1:]) if a[0] < x < z[0])
+                return (z > a) == up and (y > pot(x)) == high
+            return holds
         self.check("tm_cycle", topics_apmacro, solve, least=3)
 
     def test_shocks_on_the_graph(self):
