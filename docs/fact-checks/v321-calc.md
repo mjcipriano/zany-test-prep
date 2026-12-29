@@ -16,11 +16,20 @@ From the course description:
 - The exam writes “L'Hospital's Rule.” Our lessons and questions write “L'Hôpital's rule”; the free-response tasks
   use the exam's spelling.
 
+Looked up by the blind reader (29 December 2026), printed pages of the same description:
+
+| Statement in a lesson card | Page |
+|---|---|
+| A sign chart alone is no reason | 163: students "must connect their work to a relevant definition or theorem" |
+| Show the two limits before L'Hôpital's rule; do not write that a limit "= 0/0" | 79 |
+| Test both endpoints of an interval of convergence and name the test | 193 (LIM-8.D.4) and the sample scoring on 224 |
+| Every candidate and both endpoints for an absolute extremum | 98 (FUN-4.A.3) |
+| Work that never separates the variables, or omits + C, earns few points | 129: it "severely limits the number of points". The card had said "none of the points" |
+
 ## Not looked up
 
 - The mathematics. Keys are worked out again from the prompts by code (`test_calc_families`, `test_topics_calc`,
   `test_hard_calc`, `test_math_graphs`), or by hand where a question asks for a reason. The log says which.
-- What the lesson cards say about how the exam scores an answer, apart from the sign chart: from memory, and marked so.
 - Settings and numbers in word problems are invented. None is given as a real measurement.
 
 ## What the second solving found

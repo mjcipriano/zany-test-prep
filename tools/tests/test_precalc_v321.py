@@ -271,7 +271,7 @@ def _(q, d):
     if d == "easy":
         row = [int(v) for v in re.search(r"triangle is ([\d, ]+)\.", q.p).group(1).split(", ")]
         if "next row" in q.p:
-            i = int(re.search(r"number (\d+) from", q.p).group(1))
+            i = ["second", "third", "fourth", "fifth", "sixth"].index(re.search(r"the (\w+) number from", q.p).group(1)) + 2
             return same(([0] + row)[i - 1] + (row + [0])[i - 1])
         y = re.search(r"coefficient of .*y([²³⁴⁵⁶]?)\?", q.p).group(1)
         return same(row[int(y.translate(up) or 1)])
@@ -1369,13 +1369,15 @@ def _(q, d):
     arg = formula("f(θ) = " + inner)
     speed = arg(1) - arg(0)
     shift = -arg(0) / speed
+    period = 2 * PI / speed
+    same_graph = lambda v: close((v - shift) / period, round((v - shift) / period))      # a shift by whole periods more is as right
     if d == "hard":
-        return same(shift)
+        return lambda o: same_graph(N(o))
     hi, lo = highs(f)
 
     def ok(o):
         a, p, s, m_ = re.match(r"Amplitude (.+), period (.+), phase shift (.+), midline y = (.+)", o).groups()
-        return abs(N(a) - (hi - lo) / 2) < 1e-3 and close(N(p), 2 * PI / speed) and close(N(s), shift) and abs(N(m_) - (hi + lo) / 2) < 1e-3
+        return abs(N(a) - (hi - lo) / 2) < 1e-3 and close(N(p), period) and same_graph(N(s)) and abs(N(m_) - (hi + lo) / 2) < 1e-3
     return ok
 
 
