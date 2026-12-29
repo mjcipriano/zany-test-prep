@@ -1279,7 +1279,7 @@ def cg_transform(rng, d):
              "reflected across the line y = x": (lambda a, b: (b, a), "A reflection across the line y = x takes (x, y) to (y, x)")}
     name, (f, rule) = rng.choice(list(turns.items()))
     others = {k: g for k, (g, _r) in turns.items() if k != name}
-    if rng.random() < 0.5:
+    if "90°" in name and rng.random() < 0.5:
         return _texts(rng, f"{_IN}the point {_pt(x, y)} is {name}. What are the coordinates of its image?", _pt(*f(x, y)), [
             *((_pt(*g(x, y)), f"That is the image when the point is {k}.") for k, g in others.items()),
             (_pt(x, -y), "That is the image after a reflection across the x-axis."),
@@ -1429,6 +1429,10 @@ def ap_triangle(rng, d):
 _POLYGON = {4: "quadrilateral", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon", 10: "decagon", 12: "dodecagon"}
 
 
+def _a_polygon(n):
+    return f"{'an' if n == 8 else 'a'} {_POLYGON[n]}"
+
+
 @retrying
 def ap_polygon(rng, d):
     """Polygon interior-angle sums, regular polygon angles, sides from an angle."""
@@ -1436,7 +1440,7 @@ def ap_polygon(rng, d):
     if d == "easy":
         n = rng.choice([4, 5, 6, 7, 8, 9, 10, 12])
         val = 180 * (n - 2)
-        prompt = rng.choice([f"What is the sum, in degrees, of the interior angles of a {_POLYGON[n]}?",
+        prompt = rng.choice([f"What is the sum, in degrees, of the interior angles of {_a_polygon(n)}?",
                              f"What is the sum, in degrees, of the interior angles of a convex polygon with {n} sides?"])
         return _nums(rng, prompt, val, [
             (180 * n, f"Diagonals from one vertex cut the polygon into {n - 2} triangles, not {n}."),
@@ -1590,18 +1594,20 @@ def ap_diagonals(rng, d):
             (n - 3, "That is the number of diagonals from one vertex."),
             (n + 1, f"A polygon with {n + 1} sides has {n + 1} · {n - 2} ÷ 2 = {count(n + 1)} diagonals."),
             (n - 1, f"A polygon with {n - 1} sides has {n - 1} · {n - 4} ÷ 2 = {count(n - 1)} diagonals."),
+            (n - 2, "That is the number of triangles that the diagonals from one vertex make."),
             (count(n) - n, "Counting the sides twice does not give the number of sides."),
-            (F(count(n), 2), "Each diagonal joins two vertices, but halving the number of diagonals does not give the number of vertices.")],
+            (count(n) // 2 if count(n) % 2 == 0 else None, "Each diagonal joins two vertices, but halving the number of diagonals does not give the number of vertices.")],
             f"A polygon with n sides has n(n − 3)/2 diagonals. So n(n − 3) = {2 * count(n)}, or n² − 3n − {2 * count(n)} = 0, which factors as (n − {n})(n + {n - 3}) = 0. The number of sides is {n}.",
             sub="polygon_angles", tags=tags, est=95, qtype="multi_step_math")
     n = rng.choice([5, 6, 7, 8]) if d == "easy" else rng.choice([9, 10, 11, 12, 14, 15, 16, 18, 20])
-    shape = f"a {_POLYGON[n]}" if n in _POLYGON and rng.random() < 0.6 else f"a convex polygon with {n} sides"
+    shape = _a_polygon(n) if n in _POLYGON and rng.random() < 0.6 else f"a convex polygon with {n} sides"
     prompt = rng.choice([f"How many diagonals does {shape} have?", f"A diagonal joins two vertices that are not next to each other. How many diagonals can be drawn in {shape}?"])
     return _nums(rng, prompt, count(n), [
         (n * (n - 3), "That counts each diagonal twice, once from each end."),
         (n - 3, "That is the number of diagonals from one vertex only."),
         (n * (n - 1) // 2, f"That counts the {n} sides as well as the diagonals."),
         (n * (n - 2) // 2 if n % 2 == 0 else n * (n - 2), f"A vertex has no diagonal to itself or to either neighbor, so each one has {n - 3} diagonals, not {n - 2}."),
+        (count(n - 1), f"That is the number for a polygon with {n - 1} sides."),
         (n, "That is the number of sides.")],
         f"From each of the {n} vertices, diagonals go to {n} − 3 = {n - 3} others. That counts every diagonal twice: {n} · {n - 3} ÷ 2 = {count(n)}.", sub="polygon_angles", tags=tags, est=70 if d == "easy" else 80)
 
@@ -1906,7 +1912,7 @@ def sq_recursive(rng, d):
 
 @retrying
 def sq_which_term(rng, d):
-    """The place of a term (easy), the common difference from two terms (medium), a situation (hard)."""
+    """The place of a term (easy), the common difference from two terms (medium), a situation with two terms known (hard)."""
     tags, sub_ = ["sequences", "arithmetic"], "arithmetic"
     if d == "easy":
         a1, s, n = _nz(rng, -10, 40), rng.randint(2, 11), rng.randint(9, 30)
@@ -1934,44 +1940,44 @@ def sq_which_term(rng, d):
             (F(aq, q) if aq % q == 0 else None, f"The first term does not have to be equal to the common difference."),
             (s + 1, f"With that difference the terms would change by {_m(k * (s + 1))} over {k} steps, not by {_m(aq - ap)}."), (s - 1, f"With that difference the terms would change by {_m(k * (s - 1))} over {k} steps, not by {_m(aq - ap)}.")],
             f"The change is {_gap(ap, aq)} = {_m(aq - ap)}, over {q} − {p} = {k} steps. Each step is {_m(aq - ap)} ÷ {k} = {_m(s)}.", sub=sub_, tags=tags, est=75, signed=True)
-    kind = rng.randrange(3)
+    kind, name = rng.randrange(3), rng.choice(NAMES)
     if kind == 0:
-        a1, s, n = rng.randint(12, 30), rng.randint(2, 4), rng.randint(12, 30)
-        prompt, what = f"A theater has {a1} seats in the first row, and each row after the first has {s} more seats than the row in front of it. How many seats are in the {_ordinal(n)} row?", "rows"
-        each = f"{s} seats"
+        a1, s, n, unit = rng.randint(12, 30), rng.randint(2, 4), rng.randint(12, 30), "row"
     elif kind == 1:
-        a1, s, n = 5 * rng.randint(2, 8), rng.choice([2, 3, 5]), rng.randint(10, 30)
-        name = rng.choice(NAMES)
-        prompt, what = f"{name} saves ${a1} in the first week and then ${s} more each week than the week before. How many dollars does {name} save in the {_ordinal(n)} week?", "weeks"
-        each = f"${s}"
+        a1, s, n, unit = 5 * rng.randint(2, 8), rng.choice([2, 3, 5]), rng.randint(12, 30), "week"
     else:
-        a1, s, n = rng.randint(10, 25), rng.randint(2, 5), rng.randint(8, 20)
-        prompt, what = f"A runner in training covers {a1} miles in the first week and {s} more miles each week than the week before. How many miles does the runner cover in the {_ordinal(n)} week?", "weeks"
-        s, n = min(s, 3), min(n, 14)
-        prompt = f"A runner in training covers {a1} miles in the first week and {s} more miles each week than the week before. How many miles does the runner cover in the {_ordinal(n)} week?"
-        each = f"{s} miles"
-    val = a1 + (n - 1) * s
-    unit = what[:-1]
-    back = rng.random() < 0.4
-    if back:
-        ask = {0: f"A theater has {a1} seats in the first row, and each row after the first has {s} more seats than the row in front of it. The last row has {val} seats. How many rows are there?",
-               1: f"{rng.choice(NAMES)} saves ${a1} in the first week and then ${s} more each week than the week before. In which week, counting the first as week 1, is the amount saved that week ${val}?",
-               2: f"A runner in training covers {a1} miles in the first week and {s} more miles each week than the week before. In which week, counting the first as week 1, does the runner cover {val} miles?"}[kind]
-        return _nums(rng, ask, n, [
-            (n - 1, f"That is the number of increases. The first {unit} comes before any increase."),
-            (n + 1, "Add 1 to the number of increases only once."),
-            (F(val, s), f"Take away the first amount, {a1}, before dividing by {s}."),
-            (val - a1, f"That is the whole increase. Divide it by {s}."),
-            (F(val, a1), "The amounts grow by adding, not by multiplying.")],
-            f"The amount has grown by {val} − {a1} = {val - a1}, at {each} a time. That is {val - a1} ÷ {s} = {n - 1} increases, so it is {'row' if kind == 0 else 'week'} {n}.", sub=sub_, tags=tags, est=90, qtype="multi_step_math")
-    return _nums(rng, prompt, val, [
-        (a1 + n * s, f"There are {n - 1} increases by then, not {n}: the first {unit} has none."),
-        (n * (a1 + val) // 2, f"That is the total for all {n} {what} together."),
-        ((n - 1) * s, f"That is only the increase. Add the first amount, {a1}."),
-        (val - s, f"That is the amount for the {_ordinal(n - 1)} {unit}."),
-        (n * a1, "The amount grows by adding the same number each time, not by adding the first amount."),
-        (a1 + n * s + s, f"There are {n - 1} increases by then, not {n + 1}.")],
-        f"By then there have been {n - 1} increases of {each}: {a1} + {n - 1} · {s} = {val}.", sub=sub_, tags=tags, est=85, qtype="multi_step_math")
+        a1, s, n, unit = rng.randint(10, 20), rng.randint(2, 3), rng.randint(9, 14), "week"
+    p = rng.randint(2, 4)
+    k = rng.randint(3, 4 if kind == 2 else 6)
+    q = p + k
+    at = lambda i: a1 + (i - 1) * s
+    val, far = at(n), n - p
+    _need(n - q >= 2, n - q != k)
+    say = (lambda v: f"${v}") if kind == 1 else (lambda v: str(v))
+    lead = (f"In a theater, each row has the same number of seats more than the row in front of it. Row {p} has {at(p)} seats, and row {q} has {at(q)} seats." if kind == 0 else
+            f"{name} saves more each week than the week before, always by the same amount. {name} saves ${at(p)} in week {p} and ${at(q)} in week {q}." if kind == 1 else
+            f"A runner in training covers more miles each week than the week before, always by the same number. The runner covers {at(p)} miles in week {p} and {at(q)} miles in week {q}.")
+    step = f"From {unit} {p} to {unit} {q} the change is {say(at(q))} − {say(at(p))} = {say(k * s)} over {k} steps, so each step adds {say(s)}."
+    if rng.random() < 0.4:
+        ask = (f"Which row has {val} seats?" if kind == 0 else f"In which week does {name} save ${val}?" if kind == 1 else f"In which week does the runner cover {val} miles?")
+        return _nums(rng, f"{lead} {ask}", n, [
+            (far, f"That is the number of steps after {unit} {p}. Add {p}."),
+            (n - q, f"That is the number of steps after {unit} {q}. Add {q}."),
+            (far + 1, f"Start from {unit} {p}, not from {unit} 1: only {unit} {p} has {say(at(p))}."),
+            (n - k, f"The steps were counted from {unit} {q}, so add {q}, not {p}."),
+            (n + 1, f"That {unit} has {say(val + s)}."), (n - 1, f"That {unit} has {say(val - s)}."),
+            (F(val, s), f"Take away {say(at(p))} before dividing by {s}, and then count on from {unit} {p}.")],
+            f"{step} From {say(at(p))} to {say(val)} is {say(far * s)}, or {far} steps, so it is {unit} {p} + {far} = {n}.", sub=sub_, tags=tags, est=110, qtype="multi_step_math")
+    ask = (f"How many seats are in row {n}?" if kind == 0 else f"How many dollars does {name} save in week {n}?" if kind == 1 else f"How many miles does the runner cover in week {n}?")
+    return _nums(rng, f"{lead} {ask}", val, [
+        (at(p) + n * s, f"{unit.capitalize()} {n} is {far} steps after {unit} {p}, not {n}."),
+        (at(q) + far * s, f"The steps from {unit} {p} have been added to the number for {unit} {q}."),
+        (far * s, f"That is only what is added after {unit} {p}. Add the {say(at(p))} of {unit} {p}."),
+        (val - s, f"That is the number for {unit} {n - 1}."),
+        (at(p) + (n - q) * s, f"{unit.capitalize()} {n} is {n - q} steps after {unit} {q}, but {far} steps after {unit} {p}."),
+        (at(q) + k * s, f"That is the number for {unit} {q + k}, as far after {unit} {q} as {unit} {q} is after {unit} {p}."),
+        (F(at(p) * n, p) if at(p) * n % p == 0 else None, f"The numbers grow by adding. They are not proportional to the number of the {unit}.")],
+        f"{step} {unit.capitalize()} {n} is {far} steps after {unit} {p}: {at(p)} + {far} · {s} = {val}.", sub=sub_, tags=tags, est=110, qtype="multi_step_math")
 
 
 @retrying
@@ -3093,7 +3099,7 @@ def ge_reasoning(rng, d):
 _BUILD = {
     "bisector": ("the perpendicular bisector of segment {A}{B}", "With the compass open to more than half the length of segment {A}{B}, arcs with the same radius are drawn from {A} and from {B}. They cross at two points, {P} and {Q}, one on each side of the segment. Line {P}{Q} is drawn.",
                  "{P} and {Q} are each the same distance from {A} as from {B}.", "Line {P}{Q} crosses segment {A}{B} at its midpoint."),
-    "angle": ("the bisector of angle {A}", "An angle has its vertex at {A}. An arc drawn from {A} crosses the two sides of the angle at {P} and {Q}. Arcs with the same radius drawn from {P} and from {Q} cross at a point {B} inside the angle. Ray {A}{B} is drawn.",
+    "angle": ("the bisector of angle {A}", "An angle has its vertex at {A}. An arc drawn from {A} crosses the two sides of the angle at {P} and {Q}. Then the compass is opened a little wider, and arcs with this new radius drawn from {P} and from {Q} cross at a point {B} inside the angle. Ray {A}{B} is drawn.",
               "Triangles {A}{P}{B} and {A}{Q}{B} have three pairs of equal sides.", "Point {B} is the same distance from both sides of angle {A}."),
     "equilateral": ("an equilateral triangle with side {A}{B}", "With the compass open to exactly the length of segment {A}{B}, one arc is drawn from {A} and one from {B}. They cross at {P}. Segments {A}{P} and {B}{P} are drawn.",
                     "{A}{P} and {B}{P} are radii of arcs whose radius is {A}{B}.", "Angle {A}{P}{B} measures 60°."),
@@ -3119,14 +3125,14 @@ def ge_construct(rng, d):
         wrong = [(t[0].upper() + t[1:], notes[k]) for k, t in others.items()] + [(extra[kind][0].upper() + extra[kind][1:], {"bisector": say("Points {P} and {Q} are on opposite sides of the segment, so line {P}{Q} crosses it."), "angle": "Nothing in the steps depends on a right angle. They work the same way for both sides of the angle.", "equilateral": "The three sides are radii of the same length, so the triangle has three equal angles, not a right angle.", "perpendicular": say("Point {B} is not on the given line, and {A} is, so the new line crosses it.")}[kind])]
         return _texts(rng, f"{lead} What has been constructed?", what[0].upper() + what[1:], wrong, f"{why} That makes the result {what}.", sub=sub_, tags=tags, est=80)
     must = {"bisector": [(say("Segment {A}{P} is equal in length to segment {A}{B}."), "That is true only if the compass was opened to exactly the length of the segment."), (say("Segment {P}{Q} is equal in length to segment {A}{B}."), "The length of {P}{Q} depends on how far the compass was opened.".format(**L)), (say("Triangle {A}{B}{P} is a right triangle."), "Its angle at {P} depends on how far the compass was opened.".format(**L)), (say("Segment {A}{B} crosses segment {P}{Q} at an angle of 60°."), "They are perpendicular.")],
-            "angle": [(say("Segment {A}{P} is equal in length to segment {P}{B}."), "The two arcs do not have to have the same radius."), (say("Angle {P}{A}{Q} is a right angle."), "The steps work for an angle of any size."), (say("Triangle {A}{P}{Q} is equilateral."), say("{A}{P} and {A}{Q} are equal, but {P}{Q} depends on the size of the angle.")), (say("Segment {P}{Q} is parallel to ray {A}{B}."), say("Ray {A}{B} crosses segment {P}{Q} at its midpoint."))],
+            "angle": [(say("Segment {A}{P} is equal in length to segment {P}{B}."), say("{A}{P} is the first radius, and {P}{B} is the second, which is larger.")), (say("Angle {P}{A}{Q} is a right angle."), "The steps work for an angle of any size."), (say("Triangle {A}{P}{Q} is equilateral."), say("{A}{P} and {A}{Q} are equal, but {P}{Q} depends on the size of the angle.")), (say("Segment {P}{Q} is parallel to ray {A}{B}."), say("Ray {A}{B} crosses segment {P}{Q} at its midpoint."))],
             "equilateral": [(say("Angle {A}{P}{B} is a right angle."), "All three sides are equal, so all three angles are equal, and 180° ÷ 3 is 60°."), (say("Point {P} is the midpoint of segment {A}{B}."), say("{P} is not on the segment at all.")), (say("Segment {A}{P} is longer than segment {A}{B}."), "They are radii of the same length."), (say("Angle {A}{P}{B} measures 45°."), "All three sides are equal, so all three angles are equal, and 180° ÷ 3 is 60°.")],
             "perpendicular": [(say("Segment {A}{P} is equal in length to segment {A}{B}."), say("The length of {A}{B} depends on the radius of the arcs that cross at {B}.")), (say("Triangle {P}{Q}{B} is a right triangle."), say("The right angles are at {A}. The angles of this triangle depend on the two radii that were chosen.")), (say("Triangle {P}{Q}{B} is equilateral."), say("{P}{B} and {Q}{B} are equal, but {P}{Q} depends on the radius of the first arc.")), (say("Angle {P}{B}{Q} is a right angle."), "That angle depends on the two radii that were chosen.")]}[kind]
     if d == "medium":
         return _texts(rng, f"{lead} Which of the following must be true?", fact, must, f"{why} That makes the result {what}. {fact}", sub=sub_, tags=tags, est=100)
     reasons = {k: say(v[2]) for k, v in _BUILD.items()}
     false = {"bisector": [(say("{P}{Q} and {A}{B} have the same length."), "They do not have to be equal, and equal lengths would not prove it."), (say("{A} and {B} are each the same distance from {P} as from {A}."), say("{A} is at distance 0 from itself. Compare the distances from {A} and from {B}."))],
-             "angle": [(say("{A}{P} and {P}{B} have the same length."), "The two arcs do not have to have the same radius."), (say("Triangles {A}{P}{B} and {A}{Q}{B} have three pairs of equal angles."), "That is true, but equal angles alone do not show that triangles are congruent, and the angles are what has to be proved.")],
+             "angle": [(say("{A}{P} and {P}{B} have the same length."), say("{A}{P} is the first radius, and {P}{B} is the second, which is larger.")), (say("Triangles {A}{P}{B} and {A}{Q}{B} have three pairs of equal angles."), "That is true, but equal angles alone do not show that triangles are congruent, and the angles are what has to be proved.")],
              "equilateral": [(say("{A}{P} and {B}{P} are equal, whatever the radius of the arcs is."), "That shows only that two sides are equal. The third side matters too."), (say("Angles {A} and {B} are the base angles of an isosceles triangle."), "That shows only that two angles are equal.")],
              "perpendicular": [(say("{A}{P} and {A}{B} have the same length."), "They do not have to be equal, and it would not prove the claim."), (say("{A} is on the given line and {B} is not."), "That is true of many lines through the point. It does not show a right angle.")]}[kind]
     drawn = {"bisector": say("Line {P}{Q} was drawn with a straightedge."), "angle": say("Ray {A}{B} was drawn with a straightedge."), "equilateral": say("The three sides were drawn with a straightedge."), "perpendicular": say("Line {A}{B} was drawn with a straightedge.")}[kind]

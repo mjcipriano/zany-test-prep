@@ -1983,15 +1983,15 @@ def sp_change_units(rng, d):
     y_what, y_small, y_big, ky, x_what, x_small, x_big, kx = rng.choice([
         ("the mass of a plant", "grams", "kilograms", 1000, "its age", "days", "weeks", 7), ("the length of a vine", "inches", "feet", 12, "the time", "days", "weeks", 7),
         ("the water used", "quarts", "gallons", 4, "the time", "minutes", "hours", 60), ("the cost of a repair", "cents", "dollars", 100, "the time", "minutes", "hours", 60), ("the weight of a pumpkin", "ounces", "pounds", 16, "its age", "days", "weeks", 7)])
-    slope = F(rng.randint(2, 40), rng.choice([1, 2, 5, 10]))
+    slope = F(5 * rng.randint(16, 60), 2) if y_small == "cents" else F(rng.randint(6, 30), 5) if y_small == "inches" else F(rng.randint(2, 40), rng.choice([1, 2, 5, 10]))       # $24 to $90 an hour
     val = slope * kx / ky
     fl = lambda v: n(float(v))
     art = "an" if x_big == "hours" else "a"
     need(slope > 1, abs(F(str(round(float(val), 4))) - val) == 0, val != slope, val < 1000)
-    c = rng.randint(3, 60)
+    c = 100 * rng.randint(20, 60) if y_small == "cents" else rng.randint(3, 60)
     ds = [(slope / ky, f"{art.capitalize()} {x_big[:-1]} is {kx} {x_small}, so the change over {art} {x_big[:-1]} is {kx} times as large."), (slope * kx, f"The change is in {y_small}; divide by {ky:,} to get {y_big}."), (slope * ky / kx, f"The conversions are turned round: multiply by {kx} and divide by {ky:,}."), (slope / kx, f"Multiply by {kx}: the change over {art} {x_big[:-1]} is larger than the change over a {x_small[:-1]}."), (slope, "The slope depends on the units of both quantities."), (slope * kx * ky, f"Going from {y_small} to {y_big} gives a smaller number, so divide by {ky:,}.")]
     ds = [(v, note) for v, note in ds if abs(F(str(round(float(v), 4))) - v) == 0]
-    return nums(rng, f"A line of best fit predicts {y_what}, in {y_small}, from {x_what}, in {x_small}. Its equation is y = {fl(slope)}x + {c}. If both quantities are measured in larger units, {y_big} and {x_big}, what is the slope of the line? (1 {y_big[:-1] if y_big != 'feet' else 'foot'} = {ky:,} {y_small}; 1 {x_big[:-1]} = {kx} {x_small})", val, ds,
+    return nums(rng, f"A line of best fit predicts {y_what}, in {y_small}, from {x_what}, in {x_small}. Its equation is y = {fl(slope)}x + {c:,}. If both quantities are measured in larger units, {y_big} and {x_big}, what is the slope of the line? (1 {y_big[:-1] if y_big != 'feet' else 'foot'} = {ky:,} {y_small}; 1 {x_big[:-1]} = {kx} {x_small})", val, ds,
                 f"The slope is {fl(slope)} {y_small} per {x_small[:-1]}. Over {art} {x_big[:-1]} the change is {kx} · {fl(slope)} = {fl(slope * kx)} {y_small}, which is {fl(slope * kx)} ÷ {ky:,} = {fl(val)} {y_big}.", fmt=fl)
 
 

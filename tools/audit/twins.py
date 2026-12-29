@@ -1,4 +1,7 @@
-"""A second right option: a wrong option that says the same as the right one in other words.
+"""Two options that say the same thing in other words: a second right option, or a pair of equal wrong ones.
+
+A wrong option equal to the right one is a second right answer (``second_right``). Two wrong options equal
+to each other can both be struck out without solving anything (``equal_pair`` finds either kind).
 
 ``automated_checks.check_choices`` compares the options as text and as single numbers. That missed
 "6 and 0" beside the right answer "0 and 6" (eleven shipped questions, December 2026). Here two
@@ -171,3 +174,11 @@ def second_right(q: dict) -> Optional[str]:
     if right is None or q.get("domain") in ("reading_writing", "english") or ASKS_FOR_FORM.search(q.get("prompt") or ""):
         return None
     return next((c["text"] for c in choices if c["id"] != q["correct_choice"] and same_answer(str(right), str(c["text"]))), None)
+
+
+def equal_pair(q: dict) -> Optional[tuple]:
+    """The texts of the first two options, right or wrong, that say the same thing, or None."""
+    texts = [str(c["text"]) for c in q.get("choices") or []]
+    if q.get("domain") in ("reading_writing", "english") or ASKS_FOR_FORM.search(q.get("prompt") or ""):
+        return None
+    return next(((a, b) for i, a in enumerate(texts) for b in texts[i + 1:] if same_answer(a, b)), None)

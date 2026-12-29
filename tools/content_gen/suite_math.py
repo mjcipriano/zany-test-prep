@@ -1447,4 +1447,6 @@ def families(exam_id: str, skill: str, tier: str) -> list:
     fns = list(FAMILIES.get(skill, {}).get(tier, []))
     if exam_id == "sat" and skill == "quadratics" and tier != "easy":
         fns.append(psat_math.qs_solve)          # the PSATs have it from psat_math.EXTRA
+    if exam_id == "psat89" and skill == "statistics":
+        fns += [fn for fn in fns if fn.__name__ == "sg_two_spreads"] * 3          # its bank is small and draws a type a few times only
     return fns

@@ -17,6 +17,7 @@ from fractions import Fraction as F
 from itertools import accumulate, repeat
 
 from tools.tests import helpers  # noqa: F401  (sets sys.path)
+import generate_content
 from content_gen import hard_lessons, hard_lessons_act, topics_act
 from content_gen.teaching_math_act import TEACHING_ACT
 from tools.tests.test_math_act_solved import E as value, det, grid, near, times
@@ -104,6 +105,8 @@ STATED = {
         ("solve for y: y = −(2/3)x + 4", lambda: all(near(2 * x + 3 * (-2 / 3 * x + 4), 12) for x in (0, 5))),
         ("perpendicular to y = 2x + 5: 1 = −(1/2)(2) + b, so b = 2", lambda: -(1 / 2) * 2 + 2 == 1 and 2 * -(1 / 2) == -1),
         ("is (x − 2)² + (y + 3)² = 16: center (2, −3), radius 4", lambda: all(x * x + y * y - 4 * x + 6 * y - 3 == (x - 2) ** 2 + (y + 3) ** 2 - 16 for x in range(4) for y in range(4))),
+        ("10 apart on the y-axis, it is a leg of a 3-4-5 triangle with hypotenuse 10: 10 · 4/5 = 8",
+         lambda: near((12 - 2) / math.hypot(3 / 4, 1), 8)),
         ("Turned 90° counterclockwise about the origin: (−y, x). Clockwise: (y, −x)", lambda: near(complex(3, 1) * 1j, complex(-1, 3)) and near(complex(3, 1) / 1j, complex(1, -3))),
         ("the circle crosses the axis at x = 0 and x = 6", lambda: on(3, 4, 5, (0, 0), (6, 0))),
     ],
@@ -183,6 +186,20 @@ class ActLessonTests(unittest.TestCase):
             for words, holds in claims:
                 self.assertIn(words, text, skill)
                 self.assertTrue(holds(), f"{skill}: {words}")
+
+    def test_angles_and_polygons(self):
+        text = "\n".join(line for s in TEACHING_ACT["angles_polygons"]["screens"] for line in lines(s))
+        for words, holds in (("n(n − 3)/2 in all: 6 · 3/2 = 9 in a hexagon", sum(1 for a in range(6) for b in range(a + 2, 6) if (a, b) != (0, 5)) == 9),
+                             ("5x + 60 = 180 → x = 24. The angles are 58°, 72°, and 50°", (2 * 24 + 10, 3 * 24, 58 + 72 + 50) == (58, 72, 180)),
+                             ("5x + 30 = 180 → x = 30", 3 * 30 + 2 * 30 + 30 == 180), ("so n = 360/30 = 12 sides", 180 * 10 / 12 == 150)):
+            self.assertIn(words, text)
+            self.assertTrue(holds, words)
+
+    def test_no_screen_of_a_topic_is_left_out(self):
+        """A lesson has room for five screens; what does not fit is dropped without a word (generate_content.py)."""
+        for skill, added in topics_act.SCREENS.items():
+            card = (TEACHING_ACT.get(skill) or generate_content.load_teaching()[skill])
+            self.assertLessEqual(len(card["screens"]) + len(added), hard_lessons.MAX_SCREENS, skill)
 
     def test_only_the_act_gets_the_hard_screens(self):
         self.assertEqual(hard_lessons_act.EXAMS, ("act",))
