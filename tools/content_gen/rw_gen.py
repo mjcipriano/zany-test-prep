@@ -157,122 +157,106 @@ def dispatch(table, rng, difficulty):
 # =========================================================================== #
 # SUBJECT-VERB AGREEMENT
 # =========================================================================== #
-# Verb forms: (singular, plural, past, -ing, tail) split by subject category so
-# Verb forms: (singular, plural, past, -ing, rest of the sentence). Every subject below names
-# the predicates that make sense for it, so no bouquet "belongs to the county".
-_SVA_VERBS_T = {
-    "attract": ("attracts", "attract", "attracted", "attracting", "visitors from other towns"),
-    "praise": ("draws", "draw", "drew", "drawing", "steady praise"),
-    "repair": ("needs", "need", "needed", "needing", "repair"),
-    "county": ("belongs", "belong", "belonged", "belonging", "to the county"),
-    "puzzle": ("puzzles", "puzzle", "puzzled", "puzzling", "the staff"),
-    "dust": ("gathers", "gather", "gathered", "gathering", "dust in the storeroom"),
-    "grow": ("grows", "grow", "grew", "growing", "longer every month"),
-    "change": ("changes", "change", "changed", "changing", "too often"),
-    "brighten": ("brightens", "brighten", "brightened", "brightening", "the front desk"),
-    "sound": ("carries", "carry", "carried", "carrying", "across the valley"),
-    "wake": ("wakes", "wake", "woke", "waking", "the whole street"),
-    "support": ("supports", "support", "supported", "supporting", "the original theory"),
-    "hold": ("holds", "hold", "held", "holding", "books in eleven languages"),
-    "rattle": ("rattles", "rattle", "rattled", "rattling", "in the wind"),
-    "come": ("comes", "come", "came", "coming", "from local farms"),
-    "lead": ("leads", "lead", "led", "leading", "to a small lake"),
-    "rise": ("rises", "rise", "rose", "rising", "faster than wages"),
-    "fill": ("fills", "fill", "filled", "filling", "three thick volumes"),
-    "hang": ("hangs", "hang", "hung", "hanging", "behind the desk"),
-    "shade": ("shades", "shade", "shaded", "shading", "the whole yard"),
-    "scrape": ("scrapes", "scrape", "scraped", "scraping", "the roof"),
-    "show": ("shows", "show", "showed", "showing", "the town before the flood"),
-    "ferry": ("carries", "carry", "carried", "carrying", "trucks and bicycles"),
-    "fail": ("fails", "fail", "failed", "failing", "in cold weather"),
-    "smell": ("smells", "smell", "smelled", "smelling", "of fresh paint"),
-    "cover": ("appears", "appear", "appeared", "appearing", "on the back cover"),
-    "cloudy": ("works", "work", "worked", "working", "even on cloudy days"),
-    "boxes": ("arrives", "arrive", "arrived", "arriving", "in padded boxes"),
-    "flicker": ("flickers", "flicker", "flickered", "flickering", "in high winds"),
-    "outside": ("comes", "come", "came", "coming", "from outside the city"),
-    # people
-    "city": ("works", "work", "worked", "working", "with three other cities"),
-    "train": ("trains", "train", "trained", "training", "new volunteers"),
-    "meet": ("meets", "meet", "met", "meeting", "in the town hall"),
-    "write": ("writes", "write", "wrote", "writing", "a weekly column"),
-    "speak": ("speaks", "speak", "spoke", "speaking", "at local schools"),
-    "share": ("shares", "share", "shared", "sharing", "an office near the harbor"),
-    "practice": ("practices", "practice", "practiced", "practicing", "in the old gym"),
-    "expect": ("expects", "expect", "expected", "expecting", "a busy week"),
-    "deserve": ("deserves", "deserve", "deserved", "deserving", "a long vacation"),
-    "letters": ("receives", "receive", "received", "receiving", "letters from readers"),
-    "notices": ("receives", "receive", "received", "receiving", "a weekly schedule"),
-    "door": ("arrives", "arrive", "arrived", "arriving", "by the side door"),
+# Predicates are written once, in the base form: (verb, rest of the sentence, times that make
+# sense). The times are letters: p no time named, n "These days", t "Last summer" (was doing),
+# s "since 2019" (has done). Every subject has predicates of its own, so that any draw is a
+# sentence somebody might write: no orchestra "deserves a long vacation since 2019", and no
+# list "in most years has puzzled the staff since last spring".
+_IRREGULAR = {  # base form: (past, participle)
+    "speak": ("spoke", "spoken"), "draw": ("drew", "drawn"), "grow": ("grew", "grown"), "hang": ("hung", "hung"),
+    "come": ("came", "come"), "hold": ("held", "held"), "rise": ("rose", "risen"), "keep": ("kept", "kept"),
+    "cost": ("cost", "cost"), "teach": ("taught", "taught"), "meet": ("met", "met"), "write": ("wrote", "written"),
+    "wake": ("woke", "woken"), "lead": ("led", "led"), "give": ("gave", "given"), "take": ("took", "taken"),
+    "make": ("made", "made"), "run": ("ran", "run"), "sit": ("sat", "sat"), "stand": ("stood", "stood"),
+    "lie": ("lay", "lain"), "begin": ("began", "begun"), "fall": ("fell", "fallen"), "bring": ("brought", "brought"),
+    "oversee": ("oversaw", "overseen"), "bear": ("bore", "borne"), "sell": ("sold", "sold"), 
+    "eat": ("ate", "eaten"), "send": ("sent", "sent"), "deal": ("dealt", "dealt"), "fly": ("flew", "flown"),
+    "know": ("knew", "known"),
 }
+_DOUBLED = {"run", "sit", "begin", "sag", "span", "prefer"}
+_PP = dict(_IRREGULAR.values())
 
 
-_SVA_ANYONE = ["meet", "speak", "expect", "deserve", "notices", "door"]       # true of any group of people
+def _forms(base):
+    """(singular, plural, past, -ing) of a verb."""
+    soft_y = base.endswith("y") and base[-2] not in "aeiou"
+    sing = base[:-1] + "ies" if soft_y else base + ("es" if base.endswith(("s", "sh", "ch", "x", "o")) else "s")
+    stem = base + base[-1] if base in _DOUBLED else base
+    past = _IRREGULAR[base][0] if base in _IRREGULAR else \
+        base[:-1] + "ied" if soft_y else base + "d" if base.endswith("e") else stem + "ed"
+    ing = base[:-2] + "ying" if base.endswith("ie") else \
+        base[:-1] + "ing" if base.endswith("e") and not base.endswith("ee") else stem + "ing"
+    return sing, base, past, ing
+
+
+_KINDS = {"p": "plain", "n": "now", "t": "then", "s": "since"}
+
+
+def _kinds(letters):
+    return tuple(_KINDS[x] for x in letters)
 
 
 _BE = ("is", "are", "was", "being")
+_OUT_OF_TOWN = ("attract", "visitors from other towns", "pnts")
+_REPAIR = ("need", "repair", "ps")
 
 
-# (subject phrase, is_plural, predicates) — the noun nearest the blank is the
+# (subject phrase, is_plural, person or thing, predicates) — the noun nearest the blank is the
 # opposite number from the head noun, which is the whole point of the trap.
 _SVA_OF = [
-    ("The collection of rare coins", False, ["attract", "praise", "county"]),
-    ("The list of approved vendors", False, ["grow", "change", "puzzle"]),
-    ("The box of old photographs", False, ["dust", "county", "puzzle"]),
-    ("The team of researchers", False, ["city", "train", "meet"]),
-    ("The set of instructions", False, ["puzzle", "change"]),
-    ("A bouquet of fresh flowers", False, ["brighten"]),
-    ("The leader of the expeditions", False, ["write", "speak", "train"]),
-    ("The sound of the church bells", False, ["sound", "wake"]),
-    ("The captain of the rowers", False, ["train", "speak", "practice"]),
-    ("The author of the essays", False, ["write", "speak", "letters"]),
-    ("The results of the experiment", True, ["puzzle", "support"]),
-    ("The shelves near the entrance", True, ["hold", "repair"]),
-    ("The players on the team", True, ["practice", "meet"]),
-    ("The paintings in the gallery", True, ["attract", "praise", "county"]),
-    ("The windows of the old house", True, ["repair", "rattle"]),
-    ("The ingredients in the sauce", True, ["come"]),
-    ("The editors of the magazine", True, ["meet", "city", "letters"]),
-    ("The trails through the forest", True, ["attract", "lead", "repair"]),
-    ("The nurses on the night shift", True, ["share", "train", "meet"]),
-    ("The founders of the company", True, ["share", "speak", "city"]),
-    ("The price of the tickets", False, ["rise", "puzzle"]), ("The flavor of the peppers", False, ["praise", "change"]),
-    ("The history of the islands", False, ["fill"]), ("The manager of the stores", False, ["train", "meet"]),
-    ("The spokesperson for the unions", False, ["speak", "write", "meet"]), ("The pilot of the gliders", False, ["train", "speak"]),
-    ("The keys to the cabinet", True, ["hang"]), ("The branches of the old oak", True, ["shade", "scrape"]),
-    ("The members of the council", True, ["meet", "letters", "city"]), ("The guards at the gate", True, ["share", "train"]),
-    ("The photographs in the album", True, ["show", "puzzle"]), ("The ferries across the bay", True, ["ferry", "attract"]),
+    ("The collection of rare coins", False, "t", [_OUT_OF_TOWN, ("draw", "praise from experts", "pnts"), ("belong", "to the county", "ps")]),
+    ("The list of approved vendors", False, "t", [("grow", "longer every month", "pns"), ("confuse", "new employees", "pnts")]),
+    ("The box of old photographs", False, "t", [("gather", "dust in the storeroom", "pnts"), ("belong", "to the museum", "ps")]),
+    ("The team of researchers", False, "p", [("work", "with three local schools", "pnts"), ("train", "new volunteers", "pnts"), ("share", "an office near the harbor", "pnts")]),
+    ("The set of instructions", False, "t", [("confuse", "new employees", "pnts"), ("hang", "beside the machine", "pnts")]),
+    ("A bouquet of fresh flowers", False, "t", [("brighten", "the front desk", "pnt"), ("stand", "by the cash register", "pnt")]),
+    ("The leader of the expeditions", False, "p", [("write", "a weekly column", "pnts"), ("speak", "at local schools", "pnts"), ("train", "new guides", "pnts")]),
+    ("The sound of the church bells", False, "t", [("carry", "across the valley", "pn"), ("wake", "the whole street", "pnts")]),
+    ("The captain of the rowers", False, "p", [("train", "new members", "pnts"), ("arrive", "before sunrise", "pns"), ("work", "at the boathouse", "pnts")]),
+    ("The author of the essays", False, "p", [("write", "a weekly column", "pnts"), ("receive", "letters from readers", "pnts"), ("teach", "at the college", "pnts")]),
+    ("The results of the experiment", True, "t", [("puzzle", "the researchers", "pnts"), ("support", "the original theory", "p")]),
+    ("The shelves near the entrance", True, "t", [("hold", "books in eleven languages", "ps"), ("sag", "in the middle", "pnt"), _REPAIR]),
+    ("The players on the team", True, "p", [("practice", "in the old gym", "pnts"), ("travel", "by bus", "pnts"), ("live", "in three different towns", "p")]),
+    ("The paintings in the gallery", True, "t", [_OUT_OF_TOWN, ("draw", "praise from critics", "pnts"), ("belong", "to the county", "ps")]),
+    ("The windows of the old house", True, "t", [("rattle", "in the wind", "pnts"), _REPAIR]),
+    ("The ingredients in the sauce", True, "t", [("come", "from local farms", "ps"), ("cost", "more every year", "pn")]),
+    ("The editors of the magazine", True, "p", [("meet", "above the bakery", "pnts"), ("work", "from home", "pnts"), ("answer", "letters from readers", "pnts")]),
+    ("The trails through the forest", True, "t", [("attract", "runners from the city", "pnts"), ("lead", "to a small lake", "p"), _REPAIR]),
+    ("The nurses on the night shift", True, "p", [("share", "an office near the elevator", "pnts"), ("train", "new volunteers", "pnts"), ("eat", "dinner at midnight", "pns")]),
+    ("The founders of the company", True, "p", [("share", "an office near the harbor", "pnts"), ("speak", "at local schools", "pnts"), ("answer", "calls from customers", "pnts")]),
+    ("The price of the tickets", False, "t", [("rise", "faster than wages", "pnt"), ("keep", "many families away", "pnts")]),
+    ("The flavor of the peppers", False, "t", [("change", "from year to year", "pn"), ("draw", "praise from local cooks", "pnts")]),
+    ("The history of the islands", False, "t", [("fill", "three thick volumes", "p"), ("attract", "scholars from abroad", "pnts")]),
+    ("The manager of the stores", False, "p", [("train", "new cashiers", "pnts"), ("meet", "with suppliers on Fridays", "pnts")]),
+    ("The spokesperson for the unions", False, "p", [("answer", "questions from reporters", "pnts"), ("write", "a weekly column", "pnts")]),
+    ("The owner of the gliders", False, "p", [("give", "lessons on weekends", "pnts"), ("live", "beside the airfield", "pnts")]),
+    ("The keys to the cabinet", True, "t", [("hang", "behind the desk", "pnts"), ("belong", "to the night guard", "ps")]),
+    ("The branches of the old oak", True, "t", [("shade", "the whole yard", "pnts"), ("scrape", "the roof", "pnts")]),
+    ("The members of the council", True, "p", [("meet", "in the town hall", "pnts"), ("answer", "letters from residents", "pnts")]),
+    ("The guards at the gate", True, "p", [("share", "a small office", "pnts"), ("check", "every bag", "pnts")]),
+    ("The photographs in the album", True, "t", [("show", "the town before the flood", "p"), ("puzzle", "the archivists", "pnts")]),
+    ("The ferries across the bay", True, "t", [("carry", "trucks and bicycles", "pnts"), ("attract", "visitors from the city", "pnts")]),
 ]
-_SVA_INTER_MED = ["according to the report", "in most years", "as a rule",
-                  "for better or worse", "at least on paper", "in the curator's view"]
-_SVA_INTER_HARD = [
-    "along with several related items noted earlier",
-    "unlike the examples discussed in the previous chapter",
-    "despite what the introduction seemed to promise",
-    "which the committee reviewed at length last spring",
-    "much to the surprise of the visiting inspectors",
-    "together with the notes that accompanied the original donation",
+# Asides that fit any subject, any verb and any time.
+_ASIDES_MED = ["according to the report", "by most accounts", "it turns out", "as the newsletter points out",
+               "as it happens", "as the town's website notes"]
+_ASIDES_HARD = [
+    "as a short article in the newspaper explained",
+    "as the reporter learned on her first visit",
+    "according to two longtime residents of the town",
+    "contrary to what several visitors had heard",
+    "according to a story in the local papers",
 ]
-_SVA_INTER_HARD_P = [           # ... and for people
-    "together with a colleague from the coast",
-    "unlike the visitors who came the week before",
-    "despite what the newspaper had predicted",
-    "along with two assistants from the main office",
-    "much to the surprise of the visiting inspectors",
-]
-# Past participles that differ from the simple past (the verb rows carry the past only).
-_PP = {"spoke": "spoken", "drew": "drawn", "grew": "grown", "began": "begun", "fell": "fallen",
-       "took": "taken", "became": "become", "woke": "woken", "came": "come", "rose": "risen", "showed": "shown",
-       "wrote": "written", "bore": "borne", "lay": "lain", "oversaw": "overseen", "ran": "run"}
-# Verbs that name a state: "is belonging" is wrong for two reasons, so it is not offered.
-_STATIVE = {"belong", "seem", "need", "deserve", "prefer", "appear", "remain", "hold", "include", "require",
-            "own", "contain", "expect", "support", "show", "smell", "demand", "lead", "come", "be"}
+_ASIDES_PEOPLE = {              # an addition that does not change the number of the subject
+    False: ["together with two assistants from the main office", "along with several friends from the coast"],
+    True: ["together with a colleague from the coast", "along with one assistant from the main office"],
+}
 
 
 # A time cue fixes the tense, so that two of the wrong verbs can have the right number: with
 # every wrong verb of the other number, the right one could be found as the odd one out.
 _SVA_CUES = {"now": ["These days", "Nowadays"], "then": ["In 1995", "Last summer", "A decade ago"],
-             "since": ["since 2019", "since last spring", "since the renovation"]}
+             "since": ["since 2019", "since last spring", "since the new year"]}
 
 
 def _agree(rng, sentence, plural, verbs, kinds=("plain", "now", "then", "since"), cue=None):
@@ -287,8 +271,6 @@ def _agree(rng, sentence, plural, verbs, kinds=("plain", "now", "then", "since")
     sing, plur, past, ing = verbs[:4]
     be = sing == "is"
     pp = "been" if be else _PP.get(past, past)
-    if plur in _STATIVE:
-        kinds = [k for k in kinds if k in ("plain", "since")] or ["plain"]
     kind = rng.choices(kinds, weights=[2 if k == "plain" else 3 for k in kinds])[0]
     num, anti = ("plural", "singular") if plural else ("singular", "plural")
     simple = (plur, sing) if plural else (sing, plur)                      # (right number, other number)
@@ -325,13 +307,11 @@ def _agree(rng, sentence, plural, verbs, kinds=("plain", "now", "then", "since")
 @family(fill_in=True)
 def sva_of_phrase(rng, difficulty):
     """Head noun + 'of' phrase whose nearer noun has the opposite number."""
-    subj, plural, preds = rng.choice(_SVA_OF)
-    pred = rng.choice(preds)
-    verbs = _SVA_VERBS_T[pred]
-    people = pred in ("city", "train", "meet", "write", "speak", "share", "practice", "letters")
-    mid = {"easy": "", "medium": f", {rng.choice(_SVA_INTER_MED)},",
-           "hard": f", {rng.choice(_SVA_INTER_HARD_P if people else _SVA_INTER_HARD)},"}[difficulty]
-    text, correct, ds, pool, when = _agree(rng, f"{subj}{mid} ___ {verbs[4]}.", plural, verbs)
+    subj, plural, sort, preds = rng.choice(_SVA_OF)
+    base, tail, times = rng.choice(preds)
+    asides = _ASIDES_HARD + (_ASIDES_PEOPLE[plural] if sort == "p" else [])
+    mid = {"easy": "", "medium": f", {rng.choice(_ASIDES_MED)},", "hard": f", {rng.choice(asides)},"}[difficulty]
+    text, correct, ds, pool, when = _agree(rng, f"{subj}{mid} ___ {tail}.", plural, _forms(base), kinds=_kinds(times))
     head = subj.split(" of ")[0] if " of " in subj else " ".join(subj.split()[:2])
     return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
@@ -340,26 +320,34 @@ def sva_of_phrase(rng, difficulty):
                  tags=["conventions", "agreement"])
 
 
-_SVA_PAIRS_P = [("the director", "the actors"), ("the coach", "the players"),
-                ("the chef", "the servers"), ("the editor", "the reporters"),
-                ("the mayor", "the council members"), ("the guide", "the hikers")]
-_SVA_PAIRS_T = [("the bridge", "the tunnels", ["repair", "attract", "county"]), ("the mural", "the sculptures", ["attract", "praise", "county"]),
-                ("the engine", "the brakes", ["repair", "fail"]), ("the lobby", "the hallways", ["repair", "smell"]),
-                ("the recipe", "the photographs", ["cover", "praise"]), ("the budget", "the schedules", ["change", "puzzle"])]
+# Two subjects and what either of them, or both, could do: "or", "neither ... nor", "and" and
+# "as well as" must all make sense.
+_SVA_PAIRS = [
+    ("the director", "the actors", [("speak", "to the audience after the show", "pns"), ("give", "interviews to the local radio station", "pnts")]),
+    ("the coach", "the players", [("lead", "the warm-up", "pns"), ("lock", "up the gym after practice", "pns"), ("raise", "money for new uniforms", "pnts")]),
+    ("the chef", "the servers", [("explain", "the menu to new customers", "pns"), ("park", "behind the restaurant", "pnts")]),
+    ("the editor", "the reporters", [("check", "the facts in every story", "pns"), ("answer", "letters from readers", "pnts")]),
+    ("the mayor", "the council members", [("visit", "the schools every fall", "pn"), ("lead", "tours of the town hall", "pnts")]),
+    ("the guide", "the hikers", [("carry", "the first-aid kit", "pns"), ("keep", "a record of the weather", "pnts")]),
+    ("the bridge", "the tunnels", [_REPAIR, ("slow", "the morning traffic", "pnts")]),
+    ("the mural", "the sculptures", [_OUT_OF_TOWN, ("draw", "praise from critics", "pnts")]),
+    ("the engine", "the brakes", [_REPAIR, ("make", "a grinding noise", "pnts")]),
+    ("the lobby", "the hallways", [("flood", "after heavy rain", "pns"), ("need", "new lighting", "ps")]),
+    ("the recipe", "the photographs", [("draw", "praise from readers", "pnts"), ("appear", "on the back cover", "ps")]),
+    ("the budget", "the schedules", [("change", "from month to month", "pns"), ("confuse", "new employees", "pnts")]),
+]
 
 
 def _sva_pair(rng):
-    """(singular subject, plural subject, verb forms) for a pair of people or of things."""
-    if rng.random() < 0.5:
-        return (*rng.choice(_SVA_PAIRS_P), _SVA_VERBS_T[rng.choice(_SVA_ANYONE)])
-    a, b, preds = rng.choice(_SVA_PAIRS_T)
-    return a, b, _SVA_VERBS_T[rng.choice(preds)]
+    """(singular subject, plural subject, a predicate) for a pair of people or of things."""
+    a, b, preds = rng.choice(_SVA_PAIRS)
+    return a, b, rng.choice(preds)
 
 
 @family(fill_in=True)
 def sva_compound(rng, difficulty):
     """Compound subjects: and (plural), or/nor (nearer noun), as well as (first)."""
-    a, b, verbs = _sva_pair(rng)
+    a, b, (base, tail, times) = _sva_pair(rng)
     kinds = {"easy": ["and", "and", "or_near_plural", "or_near_sing", "or_near_sing"],
              "medium": ["or_near_plural", "or_near_sing", "nor", "with"],
              "hard": ["as_well_as", "nor_sing", "or_near_sing", "nor"]}[difficulty]
@@ -386,7 +374,7 @@ def sva_compound(rng, difficulty):
         plural = first == b
         rule = (f"'{link}' does not make a compound subject, so the verb "
                 f"agrees with the first subject, which is {'plural' if plural else 'singular'}")
-    text, correct, ds, pool, when = _agree(rng, f"{subj} ___ {verbs[4]}.", plural, verbs)
+    text, correct, ds, pool, when = _agree(rng, f"{subj} ___ {tail}.", plural, _forms(base), kinds=_kinds(times))
     return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
                  explanation=f"Here {rule}, so '{correct[0]}' is correct.{when}",
@@ -406,11 +394,31 @@ _SVA_INDEF = {
 }
 
 
-_SVA_GROUPS = [("new employees", _SVA_ANYONE), ("visiting scholars", _SVA_ANYONE), ("student volunteers", _SVA_ANYONE),
-               ("festival musicians", _SVA_ANYONE), ("junior architects", _SVA_ANYONE), ("exchange students", _SVA_ANYONE),
-               ("proposals", ["outside", "puzzle"]), ("old manuscripts", ["attract", "puzzle", "county"]),
-               ("wooden bridges", ["attract", "repair", "county"]), ("solar panels", ["cloudy", "repair"]),
-               ("sample jars", ["boxes"]), ("harbor lamps", ["flicker", "repair"])]
+# Whatever "each of the", "both of the", "few of the" or "not one of the" can say of them.
+_SVA_GROUPS = [
+    ("office workers", [("take", "the early train", "pnts"), ("eat", "lunch in the courtyard", "pnts")]),
+    ("visiting scholars", [("stay", "in the old dormitory", "pnts"), ("speak", "at local schools", "pnts")]),
+    ("student volunteers", [("help", "at the food bank", "pnts"), ("tutor", "younger children", "pnts")]),
+    ("festival musicians", [("practice", "in the old gym", "pnts"), ("play", "more than one instrument", "p")]),
+    ("junior architects", [("work", "on the library plans", "pnts"), ("share", "a studio near the harbor", "pnts")]),
+    ("exchange students", [("stay", "with local families", "pnts"), ("study", "in the evening", "pnts")]),
+    ("proposals", [("come", "from outside the city", "p"), ("deal", "with traffic", "p")]),
+    ("old manuscripts", [("attract", "scholars from abroad", "pnts"), ("puzzle", "the archivists", "pnts"), ("belong", "to the county", "ps")]),
+    ("wooden bridges", [("carry", "heavy trucks", "pnts"), _REPAIR]),
+    ("solar panels", [("face", "south", "p"), _REPAIR]),
+    ("sample jars", [("arrive", "by overnight mail", "pns"), ("sit", "in the cold room", "pnts")]),
+    ("harbor lamps", [("flicker", "in high winds", "pns"), _REPAIR]),
+    ("weather stations", [("send", "data to the university", "pnts"), ("run", "on solar power", "pnts")]),
+]
+_SVA_EVERYONE = [
+    ("on the night shift", [("eat", "dinner at midnight", "pns"), ("take", "the first bus home", "pns")]),
+    ("in the brass section", [("practice", "in the old gym", "pnts"), ("arrive", "an hour early", "pns")]),
+    ("at the front desk", [("speak", "at least two languages", "p"), ("answer", "calls from tenants", "pnts")]),
+    ("from the harbor office", [("eat", "lunch on the pier", "pnts"), ("know", "the tide tables by heart", "p")]),
+]
+_SVA_NUMBER_OF = (["office workers", "visiting scholars", "student volunteers", "exchange students", "weather stations", "proposals"],
+                  [("rise", "every year", "pn"), ("grow", "from month to month", "pnts"), ("surprise", "the organizers", "pnts"),
+                   ("keep", "the staff busy", "pnts")])
 
 
 _SVA_INDEF_RULE = {
@@ -438,79 +446,78 @@ _SVA_INDEF_RULE = {
 def sva_indefinite(rng, difficulty):
     """Indefinite pronouns and quantity phrases (each, several, a number of)."""
     quant, plural = rng.choice(_SVA_INDEF[difficulty])
-    group, preds = rng.choice(_SVA_GROUPS)
-    verbs = _SVA_VERBS_T[rng.choice(preds)]
-    if quant == "Everyone":
-        group = rng.choice(["on the night shift", "in the brass section", "at the front desk", "from the harbor office"])
-        verbs = _SVA_VERBS_T[rng.choice(_SVA_ANYONE)]
     if quant == "The number of":
-        verbs = rng.choice([("grows", "grow", "grew", "growing", "faster than anyone expected"),
-                            ("surprises", "surprise", "surprised", "surprising", "the organizers"),
-                            ("falls", "fall", "fell", "falling", "in winter")])
-    text, correct, ds, pool, when = _agree(rng, f"{quant} {group} ___ {verbs[4]}.", plural, verbs)
+        group, preds = rng.choice(_SVA_NUMBER_OF[0]), _SVA_NUMBER_OF[1]
+    else:
+        group, preds = rng.choice(_SVA_EVERYONE if quant == "Everyone" else _SVA_GROUPS)
+    base, tail, times = rng.choice(preds)
+    text, correct, ds, pool, when = _agree(rng, f"{quant} {group} ___ {tail}.", plural, _forms(base), kinds=_kinds(times))
     return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
                  explanation=f"Here {_SVA_INDEF_RULE[quant]}, so '{correct[0]}' is correct.{when}",
                  tags=["conventions", "agreement", "indefinite-pronoun"])
 
 
-# (opening, noun phrase (after the verb), plural, a verb of place or None for 'be' only)
+# After "There": (noun phrase (after the verb), plural, times that make sense)
+_SVA_THERE = [
+    ("several reasons for the delay", True, "p"), ("a simple reason for the delay", False, "p"),
+    ("several errors in the first draft", True, "p"), ("a serious error in the first draft", False, "p"),
+    ("two entrances to the garden", True, "pnt"), ("only one entrance to the garden", False, "pnt"),
+    ("a long line outside the bakery", False, "pnt"), ("no shortage of volunteers", False, "pnt"),
+    ("two trails to the summit", True, "pnt"), ("three candidates for the position", True, "pn"),
+    ("a map of the old quarry in the lobby", False, "pnt"), ("two photographs from the expedition on the wall", True, "pnt"),
+    ("one key to the storeroom", False, "pnt"), ("three bakeries on Elm Street", True, "pnt"),
+    ("a single bridge across the river", False, "pnt"), ("eight students in the evening class", True, "pnt"),
+]
+# (opening, noun phrase, plural, a verb of place or None, a clause that sets the scene in the past)
 _SVA_INV = [
-    ("There", "several reasons for the delay", True, None),
-    ("There", "a simple reason for the delay", False, None),
-    ("There", "two entrances to the garden", True, None),
-    ("There", "only one entrance to the garden", False, None),
-    ("There", "a long line outside the bakery", False, None),
-    ("There", "many ways to reach the summit", True, None),
-    ("There", "no shortage of volunteers", False, None),
-    ("There", "three candidates for the position", True, None),
-    ("There", "several errors in the first draft", True, None),
-    ("There", "a map of the old quarry in the lobby", False, None),
-    ("There", "two photographs from the expedition on the wall", True, None),
-    ("There", "one key to the storeroom", False, None),
-    ("Across the valley", "the ruins of a stone mill", True, "lie"),
-    ("Across the valley", "a single stone mill", False, "stand"),
-    ("Inside the envelope", "two faded tickets", True, None),
-    ("Inside the envelope", "a single faded ticket", False, None),
-    ("Next to the fountain", "the statues of the founders", True, "stand"),
-    ("Next to the fountain", "a statue of the founder", False, "stand"),
-    ("Among the exhibits", "a rare map of the harbor", False, None),
-    ("Among the exhibits", "three maps of the harbor", True, None),
-    ("Beneath the floorboards", "a bundle of letters", False, "lie"),
-    ("Beneath the floorboards", "dozens of letters", True, "lie"),
-    ("At the end of the hallway", "the offices of the dean", True, None),
-    ("At the end of the hallway", "the office of the dean", False, None),
-    ("On the committee", "two former mayors", True, "sit"),
-    ("On the committee", "a former mayor", False, "sit"),
-    ("Above the fireplace", "the portraits of two sea captains", True, "hang"),
-    ("Above the fireplace", "a portrait of the first owner", False, "hang"),
-    ("Along the harbor wall", "the nets of the morning crew", True, "hang"),
-    ("On the shelf by the window", "a row of glass jars", False, "sit"),
+    ("Across the valley", "the ruins of a stone mill", True, "lie", "When the surveyors arrived in 1995"),
+    ("Across the valley", "a single stone mill", False, "stand", "When the surveyors arrived in 1995"),
+    ("Inside the envelope", "two faded tickets", True, None, "When the clerk opened the desk last May"),
+    ("Inside the envelope", "a single faded ticket", False, None, "When the clerk opened the desk last May"),
+    ("Next to the fountain", "the statues of the founders", True, "stand", "When the square reopened last May"),
+    ("Next to the fountain", "a statue of the founder", False, "stand", "When the square reopened last May"),
+    ("Among the exhibits", "a rare map of the harbor", False, None, "When the museum opened its doors in 1995"),
+    ("Among the exhibits", "three maps of the harbor", True, None, "When the museum opened its doors in 1995"),
+    ("Beneath the floorboards", "a bundle of letters", False, "lie", "When the carpenters began work last May"),
+    ("Beneath the floorboards", "dozens of letters", True, "lie", "When the carpenters began work last May"),
+    ("At the end of the hallway", "the offices of the two deans", True, None, "When the college moved here in 1995"),
+    ("At the end of the hallway", "the office of the dean", False, None, "When the college moved here in 1995"),
+    ("Above the fireplace", "the portraits of two sea captains", True, "hang", "When the inn changed hands in 1995"),
+    ("Above the fireplace", "a portrait of the first owner", False, "hang", "When the inn changed hands in 1995"),
+    ("Along the harbor wall", "the nets of the morning crew", True, "hang", "When the reporters arrived last May"),
+    ("On the shelf by the window", "a row of glass jars", False, "sit", "When the shop closed in 1995"),
+    ("At the edge of the field", "two rusted tractors", True, "stand", "When the family sold the farm in 1995"),
+    ("At the edge of the field", "an old water tower", False, "stand", "When the family sold the farm in 1995"),
 ]
 
 
-_SVA_PLACE = {"stand": ("stands", "stand", "stood", "standing"), "lie": ("lies", "lie", "lay", "lying"),
-              "sit": ("sits", "sit", "sat", "sitting"), "hang": ("hangs", "hang", "hung", "hanging")}
+_SVA_PLACE = {verb: _forms(verb) for verb in ("stand", "lie", "sit", "hang")}
 
 
 @family(fill_in=True)
 def sva_inverted(rng, difficulty):
     """Inverted order: the subject follows the verb ('There ___ several...')."""
-    opening, np_, plural, place = rng.choice([x for x in _SVA_INV if (x[0] == "There") == (difficulty == "easy")])
-    sentence = f"{opening} ___ {np_}."
     cue = None
-    if place and rng.random() < 0.6:
-        kind = rng.choice(["plain", "since"])
-        if kind == "since":
-            cue = rng.choice(["since 1990", "since the last renovation"])
-            sentence = f"{sentence[:-1]} {cue}."
-        text, correct, ds, pool, when = _agree(rng, sentence, plural, _SVA_PLACE[place], kinds=(kind,), cue=cue)
+    if difficulty == "easy":
+        opening = "There"
+        np_, plural, times = rng.choice(_SVA_THERE)
+        text, correct, ds, pool, when = _agree(rng, f"There ___ {np_}.", plural, _BE, kinds=_kinds(times))
     else:
-        kinds = ("plain", "now", "then")
-        if difficulty == "hard":
-            cue = rng.choice(["When the inspectors visited last May", "At the time of the 1995 survey"])
-            sentence, kinds = f"{cue}, {low(sentence)}", ("then",)
-        text, correct, ds, pool, when = _agree(rng, sentence, plural, _BE, kinds=kinds, cue=cue)
+        wants = rng.random() < (0.38 if difficulty == "hard" else 0.45)      # the plural verb is the longest of its set
+        opening, np_, plural, place, scene = rng.choice([x for x in _SVA_INV if x[2] == wants])
+        sentence = f"{opening} ___ {np_}."
+        if place and rng.random() < 0.6:
+            kind = rng.choice(["plain", "since"])
+            if kind == "since":
+                cue = rng.choice(["since 1990", "since the flood"])
+                sentence = f"{sentence[:-1]} {cue}."
+            text, correct, ds, pool, when = _agree(rng, sentence, plural, _SVA_PLACE[place], kinds=(kind,), cue=cue)
+        elif difficulty == "hard":
+            text, correct, ds, pool, when = _agree(rng, f"{scene}, {low(sentence)}", plural, _BE, kinds=("then",), cue=scene)
+        else:
+            kinds = ("plain",) if opening in ("Inside the envelope", "Beneath the floorboards") else ("plain", "now", "then")
+            text, correct, ds, pool, when = _agree(rng, sentence, plural, _BE, kinds=kinds)
     num = "plural" if plural else "singular"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
@@ -519,18 +526,19 @@ def sva_inverted(rng, difficulty):
                  tags=["conventions", "agreement", "inverted-order"])
 
 
-# (noun, relative pronoun, verb forms (singular, plural, past, -ing), object, people or things)
+# (noun, relative pronoun, verb, object, people or things, times)
 _SVA_REL = [
-    ("researchers", "who", ("oversees", "oversee", "oversaw", "overseeing"), "the study", "p"),
-    ("architects", "who", ("designs", "design", "designed", "designing"), "the plazas", "p"),
-    ("volunteers", "who", ("runs", "run", "ran", "running"), "the shelter", "p"),
-    ("engineers", "who", ("maintains", "maintain", "maintained", "maintaining"), "the dam", "p"),
-    ("gardeners", "who", ("waters", "water", "watered", "watering"), "the rose beds", "p"),
-    ("novels", "that", ("describes", "describe", "described", "describing"), "the harbor town", "t"),
-    ("bridges", "that", ("spans", "span", "spanned", "spanning"), "the river", "t"),
-    ("theories", "that", ("explains", "explain", "explained", "explaining"), "the data", "t"),
-    ("murals", "that", ("decorates", "decorate", "decorated", "decorating"), "the station", "t"),
-    ("tunnels", "that", ("connects", "connect", "connected", "connecting"), "the two valleys", "t"),
+    ("researchers", "who", "oversee", "the study", "p", "ps"),
+    ("architects", "who", "advise", "the city on new buildings", "p", "ps"),
+    ("volunteers", "who", "run", "the shelter", "p", "ps"),
+    ("engineers", "who", "maintain", "the dam", "p", "ps"),
+    ("gardeners", "who", "tend", "the rose beds", "p", "ps"),
+    ("pilots", "who", "fly", "the rescue helicopter", "p", "ps"),
+    ("novels", "that", "describe", "the harbor town", "t", "p"),
+    ("bridges", "that", "span", "the river", "t", "ps"),
+    ("theories", "that", "explain", "the data", "t", "p"),
+    ("murals", "that", "decorate", "the station", "t", "ps"),
+    ("tunnels", "that", "connect", "the two valleys", "t", "ps"),
 ]
 
 
@@ -539,7 +547,7 @@ def sva_relative(rng, difficulty):
     """Relative clauses: the verb agrees with the noun that 'who' or 'that' stands for.
 
     'One of the X who ___' is left out: many careful writers use a singular verb there."""
-    nouns, rel, verbs, obj, cat = rng.choice(_SVA_REL)
+    nouns, rel, base, obj, cat, times = rng.choice(_SVA_REL)
     noun = "theory" if nouns == "theories" else nouns[:-1]
     name, other = rng.sample(NAMES, 2)
     form = rng.choice({"easy": ["plain", "plural"], "medium": ["plain", "plain", "plural", "subject"],
@@ -565,8 +573,7 @@ def sva_relative(rng, difficulty):
                 else f"{name} chose the only one of the {nouns}")
         rule = (f"'the only one' makes '{rel}' refer to a single {noun}, so the "
                 "verb is singular")
-    kinds = ("plain", "since") if cat == "p" or nouns in ("bridges", "murals", "tunnels") else ("plain",)
-    text, correct, ds, pool, when = _agree(rng, f"{lead} {rel} ___ {obj}{{s}}{rest}", plural, verbs, kinds=kinds)
+    text, correct, ds, pool, when = _agree(rng, f"{lead} {rel} ___ {obj}{{s}}{rest}", plural, _forms(base), kinds=_kinds(times))
     return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
                  explanation=(f"Find what the relative pronoun stands for: {rule}. "
@@ -574,59 +581,70 @@ def sva_relative(rng, difficulty):
                  tags=["conventions", "agreement", "relative-clause"])
 
 
-# Groups that act as one body. "Faculty", "cast", "crew", "family" and "audience" are left
-# out: their members often act separately, and a plural verb is then standard too.
-
-
-# Groups that act as one body. "Faculty", "cast", "crew", "family" and "audience" are left
-# out: their members often act separately, and a plural verb is then standard too.
-_SVA_COLL = ["committee", "jury", "orchestra", "board", "council", "choir", "company", "agency", "club"]
-_SVA_COLL_FITS = {"committee": ["of twelve members", "of retired judges"], "board": ["of twelve members", "of parents and teachers"],
-                  "council": ["of twelve members", "of volunteers from three towns"], "club": ["of forty members", "of retired pilots"],
-                  "jury": ["of twelve members", "of volunteers from three towns"],
-                  "orchestra": ["of forty musicians", "of young performers"], "choir": ["of forty singers", "of young performers"],
-                  "company": ["of forty employees", "with offices in three towns"],
-                  "agency": ["with offices in three towns", "of forty employees"]}
-_SVA_FIELDS = ["Economics", "Physics", "Statistics", "Mathematics", "Linguistics", "Gymnastics"]
-_SVA_FIELD_TAILS = [("a popular elective", "popular electives"), ("a graduation requirement", "graduation requirements"),
-                    ("offered only in the spring term", "offered only in the spring term")]
+# Groups that act as one body, what each does, and phrases that name its people. "Faculty",
+# "cast", "crew", "family" and "audience" are left out: their members often act separately,
+# and a plural verb is then standard too.
+_SVA_COLL = [
+    ("committee", "members", ["of twelve volunteers", "of retired judges"],
+     [("meet", "in the town hall", "pnts"), ("review", "every grant request", "pns"), ("look", "for a new site", "nt")]),
+    ("panel", "members", ["of twelve experts", "of retired judges"],
+     [("judge", "the baking contest", "pnt"), ("meet", "behind closed doors", "pnts")]),
+    ("orchestra", "members", ["of forty musicians", "of young performers"],
+     [("rehearse", "in the old theater", "pnts"), ("play", "for schoolchildren", "pnts"), ("tour", "the valley each spring", "pn")]),
+    ("board", "members", ["of twelve trustees", "of parents and teachers"],
+     [("meet", "in the library", "pnts"), ("look", "for a new director", "nt"), ("oversee", "the school's budget", "pns")]),
+    ("council", "members", ["of twelve residents", "of volunteers from three towns"],
+     [("meet", "in the town hall", "pnts"), ("oversee", "the parks", "pns")]),
+    ("choir", "members", ["of forty singers", "of young performers"],
+     [("rehearse", "in the chapel", "pnts"), ("perform", "in four languages", "pns"), ("travel", "by bus", "pnts")]),
+    ("company", "employees", ["of forty mechanics", "with offices in three towns"],
+     [("repair", "bicycles", "pnts"), ("train", "apprentices", "pnts"), ("work", "with two colleges", "pnts")]),
+    ("agency", "employees", ["with offices in three towns", "of forty tutors"],
+     [("place", "teachers in rural schools", "pnts"), ("handle", "complaints from tenants", "pnts")]),
+    ("club", "members", ["of forty volunteers", "of retired pilots"],
+     [("restore", "old radios", "pnts"), ("race", "model boats", "pnts"), ("meet", "above the bakery", "pnts")]),
+]
+_SVA_FIELDS = ["Economics", "Physics", "Statistics", "Mathematics", "Linguistics"]
+_SVA_FIELD_TAILS = [("a popular elective", "popular electives"), ("offered only in the spring term", "offered only in the spring term"),
+                    ("taught in the oldest building on campus", "taught in the oldest building on campus")]
 
 
 @family(fill_in=True)
 def sva_collective(rng, difficulty):
     """Collective nouns and -ics subjects are singular; 'the members of' one, or two
     fields, are plural, so the singular verb is not right every time."""
-    noun = rng.choice(_SVA_COLL)
-    verbs = _SVA_VERBS_T[rng.choice(["meet", "expect", "deserve", "notices"])]
+    noun, people, phrases, preds = rng.choice(_SVA_COLL)
+    base, tail, times = rng.choice(preds)
+    verbs = _forms(base)
     plural = rng.random() < 0.45
     field = rng.choice(_SVA_FIELD_TAILS)
     if plural and not (difficulty == "hard" and rng.random() < 0.5):
-        subj = f"The members of the {noun}"
+        subj = f"The {people} of the {noun}"
         if difficulty != "easy":
-            subj += rng.choice([", according to the notice,", ", in most years,", ", as a rule,"])
-        rule = f"the subject is the plural 'members'; '{noun}' is inside the phrase after 'of'"
+            subj += f", {rng.choice(_ASIDES_MED)},"
+        rule = f"the subject is the plural '{people}'; '{noun}' is inside the phrase after 'of'"
     elif plural:
         one, two = rng.sample(_SVA_FIELDS, 2)
-        verbs = (*_BE, field[1])
+        verbs, tail, times = _BE, field[1], "pnts"
         subj = f"{one} and {low(two)}"
         rule = "two fields of study joined by 'and' form a plural subject"
     elif difficulty == "easy":
         subj = f"The {noun}"
         rule = f"a collective noun like '{noun}' acting as a unit is singular"
     elif difficulty == "medium":
-        subj = f"The {noun} {rng.choice(_SVA_COLL_FITS[noun])}"
+        subj = f"The {noun} {rng.choice(phrases)}"
         rule = (f"the collective noun '{noun}' is singular even though the "
-                "phrase after it names many people")
+                "phrase after it has a plural noun")
     elif rng.random() < 0.5:
         subject = rng.choice(_SVA_FIELDS)
-        verbs = (*_BE, field[0])
+        verbs, tail, times = _BE, field[0], "pnts"
         subj = f"{subject}, like several other courses that end with the letter s,"
         rule = f"'{subject}' names one field of study and is singular despite its -s ending"
     else:
-        subj = f"The {noun}, whose members {rng.choice(['come from six countries', 'were chosen by lottery', 'serve for three years'])},"
+        subj = f"The {noun}, whose {people} {rng.choice(['come from six countries', 'live in four different towns', 'speak five languages'])},"
         rule = (f"'{noun}' is a singular collective noun; the plural "
-                "'members' inside the clause is not the subject")
-    text, correct, ds, pool, when = _agree(rng, f"{subj} ___ {verbs[4]}.", plural, verbs)
+                f"'{people}' inside the clause is not the subject")
+    text, correct, ds, pool, when = _agree(rng, f"{subj} ___ {tail}.", plural, verbs, kinds=_kinds(times))
     return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
                  subskill="subject_verb_agreement",
                  explanation=f"Here {rule}, so '{correct[0]}' is correct.{when}",
@@ -679,8 +697,8 @@ _SVA_PASSAGES = [
      "Each of the frames anchored to the seafloor ___ about forty coral fragments.", False,
      ("holds", "hold", "held", "holding"), "plain", "", "Divers check the frames twice a month."),
     ("The island once had four ferries.",
-     "In those days, the captains of the largest boat ___ their own timetable.", True,
-     ("keeps", "keep", "kept", "keeping"), "then", "In those days", "Passengers simply waited on the pier."),
+     "In those days, the ticket sellers at the main dock ___ more than a thousand fares a day.", True,
+     ("collects", "collect", "collected", "collecting"), "then", "In those days", "In summer the line reached the church."),
     ("The clinic began as a single room above a pharmacy.",
      "Nowadays, its network of nurses and volunteers ___ patients in four languages.", False,
      ("greets", "greet", "greeted", "greeting"), "now", "Nowadays", "A fifth language will be added in the fall."),
@@ -699,8 +717,8 @@ def sva_passage(rng, difficulty):
     lead, sentence, plural, verbs, kind, cue, close = rng.choice(_SVA_PASSAGES)
     num = "plural" if plural else "singular"
     if difficulty == "hard" and ", ___" not in sentence:
-        sentence = sentence.replace(" ___", rng.choice([", perhaps surprisingly, ___", ", as the guides like to say, ___",
-                                                        ", to the surprise of many, ___"]))
+        sentence = sentence.replace(" ___", rng.choice([", it turns out, ___", ", as it happens, ___",
+                                                        ", as a recent article explains, ___"]))
     text, correct, ds, pool, when = _agree(rng, sentence, plural, verbs, kinds=(kind,), cue=cue)
     text = f"{lead} {text}" if difficulty == "easy" else f"{lead} {text} {close}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool,
@@ -724,7 +742,7 @@ _SVA_OF_SHORT = {
     "The nurses on the night shift": "the night shift nurses", "The founders of the company": "the company founders",
     "The price of the tickets": "the ticket price", "The flavor of the peppers": "the pepper flavor",
     "The history of the islands": "the island history", "The manager of the stores": "the store manager",
-    "The spokesperson for the unions": "the unions' spokesperson", "The pilot of the gliders": "the glider pilot",
+    "The spokesperson for the unions": "the unions' spokesperson", "The owner of the gliders": "the gliders' owner",
     "The keys to the cabinet": "the cabinet keys", "The branches of the old oak": "the old oak branches",
     "The members of the council": "the council members",
     "The guards at the gate": "the gate guards", "The photographs in the album": "the album photographs",
@@ -735,18 +753,19 @@ _SVA_OF_SHORT = {
 @family(fill_in=True)
 def sva_clause_options(rng, difficulty):
     """The blank covers subject + verb; each option is a whole clause opener."""
-    subj, plural, preds = rng.choice([x for x in _SVA_OF if x[0] in _SVA_OF_SHORT])
-    sing, plur, past, ing, tail = _SVA_VERBS_T[rng.choice(preds)]
+    subj, plural, _sort, preds = rng.choice(_SVA_OF)
+    base, tail, times = rng.choice(preds)
+    sing, plur, past, ing = _forms(base)
     pp = _PP.get(past, past)
     aux_r, aux_w = ("have", "has") if plural else ("has", "have")
     right, wrong = (plur, sing) if plural else (sing, plur)
-    if rng.random() < 0.4:
+    if "s" in times and rng.random() < 0.45:
         right, wrong = f"{aux_r} {pp}", f"{aux_w} {pp}"
     num = "plural" if plural else "singular"
     head = subj.split(" of ")[0] if " of " in subj else " ".join(subj.split()[:2])
     frame = rng.choice(["According to the newsletter, ___ {t}.",
                         "As the report notes, ___ {t}.",
-                        "Visitors soon learn that ___ {t}.",
+                        "It is no secret that ___ {t}.",
                         "By all accounts, ___ {t}."])
     sl = low(subj)
     short = _SVA_OF_SHORT[subj]
@@ -813,11 +832,11 @@ _BND = [
      ("Fewer patients now use the emergency room", "because the clinic has extended its evening hours")),
     ("The forecast called for clear skies", "a thunderstorm rolled in by noon", "contrast", ["Although", "Even though"],
      ("A thunderstorm rolled in by noon", "even though the forecast had called for clear skies")),
-    ("The novel received glowing reviews", "sales were disappointing", "contrast", ["Although", "Even though", "While"],
+    ("The novel received glowing reviews", "sales in the first year were disappointing", "contrast", ["Although", "Even though", "While"],
      ("Sales of the novel were disappointing", "even though it received glowing reviews")),
     ("The trail is only four miles long", "it climbs nearly two thousand feet", "contrast", ["Although", "Even though", "While"],
      ("The trail climbs nearly two thousand feet", "even though it is only four miles long")),
-    ("The recipe looked simple", "the sauce took three attempts to get right", "contrast", ["Although", "Even though", "While"],
+    ("The recipe for the sauce looked simple", "it took three attempts to get right", "contrast", ["Although", "Even though", "While"],
      ("The sauce took three attempts to get right", "even though the recipe looked simple")),
     ("The team lost its first six games", "it finished the season with a winning record", "contrast", ["Although", "Even though"],
      ("The team finished the season with a winning record", "even though it lost its first six games")),
@@ -847,6 +866,114 @@ _BND = [
 ]
 
 
+# A sentence that can stand before a pair, and one that can follow it, by the pair's first clause.
+_BND_LEAD = {
+    "The museum extended its hours for the festival": "The town was full of visitors in June.",
+    "The new bridge cut the commute in half": "The two halves of the city used to be an hour apart.",
+    "Volunteers planted three hundred saplings along the river": "Floods had been eating away at the shore.",
+    "The orchestra rehearsed the symphony for weeks": "The composer flew in for opening night.",
+    "Solar panels now cover the school's roof": "The principal is pleased with last year's project.",
+    "The bakery sells out of sourdough by noon": "The shop on Elm Street has a loyal following.",
+    "Migrating cranes stop at the wetland each autumn": "The refuge is busiest in October.",
+    "The committee approved the revised budget": "The long debate is finally over.",
+    "Heavy rain delayed the construction schedule": "The theater had to be ready by September.",
+    "The athletes trained at high altitude for months": "The coach had a plan.",
+    "The startup designed an award-winning app": "The company began with four people in a garage.",
+    "The ferry runs only twice a day in winter": "Life on the island follows the timetable.",
+    "The archive digitized its oldest maps": "The city's collection has a new audience.",
+    "The garden club planted milkweed along the fence": "The schoolyard used to have no butterflies at all.",
+    "The telescope sits on a remote plateau": "The site was chosen for its dark skies.",
+    "The marathon course climbs two long hills": "The spring race is not an easy one.",
+    "The clinic extended its evening hours": "The hospital has noticed a change.",
+    "The forecast called for clear skies": "The picnic was planned for a Saturday in June.",
+    "The novel received glowing reviews": "Critics and readers do not always agree.",
+    "The trail is only four miles long": "Do not judge the hike by the map.",
+    "The recipe for the sauce looked simple": "The cooking class chose a dish from Naples.",
+    "The team lost its first six games": "The town still talks about that basketball season.",
+    "The lighthouse was automated in 1987": "Gull Rock is not as empty as it looks.",
+    "The violinist broke a string during the finale": "The concert ended with a small surprise.",
+    "The town repaved Main Street last spring": "Drivers have started to complain again.",
+    "The storm knocked out power for two days": "January's weather was the worst in years.",
+    "The lecture hall seats three hundred": "The university had not expected such interest.",
+    "The museum's new wing cost twice the estimate": "Taxpayers here are not easily discouraged.",
+    "The robotics team practiced for six months": "The state finals were held in May.",
+    "The tower clock is more than a century old": "Visitors often photograph the old town hall.",
+    "The documentary premiered to a packed theater": "The film festival opened on Friday.",
+    "The glacier has retreated a mile since 1950": "Scientists have photographed the valley for decades.",
+    "The new library has a rooftop garden": "The building opened in March.",
+    "The river ferry carries bicycles for free": "The crossing is popular with cyclists.",
+    "The workshop repairs old violins": "The door on Mill Street is easy to miss.",
+    "The lab measures air quality every hour": "The university built a station on the roof.",
+    "The new filter removes sand and silt": "The water plant changed its equipment in May.",
+    # a verb and its object
+    "Engineers now believe": "Inspectors spent a week under the deck.",
+    "The latest report shows": "Harlan is no longer a quiet village.",
+    "Many residents hope": "The pier has been quiet for two years.",
+    "The curator suspects": "The envelope has no stamp and no postmark.",
+    "A small label explains": "A thin gold line runs around the vase's neck.",
+    "Most visitors assume": "The bell tower leans a little to the east.",
+    "Local farmers say": "The apple harvest was small this year.",
+    "The logbook proves": "Historians had doubted the captain's story.",
+    "The new coach thinks": "The team now trains for only an hour.",
+    "Few students realize": "The equipment room is on the second floor.",
+    "The mayor's letter claims": "Not everyone trusts the new plan.",
+    "Biologists have learned": "The study followed two hundred tagged frogs.",
+    # a list
+    "The exhibit features three local artists": "The gallery reopens on Saturday.",
+    "The committee approved three projects": "The town has money to spend this year.",
+    "The hike passes four landmarks": "The loop takes about three hours.",
+    "The recipe calls for only three ingredients": "The secret of these rolls is simplicity.",
+    "The course covers three periods": "The class meets twice a week.",
+    "The lab studies three kinds of pollinators": "The greenhouse is in bloom from May to October.",
+    "The festival awards prizes in three categories": "Entries are due in March.",
+    "The clinic offers three services at no cost": "A bus with two nurses visits the market on Fridays.",
+    "The orchestra performed works by three composers": "Saturday's concert ran late.",
+    "The report identifies three risks": "The company's directors met on Monday.",
+    "The shop repairs three instruments": "Musicians drive for hours to reach Mill Street.",
+    "The grant pays for two things": "The science department had good news in May.",
+    # a statement and its explanation
+    "The results surprised the team": "The lab tested forty samples of sediment.",
+    "The decision was easy for the board members": "The school could be built in either of two places.",
+    "The bridge cannot carry the new trucks": "The fire department has a problem.",
+    "The plan had a flaw": "The company wanted to open by June.",
+    "The crew faced a new problem": "Work on the dam stopped in April.",
+    "The data told a clear story": "The seabirds were counted again last spring.",
+    "The audience had one complaint": "The theater sent out a survey after the play.",
+    "The coach made an unusual request": "The season had started badly.",
+    "Her answer surprised the panel": "The cellist was asked where she had studied.",
+    "The experiment had an obvious limitation": "The study has been widely shared.",
+    "The town made a bold choice": "Traffic had spoiled the old center.",
+    "The storm did one good thing": "The wind tore the roofs off three barns.",
+}
+_BND_CLOSE = {
+    "The forecast called for clear skies": "Everyone moved into the barn.",
+    "The novel received glowing reviews": "The paperback did better.",
+    "The trail is only four miles long": "Bring plenty of water.",
+    "The recipe for the sauce looked simple": "The secret was patience.",
+    "The team lost its first six games": "The players still meet every summer.",
+    "The lighthouse was automated in 1987": "She welcomes visitors on Sundays.",
+    "The violinist broke a string during the finale": "The applause lasted five minutes.",
+    "The town repaved Main Street last spring": "Repairs will not be cheap.",
+    "The storm knocked out power for two days": "Neighbors came for bread by candlelight.",
+    "The lecture hall seats three hundred": "Latecomers listened from the stairs.",
+    "The museum's new wing cost twice the estimate": "Work begins in the spring.",
+    "The robotics team practiced for six months": "A loose wire was to blame.",
+    "The tower clock is more than a century old": "It is wound by hand every Monday.",
+    "The exhibit features three local artists": "Admission is free.",
+    "The committee approved three projects": "Work will start in April.",
+    "The hike passes four landmarks": "The last mile is steep.",
+    "The recipe calls for only three ingredients": "The rest is patience.",
+    "The course covers three periods": "There is no final exam.",
+    "The lab studies three kinds of pollinators": "The results will be published next year.",
+    "The festival awards prizes in three categories": "The winners are announced on Sunday.",
+    "The clinic offers three services at no cost": "No appointment is needed.",
+    "The orchestra performed works by three composers": "The hall was full.",
+    "The report identifies three risks": "The directors promised to act.",
+    "The shop repairs three instruments": "Most repairs take a month.",
+    "The grant pays for two things": "The first students start in June.",
+}
+
+
 _BND_ADV = {"cause": ["therefore", "as a result", "consequently"],
             "contrast": ["however", "nevertheless", "even so"],
             "addition": ["moreover", "in addition", "furthermore"]}
@@ -868,8 +995,7 @@ _BND_OBJECT = [
     ("The mayor's letter claims", "the park will cost nothing to maintain"),
     ("Biologists have learned", "the frogs return to the pond where they hatched"),
 ]
-_JOIN_STEM = ("Which choice most effectively joins the two ideas while following the "
-              "conventions of standard English?")
+_JOIN_STEM = "Which version follows the conventions of Standard English?"
 
 
 _SPLICE = "Comma splice: a comma alone cannot join two independent clauses."
@@ -972,8 +1098,7 @@ def bnd_blank_junction(rng, difficulty):
     correct, ds = _junction(rng, structure, left, right, conj)
     text = f"{' '.join(left.split()[:-1])} ___ {' '.join(right.split()[1:])}."
     if difficulty == "hard":
-        text = rng.choice(["The town newsletter told the story in March. ", "Here is what the notes say. ",
-                           "One line in the report stands out. "]) + text
+        text = f"{_BND_LEAD[left if structure == 'object' else a]} {text}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="clause_joining",
                  explanation=_JUNCTION_WHY[structure],
                  tags=["conventions", "boundaries", "junction"])
@@ -989,9 +1114,9 @@ _BND_ADV_BEFORE = [
     ("Most plants in this valley bloom in spring.", "This one flowers in late August", "it waits for the autumn rain"),
     ("The first two samples were useless.", "The third was almost perfect", "it had been frozen within an hour"),
     ("The first printing sold only two hundred copies.", "The second sold out in a week", "a critic had praised the book on the radio"),
-    ("Most members of the orchestra are professionals.", "The harpist is a dairy farmer", "she practices after the evening milking"),
+    ("Most members of the orchestra are professionals.", "The harpist is a dairy farmer", "she milks forty cows before every rehearsal"),
     ("The clinic's old wing is always crowded.", "The new one has room to spare", "it opened only last month"),
-    ("Most of the paintings in the hall are copies.", "The portrait by the door is an original", "the family refused to sell it"),
+    ("Most of the paintings in the hall are copies.", "The portrait by the door is an original", "it was painted in this very room"),
     ("The map of 1850 shows a village here.", "The map of 1900 shows none", "a flood had emptied it in 1872"),
     ("The other schools start at eight.", "Ours starts at nine", "its buses serve the farthest farms"),
 ]
@@ -1099,7 +1224,7 @@ _BND_LISTS = [
 # (clause, a clause that explains it, a phrase that only describes its last words)
 _BND_EXPLAIN = [
     ("The results surprised the team", "every sample contained traces of copper", "had expected no metal at all"),
-    ("The decision was easy for the board", "the second site was closer to the river", "had visited both sites twice"),
+    ("The decision was easy for the board members", "the second site was closer to the river", "had visited both sites twice"),
     ("The bridge cannot carry the new trucks", "its deck was built for wagons", "weigh twice as much as the old ones"),
     ("The plan had a flaw", "it depended on a single supplier", "went unnoticed for months"),
     ("The crew faced a new problem", "the only road to the site had washed out", "took three weeks to solve"),
@@ -1136,7 +1261,7 @@ def bnd_colon(rng, difficulty):
         a = lead.split()[-1]
         right = why if clause else phrase
         first = right.split()[0]
-        who = "who" if a in ("team", "board", "panel") else "which"
+        who = "who" if a in ("team", "members", "panel") else "which"
         if clause:
             correct = (f"{a}: {first}", "Correct. A colon after a complete clause introduces the explanation that follows.")
             ds = [(f"{a}, {first}", _SPLICE), (f"{a} {first}", _FUSED),
@@ -1151,7 +1276,7 @@ def bnd_colon(rng, difficulty):
         left = lead
     text = f"{' '.join(left.split()[:-1])} ___ {' '.join(right.split()[1:])}."
     if difficulty == "hard":
-        text = rng.choice(["The newsletter ran a short report. ", "The minutes from May are brief. "]) + text
+        text = f"{_BND_LEAD[lead]} {text}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="clause_joining",
                  explanation=expl, tags=["conventions", "boundaries", "colon"], est=50)
 
@@ -1197,23 +1322,53 @@ def bnd_dependent(rng, difficulty):
                  tags=["conventions", "boundaries", "dependent-clause"], est=45)
 
 
-_BND_THIRD = {"because": ["few people were surprised", "the matter needed no explanation"],
-              "after": ["few people were surprised", "the town sent a letter of thanks"],
-              "even though": ["few people complained", "nobody lost heart"]}
+# A clause that can follow the second half of a pair, as its main clause or as a sentence of its own.
+_BND_THEN = {
+    "Attendance doubled within a week": "the café hired two more cooks",
+    "Local businesses reported a surge in customers": "house prices began to rise",
+    "The river banks are already more stable": "herons have begun to return",
+    "The premiere drew a standing ovation": "even the hardest passages sounded easy",
+    "The school's energy bills have dropped sharply": "the science classes have real data to study",
+    "Regular customers arrive before nine": "latecomers have to settle for rye",
+    "Birdwatchers gather at the wetland each autumn": "the inn is full every October",
+    "The new plan takes effect next month": "work on the playground can begin",
+    "The crew worked double shifts": "the opening was moved to May",
+    "The athletes' endurance improved dramatically": "they won five of their next six races",
+    "Investors took notice almost immediately": "the founders moved to a larger office",
+    "Islanders plan their errands carefully": "the general store stocks up in October",
+    "Scholars abroad can now consult the oldest maps": "the originals can stay in the vault",
+    "Monarch butterflies returned within a month": "the neighbors planted some too",
+    "Astronomers travel for days to reach the telescope": "the night sky there is almost perfectly dark",
+    "Most runners slow down after mile twenty": "the water tables are set closer together",
+    "Fewer patients now use the emergency room": "parents no longer have to miss work",
+    "A thunderstorm rolled in by noon": "the organizers had put up a tent",
+    "Sales of the novel were disappointing": "few bookstores kept it in stock",
+    "The trail climbs nearly two thousand feet": "most hikers need three hours to finish it",
+    "The sauce took three attempts to get right": "the instructions left out a step",
+    "The team finished the season with a winning record": "the fans kept coming",
+    "A keeper still lives on the island": "the lens is polished every week",
+    "The violinist finished the piece on three strings": "the audience noticed nothing",
+    "The potholes on Main Street are already returning": "truck drivers have begun to avoid the street",
+    "The bakery kept its wood oven running": "nobody on Elm Street went without bread",
+    "Six hundred people came to the talk": "no one was turned away",
+    "The council has approved another new wing": "the voters seem pleased",
+    "The team's robot stalled in the first round": "the students were not discouraged",
+    "The tower clock still keeps perfect time": "its gears have never been replaced",
+}
 
 
 def _dependent_second(rng, back):
     """A dependent clause in the middle: does it finish this sentence or open the next one?"""
     main, dep = back
-    word = next(w for w in _BND_THIRD if dep.startswith(w))
+    word = next(w for w in ("because", "after", "even though") if dep.startswith(w))
     opens = rng.random() < 0.5
     a, rest = main.split()[-1], dep[len(word):].strip()
     b = f"{word} {rest.split()[0]}"
     tail = " ".join(rest.split()[1:])
-    third = rng.choice(_BND_THIRD[word])
+    third = _BND_THEN[main]
     text = f"{' '.join(main.split()[:-1])} ___ {tail}{', ' + third if opens else ''}."
     if not opens:
-        text += f" {cap(rng.choice(_BND_THIRD[word]))}."
+        text += f" {cap(third)}."
     stop = rng.choice([";", "."])
     second = f"{a}{stop} {b if stop == ';' else cap(b)}"
     none = f"{a} {b}"
@@ -1291,7 +1446,7 @@ _OWNERS = [("teacher", "teachers"), ("coach", "coaches"), ("architect", "archite
            ("artist", "artists"), ("engineer", "engineers"), ("designer", "designers"), ("student", "students"), ("sailor", "sailors")]
 
 
-_OWNERS_IRREGULAR = [("child", "children"), ("woman", "women"), ("man", "men"), ("person", "people")]
+_OWNERS_IRREGULAR = [("child", "children"), ("woman", "women"), ("man", "men"), ("fisherman", "fishermen")]
 
 
 # =========================================================================== #
@@ -1351,14 +1506,22 @@ def punct_possessive(rng, difficulty):
                  tags=["conventions", "punctuation", "possessive"])
 
 
+_TWO_OWNERS = [x for x in _OWNERS if x[0] not in ("neighbor", "player", "student")]
+# (lead for one owner, for several, two ways to go on at the higher tiers)
+_TWO_LEADS = [("Only one {one} rented the studio last year.", "Two {many} shared the studio last year.",
+               [", from March to October.", ", according to the landlord."]),
+              ("A single {one} lived in the house after the war.", "Three {many} lived in the house after the war.",
+               [", when rooms were hard to find.", ", according to the old records."])]
+_TWO_RESTS = [("were on display in the lobby", "Visitors may not touch them."), ("were lost in the flood", "Nobody had thought to move them."),
+              ("were sold at the spring fair", "The money went to the school."), ("are kept in a glass case", "The key hangs in the office.")]
 _TWO_THINGS = [("notebook", "cover"), ("letter", "envelope"), ("painting", "frame"), ("map", "border"), ("photograph", "caption"),
-               ("report", "title page"), ("recipe", "last step"), ("violin", "case"), ("poem", "opening line"), ("boat", "hull")]
+               ("report", "title page"), ("recipe", "last step"), ("violin", "case"), ("poem", "opening line"), ("lamp", "shade")]
 
 
 @family(fill_in=True)
 def punct_two_nouns(rng, difficulty):
     """Two nouns in a row, plural or possessive: "the two singers' letters", "this singer's letter's envelope"."""
-    one, many = rng.choice(_OWNERS)
+    one, many = rng.choice(_TWO_OWNERS)
     thing, part = rng.choice(_TWO_THINGS)
     kind = rng.choice(["many", "one", "part"])
     good = {"many": f"{many}' {thing}s", "one": f"{one}'s {thing}s", "part": f"{one}'s {thing}'s"}[kind]
@@ -1368,16 +1531,14 @@ def punct_two_nouns(rng, difficulty):
                f"{one}'s {thing}'s": f"The apostrophe in '{thing}'s' claims that the {thing} owns the next word, and it does not.",
                f"{many} {thing}'s": (f"The first apostrophe is missing: the {thing}{'s belong' if kind != 'part' else ' belongs'} to the "
                                      f"{many if kind == 'many' else one}.")}
-    rest = f"{part} was missing" if kind == "part" else rng.choice(["were on display in the lobby", "were lost in the flood",
-                                                                     "were sold at the spring fair", "are kept in a glass case"])
-    lead = rng.choice([("Only one {one} rented the studio last year.", "Two {many} shared the studio last year."),
-                       ("A single {one} lived in the house after the war.", "Three {many} lived in the house after the war.")])
-    lead = lead[kind == "many"].format(one=one, many=many)
+    rest, close = (f"{part} was missing", "A dealer found it years later.") if kind == "part" else rng.choice(_TWO_RESTS)
+    single, several, more = rng.choice(_TWO_LEADS)
+    lead = (several if kind == "many" else single).format(one=one, many=many)
     if difficulty != "easy":
-        lead = lead[:-1] + rng.choice([", and the town remembers it well.", ", according to the old records."])
+        lead = lead[:-1] + rng.choice(more)
     text = f"{lead} The ___ {rest}."
     if difficulty == "hard":
-        text += " " + rng.choice(["The curator wrote a note about it.", "Nobody could say why.", "The local paper ran a short story."])
+        text += f" {close}"
     word = {"many": f"There are several {many}, so the owner is '{many}'' with the apostrophe after the -s; '{thing}s' is only a plural.",
             "one": f"There is one {one}, so the owner is '{one}'s'; '{thing}s' is only a plural.",
             "part": f"There is one {one}, who owns the {thing}, and the {part} belongs to the {thing}: both nouns show ownership."}[kind]
@@ -1386,34 +1547,35 @@ def punct_two_nouns(rng, difficulty):
                  tags=["conventions", "punctuation", "possessive", "plural"], est=50)
 
 
-# (sentence, the form that fits it, what the pronoun stands for, a phrase that puts a noun of the other number in between)
+# (sentence, the form that fits it, what the pronoun stands for, a phrase that puts a noun of the
+# other number in between, a sentence that can stand before it)
 _ITS = [
-    ("The museum{x} reopened ___ east wing after a two-year renovation", "its", "museum", "unlike the galleries nearby"),
-    ("The spacecraft{x} adjusted ___ course as it approached the moon", "its", "spacecraft", "guided by two small computers"),
-    ("The city{x} repaved ___ oldest streets last summer", "its", "city", "with help from three neighboring towns"),
-    ("The novel{x} earned praise for ___ vivid descriptions of the coast", "its", "novel", "unlike the author's earlier books"),
-    ("The river{x} changed ___ course after the flood", "its", "river", "swollen by weeks of storms"),
-    ("The old oak{x} dropped most of ___ leaves in a single night", "its", "oak", "unlike the maples beside it"),
-    ("The bridge{x} lost part of ___ north railing in the storm", "its", "bridge", "like many others in the county"),
-    ("The divers{x} stored ___ tanks in the boathouse", "their", "divers", "after a long day at the reef"),
-    ("The twin towers{x} lost ___ bells in the war", "their", "towers", "built by a single mason"),
-    ("Both rivers{x} have changed ___ courses since 1900", "their", "rivers", "fed by the same glacier"),
-    ("The cranes{x} build ___ nests among the reeds", "their", "cranes", "once a rare sight in this marsh"),
-    ("The old maps{x} have lost most of ___ color", "their", "maps", "kept for years in a damp cellar"),
-    ("The volunteers{x} planted ___ last trees at dusk", "their", "volunteers", "led by a retired teacher"),
-    ("The two novels{x} owe ___ success to one critic", "their", "novels", "written by the same author"),
-    ("The lab reported that ___ unlikely the samples were contaminated", "it's", "", ""),
-    ("Residents say ___ been years since the fountain last worked", "it's", "", ""),
-    ("The forecast suggests ___ going to rain all weekend", "it's", "", ""),
-    ("The guide warned that ___ easy to lose the trail in fog", "it's", "", ""),
-    ("Nobody can believe that ___ already December", "it's", "", ""),
-    ("The notes explain why ___ unwise to plant before May", "it's", "", ""),
-    ("The guides admit that ___ not sure of the way", "they're", "guides", ""),
-    ("The players know ___ the youngest team in the league", "they're", "players", ""),
-    ("The two witnesses insist ___ telling the truth", "they're", "witnesses", ""),
-    ("The farmers say ___ tired of waiting for rain", "they're", "farmers", ""),
-    ("The critics agree that ___ the director's best films", "they're", "films", ""),
-    ("The sisters joke that ___ the only plumbers in town who sing", "they're", "sisters", ""),
+    ("The museum{x} reopened ___ east wing after a two-year renovation", "its", "museum", "unlike the galleries nearby", "Visitors have the whole building to explore again."),
+    ("The spacecraft{x} adjusted ___ course as it approached the moon", "its", "spacecraft", "guided by two small computers", "The last week of the flight was the busiest."),
+    ("The city{x} repaved ___ oldest streets last summer", "its", "city", "with help from three neighboring towns", "Cyclists are pleased."),
+    ("The novel{x} earned praise for ___ vivid descriptions of the coast", "its", "novel", "unlike the author's earlier books", "The judges had read two hundred books."),
+    ("The river{x} changed ___ course after the flood", "its", "river", "swollen by weeks of storms", "The old maps of the valley are no longer right."),
+    ("The old oak{x} dropped most of ___ leaves in a single night", "its", "oak", "unlike the maples beside it", "The first hard frost came in October."),
+    ("The bridge{x} lost part of ___ north railing in the storm", "its", "bridge", "like many others in the county", "Drivers should expect delays."),
+    ("The divers{x} stored ___ tanks in the boathouse", "their", "divers", "after a long day at the reef", "The boat was back before dark."),
+    ("The two church towers{x} lost ___ bells in the war", "their", "towers", "built by a single mason", "The square is quieter than it once was."),
+    ("Both rivers{x} have changed ___ courses since 1900", "their", "rivers", "fed by the same glacier", "The county line no longer follows the water."),
+    ("The cranes{x} build ___ nests among the reeds", "their", "cranes", "once a rare sight in this marsh", "Please stay on the boardwalk in spring."),
+    ("The old maps{x} have lost most of ___ color", "their", "maps", "kept for years in a damp cellar", "The archive no longer lends everything out."),
+    ("The volunteers{x} planted ___ last trees at dusk", "their", "volunteers", "led by a retired teacher", "The long day was nearly over."),
+    ("The two novels{x} owe ___ success to one critic", "their", "novels", "written by the same author", "Neither book sold well at first."),
+    ("The lab reported that ___ unlikely the samples were contaminated", "it's", "", "", "The tests were repeated twice."),
+    ("Residents say ___ been years since the fountain last worked", "it's", "", "", "The square is quiet in summer."),
+    ("The forecast suggests ___ going to rain all weekend", "it's", "", "", "The picnic may have to be moved."),
+    ("The guide warned that ___ easy to lose the trail in fog", "it's", "", "", "The hikers stayed close together."),
+    ("Nobody can believe that ___ already December", "it's", "", "", "The last leaves have only just come down."),
+    ("The notes explain why ___ unwise to plant before May", "it's", "", "", "Cold air settles in this garden at night."),
+    ("The guides admit that ___ not sure of the way", "they're", "guides", "", "The group has stopped at a fork."),
+    ("The players know ___ the youngest team in the league", "they're", "players", "", "Nobody expects much this season."),
+    ("The two witnesses insist ___ telling the truth", "they're", "witnesses", "", "The police report says something else."),
+    ("The farmers say ___ tired of waiting for rain", "they're", "farmers", "", "The reservoir is half empty."),
+    ("The critics agree that ___ the director's best films", "they're", "films", "", "The festival will show two comedies from the 1970s."),
+    ("The sisters joke that ___ the only plumbers in town who sing", "they're", "sisters", "", "The white van is easy to spot."),
 ]
 
 
@@ -1421,10 +1583,10 @@ _ITS = [
 def punct_its(rng, difficulty):
     """its, it's, their, they're: an owner or a contraction, one thing or several."""
     want = rng.choice(["its", "it's", "their", "they're"])
-    text, _, noun, bait = rng.choice([x for x in _ITS if x[1] == want])
+    text, _, noun, bait, lead = rng.choice([x for x in _ITS if x[1] == want])
     text = text.format(x=f", {bait}," if difficulty == "hard" and bait else "") + "."
     if difficulty == "medium" or (difficulty == "hard" and not bait):
-        text = rng.choice(["The article in Sunday's paper is short. ", "The report leaves no doubt. ", "The notes from May are clear. "]) + text
+        text = f"{lead} {text}"
     owner = want in ("its", "their")
     correct = (want, {"its": "Correct. 'its' shows that one thing owns what follows, and it has no apostrophe.",
                       "their": "Correct. 'their' shows that several people or things own what follows.",
@@ -1444,27 +1606,49 @@ def punct_its(rng, difficulty):
 
 # Four look-alikes at a time, and each of the eight is right in five sentences. The official list for
 # "Genitives and Plurals" names the pairs: its, their, your; it's, they're, you're; there.
+# Each row: a sentence before (medium and hard), the sentence itself, a sentence after (hard).
 _THERE = {
-    "their": ["The gulls guard ___ nests on the cliff", "Both sisters signed ___ names in the guest book", "The players hung ___ jerseys on the fence",
-              "The neighbors share ___ tools with anyone who asks", "The actors learned ___ lines in a week"],
-    "there": ["The path ends at a lake, and swimmers meet ___ at dawn", "The old mill burned down, and a school now stands ___",
-              "The town has a small harbor, and three ferries dock ___", "Take the stairs to the roof; the beehives are kept ___",
-              "The cellar is cool all year, so the cheese is stored ___"],
-    "they're": ["The apples can wait, but ___ sweetest in October", "Ask the twins for help, since ___ the fastest typists in the office",
-                "The caves are closed because ___ full of sleeping bats", "Two of the windows rattle when ___ left unlocked",
-                "The musicians practice at noon, when ___ least likely to wake the baby"],
-    "there's": ["Bring a coat, because ___ always a cold wind on the pass", "The baker says that ___ no secret in the recipe",
-                "At the end of the lane ___ a stone bridge", "Nobody knows whether ___ a second key",
-                "If ___ enough snow, the slope opens in November"]}
+    "their": [("The cliff path is closed in May.", "The gulls guard ___ nests fiercely", "Binoculars are the safer choice."),
+              ("The inn keeps a guest book by the door.", "Both sisters signed ___ names on the last page", "The ink has faded since."),
+              ("The game was over by noon.", "The players hung ___ jerseys on the fence", "Nobody felt like going home."),
+              ("Nobody on Elm Street needs to buy a ladder.", "The neighbors share ___ tools with anyone who asks", "A list hangs in the garage."),
+              ("The play was chosen at the last minute.", "The actors learned ___ lines in a week", "Nobody forgot a word.")],
+    "there": [("The best walk starts behind the school.", "The path ends at a lake, and swimmers meet ___ at dawn", "The water is cold until July."),
+              ("Mill Street has changed.", "The old mill burned down, and a school now stands ___", "Its bell came from the mill."),
+              ("The town is easy to reach by water.", "It has a small harbor, and three ferries dock ___", "The last one leaves at ten."),
+              ("The hotel makes its own honey.", "Take the stairs to the roof; the beehives are kept ___", "Visitors may look but not touch."),
+              ("The farm was built into a hillside.", "The cellar is cool all year, so the cheese is stored ___", "Each wheel is turned once a week.")],
+    "they're": [("The orchard is open all fall.", "Pick the apples when ___ sweetest, in late October", "Baskets are free."),
+                ("The letters must go out today.", "Ask the twins for help, since ___ the fastest typists in the office", "The stamps are in the drawer."),
+                ("The park has miles of tunnels.", "The caves are closed in winter because ___ full of sleeping bats", "The tours begin again in May."),
+                ("The old house is noisy at night.", "Two of the windows rattle when ___ left unlocked", "The stairs creak too."),
+                ("The building has thin walls.", "The musicians practice at noon, when ___ least likely to wake the baby", "Nobody has complained.")],
+    "there's": [("Pack for more than one season.", "Bring a coat, because ___ always a cold wind on the pass", "Sunglasses help as well."),
+                ("People drive an hour for the rye bread.", "The baker says that ___ no secret in the recipe", "The oven, though, is a hundred years old."),
+                ("Turn left at the church.", "At the end of the lane ___ a stone bridge", "The farm is on the other side."),
+                ("The trunk has been locked since the war.", "Nobody knows whether ___ a second key", "The lock is too fine to break."),
+                ("The ski club watches the sky all fall.", "If ___ enough snow, the slope opens in November", "Last year it opened in January.")]}
 _YOUR = {
-    "you": ["The guide will meet ___ at the gate at nine", "A letter came for ___ this morning", "The nurse will call ___ when the results are in",
-            "This map shows ___ the shortest way to the river", "The bus drops ___ at the door of the museum"],
-    "your": ["Bring ___ own lamp to the cave", "Please leave ___ boots by the door", "Write ___ name on the first page",
-             "A photograph of ___ street hangs in the library", "Hold ___ ticket up to the light to see the mark"],
-    "yours": ["The blue umbrella is mine, so the green one must be ___", "Our boat is blue, and ___ is red", "My answer was wrong, but ___ was right",
-              "If my key does not fit, try ___", "This seat is taken, and that one is ___"],
-    "you're": ["Call the front desk if ___ running late", "Take the early train when ___ in a hurry", "The coach thinks that ___ ready for the final",
-               "Stay with the group when ___ on the ice", "Wear gloves while ___ handling the old letters"]}
+    "you": [("The tour leaves on time.", "The guide will meet ___ at the gate at nine", "Sturdy shoes are a must."),
+            ("The mail was early today.", "A letter came for ___ this morning", "It is on the kitchen table."),
+            ("The tests take two days.", "The nurse will call ___ when the results are in", "The office opens at eight."),
+            ("The old town is a maze.", "This map shows ___ the shortest way to the river", "The red line is the bus route."),
+            ("There is no need to drive.", "The bus drops ___ at the door of the museum", "It runs every ten minutes.")],
+    "your": [("The tunnels have no lights.", "Bring ___ own lamp to the cave", "A spare battery is wise."),
+             ("The floors were polished this morning.", "Please leave ___ boots by the door", "Slippers are in the basket."),
+             ("The notebooks all look the same.", "Write ___ name on the first page", "Lost ones end up in the office."),
+             ("The library has pictures of every block in town.", "A photograph of ___ street hangs near the stairs", "It was taken in 1912."),
+             ("Forged tickets have been sold online.", "Hold ___ ticket up to the light to see the mark", "It looks like a small bird.")],
+    "yours": [("Two umbrellas were left in the hall.", "The blue one is mine, so the green one must be ___", "The rain has stopped anyway."),
+              ("The boats at the pier are easy to tell apart.", "Ours is blue, and ___ is red", "The white one belongs to the mayor."),
+              ("The teacher read the answers aloud.", "Mine was wrong, but ___ was right", "The next question was harder."),
+              ("The shed door sticks.", "If my key does not fit, try ___", "The lock may need oil."),
+              ("The seats are numbered.", "This seat is taken, and that one is ___", "The show starts in a minute.")],
+    "you're": [("The office closes at six.", "Call the front desk if ___ running late", "Someone will wait."),
+               ("Two trains go to the airport.", "Take the early one when ___ in a hurry", "It makes no stops."),
+               ("The team list goes up on Friday.", "The coach thinks that ___ ready for the final", "The other players agree."),
+               ("The lake has thin spots.", "Stay with the group when ___ on the ice", "The guide knows the way."),
+               ("The paper is four hundred years old.", "Wear gloves while ___ handling the letters", "The pages tear easily.")]}
 _THERE_WHY = {
     "their": "'their' shows that people or things own what follows", "there": "'there' names a place",
     "they're": "'they're' stands for 'they are'", "there's": "'there's' stands for 'there is'",
@@ -1477,11 +1661,8 @@ def punct_there_your(rng, difficulty):
     """their, there, they're, there's; you, your, yours, you're: owner, place, person or contraction."""
     rows = rng.choice([_THERE, _YOUR])
     want = rng.choice(list(rows))
-    text = rng.choice(rows[want]) + "."
-    if difficulty != "easy":
-        text = rng.choice(["The leaflet is short. ", "The last page has some advice. ", "One line stands out. "]) + text
-    if difficulty == "hard":
-        text += " " + rng.choice(["Most people learn this the first time.", "Everything else is on the website.", "The rest is up to the weather."])
+    before, text, after = rng.choice(rows[want])
+    text = {"easy": f"{text}.", "medium": f"{before} {text}.", "hard": f"{before} {text}. {after}"}[difficulty]
     need = {"their": "The sentence needs a word that shows who owns the thing named next", "there": "The sentence needs a word for a place",
             "they're": "The sentence needs a subject and a verb, 'they are'", "there's": "The sentence needs 'there is'",
             "you": "The sentence needs the person, and nothing is owned", "your": "The sentence needs a word that shows ownership before a noun",
@@ -1503,20 +1684,22 @@ def _marks(rng, left, right, good, why, right_why):
             f"{' '.join(left.split()[:-1])} ___{after} {' '.join(right.split()[1:])}".strip())
 
 
-# (subject and first action, second action of the same subject, a full clause with its own subject)
+# (subject and first action, second action of the same subject, a full clause with its own subject,
+# a sentence that can stand before it). Both clauses are of five words or more: between two very
+# short ones careful editors let the comma go ("Hana tuned the cello and Omar arranged the chairs").
 _AND_PAIRS = [
-    ("The crew secured the sails", "checked the radio", "the captain checked the radio"),
-    ("The bakery opens at six", "closes at noon", "the café next door opens at eight"),
-    ("The river rose overnight", "flooded the lower road", "the bridge was closed by morning"),
-    ("Hana tuned the cello", "warmed up with scales", "Omar arranged the chairs"),
-    ("The museum bought the letters", "put them on display", "a historian is reading them now"),
-    ("The students mapped the site", "photographed each layer", "their teacher labeled every find"),
-    ("The storm knocked down the old oak", "tore the roof off the barn", "the goats escaped into the orchard"),
-    ("The council approved the budget", "hired two planners", "work on the park begins in May"),
-    ("The volunteers dried the prints", "rebuilt the shelves", "the library reopened in a week"),
-    ("The guide unlocked the gate", "led the group inside", "the visitors stepped into the dark"),
-    ("The orchestra tuned on stage", "waited for the conductor", "the audience grew quiet"),
-    ("The farmer plowed the field in March", "planted barley", "the first shoots appeared in April"),
+    ("The crew secured the sails before dawn", "checked the radio", "the captain checked the radio twice", "A storm was forecast for noon."),
+    ("The bakery on Elm Street opens at six", "closes at noon", "the café next door opens at eight", "There is no reason to skip breakfast."),
+    ("The swollen river rose again overnight", "flooded the lower road", "the old bridge was closed by morning", "The rain did not stop until Sunday."),
+    ("Hana tuned the borrowed cello carefully", "warmed up with scales", "Omar arranged the chairs in a circle", "The rehearsal room was cold."),
+    ("The museum bought the captain's letters in May", "put them on display", "a historian is reading them now", "The auction lasted an hour."),
+    ("The students mapped the whole site on Monday", "photographed each layer", "their teacher labeled every single find", "The dig began with four square meters of clay."),
+    ("The storm knocked down the old oak", "tore the roof off the barn", "the goats escaped into the orchard", "The farm was hit hard in August."),
+    ("The council approved the budget on Tuesday", "hired two planners", "work on the park begins in May", "The meeting ran past midnight."),
+    ("The volunteers dried the prints by hand", "rebuilt the shelves", "the library reopened within a week", "The flood had reached the second shelf."),
+    ("The guide unlocked the heavy iron gate", "led the group inside", "the visitors stepped into the dark", "The tour of the mine begins on the hill."),
+    ("The orchestra tuned for several minutes on stage", "waited for the conductor", "the restless audience slowly grew quiet", "The concert was sold out."),
+    ("The farmer plowed the lower field in March", "planted barley", "the first shoots appeared in April", "Spring came early to the valley."),
 ]
 
 
@@ -1524,12 +1707,12 @@ _AND_PAIRS = [
 #  tells which one is meant, so that no commas belong around it; None if it cannot)
 _APPOS = [
     ("The bridge", "built in 1902", "still carries traffic every day", "is stronger than the one built in 1950"),
-    ("The novel", "her third in five years", "was finished in a rented cabin", None),
+    ("The novel", "the author's third in five years", "was finished in a rented cabin", None),
     ("The violin", "made in 1721", "sold at auction for a record price", "sounds warmer than the one made in 1950"),
     ("The mural", "painted by students", "was restored this summer", "is livelier than the one painted by professionals"),
     ("The engine", "rebuilt by volunteers", "started on the first try", "runs better than the one rebuilt at the factory"),
     ("The orchard", "planted after the war", "still bears fruit every autumn", "gives twice as much as the one planted before it"),
-    ("The recipe", "handed down from her aunt", "calls for a pinch of nutmeg", "is better than the one printed in the newspaper"),
+    ("The recipe", "handed down from the baker's aunt", "calls for a pinch of nutmeg", "is better than the one printed in the newspaper"),
     ("The telescope", "the largest in the hemisphere", "sits on a remote plateau", None),
     ("Our guide", "a retired geologist", "pointed out fossils in the cliff", None),
     ("The festival", "now in its twentieth year", "draws visitors from three states", None),
@@ -1538,6 +1721,15 @@ _APPOS = [
     ("The letter", "written in pencil", "has almost faded away", "is harder to read than the one written in ink"),
     ("The library", "designed by a local firm", "opened to the public in May", "cost less than the one designed by a famous architect"),
 ]
+
+
+# A sentence that can follow either version of the row (hard).
+_APPOS_CLOSE = {
+    "The bridge": "It is repainted every ten years.", "The novel": "The sequel took even longer.", "The violin": "The maker's name is inside.",
+    "The mural": "It covers the whole north wall.", "The engine": "It once pulled a mail train.", "The orchard": "The cider is famous.",
+    "The recipe": "The bread never lasts long.", "The telescope": "The road to it closes in winter.", "Our guide": "The oldest was the size of a coin.",
+    "The festival": "Rooms are hard to find that week.", "The tunnel": "Trains still use it.", "The author": "The new book is about the sea.",
+    "The letter": "It was never mailed.", "The library": "It stays open until nine."}
 
 
 _PAIR = {",": ("comma", "a pair of commas"), " —": ("dash", "a pair of dashes"), ")": ("parenthesis", "a pair of parentheses")}
@@ -1588,32 +1780,33 @@ def punct_nonrestrictive(rng, difficulty):
     head, inner, pred, bare = rng.choice(_APPOS if difficulty == "easy" or rng.random() < 0.4 else [x for x in _APPOS if x[3]])
     text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [","] * 3 + [" —"] * 2, "close", bare)
     if difficulty == "hard":
-        text += " " + rng.choice(["The guidebook gives it a full page.", "Few visitors know the difference.", "The newsletter tells the whole story."])
+        text += f" {_APPOS_CLOSE[head]}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation", explanation=expl,
                  tags=["conventions", "punctuation", "nonrestrictive"], est=50)
 
 
+# (lead, items, rest, a sentence that can stand before it)
 _SERIES = [
-    ("At the market Lena bought", ["apples", "fresh bread", "a jar of honey"], ""),
-    ("The expedition carried", ["two tents", "a satellite phone", "a week of dried food"], ""),
-    ("The course covers", ["grammar", "composition", "public speaking"], ""),
-    ("The garden attracts", ["bees", "butterflies", "hummingbirds"], " all summer"),
-    ("The museum's collection includes", ["maps", "ship models", "sailors' letters"], ""),
-    ("Before the storm the crew", ["secured the sails", "checked the radio", "closed the hatches"], ""),
-    ("For the recital Omar practiced", ["scales", "two sonatas", "a short piece of his own"], ""),
-    ("The trail passes", ["a waterfall", "an old mill", "a stone chapel"], ""),
-    ("The report recommends", ["smaller classes", "longer lunch periods", "a new gym"], ""),
-    ("The documentary features", ["farmers", "fishermen", "lighthouse keepers"], " from the coast"),
-    ("The workshop teaches", ["welding", "basic carpentry", "small-engine repair"], ""),
-    ("The exhibit traces the history of", ["the harbor", "the cannery", "the ferry line"], ""),
-    ("The hikers packed", ["a compass", "two liters of water", "an extra sweater"], ""),
-    ("The playlist mixes", ["jazz", "folk ballads", "early electronic music"], ""),
-    ("The clinic treats", ["sprains", "minor burns", "seasonal allergies"], ""),
-    ("The grant funds", ["new microscopes", "summer internships", "a visiting lecturer"], ""),
-    ("The ferry carries", ["cars", "bicycles", "the island's mail"], " every morning"),
-    ("The archive preserves", ["letters", "ledgers", "hand-drawn maps"], ""),
-    ("The bakery's shelves hold", ["rye loaves", "seeded rolls", "a single wheel of cheese"], ""),
-    ("The clinic's staff includes", ["two nurses", "a dentist", "a visiting pediatrician"], ""),
+    ("At the market Lena bought", ["apples", "fresh bread", "a jar of honey"], "", "The picnic was Lena's idea."),
+    ("The expedition carried", ["two tents", "a satellite phone", "a week of dried food"], "", "Nobody had crossed the plateau in winter."),
+    ("The course covers", ["grammar", "composition", "public speaking"], "", "The evening class fills up fast."),
+    ("The garden attracts", ["bees", "butterflies", "hummingbirds"], " all summer", "The school stopped mowing one corner of its lawn."),
+    ("The museum's collection includes", ["maps", "ship models", "sailors' letters"], "", "The old customs house has a new use."),
+    ("Before the storm the crew", ["secured the sails", "checked the radio", "closed the hatches"], "", "The radio warned of high winds."),
+    ("For the recital Omar practiced", ["scales", "two sonatas", "a short piece of his own"], "", "The hall had been booked for months."),
+    ("The trail passes", ["a waterfall", "an old mill", "a stone chapel"], "", "The walk to the lake takes two hours."),
+    ("The report recommends", ["smaller classes", "longer lunch periods", "a new gym"], "", "Parents and teachers were asked for ideas."),
+    ("The documentary features", ["farmers", "fishermen", "lighthouse keepers"], " from the coast", "The film took four years to make."),
+    ("The workshop teaches", ["welding", "basic carpentry", "small-engine repair"], "", "The community college has a new building."),
+    ("The exhibit traces the history of", ["the harbor", "the cannery", "the ferry line"], "", "Old photographs line the walls of the town hall."),
+    ("The hikers packed", ["a compass", "two liters of water", "an extra sweater"], "", "The ranger had warned of a cold night."),
+    ("The playlist mixes", ["jazz", "folk ballads", "early electronic music"], "", "The radio hour has no theme."),
+    ("The clinic treats", ["sprains", "minor burns", "seasonal allergies"], "", "The tent at the fair is staffed by two doctors."),
+    ("The grant funds", ["new microscopes", "summer internships", "a visiting lecturer"], "", "The science department had good news in May."),
+    ("The ferry carries", ["cars", "bicycles", "the island's mail"], " every morning", "The island has no bridge."),
+    ("The archive preserves", ["letters", "ledgers", "hand-drawn maps"], "", "The basement of city hall is kept cool and dry."),
+    ("The bakery's shelves hold", ["rye loaves", "seeded rolls", "a single wheel of cheese"], "", "By noon there is not much left."),
+    ("The clinic's staff includes", ["two nurses", "a dentist", "a visiting pediatrician"], "", "The valley finally has a clinic of its own."),
 ]
 
 
@@ -1624,7 +1817,7 @@ def punct_series(rng, difficulty):
     kind = rng.choice({"easy": ["three", "pair", "clause"], "medium": ["three", "complex", "pair", "clause"],
                        "hard": ["three", "complex", "complex", "pair", "clause"]}[difficulty])
     if kind in ("pair", "clause"):
-        first, same, new = rng.choice(_AND_PAIRS)
+        first, same, new, before = rng.choice(_AND_PAIRS)
         second = same if kind == "pair" else new
         a, b = first.split()[-1], second.split()[0]
         forms = {"none": f"{a} and {b}", "before": f"{a}, and {b}", "after": f"{a} and, {b}", "both": f"{a}, and, {b}"}
@@ -1639,7 +1832,7 @@ def punct_series(rng, difficulty):
         expl = ("Look at the words after 'and'. If they have a subject of their own, two full clauses meet, and a comma goes before 'and'. "
                 "If they only name a second action of the same subject, there is no comma.")
     elif kind == "complex":
-        lead, items, _ = rng.choice(_SEMI_LISTS)
+        lead, items, _, before = rng.choice(_SEMI_LISTS)
         (a1, a2), (b1, b2), (c1, c2) = items
         left, right = f"{lead} {a1}, {a2}", f"{b1}, {b2}; and {c1}, {c2}."
         good, right_why = ";", "The items have commas inside them, so semicolons separate them, here as before the last one."
@@ -1648,66 +1841,101 @@ def punct_series(rng, difficulty):
         expl = "Look at the rest of the list. Its items contain commas, and a semicolon stands before the last one, so a semicolon separates the first two as well."
         correct, ds, text = _marks(rng, left, right, good, why, right_why)
     else:
-        lead, (a, b, c), tail = rng.choice(_SERIES)
+        lead, (a, b, c), tail, before = rng.choice(_SERIES)
         good, right_why = ",", "Commas separate the items of a simple list."
         why = {";": "Semicolons separate items only when the items themselves contain commas.",
                ":": "A colon introduces a list; it cannot separate the items of one.", "": "Without a mark, the first two items run together."}
         expl = "The list has three simple items. A comma separates the first from the second, just as one separates the second from the third."
         correct, ds, text = _marks(rng, f"{lead} {a}", f"{b}, and {c}{tail}.", good, why, right_why)
     if difficulty == "hard":
-        text = rng.choice(["The program is printed on the back. ", "The notice went up on Monday. ", "The report is one page long. "]) + text
+        text = f"{before} {text}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation", explanation=expl,
                  tags=["conventions", "punctuation", "series"])
 
 
+# (subject, verb, the rest, a sentence that can stand before it)
 _NO_COMMA = [
-    ("The students who finished early", "left", "the hall quietly"),
-    ("The researchers at the marine station", "measured", "the water temperature daily"),
-    ("A sudden change in the wind", "pushed", "the sailboat toward the rocks"),
-    ("The bakery on the corner", "sells", "pastries until noon"),
-    ("The committee that reviewed the plan", "rejected", "its original budget"),
-    ("Visitors to the observatory", "can see", "four planets on a clear night"),
-    ("The engineers who designed the dam", "monitored", "its sensors around the clock"),
-    ("The letters discovered in the attic", "describe", "life on the frontier"),
-    ("The mural outside the station", "shows", "the town's founding families"),
-    ("Everyone on the night shift", "praised", "the new schedule"),
-    ("The sculptures along the waterfront", "attract", "photographers at sunset"),
-    ("The first bus of the morning", "leaves", "the depot at five"),
-    ("Whoever wins the raffle", "receives", "two tickets to the concert"),
-    ("The apples from the upper orchard", "ripen", "a week earlier than the rest"),
-    ("The old map in the lobby", "marks", "the location of the original well"),
-    ("The violinist who joined last year", "performs", "the solo in the second movement"),
-    ("The ferry that leaves at dawn", "carries", "the island's mail"),
-    ("A thick fog over the harbor", "delayed", "the morning crossings"),
-    ("The bakers on the early shift", "shape", "three hundred loaves before six"),
-    ("The marker hidden in the tall grass", "dates", "from the first survey"),
+    ("The students who finished early", "left", "the hall quietly", "The exam was held in the old gym."),
+    ("The researchers at the marine station", "measured", "the water temperature daily", "The bay has been warming for years."),
+    ("A sudden change in the wind", "pushed", "the sailboat toward the rocks", "The race had barely begun."),
+    ("The bakery on the corner", "sells", "pastries until noon", "The square wakes up early."),
+    ("The committee that reviewed the plan", "rejected", "its original budget", "The first vote surprised everyone."),
+    ("Visitors to the observatory", "can see", "four planets on a clear night", "The dome is open on Fridays."),
+    ("The engineers who designed the dam", "monitored", "its sensors around the clock", "The spring floods were the first real test."),
+    ("The letters discovered in the attic", "describe", "life on the frontier", "The house was built in 1840."),
+    ("The mural outside the station", "shows", "the town's founding families", "The small station is worth a stop."),
+    ("Everyone on the night shift", "praised", "the new schedule", "The hospital tried something new in June."),
+    ("The sculptures along the waterfront", "attract", "photographers at sunset", "The harbor is busiest in the evening."),
+    ("The first bus of the morning", "leaves", "the depot at five", "The route starts at the edge of town."),
+    ("Whoever wins the raffle", "receives", "two tickets to the concert", "Tickets cost a dollar."),
+    ("The apples from the upper orchard", "ripen", "a week earlier than the rest", "The picking begins in August."),
+    ("The old map in the lobby", "marks", "the location of the original well", "The hotel is older than the town."),
+    ("The violinist who joined last year", "performs", "the solo in the second movement", "The orchestra has a new star."),
+    ("The ferry that leaves at dawn", "carries", "the island's mail", "The islanders count on the early boat."),
+    ("A thick fog over the harbor", "delayed", "the morning crossings", "The ticket office opened to a long line."),
+    ("The bakers on the early shift", "shape", "three hundred loaves before six", "The ovens are lit at two."),
+    ("The marker hidden in the tall grass", "dates", "from the first survey", "The surveyors left more than a map."),
 ]
 
 
-# (opening dependent clause, main clause)
+# (opening dependent clause, main clause, a sentence that can stand before them)
 _ONE_COMMA = [
-    ("When the storm finally passed", "the crew returned to the dock"),
-    ("Because the road had flooded", "the school opened two hours late"),
-    ("As the tide rose", "the divers climbed back into the boat"),
-    ("After the last guests left", "the staff folded the chairs"),
-    ("Although the trail is short", "the climb takes most hikers an hour"),
-    ("Once the glue has dried", "the frame can hold a heavy mirror"),
-    ("If the test batch fails", "the baker starts over with new yeast"),
-    ("While the orchestra rehearsed", "the stagehands hung the lights"),
-    ("Before the museum opens", "the guards check every window"),
-    ("Since the new bridge opened", "the ferry has carried half as many cars"),
-    ("Until the parts arrive", "the old pump will run at half speed"),
-    ("When the whistle blew", "the players left the field"),
-    ("Because the soil was dry", "the seeds sprouted a week late"),
-    ("Although the letter was short", "the reply ran to six pages"),
-    ("Whenever the river rises", "the farmers move their cattle uphill"),
-    ("Because the only key was lost", "the locksmith drilled out the lock"),
-    ("Although the engine was cold", "the truck started on the first try"),
-    ("When the second bell rang", "the actors took their places"),
-    ("If the wind shifts", "the balloon crew waits another day"),
-    ("As the lights dimmed", "the audience stopped talking"),
-    ("Unless the snow melts", "the upper trail stays closed until June"),
-    ("Because the map was old", "the route took them past a missing bridge"),
+    ("When the storm finally passed", "the crew returned to the dock", "The boat had waited behind the island for two days."),
+    ("Because the road had flooded", "the school opened two hours late", "It rained all night."),
+    ("As the tide rose", "the divers climbed back into the boat", "The wreck can be reached only at low water."),
+    ("After the last guests left", "the staff folded the chairs", "The wedding ended at midnight."),
+    ("Although the trail is short", "it takes most hikers an hour", "The sign says one mile."),
+    ("Once the glue has dried", "it can hold a heavy mirror", "Patience is the hardest part of the job."),
+    ("If the test batch fails", "the baker starts over with new yeast", "The first loaf of the day is never sold."),
+    ("While the orchestra rehearsed", "the stagehands hung the lights", "Opening day left no time to lose."),
+    ("Before the museum opens", "the guards check every window", "The day starts at seven for the staff."),
+    ("Since the new bridge opened", "the ferry has carried half as many cars", "The harbor is quieter than it used to be."),
+    ("Until the parts arrive", "the old pump will run at half speed", "The water plant ordered a new motor."),
+    ("When the whistle blew", "the players left the field", "The score was tied."),
+    ("Because the soil was dry", "the seeds sprouted a week late", "The spring was warm and windless."),
+    ("Although the letter was short", "the reply ran to six pages", "The two poets wrote to each other for years."),
+    ("Whenever the river rises", "the farmers move their cattle uphill", "The valley floods nearly every spring."),
+    ("Because the only key was lost", "the locksmith drilled out the lock", "The strongbox had not been opened since 1950."),
+    ("Although the engine was cold", "it started on the first try", "The night had been the coldest of the year."),
+    ("When the second bell rang", "the actors took their places", "The curtain was still down."),
+    ("If the wind shifts", "the balloon crew waits another day", "The flight is planned for dawn."),
+    ("As the lights dimmed", "the audience stopped talking", "The theater was full."),
+    ("Unless the snow melts", "the upper trail stays closed until June", "The park opens its roads in April."),
+    ("Because the map was old", "it showed a bridge that no longer exists", "The drivers had borrowed an atlas from 1962."),
+    ("Although the tower leans", "engineers say that it is safe", "Visitors may climb to the top."),
+    ("When the last bus had gone", "the square fell silent", "Market day ends at six."),
+    ("Because the paint was still wet", "a rope kept visitors away from the door", "The hall reopened on Monday."),
+    ("Before the ship sails", "the cook checks every barrel", "The voyage takes nine days."),
+    ("If the berries are green", "they need another week in the sun", "The first picking is in July."),
+    ("After the votes were counted", "the losing side asked for a second count", "The election was the closest in years."),
+    ("Since the well ran dry", "the village has pumped its water from the lake", "The summer of 2012 changed everything."),
+    ("While the bread cools", "the baker writes the day's prices on a board", "The shop opens at seven."),
+    ("As the fog lifted", "a row of islands came into view", "The crew had seen nothing since dawn."),
+    ("Until the new roof is finished", "the library will lend books from a tent", "The storm did more damage than expected."),
+]
+
+
+# (clause, a clause that goes against it, a sentence that can stand before them). A colon would promise
+# an explanation, and the second clause gives none.
+_TWO_CLAUSES = [
+    ("The path looks level on the map", "it climbs four hundred feet in the first mile", "Read the contour lines before setting out."),
+    ("The shop closed its doors in 1970", "its painted sign still hangs above the street", "Elm Street remembers its past."),
+    ("The first engine was loud and slow", "the second could hardly be heard", "The inventor built two models."),
+    ("The novel sold poorly at first", "a film made it famous ten years later", "Some books have to wait."),
+    ("The garden needs little water", "the lawn beside it drinks all day", "The school planted cactus and sage in 2019."),
+    ("The rain stopped before noon", "the field was too wet for a game", "The tournament had been planned for a year."),
+    ("The letter was mailed in 1944", "it arrived in the spring of 2004", "The envelope has two postmarks."),
+    ("The young cellist had never played in public", "she did not miss a note", "The soloist fell ill on the day of the concert."),
+    ("The bridge was designed for horses", "trains crossed it for sixty years", "The stone arch has stood since 1790."),
+    ("The soup smells of ginger and lime", "the recipe lists neither", "The cook will not explain."),
+    ("The island has no doctor", "a nurse visits every second week", "Four hundred people live there."),
+    ("The northern road is shorter", "most drivers take the coast", "Two roads lead to the ferry."),
+    ("The actors knew their lines", "the lights failed in the second act", "Opening night was a near disaster."),
+    ("The paint dries within an hour", "the varnish needs three days", "The chairs will be ready next week."),
+    ("The twins look exactly alike", "their voices are easy to tell apart", "New teachers are often confused."),
+    ("The early maps show a lake here", "the valley has been dry for centuries", "The travelers carried copies from 1650."),
+    ("The bakery has three ovens", "only one of them works", "The morning rolls come out in small batches."),
+    ("The choir rehearses in English", "it sings in nine languages", "The singers come from all over the city."),
 ]
 
 
@@ -1717,8 +1945,8 @@ def punct_no_comma(rng, difficulty):
     between two full clauses. The same four marks are offered every time."""
     kind = rng.choices(["core", "opening", "clauses"], weights=[5, 7, 7])[0]      # "no mark" is the shortest option
     if kind == "core":
-        subj, verb, obj = rng.choice(_NO_COMMA)
-        if rng.random() < 0.35:
+        subj, verb, obj, before = rng.choice(_NO_COMMA)
+        if len(subj) % 3 == 0:          # one place in each sentence, so that these are not half of the distinct questions
             left, right, what = subj, f"{verb} {obj}.", "the subject from its verb"
         else:
             left, right, what = f"{subj} {verb}", f"{obj}.", "the verb from the words that complete it"
@@ -1726,7 +1954,7 @@ def punct_no_comma(rng, difficulty):
         why = {m: f"A {n} must not separate {what}." for m, n in ((",", "comma"), (";", "semicolon"), (":", "colon"))}
         expl = f"Take away the extra words and the sentence is one simple clause. No mark may separate {what}, however long the subject is."
     elif kind == "opening":
-        left, right = rng.choice(_ONE_COMMA)
+        left, right, before = rng.choice(_ONE_COMMA)
         right += "."
         good, right_why = ",", "One comma marks the end of the opening dependent clause."
         why = {";": "A semicolon needs an independent clause on each side; the opening clause is dependent.",
@@ -1734,14 +1962,14 @@ def punct_no_comma(rng, difficulty):
                "": "Without a comma the opening clause runs straight into the main clause."}
         expl = f"'{left}' cannot stand alone, so a comma ties it to the main clause that follows."
     else:
-        left, right, _, _, _ = rng.choice([x for x in _BND if x[2] == "contrast"])
+        left, right, before = rng.choice(_TWO_CLAUSES)
         right += "."
         good, right_why = ";", "A semicolon joins two independent clauses."
         why = {",": _SPLICE, "": _FUSED, ":": "A colon introduces a list or an explanation; the second clause here goes against the first."}
         expl = "Both parts could stand as sentences, so a semicolon joins them. A comma alone is not strong enough."
     correct, ds, text = _marks(rng, left, right, good, why, right_why)
     if difficulty != "easy":
-        text = rng.choice(["The local paper had the story. ", "The notes are short. ", "The report says little more. "]) + text
+        text = f"{before} {text}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation", explanation=expl,
                  tags=["conventions", "punctuation", "unnecessary-comma"])
 
@@ -1787,7 +2015,7 @@ def punct_passage(rng, difficulty):
     correct = (forms[k], ["Correct. One person is meant, and nothing is owned here.", "Correct. One owner: the singular noun takes 's.",
                           "Correct. More than one is meant, and nothing is owned here.",
                           f"Correct. More than one owner: {'a plural in -s takes an apostrophe alone' if forms[3].endswith(chr(39)) else 'a plural without -s takes ' + chr(39) + 's'}."][k])
-    aside = {"easy": "", "medium": "", "hard": rng.choice(["As visitors soon learn, ", "Perhaps surprisingly, ", "By all accounts, "])}[difficulty]
+    aside = {"easy": "", "medium": "", "hard": rng.choice(["As it happens, ", "According to a recent article, "])}[difficulty]
     text = f"{lead} {aside}{low(before) if aside else before} ___ {after}" + ("" if difficulty == "easy" else f" {close}")
     return build(rng, fill(text, conv_stem(rng)), correct, [(forms[i], why[i]) for i in range(4) if i != k], subskill="punctuation",
                  explanation=(f"'{cap(before)}' points to {'more than one' if plural else 'one'}, and the noun "
@@ -1801,7 +2029,7 @@ def punct_paired(rng, difficulty):
     head, inner, pred, bare = rng.choice(_APPOS)
     text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [",", " —", ")"], "open", bare)
     if difficulty == "hard":
-        text = f"{text[:-1]}{rng.choice([', as the plaque explains', ', or so the story goes', ', according to the brochure'])}."
+        text += f" {_APPOS_CLOSE[head]}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation", explanation=expl,
                  tags=["conventions", "punctuation", "paired-punctuation"], est=50)
 
@@ -1834,8 +2062,9 @@ def _case_options(key, role, tested):
     return (forms[role], f"Correct. {right_why}. Say it alone: '{tested}'."), [(forms[k], why[k]) for k in forms if k != role]
 
 
-_PRON_OWN = [("praised", "careful sketch", "bright sculpture"), ("quoted", "first letter", "short reply"), ("admired", "quick start", "strong finish"),
-             ("photographed", "old workshop", "new studio"), ("described", "calm voice", "sharp questions")]
+_PRON_OWN = [("praised", "careful sketch", "bright sculpture", ["The judges", "The curator"]), ("quoted", "first letter", "short reply", ["The editor", "The reporter"]),
+             ("admired", "quick start", "strong finish", ["The coach", "The announcers"]), ("photographed", "old workshop", "new studio", ["The curator", "The reporter"]),
+             ("described", "calm voice", "sharp questions", ["The reporter", "The mayor"])]
 _PRON_VERBS_OBJ = ["thanked", "invited", "called", "emailed", "congratulated", "interviewed",
                    "photographed", "reminded"]
 _PRON_SUBJ_PAIRS = [("finished", "the survey"), ("presented", "the final report"),
@@ -1851,17 +2080,18 @@ _PRON_TIMES = ["after the match", "before the ceremony", "at the end of the tour
 @family(fill_in=True)
 def pron_compound(rng, difficulty):
     """Two people joined by 'and': test the pronoun alone to hear its case."""
-    key = rng.choice(list(_PRON_SETS))
+    role = rng.choice(["subject", "object", "possessive"])
+    key = rng.choice([k for k in _PRON_SETS if (k, role) != ("they", "subject")])      # nobody writes "Noah and they"
     subj, obj, poss = _PRON_SETS[key][:3]
     name = rng.choice(NAMES)
-    role = rng.choice(["subject", "object", "possessive"])
     agent = rng.choice(_PRON_AGENTS)
     if role == "object":
         verb, time = rng.choice(_PRON_VERBS_OBJ), rng.choice(_PRON_TIMES)
         text = f"{agent} {verb} {name} and ___ {time}."
         tested = f"{agent} {verb} {obj}"
     elif role == "possessive":
-        verb, one, two = rng.choice(_PRON_OWN)
+        verb, one, two, agents = rng.choice(_PRON_OWN)
+        agent = rng.choice(agents)
         text = f"{agent} {verb} {name}'s {one} and ___ {two}."
         tested = f"{agent} {verb} {poss} {two}"
     else:
@@ -1873,9 +2103,7 @@ def pron_compound(rng, difficulty):
         text = rng.choice(["According to the newsletter, ", "As everyone expected, ",
                            "To nobody's surprise, "]) + soft_low(text)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["The photograph ran in the paper the next day.",
-                                        "The newsletter gave it half a page.",
-                                        "The story was retold for years."])
+        text = text + " " + rng.choice(["The local paper printed a photograph.", "It was the best news of the week."])
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
                  explanation=(f"Leave out {name} and say the sentence with the pronoun alone: '{tested}'. The form that sounds right "
                               "there is right in the pair as well."),
@@ -1959,6 +2187,8 @@ def pron_preposition(rng, difficulty):
         else:
             text, tested = f"The mayor thanked ___ {group} for finishing the cleanup before noon.", "The mayor thanked us"
         correct, ds = _case_options("we", role, tested)
+        # "our residents had finished" would be good English, so the possessive offered is "ours"
+        ds = [("ours", f"'ours' stands alone; it cannot come before '{group}'.") if w == "our" else (w, why) for w, why in ds]
         expl = f"Leave out '{group}' and listen: '{tested}'. The form that works alone is right before the noun too."
     else:
         frame, word, clause = rng.choice(_PREP_FRAMES)
@@ -1973,7 +2203,7 @@ def pron_preposition(rng, difficulty):
         expl = (f"Here '{word}' opens a new clause with its own verb, so the pronoun is a subject: '{tested}'." if clause else
                 f"'{word}' is a preposition, and a pronoun after it is an object: '{tested}'.")
         if difficulty != "easy":
-            text = rng.choice(["As it turned out, ", "On the last day, ", "Strangely enough, "]) + low(text)
+            text = rng.choice(["As it turned out, ", "In the end, ", "To nobody's surprise, "]) + low(text)
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
                  explanation=expl, tags=["conventions", "pronouns", "preposition"])
 
@@ -1981,18 +2211,18 @@ def pron_preposition(rng, difficulty):
 # Reflexive frames spell out that the subject acts on itself (no teacher, alone, "{P} own"
 # mistake): with a bare "{N} taught ___ to read music", the object "him" or "her" (someone
 # else) was just as grammatical as "himself". In the object frames other people act.
-_REFL = [
-    ("With no teacher in town, {N} taught ___ to read music from library books", "reflexive"),
-    ("Since the missed step had been {P} own mistake, {N} blamed ___ for the delay", "reflexive"),
-    ("Having met the deadline on {P} own, {N} treated ___ to a day off", "reflexive"),
-    ("Alone backstage, {N} quietly reminded ___ to breathe before the speech", "reflexive"),
-    ("When {N} forgot the chords, two friends showed ___ the pattern again", "object"),
-    ("{N} was late, so the others left without ___", "object"),
-    ("Since {N} was new, two guards let ___ in by the side door", "object"),
-    ("After {N} missed the first question, the judges gave ___ a second chance", "object"),
-    ("Although {N} was tired, ___ finished the last mile", "subject"),
-    ("{N} stayed late because ___ had promised to lock up", "subject"),
-    ("{N} said that ___ had seen the painting before", "subject"),
+_REFL = [                       # with a sentence that can stand before it and one that can follow
+    ("With no teacher in town, {N} taught ___ to read music from library books", "reflexive", "The church had an old piano.", "It took two winters."),
+    ("Since the missed step had been {P} own mistake, {N} blamed ___ for the delay", "reflexive", "The recital began an hour late.", "Nobody else gave it a thought."),
+    ("Having met the deadline on {P} own, {N} treated ___ to a day off", "reflexive", "The grant proposal ran to ninety pages.", "The beach was nearly empty."),
+    ("Alone backstage, {N} quietly reminded ___ to breathe before the speech", "reflexive", "The hall was full.", "The first sentence came out perfectly."),
+    ("When {N} forgot the chords, two friends showed ___ the pattern again", "object", "The band had one hour to rehearse.", "By evening nobody could tell."),
+    ("{N} was late, so the others left without ___", "object", "The van was due to leave at six.", "There was another at noon."),
+    ("Since {N} was new, two guards let ___ in by the side door", "object", "The museum has a strict rule about badges.", "The badge arrived that afternoon."),
+    ("After {N} missed the first question, the judges gave ___ a second chance", "object", "The quiz was shown live on local television.", "The answer was Lisbon."),
+    ("Although {N} was tired, ___ finished the last mile", "subject", "The course climbed three hills.", "Most of the crowd had gone home."),
+    ("{N} stayed late because ___ had promised to lock up", "subject", "The library closed at nine.", "The last bus had left by then."),
+    ("{N} said that ___ had seen the painting before", "subject", "The guide called the canvas a recent discovery.", "It had hung in a café for years."),
 ]
 
 
@@ -2000,7 +2230,7 @@ _REFL = [
 def pron_reflexive(rng, difficulty):
     """he, him, his, himself for one named person: who acts on whom?"""
     want = rng.choice(["reflexive", "object", "subject"])
-    frame, role = rng.choice([x for x in _REFL if x[1] == want])
+    frame, role, before, after = rng.choice([x for x in _REFL if x[1] == want])
     name = rng.choice([n for n in NAMES if n not in _UNISEX])
     key = pron(name)[0]
     s, o, p, r, other = _PRON_SETS[key]
@@ -2014,9 +2244,9 @@ def pron_reflexive(rng, difficulty):
                              "object": f"Correct. Other people act here, and {name} is the object: '{o}'.",
                              "subject": f"Correct. The pronoun is the subject of its own clause: '{s}'."}[role])
     if difficulty != "easy":
-        text = rng.choice(["The notes tell the story. ", "The interview is short. ", "The first chapter sets the scene. "]) + text
+        text = f"{before} {text}"
     if difficulty == "hard":
-        text = text + " " + rng.choice(["It was a small thing.", "Few people noticed.", "The rest of the evening went well."])
+        text = f"{text} {after}"
     return build(rng, fill(text, conv_stem(rng)), correct, [(forms[k], why[k]) for k in forms if k != role], subskill="pronouns",
                  explanation=(f"Find the verb and ask who does it to whom. If {name} does it to {name}, use '{r}'. If someone else does it, "
                               f"use '{o}'. If the pronoun itself is the doer, use '{s}'."),
@@ -2032,7 +2262,7 @@ _PRON_PASS = [
     ("Priya and Diego restored a 1950s radio over the winter.", "By March, Diego and ___ had it playing again", "subject", ["she"],
      "By March {x} had it playing", "They sold it at the spring fair."),
     ("Theo organizes the neighborhood cleanup every spring.", "This year, Theo and ___ collected forty bags of litter", "subject",
-     ["I", "she", "we", "they"], "This year {x} collected forty bags", "The city sent a thank-you note."),
+     ["I", "she", "we"], "This year {x} collected forty bags", "The city sent a thank-you note."),
     ("Two students, Hana and Felix, mapped every tree on campus.", "The dean invited Hana and ___ to present the map to the trustees", "object", ["he"],
      "The dean invited {x}", "The map is now posted at the main gate."),
     ("Nadia and I entered the robotics contest as a team of two.", "In the final round, Nadia and ___ repaired a broken sensor in under a minute",
@@ -2045,7 +2275,7 @@ _PRON_PASS = [
      "The inspector thanked {x}", "We gave her a jar of honey."),
     ("The twins and their father rebuilt the porch.", "Neighbors brought the twins and ___ lemonade", "object", ["he"],
      "Neighbors brought {x} lemonade", "The work took a week."),
-    ("Amara and two friends opened a repair shop.", "On the first day, Amara and ___ fixed nine bicycles", "subject", ["they"],
+    ("Amara and her uncle opened a repair shop.", "On the first day, Amara and ___ fixed nine bicycles", "subject", ["he"],
      "On the first day {x} fixed nine bicycles", "The tenth had to wait."),
     ("Victor teaches, and his wife, Elena, keeps the accounts.", "Parents trust Victor and ___ completely", "object", ["she"],
      "Parents trust {x} completely", "The school has grown every year."),
@@ -2118,7 +2348,7 @@ def pron_clause_options(rng, difficulty):
 _MODIFIERS = [
     ("Walking through the old town,", "the travelers", "the cobblestones", "the photographs", "the afternoon",
      "admired the architecture", "The tour began at the harbor gate.", "They reached the cathedral by dusk.", "the travelers' cameras"),
-    ("Built more than a century ago,", "the stone bridge", "the engineers", "the traffic", "the commuters",
+    ("Built more than a century ago,", "the stone bridge", "the engineer", "the traffic", "the river",
      "still carries thousands of cars each day", "The river has three crossings.", "Inspectors check it every spring.", "the bridge's daily traffic"),
     ("Having studied all night,", "Maya", "the exam", "the textbook", "the classroom",
      "felt ready for the exam", "The chemistry final was scheduled for eight.", "She finished with ten minutes to spare.", "Maya's notes"),
@@ -2138,8 +2368,8 @@ _MODIFIERS = [
      "reached readers worldwide", "The book was first printed in a run of five hundred.", "It has never gone out of print.", "the novel's author"),
     ("Worried about the deadline,", "the managing editor", "the article", "the printing press", "the front page",
      "worked late into the night", "The magazine goes to press on Thursdays.", "The issue shipped on time.", "the editor's desk"),
-    ("Frozen solid overnight,", "the mountain lake", "the skaters", "the shovel", "the morning",
-     "was safe to walk across", "A cold front arrived in late December.", "Children were skating by noon.", "the lake's name"),
+    ("Frozen solid after weeks of cold,", "the mountain lake", "the skater", "the shovel", "the morning",
+     "was safe to walk across", "A cold front had arrived in early December.", "Children were skating by noon.", "the lake's name"),
     ("Trained for years in the studio,", "the dancer", "the routine", "the music", "the stage",
      "moved with effortless grace", "The company's new season opened in May.", "Critics singled her out.", "the dancer's costume"),
     ("Buried in the garden for centuries,", "the silver coins", "the gardener", "the museum", "the discovery",
@@ -2200,13 +2430,13 @@ _MODIFIERS = [
      "postponed the irrigation", "The spring had been the driest in decades.", "The barley recovered within weeks.", "the farmers' pumps"),
     ("Stacked to the ceiling,", "the cardboard boxes", "the movers", "the hallway", "the afternoon",
      "blocked the only window", "The archive had run out of shelf space.", "Volunteers sorted them over the winter.", "the boxes' weight"),
-    ("Famous for its sourdough,", "the bakery", "the customers", "the oven", "the morning",
+    ("Famous for its sourdough,", "the bakery", "the customer", "the oven", "the morning",
      "sells out by ten", "The shop has stood on Elm Street since 1962.", "Regulars arrive before the doors open.", "the bakery's front door"),
     ("Nervous before the audition,", "Chloe", "the violin", "the music stand", "the hall",
      "practiced the opening bars one more time", "The audition was held in the old concert hall.", "She won the seat.", "Chloe's violin"),
     ("Hidden by tall grass,", "the stone marker", "the survey", "the map", "the summer",
      "went unnoticed for years", "The marker dates from the first survey of the valley.", "A ranger found it last July.", "the stone marker's age"),
-    ("Rebuilt after the fire,", "the red barn", "the farmer", "the horses", "the winter",
+    ("Rebuilt after the fire,", "the red barn", "the farmer", "the horse", "the winter",
      "now has a metal roof", "Lightning struck the old barn in August.", "The horses moved back in by spring.", "the barn's insurance"),
     ("Impressed by the design,", "the three judges", "the bridge", "the drawings", "the ceremony",
      "awarded first prize to the students", "The competition drew entries from six schools.", "The bridge will be built next year.", "the judges' scores"),
@@ -2331,72 +2561,78 @@ def mod_opening_phrase(rng, difficulty):
                  tags=["conventions", "modifiers", "opening-phrase"], est=50)
 
 
-# (correct sentence, three sentences with the phrase in the wrong place)
+# (correct sentence, three sentences with the phrase in the wrong place, each with what it says)
 _MOD_MISPLACED = [
-    ("The chef served the guests a cake covered in chocolate.",
-     "The chef served the guests covered in chocolate a cake.",
-     "Covered in chocolate, the chef served the guests a cake.",
-     "The chef, covered in chocolate, served the guests a cake."),
-    ("Wearing a bright scarf, the guide led the group through the market.",
-     "The guide led the group through the market wearing a bright scarf.",
-     "The guide led the group through a market that was wearing a bright scarf.",
-     "Wearing a bright scarf, the market was where the guide led the group."),
-    ("Inside the atlas, the librarian found a letter written in 1880.",
-     "The librarian, written in 1880, found a letter inside the atlas.",
-     "Written in 1880, the librarian found a letter inside the atlas.",
-     "The librarian found a letter inside, written in 1880, the atlas."),
-    ("Tessa sold the bicycle with the flat tire to a neighbor.",
-     "Tessa sold the bicycle to a neighbor with the flat tire.",
-     "With the flat tire, Tessa sold the bicycle to a neighbor.",
-     "Tessa, with the flat tire, sold the bicycle to a neighbor."),
-    ("The museum displayed a vase that was nearly three thousand years old.",
-     "The museum, nearly three thousand years old, displayed a vase.",
-     "Nearly three thousand years old, the museum displayed a vase.",
-     "The museum displayed, nearly three thousand years old, a vase."),
-    ("The farmer sold the tractor, which no longer ran, for scrap.",
-     "The farmer, which no longer ran, sold the tractor for scrap.",
-     "No longer running, the farmer sold the tractor for scrap.",
-     "The farmer sold the tractor for scrap, which no longer ran."),
-    ("Humming softly, Chloe finished the painting in a single afternoon.",
-     "Chloe finished the painting humming softly in a single afternoon.",
-     "Chloe finished the painting in a single afternoon, which was humming softly.",
-     "Humming softly, the painting was finished by Chloe in a single afternoon."),
-    ("The guide showed us a cave with ancient drawings on its walls.",
-     "With ancient drawings on its walls, the guide showed us a cave.",
-     "The guide, with ancient drawings on its walls, showed us a cave.",
-     "The guide showed us, with ancient drawings on its walls, a cave."),
-    ("From the bridge above, Ravi photographed a heron standing in the shallow water.",
-     "Standing in the shallow water, Ravi's camera caught a heron from the bridge above.",
-     "Standing in the shallow water, the bridge above gave Ravi a view of a heron.",
-     "Ravi photographed, standing in the shallow water, a heron from the bridge above."),
-    ("Nina gave the puppy that had been shivering a warm blanket.",
-     "Nina gave the puppy a warm blanket that had been shivering.",
-     "Shivering, a warm blanket was given to the puppy by Nina.",
-     "Nina gave, that had been shivering, the puppy a warm blanket."),
-    ("Covered in frost, the windshield took Diego ten minutes to clear.",
-     "Covered in frost, Diego took ten minutes to clear the windshield.",
-     "Diego, covered in frost, took ten minutes to clear the windshield.",
-     "Covered in frost, ten minutes were needed by Diego to clear the windshield."),
-    ("The students handed the teacher essays stapled at the corner.",
-     "The students handed the teacher stapled at the corner essays.",
-     "Stapled at the corner, the students handed the teacher essays.",
-     "The students, stapled at the corner, handed the teacher essays."),
+    ("The chef served the guests a cake covered in chocolate.", [
+        ("The chef served the guests covered in chocolate a cake.", "This covers the guests in chocolate."),
+        ("Covered in chocolate, the chef served the guests a cake.", "The opening phrase describes the noun after the comma, so this covers the chef in chocolate."),
+        ("The chef, covered in chocolate, served the guests a cake.", "The words between the commas describe the chef, not the cake."),
+    ]),
+    ("Wearing a bright scarf, the guide led the group through the market.", [
+        ("The guide led the group through the market wearing a bright scarf.", "The phrase follows 'the market', so the market seems to wear the scarf."),
+        ("The guide led the group through a market that was wearing a bright scarf.", "This says outright that the market wore the scarf."),
+        ("Wearing a bright scarf, the market was where the guide led the group.", "The noun after the comma is 'the market', and a market wears no scarf."),
+    ]),
+    ("Inside the atlas, the librarian found a letter written in 1880.", [
+        ("The librarian, written in 1880, found a letter inside the atlas.", "The words between the commas say that the librarian was written in 1880."),
+        ("Written in 1880, the librarian found a letter inside the atlas.", "The opening phrase describes 'the librarian', the noun after the comma."),
+        ("The librarian found a letter inside, written in 1880, the atlas.", "The phrase cuts 'inside' off from 'the atlas' and seems to give the date of the atlas."),
+    ]),
+    ("Tessa sold the bicycle with the flat tire to a neighbor.", [
+        ("Tessa sold the bicycle to a neighbor with the flat tire.", "The phrase follows 'a neighbor', so the neighbor seems to have the flat tire."),
+        ("With the flat tire, Tessa sold the bicycle to a neighbor.", "The opening phrase goes with 'Tessa', as if the tire were hers and not the bicycle's."),
+        ("Tessa, with the flat tire, sold the bicycle to a neighbor.", "The words between the commas describe Tessa, not the bicycle."),
+    ]),
+    ("The museum displayed a vase that was nearly three thousand years old.", [
+        ("The museum, nearly three thousand years old, displayed a vase.", "This gives the age of the museum."),
+        ("Nearly three thousand years old, the museum displayed a vase.", "The opening phrase describes 'the museum', the noun after the comma."),
+        ("The museum displayed, nearly three thousand years old, a vase.", "The phrase cuts the verb off from its object and could describe the museum."),
+    ]),
+    ("The farmer sold the tractor, which no longer ran, for scrap.", [
+        ("The farmer, which no longer ran, sold the tractor for scrap.", "The clause follows 'the farmer', so it is the farmer that no longer ran."),
+        ("No longer running, the farmer sold the tractor for scrap.", "The opening phrase describes 'the farmer', the noun after the comma."),
+        ("The farmer sold the tractor for scrap, which no longer ran.", "The clause follows 'scrap', and it was the tractor that no longer ran."),
+    ]),
+    ("Humming softly, Chloe finished the painting in a single afternoon.", [
+        ("Chloe finished the painting humming softly in a single afternoon.", "The phrase follows 'the painting', so the painting seems to hum."),
+        ("Chloe finished the painting in a single afternoon, which was humming softly.", "The clause follows 'afternoon', and an afternoon does not hum."),
+        ("Humming softly, the painting was finished by Chloe in a single afternoon.", "The noun after the comma is 'the painting', and it was Chloe who hummed."),
+    ]),
+    ("The guide showed us a cave with ancient drawings on its walls.", [
+        ("With ancient drawings on its walls, the guide showed us a cave.", "The opening phrase goes with 'the guide', the noun after the comma."),
+        ("The guide, with ancient drawings on its walls, showed us a cave.", "The words between the commas describe the guide, who has no walls."),
+        ("The guide showed us, with ancient drawings on its walls, a cave.", "The phrase cuts 'showed us' off from 'a cave' and has no noun before it to describe."),
+    ]),
+    ("From the bridge above, Ravi photographed a heron standing in the shallow water.", [
+        ("Standing in the shallow water, Ravi's camera caught a heron from the bridge above.", "The noun after the comma is 'camera', so the camera stands in the water."),
+        ("Standing in the shallow water, the bridge above gave Ravi a view of a heron.", "The noun after the comma is 'the bridge', and it was the heron that stood in the water."),
+        ("Ravi photographed, standing in the shallow water, a heron from the bridge above.", "The phrase describes Ravi, who was on the bridge, not in the water."),
+    ]),
+    ("Nina gave the puppy that had been shivering a warm blanket.", [
+        ("Nina gave the puppy a warm blanket that had been shivering.", "The clause follows 'blanket', so the blanket shivers."),
+        ("Shivering, a warm blanket was given to the puppy by Nina.", "The noun after the comma is 'blanket', so the blanket shivers."),
+        ("Nina gave, that had been shivering, the puppy a warm blanket.", "The clause stands before the noun that it describes, and it cuts the verb off from its objects."),
+    ]),
+    ("Covered in frost, the windshield took Diego ten minutes to clear.", [
+        ("Covered in frost, Diego took ten minutes to clear the windshield.", "The noun after the comma is 'Diego', so Diego is covered in frost."),
+        ("Diego, covered in frost, took ten minutes to clear the windshield.", "The words between the commas describe Diego, not the windshield."),
+        ("Covered in frost, ten minutes were needed by Diego to clear the windshield.", "The noun after the comma is 'minutes', and minutes gather no frost."),
+    ]),
+    ("The students handed the teacher essays stapled at the corner.", [
+        ("The students handed the teacher stapled at the corner essays.", "The phrase follows 'the teacher', so the teacher seems to be stapled."),
+        ("Stapled at the corner, the students handed the teacher essays.", "The opening phrase describes 'the students', the noun after the comma."),
+        ("The students, stapled at the corner, handed the teacher essays.", "The words between the commas describe the students, not the essays."),
+    ]),
 ]
 
 
 @family(fill_in=False, small_space=True)
 def mod_misplaced(rng, difficulty):
     """Misplaced modifiers inside the sentence; options are whole sentences."""
-    good, m1, m2, m3 = rng.choice(_MOD_MISPLACED)
+    good, ds = rng.choice(_MOD_MISPLACED)
     correct = (good, "Correct. Every modifier sits next to the word it describes.")
-    ds = [(m1, "A modifier is separated from the word it describes, so the sentence says "
-               "something illogical."),
-          (m2, "The modifying phrase attaches to the wrong noun."),
-          (m3, "The placement of the modifier makes the meaning absurd or unclear.")]
     stem = rng.choice(["Which choice places every modifier so that the sentence's meaning is clear?",
                        "In which choice is the sentence free of misplaced modifiers?"])
-    if difficulty == "easy":
-        ds = ds[:2] + [(m3, ds[2][1])]
     return build(rng, stem, correct, ds, subskill="modifiers",
                  explanation=("Place each descriptive phrase directly beside the word it "
                               "describes; a phrase that drifts attaches to the wrong noun."),
@@ -2435,7 +2671,7 @@ _TRANS_ITEMS = [
     ("The new policy promised faster service.", "wait times grew longer in the first month.", "contrast"),
     ("The committee expected the plan to save money.", "costs rose in the first quarter.", "contrast"),
     ("Most planets in the system are rocky.", "the outermost one is a gas giant.", "contrast"),
-    ("The argument seemed convincing at first.", "it rested on a single, untested assumption.", "contrast"),
+    ("The argument seemed convincing at first.", "nobody in the room changed sides.", "contrast"),
     ("Bees are vital pollinators for many crops.", "farmers have done little to protect them.", "contrast"),
     ("The startup struggled to find customers early on.", "it became profitable within three years.", "contrast"),
     ("Glass can be recycled almost indefinitely.", "recycling rates remain surprisingly low.", "contrast"),
@@ -2449,8 +2685,8 @@ _TRANS_ITEMS = [
     ("The tunnel shortens the drive by an hour.", "most trucks keep using the mountain road.", "contrast"),
     ("The robot's arm jammed in the first round.", "the team finished in the top ten.", "contrast"),
     ("The lighthouse was automated decades ago.", "its lens is cleaned by hand every spring.", "contrast"),
-    ("The orchestra rehearsed the finale a dozen times.", "the performance ran long.", "contrast"),
-    ("The mill employed half the town in the 1950s.", "it closed in 1983.", "contrast"),
+    ("The orchestra rehearsed the finale a dozen times.", "two of the players missed their entrance.", "contrast"),
+    ("The mill had made a profit for forty years.", "its owners closed it in 1983.", "contrast"),
     ("The new filter removes nearly all the sediment.", "the water tastes faintly of iron.", "contrast"),
     # cause: the second idea follows from the first
     ("Sea otters eat large numbers of sea urchins.", "kelp forests thrive where otters are present.", "cause"),
@@ -2493,9 +2729,9 @@ _TRANS_ITEMS = [
     ("The new rules changed small details of daily life.", "shops could no longer open before nine.", "example"),
     # sequence: the next event in a story
     ("The volunteers cleared the trail of debris.", "they repaired the wooden footbridge.", "sequence"),
-    ("The professor outlined the theory in the first half of the lecture.", "she spent the second half demonstrating it with a simple experiment.", "sequence"),
+    ("The professor outlined the theory on the board.", "she tested it with a simple experiment.", "sequence"),
     ("The lecture covered the basics of the method.", "the class moved to the lab to try it out.", "sequence"),
-    ("The farmers sowed the wheat in early spring.", "they harvested it in late summer.", "sequence"),
+    ("The farmers sowed the lower field with wheat.", "they put up a fence to keep out the deer.", "sequence"),
     ("The choir warmed up backstage.", "they walked out to perform.", "sequence"),
     ("The choir auditioned new members in September.", "it added a second rehearsal night.", "sequence"),
     ("The potter centered the clay on the wheel.", "she opened a hole in the middle with her thumbs.", "sequence"),
@@ -2663,8 +2899,8 @@ _TRANS_PASS = [
      "a group of readers bought the paper and now runs it as a nonprofit.", "contrast", "It has since hired two reporters."),
     ("The old mill stopped grinding grain in 1950.", "For years its owners planned to tear it down.",
      "the building now houses a library and a small theater.", "contrast", "Its water wheel still turns on festival days."),
-    ("The desert looks empty at noon.", "Most of its animals wait out the heat in burrows.",
-     "the same ground is busy with foxes, owls, and mice after dark.", "contrast", "Researchers do much of their fieldwork at night."),
+    ("The desert looks empty at noon.", "A visitor might think that nothing lives there.",
+     "the ground is busy with foxes, owls, and mice after dark.", "contrast", "Researchers do much of their fieldwork at night."),
     ("Amara's grandmother kept bees behind the house.", "Amara helped with the harvest each August.",
      "she started a hive of her own at fourteen.", "sequence", "She now sells honey at the Saturday market."),
     ("The library's photograph archive was nearly lost in a flood.", "Volunteers dried each print by hand.",
@@ -2734,7 +2970,8 @@ _TRANS_PROCESS = [
 @family(fill_in=True, small_space=True)
 def trans_sequence(rng, difficulty):
     """How something is done: is the second statement the next step, a result, or a surprise?"""
-    a, b, rel, close = _trans_item(rng, _TRANS_PROCESS)
+    # "Next" before "Finally" is an easy question, so the hard tier asks for results and surprises only
+    a, b, rel, close = _trans_item(rng, [x for x in _TRANS_PROCESS if difficulty != "hard" or x[2] != "sequence"])
     words = {"sequence": ["Next", "Then", "After that", "Afterward"], "cause": ["As a result", "Thus", "Consequently", "For this reason"],
              "contrast": ["However", "Still", "Even so", "Nevertheless"]}
     others = {"sequence": ["contrast", "cause"], "cause": ["contrast"], "contrast": ["cause", "sequence"]}[rel]
@@ -2773,6 +3010,7 @@ def bnd_mark_choice(rng, difficulty):
         # only contrasts: a colon would promise an explanation, and the second clause gives none
         a, right, rel, subs, _ = rng.choice([x for x in _BND if x[2] == "contrast"])
         left = a if kind == "clauses" else f"{rng.choice(subs)} {low(a)}"
+        lead = a
     a, b = left.split()[-1], right.split()[0]
     marks = {":": f"{a}: {b}", ";": f"{a}; {b}", ",": f"{a}, {b}", "": f"{a} {b}"}
     good, right_why = {"list": (":", "Correct. A complete clause announces the list, so a colon introduces it."),
@@ -2792,9 +3030,9 @@ def bnd_mark_choice(rng, difficulty):
                        "": "The opening clause needs a mark to separate it from the main clause."}}[kind]
     text = f"{' '.join(left.split()[:-1])} ___ {' '.join(right.split()[1:])}."
     if difficulty != "easy":
-        text = rng.choice(["The article is short. ", "The notes are plain enough. ", "One sentence says it all. "]) + text
+        text = f"{_BND_LEAD[lead]} {text}"
     if difficulty == "hard":
-        text += " " + rng.choice(["Nobody has disputed that.", "The details came later.", "Few readers were surprised."])
+        text += f" {_BND_CLOSE[lead]}"
     return build(rng, fill(text, conv_stem(rng)), (marks[good], right_why), [(marks[m], why[m]) for m in marks if m != good],
                  subskill="clause_joining",
                  explanation=("Decide what stands on each side of the blank. Two full clauses take a semicolon; an opening dependent clause "
@@ -2824,36 +3062,51 @@ def bnd_splice_repair(rng, difficulty):
 
 
 # (opening that needs a main clause, the main clause, its verb phrase without a subject, first
-#  sentence that is already complete, the phrase that may follow it, "ing" or "which")
+#  sentence that is already complete, the phrase that may follow it, "ing" or "which",
+#  a sentence that can stand before either, one that can stand after)
 _BND_FRAG = [
     ("After the committee had reviewed the budget for a week,", "it approved the plan without changes", "approved the plan without changes",
-     "The committee voted on the budget last night,", "approving the plan without changes", "ing"),
+     "The committee voted on the budget last night,", "approving the plan without changes", "ing",
+     "The town will have new sidewalks.", "Work begins in the fall."),
     ("Because the lighthouse stood on a high bluff,", "it guided ships for a century", "guided ships for a century",
-     "The town is proud of its lighthouse,", "which guided ships for a century", "which"),
+     "The town is proud of its lighthouse,", "which guided ships for a century", "which",
+     "Sailors knew this coast by one light.", "It was switched off in 1961."),
     ("When the magazine wanted younger readers,", "it redesigned its cover", "redesigned its cover",
-     "The magazine made one last change before the anniversary,", "redesigning its cover", "ing"),
+     "The magazine made one last change before the anniversary,", "redesigning its cover", "ing",
+     "Sales had been falling for years.", "The first new issue sold out."),
     ("Because the farmers had lost a month to the flood,", "they waited until June to plant", "waited until June to plant",
-     "The farmers lost a month to the flood,", "waiting until June to plant", "ing"),
+     "The farmers lost a month to the flood,", "waiting until June to plant", "ing",
+     "The river rose in April and covered the lower fields.", "The corn was late but good."),
     ("Although the harbor was wrapped in fog,", "it stayed open all morning", "stayed open all morning",
-     "The captain steered by sound toward the harbor,", "which stayed open all morning", "which"),
+     "The captain steered by sound toward the harbor,", "which stayed open all morning", "which",
+     "The ferry was due at nine.", "The passengers were twenty minutes late."),
     ("Once the painters had finished the mural,", "they held a small ceremony", "held a small ceremony",
-     "The painters thanked the city in May,", "holding a small ceremony", "ing"),
+     "The painters thanked the city in May,", "holding a small ceremony", "ing",
+     "The wall beside the station is bright again.", "The mayor brought flowers."),
     ("Since Rosa was trained as a chemist,", "she treats cooking like an experiment", "treats cooking like an experiment",
-     "Rosa brings her chemistry training to the kitchen,", "treating cooking like an experiment", "ing"),
+     "Rosa brings her chemistry training to the kitchen,", "treating cooking like an experiment", "ing",
+     "The new chef has an unusual background.", "Every ingredient is weighed twice."),
     ("While the audience could hear the orchestra tuning,", "it waited in silence", "waited in silence",
-     "The audience sat down without a word,", "waiting in silence", "ing"),
+     "The audience sat down without a word,", "waiting in silence", "ing",
+     "The concert began ten minutes late.", "Then the lights went down."),
     ("Although the painting came from a flea market,", "it turned out to be worth a fortune", "turned out to be worth a fortune",
-     "A teacher paid ten dollars for the painting,", "which turned out to be worth a fortune", "which"),
+     "A teacher paid ten dollars for the painting,", "which turned out to be worth a fortune", "which",
+     "The canvas showed two boats at anchor.", "Today it hangs in a museum."),
     ("Because the storm moved faster than expected,", "it soaked the whole parade", "soaked the whole parade",
-     "Nobody had expected the storm,", "which soaked the whole parade", "which"),
+     "Nobody had expected the storm,", "which soaked the whole parade", "which",
+     "The Founders' Day crowd had come without umbrellas.", "The band played on anyway."),
     ("When the last visitors had left the island,", "it fell silent again", "fell silent again",
-     "At dusk the last visitors left the island,", "which fell silent again", "which"),
+     "At dusk the last visitors left the island,", "which fell silent again", "which",
+     "The season ended on a Sunday.", "The next boat would come in April."),
     ("After the mill had stood empty for a decade,", "it opened as a theater", "opened as a theater",
-     "The town spent a decade on the old mill,", "which opened as a theater", "which"),
+     "The town spent a decade on the old mill,", "which opened as a theater", "which",
+     "The brick building by the river has a new life.", "The first play drew a full house."),
     ("Before the curators opened the gallery,", "they dimmed the lights", "dimmed the lights",
-     "The curators changed the look of the gallery,", "dimming the lights", "ing"),
+     "The curators changed the look of the gallery,", "dimming the lights", "ing",
+     "The old drawings fade easily.", "Visitors were asked not to use a flash."),
     ("Although the hikers were exhausted,", "they cheered at the summit", "cheered at the summit",
-     "The hikers reached the top at noon,", "cheering at the summit", "ing"),
+     "The hikers reached the top at noon,", "cheering at the summit", "ing",
+     "The climb had taken nine hours.", "Then they had to walk back down."),
 ]
 
 
@@ -2866,7 +3119,7 @@ _ING = {"approved": "approving", "guided": "guiding", "redesigned": "redesigning
 def bnd_fragment_clause(rng, difficulty):
     """After an opening phrase the sentence still needs a main clause; after a complete
     clause and a comma, a second main clause would be a splice."""
-    opening, main, bare, whole, follow, how = rng.choice(_BND_FRAG)
+    opening, main, bare, whole, follow, how, before, after = rng.choice(_BND_FRAG)
     verb, rest = bare.split(" ", 1)
     ing = f"{_ING[verb]} {rest}"
     needs_main = rng.random() < 0.5
@@ -2884,11 +3137,9 @@ def bnd_fragment_clause(rng, difficulty):
         expl = ("The words before the comma are already a complete sentence. A second full clause after a comma would be a splice, so what "
                 "follows must depend on the first part.")
     if difficulty != "easy":
-        text = rng.choice(["Few people know the story. ", "The archive has the whole account. ",
-                           "The town still talks about it. "]) + text
+        text = f"{before} {text}"
     if difficulty == "hard":
-        text = text + " " + rng.choice(["There is a photograph of that day.", "A newspaper told the rest.",
-                                        "The story is still told today."])
+        text = f"{text} {after}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="clause_joining", explanation=expl,
                  tags=["conventions", "boundaries", "fragment"], est=50)
 
@@ -2935,45 +3186,45 @@ def bnd_end_mark(rng, difficulty):
 # =========================================================================== #
 # v2.1 ADDITIONS — SUBJECT-VERB AGREEMENT
 # =========================================================================== #
-# (amount, tail, what it is); an amount taken as one whole is singular.
+# (amount, tail, what it is, times); an amount taken as one whole is singular.
 _SVA_QTY = [
-    ("Twenty dollars", "a fair price for the tour", "amount of money"),
-    ("Three hours", "not enough time for the climb", "span of time"),
-    ("Five miles", "a long way to walk in the heat", "distance"),
-    ("Ten percent of the budget", "set aside for repairs", "share"),
-    ("Six weeks", "the usual wait for a permit", "span of time"),
-    ("Forty acres", "enough land for the orchard", "area"),
-    ("Half a ton of gravel", "needed for the path", "quantity"),
-    ("Thirty minutes", "plenty of time to reach the gate", "span of time"),
-    ("Two hundred pages", "a lot to read in one night", "quantity"),
-    ("Fifteen dollars", "the usual fee for the ferry", "amount of money"),
-    ("Three quarters of the orchard", "planted with apples", "share"),
-    ("Sixty feet", "the legal limit for a new tower", "height"),
-    ("Ten years", "a long time to wait for a harvest", "span of time"),
+    ("Twenty dollars", "a fair price for the tour", "amount of money", "pnt"),
+    ("Three hours", "the usual wait at the clinic", "span of time", "pnt"),
+    ("Five miles", "the length of the parade route", "distance", "pnt"),
+    ("Ten percent of the budget", "set aside for repairs", "share", "pnt"),
+    ("Six weeks", "the usual wait for a permit", "span of time", "pnt"),
+    ("Forty acres", "enough land for the orchard", "area", "pnt"),
+    ("Half a ton of gravel", "needed for the path", "quantity", "pt"),
+    ("Thirty minutes", "plenty of time to reach the gate", "span of time", "pnt"),
+    ("Two hundred pages", "a lot to read in one night", "quantity", "p"),
+    ("Fifteen dollars", "the usual fee for the ferry", "amount of money", "pnt"),
+    ("Three quarters of the orchard", "planted with apples", "share", "pnt"),
+    ("Sixty feet", "the legal limit for a new tower", "height", "pnt"),
 ]
 # Amounts that are counted one by one: plural, so that the singular is not right every time.
 _SVA_QTY_PL = [
-    ("Twenty silver dollars", "on display in the lobby case", "separate coins"),
-    ("Three dozen lanterns", "needed for the parade", "separate lanterns"),
-    ("Two hundred pages of the diary", "missing from the archive", "separate pages"),
-    ("Ten percent of the seats", "reserved for students", "seats that can be counted"),
-    ("Three quarters of the apples", "shipped north by rail", "apples that can be counted"),
-    ("Half of the houses", "heated with wood", "houses that can be counted"),
-    ("Forty of the acres", "too steep to plow", "separate acres"),
-    ("Two thirds of the farms", "run by families", "farms that can be counted"),
+    ("Twenty silver dollars", "on display in the lobby case", "separate coins", "pnt"),
+    ("Three dozen lanterns", "needed for the parade", "separate lanterns", "pnt"),
+    ("Two hundred pages of the diary", "missing from the archive", "separate pages", "pnt"),
+    ("Ten percent of the seats", "reserved for students", "seats that can be counted", "pnt"),
+    ("Three quarters of the apples", "shipped north by rail", "apples that can be counted", "pnt"),
+    ("Half of the houses", "heated with wood", "houses that can be counted", "pnt"),
+    ("Forty of the acres", "planted with wheat", "separate acres", "pnt"),
+    ("Two thirds of the farms", "run by families", "farms that can be counted", "pnt"),
 ]
 
 
+# A title or a name that looks plural, with something that can be true of it now or was once.
 _SVA_TITLES = [
-    ("'Tales of the Harbor'", "a collection of twelve stories"),
+    ("'Tales of the Harbor'", "out of print"),
     ("'The Gardeners'", "the author's best-known play"),
     ("The Hollow Hills", "a village of two hundred people"),
     ("'Notes on Weather'", "assigned in every section of the course"),
-    ("Mathematics", "offered at eight in the morning"),
+    ("Mathematics", "taught at eight in the morning"),
     ("'Letters from the Mill'", "available in most libraries"),
     ("'Bridges of the North'", "the museum's most popular exhibit"),
     ("The United Islands", "home to fewer than a thousand people"),
-    ("'Three Sisters'", "performed every spring by the drama club"),
+    ("'The Three Lanterns'", "performed every spring by the drama club"),
     ("Economics", "taught in the oldest building on campus"),
 ]
 
@@ -2983,20 +3234,20 @@ def sva_quantity(rng, difficulty):
     """Amounts and titles take singular verbs; things counted one by one take plural ones."""
     plural = rng.random() < 0.45
     if plural:
-        subj, tail, kind = rng.choice(_SVA_QTY_PL)
+        subj, tail, kind, times = rng.choice(_SVA_QTY_PL)
         rule = f"'{subj}' names {kind}, so it takes a plural verb"
     elif difficulty == "easy" or rng.random() < 0.6:
-        subj, tail, kind = rng.choice(_SVA_QTY)
+        subj, tail, kind, times = rng.choice([x for x in _SVA_QTY if difficulty != "hard" or "t" in x[3]])
         rule = f"'{subj}' names one {kind}, so it takes a singular verb"
     else:
-        subj, tail = rng.choice(_SVA_TITLES)
+        (subj, tail), times = rng.choice(_SVA_TITLES), "pnt"
         rule = f"{subj} is a single title or name even though it looks plural, so the verb is singular"
     cue = None
     sentence = f"{subj} ___ {tail}."
-    kinds = ("plain", "now", "then")
+    kinds = _kinds(times)
     if difficulty == "hard":
         kinds, cue = rng.choice([(("now",), "As things stand today"), (("then",), "Thirty years ago"),
-                                 (("then",), "In my grandmother's day")])
+                                 (("then",), "In my grandmother's day")][0 if "n" in times else 1:])
         sentence = f"{cue}, {low(sentence)}"
     text, correct, ds, pool, when = _agree(rng, sentence, plural, _BE, kinds=kinds, cue=cue)
     return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="subject_verb_agreement",
@@ -3004,34 +3255,35 @@ def sva_quantity(rng, difficulty):
 
 
 _SVA_GERUND = [
-    # (gerund phrase, plural noun in it, verb forms (singular, plural, past, -ing), rest of the sentence)
-    ("Running marathons", "marathons", ("requires", "require", "required", "requiring"), "months of training"),
-    ("Collecting old maps", "maps", ("remains", "remain", "remained", "remaining"), "her favorite pastime"),
-    ("Restoring antique clocks", "clocks", ("demands", "demand", "demanded", "demanding"), "patience and a steady hand"),
-    ("Reading the letters aloud", "letters", ("brings", "bring", "brought", "bringing"), "the history to life"),
-    ("Counting the nests each spring", "nests", ("takes", "take", "took", "taking"), "the volunteers a full week"),
-    ("Mapping the sea caves", "caves", ("is", "are", "was", "being"), "the expedition's main goal"),
-    ("Baking the festival loaves", "loaves", ("begins", "begin", "began", "beginning"), "before dawn"),
-    ("Grading the essays", "essays", ("keeps", "keep", "kept", "keeping"), "the teachers busy all weekend"),
-    ("Photographing the migrating cranes", "cranes", ("is", "are", "was", "being"), "harder than it looks"),
-    ("Repairing the stone walls", "walls", ("falls", "fall", "fell", "falling"), "to the oldest farmers"),
-    ("Translating the diaries", "diaries", ("takes", "take", "took", "taking"), "three translators a whole summer"),
-    ("Feeding the goats", "goats", ("starts", "start", "started", "starting"), "the day on the farm"),
-    ("Sorting the donated books", "books", ("fills", "fill", "filled", "filling"), "most of the volunteers' morning"),
-    ("Tuning the organ's pipes", "pipes", ("requires", "require", "required", "requiring"), "a specialist from the city"),
-    ("Painting the lighthouses", "lighthouses", ("costs", "cost", "cost", "costing"), "the county a small fortune"),
-    ("Replanting the dunes", "dunes", ("protects", "protect", "protected", "protecting"), "the road behind them"),
+    # (gerund phrase, plural noun in it, verb, rest of the sentence, times)
+    ("Running marathons", "marathons", "require", "months of training", "pn"),
+    ("Collecting old maps", "maps", "remain", "her favorite pastime", "pns"),
+    ("Restoring antique clocks", "clocks", "demand", "patience and a steady hand", "p"),
+    ("Reading the letters aloud", "letters", "bring", "the history to life", "p"),
+    ("Counting the nests", "nests", "take", "up most of the morning", "pnt"),
+    ("Mapping the sea caves", "caves", "be", "the expedition's main goal", "pnt"),
+    ("Baking the festival loaves", "loaves", "begin", "before dawn", "pn"),
+    ("Grading the essays", "essays", "keep", "the teachers busy on weekends", "pnts"),
+    ("Photographing the migrating cranes", "cranes", "be", "harder than it looks", "p"),
+    ("Repairing the stone walls", "walls", "cost", "the county a small fortune", "pnts"),
+    ("Translating the diaries", "diaries", "take", "up most of the team's time", "pnts"),
+    ("Feeding the goats", "goats", "fill", "the first hour of the day", "pnt"),
+    ("Sorting the donated books", "books", "keep", "six volunteers busy", "pnts"),
+    ("Tuning the organ's pipes", "pipes", "require", "a specialist from the city", "pn"),
+    ("Painting the lighthouses", "lighthouses", "cost", "more than the county can spare", "pn"),
+    ("Growing tomatoes", "tomatoes", "take", "more water than most people think", "p"),
 ]
 # The contrast case: the -ing phrase only describes a plural noun, which is the subject.
 _SVA_ING_NOUN = [
-    ("Runners preparing for a marathon", "runners", ("needs", "need", "needed", "needing"), "months of training"),
-    ("Volunteers counting the nests", "volunteers", ("spends", "spend", "spent", "spending"), "a full week on the marsh"),
-    ("Divers mapping the sea caves", "divers", ("carries", "carry", "carried", "carrying"), "two lights each"),
-    ("Bakers shaping the festival loaves", "bakers", ("begins", "begin", "began", "beginning"), "before dawn"),
-    ("Teachers grading the final essay", "teachers", ("works", "work", "worked", "working"), "through the weekend"),
-    ("Masons repairing the stone wall", "masons", ("charges", "charge", "charged", "charging"), "by the hour"),
-    ("Students translating the diary", "students", ("meets", "meet", "met", "meeting"), "in the archive on Fridays"),
-    ("Farmers replanting the hillside", "farmers", ("prefers", "prefer", "preferred", "preferring"), "native grasses"),
+    ("Runners preparing for a marathon", "runners", "need", "months of training", "p"),
+    ("Volunteers counting the nests", "volunteers", "camp", "on the marsh", "pnts"),
+    ("Divers mapping the sea caves", "divers", "carry", "two lights each", "pnts"),
+    ("Bakers shaping the festival loaves", "bakers", "begin", "before dawn", "pn"),
+    ("Teachers grading the final essay", "teachers", "work", "through the weekend", "pnt"),
+    ("Masons repairing the stone wall", "masons", "charge", "by the hour", "pnts"),
+    ("Students translating the diary", "students", "meet", "in the archive on Fridays", "pnts"),
+    ("Farmers replanting the hillside", "farmers", "prefer", "native grasses", "pn"),
+    ("Workers sorting the donated books", "workers", "sit", "at long tables", "pnt"),
 ]
 
 
@@ -3039,15 +3291,15 @@ _SVA_ING_NOUN = [
 def sva_gerund(rng, difficulty):
     """A gerund phrase is a singular subject, whatever plural noun it contains; a plural
     noun described by an -ing phrase is still plural."""
-    plural = rng.random() < 0.45
-    ger, bait, verbs, tail = rng.choice(_SVA_ING_NOUN if plural else _SVA_GERUND)
+    plural = rng.random() < 0.36        # the plural verb is often the shortest option
+    ger, bait, base, tail, times = rng.choice(_SVA_ING_NOUN if plural else _SVA_GERUND)
     if plural:
         rule = (f"the subject is the plural noun '{bait}'; the -ing phrase only says which {bait} are meant")
     else:
         rule = (f"the subject is the whole activity '{low(ger)}', which is one thing; '{bait}' is only part of it")
-    mid = {"easy": "", "medium": f", {rng.choice(['as the newsletter points out', 'for better or worse', 'as a rule'])},",
-           "hard": f", {rng.choice(['whatever the older books may say', 'as the article in the newspaper explained', 'despite the claims of several experts', 'to the surprise of most visitors'])},"}[difficulty]
-    text, correct, ds, pool, when = _agree(rng, f"{ger}{mid} ___ {tail}.", plural, verbs, kinds=("plain", "now", "then", "then"))
+    mid = {"easy": "", "medium": f", {rng.choice(_ASIDES_MED)},", "hard": f", {rng.choice(_ASIDES_HARD)},"}[difficulty]
+    text, correct, ds, pool, when = _agree(rng, f"{ger}{mid} ___ {tail}.", plural, _BE if base == "be" else _forms(base),
+                                           kinds=_kinds(times))
     return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="subject_verb_agreement",
                  explanation=("An activity named by an -ing phrase is one thing and takes a singular verb. When the "
                               f"-ing phrase only describes a noun, the verb agrees with that noun. Here {rule}.{when}"),
@@ -3057,7 +3309,7 @@ def sva_gerund(rng, difficulty):
 @family(fill_in=True)
 def sva_either_or(rng, difficulty):
     """either...or / neither...nor / not only...but also: agree with the nearer subject."""
-    a, b, verbs = _sva_pair(rng)
+    a, b, (base, tail, times) = _sva_pair(rng)
     pair = rng.choice({"easy": ["either", "neither"], "medium": ["either", "neither", "not only"],
                        "hard": ["either", "neither", "not only"]}[difficulty])
     near_plural = rng.random() < 0.5
@@ -3065,8 +3317,8 @@ def sva_either_or(rng, difficulty):
     subj = {"either": f"Either {first} or {second}", "neither": f"Neither {first} nor {second}",
             "not only": f"Not only {first} but also {second}"}[pair]
     if difficulty == "hard":
-        subj += rng.choice([", according to the report,", ", as a rule,", ", for better or worse,"])
-    text, correct, ds, pool, when = _agree(rng, f"{subj} ___ {verbs[4]}.", near_plural, verbs)
+        subj += f", {rng.choice(_ASIDES_MED)},"
+    text, correct, ds, pool, when = _agree(rng, f"{subj} ___ {tail}.", near_plural, _forms(base), kinds=_kinds(times))
     return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="subject_verb_agreement",
                  explanation=(f"With '{pair}...', the verb agrees with the subject nearer to it "
                               f"('{second.split()[-1]}'), which is {'plural' if near_plural else 'singular'}: "
@@ -3079,24 +3331,35 @@ def sva_either_or(rng, difficulty):
 # =========================================================================== #
 
 
+# (lead, items, a full clause that announces them, a sentence that can stand before either)
 _SEMI_LISTS = [
-    ("The tour stops in", [("Lyon", "France"), ("Turin", "Italy"), ("Basel", "Switzerland")], "The tour has three stops"),
-    ("The panel includes", [("Lena Marsh", "a marine biologist"), ("Omar Haddad", "an architect"), ("Priya Sen", "a historian")], "The panel has three members"),
-    ("The orchestra will perform in", [("Portland", "Maine"), ("Austin", "Texas"), ("Boise", "Idaho")], "The orchestra will play in three cities"),
-    ("The judges were", [("Rosa Ibarra", "a chef"), ("Victor Lane", "a baker"), ("Hana Sato", "a food writer")], "The contest had three judges"),
-    ("The expedition visited", [("Tromsø", "Norway"), ("Nuuk", "Greenland"), ("Reykjavík", "Iceland")], "The expedition visited three northern cities"),
-    ("The grant funds", [("new microscopes", "ordered in May"), ("a visiting lecturer", "arriving in fall"), ("two internships", "starting in June")], "The grant pays for three things"),
-    ("The festival honored", [("Mateo Ruiz", "a sculptor"), ("Wren Adler", "a poet"), ("Idris Bello", "a filmmaker")], "The festival honored three artists"),
-    ("The relay passed through", [("Dover", "Delaware"), ("Salem", "Oregon"), ("Helena", "Montana")], "The relay passed through three state capitals"),
-    ("The museum acquired", [("a map", "drawn in 1790"), ("a ledger", "kept by the first mayor"), ("a quilt", "sewn by mill workers")], "The museum acquired three objects"),
-    ("The crew included", [("Chloe Park", "the navigator"), ("Felix Moreau", "the cook"), ("Nadia Rahman", "the medic")], "The boat had a crew of three"),
+    ("The tour stops in", [("Lyon", "France"), ("Turin", "Italy"), ("Basel", "Switzerland")], "The tour has three stops",
+     "The band leaves on the first of May."),
+    ("The panel includes", [("Lena Marsh", "a marine biologist"), ("Omar Haddad", "an architect"), ("Priya Sen", "a historian")], "The panel has three members",
+     "The debate is open to the public."),
+    ("The orchestra will perform in", [("Portland", "Maine"), ("Austin", "Texas"), ("Boise", "Idaho")], "The orchestra will play in three cities",
+     "The autumn schedule is out."),
+    ("The judges were", [("Rosa Ibarra", "a chef"), ("Victor Lane", "a baker"), ("Hana Sato", "a food writer")], "The contest had three judges",
+     "The baking contest drew forty entries."),
+    ("The expedition visited", [("Tromsø", "Norway"), ("Nuuk", "Greenland"), ("Reykjavík", "Iceland")], "The expedition visited three northern cities",
+     "The ship left Bergen in June."),
+    ("The grant funds", [("new microscopes", "ordered in May"), ("a visiting lecturer", "arriving in fall"), ("two internships", "starting in June")], "The grant pays for three things",
+     "The science department had good news in May."),
+    ("The festival honored", [("Mateo Ruiz", "a sculptor"), ("Wren Adler", "a poet"), ("Idris Bello", "a filmmaker")], "The festival honored three artists",
+     "The closing ceremony was short."),
+    ("The relay passed through", [("Dover", "Delaware"), ("Salem", "Oregon"), ("Helena", "Montana")], "The relay passed through three state capitals",
+     "The runners needed nineteen days."),
+    ("The museum acquired", [("a map", "drawn in 1790"), ("a ledger", "kept by the first mayor"), ("a quilt", "sewn by mill workers")], "The museum acquired three objects",
+     "The spring auction went well."),
+    ("The crew included", [("Chloe Park", "the navigator"), ("Felix Moreau", "the cook"), ("Nadia Rahman", "the medic")], "The boat had a crew of three",
+     "The boat left at dawn."),
 ]
 
 
 @family(fill_in=True, small_space=True)
 def punct_semicolon_list(rng, difficulty):
     """Items that contain commas are separated by semicolons; the comma inside an item stays."""
-    lead, items, whole = rng.choice(_SEMI_LISTS)
+    lead, items, whole, before = rng.choice(_SEMI_LISTS)
     (a1, a2), (b1, b2), (c1, c2) = items
     kind = rng.choice(["between", "inside", "plain", "announced", "open"] if difficulty != "hard" else ["between", "last", "inside", "announced", "open"])
     colon = "A colon introduces a list; it cannot stand inside one."
@@ -3129,7 +3392,7 @@ def punct_semicolon_list(rng, difficulty):
         why = {";": "Semicolons separate items only when the items themselves contain commas.", ":": colon, "": "Without a mark, two items run together."}
     correct, ds, text = _marks(rng, left, right, good, why, right_why)
     if difficulty != "easy":
-        text = rng.choice(["The program is printed on the back. ", "The notice went up on Monday. ", "The details were announced in May. "]) + text
+        text = f"{before} {text}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation",
                  explanation=("Find where each item begins and ends. When items have commas inside them, semicolons separate one item from the "
                               "next, and the commas stay inside the items. A colon comes before a list only after a complete clause."),
@@ -3137,18 +3400,24 @@ def punct_semicolon_list(rng, difficulty):
 
 
 _DASH_PAREN = [
-    ("The three founders", "Lena, Omar, and Priya", "met in a college chemistry lab"),
-    ("Two of the bridges", "the oldest and the longest", "closed for repairs last spring"),
-    ("The main ingredients", "flour, butter, and sea salt", "cost almost nothing"),
-    ("Several instruments", "a cello, two violins, and a harp", "were donated to the school"),
-    ("The winning entries", "a mural, a short film, and a poem", "will tour the county"),
-    ("The three largest towns", "Harlan, Weston, and Mill Creek", "share a single hospital"),
-    ("Four of the volunteers", "Tessa, Bruno, Esme, and Gavin", "stayed until midnight"),
-    ("The oldest trees", "two oaks, an elm, and a beech", "predate the village"),
-    ("The band's instruments", "a fiddle, a banjo, and an upright bass", "fit in one small van"),
-    ("Several crops", "barley, oats, and rye", "survived the late frost"),
-    ("Three of the paintings", "the harbor scene, the portrait, and the storm", "were sold at auction"),
-    ("The island's exports", "wool, honey, and smoked fish", "travel by ferry twice a week"),
+    ("The three founders", "Lena, Omar, and Priya", "met in a college chemistry lab", "Today the company employs ninety people."),
+    ("Two of the bridges", "the oldest and the longest", "closed for repairs last spring", "The others stayed open."),
+    ("The main ingredients", "flour, butter, and sea salt", "cost almost nothing", "The oven costs a good deal more."),
+    ("Several instruments", "a cello, two violins, and a harp", "were donated to the school", "A retired teacher tunes them for free."),
+    ("The winning entries", "a mural, a short film, and a poem", "will tour the county", "The tour starts in April."),
+    ("The three largest towns", "Harlan, Weston, and Mill Creek", "share a single hospital", "A second one has been promised."),
+    ("Four of the volunteers", "Tessa, Bruno, Esme, and Gavin", "stayed until midnight", "The last chairs were stacked at one."),
+    ("The oldest trees", "two oaks, an elm, and a beech", "predate the village", "One was struck by lightning in 1911."),
+    ("The band's instruments", "a fiddle, a banjo, and an upright bass", "fit in one small van", "The drummer takes the train."),
+    ("Several crops", "barley, oats, and rye", "survived the late frost", "The corn did not."),
+    ("Three of the paintings", "the harbor scene, the portrait, and the storm", "were sold at auction", "The buyer has not been named."),
+    ("The island's exports", "wool, honey, and smoked fish", "travel by ferry twice a week", "The boat brings back flour and mail."),
+    ("Two of the letters", "the first and the last", "were never answered", "The rest came back by return mail."),
+    ("The winter vegetables", "leeks, kale, and turnips", "are sold from a shed by the road", "Payment goes into a tin box."),
+    ("The four seasons of the garden", "bulbs, roses, asters, and bare branches", "are painted on the wall", "The artist worked from photographs."),
+    ("Three of the languages", "Spanish, Hmong, and Somali", "are taught after school", "The fourth is taught online."),
+    ("The night shift's regulars", "two nurses, a baker, and a cab driver", "meet at the diner at five", "The cook knows every order."),
+    ("Several old tools", "a plane, two chisels, and a brace", "hang above the workbench", "The plane still cuts cleanly."),
 ]
 
 
@@ -3159,35 +3428,47 @@ def punct_dash_paren(rng, difficulty):
     A pair of commas around the list is never shown or asked for: many guides call that less clear
     rather than wrong ("The oldest trees, two oaks, an elm, and a beech, predate the
     village"). See docs/fact-checks/v320-grammar.md."""
-    head, inner, pred = rng.choice(_DASH_PAREN)
-    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [" —"] * 7 + [")"] * 18, rng.choice(["open", "close"]))
+    head, inner, pred, after = rng.choice(_DASH_PAREN)
+    # A dash with its spaces is the longest of the marks. Each row is asked with dashes on one side
+    # only and with parentheses on both, so that even in a bank that keeps every distinct question
+    # once the longest option is right in about a third.
+    mark, side = rng.choice([(" —", ("open", "close")[len(head + inner) % 2]), (")", "open"), (")", "close")])
+    text, correct, ds, expl = _pair_marks(rng, head, inner, pred, [mark], side)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["The story is well known locally.", "Few people remember the details.",
-                                        "A short article explains why."])
+        text = f"{text} {after}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="punctuation", explanation=expl,
                  tags=["conventions", "punctuation", "dash-paren"], est=50)
 
 
-# (title used like part of the name, the same person described by a phrase of its own, rest of the sentence)
+# (title used like part of the name, the same person described by a phrase of its own, rest of the
+#  sentence, a sentence after it); then the title at the end of an opening phrase: (first words, main
+#  clause, a sentence before, a sentence after)
 _TITLES = [
-    ("Marine biologist", "A marine biologist from Maine", "has mapped the reef twice"),
-    ("Landscape architect", "A landscape architect from Oregon", "designed the riverside park"),
-    ("Jazz pianist", "A jazz pianist from the valley", "opened the festival"),
-    ("Documentary filmmaker", "A documentary filmmaker from Chicago", "spent a year on the island"),
-    ("Volcano expert", "An expert on volcanoes", "led the first expedition"),
-    ("Children's author", "The author of nine books for children", "visited the school in May"),
-    ("Retired judge", "A judge who retired last spring", "will chair the committee"),
-    ("Textile historian", "A historian of textiles", "dated the quilt to 1840"),
-    ("Chess champion", "The state's youngest chess champion", "gives free lessons on Saturdays"),
-    ("Bridge engineer", "The engineer in charge of the bridge", "warned the council in 2015"),
-    ("Pastry chef", "A pastry chef from Lyon", "teaches the evening class"),
-    ("Local historian", "A retired postman with a love of history", "found the letters in an attic"),
+    ("Marine biologist", "A marine biologist from Maine", "has mapped the reef twice", "A third survey is planned.",
+     ("After a talk with", "the town closed the reef to anchors", "The coral was in poor health.", "Divers have already seen new growth.")),
+    ("Landscape architect", "A landscape architect from Oregon", "designed the riverside park", "The benches face the water.",
+     ("With help from", "the school turned its parking lot into a garden", "Nobody misses the asphalt.", "The sunflowers are taller than the fence.")),
+    ("Jazz pianist", "A jazz pianist from the valley", "opened the festival", "The hall was full by seven.",
+     ("With help from", "the choir recorded its first album", "The singers had performed for forty years.", "It has sold four hundred copies.")),
+    ("Documentary filmmaker", "A documentary filmmaker from Chicago", "spent a year on the island", "The film has no narrator.",
+     ("With help from", "the students finished their film", "The project took all winter.", "It runs for eleven minutes.")),
+    ("Volcano expert", "An expert on volcanoes", "led the first expedition", "Nobody was hurt.",
+     ("After a talk with", "the hikers changed their route", "The mountain had been rumbling for a week.", "The summit would have to wait.")),
+    ("Children's author", "The author of nine books for children", "visited the school in May", "The line for autographs was long.",
+     ("After a visit from", "the library ran out of picture books", "Reading is popular again.", "More are on order.")),
+    ("Retired judge", "A judge who retired last spring", "will chair the committee", "The first meeting is in June.",
+     ("After a talk with", "the two neighbors settled their dispute", "The fence had stood a foot too far east.", "They now share a gate.")),
+    ("Textile historian", "A historian of textiles", "dated the quilt to 1840", "The thread was the clue.",
+     ("With help from", "the quilters copied a pattern from 1840", "The guild meets on Thursdays.", "Each square takes a month to sew.")),
+    ("Chess champion", "The state's youngest chess champion", "gives free lessons on Saturdays", "No experience is needed.",
+     ("After a lesson with", "the whole class wanted to play", "The boards had sat unused for years.", "Two of the students can now beat their teacher.")),
+    ("Bridge engineer", "The engineer in charge of the bridge", "warned the council in 2015", "Nothing was done for years.",
+     ("After a warning from", "the county closed the bridge", "The cracks had grown since spring.", "Repairs will take a year.")),
+    ("Pastry chef", "A pastry chef from Lyon", "teaches the evening class", "The croissants are the hardest part.",
+     ("Thanks to", "the café sells out by nine", "There is often a line before sunrise.", "The almond tarts go first.")),
+    ("Local historian", "A retired postman with a love of history", "found the letters in an attic", "The oldest is from 1862.",
+     ("Thanks to", "the letters were saved", "The attic was about to be cleared.", "They are now in the town archive.")),
 ]
-
-
-# main clauses for the title in an opening phrase ("After a talk with volcano expert Lena Marsh, ...")
-_TITLE_AFTER = ["the museum opened a new room", "the club planned its next trip", "the students finished their film", "the library started a series of lectures",
-                "the town saved the old mill", "the choir found a larger hall"]
 _LAST_NAMES = ["Marsh", "Haddad", "Sen", "Ibarra", "Lane", "Sato", "Ruiz", "Adler", "Bello", "Park", "Moreau", "Rahman", "Okafor", "Lindqvist"]
 
 
@@ -3195,15 +3476,15 @@ _LAST_NAMES = ["Marsh", "Haddad", "Sen", "Ibarra", "Lane", "Sato", "Ruiz", "Adle
 def punct_title_name(rng, difficulty):
     """No commas between a title and a name ("marine biologist Lena Marsh"); a pair around a
     name that is added to a full phrase ("A marine biologist from Maine, Lena Marsh, ...")."""
-    title, phrase, rest = rng.choice(_TITLES)
+    title, phrase, rest, close, (first, main, before, after) = rng.choice(_TITLES)
     name = f"{rng.choice(NAMES)} {rng.choice(_LAST_NAMES)}"
     kind = rng.choices(["phrase", "title", "opening"], weights=[31, 30, 39])[0]
     lead = phrase if kind == "phrase" else title
     if kind == "opening":           # the title and name end an opening phrase, and one comma closes that
-        lead, rest = f"{rng.choice(['After a talk with', 'With help from', 'Thanks to'])} {low(title)}", rng.choice(_TITLE_AFTER)
+        lead, rest, close = f"{first} {low(title)}", main, after
     if difficulty != "easy":
-        lead = f"{rng.choice(['According to the program,', 'In the last chapter,', 'That same year,'])} {low(lead)}" if kind != "opening" else (
-            f"{rng.choice(['The program tells the story.', 'The last chapter is short.', 'That was a good year.'])} {lead}")
+        lead = f"{before} {lead}" if kind == "opening" else (
+            f"{rng.choice(['According to the program,', 'As the newspaper reported,', 'As the newsletter noted,'])} {low(lead)}")
     a, (b, *_), z = lead.split()[-1], name.split(), rest.split()[0]
     whole = {"none": f"{a} {name} {z}", "both": f"{a}, {name}, {z}", "first": f"{a}, {name} {z}", "last": f"{a} {name}, {z}"}
     good = {"title": "none", "phrase": "both", "opening": "last"}[kind]
@@ -3218,7 +3499,7 @@ def punct_title_name(rng, difficulty):
                "Correct. No comma divides the title from the name; the one after the name closes the opening phrase.")
     text = f"{' '.join(lead.split()[:-1])} ___ {' '.join(rest.split()[1:])}.".strip()
     if difficulty == "hard":
-        text += " " + rng.choice(["The interview is online.", "A photograph shows the event.", "The town still talks about it."])
+        text += f" {close}"
     return build(rng, fill(text, conv_stem(rng)), correct, [(whole[k], why[k]) for k in whole if k != good], subskill="punctuation",
                  explanation=("A title without 'a' or 'the' belongs to the name: no commas. When a full noun phrase already names the person, "
                               "the second one is extra information and takes a comma on each side. An opening phrase ends with a comma of its own."),
@@ -3230,34 +3511,34 @@ def punct_title_name(rng, difficulty):
 # =========================================================================== #
 # (first clause, rest of the second one, point of view). The verbs after the blank fit every
 # person, so agreement does not give the answer away.
-_SHIFT = [
-    ("If one wants to master the cello,", "must practice every day", "one"),
-    ("If one reads the manual carefully,", "will find the answer on the first page", "one"),
-    ("Once one has tasted the rye loaf,", "will not go back to white bread", "one"),
-    ("When one volunteers at the shelter,", "must learn patience quickly", "one"),
-    ("If one studies the tide tables,", "can predict the best time to launch", "one"),
-    ("Once one has learned the knots,", "will never forget them", "one"),
-    ("When you reach the summit,", "can see three states", "you"),
-    ("When you plant tomatoes too early,", "might lose them to frost", "you"),
-    ("When you enter the archive,", "must sign the register", "you"),
-    ("If you want the best seats,", "should arrive an hour early", "you"),
-    ("When you taste the rye loaf,", "will see why the line is so long", "you"),
-    ("When we crossed the pass,", "could see the whole valley", "we"),
-    ("Because we had missed the last ferry,", "spent the night on the island", "we"),
-    ("When we opened the trunk,", "found a stack of old letters", "we"),
-    ("Although we had studied the map,", "took the wrong turn twice", "we"),
-    ("Once we had learned the song,", "sang it at every campfire", "we"),
-    ("When visitors arrive after noon,", "will find the gates locked", "they"),
-    ("If students miss the deadline,", "will forfeit the deposit", "they"),
-    ("Once the hikers reach the ridge,", "can see the whole valley", "they"),
-    ("If travelers miss the last ferry,", "must stay the night on the island", "they"),
-    ("When new members sign the book,", "will receive a key to the workshop", "they"),
-    ("When I drive through the valley,", "can smell the orchards for miles", "I"),
-    ("Because I had planned ahead,", "lost no time during the storm", "I"),
-    ("Once I had learned to sail,", "went out in every kind of weather", "I"),
-    ("If I miss the early train,", "must wait two hours for the next one", "I"),
-    ("If a visitor arrives after closing,", "will find the gates locked", "he or she"),
-    ("Once a person has learned to sail,", "will never forget the feel of the wind", "he or she"),
+_SHIFT = [                      # with a sentence that can stand before it and one that can follow
+    ("If one wants to master the cello,", "must practice every day", "one", "The teacher is strict.", "Talent alone is not enough."),
+    ("If one reads the manual carefully,", "will find the answer on the first page", "one", "The new printer is easier than it looks.", "The drawings help too."),
+    ("Once one has tasted the rye loaf,", "will not go back to white bread", "one", "The bakery deserves its fame.", "The crust alone is worth the trip."),
+    ("When one volunteers at the shelter,", "must learn patience quickly", "one", "The dogs arrive frightened.", "The work is worth it."),
+    ("If one studies the tide tables,", "can predict the best time to launch", "one", "Kayakers here carry a small blue book.", "The wind is harder to guess."),
+    ("Once one has learned the knots,", "will never forget them", "one", "Every sailor starts with a short piece of rope.", "The hands remember."),
+    ("When you reach the summit,", "can see three states", "you", "The last mile of the trail is steep.", "On hazy days there are only two."),
+    ("When you plant tomatoes too early,", "might lose them to frost", "you", "April is still cold in this valley.", "A sheet of plastic helps."),
+    ("When you enter the archive,", "must sign the register", "you", "The oldest papers in town are kept here.", "Bags stay at the front desk."),
+    ("If you want the best seats,", "should arrive an hour early", "you", "The outdoor concerts are free.", "A blanket is useful."),
+    ("When you taste the rye loaf,", "will see why the line is so long", "you", "There is a crowd outside the bakery by eight.", "The cinnamon rolls are good too."),
+    ("When we crossed the pass,", "could see the whole valley", "we", "The fog lifted at last.", "The village looked like a toy."),
+    ("Because we had missed the last ferry,", "spent the night on the island", "we", "The wedding ran late.", "The inn had two rooms left."),
+    ("When we opened the trunk,", "found a stack of old letters", "we", "The attic had not been cleaned in years.", "The oldest was from 1911."),
+    ("Although we had studied the map,", "took the wrong turn twice", "we", "The drive should have taken an hour.", "It took four."),
+    ("Once we had learned the song,", "sang it at every campfire", "we", "The counselor knew only one round.", "By August the birds knew it too."),
+    ("When visitors arrive after noon,", "will find the gates locked", "they", "The garden closes early in winter.", "A sign by the road gives the hours."),
+    ("If students miss the deadline,", "will forfeit the deposit", "they", "The trip must be paid for by Friday.", "The office makes no exceptions."),
+    ("Once the hikers reach the ridge,", "can see the whole valley", "they", "The forest path is dark and close.", "It is a good place for lunch."),
+    ("If travelers miss the last ferry,", "must stay the night on the island", "they", "There is no bridge to the mainland.", "The inn keeps two rooms free."),
+    ("When new members sign the book,", "will receive a key to the workshop", "they", "The woodworking club is growing.", "The tools stay in the building."),
+    ("When I drive through the valley,", "can smell the orchards for miles", "I", "The county road is at its best in September.", "The cider stands open at ten."),
+    ("Because I had planned ahead,", "lost no time during the storm", "I", "The power went out at seven.", "The lanterns were already filled."),
+    ("Once I had learned to sail,", "went out in every kind of weather", "I", "The lake is calm only in the morning.", "The boat was small but steady."),
+    ("If I miss the early train,", "must wait two hours for the next one", "I", "The village has one station and few trains.", "The waiting room is cold."),
+    ("If a visitor arrives after closing,", "will find the gates locked", "he or she", "The castle keeps short hours.", "The guard goes home at five."),
+    ("Once a person has learned to sail,", "will never forget the feel of the wind", "he or she", "Some skills stay in the body.", "The same is true of riding a bicycle."),
 ]
 # Never offer "they" beside "he or she": singular "they" is standard for "a visitor", so
 # both would be right. Nor "one" beside "he or she", "we" or "they", where a general "one"
@@ -3269,7 +3550,7 @@ _SHIFT_WRONG = {"one": ["you", "I", "we"], "you": ["one", "I", "we", "they", "he
 @family(fill_in=True)
 def pron_shift(rng, difficulty):
     """Keep the point of view consistent (one / you / we / they / I)."""
-    lead, pred, right = rng.choice(_SHIFT)
+    lead, pred, right, before, after = rng.choice(_SHIFT)
     who = {"he or she": "one unnamed person", "they": "a group of other people"}.get(right, f"'{right}'")
     note = {"you": "'you' turns to the reader", "one": "'one' speaks of people in general", "they": "'they' brings in other people",
             "we": "'we' brings in the writer and others", "I": "'I' brings in the writer alone",
@@ -3277,14 +3558,15 @@ def pron_shift(rng, difficulty):
     left_out = rng.choice(["they", "he or she"])
     pool = [(w, f"{note[w]}, but the first part of the sentence is about {who}.") for w in _SHIFT_WRONG[right] if w != left_out or right == "we"]
     text = f"{lead} ___ {pred}."
-    past = " had " in f"{lead} " or lead.startswith(("When we crossed", "When we opened"))
     if difficulty != "easy":
-        text = rng.choice(["It happened last summer. ", "The story is told often. ", "The trip began badly. "] if past else
-                          ["The guidebook has a section on this. ", "The advice is old but sound. ", "The poster by the door says it well. "]) + text
+        text = f"{before} {text}"
     if difficulty == "hard":
-        text = text + " " + rng.choice(["Nobody minded.", "There is a photograph of that day.", "The whole trip took a week."] if past else
-                                       ["It happens every year.", "The lesson is quickly learned.", "Most people find this out the hard way."])
-    stem = rng.choice(["Which choice keeps the point of view of the first part of the sentence?",
+        text = f"{text} {after}"
+    # "When we opened the trunk, I found ..." is good English and still the first person, so beside
+    # "we" and "I" the question has to say what it asks: the same people from beginning to end.
+    stem = rng.choice(["Which choice keeps the whole sentence about the same person or people?",
+                       "Which choice completes the sentence so that it stays with the same person or people?"] if right in ("we", "I") else
+                      ["Which choice keeps the point of view of the first part of the sentence?",
                        "Which choice completes the sentence without a shift in point of view?"])
     return build(rng, fill(text, stem), (right, f"Correct. The first part is about {who}, and '{right}' keeps that point of view."), [], pool=pool,
                  subskill="pronouns",
@@ -3351,7 +3633,7 @@ def pron_vague(rng, difficulty):
         if difficulty != "easy":
             text = rng.choice(["Last winter, ", "In 2019, ", "That spring, "]) + low(text)
         if difficulty == "hard":
-            text = text + " " + rng.choice(["Nobody had predicted it.", "The town still talks about that year.", "A reporter wrote about it in May."])
+            text = text + " " + rng.choice(["The local paper ran a story about it.", "People still bring it up."])
         if full:
             correct = (clause, f"Correct. '{cap(this)} {noun}' names the idea, and the words form a full clause after the semicolon.")
             ds = [(named, "After a semicolon there must be a full clause; this is only a noun with a description."),
@@ -3374,38 +3656,38 @@ def pron_vague(rng, difficulty):
               (rng.choice(["one of them", "one of the two"]), "This still does not say which of the two is meant.")]
         text = f"{lead} ___ {clause}. {settle}"
         if difficulty == "hard":
-            text = rng.choice(["The report is brief. ", "The guide tells it this way. ", "Here is how it went. "]) + text
+            text = rng.choice(["The account is brief. ", "Here is how it went. "]) + text
         expl = "When two nouns could be the one a pronoun stands for, repeat the noun that is meant. The rest of the text says which one that is."
     return build(rng, fill(text, stem), correct, ds, subskill="pronouns", explanation=expl,
                  tags=["conventions", "pronouns", "vague-reference"], est=50)
 
 
 _REFL_COMP = [
-    ("The director gave the award to {N} and ___", "object", "The director gave the award to {x}"),
-    ("The invitation was meant for {N} and ___", "object", "The invitation was meant for {x}"),
-    ("The coach chose {N} and ___ to lead the drills", "object", "The coach chose {x}"),
-    ("Please return the keys to {N} or ___", "object", "Please return the keys to {x}"),
-    ("The tickets were reserved for {N} and ___", "object", "The tickets were reserved for {x}"),
-    ("Questions about the trip can go to {N} or ___", "object", "Questions can go to {x}"),
-    ("{N} and ___ will present the plan on Monday", "subject", "{X} will present the plan"),
-    ("Neither {N} nor ___ expected the storm", "subject", "{X} did not expect the storm"),
-    ("Only {N} and ___ knew where the spare key was", "subject", "{X} knew where the key was"),
-    ("Last year {N} and ___ painted the whole fence", "subject", "{X} painted the whole fence"),
+    ("The director gave the award to {N} and ___", "object", "The director gave the award to {x}", "The trophy is a small brass owl."),
+    ("The invitation was meant for {N} and ___", "object", "The invitation was meant for {x}", "The envelope had been opened by mistake."),
+    ("The coach chose {N} and ___ to lead the drills", "object", "The coach chose {x}", "The first one starts at seven."),
+    ("Please return the keys to {N} or ___", "object", "Please return the keys to {x}", "The side door sticks."),
+    ("The tickets were reserved for {N} and ___", "object", "The tickets were reserved for {x}", "They are in an envelope at the desk."),
+    ("Questions about the trip can go to {N} or ___", "object", "Questions can go to {x}", "The brochure has both numbers."),
+    ("{N} and ___ will present the plan on Monday", "subject", "{X} will present the plan", "The trustees have set aside an hour."),
+    ("Neither {N} nor ___ expected the storm", "subject", "{X} did not expect the storm", "The tent was already up."),
+    ("Only {N} and ___ knew where the spare key was", "subject", "{X} knew where the key was", "It hung behind the calendar."),
+    ("Last year {N} and ___ painted the whole fence", "subject", "{X} painted the whole fence", "It took three weekends."),
 ]
 
 
 @family(fill_in=True)
 def pron_reflexive_compound(rng, difficulty):
     """'Myself' and 'himself' are not careful words for 'me' and 'he' beside another name."""
-    frame, role, tested = rng.choice(_REFL_COMP)
-    key = rng.choice(["I", "he", "she", "we", "they"])
+    frame, role, tested, after = rng.choice(_REFL_COMP)
+    key = rng.choice(["I", "he", "she", "we"] + ["they"] * (role == "object"))
     form = _PRON_SETS[key][role == "object"]
     correct, ds = _case_options(key, role, tested.format(x=form, X=cap(form)))
     text = frame.format(N=rng.choice(NAMES)) + "."
     if difficulty != "easy" and not text.startswith(("Please", "Questions", "Last")):
-        text = rng.choice(["In the end, ", "To nobody's surprise, ", "As far as I know, "]) + soft_low(text)
+        text = rng.choice(["In the end, ", "To nobody's surprise, "]) + soft_low(text)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["The list is on the door.", "The announcement came on Friday.", "The notice explains the rest."])
+        text = f"{text} {after}"
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
                  explanation=("A form in -self is right only when the subject of the clause acts on itself. Leave out the other name and listen: "
                               f"'{tested.format(x=form, X=cap(form))}'."),
@@ -3426,7 +3708,7 @@ _ONLY = [
      [("only Maya answered three", "This says that nobody except Maya answered three."),
       ("only three answered", "This says that three people answered questions."),
       ("Maya answered almost three", "This says that she answered fewer than three."),
-      ("the only Maya answered three", "This says that there is just one person named Maya.")]),
+      ("Maya answered all but three", "This says that she left just three questions out.")]),
     ("The museum opens on Saturdays and on no other day.", "That is, ___ Saturdays.",
      "the museum opens only on",
      [("only the museum opens on", "This says that every other place is closed on Saturdays."),
@@ -3461,7 +3743,7 @@ _ONLY = [
      "Theo has read only",
      [("only Theo has read", "This says that nobody else has read the chapter."),
       ("Theo has not read", "This contradicts the first sentence."),
-      ("the only Theo has read", "This says that there is just one person named Theo."),
+      ("Theo has almost read", "This says that he has not quite finished the chapter."),
       ("Theo has read all but", "This says that he has read everything except the first chapter.")]),
     ("The bakery sells rye bread on Fridays and on no other day.", "That is, ___ Fridays.",
      "the bakery sells rye bread only on",
@@ -3484,7 +3766,7 @@ _ONLY = [
     ("Nearly every seat was taken; a handful were empty.", "In other words, ___ full.",
      "the hall was almost",
      [("almost every hall was", "This speaks of many halls, but the first sentence is about one."),
-      ("the almost hall was", "'almost' cannot describe the noun 'hall'."),
+      ("the hall was only half", "This says that half of the seats in one hall were empty."),
       ("the hall was not at all", "This says the opposite: that the hall was empty."),
       ("no hall was", "This says that every hall had empty seats.")]),
     ("Nearly all the tickets were sold; a dozen remained.", "That is, ___ sold.",
@@ -3492,7 +3774,7 @@ _ONLY = [
      [("every ticket was almost", "This says that no ticket was quite sold."),
       ("almost no ticket was", "This says the opposite: that hardly any were sold."),
       ("every ticket was", "This says that no tickets remained."),
-      ("every single almost ticket was", "'almost' cannot describe the noun 'ticket'.")]),
+      ("every ticket but one was", "This says that a single ticket remained.")]),
     ("The orchestra plays the symphony in May and at no other time.", "In short, ___ in May.",
      "the orchestra plays the symphony only",
      [("the orchestra plays only the symphony", "This says that the orchestra plays nothing else in May."),
@@ -3516,7 +3798,7 @@ _ONLY.extend([
      [("Maya answered only three", "This says that she answered three questions and no more."),
       ("only three answered", "This says that three people answered questions."),
       ("Maya answered almost three", "This says that she answered fewer than three."),
-      ("the only Maya answered three", "This says that there is just one person named Maya.")]),
+      ("Maya answered all but three", "This says that she left just three questions out.")]),
     ("On Saturdays every other place in town is closed, but the museum is open.", "That is, ___ Saturdays.",
      "only the museum opens on",
      [("the museum opens only on", "This says that the museum is closed on every other day."),
@@ -3545,7 +3827,7 @@ _ONLY.extend([
      "only Theo has read",
      [("Theo has read only", "This says that Theo has read the first chapter and no more."),
       ("Theo has not read", "This contradicts the first sentence."),
-      ("the only Theo has read", "This says that there is just one person named Theo."),
+      ("Theo has almost read", "This says that he has not quite finished the chapter."),
       ("Theo has read all but", "This says that he has read everything except the first chapter.")]),
     ("Every Friday, rye bread is the one thing that the bakery sells.", "That is, ___ Fridays.",
      "the bakery sells only rye bread on",
@@ -3568,7 +3850,7 @@ _ONLY.extend([
     ("Every hall in the county was full that night, with one or two exceptions.", "In other words, ___ full.",
      "almost every hall was",
      [("the hall was almost", "This speaks of one hall with a few empty seats."),
-      ("the almost hall was", "'almost' cannot describe the noun 'hall'."),
+      ("the hall was only half", "This says that half of the seats in one hall were empty."),
       ("the hall was not at all", "This says the opposite, and only of one hall."),
       ("no hall was", "This says the opposite: that every hall had empty seats.")]),
     ("In May the orchestra plays the symphony and nothing else.", "In short, ___ in May.",
@@ -3609,33 +3891,47 @@ def mod_only(rng, difficulty):
 # careful writers accept a purpose with a passive clause.
 _PASSIVE_DANGLE = [
     ("the students handed in their papers", "the papers were handed in by the students", "the classroom was locked for the night",
-     "Having finished the exam,", "Written in pencil,", "Empty at last,", "it was time to go home"),
+     "Having finished the exam,", "Written in pencil,", "Empty at last,", "it was time to go home",
+     "The bell rang at three.", "The building was quiet by four."),
     ("the jury agreed on a verdict", "the verdict was met with silence", "the courtroom was hot all afternoon",
-     "After reviewing the evidence,", "Read aloud by the clerk,", "Packed with reporters,", "there was nothing left to discuss"),
+     "After reviewing the evidence,", "Read aloud by the clerk,", "Packed with reporters,", "there was nothing left to discuss",
+     "The trial had lasted two weeks.", "The judge thanked everyone."),
     ("the climbers left camp at four", "the camp was left at four by the climbers", "the last slope took three hours to climb",
-     "Hoping to reach the summit before noon,", "Pitched beside a frozen lake,", "Steep and covered with loose rock,", "an early start was needed"),
+     "Hoping to reach the summit before noon,", "Pitched beside a frozen lake,", "Steep and covered with loose rock,", "an early start was needed",
+     "The last day was the hardest.", "The summit was clear."),
     ("the carpenter found a wasp nest", "a wasp nest was found by the carpenter", "the shingles had to be replaced",
-     "While repairing the roof,", "No bigger than a walnut,", "Nailed down in 1950,", "there was a sudden buzzing sound"),
+     "While repairing the roof,", "No bigger than a walnut,", "Nailed down in 1950,", "there was a sudden buzzing sound",
+     "The roof had leaked all winter.", "The work took another day."),
     ("the family canceled the trip", "the trip was canceled by the family", "the tickets were sold to a neighbor",
-     "Hoping to save money,", "Planned for the first week of June,", "Printed on blue card,", "it was better to stay home"),
+     "Hoping to save money,", "Planned for the first week of June,", "Printed on blue card,", "it was better to stay home",
+     "The ferry fares had gone up again.", "There was always next year."),
     ("visitors must sign the register", "the register must be signed by visitors", "the maps may be touched only with gloves",
-     "Before entering the archive,", "Kept on a stand by the door,", "Drawn by hand in 1740,", "a signature is required"),
+     "Before entering the archive,", "Kept on a stand by the door,", "Drawn by hand in 1740,", "a signature is required",
+     "The archive keeps papers from the city's first years.", "The staff can answer questions."),
     ("Hana spotted the comet first", "the comet was spotted first by Hana", "the old telescope showed every crater on the moon",
-     "Using a borrowed telescope,", "Visible for only three nights,", "Dented but still sharp,", "there was a faint light in the east"),
+     "Using a borrowed telescope,", "Visible for only three nights,", "Dented but still sharp,", "there was a faint light in the east",
+     "The astronomy club met on the hill.", "Nobody went home before two."),
     ("the chef added more pepper", "more pepper was added by the chef", "the sauce thickened slowly",
-     "After tasting the sauce,", "Ground by hand that morning,", "Simmering over a low flame,", "there was something missing"),
+     "After tasting the sauce,", "Ground by hand that morning,", "Simmering over a low flame,", "there was something missing",
+     "The kitchen opened at five.", "Dinner was served at seven."),
     ("the crew secured the hatches", "the hatches were secured by the crew", "the alarm woke the whole harbor",
-     "Upon hearing the alarm,", "Swinging open in the wind,", "Sounding for ten minutes without a pause,", "there was a rush to the deck"),
+     "Upon hearing the alarm,", "Swinging open in the wind,", "Sounding for ten minutes without a pause,", "there was a rush to the deck",
+     "The storm struck just after midnight.", "Nobody slept again that night."),
     ("Omar noticed the broken streetlight", "the broken streetlight was noticed by Omar", "the dog pulled at its leash",
-     "While walking home,", "Flickering since the storm,", "Wagging its tail,", "it was dark on the corner"),
+     "While walking home,", "Flickering since the storm,", "Wagging its tail,", "it was dark on the corner",
+     "It was nearly midnight.", "The street was empty."),
     ("the captain delayed the crossing", "the crossing was delayed by the captain", "the tide covered the lower dock",
-     "After checking the tide tables,", "Scheduled for six o'clock,", "Rising faster than usual,", "there was an hour to wait"),
+     "After checking the tide tables,", "Scheduled for six o'clock,", "Rising faster than usual,", "there was an hour to wait",
+     "The ferry was loaded by five.", "The last passengers came aboard at seven."),
     ("the divers published their survey", "the survey was published by the divers", "the caves can be reached only in August",
-     "Having mapped the caves,", "Printed on waterproof paper,", "Flooded for most of the year,", "it was time to share the results"),
+     "Having mapped the caves,", "Printed on waterproof paper,", "Flooded for most of the year,", "it was time to share the results",
+     "The expedition took three summers.", "A second trip is planned."),
     ("the gardeners covered the seedlings", "the seedlings were covered by the gardeners", "the cloth kept the beds warm",
-     "Worried about the frost,", "Sprouted indoors in March,", "Woven from old sheets,", "there was no time to lose"),
+     "Worried about the frost,", "Sprouted indoors in March,", "Woven from old sheets,", "there was no time to lose",
+     "The forecast called for a cold night.", "Not one plant was lost."),
     ("the technician found a damaged pipe", "a damaged pipe was found by the technician", "the organ still fills the hall with sound",
-     "While tuning the organ,", "No longer than a pencil,", "Played every Sunday since 1820,", "there was a low hum"),
+     "While tuning the organ,", "No longer than a pencil,", "Played every Sunday since 1820,", "there was a low hum",
+     "The church had called for help in May.", "The next concert is on Sunday."),
 ]
 
 
@@ -3643,7 +3939,7 @@ _PASSIVE_DANGLE = [
 def mod_passive_dangle(rng, difficulty):
     """The opening phrase decides which clause can follow: active, passive, or about something else."""
     row = rng.choice(_PASSIVE_DANGLE)
-    clauses, opens, filler = row[:3], row[3:6], row[6]
+    clauses, opens, (filler, before, after) = row[:3], row[3:6], row[6:]
     k = rng.choice([0, 0, 1, 2]) if difficulty == "easy" else rng.randrange(3)
     def subject(c):
         words = c.split()
@@ -3657,10 +3953,9 @@ def mod_passive_dangle(rng, difficulty):
     phrase = low(opening.strip(","))
     text = f"{opening} ___."
     if difficulty != "easy":
-        text = rng.choice(["The rest of the story is short. ", "Here is what happened next. ",
-                           "The account in the logbook is brief. "]) + text
+        text = f"{before} {text}"
     if difficulty == "hard":
-        text = text + " " + rng.choice(["No one was surprised.", "The rest followed quickly.", "Nobody has forgotten that day."])
+        text = f"{text} {after}"
     ds = [(c, f"The subject here is '{subject(c)}', and '{phrase}' cannot describe it.") for i, c in enumerate(clauses) if i != k]
     ds.append((filler, f"This does not name {subject(right)}, so the opening phrase has nothing to describe."))
     return build(rng, fill(text, conv_stem(rng)), (right, f"Correct. '{cap(phrase)}' describes {subject(right)}, which comes right after the phrase."), ds,
@@ -3676,7 +3971,7 @@ _SQUINT = [
      "Quickly riding a bicycle improves fitness.", "Riding quickly a bicycle improves fitness."),
     ("Students who review their notes", "often", "pass the exam", "the reviewing is frequent",
      "Students who often review their notes pass the exam.", "Students who review their notes often pass the exam.",
-     "Students who review their notes pass often the exam.", "Often students who review their notes pass the exam."),
+     "Often students who review their notes pass the exam.", "Students who review their notes pass often the exam."),
     # Time phrases at the END of "told X to rest on Friday" still attach to either verb,
     # so these items key the fronted version (the telling/saying/promising time).
     ("The coach told the players", "on Friday", "to rest", "the telling happened on Friday",
@@ -3776,9 +4071,9 @@ _TRANS_PARA = [
      "water table by several meters.",
      "the council voted to pipe water from a reservoir twenty kilometers away. Work on the line began the "
      "following spring.", "cause"),
-    ("When the printing press reached the town in 1610, only the church and the court could afford its books. "
-     "A single volume cost a craftsman a month's wages.",
-     "paper mills multiplied and prices fell. By the end of the century, almanacs and song sheets were sold "
+    ("The printing press reached the town in 1610. Its first jobs were hymnbooks for the church and notices "
+     "for the court.",
+     "the printer hired two apprentices and began to sell almanacs. By 1640 his song sheets could be bought "
      "at every market.", "sequence"),
     ("The marsh at the edge of town was long seen as wasted land. Developers proposed draining it for a "
      "shopping center.",
@@ -3851,7 +4146,7 @@ _TRANS_DELETE = [
     ("Nadia restores antique clocks in a small workshop.", "The workshop has a single window facing the river."),
     ("The orchestra toured three cities over spring break.", "Recordings of the concerts are posted online."),
     ("The coral nursery sits in a shallow lagoon.", "Divers check the frames twice a month."),
-    ("The city archive holds thousands of letters from the 1890s.", "The letters are stored in acid-free boxes."),
+    ("The city archive holds thousands of letters from the 1890s.", "Its reading room is on the second floor."),
     ("The kite festival takes place on the first Saturday in June.", "Prizes go to the largest kite and the most unusual design."),
     ("The robotics club meets after school on Tuesdays.", "Its next competition is in March."),
     ("The lighthouse was built in 1874.", "A keeper's cottage stands beside it."),
@@ -3911,7 +4206,7 @@ _CONCESSION = [
     ("the bakery doubled its staff", "the lines grew even longer", "the bakery's larger staff"),
     ("the tunnel shortens the drive by an hour", "most trucks still use the mountain road", "the tunnel's advantages"),
     ("the bridge is a century old", "it needs no repairs", "the bridge's great age"),
-    ("the plant grows in full shade", "it flowers all summer", "the plant's shady location"),
+    ("the plant gets almost no sun", "it flowers all summer", "the plant's lack of sun"),
 ]
 
 

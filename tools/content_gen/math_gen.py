@@ -1429,7 +1429,8 @@ def sys_substitution(rng, d):
             f"{_m(b2 - b1)} → x = {_m(x)}. Then y = {_plugged([m1, b1], x)} = {_m(y)}.")
     ds = [(y if which == "x" else x, "That is the other coordinate of the intersection."),
           (-val, "The size is right, but the sign is wrong.")]
-    ds += [(b2 - b1, f"This is {_t(m1 - m2, 'x')}, not x."), (b1 + b2, "The constants are subtracted, not added.")] if which == "x" else [
+    ds += [(b2 - b1, f"This is {_t(m1 - m2, 'x')}, not x."), (m1 - m2, f"That is the number in front of x. Divide {_m(b2 - b1)} by it."),
+           (b1 + b2, "The constants are subtracted, not added.")] if which == "x" else [
         (b1, "That is where the first line crosses the y-axis."), (b2, "That is where the second line crosses the y-axis.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="substitution",
                        explanation=expl, tags=["algebra", "systems"], est=85,

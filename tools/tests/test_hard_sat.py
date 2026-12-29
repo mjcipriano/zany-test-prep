@@ -169,6 +169,7 @@ def le_line(p, q):
 def le_context(p, q):
     if p.startswith("For n"):
         n0, base, rate = get(r"C = # \+ #\(n − #\)", p)[2], *get(r"C = # \+ #\(", p)
+        n0 = f"{int(n0):,}"
         asked = get("of the number # in", p)[0]
         words = f"after the first {n0}" if asked == rate else None
         return lambda v: (words in v) if words else (f"{n0} " in v and "each" not in v)

@@ -385,16 +385,39 @@ class PracticeTestShareTests(unittest.TestCase):
 
 
 class PresentPerfectAgreementTests(unittest.TestCase):
-    """ACT G8: hard agreement items offer the simple past beside the present perfect. With
-    'for several years' the simple past is also correct English, so the time phrase must
-    be one that begins with 'since'."""
+    """ACT G8: hard agreement items once offered the simple past beside the present perfect with
+    'for several years', where both are correct English. Now a sentence whose options differ in
+    tense holds one time phrase that fits the tense of the answer and no other."""
 
-    def test_family_uses_since_whenever_the_simple_past_is_offered(self):
+    # what a time phrase says, and the only tense that a careful writer uses with it
+    CUES = {"perfect": r" since (2019|last spring|the new year)\.$", "past": r"^(In 1995|Last summer|A decade ago), ", "present": r"^(These days|Nowadays), "}
+
+    @staticmethod
+    def tense(option):
+        return "perfect" if re.match(r"(has|have) ", option) else "past" if re.match(r"(was|were) ", option) else \
+            "not finite" if re.match(r"(to|having|that) |\w+ing$", option) else "present"
+
+    def test_a_time_phrase_fixes_the_tense_whenever_two_tenses_are_offered(self):
         from content_gen import rw_gen
+        seen = collections.Counter()
+        verbs = {verb for row in rw_gen._SVA_OF for verb, *_ in row[3]}
+        simple_past = {rw_gen._forms(v)[2] for v in verbs} - verbs
+        self.assertGreater(len(simple_past), 20)
         for body in draws(rw_gen.sva_of_phrase, "hard", 300, seed=11):
-            texts = [c["text"] for c in body["choices"]]
-            self.assertTrue(any(t.startswith(("has ", "have ")) for t in texts))
-            self.assertRegex(body["prompt"].split("\n")[0], r" since (2019|last spring|the renovation)\.$")
+            sentence = body["prompt"].split("\n")[0]
+            key = next(c["text"] for c in body["choices"] if c["id"] == body["correct_choice"])
+            offered = {self.tense(c["text"]) for c in body["choices"]} - {"not finite"}
+            held = [t for t, cue in self.CUES.items() if re.search(cue, sentence)]
+            self.assertNotRegex(sentence, r" for (several|many|two|three) years", sentence)
+            if len(offered) > 1:
+                self.assertEqual(held, [self.tense(key)], (sentence, key))
+            else:
+                self.assertEqual((offered, held), ({"present"}, []), (sentence, key))      # one tense: no phrase is needed
+            # the simple past, which would often be right as well, is not offered at all
+            self.assertFalse(simple_past & {c["text"] for c in body["choices"]}, body["choices"])
+            self.assertIn(offered, ({"present"}, {"present", "past"}, {"present", "perfect"}), body["choices"])
+            seen[held[0] if held else "none"] += 1
+        self.assertGreater(min(seen[k] for k in ("perfect", "past", "present", "none")), 20, seen)
 
     def test_generated_content(self):
         """No generated question offers a bare simple past against 'for several years'."""

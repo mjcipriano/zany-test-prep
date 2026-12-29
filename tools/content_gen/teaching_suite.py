@@ -293,7 +293,7 @@ CARDS = {
           "The standard deviation says how far the values typically lie from their mean. You will not have to calculate it. You compare: "
           "the more the values spread out from the mean, the greater it is.",
           ["Values close together: small. Far apart: great.", "Adding 5 to every value moves the mean and leaves the standard deviation."],
-          "9, 10, 11 and 0, 10, 20 both have the mean 10.\nThe second set spreads out more, so its standard deviation is greater.", YOUNG),
+          "9, 10, 11 and 0, 10, 20 both have the mean 10.\nThe second set spreads out more, so its standard deviation is greater."),
     ]),
     "probability": ("Probability", [
         S("Favorable over total",
