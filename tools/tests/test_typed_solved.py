@@ -493,7 +493,7 @@ def convert(n, have, want):
     return fair(SIZE[have][0] == SIZE[want][0], n * SIZE[have][1] / SIZE[want][1])
 
 
-rule("How many @ are in # @? (@)")(lambda q, want, n, have, given: convert(n, have, want))
+rule("How many @ are in # @? (@)", "How many @ are equal to # @? (@)")(lambda q, want, n, have, given: convert(n, have, want))
 rule("How many @ are equal to # @?", "How many @ are in # @?")(lambda q, want, n, have: convert(n, have, want))
 rule("Someone's purchase comes to $#. If Someone pays #% tax, what is the total amount paid, in dollars?", "Someone's restaurant bill comes to $#. If Someone leaves a #% tip, what is the total amount paid, in dollars?")(lambda q, a, p: a + a * p / 100)
 rule("A #-@ package of @ costs $#. What is the price, in dollars, per @?")(lambda q, n, u, what, cost, w: fair(u == w, cost / n))
