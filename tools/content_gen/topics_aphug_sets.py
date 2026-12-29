@@ -81,7 +81,7 @@ three("three-scales", "hard",
        ("The North has more people without work, so the aid goes to the wrong region", "The table gives rates, not numbers of people, and the North's rate is lower."), ("Bray gets no aid at all, though its rate is close to the average", "It lies in the South, so it gets aid too."),
        ("The aid will raise the national rate above that of the South", "Nothing in the table suggests that."), ("Cole's rate must be an error, since no region has a rate so high", "A region's rate is an average. One county can be far above it.")),
       (T, APP, "Which conclusion goes beyond what the table can show?",
-       "People in Cole are less willing to work than people in Adler", "A figure for an area says nothing about the motives of the people in it. The mine may have closed. To explain the rate, other evidence is needed.",
+       "People in Cole are less willing to work than people in Adler", "A figure for an area says nothing about the motives of the people in it. A mine may have closed. To explain the rate, other evidence is needed.",
        ("Unemployment differs more within the South than between the two regions", "The counties run from 3% to 17%, the regions from 4% to 9%."), ("The average for the South hides a county with little unemployment", "Adler's rate is 3%."),
        ("The pattern looks different at the scale of the county and of the region", "That is what comparing the rows shows."), ("Cole's unemployment rate is almost three times that of the whole country", "17% is almost three times 6%.")))
 
@@ -361,7 +361,7 @@ one("one-school-language", "medium", L, APP, "A government makes the language of
 one("spanish-names", "hard", L, APP, "San Antonio, Los Angeles, Santa Fe and San Diego are cities in the southwestern United States. What do their names record?",
     "Spanish-speaking Catholics settled there before U.S. rule", "Santa Fe means “holy faith,” and San means “saint.” Place names, or toponyms, often outlast the governments of the people who chose them.",
     ("Spanish became the lingua franca of U.S. trade in the 1900s", "The names are centuries older than that."), ("English-speaking settlers translated older English names", "The names are Spanish and were given by Spanish speakers."),
-    ("The cities were founded by recent migrants from Mexico", "The names were in use long before today's migration."), ("The names mark an official border between two languages", "The cities lie far apart and inside the country. No language border runs through them."))
+    ("The cities were founded by recent migrants from Mexico", "The names were in use long before today's migration."), ("The names mark an official border between two languages", "The cities lie hundreds of miles apart, and no official language border joins them."))
 
 one("many-in-one", "medium", C, APP, "A city pays for the festivals of all its large ethnic groups, provides interpreters in its hospitals and lets schools teach in several languages. Which idea guides its policy?",
     "Multiculturalism", "Multiculturalism holds that several cultures can live side by side in one society and keep their own traditions.",
@@ -620,14 +620,14 @@ three("who-owns-land", "hard",
 one("olive-climate", "easy", A, APP, "A coast has hot, dry summers and mild, wet winters. Which crops are farmers there most likely to have grown for centuries?",
     "Olives and grapes", "That is a Mediterranean climate. Olives and grapevines stand the dry summer, and wheat is sown in the wet months.",
     ("Bananas and cocoa", "They need warmth and rain in every season, as in the tropics."), ("Rice and jute", "They need a great deal of water in a hot season."),
-    ("Potatoes and rye", "They are typical of cooler lands with rain in summer."), ("Dates and nothing else", "Dates are a crop of desert oases. This coast has a wet winter."))
+    ("Potatoes and rye", "They are typical of cooler lands with rain in summer."), ("Dates and sorghum", "Dates are a crop of desert oases, and sorghum is one of the tropics and subtropics."))
 
 one("first-farmers", "easy", A, DEF, "Which region was an early hearth of farming, where wheat and barley were among the first crops?",
     "The Fertile Crescent of Southwest Asia", "People there began to grow wheat and barley and to keep sheep and goats some ten thousand years ago. Farming also began on its own in several other parts of the world.",
     ("The Great Plains of North America", "Wheat came there from the Old World after 1492."), ("The Pampas, the grasslands of South America", "Wheat and cattle came there from Europe."),
     ("The coast of Australia", "Wheat came there with British settlers."), ("The plains of Northern Europe", "Farming spread there from Southwest Asia."))
 
-one("horses-plains", "medium", A, APP, "By the 1700s many peoples of the North American plains hunted buffalo on horseback. In 1491 there had been no horses in the Americas. Which concept explains the change?",
+one("horses-plains", "medium", A, APP, "By the 1700s many peoples of the North American plains hunted buffalo on horseback. In 1491 there were no horses in the Americas. Which concept explains the change?",
     "The Columbian Exchange", "Spanish ships brought horses across the Atlantic. The exchange of plants, animals, diseases and people after 1492 changed ways of life on both sides of the ocean.",
     ("The Green Revolution", "That is the spread of high-yield seeds and fertilizer in the twentieth century."), ("The first agricultural revolution", "That is the beginning of farming, thousands of years earlier."),
     ("Transhumance", "That is the seasonal movement of herds between pastures."), ("The von Thünen model", "That explains how land is used around a market."))
@@ -687,7 +687,7 @@ one("houses-on-orchards", "medium", A, APP, "Around a growing city, houses now c
 three("four-cities", "medium",
       table("Four cities: people (millions), head offices of large international firms, and flights abroad each day", ["City", "People", "Offices", "Flights"], [["Port Ada", 21, 12, 90], ["Linden", 9, 188, 640], ["Maro", 14, 25, 160], ["Kesk", 2, 31, 210]]),
       (U, DATA, "Which city stands highest in the world urban hierarchy?",
-       "Linden, because the most decisions and connections come together there", "World cities are ranked by their part in finance, business and communication, not by their size. Linden has fewer people than Port Ada but fifteen times as many head offices.",
+       "Linden, because the most decisions and connections come together there", "World cities are ranked by their part in finance, business and communication, not by their size. Linden has fewer people than Port Ada but more than fifteen times as many head offices.",
        ("Port Ada, because more people live there than in the other three", "Size makes it a metacity, not a center of the world economy."), ("Maro, because it is second in population and third in flights", "It is well behind Linden in offices and in flights."),
        ("Kesk, because it has the most offices and flights for the number of its people", "For its size it is well connected, but in all it has far fewer offices than Linden."), ("None of them, because no city leads in all three columns", "Offices and flights measure what makes a world city, and Linden leads in both.")),
       (U, APP, "What does Port Ada's row show?",
@@ -941,7 +941,7 @@ three("port-zone", "medium",
        ("Trade without duty makes goods arrive later than before", "The delay came from a ship, not from the lack of a duty."), ("Factories near a port have no need to plan their deliveries", "They depend on their deliveries more than others do.")))
 
 three("forest-choice", "medium",
-      table("Two plans for the Ibo forest (invented)", ["", "Mine", "Lodges"], [["Jobs, first 10 years", 1400, 310], ["Jobs after 30 years", 0, 420], ["Profit kept nearby", "8%", "55%"], ["Forest left after 30 years", "20%", "94%"]]),
+      table("Two plans for the Ibo forest (invented)", ["", "Mine", "Lodges"], [["Jobs, first 10 years", "1,400", 310], ["Jobs after 30 years", 0, 420], ["Profit kept nearby", "8%", "55%"], ["Forest left by year 30", "20%", "94%"]]),
       (D, DATA, "In which way is the mine the better plan?",
        "It gives more people work in the first ten years", "The mine offers 1,400 jobs at the start, against 310. After thirty years it offers none.",
        ("It keeps more of the profit in the area", "It keeps 8%, against 55%."), ("It gives more people work after thirty years", "By then it has no jobs left."),
@@ -1054,9 +1054,9 @@ one("rich-country-poor-county", "hard", T, APP, "At the national scale, countrie
     ("Birth rates cannot be compared from one country to the next", "They can. A rate per 1,000 people is made for such comparisons."), ("Countries with higher incomes in fact have higher birth rates", "The pattern stated for countries is a real one."),
     ("Families in a town all have about the same income and size", "They differ. The student has no data about how."), ("Data for countries are always less exact than data for towns", "The trouble is the change of scale, not the quality of the figures."))
 
-one("rice-both-ways", "medium", A, APP, "Farming began on its own in the Fertile Crescent, in the Indus Valley, in Southeast Asia and in Central America. What did these places have in common?",
+one("rice-both-ways", "medium", A, APP, "The Fertile Crescent, the Indus Valley, Southeast Asia and Central America were all early hearths of farming. What did these places have in common?",
     "Wild plants that could be tamed, in a climate where they grew well", "Each hearth had its own useful wild plants, such as wheat in one and maize in another. People there learned to plant them, and the idea and the seeds spread outward.",
-    ("Contact with one another, through which farming was passed on", "They began on their own. The hearths in the Americas had no contact with the others."), ("The same wild grasses, from which all of the world's crops descend", "Each hearth tamed different plants."),
+    ("Contact with one another, through which farming was passed on", "The hearth in Central America had no contact with the others."), ("The same wild grasses, from which all of the world's crops descend", "Each hearth tamed different plants."),
     ("Large cities, whose people needed a steady supply of food", "Cities came after farming, not before it."), ("Iron plows, without which the first fields could not be worked", "Iron came thousands of years later."))
 
 one("tomato-sauce", "easy", A, APP, "Tomatoes come from the Americas, and coffee from Africa. Today tomatoes are at the heart of Italian cooking, and Brazil grows more coffee than any other country. What do these facts show?",
