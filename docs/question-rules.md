@@ -312,6 +312,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Every pair of terms that one situation could illustrate is listed in the module's
   `OVERLAPS`, so the two are never offered against each other.
 - Situations are concrete cases, one or two sentences, that fit one term only.
+- Two wrong options never say the same thing in other words ("the same quantity whatever the price" beside "a
+  vertical line"): a student strikes out both at once. Compare meanings, not wording.
+- A special case and the wider term are not offered against each other: a supply that does not respond at all is
+  "perfectly inelastic" and also "inelastic"; consumer surplus is also a "surplus".
 
 - Public-domain texts are extracted by script from a Project Gutenberg edition
   (`lit_texts.py`), never typed from memory, and the title line carries the year. A test
