@@ -961,7 +961,7 @@ SETS = {"apworld": [
           [("A free election had been held in 1975, and most voters in the cities had chosen them", "They won a civil war. They then drove the people of the cities into the country."),
            ("The Soviet army had marched in and set them up as the rulers of a satellite state", "No Soviet army came. China was their main supporter."),
            ("French colonial officials had handed the government over to them as they departed", "France had left in 1953, more than twenty years earlier.")],
-          "From 1969 American planes bombed Vietnamese bases inside Cambodia, and in 1970 the country fell into civil war. Out of that chaos a small communist movement took over. A Vietnamese invasion drove it from power in 1979."),
+          "From 1969 American planes bombed Vietnamese bases inside Cambodia, and after a coup in 1970 the civil war there spread. Out of that chaos a small communist movement took over. A Vietnamese invasion drove it from power in 1979."),
      ]},
 
     # ------------------------------------------------------------------ Unit 8
