@@ -343,7 +343,7 @@ all-the-worlds-sounds, late-signers, raccoon-and-coins).
 | words-that-some-children-know | C 2.8.B.3 socio-culturally responsive tests |
 | worry-and-lift | C 2.8.B.3 stereotype threat and stereotype lift; W Stereotype threat |
 | spread-inside-the-group | C 2.8.C.2 more variation within groups than between |
-| scores-that-closed-doors | C 2.8.C.3 used to limit jobs, military ranks, schools and immigration |
+| scores-that-closed-doors | C 2.8.C.3 used to limit jobs, military ranks, schools and immigration; W Carl Brigham: the army tests of World War I, used for control of immigration, had not taken into account that the first language of some was not English (his own retraction, 1930) |
 | grandparents-scores | C 2.8.C.1 better health care, nutrition, socioeconomic status; O 7.5 the Flynn effect |
 | two-messages | C 2.8.D.2 fixed and growth mindset |
 | ten-years-of-shyness | C 3.1.A.1, 3.1.B; O 2.2 attrition in longitudinal research |
@@ -379,7 +379,7 @@ all-the-worlds-sounds, late-signers, raccoon-and-coins).
 | a-sentence-never-heard | C 3.5.A.1 generative |
 | why-dog-is-perro | C 3.5.A.1 arbitrary, shared symbols |
 | all-the-worlds-sounds | S infants in Japan and the United States tell r from l equally at 6 to 8 months; by 10 to 12 months Japanese infants decline and American infants improve; O 7.2 by one year only the phonemes of their own language |
-| late-signers | S Newport 1990: late learners of ASL score below native signers on grammar; C 3.2.B.4 critical or sensitive periods for language |
+| late-signers | S Newport 1990: late learners of ASL score below native signers on grammar; S Mayberry 1993: among 86 deaf adults, those who acquired ASL as a first language did less well the later they began; C 3.2.B.4 critical or sensitive periods for language |
 | recordings-of-toddlers | C 2.D confidentiality and consent |
 | rosas-world | C 3.6.A.1 the five systems as the course defines them; W Ecological systems theory |
 | the-strange-room | C 3.6.A.3; O 9.3 secure, avoidant, resistant, disorganized; temperament; W Strange situation: shares vary by culture |
