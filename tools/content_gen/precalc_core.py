@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import functools
 import math
+import re
 from itertools import combinations
 
 from .ap_core import Degenerate, F, coef, m, num, nz, poly, sg, sub, sup, table, table_of, text
@@ -68,12 +69,13 @@ def number(rng, prompt, value, wrong, why, *, sub, fmt=n_, stim=None, tags=(), e
     smallest, a middle or the largest option about equally often. ``value`` may be (number, text)."""
     pair = lambda v: v if isinstance(v, tuple) else (float(v), fmt(v))
     x0, right = pair(value)
+    gap = 0.02 if re.search(r"\.\d{3}$", right) else 1e-9            # 0.150 beside 0.151 tests nothing but the rounding
     below, above, seen = [], [], [x0]
     for v, note in wrong:
         if v is None:
             continue
         x, shown = pair(v)
-        if all(abs(x - s) > 1e-9 for s in seen):
+        if all(abs(x - s) > gap for s in seen):
             seen.append(x)
             (below if x < x0 else above).append((shown, note))
     ways = [k for k in range(4) if k <= len(below) and 3 - k <= len(above)]
@@ -406,6 +408,9 @@ def pl_division(rng, d):
                sub="long_division", first=1, tags=["polynomials", "division", "asymptotes"], est=120)
 
 
+_NTH = {1: "second", 2: "third", 3: "fourth", 4: "fifth", 5: "sixth"}
+
+
 @sturdy
 def pl_binomial(rng, d):
     """[1.11.C] The binomial theorem and the rows of Pascal's triangle."""
@@ -421,7 +426,7 @@ def pl_binomial(rng, d):
                            (n, "That is the power of the whole expansion."), (math.comb(n + 1, j), "That number is in the next row, for the power " + str(n + 1) + "."), (math.comb(n - 1, j), f"That number is in the row before, for the power {n - 1}."), (1, f"Only x{sup(n)} and y{sup(n)} have the coefficient 1.")],
                           f"The row gives the coefficients in order, starting with x{sup(n)}. The term {power('x', n - j)}{power('y', j)} is number {j + 1} in the row: {ans}.", sub="binomial_theorem", tags=["polynomials", "binomial"], est=60)
         ans = row[j - 1] + row[j]
-        return number(rng, f"One row of Pascal's triangle is {', '.join(map(str, row))}. What is number {j + 1} from the left in the next row?", ans,
+        return number(rng, f"One row of Pascal's triangle is {', '.join(map(str, row))}. What is the {_NTH[j]} number from the left in the next row?", ans,
                       [(row[j - 1], "That is only one of the two numbers above it."), (row[j], "That number is already in the row given. Each number in the next row is a sum of two neighbors."), (row[j - 1] * row[j], "Add the two numbers above. Do not multiply them."), (row[j] + row[j + 1], f"That is number {j + 2} in the next row."), (2 * row[j], "Add the two different numbers above it."), ((row[j - 2] + row[j - 1]) if j > 1 else 1, f"That is number {j} in the next row.")],
                       f"Each number inside a row is the sum of the two above it: {row[j - 1]} + {row[j]} = {ans}.", sub="binomial_theorem", tags=["polynomials", "binomial"], est=60)
     j = rng.randint(1, n - 1)                                          # the power of x
@@ -433,7 +438,8 @@ def pl_binomial(rng, d):
     inner = f"{coef(a, 'x')} {sg(c)}"
     return number(rng, f"What is the coefficient of x{sup(j) if j > 1 else ''} in the expansion of ({inner}){sup(n)}?", ans,
                   [(C * a ** j * abs(c) ** k if c < 0 and k % 2 else -ans, "Every factor of the term is positive." if c > 0 else f"({m(c)}){sup(k) if k > 1 else ''} is {'negative, because the power is odd' if k % 2 and k > 1 else 'negative' if k == 1 else 'positive, because the power is even'}."), (C * c ** k if a > 1 else c ** k, f"The {a} is raised to the power {j} together with x." if a > 1 else f"That leaves out the number {C} from Pascal's triangle."), (C * a * c ** k if a > 1 and j > 1 else C, f"The {a} is raised to the power {j}, like x." if a > 1 else f"That is only the number from Pascal's triangle. The {m(c)} has a power too."),
-                   (C * a ** j * c, f"{m(c)} is raised to the power {k}, because the two powers add to {n}.") if k > 1 else (C * a ** j, f"The term also has the factor {m(c)}."), (a ** j * c ** k, f"That leaves out the number {C} from Pascal's triangle."), (math.comb(n, j) * a ** k * c ** j, "The exponents are exchanged: x has the power " + str(j) + "."), (n * a ** j * c ** k if n != C else None, f"The number from Pascal's triangle is {C} for this term.")],
+                   (C * a ** j * c, f"{m(c)} is raised to the power {k}, because the two powers add to {n}.") if k > 1 else (C * a ** j, f"The term also has the factor {m(c)}."), (a ** j * c ** k, f"That leaves out the number {C} from Pascal's triangle."), (math.comb(n, j) * a ** k * c ** j, "The exponents are exchanged: x has the power " + str(j) + "."), (n * a ** j * c ** k if n != C else None, f"The number from Pascal's triangle is {C} for this term."),
+                   (C * a ** j * c ** n if abs(C * a ** j * c ** n) < 20000 else None, f"The {m(c)} is raised to the power {k}, not {n}: the two powers add to {n}.")],
                   f"The row for the power {n} is {', '.join(map(str, row))}. The term is {C}·{'x' if a == 1 else f'({a}x)'}{sup(j) if j > 1 else ''}·{bracket(c)}{sup(k) if k > 1 else ''}, and {C}·{f'{a ** j}·' if a > 1 else ''}{bracket(c ** k)} = {m(ans)}.",
                   sub="binomial_theorem", tags=["polynomials", "binomial"], est=90 if d == "medium" else 120)
 
@@ -620,7 +626,7 @@ def xf_rewrite(rng, d):
     b, k = rng.choice([(2, 2), (2, 3), (3, 2), (5, 2), (4, 2), (2, 4)])
     c, h = rng.randint(2, 6), rng.choice([1, 2, 3, -1, -2])
     B, front = b ** k, c * F(b) ** h
-    need(front.denominator == 1, front < 400)
+    need(front.denominator == 1, 1 < front < 400)
     show = lambda q, base: f"g(x) = {n_(q)}·{base}ˣ"
     return ask(rng, f"The function f(x) = {c}·{b}^({k}x {sg(h)}) can be written in the form g(x) = A·Bˣ. Which is it?", show(front, B),
                [(show(front, b * k) if b * k != B else show(front, B * b), f"B is {b}{sup(k)} = {B}."), (show(c * b * h, B) if h > 0 and b * h != b ** h else show(c * b ** abs(h), B) if h < 0 else show(c + b ** h, B), f"A is {c}·{b}{sup(h) if h != 1 else ''} = {n_(front)}."), (show(c, B * F(b) ** h) if (B * F(b) ** h).denominator == 1 else show(c, B), f"{b}{sup(h) if h != 1 else ''} does not depend on x, so it goes to the front, not into the base."),
@@ -860,6 +866,7 @@ def lx_features(rng, d):
                    f"The input x {sg(-h)} is 0 at x = {m(h)}. Close to that value the outputs {'decrease'} without bound.", sub="features", tags=["logarithms", "asymptotes"], est=50)
     a = rng.choice([2, 3, 4, 5]) * rng.choice([1, -1, -1])
     if d == "medium":
+        a = abs(a) * rng.choice([1, 1, 1, -1])                         # with the bases below 1, about half of them fall
         below1 = rng.random() < 0.35                                   # a base between 0 and 1 instead of a negative factor
         f1 = -abs(a) if below1 else a                                  # f(b)
         rises = f1 > 0
@@ -906,7 +913,7 @@ def lx_rewrite(rng, d):
             return ask(rng, f"Which is equal to {p} {L} x − {q} {L} y + {L} z for positive x, y and z?", f"{L}({e('x', p)}z/{e('y', q)})",
                        [(f"{L}({e('x', p)}/({e('y', q)}z))", f"{L} z is added, so z is a factor of the top."), (f"{L}({p}xz/({q}y))", f"A factor in front of a logarithm becomes a power inside, not a factor."), (f"{L}({e('x', p)} − {e('y', q)} + z)", "Sums of logarithms are logarithms of products, not of sums."), (f"{L}(xz/y)", f"The factors {p} and {q} become powers. They do not disappear."), (f"({L} {e('x', p)}z)/({L} {e('y', q)})", "A difference of logarithms is the logarithm of a quotient, not a quotient of logarithms.")],
                        f"{p} {L} x = {L} {e('x', p)} and {q} {L} y = {L} {e('y', q)}. Adding gives a product and subtracting gives a quotient.", sub="properties", tags=["logarithms", "properties"], est=80)
-        return ask(rng, f"Which is equal to {L}({e('x', p)}√y/z) for positive x, y and z?", f"{p} {L} x + (1/2) {L} y − {L} z",
+        return ask(rng, f"Which is equal to {L}({e('x', p)}·√y/z) for positive x, y and z?", f"{p} {L} x + (1/2) {L} y − {L} z",
                    [(f"{p} {L} x + 2 {L} y − {L} z", "A square root is the power 1/2."), (f"{p} {L} x + {L} y − {L} z", "That is right for y in place of √y."), (f"({p} {L} x)(1/2 {L} y)/({L} z)", "A product inside becomes a sum, and a quotient a difference."), (f"{p} {L} x − (1/2) {L} y − {L} z", "√y is a factor of the top, so its logarithm is added."), (f"{L}({p}x) + (1/2) {L} y − {L} z", f"The {p} is a power of x. It becomes a factor in front of the logarithm.")],
                    f"The logarithm of {e('x', p)} is {p} {L} x, that of √y is half of {L} y, and dividing by z subtracts {L} z.", sub="properties", tags=["logarithms", "properties"], est=80)
     b, k = rng.choice([(2, 2), (2, 3), (3, 2), (2, 4), (5, 2), (3, 3), (10, 2), (2, 5)])
@@ -934,6 +941,7 @@ def lx_solve(rng, d):
         a, k, c, q = rng.randint(2, 6), rng.randint(2, 6), nz(rng, -9, 9), rng.randint(2, 15)
         need(a != q, k != q, a * q + c > 0, round(q ** (1 / k)) ** k != q)              # (ln 4)/2 is ln 2
         T = a * q + c
+        need((a * q) * k ** k != q ** k, T * k ** k != q ** k)      # two of the wrong options would be equal
         neg = rng.random() < 0.3
         expo = f"{'−' if neg else ''}{k}x"
         front = f"−(ln {q})/{k}" if neg else f"(ln {q})/{k}"
@@ -955,7 +963,7 @@ def lx_solve(rng, d):
     if kind == "square":
         x0 = b ** n
         return ask(rng, f"What are all solutions of {lg(b)}(x²) = {2 * n}?", f"x = {m(-x0)} and x = {x0}",
-                   [(f"x = {x0} only", f"x² is positive for x = {m(-x0)} too, so its logarithm is defined, and it is {2 * n}."), (f"x = {b ** (2 * n):,} only", f"That is x². Take both square roots."), (f"x = {b * n if b * n != x0 else x0 + 1} only", f"{lg(b)}(x²) = {2 * n} means x² = {b}{sup(2 * n)}."), (f"x = {m(-b ** (2 * n))} and x = {b ** (2 * n):,}", f"Those are ±x². Take the square root of {b ** (2 * n):,}.")],
+                   [(f"x = {x0} only", f"x² is positive for x = {m(-x0)} too, so its logarithm is defined, and it is {2 * n}."), (f"x = {b ** (2 * n):,} only", f"That is x². Take both square roots."), (f"x = {b * n if b * n != x0 else x0 + 1} only", f"{lg(b)}(x²) = {2 * n} means x² = {b}{sup(2 * n)}."), (f"x = −{b ** (2 * n):,} and x = {b ** (2 * n):,}", f"Those are ±x². Take the square root of {b ** (2 * n):,}.")],
                    f"The equation means x² = {b}{sup(2 * n)} = {b ** (2 * n):,}, so x = ±{x0}. Both can be used, because x² is positive for both.", sub="solve", first=1, tags=["logarithms", "equations"], est=100)
     x0 = b ** n
     return ask(rng, f"What are all solutions of 2 {lg(b)} x = {2 * n}?", f"x = {x0} only",
@@ -1034,7 +1042,7 @@ def lx_model(rng, d):
         up = rng.random() < 0.75
         xs = [start * b ** k for k in range(4)]
         ys = [c + (s if up else -s) * k + (0 if up else 3 * s) for k in range(4)]
-        if rng.random() < 0.25:                                       # now and then the other way around: exponential
+        if rng.random() < 0.5:                                        # half of the time the other way around: exponential
             xs, ys = [start + 2 * k for k in range(4)], [c * b ** k for k in range(4)]
             need(max(ys) <= 6000)
             first, second = ["Exponential", "Logarithmic"], ["equal steps in x multiply y by equal factors", "equal factors of x add equal amounts to y"]

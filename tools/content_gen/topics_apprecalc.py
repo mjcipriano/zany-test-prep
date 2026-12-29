@@ -285,7 +285,7 @@ def mo_piecewise(rng, d):
             why = f"The first {lim} gigabytes cost ${base}. The rest, x − {lim} gigabytes, cost ${over} each."
         elif kind == "park":
             r1, lim, r2 = rng.choice([4, 5, 6]), rng.choice([2, 3, 4]), rng.choice([2, 3])
-            need(r1 > r2)
+            need(r1 > r2, r1 != r2 * lim)
             stem = f"A garage charges ${r1} an hour for the first {lim} hours and ${r2} for each hour after that. Which rule gives the cost C(t), in dollars, of t hours when t > {lim}?"
             right, wrong = f"C(t) = {r1 * lim} + {r2}(t − {lim})", [(f"C(t) = {r1 * lim} + {r2}t", f"The first {lim} hours are paid for already. Only t − {lim} hours cost ${r2}."), (f"C(t) = {r1}t + {r2}(t − {lim})", f"That charges ${r1} for all t hours and then more."), (f"C(t) = {r2}t", f"The first {lim} hours cost ${r1} each, not ${r2}."), (f"C(t) = {r1} + {r2}(t − {lim})", f"The ${r1} are for each of the first {lim} hours: {r1}·{lim} = {r1 * lim}.")]
             why = f"The first {lim} hours cost {r1}·{lim} = {r1 * lim} dollars, and the other t − {lim} hours cost ${r2} each."
@@ -449,7 +449,7 @@ def cx_regression(rng, d):
                       [(-res, "A residual is the actual value minus the predicted value, in that order."), (model(xs[i]), "That is the value the model predicts. Subtract it from the actual value."), (ys[i] - other(xs[i]), f"That is the residual of a linear regression, not of a {name} one."), (ys[i] - square(xs[i]) if n == 3 else ys[i] - model(xs[i] + 0.5), "That is the residual of a quadratic regression, not of a cubic one." if n == 3 else "Use the model at the x of the data point."), (ys[i + 1] - model(xs[i + 1]), f"That is the residual at x = {xs[i + 1]}."), (ys[i - 1] - model(xs[i - 1]), f"That is the residual at x = {xs[i - 1]}.")],
                       f"The regression gives y ≈ {eq}. At x = {xs[i]} it predicts {d3(model(xs[i]))}, and the actual value is {ys[i]}: {ys[i]} − {d3(model(xs[i]))} = {d3(res)}.", sub="regression", tags=[CALC, "models", "regression"], est=140, fmt=d3, stim=st)
     return number(rng, f"{LEAD}{ctx} A {name} regression y = f(x) is used to model the data, {inp}. What {out} does the model predict for x = {dec(x1)}?", pred,
-                  [(other(x1), "That is what a linear regression predicts, not a quadratic one.") if n > 1 else (ys[-1] + (ys[-1] - ys[-2]) * (x1 - xs[-1]), "That goes on from the last two points only. A regression uses all the points."), (between, "That is on the line between the two neighboring points. The regression uses all the points.") if n > 1 else (ys[0] + (ys[-1] - ys[0]) / (xs[-1] - xs[0]) * (x1 - xs[0]), "That uses the line through the first and the last point only."), (float(ys[j]), f"That is the value in the table for x = {xs[j]}."), (model(xs[j]) if n > 1 else model(x1 + 1), f"That is the model's value at x = {xs[j] if n > 1 else x1 + 1}."), (model(x1 - 1), f"That is the model's value at x = {dec(x1 - 1)}."), (sum(ys) / len(ys), "That is the mean of the values in the table.")],
+                  [(other(x1), "That is what a linear regression predicts, not a quadratic one.") if n > 1 else (ys[-1] + (ys[-1] - ys[-2]) * (x1 - xs[-1]), "That goes on from the last two points only. A regression uses all the points."), (between, "That is on the line between the two neighboring points. The regression uses all the points.") if n > 1 else (ys[0] + (ys[-1] - ys[0]) / (xs[-1] - xs[0]) * (x1 - xs[0]), "That uses the line through the first and the last point only."), (float(ys[j]), f"That is the value in the table for x = {xs[j]}."), (model(xs[j]) if n > 1 else model(x1 + 1), f"That is the model's value at x = {xs[j] if n > 1 else x1 + 1}."), (model(x1 - 1), f"That is the model's value at x = {dec(x1 - 1)}."), (model(x1 + 1), f"That is the model's value at x = {dec(x1 + 1)}."), (float(max(ys)), "That is the greatest value in the table."), (sum(ys) / len(ys), "That is the mean of the values in the table.")],
                   f"The regression gives y ≈ {eq}. With the unrounded equation, x = {dec(x1)} gives {d3(pred)}.", sub="regression", tags=[CALC, "models", "regression"], est=120, fmt=d3, stim=st)
 
 
@@ -878,7 +878,7 @@ def sf_frequency(rng, d):
     mid = lo + amp
     g = lambda a, b_, c: f"f(t) = {a} cos({b_}πt) + {c}"
     return ask(rng, f"{thing}, in {u}, varies sinusoidally between {lo} and {hi} with a frequency of {f} cycles per second. It is at its maximum at t = 0 seconds. Which function models it?", g(amp, 2 * f, mid),
-               [(g(amp, f, mid), f"This has the frequency {F(f, 2)}: divide the coefficient of t by 2π."), (g(amp, f"(2/{f})" if f > 2 else "", mid) if f != 2 else g(amp, 8, mid), f"{f} is the frequency. This function has the period {f}." if f != 2 else "This has the frequency 4: divide the coefficient of t by 2π."), (g(2 * amp, 2 * f, mid), "The amplitude is half the distance between the least and the greatest value."), (g(mid, 2 * f, amp), "The amplitude and the midline are exchanged."), (g(hi, 2 * f, lo), "The amplitude is half the distance between the extremes, and the midline is halfway between them.")],
+               [(g(amp, f, mid), f"This has the frequency {F(f, 2)}: divide the coefficient of t by 2π."), (g(amp, f"({F(2, f)})" if f > 2 else "", mid) if f != 2 else g(amp, 8, mid), f"{f} is the frequency. This function has the period {f}." if f != 2 else "This has the frequency 4: divide the coefficient of t by 2π."), (g(2 * amp, 2 * f, mid), "The amplitude is half the distance between the least and the greatest value."), (g(mid, 2 * f, amp), "The amplitude and the midline are exchanged."), (g(hi, 2 * f, lo), "The amplitude is half the distance between the extremes, and the midline is halfway between them.")],
                f"The coefficient of t is 2π times the frequency: {2 * f}π. The amplitude is ({hi} − {lo})/2 = {amp} and the midline ({hi} + {lo})/2 = {mid}.", sub="frequency", first=2, tags=["trig", "frequency", "models"], est=110)
 
 
@@ -905,6 +905,7 @@ def ss_shift(rng, d):
     if d == "medium":
         neg = rng.random() < 0.4
         amp = f"{'−' if neg else ''}{A}"
+        need((q * b).denominator > 1)                             # else the shift to the other side gives the same graph
         f = f"f(θ) = {amp} {fn}({B}(θ {'+' if s > 0 else '−'} {sh})) {sg(D)}"
         opt = lambda a, p, c, w: f"Amplitude {a}, period {p}, phase shift {c}, midline y = {m(w)}"
         P = pi(per)
@@ -919,8 +920,11 @@ def ss_shift(rng, d):
         need(t != c)
         C = f"{'+' if s > 0 else '−'} {pi(c)}"
         sgn = lambda v, w: ("−" if v > 0 else "") + pi(w)
+        # a shift that differs by whole periods gives the same graph, so it is no wrong answer
+        wrong = [(1, c, f"Take the {b} out first: {b}θ {C} = {b}(θ {'+' if s > 0 else '−'} {pi(t)})."), (-1, t, f"The inside is 0 at θ = {sgn(s, t)}. The sign of the shift is the opposite of the one in the formula."), (1, c * b, f"Divide by {b}. Do not multiply."),
+                 (-1, c, f"Take the {b} out first, and look for the θ that makes the inside 0."), (1, F(2, b), "That has the size of the period, not of the shift.")]
         return ask(rng, f"What is the phase shift of f(θ) = {A} {fn}({b}θ {C}) {sg(D)}, compared with g(θ) = {A} {fn}({b}θ) {sg(D)}?", sgn(s, t),
-                   [(sgn(s, c), f"Take the {b} out first: {b}θ {C} = {b}(θ {'+' if s > 0 else '−'} {pi(t)})."), (sgn(-s, t), f"The inside is 0 at θ = {sgn(s, t)}. The sign of the shift is the opposite of the one in the formula."), (sgn(s, c * b), f"Divide by {b}. Do not multiply."), (sgn(-s, c), f"Take the {b} out first, and look for the θ that makes the inside 0."), (sgn(s, F(2, b)), "That has the size of the period, not of the shift.")],
+                   [(sgn(s * k, w), n) for k, w, n in wrong if ((k * w - t) * b / 2).denominator > 1],
                    f"{b}θ {C} = {b}(θ {'+' if s > 0 else '−'} {pi(t)}). The inside is 0 at θ = {sgn(s, t)}, so that is the phase shift.", sub="phase_shift", first=2, tags=["trig", "sinusoid", "phase-shift"], est=110)
     # sine and cosine are shifts of each other
     q = rng.choice([F(1, 6), F(1, 3), F(1, 4)])
@@ -1430,7 +1434,8 @@ def pz_complex(rng, d):
 
     def num_(x, y):
         y0 = y.lstrip("−")
-        return f"{x} {'−' if y.startswith('−') else '+'} {'' if y0 == '1' else y0}i"
+        k, root, q = y0.partition("√")                             # 2i√3: in 2√3i the i seems to stand under the root
+        return f"{x} {'−' if y.startswith('−') else '+'} {'' if y0 == '1' else k}i{root}{q}"
     flip = lambda t: t[1:] if t.startswith("−") else "−" + t
     x, y = times(c), times(s)
     if d == "medium":
