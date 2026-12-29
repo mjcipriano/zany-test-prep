@@ -169,8 +169,8 @@ TEACHING_SCIENCE = {
              "key_points": ["One new variable at a time.",
                             "A design must meet every goal, not only the first.",
                             "Trade-off: say what is gained and what it costs."],
-             "worked_example": ("Goals: 5 units or less, at least 0.5 L/min. Filter A: 1 unit, 0.2 L/min. "
-                                "Filter B: 3 units, 0.6 L/min. A is clearer but too slow; B meets both.")},
+             "worked_example": ("Goals: a model bridge of 50 g or less that holds at least 3 kg. Bridge A: 42 g, holds 2.5 kg. "
+                                "Bridge B: 48 g, holds 3.4 kg. A is lighter but too weak; B meets both.")},
         ],
     },
     "conflicting_viewpoints": {
