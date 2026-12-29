@@ -125,8 +125,9 @@ class AmbiguousPronounTest(unittest.TestCase):
             for q in sample(rw_extra.pa_ambiguous, diff):
                 text = q["prompt"].split("\n\n")[0]
                 names = [n for n in rw_gen.NAMES if re.search(rf"\b{n}\b", text)]
-                self.assertEqual(len(names), 2, text)
-                self.assertEqual(rw_gen.pron(names[0])[0], rw_gen.pron(names[1])[0], text)
+                self.assertEqual(len(names), 3, text)
+                self.assertEqual(len({rw_gen.pron(n)[0] for n in names}), 1, text)
+                self.assertEqual(len(set(names) & set(texts(q))), 3, "every person is offered, so no name is the answer by itself")
                 self.assertFalse(set(names) & rw_extra._UNISEX_NAMES, text)
 
 
@@ -134,17 +135,22 @@ class AmbiguousPronounTest(unittest.TestCase):
 # 4. punct_possessive: context must fix singular vs plural
 # --------------------------------------------------------------------------- #
 class PossessiveTest(unittest.TestCase):
-    def test_determiner_fixes_the_number_of_owners(self):
-        sing = tuple(rw_gen._POSS_DET["singular"])
-        plur = tuple(rw_gen._POSS_DET["plural"])
+    def test_the_first_sentence_fixes_the_number_of_owners(self):
+        """Work the form out from the text alone: how many are named, and does the noun own what follows?"""
+        verbs = r"(won|made|published|twice|as calm|for|to change)\b"
+        plurals = dict(rw_gen._OWNERS + rw_gen._OWNERS_IRREGULAR)
+        seen = set()
         for diff in ("easy", "medium", "hard"):
             for q in sample(rw_gen.punct_possessive, diff):
-                before = q["prompt"].split("___")[0].strip().lower()
-                k = keyed(q)
-                if k.endswith("s'") or k in dict(rw_gen._IRREG_PLUR).values():
-                    self.assertTrue(before.endswith(plur), q["prompt"])
-                else:
-                    self.assertTrue(before.endswith(sing), q["prompt"])
+                m = re.match(r"(?:Only one|A single|Of all the people invited, a single|(Two|Three)) (\w+)", q["prompt"])
+                many = bool(m[1])
+                noun = m[2] if not many else next(o for o, p in plurals.items() if p == m[2])
+                form = plurals[noun] if many else noun
+                owns = not re.match(verbs, q["prompt"].split("___ ")[1])
+                want = form if not owns else form + "'" if form.endswith("s") else form + "'s"
+                self.assertEqual(keyed(q), want, q["prompt"])
+                seen.add((many, owns))
+        self.assertEqual(len(seen), 4)
 
 
 # --------------------------------------------------------------------------- #
@@ -356,8 +362,13 @@ class OtherFlaggedTest(unittest.TestCase):
                 self.assertNotIn("(percent)", q["stimulus"]["table"]["caption"])
             for q in sample(rw_extra.qe_category_max, diff, n=60):
                 self.assertNotRegex(keyed(q), r"by \d+ percent\.|\d+ percent higher", keyed(q))
-        for q in sample(rw_extra.qe_compare_two, "hard", n=60):
-            self.assertNotIn("has been closing", q["prompt"])
+        closing = 0
+        for q in sample(rw_extra.qe_compare_two, "hard", n=120):
+            if "has been closing" in q["prompt"]:       # said only of a gap that shrinks every year and never turns round
+                gaps = [int(r[2]) - int(r[1]) for r in q["stimulus"]["table"]["rows"]]
+                self.assertTrue(all(a > b > 0 for a, b in zip(gaps, gaps[1:])), gaps)
+                closing += 1
+        self.assertGreater(closing, 10)
 
     def test_number_amount_has_no_tense_clash(self):
         for d in ("medium", "hard"):
@@ -440,12 +451,15 @@ class Round2Test(unittest.TestCase):
             for q in sample(rw_extra.pa_ambiguous, diff):
                 text = q["prompt"].split("\n\n")[0]
                 after = text.split("___", 1)[1]
-                self.assertIn(keyed(q), after, text)  # the follow-up names the intended person
+                self.assertNotIn(keyed(q), after, text)       # the follow-up names the two others, and rules them out
+                for t in wrong(q):
+                    if t not in ("she", "he"):
+                        self.assertIn(t, after, text)
 
     def test_collective_items_mark_the_group_as_one_unit(self):
         for diff in ("easy", "medium", "hard"):
             for q in sample(rw_extra.pa_collective, diff):
-                if keyed(q) == "their":      # the plural contrast case ("The jurors ... their verdict")
+                if re.match(r"(their|they)\b", keyed(q)):      # the plural contrast case ("The jurors ... their verdict")
                     self.assertRegex(q["prompt"], r"^The (jurors|trustees|players|musicians|editors|judges|"
                                                   r"directors|senators)\b", q["prompt"])
                     continue

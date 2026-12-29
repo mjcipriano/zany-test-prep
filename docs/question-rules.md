@@ -113,6 +113,17 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   all 559 such questions, so none of them needed the table. Offer true facts that agree with
   the claim as well, a smaller change in the same direction among them.
   `tools/tests/test_table_claims.py` reads every option back against the table.
+- Form: every form that a type offers is right in some of its questions. Until v3.21 the semicolon
+  before "however", the only verb of its number and the simplest of four openings were right every
+  time, so ten questions taught the eleventh. Write contexts in which each of the same four options
+  is right (a time in the sentence that rules out a verb of the right number; an adverb that
+  interrupts one clause) and draw the context first. `tools/tests/test_rw_tells.py` learns the
+  answers from the form of the options alone and must stay near chance for two live options; for
+  evidence questions the limit is 0.45.
+- A reason that would fit any wrong option ("This is accurate, but it does not ...") is not a reason.
+  Say what the option does instead of the goal, or what it leaves out.
+- A usage that careful writers accept is never offered as an error. The official lists and answer
+  explanations decide what is asked (`docs/fact-checks/v320-grammar.md`, `v321-satrw.md`).
 - Numbers: the right answer is not usually the smallest, the largest or the middle value.
   Calculation families pass their wrong answers through `ap_core.by_rank`, which picks
   three so the right answer's rank is spread. It uses the family's own wrong answers
