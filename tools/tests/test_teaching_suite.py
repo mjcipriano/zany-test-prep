@@ -230,9 +230,8 @@ class TeachingSuiteTests(unittest.TestCase):
                 for s in cards[skill]["screens"] + ts.hard(exam).get(skill, []):
                     text = " ".join([s["title"], s["body"], *s["key_points"], s.get("worked_example", "")])
                     with self.subTest(exam=exam, skill=skill, title=s["title"]):
-                        # on every list: the Pythagorean theorem, and the slopes of parallel lines
-                        text = text.replace("√", "").replace("Parallel lines have the same slope", "")
-                        self.assertIsNone(out.search(text))
+                        # square roots are on every list, in the Pythagorean theorem
+                        self.assertIsNone(out.search(text.replace("√", "")))
 
 
 if __name__ == "__main__":

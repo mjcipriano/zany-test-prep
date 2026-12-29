@@ -227,7 +227,7 @@ def sg_budget_line(rng, d):
         if len({up, fall, yi}) < 3:
             return sg_budget_line(rng, d)
         return _mc(rng, f"{lead} Along the line, what happens to the number of {two} when there are {up} more {one}?", f"It goes down by {fall}.",
-                   [(f"It goes down by {up}.", f"The two do not take the same amount: y falls from {yi} to 0 while x goes from 0 to {xi}."), (f"It goes up by {fall}.", "The line falls, so more of one means fewer of the other."),
+                   [(f"It goes down by {up}.", f"The two do not take the same amount: y falls from {yi} to 0 while x goes from 0 to {xi}."), (f"It goes up by {up}.", "The line falls, so more of one means fewer of the other."),
                     (f"It goes down by {yi}.", f"That is the change over the whole line, for {xi} more {one}.")], "two_variable",
                    f"The slope of the line is −{yi}/{xi} = {_m(-F(A, B))}. For {up} more {one}, the number of {two} falls by {fall}.", ["linear", "graph", "slope"], fig, 95)
     known, kn, asked, across, up, val = (one, A, two, xi, yi, B) if rng.random() < 0.5 else (two, B, one, yi, xi, A)
@@ -319,7 +319,7 @@ def le_constraint(rng, d):
                     (f"For every {x} {ones}, there are always {y} {twos}.", "That holds at this point. At other points of the line the numbers have another ratio.")],
                    "two_variable", f"The coordinates of a point on the graph make the equation true: {A}·{x} + {B}·{y} = {A * x:,} + {B * y:,} = {C:,}.", ["linear", "constraint", "interpret"], est=90)
     return _mc(rng, f"{lead} If x grows by {b}, how must y change so that the equation is still true?", f"It must fall by {a}.",
-               [(f"It must fall by {b}.", f"{b} more {ones} take {A * b:,} {unit}, but {b} fewer {twos} save {B * b:,}."), (f"It must grow by {a}.", "Then both terms would grow, and so would the total."), (f"It must fall by {a + b}.", f"{a + b} fewer {twos} save {B * (a + b):,} {unit}, but {b} more {ones} take only {A * b:,}.")],
+               [(f"It must fall by {b}.", f"{b} more {ones} take {A * b:,} {unit}, but {b} fewer {twos} save {B * b:,}."), (f"It must grow by {b}.", "Then both terms would grow, and so would the total."), (f"It must fall by {a + b}.", f"{a + b} fewer {twos} save {B * (a + b):,} {unit}, but {b} more {ones} take only {A * b:,}.")],
                "two_variable", f"{b} more in x adds {A}·{b} = {A * b:,} {unit}. For the same total, {B}y must fall by {A * b:,}, so y falls by {A * b:,}/{B} = {a}.", ["linear", "constraint", "slope"], est=105, kind="multi_step_math")
 
 
@@ -334,7 +334,7 @@ def le_solution_count(rng, d):
         prompt = f"{left} = {right}\nHow many solutions does the given equation have?"
         words = ["Zero", "Exactly one", "Infinitely many"]
         reason = f"The x-terms differ, so x can be isolated: {_t(a - a2, 'x')} = {_m(b2 - b)}{'' if a - a2 == 1 else f', or x = {_m(F(b2 - b, a - a2))}'}." if case == 1 else \
-            f"Subtract {a}x from both sides: {_m(b)} = {_m(b2)}, which is {'never' if case == 0 else 'always'} true."
+            f"Subtract {a}x from both sides. What is left is {_m(b)} on the left and {_m(b2)} on the right, " + ("two different numbers, so no value of x works." if case == 0 else "so every value of x works.")
         notes = {"Zero": "That needs equal x-terms and different constants.", "Exactly one": "That needs different x-terms on the two sides.", "Infinitely many": "That needs the same expression on both sides.",
                  "Exactly two": "An equation with x only to the first power never has exactly two solutions."}
         return _mc(rng, prompt, words[case], [(w, n) for w, n in notes.items() if w != words[case]], "one_variable", reason, ["linear", "solution-count"], est=70)
@@ -375,10 +375,11 @@ def sg_two_lines(rng, d):
         fig = _fig(fg.graph("", xl, "Cost (dollars)", (0, 10, 1), (0, hi, step), lines=[fg.line("A", [(0, f1), (10, f1 + 10 * r1)]), fg.line("B", [(0, f2), (10, f2 + 10 * r2)], dashed=True)]))
         k = rng.choice([v for v in range(1, 10) if abs(v - x0) >= 2])
         cheap, dear = (a, b) if k > x0 else (b, a)
+        k2 = rng.choice(range(1, x0) if k > x0 else range(x0 + 1, 11))          # on the other side of the meeting point
         c0 = f1 + r1 * x0
         lead = f"The graph shows the cost of x {thing}s at {a} (solid line) and at {b} (dashed line)."
-        return _mc(rng, f"{lead} Which statement is true?", f"For {k} {thing}s, {cheap} costs less than {dear}.",
-                   [(f"For {k} {thing}s, {dear} costs less than {cheap}.", f"At x = {k} the line of {cheap} is the lower one."), (f"For {x0} {thing}s, {a} costs less than {b}.", f"The two lines meet at x = {x0}, so both cost ${c0}."),
+        return _mc(rng, f"{lead} Which statement is true?", f"For {_count(k, thing + 's')}, {cheap} costs less than {dear}.",
+                   [(f"For {_count(k2, thing + 's')}, {cheap} costs less than {dear}.", f"At x = {k2} the line of {dear} is the lower one."), (f"For {x0} {thing}s, {dear} costs less than {cheap}.", f"The two lines meet at x = {x0}, so both cost ${c0}."),
                     (f"{a} and {b} cost the same for every number of {thing}s.", f"The lines meet only once, at x = {x0}.")], "graphing",
                    f"The lines meet at x = {x0}, where both cost ${c0}. {'After' if k > x0 else 'Before'} that point, at x = {k}, the line of {cheap} lies lower.", ["systems", "graph", "context"], fig, 95)
     x, y = rng.randint(-5, 5), rng.randint(-5, 5)
@@ -401,7 +402,7 @@ def sg_two_lines(rng, d):
     C = A * x + B * y
     return _mc(rng, f"The line shown is the graph of one of the two equations of a system. The other equation is {_joined(_t(A, 'x'), _t(B, 'y'))} = {_m(C)}. If (x, y) is the solution to the system, what is the value of {want}?", val,
                [(v, f"That is the value of {n}.") for n, v in (("x", x), ("y", y), ("x + y", x + y)) if n != want] + [(int(b1), "That is where the line shown crosses the y-axis."), (-val, "The size is right, but the sign is wrong.")], "graphing",
-               f"From the graph, the line shown is y = {_line(m1, b1)}. Putting that into the other equation gives x = {_m(x)}, and then y = {_m(y)}. The point ({_m(x)}, {_m(y)}) lies on the line shown, and {_joined(_put(A, x), _put(B, y))} = {_m(C)}.",
+               f"From the graph, the line shown is y = {_line(m1, b1)}. Putting that into the other equation gives x = {_m(x)}, and then y = {_m(y)}. The point ({_m(x)}, {_m(y)}) lies on both lines, since {_joined(_put(A, x), _put(B, y))} = {_m(C)}. So {want} = {_m(val)}.",
                ["systems", "graph", "equation"], fig, 115, "multi_step_math")
 
 
@@ -611,8 +612,8 @@ def sg_height(rng, d):
     if d == "medium":
         kind = rng.choice(["rise", "fall", "axis"])
         right, wrong, why = {
-            "rise": (f"From x = 0 to x = {half}, it rises.", [(f"From x = 0 to x = {half}, it falls.", f"The height grows from {f(0)} to {top} there."), (f"From x = 0 to x = {land}, it rises.", f"It rises only until x = {half}. After that it falls."), (f"From x = {half} to x = {land}, it rises.", f"The height goes from {top} to 0 there.")], f"The graph goes up from ({0}, {f(0)}) to ({half}, {top}), so the height increases there."),
-            "fall": (f"From x = {half} to x = {land}, it falls.", [(f"From x = {half} to x = {land}, it rises.", f"The height goes from {top} to 0 there."), (f"From x = 0 to x = {land}, it falls.", f"It rises until x = {half}."), (f"From x = 0 to x = {half}, it falls.", f"The height grows from {f(0)} to {top} there.")], f"The graph goes down from ({half}, {top}) to ({land}, 0), so the height decreases there."),
+            "rise": (f"From x = 0 to x = {half}, it rises.", [(f"From x = 0 to x = {land}, it falls.", f"It rises until x = {half}."), (f"From x = 0 to x = {land}, it rises.", f"It rises only until x = {half}. After that it falls."), (f"From x = {half} to x = {land}, it rises.", f"The height goes from {top} to 0 there.")], f"The graph goes up from ({0}, {f(0)}) to ({half}, {top}), so the height increases there."),
+            "fall": (f"From x = {half} to x = {land}, it falls.", [(f"From x = 0 to x = {land}, it rises.", f"It rises only until x = {half}. After that it falls."), (f"From x = 0 to x = {land}, it falls.", f"It rises until x = {half}."), (f"From x = 0 to x = {half}, it falls.", f"The height grows from {f(0)} to {top} there.")], f"The graph goes down from ({half}, {top}) to ({land}, 0), so the height decreases there."),
             "axis": (f"At x = {2 * half} it is as high as at the start.", [(f"At x = {land} it is as high as at the start.", f"At x = {land} the height is 0; at the start it is {f(0)}."), (f"At x = {half} it is as high as at the start.", f"At x = {half} it is highest, {top} {unit}."), ("It is never again as high as at the start.", f"It passes the height {f(0)} again on the way down.")], f"The graph is symmetric about x = {half}. The point as far to the right of it as x = 0 is to the left is x = {2 * half}, with the same height, {f(0)}.")}[kind]
         return _mc(rng, f"{lead} Which statement is true?", right, wrong, "vertex", why, ["quadratics", "graph", "interpret"], fig, 80)
     a = scale
@@ -1129,8 +1130,8 @@ def rp_growth_factor(rng, d):
         return rp_growth_factor(rng, d)
     def say(v, rises):
         return f"It {'increased' if rises else 'decreased'} by {_dec(F(v))}%."
-    wrong = [(say(abs(naive), naive > 0) if naive else "It did not change.", f"The {q}% is taken from the price after the first year, not from the first price."), (say(pct, not up), f"The product of the factors is {_dec(f)}, which is {'more' if up else 'less'} than 1."),
-             (say(p + q, True), "The second change goes the other way, so the two are not added."), (say(q, False), "That is the change of the second year only.")]
+    others = [(say(p, True), "That is the change of the first year only."), (say(p + q, True), "The second change goes the other way, so the two are not added."), (say(q, False), "That is the change of the second year only.")]
+    wrong = [(say(abs(naive), naive > 0) if naive else "It did not change.", f"The {q}% is taken from the price after the first year, not from the first price."), *rng.sample(others, 2)]
     if len({w for w, _ in wrong} - {say(pct, up)}) < 3:
         return rp_growth_factor(rng, d)
     return _mc(rng, f"The price of a share increased by {p}% in the first year and decreased by {q}% in the second year. How did the price change over the two years as a whole?", say(pct, up), wrong, "percent_change",
@@ -1153,7 +1154,7 @@ def pr_scaled(rng, d):
         f = _dec(F(100 + p if up else 100 - p, 100))
         c = rng.choice([2, 3, 5, 10])
         return _mc(rng, f"The quantity y is proportional to x: y = {c}x. If the value of x {word} by {p}%, how does the value of y change?", f"It {word} by {p}%.",
-                   [(f"It {word} by {_dec(F(p * c))}%.", f"The {c} multiplies the old and the new value alike, so it does not change the percent."), (f"It {word} by {p}.", f"The change is {p} percent of the old value, not a fixed number."), (f"It {'decreases' if up else 'increases'} by {p}%.", "In a proportional relationship both quantities change in the same direction.")], "direct_proportion",
+                   [(f"It {word} by {_dec(F(p * c))}%.", f"The {c} multiplies the old and the new value alike, so it does not change the percent."), (f"It {word} by {p}.", f"The change is {p} percent of the old value, not a fixed number."), (f"It {'decreases' if up else 'increases'} by {_dec(F(p * c))}%.", f"Both quantities change in the same direction, and the {c} does not change the percent.")], "direct_proportion",
                    f"The new x is {f} times the old one, so the new y is {c}·{f}x = {f}·({c}x), {f} times the old y.", ["proportion", "percent"], est=75)
     m, n = rng.choice([(3, 2), (5, 2), (4, 3), (5, 4), (3, 4), (2, 3)])
     s, first = rng.choice([2, 3, 5]), 12 * rng.randint(2, 7)

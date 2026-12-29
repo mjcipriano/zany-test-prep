@@ -19,7 +19,7 @@ import yaml
 
 from tools.tests import helpers
 from tools import generate_content
-from content_gen import hard_sat, passages, psat_math, rw_gen, short_texts, suite_split, teaching_psat, util
+from content_gen import hard_sat, passages, psat_math, rw_gen, short_texts, suite_math, suite_split, teaching_psat, util
 from content_gen.exam_plans import PLANS
 
 SUITE = suite_split.SUITE
@@ -127,7 +127,7 @@ class BuiltTests(unittest.TestCase):
     def test_names_left_out_are_names_of_families(self):
         """A family that is renamed would come back in without a word."""
         built("sat")
-        names = {(fn.__name__, level) for by_level in _TABLES[0].values() for level, fns in by_level.items() for fn in fns}
+        names = {(fn.__name__, level) for table in (_TABLES[0], suite_math.FAMILIES) for by_level in table.values() for level, fns in by_level.items() for fn in fns}
         names = {(n.lstrip("_"), level[0]) for n, level in names}
         for exam in ("psat", "psat89"):
             for name, levels in PLANS[exam].out_of_scope.items():
