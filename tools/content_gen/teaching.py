@@ -747,7 +747,7 @@ TEACHING = {
         "key_points": ["Identify the fixed amount and the per-unit rate.",
                        "total = fixed + rate × quantity.",
                        "Undo the fixed part first, then divide."],
-        "worked_example": "$20 + $15·h = $80 -> 15h = 60 -> h = 4.",
+        "worked_example": "$20 + $15·h = $80 → 15h = 60 → h = 4.",
     },
     "absolute_value": {
         "title": "Absolute-Value Equations",
@@ -755,9 +755,9 @@ TEACHING = {
                  "solutions. Solve both linear cases. The two solutions are symmetric "
                  "around the value that makes the inside zero."),
         "key_points": ["Split into two cases: = c and = −c.",
-                       "|x − a| = c -> x = a + c or x = a − c.",
+                       "|x − a| = c → x = a + c or x = a − c.",
                        "The two solutions sum to 2a."],
-        "worked_example": "|x − 5| = 3 -> x = 8 or x = 2.",
+        "worked_example": "|x − 5| = 3 → x = 8 or x = 2.",
     },
     "exponential": {
         "title": "Exponential Growth",
@@ -1004,7 +1004,7 @@ TEACHING_SCREENS = {
         {"title": "Try the moves",
          "body": ("Solve 3(x + 2) = 18. Distribute: 3x + 6 = 18. Subtract 6: 3x = 12. "
                   "Divide by 3: x = 4. Check: 3(4 + 2) = 18. ✓"),
-         "worked_example": "3x + 5 = 20 -> 3x = 15 -> x = 5."},
+         "worked_example": "3x + 5 = 20 → 3x = 15 → x = 5."},
     ],
     "linear_inequalities": [
         {"title": "Solve like an equation…",
@@ -1017,12 +1017,12 @@ TEACHING_SCREENS = {
          "body": ("The one special rule: if you multiply or divide both sides by a "
                   "negative number, reverse the inequality sign. ≤ and ≥ include the "
                   "endpoint; < and > do not."),
-         "key_points": ["Multiply/divide by a negative -> flip the sign.",
+         "key_points": ["Multiply/divide by a negative → flip the sign.",
                         "≤ / ≥ include the endpoint; < / > exclude it."]},
         {"title": "Try the moves",
-         "body": ("Solve -2x + 1 < 9. Subtract 1: -2x < 8. Divide by -2 AND flip: x > -4. "
-                  "On a number line that's an open circle at -4 shading to the right."),
-         "worked_example": "2x + 3 ≤ 11 -> 2x ≤ 8 -> x ≤ 4 (no flip; positive divide)."},
+         "body": ("Solve −2x + 1 < 9. Subtract 1: −2x < 8. Divide by −2 AND flip: x > −4. "
+                  "On a number line that's an open circle at −4 shading to the right."),
+         "worked_example": "2x + 3 ≤ 11 → 2x ≤ 8 → x ≤ 4 (no flip; positive divide)."},
     ],
     "systems_of_equations": [
         {"title": "Two equations, two unknowns",
@@ -1046,7 +1046,7 @@ TEACHING_SCREENS = {
         {"title": "Try the moves",
          "body": ("x + y = 7 and x − y = 1. Add them: 2x = 8, so x = 4. Back-substitute: "
                   "4 + y = 7, so y = 3. Solution: (4, 3)."),
-         "worked_example": "Add the equations to cancel y -> 2x = 8 -> x = 4, y = 3."},
+         "worked_example": "Add the equations to cancel y → 2x = 8 → x = 4, y = 3."},
     ],
     "functions": [
         {"title": "f(x) is a rule",
@@ -1059,7 +1059,7 @@ TEACHING_SCREENS = {
          "body": ("Sometimes you're given the output and asked for the input: 'if "
                   "f(x) = N, find x.' Set the rule equal to N and solve the equation — "
                   "undo the constant, then the coefficient."),
-         "key_points": ["f(x) = N -> set the rule equal to N and solve.",
+         "key_points": ["f(x) = N → set the rule equal to N and solve.",
                         "Solving for x is one step beyond plugging in."]},
         {"title": "Quadratic care",
          "body": ("With f(x) = ax² + bx + c, square the input first (a negative input "
@@ -1069,8 +1069,8 @@ TEACHING_SCREENS = {
                         "(−k)² is positive."]},
         {"title": "Try the moves",
          "body": ("If f(x) = 2x + 1, then f(3) = 2·3 + 1 = 7. Backward: if f(x) = 7, then "
-                  "2x + 1 = 7 -> x = 3. If f(x) = x² − 4 and x = −3, f(−3) = 9 − 4 = 5."),
-         "worked_example": "f(3) for 2x+1 = 7; solve 2x+1=7 -> x=3; (−3)² − 4 = 5."},
+                  "2x + 1 = 7 → x = 3. If f(x) = x² − 4 and x = −3, f(−3) = 9 − 4 = 5."),
+         "worked_example": "f(3) for 2x+1 = 7; solve 2x+1=7 → x=3; (−3)² − 4 = 5."},
     ],
     "quadratics": [
         {"title": "Roots from factors",
@@ -1087,23 +1087,23 @@ TEACHING_SCREENS = {
                         "Product of roots = c/a."]},
         {"title": "How many real roots?",
          "body": ("The discriminant b² − 4ac tells you the number of real solutions "
-                  "without solving: positive -> two, zero -> one (a repeated root), "
-                  "negative -> none. Compute it carefully, signs included."),
+                  "without solving: positive → two, zero → one (a repeated root), "
+                  "negative → none. Compute it carefully, signs included."),
          "key_points": ["b²−4ac > 0: two real roots.",
                         "= 0: one; < 0: none."]},
         {"title": "Try the moves",
          "body": ("x² − 5x + 6 = 0 factors as (x − 2)(x − 3) = 0, so x = 2 or 3 (sum 5, "
                   "product 6). For x² + x + 4 = 0, the discriminant 1 − 16 = −15 < 0, so "
                   "there are no real solutions."),
-         "worked_example": "(x−2)(x−3)=0 -> x=2,3.\nD = 1−16 = −15 < 0 -> no real roots."},
+         "worked_example": "(x−2)(x−3)=0 → x=2,3.\nD = 1−16 = −15 < 0 → no real roots."},
     ],
     "exponents_radicals": [
         {"title": "The three core rules",
          "body": ("Same base: multiplying ADDS exponents (xᵃ·xᵇ = xᵃ⁺ᵇ), dividing "
                   "SUBTRACTS them (xᵃ ÷ xᵇ = xᵃ⁻ᵇ), and a power of a power MULTIPLIES "
                   "them ((xᵃ)ᵇ = xᵃᵇ). The base never changes."),
-         "key_points": ["Multiply -> add exponents; divide -> subtract.",
-                        "Power of a power -> multiply exponents."]},
+         "key_points": ["Multiply → add exponents; divide → subtract.",
+                        "Power of a power → multiply exponents."]},
         {"title": "Negative and zero",
          "body": ("A zero exponent is 1 (x⁰ = 1). A negative exponent means a reciprocal: "
                   "x⁻ⁿ = 1/xⁿ. So when subtracting exponents gives a negative, the answer "
@@ -1140,7 +1140,7 @@ TEACHING_SCREENS = {
                   "b; those give the factors (x + p)(x + q). A factor (x − r) means r is a "
                   "root that makes the trinomial zero."),
          "key_points": ["Find two numbers: product c, sum b.",
-                        "Factor (x − r) <-> root r."]},
+                        "Factor (x − r) <→ root r."]},
         {"title": "Try the moves",
          "body": ("(x − 4)(x + 3) = x² − x − 12 (x² term 1, middle −x, constant −12). "
                   "Reverse: x² − x − 12 factors back to (x − 4)(x + 3), so (x − 4) is a "
@@ -1167,17 +1167,17 @@ TEACHING_SCREENS = {
          "key_points": ["Express both quantities with one variable.",
                         "Then substitute into the sum/total."]},
         {"title": "Try the moves",
-         "body": ("A fee of $20 plus $15/hour totals $95: 20 + 15h = 95 -> 15h = 75 -> "
+         "body": ("A fee of $20 plus $15/hour totals $95: 20 + 15h = 95 → 15h = 75 → "
                   "h = 5. Sum of two numbers is 40 and one is 6 more: larger = "
                   "(40 + 6)/2 = 23."),
-         "worked_example": "20 + 15h = 95 -> h = 5.\nlarger = (sum+diff)/2 = (40+6)/2 = 23."},
+         "worked_example": "20 + 15h = 95 → h = 5.\nlarger = (sum+diff)/2 = (40+6)/2 = 23."},
     ],
     "absolute_value": [
         {"title": "Two cases",
          "body": ("|expression| = c means the inside equals c OR equals −c, because both "
                   "are distance c from zero. So an absolute-value equation usually has two "
                   "solutions — solve both linear cases."),
-         "key_points": ["|A| = c -> A = c or A = −c.",
+         "key_points": ["|A| = c → A = c or A = −c.",
                         "Expect two solutions, one on each side."]},
         {"title": "With a coefficient",
          "body": ("If there's a coefficient, like |kx − b| = c, still split into the two "
@@ -1189,12 +1189,12 @@ TEACHING_SCREENS = {
          "body": ("|x − a| ≤ c means x is within c of a, i.e., a − c ≤ x ≤ a + c — a whole "
                   "range. To count integers in an inclusive range, do high − low + 1 "
                   "(here, 2c + 1)."),
-         "key_points": ["|x − a| ≤ c -> a − c ≤ x ≤ a + c.",
+         "key_points": ["|x − a| ≤ c → a − c ≤ x ≤ a + c.",
                         "Integer count of an inclusive range = high − low + 1."]},
         {"title": "Try the moves",
-         "body": ("|x − 3| = 5 -> x − 3 = 5 or −5 -> x = 8 or −2. And |x − 3| ≤ 5 means "
+         "body": ("|x − 3| = 5 → x − 3 = 5 or −5 → x = 8 or −2. And |x − 3| ≤ 5 means "
                   "−2 ≤ x ≤ 8, which contains 8 − (−2) + 1 = 11 integers."),
-         "worked_example": "|x−3|=5 -> x=8 or −2.\n|x−3|≤5 -> 11 integers (−2…8)."},
+         "worked_example": "|x−3|=5 → x=8 or −2.\n|x−3|≤5 → 11 integers (−2…8)."},
     ],
     "exponential": [
         {"title": "Multiply, don't add",
@@ -1219,7 +1219,7 @@ TEACHING_SCREENS = {
          "body": ("5 bacteria triple every hour: after 3 hours, 5 × 3³ = 5 × 27 = 135. A "
                   "model for 'n₀ doubles every hour' after t hours is n₀·2^t — not n₀·2·t "
                   "(that's linear)."),
-         "worked_example": "5 × 3³ = 135.\nModel: n₀ doubling -> n₀·2^t."},
+         "worked_example": "5 × 3³ = 135.\nModel: n₀ doubling → n₀·2^t."},
     ],
     "ratios_percentages_units": [
         {"title": "Percent means 'per 100'",
@@ -1254,21 +1254,21 @@ TEACHING_SCREENS = {
                         "Cross-multiply: a·c = b·x."]},
         {"title": "Unit rate first",
          "body": ("Often it's quickest to find the unit rate (the amount for ONE) by "
-                  "dividing, then multiply by however many you need. '5 cost $15' -> $3 "
-                  "each -> 8 cost $24."),
+                  "dividing, then multiply by however many you need. '5 cost $15' → $3 "
+                  "each → 8 cost $24."),
          "key_points": ["Unit rate = total ÷ quantity.",
                         "Then multiply the unit rate by the new quantity."]},
         {"title": "Direct vs. inverse",
          "body": ("Direct: more of one means more of the other (more hours, more miles). "
                   "Inverse: more of one means LESS of the other (more workers, less time). "
                   "For inverse, the product stays constant: w₁·h₁ = w₂·h₂."),
-         "key_points": ["Direct -> same direction; ratio is constant.",
-                        "Inverse -> opposite direction; the product is constant."]},
+         "key_points": ["Direct → same direction; ratio is constant.",
+                        "Inverse → opposite direction; the product is constant."]},
         {"title": "Try the moves",
-         "body": ("3 machines in 2 hours -> 12 in x hours? Direct: 3/2 = 12/x -> x = 8. "
+         "body": ("3 machines in 2 hours → 12 in x hours? Direct: 3/2 = 12/x → x = 8. "
                   "But 4 workers take 6 hours, so 3 workers (inverse) take 4·6 ÷ 3 = 8 "
                   "hours — fewer workers, more time."),
-         "worked_example": "Direct: 3/2 = 12/x -> x=8.\nInverse: 4·6 ÷ 3 = 8 hours."},
+         "worked_example": "Direct: 3/2 = 12/x → x=8.\nInverse: 4·6 ÷ 3 = 8 hours."},
     ],
     "data_analysis": [
         {"title": "Read the table first",
@@ -1359,8 +1359,8 @@ TEACHING_SCREENS = {
          "body": ("The word 'given' (or 'of the …') means you only look within that group, "
                   "so divide by that group's total, not the grand total. This is the most "
                   "common place to slip."),
-         "key_points": ["'Given X' -> denominator is X's total.",
-                        "No 'given' -> denominator is the grand total."]},
+         "key_points": ["'Given X' → denominator is X's total.",
+                        "No 'given' → denominator is the grand total."]},
         {"title": "Try the moves",
          "body": ("Suppose 20 of 50 responses are in the Cats row, and within the Weekday "
                   "column (total 30) 12 are Cats. P(Cats) = 20/50 = 2/5. P(Cats given "
@@ -1438,7 +1438,7 @@ TEACHING_SCREENS = {
          "body": ("Legs 3 and 4: hypotenuse √(9+16) = √25 = 5. A 45-45-90 triangle with "
                   "legs 5 has hypotenuse 5√2. A 30-60-90 with short leg 6 has longer leg "
                   "6√3 and hypotenuse 12."),
-         "worked_example": "√(3²+4²)=5\n45-45-90 leg 5 -> 5√2\n30-60-90 short 6 -> 6√3."},
+         "worked_example": "√(3²+4²)=5\n45-45-90 leg 5 → 5√2\n30-60-90 short 6 → 6√3."},
     ],
     "trigonometry": [
         {"title": "SOH-CAH-TOA",
