@@ -544,7 +544,7 @@ _PAR_TRAIT_FRAMES = [
 def par_correlative(rng, difficulty):
     """Correlative pairs (not only...but also, both...and) need matching forms."""
     one, two = rng.sample(_PAR_TRAITS, 2)
-    k = rng.choice([0, 1, 2] if difficulty == "easy" else [0, 1, 2, 3])
+    k = rng.choice([0, 0, 0, 1, 1, 2, 2, 2] + ([] if difficulty == "easy" else [3, 3, 3]))     # the adjective is the shortest option
     text = rng.choice(_PAR_TRAIT_FRAMES[k]).format(a=one[k], t=rng.choice(["play", "essay", "speech", "film"]))
     if difficulty == "hard":
         text = text + " " + rng.choice(["Few disagreed.", "Nobody was surprised."])
@@ -764,12 +764,12 @@ _PA_PLUR = ["The scientists", "The engineers", "The volunteers", "The students",
 
 
 # What each of them could do: "the city opened its doors an hour early" is not one of the things.
-_PA_TAILS = {"sing": [("released ___ annual report on time", ["company", "foundation", "agency", "hospital", "university"]),
-                      ("celebrated ___ fiftieth birthday in May", ["library", "school", "museum", "theater", "bakery", "clinic"]),
-                      ("updated ___ website", ["company", "library", "agency", "museum", "hospital", "city"]),
-                      ("defended ___ decision", ["city", "foundation", "agency", "school", "company", "university"]),
-                      ("expanded ___ summer program", ["library", "school", "museum", "university", "theater"]),
-                      ("opened ___ doors an hour early", ["library", "museum", "theater", "clinic", "bakery"])],
+_PA_TAILS = {"sing": [("released ___ annual report on time", ["company", "foundation", "agency", "hospital"]),
+                      ("celebrated ___ fiftieth birthday in May", ["school", "theater", "bakery", "clinic"]),
+                      ("updated ___ website", ["company", "library", "agency", "city"]),
+                      ("defended ___ decision", ["city", "foundation", "school", "university"]),
+                      ("expanded ___ summer program", ["library", "museum", "university", "theater"]),
+                      ("opened ___ doors an hour early", ["library", "museum", "theater", "clinic"])],
              "plur": [("celebrated ___ hard-won victory", ["volunteers", "students", "teachers", "farmers", "residents"]),
                       ("published ___ findings in May", ["scientists", "engineers", "historians", "divers"]),
                       ("defended ___ decision", ["engineers", "teachers", "designers", "residents", "farmers"]),
@@ -832,7 +832,7 @@ def _subj_opts(plural, noun, sing, plur, ing):
 @family(fill_in=True)
 def pa_possessive(rng, difficulty):
     """its / their / it's / they're, with an opposite-number noun between antecedent and pronoun."""
-    plural = rng.random() < 0.52
+    plural = rng.random() < 0.56
     own = rng.random() < 0.62
     ante, tail = _who_did(rng, plural, own)
     mid = ""
@@ -1656,7 +1656,7 @@ def pa_collective(rng, difficulty):
     # each of these keeps the group acting as ONE body (the old "whose members rarely agree"
     # invited a plural reading)
     one = rng.choice(["voting as a single body", "acting as one group", "speaking with one voice"])
-    if rng.random() < 0.5:
+    if rng.random() < (0.55 if plural else 0.4):          # "its" is the shortest option
         pred = rng.choice(own)
         right, ds, pool = _poss_opts(plural, noun)
         mid = rng.choice(["after a long debate", "to no one's surprise", "with one exception"]) if plural else one
@@ -1790,8 +1790,8 @@ _PA_DISTANT.extend([
     ("The beekeepers sell honey at the Saturday market.", "The square is crowded by nine.",
      "By noon ___ every jar", ("has sold", "have sold", "having sold"), True, "beekeepers",
      "The empty stall smells of wax."),
-    ("The town clock was repaired in June.", "Two clockmakers had given up on it.",
-     "Since then ___ hands have moved without a pause", "poss", False, "clock",
+    ("The two town clocks were repaired in June.", "The old clockmaker had given up on them.",
+     "Since then ___ hands have moved without a pause", "poss", True, "clocks",
      "The bell has a deeper sound now."),
     ("The rowing teams train on the upper lake.", "The boathouse was rebuilt after the fire.",
      "Every evening ___ boats are washed and dried", "poss", True, "teams",
