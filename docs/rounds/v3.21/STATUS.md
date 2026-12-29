@@ -90,7 +90,7 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/acteng` | ACT English and Reading | finished and merged; waits for a blind reader |
 | `v321/blind-eng` | blind reader: Language, PSAT pairs | finished and merged |
 | `v321/blind-lit` | blind reader: Literature | finished and merged, 630 of 630 |
-| `v321/blind-a` | blind reader: CSP, Government | working since 22:00 UTC |
+| `v321/blind-a` | blind reader: CSP, Government | finished and merged, 681 of 681 |
 | `v321/blind-b` | blind reader: Environmental Science, Biology | working since 22:00 UTC |
 | `v321/blind-c` | blind reader: Macro, Micro | working since 22:00 UTC |
 | `v321/blind-d` | blind reader: Psychology, Statistics | working since 22:00 UTC |
