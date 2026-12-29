@@ -286,7 +286,8 @@ def _(q, d):
     if d == "hard":
         return value(f(best))(q)
     slope = lambda x: der(f, x)
-    return where(lambda o: o.startswith(f"{best} rows") and f"R′({best}) = 0" in o)(q) if abs(slope(best)) < 1e-6 else []
+    bend = "negative" if slope(best + 1) < slope(best - 1) else "positive"
+    return where(lambda o: o.startswith(f"{best} rows") and f"R′({best}) = 0" in o and f"R″ is {bend}" in o)(q) if abs(slope(best)) < 1e-6 else []
 
 
 # ------------------------------------------------------------------- Unit 6
