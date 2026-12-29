@@ -224,6 +224,7 @@ def ne_expressions(rng, d):
                  (f"({poly([1, a + b])}) / ({den})", "Each fraction brings an x to the numerator, so there are two."),
                  (f"1 / ({poly([2, a + b])})", "The denominators cannot be added. Use a common denominator."),
                  one,
+                 (f"(2x² {sg(a + b)}) / ({den})", "Adding x and x gives 2x. Only multiplying them would give an x²."),
                  (f"({poly([2, a + b])}) / (2{den})", "The denominator is the same for both fractions, so it is not doubled.")]
         return text(rng, f"Which expression is equivalent to 1/{factor(a)} + 1/{factor(b)}?", right,
                     by_length(rng, right, [], wrong), sub=sub, tags=tags,
