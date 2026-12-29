@@ -109,8 +109,8 @@ _CONF = [
     ("The agreement ___ the two villages has lasted for a century.", "between",
      [("among", "'among' is for three or more; two villages take 'between'."),
       ("amid", "'amid' means 'surrounded by,' not a relationship of two parties."),
-      ("betwixt", "'betwixt' is archaic and not standard written English.")],
-     "'Between' is used for exactly two.", "easy"),
+      ("besides", "'besides' means 'in addition to', which makes no sense of an agreement.")],
+     "Two villages have made the agreement, so it stands between them.", "easy"),
     # lie / lay
     ("Exhausted, the hikers decided to ___ down beside the stream.", "lie",
      [("lay", "'lay' needs an object (you lay something down); the hikers themselves recline, so 'lie'."),

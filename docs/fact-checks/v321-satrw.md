@@ -77,6 +77,8 @@ The other sets are about invented towns, schools and projects.
 | Ensure, insure | [Merriam-Webster](https://www.merriam-webster.com/grammar/how-to-use-insure-vs-ensure-vs-assure): often interchangeable for making certain | "Insure" is not offered as an error |
 | Number, amount | [Chicago](https://www.chicagomanualofstyle.org/qanda/data/faq/topics/Usage/faq0304.html), Garner and others: number for what is counted | Asked; "quantity" is not offered |
 | Less, fewer | Fewer for plural countable nouns; exceptions for time, distance, money and "ten items or less" | Asked only with plain counted things |
+| Prepositions (comply with, consist of, insist on, differ from, consistent with, capable of) | On lists of writing centers and of a Macmillan handbook. Not found in the searches, and so from memory: adjacent to, superior to, independent of, identical to, apologize for, famous for, based on, preferable to | Asked; the wrong ones are never used by careful writers |
+| Affect, effect; lie, lay; principal, principle | Cambridge Dictionary's blog and writing centers give the rules used here; the other pairs are named on such lists without a rule in the summary | Asked |
 | "To protect the plants, the beds were covered" | A Canadian guide and Grammarbook call such phrases dangling; Grammarbook also accepts some that apply to the whole sentence | Not offered as an error |
 
 ## State of the work and what is left
