@@ -20,7 +20,7 @@ compared in `tools/tests/test_topics_apeuro.py`.
 | ferdinand-new-prince | Machiavelli, The Prince, ch. XXI; W. K. Marriott, 1908 | PG 1232 |
 | gama-calicut | Journal of the First Voyage of Vasco da Gama; E. G. Ravenstein, 1898 | PG 46440 |
 | grotius-seas | Grotius, The Freedom of the Seas, ch. I; R. V. D. Magoffin, 1916 | PG 75962 |
-| las-casas-islands | Las Casas, A Brief Account; anonymous English translation with an anti-Catholic title page ("Popery Truly Display'd"). The file does not print its year, so the credit says "of the 1600s" | PG 20321 |
+| las-casas-islands | Las Casas, A Brief Account; anonymous English translation with an anti-Catholic title page ("Popery Truly Display'd"), printed in London for R. Hewson in 1689 by its title page | PG 20321 |
 | orange-anabaptists | William of Orange, 16 July 1578, in van Braght, Martyrs Mirror; Joseph F. Sohm | PG 65855 |
 | smith-consumer | Smith, Wealth of Nations, IV.viii, 1776 | PG 3300 |
 | spectator-coffee | Addison, Spectator no. 10, 12 March 1711 | PG 9334 |
