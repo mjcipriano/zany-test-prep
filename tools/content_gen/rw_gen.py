@@ -3197,7 +3197,7 @@ def punct_title_name(rng, difficulty):
     name that is added to a full phrase ("A marine biologist from Maine, Lena Marsh, ...")."""
     title, phrase, rest = rng.choice(_TITLES)
     name = f"{rng.choice(NAMES)} {rng.choice(_LAST_NAMES)}"
-    kind = rng.choices(["phrase", "title", "opening"], weights=[34, 29, 37])[0]
+    kind = rng.choices(["phrase", "title", "opening"], weights=[31, 30, 39])[0]
     lead = phrase if kind == "phrase" else title
     if kind == "opening":           # the title and name end an opening phrase, and one comma closes that
         lead, rest = f"{rng.choice(['After a talk with', 'With help from', 'Thanks to'])} {low(title)}", rng.choice(_TITLE_AFTER)
