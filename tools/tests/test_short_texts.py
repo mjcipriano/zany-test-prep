@@ -38,7 +38,7 @@ def all_items():
         out.append(("poem", tier, S._poem(key)["text"], right, [w for w, _ in wrong], [n for _, n in wrong] + [why]))
     for tier, topic, notes, goals in texts("NOTES"):
         for goal, right, wrong in goals:
-            out.append(("notes", tier, None, right, list(wrong), [goal]))
+            out.append(("notes", tier, None, right, [w for w, _ in wrong], [n for _, n in wrong] + [goal]))
     for tier, title, one, two, ask, right, wrong, why in T.PAIRS:
         out.append(("pair", tier, one + " " + two, right, [w for w, _ in wrong], [n for _, n in wrong] + [why]))
     return out
@@ -144,7 +144,7 @@ class WrongAnswerTests(unittest.TestCase):
         for tier, topic, notes, goals in texts("NOTES"):
             source = topic + " " + " ".join(notes)
             for goal, right, wrong in goals:
-                for option in [right] + list(wrong):
+                for option in [right] + [w for w, _ in wrong]:
                     for number in re.findall(r"\d[\d,.]*\d|\d", option):
                         self.assertIn(number, source, (option, number))
                     for name in re.findall(r"(?<!^)(?<![.!?] )\b[A-Z][a-z]+", option):

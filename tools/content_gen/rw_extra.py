@@ -1612,70 +1612,44 @@ _PA_INDEF_PLURAL = [("Both of the companies", "released ___ annual reports"),
                     ("A few of the clinics", "posted ___ addresses at the gate"),
                     ("Both of the bridges", "have had ___ decks replaced"),
                     ("Several of the orchards", "sell ___ harvests at the market"),
-                    ("Many of the museums", "reopened ___ east wings"), ("Both of the choirs", "have chosen ___ programs")]
+                    ("Many of the museums", "reopened ___ east wings"), ("Both of the choirs", "have chosen ___ programs"),
+                    ("A few of the bakeries", "doubled ___ staffs"), ("Several of the lighthouses", "still have ___ original lenses")]
 
-
-# the same antecedents where a contraction is right: {plural?: [(antecedent, rest)]}
-_PA_INDEF_BE = {
-    False: [("One of the ferries", "stays in port because ___ low on fuel"), ("Each of the rooms", "is locked when ___ empty"),
-            ("Only one of the bridges", "is closed, since ___ being repainted"), ("Every one of the ovens", "is cleaned when ___ cool"),
-            ("One of the bakeries", "has moved because ___ too large for the old shop"), ("Each of the paintings", "is insured while ___ on loan")],
-    True: [("Both of the bridges", "are closed because ___ being repainted"), ("Several of the rooms", "are locked when ___ empty"),
-           ("Many of the ferries", "stay in port because ___ low on fuel"), ("A few of the lamps", "flicker when ___ cold"),
-           ("Both of the bakeries", "have moved because ___ too large for their old shops"), ("Several of the paintings", "are insured while ___ on loan")]}
+# the same antecedents where a contraction is right
+_PA_INDEF_BE = [("One of the ferries", "stays in port because ___ low on fuel"), ("Each of the rooms", "is locked when ___ empty"),
+                ("Only one of the bridges", "is closed, since ___ being repainted"), ("Every one of the ovens", "is cleaned when ___ cool"),
+                ("One of the bakeries", "has moved because ___ too large for the old shop"), ("Each of the paintings", "is insured while ___ on loan"),
+                ("Just one of the wells", "is covered, because ___ too deep to fill"), ("Every one of the lifeboats", "is tested before ___ used")]
+_PA_INDEF_BE_PLURAL = [("Both of the bridges", "are closed because ___ being repainted"), ("Several of the rooms", "are locked when ___ empty"),
+                       ("Many of the ferries", "stay in port because ___ low on fuel"), ("A few of the lamps", "flicker when ___ cold"),
+                       ("Both of the bakeries", "have moved because ___ too large for the old shops"),
+                       ("Several of the paintings", "are insured while ___ on loan"), ("Many of the wells", "are covered because ___ too deep to fill"),
+                       ("Both of the lifeboats", "are tested before ___ used")]
 
 
 @family(fill_in=True)
 def pa_indefinite(rng, difficulty):
-    """Indefinite pronouns (each, one of, every one of) are singular antecedents."""
-    leads = ["According to the newsletter, ", "As of this month, ", "To the surprise of many, "]
-    if rng.random() < 0.3:              # the clause needs a subject and a verb, so a contraction is right
-        plural = rng.random() < 0.5
-        ante, frame = rng.choice(_PA_INDEF_BE[plural])
-        head = "A few" if ante.startswith("A few") else ante.split(" of ")[0]
-        text = f"{ante} {frame}."
-        if difficulty != "easy":
-            text = rng.choice(leads) + low(text)
-        if difficulty == "hard":
-            text += " " + rng.choice(["The decision drew little notice.", "Nobody noticed at first.", "The sign on the door says so."])
-        right, ds, pool = _poss_opts(plural, head, False)
-        num = "plural" if plural else "singular"
-        return build(rng, fill(text, conv_stem(rng)),
-                     (right, f"Correct. '{head}' is {num}, and the clause needs a subject and a verb: '{right}'."), ds, pool=pool,
-                     subskill="pronoun_antecedent",
-                     explanation=(f"'{head}' is {num}, whatever noun follows 'of'. Read the clause with '{'they are' if plural else 'it is'}' in "
-                                  f"the blank: it works, so '{right}' is right."),
-                     tags=["conventions", "pronoun-antecedent", "indefinite"])
-    if rng.random() < 0.52:
-        # the contrast case, so that "its" is not right every time: both, several, many, a few are plural
-        ante, pred = rng.choice(_PA_INDEF_PLURAL)
-        head = "A few" if ante.startswith("A few") else ante.split()[0]
-        text = f"{ante} {pred}."
-        if difficulty != "easy":
-            text = rng.choice(leads) + low(text)
-        right, ds, pool = _poss_opts(True, head)
-        return build(rng, fill(text, conv_stem(rng)),
-                     (right, f"Correct. '{head}' is plural, so the pronoun is 'their'."), ds, pool=pool,
-                     subskill="pronoun_antecedent",
-                     explanation=("'Each', 'one' and 'every one' are singular; 'both', 'several', 'many' and 'a few' "
-                                  "are plural, whatever noun follows 'of'."),
-                     tags=["conventions", "pronoun-antecedent", "indefinite"])
-    ante, pred = rng.choice(_PA_INDEF)
-    head = ante.split(" of ")[0]
-    plural_noun = ante.split()[-1]
-    pred = pred + (rng.choice(["", ", as the newsletter reports", ", to nobody's surprise"]) if difficulty != "hard" else "")
-    right, ds, pool = _poss_opts(False, head)
-    correct = (right, f"Correct. '{head}' is singular, so the pronoun is 'its'; the plural '{plural_noun}' "
-                      "is the object of 'of', not the antecedent.")
-    ds = [("their", f"'their' agrees with '{plural_noun}', but the antecedent is the singular '{head}'.")] + ds[1:]
-    text = f"{ante} {pred}."
-    if difficulty == "medium":
-        text = rng.choice(leads) + low(text)
-    elif difficulty == "hard":
+    """Each, one of and every one of are singular; both, several, many and a few are plural.
+    A pronoun that owns something and one that needs a verb are asked with the same four forms."""
+    plural, own = rng.random() < 0.52, rng.random() < 0.58
+    ante, pred = rng.choice((_PA_INDEF_PLURAL if plural else _PA_INDEF) if own else (_PA_INDEF_BE_PLURAL if plural else _PA_INDEF_BE))
+    head, noun = ante.split(" of ")[0], ante.split()[-1]
+    if difficulty == "easy":
+        text = f"{ante} {pred}{rng.choice(['', ', as the newsletter reports', ', to nobody\'s surprise'])}."
+    elif difficulty == "medium":
+        text = rng.choice(["According to the newsletter, ", "As of this month, ", "To the surprise of many, "]) + low(f"{ante} {pred}.")
+    else:
         text = f"{ante}, {rng.choice(['as the newsletter reports', 'to nobody\'s surprise', 'at least for now'])}, {pred}. " + \
             rng.choice(["The decision drew little notice.", "Nobody noticed at first.", "The change was overdue."])
-    return build(rng, fill(text, conv_stem(rng)), correct, ds, pool=pool, subskill="pronoun_antecedent",
-                 explanation=f"'{head}' is singular, whatever plural noun follows 'of'.",
+    right, ds, pool = _poss_opts(plural, head, own)
+    num = "plural" if plural else "singular"
+    if own and not plural:
+        ds = [(w, f"'their' agrees with '{noun}', but the antecedent is the singular '{head}'." if w == "their" else why) for w, why in ds]
+    why = (f"'{head}' is {num}, " + (f"and what follows belongs to {'them' if plural else 'it'}: '{right}'." if own else
+                                     f"and the clause needs a subject and a verb: '{right}'."))
+    return build(rng, fill(text, conv_stem(rng)), (right, f"Correct. {why}"), ds, pool=pool, subskill="pronoun_antecedent",
+                 explanation=(f"'Each', 'one' and 'every one' are singular; 'both', 'several', 'many' and 'a few' are plural, whatever noun follows "
+                              f"'of'. Here {why[0].lower() + why[1:]}"),
                  tags=["conventions", "pronoun-antecedent", "indefinite"])
 
 
