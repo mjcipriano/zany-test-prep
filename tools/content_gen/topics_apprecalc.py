@@ -285,7 +285,7 @@ def mo_piecewise(rng, d):
             why = f"The first {lim} gigabytes cost ${base}. The rest, x − {lim} gigabytes, cost ${over} each."
         elif kind == "park":
             r1, lim, r2 = rng.choice([4, 5, 6]), rng.choice([2, 3, 4]), rng.choice([2, 3])
-            need(r1 > r2)
+            need(r1 > r2, r1 != r2 * lim)
             stem = f"A garage charges ${r1} an hour for the first {lim} hours and ${r2} for each hour after that. Which rule gives the cost C(t), in dollars, of t hours when t > {lim}?"
             right, wrong = f"C(t) = {r1 * lim} + {r2}(t − {lim})", [(f"C(t) = {r1 * lim} + {r2}t", f"The first {lim} hours are paid for already. Only t − {lim} hours cost ${r2}."), (f"C(t) = {r1}t + {r2}(t − {lim})", f"That charges ${r1} for all t hours and then more."), (f"C(t) = {r2}t", f"The first {lim} hours cost ${r1} each, not ${r2}."), (f"C(t) = {r1} + {r2}(t − {lim})", f"The ${r1} are for each of the first {lim} hours: {r1}·{lim} = {r1 * lim}.")]
             why = f"The first {lim} hours cost {r1}·{lim} = {r1 * lim} dollars, and the other t − {lim} hours cost ${r2} each."
@@ -449,7 +449,7 @@ def cx_regression(rng, d):
                       [(-res, "A residual is the actual value minus the predicted value, in that order."), (model(xs[i]), "That is the value the model predicts. Subtract it from the actual value."), (ys[i] - other(xs[i]), f"That is the residual of a linear regression, not of a {name} one."), (ys[i] - square(xs[i]) if n == 3 else ys[i] - model(xs[i] + 0.5), "That is the residual of a quadratic regression, not of a cubic one." if n == 3 else "Use the model at the x of the data point."), (ys[i + 1] - model(xs[i + 1]), f"That is the residual at x = {xs[i + 1]}."), (ys[i - 1] - model(xs[i - 1]), f"That is the residual at x = {xs[i - 1]}.")],
                       f"The regression gives y ≈ {eq}. At x = {xs[i]} it predicts {d3(model(xs[i]))}, and the actual value is {ys[i]}: {ys[i]} − {d3(model(xs[i]))} = {d3(res)}.", sub="regression", tags=[CALC, "models", "regression"], est=140, fmt=d3, stim=st)
     return number(rng, f"{LEAD}{ctx} A {name} regression y = f(x) is used to model the data, {inp}. What {out} does the model predict for x = {dec(x1)}?", pred,
-                  [(other(x1), "That is what a linear regression predicts, not a quadratic one.") if n > 1 else (ys[-1] + (ys[-1] - ys[-2]) * (x1 - xs[-1]), "That goes on from the last two points only. A regression uses all the points."), (between, "That is on the line between the two neighboring points. The regression uses all the points.") if n > 1 else (ys[0] + (ys[-1] - ys[0]) / (xs[-1] - xs[0]) * (x1 - xs[0]), "That uses the line through the first and the last point only."), (float(ys[j]), f"That is the value in the table for x = {xs[j]}."), (model(xs[j]) if n > 1 else model(x1 + 1), f"That is the model's value at x = {xs[j] if n > 1 else x1 + 1}."), (model(x1 - 1), f"That is the model's value at x = {dec(x1 - 1)}."), (sum(ys) / len(ys), "That is the mean of the values in the table.")],
+                  [(other(x1), "That is what a linear regression predicts, not a quadratic one.") if n > 1 else (ys[-1] + (ys[-1] - ys[-2]) * (x1 - xs[-1]), "That goes on from the last two points only. A regression uses all the points."), (between, "That is on the line between the two neighboring points. The regression uses all the points.") if n > 1 else (ys[0] + (ys[-1] - ys[0]) / (xs[-1] - xs[0]) * (x1 - xs[0]), "That uses the line through the first and the last point only."), (float(ys[j]), f"That is the value in the table for x = {xs[j]}."), (model(xs[j]) if n > 1 else model(x1 + 1), f"That is the model's value at x = {xs[j] if n > 1 else x1 + 1}."), (model(x1 - 1), f"That is the model's value at x = {dec(x1 - 1)}."), (model(x1 + 1), f"That is the model's value at x = {dec(x1 + 1)}."), (float(max(ys)), "That is the greatest value in the table."), (sum(ys) / len(ys), "That is the mean of the values in the table.")],
                   f"The regression gives y ≈ {eq}. With the unrounded equation, x = {dec(x1)} gives {d3(pred)}.", sub="regression", tags=[CALC, "models", "regression"], est=120, fmt=d3, stim=st)
 
 
@@ -878,7 +878,7 @@ def sf_frequency(rng, d):
     mid = lo + amp
     g = lambda a, b_, c: f"f(t) = {a} cos({b_}πt) + {c}"
     return ask(rng, f"{thing}, in {u}, varies sinusoidally between {lo} and {hi} with a frequency of {f} cycles per second. It is at its maximum at t = 0 seconds. Which function models it?", g(amp, 2 * f, mid),
-               [(g(amp, f, mid), f"This has the frequency {F(f, 2)}: divide the coefficient of t by 2π."), (g(amp, f"(2/{f})" if f > 2 else "", mid) if f != 2 else g(amp, 8, mid), f"{f} is the frequency. This function has the period {f}." if f != 2 else "This has the frequency 4: divide the coefficient of t by 2π."), (g(2 * amp, 2 * f, mid), "The amplitude is half the distance between the least and the greatest value."), (g(mid, 2 * f, amp), "The amplitude and the midline are exchanged."), (g(hi, 2 * f, lo), "The amplitude is half the distance between the extremes, and the midline is halfway between them.")],
+               [(g(amp, f, mid), f"This has the frequency {F(f, 2)}: divide the coefficient of t by 2π."), (g(amp, f"({F(2, f)})" if f > 2 else "", mid) if f != 2 else g(amp, 8, mid), f"{f} is the frequency. This function has the period {f}." if f != 2 else "This has the frequency 4: divide the coefficient of t by 2π."), (g(2 * amp, 2 * f, mid), "The amplitude is half the distance between the least and the greatest value."), (g(mid, 2 * f, amp), "The amplitude and the midline are exchanged."), (g(hi, 2 * f, lo), "The amplitude is half the distance between the extremes, and the midline is halfway between them.")],
                f"The coefficient of t is 2π times the frequency: {2 * f}π. The amplitude is ({hi} − {lo})/2 = {amp} and the midline ({hi} + {lo})/2 = {mid}.", sub="frequency", first=2, tags=["trig", "frequency", "models"], est=110)
 
 
@@ -893,7 +893,7 @@ def ss_shift(rng, d):
         if rng.random() < 0.35:
             up = nz(rng, -6, 6)
             return ask(rng, f"The graph of g(θ) = {fn}(θ {'+' if s > 0 else '−'} {pi(q)}) {sg(up)} is a translation of the graph of f(θ) = {fn} θ. Which translation?", f"{pi(q)} units to the {side(s)} and {abs(up)} up".replace(" up", " up" if up > 0 else " down"),
-                       [(f"{pi(q)} units to the {side(-s)} and {abs(up)} {'up' if up > 0 else 'down'}", f"g is 0 inside at θ = {'−' if s > 0 else ''}{pi(q)}, so the graph has moved to the {side(s)}."), (f"{pi(q)} units to the {side(s)} and {abs(up)} {'down' if up > 0 else 'up'}", f"{sg(up)} is added to the output."), (f"{pi(q)} units {'up' if s > 0 else 'down'} and {abs(up)} to the {side(-up)}", "The number inside moves the graph sideways, and the one outside moves it up or down."), (f"{pi(q)} units to the {side(-s)} and {abs(up)} {'down' if up > 0 else 'up'}", "Both directions are the wrong way around.")],
+                       [(f"{pi(q)} units to the {side(-s)} and {abs(up)} {'up' if up > 0 else 'down'}", f"g is 0 inside at θ = {'−' if s > 0 else ''}{pi(q)}, so the graph has moved to the {side(s)}."), (f"{pi(q)} units to the {side(s)} and {abs(up)} {'down' if up > 0 else 'up'}", f"{m(up)} is added to the output."), (f"{pi(q)} units {'up' if s > 0 else 'down'} and {abs(up)} to the {side(-up)}", "The number inside moves the graph sideways, and the one outside moves it up or down."), (f"{pi(q)} units to the {side(-s)} and {abs(up)} {'down' if up > 0 else 'up'}", "Both directions are the wrong way around.")],
                        f"θ is replaced by θ {'+' if s > 0 else '−'} {pi(q)}, which moves the graph {pi(q)} to the {side(s)}, and {m(up)} is added, which moves it {'up' if up > 0 else 'down'}.", sub="phase_shift", tags=["trig", "sinusoid", "phase-shift"], est=60)
         return ask(rng, f"The graph of g is the graph of f(θ) = {fn} θ translated {pi(q)} units to the {side(s)}. Which is an equation for g?", f"g(θ) = {fn}(θ {'+' if s > 0 else '−'} {pi(q)})",
                    [(f"g(θ) = {fn}(θ {'−' if s > 0 else '+'} {pi(q)})", f"That moves the graph to the {side(-s)}: the inside is 0 at θ = {'' if s > 0 else '−'}{pi(q)}."), (f"g(θ) = {fn} θ {'+' if s > 0 else '−'} {pi(q)}", "That moves the graph up or down, because the number is added to the output."), (f"g(θ) = ({pi(q)}) {fn} θ", "That changes the amplitude."), (f"g(θ) = {fn}(({pi(q)})θ)", "That changes the period.")],
@@ -905,12 +905,13 @@ def ss_shift(rng, d):
     if d == "medium":
         neg = rng.random() < 0.4
         amp = f"{'−' if neg else ''}{A}"
+        need((q * b).denominator > 1)                             # else the shift to the other side gives the same graph
         f = f"f(θ) = {amp} {fn}({B}(θ {'+' if s > 0 else '−'} {sh})) {sg(D)}"
         opt = lambda a, p, c, w: f"Amplitude {a}, period {p}, phase shift {c}, midline y = {m(w)}"
         P = pi(per)
         c, cw = ("−" + sh, sh) if s > 0 else (sh, "−" + sh)
         return ask(rng, f"What are the features of {f}?", opt(A, P, c, D),
-                   [(opt(A, P, cw, D), f"The inside is 0 at θ = {c}, so the graph is shifted to the {side(s)}."), (opt(A, pi(2 * F(b)), c, D), f"The period is 2π divided by {B.strip('()')}, not multiplied by it."), (opt(m(-A), P, c, D), "The amplitude is a distance, so it is positive. The minus sign reflects the graph.") if neg else (opt(abs(D) if abs(D) != A else 2 * A, P, c, D), f"The amplitude is the factor in front, {A}."), (opt(A, B.strip("()"), c, D), f"{B.strip('()')} is the coefficient of θ. The period is 2π divided by it."), (opt(A, P, c, -D), f"{sg(D)} moves the midline to y = {m(D)}.")],
+                   [(opt(A, P, cw, D), f"The inside is 0 at θ = {c}, so the graph is shifted to the {side(s)}."), (opt(A, pi(2 * F(b)), c, D), f"The period is 2π divided by {B.strip('()')}, not multiplied by it."), (opt(m(-A), P, c, D), "The amplitude is a distance, so it is positive. The minus sign reflects the graph.") if neg else (opt(abs(D) if abs(D) != A else 2 * A, P, c, D), f"The amplitude is the factor in front, {A}."), (opt(A, B.strip("()"), c, D), f"{B.strip('()')} is the coefficient of θ. The period is 2π divided by it."), (opt(A, P, c, -D), f"{m(D)} is added to the output, so the midline is y = {m(D)}.")],
                    f"The amplitude is |{m(-A if neg else A)}| = {A}, the period 2π ÷ {B.strip('()')} = {P}, and the midline y = {m(D)}. The inside, θ {'+' if s > 0 else '−'} {sh}, is 0 at θ = {c}: a phase shift of {c}.", sub="phase_shift", first=2, tags=["trig", "sinusoid", "phase-shift"], est=100)
     if rng.random() < 0.7:
         b = rng.choice([2, 3, 4])
@@ -919,8 +920,11 @@ def ss_shift(rng, d):
         need(t != c)
         C = f"{'+' if s > 0 else '−'} {pi(c)}"
         sgn = lambda v, w: ("−" if v > 0 else "") + pi(w)
+        # a shift that differs by whole periods gives the same graph, so it is no wrong answer
+        wrong = [(1, c, f"Take the {b} out first: {b}θ {C} = {b}(θ {'+' if s > 0 else '−'} {pi(t)})."), (-1, t, f"The inside is 0 at θ = {sgn(s, t)}. The sign of the shift is the opposite of the one in the formula."), (1, c * b, f"Divide by {b}. Do not multiply."),
+                 (-1, c, f"Take the {b} out first, and look for the θ that makes the inside 0."), (1, F(2, b), "That has the size of the period, not of the shift.")]
         return ask(rng, f"What is the phase shift of f(θ) = {A} {fn}({b}θ {C}) {sg(D)}, compared with g(θ) = {A} {fn}({b}θ) {sg(D)}?", sgn(s, t),
-                   [(sgn(s, c), f"Take the {b} out first: {b}θ {C} = {b}(θ {'+' if s > 0 else '−'} {pi(t)})."), (sgn(-s, t), f"The inside is 0 at θ = {sgn(s, t)}. The sign of the shift is the opposite of the one in the formula."), (sgn(s, c * b), f"Divide by {b}. Do not multiply."), (sgn(-s, c), f"Take the {b} out first, and look for the θ that makes the inside 0."), (sgn(s, F(2, b)), "That has the size of the period, not of the shift.")],
+                   [(sgn(s * k, w), n) for k, w, n in wrong if ((k * w - t) * b / 2).denominator > 1],
                    f"{b}θ {C} = {b}(θ {'+' if s > 0 else '−'} {pi(t)}). The inside is 0 at θ = {sgn(s, t)}, so that is the phase shift.", sub="phase_shift", first=2, tags=["trig", "sinusoid", "phase-shift"], est=110)
     # sine and cosine are shifts of each other
     q = rng.choice([F(1, 6), F(1, 3), F(1, 4)])
@@ -960,7 +964,7 @@ def rc_reciprocal(rng, d):
             val = _COT[ref] if s.startswith("−") == c.startswith("−") else neg(_COT[ref])
             tan = {"√3": "√3/3", "1": "1", "√3/3": "√3"}.get(_COT[ref])
             tan = None if tan is None else tan if val == _COT[ref] else neg(tan)
-            wrong = [(tan if tan != val else s, "That is the tangent. The cotangent is cos θ divided by sin θ." if tan != val else "That is the sine of the angle."), (neg(val) if val != "0" else "1", f"The sine is {s} and the cosine is {c}. Check the sign of the quotient."), (c, "That is the cosine. Divide it by the sine."), (_flip(s), "That is 1 divided by the sine, the cosecant."), ("−√3", f"cos θ/sin θ = ({c})/({s})."), ("√3/3", f"cos θ/sin θ = ({c})/({s}).")]
+            wrong = [(tan if tan != val else s, "That is the tangent. The cotangent is cos θ divided by sin θ." if tan != val else "That is the sine of the angle."), (neg(val) if val != "0" else "1", f"The sine is {s} and the cosine is {c}. " + ("Check the sign of the quotient." if val != "0" else "Divide the cosine by the sine.")), (c, "That is the cosine. Divide it by the sine."), (_flip(s), "That is 1 divided by the sine, the cosecant."), ("−√3", f"cos θ/sin θ = ({c})/({s})."), ("√3/3", f"cos θ/sin θ = ({c})/({s}).")]
             why = f"cot θ = cos θ/sin θ = ({c})/({s}) = {val}." if val != "0" else f"cot θ = cos θ/sin θ, and the cosine of {pi(th)} is 0."
         else:
             base, other, name, on = (c, s, "cosine", "sine") if fn == "sec" else (s, c, "sine", "cosine")
@@ -1072,8 +1076,9 @@ def iv_trig(rng, d):
     ans = val[out]
     where = {"sin": "between −π/2 and π/2, where the cosine is not negative", "cos": "from 0 to π, where the sine is not negative", "tan": "between −π/2 and π/2, where the cosine is positive"}[inn]
     third = ({"sin", "cos", "tan"} - {inn, out}).pop()
+    names = {"sin": "sine", "cos": "cosine", "tan": "tangent"}
     return number(rng, f"What is the exact value of {out}(arc{inn}({m(val[inn])}))?", ans,
-                  [(-ans, f"The angle lies {where}."), (val[third], f"That is the {third} of the angle."), (1 / ans, f"That is the reciprocal of the {out}."), (val[inn], f"That is the {inn} of the angle, which is given."), (1 - abs(val[inn]) if out != "tan" and inn != "tan" else abs(val[inn]) + 1, "sin²α + cos²α = 1, not sin α + cos α = 1." if out != "tan" and inn != "tan" else "Use a right triangle with these sides."), (abs(1 / val[inn]), f"That is the reciprocal of the given number.")],
+                  [(-ans, f"The angle lies {where}."), (val[third], f"That is the {names[third]} of the angle."), (1 / ans, f"That is the reciprocal of the {names[out]}."), (val[inn], f"That is the {names[inn]} of the angle, which is given."), (1 - abs(val[inn]) if out != "tan" and inn != "tan" else abs(val[inn]) + 1, "sin²α + cos²α = 1, not sin α + cos α = 1." if out != "tan" and inn != "tan" else "Use a right triangle with these sides."), (abs(1 / val[inn]), f"That is the reciprocal of the given number.")],
                   f"Let α = arc{inn}({m(val[inn])}). A right triangle with the sides {p}, {q} and {h} gives the size of the answer, and α lies {where}. So " + (f"sin α = {m(S)}, cos α = {m(C)} and tan α = {m(ans)}." if out == "tan" else f"{out} α = {m(ans)}."), sub="inverse_trig", tags=["trig", "inverse", "identities"], est=120, fmt=m)
 
 
@@ -1153,7 +1158,7 @@ def ti_inequality(rng, d):
     quarter = [(q, q + 90) for q in (0, 90, 180, 270) if hold(q + 45, False, True) and (q, q + 90) != both[0]]
     wrong += [(J([q]), f"{f1} x {r1} {v1} does not hold on all of this interval.") for q in quarter]
     return ask(rng, f"For which values of x with 0 ≤ x < 2π are {f1} x {r1} {v1} and {f2} x {r2} 0 both true?", J(both), wrong,
-               f"{f1} x {r1} {v1} holds for {J(only1)}" + (", 0 included" if hold(0.0, True, False) else "") + f". {f2} x is {'positive' if r2 == '>' else 'negative'} for {J(only2)}" + (", 0 included" if hold(0.0, False, True) else "") + f". Both are true for {J(both)}.", sub="trig_inequalities", first=2, tags=["trig", "inequalities"], est=130)
+               f"{f1} x {r1} {v1} holds for {J(only1)}" + (", 0 included" if hold(0.0, True, False) else "") + f". {f2} x is {'positive' if r2 == '>' else 'negative'} for {J(only2)}" + (", 0 included" if (f2, r2) == ("cos", ">") else "") + f". Both are true for {J(both)}.", sub="trig_inequalities", first=2, tags=["trig", "inequalities"], est=130)
 
 
 @labeled("general_solutions")
@@ -1356,7 +1361,7 @@ def cx_sinusoid(rng, d):
     above = rng.random() < 0.6
     dur = 2 * alpha if above else P - 2 * alpha
     return number(rng, f"{stem}During one period, for how many {unit} is the value of the model {'greater' if above else 'less'} than {level:g}?", dur, [(P - dur, f"That is how long the value is {'less' if above else 'greater'} than {level:g}."), (dur / 2, "That is only half of the time, on one side of the " + ("maximum." if above else "minimum.")), (P / 2, f"That is how long the value is {'above' if above else 'below'} the midline, {D:g}."), (float(P), "That is the whole period."), ((c + alpha) % P, "That is one of the two times at which the model gives this value."), ((c - alpha) % P, "That is one of the two times at which the model gives this value."), (P * abs(level - D) / A / 2, "The model does not change at a constant rate.")],
-                  f"The graph meets the line y = {level:g} at t ≈ {d3((c - alpha) % P)} and t ≈ {d3((c + alpha) % P)} in one period. Around each maximum the value is greater than {level:g} for {d3(2 * alpha)} {unit}" + ("." if above else f", so it is less for {P:g} − {d3(2 * alpha)} = {d3(dur)}."), sub="sinusoidal_models", tags=[CALC, "trig", "sinusoid", "models", "inequalities"], est=150, fmt=d3)
+                  f"The graph meets the line y = {level:g} at t ≈ {' and t ≈ '.join(map(d3, sorted(((c - alpha) % P, (c + alpha) % P))))} in one period. Around each maximum the value is greater than {level:g} for {d3(2 * alpha)} {unit}" + ("." if above else f", so it is less for {P:g} − {d3(2 * alpha)} = {d3(dur)}."), sub="sinusoidal_models", tags=[CALC, "trig", "sinusoid", "models", "inequalities"], est=150, fmt=d3)
 
 
 @labeled("numerical_solutions")
@@ -1370,10 +1375,11 @@ def cx_trig(rng, d):
         T, inv = (math.sin, math.asin) if fn == "sin" else (math.cos, math.acos)
         r1 = inv(v)
         rs = sorted({round(x % (2 * math.pi), 12) for x in ([r1, math.pi - r1] if fn == "sin" else [r1, -r1])})
+        outside = r1 < 0                                              # the inverse sine of a negative number
         want = rng.choice([0, 1])
         x = rs[want]
         return number(rng, f"{LEAD}What is the {'smaller' if want == 0 else 'greater'} of the two solutions of {a} {fn} x = {dec(c)} in the interval 0 ≤ x ≤ 2π?", x,
-                      [(rs[1 - want], f"That is the {'greater' if want == 0 else 'smaller'} solution."), (math.degrees(x), "That is in degrees. Set the calculator to radians."), (r1 if abs(r1 - x) > 1e-6 and r1 not in rs else (r1 + math.pi) % (2 * math.pi), "That is what the inverse function gives, and it is not in the interval." if r1 not in rs else f"Half a turn from a solution the {fn} has the opposite sign."), (math.pi - x if fn == "cos" else 2 * math.pi - x, f"There {fn} x has the opposite sign."), (float(v), f"That is {fn} x, not x."), (inv(-v) % (2 * math.pi), f"There {fn} x has the opposite sign.")],
+                      [(rs[1 - want], f"That is the {'greater' if want == 0 else 'smaller'} solution."), (math.degrees(x), "That is in degrees. Set the calculator to radians."), (r1 if outside else (r1 + math.pi) % (2 * math.pi), "That is what the inverse function gives, and it is not in the interval." if outside else f"Half a turn from a solution the {fn} has the opposite sign."), (math.pi - x if fn == "cos" else 2 * math.pi - x, f"There {fn} x has the opposite sign."), (float(v), f"That is {fn} x, not x."), (inv(-v) % (2 * math.pi), f"There {fn} x has the opposite sign.")],
                       f"{fn} x = {dec(round(v, 4))}. In one turn this holds at x ≈ {d3(rs[0])} and x ≈ {d3(rs[1])}.", sub="numerical_solutions", tags=[CALC, "trig", "equations"], est=90, fmt=d3)
     if d == "medium":
         b, a, c = rng.choice([2, 3]), rng.randint(2, 6), rng.randint(1, 5)
@@ -1398,7 +1404,7 @@ def cx_trig(rng, d):
     need(min(q - p for p, q in zip(rs, rs[1:])) > 0.3, all(abs(r) > 0.05 for r in rs))
     x = rs[-1]
     return number(rng, f"{LEAD}What is the greatest solution of {a} {fn} x = {line}?", x, [(r, "The graphs meet again farther to the right.") for r in rs[:-1]][::-1] + [((a - c) / s, f"That is where the line reaches {a}, the greatest value of {a} {fn} x."), (s * x + c, "That is the y-coordinate of the point of intersection."), (x + 2 * math.pi, "The line keeps rising, so the solutions do not repeat after 2π."), (math.degrees(x) if math.degrees(x) < 500 else None, "That is in degrees. Set the calculator to radians.")],
-                  f"The graphs of y = {a} {fn} x and y = {line} meet at x ≈ {', '.join(d3(r) for r in rs)}. For greater x the line is above {a}, which {a} {fn} x never exceeds.", sub="numerical_solutions", tags=[CALC, "trig", "equations", "intersection"], est=130, fmt=d3)
+                  f"The graphs of y = {a} {fn} x and y = {line} meet at x ≈ {', '.join(d3(r) for r in rs)}. Farther to the right the line stays above the curve, and from x ≈ {d3((a - c) / s)} on it is above {a}, which {a} {fn} x never exceeds.", sub="numerical_solutions", tags=[CALC, "trig", "equations", "intersection"], est=130, fmt=d3)
 
 
 # ------------------------------------------------------------------ polar coordinates
@@ -1430,7 +1436,8 @@ def pz_complex(rng, d):
 
     def num_(x, y):
         y0 = y.lstrip("−")
-        return f"{x} {'−' if y.startswith('−') else '+'} {'' if y0 == '1' else y0}i"
+        k, root, q = y0.partition("√")                             # 2i√3: in 2√3i the i seems to stand under the root
+        return f"{x} {'−' if y.startswith('−') else '+'} {'' if y0 == '1' else k}i{root}{q}"
     flip = lambda t: t[1:] if t.startswith("−") else "−" + t
     x, y = times(c), times(s)
     if d == "medium":
@@ -1468,7 +1475,7 @@ def pr_rate(rng, d):
             return float(q) / math.pi, f"{m(q.numerator)}/{'π' if q.denominator == 1 else f'({q.denominator}π)'}"
         return number(rng, f"The table gives values of the polar function r = f(θ). What is the average rate of change of r with respect to θ from θ = {pi(ths[i])} to θ = {pi(ths[j])}?", over(ch / w),
                       [(ch, f"That is the change in r. Divide it by the change in θ, {pi(w)}."), (over(-ch / w), "Subtract the earlier value of r from the later one."), ((float(ch * w) * math.pi, pi(ch * w)), "Divide by the change in θ. Do not multiply."), (over(F(rs[j] + rs[i]) / w) if rs[i] + rs[j] else None, "The two values of r are subtracted, not added."), (over(F(rs[j]) / ths[j]) if rs[j] and F(rs[j]) / ths[j] != ch / w else None, "Use the changes in r and in θ, not the last values."), (over(2 * ch / w), f"The change in θ is {pi(w)}."), (over(ch / w / 2), f"The change in θ is {pi(w)}.")],
-                      f"r changes by {m(rs[j])} − {bracket(rs[i])} = {m(ch)} while θ changes by {pi(w)}. The rate is {m(ch)}/({pi(w)}) = {over(ch / w)[1]} per radian.", sub="polar_rates", tags=["polar", "rates", "table"], est=80, stim=st(rs))
+                      f"r changes by {m(rs[j])} − {bracket(rs[i])} = {m(ch)} while θ changes by {pi(w)}. The rate is {m(ch) + '/(' + pi(w) + ') = ' if pi(w) != 'π' else ''}{over(ch / w)[1]} per radian.", sub="polar_rates", tags=["polar", "rates", "table"], est=80, stim=st(rs))
     if d == "medium":
         neg = rng.random() < 0.6
         down = rng.random() < 0.5

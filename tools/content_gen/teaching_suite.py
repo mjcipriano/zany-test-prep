@@ -40,9 +40,9 @@ CARDS = {
           "A repair costs C = 35 + 12h dollars for h hours of work.\n12: each hour costs 12 dollars.\n35: the fee before any work is done.\n"
           "C = 71 means 35 + 12h = 71, so h = 3 hours."),
         S("Lines in the form Ax + By = C",
-          "An equation such as 3x + 4y = 24 often says that two things together use up a total. To find where the line meets the axes, "
-          "put y = 0 and then x = 0. For the slope, solve for y.",
-          ["x-intercept: put y = 0. y-intercept: put x = 0.", "Parallel lines have the same slope.",
+          "An equation such as 3x + 4y = 24 often says that two things together use up a total. To find where the line meets one "
+          "axis, let the other letter be 0. For the slope, solve for y.",
+          ["x-intercept: put y = 0. y-intercept: put x = 0.", "Lines that are parallel have the same slope.",
            "Slopes of perpendicular lines multiply to −1."],
           "3x + 4y = 24\ny = 0: x = 8. x = 0: y = 6.\nSolved for y: y = −(3/4)x + 6, so the slope is −3/4.\nA perpendicular line has the slope 4/3."),
         S("None, one or infinitely many solutions",
@@ -783,7 +783,7 @@ HARD = {
           "In many figures two right triangles share a side. Use the first triangle to find the shared side, then go on to the second. "
           "Write the lengths into the figure.",
           ["Find the shared side first.", "Leave roots as they are until the end."],
-          "A height splits a triangle. It is 12 long, and the two slanted sides are 13 and 20.\n1. √(169 − 144) = 5\n2. √(400 − 144) = 16\n3. The base is 5 + 16 = 21, the area ½ · 21 · 12 = 126."),
+          "A height splits a triangle. It is 12 long, and the two slanted sides are 13 and 20.\n1. 169 − 144 = 25, so one part of the base is 5\n2. 400 − 144 = 256, so the other part is 16\n3. The base is 5 + 16 = 21, the area ½ · 21 · 12 = 126."),
         S("From an area or a perimeter",
           "Give the unknown sides letters and write down everything that is known about them. The Pythagorean theorem is one equation; the "
           "area or the perimeter is the other.",

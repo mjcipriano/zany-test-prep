@@ -118,7 +118,7 @@ CLAIMS = {
     ("right_triangles", "Find the hidden right triangle"): lambda: [169 - 25 == 144, 10 * 12 / 2 == 60],
     ("right_triangles", "Two special triangles"): lambda: [near(sq(64 - 16), 4 * sq(3))],
     ("right_triangles", "Similar triangles"): lambda: [25 / 10 == 2.5, 6 * 2.5 == 15, 8 * 2.5 == 20],
-    ("right_triangles", "Two triangles, one side"): lambda: [sq(169 - 144) == 5, sq(400 - 144) == 16, 21 * 12 / 2 == 126],
+    ("right_triangles", "Two triangles, one side"): lambda: [169 - 144 == 25 == 5 ** 2, 400 - 144 == 256 == 16 ** 2, 21 * 12 / 2 == 126],
     ("right_triangles", "From an area or a perimeter"): lambda: [5 ** 2 + 12 ** 2 == 169, roots(1, 7, -60) == [-12, 5], 5 * 12 / 2 == 30],
     ("trigonometry", "Sine, cosine, tangent"): lambda: [25 + 144 == 169],
     ("trigonometry", "Find a side"): lambda: [F(3, 5) * 20 == 12, sq(400 - 144) == 16],
@@ -230,8 +230,6 @@ class TeachingSuiteTests(unittest.TestCase):
                 for s in cards[skill]["screens"] + ts.hard(exam).get(skill, []):
                     text = " ".join([s["title"], s["body"], *s["key_points"], s.get("worked_example", "")])
                     with self.subTest(exam=exam, skill=skill, title=s["title"]):
-                        # on every list: the Pythagorean theorem, and the slopes of parallel lines
-                        text = text.replace("√", "").replace("Parallel lines have the same slope", "")
                         self.assertIsNone(out.search(text))
 
 
