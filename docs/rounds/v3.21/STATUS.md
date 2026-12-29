@@ -1,6 +1,7 @@
 # Round v3.21: where it stands, and how to go on
 
-Read this first if the work was interrupted. Written 28 December 2026, 21:45 UTC; the tables at the end come from the branches.
+**Finished on 29 December 2026 and released as v3.21.0.** Kept as a record of how the round was run; what is left to do is in
+`docs/handoff.md`. The branches named here can be deleted: everything in them is in `master`.
 
 ## What the owner asked for (28 December 2026)
 
@@ -99,6 +100,6 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/blind-g` | blind reader: Chemistry, Human Geography | finished and merged |
 | `v321/blind-h` | blind reader: U.S. History sets, ACT Science | finished and merged, 691 of 693 |
 | `v321/blind-i` | blind reader: Calculus, Precalculus | finished and merged, 1,631 of 1,631 |
-| `v321/blind-j` | blind reader: SAT and ACT grammar types | working |
-| `v321/blind-k` | blind reader: ACT Math, then SAT suite math | working |
-| `v321/lookups` | the last 45 pieces resting on memory; two European History screens | working |
+| `v321/blind-j` | blind reader: SAT and ACT grammar types | finished and merged, 1,333 of 1,336 |
+| `v321/blind-k` | blind reader: ACT Math, SAT suite math | finished and merged, 2,639 of 2,640 |
+| `v321/lookups` | the last 48 pieces resting on memory | finished and merged |
