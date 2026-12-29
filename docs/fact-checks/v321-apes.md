@@ -103,3 +103,22 @@ kudzu.
 - Efficiencies of machines, kilograms of grain for each kilogram of meat, and the like are round figures given in the question.
 - Passages, towns, lakes, farms and their data are invented for the app. Nothing was taken from a released exam.
 - No figure was seen in the app's own renderer.
+
+## Blind reading, 29 December 2026 (blind-b)
+
+256 questions of 144 sets and 18 draws of the three computed types answered without the keys: all agreed. The statements of the course description and
+of the encyclopedia pages that the log quotes were found on the pages. Changed after it:
+
+| Where | Fault | Now |
+|---|---|---|
+| `light-in-a-lake` | Red light 32% at 1 m and 1% at 5 m: no single law of absorption gives both | 35 and 1; blue 93, 69, 48, 11 (each meter lets the same share through) |
+| `the-shrinking-marsh` | 2.5 ducks a hectare throughout, and a steady population in 2010 with 3.0 young a pair, against 5.0 in 1980 | the young recover to 4.9 once the ducks fit the marsh; the question names 1980 to 2000 |
+| `no-tilt` | "Every place on Earth would have the same climate all year" can be read as the key | "The equator and the poles would have the same climate" |
+| `why-species-vanish` | The caption answered the second question; "forests" for all loss of habitat | caption cut; "wild land" |
+| `from-peat-to-hard-coal` | 8 MJ/kg for peat "as it comes from the ground": W: Heat of combustion gives 6 damp and 15 dry | fuel "as a power plant receives it"; lignite 15 and anthracite 29 MJ/kg as received (W: Lignite, Anthracite) |
+| Fourteen questions | Wrong answers that nobody would choose ("insects grow too large", "turned into fresh water") | common mistakes, each with its note |
+
+Not opened, only the summary of a web search: lead in the air down 99% from 1980 to 2018 (EPA); trash in 2018 (EPA: 292.4 million tons, 69.0 recycled, 24.9
+composted, 146.1 buried); CFC-12 10,900 over 100 years (EPA; W: Global warming potential has the newer 10,200); cloth masks and smoke (EPA, NIOSH). The hosts
+are closed to this session. Now read on a page: food for each person since 1961 (W: Food security), three weeks without bites after a Zika trip (W: Zika fever),
+copper and grass on old mines (W: Parapatric speciation), oil and feathers (W: Oil spill).

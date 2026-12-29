@@ -138,7 +138,9 @@ def solve(i):
         return f"${sum(c[year[0]].values()) - revenue:,.0f} billion"
     if i.caption.startswith("Members voting yes"):
         gap = {k: abs(number(r[0]) - number(r[1])) for k, r in i.rows.items()}
-        return "Bill " + best(gap, max if "partisan voting" in p and "bipartisan" not in p else min)
+        same = [k for k, r in i.rows.items() if (number(r[0]) > 50) == (number(r[1]) > 50)]
+        assert len(same) == 1 and min(map(number, i.rows[same[0]])) > 50, i.rows      # one bill with most of both parties for it
+        return "Bill " + best(gap, max) if "bipartisan" not in p else "Bill " + same[0]
     if i.caption.startswith("Yes votes in the House"):
         blue, gold = (int(re.search(rf"{n} (?:has )?(\d+)", i.caption)[1]) for n in ("Blue Party has", "Gold Party"))
         assert blue + gold == 435 and blue >= 218

@@ -529,7 +529,7 @@ def table_steps(rng, d):
     cond = f"{h1} > {k}"
     if d == "easy":
         return _ask(rng, f"A program keeps only the rows with {cond} and displays how many rows are left. What does it display?", len(kept),
-                    [(len(kept) + 1, f"{h1} is exactly {k} in row {equal[0][0]}, and that is not greater than {k}."), (6 - len(kept) - 1, "Those are the rows with a smaller value."), (6, "The other rows are filtered out first."), (sum(r[1] for r in kept), "The rows are counted; their values are not added."), (max(len(kept) - 1, 0), "Test every row, the first and the last too.")],
+                    [(len(kept) + 1, f"{h1} is exactly {k} in row {equal[0][0]}, and that is not greater than {k}."), (6 - len(kept) - 1, "That counts the rows with a smaller value."), (6, "The other rows are filtered out first."), (sum(r[1] for r in kept), "The rows are counted; their values are not added."), (max(len(kept) - 1, 0), "Test every row, the first and the last too.")],
                     f"Rows {_and(r[0] for r in kept)} pass the test: {len(kept)} rows." if len(kept) > 1 else f"Only row {kept[0][0]} passes the test.", stim)
     if d == "medium":
         val = sum(r[2] for r in kept)
@@ -575,7 +575,11 @@ def growth(rng, d):
     wrong = [(f"{w:,}", note) for w, note in pool if w != val]
     why = {"constant": f"{names[kind]} needs {fixed} steps in every row, whatever the number of items.", "linear": f"{names[kind]} needs {c} steps for each item: {c} × {n} = {val:,}.",
            "square": f"In {names[kind]}, twice the items make 4 times the steps, so the steps grow with the square of the items. {n} items are {times} times 4 items, and {times} × {times} × {kinds[kind](4)} = {val:,}."}[kind]
-    return _ask(rng, f"The pattern in the table goes on. How many steps does method {names[kind]} need for {n} items?", f"{val:,}", wrong, why, stim, rank=kind != "constant")
+    q = _ask(rng, f"The pattern in the table goes on. How many steps does method {names[kind]} need for {n} items?", f"{val:,}", wrong, why, stim, rank=kind != "constant")
+    for c in q["choices"]:                      # a made-up option takes its commas from the answer, which may be too short to have one
+        if c["text"].isdigit():
+            c["text"] = f"{int(c['text']):,}"
+    return q
 
 
 # ------------------------------------------------------------------- two right answers, as in the exam's last eight
@@ -670,7 +674,7 @@ def two_calls(rng, d):
 
     def why(p, q):
         if name == "fits":
-            return f"{p} + {q} is {p + q}"
+            return f"{p} + {q} is {p + q}, which is {'at most' if p + q <= b else 'more than'} {b}"
         if name == "ahead":
             return f"{q} × 2 is {q * 2}, and {p} is {'greater' if p > q * 2 else 'not greater'}"
         if name == "shares":
@@ -683,8 +687,8 @@ def two_calls(rng, d):
             v = p
             while v <= 20:
                 v += q
-            return f"x stops at {v}"
-        return f"count ends as {p // q}"
+            return f"x stops at {v}, an {'odd' if v % 2 else 'even'} number"
+        return f"count ends as {p // q}, {'which is' if p // q > a else 'not'} more than {a}"
     return _two_right(rng, "Which two calls return true?", lines, truth, " ".join(f"{_ROMAN[i]}: {why(*c)}." for i, c in enumerate(calls)),
                       stim=listing(*block(f"PROCEDURE {name}({params})", *body), "", *lines), note=lambda bad: "")
 
@@ -723,7 +727,7 @@ _DEVELOPMENT = [
     _q("collab-online-doc", "easy", D, "Three programmers in different cities write a program together. Which use of an online tool best supports their collaboration?",
        "Keeping the code in a shared space where each can comment on the others' changes",
        "Giving each programmer a private copy that the other two do not see until the very end", "Without a shared copy, nobody can give feedback, and the parts may not fit together.",
-       "Playing music that all three of them like while they work on their own parts", "That may be pleasant, but no ideas or feedback are shared.",
+       "Meeting by video for the first time when all three parts are finished", "By then it is too late to share ideas while the code is being written.",
        "Using a faster Internet connection so that each program file opens sooner", "Speed helps each person; it does not help them work on one another's ideas.",
        "Online tools support collaboration when they let people share their work and give feedback on it."),
     _q("collab-pair-roles", "medium", D, "Ravi types while Mei watches the screen. She says, “If the list is empty, that line divides by zero.” They fix the line and trade places. Which benefit of pair programming does this show?",
@@ -1240,12 +1244,12 @@ _NETWORKS = [
        "The Internet belongs to one organization, which connects every device", "The Internet joins many networks with many owners.",
        "Every light bulb can reach the others directly, with no network between", "The bulb connects to a network, and routers pass its data on.",
        "Open, agreed protocols let anyone build a device that works with the rest. That is one reason why the Internet could grow so large."),
-    _q("web-is-not-internet", "medium", N, "A phone sends its location to a weather service every hour, without any browser or page. Which statement is true?",
+    _q("web-is-not-internet", "medium", N, "A phone fetches new email from a mail server every hour, without any browser or web page. Which statement is true?",
        "The phone uses the Internet but not the World Wide Web",
        "The phone uses the World Wide Web but not the Internet", "The Web itself works over the Internet, so this cannot be.",
        "The phone uses neither, because no page is shown to anyone", "Data goes from one device to another over connected networks. That is the Internet.",
        "The phone uses both, because the two names mean the same thing", "The Web is a system of linked pages and files. The Internet is the network that carries them, and much else.",
-       "The World Wide Web uses the Internet, and so do email, games and sensors that have nothing to do with web pages."),
+       "The World Wide Web uses the Internet, and so do mail programs, games and sensors that have nothing to do with web pages."),
     _q("bandwidth-time", "medium", N, "A connection has a bandwidth of 40 megabits per second. What is the least time it takes to send a file of 200 megabytes? One byte is 8 bits.",
        "40 seconds",
        "5 seconds", "That divides megabytes by megabits. First change the file's size to bits: 200 × 8 = 1,600 megabits.",
@@ -1256,7 +1260,7 @@ _NETWORKS = [
        "Routes are not fixed in advance; each is found when the data is sent",
        "The second email was longer, so it had to be passed on by more routers", "The size of a message does not set the number of routers on its path.",
        "The first email was sent to a wrong address and had to be sent back", "Both reached the same server. Nothing points to a wrong address.",
-       "Each router can pass on only one message and must then be replaced", "A router passes on huge numbers of packets.",
+       "A router can pass on only one message a minute, so the second had to go around", "A router passes on huge numbers of packets every second.",
        "Routing on the Internet is usually dynamic. The path can change with traffic or with a failed connection."),
     _q("scalable-internet", "hard", N, "The number of devices on the Internet has grown for decades, but nobody had to shut it down and build it again. Which feature of its design helps to explain this?",
        "New networks can join by following the same open protocols",
@@ -1359,9 +1363,9 @@ _IMPACT = [
        "The digital divide is affected by what governments, companies and people do. A step narrows it when it reaches those who had no access."),
     _q("divide-not-only-devices", "hard", I, "A charity gives free tablets to 500 families. A year later only a third of the families use them to go online. Which finding would best explain this through the digital divide?",
        "Most of the families cannot pay for an Internet connection each month",
-       "Most of the tablets are gray, and the families had asked for black ones", "Color does not keep anyone from going online.",
+       "Most of the families use the tablets for games that need no connection", "That tells how they use the tablets, not what keeps them from going online.",
        "Most of the families already owned a better tablet of their own", "Then they would be online with it. They would not be on the wrong side of the divide.",
-       "Most of the tablets were made in a different country from the families' own", "Where a tablet was made does not decide whether it can go online.",
+       "Most of the tablets have less memory than a new laptop computer has", "Less memory does not keep a tablet from going online.",
        "Access needs a device, a connection that people can afford, and the skill to use it. One without the others leaves the gap open."),
     _q("divide-group-influence", "hard", I, "An online vote decides which park a city repairs first. Few people vote in the two neighborhoods with the least Internet access. A park in a well-connected neighborhood wins. Which issue does this raise?",
        "People with less access also have less say in decisions",
@@ -1428,9 +1432,9 @@ _IMPACT = [
        "Crowdsourcing is getting input or information from a large number of people over the Internet."),
     _q("crowd-check-quality", "medium", I, "Volunteers mark craters in photos of the moon. Each photo is shown to 15 different people. Why?",
        "One person's mistake matters less when many answers are compared",
-       "The program needs 15 people to show a photo on a screen at all", "One person can look at a photo without the others.",
+       "Fifteen people get through the photos faster than one person does", "Showing each photo to 15 people takes more of their time in all, not less.",
        "Each of the 15 people is paid for marking a different crater", "They are volunteers, and all of them see the same photo.",
-       "The photo becomes sharper each time that a person looks at it", "Looking does not change a photo.",
+       "The answers of 15 people can never all be wrong about a crater", "They can, if a shadow fools everyone. Comparing makes a mistake less likely, not impossible.",
        "In crowdsourced data single answers can be wrong. Asking several people and comparing makes the result more reliable."),
     _q("crowd-open-data", "hard", I, "A city puts its data on road accidents online for anyone to use. A student finds that many happen at one corner where a tree hides the traffic light, and tells the city. What does this show?",
        "Open access to public data lets many people find problems and suggest solutions",
@@ -1506,7 +1510,7 @@ _SAFETY = [
     _q("online-is-permanent", "easy", S, "At 14, Kai posts a cruel joke about a teacher. He deletes it after an hour. What should he expect?",
        "Copies may still exist, and people may see them years later",
        "The joke is gone, because deleting a post removes every copy", "Others may have saved or shared it in that hour.",
-       "The joke will be shown to the teacher by law within a year", "There is no such rule. It may reach the teacher all the same.",
+       "The site must also remove every copy that other people have made", "The site can take down Kai's post. It cannot reach what others have saved.",
        "Only people who follow Kai can ever have a copy of the joke", "Followers can pass it on to anyone.",
        "Once something is online it is difficult to delete. It can be forwarded, and later seen by colleges or employers."),
     _q("mfa-which", "medium", S, "Which pair of proofs is multifactor authentication?",
@@ -1519,7 +1523,7 @@ _SAFETY = [
        "He would also need the second proof, such as the owner's phone",
        "The password stops working as soon as another person knows it", "The account cannot tell who has learned a password.",
        "The thief's computer is reported to the police when he types it", "Nothing like that happens by itself.",
-       "The account shows its data only to people who live in the same home", "The login checks proofs, not where people live.",
+       "The password works only on the phone or computer where it was made", "A password works on any device. It is the second proof that is missing.",
        "Each step adds a layer that has to be broken. A stolen password gives only one of the proofs."),
     _q("public-key-who", "medium", S, "Ana wants to send Ben a secret message with public key encryption. Which key does she use to encrypt it, and which key does Ben use to decrypt it?",
        "Ana uses Ben's public key; Ben uses his private key",
@@ -1531,7 +1535,7 @@ _SAFETY = [
        "To check that the key really belongs to the bank",
        "To check that the user's password is long enough", "A certificate says nothing about the user's password.",
        "To check that the site has no errors in its code", "Certificates are about who owns a key. They do not test programs.",
-       "To check that the bank has enough money in its vault", "A certificate authority confirms who owns a key, not how rich a bank is.",
+       "To check that the bank keeps its customers' data safe", "A certificate authority confirms who owns a key, not how well a bank is run.",
        "An attacker could send a key of his own. Certificate authorities issue certificates that validate the ownership of keys, and the system rests on trust in them."),
     _q("phishing-signs", "easy", S, "Which message is most likely a phishing attempt?",
        "“Your account will be closed today. Confirm your password at bank-help-login.example.”",
@@ -1547,7 +1551,7 @@ _SAFETY = [
        "Harmful attachments can come from known senders whose security has been broken. A call or a text message reaches the real friend."),
     _q("updates-why", "easy", S, "A phone asks its owner to install an update that “fixes security problems.” Why should he not put it off for long?",
        "Attackers can use the known flaws of the old version",
-       "The phone's battery lasts longer without the update", "The message is about security. Waiting leaves the flaw open.",
+       "The phone will not start again until the update is installed", "The old version usually goes on working. That is why waiting is tempting, and risky.",
        "The update makes all of his passwords longer and safer", "An update changes the program. It does not change his passwords.",
        "After an update the phone can never again have an error", "Every system has errors or flaws. New ones may be found later.",
        "All real systems have errors that can be used against them. Regular updates correct the ones that are found."),
@@ -1559,10 +1563,10 @@ _SAFETY = [
        "Users can control what data programs collect. It pays to compare what an app asks for with what it does."),
     _q("cafe-wifi", "medium", S, "At a café, two Wi-Fi networks appear: “Cafe Luna” and “Cafe Luna FREE.” The café says that only the first is its own. What could happen to someone who joins the second?",
        "Whoever runs it could read or change data sent through it",
-       "The café could charge that person for a second cup of coffee", "The café has nothing to do with the second network.",
-       "Nothing, because public networks are checked by the police", "Nobody checks who sets up a network with a familiar name.",
+       "The café could see which websites that person visits", "The café has nothing to do with the second network. The danger comes from whoever set it up.",
+       "Nothing, because the network has the café's name in it", "Anyone can give a network any name. Nobody checks it.",
        "The phone's own data would be deleted when the café closes", "The risk is that data is intercepted, not that it is deleted at closing time.",
-       "A rogue access point looks like a real network. Data sent over it can be intercepted, analyzed and modified."),
+       "Data sent over a public network can be intercepted, analyzed and modified. An access point that nobody authorized, a rogue access point, is one way to do it."),
     _q("history-benefit-risk", "hard", S, "A search engine keeps a history of what each user has searched for. Which pair names a benefit and a risk of this for the user?",
        "Better suggestions; a detailed picture of the user that others might get hold of",
        "Fewer viruses; a detailed picture of the user that others might get hold of", "The risk is real, but a history of searches does not keep viruses away.",
@@ -1632,7 +1636,7 @@ SCREENS = {
          ["Unreasonable time: exponential growth. A few more items, and no computer can finish.", "Heuristic: a quick method whose answer is usually good enough, but not always the best.",
           "Decidable: one algorithm gives the right yes or no for every input.", "Undecidable: no such algorithm can exist, though single cases may be easy."]),
         ("How the work grows", "Double the size of the input and see what happens to the number of steps.",
-         ["No change: constant. Twice as many: linear. Four times: square. All of these are reasonable.", "If a few more items double the steps, growth is exponential, and that is unreasonable.", "Two correct programs can differ greatly in efficiency."]),
+         ["No change: constant. Twice as many: linear. Four times: square. All of these are reasonable.", "If every few more items double the steps again, growth is exponential, and that is unreasonable.", "Two correct programs can differ greatly in efficiency."]),
     ],
     N: [
         ("Packets, paths and broken links", "Data travels in packets. Each carries a piece of the message and data about where it belongs.",
@@ -1657,7 +1661,7 @@ SCREENS = {
           "Multifactor: proofs of two kinds, from what you know, what you have and what you are."]),
         ("How attackers get in", "Ask what the attacker uses: a trick, a program or the network.",
          ["Phishing: a message that poses as someone you trust and asks for private data.", "Malware: harmful software. A virus is malware that copies itself. Keylogging records what is typed.",
-          "Rogue access point: a false Wi-Fi network that reads what is sent.", "Updates close known holes. Links and attachments can be harmful even from a friend's address."]),
+          "Rogue access point: a wireless access point that nobody authorized. Data sent through it can be read.", "Updates close known holes. Links and attachments can be harmful even from a friend's address."]),
     ],
     "csp_tracing": [
         ("Numbers that the user types", "INPUT() takes the next value that the user types. Cross each value off as it is read.",
