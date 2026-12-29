@@ -108,6 +108,8 @@ def variable_kinds(rng, d):
         return say(rng, lead + "Which of the variables is categorical although it is written with digits?", cap(code),
                    [(cap(disc), "That counts something, so it is quantitative: its values can be added and averaged."), (cap(cont), "That is a measurement, so it is quantitative."), (cap(cat), "That is categorical, but it is not written with digits.")],
                    "Digits do not make a variable quantitative. These digits only name or label a unit: their average would mean nothing.", sub=sub, tags=tags)
+    # the number that only names a unit is categorical too, so another measurement takes its place in the list
+    lead = f"{who} records these facts about each of {things}: {'; '.join(more if v == code else v for v in show)}. "
     return say(rng, lead + "The values of one variable are to be shown in a bar chart, with a bar for each category. Which variable is it?", cap(cat),
                [(cap(cont), "Values of a continuous variable are put into intervals and shown in a histogram."), (cap(more), "That is a measurement: it is shown in a histogram, dotplot or stemplot."), (cap(disc), "That is a count, so it is quantitative: its values are numbers in order, not categories.")],
                "A bar chart shows how many units fall in each category of a categorical variable.", sub=sub, tags=tags)
@@ -522,8 +524,8 @@ def box_shape(rng, d):
     if d == "medium":
         more, less = ("greater", "less") if way == "right" else ("less", "greater")
         return grid(rng, lead + "How does the mean most likely compare with the median?", [f"The mean is {more} than the median", f"The mean is {less} than the median"],
-                    [f"the tail and the outlier are on the side of the {'large' if way == 'right' else 'small'} values", f"most of the values are on the side of the {'small' if way == 'right' else 'large'} values, inside the box"], (f"The mean is {more} than the median", f"the tail and the outlier are on the side of the {'large' if way == 'right' else 'small'} values"),
-                    lambda v, r: ("The tail is on that side, and it pulls the mean toward itself, not away." if "tail" in r else "Half of the values are inside the box, but the reason for the difference is the long tail."), f"The distribution is skewed to the {way}. The mean is pulled toward the long tail and the outlier; the median is not.", G.stimulus(fig), sub=sub, tags=tags + ["mean_median"], est=90)
+                    [f"the tail and the outlier are on the side of the {'large' if way == 'right' else 'small'} values", "half of the values lie below the median and half of them lie above it"], (f"The mean is {more} than the median", f"the tail and the outlier are on the side of the {'large' if way == 'right' else 'small'} values"),
+                    lambda v, r: ("The tail is on that side, and it pulls the mean toward itself, not away." if "tail" in r else "That is true of any distribution, so it cannot say where the mean lies. The long tail and the outlier can."), f"The distribution is skewed to the {way}. The mean is pulled toward the long tail and the outlier; the median is not.", G.stimulus(fig), sub=sub, tags=tags + ["mean_median"], est=90)
     # hard: from a list to the ends of the whiskers
     n = 11
     base = sorted(rng.sample(range(20, 45), n - 1))
@@ -753,7 +755,7 @@ def two_way_graph(rng, d):
         if len({s[c], (a, b)[1 - g][c], sum(s[:c + 1]), s[0]}) < 4 and c == 1:
             raise Degenerate
         return num(rng, f"The segmented bar chart shows how the {things} in each of two groups are divided by {v2}. What percent of the {things} in the group “{groups[g]}” are in the category “{cats[c]}”?", s[c],
-                   [(sum(s[:c + 1]), f"That is where the part for “{cats[c]}” ends. Subtract where it begins, {sum(s[:c])}%."), ((a, b)[1 - g][c], f"That is the percent for “{groups[1 - g]}”."), (sum(s[:c]), f"That is where the part for “{cats[c]}” begins. Subtract it from where the part ends."), (s[0], f"That is the percent for “{cats[0]}”."), (100 - s[c], f"That is the percent in the other categories."), (s[2], f"That is the percent for “{cats[2]}”.")],
+                   [(sum(s[:c + 1]), f"That is where the part for “{cats[c]}” ends. Subtract where it begins, {sum(s[:c])}%."), ((a, b)[1 - g][c], f"That is the percent for “{groups[1 - g]}”."), (sum(s[:c]), f"That is where the part for “{cats[c]}” begins. Subtract it from where the part ends."), (s[0], f"That is the percent for “{cats[0]}”."), *([(s[1], f"That is the percent for “{cats[1]}”.")] if c == 2 else []), (100 - s[c], f"That is the percent in the other categories."), (s[2], f"That is the percent for “{cats[2]}”.")],
                    f"The part for “{cats[c]}” runs from {sum(s[:c])}% to {sum(s[:c + 1])}%, so it is {s[c]}% of the bar.", G.stimulus(fig), fmt=lambda v: f"{round(v)}%", lo=1, hi=99, step=10, sub=sub, tags=tags + ["segmented_bars"])
     if d == "medium":
         linked = rng.random() < 0.5
@@ -1083,7 +1085,7 @@ def randomization(rng, d):
                        [(f"The result of one of the {2 * m} {who}", f"Each dot is a difference of two means, worked out from all {2 * m} results."), (f"The difference between two {who}, one from each group", "Each dot uses all the results, not only two of them."), (f"The difference in means in one new experiment with {2 * m} other {who}", "No new data are collected. The same results are dealt out again.")],
                        f"The computer deals the {2 * m} results out again {runs} times. Each deal gives one difference in means, and one dot.", G.stimulus(fig), sub=sub, tags=tags)
         return say(rng, lead + "Why is the dot plot centered near 0?", "The groups are made by chance alone, so neither group is favored",
-                   [(f"The experiment showed that {new} has no effect", f"The experiment gave a difference of {x}. The plot shows what chance alone would give."), (f"Every difference is measured from the mean of the group with {old}", "Each dot is one group's mean minus the other's."), ("A computer that deals results out at random can only give an average of 0, whatever the results are", "The center is 0 because the results are dealt out at random to both groups.")],
+                   [(f"The experiment showed that {new} has no effect", f"The experiment gave a difference of {x}. The plot shows what chance alone would give."), (f"Every difference is measured from the mean of the group with {old}", "Each dot is one group's mean minus the other's."), ("The differences are rounded, and rounding turns a difference of less than 2 into 0", f"Rounding goes to the nearest whole number, so a difference of 1 stays 1. The dots at 0 number only {sims.count(0)} of {runs}.")],
                    "Random reassignment treats both groups alike. Positive and negative differences are equally likely, so they center at 0.", G.stimulus(fig), sub=sub, tags=tags)
     est = F(up, runs)
     if d == "medium":

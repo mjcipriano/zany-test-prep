@@ -588,7 +588,7 @@ HARD = {
                "last.",
                ["Factor before you separate: xy + 2y = y(x + 2). A sum such as x + y cannot be separated.",
                 "Pick the root or the sign that fits the initial condition. y(0) = −3 needs the negative root.",
-                "On the free response, work that never separates the variables earns none of the points for solving."]),
+                "On the free response, work that never separates the variables, or leaves out + C, can earn few of the points."]),
         screen("Example: choose the right root",
                "Solving for y at the end gives two roots. The initial condition decides between them, so keep its sign in "
                "mind.",
@@ -606,7 +606,7 @@ HARD = {
                "exponentially, not the temperature. Subtract the room first. In equal times the difference is multiplied by "
                "the same factor, so you may not need k at all.",
                ["dT/dt = k(T − R) with D = T − R becomes dD/dt = kD.",
-                "A fraction that remains: e^(−kT) = 1/3 gives k = (ln 3)/T. The starting amount is not needed.",
+                "A fraction that remains: e^(kt) = 1/3 gives k = −(ln 3)/t. The starting amount is not needed.",
                 "Long run: dy/dx = 8 − y levels off where dy/dx = 0, at y = 8."],
                steps("Soup at 90°C stands in a 20°C room and cools at a rate proportional to the difference. After 10 minutes it "
                      "is at 48°C. What is it after 30 minutes?",

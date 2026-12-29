@@ -1078,8 +1078,8 @@ ESSAYS = [
             "mirrors, and much of that light was lost. On a hazy night a ship "
             "might not see the beam until [1: they were] nearly on the rocks.",
             "The obvious remedy was a lens that would gather the [2: lamps light] and send it out in a single "
-            "beam. [3: But] a solid glass lens large enough for a lighthouse would have been extremely thick. It "
-            "would have been enormously heavy, expensive to cast, and [4: its density meant that it absorbed] much "
+            "beam. [3: But] a solid glass lens large enough for a lighthouse was hardly practical. It "
+            "would have been enormously heavy, expensive to cast, and [4: its thickness meant that it absorbed] much "
             "of the light it was meant to deliver.",
             "A French physicist named Augustin-Jean Fresnel saw that most of that glass was [5: unnecessary and not "
             "needed]. A lens bends light at its surface, not in its interior. [6] Fresnel kept the curved surface "
@@ -1110,17 +1110,17 @@ ESSAYS = [
             (3, "transitions", "transition", None,
              [NC, "For example,", "Similarly,", "Therefore,"], 0,
              ["Correct. The sentence raises an obstacle to the 'obvious remedy': a contrast.",
-              "A lens too thick to use is not an example of the remedy working.",
+              "A lens too heavy to use is not an example of the remedy working.",
               "The sentence does not add a similar point; it raises a difficulty.",
-              "The remedy being obvious is not a reason for the lens to be too thick."],
+              "The remedy being obvious is not a reason for the lens to be impractical."],
              "An obvious remedy, and then what stood in its way: 'But' marks the turn."),
             (4, "parallel_structure", "parallelism", None,
-             [NC, "absorbing densely", "it was so dense as to absorb", "so dense that it absorbed"], 3,
+             [NC, "absorbing thickly", "it was so thick as to absorb", "so thick that it absorbed"], 3,
              ["The series is 'heavy, expensive to cast, and ...'; a clause with its own subject does not match.",
-              "'Absorbing densely' does not match the adjectives 'heavy' and 'expensive', and it changes the meaning.",
+              "'Absorbing thickly' does not match the adjectives 'heavy' and 'expensive', and it changes the meaning.",
               "'It was' begins a new clause instead of continuing the series of adjectives.",
-              "Correct. 'Heavy', 'expensive' and 'dense' are three adjectives after 'would have been'."],
-             "Items in a series take the same form: heavy, expensive, dense."),
+              "Correct. 'Heavy', 'expensive' and 'thick' are three adjectives after 'would have been'."],
+             "Items in a series take the same form: heavy, expensive, thick."),
             (5, "concision", "concision", None,
              [NC, "unnecessary", "not necessary or needed", "unnecessary, being more than was required"], 1,
              ["'Unnecessary' and 'not needed' say the same thing.",

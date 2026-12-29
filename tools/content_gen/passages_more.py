@@ -9,8 +9,9 @@ words so the complexity ordering in passages.build_reading has real spread.
 
 Each single passage in PASSAGES3 yields five questions (main idea, inference,
 text structure/purpose, words-in-context, command of evidence). Paired passages
-in PAIRED3 are two 90-140 word texts that genuinely engage with each other and
-yield three or four cross-text questions.
+in PAIRED3 are two short texts, at most 150 words together (the official limit for
+one question, pairs included), that genuinely engage with each other and yield
+three or four cross-text questions.
 
 Distractors are full, plausible statements of length comparable to the key, so
 the correct answer does not stand out by length (tools/tests/test_passages.py
@@ -118,7 +119,7 @@ PASSAGES3 = [
              "Correct. The text builds to Mrs. Delgado's remark and the narrator's lasting lesson about not rushing.",
              "The narrator compares the remark favorably with school but makes no general argument about jobs.",
              "Nothing indicates the narrator became a baker."],
-            "The narrative exists to deliver the lesson 'Bread is not' in a hurry and its effect on the narrator."),
+            "The narrative exists to deliver one remark, 'You are in a hurry. Bread is not,' and its effect on the narrator."),
         "inference": (
             "It can most reasonably be inferred that Mrs. Delgado's silence during the first two weeks",
             ["was a deliberate approach to instruction rather than a sign of indifference",
@@ -149,7 +150,7 @@ PASSAGES3 = [
             3,
             ["Nothing suggests burning; the problem is that the loaves failed to rise.",
              "The loaves are 'squat,' the opposite of airy.",
-             "Flavor is never mentioned.",
+             "The text says how the loaves looked, 'squat and sullen,' and nothing about how they tasted.",
              "Correct. Paired with 'squat,' 'sullen' describes loaves that are dense and lifeless."],
             "The personified 'sullen' loaves are low and heavy, lacking the lift of a good rise."),
         "evidence": (
@@ -222,9 +223,9 @@ PASSAGES3 = [
             ["simple and clear-cut", "neat and well organized", "small and compact", "profitable and substantial"],
             0,
             ["Correct. The results were less straightforward than headlines imply.",
-             "Physical neatness is not at issue.",
-             "Size is irrelevant here.",
-             "A 'tidy sum' sense does not fit results."],
+             "A room is tidy in that sense; results are tidy when they are easy to sum up.",
+             "The word does not measure the results; it says that they were hard to sum up.",
+             "Money can be tidy in that sense; results cannot."],
             "'Less tidy' means the findings resisted a simple summary."),
         "evidence": (
             "Which detail from the text best supports the claim that average noise is not the key factor?",
@@ -296,9 +297,9 @@ PASSAGES3 = [
             ["are gradually replaced", "flip upside down", "surrender to an authority", "consider carefully"],
             0,
             ["Correct. Cells, memories, and opinions are exchanged for new ones over decades, like the planks.",
-             "No physical flipping is meant.",
-             "Nothing is being handed over to anyone.",
-             "The phrase describes change, not thought."],
+             "A turtle turns over in that sense; cells and memories are exchanged for new ones.",
+             "A suspect is turned over to the police in that sense; here one thing takes the place of another.",
+             "People turn an idea over in their minds, but here the opinions themselves are what change."],
             "'Turn over' parallels the replacement of planks: old parts are swapped for new."),
         "evidence": (
             "Which quotation best supports the idea that the puzzle has implications beyond the example of the ship?",
@@ -368,9 +369,10 @@ PASSAGES3 = [
             "In the context of the passage, the word “rich” most nearly means",
             ["wealthy in money", "heavy and fatty", "deeply colored", "abundant in resources"],
             3,
-            ["Flowers have no money.",
-             "The food-texture sense does not apply to a patch of flowers.",
-             "Color is not at issue.",
+            ["A person is rich in that sense; a patch of flowers is rich when it holds plenty of nectar.",
+             "A cake is rich in that sense; the word describes the patch, not the taste of the nectar.",
+             "A red can be rich in that sense, but the bee is telling others where the food is, not how it "
+             "looks.",
              "Correct. A 'rich patch' is one with plentiful nectar."],
             "'Rich' describes a site with abundant food."),
         "evidence": (
@@ -533,17 +535,15 @@ PASSAGES3 = [
     {
         "id": "camp_letter", "title": "A Letter from the Camp",
         "text": (
-            "Dear Margaret, You will forgive the hand; I am writing on the lid of a trunk "
-            "by the light of a lamp that smokes. We reached the river camp on Tuesday, two "
-            "days later than the captain promised and a full week later than Father "
-            "feared, which puts the truth, as usual, somewhere between hope and worry. The "
-            "country here is nothing like the engravings. The hills are brown and lie "
-            "about in heaps, and the river is the color of weak coffee. I had expected to "
-            "be lonely and find instead that I am never alone, which is worse. There are "
-            "forty of us in a space meant for twenty. Still, this morning a boy no older "
-            "than you showed me how to find water by watching where the birds go at dusk, "
-            "and I thought: here is something I would not have learned at home. Tell "
-            "Mother I am eating. It is nearly true. Your brother, Thomas."),
+            "Dear Margaret, You will forgive the hand; I am writing on the lid of a trunk by the light of "
+            "a lamp that smokes. We reached the river camp on Tuesday, two days later than the captain "
+            "promised and a full week sooner than Father feared, which puts the truth, as usual, somewhere "
+            "between hope and worry. The country here is nothing like the engravings. The hills are brown "
+            "and lie about in heaps, and the river is the color of weak coffee. I had expected to be "
+            "lonely and find instead that I am never alone, which is worse. There are forty of us in a "
+            "space meant for twenty. Still, this morning a boy no older than you showed me how to find "
+            "water by watching where the birds go at dusk, and I thought: here is something I would not "
+            "have learned at home. Tell Mother I am eating. It is nearly true. Your brother, Thomas."),
         "main_idea": (
             "Which choice best describes the overall impression the letter conveys?",
             ["The writer is disappointed by the camp but finds small compensations in the experience.",
@@ -584,10 +584,10 @@ PASSAGES3 = [
             "In the first sentence of the letter, the word “hand” most nearly means",
             ["assistance", "applause", "handwriting", "a hired worker"],
             2,
-            ["He is not asking forgiveness for help.",
-             "Applause makes no sense here.",
+            ["A neighbor lends a hand in that sense; Thomas is excusing the way his words look on the page.",
+             "A crowd gives a singer a hand in that sense; Thomas is writing a letter by poor light.",
              "Correct. He apologizes for his penmanship, explaining he is writing on a trunk lid by poor light.",
-             "No worker is meant."],
+             "A farm takes on a hand in that sense; Thomas is asking pardon for something of his own."],
             "'Forgive the hand' asks pardon for messy writing."),
         "evidence": (
             "Which quotation best supports the idea that the camp is overcrowded?",
@@ -801,12 +801,12 @@ PASSAGES3 = [
             "'In other words' marks a summarizing restatement."),
         "wic": (
             "As used in the text, the word “flimsy” most nearly means",
-            ["weak or unconvincing", "thin and easily torn", "lightweight and delicate", "hastily constructed"],
+            ["weak or unconvincing", "thin and easily torn", "light and easy to carry", "hastily constructed"],
             0,
             ["Correct. A flimsy reason is one that does not hold up well, yet it is still accepted.",
-             "Physical thinness does not apply to a reason.",
-             "Delicacy is not the sense.",
-             "Construction speed is irrelevant."],
+             "Cloth is flimsy in that sense; an excuse is flimsy when it does not convince.",
+             "A tent can be flimsy and light, but the word is used here of a reason.",
+             "A shed put up in a day may be flimsy, but the word is used here of a reason."],
             "A 'flimsy' excuse is a weak one."),
         "evidence": (
             "Which detail best supports the claim that a line is 'a small, temporary society'?",
@@ -1040,31 +1040,31 @@ PASSAGES3 = [
     {
         "id": "two_tongues", "title": "Switching Costs",
         "text": (
-            "For years, popular articles claimed that growing up with two languages "
-            "sharpens the mind in general, making bilingual children better at switching "
-            "between any two tasks. The claim rested on laboratory experiments in which "
-            "children sorted cards first by color and then, abruptly, by shape. Bilingual "
-            "children, in several early studies, made the switch a few hundredths of a "
-            "second faster. Later and larger studies complicated the picture. When "
-            "researchers pooled results from more than a hundred experiments involving "
-            "several thousand children, the average advantage shrank to nearly nothing, "
-            "and it vanished entirely once they accounted for differences in family "
-            "income and schooling. The early studies were not fraudulent; they were small, "
-            "and small studies that found an effect were more likely to be published than "
-            "small studies that found none. The episode is less a verdict on "
-            "bilingualism, which has obvious practical value, than a lesson in how a "
-            "modest finding can grow, through repetition, into a claim the evidence never "
-            "supported."),
+            "For years, popular articles claimed that growing up with two languages sharpens the mind in "
+            "general, making bilingual children better at switching between any two tasks. The claim "
+            "rested on laboratory experiments in which children sorted cards first by color and then, "
+            "abruptly, by shape. Bilingual children, in several early studies, made the switch faster and "
+            "with fewer mistakes. Later and larger studies complicated the picture. When researchers "
+            "pooled results from more than twenty thousand children, the average advantage shrank to "
+            "nearly nothing, and once they allowed for studies that had never been published, it could not "
+            "be told apart from zero. The early studies were not fraudulent; they were small, and small "
+            "studies that found an effect were more likely to be published than small studies that found "
+            "none. The episode is less a verdict on bilingualism, which has obvious practical value, than "
+            "a lesson in how a modest finding can grow, through repetition, into a claim the evidence "
+            "never supported."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
-            ["Bilingual children consistently outperform monolingual children on card-sorting tasks by several hundredths of a second.",
+            ["Bilingual children outperform monolingual children on card-sorting tasks, in early studies "
+             "and later ones alike.",
              "Early researchers who studied bilingual children fabricated their results in order to secure publication in scientific journals.",
-             "A widely reported cognitive advantage of bilingualism largely disappeared under larger, better-controlled studies.",
+             "A widely reported cognitive advantage of bilingualism largely disappeared when larger sets "
+             "of results were examined.",
              "Learning two languages in childhood has no practical value and should not be encouraged by parents or by schools."],
             2,
             ["The pooled advantage shrank to nearly nothing.",
              "The text says the early studies 'were not fraudulent.'",
-             "Correct. The passage traces the claim from small early studies to its collapse in pooled, controlled analyses.",
+             "Correct. The passage traces the claim from small early studies to its collapse when the "
+             "results were pooled and corrected.",
              "The text says bilingualism 'has obvious practical value.'"],
             "The passage is about a finding that did not survive scrutiny."),
         "inference": (
@@ -1075,7 +1075,7 @@ PASSAGES3 = [
              "the researchers deliberately excluded monolingual children from their samples altogether"],
             0,
             ["Correct. The text attributes the distortion to small studies and publication favoring positive results.",
-             "Income was a confound in the pooled analysis, but the text does not say early samples were wealthy.",
+             "Nothing is said about how wealthy the children's families were.",
              "The task's validity is not questioned.",
              "No exclusion is mentioned, and the studies compared bilingual with other children."],
             "Publication bias toward positive small studies is the explanation offered."),
@@ -1095,23 +1095,24 @@ PASSAGES3 = [
             "In the final sentence, the word “modest” most nearly means",
             ["humble in manner", "decently dressed", "reasonably priced", "small in size"],
             3,
-            ["A finding has no manner.",
-             "Clothing is irrelevant.",
-             "Price is irrelevant.",
+            ["A winner is modest in that sense; a finding cannot boast or hold back.",
+             "Clothes are modest in that sense; the word describes the size of an effect.",
+             "A rent is modest in that sense; the finding is modest because the effect was slight.",
              "Correct. A 'modest finding' is a small effect, contrasted with the claim it grew into."],
             "'Modest' describes the smallness of the original effect."),
         "evidence": (
             "Which detail best supports the claim that the advantage was not real?",
-            ["The pooled effect vanished once income and schooling were taken into account.",
+            ["The pooled effect could not be told apart from zero once unpublished studies were allowed for.",
              "Children sorted cards first by color and then abruptly by shape.",
              "Bilingualism has obvious practical value for those who possess it.",
              "Popular articles claimed that two languages sharpen the mind in general."],
             0,
-            ["Correct. An effect that disappears with proper controls is not a real effect.",
+            ["Correct. An advantage that disappears when the missing studies are allowed for was never "
+             "really there.",
              "This describes the task, not the result.",
              "This concerns practical value, not the cognitive claim.",
              "This is the claim, not evidence against it."],
-            "The disappearance under controls is the decisive evidence."),
+            "The disappearance of the effect after correction is the decisive evidence."),
     },
     {
         "id": "torpor", "title": "The Cold Sleep",
@@ -1169,9 +1170,9 @@ PASSAGES3 = [
             "The sentence pivots from advantages to disadvantages."),
         "wic": (
             "As used in the text, the word “judiciously” most nearly means",
-            ["in a legal manner", "with careful judgment", "reluctantly and rarely", "according to fixed habit"],
+            ["in the manner of a judge", "with careful judgment", "reluctantly and rarely", "according to fixed habit"],
             1,
-            ["Law is irrelevant.",
+            ["The word is related to judge, but the birds are using good sense, not sitting in court.",
              "Correct. The birds adjust the depth of torpor sensibly to conditions.",
              "The text describes adjusting torpor to need, not avoiding it.",
              "The use varies with conditions, so it is not fixed."],
@@ -1218,7 +1219,8 @@ PASSAGES3 = [
              "The text says single exact equivalents often do not exist."],
             "The argument moves from the window metaphor's falseness to the translator as author."),
         "inference": (
-            "The author would most likely agree with which statement about a translator who 'invents new images to save the beat'?",
+            "The author would most likely agree with which statement about a translator who invents new "
+            "images in order to save the rhythm of a poem?",
             ["The translator has betrayed the author and produced a clearly inferior work.",
              "The translator has made a defensible choice that nonetheless departs from the original.",
              "The translator has produced the only acceptable version of the poem.",
@@ -1245,10 +1247,11 @@ PASSAGES3 = [
             "As used in the text, the phrase “go slack” most nearly means",
             ["become loosely fastened", "lose tension or energy", "fall inactive in business", "grow careless about duty"],
             1,
-            ["Nothing is fastened.",
+            ["A rope goes slack in that sense; the poem loses its tight beat.",
              "Correct. A poem whose rhythm is lost loses its tautness.",
-             "The commercial sense does not apply.",
-             "Duty is not at issue."],
+             "Trade goes slack in that sense; the poem is still there, only its rhythm is weaker.",
+             "A worker goes slack in that sense, but these translators have chosen to save the sense of "
+             "the poem."],
             "A poem that goes slack has lost its rhythmic tension."),
         "evidence": (
             "Which quotation best supports the claim that exact equivalence between languages is often impossible?",
@@ -1266,19 +1269,16 @@ PASSAGES3 = [
     {
         "id": "icefish", "title": "Blood That Will Not Freeze",
         "text": (
-            "The waters around Antarctica hover just below the freezing point of fresh "
-            "water all year, kept liquid only by their salt. A fish's blood is less salty "
-            "than the sea, so by rights the fish that live there should freeze solid from "
-            "the inside. They do not, and the reason is a family of proteins unlike "
-            "anything in warm-water species. These antifreeze proteins do not lower the "
-            "freezing point of blood the way salt does. Instead they attach to the faces "
-            "of any ice crystal that begins to form and stop it from growing, so that the "
-            "crystal stays microscopic and harmless. The strategy is cheap: a small amount "
-            "of protein guards an enormous volume of blood. Genetic comparisons suggest "
-            "the proteins arose from a digestive enzyme whose gene was copied and "
-            "gradually altered over millions of years. The fish did not invent a new "
-            "molecule from nothing. It repurposed an old one, which is how evolution "
-            "usually proceeds."),
+            "The waters around Antarctica hover just below the freezing point of fresh water all year, "
+            "kept liquid only by their salt. A fish's blood is less salty than the sea, so by rights the "
+            "fish that live there should freeze solid from the inside. They do not, and the reason is a "
+            "family of proteins that their warm-water relatives lack. These antifreeze proteins do not "
+            "lower the freezing point of blood the way salt does. Instead they attach to the faces of any "
+            "ice crystal that begins to form and stop it from growing, so that the crystal stays "
+            "microscopic and harmless. The strategy is cheap: a small amount of protein guards an enormous "
+            "volume of blood. Genetic comparisons suggest the proteins arose from a digestive enzyme whose "
+            "gene was copied and gradually altered over millions of years. The fish did not invent a new "
+            "molecule from nothing. It repurposed an old one, which is how evolution usually proceeds."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Antarctic fish keep their blood liquid by maintaining a salt concentration higher than that of the surrounding seawater.",
@@ -1317,12 +1317,12 @@ PASSAGES3 = [
             "The ending generalizes from the fish to evolution at large."),
         "wic": (
             "Which choice best captures the meaning of “cheap” as used in the text?",
-            ["of poor or inferior quality", "easily bought in stores", "economical", "unworthy of respect"],
+            ["of poor or inferior quality", "easy to obtain anywhere", "economical", "unworthy of respect"],
             2,
-            ["The strategy is effective, not shoddy.",
-             "Nothing is purchased.",
+            ["A cheap chair may be badly made, but this strategy works well for the little it uses.",
+             "The word is about how little protein is needed, not about where to find it.",
              "Correct. A small amount of protein protects a large volume of blood, so the cost is low.",
-             "No contempt is implied."],
+             "A cheap trick earns contempt; the author admires this one."],
             "'Cheap' here means low in cost to the organism."),
         "evidence": (
             "Which detail best supports the claim that the proteins work differently from salt?",
@@ -1392,10 +1392,10 @@ PASSAGES3 = [
             "As used in the text, the word “good” most nearly means",
             ["morally upright", "in working condition", "reserved for special occasions", "kind and generous"],
             2,
-            ["A coat has no morals.",
-             "Function is not the sense.",
+            ["A person is good in that sense; this is the coat she keeps for important days.",
+             "Good brakes are brakes that work; the coat is good because it is her best.",
              "Correct. Her 'good coat' is her best one, worn for an important day.",
-             "Kindness does not apply to a coat."],
+             "A neighbor is good in that sense; this is the coat she keeps for important days."],
             "'Good coat' is the one kept for best."),
         "evidence": (
             "Which quotation best supports the idea that Mrs. Abernathy has not been honest with her family?",
@@ -1538,9 +1538,9 @@ PASSAGES3 = [
             "As used in the text, the word “offsets” most nearly means",
             ["prints", "postpones", "measures", "counterbalances"],
             3,
-            ["The printing sense is irrelevant.",
-             "Delay is not meant.",
-             "Measurement is not the sense.",
+            ["Offset is a way of printing, but here a benefit makes up for lost time.",
+             "The lost time is not put off until later; something else is meant to make up for it.",
+             "A larger house does not measure the lost time; it is supposed to make up for it.",
              "Correct. A benefit that offsets lost time compensates for it."],
             "'Offsets' means balances out."),
         "evidence": (
@@ -1586,13 +1586,13 @@ PASSAGES3 = [
             "The lesson was trust, not theory."),
         "inference": (
             "The narrator's comment 'I had theories' most strongly implies that",
-            ["she had studied swimming more thoroughly than her instructor had",
-             "she believed that the children's fear was far more rational than her own was",
-             "she intended to teach swimming herself once she had learned",
-             "her knowledge about swimming did not help her once she was in the water"],
+            ["the narrator had studied swimming more thoroughly than the instructor had",
+             "the narrator believed that the children's fear was far more rational than an adult's",
+             "the narrator intended to teach swimming after learning to do it",
+             "knowledge about swimming was no help once the narrator was in the water"],
             3,
             ["No comparison with Rosa's knowledge is made.",
-             "She contrasts the children's theory-free fear with her own, but does not call theirs more rational.",
+             "The narrator contrasts the children's theory-free fear with an adult's, but does not call theirs more rational.",
              "No such intention is expressed.",
              "Correct. The next sentence says all of it 'deserted me the moment my feet left the bottom.'"],
             "The theories are set up to be shown useless."),
@@ -1604,7 +1604,7 @@ PASSAGES3 = [
              "reveal that the class had grown too large for the municipal pool"],
             1,
             ["Nothing suggests quitting.",
-             "Correct. After measuring progress in weeks and pool widths, she stops needing to measure at all.",
+             "Correct. After measuring progress in weeks and pool widths, the narrator stops needing to measure at all.",
              "The point is about progress, not memory.",
              "Class size is not mentioned."],
             "Ceasing to count signals ease."),
@@ -1612,10 +1612,10 @@ PASSAGES3 = [
             "As used in the text, the word “deserted” most nearly means",
             ["left uninhabited", "abandoned", "rewarded", "fled from military service"],
             1,
-            ["The landscape sense does not apply.",
+            ["A town is deserted in that sense; the narrator's knowledge left her.",
              "Correct. The narrator's knowledge left her when she needed it.",
-             "This is unrelated.",
-             "The military sense does not fit."],
+             "A just desert is a reward, but that is a different word with the same spelling.",
+             "A soldier deserts in that sense; here it is knowledge that will not stay when it is needed."],
             "Knowledge that deserts you abandons you."),
         "evidence": (
             "Which quotation best supports the idea that the narrator's progress depended on letting go of control?",
@@ -1624,7 +1624,7 @@ PASSAGES3 = [
              "'I knew about buoyancy and breath control and the physics of floating, and all of it deserted me'",
              "'By the fourth week I could cross the pool'"],
             0,
-            ["Correct. Trusting the water to hold her is the act of surrendering control.",
+            ["Correct. Trusting the water is the act of surrendering control.",
              "This is setting.",
              "This describes the failure of knowledge, not the act of letting go.",
              "This is the result, not the cause."],
@@ -1758,8 +1758,8 @@ PASSAGES3 = [
             "As used in the text, the word “smoothed” most nearly means",
             ["flattened a rough surface", "calmed an angry listener", "made more orderly and coherent", "removed all emotion from"],
             2,
-            ["No physical surface is involved.",
-             "Listeners' moods are not at issue.",
+            ["A carpenter smooths a board in that sense; here a story loses its rough edges.",
+             "Smooth words can calm someone, but it is the account that is smoothed, not a listener.",
              "Correct. Each retelling tidied the story, removing gaps and inconsistencies.",
              "The retellings added vivid details rather than draining emotion."],
             "Smoothing an account makes it neater and more consistent."),
@@ -1832,9 +1832,9 @@ PASSAGES3 = [
             "Which choice gives the closest meaning of “grammar” as it is used in the text?",
             ["the formal study of language", "a textbook for students", "correct spelling and usage", "underlying set of rules"],
             3,
-            ["No academic study is meant.",
-             "No textbook is involved.",
-             "Spelling is irrelevant to music.",
+            ["Students take grammar as a subject; here the word names the rules that players follow.",
+             "An old word for a schoolbook is a grammar, but nothing here is being read.",
+             "Good grammar in an essay is correct usage; here the rules are those of a musical exchange.",
              "Correct. Call and response is the rule system that governs improvisation."],
             "'Grammar' here is the structure that makes improvisation coherent."),
         "evidence": (
@@ -1904,10 +1904,10 @@ PASSAGES3 = [
             "As used in the text, the word “drifted” most nearly means",
             ["floated along on water", "changed gradually", "wandered without purpose", "piled up in heaps"],
             1,
-            ["No water is involved.",
+            ["A log drifts in that sense; what moves here is a number, and slowly.",
              "Correct. The atmospheric fraction has shifted slowly over time.",
-             "Purposelessness is not the point.",
-             "The snowdrift sense does not apply."],
+             "A traveler drifts in that sense; the fraction simply changed a little at a time.",
+             "Snow drifts in that sense; the fraction of carbon-14 did not heap up."],
             "A fraction that has drifted has changed slowly."),
         "evidence": (
             "Which detail best supports the claim that the method is useless for very old remains?",
@@ -1950,7 +1950,7 @@ PASSAGES3 = [
              "This is the view the author criticizes."],
             "Idle time is defended both for its own sake and for what it yields."),
         "inference": (
-            "The author would most likely view a person who takes walks 'in order to be more creative' as",
+            "The author would most likely view a person who takes walks in order to become more creative as",
             ["still treating idle time as a means rather than an end",
              "having fully adopted the author's recommendation",
              "likely to produce fewer insights than someone who never rests",
@@ -1977,10 +1977,10 @@ PASSAGES3 = [
             "As used in the text, the word “respectable” most nearly means",
             ["of good family", "socially approved", "fairly large in amount", "honest and law-abiding"],
             1,
-            ["Family is irrelevant.",
+            ["An old-fashioned speaker calls a family respectable; here it is a use of time.",
              "Correct. Purposeless time is less admired by a productivity culture than rest-as-investment.",
-             "Quantity is not the sense.",
-             "Legality is not at issue."],
+             "A respectable sum is a fairly large one; the author is talking about approval, not amount.",
+             "Resting breaks no law; it is only less admired than work."],
             "'Less respectable' means less approved of."),
         "evidence": (
             "Which quotation best supports the claim that constant activity undermines thinking?",
@@ -2099,7 +2099,7 @@ PASSAGES3 = [
             "The detail that the narrator 'did not call anyone' most strongly suggests that",
             ["the moment was a private act of remembrance",
              "the narrator had become estranged from the rest of the family",
-             "the narrator wanted to keep all of the figs for herself",
+             "the narrator did not want to share the figs with anyone",
              "the narrator was ashamed to be seen tending the tree"],
             0,
             ["Correct. Eating the first fig alone, in the grandmother's place, is a quiet tribute.",
@@ -2110,7 +2110,7 @@ PASSAGES3 = [
         "structure": (
             "The sentence 'I remembered the order of the knots' functions to",
             ["explain the technical method by which the tree was protected from frost",
-             "reveal that the narrator had absorbed more from the grandmother than she had realized",
+             "reveal that the narrator had learned more from the grandmother than it had seemed at the time",
              "show that the grandmother had explicitly taught the narrator how to wrap the tree each fall",
              "indicate that the narrator had forgotten everything else about the grandmother"],
             1,
@@ -2123,10 +2123,10 @@ PASSAGES3 = [
             "As used in the text, the word “bore” most nearly means",
             ["tolerated patiently", "carried a heavy weight", "produced fruit", "drilled a hole"],
             2,
-            ["Tolerance does not apply to a tree.",
-             "No weight is carried.",
+            ["A patient person bears pain in that sense; the tree gave figs.",
+             "A beam bears a load in that sense; the next sentence is about the first fig.",
              "Correct. 'The tree bore that year' means it yielded figs.",
-             "Drilling is irrelevant."],
+             "A drill bores a hole, and bored is its past tense; bore here comes from bear."],
             "A tree that bears produces fruit."),
         "evidence": (
             "Which quotation best supports the idea that the narrator once viewed the grandmother's habits with discomfort?",
@@ -2165,7 +2165,7 @@ PASSAGES3 = [
              "The critics of flying buttresses were correct that the structures were dangerously unstable."],
             0,
             ["Correct. The passage states the contradiction and explains how external supports resolved it.",
-             "The text says contemporaries 'were not universally impressed.'",
+             "The text says that later critics 'were not universally impressed.'",
              "The builders achieved large windows rather than abandoning them.",
              "The buildings stood for eight centuries."],
             "The buttress as solution to the contradiction is the thesis."),
@@ -2197,10 +2197,10 @@ PASSAGES3 = [
             "As used in the text, the word “afford” most nearly means",
             ["pay for", "accommodate without failing", "supply to others", "be willing to risk"],
             1,
-            ["Money is not the issue.",
+            ["A family can afford a car in that sense; the wall is limited by its weight, not by money.",
              "Correct. A thick wall could structurally bear only small windows.",
-             "Supplying is not the sense.",
-             "Risk is not quite the sense; capacity is."],
+             "A hill affords a view in that sense; the sentence is about how much opening the wall can stand.",
+             "A leader who cannot afford a mistake is weighing a risk; the wall either stands or falls."],
             "The windows a wall 'could afford' are those it could bear."),
         "evidence": (
             "Which quotation best explains why thick walls limited window size?",
@@ -2220,64 +2220,68 @@ PASSAGES3 = [
         "text": (
             "Grocery stores do not give away cubes of cheese on toothpicks out of generosity. The practice "
             "exploits one of the most reliable regularities in human behavior: a person who receives "
-            "something, even something trivial and unrequested, feels obliged to give something back. In one "
-            "field experiment, waiters who left a single mint with the bill saw tips rise by about three "
-            "percent. Two mints raised tips by fourteen percent. The most striking result came when the "
-            "waiter left one mint, began to walk away, then turned back and offered a second 'for you nice people.' Tips rose by twenty-three percent, though the customers received exactly what the "
-            "two-mint group had received. The difference lay in the apparent intention. A gift that seems "
-            "personal creates a larger debt than one that seems routine. The obligation operates below the "
-            "level of argument; few diners, asked to explain the size of the tip they left, would think to "
-            "mention a mint at all. Anthropologists have documented the same pull in societies with no "
-            "restaurants and no mints."),
+            "something, even something trivial and unrequested, feels obliged to give something back. In "
+            "one field experiment, a single piece of candy left with the bill raised a server's tips by "
+            "about three percent. Two pieces raised them by about fourteen percent. The most striking "
+            "result came when the server left one piece, began to walk away, then turned back and offered "
+            "a second. Tips rose by about twenty-one percent, though the customers received exactly what "
+            "the two-piece group had received. The difference lay in the apparent intention. A gift that "
+            "seems personal creates a larger debt than one that seems routine. The obligation operates "
+            "below the level of argument; few diners, asked to explain the size of the tip they left, "
+            "would think to mention a piece of candy at all. Anthropologists have documented the same pull "
+            "in societies with no restaurants and no candy."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
-            ["Restaurants can reliably increase their tips by instructing waiters to leave exactly two mints with every bill they present.",
+            ["Restaurants can reliably increase their tips by instructing waiters to leave exactly two "
+             "pieces of candy with every bill.",
              "Receiving a gift, especially one that seems personal, creates an obligation that shapes behavior without people's awareness.",
              "Customers who are told about experiments on tipping become more generous because they appreciate the researchers' honesty.",
              "Grocery stores give away free samples primarily because shoppers are more likely to buy products they have already tasted."],
             1,
-            ["Two mints were not the most effective condition, and the passage is about the general principle.",
+            ["Two pieces left together were not the most effective gift, and the passage is about the "
+             "general principle.",
              "Correct. The experiment, the role of apparent intention, and the unconscious nature of the pull all support this.",
              "The text says nothing about telling customers of the research.",
              "Tasting is not the explanation the text gives; reciprocity is."],
             "Reciprocity, intensified by perceived intention and operating unconsciously, is the thesis."),
         "inference": (
-            "The text suggests that the 'for you nice people' group tipped more than the two-mint group because",
-            ["the second mint appeared to reflect a personal decision rather than a policy",
-             "they received a greater number of mints than the two-mint group had received",
+            "The text suggests that customers who were offered a second piece of candy tipped more than "
+            "the two-piece group because",
+            ["the second piece appeared to reflect a personal decision rather than a policy",
+             "they received a greater amount of candy than the two-piece group had received",
              "the waiter spent more time at their table than at the other tables",
              "they had been informed about the experiment before the meal began"],
             0,
             ["Correct. 'The difference lay in the apparent intention'; the gift seemed personal.",
-             "The text says they received 'exactly what the two-mint group had received.'",
+             "The text says they received 'exactly what the two-piece group had received.'",
              "Time at the table is not mentioned.",
              "Nothing suggests that the customers knew of the experiment."],
             "Perceived personal intention enlarged the sense of debt."),
         "structure": (
-            "The reference to anthropologists in the second-to-last sentence serves to",
+            "The reference to anthropologists in the last sentence serves to",
             ["introduce evidence that contradicts the results of the restaurant experiment",
              "explain why some societies developed without restaurants",
              "suggest that the pattern is not limited to one setting or culture",
-             "shift the discussion to the history of mints as a confection"],
+             "show that the custom of tipping began outside restaurants"],
             2,
             ["The anthropological evidence agrees with the experiment.",
              "The absence of restaurants is incidental.",
              "Correct. 'The same pull' appears in very different societies, showing generality.",
-             "Mints are not the topic."],
+             "Nothing is said about where tipping began."],
             "The sentence broadens the finding beyond restaurants."),
         "wic": (
             "As used in the text, the word “exploits” most nearly means",
             ["treats unfairly", "performs heroically", "explores in detail", "makes use of"],
             3,
             ["The sense is strategic use, not mistreatment.",
-             "Heroism is irrelevant.",
-             "Exploration is not meant.",
+             "Heroic deeds are exploits, but the word is a verb here, and stores are doing nothing brave.",
+             "To explore is to look into something; the stores put the habit to use.",
              "Correct. The practice takes advantage of a behavioral regularity."],
             "'Exploits' here means takes advantage of."),
         "evidence": (
             "Which detail best supports the claim that the obligation operates 'below the level of argument'?",
-            ["Few diners, asked about the size of their tip, would think to mention a mint.",
-             "Two mints raised tips by fourteen percent compared with the group that received none.",
+            ["Few diners, asked about the size of their tip, would think to mention the candy.",
+             "Two pieces of candy raised tips by fourteen percent compared with no candy.",
              "Grocery stores give away cheese on toothpicks to shoppers.",
              "Anthropologists have documented the same pull in other societies."],
             0,
@@ -2433,21 +2437,18 @@ PASSAGES3 = [
     {
         "id": "hot_hand", "title": "Streaks",
         "text": (
-            "Basketball fans share a conviction: a player who has made several shots in a "
-            "row is 'hot' and more likely to make the next one. In the 1980s, researchers "
-            "examined thousands of shots from professional games and reported that the "
-            "conviction was an illusion. A player's chance of making a shot after a "
-            "string of hits was no higher than after a string of misses. Streaks were "
-            "simply what randomness looks like, the way a fair coin produces runs of "
-            "heads. The finding became a textbook example of how people see patterns in "
-            "noise. Then, three decades later, two economists noticed a subtle flaw. If "
-            "you select, from a random sequence, the shots that follow three hits, the "
-            "remaining pool is slightly depleted of hits, so the expected success rate in "
-            "that selected pool is actually below the player's overall average. Measured "
-            "against the correct baseline, the original data showed a modest hot hand "
-            "after all—a few percentage points, not the dramatic effect fans imagine, "
-            "but real. The textbook example of a bias turned out to contain a bias of its "
-            "own."),
+            "Basketball fans share a conviction: a player who has made several shots in a row is 'hot' and "
+            "more likely to make the next one. In the 1980s, researchers examined thousands of shots from "
+            "professional games and reported that the conviction was an illusion. A player's chance of "
+            "making a shot after a string of hits was no higher than after a string of misses. Streaks "
+            "were simply what randomness looks like, the way a fair coin produces runs of heads. The "
+            "finding became a textbook example of how people see patterns in noise. Then, three decades "
+            "later, two economists noticed a subtle flaw. If you select, from a random sequence, the shots "
+            "that follow three hits, the remaining pool is slightly depleted of hits, so the expected "
+            "success rate in that selected pool is actually below the player's overall average. Measured "
+            "against the correct baseline, the original data showed signs of a hot hand after all. Later "
+            "studies suggest that only some players have one, and that it is far smaller than fans "
+            "imagine. The textbook example of a bias turned out to contain a bias of its own."),
         "main_idea": (
             "Which choice best states the main idea of the text?",
             ["Basketball players who have made several shots in a row are far more likely to make their next shot than even their fans realize.",
@@ -2455,7 +2456,7 @@ PASSAGES3 = [
              "Researchers in the 1980s proved beyond any doubt that streaks in basketball are the product of pure randomness.",
              "Economists have shown that the hot hand is a much larger effect than coaches and fans have traditionally believed."],
             1,
-            ["The effect is 'a few percentage points,' smaller than fans imagine.",
+            ["The text calls the effect 'far smaller than fans imagine.'",
              "Correct. The passage recounts the original finding, the flaw, and the modest real effect.",
              "The finding was later overturned.",
              "The effect is smaller, not larger, than fans believe."],
@@ -2488,23 +2489,23 @@ PASSAGES3 = [
             "As used in the text, the word “depleted” most nearly means",
             ["exhausted from effort", "emptied completely", "lowered in value", "reduced in supply"],
             3,
-            ["Fatigue is irrelevant.",
+            ["A runner is depleted in that sense; the pool simply holds fewer hits.",
              "The pool is 'slightly' depleted, not emptied.",
-             "Value is not the sense.",
+             "The word is about how many hits are left, not about what a hit is worth.",
              "Correct. The remaining pool has fewer hits than average."],
             "'Depleted of hits' means having fewer hits."),
         "evidence": (
             "Which detail best supports the claim that the hot hand is real but small?",
-            ["The corrected analysis showed an effect of a few percentage points.",
+            ["Later studies found a hot hand in only some players and found it small.",
              "A fair coin produces runs of heads.",
              "Fans believe a player who has made several shots is hot.",
              "The finding became a textbook example of seeing patterns in noise."],
             0,
-            ["Correct. 'A few percentage points ... but real' is the size and reality of the effect.",
+            ["Correct. This gives both halves of the claim: some players show the effect, and it is small.",
              "This illustrates randomness, not the effect.",
              "This is belief, not evidence.",
              "This concerns the original finding's reputation."],
-            "The few-percentage-points detail is the evidence."),
+            "The sentence about later studies reports both that the effect exists and how large it is."),
     },
     {
         "id": "pencil_lead", "title": "Not Lead at All",
@@ -2530,7 +2531,7 @@ PASSAGES3 = [
             2,
             ["The text says the lead 'has never been lead.'",
              "The inventor was making pencils, not cannonballs.",
-             "Correct. The passage follows graphite from the storm to the mine to the clay process.",
+             "Correct. The passage follows graphite from its discovery to the guarded mine to the clay process.",
              "Shepherds marked sheep; paper writing is not mentioned."],
             "The history of the pencil core is the thread."),
         "inference": (
@@ -2561,10 +2562,10 @@ PASSAGES3 = [
             "As used in the text, the phrase “cut off from” most nearly means",
             ["severed physically from", "interrupted while speaking about", "denied access to", "excluded from an inheritance of"],
             2,
-            ["No physical severing is meant.",
-             "Speech is irrelevant.",
+            ["A branch is cut off in that sense; a wartime inventor could not get supplies.",
+             "A speaker is cut off in that sense; the inventor lacked graphite, not a chance to talk.",
              "Correct. War prevented the inventor from obtaining English graphite.",
-             "Inheritance is irrelevant."],
+             "An heir is cut off in that sense; here it is war that stops a supply."],
             "To be cut off from a supply is to be unable to get it."),
         "evidence": (
             "Which quotation best supports the claim that the French method made the English deposit unnecessary?",
@@ -2633,9 +2634,9 @@ PASSAGES3 = [
             "Which choice best captures the meaning of “sheds” as used in the text?",
             ["loses hair or skin", "stores in a small building", "gives off light", "diverts away"],
             3,
-            ["The biological sense does not apply.",
-             "The building sense is irrelevant.",
-             "Light is not involved.",
+            ["A dog sheds in that sense; the pavement gets rid of water that falls on it.",
+             "A shed is a small building, but the word is a verb here, and the water is not kept.",
+             "A lamp sheds light; the pavement sends water away into drains.",
              "Correct. Pavement channels rain off into drains."],
             "To shed rain is to carry it off."),
         "evidence": (
@@ -2707,8 +2708,8 @@ PASSAGES3 = [
             "As used in the text, the word “absurdly” most nearly means",
             ["in a comical manner", "loudly and dramatically", "with deliberate exaggeration", "in a way that defied reason"],
             3,
-            ["Nothing is comic here.",
-             "The feeling is silent.",
+            ["Something absurd can be funny, but Ben is hurt and is puzzled that he should be.",
+             "He says nothing; he only watches her write.",
              "The feeling is involuntary, not exaggerated.",
              "Correct. Ben knows the feeling makes no sense, since Dana offered him the clock."],
             "'Absurdly' marks the feeling as irrational."),
@@ -2731,47 +2732,39 @@ PAIRED3 = [
     {
         "id": "remote_work",
         "text_a": (
-            "Supporters of remote work point to a decade of surveys in which employees "
-            "report doing more in fewer hours when they work from home. The savings are not "
-            "mysterious: no commute, fewer interruptions, and the freedom to schedule deep "
-            "work when one's attention is sharpest. Companies that measured output rather "
-            "than hours, the author notes, found that productivity held steady or rose "
-            "when offices closed, while turnover fell. The office, on this view, was never "
-            "where the work got done; it was where the work got watched. A firm that "
-            "insists on attendance is paying for supervision it does not need and losing "
-            "workers who can find flexibility elsewhere."),
+            "In a decade of surveys, employees report that they do more in fewer hours when they work from home. "
+            "There is no commute, and deep work can wait for the hour when attention is sharpest. Companies that "
+            "measured output found that it held steady or rose when offices closed, while turnover fell. The office "
+            "was never where the work got done; it was where the work got watched."),
         "text_b": (
-            "The productivity gains reported by remote workers are real but misleading, "
-            "this author argues, because they measure the wrong period. In the first year "
-            "of working from home, employees drew on relationships and shared knowledge "
-            "built over years in the office. The question is what happens when that stock "
-            "runs down. Studies tracking new hires who never met their colleagues in "
-            "person find slower skill growth and weaker ties to the people who could help "
-            "them. Individual output may hold up; the collective capacity to train, "
-            "mentor, and improvise together erodes quietly. The office, the author "
-            "concludes, was less a place of supervision than a place of apprenticeship."),
+            "The gains reported by remote workers are real but misleading, because they measure the wrong period. In "
+            "the first year at home, employees drew on relationships built over years in the office. What happens "
+            "when that stock runs down? One study of software engineers found that new hires who sat apart from their "
+            "teammates got less feedback. Individual output may hold up while the training of people erodes. The "
+            "office was less a place of supervision than a place of apprenticeship."),
         "questions": [
             ("Which choice best describes the relationship between the two texts?",
              ["Text 2 accepts the evidence cited in Text 1 but argues that it overlooks longer-term costs.",
-              "Text 2 rejects the surveys cited in Text 1 as fabrications produced by supporters of remote work.",
+              "Text 2 disputes the surveys cited in Text 1, since employees judge their own work too kindly.",
               "Text 1 and Text 2 agree that the office served mainly to supervise employees.",
-              "Text 1 and Text 2 both argue that remote work should be abandoned entirely."],
+              "Text 2 argues that the gains described in Text 1 came from longer working days."],
              0,
              ["Correct. Text 2 calls the gains 'real but misleading' and points to costs that appear later.",
-              "Text 2 calls the gains real, not fabricated.",
+              "Text 2 calls the gains 'real but misleading'; it does not doubt what employees report.",
               "Text 2 calls the office 'a place of apprenticeship,' not supervision.",
-              "Text 1 favors remote work, and Text 2 does not call for abandoning it."],
+              "Text 1 speaks of fewer hours, and Text 2 does not say otherwise."],
              "Text 2 grants the data and shifts the time frame."),
             ("How would the author of Text 2 most likely respond to Text 1's claim that the office was 'where the work got watched'?",
              ["by agreeing that supervision was the office's only real purpose",
               "by arguing that the office's more important role was developing workers' skills and relationships",
               "by insisting that remote employees are in fact monitored far more closely than office workers ever were",
-              "by denying that any companies ever measured output rather than hours"],
+              "by pointing out that output was measured over too long a period"],
              1,
              ["Text 2 explicitly rejects supervision as the office's main role.",
               "Correct. Text 2 says the office 'was less a place of supervision than a place of apprenticeship.'",
               "Monitoring of remote workers is not discussed in Text 2.",
-              "Text 2 does not dispute the output measurements."],
+              "Text 2 says that the gains come from the first year; its complaint is that the period was "
+              "too short."],
              "Text 2 reframes the office as a site of apprenticeship."),
             ("Based on the texts, both authors would most likely agree that",
              ["new hires are better served by remote work than by working alongside colleagues in an office",
@@ -2789,25 +2782,17 @@ PAIRED3 = [
     {
         "id": "wolf_return",
         "text_a": (
-            "When wolves were returned to a mountain national park after seventy years' "
-            "absence, the author observes, the landscape itself seemed to change. Elk, "
-            "which had grazed riverbanks bare without fear, began to move and to avoid "
-            "open valleys. Willows and aspens recovered along the streams, beavers "
-            "returned to build dams in the slower water, and songbirds followed the new "
-            "cover. Ecologists describe the pattern as a trophic cascade: the effect of a "
-            "top predator flowing down through the food web to reshape plants and even "
-            "the course of rivers. The wolves, in this account, did not merely add a "
-            "species. They restored a process that the park had been missing."),
+            "When wolves were returned to a mountain national park after seventy years' absence, the landscape itself "
+            "seemed to change. Elk, which had grazed riverbanks bare, began to avoid open valleys. Willows recovered "
+            "along the streams, beavers came back to build dams, and songbirds followed the new cover. Ecologists "
+            "call the pattern a trophic cascade. The wolves did not merely add a species. They restored a process "
+            "that the park had been missing."),
         "text_b": (
-            "The story of wolves remaking a park is appealing, this author concedes, but "
-            "the evidence is thinner than the popular version suggests. Willow recovery "
-            "along some streams coincided with the wolves' return, yet other streams show "
-            "no recovery at all, and the elk population was also being reduced by hunting "
-            "outside the park and by harsh winters. Separating the wolves' contribution "
-            "from these other factors has proven difficult. The author does not deny that "
-            "predators matter. The concern is that a tidy narrative, repeated often "
-            "enough, substitutes for the messier work of measurement, and that managers "
-            "elsewhere may expect results that a single reintroduction cannot guarantee."),
+            "The story is appealing, but the evidence is thinner than the popular version suggests. Willows recovered "
+            "along some streams, yet other streams show no recovery at all. The elk were also being reduced by "
+            "hunting outside the park and by harsh winters, and the wolves' share is hard to separate from the rest. "
+            "Predators do matter. But a tidy narrative is not a measurement, and managers elsewhere may come to "
+            "expect results that wolves alone cannot guarantee."),
         "questions": [
             ("Which choice best describes how Text 2 responds to Text 1?",
              ["It denies that willows or beavers returned to the park after the wolves did.",
@@ -2838,14 +2823,14 @@ PAIRED3 = [
               "reintroducing wolves elsewhere will reliably produce the same results"],
              1,
              ["Text 2 cites hunting as a factor.",
-              "Correct. Text 1 describes a cascade, and Text 2 'does not deny that predators matter.'",
+              "Correct. Text 1 describes a cascade, and Text 2 grants that 'predators do matter.'",
               "Text 2 disputes a full explanation.",
               "Text 2 warns against exactly this expectation."],
              "Both grant that predators matter beyond their prey."),
             ("Which choice best states a point on which Text 2 directly challenges Text 1?",
              ["whether elk had grazed the riverbanks before the wolves returned",
               "whether ecologists are correct to use the term trophic cascade for patterns of this kind",
-              "whether every stream in the park showed willow recovery after the wolves returned",
+              "how widely willows recovered along the park's streams after the wolves returned",
               "whether wolves had been absent from the park for seventy years"],
              2,
              ["Neither text disputes the earlier grazing.",
@@ -2858,19 +2843,15 @@ PAIRED3 = [
     {
         "id": "by_heart",
         "text_a": (
-            "A poem learned by heart can be taken anywhere: onto a bus, into a waiting room, to a graveside. Critics "
-            "of memorizing call it parroting. They suppose that a student either understands a poem or memorizes it, "
-            "as if the one crowded out the other. But some lines open only on the hundredth repetition, years after "
-            "the test is over, and a student who never learned them will not be there when they do. Teachers cannot "
-            "know which lines those will be. They can only see to it that there are some, stored where no one can "
-            "take them away."),
+            "A poem learned by heart can be taken anywhere: onto a bus, to a graveside. Critics call this parroting, "
+            "as if learning the words crowded out the meaning. But some lines open only on the hundredth repetition, "
+            "years after the test is over, and a student who never learned them will not be there to see it. Teachers "
+            "cannot know which lines those will be. They can only see to it that there are some."),
         "text_b": (
-            "I can still recite forty lines that I learned at fourteen, and I am glad of it. I was also the kind of "
-            "child who enjoyed reciting. For the girl who sat beside me, the same assignment proved that poetry was "
-            "one more way of being obedient. She spent an hour drilling lines that somebody else had chosen. In that "
-            "hour she might have read a dozen poems and found one she liked, and then, perhaps, gone looking for "
-            "another. A long life with poems can begin in more than one way, but it seldom begins with a grade for "
-            "getting the words right."),
+            "I can still recite forty lines that I learned at fourteen, and I am glad of it. But I liked reciting. To "
+            "the girl beside me, poetry became one more way of being obedient. She spent an hour drilling lines that "
+            "somebody else had chosen. In that hour she might have read a dozen poems and found one she liked. A long "
+            "life with poems seldom begins with a grade for getting the words right."),
         "questions": [
             ("Which choice best describes how Text 2 relates to Text 1?",
              ["It rejects the idea that lines learned in school can stay with a person for years.",
@@ -2914,25 +2895,16 @@ PAIRED3 = [
     {
         "id": "whose_artifacts",
         "text_a": (
-            "Objects taken from their countries of origin during periods of conquest, the "
-            "author argues, should be returned to the communities from which they came. A "
-            "ceremonial mask displayed in a glass case thousands of miles from the people "
-            "who made it has been severed from its meaning; it has become a decoration. "
-            "The argument that large museums 'preserve' such objects for all humanity "
-            "assumes that the original owners cannot be trusted with their own heritage, "
-            "a claim that would be recognized as insulting in any other context. Return is "
-            "not a loss to the world's knowledge. It is a correction, and the museums that "
-            "make it will find their remaining collections easier to defend."),
+            "Objects taken from their countries during periods of conquest should be returned to the communities that "
+            "made them. A mask in a glass case, far from its people, has lost its meaning; it has become a "
+            "decoration. We are told that large museums keep such things safe for all humanity, as if the owners "
+            "could not be trusted with their own heritage. That is an insult. Return is a correction."),
         "text_b": (
-            "The author agrees that many objects were acquired unjustly and that some "
-            "should go home. But a blanket rule of return, the text cautions, would treat "
-            "every case as identical when they are not. Some objects were purchased "
-            "fairly; some come from peoples who no longer exist as a community; some are "
-            "claimed by more than one modern nation. Large museums, whatever their "
-            "origins, allow a visitor from anywhere to encounter the art of everywhere in "
-            "a single afternoon, an experience with real value. The better path, the "
-            "author suggests, is case-by-case negotiation, long-term loans, and shared "
-            "custody, rather than a principle that sounds just and resolves nothing."),
+            "Many objects in museums were acquired unjustly, and some should go home. But a blanket rule would treat "
+            "every case as identical. Some objects were purchased fairly; some are claimed by more than one modern "
+            "nation. And a large museum lets a visitor from anywhere meet the art of everywhere in one afternoon, an "
+            "experience with real value. Better to negotiate case by case, with loans and shared custody, than to "
+            "announce a principle that sounds just and resolves nothing."),
         "questions": [
             ("Which choice best describes how Text 2 relates to Text 1?",
              ["It rejects Text 1's claim that any objects were acquired unjustly.",
@@ -2948,42 +2920,39 @@ PAIRED3 = [
             ("The author of Text 2 would most likely respond to Text 1's description of a mask as 'a decoration' by",
              ["noting that the museum encounter has value of its own even if some meaning is lost",
               "agreeing that the mask has no value whatsoever once removed from its original community",
-              "arguing that masks of that kind were never actually used in ceremonies",
-              "insisting that the mask should be destroyed rather than put on display"],
+              "arguing that such masks were usually made to be sold to travelers",
+              "replying that a loan would give the mask its meaning back"],
              0,
              ["Correct. Text 2 says encountering 'the art of everywhere' is 'an experience with real value.'",
               "Text 2 defends the museum experience.",
-              "Text 2 does not dispute the objects' origins.",
-              "Destruction is not suggested."],
+              "Text 2 says nothing about why the masks were made.",
+              "Text 2 offers loans as a way to settle a claim, not as a way to restore a meaning."],
              "Text 2 would defend the museum visit's value."),
             ("Based on the texts, the authors would most likely disagree about whether",
              ["some objects in museums were taken during periods of conquest",
               "a general principle of return is preferable to negotiating individual cases",
               "museums have any responsibility toward the communities that made the objects they hold",
-              "ceremonial masks were made by specific communities"],
+              "some communities cannot be trusted with their own heritage"],
              1,
              ["Both accept this.",
               "Correct. Text 1 argues for return as a principle; Text 2 prefers case-by-case negotiation.",
               "Both accept some responsibility.",
-              "Neither disputes this."],
+              "Text 1 calls this idea insulting, and Text 2 does not defend it."],
              "Principle versus case-by-case is the disagreement."),
         ],
     },
     {
         "id": "clock_change",
         "text_a": (
-            "Every March, in most of the United States, an hour of sleep is taken from people who did not offer it, "
-            "and in the days that follow, traffic accidents and heart attacks rise a little. The change was meant to "
-            "save fuel in wartime. A review of forty-four studies put the saving in electricity at about a third of "
-            "one percent. We should stop, and we should set the clocks for good to standard time, which puts noon "
-            "near the middle of the day. Morning light tells the body when to wake and, many hours later, when to "
-            "sleep. No law can move it."),
+            "Every March, in most of the United States, an hour of sleep is taken from us, and for days afterward "
+            "traffic accidents and heart attacks rise a little. In return, by one review, we save about a third of "
+            "one percent of our electricity. We should stop, and keep standard time, which puts noon near the middle "
+            "of the day. Morning light tells the body when to wake. No law can move it."),
         "text_b": (
             "By all means stop changing the clocks. But stop them in summer. At six in the morning few of us do "
-            "anything with light except draw the curtains against it. At six in the evening, light is used. Children "
-            "play in it, shops do business in it, and drivers can see who is crossing the road. One analysis found that keeping daylight saving time all year would prevent about 170 deaths among people on foot each year. The "
-            "body may well prefer the morning, as doctors tell us. But most of what we do outdoors, we do after "
-            "work."),
+            "anything with light except draw the curtains. In the evening children play in it, shops do business in "
+            "it, and drivers can see who is crossing. By one analysis, daylight saving time all year would save about "
+            "170 people on foot each year. The body may well prefer the morning. Most of us live after work."),
         "questions": [
             ("Which choice best describes the relationship between the texts?",
              ["They agree that the clocks should no longer be changed but disagree about which time to keep.",
@@ -3017,7 +2986,7 @@ PAIRED3 = [
               "the position of the sun at noon."],
              1,
              ["Only Text 1 mentions these, and it says that they are very small.",
-              "Correct. Text 1 speaks of accidents and heart attacks after the change, and Text 2 of deaths among "
+              "Correct. Text 1 speaks of accidents and heart attacks after the change, and Text 2 of the lives of "
               "people on foot.",
               "Only Text 2 mentions shops.",
               "Only Text 1 mentions noon."],
@@ -3028,25 +2997,17 @@ PAIRED3 = [
     {
         "id": "moon_money",
         "text_a": (
-            "Spending billions to send people to other worlds while problems remain "
-            "unsolved at home, the author argues, reflects misplaced priorities. The money "
-            "devoted to a single crewed mission could fund clean water for millions or "
-            "research into diseases that kill every year. Robots, moreover, can collect "
-            "most of the scientific data humans could, at a fraction of the cost and risk. "
-            "The romance of exploration is real, but romance is a poor basis for budgets. "
-            "A government's first obligation is to the people who already live on the "
-            "planet it governs, and every launch should be weighed against what the same "
-            "money could do for them."),
+            "Spending billions to send people to other worlds while problems go unsolved at home reflects misplaced "
+            "priorities. The price of one crewed mission could bring clean water to millions. Robots, moreover, can "
+            "collect most of the data humans could, at a fraction of the cost and risk. The romance of exploration is "
+            "real, but romance is a poor basis for budgets. A government's first obligation is to the people who are "
+            "already here."),
         "text_b": (
-            "The author does not dispute that needs on Earth are urgent, but argues that "
-            "framing the choice as exploration versus welfare is false. Space budgets are "
-            "a small fraction of national spending, far smaller than most people guess, "
-            "and cutting them would not transfer the savings to clean water; it would "
-            "simply reduce them. Meanwhile, the engineering required to keep humans alive "
-            "in hostile environments has produced water purification, medical monitoring, "
-            "and weather forecasting that serve people who will never leave Earth. The "
-            "question, the text suggests, is not whether to look up or down, but whether "
-            "we can do both well."),
+            "The needs on Earth are urgent, but the choice is not exploration or welfare. Space budgets are a small "
+            "fraction of national spending, far smaller than most people guess, and cutting them would not transfer "
+            "the savings to clean water; it would simply leave a smaller space program. Work done for that program "
+            "has improved water purification and weather forecasting down here. A country that can afford both should "
+            "not pretend that it must choose."),
         "questions": [
             ("Which choice best describes how Text 2 responds to Text 1?",
              ["It agrees that robots can gather all of the data that human explorers could.",
@@ -3055,9 +3016,9 @@ PAIRED3 = [
               "It accepts that crewed missions should be ended in favor of welfare spending."],
              2,
              ["Text 2 does not address robots.",
-              "Text 2 does 'not dispute that needs on Earth are urgent.'",
+              "Text 2 says that 'the needs on Earth are urgent.'",
               "Correct. Text 2 says cutting space budgets 'would not transfer the savings to clean water.'",
-              "Text 2 defends crewed engineering's benefits."],
+              "Text 2 defends what space programs have given to people on Earth."],
              "Text 2 attacks the either-or framing."),
             ("Based on the texts, the two authors would most likely agree that",
              ["problems on Earth deserve serious attention and resources",
@@ -3073,37 +3034,29 @@ PAIRED3 = [
             ("The author of Text 1 would most likely respond to Text 2's point about water purification and weather forecasting by",
              ["agreeing that crewed missions are the best source of such technologies",
               "arguing that such benefits could be pursued directly without crewed missions",
-              "denying that any useful technology has ever come from space programs",
-              "claiming that weather forecasting is of no value to people on Earth"],
+              "pointing out that robots could forecast the weather more cheaply",
+              "arguing that space agencies have exaggerated those benefits"],
              1,
              ["Text 1 wants spending directed at Earth's problems directly.",
               "Correct. Text 1's logic is that money should go straight to the needs, and that robots suffice for space science.",
-              "Text 1 does not deny past benefits.",
-              "Text 1 would not dismiss forecasting's value."],
+              "Text 1 brings in robots to gather data on other worlds, not to forecast the weather on this one.",
+              "Text 1 does not question whether such benefits are real."],
              "Text 1 would favor the direct route to such benefits."),
         ],
     },
     {
         "id": "grade_free",
         "text_a": (
-            "Grades, the author argues, are a poor measure of learning and a worse "
-            "motivator. Students taught to chase a letter learn to ask what will be on the "
-            "test rather than what is true, and they abandon a subject the moment the "
-            "grade is secured. Schools that have replaced grades with written feedback "
-            "report students taking harder courses, asking more questions, and revising "
-            "work they would once have discarded. The letter grade compresses a semester "
-            "of thinking into a single symbol that tells a student almost nothing about "
-            "what to do next. Feedback tells them exactly that, and does so while there "
-            "is still time to act on it."),
+            "Grades are a poor measure of learning. Students taught to chase a letter ask what will be on the test "
+            "rather than what is true. In one experiment, children given comments alone did better on a later "
+            "creative task than children given grades, and some schools now give only written feedback. They are "
+            "right. A letter tells a student almost nothing about what to do next. A comment can."),
         "text_b": (
-            "Written feedback is valuable, this author agrees, and no one defends a grade "
-            "as a complete account of a student. But grades do work that feedback cannot. "
-            "They are comparable across teachers and schools, which lets a college or "
-            "employer read a transcript from a school it has never heard of. They make it "
-            "harder for bias to hide, since a vague paragraph can flatter one student and "
-            "damn another without ever stating a standard. And for many students, a clear "
-            "target is not a corruption of learning but the thing that gets them to the "
-            "desk at all. The right reform is to improve grades, not to abolish them."),
+            "Written feedback is valuable, and no one defends a grade as a complete account of a student. But grades "
+            "can be compared across schools, which lets a college read a transcript from a school it has never heard "
+            "of. They make it harder for bias to hide, since a vague paragraph can flatter one student and damn "
+            "another. And for many students a clear target is what gets them to the desk at all. Improve grades "
+            "rather than abolish them."),
         "questions": [
             ("Which choice best describes the relationship between the texts?",
              ["Text 2 denies that written feedback has any real value for students.",
@@ -3122,7 +3075,7 @@ PAIRED3 = [
               "by conceding that grades should therefore be replaced with written feedback",
               "by insisting that written feedback is actually more comparable across schools and teachers than grades are"],
              0,
-             ["Correct. Text 2 concedes grades are incomplete but stresses colleges and employers who read transcripts.",
+             ["Correct. Text 2 concedes grades are incomplete but stresses the colleges that read transcripts.",
               "Text 2 says no one defends a grade as a complete account.",
               "Text 2 opposes abolition.",
               "Text 2 says grades, not feedback, are comparable."],
@@ -3143,46 +3096,36 @@ PAIRED3 = [
     {
         "id": "bike_lanes",
         "text_a": (
-            "Converting a traffic lane on a busy street into a protected bicycle lane, the "
-            "author argues, benefits even the drivers who complain about it. Separated "
-            "lanes draw riders who would otherwise avoid the street, and each of those "
-            "riders is a car that is not in the queue ahead. Cities that have built "
-            "networks of such lanes report fewer collisions for everyone, including "
-            "pedestrians, since the design narrows crossings and slows turning vehicles. "
-            "Shops along converted streets, despite early fears, have generally seen sales "
-            "hold steady or rise as foot and bicycle traffic increases. The lane looks "
-            "like a gift to cyclists. It is, the author contends, a repair to the street."),
+            "Converting a traffic lane on a busy street into a protected bicycle lane helps even the drivers who "
+            "complain about it: each new rider is a car that is not in the queue ahead. Cities that have built such "
+            "lanes report fewer injuries for everyone, pedestrians included. Shops along the route have generally "
+            "seen sales hold steady or rise. The lane looks like a gift to cyclists. It is a repair to the street."),
         "text_b": (
-            "The author supports cycling but warns that the benefits of protected lanes "
-            "depend heavily on where they are built. On a dense commercial street with "
-            "many short trips, a lane can replace car journeys; on an arterial road "
-            "through a spread-out district, it may serve a handful of riders while pushing "
-            "congestion onto parallel streets that were never designed for it. Delivery "
-            "drivers, people with disabilities, and residents without transit options bear "
-            "costs that rarely appear in the studies cited by advocates. The text does not "
-            "oppose bicycle lanes. It asks that each one be judged on its own street, with "
-            "its own numbers, rather than on averages drawn from the places where lanes "
-            "work best."),
+            "Protected bicycle lanes do good, but the benefits depend heavily on where they are built. On a dense "
+            "commercial street, a lane can replace car journeys; on a wide suburban road, it may serve a handful of "
+            "riders and push congestion onto parallel streets. Delivery drivers and people with disabilities bear "
+            "costs that rarely appear in the studies. Judge each lane by its own numbers, not averages drawn from the "
+            "places where lanes work best."),
         "questions": [
             ("Which choice best describes how Text 2 responds to Text 1?",
-             ["It rejects Text 1's claim that bicycle lanes reduce collisions for pedestrians.",
+             ["It rejects Text 1's claim that bicycle lanes reduce injuries to pedestrians.",
               "It argues that bicycle lanes should be removed from dense commercial streets.",
               "It qualifies Text 1's conclusion by arguing that results vary with the setting.",
               "It agrees that every busy street would benefit from a protected lane."],
              2,
-             ["Text 2 does not dispute the collision findings.",
+             ["Text 2 does not dispute the injury findings.",
               "Text 2 says dense commercial streets are where lanes work.",
               "Correct. Text 2 says benefits 'depend heavily on where they are built.'",
               "Text 2 warns against generalizing."],
              "Text 2 adds a condition rather than a contradiction."),
             ("The author of Text 2 would most likely say that the studies cited in Text 1",
              ["may reflect the streets where lanes succeed rather than typical conditions",
-              "were conducted by researchers who are opposed to cycling",
+              "were carried out before the lanes had been open long enough",
               "show that protected lanes harm the sales of shops located along converted streets",
               "prove that lanes never increase congestion on nearby streets"],
              0,
              ["Correct. Text 2 objects to 'averages drawn from the places where lanes work best.'",
-              "Text 2 refers to studies 'cited by advocates,' not opponents.",
+              "Text 2 objects to where the studied lanes were, not to when the studies were done.",
               "Text 2 does not address shops.",
               "Text 2 says lanes can push congestion onto parallel streets."],
              "Selection of favorable sites is Text 2's worry."),
@@ -3193,7 +3136,7 @@ PAIRED3 = [
               "bicycle lanes should be built on every busy street in a city"],
              1,
              ["Text 1 says drivers benefit too, not mainly; Text 2 does not say this.",
-              "Correct. Text 1 praises lanes; Text 2 'supports cycling' and says lanes work on dense streets.",
+              "Correct. Text 1 praises lanes; Text 2 says that they 'do good' on the right street.",
               "Text 2 says those costs 'rarely appear' in studies.",
               "Text 2 rejects a blanket approach."],
              "Both see value in lanes; Text 2 adds conditions."),
@@ -3202,46 +3145,39 @@ PAIRED3 = [
     {
         "id": "mammoth_return",
         "text_a": (
-            "Using recovered genetic material to bring back vanished species, the author "
-            "argues, is the most hopeful project in modern biology. A herd of cold-adapted "
-            "elephants grazing the northern tundra could help restore grasslands that once "
-            "held carbon in their soils, and the techniques developed along the way, from "
-            "gene editing to artificial wombs, would serve the conservation of species "
-            "that are endangered now. Extinction has always been treated as a final "
-            "verdict. For the first time, it might become an appeal. The author "
-            "acknowledges the project is expensive but sees in it something the field has "
-            "lacked for decades: a reason for optimism."),
+            "Using recovered genetic material to bring back vanished species is the most hopeful project in modern "
+            "biology. Cold-adapted elephants grazing the tundra could help restore its grasslands, and new techniques "
+            "such as gene editing would serve species that are endangered now. Extinction has always been a final "
+            "verdict. For the first time, it might become an appeal. The project is expensive, but it offers what the "
+            "field has long lacked: a reason for optimism."),
         "text_b": (
-            "Resurrecting a mammoth, this author contends, would produce not a mammoth but "
-            "an elephant with a few mammoth genes, raised without the mother, the herd, or "
-            "the climate that made the original what it was. The money, measured in "
-            "hundreds of millions, would protect dozens of species that are vanishing "
-            "today and need only habitat and enforcement rather than invention. The author "
-            "worries most about the lesson. If the public comes to believe that extinction "
-            "is reversible, the urgency that drives conservation drains away. Hope is "
-            "valuable. False hope, the author warns, is worse than none."),
+            "The result would be not a mammoth but an elephant with a few mammoth genes, raised without the herd or "
+            "the climate that made the original what it was. The money, hundreds of millions, would protect dozens of "
+            "species that are vanishing today and need only habitat and enforcement. And if the public comes to "
+            "believe that extinction is reversible, the urgency that drives conservation drains away. False hope is "
+            "worse than none."),
         "questions": [
             ("Which choice best describes the central disagreement between the texts?",
              ["whether gene editing is technically possible with recovered genetic material",
-              "whether any species are currently in danger of extinction",
-              "whether mammoths once lived on the northern tundra",
+              "whether the extinction of a species should be treated as a serious loss",
+              "whether the new techniques could help species that are endangered now",
               "whether reviving extinct species is a wise use of conservation resources"],
              3,
              ["Neither text disputes the technical possibility.",
-              "Both accept that species are endangered now.",
-              "Neither disputes this.",
+              "Both treat it as one.",
+              "Only Text 1 takes this up, and Text 2 does not answer it.",
               "Correct. Text 1 calls the project hopeful; Text 2 says the money should go to living species."],
              "The dispute is about wisdom and priorities."),
             ("How would the author of Text 2 most likely respond to Text 1's hope that extinction 'might become an appeal'?",
              ["by warning that such a belief could weaken the public's commitment to preventing extinction",
               "by agreeing that reversing extinction is now a realistic goal for modern biology",
-              "by arguing that courts rather than scientists should decide which species are revived",
-              "by claiming that extinction has never been a serious problem for ecosystems"],
+              "by predicting that a revived species would soon die out again",
+              "by answering that the tundra no longer needs large grazing animals"],
              0,
              ["Correct. Text 2 fears that belief in reversibility drains conservation's urgency.",
               "Text 2 says the result would not truly be a mammoth.",
-              "Courts are not mentioned.",
-              "Text 2 treats extinction as urgent."],
+              "Text 2 does not predict what would become of the animals.",
+              "Text 2 does not say what the tundra needs."],
              "Text 2's chief worry is the lesson the public draws."),
             ("Both authors would most likely agree that",
              ["the revived animals would be genuine mammoths in every respect",
@@ -3259,19 +3195,15 @@ PAIRED3 = [
     {
         "id": "pen_keyboard",
         "text_a": (
-            "Students who take notes by hand remember more of a lecture than students who type. Psychologist "
-            "Renata Solheim compared the two groups several times, and the pen won even when she had warned the "
-            "typists not to copy the lecture word for word. The reason, I think, is that writing is slow. A "
-            "student with a pen cannot take down everything, so she has to decide what matters and put it in her "
-            "own words, and that is already a way of learning. A typist can keep up with the speaker without "
-            "listening to him. Lecture halls should ask students to put their laptops away."),
+            "Students who take notes by hand remember more of a lecture than typists do. Psychologist Renata Solheim "
+            "compared the two, and the pen won even when she warned the typists not to copy the lecture word for "
+            "word. Writing is slow. A student with a pen has to decide what matters and put it in her own words, and "
+            "that is a way of learning. Lecture halls should ask students to put laptops away."),
         "text_b": (
-            "I do not dispute Solheim's results. I dispute the rule. Her students were tested on a single "
-            "lecture within a week of hearing it. She did not ask what they did with their notes afterward, and "
-            "typed notes are easier to search, rearrange, and share before an exam. Such uses may matter more in "
-            "the end than what is remembered after a week. Nor did she test students with disabilities, for some "
-            "of whom a keyboard is the only way to take notes at all. Keep the laptops. Teach students to type "
-            "the way good note-takers write: only what matters, and in their own words."),
+            "I do not dispute Solheim's results. I dispute the rule. Her students were tested on one lecture, within "
+            "a week. She did not ask how they used their notes afterward, and typed notes are easier to search before "
+            "an exam. Nor did she test students with disabilities, for some of whom a keyboard is the only way to "
+            "take notes at all. Keep the laptops. Teach students to type only what matters, in their own words."),
         "questions": [
             (
              "Which choice best describes the relationship between the texts?",
@@ -3326,25 +3258,16 @@ PAIRED3 = [
     {
         "id": "four_days",
         "text_a": (
-            "Companies that have tried a four-day week without cutting pay, the author "
-            "reports, have mostly kept it. Employees, given a day back, cut the meetings "
-            "and idle hours that had filled the fifth, and output in trials across several "
-            "countries held steady while sick days fell and resignations dropped by more "
-            "than a third. The author argues that the five-day week was never a law of "
-            "nature; it was a compromise struck a century ago for factory labor, and "
-            "knowledge work has simply inherited it. A schedule that produces the same "
-            "work with less exhaustion is not a perk, the text concludes. It is the "
-            "correction of a mistake."),
+            "Companies that have tried a four-day week without cutting pay have mostly kept it. Employees cut the "
+            "meetings and idle hours that had filled the fifth day; output held steady, sick days fell, and fewer "
+            "people quit. The five-day week was never a law of nature. It was a compromise made for factory labor. To "
+            "get the same work done with less exhaustion is not a perk. It is the correction of a mistake."),
         "text_b": (
-            "The four-day trials are encouraging, this author allows, but they share a "
-            "flaw: the companies that volunteer for them are the ones most likely to "
-            "succeed. They are small, office-based, and already flexible. A hospital, a "
-            "school, or a restaurant cannot compress a week; it can only hire more people, "
-            "which the trials' accounting never includes. Even in offices, the author "
-            "notes, the gains came partly from cutting work that was wasteful in the first "
-            "place, which a firm could do on any schedule. The text does not oppose "
-            "shorter weeks. It warns that a result from firms that chose to be studied "
-            "cannot be assumed to hold for firms that did not."),
+            "The trials are encouraging, but the companies that volunteer are the ones most likely to succeed: small, "
+            "office-based, already flexible. A hospital or a restaurant cannot compress a week; it can only hire more "
+            "people, a cost that the trials never count. Even in offices, some of the gains came from cutting waste, "
+            "which any firm could do. This is no reason to oppose shorter weeks. It is a reason to ask who was "
+            "studied."),
         "questions": [
             ("Which choice best describes how Text 2 responds to Text 1?",
              ["It denies that any firm has successfully adopted a four-day week.",
@@ -3359,13 +3282,13 @@ PAIRED3 = [
              "Selection bias is Text 2's objection."),
             ("How would the author of Text 2 most likely respond to Text 1's claim that the four-day week is 'the correction of a mistake'?",
              ["by observing that some workplaces cannot shorten the week without hiring more staff",
-              "by agreeing that factory schedules should govern all knowledge work",
-              "by arguing that the five-day week has always been a law of nature",
+              "by arguing that most employees would rather have higher pay",
+              "by pointing out that the five-day week is older than Text 1 says",
               "by insisting that sick days and resignations actually rose during the four-day trials"],
              0,
-             ["Correct. Text 2 says hospitals, schools, and restaurants 'can only hire more people.'",
-              "Text 2 does not defend factory schedules.",
-              "Text 2 does not make this claim.",
+             ["Correct. Text 2 says that a hospital or a restaurant 'can only hire more people.'",
+              "Text 2 does not say what employees would rather have.",
+              "Text 2 does not discuss the history of the five-day week.",
               "Text 2 does not dispute the sick-day data."],
              "Text 2 points to workplaces that cannot compress."),
             ("Both authors would most likely agree that",
@@ -3377,40 +3300,32 @@ PAIRED3 = [
              ["Text 2 says they cannot compress a week.",
               "Text 2 denies this.",
               "Correct. Text 1 says employees cut idle meetings; Text 2 says gains came from cutting wasteful work.",
-              "Both say output held steady."],
+              "Text 1 says that output held steady, and Text 2 speaks of gains."],
              "Cutting waste is common ground."),
         ],
     },
     {
         "id": "bag_ban",
         "text_a": (
-            "Banning thin plastic grocery bags, the author argues, is one of the rare "
-            "environmental policies that costs almost nothing and works. Within a year of "
-            "one city's ban, the number of plastic bags found in storm drains and along "
-            "the shoreline fell by roughly half, and shoppers adapted within weeks, as "
-            "they had been told they would not. The bag itself was never essential; it "
-            "was a convenience that had become a habit, and habits can be changed by a "
-            "small, well-timed push. The author sees the ban as a model: pick the waste "
-            "that is most visible, most avoidable, and least missed."),
+            "Banning thin plastic grocery bags costs almost nothing and works. After San Jose, California, banned "
+            "them in 2012, bag litter fell by more than half in the city's creeks, streets, and storm drains, and "
+            "shoppers adapted, though critics had said that they never would. The bag was never essential; it was a "
+            "habit. Other cities should take the lesson: pick the waste that is most visible, most avoidable, and "
+            "least missed."),
         "text_b": (
-            "The bans do reduce litter, this author agrees, but their effect on the "
-            "environment as a whole is less clear. When thin bags disappear, shoppers buy "
-            "thicker plastic bags for trash cans and pet waste, and many of the reusable "
-            "bags handed out in their place are made of materials that require dozens of "
-            "uses before they outperform the bag they replaced. Studies in several cities "
-            "find total plastic consumption falling by far less than the bag count "
-            "suggests. The author does not call for repealing the bans. The point is that "
-            "a visible result is not the same as a large one, and that policy should be "
-            "judged by the second."),
+            "Bag bans do reduce litter, but their effect on the environment as a whole is less clear. Shoppers buy "
+            "thicker plastic bags for trash cans and pet waste, and many of the reusable bags must be used dozens of "
+            "times before they outperform the bag they replaced. Total plastic use therefore falls by less than the "
+            "bag count suggests. Keep the bans. But a visible result is not the same as a large one."),
         "questions": [
             ("Which choice best describes the relationship between the texts?",
              ["Text 2 argues that bag bans should be repealed because they have failed to reduce litter at all.",
-              "Text 1 and Text 2 agree that bag bans have little effect on anything at all.",
+              "Text 2 accepts that the bans work but objects that they cost shoppers too much.",
               "Text 2 argues that shoppers have largely failed to adapt to the bans.",
               "Text 2 accepts that the bans reduce litter but questions their broader environmental benefit."],
              3,
              ["Text 2 does not call for repeal and agrees litter fell.",
-              "Text 1 says the bans work.",
+              "Text 2 does not mention what the bans cost shoppers.",
               "Adaptation is not disputed.",
               "Correct. Text 2 grants the litter reduction and questions the total effect."],
              "Partial agreement, broader doubt."),
@@ -3418,20 +3333,21 @@ PAIRED3 = [
              ["by cautioning that visibility is a poor guide to the size of a policy's real effect",
               "by agreeing that visible waste is the most environmentally harmful kind",
               "by proposing that bans be extended immediately to all plastic products",
-              "by denying that plastic bags are ever found in storm drains"],
+              "by answering that shoppers miss the thin bags more than Text 1 admits"],
              0,
              ["Correct. Text 2 says 'a visible result is not the same as a large one.'",
               "Text 2 distinguishes visibility from harm.",
               "Text 2 proposes no such extension.",
-              "Text 2 accepts that litter fell."],
+              "Text 2 says that shoppers replace the bags, not that they miss them; its point here is "
+              "about size of effect."],
              "Visibility versus magnitude is Text 2's point."),
             ("Which finding from Text 2 most directly complicates the claim in Text 1 that the bag 'was never essential'?",
-             ["Studies in several cities measured total plastic consumption.",
+             ["Total plastic use falls by less than the bag count suggests.",
               "Shoppers buy thicker bags for uses the thin bags had served.",
               "Reusable bags require dozens of uses to outperform thin ones.",
-              "The bans do reduce litter along shorelines."],
+              "Bag bans do reduce the amount of litter in a city."],
              1,
-             ["Measurement alone does not address essentiality.",
+             ["This concerns how much good a ban does, not whether the bags were needed.",
               "Correct. Buying replacements for trash and pet waste shows the bag served real uses.",
               "This concerns reusable bags, not whether thin bags were needed.",
               "This supports Text 1."],
@@ -3441,35 +3357,28 @@ PAIRED3 = [
     {
         "id": "screen_age",
         "text_a": (
-            "Raising the minimum age for social media accounts to sixteen, the author "
-            "argues, is the least a society can do for its adolescents. The years between "
-            "twelve and fifteen are when self-image is most fragile, and platforms built "
-            "to maximize attention have learned to exploit that fragility with comparison, "
-            "notification, and the quiet arithmetic of likes. Surveys of teenagers "
-            "themselves find that most wish they used the apps less and cannot manage to. "
-            "An age limit does not solve everything. It gives families a rule to point to, "
-            "and it gives the youngest users three more years before the pressure begins."),
+            "Raising the minimum age for social media accounts to sixteen is the least a society can do. Between "
+            "twelve and fifteen, self-image is fragile, and platforms built to hold attention have learned to use "
+            "that, with notifications and the quiet arithmetic of likes. In one national survey, nearly half of "
+            "teenagers said that they spend too much time on the apps. An age limit gives families a rule to point "
+            "to."),
         "text_b": (
-            "The evidence linking social media to adolescent distress, this author notes, "
-            "is weaker and more mixed than headlines suggest, and age limits carry costs "
-            "that advocates rarely weigh. For isolated teenagers, including those in rural "
-            "areas or with uncommon interests, the apps are where they find the only "
-            "people who understand them. A ban would push younger users onto platforms "
-            "with no safety features at all, since enforcement by birthdate is trivially "
-            "evaded. The author favors stricter design rules, such as limits on "
-            "notifications and infinite scrolling, that would apply to every user. Fix the "
-            "product, the text argues, rather than fencing off the people."),
+            "The evidence linking social media to distress is weaker and more mixed than headlines suggest, and age "
+            "limits have costs. For isolated teenagers, the apps are where they find the only people who understand "
+            "them. And a limit enforced by birthdate is easily evaded; it would push younger users onto platforms "
+            "with no safety features at all. A better answer is stricter design rules for every user, such as limits "
+            "on notifications and infinite scrolling. Fix the product."),
         "questions": [
             ("Which choice best describes the central disagreement between the texts?",
-             ["whether adolescents use social media at all",
+             ["whether teenagers should be asked what they think of the apps",
               "whether social media platforms are deliberately designed to capture users' attention",
               "whether an age limit is the right response to concerns about social media",
-              "whether rural teenagers have access to the internet"],
+              "whether features such as notifications can be a problem for young users"],
              2,
-             ["Both assume adolescents use it.",
+             ["Text 1 cites a survey of teenagers, and Text 2 does not object to asking them.",
               "Both describe attention-capturing design.",
               "Correct. Text 1 wants an age limit; Text 2 wants design rules instead.",
-              "Not in dispute."],
+              "Both think that they can be."],
              "Age limit versus design rules is the disagreement."),
             ("How would the author of Text 2 most likely respond to the survey cited in Text 1?",
              ["by noting that the broader evidence of harm is less clear than such surveys suggest",
@@ -3488,7 +3397,7 @@ PAIRED3 = [
               "isolated teenagers have little to gain from social media",
               "design rules limiting notifications would be ineffective"],
              1,
-             ["Text 2 says enforcement is trivially evaded.",
+             ["Text 2 says that a limit enforced by birthdate is 'easily evaded.'",
               "Correct. Text 1 cites notifications and likes; Text 2 wants limits on notifications and infinite scrolling.",
               "Text 2 says isolated teens benefit.",
               "Text 2 proposes design rules."],

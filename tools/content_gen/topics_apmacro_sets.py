@@ -34,7 +34,7 @@ _q("scarcity-water", "medium", B, "In one mountain town anyone can take as much 
    [("Water is scarce in both towns, since everyone needs it to live", "A need does not make a thing scarce. In the mountain town nobody has to give anything up to have more."),
     ("Water is scarce in neither town, since both of them have a supply of it", "Having some of a good is not enough. In the desert town people want more than there is at no cost."),
     ("Water is scarce only in the mountain town, where nobody pays for it", "A price of zero there goes with plenty: one person's use leaves no less for others."),
-    ("Water is scarce only in the desert town, where sellers have decided to charge for it", "The price is a result of scarcity, not its cause: bringing water to a desert uses resources.")],
+    ("Water is scarce only in the desert town, because its sellers have chosen to ask for money", "The price is a result of scarcity, not its cause: bringing water to a desert uses resources.")],
    "A thing is scarce when wants are greater than what is available, so that having more of it has a cost.")
 _q("scarcity-double", "medium", B, "Suppose a country's output of every good and service doubled overnight. What would happen to scarcity?",
    "It would remain, because people would still want more than the larger output could provide",
@@ -86,7 +86,7 @@ _q("gdp-limits-hours", "medium", G, "Two countries have the same real GDP per pe
                                                                   ("People in Brenna earn more a year, which GDP does not count", "Output per person, and so income per person, is the same in both."),
                                                                   ("Prices in Brenna are higher, which GDP does not take into account", "Real GDP is adjusted for prices, and nothing here is said about them."),
                                                                   ("Alta has fewer people, which GDP per person does not show", "Dividing by population already takes the number of people into account.")],
-   "Leisure has value, but it is not bought in a market. The same GDP with fewer hours of work is a better life.")
+   "Leisure has value, but it is not bought in a market. The same GDP with fewer hours of work leaves people more time for other things.")
 _q("gdp-limits-storm", "medium", G, "A storm destroys 2,000 houses. Over the next year builders replace them all. How does the measured GDP of that year treat this?",
    "It counts the new houses and takes nothing off for the old ones", [("It counts the new houses and takes off the value of the old ones", "GDP measures new production. The loss of things made earlier is not subtracted."),
                                                                      ("It leaves out the new houses, since they only replace old ones", "New houses are investment, whatever stood there before."),
@@ -191,11 +191,11 @@ _set("cycle-table", "medium", I, table("Real GDP of a country by quarter ($ tril
        ("A peak in the first quarter of Year 1 and a trough in the fourth quarter of Year 1", "Those are the first and last figures of the year. Look for where the rise and the fall turn."),
        ("A peak in the second quarter of Year 2 and a trough in the second quarter of Year 1", "The two are the wrong way round: 20.5 is the top and 19.4 is the bottom.")],
       "Output stops rising at 20.5 and stops falling at 19.4."),
-     ("What was most likely happening to unemployment from the third quarter of Year 1 to the second quarter of Year 2?", "It was rising, as firms needed fewer workers to make less",
+     ("What was most likely happening to unemployment between the fourth quarter of Year 1 and the first quarter of Year 2?", "It was rising, as firms needed fewer workers to make less",
       [("It was falling, as more people gave up looking for work", "Some may give up, but the main effect of falling output is that firms lay workers off."), ("It was falling, as lower prices led firms to hire", "The table shows output falling, and with it the need for workers."),
        ("It was steady, as unemployment depends on the size of the labor force", "In a recession the number of jobs falls, whatever the size of the labor force."),
        ("It was rising, as firms had reached full employment", "Unemployment rises here because output is falling away from full employment.")],
-      "Real GDP fell in each of those quarters. In a recession cyclical unemployment rises."))
+      "Real GDP fell from 19.9 to 19.6. In a recession cyclical unemployment rises."))
 _q("cycle-turning", "easy", I, "A country's real GDP grew for six years. Then it fell for nine months, and after that it began to grow again. What is the point at which the fall ended called?",
    "A trough", [("A peak", "A peak is where growth ends and the fall begins."), ("An expansion", "An expansion is the whole period of growth, not one point."), ("A contraction", "The contraction is the nine months of falling output, not the point at which it ended."),
                 ("An output gap", "An output gap is the distance between actual and potential output.")],

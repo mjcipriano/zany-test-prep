@@ -1097,7 +1097,7 @@ APEURO = [
          """Before the middle of the fifteenth century European books were copied by hand, and most were in Latin. Humanists in Italy were already collecting and correcting ancient texts, and critics such as Jan
          Hus had already attacked the wealth of the Church. Gutenberg's press with movable type, in use at Mainz by the 1450s, gave such people a new tool. New ways of spreading ideas transformed religious and
          intellectual life in Europe to a great extent between 1450 and 1750, because they allowed ideas to outrun the authorities who wanted to stop them. They did not work alone. Princes decided
-         which churches survived, and most Europeans in 1750 still could not read.
+         which churches survived, and in 1750 a great many Europeans, women above all, still could not read.
 
          The Reformation is the clearest case. Hus had been burned in 1415, and his movement stayed mainly in Bohemia. When Martin Luther attacked the sale of indulgences in 1517, printers
          spread his arguments through Germany within weeks. He went on to write short pamphlets in German, illustrated with woodcuts that even people who could not read were able to follow, and

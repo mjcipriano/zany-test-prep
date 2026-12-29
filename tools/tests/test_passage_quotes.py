@@ -2,8 +2,7 @@
 
 When a passage is reworded, its notes go on quoting the old text: in December 2026 eight notes
 and stems of the PSAT 8/9 quoted words that their passage no longer had ('still untangling', 'more
-than gold'). Checked here for the passages and pairs of the two PSATs (and of the ACT, which
-shares them); add "sat" to ``TESTS`` when its passages have been put right.
+than gold'), and nine of the SAT did. Checked here for all passages and pairs, which the ACT shares.
 """
 from __future__ import annotations
 
@@ -14,7 +13,7 @@ from tools.tests import helpers  # noqa: F401  (puts tools/ on the path)
 from content_gen import passages
 from content_gen.suite_split import paired_owner, passage_owner
 
-TESTS = ("psat", "psat89")
+TESTS = ("sat", "psat", "psat89")
 SKILLS = ("main_idea", "inference", "structure", "wic", "evidence")
 QUOTED = re.compile(r"(?<![A-Za-z0-9])'([^'](?:[^']|(?<=[A-Za-z])'(?=[a-z]))*?)'(?![a-z])")
 

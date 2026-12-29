@@ -61,10 +61,10 @@ Liquids, gases and salts without a name are invented, and so are the student dat
 | Proposed mechanisms 2NO ⇌ N₂O₂, then O₂ or H₂; NO + Br₂ ⇌ NOBr₂, then NO (`fast_equilibrium`) | W: Dinitrogen dioxide, Nitrosyl bromide (third order), Rate-determining step (pre-equilibrium) | the method and the first equation are on the pages; the mechanisms are called proposed |
 | ΔG°f of liquid water −237 kJ/mol; vaporization +44 at 25°C; O–H bonds broken in H₂O(g) +242 kJ/mol | W: Standard enthalpy of formation for the last two; the first from memory | the last two follow from −285.8 and −241.8 |
 
-## Written from memory
+## Written from memory, and what was looked up since
 
 NO has to strike O₃ with its nitrogen end (`orientation-of-a-collision`); why metal feels colder than wood; how a rechargeable battery is
-charged; the colors of the four lines in `photons`. They are standard teaching and were not looked up. Each is logged as `memory`.
+charged; the colors of the four lines in `photons`. They are standard teaching. The blind reader looked up the first three afterwards: for NO and O₃ a search (textbooks say that the N atom must strike; a beam study of 1984 found that some sideways approaches react as well), W: Thermal effusivity, W: Rechargeable battery. The colors in `photons` are still from memory.
 
 ## What the course leaves out
 

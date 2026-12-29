@@ -113,6 +113,17 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   all 559 such questions, so none of them needed the table. Offer true facts that agree with
   the claim as well, a smaller change in the same direction among them.
   `tools/tests/test_table_claims.py` reads every option back against the table.
+- Form: every form that a type offers is right in some of its questions. Until v3.21 the semicolon
+  before "however", the only verb of its number and the simplest of four openings were right every
+  time, so ten questions taught the eleventh. Write contexts in which each of the same four options
+  is right (a time in the sentence that rules out a verb of the right number; an adverb that
+  interrupts one clause) and draw the context first. `tools/tests/test_rw_tells.py` learns the
+  answers from the form of the options alone and must stay near chance for two live options; for
+  evidence questions the limit is 0.45.
+- A reason that would fit any wrong option ("This is accurate, but it does not ...") is not a reason.
+  Say what the option does instead of the goal, or what it leaves out.
+- A usage that careful writers accept is never offered as an error. The official lists and answer
+  explanations decide what is asked (`docs/fact-checks/v320-grammar.md`, `v321-satrw.md`).
 - Numbers: the right answer is not usually the smallest, the largest or the middle value.
   Calculation families pass their wrong answers through `ap_core.by_rank`, which picks
   three so the right answer's rank is spread. It uses the family's own wrong answers
@@ -225,6 +236,16 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   together; the question names who in Text 2 is responding and to what in Text 1; wrong
   answers overstate the disagreement, reverse the two positions, or state something
   neither text says.
+- 150 words is the official limit for the text of one question, both texts of a pair together, and a word counts as
+  six characters. It holds for every pair of the suite (`test_passages.py`); 13 pairs of about 200 words were cut to it.
+- Each text of a pair speaks for itself. "The bans do reduce litter, this author agrees" is a summary, not a
+  voice. When a question asks what the authors disagree about, a wrong option is something that one of them says and
+  the other does not deny, or that neither takes up; "museums display objects that visitors can come to see" tests nothing.
+- A note on a word question says what the other sense would fit ("A plumber lags a pipe by wrapping it"), not that the
+  sense "is not meant". When a passage is reworded, its notes are read again: `tools/tests/test_passage_quotes.py` finds
+  the ones that quote words the passage no longer has.
+- A figure from a famous study is taken from the study's own table. "A second mint raises tips by 23 percent" is
+  repeated everywhere; by accounts of its table, tips were 23 percent of the bill, a rise of 21 (`fact-checks/v321-sat-texts.md`).
 - ACT English essays (`act_essays.py`): about 250 to 340 words in five paragraphs, ten
   questions in the mix 4 Conventions, 2 Knowledge of Language, 4 Production of Writing.
   A tested portion is written `[3: wording as written]`, a point in the text `[3]`,
@@ -304,6 +325,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Every pair of terms that one situation could illustrate is listed in the module's
   `OVERLAPS`, so the two are never offered against each other.
 - Situations are concrete cases, one or two sentences, that fit one term only.
+- Two wrong options never say the same thing in other words ("the same quantity whatever the price" beside "a
+  vertical line"): a student strikes out both at once. Compare meanings, not wording.
+- A special case and the wider term are not offered against each other: a supply that does not respond at all is
+  "perfectly inelastic" and also "inelastic"; consumer surplus is also a "surplus".
 
 - Public-domain texts are extracted by script from a Project Gutenberg edition
   (`lit_texts.py`), never typed from memory, and the title line carries the year. A test
@@ -522,6 +547,24 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   `accepted`, the explanation names them all, and it says to type only one.
 - A family's wrong answers become `mistakes`, each with its note. "Check your arithmetic" is
   not worth a note.
+- A note says what the wrong number is, in the question's own numbers ("This is y at the other
+  solution, where x = −3"), not in a formula with letters that the question does not show.
+- Numbers of 1,000 and more have a comma in the prompt, the explanation and the notes
+  (`util.grouped`). Years do not.
+- The explanation ends in a form that fits the answer field. If the key cannot be typed as the
+  explanation writes it (168/25), it says what to type (6.72).
+
+## A second right option
+
+- No wrong option says the same as the right one in other words: a list in another order ("6 and 0"
+  beside "0 and 6"), an expression in another form, an equation solved for the other letter.
+  `tools/audit/twins.py` looks for these in every exam. December 2026: 57 shipped questions had one.
+- A question that wants one particular form or order says so ("in factored form", "from top to
+  bottom"); then an equal option is a fair trap, and the check leaves it alone.
+- Judge every option from the prompt, not only the key: a family is solved when exactly one option
+  passes (`tools/tests/test_gaps_solved.py` is an example). Checking only the key missed all 57.
+- Two estimates whose ranges overlap a little may still differ. Ask only when the gap is within one
+  margin of error or beyond both, and give each sample a margin that its size can have.
 
 ## Rules from the review of ACT Science (December 2026)
 

@@ -53,3 +53,11 @@ orders that a billion checks a second would take longer than the age of Earth; 0
   options of `cp_bool`) now give the reason for that option.
 
 Not checked: how the drawn networks and the longer listings look on a phone.
+
+## Second reading, by blind-a (29 December 2026)
+
+All 159 new pieces were answered from the question alone, programs traced by hand; the keys held. The essential knowledge of every topic was read
+again beside the questions and cards. Two statements were brought to the course description: a rogue access point is one that nobody
+authorized (IOC-2.C.4), not any false network; and a phone that fetches email, not a weather app, is the example of the Internet without
+the Web, because such apps usually use the Web's protocol (CSN-1.D.2). Pages opened again: TCP, UDP, Halting problem, Pair programming, Creative Commons
+license, Rogue access point.

@@ -22,9 +22,10 @@ def options(set_id, n):
 class SecondReadingTests(unittest.TestCase):
     def test_superlative_item_offers_no_second_correct_superlative(self):
         """'The vividest of all the reds' is standard English, so it cannot be a wrong answer."""
-        offered = options("leaves", 8)
-        self.assertIn("most vivid", offered)
-        self.assertFalse([o for o in offered if re.search(r"(?<!most )vividest", o)])
+        for body in act_essays.build_sets():               # the item itself asks for a word since v3.21
+            for _skill, q in body["questions"]:
+                offered = [c["text"] for c in q["choices"]]
+                self.assertFalse([o for o in offered if re.search(r"vividest", o)], q["prompt"][:80])
 
     def test_lamps_are_plural_in_the_right_answer(self):
         self.assertIn("oil lamps", act_essays.essay_text(essay("fresnel")))

@@ -166,7 +166,7 @@ def near(q, value, tol):
 
 def sn_inverse(q, d):
     if d == "hard":
-        m, p, x, _, z = q.get(r"mean of # g, .*? If #% of bags weigh less than # g, .*?\(The #(?:th|st|nd|rd) percentile .*? is z = #\.\)")
+        m, p, x, _, z = q.get(r"mean weight of # g, .*? If #% of them weigh less than # g, .*?\(The #(?:th|st|nd|rd) percentile .*? is z = #\.\)")
         assert abs(phi(z) * 100 - p) < 0.2
         return near(q, (x - m) / z, 0.06)
     m, s, p, z = q.get(r"mean # and standard deviation #\. What score is at the #(?:th|st|nd|rd) percentile\? .*? is z = #\.\)")

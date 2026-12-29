@@ -33,7 +33,7 @@ All studies, counts and species without a name are invented.
 | Splitting ATP releases about 30 kJ/mol (`paying_with_atp`); burning a mole of glucose 2,805 kJ (`one-fuel-two-ways`) | W: Adenosine triphosphate (−30.5), Glucose (HHV 2,805) | confirmed; 30 ATP for each glucose, as in the older questions |
 | Core pathways are found in all three domains (`an-old-pathway`) | CED 3.3.B.1 | confirmed |
 | Stages of meiosis I and II; nondisjunction in either division (`two-kinds-of-division`, `cells_in_meiosis`) | CED 5.1.A, 5.2.A.1; W: Nondisjunction | confirmed |
-| Hydrangea: blue in acid soil, pink in alkaline soil (`one-shrub-three-soils`) | W: Hydrangea macrophylla; CED, examples for 5.5 | confirmed. The first draft had pink at pH 7.0, now 7.5 |
+| Hydrangea: blue in acid soil, pink in alkaline soil (`one-shrub-three-soils`) | W: Hydrangea macrophylla; W: Hydrangea (blue up to 5.5, purple between 5.5 and 6.5, pink from 6.5); CED, examples for 5.5 | confirmed. The first draft had pink at pH 7.0, now 7.5; the blind reader moved purple from 6.5 to 6.0 |
 | Turtles without sex chromosomes: cool eggs give males, warm ones females, within a few degrees (`warm-nests`) | W: Temperature-dependent sex determination (pattern IA) | confirmed |
 | Yeast has 16 chromosomes; plasmids are circles apart from the chromosome; histones (`four-kinds-of-genome`) | W: Saccharomyces cerevisiae, Plasmid; CED 6.1.A | confirmed |
 | DNA on histones is protected from an enzyme, which leaves pieces in regular steps (`cut-between-the-beads`) | W: Nucleosome (about 200 base pairs a histone octamer in the first proposal) | the principle confirmed; 165 for yeast was not found on the page and is given as a result of the invented study |
@@ -86,4 +86,16 @@ All studies, counts and species without a name are invented.
   density-independent factor. No piece in the log rests on memory alone.
 - Of the older `hard_science.py` families two to four draws were read, not always four of each tier; their keys are solved by a test.
 - The new graphs use kinds of figure that were already in the app (lines, bars, layers), but nobody has looked at these in the app.
-- Nobody but the author has read the new sets.
+
+## Blind reading, 29 December 2026 (blind-b)
+
+162 questions of 54 sets and 72 draws of 12 computed types answered without the keys: all agreed. The 11 lessons read whole. Changed after it:
+
+| Where | Fault | Now |
+|---|---|---|
+| `a-cell-within-a-cell` | The key said that the outer membrane of a mitochondrion came from the host. W: Symbiogenesis lists porins, shared with bacteria, in that membrane; S: the origin is disputed | the key is about the inner membrane only, and the explanation says that the outer one is debated |
+| `condition_not_met` | Wind carried pollen from red clover to white clover: two species (W: Trifolium pratense, Trifolium repens), and no gene flow | two stands of one wild grass |
+| `one-fuel-two-ways` | 2,800 kJ for "one mole of sugar" | glucose |
+| `cells_in_meiosis` | Lizards and mammals with 8 or 10 chromosomes (from memory, their numbers are larger) | such small numbers only for insects and worms |
+| `steps_of_nitrogen`, medium | The question described the step in the words of the right answer | it names the step |
+| `clocks_in_rock`, `how_fast_it_grows`, `carbon_in_the_air` | Invented half-lives given as real; "3333 per year"; "in an island" | "Suppose that"; whole numbers; "between the island and the air" |

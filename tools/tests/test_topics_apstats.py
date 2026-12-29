@@ -53,6 +53,7 @@ def variable_kinds(q, d):
     want = "cont" if "continuous" in q.p else "disc" if "discrete" in q.p else "code" if "digits" in q.p else "cat"
     hit = [o for o in q.o if of(o) == want]
     assert len(hit) == 1, (q.p, q.o)
+    assert all(o.lower() in q.p.lower() for o in q.o), (q.p, q.o)              # no option that the list in the stem does not name
     return hit[0]
 
 

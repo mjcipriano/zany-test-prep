@@ -86,7 +86,25 @@ Every excerpt was compared with the page by script, segment by segment (13 texts
 
 ## From memory
 
-Statements of common practice in explanations that no page was opened for: that official mail and staff may not be used to campaign
-(5-9), that networks once carried a president's speech at the same hour (2-7), that members from safe seats look to their party's
-voters (2-3), the ratio of California's population to Wyoming's (1-5), and the usual arguments of each side over voter identification,
-official language and the Electoral College. The log marks these pieces `memory`.
+Nothing any more: the statements of common practice that were first marked `memory` were looked up in the second reading (below).
+
+## Second reading, by blind-a (29 December 2026)
+
+All 246 new pieces were answered from the question alone; the keys held. The essential knowledge of all 60 topics and the 14 required
+cases was read again, 12 excerpts were compared with their pages by script (no difference), and about 110 Wikipedia pages were opened.
+
+| What was wrong or open | What the page says |
+|---|---|
+| "What did radio let him do that earlier presidents could not?" | W: Calvin Coolidge: his address to Congress was "the first presidential speech to be broadcast over the radio" (1923). The question no longer says "earlier presidents" |
+| Reynolds v. Sims: "two years later voters sued" | The complaint was filed on 26 August 1961, before Baker was decided on 26 March 1962 (search: U.S. Reports, vol. 377, p. 533; W: Baker v. Carr). Only the decision came two years later |
+| MADD "works for laws on one problem only" | W: its mission also names drugged driving and underage drinking. Reworded |
+| Third-party candidates and electors | W: Third party (U.S. politics): 1968 was the last time one won a state |
+| Gratz: "every minority applicant" | W: Gratz v. Bollinger: "underrepresented minorities" |
+| California and Wyoming (was from memory) | W: 2020 United States census: 39,538,223 and 576,851, a ratio of 68 |
+| Voter identification, official English, Electoral College (were from memory) | W: Voter identification laws in the United States; English-only movement; United States Electoral College: each side's argument as the questions give it |
+| Official mail in campaigns (was from memory) | search: 39 U.S.C. 3210 and the House Ethics Manual: not for soliciting votes; official resources for official business |
+| Three networks at once (was from memory) | search: Minow and others, *Presidential Television* (1973): air time "on all three major networks simultaneously" |
+| Safe seats and primaries (was from memory) | search: Brookings, "Anticipating Trouble": members adjust to primary voters; successful challenges are rare |
+| A state constitution may protect more | W: Pruneyard Shopping Center v. Robins: "broader rights in their constitutions than under the federal Constitution" |
+
+Not opened again: the U.S. Reports at tile.loc.gov (the site asked for a browser check). The quotations from opinions rest on the first reading.

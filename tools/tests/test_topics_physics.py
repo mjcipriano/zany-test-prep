@@ -290,7 +290,7 @@ def _(q, a, unit, w1, b, w2, c, w3, what):
 
 rule(r"Two of them are # N and # N;.*sum of all three is # N")(lambda q, a, b, s: f(s) - f(a) - f(b))
 rule(r"with a velocity of # m/s, is struck, and then has a velocity of # m/s")(lambda q, a, b: f(b) - f(a))
-rule(r"moves at # m/s relative to the \w+\. .* at # m/s relative to .*?, (against|in) the direction in which it moves")(lambda q, u, v, w: f(u) + f(v) if w == "in" else abs(f(u) - f(v)))
+rule(r"moves at # m/s relative to the \w+\. .* at # m/s relative to .*?, (against|in) the direction in which")(lambda q, u, v, w: f(u) + f(v) if w == "in" else abs(f(u) - f(v)))
 rule(r"Car A drives east at # m/s and Car B drives (east|west) at # m/s")(lambda q, a, w, b: f(a) - f(b) * (1 if w == "east" else -1))
 
 
@@ -352,7 +352,7 @@ rule(r"In # s its speed grows steadily from # m/s to # m/s\. What is its tangent
 rule(r"circular track of radius # m\. At one moment its speed is # m/s and is growing at # m/s²")(lambda q, r, v, a: math.hypot(f(v) ** 2 / f(r), f(a)))
 
 
-@rule(r"a car drives (clockwise|counterclockwise) round a level circular track and is (speeding up|slowing down)\. At the moment when it is at the (\w+?)ernmost point")
+@rule(r"a car drives (clockwise|counterclockwise) around a level circular track and is (speeding up|slowing down)\. At the moment when it is at the (\w+?)ernmost point")
 def _(q, turn, change, side):
     place = {"north": (0, 1), "south": (0, -1), "east": (1, 0), "west": (-1, 0)}[side]
     x, y = place
@@ -363,7 +363,7 @@ def _(q, turn, change, side):
 
 
 rule(r"A curve in a road has a radius of # m\. It is to be banked so that a car at # m/s")(lambda q, r, v: f(v) ** 2 / f(r) / G)
-rule(r"A # kg ball on a light string swings round in a level circle, and the string makes an angle of #° with the vertical\. What is the size of the net")(lambda q, m, a: f(m) * G * SIN[int(f(a))] / COS[int(f(a))])
+rule(r"A # kg ball on a light string swings around in a level circle, and the string makes an angle of #° with the vertical\. What is the size of the net")(lambda q, m, a: f(m) * G * SIN[int(f(a))] / COS[int(f(a))])
 
 
 @rule(r"second curve for cars at (half|twice|three times|one and a half times) that speed")
@@ -380,7 +380,7 @@ def _(q, w):
 rule(r"has an orbit of radius # thousand km and a period of # days?\. .* radius of # thousand km")(lambda q, a, T, b: f(T) * (f(b) / f(a)) ** 1.5)
 
 
-@rule(r"Three of the four objects in the table go round the same planet")
+@rule(r"Three of the four objects in the table go around the same planet")
 def _(q):
     k = {n: f(T) ** 2 / f(r) ** 3 for n, r, T in rows(q)}
     return next(n for n in k if sum(abs(k[n] / x - 1) < 0.01 for x in k.values()) == 1)
@@ -516,7 +516,7 @@ def _(q, m, what):
 rule(r"A # kg \w+ \w+ in a straight line at # m/s over smooth ice\. The line passes # m from a post")(lambda q, m, v, d: f(m) * f(v) * f(d))
 rule(r"A # kg \w+ \w+ in a straight line at # m/s over smooth ice\. At one moment the \w+ is # m from a post, and the velocity makes an angle of #°")(lambda q, m, v, r, a: f(m) * f(v) * f(r) * SIN[int(f(a))])
 rule(r"Its rotational inertia about the pivot is # kg·m²\. A # kg puck sliding at # m/s, at a right angle to the rod, hits it # m")(lambda q, i, m, v, d: f(m) * f(v) * f(d) / (f(i) + f(m) * f(d) ** 2))
-rule(r"A satellite moves round a planet in a circle at # km/s.*to escape")(lambda q, v: f(v) * math.sqrt(2))
+rule(r"A satellite moves around a planet in a circle at # km/s.*to escape")(lambda q, v: f(v) * math.sqrt(2))
 rule(r"At a certain distance from a planet the escape speed is # km/s")(lambda q, v: f(v) / math.sqrt(2))
 
 
@@ -665,6 +665,28 @@ class SolvedFromThePrompt(unittest.TestCase):
                     self.assertEqual(near, [], "a second option as good as the key")
         self.assertEqual(unread, {}, "prompts that no solver reads")
         self.assertGreater(solved, 12000)
+
+    def test_no_collision_makes_energy(self):
+        """Two pucks after an off-center hit: with the momentum shared as the question says, the kinetic energy is at most
+        what the first puck brought. (A 5 kg puck once sent a 1 kg puck off with twice its own energy.)"""
+        seen = {"easy": 0, "hard": 0}
+        for tier in seen:
+            rng = random.Random(f"energy/{tier}")
+            for _ in range(200):
+                p = retrying(topics_apphysics1.two_directions)(rng, tier)["prompt"]
+                if tier == "easy":
+                    m1, v, m2, y = (f(x) for x in re.search(r"a # kg puck moves east at # m/s and hits a # kg puck at rest.*component of # m/s".replace("#", N), p).groups())
+                    after = (m1 * y) ** 2 / 2 / m1 + (m1 * y) ** 2 / 2 / m2 + (m1 * v) ** 2 / 2 / (m1 + m2)       # least when they share the eastward velocity
+                else:
+                    m1, v, m2, a, b = (f(x) for x in re.search(r"a # kg puck moving at # m/s along.*hits a # kg puck.*speed u at #° above.*speed w at #° below".replace("#", N), p).groups())
+                    a, b = math.radians(a), math.radians(b)
+                    w = m1 * v / (m2 * (math.sin(b) / math.tan(a) + math.cos(b)))
+                    u = m2 * w * math.sin(b) / (m1 * math.sin(a))
+                    self.assertAlmostEqual(m1 * u * math.cos(a) + m2 * w * math.cos(b), m1 * v)
+                    after = m1 * u ** 2 / 2 + m2 * w ** 2 / 2
+                self.assertLessEqual(after, m1 * v ** 2 / 2 * (1 + 1e-9), p)
+                seen[tier] += 1
+        self.assertEqual(seen, {"easy": 200, "hard": 200})
 
     def test_speeds_are_possible(self):
         """No runner at 40 m/s, no crate at the speed of sound: what moves, and the most it may do."""

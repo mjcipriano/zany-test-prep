@@ -26,7 +26,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_gen import registry, util, passages, rw_gen, short_texts, short_texts2  # noqa: E402
 from content_gen import act_essays, act_science_sets, ap_data, free_response, hard_lessons, passages_long  # noqa: E402
-from content_gen import psat_math, suite_split, teaching_psat, topics  # noqa: E402
+from content_gen import psat_math, suite_math, suite_split, teaching_psat, teaching_suite, topics  # noqa: E402
 from content_gen.exam_plans import PLANS, ExamPlan, SkillSpec  # noqa: E402
 from content_gen.util import item_signature, item_signature_full, item_signature_stem  # noqa: E402
 
@@ -119,8 +119,11 @@ class Builder:
     def __init__(self, plan: ExamPlan, families: dict, teaching: dict):
         self.plan = plan
         self.families = families
-        self.teaching = {**teaching, **teaching_psat.CARDS.get(plan.exam_id, {})}
+        suite = teaching_suite.cards(plan.exam_id) if plan.suite else {}
+        self.teaching = {**teaching, **suite, **teaching_psat.CARDS.get(plan.exam_id, {})}
         self.hard_screens = self.in_scope(hard_lessons.load(plan.exam_id))
+        if plan.suite:                      # written for each test of the suite, so nothing is left out of them here
+            self.hard_screens |= teaching_suite.hard(plan.exam_id)
         self.rng = random.Random(plan.seed)
         self.skill_index = load_skill_index(plan.exam_id)
         self.seen = set()
@@ -173,10 +176,24 @@ class Builder:
         """The SAT's side of the split (suite_split.py). Its lessons must hold only its own
         passages; its bank leaves the others out and keeps the ids of the rest."""
         own = {p["text"] for p in passages.PASSAGES if suite_split.passage_owner(p["id"]) == "sat"}
-        for key, items in self.reading.items():
-            for body in items:
-                if body["stimulus"]["text"] not in own:
-                    raise RuntimeError(f"a {key} lesson of the SAT has a passage of another test: {body['stimulus']['title']}")
+        for spec in self.plan.skills:
+            if spec.kind != "reading":
+                continue
+            # The lessons take fixed places in the order of difficulty. When an edit of a few words
+            # has moved another test's passage into one, the nearest passage of the SAT's own from
+            # the same tier takes that place.
+            stack, bank = self.reading[spec.source], self.reading_bank[spec.skill]
+            tiers = [tier for tier, (_, n) in enumerate(spec.tiers) for _ in range(n)][::-1]
+            for i, (tier, body) in enumerate(zip(tiers, stack)):
+                if body["stimulus"]["text"] in own:
+                    continue
+                level = passages._passage_complexity(body["stimulus"])
+                spare = [k for k, b in enumerate(bank[tier]) if b["stimulus"]["text"] in own]
+                if not spare:
+                    raise RuntimeError(f"a {spec.source} lesson of the SAT has a passage of another test: "
+                                       f"{body['stimulus']['title']}")
+                k = min(spare, key=lambda k: abs(passages._passage_complexity(bank[tier][k]["stimulus"]) - level))
+                stack[i], bank[tier][k] = bank[tier][k], body
         for tiers in self.reading_bank.values():
             for tier, items in tiers.items():
                 tiers[tier] = [b if b["stimulus"]["text"] in own else None for b in items]
@@ -188,6 +205,8 @@ class Builder:
         typed (True) or have options (False), if there are any."""
         fns = registry.families_for(self.families, spec.family_key, diff)
         fns = fns + psat_math.EXTRA.get(self.plan.exam_id, {}).get(spec.skill, {}).get(diff, [])
+        if self.plan.suite:
+            fns = fns + suite_math.families(self.plan.exam_id, spec.skill, diff)
         kept = [fn for fn in fns if not self.plan.exclude_family(fn, domain)
                 and self.plan.in_scope(registry.family_name(fn), diff)]
         if typed is not None:
