@@ -544,7 +544,7 @@ _PAR_TRAIT_FRAMES = [
 def par_correlative(rng, difficulty):
     """Correlative pairs (not only...but also, both...and) need matching forms."""
     one, two = rng.sample(_PAR_TRAITS, 2)
-    k = rng.choice([0, 1, 2] if difficulty == "easy" else [0, 1, 2, 3])
+    k = rng.choice([0, 0, 0, 1, 1, 2, 2, 2] + ([] if difficulty == "easy" else [3, 3, 3]))     # the adjective is the shortest option
     text = rng.choice(_PAR_TRAIT_FRAMES[k]).format(a=one[k], t=rng.choice(["play", "essay", "speech", "film"]))
     if difficulty == "hard":
         text = text + " " + rng.choice(["Few disagreed.", "Nobody was surprised."])

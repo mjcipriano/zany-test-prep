@@ -3211,6 +3211,10 @@ _SVA_QTY_PL = [
     ("Half of the houses", "heated with wood", "houses that can be counted", "pnt"),
     ("Forty of the acres", "planted with wheat", "separate acres", "pnt"),
     ("Two thirds of the farms", "run by families", "farms that can be counted", "pnt"),
+    ("Nine of the old wells", "safe to drink from", "separate wells", "pnt"),
+    ("A dozen of the shops", "open on Sundays", "separate shops", "pnt"),
+    ("Most of the shutters", "painted green", "shutters that can be counted", "pnt"),
+    ("Sixty of the letters", "still unopened", "separate letters", "pnt"),
 ]
 
 
@@ -3240,7 +3244,7 @@ def sva_quantity(rng, difficulty):
         subj, tail, kind, times = rng.choice([x for x in _SVA_QTY if difficulty != "hard" or "t" in x[3]])
         rule = f"'{subj}' names one {kind}, so it takes a singular verb"
     else:
-        (subj, tail), times = rng.choice(_SVA_TITLES), "pnt"
+        (subj, tail), times = rng.choice(_SVA_TITLES), "nt"         # "is" is the shortest option, "was" is not
         rule = f"{subj} is a single title or name even though it looks plural, so the verb is singular"
     cue = None
     sentence = f"{subj} ___ {tail}."
