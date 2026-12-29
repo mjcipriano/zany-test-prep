@@ -1523,7 +1523,7 @@ def punct_two_nouns(rng, difficulty):
     """Two nouns in a row, plural or possessive: "the two singers' letters", "this singer's letter's envelope"."""
     one, many = rng.choice(_TWO_OWNERS)
     thing, part = rng.choice(_TWO_THINGS)
-    kind = rng.choice(["many", "one", "part"])
+    kind = rng.choice(["many", "many", "one", "one", "one", "part"])       # "part" is the longest of the four
     good = {"many": f"{many}' {thing}s", "one": f"{one}'s {thing}s", "part": f"{one}'s {thing}'s"}[kind]
     options = {f"{many}' {thing}s": f"This speaks of several {many}, but the first sentence names one.",
                f"{one}'s {thing}s": (f"This speaks of one {one}, but the first sentence names several." if kind == "many" else
@@ -1710,8 +1710,8 @@ _APPOS = [
     ("The novel", "the author's third in five years", "was finished in a rented cabin", None),
     ("The violin", "made in 1721", "sold at auction for a record price", "sounds warmer than the one made in 1950"),
     ("The mural", "painted by students", "was restored this summer", "is livelier than the one painted by professionals"),
-    ("The engine", "rebuilt by volunteers", "started on the first try", "runs better than the one rebuilt at the factory"),
-    ("The orchard", "planted after the war", "still bears fruit every autumn", "gives twice as much as the one planted before it"),
+    ("The engine", "rebuilt by volunteers", "started on the first try", None),
+    ("The orchard", "planted after the war", "still bears fruit every autumn", None),
     ("The recipe", "handed down from the baker's aunt", "calls for a pinch of nutmeg", "is better than the one printed in the newspaper"),
     ("The telescope", "the largest in the hemisphere", "sits on a remote plateau", None),
     ("Our guide", "a retired geologist", "pointed out fossils in the cliff", None),
@@ -1720,6 +1720,13 @@ _APPOS = [
     ("The author", "a former journalist", "grew up in a fishing village", None),
     ("The letter", "written in pencil", "has almost faded away", "is harder to read than the one written in ink"),
     ("The library", "designed by a local firm", "opened to the public in May", "cost less than the one designed by a famous architect"),
+    ("The harbor master", "a quiet man of seventy", "checks the tide boards at dawn", None),
+    ("The old radio", "a wedding gift from 1948", "plays only one station", None),
+    ("The ferry's cook", "once a sailor herself", "makes soup for two hundred", None),
+    ("The north stairs", "worn smooth by visitors", "are closed on rainy days", None),
+    ("The state's oldest elm", "more than two centuries old", "shades the town green", None),
+    ("The quarry", "silent since 1970", "is now a swimming hole", None),
+    ("The winning pie", "a simple blend of apples and quince", "won again this year", None),
 ]
 
 
@@ -1729,7 +1736,10 @@ _APPOS_CLOSE = {
     "The mural": "It covers the whole north wall.", "The engine": "It once pulled a mail train.", "The orchard": "The cider is famous.",
     "The recipe": "The bread never lasts long.", "The telescope": "The road to it closes in winter.", "Our guide": "The oldest was the size of a coin.",
     "The festival": "Rooms are hard to find that week.", "The tunnel": "Trains still use it.", "The author": "The new book is about the sea.",
-    "The letter": "It was never mailed.", "The library": "It stays open until nine."}
+    "The letter": "It was never mailed.", "The library": "It stays open until nine.",
+    "The harbor master": "He retires in June.", "The old radio": "The dial has not moved in years.", "The ferry's cook": "The recipe fills a whole page.",
+    "The north stairs": "A new railing is planned.", "The state's oldest elm": "It has survived two lightning strikes.",
+    "The quarry": "The water is forty feet deep.", "The winning pie": "The judges asked for seconds."}
 
 
 _PAIR = {",": ("comma", "a pair of commas"), " —": ("dash", "a pair of dashes"), ")": ("parenthesis", "a pair of parentheses")}
@@ -2066,7 +2076,7 @@ _PRON_OWN = [("praised", "careful sketch", "bright sculpture", ["The judges", "T
              ("admired", "quick start", "strong finish", ["The coach", "The announcers"]), ("photographed", "old workshop", "new studio", ["The curator", "The reporter"]),
              ("described", "calm voice", "sharp questions", ["The reporter", "The mayor"])]
 _PRON_VERBS_OBJ = ["thanked", "invited", "called", "emailed", "congratulated", "interviewed",
-                   "photographed", "reminded"]
+                   "photographed", "greeted"]
 _PRON_SUBJ_PAIRS = [("finished", "the survey"), ("presented", "the final report"),
                     ("organized", "the fundraiser"), ("led", "the cleanup"),
                     ("rehearsed", "the duet"), ("mapped", "the trail"),
@@ -2103,7 +2113,7 @@ def pron_compound(rng, difficulty):
         text = rng.choice(["According to the newsletter, ", "As everyone expected, ",
                            "To nobody's surprise, "]) + soft_low(text)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["The local paper printed a photograph.", "It was the best news of the week."])
+        text = text + " " + rng.choice(["The local paper printed a photograph.", "The newsletter comes out on Fridays."])
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
                  explanation=(f"Leave out {name} and say the sentence with the pronoun alone: '{tested}'. The form that sounds right "
                               "there is right in the pair as well."),
@@ -2127,7 +2137,7 @@ _WHO_FRAMES = ["The prize went to {p} ___ {a}.", "Reporters interviewed {p} ___ 
 @family(fill_in=True)
 def pron_who_whom(rng, difficulty):
     """who / whom / whose / which: the same four choices, one context for each."""
-    kind = rng.choice({"easy": ["who", "whose", "which"], "medium": ["who", "whom", "whose", "which"],
+    kind = rng.choice({"easy": ["who"] * 2 + ["whose", "which"] * 3, "medium": ["who", "whom", "whose", "which"],
                        "hard": ["who", "whom", "whose", "which", "to"]}[difficulty])
     person = rng.choice(_PERSONS)
     expl = {"who": "Look inside the clause: the pronoun does the action, so it is the subject, 'who'.",
@@ -2229,7 +2239,7 @@ _REFL = [                       # with a sentence that can stand before it and o
 @family(fill_in=True)
 def pron_reflexive(rng, difficulty):
     """he, him, his, himself for one named person: who acts on whom?"""
-    want = rng.choice(["reflexive", "object", "subject"])
+    want = rng.choices(["reflexive", "object", "subject"], weights=[5, 7, 7])[0]      # the reflexive is the longest
     frame, role, before, after = rng.choice([x for x in _REFL if x[1] == want])
     name = rng.choice([n for n in NAMES if n not in _UNISEX])
     key = pron(name)[0]
@@ -3188,18 +3198,18 @@ def bnd_end_mark(rng, difficulty):
 # =========================================================================== #
 # (amount, tail, what it is, times); an amount taken as one whole is singular.
 _SVA_QTY = [
-    ("Twenty dollars", "a fair price for the tour", "amount of money", "pnt"),
-    ("Three hours", "the usual wait at the clinic", "span of time", "pnt"),
-    ("Five miles", "the length of the parade route", "distance", "pnt"),
+    ("Twenty dollars", "a fair price for the tour", "amount of money", "nt"),
+    ("Three hours", "the usual wait at the clinic", "span of time", "nt"),
+    ("Five miles", "the length of the parade route", "distance", "nt"),
     ("Ten percent of the budget", "set aside for repairs", "share", "pnt"),
     ("Six weeks", "the usual wait for a permit", "span of time", "pnt"),
-    ("Forty acres", "enough land for the orchard", "area", "pnt"),
+    ("Forty acres", "enough land for the orchard", "area", "nt"),
     ("Half a ton of gravel", "needed for the path", "quantity", "pt"),
     ("Thirty minutes", "plenty of time to reach the gate", "span of time", "pnt"),
     ("Two hundred pages", "a lot to read in one night", "quantity", "p"),
-    ("Fifteen dollars", "the usual fee for the ferry", "amount of money", "pnt"),
+    ("Fifteen dollars", "the usual fee for the ferry", "amount of money", "nt"),
     ("Three quarters of the orchard", "planted with apples", "share", "pnt"),
-    ("Sixty feet", "the legal limit for a new tower", "height", "pnt"),
+    ("Sixty feet", "the legal limit for a new tower", "height", "nt"),
 ]
 # Amounts that are counted one by one: plural, so that the singular is not right every time.
 _SVA_QTY_PL = [
@@ -3211,6 +3221,10 @@ _SVA_QTY_PL = [
     ("Half of the houses", "heated with wood", "houses that can be counted", "pnt"),
     ("Forty of the acres", "planted with wheat", "separate acres", "pnt"),
     ("Two thirds of the farms", "run by families", "farms that can be counted", "pnt"),
+    ("Nine of the old wells", "safe to drink from", "separate wells", "pnt"),
+    ("A dozen of the shops", "open on Sundays", "separate shops", "pnt"),
+    ("Most of the shutters", "painted green", "shutters that can be counted", "pnt"),
+    ("Sixty of the letters", "still unopened", "separate letters", "pnt"),
 ]
 
 
@@ -3232,7 +3246,7 @@ _SVA_TITLES = [
 @family(fill_in=True)
 def sva_quantity(rng, difficulty):
     """Amounts and titles take singular verbs; things counted one by one take plural ones."""
-    plural = rng.random() < 0.45
+    plural = rng.random() < 0.5
     if plural:
         subj, tail, kind, times = rng.choice(_SVA_QTY_PL)
         rule = f"'{subj}' names {kind}, so it takes a plural verb"
@@ -3240,7 +3254,7 @@ def sva_quantity(rng, difficulty):
         subj, tail, kind, times = rng.choice([x for x in _SVA_QTY if difficulty != "hard" or "t" in x[3]])
         rule = f"'{subj}' names one {kind}, so it takes a singular verb"
     else:
-        (subj, tail), times = rng.choice(_SVA_TITLES), "pnt"
+        (subj, tail), times = rng.choice(_SVA_TITLES), "nt"         # "is" is the shortest option, "was" is not
         rule = f"{subj} is a single title or name even though it looks plural, so the verb is singular"
     cue = None
     sentence = f"{subj} ___ {tail}."
@@ -3291,7 +3305,7 @@ _SVA_ING_NOUN = [
 def sva_gerund(rng, difficulty):
     """A gerund phrase is a singular subject, whatever plural noun it contains; a plural
     noun described by an -ing phrase is still plural."""
-    plural = rng.random() < 0.36        # the plural verb is often the shortest option
+    plural = rng.random() < 0.33        # the plural verb is often the shortest option
     ger, bait, base, tail, times = rng.choice(_SVA_ING_NOUN if plural else _SVA_GERUND)
     if plural:
         rule = (f"the subject is the plural noun '{bait}'; the -ing phrase only says which {bait} are meant")
@@ -3312,7 +3326,7 @@ def sva_either_or(rng, difficulty):
     a, b, (base, tail, times) = _sva_pair(rng)
     pair = rng.choice({"easy": ["either", "neither"], "medium": ["either", "neither", "not only"],
                        "hard": ["either", "neither", "not only"]}[difficulty])
-    near_plural = rng.random() < 0.5
+    near_plural = rng.random() < 0.45
     first, second = (a, b) if near_plural else (b, a)
     subj = {"either": f"Either {first} or {second}", "neither": f"Neither {first} nor {second}",
             "not only": f"Not only {first} but also {second}"}[pair]
@@ -3478,7 +3492,7 @@ def punct_title_name(rng, difficulty):
     name that is added to a full phrase ("A marine biologist from Maine, Lena Marsh, ...")."""
     title, phrase, rest, close, (first, main, before, after) = rng.choice(_TITLES)
     name = f"{rng.choice(NAMES)} {rng.choice(_LAST_NAMES)}"
-    kind = rng.choices(["phrase", "title", "opening"], weights=[31, 30, 39])[0]
+    kind = rng.choices(["phrase", "title", "opening"], weights=[27, 28, 45])[0]
     lead = phrase if kind == "phrase" else title
     if kind == "opening":           # the title and name end an opening phrase, and one comma closes that
         lead, rest, close = f"{first} {low(title)}", main, after
@@ -3579,16 +3593,16 @@ def pron_shift(rng, difficulty):
 _VAGUE = [
     ("The ferry was canceled and the road flooded", "a combination", "combination", False,
      "stranded the island for two days"),
-    ("The company cut prices and doubled its staff", "moves", "moves", True, "paid off within a year"),
+    ("The company cut prices and doubled its staff", "two moves", "moves", True, "paid off within a year"),
     ("The orchestra lost its conductor and its hall in the same month", "two blows", "blows", True,
      "nearly ended the season"),
     ("The river rose and the levee held", "an outcome", "outcome", False, "surprised the engineers"),
-    ("The bakery raised its prices and shortened its hours", "changes", "changes", True, "cost it several regulars"),
+    ("The bakery raised its prices and shortened its hours", "two changes", "changes", True, "cost it several regulars"),
     ("The team practiced in silence for a week", "an experiment", "experiment", False, "pleased the coach"),
     ("The library closed on Mondays and opened later on Saturdays", "a schedule", "schedule", False,
      "confused many patrons"),
     ("The storm toppled the old oak and spared the barn", "a result", "result", False, "still puzzles the farmer"),
-    ("The clinic added evening hours and hired two nurses", "steps", "steps", True, "cut waiting times in half"),
+    ("The clinic added evening hours and hired two nurses", "two steps", "steps", True, "cut waiting times in half"),
     ("The mural was finished a week early and under budget", "a finish", "finish", False, "delighted the council"),
     ("The glacier retreated and the valley greened", "a shift", "shift", False, "puzzled the first surveyors"),
     ("The team lost its first six games and then won nine straight", "a turnaround", "turnaround", False,
@@ -3597,9 +3611,9 @@ _VAGUE = [
      "doubled its evening crowd"),
     ("The printer jammed and the backup had no ink", "a pair of failures", "failures", True,
      "delayed the program by an hour"),
-    ("The town rerouted trucks and planted trees along Main Street", "improvements", "improvements", True,
+    ("The town rerouted trucks and planted trees along Main Street", "two improvements", "improvements", True,
      "brought shoppers back"),
-    ("The guide forgot the map and took the wrong fork", "mistakes", "mistakes", True, "added four miles to the hike"),
+    ("The guide forgot the map and took the wrong fork", "two mistakes", "mistakes", True, "added four miles to the hike"),
 ]
 # (sentence with two nouns, clause after the blank, the noun meant, the other one, sentence that settles it)
 _VAGUE_TWO = [
@@ -3653,7 +3667,7 @@ def pron_vague(rng, difficulty):
         stem = rng.choice(["Which choice leaves no doubt about what the text means?", "Which choice makes the meaning of the text clear?"])
         correct = (meant, f"Correct. Two things have been named, and the last sentence shows that {meant} is meant.")
         ds = [(other, "This is clear, but it goes against the last sentence."), ("it", f"'it' could be {meant} or {other}."),
-              (rng.choice(["one of them", "one of the two"]), "This still does not say which of the two is meant.")]
+              (rng.choice(["one of the two", "one of these two things"]), "This still does not say which of the two is meant.")]
         text = f"{lead} ___ {clause}. {settle}"
         if difficulty == "hard":
             text = rng.choice(["The account is brief. ", "Here is how it went. "]) + text
@@ -3733,12 +3747,12 @@ _ONLY = [
       ("the only two bridges are open", "This says that there are just two bridges in all."),
       ("almost two bridges are open", "This says that fewer than two bridges are open."),
       ("only bridges are open", "This says that nothing but bridges is open to trucks.")]),
-    ("The lab's budget covers equipment and nothing else.", "Put simply, ___ equipment.",
-     "the budget covers only",
-     [("only the budget covers", "This says that no other fund covers equipment."),
-      ("the only budget covers", "This says that there is just one budget."),
-      ("only budgets cover", "This says that nothing but budgets covers equipment."),
-      ("the budget nearly covers", "This says that the money falls a little short.")]),
+    ("The lab's grant covers equipment and nothing else.", "Put simply, ___ equipment.",
+     "the grant covers only",
+     [("only the grant covers", "This says that no other fund covers equipment."),
+      ("the only grant covers", "This says that there is just one grant."),
+      ("only grants cover", "This says that nothing but grants covers equipment."),
+      ("the grant nearly covers", "This says that the money falls a little short.")]),
     ("Theo has read the first chapter and no more.", "In other words, ___ the first chapter.",
      "Theo has read only",
      [("only Theo has read", "This says that nobody else has read the chapter."),
@@ -3817,12 +3831,12 @@ _ONLY.extend([
       ("the only two bridges are open", "This says that there are just two bridges in all."),
       ("almost two bridges are open", "This says that fewer than two bridges are open."),
       ("only bridges are open", "This says that nothing but bridges is open to trucks.")]),
-    ("Of all the lab's funds, the budget is the one that covers equipment.", "Put simply, ___ equipment.",
-     "only the budget covers",
-     [("the budget covers only", "This says that the budget pays for nothing except equipment."),
-      ("the only budget covers", "This says that there is just one budget."),
-      ("only budgets cover", "This speaks of budgets in general, not of this one."),
-      ("the budget nearly covers", "This says that the money falls a little short.")]),
+    ("Of all the lab's funds, the grant is the one that covers equipment.", "Put simply, ___ equipment.",
+     "only the grant covers",
+     [("the grant covers only", "This says that the grant pays for nothing except equipment."),
+      ("the only grant covers", "This says that there is just one grant."),
+      ("only grants cover", "This speaks of grants in general, not of this one."),
+      ("the grant nearly covers", "This says that the money falls a little short.")]),
     ("Nobody in the class but Theo has read the first chapter.", "In other words, ___ the first chapter.",
      "only Theo has read",
      [("Theo has read only", "This says that Theo has read the first chapter and no more."),
@@ -3940,7 +3954,7 @@ def mod_passive_dangle(rng, difficulty):
     """The opening phrase decides which clause can follow: active, passive, or about something else."""
     row = rng.choice(_PASSIVE_DANGLE)
     clauses, opens, (filler, before, after) = row[:3], row[3:6], row[6:]
-    k = rng.choice([0, 0, 1, 2]) if difficulty == "easy" else rng.randrange(3)
+    k = rng.choice([0, 0, 1, 2, 2])          # the passive clause is the longest
     def subject(c):
         words = c.split()
         for n in range(1, 5):
@@ -4274,30 +4288,30 @@ _TRANS_SIGNALS = {
     "Indeed": "a confirmation of the point just made", "In fact": "a correction of what was just said",
     "Alternatively": "a second option", "Granted": "a point conceded to the other side",
     "In short": "a summary", "Accordingly": "a result", "As a result": "a result",
-    "Consequently": "a result", "Therefore": "a result",
+    "Consequently": "a result", "Therefore": "a result", "Thus": "a result",
     "For example": "an example", "For instance": "an example", "Specifically": "a specific case",
-    "However": "a contrast", "Nevertheless": "a contrast",
+    "However": "a contrast", "Nevertheless": "a contrast", "Still": "a contrast",
 }
 # (text before the blank, text after it, best transition, words that cannot fit)
 _TRANS_NUANCED = [
     ("The café stopped printing paper menus.", "customers scan a code at the table to see the day's dishes.",
      "Instead", ["Similarly", "Granted", "Otherwise", "For example"]),
     ("Honeybees dance to tell hive mates where flowers are.", "some ants lay scent trails that lead nest mates to food.",
-     "Similarly", ["Instead", "As a result", "In other words", "Otherwise", "To that end"]),
+     "Similarly", ["Instead", "As a result", "Thus", "In other words", "Otherwise", "To that end"]),
     ("The drug lowered blood pressure in only 3 of the 200 patients.", "it had almost no effect.",
-     "In other words", ["However", "Similarly", "Instead", "To that end", "Alternatively"]),
+     "In other words", ["However", "Still", "Similarly", "Instead", "To that end", "Alternatively"]),
     ("The orchestra tuned on stage.", "ushers led the last few guests to their seats.",
-     "Meanwhile", ["Therefore", "In other words", "For instance", "Otherwise", "Granted"]),
+     "Meanwhile", ["Therefore", "Thus", "In other words", "For instance", "Otherwise", "Granted"]),
     ("Seal the jar tightly before storing the sauce.", "air will reach the sauce and it will spoil within days.",
      "Otherwise", ["Likewise", "For example", "Meanwhile", "In other words", "To that end"]),
     ("The council wants fewer cars downtown.", "it has cut bus fares in half and added forty bike racks.",
-     "To that end", ["Nevertheless", "Similarly", "In other words", "Otherwise", "Granted"]),
+     "To that end", ["Nevertheless", "Still", "Similarly", "In other words", "Otherwise", "Granted"]),
     ("The first reviewers found the novel slow.", "its opening chapter spends forty pages on a single dinner.",
-     "Indeed", ["However", "Instead", "Otherwise", "Alternatively", "To that end"]),
+     "Indeed", ["However", "Still", "Instead", "Otherwise", "Alternatively", "To that end"]),
     ("The team could ship the bridge sections by rail.", "it could float them down the river on barges.",
-     "Alternatively", ["Consequently", "In other words", "For example", "To that end"]),
+     "Alternatively", ["Consequently", "Thus", "In other words", "For example", "To that end"]),
     ("The study's critics have a point.", "the experiment used only twelve volunteers. Even so, its results "
-     "were striking enough to justify a larger trial.", "Granted", ["Therefore", "Instead", "Similarly", "Otherwise", "Alternatively"]),
+     "were striking enough to justify a larger trial.", "Granted", ["Therefore", "Thus", "Instead", "Similarly", "Otherwise", "Alternatively"]),
     ("The museum's attendance fell for five straight years, its roof leaked, and two curators resigned.",
      "the institution was in trouble.", "In short", ["Instead", "Meanwhile", "For example", "Alternatively", "To that end"]),
     ("A hummingbird burns energy faster than almost any other animal.", "it must feed many times an hour.",
@@ -4307,35 +4321,35 @@ _TRANS_NUANCED = [
     ("The author never visited the islands she describes.", "she relied on sailors' letters and a single borrowed map.",
      "Instead", ["Likewise", "For example", "Meanwhile", "Otherwise", "Granted"]),
     ("Octopuses can open jars and solve simple mazes.", "crows have been seen bending wire into hooks to reach food.",
-     "Likewise", ["Instead", "As a result", "In other words", "Otherwise", "To that end"]),
+     "Likewise", ["Instead", "As a result", "Thus", "In other words", "Otherwise", "To that end"]),
     ("The city's old water pipes lose a fifth of what they carry.", "one of every five gallons never reaches a faucet.",
-     "That is", ["However", "Likewise", "Instead", "Alternatively", "To that end"]),
+     "That is", ["However", "Still", "Likewise", "Instead", "Alternatively", "To that end"]),
     ("Tickets must be claimed before noon on Friday.", "the seats will be released to the public.",
      "Otherwise", ["Similarly", "In other words", "For instance", "To that end", "Granted"]),
     ("The crew spent the morning repairing the mast.", "the cook was below deck salting the last of the fish.",
-     "Meanwhile", ["As a result", "In other words", "For example", "Otherwise", "To that end"]),
+     "Meanwhile", ["As a result", "Thus", "In other words", "For example", "Otherwise", "To that end"]),
     ("The committee did not reject the proposal.", "it asked the authors to return with a clearer budget.",
      "Rather", ["Likewise", "For example", "Meanwhile", "Otherwise", "Granted"]),
     ("The startup hopes to double its sales next year.", "it has hired six new sales representatives and opened an office in Denver.",
-     "To that end", ["However", "Likewise", "In other words", "Otherwise", "Alternatively"]),
+     "To that end", ["However", "Still", "Likewise", "In other words", "Otherwise", "Alternatively"]),
     ("The bridge is narrow, its surface is cracked, and it floods every spring.", "it needs to be replaced.",
      "In short", ["Meanwhile", "For instance", "Instead", "Alternatively", "Likewise"]),
     ("Critics say the tax would burden small shops.", "shops with fewer than ten employees would pay nothing under the bill's current wording.",
-     "In fact", ["Similarly", "Therefore", "For example", "Otherwise", "To that end"]),
+     "In fact", ["Similarly", "Therefore", "Thus", "For example", "Otherwise", "To that end"]),
     ("The garden's tomatoes ripened three weeks early this year.", "its peppers were ready for picking by mid-July rather than August.",
      "Likewise", ["Instead", "In other words", "Otherwise", "Alternatively", "To that end"]),
     ("The hikers could wait at the hut for the storm to pass.", "they could turn back and try again tomorrow.",
-     "Alternatively", ["Consequently", "In other words", "For example", "To that end"]),
+     "Alternatively", ["Consequently", "Thus", "In other words", "For example", "To that end"]),
     ("Only one seed in a thousand grows into a mature tree.", "almost every seed the tree drops is lost.",
-     "Put differently", ["However", "Instead", "Likewise", "Alternatively", "To that end"]),
+     "Put differently", ["However", "Still", "Instead", "Likewise", "Alternatively", "To that end"]),
     ("The new line will not please everyone.", "it skips two villages that had stations a century ago. Still, it will cut the journey to the coast by half.",
-     "Granted", ["Therefore", "Instead", "Similarly", "Otherwise", "To that end"]),
+     "Granted", ["Therefore", "Thus", "Instead", "Similarly", "Otherwise", "To that end"]),
     ("The last bus leaves the square at ten o'clock.", "the theater ends every play by nine forty-five.",
      "Accordingly", ["In other words", "Otherwise", "For example", "Alternatively", "Granted"]),
     ("The bridge was built to last fifty years.", "it has now carried traffic for ninety.",
      "However", ["Likewise", "In other words", "To that end", "Otherwise", "For example"]),
     ("The village is hard to reach in winter.", "the only road is closed by snow for up to ten weeks.",
-     "Indeed", ["However", "Instead", "Otherwise", "Alternatively", "To that end"]),
+     "Indeed", ["However", "Still", "Instead", "Otherwise", "Alternatively", "To that end"]),
 ]
 
 

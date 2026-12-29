@@ -590,6 +590,15 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - **A finding that is to support one view must fit that view's stage of events.** Butterflies missing on arrival at the
   winter forest do not show deaths in winter.
 
+## Rules from the blind reading of the grammar types (December 2026)
+
+- **Every combination a type can draw must make sense:** the subject can do what the verb says, the time phrase fits, and the
+  sentences around the blank belong to that row. General filler ("It was the best news of the week") fits almost nothing.
+- **Look for the second reading of a wrong option.** "The jury has to choose" is English, "our musicians" can be thanked, and two
+  very short clauses may do without the comma.
+- **Measure length over the distinct questions,** not only over draws: the bank keeps each question once, so a kind with few
+  rows shrinks and the shares move.
+
 ## Checklist before a content change is done
 
 ```bash

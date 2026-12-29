@@ -81,6 +81,15 @@ The other sets are about invented towns, schools and projects.
 | Affect, effect; lie, lay; principal, principle | Cambridge Dictionary's blog and writing centers give the rules used here; the other pairs are named on such lists without a rule in the summary | Asked |
 | "To protect the plants, the beds were covered" | A Canadian guide and Grammarbook call such phrases dangling; Grammarbook also accepts some that apply to the whole sentence | Not offered as an error |
 
+Added by the second reader (blind-j; web search, summaries read, pages not opened):
+
+| Point | What the search showed | In the app |
+|---|---|---|
+| Comma between two short clauses joined by "and" | [Chicago Q&A](https://www.chicagomanualofstyle.org/qanda/data/faq/topics/Commas.html): called for unless the clauses are very short; the College Board's explanations speak of "two longer main clauses" (read) | The clauses are long enough to need it |
+| Hardly, scarcely, barely | [Macmillan handbook](https://digfir-published.macmillanusa.com/writershelp/writershelp_ch5_112.html) and others: they count as negatives | "Couldn't hardly" is an error |
+| "Myself" for "I" or "me" | [Merriam-Webster](https://www.merriam-webster.com/grammar/putting-myself-where-me-or-i-usually-goes): standard, but disputed; other guides advise against it | Offered as an error only in a pair ("Theo and myself"); a strict editor's rule, open to dispute |
+| Confused pairs (lie and lay, principal and principle, cite and site, allude and elude, precede and proceed) | [NIU](https://www.niu.edu/writingtutorial/grammar/commonly-confused-words.shtml) and other writing centers give the rules used here | Asked |
+
 ## State of the work and what is left
 
 Done: all types rebuilt so that the options do not give the answer away (`test_rw_tells.py`);

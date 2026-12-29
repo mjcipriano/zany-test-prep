@@ -291,7 +291,7 @@ class ModifierTests(unittest.TestCase):
                 "the museum opens only on": "the museum only opens on",
                 "the recipe calls for only": "the recipe only calls for",
                 "the ferry crosses only": "the ferry only crosses",
-                "the budget covers only": "the budget only covers",
+                "the grant covers only": "the grant only covers",
                 "Theo has read only": "Theo has only read",
                 "the bakery sells rye bread only on": "the bakery only sells rye bread on",
                 "the telescope can be used only by": "the telescope can only be used by",

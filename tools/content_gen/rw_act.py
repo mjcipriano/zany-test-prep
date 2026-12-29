@@ -369,7 +369,7 @@ def ui_comparative(rng, difficulty):
     """as tall as, taller than, the tallest of: the words around the blank ask for one form.
 
     "The tallest of the two" is not offered as an error: usage guides record it in good writers."""
-    kind = rng.choice(["plain", "more", "most"])
+    kind = rng.choices(["plain", "more", "most"], weights=[5, 7, 7])[0]       # the plain form is the shortest
     a, b, key = rng.choice(_CMP_PAIRS)
     group, item, gkey = rng.choice(_CMP_GROUPS)
     base, cmp_, sup = rng.choice([w for w in _ADJ[gkey if kind == "most" else key] if (w[0], a) != ("old", "the old bridge")])
