@@ -53,6 +53,13 @@ in Bluebook), most figures in the AP Language student drafts, and the lines mark
 
 ## Things learned the hard way
 
+**Before a release (v3.21.0)**
+
+- Run what CI runs, and look at the exit code, not at the last lines: `python tools/audit/automated_checks.py --strict; echo $?`. Read
+  through `tail`, its result looked clean while two questions failed.
+- Math draws and reading draws of the SAT suite share one random sequence, so a change in one can push a type of the other over a limit in
+  `test_length_tells`. Run it on the built bundles after the last merge.
+
 **Several writers at once (v3.19.0, v3.20.0)**
 
 - Give every writer the project's own Python (3.12). On a newer one, number formats such as

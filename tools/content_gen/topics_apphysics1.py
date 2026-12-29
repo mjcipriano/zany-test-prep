@@ -1042,14 +1042,14 @@ def getting_away(rng, d):
     """6.6: escape speed."""
     if d == "easy":
         v = rng.choice([2, 3, 4, 5, 6, 7, 8, 10])
-        ask_out = rng.random() < 0.6
-        val = r3(v * math.sqrt(2)) if ask_out else r3(v / math.sqrt(2))
+        ask_out = rng.random() < 0.6          # the question gives √2 = 1.414, so that is what the numbers use
+        val = r3(v * 1.414) if ask_out else r3(v / 1.414)
         if ask_out:
             return amount(rng, f"A satellite moves around a planet in a circle at {v} km/s. Its engine fires for a moment and speeds it up. What speed does it need, at that distance, to escape from the planet? (√2 = 1.414)", val, "km/s",
                           [(2 * v, "Escaping takes twice the kinetic energy, not twice the speed."), (v, "At that speed it stays in the circle."), (4 * v, "That would be sixteen times the kinetic energy. Escaping takes twice as much."), (r3(1.2 * v), "That is not enough: the total energy would still be negative, and the orbit would be an ellipse.")],
                           f"In a circular orbit K = GMm/(2r). To escape, K must reach GMm/r, twice as much. The speed goes as the square root: 1.414 × {v} = {val} km/s.", sub="orbits", est=80, exact=False)
         return amount(rng, f"At a certain distance from a planet the escape speed is {v} km/s. What is the speed of a satellite in a circular orbit at that distance? (√2 = 1.414)", val, "km/s",
-                      [(v / 2, "The kinetic energy is half as large, not the speed."), (v, "At that speed it would escape."), (r3(v * math.sqrt(2)), "The ratio is upside down: staying in orbit takes less speed than escaping."), (v / 4, "The kinetic energy is half as large, so the speed is smaller by the square root of 2.")],
+                      [(v / 2, "The kinetic energy is half as large, not the speed."), (v, "At that speed it would escape."), (r3(v * 1.414), "The ratio is upside down: staying in orbit takes less speed than escaping."), (v / 4, "The kinetic energy is half as large, so the speed is smaller by the square root of 2.")],
                       f"A circular orbit has K = GMm/(2r), and escape takes K = GMm/r. Half of the kinetic energy means 1/√2 of the speed: {v} ÷ 1.414 = {val} km/s.", sub="orbits", est=80, exact=False)
     if d == "medium":
         M_, R_, root = rng.choice([(4, 1, 2), (9, 1, 3), (8, 2, 2), (1, 4, Fr(1, 2)), (2, 8, Fr(1, 2)), (18, 2, 3), (9, 4, Fr(3, 2)), (16, 4, 2), (4, 9, Fr(2, 3)), (1, 9, Fr(1, 3)), (3, 12, Fr(1, 2)), (12, 3, 2)])

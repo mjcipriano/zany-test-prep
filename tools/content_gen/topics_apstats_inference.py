@@ -315,10 +315,11 @@ def two_prop_ci(rng, d):
     m = p1 - p2
     I = lambda c, h: span(c - h, c + h, 3)
     if d == "medium":
+        places = 4 if round(zs * round(se, 4), 3) == round(zs * se, 3) else 5       # enough digits for the margin shown
         pooled = math.sqrt(p1 * (1 - p1) / n1) + math.sqrt(p2 * (1 - p2) / n2)
-        return say(rng, f"In independent random samples, {x1} of {n1} {a} and {x2} of {n2} {b} {do}. What is the {level}% confidence interval for the difference in population proportions, {a} minus {b}? (z* = {zs}, and the standard error is {dec(se, 4)})", I(m, zs * se),
+        return say(rng, f"In independent random samples, {x1} of {n1} {a} and {x2} of {n2} {b} {do}. What is the {level}% confidence interval for the difference in population proportions, {a} minus {b}? (z* = {zs}, and the standard error is {dec(se, places)})", I(m, zs * se),
                    [(I(m, se), "Multiply the standard error by z*."), (I(m, 2 * zs * se), "Go one margin of error to each side of the difference, not two."), (I(p1, zs * se), f"The interval is centered at the difference, {dec(p1, 3)} − {dec(p2, 3)} = {dec(m, 3)}, not at {dec(p1, 3)}."), (I(-m, zs * se), f"Subtract in the order asked for: {a} minus {b}.")],
-                   f"The difference is {dec(p1, 3)} − {dec(p2, 3)} = {dec(m, 3)}, and the margin of error is {zs} × {dec(se, 4)} = {dec(zs * se, 3)}. The interval is {dec(m, 3)} ± {dec(zs * se, 3)}.", sub=sub, tags=tags, est=100)
+                   f"The difference is {dec(p1, 3)} − {dec(p2, 3)} = {dec(m, 3)}, and the margin of error is {zs} × {dec(se, places)} = {dec(zs * se, 3)}. The interval is {dec(m, 3)} ± {dec(zs * se, 3)}.", sub=sub, tags=tags, est=100)
     # hard: an experiment, or two random samples; which conditions have to be checked
     trial = rng.random() < 0.5
     units, new, old, good = rng.choice(TRIALS2)
