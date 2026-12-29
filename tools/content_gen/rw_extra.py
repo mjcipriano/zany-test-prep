@@ -590,7 +590,7 @@ def _par_compare(rng, difficulty, adjs, tag, lead_ins, closers):
     one, two = rng.choice(_PAR_COMP)
     if rng.random() < 0.5:
         one, two = two, one
-    k = rng.choices((0, 1, 2), weights=(7, 7, 6))[0]      # the noun is the shortest option
+    k = rng.choices((0, 1, 2), weights=(8, 8, 4))[0]      # the noun is the shortest option
     if k == 2:                  # what can be said of a spoon and a ferry as well as of a novel ("less tiring than the spoon" cannot)
         adjs = ["as memorable as", "as interesting as"] if adjs[0].startswith("as ") else [
             "more memorable than", "less memorable than", "more interesting than", "less interesting than"]
