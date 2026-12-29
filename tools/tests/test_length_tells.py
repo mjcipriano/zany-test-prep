@@ -348,7 +348,7 @@ class RationalExpressionTests(unittest.TestCase):
     def test_only_the_key_equals_the_expression(self):
         for tier in registry.DIFFICULTIES:
             for b in draws(gaps_gen.ne_expressions, tier, 200):
-                expr = re.search(r"equivalent to (.+?)(?: for x ≠ .*)?\?$", b["prompt"]).group(1)
+                expr = re.search(r"equivalent to (.+?)(?: for x [≠>] .*)?\?$", b["prompt"]).group(1)
                 points = (37, 41, 53)          # outside every root of the printed factors
                 want = [value(expr, x) for x in points]
                 self.assertEqual([value(right(b), x) for x in points], want, b["prompt"])

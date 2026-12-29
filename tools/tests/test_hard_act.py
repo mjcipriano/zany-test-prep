@@ -734,7 +734,7 @@ def _(g, q):
     return total
 
 
-@rule("A sequence is defined by a₁ = # and a_(n+1) = 1/(1 − a_n) for every positive integer n. What is the value of the #@ term?")
+@rule("A sequence is defined by a₁ = # and aₙ₊₁ = 1/(1 − aₙ) for every positive integer n. What is the value of the #@ term?")
 def _(g, q):
     a = N(g[0])
     for _k in range(int(N(g[1])) - 1):
@@ -756,9 +756,9 @@ def _(g, q):
     return lambda o: near(ev(o, **{g[1]: log(N(g[0])), g[3]: log(N(g[2]))}), log(N(g[4])))
 
 
-@rule("What value of x satisfies log_#(x) + log_#(x − #) = #?")
+@rule("What value of x satisfies log@(x) + log@(x − #) = #?")
 def _(g, q):
-    b, a, k = float(N(g[0])), N(g[2]), N(g[3])
+    b, a, k = float(g[0].translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789"))), N(g[2]), N(g[3])
     return lambda o: ev(o) > a and near(math.log(ev(o), b) + math.log(ev(o) - a, b), k)
 
 
@@ -889,7 +889,9 @@ def _(g, q):
 
 
 @rule("In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are # and # units long. What is the area of the triangle, in square units?",
-      "In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are # and # units long. How long is the @ leg of the triangle, in units?")
+      "In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are # and # units long. How long is the @ leg of the triangle, in units?",
+      "In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are # and # unit long. What is the area of the triangle, in square units?",
+      "In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments that are # and # unit long. How long is the @ leg of the triangle, in units?")
 def _(g, q):                                # the right angle lies on the circle whose diameter is the hypotenuse
     p, r = float(N(g[0])), float(N(g[1]))
     rad = (p + r) / 2

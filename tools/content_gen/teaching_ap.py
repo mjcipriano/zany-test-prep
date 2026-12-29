@@ -320,21 +320,6 @@ TEACHING_AP = {
         ("Scaling up a sample", "If 18 of 120 sampled items have a property, estimate 18/120 = 15% of the whole "
          "population. Results apply only to the population the sample was drawn from.",
          ["Multiply the population size by the sample proportion.", "Do not generalize beyond the sampled population."])),
-    "matrices_vectors": card(
-        "Matrices & Vectors",
-        "A matrix is a rectangular array of numbers; a vector has a magnitude and a direction and is written by its "
-        "components.",
-        ["Add matrices entry by entry; a scalar multiplies every entry.",
-         "AB needs A's columns to equal B's rows; each entry is a row of A times a column of B.",
-         "det [a b; c d] = ad − bc.",
-         "⟨a, b⟩ + ⟨c, d⟩ = ⟨a + c, b + d⟩; |⟨a, b⟩| = √(a² + b²)."],
-        "[1 2; 3 4]·[5 6; 7 8]: the row 1, column 1 entry is 1·5 + 2·7 = 19.",
-        ("Matrix dimensions", "An m × n matrix times an n × p matrix is m × p. If the inner numbers do not match, the "
-         "product is undefined, and AB usually differs from BA.",
-         ["Inner dimensions must match.", "The outer dimensions give the result's size."]),
-        ("Vectors", "Parallel vectors are scalar multiples of each other. A position after t seconds is the starting "
-         "point plus t times the velocity vector.",
-         ["Scalar multiples are parallel.", "Magnitude uses the Pythagorean theorem."])),
     # ---- AP Physics 1 ------------------------------------------------------
     "kinematics": card(
         "Kinematics",
@@ -1288,7 +1273,7 @@ TEACHING_AP = {
 for _old, (_new, _title, _keep) in {
     "rational_functions": ("rational_asymptotes", "Rational Functions: Asymptotes & End Behavior", False),
     "trig_equations_identities": ("trig_identities", "Trigonometric Identities", False),
-    "trig_functions": ("unit_circle_trig", "The Unit Circle & Radians", True),   # the ACT keeps the original
+    "trig_functions": ("unit_circle_trig", "The Unit Circle & Radians", False),
 }.items():
     _card = TEACHING_AP[_old] if _keep else TEACHING_AP.pop(_old)
     _card = {**_card, "screens": [dict(s) for s in _card["screens"]]}

@@ -6,7 +6,7 @@ from fractions import Fraction as F
 
 from . import figures
 from .ap_core import Degenerate, coef, table
-from .hard_sat_algebra import cents, dec, equal, money, need, number, nz, par, percent, show, tenth, words
+from .hard_sat_algebra import cents, dec, equal, money, need, number, nz, over, par, percent, show, tenth, words
 from .util import count as counted
 from .math_gen import _lin as lin, _pm as pm
 
@@ -187,7 +187,7 @@ def pr_chain(rng, d):
     need(a.denominator == b.denominator == 1 and k != u)
     return number(rng, f"The quantity y is directly proportional to x. When x = k, y = {show(a)}, and when x = k + {u}, y = {show(b)}. What is the value of k?", k,
                   [(k + u, f"This is k + {u}."), (r, "This is the constant of proportionality, y/x."), (b - a, "This is the change in y."), (F((b - a) * u, a), "This turns the last proportion upside down."), (F(a * u, b), f"Divide by the change in y, {show(b - a)}, not by {show(b)}."), (F(b * u, a), f"This gives the greater y-value the change of {u}.")],
-                  f"When x grows by {u}, y grows by {show(b - a)}, so y/x is {show(b - a)}/{u} = {show(r)}. Then k = {show(a)} ÷ {show(r)} = {k}.", pos=True)
+                  f"When x grows by {u}, y grows by {show(b - a)}, so y/x is {show(b - a)}/{u} = {show(r)}. Then k = {show(a)} ÷ {over(r)} = {k}.", pos=True)
 
 
 # ------------------------------------------------------------------- data analysis
@@ -386,7 +386,8 @@ def st_spread(rng, d):
     need(max(sa, sb) > 1.7 * min(sa, sb) and (ma == mb or abs(ma - mb) > 0.4))
     if ma != mb and rng.random() < 0.6:
         raise Degenerate("keep the draws with equal means in balance")
-    what = rng.choice(("Quiz scores", "Hours of practice", "Laps run", "Seeds sprouted"))
+    what, of = rng.choice((("Quiz scores", "the quiz scores of two groups of 12 students"), ("Hours of practice", "how many hours each musician in two groups of 12 practiced in a week"),
+                           ("Laps run", "how many laps each runner in two groups of 12 ran"), ("Pets", "how many pets each child in two groups of 12 has had")))
     stim = table(f"{what} in two groups of 12: how many had each value", ["Value", "Group A", "Group B"], [[v, x, y] for v, x, y in zip(vals, a, b)])
     big, small = ("A", "B") if sa > sb else ("B", "A")
     means = "The means are equal" if ma == mb else f"The mean of group {'A' if ma > mb else 'B'} is greater"
@@ -394,7 +395,7 @@ def st_spread(rng, d):
     opt = lambda mm, s: f"{mm}, and the standard deviation of group {s} is greater."
     why_mean = f"The mean is {cents(ma)} for group A and {cents(mb)} for group B."
     why_sd = f"The values of group {big} lie farther from their mean, so its standard deviation is greater."
-    return words(rng, f"The table shows {what[0].lower() + what[1:]} for two groups of 12. Which statement correctly compares the two groups?", opt(means, big),
+    return words(rng, f"The table shows {of}. Which statement correctly compares the two groups?", opt(means, big),
                  [(opt(means, small), why_sd), (opt(other, big), why_mean), (opt(other, small), f"{why_mean} {why_sd}")], f"{why_mean} {why_sd}", stim)
 
 
@@ -446,13 +447,13 @@ def pb_unknown(rng, d):
                   f"Let n be the number at first. The {a} ones are {show(P)} of n and also {show(Q)} of n − {k}. So ({show(P)})n = ({show(Q)})(n − {k}), which gives n = {show(n)}.", pos=True, whole=True)
 
 
-_GIVEN = [("In a town of {N} households, {p}% have a garden. Of the households with a garden, {a}% keep a compost bin. Of the households without a garden, {b}% keep one.", "a household that keeps a compost bin", "a household that does not keep a compost bin", "it has a garden"),
-          ("A clinic saw {N} patients, and {p}% of them were children. Of the children, {a}% had a flu shot. Of the adults, {b}% had one.", "a patient who had a flu shot", "a patient who did not have a flu shot", "the patient is a child"),
-          ("A theater sold {N} tickets, {p}% of them online. Of the online tickets, {a}% were for a matinee. Of the other tickets, {b}% were for a matinee.", "a ticket for a matinee", "a ticket that was not for a matinee", "it was sold online")]
+_GIVEN = [("In a town of {N} households, {p}% have a garden. Of the households with a garden, {a}% keep a compost bin. Of the households without a garden, {b}% keep one.", "a household that keeps a compost bin", "a household that does not keep a compost bin", "it has a garden", "households with a garden", "households without one", "keep a compost bin"),
+          ("A clinic saw {N} patients, and {p}% of them were children. Of the children, {a}% had a flu shot. Of the adults, {b}% had one.", "a patient who had a flu shot", "a patient who did not have a flu shot", "the patient is a child", "children", "adults", "had a flu shot"),
+          ("A theater sold {N} tickets, {p}% of them online. Of the online tickets, {a}% were for a matinee. Of the other tickets, {b}% were for a matinee.", "a ticket for a matinee", "a ticket that was not for a matinee", "it was sold online", "tickets sold online", "other tickets", "were for a matinee")]
 
 
 def pb_groups(rng, d):
-    text, given, given_not, event = rng.choice(_GIVEN)
+    text, given, given_not, event, ones, others, does = rng.choice(_GIVEN)
     N, p, a, b = rng.randrange(100, 900, 100), rng.randrange(20, 85, 5), rng.randrange(10, 95, 5), rng.randrange(10, 95, 5)
     A = F(N * p, 100)
     aa, bb, flip = F(A * a, 100), F((N - A) * b, 100), rng.random() < 0.35
@@ -461,29 +462,29 @@ def pb_groups(rng, d):
     val = F(x, x + y)
     need(val.denominator <= 60 and val != F(p, 100))
     return number(rng, text.format(N=N, p=p, a=a, b=b) + f" If {given_not if flip else given} is chosen at random, what is the probability that {event}?", val,
-                  [(F(rate, 100), "This probability goes the other way: it starts from the first group and asks about the second property."), (F(x, N), f"The choice is made only among {x + y}, not among all {N}."), (F(p, 100), "This leaves out what is known about the one chosen."), (F(y, x + y), "This is the probability of the opposite."), (F(x + y, N), "This is the share of all that could be chosen."), (F(rate, rate + (100 - b if flip else b)), "The two groups have different sizes, so their percents cannot be compared directly.")],
-                  f"The first group has {A} and the other has {N - A}. The ones to choose from are {x} from the first group and {y} from the other, {x + y} in all. The probability is {equal(x, x + y)}.", pos=True, below=1)
+                  [(F(rate, 100), f"This probability goes the other way: it is the share of the {ones} that {f'did not have a flu shot' if does.startswith('had') and flip else f'were not for a matinee' if does.startswith('were') and flip else f'do not {does}' if flip else does}."), (F(x, N), f"The choice is made only among {x + y}, not among all {N}."), (F(p, 100), "This leaves out what is known about the one chosen."), (F(y, x + y), "This is the probability of the opposite."), (F(x + y, N), "This is the share of all that could be chosen."), (F(rate, rate + (100 - b if flip else b)), f"There are {A} {ones} and {N - A} {others}, so the two percents cannot be compared directly.")],
+                  f"There are {A} {ones} and {N - A} {others}. The ones to choose from are {x} of the {ones} and {y} of the {others}, {x + y} in all. The probability is {equal(x, x + y)}.", pos=True, below=1)
 
 
-_CLUBS = [("In a group of {N} students, {A} take French, {B} take music, and {none} take neither.", "a student who takes French", "a student who does not take French", "takes music", "take neither"),
-          ("Of {N} visitors to a fair, {A} entered the raffle, {B} entered the pie contest, and {none} entered neither.", "a visitor who entered the raffle", "a visitor who did not enter the raffle", "entered the pie contest", "entered neither"),
-          ("Of {N} customers one morning, {A} bought bread, {B} bought coffee, and {none} bought neither.", "a customer who bought bread", "a customer who did not buy bread", "bought coffee", "bought neither")]
+_CLUBS = [("In a group of {N} students, {A} take French, {B} take music, and {none} take neither.", "a student who takes French", "a student who does not take French", "takes music", "take neither", "take French", "take music"),
+          ("Of {N} visitors to a fair, {A} entered the raffle, {B} entered the pie contest, and {none} entered neither.", "a visitor who entered the raffle", "a visitor who did not enter the raffle", "entered the pie contest", "entered neither", "entered the raffle", "entered the pie contest"),
+          ("Of {N} customers one morning, {A} bought bread, {B} bought coffee, and {none} bought neither.", "a customer who bought bread", "a customer who did not buy bread", "bought coffee", "bought neither", "bought bread", "bought coffee")]
 
 
 def pb_overlap(rng, d):
-    text, yes, no, event, neither = rng.choice(_CLUBS)
+    text, yes, no, event, neither, first, second = rng.choice(_CLUBS)
     both, only_a, only_b, none = rng.sample(range(4, 41), 4)
     A, B, N = both + only_a, both + only_b, both + only_a + only_b + none
     need(N % 5 == 0)
     stem, made = text.format(N=N, A=A, B=B, none=none), rng.random() < 0.5
     if made:
         return number(rng, stem + f" If {yes} is chosen at random, what is the probability that this person {event} as well?", F(both, A),
-                      [(F(both, N), f"The choice is made among {A}, not among all {N}."), (F(both, B), "This probability goes the other way: it starts from the second group."), (F(only_a, A), "This is the probability of the opposite."), (F(B, N), "This leaves out what is known about the person chosen."), (F(A + B - N, A), f"The {none} who {neither} have to be taken out of the total first."), (F(both, A + B), f"This counts the {both} who are in both groups twice.")],
-                      f"{N} − {none} = {N - none} are in at least one group. {A} + {B} = {A + B} counts those in both twice, so {A + B} − {N - none} = {both} are in both. The probability is {equal(both, A)}.", pos=True, below=1)
+                      [(F(both, N), f"The choice is made among {A}, not among all {N}."), (F(both, B), f"This probability goes the other way: it is the share of the {B} who {second}."), (F(only_a, A), "This is the probability of the opposite."), (F(B, N), "This leaves out what is known about the person chosen."), (F(A + B - N, A), f"The {none} who {neither} have to be taken out of the total first."), (F(both, A + B), f"This counts the {both} who are among the {A} and among the {B} twice.")],
+                      f"{N} − {none} = {N - none} did at least one of the two. {A} + {B} = {A + B} counts those who did both twice, so {A + B} − {N - none} = {both} did both. The probability is {equal(both, A)}.", pos=True, below=1)
     out = N - A
     return number(rng, stem + f" If {no} is chosen at random, what is the probability that this person {event}?", F(only_b, out),
-                  [(F(none, out), "This is the probability of the opposite."), (F(only_b, N), f"The choice is made among {out}, not among all {N}."), (F(B, out), f"Some of the {B} are in both groups, so they are not among the ones to choose from."), (F(only_b, B), "This probability goes the other way: it starts from the second group."), (F(B, N), "This leaves out what is known about the person chosen."), (F(both, A), "This is the probability for someone who is in the first group.")],
-                  f"{N} − {A} = {out} are not in the first group. Of these, {none} {neither}, so {out} − {none} = {only_b} are in the second group. The probability is {equal(only_b, out)}.", pos=True, below=1)
+                  [(F(none, out), "This is the probability of the opposite."), (F(only_b, N), f"The choice is made among {out}, not among all {N}."), (F(B, out), f"Some of the {B} who {second} are not among the ones to choose from, because they {first} too."), (F(only_b, B), f"This probability goes the other way: it is a share of the {B} who {second}."), (F(B, N), "This leaves out what is known about the person chosen."), (F(both, A), f"This is the probability for one of the {A} who {first}.")],
+                  f"{N} − {A} = {out} are left when the {A} who {first} are taken out. Of these, {none} {neither}, so {out} − {none} = {only_b} {second}. The probability is {equal(only_b, out)}.", pos=True, below=1)
 
 
 # ------------------------------------------------------------------- two-way tables
@@ -563,7 +564,7 @@ def tw_rates(rng, d):
     b = rng.randint(max(3, want // 4), want - 3)
     need(a != b)
     val = want - b
-    stim = table(f"{cap(many)} at two places", [place, *cols], [["A", a, n1 - a], ["B", b, n2 - b]])
+    stim = table(f"{cap(many)} {dict(Clinic='at', Store='from', Team='by')[place]} two {place.lower()}s", [place, *cols], [["A", a, n1 - a], ["B", b, n2 - b]])
     return number(rng, f"{stem} {ask_}", val,
                   [(abs(a - b), "This compares the counts, but the totals are different."), (want, f"This is the number {place.lower()} B would have in all. Take away the {b} it already has."), (abs(n1 - n2), "This is the difference between the totals."), (abs((n1 - a) - (n2 - b)), f"This compares the numbers in the “{cols[1]}” column."), (round(F(a * (n2 - b), n1 - a)) - b, f"This keeps the “{cols[1]}” number at {place.lower()} B the same. The total is what stays the same."), (n2 - b - val, f"This is the number {place.lower()} B would have in the “{cols[1]}” column."), (n1 - a, f"This is a number for {place.lower()} A.")],
                   f"{place} A has {n1} in all, and its share is {equal(a, n1)}. The same share of the {n2} for {place.lower()} B is {want}. It has {b}, so the difference is {want} − {b} = {val}.", stim=stim, pos=True, whole=True)

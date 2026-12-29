@@ -35,9 +35,9 @@ class RadicalEquationTests(unittest.TestCase):
     """E1: √(x + k) = x − c was keyed as having one solution when x = c also worked."""
 
     def solutions(self, prompt):
-        inside, c = re.search(r"√(x|\(x [+−] \d+\)) = x − (\d+)", prompt).groups()
-        k, c = int(inside[2:-1].replace(" ", "").replace("−", "-") or 0) if inside != "x" else 0, int(c)
-        return [x for x in range(-60, 80) if x + k >= 0 and x - c >= 0 and (x - c) ** 2 == x + k]
+        inside, side = re.search(r"√(x|\(x [+−] \d+\)) = (x [+−] \d+)", prompt).groups()
+        k, c = (int(e.strip("()")[2:].replace(" ", "").replace("−", "-") or 0) for e in (inside, side))
+        return [x for x in range(-60, 80) if x + k >= 0 and x + c >= 0 and (x + c) ** 2 == x + k]
 
     def test_the_equation_has_exactly_the_one_keyed_solution(self):
         for options in (4, 5):
@@ -49,10 +49,20 @@ class RadicalEquationTests(unittest.TestCase):
                     if c["id"] != body["correct_choice"]:
                         self.assertNotIn(number(c["text"]), roots, body["prompt"])
 
-    def test_counted_solutions_are_one(self):
-        for body in draws(gaps_gen.ne_radical, "hard", 150, 12):
-            self.assertEqual(len(self.solutions(body["prompt"])), 1, body["prompt"])
-            self.assertEqual(right(body), "Exactly one")
+    def test_solutions_are_counted_right_and_every_count_comes_up(self):
+        seen = collections.Counter()
+        for body in draws(gaps_gen.ne_radical, "hard", 300, 12):
+            inside, side = re.search(r"√\((.+?)\) = (.+?) have\?", body["prompt"]).groups()
+            line = lambda text: eval("lambda x: " + re.sub(r"(\d)x", r"\1*x", text.replace("−", "-")))    # noqa: S307
+            under, right_side = line(inside), line(side)
+            slope, c = under(1) - under(0), right_side(0)
+            # every real solution: (x + c)² = slope·x + under(0), tried in the equation itself
+            half, last = (2 * c - slope) / 2, c * c - under(0)
+            real = [-half + sign * (half * half - last) ** 0.5 for sign in (1, -1)] if half * half > last else []
+            found = [x for x in real if right_side(x) > -1e-9 and abs(max(under(x), 0) ** 0.5 - right_side(x)) < 1e-6]
+            self.assertEqual(right(body), ("Zero", "Exactly one", "Exactly two")[len(found)], body["prompt"])
+            seen[right(body)] += 1
+        self.assertGreater(min(seen[k] for k in ("Zero", "Exactly one", "Exactly two")), 60, seen)
 
 
 class FunctionTypeTests(unittest.TestCase):
