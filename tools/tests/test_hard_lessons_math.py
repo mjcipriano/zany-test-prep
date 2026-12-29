@@ -1031,18 +1031,18 @@ def _(t):
 
 @example("power_series", 1)
 def _(t):
-    t.label("(x − 2)ⁿ/(√n·3ⁿ), n ≥ 1")
-    log_term = lambda n, x: n * math.log(abs(x - 2) / 3) - .5 * math.log(n)
+    t.label("(x − 4)ⁿ/(√n·6ⁿ), n ≥ 1")
+    log_term = lambda n, x: n * math.log(abs(x - 4) / 6) - .5 * math.log(n)
     term = lambda n, x: math.exp(log_term(n, x))
     ratio = lambda x: math.exp(log_term(400001, x) - log_term(400000, x))
-    t.says("|x − 2|/3 < 1", all(near(ratio(x), abs(x - 2) / 3, 1e-4) for x in (0, 3.5, 7)))
-    t.says("−1 < x < 5", ratio(-.99) < 1 < ratio(-1.01) and ratio(4.99) < 1 < ratio(5.01))
-    t.says("x = 5: the terms are 1/√n", near(term(16, 5), 1 / 4))
-    t.says("p = 1/2", near(term(16, 5), 16 ** -.5))
-    t.says("x = −1: the terms are (−1)ⁿ/√n", near(term(16, -1), 1 / 4) and (-1 - 2) / 3 == -1)
-    t.says("sizes decrease to 0", all(term(n, -1) > term(n + 1, -1) for n in range(1, 99)) and near(term(1e12, -1), 0))
-    t.says("−1 ≤ x < 5", ratio(-1 + 1e-3) < 1 and ratio(5 - 1e-3) < 1 and sum(term(n, 5) for n in range(1, 5000)) > 100)
-    t.says("2 is halfway between −1 and 5", (-1 + 5) / 2 == 2)
+    t.says("|x − 4|/6 < 1", all(near(ratio(x), abs(x - 4) / 6, 1e-4) for x in (0, 5.5, 13)))
+    t.says("−2 < x < 10", ratio(-1.99) < 1 < ratio(-2.01) and ratio(9.99) < 1 < ratio(10.01))
+    t.says("x = 10: the terms are 1/√n", near(term(16, 10), 1 / 4))
+    t.says("p = 1/2", near(term(16, 10), 16 ** -.5))
+    t.says("x = −2: the terms are (−1)ⁿ/√n", near(term(16, -2), 1 / 4) and (-2 - 4) / 6 == -1)
+    t.says("sizes decrease to 0", all(term(n, -2) > term(n + 1, -2) for n in range(1, 99)) and near(term(1e12, -2), 0))
+    t.says("−2 ≤ x < 10", ratio(-2 + 1e-3) < 1 and ratio(10 - 1e-3) < 1 and sum(term(n, 10) for n in range(1, 5000)) > 100)
+    t.says("4 is halfway between −2 and 10", (-2 + 10) / 2 == 4)
 
 
 @example("power_series", 2)
@@ -1571,7 +1571,7 @@ FACTS = [
      and everywhere(lambda x: der(lambda s: math.asin(s / 3), x), lambda x: (1 / 3) / math.sqrt(1 - x * x / 9))),
     ("riemann_accumulation", 0, "g′(x) = f(3x)·3",
      lambda: everywhere(lambda x: der(lambda s: quad(math.sin, 0, 3 * s, 400), x), lambda x: 3 * math.sin(3 * x))),
-    ("separable_equations", 2, "e^(−kT) = 1/3 gives k = (ln 3)/T", lambda: near(math.exp(-math.log(3) / 7 * 7), 1 / 3)),
+    ("separable_equations", 2, "e^(kt) = 1/3 gives k = −(ln 3)/t", lambda: near(math.exp(-math.log(3) / 7 * 7), 1 / 3)),
     ("separable_equations", 2, "dy/dx = 8 − y levels off where dy/dx = 0, at y = 8", lambda: near(ode(lambda x, y: 8 - y, 0, 0, 30), 8)),
     ("parametric_vector", 1, "24/6 = 4", lambda: near(der2(lambda s: 2 * s ** 3 + 6 * s, 2), 24, 1e-4) and near(der2(lambda s: 3 * s * s, 2), 6, 1e-4)),
     ("polar_calculus", 0, "sin²θ = (1 − cos 2θ)/2 and cos²θ = (1 + cos 2θ)/2",

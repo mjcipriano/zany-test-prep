@@ -23,7 +23,8 @@ from typing import List, Optional
 ASKS_FOR_FORM = re.compile(
     r"completely factored|prime factorization|scientific notation|equivalent form|displays|\bin the form\b|which form|"
     r"simplest|simplified|lowest terms|dimensions?\b|respectively|left to right|top to bottom|in (that|this) order|first .* second|"
-    r"average speed and average velocity|convention|\bbracketed\b|punctuat", re.I | re.S)
+    r"average speed and average velocity|convention|\bbracketed\b|punctuat|\b(?:which|what|same) order\b|\border in which\b|"
+    r"\bin order\b(?! (?:to|that|for)\b)|\bwhich list could be\b", re.I | re.S)
 
 _SUPER = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ˣⁿᵗ", "0123456789-+xnt")
 _FUNCTIONS = {"sin": math.sin, "cos": math.cos, "tan": math.tan, "ln": math.log, "log": math.log10, "sqrt": math.sqrt, "abs": abs,
@@ -75,8 +76,8 @@ def _values(text: str) -> Optional[tuple]:
     """The values of a printed expression at the test points (nan where it has none, such as the root
     of a negative number), or None when the text is not an expression."""
     s = _plain(text)
-    if not re.search(r"\d|[=+*/^-]", s):
-        return None                                     # a word or a name
+    if not re.search(r"\d|[=+*/^-]", s) or re.fullmatch(r"(?:[A-Z]\d+){2,}", s):
+        return None                                     # a word, a name or a code such as D3G6D5
     try:
         code = _compiled(s)
     except _NOT_MATH:
@@ -123,6 +124,8 @@ def same_statement(a: str, b: str) -> bool:
         one, two = _relation(a), _relation(b)
         if one is None or two is None or not all(one[1]) or not all(two[1]):
             return False
+        if _agree(one[1], [one[1][0]] * len(one[1])):
+            return False                                # P(0) = 0.15 names a value; it is no equation to solve
         times = [x / y for x, y in zip(one[1], two[1])]
         return _agree(times, [times[0]] * len(times)) and one[0] == (two[0] if times[0] > 0 else _FLIP[two[0]])
     one, two = _values(a), _values(b)
@@ -145,7 +148,7 @@ def same_list(a: str, b: str) -> bool:
     link = lambda s: set(re.findall(r"\b(?:and|or|only|not)\b", s))
     if len(one) < 2 or len(one) != len(two) or link(a) != link(b):
         return False
-    name = lambda s: re.sub(r"^(the|a|an) ", "", s.lower().replace("−", "-"))
+    name = lambda s: re.sub(r"^(the|a|an) ", "", (s if "=" in s else s.lower()).replace("−", "-"))     # R = 3 is not r = 3
     if any(len(p.split()) > 3 and _values(p) is None and _relation(p) is None for p in one + two):
         return False
     left = list(two)

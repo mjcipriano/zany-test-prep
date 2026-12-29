@@ -692,9 +692,9 @@ def _p(body):
     return passage(body, title=_SRC)
 
 
-_P1 = _p("Contact between Europeans and Native Americans is often told as a story of sudden conquest. Yet for most Native "
-         "societies the first and most destructive arrival was not an army but disease, which traveled along existing "
-         "trade routes far ahead of any European. Communities weakened by epidemics then faced newcomers who depended on "
+_P1 = _p("Contact between Europeans and Native Americans is often told as a story of sudden conquest. Yet for many Native "
+         "societies the first and most destructive arrival was not an army but disease, which passed from one community to "
+         "the next, sometimes before any European had settled there. Communities weakened by epidemics then faced newcomers who depended on "
          "Native knowledge, food and alliances to survive. Spanish power in the Americas was therefore built as much on "
          "Native labor and Native rivalries as on Spanish arms.")
 _P2 = _p("The English colonies on the Chesapeake and those in New England were founded within a generation of each other, "
@@ -744,7 +744,7 @@ SOURCES = {
     1: {"easy": [Item("Which claim is the author's main argument?",
                       "Spanish power depended heavily on disease, Native labor and Native alliances",
                       [("Spanish armies alone overwhelmed Native societies", "The author argues against a story of simple military conquest."),
-                       ("Native societies had little contact with one another before 1492", "The passage notes that disease spread along existing trade routes."),
+                       ("Native societies had little contact with one another before 1492", "The passage says that disease passed from one community to the next, so they were in touch."),
                        ("Europeans needed no help to survive in the Americas", "The passage says the newcomers depended on Native knowledge and food.")],
                       "The passage argues that epidemics and Native labor and rivalries, more than arms, underlay Spanish power.", _P1)],
         "medium": [Item("Which piece of evidence would best support the author's argument?",
