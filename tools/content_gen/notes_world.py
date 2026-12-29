@@ -294,13 +294,13 @@ c: Priests such as Las Casas attacked it | Land was plentiful. Workers were what
 e: Overwork, hunger and disease cut their numbers | The system was made of such demands | Settlers were the ones who gained from it
 
 # the Atlantic slave trade
-d: Fewer than a million came that way, and under contracts for some years | That trade existed too, but it went north across the desert | They were taken by force, in chains
+d: Far fewer came that way, and under contracts for some years | That trade existed too, but it went north across the desert | They were taken by force, in chains
 c: They were wanted for work in the fields, not as soldiers in Europe | The large silver mines were in the Americas | No African ruler founded a colony there. Captives were sold to Europeans
 e: It was the other way around. Africa lost millions of people | Some rulers sold captives and others resisted, and the trade grew to millions | The trade grew and was largest in the 1700s
 
 # the growth of sugar plantations
 d: Sugar cane does not grow in New England, and these were not small farms | The workers were enslaved, not paid | That fits the 1800s and another crop
-c: Demand rose every decade, as sugar went into tea, coffee and cakes | The buyers were Europeans, and sugar cane came from Asia | The islands are hot and wet, and the soil was good. That is why they were chosen
+c: Demand kept rising, as sugar went into tea, coffee and cakes | The buyers were Europeans, and sugar cane came from Asia | The islands are hot and wet, and the soil was good. That is why they were chosen
 e: Large estates pushed small farmers out | Most Native people of the islands had already died | Sugar became cheaper and turned into an everyday food
 
 # the policy of mercantilism
@@ -311,12 +311,12 @@ e: Laws made colonies trade mainly with the home country | Raw materials were ju
 # the casta system
 d: Ancestry came first, though money could help a family to rise | Taxes, offices and rights depended on the group | That is the caste system of India
 c: Such marriages were allowed and common, and that is how mixed groups arose | Many enslaved Africans lived there, and their descendants were part of the system | Church registers wrote down a person's rank at baptism
-e: People born in Spain held them | Most high offices were closed to them | Mixed marriages went on, and the number of people of mixed descent grew
+e: People born in Spain held them | The highest offices went to people born in Spain | Mixed marriages went on, and the number of people of mixed descent grew
 
 # the formation of Maroon communities
 d: Maroons were Africans and their children who had fled slavery | Maroons had freed themselves and hid far from the ports | Those were missions. Maroons lived beyond the reach of priests and soldiers
 c: Slavery had no fixed end. People escaped because it was for life | Governments tried to destroy the settlements | Most of these communities formed while the trade was at its height
-e: Some lasted for generations, and a few still exist | Slavery went on for a century or more after the treaties | They stayed in the hills and forests of the Americas
+e: Some lasted for generations, and a few still exist | Slavery went on in Jamaica for about a century after the treaties | They stayed in the hills and forests of the Americas
 """))
 
 # 5 Political Revolutions & Nationalism
@@ -381,7 +381,7 @@ e: Mills could now move away from the streams | Coal became more valuable, since
 
 # the opening of the Liverpool and Manchester Railway
 d: This was a railway. Canals used horses to pull the boats | That was the American line finished in 1869 | That opened in London in 1863
-c: It was built for cotton, goods and passengers | Trade was growing so fast that the canal could not keep up | The government had no such plan. Private investors paid for the line
+c: It was built for cotton, goods and passengers | The trade was growing, and merchants complained that the canals charged too much | The government had no such plan. Private investors paid for the line
 e: Railways soon took most of the traffic from canals | Belgium, France, Germany and the United States were building lines within a few years | Rail made transport cheaper and faster than canals and carts
 
 # the Tanzimat reforms
@@ -405,9 +405,9 @@ c: It was American ships that came in 1853, and the Qing fell only in 1912 | The
 e: Japan stayed independent and later became an empire itself | By 1900 it had railroads, steel and a modern army | Trade with the West grew quickly
 
 # the start of industrialization in Britain
-d: It went the other way, from cottages to mills | Britain itself became the largest maker of iron | Farms became larger as common land was fenced in
+d: It went the other way, from cottages to mills | Britain itself made far more iron than before | Farms became larger as common land was fenced in
 c: It had both, and a large overseas trade | The first machines were British, and the law tried to stop their export | The population was growing quickly, which gave the mills workers and buyers
-e: People moved into the cities. By 1851 half of the British lived in towns | Factory owners and merchants gained influence at the nobles' expense | It roughly tripled during the 1800s
+e: People moved into the cities. By 1891 more than half of England and Wales lived in cities of 20,000 or more | Factory owners and merchants gained influence at the nobles' expense | It roughly tripled during the 1800s
 
 # the rise of the factory system
 d: That was the older system of work at home, which factories replaced | That is the world of craftsmen before the factory | That is farm labor
@@ -422,7 +422,7 @@ e: Limits were passed in many countries | Child labor was slowly cut back by law
 # the second industrial revolution
 d: That was the first Industrial Revolution | That is often called the digital revolution | Steel, chemicals and electricity were new then
 c: Both were mined in greater amounts than ever | German universities led the world in chemistry | Railways were growing and bought much of the new steel
-e: Britain's lead shrank as the other two built newer and larger works | Both had plenty of both and passed Britain in steel by 1900 | China had little modern industry, and Russia was still behind
+e: Britain's lead shrank as the other two built newer and larger works | Both had plenty of both, and by 1889 the United States made more steel than Britain | China had little modern industry, and Russia was still behind
 """))
 
 # 6 Imperialism
